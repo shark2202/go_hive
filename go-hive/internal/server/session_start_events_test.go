@@ -330,4 +330,9 @@ func TestSessionStartMaxIterationsFollowsQueenLoopBound(t *testing.T) {
 	if got := sessionStartMaxIterations(nil); got != 3 {
 		t.Fatalf("opening max_iterations = %d, want 3 (HIVE_MAX_ITER cap)", got)
 	}
+	// Upstream's isdigit gate does not trim: a padded value keeps 999_999.
+	t.Setenv("HIVE_MAX_ITER", " 3 ")
+	if got := sessionStartMaxIterations(nil); got != 999999 {
+		t.Fatalf("opening max_iterations = %d, want 999999 for a padded HIVE_MAX_ITER", got)
+	}
 }

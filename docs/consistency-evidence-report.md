@@ -1,8 +1,8 @@
 # Consistency evidence report
 
-- generated: `2026-11-29T09:01:02.890277+00:00`
-- commit: `122eb60a1cf5c6a73d9330e62ef82293659bfece`
-- matrix: `go_hive/docs/consistency-matrix.json` (`4be49b4128439a186b3c69fd643690eadfcb44c7503fef3dc3e19e2b27ff7346`)
+- generated: `2026-11-29T16:56:12.265232+00:00`
+- commit: `e2635ea1a162467bd2f11cbb5dd9b9223547e0b8`
+- matrix: `go_hive/docs/consistency-matrix.json` (`71febab50c677eea71941b6d0615f60ecc579a87b0bac6808b758f8284003b97`)
 - status: **OK**
 
 ## Totals
@@ -27,7 +27,7 @@
 
 ## CodeGraph anchors
 
-Index: 4105 files / 93363 nodes / 282153 edges · state `complete`
+Index: 4107 files / 93406 nodes / 282267 edges · state `complete`
 
 | symbol | expectation | Python | Go | status |
 | --- | --- | --- | --- | --- |

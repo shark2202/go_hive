@@ -32,6 +32,14 @@ func TestPastConversationsReminderPassesTheUserMessageToTheProvider(t *testing.T
 	}
 }
 
+// TestPastConversationsRecallTimeoutDefaultAndOverride pins the Go fallback
+// table: unset, malformed, non-positive and padded values all keep 3s.
+// Upstream runs `float(os.environ.get("HIVE_PAST_RECALL_TIMEOUT", "3"))` at
+// import time, so a malformed value raises and aborts the reference runtime;
+// the Go port deliberately falls back instead. That reliability difference is
+// registered in contracts/env-vars.json (p0_residuals) and
+// contracts/config-support-ledger.json.
+//
 // Parity: core/framework/agent_loop/past_conversations_reminder.py::RECALL_TIMEOUT_S
 // (ported from core/tests/test_memory_timeline_recall.py::test_reminder_skips_short_messages_non_queens_and_slow_providers).
 func TestPastConversationsRecallTimeoutDefaultAndOverride(t *testing.T) {
@@ -42,6 +50,16 @@ func TestPastConversationsRecallTimeoutDefaultAndOverride(t *testing.T) {
 	t.Setenv("HIVE_PAST_RECALL_TIMEOUT", "0.5")
 	if got := pastConversationsRecallTimeoutFromEnv(); got != 500*time.Millisecond {
 		t.Fatalf("overridden recall timeout = %s, want 500ms", got)
+	}
+	t.Setenv("HIVE_PAST_RECALL_TIMEOUT", " 0.5 ")
+	if got := pastConversationsRecallTimeoutFromEnv(); got != 500*time.Millisecond {
+		t.Fatalf("padded override = %s, want 500ms (both float() parsers trim)", got)
+	}
+	for _, value := range []string{"abc", "0", "-1"} {
+		t.Setenv("HIVE_PAST_RECALL_TIMEOUT", value)
+		if got := pastConversationsRecallTimeoutFromEnv(); got != 3*time.Second {
+			t.Fatalf("HIVE_PAST_RECALL_TIMEOUT=%q gave %s, want the 3s fallback", value, got)
+		}
 	}
 }
 

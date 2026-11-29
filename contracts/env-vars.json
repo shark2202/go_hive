@@ -97,15 +97,14 @@
     "python_only": 6,
     "go_only": 43,
     "status_counts": {
-      "aligned": 68,
-      "default_and_parse_differ": 1,
+      "aligned": 69,
       "go_only": 10,
       "literal_only": 43,
       "parse_differs": 5,
       "python_only": 6
     },
     "python_read_sites": 139,
-    "go_read_sites": 117
+    "go_read_sites": 114
   },
   "inventory": {
     "common": [
@@ -350,7 +349,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 1,
+        "mentions": 0,
         "comments": 0
       }
     },
@@ -392,7 +391,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 1,
+        "mentions": 0,
         "comments": 0
       }
     },
@@ -434,7 +433,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 1,
+        "mentions": 0,
         "comments": 0
       }
     },
@@ -476,7 +475,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 1,
+        "mentions": 0,
         "comments": 0
       }
     },
@@ -523,7 +522,7 @@
           },
           {
             "file": "go_hive/go-hive/internal/server/config_features.go",
-            "line": 47,
+            "line": 45,
             "symbol": "AdaptiveToolBudgetEnabled",
             "parse": "helper",
             "helper": "envFeatureFlag",
@@ -533,7 +532,7 @@
         "dev_reads": [],
         "test_reads": 3,
         "writes": [],
-        "mentions": 11,
+        "mentions": 10,
         "comments": 0
       },
       "notes": "helper defaults true on both sides (colonyEnvBool/envFeatureFlag mirror _env_flag)."
@@ -677,7 +676,7 @@
         "dev_reads": [],
         "test_reads": 3,
         "writes": [],
-        "mentions": 25,
+        "mentions": 24,
         "comments": 1
       }
     },
@@ -706,7 +705,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-            "line": 77,
+            "line": 79,
             "symbol": "appVersion",
             "parse": "string",
             "snippet": "if value := os.Getenv(\"HIVE_APP_VERSION\"); value != \"\" {",
@@ -714,7 +713,7 @@
           },
           {
             "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-            "line": 347,
+            "line": 349,
             "symbol": "appVersionFromEnv",
             "parse": "string",
             "snippet": "if value := os.Getenv(\"HIVE_APP_VERSION\"); value != \"\" {",
@@ -732,7 +731,7 @@
         "dev_reads": [],
         "test_reads": 5,
         "writes": [],
-        "mentions": 2,
+        "mentions": 1,
         "comments": 0
       }
     },
@@ -753,7 +752,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/astanalyze/astanalyze.go",
-            "line": 170,
+            "line": 166,
             "symbol": "applyEnv",
             "parse": "string",
             "snippet": "if strings.TrimSpace(os.Getenv(\"HIVE_AST_ANALYZE\")) == \"0\" {",
@@ -802,7 +801,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 1,
+        "mentions": 0,
         "comments": 0
       }
     },
@@ -923,12 +922,12 @@
           }
         ],
         "dev_reads": [],
-        "test_reads": 6,
+        "test_reads": 9,
         "writes": [],
-        "mentions": 6,
-        "comments": 9
+        "mentions": 13,
+        "comments": 10
       },
-      "notes": "py int() raises at import on garbage; go parses per site and keeps the default. Per-site defaults (14829/9229) match upstream."
+      "notes": "registered: Python itself mixes 9229 (app.py) and 14829 (worker/queen-lifecycle/GCU) defaults and raises on garbage; Go probes HIVE_BRIDGE_PORT+1 (default 14830) with the legacy 9230 fallback, and every site ignores malformed/non-positive/out-of-range values (valid base 1..65534)."
     },
     {
       "name": "HIVE_BROWSERBRIDGE_ARGS",
@@ -993,7 +992,7 @@
         "test_reads": 4,
         "writes": [],
         "mentions": 4,
-        "comments": 0
+        "comments": 1
       }
     },
     {
@@ -1029,9 +1028,9 @@
           }
         ],
         "dev_reads": [],
-        "test_reads": 13,
+        "test_reads": 14,
         "writes": [],
-        "mentions": 17,
+        "mentions": 18,
         "comments": 8
       }
     },
@@ -1054,7 +1053,7 @@
         "test_reads": 6,
         "writes": [],
         "mentions": 20,
-        "comments": 1
+        "comments": 3
       }
     },
     {
@@ -1096,7 +1095,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/cli/browsercli/browser_cli.go",
-            "line": 274,
+            "line": 277,
             "symbol": "profile",
             "parse": "helper",
             "helper": "env",
@@ -1216,7 +1215,7 @@
         "dev_reads": [],
         "test_reads": 8,
         "writes": [],
-        "mentions": 11,
+        "mentions": 10,
         "comments": 10
       },
       "notes": "strip+empty -> disabled on both sides."
@@ -1265,7 +1264,7 @@
         "dev_reads": [],
         "test_reads": 2,
         "writes": [],
-        "mentions": 8,
+        "mentions": 7,
         "comments": 3
       }
     },
@@ -1329,7 +1328,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 1,
+        "mentions": 0,
         "comments": 0
       }
     },
@@ -1371,7 +1370,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 1,
+        "mentions": 0,
         "comments": 0
       }
     },
@@ -1410,7 +1409,7 @@
         "dev_reads": [],
         "test_reads": 2,
         "writes": [],
-        "mentions": 8,
+        "mentions": 7,
         "comments": 3
       },
       "notes": "py: `if os.environ.get(...)` before write_compaction_debug_log; go: same presence gate before the $HIVE_HOME/compaction_log/<ts>_<node>.md report."
@@ -1432,7 +1431,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/chat_memory_wiring.go",
-            "line": 88,
+            "line": 90,
             "symbol": "chatLoopConfig",
             "parse": "bool",
             "helper": "envBool",
@@ -1463,7 +1462,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/chat_memory_wiring.go",
-            "line": 85,
+            "line": 87,
             "symbol": "chatLoopConfig",
             "parse": "int",
             "helper": "envIntValue",
@@ -1672,9 +1671,9 @@
           }
         ],
         "dev_reads": [],
-        "test_reads": 21,
+        "test_reads": 20,
         "writes": [],
-        "mentions": 42,
+        "mentions": 41,
         "comments": 9
       }
     },
@@ -1713,7 +1712,7 @@
         "dev_reads": [],
         "test_reads": 3,
         "writes": [],
-        "mentions": 1,
+        "mentions": 0,
         "comments": 8
       }
     },
@@ -1775,7 +1774,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 4,
+        "mentions": 3,
         "comments": 0
       },
       "notes": "true for 1/true/full and any non-empty except 0/false."
@@ -1818,7 +1817,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 1,
+        "mentions": 0,
         "comments": 0
       }
     },
@@ -1865,10 +1864,10 @@
         "dev_reads": [],
         "test_reads": 10,
         "writes": [],
-        "mentions": 3,
-        "comments": 1
+        "mentions": 9,
+        "comments": 2
       },
-      "notes": "py bool() treats \"0\" as true; go compares the raw string with \"1\" where it gates."
+      "notes": "registered: Python's config.DESKTOP_MODE bool() (\"0\" true) has no consumer; the live gate is key_storage's == \"1\", which Go matches exactly."
     },
     {
       "name": "HIVE_DESKTOP_PARENT_PID",
@@ -1965,7 +1964,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/cli/browsersupervisor/supervisor.go",
-            "line": 266,
+            "line": 261,
             "symbol": "browserControlOwnerPID",
             "parse": "helper",
             "helper": "lookupEnv",
@@ -1989,7 +1988,7 @@
             "scope": "runtime"
           }
         ],
-        "mentions": 11,
+        "mentions": 10,
         "comments": 1
       },
       "notes": "presence/empty gate; no numeric parsing."
@@ -2029,7 +2028,7 @@
         "dev_reads": [],
         "test_reads": 3,
         "writes": [],
-        "mentions": 3,
+        "mentions": 2,
         "comments": 3
       }
     },
@@ -2066,7 +2065,7 @@
           },
           {
             "file": "go_hive/go-hive/internal/server/app.go",
-            "line": 36,
+            "line": 39,
             "symbol": null,
             "parse": "string",
             "snippet": "var desktopTokenFromEnv = os.Getenv(\"HIVE_DESKTOP_TOKEN\")",
@@ -2076,7 +2075,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 32,
+        "mentions": 31,
         "comments": 1
       }
     },
@@ -2119,7 +2118,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/config_features.go",
-            "line": 55,
+            "line": 53,
             "symbol": "EmailSendersEnabled",
             "parse": "helper",
             "helper": "envFeatureFlag",
@@ -2131,11 +2130,11 @@
         "writes": [
           {
             "file": "go_hive/go-hive/internal/server/config_features.go",
-            "line": 75,
+            "line": 73,
             "scope": "runtime"
           }
         ],
-        "mentions": 9,
+        "mentions": 8,
         "comments": 0
       },
       "notes": "env > configuration.json > false; the resolved value is written back to the process env on both sides."
@@ -2231,7 +2230,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 4,
+        "mentions": 3,
         "comments": 0
       }
     },
@@ -2275,7 +2274,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 2,
+        "mentions": 1,
         "comments": 0
       }
     },
@@ -2307,7 +2306,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 2,
+        "mentions": 1,
         "comments": 0
       }
     },
@@ -2339,7 +2338,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 2,
+        "mentions": 1,
         "comments": 0
       }
     },
@@ -2371,7 +2370,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 2,
+        "mentions": 1,
         "comments": 0
       }
     },
@@ -2402,7 +2401,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 4,
+        "mentions": 3,
         "comments": 0
       },
       "notes": "platform difference: python gcu screenshot batching; the Go bridge owns its own CDP concurrency. No Go reader by design."
@@ -2444,7 +2443,7 @@
         "dev_reads": [],
         "test_reads": 4,
         "writes": [],
-        "mentions": 6,
+        "mentions": 5,
         "comments": 2
       },
       "notes": "py: max(4, int(os.environ.get(name, \"8\"))) sizing a dedicated UI-read thread pool (no except: garbage raises); go: bounded semaphore in internal/server sized by the same expression, floor 4, garbage → 500 (envIntOrError)."
@@ -2554,7 +2553,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/astanalyze/astanalyze.go",
-            "line": 133,
+            "line": 128,
             "symbol": "ConfigPath",
             "parse": "string",
             "snippet": "home = os.Getenv(\"HIVE_HOME\")",
@@ -2562,14 +2561,14 @@
           },
           {
             "file": "go_hive/go-hive/internal/cli/browsercli/browser_cli.go",
-            "line": 430,
+            "line": 433,
             "symbol": "statePath",
             "parse": "helper",
             "helper": "env",
             "snippet": "if root := strings.TrimSpace(c.env(\"HIVE_HOME\")); root != \"\" {"
           },
           {
-            "file": "go_hive/go-hive/internal/cli/browser_cli_artifacts.go",
+            "file": "go_hive/go-hive/internal/cli/browsercli/browser_cli_artifacts.go",
             "line": 38,
             "symbol": "browserCLIArtifactDir",
             "parse": "helper",
@@ -2634,7 +2633,7 @@
           }
         ],
         "dev_reads": [],
-        "test_reads": 83,
+        "test_reads": 84,
         "writes": [
           {
             "file": "go_hive/go-hive/internal/colony/skills_surface_test.go",
@@ -2647,8 +2646,8 @@
             "scope": "test"
           }
         ],
-        "mentions": 398,
-        "comments": 168
+        "mentions": 399,
+        "comments": 171
       },
       "notes": "fallback ~/.hive on both; Go converts to an absolute path."
     },
@@ -2718,7 +2717,7 @@
         ],
         "test_reads": 0,
         "writes": [],
-        "mentions": 2,
+        "mentions": 1,
         "comments": 0
       }
     },
@@ -2757,7 +2756,7 @@
         ],
         "test_reads": 0,
         "writes": [],
-        "mentions": 2,
+        "mentions": 1,
         "comments": 0
       }
     },
@@ -2804,7 +2803,7 @@
         ],
         "test_reads": 0,
         "writes": [],
-        "mentions": 2,
+        "mentions": 1,
         "comments": 0
       }
     },
@@ -2882,8 +2881,8 @@
         "dev_reads": [],
         "test_reads": 1,
         "writes": [],
-        "mentions": 9,
-        "comments": 4
+        "mentions": 8,
+        "comments": 5
       }
     },
     {
@@ -2903,7 +2902,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/chat_memory_wiring.go",
-            "line": 79,
+            "line": 81,
             "symbol": "chatLoopConfig",
             "parse": "float",
             "helper": "envFloat",
@@ -2934,7 +2933,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/chat_memory_wiring.go",
-            "line": 76,
+            "line": 78,
             "symbol": "chatLoopConfig",
             "parse": "float",
             "helper": "envFloat",
@@ -3634,7 +3633,7 @@
         ],
         "test_reads": 0,
         "writes": [],
-        "mentions": 2,
+        "mentions": 1,
         "comments": 0
       }
     },
@@ -3671,7 +3670,7 @@
         ],
         "test_reads": 0,
         "writes": [],
-        "mentions": 2,
+        "mentions": 1,
         "comments": 0
       }
     },
@@ -3713,7 +3712,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 1,
+        "mentions": 0,
         "comments": 2
       }
     },
@@ -3721,7 +3720,7 @@
       "name": "HIVE_MAX_ITER",
       "audit_membership": "common",
       "status": "parse_differs",
-      "status_basis": "python parse=['string']; go parse=['int']",
+      "status_basis": "reviewed",
       "python": {
         "prod_reads": [
           {
@@ -3739,39 +3738,14 @@
         "comments": 1
       },
       "go": {
-        "prod_reads": [
-          {
-            "file": "go_hive/go-hive/internal/colony/overseer_loop_config.go",
-            "line": 22,
-            "symbol": "overseerLoopConfig",
-            "parse": "int",
-            "helper": "colonyEnvPositiveInt",
-            "snippet": "if cap, ok := colonyEnvPositiveInt(\"HIVE_MAX_ITER\"); ok {"
-          },
-          {
-            "file": "go_hive/go-hive/internal/server/chat_memory_wiring.go",
-            "line": 69,
-            "symbol": "chatLoopConfig",
-            "parse": "int",
-            "helper": "envPositiveInt",
-            "snippet": "if cap, ok := envPositiveInt(\"HIVE_MAX_ITER\"); ok {"
-          },
-          {
-            "file": "go_hive/go-hive/internal/server/session_start_events.go",
-            "line": 159,
-            "symbol": "sessionStartMaxIterations",
-            "parse": "int",
-            "helper": "envPositiveInt",
-            "snippet": "if cap, ok := envPositiveInt(\"HIVE_MAX_ITER\"); ok {"
-          }
-        ],
+        "prod_reads": [],
         "dev_reads": [],
-        "test_reads": 13,
+        "test_reads": 16,
         "writes": [],
-        "mentions": 30,
-        "comments": 18
+        "mentions": 36,
+        "comments": 24
       },
-      "notes": "py: int(raw) only when raw.isdigit(), else 999_999; go: envPositiveInt trims and requires > 0, else the configured loop default. Zero/negative/padded values differ."
+      "notes": "digits-only, no trim/sign on both sides; zero remains a registered residual because Go's LoopConfig treats <=0 as unset and keeps 999_999 while Python's isdigit gate configures a zero-iteration loop."
     },
     {
       "name": "HIVE_MAX_PLAYBOOK_CONCURRENCY",
@@ -3811,7 +3785,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 3,
+        "mentions": 2,
         "comments": 0
       }
     },
@@ -3852,7 +3826,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 4,
+        "mentions": 3,
         "comments": 0
       },
       "notes": "default 40 on both (DefaultMaxVerbatimClientMessages). Go maps <=0 to nil (feature off) where Python keeps a positive-int list."
@@ -3935,7 +3909,7 @@
             "scope": "test"
           }
         ],
-        "mentions": 15,
+        "mentions": 14,
         "comments": 4
       },
       "notes": "both default 240s; garbage/<=0 -> 240s."
@@ -4028,7 +4002,7 @@
           },
           {
             "file": "go_hive/go-hive/internal/server/config_features.go",
-            "line": 63,
+            "line": 61,
             "symbol": "MemoryTimelineEnabled",
             "parse": "helper",
             "helper": "envFeatureFlag",
@@ -4038,7 +4012,7 @@
         "dev_reads": [],
         "test_reads": 14,
         "writes": [],
-        "mentions": 11,
+        "mentions": 10,
         "comments": 0
       },
       "notes": "env > configuration.json > false."
@@ -4080,7 +4054,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 5,
+        "mentions": 4,
         "comments": 0
       },
       "notes": "default 6 on both (DefaultMicrocompactKeepRecent)."
@@ -4120,7 +4094,7 @@
         "dev_reads": [],
         "test_reads": 2,
         "writes": [],
-        "mentions": 13,
+        "mentions": 11,
         "comments": 7
       },
       "notes": "py: `if not os.getenv(...)` — any non-empty value (incl. \"0\") turns the $HIVE_HOME/logs/hive-server.log handler off (20MB×3); go: same gate in internal/logging, wired into the serve logger by installRuntimeLogBuffer."
@@ -4150,8 +4124,8 @@
     {
       "name": "HIVE_PAST_RECALL_TIMEOUT",
       "audit_membership": "common",
-      "status": "default_and_parse_differ",
-      "status_basis": "python default=['3'] parse=['float']; go default=['', '3'] parse=['float', 'string']",
+      "status": "parse_differs",
+      "status_basis": "reviewed",
       "python": {
         "prod_reads": [
           {
@@ -4190,11 +4164,12 @@
           }
         ],
         "dev_reads": [],
-        "test_reads": 2,
+        "test_reads": 4,
         "writes": [],
-        "mentions": 7,
-        "comments": 1
-      }
+        "mentions": 12,
+        "comments": 2
+      },
+      "notes": "registered reliability difference: both default 3s, but Python float() raises at import on garbage while Go falls back; the agentloop reader also treats non-positive values as unset."
     },
     {
       "name": "HIVE_PLAYBOOK_FAST_GRACE",
@@ -4233,7 +4208,7 @@
         "dev_reads": [],
         "test_reads": 8,
         "writes": [],
-        "mentions": 6,
+        "mentions": 5,
         "comments": 4
       },
       "notes": "py: max(0.0, float(env or 1.5)) with ValueError→1.5; go: pyenv.Float + clamp, same 1.5 default. The grace window now bounds the Python-playbook tool call; a run past it returns status=started plus a [PLAYBOOK_COMPLETE] bus notice."
@@ -4365,7 +4340,7 @@
         "dev_reads": [],
         "test_reads": 1,
         "writes": [],
-        "mentions": 6,
+        "mentions": 5,
         "comments": 1
       }
     },
@@ -4405,7 +4380,7 @@
         "dev_reads": [],
         "test_reads": 1,
         "writes": [],
-        "mentions": 6,
+        "mentions": 5,
         "comments": 1
       }
     },
@@ -4445,7 +4420,7 @@
         "dev_reads": [],
         "test_reads": 1,
         "writes": [],
-        "mentions": 8,
+        "mentions": 7,
         "comments": 3
       }
     },
@@ -4485,7 +4460,7 @@
         "dev_reads": [],
         "test_reads": 1,
         "writes": [],
-        "mentions": 2,
+        "mentions": 1,
         "comments": 1
       },
       "notes": "same default URL string in both trees."
@@ -4516,7 +4491,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/app.go",
-            "line": 595,
+            "line": 620,
             "symbol": "requestExecutorMax",
             "parse": "string",
             "snippet": "if value := os.Getenv(\"HIVE_REQUEST_EXECUTOR_MAX\"); value != \"\" {",
@@ -4526,7 +4501,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 2,
+        "mentions": 1,
         "comments": 0
       },
       "notes": "both default 32; invalid int keeps the default."
@@ -4849,7 +4824,7 @@
         "dev_reads": [],
         "test_reads": 4,
         "writes": [],
-        "mentions": 2,
+        "mentions": 1,
         "comments": 0
       }
     },
@@ -4905,7 +4880,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 3,
+        "mentions": 2,
         "comments": 2
       }
     },
@@ -4945,7 +4920,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 2,
+        "mentions": 1,
         "comments": 2
       }
     },
@@ -5018,7 +4993,7 @@
         "dev_reads": [],
         "test_reads": 4,
         "writes": [],
-        "mentions": 6,
+        "mentions": 5,
         "comments": 5
       },
       "notes": "py: `if not os.environ.get(...)` diverts framework.sentinel.∗ to $HIVE_HOME/logs/sentinel.log (propagate=False); go: same presence gate diverts the sentinel package logger to the same file."
@@ -5048,8 +5023,8 @@
     {
       "name": "HIVE_SPLIT_WORKER_EVENTS",
       "audit_membership": "common",
-      "status": "parse_differs",
-      "status_basis": "python parse=['bool_deny_list']; go parse=['string']",
+      "status": "aligned",
+      "status_basis": "reviewed",
       "python": {
         "prod_reads": [
           {
@@ -5072,20 +5047,20 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/colony/runtime.go",
-            "line": 709,
+            "line": 711,
             "symbol": "splitWorkerEventsEnabled",
             "parse": "string",
-            "snippet": "switch strings.ToLower(strings.TrimSpace(os.Getenv(\"HIVE_SPLIT_WORKER_EVENTS\"))) {",
+            "snippet": "switch strings.ToLower(os.Getenv(\"HIVE_SPLIT_WORKER_EVENTS\")) {",
             "default": ""
           }
         ],
         "dev_reads": [],
         "test_reads": 4,
         "writes": [],
-        "mentions": 9,
-        "comments": 7
+        "mentions": 13,
+        "comments": 8
       },
-      "notes": "both default off; only 1/true/yes (case-insensitive) enable the split; go trims surrounding whitespace, py does not."
+      "notes": "both lower-case the raw value and enable only 1/true/yes; neither trims, so \" true \" stays off (the Go-only TrimSpace was removed)."
     },
     {
       "name": "HIVE_STALL_CHECK",
@@ -5112,7 +5087,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/hive_config.go",
-            "line": 21,
+            "line": 19,
             "symbol": "StallCheckEnabled",
             "parse": "string",
             "snippet": "if raw, ok := os.LookupEnv(\"HIVE_STALL_CHECK\"); ok {",
@@ -5122,7 +5097,7 @@
         "dev_reads": [],
         "test_reads": 5,
         "writes": [],
-        "mentions": 11,
+        "mentions": 10,
         "comments": 0
       },
       "notes": "env > configuration.json > false."
@@ -5131,7 +5106,7 @@
       "name": "HIVE_STORAGE_PATH",
       "audit_membership": "common",
       "status": "parse_differs",
-      "status_basis": "python parse=['string']; go parse=['helper', 'string']",
+      "status_basis": "reviewed",
       "python": {
         "prod_reads": [
           {
@@ -5172,7 +5147,7 @@
       "go": {
         "prod_reads": [
           {
-            "file": "go_hive/go-hive/internal/cli/browser_cli_artifacts.go",
+            "file": "go_hive/go-hive/internal/cli/browsercli/browser_cli_artifacts.go",
             "line": 35,
             "symbol": "browserCLIArtifactDir",
             "parse": "helper",
@@ -5191,9 +5166,10 @@
         "dev_reads": [],
         "test_reads": 6,
         "writes": [],
-        "mentions": 19,
-        "comments": 7
-      }
+        "mentions": 24,
+        "comments": 10
+      },
+      "notes": "registered path resolution: Python keeps whitespace-only values and does not expand ~; Go trims and expands so hand-run processes cannot create literal ~ / blank directories. Framework-injected values are absolute on both sides."
     },
     {
       "name": "HIVE_TASK_COMPLETED_CLEANUP",
@@ -5272,7 +5248,7 @@
         "dev_reads": [],
         "test_reads": 4,
         "writes": [],
-        "mentions": 2,
+        "mentions": 1,
         "comments": 0
       },
       "notes": "non-empty override wins over the session-derived task list id."
@@ -5692,7 +5668,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 7,
+        "mentions": 6,
         "comments": 0
       }
     },
@@ -5733,7 +5709,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 4,
+        "mentions": 3,
         "comments": 0
       }
     },
@@ -5773,7 +5749,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 2,
+        "mentions": 1,
         "comments": 0
       },
       "notes": "both default 64 and floor at 8."
@@ -5797,7 +5773,7 @@
         "test_reads": 0,
         "writes": [],
         "mentions": 6,
-        "comments": 3
+        "comments": 2
       }
     },
     {
@@ -5990,6 +5966,206 @@
         "mentions": 1,
         "comments": 0
       }
+    }
+  ],
+  "p0_residuals": [
+    {
+      "name": "HIVE_SPLIT_WORKER_EVENTS",
+      "disposition": "aligned",
+      "manifest_status": "aligned",
+      "python": [
+        {
+          "file": "core/framework/host/colony_runtime.py",
+          "line": 1245,
+          "snippet": "if os.environ.get(\"HIVE_SPLIT_WORKER_EVENTS\", \"\").lower() not in ("
+        }
+      ],
+      "go": [
+        {
+          "file": "go_hive/go-hive/internal/colony/runtime.go",
+          "line": 711,
+          "snippet": "switch strings.ToLower(os.Getenv(\"HIVE_SPLIT_WORKER_EVENTS\")) {"
+        },
+        {
+          "file": "go_hive/go-hive/internal/colony/runtime.go",
+          "line": 692,
+          "snippet": "r.bus.SetWorkerLogResolver(func(streamID string) (string, bool) {"
+        }
+      ],
+      "reason": "Both sides default off and enable only 1/true/yes after lower-casing the raw value; neither trims, so \" true \" stays off. The former Go-only TrimSpace was removed in this lane, closing the residual. Pinned by TestSplitWorkerEventsAllowList / TestSplitWorkerEventsResolver.",
+      "tests": [
+        "TestSplitWorkerEventsAllowList",
+        "TestSplitWorkerEventsResolver"
+      ]
+    },
+    {
+      "name": "HIVE_MAX_ITER",
+      "disposition": "registered",
+      "manifest_status": "parse_differs",
+      "python": [
+        {
+          "file": "core/framework/server/queen_orchestrator.py",
+          "line": 1618,
+          "snippet": "_iter_cap = _os.environ.get(\"HIVE_MAX_ITER\")"
+        },
+        {
+          "file": "core/framework/server/queen_orchestrator.py",
+          "line": 1619,
+          "snippet": "_default_max_iter = int(_iter_cap) if (_iter_cap and _iter_cap.isdigit()) else 999_999"
+        }
+      ],
+      "go": [
+        {
+          "file": "go_hive/go-hive/internal/server/chat_memory_wiring.go",
+          "line": 101,
+          "snippet": "func envHiveMaxIter() (int, bool) {"
+        },
+        {
+          "file": "go_hive/go-hive/internal/colony/overseer_loop_config.go",
+          "line": 40,
+          "snippet": "func hiveMaxIterCap() (int, bool) {"
+        }
+      ],
+      "reason": "Parser aligned: only a non-empty ASCII-digit string settles, without whitespace trim or sign, so padded/signed/garbage values now keep the 999_999 queen default like Python. Registered residual: Python's isdigit gate accepts a literal \"0\" and configures a zero-iteration loop; the Go LoopConfig treats <=0 as \"unset\" and keeps the autonomous default, and the documented contract is a positive integer cap (go_hive/scripts/gen_session_limits.py). Non-ASCII decimal digits also report absent in Go while Python int() accepts them; operator values are ASCII. Pinned by TestHiveMaxIterCapsTheQueenLoop / TestOverseerLoopConfigHonorsHiveMaxIterCap / TestSessionStartMaxIterationsFollowsQueenLoopBound / TestDigitsIntMirrorsPythonIsdigitGate.",
+      "tests": [
+        "TestHiveMaxIterCapsTheQueenLoop",
+        "TestOverseerLoopConfigHonorsHiveMaxIterCap",
+        "TestSessionStartMaxIterationsFollowsQueenLoopBound",
+        "TestDigitsIntMirrorsPythonIsdigitGate"
+      ]
+    },
+    {
+      "name": "HIVE_BRIDGE_PORT",
+      "disposition": "registered",
+      "manifest_status": "parse_differs",
+      "python": [
+        {
+          "file": "core/framework/server/app.py",
+          "line": 646,
+          "snippet": "bridge_port = int(os.environ.get(\"HIVE_BRIDGE_PORT\", \"9229\"))"
+        },
+        {
+          "file": "core/framework/host/worker.py",
+          "line": 42,
+          "snippet": "bridge_port = int(os.environ.get(\"HIVE_BRIDGE_PORT\", \"14829\"))"
+        },
+        {
+          "file": "core/framework/tools/queen_lifecycle_tools.py",
+          "line": 2691,
+          "snippet": "bridge_port = int(os.environ.get(\"HIVE_BRIDGE_PORT\", \"14829\"))"
+        }
+      ],
+      "go": [
+        {
+          "file": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go",
+          "line": 499,
+          "snippet": "func defaultBridgeStatusAddrs() []string {"
+        },
+        {
+          "file": "go_hive/go-hive/internal/colony/browser_profile.go",
+          "line": 39,
+          "snippet": "func connectedBrowserProfileLabels() ([]string, error) {"
+        },
+        {
+          "file": "go_hive/go-hive/internal/server/queen_lifecycle_workers.go",
+          "line": 385,
+          "snippet": "var queenBrowserBridgeStatusAddrs = func() []string {"
+        }
+      ],
+      "reason": "The reference is internally inconsistent: app.py probes 9229+1=9230 while worker / queen-lifecycle / GCU bridge use 14829+1=14830. Go resolves the bridge it ships: the status probe list is HIVE_BRIDGE_PORT+1 (default 14830) with the legacy 9230 fallback, and the profile probe uses 14829+1 then 9230. A malformed value raises at the probe call site, breaking that probe; Go instead ignores malformed, non-positive and out-of-range values (valid base 1..65534) at every site and keeps the per-site default. Registered as a per-site port-move + reliability difference rather than silently normalised to one Python default. Pinned by TestBrowserStatusProbeTargetsBridgePort / TestDefaultBrowserPanelBaseHonoursEnvironment.",
+      "tests": [
+        "TestBrowserStatusProbeTargetsBridgePort",
+        "TestDefaultBrowserPanelBaseHonoursEnvironment"
+      ]
+    },
+    {
+      "name": "HIVE_DESKTOP_MODE",
+      "disposition": "registered",
+      "manifest_status": "parse_differs",
+      "python": [
+        {
+          "file": "core/framework/config.py",
+          "line": 21,
+          "snippet": "DESKTOP_MODE: bool = bool(os.environ.get(\"HIVE_DESKTOP_MODE\"))"
+        },
+        {
+          "file": "core/framework/credentials/key_storage.py",
+          "line": 254,
+          "snippet": "if os.environ.get(\"HIVE_DESKTOP_MODE\") == \"1\":"
+        }
+      ],
+      "go": [
+        {
+          "file": "go_hive/go-hive/internal/credentials/keys.go",
+          "line": 174,
+          "snippet": "if os.Getenv(\"HIVE_DESKTOP_MODE\") == \"1\" {"
+        }
+      ],
+      "reason": "No observable production difference: Python's module constant applies bool() (so \"0\" is true) but has no consumer in the tree; the only live gate is key_storage's `== \"1\"`, which Go copies exactly. Kept parse_differs because the raw reads are not the same expression, with the dead-constant surface recorded rather than claimed aligned. Pinned by TestShellDesktopModeStillReadableAtShellLayer.",
+      "tests": [
+        "TestShellDesktopModeStillReadableAtShellLayer"
+      ]
+    },
+    {
+      "name": "HIVE_STORAGE_PATH",
+      "disposition": "registered",
+      "manifest_status": "parse_differs",
+      "python": [
+        {
+          "file": "tools/src/aden_tools/tools/image_gen_tool/image_gen_tool.py",
+          "line": 92,
+          "snippet": "storage = os.environ.get(\"HIVE_STORAGE_PATH\")"
+        },
+        {
+          "file": "tools/src/aden_tools/tools/image_gen_tool/image_gen_tool.py",
+          "line": 94,
+          "snippet": "return Path(storage) / \"data\""
+        }
+      ],
+      "go": [
+        {
+          "file": "go_hive/go-hive/internal/tools/integrations/image/artifacts.go",
+          "line": 33,
+          "snippet": "func (env storageEnv) value(name string) string {"
+        },
+        {
+          "file": "go_hive/go-hive/internal/tools/integrations/image/artifacts.go",
+          "line": 63,
+          "snippet": "func expandHome(path string, env storageEnv) string {"
+        }
+      ],
+      "reason": "Path resolution, not parsing: both take the raw env string as a directory root, but Go trims whitespace and expands a leading ~ for HIVE_STORAGE_PATH (Python expands only HIVE_HOME, and a whitespace-only value survives as a relative directory). The framework injects absolute per-agent paths in production, so the normal path is identical; Go's normalisation prevents literal ~ / blank directories in hand-run processes. Registered as a deliberate normalisation, pinned by TestResolveArtifactDir (tilde and blank cases).",
+      "tests": [
+        "TestResolveArtifactDir"
+      ]
+    },
+    {
+      "name": "HIVE_PAST_RECALL_TIMEOUT",
+      "disposition": "registered",
+      "manifest_status": "parse_differs",
+      "python": [
+        {
+          "file": "core/framework/agent_loop/past_conversations_reminder.py",
+          "line": 34,
+          "snippet": "RECALL_TIMEOUT_S = float(os.environ.get(\"HIVE_PAST_RECALL_TIMEOUT\", \"3\"))"
+        }
+      ],
+      "go": [
+        {
+          "file": "go_hive/go-hive/internal/agentloop/past_conversations_reminder.go",
+          "line": 33,
+          "snippet": "func pastConversationsRecallTimeoutFromEnv() time.Duration {"
+        },
+        {
+          "file": "go_hive/go-hive/internal/memory/past_conversations.go",
+          "line": 20,
+          "snippet": "var PastRecallTimeout = time.Duration(envFloat(\"HIVE_PAST_RECALL_TIMEOUT\", 3) * float64(time.Second))"
+        }
+      ],
+      "reason": "Both default to 3s and accept a decimal seconds value. Registered reliability difference: Python evaluates float() at import, so a malformed value raises and aborts serve; Go keeps 3s in the agentloop reader and memory's envFloat keeps the parsed value. The agentloop reader also treats non-positive values as unset while Python passes them to asyncio.wait_for. Pinned by TestPastConversationsRecallTimeoutDefaultAndOverride.",
+      "tests": [
+        "TestPastConversationsRecallTimeoutDefaultAndOverride"
+      ]
     }
   ]
 }

@@ -2,10 +2,10 @@
  "schema_version": "1.0",
  "kind": "hive-tool-definition-contract",
  "recheck": {
-  "current_round": 9,
+  "current_round": 10,
   "registry": "go_hive/docs/tool-contract-recheck.json",
-  "report": "go_hive/docs/tool-contract-diff.md §3.1 / §18",
-  "note": "Round 9 (schema-residuals) rebased the 12 queen-lifecycle references from the Tool Library layer (name+description, empty schema) onto the Python runtime layer — the registered Tool objects projected through _tool_to_openai_format — and fixed the Go side to match byte for byte (browser_setup additionalProperties, run_worker parameter text, playbook required materialization, task_create pivot overlay in the recheck). The manifest keeps the round-1 Go snapshot as provenance; statistics.live_recheck is the machine-readable copy of the current section-C metric."
+  "report": "go_hive/docs/tool-contract-diff.md §3.1 / §18 / §20",
+  "note": "Round 9 (schema-residuals) rebased the 12 queen-lifecycle references from the Tool Library layer (name+description, empty schema) onto the Python runtime layer — the registered Tool objects projected through _tool_to_openai_format — and fixed the Go side to match byte for byte (browser_setup additionalProperties, run_worker parameter text, playbook required materialization, task_create pivot overlay in the recheck). The manifest keeps the round-1 Go snapshot as provenance; statistics.live_recheck is the machine-readable copy of the current section-C metric. Round 10 (lane-tools-p0) leaves those numbers unchanged and disposes of the seven registry misses: six are standalone flat-surface tools the model receives, one (csv_sql) is an upstream-disabled catalog row with no executable port; true model-visible gaps = 0 (see docs/tool-p0-classification.json)."
  },
  "generated_at_utc": "2026-11-23T01:08:58Z",
  "reference": {
@@ -130,6 +130,21 @@
     "sentinel_setup",
     "suggest_colony"
    ],
+   "live_missing_disposition": {
+    "ported_standalone_model_visible": [
+     "ask_user",
+     "collect_result",
+     "credentials",
+     "search_tools",
+     "sentinel_setup",
+     "suggest_colony"
+    ],
+    "out_of_scope_upstream_disabled": [
+     "csv_sql"
+    ],
+    "true_gaps": []
+   },
+   "availability_classification": "go_hive/docs/tool-p0-classification.json",
    "description_verbatim": 48,
    "input_schema_raw_verbatim": 40,
    "input_schema_normalized_verbatim": 48,

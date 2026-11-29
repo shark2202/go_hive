@@ -40,17 +40,19 @@ func TestSplitWorkerEventsResolver(t *testing.T) {
 }
 
 // TestSplitWorkerEventsAllowList matches upstream's accepted values: only
-// 1/true/yes (case-insensitive) enable the split.
+// 1/true/yes (case-insensitive) enable the split, and the raw value is not
+// trimmed before the comparison.
 //
-// Parity: core/tests/test_sse_worker_filter.py::test_worker_llm_and_tool_events_are_filtered
+// Parity: core/framework/host/colony_runtime.py::_install_worker_log_resolver
+// (`os.environ.get("HIVE_SPLIT_WORKER_EVENTS", "").lower() not in ("1","true","yes")`).
 func TestSplitWorkerEventsAllowList(t *testing.T) {
-	for _, value := range []string{"1", "true", "TRUE", "yes", "Yes"} {
+	for _, value := range []string{"1", "true", "TRUE", "TrUe", "yes", "Yes"} {
 		t.Setenv("HIVE_SPLIT_WORKER_EVENTS", value)
 		if !splitWorkerEventsEnabled() {
 			t.Fatalf("HIVE_SPLIT_WORKER_EVENTS=%q did not enable the split", value)
 		}
 	}
-	for _, value := range []string{"", "0", "false", "no", "off", "enabled"} {
+	for _, value := range []string{"", "0", "false", "no", "off", "enabled", " true ", "true	", "1 "} {
 		t.Setenv("HIVE_SPLIT_WORKER_EVENTS", value)
 		if splitWorkerEventsEnabled() {
 			t.Fatalf("HIVE_SPLIT_WORKER_EVENTS=%q enabled the split", value)

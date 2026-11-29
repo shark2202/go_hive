@@ -10,13 +10,18 @@ and compares them with a fresh, read-only scan of the checked-out tree.
 
 Default mode is REPORT ONLY (exit 0) by design: the freeze landed before the
 gaps it measures are fixed, so a hard failure would block every unrelated lane.
-`--strict` turns drift into exit 1 for release-time use.
+`--check` (alias `--strict`) turns drift into exit 1 for release-time use.
 
 Reports:
   * env counts vs the published audit rule (89/96/66/23/30) and per-name
     missing/extra relative to the manifest inventory;
+  * the six P0 env residuals' dispositions, with both-side anchors, a reason,
+    a matching support-ledger entry and a test that must exist;
   * configuration.json keys by status (aligned / go_partial / python_only /
     go_only / unread / *_differs) — the "missing", "extra" and "type" buckets;
+  * the registered configuration residuals: mcp.* = go_only / go_extension,
+    channels.<name>.enabled = go_partial / partial, created_at = unread (never
+    counted as read);
   * anchors that no longer resolve (a reader moved or was deleted);
   * manifest staleness (fresh generation differs from the committed files).
 
@@ -29,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -52,7 +58,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default=str(Path(__file__).resolve().parents[2]))
     parser.add_argument("--strict", action="store_true", help="exit 1 on drift / count mismatch")
+    parser.add_argument("--check", action="store_true", help="alias for --strict (deterministic no-drift gate)")
     args = parser.parse_args(argv)
+    strict = args.strict or args.check
 
     root = Path(args.root).resolve()
     problems: list[str] = []
@@ -63,11 +71,11 @@ def main(argv: list[str] | None = None) -> int:
     env = load(env_path)
     cfg = load(cfg_path)
 
-    print("== env/config contract gate (report-only unless --strict) ==")
+    print("== env/config contract gate (report-only unless --check/--strict) ==")
     if env is None or cfg is None:
         msg = "manifest(s) missing: " + ", ".join(str(p) for p in (env_path, cfg_path) if not p.exists())
         print(msg)
-        return 1 if args.strict else 0
+        return 1 if strict else 0
     if env == {} or cfg == {}:
         problems.append("manifest is not valid JSON")
         env = env or {}
@@ -139,6 +147,121 @@ def main(argv: list[str] | None = None) -> int:
         ]
         print(f"  {status}: {names}")
 
+    # ---- configuration residuals: explicit classification -----------------
+    cfg_by_path = {
+        k["path"]: k
+        for section in cfg.get("sections", [])
+        for k in section.get("keys", [])
+    }
+    config_classification = {
+        "mcp.enabled": "go_only",
+        "mcp.namespace": "go_only",
+        "mcp.timeout_seconds": "go_only",
+        "mcp.servers": "go_only",
+        "channels.<name>.enabled": "go_partial",
+        "created_at": "unread",
+    }
+    bad_config = []
+    for path, expected_status in config_classification.items():
+        actual_status = (cfg_by_path.get(path) or {}).get("status")
+        if actual_status != expected_status:
+            bad_config.append(f"{path}: {actual_status!r} != {expected_status!r}")
+    aligned_paths = {path for path, key in cfg_by_path.items() if key.get("status") == "aligned"}
+    if "created_at" in aligned_paths:
+        bad_config.append("created_at is counted as read (aligned)")
+    if bad_config:
+        print("config CLASSIFICATION DRIFT:")
+        for line in bad_config:
+            print("  " + line)
+        problems.append("configuration residual classification changed")
+    else:
+        print(
+            "config classified residuals: mcp.*=go_only(4), "
+            "channels.<name>.enabled=go_partial, created_at=unread (not counted as read)"
+        )
+
+    ledger_path = root / "go_hive/contracts/config-support-ledger.json"
+    ledger = load(ledger_path) or {}
+    ledger_keys = {entry.get("path"): entry for entry in ledger.get("keys", [])}
+    ledger_env = {}
+    for entry in ledger.get("env_vars", []):
+        for name in entry.get("names", []):
+            ledger_env[name] = entry
+    expected_ledger = {
+        "mcp.enabled": "go_extension",
+        "mcp.namespace": "go_extension",
+        "mcp.timeout_seconds": "go_extension",
+        "mcp.servers": "go_extension",
+        "channels.<name>.enabled": "partial",
+        "created_at": "unread",
+    }
+    bad_ledger = [
+        f"{path}: ledger status {(ledger_keys.get(path) or {}).get('status')!r} != {status!r}"
+        for path, status in expected_ledger.items()
+        if (ledger_keys.get(path) or {}).get("status") != status
+    ]
+    if bad_ledger:
+        print("support-ledger CLASSIFICATION DRIFT:")
+        for line in bad_ledger:
+            print("  " + line)
+        problems.append("support-ledger classification changed")
+    else:
+        print("support ledger: mcp.*=go_extension, channels.<name>.enabled=partial, created_at=unread")
+
+    # ---- env P0 residuals: disposition + registration ---------------------
+    residuals = env.get("p0_residuals") or []
+    expected_residuals = {entry["name"]: entry for entry in data.ENV_RESIDUALS}
+    actual_residuals = {entry.get("name"): entry for entry in residuals}
+    var_by_name = {v.get("name"): v for v in env.get("variables", [])}
+    if set(actual_residuals) != set(expected_residuals):
+        print(f"env P0 residual set mismatch: manifest={sorted(actual_residuals)} expected={sorted(expected_residuals)}")
+        problems.append("env p0_residuals set changed")
+
+    test_funcs: set[str] = set()
+    test_re = re.compile(r"(?m)^func (Test[A-Za-z0-9_]+)\(")
+    for test_path in (root / "go_hive/go-hive").rglob("*_test.go"):
+        try:
+            test_funcs.update(test_re.findall(test_path.read_text(encoding="utf-8", errors="replace")))
+        except OSError:
+            continue
+
+    residual_problems = []
+    for name, expected in expected_residuals.items():
+        entry = actual_residuals.get(name)
+        if entry is None:
+            residual_problems.append(f"{name}: missing from p0_residuals")
+            continue
+        if entry.get("disposition") != expected["disposition"]:
+            residual_problems.append(f"{name}: disposition {entry.get('disposition')!r} != {expected['disposition']!r}")
+        if entry.get("manifest_status") != (var_by_name.get(name) or {}).get("status"):
+            residual_problems.append(f"{name}: manifest_status does not match variables[].status")
+        if not entry.get("python") or not entry.get("go"):
+            residual_problems.append(f"{name}: registration lacks a reference or Go anchor")
+        if not str(entry.get("reason") or "").strip():
+            residual_problems.append(f"{name}: registration lacks a reason")
+        ledger_entry = ledger_env.get(name)
+        if ledger_entry is None:
+            residual_problems.append(f"{name}: no config-support-ledger env entry")
+        else:
+            ledger_status = ledger_entry.get("status")
+            if expected["disposition"] == "aligned" and ledger_status != "wired":
+                residual_problems.append(f"{name}: aligned residual but ledger status {ledger_status!r}")
+            if expected["disposition"] == "registered" and ledger_status not in ("partial", "unsupported", "platform_diff"):
+                residual_problems.append(f"{name}: registered residual but ledger status {ledger_status!r}")
+        for test_name in entry.get("tests", []):
+            if test_name not in test_funcs:
+                residual_problems.append(f"{name}: named test {test_name} does not exist")
+    if residual_problems:
+        print("env P0 residual DRIFT:")
+        for line in residual_problems:
+            print("  " + line)
+        problems.append("env P0 residual registration changed")
+    else:
+        print(
+            "env P0 residuals: "
+            + ", ".join(f"{name}={entry['disposition']}" for name, entry in sorted(actual_residuals.items()))
+        )
+
     # ---- staleness -------------------------------------------------------
     py_occ = freeze.scan_python(root)
     go_occ = freeze.scan_go(root)
@@ -157,7 +280,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if problems:
         print("RESULT: REPORT — " + "; ".join(sorted(set(problems))))
-        return 1 if args.strict else 0
+        return 1 if strict else 0
     print("RESULT: OK — manifests match the tree and the published env audit")
     return 0
 

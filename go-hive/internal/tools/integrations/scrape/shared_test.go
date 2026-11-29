@@ -8,7 +8,14 @@ import (
 )
 
 // TestResolveArtifactDir pins the artifact resolution order, including "~"
-// expansion in either variable and the process-home fallback.
+// expansion in either variable, whitespace trimming and the process-home
+// fallback. Two behaviours here are deliberate Go normalisations registered as
+// residuals in contracts/env-vars.json (p0_residuals): Python's resolvers keep
+// a whitespace-only HIVE_STORAGE_PATH as a literal relative directory and do
+// not expand "~" in it, while the Go port trims and expands so a hand-run
+// process cannot create a literal "~" or blank directory. The framework
+// injects absolute per-agent paths on both sides, so the production path is
+// the same.
 // Parity-exempt: the upstream fixtures only export HIVE_STORAGE_PATH; no test
 // pins the resolution order both Python resolvers document.
 func TestResolveArtifactDir(t *testing.T) {

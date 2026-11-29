@@ -45,22 +45,22 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/channels_config.go",
-              "line": 34,
+              "line": 36,
               "snippet": "func ChannelSections(config map[string]any) []ChannelSection {"
             },
             {
               "file": "go_hive/go-hive/internal/cli/loader.go",
-              "line": 333,
+              "line": 338,
               "snippet": "channelHost := newServeChannelHost(home, manager, createSession)"
             },
             {
               "file": "go_hive/go-hive/internal/channels/host.go",
-              "line": 78,
+              "line": 84,
               "snippet": "func NewHost(options HostOptions) *Host {"
             }
           ],
           "status": "go_partial",
-          "notes": "partial: Go reads the section with upstream's shape and starts one stdio plugin subprocess per enabled channel when command/args are configured; Python hive.channels entry-point discovery is not implemented, so entry-point-only channels remain unavailable. GET /api/channels reports running/off/failed. Recorded in contracts/config-support-ledger.json."
+          "notes": "partial: Go hosts channels as local subprocesses — a Go stdio plugin (command/args) or an installed Python hive.channels entry point named explicitly by entry_point/interpreter/python_path and run through the embedded bridge. Upstream's automatic discovery by configuration section name is not implemented: a section with enabled=true and neither command nor entry_point is reported failed instead of binding the installed same-name entry point. The process boundary also cannot reproduce upstream's in-process ChannelHost object exactly: host calls are JSON round trips, subscribe/set_title refusals are logged instead of raised at the call site, discovery runs in the configured interpreter, and installed entry points without a configuration section are not listed as \"off\". GET /api/channels reports running/off/failed in the upstream shape. Recorded in contracts/config-support-ledger.json."
         }
       ]
     },
@@ -384,7 +384,7 @@
             },
             {
               "file": "go_hive/go-hive/internal/server/chat_memory_wiring.go",
-              "line": 30,
+              "line": 35,
               "snippet": "func chatTurnMaxTokens(homeRoot string) int {"
             },
             {
@@ -723,12 +723,12 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/agentloop/loop_config.go",
-              "line": 237,
+              "line": 275,
               "snippet": "MaxToolResultChars:    30_000,"
             },
             {
               "file": "go_hive/go-hive/internal/hiveconf/hiveconf.go",
-              "line": 97,
+              "line": 103,
               "snippet": "func MaxToolResultChars(home hivehome.Home, fallback int) int {"
             }
           ],
@@ -888,7 +888,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/chat_memory_wiring.go",
-              "line": 308,
+              "line": 323,
               "snippet": "cfg.EveryTurns = reflectionPositiveInt(section[\"every_turns\"], cfg.EveryTurns)"
             }
           ],
@@ -910,7 +910,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/chat_memory_wiring.go",
-              "line": 309,
+              "line": 324,
               "snippet": "cfg.LongEvery = reflectionPositiveInt(section[\"long_every\"], cfg.LongEvery)"
             }
           ],
@@ -932,7 +932,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/chat_memory_wiring.go",
-              "line": 310,
+              "line": 325,
               "snippet": "if model, ok := section[\"model\"].(string); ok && (model == \"main\" || model == \"worker\") {"
             }
           ],
@@ -2634,12 +2634,12 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/config_features.go",
-              "line": 47,
+              "line": 45,
               "snippet": "if value, ok := envFeatureFlag(\"HIVE_ADAPTIVE_TOOL_BUDGET\"); ok {"
             },
             {
               "file": "go_hive/go-hive/internal/server/config_features.go",
-              "line": 50,
+              "line": 48,
               "snippet": "return boolConfigFlag(home, \"adaptive_tool_budget\", true)"
             }
           ],
@@ -2666,12 +2666,12 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/config_features.go",
-              "line": 55,
+              "line": 53,
               "snippet": "if value, ok := envFeatureFlag(\"HIVE_EMAIL_SENDERS\"); ok {"
             },
             {
               "file": "go_hive/go-hive/internal/server/config_features.go",
-              "line": 58,
+              "line": 56,
               "snippet": "return boolConfigFlag(home, \"email_senders\", false)"
             }
           ],
@@ -2698,12 +2698,12 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/hive_config.go",
-              "line": 21,
+              "line": 19,
               "snippet": "if raw, ok := os.LookupEnv(\"HIVE_STALL_CHECK\"); ok {"
             },
             {
               "file": "go_hive/go-hive/internal/server/hive_config.go",
-              "line": 31,
+              "line": 29,
               "snippet": "return pyTruthy(HiveConfig(home)[\"stall_check\"])"
             }
           ],
@@ -2730,12 +2730,12 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/config_features.go",
-              "line": 63,
+              "line": 61,
               "snippet": "if value, ok := envFeatureFlag(\"HIVE_MEMORY_TIMELINE\"); ok {"
             },
             {
               "file": "go_hive/go-hive/internal/server/config_features.go",
-              "line": 66,
+              "line": 64,
               "snippet": "return boolConfigFlag(home, \"memory_timeline\", false)"
             }
           ],
@@ -2757,7 +2757,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/cli/browser_supervisor_adapters.go",
-              "line": 51,
+              "line": 48,
               "snippet": "if enabled, present := config[\"gcu_enabled\"].(bool); present {"
             }
           ],
@@ -2779,7 +2779,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/hive_config.go",
-              "line": 77,
+              "line": 48,
               "snippet": "scale, ok := pythonNumber(HiveConfig(home)[\"gcu_viewport_scale\"])"
             }
           ],
@@ -2817,7 +2817,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/skills/discovery.go",
-              "line": 218,
+              "line": 428,
               "snippet": "raw, _ := cfg[\"external_skills\"].([]any)"
             }
           ],
@@ -3594,7 +3594,7 @@
         },
         {
           "file": "go_hive/go-hive/internal/server/config_features.go",
-          "line": 47,
+          "line": 45,
           "snippet": "if value, ok := envFeatureFlag(\"HIVE_ADAPTIVE_TOOL_BUDGET\"); ok {"
         }
       ],
@@ -3612,7 +3612,7 @@
         },
         {
           "file": "go_hive/go-hive/internal/server/config_features.go",
-          "line": 27,
+          "line": 25,
           "snippet": "if trimmed == \"\" {"
         },
         {
@@ -3635,7 +3635,7 @@
         },
         {
           "file": "go_hive/go-hive/internal/server/config_features.go",
-          "line": 31,
+          "line": 29,
           "snippet": "case \"0\", \"false\", \"no\", \"off\":"
         }
       ],
@@ -3653,7 +3653,7 @@
         },
         {
           "file": "go_hive/go-hive/internal/server/config_features.go",
-          "line": 38,
+          "line": 36,
           "snippet": "value, ok := HiveConfig(home)[key].(bool)"
         },
         {

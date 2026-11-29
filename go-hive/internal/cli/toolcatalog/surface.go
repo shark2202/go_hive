@@ -95,9 +95,10 @@ func (m *Manifest) DefaultNames() []string {
 // own route (internal/sentinel — it stays out of the live defs so the colony
 // worker pool never sees it, as upstream gives the tool to the queen's loop
 // only), credentials executes through the shared credential tool helpers
-// (collect parks the chat runtime), and suggest_colony is the one Python-only
-// name whose Go port has no executor yet — it stays advertised for name parity
-// and answers with an explicit not_implemented envelope.
+// (collect parks the chat runtime), and suggest_colony is dispatched by the
+// agent loop's colony-creation handler in the independent phase (the loop
+// intercepts it before any catalogue executor, so a direct catalogue call can
+// only explain where it runs).
 //
 // The playbook-control names used to live here as run_playbook aliases; they
 // are real catalogue definitions now (colony.PlaybookControlToolDefs), so they
@@ -108,7 +109,7 @@ var StandaloneTools = map[string]string{
 	"credentials":    "executed by the session catalogue (help/attach/detach); collect parks the chat runtime",
 	"search_tools":   "agent-loop tool tier when present; inventory fallback otherwise",
 	"sentinel_setup": "executed by the session catalogue (internal/sentinel); advertised from the frozen contract",
-	"suggest_colony": "not implemented as a model tool in this build (colony UI)",
+	"suggest_colony": "synthetic: dispatched by the agent loop's colony-creation handler (independent phase only)",
 }
 
 // ColonyPhaseGated mirrors the server's colony-phase gate
@@ -412,9 +413,9 @@ func actionNamedFlatNames() map[string]struct{} {
 }
 
 // NotImplementedMessage explains, per name, why the tool is advertised without
-// an executor and what to use instead. Advertised-not-working beats the silent
-// alternative (the name would otherwise be missing from the Python-parity
-// surface).
+// a catalogue executor and where it actually runs. Advertised-but-loop-owned
+// beats the silent alternative (the name would otherwise be missing from the
+// Python-parity surface).
 func NotImplementedMessage(name string) string {
 	switch name {
 	case "collect_result":
@@ -424,8 +425,10 @@ func NotImplementedMessage(name string) string {
 			"same session — it waits for the work and returns the real result, or " +
 			"{\"status\":\"pending\"} if a new message arrives first."
 	case "suggest_colony":
-		return "suggest_colony is not ported as a model tool in this build. Create the colony from the " +
-			"UI; this chat keeps working in place."
+		return "suggest_colony is executed by the agent loop's colony-creation handler, not by the " +
+			"tool catalogue, and only in the independent (DM) phase. In a queen turn, call it " +
+			"normally: the loop validates colony_id, opens the Create Colony popup and parks the " +
+			"turn. A direct catalogue call cannot open that popup."
 	default:
 		return name + " is part of the Python default surface but has no implementation in this build."
 	}

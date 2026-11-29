@@ -85,6 +85,27 @@ func TestStateRoundTrip(t *testing.T) {
 	}
 }
 
+// TestCreatePrecreatesSessionDirs pins the helper-level policy documented in
+// go_hive/08-storage-and-data.md §2.5 (F4): session.Store.Create materialises
+// the five empty subtrees. The live serve/route path is lazy on both sides;
+// this exported helper is what embedders and tests call.
+//
+// Parity-exempt: Go exported Store.Create helper policy (08-storage-and-data.md
+// §2.5, F4); both live serve paths are lazy, so no Python test pins precreation.
+func TestCreatePrecreatesSessionDirs(t *testing.T) {
+	s := NewStore(filepath.Join(t.TempDir(), "sessions"))
+	_, dir, err := s.Create("goal", time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, sub := range []string{"conversations/parts", "conversations/partials", "artifacts", "checkpoints", "logs"} {
+		info, err := os.Stat(filepath.Join(dir, filepath.FromSlash(sub)))
+		if err != nil || !info.IsDir() {
+			t.Fatalf("missing precreated %s: %v", sub, err)
+		}
+	}
+}
+
 // Parity-exempt: exercises the goal-session Store's status filter and
 func TestListFiltersAndSorts(t *testing.T) {
 	s := NewStore(filepath.Join(t.TempDir(), "sessions"))

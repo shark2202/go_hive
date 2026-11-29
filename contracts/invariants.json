@@ -72,13 +72,14 @@
       "observable": ["disk", "client", "migration"],
       "rule": "HIVE_HOME 下的路径语义、JSON 键、SQLite schema/版本、迁移输入输出与凭据互读必须一致；SQLite 页布局、Fernet 随机 IV 不要求逐字节一致。",
       "status": "partial",
-      "current": "storage-verbatim v1 20/20、v2 59/59、colony-fork 32/32、probes 14/14；G2 v1-rich 50/50、v2-rich 99/99；凭据双向互读 PASS；生命周期差异 F1–F8 未完全收口，P0-G2-1 待拍板。",
+      "current": "storage-verbatim v1 20/20、v2 59/59、colony-fork 32/32、probes 14/14（2026-11-30 lane 树复跑）；G2 v1-rich 50/50、v2-rich 99/99；凭据双向互读 PASS；F1–F8 已逐条收口/登记（见 reports/storage-lifecycle-closure-20261130.md）；P0-G2-1 已按决策 A 关闭。残余 SC-02/03/04/05/06/07 属格式、权限与未跑面。",
       "evidence": [
         {"path": "go_hive/docs/storage-compat.html", "kind": "report"},
+        {"path": "go_hive/docs/reports/storage-lifecycle-closure-20261130.md", "kind": "report"},
         {"path": "go_hive/docs/g2-lossless-replacement.html", "kind": "report"},
         {"path": "go_hive/docs/module-interfaces.html", "kind": "doc", "anchor": "invariants"}
       ],
-      "exceptions": ["SQLite 页布局、Fernet 随机 IV 不逐字节比较；F1 内置 skill 临时目录、F2 queen profile 原子写、F3/F4 预建目录、F5/F6 attached credentials/.play.json/runs.jsonl 单向等生命周期差异仍在。"],
+      "exceptions": ["SQLite 页布局、Fernet 随机 IV 不逐字节比较；SC-02 JSON 排版、SC-03 时间戳渲染、SC-04 权限宽严、SC-05 provider_id null/空串、SC-06 未做 API 级双跑、SC-07 Go scaffold 附加目录均按 storage-compat 残余登记，不并入 F1–F8。"],
       "check": "make -C go_hive/go-hive compat-check (C4/C5); storage_compat_diff.py; g2-lossless-replacement.html"
     },
     {
@@ -90,12 +91,17 @@
       "observable": ["disk", "client", "resume"],
       "rule": "活动会话的 state.json/conversations/parts/artifacts/logs 与 colony worker 目录必须在重启、park、resume、cleanup 后保持可恢复；差异必须登记。",
       "status": "partial",
-      "current": "park 的盘上状态与冷启动恢复已有证据；默认 queen profile 非原子写、启动/会话预建目录、attached credentials 与 .play.json/runs.jsonl 单向等 F1–F8 生命周期差异仍开放。",
+      "current": "F1–F8 已逐条收口（2026-11-30）：F1 内置 skill 稳定缓存根、F2 queen profile 原子写、F5 attached credentials 双向读写、F6 .play.py 镜像均已修；F3 启动引导文件集合不同、F4 session.Store.Create helper 预建目录、runs.jsonl 单向读为已登记的非数据级差异；park/resume/cold-start 证据不变。",
       "evidence": [
         {"path": "go_hive/docs/module-interfaces.html", "kind": "doc", "anchor": "invariants"},
-        {"path": "go_hive/docs/storage-compat.html", "kind": "report"}
+        {"path": "go_hive/docs/storage-compat.html", "kind": "report"},
+        {"path": "go_hive/docs/reports/storage-lifecycle-closure-20261130.md", "kind": "report"}
       ],
-      "exceptions": ["生命周期差异 F1–F8 逐条登记；在拍板前不得称整个存储生命周期等价。"],
+      "exceptions": [
+        "F3：全新 home 上 Python 写 secrets/credential_key 与 credentials/metadata/index.json，Go 写 mcp_registry/config.json 与 installed.json；两者都写 logs/hive-server.log 并在退出时清除 maintenance/server.lock；不影响数据恢复。",
+        "F4：仅 session.Store.Create helper 预建 5 个空子目录，serve/route 路径不调用；线上两侧均懒建。",
+        "runs.jsonl：仅 Python graph 运行时写，Go 只读；Go worker 目录名为 worker_*，Python 的计数只扫 session_*，故 Go 无生产写入点。"
+      ],
       "check": "storage lifecycle probes + resume/cold-start tests"
     },
     {
@@ -170,17 +176,20 @@
       "id": "INV-SKILL-01",
       "surface": "skill",
       "title": "Skill 扫描根、优先级、深度/目录预算与跳过规则",
-      "level": "candidate",
+      "level": "scoped",
+      "scope": "skill 发现面：扫描根、优先级、深度/目录预算、跳过规则与冲突",
       "observable": ["disk", "model", "client"],
-      "rule": "framework/preset/user/queen_ui/colony_ui/project 的扫描根、last-wins 顺序、depth 4 / 2000 dirs、8 个跳过目录名和 .gitignore 行为必须冻结并按契约测试。",
-      "status": "not_frozen",
-      "current": "代码实际 9 个扫描根、6 类 scope；last-wins；depth 4 / 2000 dirs；8 个跳过目录名；不读取 .gitignore；当前只有内置 25 个 skill 文件 hash 契约，没有扫描面契约。",
+      "rule": "framework/preset/user/queen_ui/colony_ui/project 的扫描根、last-wins 顺序、depth 4 / 2000 dirs、8 个跳过目录名和不读取 .gitignore 的行为必须冻结并按契约测试。",
+      "status": "aligned",
+      "current": "contracts/skill-discovery.json 冻结 6 scopes / 9 roots / priority / depth 4 / 2000 dirs / 8 skip dirs / last_wins；Go 3 条 + Python 3 条对位测试覆盖常量、根顺序与扫描规则；不读取 .gitignore。内置 skill location 的路径形态差异另见 08 §2.5。",
       "evidence": [
-        {"path": "go_hive/docs/skill-discovery.html", "kind": "report"},
-        {"path": "go_hive/contracts/builtin-skills.json", "kind": "contract", "selector": "count"}
+        {"path": "contracts/skill-discovery.json", "kind": "contract", "selector": "scopes"},
+        {"path": "go_hive/go-hive/internal/skills/skill_discovery_contract_test.go", "kind": "test"},
+        {"path": "core/tests/test_skill_discovery_contract.py", "kind": "test"},
+        {"path": "go_hive/docs/skill-discovery.html", "kind": "report"}
       ],
-      "exceptions": ["扫描规则尚无机器契约；文档与 PRD 的 five directories/.gitignore 说法已漂移。"],
-      "check": "skill-discovery contract (to be created)"
+      "exceptions": ["契约只覆盖扫描规则（scope/roots/priority/limits/skip_dirs/collision），不外推到 skill 解析、override、安装或内置 skill 的 location 路径形态。"],
+      "check": "go test ./internal/skills -run TestSkillDiscoveryContract; uv run --no-project python -m pytest core/tests/test_skill_discovery_contract.py"
     },
     {
       "id": "INV-TOOL-01",

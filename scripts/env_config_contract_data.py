@@ -1006,7 +1006,7 @@ CONFIG_KEYS: list[dict] = [
                {"file": "go_hive/go-hive/internal/cli/loader.go", "contains": "newServeChannelHost(home, manager, createSession)"},
                {"file": "go_hive/go-hive/internal/channels/host.go", "contains": "func NewHost("}],
         "status": "go_partial",
-        "notes": "partial: Go reads the section with upstream's shape and starts one stdio plugin subprocess per enabled channel when command/args are configured; Python hive.channels entry-point discovery is not implemented, so entry-point-only channels remain unavailable. GET /api/channels reports running/off/failed. Recorded in contracts/config-support-ledger.json.",
+        "notes": "partial: Go hosts channels as local subprocesses — a Go stdio plugin (command/args) or an installed Python hive.channels entry point named explicitly by entry_point/interpreter/python_path and run through the embedded bridge. Upstream's automatic discovery by configuration section name is not implemented: a section with enabled=true and neither command nor entry_point is reported failed instead of binding the installed same-name entry point. The process boundary also cannot reproduce upstream's in-process ChannelHost object exactly: host calls are JSON round trips, subscribe/set_title refusals are logged instead of raised at the call site, discovery runs in the configured interpreter, and installed entry points without a configuration section are not listed as \"off\". GET /api/channels reports running/off/failed in the upstream shape. Recorded in contracts/config-support-ledger.json.",
     },
     {
         "path": "rate_limits", "type": "object (dotted platform.action.window)", "default": "built-in table", "env": "HIVE_RATE_<PLATFORM>_<ACTION>_<WINDOW>",
@@ -1173,6 +1173,159 @@ BOUNDARY_RULES: list[dict] = [
         "notes": "No Python counterpart (Python has no mcp block in configuration.json). Freeze as a Go extension.",
     },
 ]
+
+# ---------------------------------------------------------------------------
+# P0 env residuals: disposition per variable
+# ---------------------------------------------------------------------------
+# The six parse differences tracked by the alignment report (§3.4/§3.10).
+# "aligned" closes the residual: the Go production reader now matches the
+# Python reference exactly for the variable's accepted inputs. "registered"
+# keeps a deliberate, written difference: the reason must say why the Go
+# behaviour is the right one, and the anchors must resolve on both sides.
+# The manifest carries this table (with resolved line numbers) so a moving
+# reader is a hard failure rather than a stale prose claim.
+
+ENV_RESIDUALS: list[dict] = [
+    {
+        "name": "HIVE_SPLIT_WORKER_EVENTS",
+        "disposition": "aligned",
+        "manifest_status": "aligned",
+        "py": [
+            {"file": "core/framework/host/colony_runtime.py", "contains": "os.environ.get(\"HIVE_SPLIT_WORKER_EVENTS\", \"\").lower() not in ("},
+        ],
+        "go": [
+            {"file": "go_hive/go-hive/internal/colony/runtime.go", "contains": "switch strings.ToLower(os.Getenv(\"HIVE_SPLIT_WORKER_EVENTS\")) {"},
+            {"file": "go_hive/go-hive/internal/colony/runtime.go", "contains": "r.bus.SetWorkerLogResolver("},
+        ],
+        "reason": (
+            "Both sides default off and enable only 1/true/yes after lower-casing the raw value; "
+            "neither trims, so \" true \" stays off. The former Go-only TrimSpace was removed in this "
+            "lane, closing the residual. Pinned by TestSplitWorkerEventsAllowList / "
+            "TestSplitWorkerEventsResolver."
+        ),
+        "tests": ["TestSplitWorkerEventsAllowList", "TestSplitWorkerEventsResolver"],
+    },
+    {
+        "name": "HIVE_MAX_ITER",
+        "disposition": "registered",
+        "manifest_status": "parse_differs",
+        "py": [
+            {"file": "core/framework/server/queen_orchestrator.py", "contains": "_iter_cap = _os.environ.get(\"HIVE_MAX_ITER\")"},
+            {"file": "core/framework/server/queen_orchestrator.py", "contains": "_default_max_iter = int(_iter_cap) if (_iter_cap and _iter_cap.isdigit()) else 999_999"},
+        ],
+        "go": [
+            {"file": "go_hive/go-hive/internal/server/chat_memory_wiring.go", "contains": "func envHiveMaxIter() (int, bool) {"},
+            {"file": "go_hive/go-hive/internal/colony/overseer_loop_config.go", "contains": "func hiveMaxIterCap() (int, bool) {"},
+        ],
+        "reason": (
+            "Parser aligned: only a non-empty ASCII-digit string settles, without whitespace trim or "
+            "sign, so padded/signed/garbage values now keep the 999_999 queen default like Python. "
+            "Registered residual: Python's isdigit gate accepts a literal \"0\" and configures a "
+            "zero-iteration loop; the Go LoopConfig treats <=0 as \"unset\" and keeps the autonomous "
+            "default, and the documented contract is a positive integer cap "
+            "(go_hive/scripts/gen_session_limits.py). Non-ASCII decimal digits also report absent in Go "
+            "while Python int() accepts them; operator values are ASCII. Pinned by "
+            "TestHiveMaxIterCapsTheQueenLoop / TestOverseerLoopConfigHonorsHiveMaxIterCap / "
+            "TestSessionStartMaxIterationsFollowsQueenLoopBound / TestDigitsIntMirrorsPythonIsdigitGate."
+        ),
+        "tests": [
+            "TestHiveMaxIterCapsTheQueenLoop",
+            "TestOverseerLoopConfigHonorsHiveMaxIterCap",
+            "TestSessionStartMaxIterationsFollowsQueenLoopBound",
+            "TestDigitsIntMirrorsPythonIsdigitGate",
+        ],
+    },
+    {
+        "name": "HIVE_BRIDGE_PORT",
+        "disposition": "registered",
+        "manifest_status": "parse_differs",
+        "py": [
+            {"file": "core/framework/server/app.py", "contains": "bridge_port = int(os.environ.get(\"HIVE_BRIDGE_PORT\", \"9229\"))"},
+            {"file": "core/framework/host/worker.py", "contains": "bridge_port = int(os.environ.get(\"HIVE_BRIDGE_PORT\", \"14829\"))"},
+            {"file": "core/framework/tools/queen_lifecycle_tools.py", "contains": "bridge_port = int(os.environ.get(\"HIVE_BRIDGE_PORT\", \"14829\"))"},
+        ],
+        "go": [
+            {"file": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go", "contains": "func defaultBridgeStatusAddrs() []string {"},
+            {"file": "go_hive/go-hive/internal/colony/browser_profile.go", "contains": "func connectedBrowserProfileLabels() ([]string, error) {"},
+            {"file": "go_hive/go-hive/internal/server/queen_lifecycle_workers.go", "contains": "var queenBrowserBridgeStatusAddrs = func() []string {"},
+        ],
+        "reason": (
+            "The reference is internally inconsistent: app.py probes 9229+1=9230 while worker / "
+            "queen-lifecycle / GCU bridge use 14829+1=14830. Go resolves the bridge it ships: the status "
+            "probe list is HIVE_BRIDGE_PORT+1 (default 14830) with the legacy 9230 fallback, and the "
+            "profile probe uses 14829+1 then 9230. A malformed value raises at the probe call site, "
+            "breaking that probe; Go instead ignores malformed, non-positive and out-of-range values "
+            "(valid base 1..65534) at every site and keeps the per-site default. Registered as a per-site "
+            "port-move + reliability difference rather than silently normalised to one Python default. "
+            "Pinned by TestBrowserStatusProbeTargetsBridgePort / "
+            "TestDefaultBrowserPanelBaseHonoursEnvironment."
+        ),
+        "tests": ["TestBrowserStatusProbeTargetsBridgePort", "TestDefaultBrowserPanelBaseHonoursEnvironment"],
+    },
+    {
+        "name": "HIVE_DESKTOP_MODE",
+        "disposition": "registered",
+        "manifest_status": "parse_differs",
+        "py": [
+            {"file": "core/framework/config.py", "contains": "DESKTOP_MODE: bool = bool(os.environ.get(\"HIVE_DESKTOP_MODE\"))"},
+            {"file": "core/framework/credentials/key_storage.py", "contains": "if os.environ.get(\"HIVE_DESKTOP_MODE\") == \"1\":"},
+        ],
+        "go": [
+            {"file": "go_hive/go-hive/internal/credentials/keys.go", "contains": "if os.Getenv(\"HIVE_DESKTOP_MODE\") == \"1\" {"},
+        ],
+        "reason": (
+            "No observable production difference: Python's module constant applies bool() (so \"0\" is "
+            "true) but has no consumer in the tree; the only live gate is key_storage's `== \"1\"`, "
+            "which Go copies exactly. Kept parse_differs because the raw reads are not the same "
+            "expression, with the dead-constant surface recorded rather than claimed aligned. Pinned "
+            "by TestShellDesktopModeStillReadableAtShellLayer."
+        ),
+        "tests": ["TestShellDesktopModeStillReadableAtShellLayer"],
+    },
+    {
+        "name": "HIVE_STORAGE_PATH",
+        "disposition": "registered",
+        "manifest_status": "parse_differs",
+        "py": [
+            {"file": "tools/src/aden_tools/tools/image_gen_tool/image_gen_tool.py", "contains": "storage = os.environ.get(\"HIVE_STORAGE_PATH\")"},
+            {"file": "tools/src/aden_tools/tools/image_gen_tool/image_gen_tool.py", "contains": "return Path(storage) / \"data\""},
+        ],
+        "go": [
+            {"file": "go_hive/go-hive/internal/tools/integrations/image/artifacts.go", "contains": "func (env storageEnv) value(name string) string {"},
+            {"file": "go_hive/go-hive/internal/tools/integrations/image/artifacts.go", "contains": "func expandHome(path string, env storageEnv) string {"},
+        ],
+        "reason": (
+            "Path resolution, not parsing: both take the raw env string as a directory root, but Go "
+            "trims whitespace and expands a leading ~ for HIVE_STORAGE_PATH (Python expands only "
+            "HIVE_HOME, and a whitespace-only value survives as a relative directory). The framework "
+            "injects absolute per-agent paths in production, so the normal path is identical; Go's "
+            "normalisation prevents literal ~ / blank directories in hand-run processes. Registered as "
+            "a deliberate normalisation, pinned by TestResolveArtifactDir (tilde and blank cases)."
+        ),
+        "tests": ["TestResolveArtifactDir"],
+    },
+    {
+        "name": "HIVE_PAST_RECALL_TIMEOUT",
+        "disposition": "registered",
+        "manifest_status": "parse_differs",
+        "py": [
+            {"file": "core/framework/agent_loop/past_conversations_reminder.py", "contains": "RECALL_TIMEOUT_S = float(os.environ.get(\"HIVE_PAST_RECALL_TIMEOUT\", \"3\"))"},
+        ],
+        "go": [
+            {"file": "go_hive/go-hive/internal/agentloop/past_conversations_reminder.go", "contains": "func pastConversationsRecallTimeoutFromEnv() time.Duration {"},
+            {"file": "go_hive/go-hive/internal/memory/past_conversations.go", "contains": "var PastRecallTimeout = time.Duration(envFloat(\"HIVE_PAST_RECALL_TIMEOUT\", 3) * float64(time.Second))"},
+        ],
+        "reason": (
+            "Both default to 3s and accept a decimal seconds value. Registered reliability difference: "
+            "Python evaluates float() at import, so a malformed value raises and aborts serve; Go keeps "
+            "3s in the agentloop reader and memory's envFloat keeps the parsed value. The agentloop "
+            "reader also treats non-positive values as unset while Python passes them to "
+            "asyncio.wait_for. Pinned by TestPastConversationsRecallTimeoutDefaultAndOverride."
+        ),
+        "tests": ["TestPastConversationsRecallTimeoutDefaultAndOverride"],
+    },
+]
+
 
 # ---------------------------------------------------------------------------
 # Environment-variable alignment recommendations

@@ -77,6 +77,37 @@ func Int(name string, def int) int {
 // (upstream `int(os.environ[...])` with no except) instead of a fallback.
 func ParseInt(raw string) (int, bool) { return parseInt(raw) }
 
+// DigitsInt mirrors the stricter gate upstream uses for HIVE_MAX_ITER:
+//
+//	_iter_cap = os.environ.get("HIVE_MAX_ITER")
+//	_default_max_iter = int(_iter_cap) if (_iter_cap and _iter_cap.isdigit()) else 999_999
+//
+// Unlike Int, it does not trim surrounding whitespace, accept a sign or
+// underscores, or parse a float: only a non-empty run of ASCII decimal digits
+// settles. The parsed value may be zero; callers that require a positive cap
+// (the Go loop configs treat <=0 as "unset") apply that bound themselves.
+//
+// Python's str.isdigit() also accepts non-ASCII digit code points; operator
+// values are ASCII, and a non-ASCII digit string reports absent instead of
+// attempting a lossy transliteration. An integer too large for Go reports
+// absent as well (Python ints are unbounded, but no sane loop cap reaches it).
+func DigitsInt(name string) (int, bool) {
+	raw, ok := os.LookupEnv(name)
+	if !ok || raw == "" {
+		return 0, false
+	}
+	for i := 0; i < len(raw); i++ {
+		if raw[i] < '0' || raw[i] > '9' {
+			return 0, false
+		}
+	}
+	value, err := strconv.Atoi(raw)
+	if err != nil {
+		return 0, false
+	}
+	return value, true
+}
+
 // IntOrError mirrors a bare upstream `int(os.environ.get(name, str(def)))` that
 // has no ValueError handler: unset is the default, a present value must parse.
 // present reports whether the variable was set at all.

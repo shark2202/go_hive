@@ -7,12 +7,13 @@
 
 ## 0. 结论摘要
 
-- 环境变量清单以已发布的审计（`go_hive/docs/env-surface-audit.json` @ 622cc236）为基线，本次按同一口径独立复算：Python **90** / Go **127** / 共有 **84**；Python 独有 **6**，Go 独有 **43**。复算与「本车道期望」一致。与发布审计基线（Python 89 / Go 96 / 共有 66 / Python 独有 23 / Go 独有 30）相比，差额来自 17 个名字由 Python 独有转为共有：`HIVE_MAX_ITER`、`HIVE_SPLIT_WORKER_EVENTS` 由本车道新增 Go 读取点，`HIVE_AGENT_NAME`、`HIVE_COMPACTION_DEBUG`、`HIVE_ENABLE_LLM_LOGS`、`HIVE_HISTORY_READ_WORKERS`、`HIVE_MEMORY_RECALL`、`HIVE_NO_FILE_LOG`、`HIVE_PLAYBOOK_FAST_GRACE`、`HIVE_RESOURCE_CRIT_AVAIL_FRAC`、`HIVE_RESOURCE_CRIT_RENDERERS`、`HIVE_RESOURCE_HISTORY`、`HIVE_RESOURCE_INTERVAL_S`、`HIVE_RESOURCE_WARN_AVAIL_FRAC`、`HIVE_RESOURCE_WARN_RENDERERS`、`HIVE_SENTINEL_LOG`、`HIVE_TRACKER_WORKER_TOOL_CALLS` 在审计提交之后、本车道之前已进入 Go 树；Go 独有清单 30→43（`HIVE_PYTHON` 新增、`HIVE_NETWORK_SCANNERS` 移除，另有审计后进入 Go 树的开发/评估变量）。
+- 环境变量清单以已发布的审计（`go_hive/docs/env-surface-audit.json` @ 622cc236）为基线，本次按同一口径独立复算：Python **90** / Go **127** / 共有 **84**；Python 独有 **6**，Go 独有 **43**。复算与「本车道期望」一致。与发布审计基线（Python 89 / Go 96 / 共有 66 / Python 独有 23 / Go 独有 30）相比，差额来自 17 个名字由 Python 独有转为共有：`HIVE_MAX_ITER`、`HIVE_SPLIT_WORKER_EVENTS` 由 config-env-align 车道新增 Go 读取点，`HIVE_AGENT_NAME`、`HIVE_COMPACTION_DEBUG`、`HIVE_ENABLE_LLM_LOGS`、`HIVE_HISTORY_READ_WORKERS`、`HIVE_MEMORY_RECALL`、`HIVE_NO_FILE_LOG`、`HIVE_PLAYBOOK_FAST_GRACE`、`HIVE_RESOURCE_CRIT_AVAIL_FRAC`、`HIVE_RESOURCE_CRIT_RENDERERS`、`HIVE_RESOURCE_HISTORY`、`HIVE_RESOURCE_INTERVAL_S`、`HIVE_RESOURCE_WARN_AVAIL_FRAC`、`HIVE_RESOURCE_WARN_RENDERERS`、`HIVE_SENTINEL_LOG`、`HIVE_TRACKER_WORKER_TOOL_CALLS` 在审计提交之后、本车道之前已进入 Go 树；Go 独有清单 30→43（`HIVE_PYTHON` 新增、`HIVE_NETWORK_SCANNERS` 移除，另有审计后进入 Go 树的开发/评估变量）。
 - configuration.json：**137** 个键 / **22** 个 section；其中 `aligned` 131，`go_partial` 1，`python_only` 0，`go_only` 4，`unread` 1。
 - 本车道（config-verbatim）把主槽位 `llm.*` 的消费键接进运行时：会话构建统一走 `MainSlotProvider`（键序 = endpoint → api_keys 池 → literal → claude/codex/kimi/antigravity 订阅 → 凭据库 → `api_key_env_var` → provider env；`MainSlotAPIBase` 复刻订阅端点与 openrouter 默认；`extra_body`/`num_ctx`/订阅请求头随 provider 构建下发），`llm.max_tokens` 预算 queen 回合、`llm.max_context_tokens` 参与 queen 窗口的主槽位回退，`llm.api_keys` 以 `llm.KeyPool` 轮转并在 429 时停键；kimi 订阅运行时接通（`~/.kimi/config.toml` token + `https://api.kimi.com/coding`）。
-- 模型槽位状态收敛：`queen_llm.*`（8）、`worker_llm.*`（10）、`vision_fallback.*`（7）全部转 `aligned`（逐键读取点与热切换矩阵见 §2 与 `docs/configuration.md` §3.8）；`worker_llm.max_tokens` 增加读取点 `WorkerMaxTokens`（与上游 `get_worker_max_tokens` 同为无调用点）；`channels.<name>.enabled` 由 `python_only` 变为 `go_partial`：字段按上游形状读取、写入时保留、GET /api/channels 形状不变，启用时 serve 启动打印「无渠道宿主、不会运行」的告警。
-- 仍未对齐的残余（结构性理由 + 替代验证见 `contracts/config-support-ledger.json`）：`channels.<name>.enabled`（无渠道插件宿主，读到但不生效）；`llm.antigravity_client_id` / `_secret` / `use_antigravity_subscription` 已随 Antigravity provider 移植转 wired（2026-11-22）。`mcp.*` 4 键为逐项确认过的 Go 扩展（上游 MCP 来自 registry/`.mcp.json`，从不读 configuration.json 的 `mcp` 块）；`created_at` 为安装器写入、两侧运行时都不读（Go 在配置写入时保留，见测试）。
+- 模型槽位状态收敛：`queen_llm.*`（8）、`worker_llm.*`（10）、`vision_fallback.*`（7）全部转 `aligned`（逐键读取点与热切换矩阵见 §2 与 `docs/configuration.md` §3.8）；`worker_llm.max_tokens` 增加读取点 `WorkerMaxTokens`（与上游 `get_worker_max_tokens` 同为无调用点）；`channels.<name>.enabled` 由 `python_only` 变为 `go_partial`：字段按上游形状读取、写入时保留、GET /api/channels 形状不变；Go 以子进程承载渠道（Go stdio 插件，或经内嵌 bridge 运行的 Python `hive.channels` entry point），进程边界差异见 §2.1。
+- configuration 残余逐项分类：`channels.<name>.enabled` 为 `go_partial`（Go 按上游字段形状读取并以子进程承载：Go stdio 插件，或由 `entry_point` 显式命名的 Python `hive.channels` 插件经内嵌 bridge 运行；Python 按 section 名自动发现 entry point 的行为未实现，同时进程边界无法完全复刻 in-process ChannelHost：subscribe/set_title 的拒绝只记录日志、未在 configuration.json 出现的已安装 entry point 不列为 off）；`mcp.enabled`、`mcp.namespace`、`mcp.timeout_seconds`、`mcp.servers` 4 键为已登记的 `go_only` Go 扩展（上游 MCP 来自 registry/`.mcp.json`，从不读 configuration.json 的 `mcp` 块），不删除；`created_at` 为 `unread`（安装器写入、两侧运行时都不读，不计为读取成功；Go 在配置写入时保留，见测试）。
 - 环境变量侧，env-verbatim-port 车道已把 `HIVE_TRACKER_WORKER_TOOL_CALLS`、`HIVE_HISTORY_READ_WORKERS`、`HIVE_NO_FILE_LOG`、`HIVE_COMPACTION_DEBUG`、`HIVE_ENABLE_LLM_LOGS`、`HIVE_SENTINEL_LOG`、`HIVE_PLAYBOOK_FAST_GRACE`、`HIVE_AGENT_NAME`（注入）与 6 个 `HIVE_RESOURCE_*` 接进 Go 运行时；剩余 Python 独有仅 GCU memtrace / GCU 截图并发（6 个名字），是显式平台差异，逐项理由与替代证据见 `contracts/config-support-ledger.json`。
+- P0 env 六项残余的处置：`HIVE_SPLIT_WORKER_EVENTS` 已对齐（Go 去掉 trim）；其余五项为书面登记（`HIVE_MAX_ITER` 的零值/非 ASCII 数字，`HIVE_BRIDGE_PORT` 的逐站点默认与非法值，`HIVE_DESKTOP_MODE` 的死常量，`HIVE_STORAGE_PATH` 的路径归一化，`HIVE_PAST_RECALL_TIMEOUT` 的非法值回退）。双方锚点与理由见 §1.3 与 `env-vars.json.p0_residuals`。
 
 ## 1. 环境变量核对（采用既有审计清单，独立复算）
 
@@ -53,6 +54,26 @@
 | HIVE_MCP2CLI | native/external/auto mcp2cli selection (Go-only) |
 | HIVE_SESSION_COST_LIMIT_USD | per-session cost ceiling (Go-only) |
 
+### 1.3 P0 解析差异处置（六个 env 残余）
+
+`aligned` 表示本车道已把 Go 生产代码对齐到 Python 基准；`registered` 表示有意保留并书面登记，下表同时给出两侧锚点，锚点缺失时生成器直接失败。
+
+| 变量 | 处置 | manifest 状态 | Python 基准 | Go 读取点 |
+|---|---|---|---|---|
+| `HIVE_SPLIT_WORKER_EVENTS` | aligned | aligned | `core/framework/host/colony_runtime.py:1245` | `go_hive/go-hive/internal/colony/runtime.go:711` (+1) |
+| `HIVE_MAX_ITER` | registered | parse_differs | `core/framework/server/queen_orchestrator.py:1618` (+1) | `go_hive/go-hive/internal/server/chat_memory_wiring.go:101` (+1) |
+| `HIVE_BRIDGE_PORT` | registered | parse_differs | `core/framework/server/app.py:646` (+2) | `go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:499` (+2) |
+| `HIVE_DESKTOP_MODE` | registered | parse_differs | `core/framework/config.py:21` (+1) | `go_hive/go-hive/internal/credentials/keys.go:174` |
+| `HIVE_STORAGE_PATH` | registered | parse_differs | `tools/src/aden_tools/tools/image_gen_tool/image_gen_tool.py:92` (+1) | `go_hive/go-hive/internal/tools/integrations/image/artifacts.go:33` (+1) |
+| `HIVE_PAST_RECALL_TIMEOUT` | registered | parse_differs | `core/framework/agent_loop/past_conversations_reminder.py:34` | `go_hive/go-hive/internal/agentloop/past_conversations_reminder.go:33` (+1) |
+
+- `HIVE_SPLIT_WORKER_EVENTS`（aligned）：Both sides default off and enable only 1/true/yes after lower-casing the raw value; neither trims, so " true " stays off. The former Go-only TrimSpace was removed in this lane, closing the residual. Pinned by TestSplitWorkerEventsAllowList / TestSplitWorkerEventsResolver.
+- `HIVE_MAX_ITER`（registered）：Parser aligned: only a non-empty ASCII-digit string settles, without whitespace trim or sign, so padded/signed/garbage values now keep the 999_999 queen default like Python. Registered residual: Python's isdigit gate accepts a literal "0" and configures a zero-iteration loop; the Go LoopConfig treats <=0 as "unset" and keeps the autonomous default, and the documented contract is a positive integer cap (go_hive/scripts/gen_session_limits.py). Non-ASCII decimal digits also report absent in Go while Python int() accepts them; operator values are ASCII. Pinned by TestHiveMaxIterCapsTheQueenLoop / TestOverseerLoopConfigHonorsHiveMaxIterCap / TestSessionStartMaxIterationsFollowsQueenLoopBound / TestDigitsIntMirrorsPythonIsdigitGate.
+- `HIVE_BRIDGE_PORT`（registered）：The reference is internally inconsistent: app.py probes 9229+1=9230 while worker / queen-lifecycle / GCU bridge use 14829+1=14830. Go resolves the bridge it ships: the status probe list is HIVE_BRIDGE_PORT+1 (default 14830) with the legacy 9230 fallback, and the profile probe uses 14829+1 then 9230. A malformed value raises at the probe call site, breaking that probe; Go instead ignores malformed, non-positive and out-of-range values (valid base 1..65534) at every site and keeps the per-site default. Registered as a per-site port-move + reliability difference rather than silently normalised to one Python default. Pinned by TestBrowserStatusProbeTargetsBridgePort / TestDefaultBrowserPanelBaseHonoursEnvironment.
+- `HIVE_DESKTOP_MODE`（registered）：No observable production difference: Python's module constant applies bool() (so "0" is true) but has no consumer in the tree; the only live gate is key_storage's `== "1"`, which Go copies exactly. Kept parse_differs because the raw reads are not the same expression, with the dead-constant surface recorded rather than claimed aligned. Pinned by TestShellDesktopModeStillReadableAtShellLayer.
+- `HIVE_STORAGE_PATH`（registered）：Path resolution, not parsing: both take the raw env string as a directory root, but Go trims whitespace and expands a leading ~ for HIVE_STORAGE_PATH (Python expands only HIVE_HOME, and a whitespace-only value survives as a relative directory). The framework injects absolute per-agent paths in production, so the normal path is identical; Go's normalisation prevents literal ~ / blank directories in hand-run processes. Registered as a deliberate normalisation, pinned by TestResolveArtifactDir (tilde and blank cases).
+- `HIVE_PAST_RECALL_TIMEOUT`（registered）：Both default to 3s and accept a decimal seconds value. Registered reliability difference: Python evaluates float() at import, so a malformed value raises and aborts serve; Go keeps 3s in the agentloop reader and memory's envFloat keeps the parsed value. The agentloop reader also treats non-positive values as unset while Python passes them to asyncio.wait_for. Pinned by TestPastConversationsRecallTimeoutDefaultAndOverride.
+
 ## 2. configuration.json 逐键契约
 
 共 137 个键。状态定义见生成器数据文件头：`aligned` 两侧读取且类型/默认/语义一致；`go_partial` Go 有该键（REST/CRUD 或部分路径）但运行时读取点缺失或未接线；`python_only` Go 无读取；`go_only` Python 无对应键；`unread` 两侧都不读。
@@ -66,7 +87,7 @@
 | `worker_llm` | `workerChatProvider` → `WorkerLLMSection` | `PUT /api/config/llm-sections`(role=worker_llm)、`PUT /api/models/slots/worker_llm` | **下一个 colony/会话**构建时（与上游 `_write_role_section` 一致，运行中会话不换） |
 | `vision_fallback` | `visionCaptionerFor`（每次 caption 重新解析） | `PUT /api/config/llm-sections`(role=vision_fallback)、`PUT /api/models/slots/vision_fallback` | **下一张工具图片**即用新值，无需重建会话 |
 | `judge` | `server/judge.go`（每次判定新建 client） | `PUT /api/config/llm-sections`(role=judge) | 立即 |
-| `channels.<name>.enabled` | `ChannelSections`（serve 启动告警） | 无接口（配置文件/安装器写入） | **不生效**（无渠道宿主）；字段按上游形状读取并在任何配置写入时保留 |
+| `channels.<name>.enabled` | `ChannelSections`（serve 启动装载）→ 子进程宿主 | 无接口（配置文件/安装器写入） | 启动时读取；Go 以子进程承载（Go stdio 插件或 Python entry-point bridge），in-process 对象差异见 §2.1 |
 | `mcp.*` | `readMCPFileSettings`（serve 启动装载） | 无接口（配置文件） | serve 启动；`mcp.timeout_seconds` 还受 `HIVE_MCP_CALL_RESULT_TIMEOUT` 覆盖（env > file） |
 | 顶层开关 / `retention` / `sentinel` / `soul` / `queen_mail` / `turn_context` / `user_profile` / `rate_limits` 等 | 各自模块的读取点（见各小节表格） | `PUT /api/config/features`、按模块接口或配置文件 | 各自模块在“每次读取/启动/判定”时重新解析，详见各小节 notes 与 `docs/configuration.md` §7 |
 
@@ -76,7 +97,7 @@
 |---|---|---|---|---|---|---|
 | `channels.<name>.enabled` | bool | false | — | `core/framework/server/channels.py:501` | `go_hive/go-hive/internal/server/channels_config.go:36` (+2) | go_partial |
 
-- `channels.<name>.enabled`：partial: Go reads the section with upstream's shape and starts one stdio plugin subprocess per enabled channel when command/args are configured; Python hive.channels entry-point discovery is not implemented, so entry-point-only channels remain unavailable. GET /api/channels reports running/off/failed. Recorded in contracts/config-support-ledger.json.
+- `channels.<name>.enabled`：partial: Go hosts channels as local subprocesses — a Go stdio plugin (command/args) or an installed Python hive.channels entry point named explicitly by entry_point/interpreter/python_path and run through the embedded bridge. Upstream's automatic discovery by configuration section name is not implemented: a section with enabled=true and neither command nor entry_point is reported failed instead of binding the installed same-name entry point. The process boundary also cannot reproduce upstream's in-process ChannelHost object exactly: host calls are JSON round trips, subscribe/set_title refusals are logged instead of raised at the call site, discovery runs in the configured interpreter, and installed entry points without a configuration section are not listed as "off". GET /api/channels reports running/off/failed in the upstream shape. Recorded in contracts/config-support-ledger.json.
 
 ### 2.2 `judge`
 
@@ -172,9 +193,9 @@
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
-| `memory_reflection.every_turns` | int >= 1 | 6 | — | `core/framework/config.py:1027` | `go_hive/go-hive/internal/server/chat_memory_wiring.go:322` | aligned |
-| `memory_reflection.long_every` | int >= 1 | 4 | — | `core/framework/config.py:1029` | `go_hive/go-hive/internal/server/chat_memory_wiring.go:323` | aligned |
-| `memory_reflection.model` | "main" \| "worker" | main | — | `core/framework/config.py:1045` | `go_hive/go-hive/internal/server/chat_memory_wiring.go:324` | aligned |
+| `memory_reflection.every_turns` | int >= 1 | 6 | — | `core/framework/config.py:1027` | `go_hive/go-hive/internal/server/chat_memory_wiring.go:323` | aligned |
+| `memory_reflection.long_every` | int >= 1 | 4 | — | `core/framework/config.py:1029` | `go_hive/go-hive/internal/server/chat_memory_wiring.go:324` | aligned |
+| `memory_reflection.model` | "main" \| "worker" | main | — | `core/framework/config.py:1045` | `go_hive/go-hive/internal/server/chat_memory_wiring.go:325` | aligned |
 
 - `memory_reflection.every_turns`：int (bool rejected), >=1; invalid keeps 6.
 - `memory_reflection.long_every`：same validation as every_turns.
@@ -378,12 +399,12 @@
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
-| `adaptive_tool_budget` | bool | true | HIVE_ADAPTIVE_TOOL_BUDGET | `core/framework/config.py:963` (+1) | `go_hive/go-hive/internal/server/config_features.go:47` (+1) | aligned |
-| `email_senders` | bool | false | HIVE_EMAIL_SENDERS | `core/framework/config.py:992` (+1) | `go_hive/go-hive/internal/server/config_features.go:55` (+1) | aligned |
-| `stall_check` | bool | false | HIVE_STALL_CHECK | `core/framework/config.py:1009` (+1) | `go_hive/go-hive/internal/server/hive_config.go:21` (+1) | aligned |
-| `memory_timeline` | bool | false | HIVE_MEMORY_TIMELINE | `core/framework/config.py:1357` (+1) | `go_hive/go-hive/internal/server/config_features.go:63` (+1) | aligned |
-| `gcu_enabled` | bool | true | — | `core/framework/config.py:945` | `go_hive/go-hive/internal/cli/browsersupervisor/supervisor.go:118` | aligned |
-| `gcu_viewport_scale` | number (0.1-1.0) | 0.8 | — | `core/framework/config.py:1391` | `go_hive/go-hive/internal/server/hive_config.go:77` | aligned |
+| `adaptive_tool_budget` | bool | true | HIVE_ADAPTIVE_TOOL_BUDGET | `core/framework/config.py:963` (+1) | `go_hive/go-hive/internal/server/config_features.go:45` (+1) | aligned |
+| `email_senders` | bool | false | HIVE_EMAIL_SENDERS | `core/framework/config.py:992` (+1) | `go_hive/go-hive/internal/server/config_features.go:53` (+1) | aligned |
+| `stall_check` | bool | false | HIVE_STALL_CHECK | `core/framework/config.py:1009` (+1) | `go_hive/go-hive/internal/server/hive_config.go:19` (+1) | aligned |
+| `memory_timeline` | bool | false | HIVE_MEMORY_TIMELINE | `core/framework/config.py:1357` (+1) | `go_hive/go-hive/internal/server/config_features.go:61` (+1) | aligned |
+| `gcu_enabled` | bool | true | — | `core/framework/config.py:945` | `go_hive/go-hive/internal/cli/browser_supervisor_adapters.go:48` | aligned |
+| `gcu_viewport_scale` | number (0.1-1.0) | 0.8 | — | `core/framework/config.py:1391` | `go_hive/go-hive/internal/server/hive_config.go:48` | aligned |
 | `created_at` | string (ISO time) | null | — | `quickstart.sh:1048` | — | unread |
 | `external_skills` | list[string] | [] | — | `core/framework/skills/discovery.py:149` | `go_hive/go-hive/internal/skills/discovery.go:428` | aligned |
 | `rate_limits` | object (dotted platform.action.window) | built-in table | HIVE_RATE_<PLATFORM>_<ACTION>_<WINDOW> | `core/framework/rate_limiter.py:30` | `go_hive/go-hive/internal/ratelimit/rate_limiter.go:123` | aligned |
@@ -505,7 +526,7 @@
 
 ### go_partial（1）
 
-- `channels.<name>.enabled` — partial: Go reads the section with upstream's shape and starts one stdio plugin subprocess per enabled channel when command/args are configured; Python hive.channels entry-point discovery is not implemented, so entry-point-only channels remain unavailable. GET /api/channels reports running/off/failed. Recorded in contracts/config-support-ledger.json.
+- `channels.<name>.enabled` — partial: Go hosts channels as local subprocesses — a Go stdio plugin (command/args) or an installed Python hive.channels entry point named explicitly by entry_point/interpreter/python_path and run through the embedded bridge. Upstream's automatic discovery by configuration section name is not implemented: a section with enabled=true and neither command nor entry_point is reported failed instead of binding the installed same-name entry point. The process boundary also cannot reproduce upstream's in-process ChannelHost object exactly: host calls are JSON round trips, subscribe/set_title refusals are logged instead of raised at the call site, discovery runs in the configured interpreter, and installed entry points without a configuration section are not listed as "off". GET /api/channels reports running/off/failed in the upstream shape. Recorded in contracts/config-support-ledger.json.
 
 ### go_only（4）
 
@@ -527,7 +548,8 @@
 python3 go_hive/scripts/freeze_env_config_contract.py
 # 校验 manifest 与当前代码一致；报告型门禁（默认退出 0）
 python3 go_hive/scripts/check_env_config_contract.py
-python3 go_hive/scripts/check_env_config_contract.py --strict   # 有漂移/缺失/多余时退出 1
+python3 go_hive/scripts/check_env_config_contract.py --check    # 同 --strict：有漂移/缺失/多余时退出 1
+python3 go_hive/scripts/check_env_config_contract.py --strict   # --check 的兼容拼写
 ```
 
 Go 侧另有一个报告型测试 `internal/envcontract`（读取 `../../../contracts/*.json`，只 t.Logf 计数，不阻断）。它带 `// Parity-exempt: ...` 注解：上游 Python 没有对应测试，这是 Go 特有的治理工件。

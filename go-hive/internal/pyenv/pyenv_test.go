@@ -198,3 +198,46 @@ func TestDropsOnlyTheLaunchersPythonHome(t *testing.T) {
 		})
 	}
 }
+
+// TestDigitsIntMirrorsPythonIsdigitGate pins the stricter parser upstream uses
+// for HIVE_MAX_ITER: `int(raw) if raw.isdigit() else default`. Unlike Int, a
+// surrounding space, a sign, an underscore or a float spelling is NOT a digit
+// string, while "0" and leading zeroes are.
+//
+// Parity: core/framework/server/queen_orchestrator.py::_queen_loop
+// (`_default_max_iter = int(_iter_cap) if (_iter_cap and _iter_cap.isdigit()) else 999_999`).
+func TestDigitsIntMirrorsPythonIsdigitGate(t *testing.T) {
+	cases := []struct {
+		name  string
+		value string
+		set   bool
+		want  int
+		ok    bool
+	}{
+		{"unset", "", false, 0, false},
+		{"empty", "", true, 0, false},
+		{"zero", "0", true, 0, true},
+		{"plain", "7", true, 7, true},
+		{"leading zeroes", "007", true, 7, true},
+		{"surrounding spaces", " 7 ", true, 0, false},
+		{"plus sign", "+7", true, 0, false},
+		{"negative", "-7", true, 0, false},
+		{"underscore", "1_0", true, 0, false},
+		{"float text", "7.0", true, 0, false},
+		{"garbage", "abc", true, 0, false},
+		{"non-ascii decimal digit", "\u0663", true, 0, false},
+	}
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
+			if testCase.set {
+				t.Setenv("HIVE_TEST_DIGITS", testCase.value)
+			} else {
+				unsetEnv(t, "HIVE_TEST_DIGITS")
+			}
+			got, ok := DigitsInt("HIVE_TEST_DIGITS")
+			if got != testCase.want || ok != testCase.ok {
+				t.Fatalf("DigitsInt = (%d, %v), want (%d, %v)", got, ok, testCase.want, testCase.ok)
+			}
+		})
+	}
+}

@@ -12,6 +12,7 @@ import (
 	"github.com/shark2202/go_hive/go-hive/internal/agentloop"
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 	"github.com/shark2202/go_hive/go-hive/internal/memory"
+	"github.com/shark2202/go_hive/go-hive/internal/pyenv"
 	"github.com/shark2202/go_hive/go-hive/internal/soul"
 )
 
@@ -62,11 +63,12 @@ func chatLoopConfig(root, homeRoot, queenID string) agentloop.LoopConfig {
 	}
 	// HIVE_MAX_ITER caps the queen's reply loop for single-reply chat
 	// deployments (upstream reads it in place of the 999_999 autonomous
-	// default). Only a positive integer counts; anything else keeps the
-	// queen profile's default.
+	// default). Upstream accepts it only when the raw value is all digits; a
+	// positive value caps the loop, anything else keeps the queen profile's
+	// default.
 	//
 	// Parity: core/framework/server/queen_orchestrator.py (HIVE_MAX_ITER)
-	if cap, ok := envPositiveInt("HIVE_MAX_ITER"); ok {
+	if cap, ok := envHiveMaxIter(); ok {
 		config.MaxIterations = cap
 	}
 	// The LLM stream watchdog and the continue-nudge cap are operator knobs
@@ -91,15 +93,14 @@ func chatLoopConfig(root, homeRoot, queenID string) agentloop.LoopConfig {
 	return config
 }
 
-// envPositiveInt reads a positive integer environment variable. Unset, empty,
-// non-numeric and non-positive values all report absent.
-func envPositiveInt(name string) (int, bool) {
-	raw, ok := os.LookupEnv(name)
-	if !ok {
-		return 0, false
-	}
-	value, err := strconv.Atoi(strings.TrimSpace(raw))
-	if err != nil || value <= 0 {
+// envHiveMaxIter reads HIVE_MAX_ITER with upstream's `.isdigit()` gate: no
+// whitespace trim, no sign, no underscores. A parsed value must be positive;
+// the loop configs treat <=0 as "unset" and keep their autonomous default.
+// Upstream's gate would accept "0" literally (and run a zero-iteration loop),
+// so zero remains a registered residual rather than a silent fallback.
+func envHiveMaxIter() (int, bool) {
+	value, ok := pyenv.DigitsInt("HIVE_MAX_ITER")
+	if !ok || value <= 0 {
 		return 0, false
 	}
 	return value, true

@@ -4,7 +4,7 @@
  "provenance": {
   "purpose": "Python reference default session tool surface advertised by the Go catalogue (flat names, one tool per action)",
   "source": "go_hive/contracts/tool-definitions.json",
-  "source_sha256": "283115647283d01ef53bd74fa78bda8e3da16dcd1865120e7da63a7ff94d6ff8",
+  "source_sha256": "4c29d876e8957db2779a0904ec66de1486f70714e94fd5a9ce2f5c23441d28fb",
   "reference": {
    "name": "python",
    "package": "aden-hive / hive (core/)",

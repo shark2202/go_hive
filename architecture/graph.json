@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "94407d1c3759",
+  "generated_at_commit": "e2635ea1a162",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
     "packages": 106,
-    "package_edges": 312,
+    "package_edges": 313,
     "capabilities": 12,
     "capability_edges": 88,
     "layers": 9,
@@ -597,7 +597,7 @@
       "stability": "evolving",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 15,
+      "direct_dependencies": 16,
       "dependents": 6
     },
     {
@@ -1330,7 +1330,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 9
+      "dependents": 10
     },
     {
       "id": "pkg:internal/quality",
@@ -2552,6 +2552,11 @@
     {
       "from": "pkg:internal/colony",
       "to": "pkg:internal/playbook",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/colony",
+      "to": "pkg:internal/pyenv",
       "kind": "depends"
     },
     {

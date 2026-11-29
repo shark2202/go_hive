@@ -1225,3 +1225,68 @@ python3 go_hive/scripts/freeze_tool_contract.py check     # exit 0
 - 门禁：`internal/memory/reflection_tools_contract_test.go` 对 4 条反射工具做 description +
   schema 深比较（现为 3/3 参数），`internal/memory/reflection_test.go` 已覆盖
   `delete_memory_file` 带 `reason` 的执行路径。
+
+## 20. round 10 @ lane-tools-p0（2026-11-30，13 Python-only + 7 live-uncaptured 可用性归类）
+
+> 本节补充 §3.1/§18 的 section-C 口径：section C 只比较 **live registry 并集**，不包含
+> flat 默认面的 standalone 定义。14 个名字（13 Python-only ∪ 7 live_missing，`ask_user`
+> 只在后者）逐个归类，机器可读表见 `docs/tool-p0-classification.json`，报告见
+> `docs/tool-p0-classification.md`。**不新增模型工具，section-C 数字不变。**
+
+### 20.1 结论
+
+| 类别 | 名字 | 判定 | 生产锚点 |
+| --- | --- | --- | --- |
+| lifecycle registry（7） | `get_playbook_status` `get_worker_status` `inject_message` `list_playbook_runs` `run_worker` `stop_playbook` `stop_worker` | **ported** | `colony/playbook_tools.go`、`server/queen_lifecycle_tools.go`、`colony/queen_tools.go`、`cli/session_tools*.go` |
+| flat standalone（6，含 `ask_user`） | `ask_user` `collect_result` `credentials` `search_tools` `sentinel_setup` `suggest_colony` | **ported**（模型可见；执行在 loop / chat runtime / catalogue） | `cli/tool_surface_flat.json`、`agentloop/{synthetic_tools,background_tools,colony_dispatch}.go`、`server/chat_credentials_tool.go`、`sentinel/sentinel_tool.go` |
+| upstream 目录（1） | `csv_sql` | **out_of_scope** | `toolcatalog/library.go` 保留 upstream 行并写 `NOT AVAILABLE`；`spreadsheet_aliases.go` 明确不注册执行器 |
+
+计数：13 ported / 1 out_of_scope / 0 action-group equivalent / 0 true gap /
+0 external-unverified。
+
+### 20.2 `live_missing` 的精确处置
+
+section C 的 `live_missing` 7 个名字不是 7 个模型可见缺口：
+
+- 6 个 standalone（`ask_user` `collect_result` `credentials` `search_tools`
+  `sentinel_setup` `suggest_colony`）由 flat manifest 提供给模型；Python 的 phase state
+  也不把它们放进 `independent_tools`/`colony_tools`，所以 Go 不应为了“凑 registry”
+  把它们注册进去。
+- `csv_sql` 是 upstream 的 **disabled** MCP 目录行；Python 默认 `tools[]` 也没有它。
+  Go 保留 Tool Library 行并标注不可用，不伪造执行器（DuckDB/cgo 不是本构建依赖）。
+- 六个 standalone 的 description/schema 与当前 Python 1.0.15 请求层逐字一致：
+  `go_hive/docs/e2e-assets/tool-p0-classification/py_standalone_tools_probe.py --check`
+  → `OK: 6 Python standalone tools match the Go flat surface`。
+
+`statistics.live_recheck` 新增 `live_missing_disposition` 字段记录该处置；
+`live_missing` 本身保留为 registry-layer 事实。
+
+### 20.3 本 lane 的生产修正
+
+`suggest_colony` 的 agent-loop 拦截早已落地（`colony_dispatch.go`，含 phase/slug/park
+与测试），但 direct catalogue 兜底仍返回 `{"error":"not_implemented"}`，standalone
+注释也仍写 “not ported”。本轮把兜底改为与 `collect_result` 同形的
+`loop_owned_tool` envelope，并指向 agent loop 的 independent-phase dispatch；
+`TestFlatSurfaceExecutionRoutes` 钉住。**模型可见 name/description/schema 未变。**
+
+### 20.4 门禁与证据
+
+```sh
+go test ./internal/cli -run TestToolContractFreeze -v
+# C: 48/59 present, description 48/48, raw 40/48, normalized 48/48
+# A. missing in Go (7): [ask_user collect_result credentials csv_sql
+#    search_tools sentinel_setup suggest_colony]
+go test ./internal/cli -run \
+  'TestPythonOnlyAndLiveUncapturedToolAvailability|TestFlatSurfaceExecutionRoutes' -v
+# PASS
+go test ./internal/cli ./internal/agentloop ./internal/server \
+  ./internal/tools ./internal/tools/integrations ./internal/sentinel -count=1
+# ok (all six packages)
+python3 go_hive/scripts/freeze_tool_contract.py check
+# OK: 59 reference tools, 103 go-only tools, manifest/proto/doc consistent
+python3 go_hive/docs/e2e-assets/tool-p0-classification/py_standalone_tools_probe.py --check
+# OK: 6 Python standalone tools match the Go flat surface
+```
+
+证据：`docs/tool-p0-classification.md`、`docs/tool-p0-classification.json`、
+`docs/e2e-assets/tool-p0-classification/python-standalone-tools.json`。

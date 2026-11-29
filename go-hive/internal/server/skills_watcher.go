@@ -29,9 +29,9 @@ var (
 )
 
 // startQueenSkillsWatcher starts the process's queen-catalog watcher. It is a
-// no-op until the hive home has a queens tree: a fresh home is created by
-// EnsureDirs before serve, and tests that never materialise one keep no
-// background loop.
+// no-op until the hive home has a queens tree: the layout is created lazily
+// (EnsureDirs is an explicit helper, not part of serve), and tests that never
+// materialise one keep no background loop.
 func (a *App) startQueenSkillsWatcher() {
 	if a == nil || a.deps.Manager == nil || a.deps.Home.Root == "" {
 		return

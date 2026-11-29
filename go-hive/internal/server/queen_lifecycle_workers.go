@@ -385,7 +385,7 @@ func (b *QueenLifecycleBinding) listBrowserProfiles(_ context.Context) string {
 var queenBrowserBridgeStatusAddrs = func() []string {
 	port := 14829
 	if raw := strings.TrimSpace(os.Getenv("HIVE_BRIDGE_PORT")); raw != "" {
-		if parsed, err := strconv.Atoi(raw); err == nil {
+		if parsed, err := strconv.Atoi(raw); err == nil && parsed > 0 && parsed < 65535 {
 			port = parsed
 		}
 	}

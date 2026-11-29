@@ -1,7 +1,7 @@
 {
  "kind": "hive-tool-contract-recheck",
  "schema_version": 1,
- "generated_at_utc": "2026-11-21T15:44:58Z",
+ "generated_at_utc": "2026-11-29T16:29:11Z",
  "scope": "model-visible tools[] of a default queen_growth session, re-captured after terminal-schema-p0 (b9a85d51) and tool-desc-schema-p1 (85988b03) merged",
  "baseline": {
   "frozen_at_commit": "1b9c458a19244379ac65dabd4827addb891045ef",
@@ -940,7 +940,7 @@
   ]
  },
  "divergence_note": "capture ran on branch tool-contract-recheck @ c8cca067; the python reference checkout (/Users/mac/hive, main) was at 889bbfde during the capture and advanced to 98b3a0ab afterwards (env/config contract + qc commits). None of those touch the tool surface: core/ is still a756b1e5, tools/src still 68b6c230f20e, and the captured Python tools[] is byte-identical to the frozen baseline.",
- "current_round": 9,
+ "current_round": 10,
  "rounds": [
   {
    "round": 1,
@@ -2616,6 +2616,87 @@
     "docs/e2e-assets/schema-residuals/REPORT.md",
     "docs/e2e-assets/schema-residuals/python-runtime-tools.json",
     "go test ./internal/cli -run TestToolContractFreeze -v (section C line)"
+   ]
+  },
+  {
+   "round": 10,
+   "label": "round 10 @ lane-tools-p0（13 Python-only + 7 live-uncaptured 可用性归类；suggest_colony 陈旧 fallback 修正）",
+   "generated_at_utc": "2026-11-29T16:29:11Z",
+   "scope": "Classify every Python-only reference tool and every name the section-C live registry did not capture. No new model tool is added: 13 names are ported on the production surfaces, 1 (csv_sql) is an upstream-disabled catalog row with no executable port. The one production correction is suggest_colony's direct-catalogue fallback, which used to claim the tool was not ported after the agent-loop dispatch had already landed.",
+   "baseline": {
+    "round": 9,
+    "note": "Round 9 numbers are unchanged: session reference 48/48 description and 48/48 normalized schema; the seven registry misses were previously reported without a disposition."
+   },
+   "recheck": {
+    "method": "live registry union + default flat model surface + Tool Library projection; no dual-runtime capture",
+    "command": "go test ./internal/cli -run 'TestToolContractFreeze|TestPythonOnlyAndLiveUncapturedToolAvailability' -v",
+    "statistics": {
+     "reference_tools": 59,
+     "live_present": 48,
+     "outside_session": 4,
+     "description_verbatim": 48,
+     "input_schema_raw_verbatim": 40,
+     "input_schema_normalized_verbatim": 48,
+     "normalized_residual": [],
+     "raw_residual": [
+      "attach_file",
+      "edit_file",
+      "pdf_read",
+      "read_file",
+      "terminal_job_logs",
+      "terminal_job_start",
+      "terminal_pty_open",
+      "terminal_pty_run"
+     ],
+     "live_missing": [
+      "ask_user",
+      "collect_result",
+      "credentials",
+      "csv_sql",
+      "search_tools",
+      "sentinel_setup",
+      "suggest_colony"
+     ],
+     "normalized_residual_reasons": {}
+    },
+    "availability": {
+     "union_names": 14,
+     "ported": 13,
+     "action_group_equivalent": 0,
+     "out_of_scope": [
+      "csv_sql"
+     ],
+     "true_gap": 0,
+     "external_unverified": 0,
+     "ported_standalone_model_visible": [
+      "ask_user",
+      "collect_result",
+      "credentials",
+      "search_tools",
+      "sentinel_setup",
+      "suggest_colony"
+     ],
+     "ported_lifecycle_registry": [
+      "get_playbook_status",
+      "get_worker_status",
+      "inject_message",
+      "list_playbook_runs",
+      "run_worker",
+      "stop_playbook",
+      "stop_worker"
+     ],
+     "classification_file": "docs/tool-p0-classification.json",
+     "classification_report": "docs/tool-p0-classification.md"
+    }
+   },
+   "regressions": [],
+   "evidence": [
+    "docs/tool-p0-classification.md",
+    "docs/tool-p0-classification.json",
+    "docs/tool-contract-diff.md §20",
+    "go test ./internal/cli -run TestPythonOnlyAndLiveUncapturedToolAvailability -v",
+    "go test ./internal/cli -run TestFlatSurfaceExecutionRoutes -v",
+    "go test ./internal/cli -run TestToolContractFreeze -v"
    ]
   }
  ]

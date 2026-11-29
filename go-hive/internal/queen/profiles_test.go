@@ -162,6 +162,41 @@ func TestMaterializeDefaultQueenWritesCompleteProfile(t *testing.T) {
 	}
 }
 
+// TestMaterializeDefaultQueenReplacesInode is the regression gate for F2:
+// materializeDefaultQueen must go through atomicfs.WriteFile (temp + fsync +
+// rename), not an in-place os.WriteFile. os.SameFile distinguishes the two
+// deterministically: an in-place rewrite keeps the inode, an atomic rename
+// installs a new one.
+//
+// Parity-exempt: asserts OS inode replacement via os.SameFile, a Go
+// atomicfs property; the Python default-profile tests pin YAML content, not
+// rename semantics.
+func TestMaterializeDefaultQueenReplacesInode(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "queen_outbound", "profile.yaml")
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, []byte("name: stale\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	before, err := os.Stat(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, ok := materializeDefaultQueen(dir, "queen_outbound")
+	if !ok || got != path {
+		t.Fatalf("materializeDefaultQueen = (%q, %v), want (%q, true)", got, ok, path)
+	}
+	after, err := os.Stat(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if os.SameFile(before, after) {
+		t.Fatal("profile.yaml was rewritten in place; materializeDefaultQueen must replace it atomically")
+	}
+}
+
 // Parity: framework/agents/queen/tests/test_queen_profiles_defaults.py::test_self_heal_equality_holds_for_untouched_default
 func TestSelfHealEqualityHoldsForUntouchedDefault(t *testing.T) {
 	dir := t.TempDir()

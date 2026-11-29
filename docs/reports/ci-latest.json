@@ -1,9 +1,9 @@
 {
- "wave": 95,
- "at": "2026-11-25 18:47",
- "head": "afa12eafe",
+ "wave": 97,
+ "at": "2026-11-30 01:14",
+ "head": "5b2acd39c",
  "ci": 0,
  "qc": 9,
  "publish": -1,
- "note": "full make ci RC=0 at code HEAD afa12eafe; tests 6594/6594; parity refs 7640/0; compat 13/13; wiring 70/70; C12 225/27/9/12; C1-C13 PASS; QC 9/9; publish not run"
+ "note": "full make ci RC=0 at current HEAD 5b2acd39c after lane merges; 7031/7031 tests; parity refs 7939/0; staticcheck 369 new0; deadcode 440 new0; gosec 774 new0; compat 13/13; C12 239/24/10/0; arch 313 edges; consistency 321/34/0; gofumpt SKIP; e2e not run"
 }

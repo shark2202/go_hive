@@ -45,7 +45,7 @@ $HIVE_HOME/
 
 | 路径 | 创建时机 | 说明 |
 | --- | --- | --- |
-| `profile.yaml` | 首次加载该 queen 时 materialize | Python 原子写；Go 早期懒创建用 `os.WriteFile`，见 §10 风险 |
+| `profile.yaml` | 首次加载该 queen 时 materialize | 两侧原子写：Python tempfile+fsync+`os.replace`；Go `atomicfs.WriteFile`（F2 已闭，回归见 `internal/queen/profiles_test.go`） |
 | `catalog.json` | 首次移除 queen 时 | `removed` 列表，只打标记，保留文件 |
 | `sessions/<session_id>/` | 首个 DM 消息 | 会话树，布局同 §3 |
 | `skills/` | 首个 queen UI skill 写入时 | `queen_ui` 扫描根，不在 scaffold 中预建 |
@@ -91,12 +91,12 @@ $HIVE_HOME/
 
 | 场景 | Python | Go | 选定行为 |
 | --- | --- | --- | --- |
-| `HIVE_HOME` 顶层目录 | 按功能懒创建 | `hivehome.EnsureDirs` 启动预建 10 个目录（queens/colonies/memories/credentials/mcp_registry/secrets/cache/event_logs/tool-artifacts） | Go 保留预建：幂等、让写入路径先存在；空目录不是数据，retention/扫描不依赖它们 |
-| `hive serve` 启动文件 | `logs/hive-server.log`、`secrets/credential_key`、`credentials/metadata/index.json`、`maintenance/server.lock` | `mcp_registry/config.json`、`maintenance/server.lock`；前三个在首次使用时懒建 | 保留：启动面不同只影响“空 home 的首日树”，不影响迁移/读取 |
-| 新会话子目录 | 首次写入时创建 | `session.Store.Create` 预建 `conversations/parts`、`conversations/partials`、`artifacts`、`checkpoints`、`logs` | Go 保留预建：`state.json` 与 `conversations/meta.json` 本来立即写；retention tier 3 按文件判定，空目录不会被当成“有内容” |
+| `HIVE_HOME` 顶层目录 | 按功能懒创建 | 同样按功能懒创建；`hivehome.EnsureDirs` 是导出的 helper（测试/嵌入方显式调用时预建 10 个目录），`serve` 不调用 | 保留懒创建：空目录不是数据；不为了目录树一致而改启动链 |
+| `hive serve` 启动文件 | `logs/hive-server.log`、`secrets/credential_key`、`credentials/metadata/index.json`、`maintenance/server.lock`（退出时清除） | `logs/hive-server.log`、`mcp_registry/config.json`、`mcp_registry/installed.json`、`maintenance/server.lock`（退出时清除） | 保留：各自运行时的引导文件不同，只影响空 home 的首日树，不影响迁移/读取（F3，2026-11-30 全新 home 实测） |
+| 新会话子目录 | conversation/checkpoint/log store 首次写入时创建 | 线上同样首次写入时创建；导出的 `session.Store.Create` helper 预建 `conversations/parts`、`conversations/partials`、`artifacts`、`checkpoints`、`logs`，但 `serve`/route 路径不调用它 | 保留 helper 行为；线上两侧均懒建，空目录差异只出现在显式调用 helper 的测试/嵌入场景（F4） |
 | 内置 skill 根 | 包内 `core/framework/skills/_default_skills` | `$HIVE_HOME/cache/skills/bundled-<bundle-id>/_default_skills`（内容哈希寻址，版本变化换目录） | Go 的稳定展开路径：不再使用每次启动都变的 TMPDIR 随机目录（F1 已闭） |
 
-> 结论：F3/F4 是**目录政策**差异，不是数据面差异。Go 侧保留“启动/创建时预建”，Python 侧保留“首次写入时建”；两侧读取都容忍目录缺失，清理都只看文件内容。
+> 结论：F3/F4 是**目录政策**差异，不是数据面差异。2026-11-30 在 lane 树用全新 `HIVE_HOME` 分别启动两侧 `hive serve` 实测：两侧都不预建上面那 10 个顶层目录，只各写自己的运行期文件；Go 的 `session.Store.Create` 预建 5 个空子目录是 helper 行为，不在线上创建路径上。两侧读取都容忍目录缺失，清理都只看文件内容。
 
 ## 3. 会话存储
 
@@ -278,7 +278,7 @@ sessions/session_YYYYMMDD_HHMMSS_{uuid}/
 - **SQLite 并发**：WAL 支持一写多读，但多个 Worker 同时 `tracker_upsert` 时仍会串行化写锁；高并发 Playbook 可能遇到 `database is locked`（有 `BEGIN IMMEDIATE` 与重试，但需要实测）。
 - **schema 由 Queen 运行时创建**：没有框架级迁移；Colony 跨版本升级时，Tracker 表结构可能漂移。
 - **文档漂移**：`tracker_db.py` 仍写 `data/`，属于小但会误导维护者的问题。
-- **Go 默认 queen profile 懒创建非原子**（F2）：`internal/queen/profiles.go` 用 `os.WriteFile`，崩溃可能留下截断的 `profile.yaml`；Python 用 tempfile+fsync+replace。属未修的原子写孤例。
+- **Go 默认 queen profile 懒创建原子性（F2，已修）**：`internal/queen/profiles.go::materializeDefaultQueen` 走 `atomicfs.WriteFile`（temp+fsync+rename），崩溃或并发读者不会看到截断的 `profile.yaml`；回归 `internal/queen/profiles_test.go::TestMaterializeDefaultQueenReplacesInode`。
 - **凭证明文风险**：`hive-cred token` 会输出真实令牌，若被 Agent 写进日志/对话就泄露；需要明确的使用约束。
 - **保留策略需手动触发**：长期运行的用户可能忘记清理，导致磁盘膨胀。
 
@@ -289,3 +289,18 @@ sessions/session_YYYYMMDD_HHMMSS_{uuid}/
 - 对 `hive-cred` 输出做脱敏提示，或默认只允许注入环境变量而不是打印。
 - 提供一个可选的定期 janitor（默认关闭），并在 UI 中显示磁盘占用。
 - 修正过时 docstring，避免 `data/` 与 `tracker/` 混淆。
+
+## 11. 生命周期差异 F1–F8 收口（2026-11-30）
+
+逐条判定与精确锚点见 `docs/reports/storage-lifecycle-closure-20261130.md`。本表只保留结论；F1–F8 不再作为未登记缺口：
+
+| 项 | 判定 | 代码/测试锚点 |
+| --- | --- | --- |
+| F1 内置 skill 临时目录 | 已修 | `internal/skills/discovery.go::bundledSkillsRoot`；`bundled_root_test.go` |
+| F2 queen profile 非原子写 | 已修 | `internal/queen/profiles.go::materializeDefaultQueen`；`profiles_test.go::TestMaterializeDefaultQueenReplacesInode` |
+| F3 启动创建面 | 有意差异（运行期引导文件） | 上表 §2.5；全新 home 双侧 serve 实测 |
+| F4 会话预建目录 | reference-no-op（helper 不在线上路径） | `internal/session/session.go::Store.Create`；`session_test.go::TestCreatePrecreatesSessionDirs` |
+| F5 attached credentials | 已修（双向） | `core/framework/agent_loop/internals/credential_tool.py`；`internal/tools/credentials_tool.go`；`internal/server/chat_credentials_tool_test.go` |
+| F6 `.play.json` / `runs.jsonl` 单向 | `.play.py` 镜像已修；`runs.jsonl` reference-no-op | `internal/playbook/python_mirror.go`；`internal/agents/discovery.go::CountRuns`；`python_mirror_test.go`、`discovery_test.go` |
+| F7 08 文档漂移 | 已修 | 本文 §2.2/§2.3/§2.5/§3.4 |
+| F8 skill-discovery 契约 | 已修 | `contracts/skill-discovery.json`；`internal/skills/skill_discovery_contract_test.go`、`core/tests/test_skill_discovery_contract.py` |

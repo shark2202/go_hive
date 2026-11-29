@@ -315,6 +315,14 @@ func TestDefaultBrowserPanelBaseHonoursEnvironment(t *testing.T) {
 	if got := defaultBaseURL(); got != "http://127.0.0.1:17830" {
 		t.Fatalf("HIVE_BRIDGE_PORT base = %q", got)
 	}
+	// Malformed, non-positive and out-of-range values keep 14829 at the panel.
+	t.Setenv("HIVE_BRIDGE_PORT", "")
+	for _, value := range []string{"abc", "0", "-1", "70000"} {
+		t.Setenv("HIVE_BRIDGE_PORT", value)
+		if got := defaultBaseURL(); got != "http://127.0.0.1:14830" {
+			t.Fatalf("HIVE_BRIDGE_PORT=%q base = %q, want the default", value, got)
+		}
+	}
 	t.Setenv("HIVE_BROWSERBRIDGE_HTTP", "127.0.0.1:19999")
 	if got := defaultBaseURL(); got != "http://127.0.0.1:19999" {
 		t.Fatalf("HIVE_BROWSERBRIDGE_HTTP base = %q", got)

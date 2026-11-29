@@ -52,6 +52,10 @@ func TestOverseerLoopConfigHonorsHiveMaxIterCap(t *testing.T) {
 	if got := overseerLoopConfig("").MaxIterations; got != 7 {
 		t.Fatalf("HIVE_MAX_ITER=7 gave MaxIterations %d, want 7", got)
 	}
+	t.Setenv("HIVE_MAX_ITER", "007")
+	if got := overseerLoopConfig("").MaxIterations; got != 7 {
+		t.Fatalf("HIVE_MAX_ITER=007 gave MaxIterations %d, want 7", got)
+	}
 
 	if err := os.Unsetenv("HIVE_MAX_ITER"); err != nil {
 		t.Fatalf("unset HIVE_MAX_ITER: %v", err)
@@ -59,7 +63,11 @@ func TestOverseerLoopConfigHonorsHiveMaxIterCap(t *testing.T) {
 	if got, want := overseerLoopConfig("").MaxIterations, agentloop.ColonyQueenLoopConfig().MaxIterations; got != want {
 		t.Fatalf("unset HIVE_MAX_ITER gave MaxIterations %d, want the colony default %d", got, want)
 	}
-	for _, value := range []string{"", "  ", "abc", "0", "-3"} {
+	// Upstream accepts only a non-empty all-digit string: whitespace, a sign,
+	// a non-positive value and garbage all keep the autonomous default. Go
+	// rejects a literal 0 as well (its loop config uses <=0 as "unset"), which
+	// is the registered zero residual in contracts/env-vars.json.
+	for _, value := range []string{"", "  ", " 7 ", "+7", "abc", "0", "-3"} {
 		t.Setenv("HIVE_MAX_ITER", value)
 		if got, want := overseerLoopConfig("").MaxIterations, agentloop.ColonyQueenLoopConfig().MaxIterations; got != want {
 			t.Fatalf("HIVE_MAX_ITER=%q gave MaxIterations %d, want the colony default %d", value, got, want)

@@ -1,0 +1,334 @@
+{
+  "kind": "hive-tool-availability-classification",
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-29T16:29:11Z",
+  "scope": "The 13 Python-only tools in contracts/tool-definitions.json plus the 7 names the freeze report could not see in the live Go registry. The union is 14 distinct names because ask_user appears only in the second list.",
+  "baseline": {
+    "python": {
+      "version": "1.0.15",
+      "checkout": "/Users/mac/hive",
+      "tool_sources_unchanged_since_reference": "core/framework/tools/queen_lifecycle_tools.py, playbook_tools.py and tasks/tools/session_tools.py match the sha256 values recorded in go_hive/docs/e2e-assets/schema-residuals/python-runtime-tools.json"
+    },
+    "go": {
+      "branch": "lane/tools-p0",
+      "worktree": "/Users/mac/hive/.wt/lane-tools-p0",
+      "head": "5b9ecd9a5",
+      "surface": "default flat chat surface (HIVE_TOOL_SURFACE unset) plus the session catalogue registry"
+    }
+  },
+  "verdict_counts": {
+    "ported": 13,
+    "action_group_equivalent": 0,
+    "out_of_scope": 1,
+    "true_gap": 0,
+    "external_unverified": 0
+  },
+  "registry_layer_note": "TestToolContractFreeze section C compares the frozen Python reference against the live registry union. The seven registry misses are accounted for here: six are standalone flat-surface definitions the model receives and one is an upstream-disabled catalog row. A registry miss alone is not a model-visible gap.",
+  "tools": [
+    {
+      "name": "ask_user",
+      "verdict": "ported",
+      "surface": "synthetic / request-build (agent loop park)",
+      "model_visible": true,
+      "python_anchors": [
+        "core/framework/agent_loop/internals/synthetic_tools.py:144",
+        "core/framework/agent_loop/agent_loop.py:1588"
+      ],
+      "go_anchors": [
+        "go_hive/go-hive/internal/agentloop/synthetic_tools.go:105",
+        "go_hive/go-hive/internal/agentloop/synthetic_tools.go:223",
+        "go_hive/go-hive/internal/server/chat_runtime_colony.go:140"
+      ],
+      "evidence": [
+        "internal/server/chat_runtime_queen_test.go::TestChatRuntimeAskUserParksForInput",
+        "internal/agentloop/ask_user_turn_test.go::TestAskUserTurnEndsAtTheToolBatchWithoutAnotherModelCall"
+      ],
+      "note": "Synthetic in both runtimes: appended to the request, never a registry entry, and parked on by the loop."
+    },
+    {
+      "name": "collect_result",
+      "verdict": "ported",
+      "surface": "synthetic / background-tool registry",
+      "model_visible": true,
+      "python_anchors": [
+        "core/framework/agent_loop/internals/synthetic_tools.py:203",
+        "core/framework/agent_loop/agent_loop.py:1586"
+      ],
+      "go_anchors": [
+        "go_hive/go-hive/internal/agentloop/synthetic_tools.go:275",
+        "go_hive/go-hive/internal/agentloop/synthetic_tools.go:278",
+        "go_hive/go-hive/internal/agentloop/background_tools.go:120",
+        "go_hive/go-hive/internal/agentloop/background_tools.go:291"
+      ],
+      "evidence": [
+        "internal/agentloop/background_tools_test.go::TestCollectResultReturnsTheRealResultExactlyOnce",
+        "internal/agentloop/background_tools_test.go::TestBackgroundToolsAdvertiseCollectResultThroughTheTurn",
+        "internal/cli/tool_surface_flat_test.go::TestFlatSurfaceExecutionRoutes"
+      ],
+      "note": "A direct catalogue call returns the loop_owned_tool envelope; the loop answers it from bg_* handles."
+    },
+    {
+      "name": "credentials",
+      "verdict": "ported",
+      "surface": "flat standalone + chat-runtime intercept",
+      "model_visible": true,
+      "python_anchors": [
+        "core/framework/agent_loop/internals/credential_tool.py:132",
+        "core/framework/agent_loop/agent_loop.py:1592"
+      ],
+      "go_anchors": [
+        "go_hive/go-hive/internal/tools/credentials_tool.go:35",
+        "go_hive/go-hive/internal/tools/credentials_tool.go:368",
+        "go_hive/go-hive/internal/server/chat_runtime.go:1332",
+        "go_hive/go-hive/internal/server/chat_credentials_tool.go:28",
+        "go_hive/go-hive/internal/cli/tool_surface_flat.json::tools[name=credentials]"
+      ],
+      "evidence": [
+        "internal/server/chat_credentials_tool_test.go::TestChatCredentialsToolInterceptsBeforeCatalogue",
+        "internal/server/chat_credentials_tool_test.go::TestChatCredentialsCollectParksSecureForm",
+        "internal/server/chat_credentials_tool_test.go::TestChatCredentialsAttachmentsUsePythonGlobalPath"
+      ],
+      "note": "Model-visible definition is the frozen flat-surface entry; collect parks, attach/detach write the Python-compatible attachment file."
+    },
+    {
+      "name": "csv_sql",
+      "verdict": "out_of_scope",
+      "surface": "mcp_catalog (upstream default-disabled)",
+      "model_visible": false,
+      "python_anchors": [
+        "tools/src/aden_tools/tools/csv_tool/csv_tool.py:245",
+        "go_hive/contracts/tool-definitions.json::tools[name=csv_sql].layer_detail.mcp_catalog.enabled=false"
+      ],
+      "go_anchors": [
+        "go_hive/go-hive/internal/cli/toolcatalog/library.go:202",
+        "go_hive/go-hive/internal/tools/integrations/spreadsheet_aliases.go:17",
+        "go_hive/go-hive/internal/cli/tool_surface_flat.json"
+      ],
+      "evidence": [
+        "internal/tools/integrations/spreadsheet_aliases_test.go::TestSpreadsheetSQLNamesStayUnsupported"
+      ],
+      "exception": "DuckDB/cgo is not a dependency of this build. The Tool Library keeps the upstream row with an explicit NOT AVAILABLE description; the model-visible surface and the executable registry must not carry it. Upstream keeps the same row disabled.",
+      "note": "Out of scope, not a gap: even the Python reference does not put csv_sql in the default model-visible tools[]."
+    },
+    {
+      "name": "get_playbook_status",
+      "verdict": "ported",
+      "surface": "lifecycle registry + flat lazy layer",
+      "model_visible": true,
+      "python_anchors": [
+        "core/framework/tools/playbook_tools.py:670",
+        "core/framework/tools/playbook_tools.py:685"
+      ],
+      "go_anchors": [
+        "go_hive/go-hive/internal/colony/playbook_tools.go:125",
+        "go_hive/go-hive/internal/colony/playbook_tools.go:140",
+        "go_hive/go-hive/internal/cli/session_tools.go:234",
+        "go_hive/go-hive/internal/cli/session_tools.go:524"
+      ],
+      "evidence": [
+        "internal/cli/queen_lifecycle_runtime_contract_test.go::TestQueenLifecycleRuntimeSchemasMatchFrozenContract",
+        "internal/cli/tool_surface_flat_test.go::TestFlatSurfaceExecutionRoutes"
+      ],
+      "note": "Defined next to run_playbook and dispatched onto the runner's status action."
+    },
+    {
+      "name": "get_worker_status",
+      "verdict": "ported",
+      "surface": "lifecycle registry (colony-phase gated)",
+      "model_visible": true,
+      "python_anchors": [
+        "core/framework/tools/queen_lifecycle_tools.py:3509",
+        "core/framework/tools/queen_lifecycle_tools.py:3538"
+      ],
+      "go_anchors": [
+        "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:34",
+        "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:198",
+        "go_hive/go-hive/internal/cli/session_tools_queen_lifecycle.go:51"
+      ],
+      "evidence": [
+        "internal/cli/tool_residual_contract_test.go::TestColonyPhaseDescriptionsMatchPythonContract",
+        "internal/cli/queen_lifecycle_runtime_contract_test.go::TestQueenLifecycleRuntimeSchemasMatchFrozenContract"
+      ],
+      "note": "Registered in every queen catalogue; the server's colony-phase gate suppresses it in the independent (DM) request, matching the Python phase lists."
+    },
+    {
+      "name": "inject_message",
+      "verdict": "ported",
+      "surface": "lifecycle registry (colony-phase gated)",
+      "model_visible": true,
+      "python_anchors": [
+        "core/framework/tools/queen_lifecycle_tools.py:3596",
+        "core/framework/tools/queen_lifecycle_tools.py:3613"
+      ],
+      "go_anchors": [
+        "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:36",
+        "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:226",
+        "go_hive/go-hive/internal/cli/session_tools_queen_lifecycle.go:51"
+      ],
+      "evidence": [
+        "internal/cli/tool_residual_contract_test.go::TestColonyPhaseDescriptionsMatchPythonContract",
+        "internal/cli/queen_lifecycle_runtime_contract_test.go::TestQueenLifecycleRuntimeSchemasMatchFrozenContract"
+      ],
+      "note": "Relays guidance into live workers through the bound colony runtime."
+    },
+    {
+      "name": "list_playbook_runs",
+      "verdict": "ported",
+      "surface": "lifecycle registry + flat lazy layer",
+      "model_visible": true,
+      "python_anchors": [
+        "core/framework/tools/playbook_tools.py:739",
+        "core/framework/tools/playbook_tools.py:756"
+      ],
+      "go_anchors": [
+        "go_hive/go-hive/internal/colony/playbook_tools.go:127",
+        "go_hive/go-hive/internal/colony/playbook_tools.go:172",
+        "go_hive/go-hive/internal/cli/session_tools.go:234",
+        "go_hive/go-hive/internal/cli/session_tools.go:524"
+      ],
+      "evidence": [
+        "internal/cli/queen_lifecycle_runtime_contract_test.go::TestQueenLifecycleRuntimeSchemasMatchFrozenContract",
+        "internal/cli/tool_surface_flat_test.go::TestFlatSurfaceExecutionRoutes"
+      ],
+      "note": "Reads the colony run-log through the run_playbook status action."
+    },
+    {
+      "name": "run_worker",
+      "verdict": "ported",
+      "surface": "lifecycle registry (colony-phase gated)",
+      "model_visible": true,
+      "python_anchors": [
+        "core/framework/tools/queen_lifecycle_tools.py:1870",
+        "core/framework/tools/queen_lifecycle_tools.py:2073"
+      ],
+      "go_anchors": [
+        "go_hive/go-hive/internal/colony/queen_tools.go:26",
+        "go_hive/go-hive/internal/colony/queen_tools.go:84",
+        "go_hive/go-hive/internal/cli/session_tools.go:247",
+        "go_hive/go-hive/internal/cli/session_tools.go:545"
+      ],
+      "evidence": [
+        "internal/cli/tool_residual_contract_test.go::TestColonyPhaseDescriptionsMatchPythonContract",
+        "internal/cli/queen_lifecycle_runtime_contract_test.go::TestQueenLifecycleRuntimeSchemasMatchFrozenContract"
+      ],
+      "note": "Dispatches through the live colony runtime bound per turn; filtered while no colony is bound."
+    },
+    {
+      "name": "search_tools",
+      "verdict": "ported",
+      "surface": "flat standalone + agent-loop tool tier",
+      "model_visible": true,
+      "python_anchors": [
+        "core/framework/tools/tool_tiers.py:393",
+        "core/framework/agents/queen/nodes/__init__.py:66",
+        "core/framework/agent_loop/agent_loop.py:1627"
+      ],
+      "go_anchors": [
+        "go_hive/go-hive/internal/tools/tiers.go:414",
+        "go_hive/go-hive/internal/tools/tiers.go:427",
+        "go_hive/go-hive/internal/agentloop/search_tools.go:11",
+        "go_hive/go-hive/internal/cli/tool_surface_flat.go:163"
+      ],
+      "evidence": [
+        "internal/tools/tiers_test.go::TestSearchToolsSchemaMatchesQueenRegistration",
+        "internal/agentloop/search_tools_tier_test.go::TestWorkerTierSearchToolsLoadsDeferredTool",
+        "internal/cli/tool_surface_flat_test.go::TestFlatSurfaceExecutionRoutes"
+      ],
+      "note": "The loop answers it when a tier exists; a direct catalogue call gets the inventory envelope."
+    },
+    {
+      "name": "sentinel_setup",
+      "verdict": "ported",
+      "surface": "flat standalone + catalogue executor",
+      "model_visible": true,
+      "python_anchors": [
+        "core/framework/agent_loop/internals/sentinel_tool.py:94",
+        "core/framework/agent_loop/agent_loop.py:1597"
+      ],
+      "go_anchors": [
+        "go_hive/go-hive/internal/sentinel/sentinel_tool.go:44",
+        "go_hive/go-hive/internal/sentinel/sentinel_tool.go:73",
+        "go_hive/go-hive/internal/cli/sentinel_setup_tool.go:30",
+        "go_hive/go-hive/internal/cli/tool_surface_flat.go:177"
+      ],
+      "evidence": [
+        "internal/cli/sentinel_setup_tool_test.go::TestSentinelSetupToolDefMatchesFrozenSurface",
+        "internal/cli/sentinel_setup_tool_test.go::TestSentinelSetupExecutesThroughFlatSurface",
+        "internal/sentinel/sentinel_tool_test.go::TestSentinelSetupHelpIsDefaultAndVerbatim"
+      ],
+      "note": "Queen-facing only; stays out of the live registry so the colony worker pool never sees it."
+    },
+    {
+      "name": "stop_playbook",
+      "verdict": "ported",
+      "surface": "lifecycle registry + flat lazy layer",
+      "model_visible": true,
+      "python_anchors": [
+        "core/framework/tools/playbook_tools.py:709",
+        "core/framework/tools/playbook_tools.py:724"
+      ],
+      "go_anchors": [
+        "go_hive/go-hive/internal/colony/playbook_tools.go:126",
+        "go_hive/go-hive/internal/colony/playbook_tools.go:156",
+        "go_hive/go-hive/internal/cli/session_tools.go:234",
+        "go_hive/go-hive/internal/cli/session_tools.go:524"
+      ],
+      "evidence": [
+        "internal/cli/queen_lifecycle_runtime_contract_test.go::TestQueenLifecycleRuntimeSchemasMatchFrozenContract",
+        "internal/cli/tool_surface_flat_test.go::TestFlatSurfaceExecutionRoutes"
+      ],
+      "note": "Routes onto the runner's stop action."
+    },
+    {
+      "name": "stop_worker",
+      "verdict": "ported",
+      "surface": "lifecycle registry (colony-phase gated)",
+      "model_visible": true,
+      "python_anchors": [
+        "core/framework/tools/queen_lifecycle_tools.py:1309",
+        "core/framework/tools/queen_lifecycle_tools.py:1353"
+      ],
+      "go_anchors": [
+        "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:42",
+        "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:162",
+        "go_hive/go-hive/internal/cli/session_tools_queen_lifecycle.go:51"
+      ],
+      "evidence": [
+        "internal/cli/tool_residual_contract_test.go::TestColonyPhaseDescriptionsMatchPythonContract",
+        "internal/cli/queen_lifecycle_runtime_contract_test.go::TestQueenLifecycleRuntimeSchemasMatchFrozenContract"
+      ],
+      "note": "Cancels playbook loops and every queued/live worker through the stop cascade."
+    },
+    {
+      "name": "suggest_colony",
+      "verdict": "ported",
+      "surface": "synthetic / agent-loop colony dispatch (independent phase only)",
+      "model_visible": true,
+      "python_anchors": [
+        "core/framework/agent_loop/internals/synthetic_tools.py:250",
+        "core/framework/agent_loop/agent_loop.py:5076",
+        "core/framework/agents/queen/nodes/__init__.py:49"
+      ],
+      "go_anchors": [
+        "go_hive/go-hive/internal/agentloop/colony_dispatch.go:33",
+        "go_hive/go-hive/internal/agentloop/colony_dispatch.go:101",
+        "go_hive/go-hive/internal/server/phase_tool_surface.go:159",
+        "go_hive/go-hive/internal/cli/tool_surface_flat.go:204"
+      ],
+      "evidence": [
+        "internal/agentloop/colony_dispatch_test.go::TestSuggestColonySuccessParksWithPayload",
+        "internal/server/chat_colony_dispatch_test.go::TestSuggestColonyParksAndEmitsDMVariant",
+        "internal/server/chat_colony_dispatch_test.go::TestToolsForTurnAdvertisesSuggestColonyOnlyInIndependentPhase",
+        "internal/cli/tool_availability_classification_test.go::TestPythonOnlyAndLiveUncapturedToolAvailability"
+      ],
+      "note": "The loop intercepts it and parks the turn with the colony payload; a direct catalogue call now returns the loop_owned_tool envelope instead of the old false not_implemented claim."
+    }
+  ],
+  "commands": [
+    "go test ./internal/cli -run 'TestToolContractFreeze' -v",
+    "go test ./internal/cli -run 'TestFlatSurface|TestSentinelSetup|TestQueenLifecycleRuntimeSchemas|TestColonyPhaseDescriptions|TestToolContractParity|TestLiveRecheck|TestPythonOnlyAndLiveUncapturedToolAvailability' -count=1",
+    "go test ./internal/agentloop ./internal/server ./internal/tools/integrations ./internal/tools -count=1",
+    "python3 go_hive/scripts/freeze_tool_contract.py check",
+    "python3 go_hive/scripts/gen_tool_contract_parity.py --check (if supported) or git diff --exit-code internal/cli/tool_contract_parity.json"
+  ]
+}

@@ -76,6 +76,14 @@ VERDICTS: dict[str, dict[str, str]] = {
         "verdict": "兼容",
         "note": "Run lifecycle log: Python appends (host/execution_manager.py) and discovers (agents/discovery.py); Go reads it in agents/discovery.go but does not append (its chat turns have no graph run_id, and its worker dirs are worker_* which Python's session_ filter excludes). One-way read compatibility is documented and tested; no conversion exists.",
     },
+    "log.jsonl": {
+        "verdict": "兼容",
+        "note": "Memory/soul scope change log (Python agents/queen/memory_log.py + soul.py; Go internal/memory/memory_log.go + internal/soul/store.go). Both sides append one JSON object per line to the same per-scope path; the Go hit lives outside the contract's narrower scan roots.",
+    },
+    "tool_logs.jsonl": {
+        "verdict": "兼容",
+        "note": "L3 runtime step log at <session>/logs/tool_logs.jsonl (Python tracker/runtime_log_store.py + storage/session_store.py; Go internal/runtimelogs/runtime_log_store.go + internal/server/queen_worker_monitoring.go). Same path/schema on both sides; field-level evidence in docs/runtime-logs-compat/diff.json.",
+    },
     "user_report.json": {
         "verdict": "兼容",
         "note": "User-facing session report, both sides (Python server/_session_report.py; Go internal/sessionreport).",

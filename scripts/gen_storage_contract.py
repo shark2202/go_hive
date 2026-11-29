@@ -328,6 +328,21 @@ CODE_CLASSES = [
         "code_refs": ["framework/server/routes_mcp.py", "internal/mcpregistry"],
         "fields_note": "Registry JSON; no schema class on either side beyond dict passthrough.",
     },
+    {
+        "name": "runtime_logs",
+        "path_glob": "<storage_root>/sessions/<session_id>/logs/{summary.json,details.jsonl,tool_logs.jsonl}",
+        "evidence": "dual-run field-level diff, docs/runtime-logs-compat/diff.json (7 documents, 0 differences) + cross-read.json",
+        "code_refs": [
+            "framework/tracker/runtime_log_store.py (RuntimeLogStore: session/legacy dirs, JSONL append, atomic summary)",
+            "framework/tracker/runtime_logger.py (RuntimeLogger: start_run/log_step/log_node_complete/end_run)",
+            "framework/tracker/runtime_log_schemas.py (RunSummaryLog/NodeDetail/NodeStepLog/ToolCallLog)",
+            "internal/runtimelogs/runtime_log_store.go",
+            "internal/runtimelogs/runtime_logger.go",
+            "internal/runtimelogs/runtime_log_schemas.go",
+            "internal/server/chat_runtime.go (host wiring: StartRun at construction, EndRun at Close)",
+        ],
+        "fields_note": "L1 summary.json 15 fields; L2 details.jsonl 21 fields; L3 tool_logs.jsonl 17 fields plus 7-field tool_calls[] entries. Key order = Pydantic declaration order. OTel trace_id/execution_id empty unless a trace context is set; span_id is a random 16-hex id per record. Compared by docs/runtime-logs-compat/diff.json.",
+    },
 ]
 
 

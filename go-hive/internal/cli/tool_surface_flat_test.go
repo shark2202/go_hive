@@ -336,10 +336,10 @@ func TestFlatSurfaceGroupedSwitch(t *testing.T) {
 // TestFlatSurfaceExecutionRoutes checks that the flat names execute through
 // the existing implementations: the playbook-control trio maps onto the
 // run_playbook actions (with the actionable no-colony error, not an unknown
-// tool), credentials serves its help/attach actions instead of failing, and
-// the one remaining unported name answers with an explicit not_implemented
-// envelope instead of failing silently. sentinel_setup has its own execution
-// route now — see TestSentinelSetupExecutesThroughFlatSurface.
+// tool), credentials serves its help/attach actions instead of failing,
+// collect_result and suggest_colony are loop-dispatched and answer with the
+// loop-owned envelope instead of a false not_implemented. sentinel_setup has
+// its own execution route — see TestSentinelSetupExecutesThroughFlatSurface.
 //
 // Parity-exempt: routing check over the frozen contract; the actions it maps
 // onto are covered by their own parity tests.
@@ -365,8 +365,14 @@ func TestFlatSurfaceExecutionRoutes(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s: unexpected error %v", name, err)
 		}
-		if !isError || !strings.Contains(content, "not_implemented") {
-			t.Fatalf("%s: want a not_implemented envelope, got isError=%v content=%s", name, isError, content)
+		if !isError || !strings.Contains(content, "loop_owned_tool") {
+			t.Fatalf("%s: want a loop_owned_tool envelope, got isError=%v content=%s", name, isError, content)
+		}
+		if strings.Contains(content, "not_implemented") {
+			t.Fatalf("%s: stale not-implemented claim: %s", name, content)
+		}
+		if !strings.Contains(content, "agent loop") || !strings.Contains(content, "independent") {
+			t.Fatalf("%s: envelope must point at the loop dispatch and phase: %s", name, content)
 		}
 	}
 

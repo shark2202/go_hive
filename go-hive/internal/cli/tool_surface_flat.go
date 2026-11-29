@@ -202,8 +202,12 @@ func (c *sessionToolCatalogue) executeFlatSurfaceTool(ctx context.Context, name 
 		content, isError := tools.ExecuteCredentialsToolForSession(c.home.Root, sessionID, c.root, input)
 		return content, isError, true
 	case "suggest_colony":
+		// The agent loop's colony-dispatch intercept consumes suggest_colony
+		// before dispatch ever reaches the catalogue. Reaching this route means
+		// no loop is in the path (a direct catalogue call), so answer with the
+		// loop-owned explanation instead of claiming the tool is not ported.
 		return tools.PythonJSONDumps(map[string]any{
-			"error":   "not_implemented",
+			"error":   "loop_owned_tool",
 			"tool":    name,
 			"message": toolcatalog.NotImplementedMessage(name),
 		}), true, true

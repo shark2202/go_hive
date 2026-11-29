@@ -1,12 +1,10 @@
 package colony
 
 import (
-	"os"
 	"path/filepath"
-	"strconv"
-	"strings"
 
 	"github.com/shark2202/go_hive/go-hive/internal/agentloop"
+	"github.com/shark2202/go_hive/go-hive/internal/pyenv"
 )
 
 // overseerLoopConfig is the persistent overseer's loop profile. The overseer
@@ -19,7 +17,7 @@ import (
 // Parity: core/framework/server/queen_orchestrator.py::_queen_loop (HIVE_MAX_ITER)
 func overseerLoopConfig(storagePath string) agentloop.LoopConfig {
 	config := agentloop.ColonyQueenLoopConfig()
-	if cap, ok := colonyEnvPositiveInt("HIVE_MAX_ITER"); ok {
+	if cap, ok := hiveMaxIterCap(); ok {
 		config.MaxIterations = cap
 	}
 	// Upstream builds the queen loop with spillover_dir=queen_dir/data; the
@@ -31,16 +29,17 @@ func overseerLoopConfig(storagePath string) agentloop.LoopConfig {
 	return config
 }
 
-// colonyEnvPositiveInt reads a positive integer environment override. It
-// mirrors the server's envPositiveInt: unset, empty, non-numeric and
-// non-positive values all report absent.
-func colonyEnvPositiveInt(name string) (int, bool) {
-	raw, ok := os.LookupEnv(name)
-	if !ok {
-		return 0, false
-	}
-	value, err := strconv.Atoi(strings.TrimSpace(raw))
-	if err != nil || value <= 0 {
+// hiveMaxIterCap reads HIVE_MAX_ITER with upstream's `.isdigit()` gate: only a
+// non-empty run of decimal digits settles, with no whitespace trim and no sign.
+// A parsed value must still be positive: the Go loop configs treat <=0 as
+// "unset" and keep their autonomous default, while upstream's isdigit path
+// would accept "0" literally. Zero is therefore a registered residual
+// (go_hive/contracts/env-vars.json, p0_residuals), not a silently accepted cap.
+//
+// Parity: core/framework/server/queen_orchestrator.py::_queen_loop (HIVE_MAX_ITER)
+func hiveMaxIterCap() (int, bool) {
+	value, ok := pyenv.DigitsInt("HIVE_MAX_ITER")
+	if !ok || value <= 0 {
 		return 0, false
 	}
 	return value, true

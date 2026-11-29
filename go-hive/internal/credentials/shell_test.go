@@ -126,6 +126,10 @@ func TestShellConfigCandidates(t *testing.T) {
 }
 
 // Parity-exempt: HIVE_DESKTOP_MODE gating of shell reads has no Python test.
+// The only live Python gate is `os.environ.get("HIVE_DESKTOP_MODE") == "1"`
+// (core/framework/credentials/key_storage.py::_read_from_shell_config); the
+// module constant `config.DESKTOP_MODE = bool(...)` has no consumer. Go keeps
+// the live gate exactly.
 func TestShellDesktopModeStillReadableAtShellLayer(t *testing.T) {
 	home := shellHome(t)
 	if err := os.WriteFile(filepath.Join(home, ".zshrc"), []byte("export ADEN_API_KEY=\"x\"\n"), 0o644); err != nil {
@@ -134,8 +138,14 @@ func TestShellDesktopModeStillReadableAtShellLayer(t *testing.T) {
 	if got := readFromShellConfig("ADEN_API_KEY"); got != "x" {
 		t.Fatalf("shell read = %q", got)
 	}
-	t.Setenv("HIVE_DESKTOP_MODE", "1")
-	if got := readFromShellConfig("ADEN_API_KEY"); got != "" {
-		t.Fatalf("desktop mode read shell config: %q", got)
+	for _, value := range []string{"1", "01", "true"} {
+		t.Setenv("HIVE_DESKTOP_MODE", value)
+		got := readFromShellConfig("ADEN_API_KEY")
+		if value == "1" && got != "" {
+			t.Fatalf("HIVE_DESKTOP_MODE=1 read shell config: %q", got)
+		}
+		if value != "1" && got != "x" {
+			t.Fatalf("HIVE_DESKTOP_MODE=%q read shell config = %q, want the shell value", value, got)
+		}
 	}
 }

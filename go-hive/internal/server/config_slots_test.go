@@ -343,9 +343,10 @@ func TestSectionAPIKeyUsesTheProviderEnvVar(t *testing.T) {
 	}
 }
 
-// TestHiveMaxIterCapsTheQueenLoop pins HIVE_MAX_ITER: a positive integer caps
-// the queen's reply loop; unset, non-numeric and non-positive values keep the
-// queen profile's 999_999 autonomous default.
+// TestHiveMaxIterCapsTheQueenLoop pins HIVE_MAX_ITER: upstream accepts the
+// override only when the raw value is all digits, so a positive value caps the
+// queen's reply loop while whitespace, a sign, non-positive values, garbage
+// and unset keep the queen profile's 999_999 autonomous default.
 //
 // Parity-exempt: upstream's HIVE_MAX_ITER read lives inline in
 // queen_orchestrator and has no test of its own.
@@ -357,6 +358,10 @@ func TestHiveMaxIterCapsTheQueenLoop(t *testing.T) {
 	if got := chatLoopConfig(t.TempDir(), home.Root, "").MaxIterations; got != 3 {
 		t.Fatalf("MaxIterations = %d, want the env cap 3", got)
 	}
+	t.Setenv("HIVE_MAX_ITER", "003")
+	if got := chatLoopConfig(t.TempDir(), home.Root, "").MaxIterations; got != 3 {
+		t.Fatalf("MaxIterations = %d, want the env cap 3 from 003", got)
+	}
 	// The fallback is the queen profile's 999_999, not DefaultLoopConfig's 50:
 	// the old base made a normal DM queen stop at 50 inner turns.
 	if err := os.Unsetenv("HIVE_MAX_ITER"); err != nil {
@@ -365,7 +370,7 @@ func TestHiveMaxIterCapsTheQueenLoop(t *testing.T) {
 	if got, want := chatLoopConfig(t.TempDir(), home.Root, "").MaxIterations, agentloop.QueenLoopConfig().MaxIterations; got != want {
 		t.Fatalf("unset HIVE_MAX_ITER gave MaxIterations %d, want the queen default %d", got, want)
 	}
-	for _, value := range []string{"", "  ", "abc", "0", "-2"} {
+	for _, value := range []string{"", "  ", " 3 ", "+3", "abc", "0", "-2"} {
 		t.Setenv("HIVE_MAX_ITER", value)
 		if got, want := chatLoopConfig(t.TempDir(), home.Root, "").MaxIterations, agentloop.QueenLoopConfig().MaxIterations; got != want {
 			t.Fatalf("HIVE_MAX_ITER=%q gave MaxIterations %d, want the queen default %d", value, got, want)

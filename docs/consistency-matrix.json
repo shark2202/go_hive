@@ -44,20 +44,20 @@
       {
         "id": "artifact:env-vars",
         "path": "go_hive/contracts/env-vars.json",
-        "sha256": "bed743cbb359ced8d803a15aa10fbfe7defe8044fbd7d419cc1febb5cb490d75",
-        "bytes": 181056
+        "sha256": "733082a22b39fef3cf07ee83ed94342b9fd6722c3e44d0f8749cea672eb27c88",
+        "bytes": 190005
       },
       {
         "id": "artifact:config-keys",
         "path": "go_hive/contracts/config-keys.json",
-        "sha256": "4a6e900751c2246dabc90f8ca0776defb6ca5cc625f59001792ede2a2643fb29",
-        "bytes": 148259
+        "sha256": "dac8dd15265b2e2c8ab3c3cf21c7fb8bcd132989dfa4097e0617d3ffc7b184db",
+        "bytes": 148807
       },
       {
         "id": "artifact:tool-definitions",
         "path": "go_hive/contracts/tool-definitions.json",
-        "sha256": "283115647283d01ef53bd74fa78bda8e3da16dcd1865120e7da63a7ff94d6ff8",
-        "bytes": 561723
+        "sha256": "4c29d876e8957db2779a0904ec66de1486f70714e94fd5a9ce2f5c23441d28fb",
+        "bytes": 562404
       },
       {
         "id": "artifact:builtin-skills",
@@ -68,8 +68,8 @@
       {
         "id": "artifact:coverage-registry",
         "path": "go_hive/docs/coverage-registry.json",
-        "sha256": "5ba10200b2dcea83143abe05380c0278df2ad67bc91963c742322664158d5322",
-        "bytes": 93523
+        "sha256": "e1474ef2b1c979de1a6f08214cc584023408033a9cde442a8df263d75ef6aefd",
+        "bytes": 106718
       },
       {
         "id": "artifact:integration-coverage",
@@ -133,7 +133,17 @@
     },
     "behavior": {
       "events": {
+        "emitter_gap_categories": {
+          "graph_era": 3,
+          "no_producer": 5,
+          "reference_unreachable": 1,
+          "synthetic_sse": 2,
+          "true_gap": 0
+        },
         "emitter_missing": 11,
+        "emitter_missing_classified": 11,
+        "emitter_missing_product": 0,
+        "emitter_missing_product_events": [],
         "frontend_missing": 2,
         "go": 77,
         "go_const_only": 1,
@@ -4448,7 +4458,7 @@
       "reference": 90,
       "target": 127,
       "status": "partial",
-      "detail": "common 84 · py-only 6 · go-only 43 · status {'aligned': 68, 'default_and_parse_differ': 1, 'go_only': 10, 'literal_only': 43, 'parse_differs': 5, 'python_only': 6}",
+      "detail": "common 84 · py-only 6 · go-only 43 · status {'aligned': 69, 'go_only': 10, 'literal_only': 43, 'parse_differs': 5, 'python_only': 6}",
       "source": "go_hive/contracts/env-vars.json",
       "trace_id": "contract:env",
       "evidence_refs": [
@@ -4535,7 +4545,17 @@
       "ported": 239
     },
     "events": {
+      "emitter_gap_categories": {
+        "graph_era": 3,
+        "no_producer": 5,
+        "reference_unreachable": 1,
+        "synthetic_sse": 2,
+        "true_gap": 0
+      },
       "emitter_missing": 11,
+      "emitter_missing_classified": 11,
+      "emitter_missing_product": 0,
+      "emitter_missing_product_events": [],
       "frontend_missing": 2,
       "go": 77,
       "go_const_only": 1,
@@ -5020,22 +5040,22 @@
       "id": "artifact:env-vars",
       "kind": "artifact",
       "path": "go_hive/contracts/env-vars.json",
-      "sha256": "bed743cbb359ced8d803a15aa10fbfe7defe8044fbd7d419cc1febb5cb490d75",
-      "bytes": 181056
+      "sha256": "733082a22b39fef3cf07ee83ed94342b9fd6722c3e44d0f8749cea672eb27c88",
+      "bytes": 190005
     },
     {
       "id": "artifact:config-keys",
       "kind": "artifact",
       "path": "go_hive/contracts/config-keys.json",
-      "sha256": "4a6e900751c2246dabc90f8ca0776defb6ca5cc625f59001792ede2a2643fb29",
-      "bytes": 148259
+      "sha256": "dac8dd15265b2e2c8ab3c3cf21c7fb8bcd132989dfa4097e0617d3ffc7b184db",
+      "bytes": 148807
     },
     {
       "id": "artifact:tool-definitions",
       "kind": "artifact",
       "path": "go_hive/contracts/tool-definitions.json",
-      "sha256": "283115647283d01ef53bd74fa78bda8e3da16dcd1865120e7da63a7ff94d6ff8",
-      "bytes": 561723
+      "sha256": "4c29d876e8957db2779a0904ec66de1486f70714e94fd5a9ce2f5c23441d28fb",
+      "bytes": 562404
     },
     {
       "id": "artifact:builtin-skills",
@@ -5048,8 +5068,8 @@
       "id": "artifact:coverage-registry",
       "kind": "artifact",
       "path": "go_hive/docs/coverage-registry.json",
-      "sha256": "5ba10200b2dcea83143abe05380c0278df2ad67bc91963c742322664158d5322",
-      "bytes": 93523
+      "sha256": "e1474ef2b1c979de1a6f08214cc584023408033a9cde442a8df263d75ef6aefd",
+      "bytes": 106718
     },
     {
       "id": "artifact:integration-coverage",

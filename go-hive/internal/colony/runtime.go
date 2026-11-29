@@ -702,11 +702,13 @@ func (r *ColonyRuntime) enableWorkerEventLogs() {
 }
 
 // splitWorkerEventsEnabled reads HIVE_SPLIT_WORKER_EVENTS with upstream's
-// allow-list: only 1/true/yes (case-insensitive) enable the split.
+// allow-list: only 1/true/yes (case-insensitive) enable the split. Upstream
+// lower-cases the raw value without trimming, so " true " does not opt in;
+// keep the same accept rule instead of normalising operator whitespace.
 //
 // Parity: core/framework/host/colony_runtime.py (HIVE_SPLIT_WORKER_EVENTS)
 func splitWorkerEventsEnabled() bool {
-	switch strings.ToLower(strings.TrimSpace(os.Getenv("HIVE_SPLIT_WORKER_EVENTS"))) {
+	switch strings.ToLower(os.Getenv("HIVE_SPLIT_WORKER_EVENTS")) {
 	case "1", "true", "yes":
 		return true
 	}

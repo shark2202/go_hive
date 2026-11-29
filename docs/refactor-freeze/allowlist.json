@@ -2,6 +2,10 @@
  "note": "Intentional frozen-surface changes for structural refactors. Each entry names the artifact and why the digest is expected to move; anything not listed fails refactor_freeze.sh compare. Keep this list short and delete entries once the baseline is re-captured.",
  "allowed": [
   {
+   "path": "go_hive/contracts/cli-surface.json",
+   "reason": "cli 结构拆分（2026-11-28 phase 3）：browser 命令族从 internal/cli/browser_cli.go 移入 internal/cli/browsercli/browser_cli.go，cli-surface.json 仅同步 alignment.note 的路径字符串；CLI 路由/flags/usage 未变，C11 的 hive 47/47 与 hive-browser 27/27 仍通过。"
+  },
+  {
    "path": "contracts/module-inventory.json",
    "reason": "integrations-structure-p1 + qmail-split：Registry 从 integrations/integration.go:114 移到 integrationkit/registry.go:127（内核下沉），且 qmail 拆为 queenmail/claudecode 后 15 处 go_counterpart/basis/evidence 路径刷新；271 条登记、状态与映射语义不变。2026-11-22 mem-notes-log：memory_log.py 与 recall_selector.py unported→ported（新增 internal/memory/memory_log.go、recall.go 年龄改 confirmed 口径，ported 202→204、unported 54→52），config.py/routes_config.py 的 go_counterparts 增列 config_memory.go，reflection_agent.py 主 counterpart 随 _execute_tool 注解切到 reflection.go（原 chat_runtime.go 仍在列表）；机械重生成，仅归类与路径刷新。"
   },

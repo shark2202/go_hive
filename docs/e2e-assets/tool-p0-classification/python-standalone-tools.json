@@ -1,0 +1,275 @@
+{
+ "captured_at_utc": "2026-11-29T16:32:04Z",
+ "repo": "/Users/mac/hive/.wt/lane-tools-p0",
+ "python_version": null,
+ "go_manifest": "go_hive/go-hive/internal/cli/tool_surface_flat.json",
+ "comparison": {
+  "ask_user": {
+   "in_go_flat_surface": true,
+   "description_equal": true,
+   "schema_equal": true
+  },
+  "collect_result": {
+   "in_go_flat_surface": true,
+   "description_equal": true,
+   "schema_equal": true
+  },
+  "credentials": {
+   "in_go_flat_surface": true,
+   "description_equal": true,
+   "schema_equal": true
+  },
+  "search_tools": {
+   "in_go_flat_surface": true,
+   "description_equal": true,
+   "schema_equal": true
+  },
+  "sentinel_setup": {
+   "in_go_flat_surface": true,
+   "description_equal": true,
+   "schema_equal": true
+  },
+  "suggest_colony": {
+   "in_go_flat_surface": true,
+   "description_equal": true,
+   "schema_equal": true
+  }
+ },
+ "tools": {
+  "ask_user": {
+   "description": "Use this tool when you need to ask the user questions during execution. Reach for it when:\n\n- The task is ambiguous and the user needs to choose an approach\n- You need missing information to continue\n- You want approval before taking a meaningful action\n- A decision has real trade-offs the user should weigh in on\n- You want post-task feedback, or to offer saving a skill or updating memory\n\nUsage notes:\n- Users will always be able to select \"Other\" to provide custom text input, so do not include catch-all options like \"Other\" or \"Something else\" yourself.\n- Each option is a plain string. Do NOT wrap options in `{\"label\": \"...\"}` or `{\"value\": \"...\"}` objects — pass the raw choice text directly, e.g. `\"Email\"`, not `{\"label\": \"Email\"}`.\n- If you recommend a specific option, make that the first option in the list and append \" (Recommended)\" to the end of its text.\n- Call this tool whenever you need the user's response.\n- The prompt field must be plain text only.\n- Do not include XML, pseudo-tags, or inline option lists inside prompt.\n- Omit options only when the question truly requires a free-form response the user must type out, such as describing an idea or pasting an error message.\n- Do not repeat the questions in your normal text response. The widget renders them, so keep any surrounding text to a brief intro only.\nExample — single question with options:\n{\"questions\": [{\"id\": \"next\", \"prompt\": \"What would you like to do?\", \"options\": [\"Build a new agent (Recommended)\", \"Modify existing agent\", \"Run tests\"]}]}\n\nExample — batch:\n{\"questions\": [\n  {\"id\": \"scope\", \"prompt\": \"What scope?\", \"options\": [\"Full\", \"Partial\"]},\n  {\"id\": \"format\", \"prompt\": \"Output format?\", \"options\": [\"PDF\", \"CSV\", \"JSON\"]},\n  {\"id\": \"details\", \"prompt\": \"Any special requirements?\"}\n]}\n\nExample — free-form (queen only):\n{\"questions\": [{\"id\": \"idea\", \"prompt\": \"Describe the agent you want to build.\"}]}\n",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "questions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "description": "List of questions to present to the user.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "description": "Short identifier for this question (used in the response)."
+        },
+        "prompt": {
+         "type": "string",
+         "description": "The question text shown to the user."
+        },
+        "options": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "2-3 predefined choices as plain strings (e.g. [\"Yes\", \"No\", \"Maybe\"]). Do NOT wrap items in {\"label\": \"...\"} or {\"value\": \"...\"} objects — pass the raw choice text directly. The UI appends an 'Other' free-text input automatically, so don't include catch-all options. Omit only when the user must type a free-form answer.",
+         "minItems": 2,
+         "maxItems": 3
+        }
+       },
+       "required": [
+        "id",
+        "prompt"
+       ]
+      }
+     }
+    },
+    "required": [
+     "questions"
+    ]
+   },
+   "source": "python:ask_user:request_layer"
+  },
+  "collect_result": {
+   "description": "Fetch the result of a tool that is running in the background — one that returned {\"status\":\"started\",\"handle\":\"bg_…\"}. Pass that handle. It waits until the work is done and returns the real result. If a new message for you arrives first it returns {\"status\":\"pending\"} at once, so you can answer it; call this again to go back to waiting. This is how you retrieve image_generate and slow terminal_exec results. If the result contains auto_backgrounded=true and job_id, the command is still a terminal job: use terminal_job_logs(job_id, wait_until_exit=true) for its final output/status, or terminal_job_manage to stop it.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "handle": {
+      "type": "string",
+      "description": "The handle from the backgrounded call (e.g. \"bg_1\")."
+     },
+     "wait_seconds": {
+      "type": "integer",
+      "description": "Stop waiting after this many seconds. Leave it out to wait until the work is done.",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "handle"
+    ]
+   },
+   "source": "python:collect_result:request_layer"
+  },
+  "credentials": {
+   "description": "Collect a new credential from the user via a secure form, or pin one to this session (a CLI-style tool; call with no arguments for usage). Actions: help, collect, attach, detach. To SEE what is connected or to USE a credential value in a script, run the `hive-cred` CLI in the terminal instead: `hive-cred browse --json`, `hive-cred inspect <id> --json`, `hive-cred token <id> --account <alias>`.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "help",
+       "collect",
+       "attach",
+       "detach"
+      ],
+      "description": "What to do. Defaults to \"help\", which returns full usage. Call help first if unsure."
+     },
+     "credential_id": {
+      "type": "string",
+      "description": "Logical credential / provider id (e.g. 'stripe', 'github'). Required for collect/attach/detach."
+     },
+     "account": {
+      "type": "string",
+      "description": "Account alias for multi-account providers (e.g. 'work'). Defaults to 'default'."
+     },
+     "title": {
+      "type": "string",
+      "description": "Optional form title for collect."
+     },
+     "instructions": {
+      "type": "string",
+      "description": "Optional help text shown above the collect form."
+     },
+     "fields": {
+      "type": "array",
+      "description": "Optional field specs for collect. Each: {name, label?, secret?, required?, placeholder?}.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "label": {
+         "type": "string"
+        },
+        "secret": {
+         "type": "boolean"
+        },
+        "required": {
+         "type": "boolean"
+        },
+        "placeholder": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "name"
+       ]
+      }
+     }
+    },
+    "required": []
+   },
+   "source": "python:credentials:request_layer"
+  },
+  "search_tools": {
+   "description": "Loads tool schemas so you can call them. Tools in the <searchable_tools> block of your system prompt are listed by name only — their schemas are not loaded, so they cannot be called until you load them here. Once loaded, a tool is callable on your next step exactly like an always-on tool, and stays loaded for the rest of the session.\n\nQuery forms:\n- \"inventory\" — report loaded, searchable, disabled, and unavailable tools without loading anything. Use before describing your capabilities.\n- \"select:name_a,name_b\" — load these exact tools by name (no limit). Preferred: the <searchable_tools> list already gives you the names, so pass all the ones this task needs in a single call.\n- \"send gmail email\" — keyword search; loads up to max_results best matches.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "\"select:name_a,name_b\" to load exact tools by name, or keywords to search."
+     },
+     "max_results": {
+      "type": "number",
+      "description": "Max tools a keyword search loads (default 5). Ignored by select:, which loads every name you pass.",
+      "default": 5
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "source": "python:search_tools:request_layer"
+  },
+  "sentinel_setup": {
+   "description": "Set up Sentinel notifications (Slack / Telegram) for a colony — the same actions the desktop Sentinel connector performs. Call with no args (or action=\"help\") for usage. Actions: help, status, store_token, detect_chat, configure, test. Use store_token to save a channel token you obtained (e.g. a Slack bot xoxb- / app-level xapp- token, or a Telegram bot token); detect_chat finds the Telegram chat id after the user messages the bot; configure sets the colony's channel + turns Sentinel on; test verifies a message lands. Tokens are stored encrypted; configure/test target the colony bound to this session unless you pass colony_id.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "help",
+       "status",
+       "store_token",
+       "detect_chat",
+       "configure",
+       "test"
+      ],
+      "description": "What to do. Defaults to \"help\", which returns full usage."
+     },
+     "provider": {
+      "type": "string",
+      "enum": [
+       "slack",
+       "slack_app",
+       "telegram"
+      ],
+      "description": "For store_token: which token. 'slack' = bot xoxb-, 'slack_app' = app-level xapp-, 'telegram' = bot token."
+     },
+     "token": {
+      "type": "string",
+      "description": "For store_token: the raw token value to store (kept encrypted)."
+     },
+     "channel": {
+      "type": "string",
+      "enum": [
+       "slack",
+       "telegram"
+      ],
+      "description": "For configure/test: the channel to deliver on."
+     },
+     "target": {
+      "type": "object",
+      "description": "For configure/test: destination. Slack: {\"channel\": \"C0123ABC\"}. Telegram: {\"chat_id\": \"123456789\"}."
+     },
+     "enabled": {
+      "type": "boolean",
+      "description": "For configure: turn Sentinel on (true) or off (false) for the colony."
+     },
+     "allowlist": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "For configure: sender ids allowed to reply and drive the colony."
+     },
+     "classify_after_seconds": {
+      "type": "number",
+      "description": "For configure: per-colony idle budget before escalating; omit to inherit the default."
+     },
+     "colony_id": {
+      "type": "string",
+      "description": "For configure/test: target colony's on-disk directory name. Defaults to the colony bound to this session."
+     }
+    },
+    "required": []
+   },
+   "source": "python:sentinel_setup:request_layer"
+  },
+  "suggest_colony": {
+   "description": "Propose forking this session into a colony. Call this when the current work needs parallelization, scheduling, background/recurring execution, or otherwise should outlive this chat. The frontend opens a 'Create Colony' popup pre-filled with this colony_id and the current queen auto-selected; the user reviews and confirms. On accept, this chat's conversation is compacted into the new colony's queen seed and this session locks — so make sure you've left the conversation in a self-contained state. On dismiss the chat continues normally. Do NOT call this for one-shot work the user wants finished in THIS chat — do that work yourself with your independent toolkit.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "colony_id": {
+      "type": "string",
+      "description": "Lowercase alphanumeric+underscore slug for the proposed colony (e.g. 'morning_hn_digest', 'fintech_competitor_research'). Pre-fills the popup's name field; the user can edit it before confirming."
+     },
+     "reason": {
+      "type": "string",
+      "description": "Optional one-sentence rationale shown in the popup — why parallel/persistent execution helps here. Be specific (e.g. '23 competitor profiles to research in parallel' rather than 'this is a lot of work')."
+     }
+    },
+    "required": [
+     "colony_id"
+    ]
+   },
+   "source": "python:suggest_colony:request_layer"
+  }
+ }
+}

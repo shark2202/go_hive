@@ -487,6 +487,18 @@ func TestBrowserStatusProbeTargetsBridgePort(t *testing.T) {
 	if got := bridgeStatusHostPort("http://127.0.0.1:19999"); got != "127.0.0.1:19999" {
 		t.Fatalf("URL override = %q", got)
 	}
+
+	// A malformed, non-positive or out-of-range HIVE_BRIDGE_PORT is ignored:
+	// upstream's int() would raise on garbage and would dial 0/negative/high
+	// ports, while every Go probe keeps its per-site default. Registered in
+	// contracts/env-vars.json (p0_residuals).
+	t.Setenv("HIVE_BROWSERBRIDGE_HTTP", "")
+	for _, value := range []string{"abc", "14829x", "0", "-1", "70000"} {
+		t.Setenv("HIVE_BRIDGE_PORT", value)
+		if got := defaultBridgeStatusAddrs(); len(got) != 2 || got[0] != "127.0.0.1:14830" || got[1] != "127.0.0.1:9230" {
+			t.Fatalf("HIVE_BRIDGE_PORT=%q addrs = %v, want the default pair", value, got)
+		}
+	}
 }
 
 // TestBrowserStatusProbesFallbackWhenPrimarySilent pins the fallback: when the

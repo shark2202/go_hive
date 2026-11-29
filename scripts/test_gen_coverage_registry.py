@@ -28,6 +28,27 @@ REGISTRY = load_generator()
 
 
 class CoverageRegistryTests(unittest.TestCase):
+    EMITTER_GAP_EVENTS = {
+        "credentials_required",
+        "execution_resurrected",
+        "goal_achieved",
+        "missed_triggers",
+        "session_snapshot",
+        "state_conflict",
+        "stream_started",
+        "stream_stopped",
+        "task_list_reattach_mismatch",
+        "task_list_reset",
+        "trigger_available",
+    }
+    EMITTER_GAP_CATEGORY_COUNTS = {
+        "synthetic_sse": 2,
+        "graph_era": 3,
+        "no_producer": 5,
+        "reference_unreachable": 1,
+        "true_gap": 0,
+    }
+
     def test_generate_is_deterministic(self):
         first = REGISTRY.generate()
         second = REGISTRY.generate()
@@ -59,6 +80,94 @@ class CoverageRegistryTests(unittest.TestCase):
             ),
             len(synthetic),
         )
+
+    def test_every_emitter_missing_event_has_one_category_and_evidence(self):
+        data = REGISTRY.generate()
+        missing = [row for row in data["events"] if row["go_const"] and not row["go_emitter"]]
+        self.assertEqual({row["name"] for row in missing}, self.EMITTER_GAP_EVENTS)
+        self.assertEqual(len(missing), 11)
+
+        classified_events = [entry["event"] for entry in REGISTRY.EVENT_EMITTER_GAP_CLASSIFICATIONS]
+        self.assertEqual(
+            len(classified_events),
+            len(set(classified_events)),
+            "classification table must not list an event twice",
+        )
+        self.assertEqual(set(classified_events), self.EMITTER_GAP_EVENTS)
+
+        for row in missing:
+            self.assertIn(row["emitter_gap_category"], REGISTRY.EVENT_GAP_CATEGORIES)
+            self.assertTrue(row["emitter_gap_evidence"].strip(), row["name"])
+            self.assertTrue(row["emitter_gap_rationale"].strip(), row["name"])
+            self.assertEqual(
+                row["emitter_gap_product"],
+                row["emitter_gap_category"] == "true_gap",
+                row["name"],
+            )
+
+        summary = data["summary"]["events"]
+        self.assertEqual(summary["emitter_gap_categories"], self.EMITTER_GAP_CATEGORY_COUNTS)
+        self.assertEqual(sum(summary["emitter_gap_categories"].values()), summary["emitter_missing"])
+        self.assertEqual(summary["emitter_missing"], 11)
+        self.assertEqual(summary["emitter_missing_classified"], 11)
+        self.assertEqual(summary["emitter_missing_product"], 0)
+        self.assertEqual(summary["emitter_missing_product_events"], [])
+
+    def test_true_gap_fails_and_classified_non_gap_is_not_a_product_gap(self):
+        true_gap = {
+            "name": "future_unclassified_event",
+            "go_const": True,
+            "go_emitter": False,
+            "emitter_gap_category": "true_gap",
+            "emitter_gap_evidence": "synthetic self-test",
+        }
+        self.assertEqual(len(REGISTRY.emitter_gap_gate([true_gap])), 1)
+        self.assertEqual(REGISTRY.emitter_gap_summary([true_gap])["emitter_missing_product"], 1)
+
+        classified = {
+            **true_gap,
+            "name": "session_snapshot",
+            "emitter_gap_category": "synthetic_sse",
+        }
+        self.assertEqual(REGISTRY.emitter_gap_gate([classified]), [])
+        summary = REGISTRY.emitter_gap_summary([classified])
+        self.assertEqual(summary["emitter_missing"], 1)
+        self.assertEqual(summary["emitter_missing_classified"], 1)
+        self.assertEqual(summary["emitter_missing_product"], 0)
+        self.assertEqual(summary["emitter_missing_product_events"], [])
+
+        unclassified = {
+            key: value
+            for key, value in true_gap.items()
+            if key != "emitter_gap_category"
+        }
+        self.assertEqual(len(REGISTRY.emitter_gap_gate([unclassified])), 1)
+        self.assertEqual(REGISTRY.emitter_gap_summary([unclassified])["emitter_missing_product"], 1)
+
+    def test_classification_rejects_duplicates_and_stale_entries(self):
+        duplicate = list(REGISTRY.EVENT_EMITTER_GAP_CLASSIFICATIONS)
+        duplicate.append(dict(REGISTRY.EVENT_EMITTER_GAP_CLASSIFICATIONS[0]))
+        with self.assertRaises(SystemExit):
+            REGISTRY.event_gap_classification_index(duplicate)
+
+        index = {
+            "session_snapshot": {
+                "category": "synthetic_sse",
+                "evidence": "test anchor",
+                "rationale": "test rationale",
+            }
+        }
+        stale_rows = [
+            {"name": "session_snapshot", "go_const": True, "go_emitter": True}
+        ]
+        errors = REGISTRY.validate_event_gap_classifications(index, stale_rows)
+        self.assertTrue(any("stale classification" in error for error in errors))
+
+    def test_markdown_reports_classified_emitter_gaps(self):
+        markdown = REGISTRY.render_markdown(REGISTRY.generate())
+        self.assertIn("product emitter gap", markdown)
+        for category in REGISTRY.EVENT_GAP_CATEGORIES:
+            self.assertIn(category, markdown)
 
     def test_known_gaps_cover_the_registered_findings(self):
         data = REGISTRY.generate()

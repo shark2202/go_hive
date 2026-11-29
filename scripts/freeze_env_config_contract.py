@@ -456,7 +456,7 @@ def norm_default(value):
 
 
 def compare(prec: dict, grec: dict) -> tuple[str, str]:
-    """Auto status + basis string. Curated overrides are applied by the caller."""
+    """Auto status + basis string; ENV_REVIEWED applies the hand-checked overrides."""
     py_reads = prec["prod_reads"]
     go_reads = grec["prod_reads"]
     if not py_reads and not go_reads:
@@ -492,208 +492,6 @@ def compare(prec: dict, grec: dict) -> tuple[str, str]:
     if kind_diff:
         return "parse_differs", f"python parse={py_kinds}; go parse={go_kinds}"
     return "aligned", f"defaults={pd or '(none)'} parse={py_kinds}"
-
-
-# Curated overrides where the auto comparison cannot see the semantics.
-# status basis: "curated"; note explains the evidence.
-CURATED: dict[str, dict] = {
-    "HIVE_HOME": {
-        "status": "aligned",
-        "note": "py: os.environ.get → Path(expanduser), fallback ~/.hive; go: hivehome.Resolve → abs path, fallback ~/.hive. go additionally expands to absolute path (upstream keeps relative Path()).",
-    },
-    "HIVE_DESKTOP_MODE": {
-        "status": "parse_differs",
-        "note": "py: bool(os.environ.get(...)) — any non-empty value incl. \"0\" is true; go reads the raw string and compares == \"1\" where used (credentials/keys.go). Empty vs \"0\" vs \"1\" semantics differ.",
-    },
-    "HIVE_API_KEY": {
-        "status": "aligned",
-        "note": "both treat it as a fallback API-key source; py reads at routes_config/queen defaults, go reads in loader/llm_config. Value semantics: non-empty wins.",
-    },
-    "HIVE_CREDENTIAL_KEY": {
-        "status": "aligned",
-        "note": "presence-only gate on both sides (encrypted credential store unavailable without it).",
-    },
-    "HIVE_ADAPTIVE_TOOL_BUDGET": {
-        "status": "aligned",
-        "note": "env wins over configuration.json over default(true); falsey = strip().lower() in (0,false,no,off); empty string falls through to config on both sides.",
-    },
-    "HIVE_EMAIL_SENDERS": {
-        "status": "aligned",
-        "note": "env > configuration.json > default(false); same deny-list parsing. Config is a bool; non-bool is ignored on both sides.",
-    },
-    "HIVE_STALL_CHECK": {
-        "status": "aligned",
-        "note": "env > configuration.json stall_check > default(false).",
-    },
-    "HIVE_MEMORY_TIMELINE": {
-        "status": "aligned",
-        "note": "env > configuration.json memory_timeline > default(false).",
-    },
-    "HIVE_RETENTION_*": {
-        "status": "parse_differs",
-        "note": "py: bool fields treat (0,false,no,'') as false and raise→warn on bad int (keeps file/default value); go maintenance.intEnv silently ignores bad ints. Empty string: py bool→false, int parse error→keep. go: LookupEnv present → f.env(v) with each field's own parser.",
-    },
-    "HIVE_BRIDGE_PORT": {
-        "status": "parse_differs",
-        "note": "py: int(os.environ.get(...,\"14829\")) at 4+ sites (raises on garbage); go: parses with fallback where read — verify each site's default/format before claiming byte parity.",
-    },
-    "HIVE_MICROCOMPACT_KEEP_RECENT": {
-        "status": "parse_differs",
-        "note": "py: reads raw and validates per-site; go envPositiveInt → <=0 or garbage falls back to default. Negative-value behavior may differ.",
-    },
-    "HIVE_MAX_VERBATIM_CLIENT_MSGS": {
-        "status": "parse_differs",
-        "note": "py: raw env → int with local semantics; go envPositiveIntPtr: garbage→default(40), <=0→nil (feature off), >0→value.",
-    },
-    "HIVE_TASK_LIST_ID": {
-        "status": "aligned",
-        "note": "non-empty override wins over session-derived id on both sides.",
-    },
-    "HIVE_MAX_ITER": {
-        "status": "python_only",
-        "note": "python queen_orchestrator caps the reply loop via HIVE_MAX_ITER; no go reader found.",
-    },
-    "HIVE_NO_FILE_LOG": {
-        "status": "python_only",
-        "note": "python observability.logging reads HIVE_NO_FILE_LOG; no go reader found.",
-    },
-    "HIVE_COMPACTION_DEBUG": {
-        "status": "python_only",
-        "note": "python compaction.py reads it; no go reader found.",
-    },
-    "HIVE_HISTORY_READ_WORKERS": {
-        "status": "python_only",
-        "note": "python routes_sessions reads it; no go reader found.",
-    },
-    "HIVE_SPLIT_WORKER_EVENTS": {
-        "status": "python_only",
-        "note": "python host/colony_runtime reads it; no go reader found.",
-    },
-    "HIVE_SENTINEL_LOG": {
-        "status": "python_only",
-        "note": "python sentinel/manager reads it; no go reader found.",
-    },
-    "HIVE_PLAYBOOK_FAST_GRACE": {
-        "status": "python_only",
-        "note": "python playbook_tools reads it; no go reader found.",
-    },
-    "HIVE_APP_VERSION": {
-        "status": "aligned",
-        "note": "both read a runtime-provided version override; go also uses internal/version + buildinfo.",
-    },
-    "HIVE_CLOUD_BASE": {
-        "status": "aligned",
-        "note": "trim+empty→nil/\"\" on both sides (cloud features disabled).",
-    },
-    "HIVE_CLOUD_JWT": {
-        "status": "aligned",
-        "note": "trim+empty→nil/\"\" on both sides.",
-    },
-    "HIVE_RUNTIME_KIND": {
-        "status": "aligned",
-        "note": "strip().lower(); \"cloud\" vs \"local\" (go: local default; py same).",
-    },
-    "HIVE_RUNTIME_ID": {
-        "status": "aligned",
-        "note": "strip(); empty falls back to E2B_SANDBOX_ID / persisted runtime_id on both sides.",
-    },
-    "HIVE_GCU_MEMTRACE": {
-        "status": "python_only",
-        "note": "platform difference: python gcu memtrace capture is a python-tools-only debug facility; the Go port's browser integration is the Go browser bridge (go_hive/browserbridge + internal/cli/browser_supervisor.go), which samples no GCU heap. Recorded in contracts/config-support-ledger.json.",
-    },
-    "HIVE_GCU_MEMTRACE_FILE": {
-        "status": "python_only",
-        "note": "python gcu memtrace only.",
-    },
-    "HIVE_GCU_MEMTRACE_FRAMES": {
-        "status": "python_only",
-        "note": "python gcu memtrace only.",
-    },
-    "HIVE_GCU_MEMTRACE_INTERVAL_S": {
-        "status": "python_only",
-        "note": "python gcu memtrace only.",
-    },
-    "HIVE_GCU_MEMTRACE_TOP": {
-        "status": "python_only",
-        "note": "python gcu memtrace only.",
-    },
-    "HIVE_GCU_SCREENSHOT_CONCURRENCY": {
-        "status": "python_only",
-        "note": "python gcu browser inspection only (bridge-side); not in the hive binary contract.",
-    },
-    "HIVE_BASH_PATH": {
-        "status": "aligned",
-        "note": "terminal shell override on both sides; value semantics: non-empty path.",
-    },
-    "HIVE_RIPGREP_PATH": {
-        "status": "aligned",
-        "note": "terminal search binary override on both sides.",
-    },
-    "HIVE_STORAGE_PATH": {
-        "status": "aligned",
-        "note": "attach/image/web-scrape storage root override on both sides; non-empty wins.",
-    },
-    "HIVE_LLM_BASE_URL": {
-        "status": "aligned",
-        "note": "OpenAI-compatible base override on both sides; go trims trailing '/' where used.",
-    },
-    "HIVE_MCP_CALL_RESULT_TIMEOUT": {
-        "status": "aligned",
-        "note": "seconds; garbage/<=0 falls back to 240s on both sides (py identical timeout constant).",
-    },
-    "HIVE_DEBUG_EVENTS": {
-        "status": "aligned",
-        "note": "on values: (1,true,full) or any non-empty except (0,false); matches on both sides.",
-    },
-    "HIVE_REQUEST_EXECUTOR_MAX": {
-        "status": "parse_differs",
-        "note": "py: int with fallback in server/app.py; go: strconv with fallback in server/app.go — verify bounds and negative handling at both sites.",
-    },
-    "HIVE_TOOL_EXECUTOR_WORKERS": {
-        "status": "parse_differs",
-        "note": "py and go both parse int workers; confirm garbage/negative semantics (py int() may raise/fallback; go Atoi fallback).",
-    },
-    "HIVE_DESKTOP_PARENT_PID": {
-        "status": "aligned",
-        "note": "presence used to detect desktop-spawned runtime on both sides.",
-    },
-    "HIVE_DESKTOP_TOKEN": {
-        "status": "aligned",
-        "note": "loopback bind guard / desktop auth token on both sides.",
-    },
-    "HIVE_DESKTOP_THEME": {
-        "status": "aligned",
-        "note": "chart theme override on both sides.",
-    },
-    "HIVE_CRED_LOG": {
-        "status": "aligned",
-        "note": "credential CLI log file path on both sides.",
-    },
-    "HIVE_REGISTRY_URL": {
-        "status": "aligned",
-        "note": "skills registry index URL override on both sides.",
-    },
-    "HIVE_QUEEN_MAIL_URL": {"status": "aligned", "note": "queen-mail MCP stdio client; same GET envs both sides."},
-    "HIVE_QUEEN_MAIL_TOKEN": {"status": "aligned", "note": "queen-mail MCP stdio client; same GET envs both sides."},
-    "HIVE_QUEEN_MAIL_FROM": {"status": "aligned", "note": "queen-mail MCP stdio client; same GET envs both sides."},
-    "HIVE_LIVE_API_BASE": {"status": "dev_eval", "note": "longmemeval live harness env (both sides, dev/eval scope)."},
-    "HIVE_LIVE_API_KEY": {"status": "dev_eval", "note": "longmemeval live harness env."},
-    "HIVE_LIVE_MODEL": {"status": "dev_eval", "note": "longmemeval live harness env."},
-    "HIVE_LME_RESUME": {"status": "dev_eval", "note": "longmemeval harness (python side lives in core/tests/e2e; go cmd/hive-longmemeval)."},
-    "HIVE_LME_RUN_DIR": {"status": "dev_eval", "note": "longmemeval harness."},
-    "HIVE_TIMELINE_BATCH": {"status": "aligned", "note": "timeline live batch size; both envInt defaults 3."},
-    "HIVE_TIMELINE_COOLDOWN": {"status": "aligned", "note": "seconds; both default 300 (go stores as Duration)."},
-    "HIVE_PAST_RECALL_TIMEOUT": {"status": "aligned", "note": "seconds; both default 3."},
-    "HIVE_MAX_PLAYBOOK_CONCURRENCY": {"status": "aligned", "note": "both default 32."},
-    "HIVE_DEFAULT_PLAYBOOK_CONCURRENCY": {"status": "aligned", "note": "both default 8."},
-    "HIVE_ACTIVE_WORKERS_SNAPSHOT_MAX": {"status": "aligned", "note": "both default 8."},
-    "HIVE_ACTIVE_WORKERS_TASK_MAX": {"status": "aligned", "note": "both default 80."},
-    "HIVE_COLONY_PARALLEL_COOLDOWN": {"status": "aligned", "note": "both default 4."},
-    "HIVE_COLONY_PARALLEL_MAX": {"status": "aligned", "note": "both default 4."},
-    "HIVE_MAX_CONCURRENT_WORKERS": {"status": "aligned", "note": "both default 4."},
-    "HIVE_ADAPTIVE_BUDGET_FLOOR": {"status": "aligned", "note": "both default 30."},
-    "HIVE_ADAPTIVE_BUDGET_MIN_SAMPLES": {"status": "aligned", "note": "both default 3."},
-}
 
 
 def _read_versions(root: Path) -> tuple[str, str, str]:
@@ -885,6 +683,9 @@ ENV_STATUS_NOTES = {
 
 # Names whose auto status needed a hand check (the Go fallback sits a few lines
 # below the os.Getenv call, so the extractor cannot always see the default).
+# The six P0 residuals land here with their final manifest status; the
+# reference/Go anchors, rationale and proving tests are in data.ENV_RESIDUALS
+# and are copied into env-vars.json.p0_residuals.
 ENV_REVIEWED = {
     "HIVE_ADAPTIVE_TOOL_BUDGET": ("aligned", "helper defaults true on both sides (colonyEnvBool/envFeatureFlag mirror _env_flag)."),
     "HIVE_CLOUD_BASE": ("aligned", "strip+empty -> disabled on both sides."),
@@ -897,8 +698,13 @@ ENV_REVIEWED = {
     "HIVE_REGISTRY_URL": ("aligned", "same default URL string in both trees."),
     "HIVE_REQUEST_EXECUTOR_MAX": ("aligned", "both default 32; invalid int keeps the default."),
     "HIVE_TOOL_EXECUTOR_WORKERS": ("aligned", "both default 64 and floor at 8."),
-    "HIVE_BRIDGE_PORT": ("parse_differs", "py int() raises at import on garbage; go parses per site and keeps the default. Per-site defaults (14829/9229) match upstream."),
-    "HIVE_DESKTOP_MODE": ("parse_differs", "py bool() treats \"0\" as true; go compares the raw string with \"1\" where it gates."),
+    # ---- P0 residual dispositions (see env-vars.json:p0_residuals) ----
+    "HIVE_SPLIT_WORKER_EVENTS": ("aligned", "both lower-case the raw value and enable only 1/true/yes; neither trims, so \" true \" stays off (the Go-only TrimSpace was removed)."),
+    "HIVE_MAX_ITER": ("parse_differs", "digits-only, no trim/sign on both sides; zero remains a registered residual because Go's LoopConfig treats <=0 as unset and keeps 999_999 while Python's isdigit gate configures a zero-iteration loop."),
+    "HIVE_BRIDGE_PORT": ("parse_differs", "registered: Python itself mixes 9229 (app.py) and 14829 (worker/queen-lifecycle/GCU) defaults and raises on garbage; Go probes HIVE_BRIDGE_PORT+1 (default 14830) with the legacy 9230 fallback, and every site ignores malformed/non-positive/out-of-range values (valid base 1..65534)."),
+    "HIVE_DESKTOP_MODE": ("parse_differs", "registered: Python's config.DESKTOP_MODE bool() (\"0\" true) has no consumer; the live gate is key_storage's == \"1\", which Go matches exactly."),
+    "HIVE_STORAGE_PATH": ("parse_differs", "registered path resolution: Python keeps whitespace-only values and does not expand ~; Go trims and expands so hand-run processes cannot create literal ~ / blank directories. Framework-injected values are absolute on both sides."),
+    "HIVE_PAST_RECALL_TIMEOUT": ("parse_differs", "registered reliability difference: both default 3s, but Python float() raises at import on garbage while Go falls back; the agentloop reader also treats non-positive values as unset."),
 }
 
 
@@ -992,6 +798,22 @@ def build_env_manifest(root: Path, py_occ: list[dict], go_occ: list[dict]) -> di
     for name, why in data.ENV_GO_PRODUCTION_ONLY:
         recommendations.append({"name": name, "priority": "document", "why": why, "direction": "keep go-only, document as extension"})
 
+    # The six P0 parse differences get an explicit disposition. Anchors on
+    # both sides are resolved here, so a moved reader is a hard failure.
+    residuals = []
+    for residual in data.ENV_RESIDUALS:
+        residuals.append(
+            {
+                "name": residual["name"],
+                "disposition": residual["disposition"],
+                "manifest_status": residual["manifest_status"],
+                "python": [resolve_evidence(root, e) for e in residual["py"]],
+                "go": [resolve_evidence(root, e) for e in residual["go"]],
+                "reason": residual["reason"],
+                "tests": residual.get("tests", []),
+            }
+        )
+
     return {
         "schema_version": SCHEMA_VERSION,
         "scanner": "go_hive/scripts/freeze_env_config_contract.py",
@@ -1030,6 +852,7 @@ def build_env_manifest(root: Path, py_occ: list[dict], go_occ: list[dict]) -> di
             "Python dev/eval vars (LongMemEval, core/tests) are excluded by the audit's production rule."
         ),
         "variables": variables,
+        "p0_residuals": residuals,
     }
 
 
@@ -1159,7 +982,7 @@ def build_doc(env: dict, cfg: dict) -> str:
         baseline_note = (
             f"与发布审计基线（Python {base['python']} / Go {base['go']} / 共有 {base['common']} / "
             f"Python 独有 {base['python_only']} / Go 独有 {base['go_only']}）相比，"
-            f"差额来自 {len(gained)} 个名字由 Python 独有转为共有：{_names(lane)} 由本车道新增 Go 读取点"
+            f"差额来自 {len(gained)} 个名字由 Python 独有转为共有：{_names(lane)} 由 config-env-align 车道新增 Go 读取点"
             + (f"，{_names(other)} 在审计提交之后、本车道之前已进入 Go 树" if other else "")
             + f"；Go 独有清单 {AUDIT_BASELINE['go_only']}→{AUDIT_EXPECTED['go_only']}（`HIVE_PYTHON` 新增、`HIVE_NETWORK_SCANNERS` 移除，另有审计后进入 Go 树的开发/评估变量）。"
         )
@@ -1188,17 +1011,21 @@ def build_doc(env: dict, cfg: dict) -> str:
         "`llm.api_keys` 以 `llm.KeyPool` 轮转并在 429 时停键；kimi 订阅运行时接通（`~/.kimi/config.toml` token + `https://api.kimi.com/coding`）。",
         "- 模型槽位状态收敛：`queen_llm.*`（8）、`worker_llm.*`（10）、`vision_fallback.*`（7）全部转 `aligned`（逐键读取点与热切换矩阵见 §2 与 `docs/configuration.md` §3.8）；"
         "`worker_llm.max_tokens` 增加读取点 `WorkerMaxTokens`（与上游 `get_worker_max_tokens` 同为无调用点）；"
-        "`channels.<name>.enabled` 由 `python_only` 变为 `go_partial`：字段按上游形状读取、写入时保留、GET /api/channels 形状不变，启用时 serve 启动打印「无渠道宿主、不会运行」的告警。",
-        "- 仍未对齐的残余（结构性理由 + 替代验证见 `contracts/config-support-ledger.json`）："
-        "`channels.<name>.enabled`（无渠道插件宿主，读到但不生效）；"
-        "`llm.antigravity_client_id` / `_secret` / `use_antigravity_subscription` 已随 Antigravity provider 移植转 wired（2026-11-22）。"
-        "`mcp.*` 4 键为逐项确认过的 Go 扩展（上游 MCP 来自 registry/`.mcp.json`，从不读 configuration.json 的 `mcp` 块）；"
-        "`created_at` 为安装器写入、两侧运行时都不读（Go 在配置写入时保留，见测试）。",
+        "`channels.<name>.enabled` 由 `python_only` 变为 `go_partial`：字段按上游形状读取、写入时保留、GET /api/channels 形状不变；Go 以子进程承载渠道（Go stdio 插件，或经内嵌 bridge 运行的 Python `hive.channels` entry point），进程边界差异见 §2.1。",
+        "- configuration 残余逐项分类：`channels.<name>.enabled` 为 `go_partial`（Go 按上游字段形状读取并以子进程承载：Go stdio 插件，或由 `entry_point` 显式命名的 Python `hive.channels` 插件经内嵌 bridge 运行；Python 按 section 名自动发现 entry point 的行为未实现，同时进程边界无法完全复刻 in-process ChannelHost：subscribe/set_title 的拒绝只记录日志、未在 configuration.json 出现的已安装 entry point 不列为 off）；"
+        "`mcp.enabled`、`mcp.namespace`、`mcp.timeout_seconds`、`mcp.servers` 4 键为已登记的 `go_only` Go 扩展"
+        "（上游 MCP 来自 registry/`.mcp.json`，从不读 configuration.json 的 `mcp` 块），不删除；"
+        "`created_at` 为 `unread`（安装器写入、两侧运行时都不读，不计为读取成功；Go 在配置写入时保留，见测试）。",
         "- 环境变量侧，env-verbatim-port 车道已把 `HIVE_TRACKER_WORKER_TOOL_CALLS`、`HIVE_HISTORY_READ_WORKERS`、"
         "`HIVE_NO_FILE_LOG`、`HIVE_COMPACTION_DEBUG`、`HIVE_ENABLE_LLM_LOGS`、`HIVE_SENTINEL_LOG`、"
         "`HIVE_PLAYBOOK_FAST_GRACE`、`HIVE_AGENT_NAME`（注入）与 6 个 `HIVE_RESOURCE_*` 接进 Go 运行时；"
         "剩余 Python 独有仅 GCU memtrace / GCU 截图并发（6 个名字），是显式平台差异，"
         "逐项理由与替代证据见 `contracts/config-support-ledger.json`。",
+        "- P0 env 六项残余的处置：`HIVE_SPLIT_WORKER_EVENTS` 已对齐（Go 去掉 trim）；其余五项为书面登记"
+        "（`HIVE_MAX_ITER` 的零值/非 ASCII 数字，`HIVE_BRIDGE_PORT` 的逐站点默认与非法值，"
+        "`HIVE_DESKTOP_MODE` 的死常量，`HIVE_STORAGE_PATH` 的路径归一化，"
+        "`HIVE_PAST_RECALL_TIMEOUT` 的非法值回退）。双方锚点与理由见 §1.3 与 "
+        "`env-vars.json.p0_residuals`。",
         "",
         "## 1. 环境变量核对（采用既有审计清单，独立复算）",
         "",
@@ -1249,6 +1076,24 @@ def build_doc(env: dict, cfg: dict) -> str:
             ["变量", "说明"],
         ),
         "",
+        "### 1.3 P0 解析差异处置（六个 env 残余）",
+        "",
+        "`aligned` 表示本车道已把 Go 生产代码对齐到 Python 基准；`registered` 表示有意保留并书面登记，"
+        "下表同时给出两侧锚点，锚点缺失时生成器直接失败。",
+        "",
+        _table(
+            [
+                [f"`{r['name']}`", r["disposition"], r["manifest_status"], _anchor(r["python"]), _anchor(r["go"])]
+                for r in env["p0_residuals"]
+            ],
+            ["变量", "处置", "manifest 状态", "Python 基准", "Go 读取点"],
+        ),
+        "",
+    ]
+    for residual in env["p0_residuals"]:
+        lines.append(f"- `{residual['name']}`（{residual['disposition']}）：{residual['reason']}")
+    lines.append("")
+    lines += [
         "## 2. configuration.json 逐键契约",
         "",
         f"共 {cfg['summary']['keys']} 个键。状态定义见生成器数据文件头："
@@ -1264,7 +1109,7 @@ def build_doc(env: dict, cfg: dict) -> str:
         "| `worker_llm` | `workerChatProvider` → `WorkerLLMSection` | `PUT /api/config/llm-sections`(role=worker_llm)、`PUT /api/models/slots/worker_llm` | **下一个 colony/会话**构建时（与上游 `_write_role_section` 一致，运行中会话不换） |",
         "| `vision_fallback` | `visionCaptionerFor`（每次 caption 重新解析） | `PUT /api/config/llm-sections`(role=vision_fallback)、`PUT /api/models/slots/vision_fallback` | **下一张工具图片**即用新值，无需重建会话 |",
         "| `judge` | `server/judge.go`（每次判定新建 client） | `PUT /api/config/llm-sections`(role=judge) | 立即 |",
-        "| `channels.<name>.enabled` | `ChannelSections`（serve 启动告警） | 无接口（配置文件/安装器写入） | **不生效**（无渠道宿主）；字段按上游形状读取并在任何配置写入时保留 |",
+        "| `channels.<name>.enabled` | `ChannelSections`（serve 启动装载）→ 子进程宿主 | 无接口（配置文件/安装器写入） | 启动时读取；Go 以子进程承载（Go stdio 插件或 Python entry-point bridge），in-process 对象差异见 §2.1 |",
         "| `mcp.*` | `readMCPFileSettings`（serve 启动装载） | 无接口（配置文件） | serve 启动；`mcp.timeout_seconds` 还受 `HIVE_MCP_CALL_RESULT_TIMEOUT` 覆盖（env > file） |",
         "| 顶层开关 / `retention` / `sentinel` / `soul` / `queen_mail` / `turn_context` / `user_profile` / `rate_limits` 等 | 各自模块的读取点（见各小节表格） | `PUT /api/config/features`、按模块接口或配置文件 | 各自模块在“每次读取/启动/判定”时重新解析，详见各小节 notes 与 `docs/configuration.md` §7 |",
         "",
@@ -1350,7 +1195,8 @@ def build_doc(env: dict, cfg: dict) -> str:
         "python3 go_hive/scripts/freeze_env_config_contract.py",
         "# 校验 manifest 与当前代码一致；报告型门禁（默认退出 0）",
         "python3 go_hive/scripts/check_env_config_contract.py",
-        "python3 go_hive/scripts/check_env_config_contract.py --strict   # 有漂移/缺失/多余时退出 1",
+        "python3 go_hive/scripts/check_env_config_contract.py --check    # 同 --strict：有漂移/缺失/多余时退出 1",
+        "python3 go_hive/scripts/check_env_config_contract.py --strict   # --check 的兼容拼写",
         "```",
         "",
         "Go 侧另有一个报告型测试 `internal/envcontract`（读取 `../../../contracts/*.json`，只 t.Logf 计数，不阻断）。"

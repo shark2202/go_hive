@@ -36,7 +36,7 @@ from collections import OrderedDict, defaultdict
 from pathlib import Path
 from typing import Any, Iterable
 
-GENERATOR_VERSION = 1
+GENERATOR_VERSION = 2
 ROOT = Path(__file__).resolve().parents[2]
 GO = ROOT / "go_hive" / "go-hive"
 GO_INTERNAL = GO / "internal"
@@ -66,6 +66,10 @@ GO_EVENT_TYPE = GO_INTERNAL / "eventbus" / "event_type.go"
 GO_SYNTHETIC = GO_INTERNAL / "agentloop" / "synthetic_tools.go"
 GO_QUEEN_PROMPT = GO_INTERNAL / "queen" / "prompt_sections.go"
 GO_QUEEN_STATIC = GO_INTERNAL / "queen" / "static_prompt.go"
+GO_CHAT_ROUTES = GO_INTERNAL / "server" / "chat_routes.go"
+
+PY_EXECUTION_MANAGER = ROOT / "core" / "framework" / "host" / "execution_manager.py"
+PY_QUEEN_LIFECYCLE_TOOLS = ROOT / "core" / "framework" / "tools" / "queen_lifecycle_tools.py"
 
 
 # ---------------------------------------------------------------------------
@@ -501,8 +505,275 @@ def build_event_emitter_index(
     return index, usages
 
 
+# ---------------------------------------------------------------------------
+# Emitter-gap classification
+# ---------------------------------------------------------------------------
+
+# Allowed machine-readable categories for an event that has a Go constant but
+# no detected Go bus emitter.  ``true_gap`` is the default: an event is only
+# excused when a reviewed entry below says why the absence is not a product
+# defect.
+EVENT_GAP_CATEGORIES = (
+    "synthetic_sse",
+    "graph_era",
+    "no_producer",
+    "reference_unreachable",
+    "true_gap",
+)
+
+# Human-reviewed classification of every emitter-missing event.  Each entry
+# must cite a real source anchor; the generator fails if an anchor disappears,
+# if an event gains an emitter (stale classification), or if a duplicate entry
+# is added.  Events without an entry are reported as ``true_gap`` so new
+# detection can never be silently excused.
+EVENT_EMITTER_GAP_CLASSIFICATIONS: tuple[dict[str, Any], ...] = (
+    {
+        "event": "session_snapshot",
+        "category": "synthetic_sse",
+        "rationale": "fresh subscribers receive a synthesized first frame queued directly, not a bus Publish",
+        "anchors": (
+            (
+                GO_CHAT_ROUTES,
+                "snapshotEvent := eventbus.NewAgentEvent(eventbus.EventSessionSnapshot, chatStreamID)",
+                "direct SSE frame",
+            ),
+        ),
+    },
+    {
+        "event": "trigger_available",
+        "category": "synthetic_sse",
+        "rationale": "authoritative trigger replay builds ephemeral frames and never publishes them to the bus",
+        "anchors": (
+            (
+                GO_CHAT_ROUTES,
+                "eventType := eventbus.EventTriggerAvailable",
+                "ephemeral trigger frame",
+            ),
+        ),
+    },
+    {
+        "event": "execution_resurrected",
+        "category": "graph_era",
+        "rationale": "sole producer is the Python graph execution host, which Go does not port",
+        "anchors": (
+            (PY_EXECUTION_MANAGER, "type=EventType.EXECUTION_RESURRECTED", "graph-host publish"),
+        ),
+    },
+    {
+        "event": "stream_started",
+        "category": "graph_era",
+        "rationale": "sole producer is the Python graph execution host, which Go does not port",
+        "anchors": (
+            (PY_EXECUTION_MANAGER, "type=EventType.STREAM_STARTED", "graph-host publish"),
+        ),
+    },
+    {
+        "event": "stream_stopped",
+        "category": "graph_era",
+        "rationale": "sole producer is the Python graph execution host, which Go does not port",
+        "anchors": (
+            (PY_EXECUTION_MANAGER, "type=EventType.STREAM_STOPPED", "graph-host publish"),
+        ),
+    },
+    {
+        "event": "goal_achieved",
+        "category": "no_producer",
+        "rationale": "upstream defines the constant but has no production Publish site; not a Go defect",
+        "anchors": (
+            (PY_EVENT_BUS, 'GOAL_ACHIEVED = "goal_achieved"', "constant only; no Publish site"),
+        ),
+    },
+    {
+        "event": "state_conflict",
+        "category": "no_producer",
+        "rationale": "upstream defines the constant but has no production Publish site; not a Go defect",
+        "anchors": (
+            (PY_EVENT_BUS, 'STATE_CONFLICT = "state_conflict"', "constant only; no Publish site"),
+        ),
+    },
+    {
+        "event": "missed_triggers",
+        "category": "no_producer",
+        "rationale": "only the EventType constant exists upstream; the resolve route does not publish this event",
+        "anchors": (
+            (PY_EVENT_BUS, 'MISSED_TRIGGERS = "missed_triggers"', "constant only; no Publish site"),
+        ),
+    },
+    {
+        "event": "task_list_reset",
+        "category": "no_producer",
+        "rationale": "upstream only lists the event in the replay allowlist; no production Publish site",
+        "anchors": (
+            (PY_EVENT_BUS, 'TASK_LIST_RESET = "task_list_reset"', "constant only; no Publish site"),
+        ),
+    },
+    {
+        "event": "task_list_reattach_mismatch",
+        "category": "no_producer",
+        "rationale": "only the EventType constant exists upstream; no production Publish site",
+        "anchors": (
+            (
+                PY_EVENT_BUS,
+                'TASK_LIST_REATTACH_MISMATCH = "task_list_reattach_mismatch"',
+                "constant only; no Publish site",
+            ),
+        ),
+    },
+    {
+        "event": "credentials_required",
+        "category": "reference_unreachable",
+        "rationale": (
+            "the only publish sits behind an outer except CredentialError, but the helper catches "
+            "every exception and never re-raises, so the reference path is unreachable"
+        ),
+        "anchors": (
+            (PY_QUEEN_LIFECYCLE_TOOLS, "except CredentialError as e:", "outer catch"),
+            (
+                PY_QUEEN_LIFECYCLE_TOOLS,
+                "compute_unavailable_tools raised, proceeding without credential-based tool filtering",
+                "catch-all swallows the error",
+            ),
+        ),
+    },
+)
+
+_EVENT_GAP_INDEX: dict[str, dict[str, Any]] | None = None
+
+
+def _build_event_gap_index(entries: Iterable[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    index: dict[str, dict[str, Any]] = {}
+    for entry in entries:
+        name = entry["event"]
+        if name in index:
+            raise SystemExit(f"coverage-registry: duplicate emitter-gap classification for {name!r}")
+        category = entry["category"]
+        if category not in EVENT_GAP_CATEGORIES:
+            raise SystemExit(f"coverage-registry: unknown emitter-gap category {category!r} for {name!r}")
+        anchors = [anchor(path, find_line(path, needle), label) for path, needle, label in entry["anchors"]]
+        if not anchors:
+            raise SystemExit(f"coverage-registry: emitter-gap classification for {name!r} has no evidence anchor")
+        index[name] = {
+            "category": category,
+            "evidence": "; ".join(anchors),
+            "rationale": entry["rationale"],
+        }
+    return index
+
+
+def event_gap_classification_index(
+    entries: Iterable[dict[str, Any]] | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Return event -> reviewed classification, resolving every evidence anchor.
+
+    ``entries`` exists for self-tests; production callers use the module table.
+    """
+    if entries is not None:
+        return _build_event_gap_index(entries)
+    global _EVENT_GAP_INDEX
+    if _EVENT_GAP_INDEX is None:
+        _EVENT_GAP_INDEX = _build_event_gap_index(EVENT_EMITTER_GAP_CLASSIFICATIONS)
+    return _EVENT_GAP_INDEX
+
+
+def event_emitter_gap(
+    name: str,
+    *,
+    go_const: bool,
+    go_emitter: bool,
+    fallback_evidence: str = "",
+) -> dict[str, Any]:
+    """Classify a missing emitter without hiding an unclassified gap."""
+    if not (go_const and not go_emitter):
+        return {"category": None, "evidence": "", "rationale": "", "product_gap": False}
+    reviewed = event_gap_classification_index().get(name)
+    if reviewed is not None:
+        return {
+            "category": reviewed["category"],
+            "evidence": reviewed["evidence"],
+            "rationale": reviewed["rationale"],
+            "product_gap": reviewed["category"] == "true_gap",
+        }
+    return {
+        "category": "true_gap",
+        "evidence": fallback_evidence or "(no reviewed classification; detected gap)",
+        "rationale": "unclassified emitter gap; counted as a product gap",
+        "product_gap": True,
+    }
+
+
+def is_product_emitter_gap(row: dict[str, Any]) -> bool:
+    """Only an unclassified/true gap counts as a product emitter gap."""
+    return bool(
+        row.get("go_const")
+        and not row.get("go_emitter")
+        and (row.get("emitter_gap_category") or "true_gap") == "true_gap"
+    )
+
+
+def emitter_gap_gate(rows: Iterable[dict[str, Any]]) -> list[str]:
+    """Return product emitter gaps; an empty list means the gate passes."""
+    failures: list[str] = []
+    for row in rows:
+        if not is_product_emitter_gap(row):
+            continue
+        name = row.get("name", row.get("id", "?"))
+        evidence = row.get("emitter_gap_evidence") or "no evidence anchor"
+        failures.append(f"{name}: true_gap ({evidence})")
+    return failures
+
+
+def emitter_gap_summary(rows: Iterable[dict[str, Any]]) -> dict[str, Any]:
+    """Count detected emitter absences by category and product-gap status."""
+    categories = {category: 0 for category in EVENT_GAP_CATEGORIES}
+    detected = 0
+    product_events: list[str] = []
+    for row in rows:
+        if not (row.get("go_const") and not row.get("go_emitter")):
+            continue
+        detected += 1
+        category = row.get("emitter_gap_category") or "true_gap"
+        categories[category] = categories.get(category, 0) + 1
+        if category == "true_gap":
+            product_events.append(row.get("name", row.get("id", "?")))
+    return {
+        "emitter_missing": detected,
+        "emitter_missing_classified": detected - len(product_events),
+        "emitter_missing_product": len(product_events),
+        "emitter_missing_product_events": sorted(product_events),
+        "emitter_gap_categories": categories,
+    }
+
+
+def validate_event_gap_classifications(
+    index: dict[str, dict[str, Any]],
+    event_rows: Iterable[dict[str, Any]],
+) -> list[str]:
+    """Reject stale, duplicate-shaped, or evidence-free classifications."""
+    errors: list[str] = []
+    rows_by_name = {row["name"]: row for row in event_rows}
+    for name, entry in index.items():
+        row = rows_by_name.get(name)
+        if row is None:
+            errors.append(f"{name}: classified but no event row exists")
+            continue
+        if not row["go_const"]:
+            errors.append(f"{name}: classified but Go const is missing")
+        elif row["go_emitter"]:
+            errors.append(f"{name}: stale classification; a Go emitter is now detected")
+        if not entry["evidence"]:
+            errors.append(f"{name}: classification has no evidence anchor")
+    for row in event_rows:
+        if row["go_const"] and not row["go_emitter"]:
+            category = row.get("emitter_gap_category") or "true_gap"
+            if category not in EVENT_GAP_CATEGORIES:
+                errors.append(f"{row['name']}: unknown category {category!r}")
+            if not row.get("emitter_gap_evidence"):
+                errors.append(f"{row['name']}: missing evidence anchor")
+    return errors
+
+
 def self_test() -> int:
-    """Guard the emitter detector against regressing to a literal ``Publish(`` check."""
+    """Guard the emitter detector and the emitter-gap classification."""
     cases = [
         ("EmitToolCallStarted", "b.Publish(event)", True),
         ("publishCredentialCatalogEvent", "eventbus.PublishGlobal(&eventbus.AgentEvent{})", True),
@@ -518,11 +789,6 @@ def self_test() -> int:
         for func_name, body, expected in cases
         if is_emitter_function(func_name, body) is not expected
     ]
-    if failures:
-        print("coverage-registry: self-test FAILED", file=sys.stderr)
-        for failure in failures:
-            print(f"  - {failure}", file=sys.stderr)
-        return 1
 
     # End-to-end guard on the production sites that exposed the PublishGlobal
     # blind spot: a matcher change that drops them must fail loudly.
@@ -534,17 +800,76 @@ def self_test() -> int:
         "EventCredentialProviderDisconnected",
         "EventToolCatalogRefreshed",
     )
-    missing = [constant for constant in expected_constants if not emitter_index.get(constant)]
-    if missing:
-        print(
-            "coverage-registry: self-test FAILED: no Go emitter found for " + ", ".join(missing),
-            file=sys.stderr,
+    for constant in expected_constants:
+        if not emitter_index.get(constant):
+            failures.append(f"no Go emitter found for {constant}")
+
+    # Classification guard: every current emitter absence must be reviewed,
+    # and there must be no product emitter gap hiding in the tree.
+    py_events = parse_python_events()
+    go_events, _ = parse_go_events()
+    event_rows, event_summary = build_event_rows(py_events, go_events, emitter_index, {}, {})
+    failures.extend(validate_event_gap_classifications(event_gap_classification_index(), event_rows))
+
+    expected_missing = {
+        "credentials_required",
+        "execution_resurrected",
+        "goal_achieved",
+        "missed_triggers",
+        "session_snapshot",
+        "state_conflict",
+        "stream_started",
+        "stream_stopped",
+        "task_list_reattach_mismatch",
+        "task_list_reset",
+        "trigger_available",
+    }
+    missing_names = {
+        row["name"] for row in event_rows if row["go_const"] and not row["go_emitter"]
+    }
+    if missing_names != expected_missing:
+        failures.append(
+            "emitter-missing event set changed: "
+            f"expected {sorted(expected_missing)}, got {sorted(missing_names)}"
         )
+    product_gaps = emitter_gap_gate(event_rows)
+    if product_gaps:
+        failures.append("product emitter gap(s) remain: " + "; ".join(product_gaps))
+
+    # The gate must fail for an unclassified/true gap and must not count a
+    # reviewed non-gap as a product emitter gap.
+    true_gap_row = {
+        "name": "synthetic_true_gap_probe",
+        "go_const": True,
+        "go_emitter": False,
+        "emitter_gap_category": "true_gap",
+        "emitter_gap_evidence": "self-test probe",
+    }
+    if not emitter_gap_gate([true_gap_row]):
+        failures.append("true-gap case did not fail the product emitter-gap gate")
+    classified_row = {
+        **true_gap_row,
+        "name": "session_snapshot",
+        "emitter_gap_category": "synthetic_sse",
+    }
+    if emitter_gap_gate([classified_row]):
+        failures.append("classified non-gap was counted as a product emitter gap")
+    if emitter_gap_summary([classified_row])["emitter_missing_product"] != 0:
+        failures.append("classified non-gap was counted in the product emitter-gap total")
+    if emitter_gap_summary([true_gap_row])["emitter_missing_product"] != 1:
+        failures.append("true-gap case was not counted in the product emitter-gap total")
+
+    if failures:
+        print("coverage-registry: self-test FAILED", file=sys.stderr)
+        for failure in failures:
+            print(f"  - {failure}", file=sys.stderr)
         return 1
 
     print(
         "coverage-registry: self-test OK "
-        f"({len(cases)} matcher cases, {len(expected_constants)} production emitters)"
+        f"({len(cases)} matcher cases, {len(expected_constants)} production emitters, "
+        f"{event_summary['emitter_missing']} classified emitter gaps, "
+        f"{event_summary['emitter_missing_product']} product emitter gaps)"
     )
     return 0
 
@@ -626,6 +951,13 @@ def build_event_rows(
         if front_sites:
             notes += f"; frontend refs={len(front_sites)}"
 
+        gap = event_emitter_gap(
+            value,
+            go_const=has_const,
+            go_emitter=has_emitter,
+            fallback_evidence=anchor(event["path"], event["line"], event["constant"]),
+        )
+
         rows.append(
             {
                 "id": f"event:{value}",
@@ -638,6 +970,10 @@ def build_event_rows(
                 "go_const": has_const,
                 "go_emitter": has_emitter,
                 "frontend_handler": has_frontend,
+                "emitter_gap_category": gap["category"],
+                "emitter_gap_evidence": gap["evidence"],
+                "emitter_gap_rationale": gap["rationale"],
+                "emitter_gap_product": gap["product_gap"],
             }
         )
 
@@ -646,6 +982,12 @@ def build_event_rows(
         value = event["value"]
         emit_sites = emitter_index.get(event["constant"], [])
         front_sites = frontend_index.get(value, [])
+        gap = event_emitter_gap(
+            value,
+            go_const=True,
+            go_emitter=bool(emit_sites),
+            fallback_evidence=anchor(GO_EVENT_TYPE, event["line"], "const"),
+        )
         rows.append(
             {
                 "id": f"event:go_only:{value}",
@@ -660,6 +1002,10 @@ def build_event_rows(
                 "go_const": True,
                 "go_emitter": bool(emit_sites),
                 "frontend_handler": bool(front_sites),
+                "emitter_gap_category": gap["category"],
+                "emitter_gap_evidence": gap["evidence"],
+                "emitter_gap_rationale": gap["rationale"],
+                "emitter_gap_product": gap["product_gap"],
             }
         )
 
@@ -671,8 +1017,8 @@ def build_event_rows(
         "go_const_only": sum(1 for row in rows if row["status"] == "go_const_only"),
         "missing_go_const": sum(1 for row in rows if row["status"] == "missing"),
         "go_only": len(go_only),
-        "emitter_missing": sum(1 for row in rows if row["go_const"] and not row["go_emitter"]),
         "frontend_missing": sum(1 for row in rows if row["go_const"] and not row["frontend_handler"]),
+        **emitter_gap_summary(rows),
     }
     return rows, summary
 
@@ -1311,6 +1657,14 @@ def generate() -> dict[str, Any]:
         {item["value"] for item in py_events} | {item["value"] for item in go_events}
     )
     event_rows, event_summary = build_event_rows(py_events, go_events, emitter_index, usage_index, frontend_index)
+    classification_errors = validate_event_gap_classifications(
+        event_gap_classification_index(), event_rows
+    )
+    if classification_errors:
+        raise SystemExit(
+            "coverage-registry: invalid emitter-gap classification:\n  - "
+            + "\n  - ".join(classification_errors)
+        )
 
     phase_names, _ = parse_phase_tool_lists()
     phase_rows, phase_extra_rows, phase_summary = build_phase_rows(phase_names, go_tool_files, go_constants)
@@ -1345,6 +1699,7 @@ def generate() -> dict[str, Any]:
             "upstream": ["core/", "tools/"],
             "go_root": rel(GO),
             "frontend_root": rel(FRONTEND_SRC),
+            "event_gap_categories": list(EVENT_GAP_CATEGORIES),
             "manifests": {
                 "synthetic": sha256_manifest([PY_SYNTHETIC, PY_AGENT_LOOP, GO_SYNTHETIC]),
                 "events": sha256_manifest([PY_EVENT_BUS, GO_EVENT_TYPE]),
@@ -1397,12 +1752,18 @@ def render_markdown(data: dict[str, Any]) -> str:
         f"{syn['missing']} missing."
     )
     ev = summary["events"]
+    category_counts = ", ".join(
+        f"{category} {ev['emitter_gap_categories'].get(category, 0)}"
+        for category in EVENT_GAP_CATEGORIES
+    )
     out.append(
         f"- Events: **{ev['python']}** Python / **{ev['go']}** Go — "
         f"{ev['ported']} ported, {ev['partial']} partial, {ev['go_const_only']} const_only, "
         f"{ev['missing_go_const']} missing Go const, {ev['go_only']} Go-only; "
-        f"emitter missing on {ev['emitter_missing']}, frontend handler missing on "
-        f"{ev['frontend_missing']}."
+        f"no Go bus emitter detected on {ev['emitter_missing']} ({category_counts}); "
+        f"**{ev['emitter_missing_product']} product emitter gap(s)**, "
+        f"{ev['emitter_missing_classified']} classified non-gap(s); "
+        f"frontend handler missing on {ev['frontend_missing']}."
     )
     ph = summary["phase_gates"]
     out.append(
@@ -1451,7 +1812,7 @@ def render_markdown(data: dict[str, Any]) -> str:
 
     table(
         "Events (Python ↔ Go ↔ frontend)",
-        ["ID", "Upstream anchor", "Go anchor", "Status", "Const", "Emitter", "Frontend"],
+        ["ID", "Upstream anchor", "Go anchor", "Status", "Const", "Emitter", "Frontend", "Emitter gap"],
         [
             [
                 row["id"],
@@ -1461,9 +1822,27 @@ def render_markdown(data: dict[str, Any]) -> str:
                 "yes" if row["go_const"] else "no",
                 "yes" if row["go_emitter"] else "no",
                 "yes" if row["frontend_handler"] else "no",
+                row["emitter_gap_category"] or "—",
             ]
             for row in data["events"]
         ],
+    )
+
+    gap_rows = [
+        [
+            row["name"],
+            row["emitter_gap_category"],
+            "yes" if row["emitter_gap_product"] else "no",
+            row["emitter_gap_evidence"],
+            row["emitter_gap_rationale"],
+        ]
+        for row in data["events"]
+        if row["emitter_gap_category"]
+    ]
+    table(
+        "Emitter gap classification (Go const without a detected bus emitter)",
+        ["Event", "Category", "Product gap", "Evidence anchor", "Rationale"],
+        gap_rows,
     )
 
     table(
@@ -1524,7 +1903,10 @@ def render_markdown(data: dict[str, Any]) -> str:
     out.append(
         "A `missing` row means no same-name Go evidence was found; it is a review "
         "prompt, not proof that every path is unimplemented. A `partial` event row "
-        "means at least one of const / emitter / frontend handler is absent."
+        "means at least one of const / emitter / frontend handler is absent. Every "
+        "event with a Go constant but no detected Go bus emitter carries an "
+        "`emitter_gap_category`; only `true_gap` counts as a product emitter gap, "
+        "and an unclassified emitter gap defaults to `true_gap`."
     )
     out.append("")
     return "\n".join(out)

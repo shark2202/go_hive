@@ -222,8 +222,8 @@ func NewApp(deps AppDeps) *App {
 
 	app.handler = app.accessLog(app.desktopAuth(app.noCacheAPI(app.rejectDotSegmentsAPI(app.errorRecovery(mux)))))
 	// The queen catalog's hot-reload loop (upstream's agent-host watcher). It
-	// starts only once the hive home has a queens tree, which EnsureDirs
-	// creates before serve.
+	// starts only once the hive home has a queens tree; serve leaves the
+	// layout lazy, so a fresh home simply has no loop until the tree exists.
 	app.startQueenSkillsWatcher()
 	return app
 }

@@ -271,11 +271,11 @@ def build_html(contract: dict) -> str:
 <div class="tablewrap"><table><thead><tr><th style="width:20%">状态</th><th style="width:10%">数量</th><th>含义与后续</th></tr></thead><tbody>
 <tr><td><span class="pill ok">aligned</span></td><td class="num">{status_counts.get("aligned", "—")}</td><td>键名/类型/默认值/读取行为两侧一致</td></tr>
 <tr><td><span class="pill warn">go_partial</span></td><td class="num">{status_counts.get("go_partial", "—")}</td><td>Go 有读取点，但语义或热切换尚未完全对齐；逐键原因见 §04 与 <code>docs/env-config-contract-diff.md</code></td></tr>
-<tr><td><span class="pill info">python_only</span></td><td class="num">{status_counts.get("python_only", "—")}</td><td>上游有、Go 无消费路径（如 <code>channels.*</code> 插件宿主）；已在支持台账登记，不静默忽略</td></tr>
+<tr><td><span class="pill info">python_only</span></td><td class="num">{status_counts.get("python_only", "—")}</td><td>上游有、Go 无消费路径（当前无；历史例子 channels.* 插件宿主已由 Go 子进程宿主承载并转为 go_partial）；已在支持台账登记，不静默忽略</td></tr>
 <tr><td><span class="pill info">go_only</span></td><td class="num">{status_counts.get("go_only", "—")}</td><td>Go 扩展键（如 <code>mcp.*</code> 部分字段）；Python 不读取，双向兼容时按扩展标注</td></tr>
 <tr><td><span class="pill bad">unread</span></td><td class="num">{status_counts.get("unread", "—")}</td><td>尚未定性，待逐键核对</td></tr>
 </tbody></table></div>
-<div class="callout bad"><b>待办（config-verbatim lane 口径）：</b>先把 <code>go_partial</code> 能接的接入真实消费路径；不能接的（antigravity OAuth、channels 插件宿主）给出结构性理由；unread 键逐一定性。合并后本页由生成器自动刷新计数。</div>
+<div class="callout bad"><b>残余分类（config-env-p0 口径）：</b><code>mcp.enabled</code>/<code>mcp.namespace</code>/<code>mcp.timeout_seconds</code>/<code>mcp.servers</code> 是已登记的 Go 扩展（<code>go_only</code>，不删除）；<code>channels.&lt;name&gt;.enabled</code> 是 <code>go_partial</code>（Go 以子进程承载渠道，进程边界差异见 <code>docs/configuration.md</code>）；<code>created_at</code> 是 <code>unread</code>，不计为读取成功。合并后本页由生成器自动刷新计数。</div>
 </section>
 
 <section id="s9"><h2><span class="num">09</span>生成与文档</h2>

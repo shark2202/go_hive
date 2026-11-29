@@ -156,7 +156,7 @@ const queenAutonomousMaxIterations = 999999
 // Parity: core/framework/server/queen_orchestrator.py::_queen_loop (HIVE_MAX_ITER / 999_999)
 // Parity: core/framework/agent_loop/internals/event_publishing.py::publish_loop_started
 func sessionStartMaxIterations(_ *Session) int {
-	if cap, ok := envPositiveInt("HIVE_MAX_ITER"); ok {
+	if cap, ok := envHiveMaxIter(); ok {
 		return cap
 	}
 	return queenAutonomousMaxIterations

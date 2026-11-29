@@ -1,6 +1,10 @@
 {
   "events": [
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:55 (const); go_hive/go-hive/internal/eventbus/emit.go:316 (emitter); go_hive/go-hive/frontend/src/api/credentials.ts:55 (frontend)",
       "go_const": true,
@@ -13,6 +17,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:169 (CLIENT_CREDENTIAL_FORM_REQUESTED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:54 (const); go_hive/go-hive/internal/eventbus/emit.go:324 (emitter); go_hive/go-hive/frontend/src/api/types.ts:274 (frontend)",
       "go_const": true,
@@ -25,6 +33,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:161 (CLIENT_INPUT_COMMITTED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:53 (const); go_hive/go-hive/internal/colony/seed.go:74 (emitter); go_hive/go-hive/frontend/src/api/types.ts:273 (frontend)",
       "go_const": true,
@@ -37,6 +49,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:153 (CLIENT_INPUT_RECEIVED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:52 (const); go_hive/go-hive/internal/eventbus/emit.go:304 (emitter); go_hive/go-hive/frontend/src/api/types.ts:272 (frontend)",
       "go_const": true,
@@ -49,6 +65,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:152 (CLIENT_INPUT_REQUESTED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:50 (const); go_hive/go-hive/internal/eventbus/emit.go:277 (emitter); go_hive/go-hive/frontend/src/api/types.ts:271 (frontend)",
       "go_const": true,
@@ -61,6 +81,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:147 (CLIENT_OUTPUT_DELTA)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:51 (const); go_hive/go-hive/internal/eventbus/emit.go:289 (emitter); go_hive/go-hive/frontend/src/api/types.ts:267 (frontend)",
       "go_const": true,
@@ -73,6 +97,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:151 (CLIENT_REASONING)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:103 (const); go_hive/go-hive/internal/cli/loader.go:839 (emitter); go_hive/go-hive/frontend/src/api/types.ts:292 (frontend)",
       "go_const": true,
@@ -85,6 +113,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:243 (COLONY_CREATED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:56 (const); go_hive/go-hive/internal/eventbus/emit.go:358 (emitter); go_hive/go-hive/frontend/src/api/types.ts:276 (frontend)",
       "go_const": true,
@@ -97,6 +129,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:176 (COLONY_SUGGESTION_REQUESTED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:24 (const); go_hive/go-hive/internal/eventbus/emit.go:126 (emitter); go_hive/go-hive/frontend/src/api/types.ts:258 (frontend)",
       "go_const": true,
@@ -109,6 +145,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:126 (CONSTRAINT_VIOLATION)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:91 (const); go_hive/go-hive/internal/server/chat_context_compacted.go:69 (emitter); go_hive/go-hive/frontend/src/api/types.ts:286 (frontend)",
       "go_const": true,
@@ -121,6 +161,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:222 (CONTEXT_COMPACTED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:90 (const); go_hive/go-hive/internal/server/chat_context_compacted.go:51 (emitter); go_hive/go-hive/frontend/src/api/types.ts:285 (frontend)",
       "go_const": true,
@@ -133,6 +177,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:221 (CONTEXT_COMPACTION_STARTED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:92 (const); go_hive/go-hive/internal/server/chat_turn_emitter.go:162 (emitter); go_hive/go-hive/frontend/src/api/types.ts:287 (frontend)",
       "go_const": true,
@@ -145,6 +193,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:223 (CONTEXT_USAGE_UPDATED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:138 (const); go_hive/go-hive/internal/server/credential_events.go:31 (emitter); go_hive/go-hive/frontend/src/api/types.ts:312 (frontend)",
       "go_const": true,
@@ -157,6 +209,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:304 (CREDENTIAL_PROVIDER_CONNECTED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:139 (const); go_hive/go-hive/internal/server/credential_events.go:28 (emitter); go_hive/go-hive/frontend/src/api/types.ts:313 (frontend)",
       "go_const": true,
@@ -169,6 +225,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:305 (CREDENTIAL_PROVIDER_DISCONNECTED)"
     },
     {
+      "emitter_gap_category": "reference_unreachable",
+      "emitter_gap_evidence": "core/framework/tools/queen_lifecycle_tools.py:1456 (outer catch); core/framework/tools/queen_lifecycle_tools.py:1103 (catch-all swallows the error)",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "the only publish sits behind an outer except CredentialError, but the helper catches every exception and never re-raises, so the reference path is unreachable",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:104 (const); go_hive/go-hive/frontend/src/api/types.ts:293 (frontend)",
       "go_const": true,
@@ -181,6 +241,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:244 (CREDENTIALS_REQUIRED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:142 (const); go_hive/go-hive/internal/server/routes_events.go:161 (emitter); go_hive/go-hive/frontend/src/api/types.ts:316 (frontend)",
       "go_const": true,
@@ -193,6 +257,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:308 (CRM_CHANGED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:97 (const); go_hive/go-hive/internal/colony/improvement.go:153 (emitter); go_hive/go-hive/frontend/src/api/models.ts:3 (frontend)",
       "go_const": true,
@@ -205,6 +273,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:229 (CUSTOM)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:99 (const); go_hive/go-hive/internal/colony/worker_escalation.go:48 (emitter); go_hive/go-hive/frontend/src/api/types.ts:290 (frontend)",
       "go_const": true,
@@ -217,6 +289,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:232 (ESCALATION_REQUESTED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:7 (const); go_hive/go-hive/internal/colony/run.go:493 (emitter); go_hive/go-hive/frontend/src/api/types.ts:247 (frontend)",
       "go_const": true,
@@ -229,6 +305,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:107 (EXECUTION_COMPLETED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:8 (const); go_hive/go-hive/internal/colony/run.go:495 (emitter); go_hive/go-hive/frontend/src/api/types.ts:248 (frontend)",
       "go_const": true,
@@ -241,6 +321,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:108 (EXECUTION_FAILED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:9 (const); go_hive/go-hive/internal/eventbus/emit.go:524 (emitter); go_hive/go-hive/frontend/src/api/types.ts:249 (frontend)",
       "go_const": true,
@@ -253,6 +337,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:109 (EXECUTION_PAUSED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:10 (const); go_hive/go-hive/internal/eventbus/emit.go:532 (emitter); go_hive/go-hive/frontend/src/api/types.ts:250 (frontend)",
       "go_const": true,
@@ -265,6 +353,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:110 (EXECUTION_RESUMED)"
     },
     {
+      "emitter_gap_category": "graph_era",
+      "emitter_gap_evidence": "core/framework/host/execution_manager.py:774 (graph-host publish)",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "sole producer is the Python graph execution host, which Go does not port",
       "frontend_handler": false,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:11 (const)",
       "go_const": true,
@@ -277,6 +369,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:235 (EXECUTION_RESURRECTED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:6 (const); go_hive/go-hive/internal/colony/run.go:474 (emitter); go_hive/go-hive/frontend/src/api/types.ts:246 (frontend)",
       "go_const": true,
@@ -289,6 +385,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:106 (EXECUTION_STARTED)"
     },
     {
+      "emitter_gap_category": "no_producer",
+      "emitter_gap_evidence": "core/framework/host/event_bus.py:125 (constant only; no Publish site)",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "upstream defines the constant but has no production Publish site; not a Go defect",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:23 (const); go_hive/go-hive/frontend/src/api/types.ts:257 (frontend)",
       "go_const": true,
@@ -301,6 +401,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:125 (GOAL_ACHIEVED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:22 (const); go_hive/go-hive/internal/eventbus/emit.go:117 (emitter); go_hive/go-hive/frontend/src/api/types.ts:256 (frontend)",
       "go_const": true,
@@ -313,6 +417,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:124 (GOAL_PROGRESS)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:68 (const); go_hive/go-hive/internal/eventbus/emit.go:398 (emitter); go_hive/go-hive/frontend/src/api/types.ts:283 (frontend)",
       "go_const": true,
@@ -325,6 +433,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:194 (JUDGE_VERDICT)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:40 (const); go_hive/go-hive/internal/eventbus/emit.go:195 (emitter); go_hive/go-hive/frontend/src/api/types.ts:266 (frontend)",
       "go_const": true,
@@ -337,6 +449,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:139 (LLM_REASONING_DELTA)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:39 (const); go_hive/go-hive/internal/eventbus/emit.go:176 (emitter); go_hive/go-hive/frontend/src/api/types.ts:265 (frontend)",
       "go_const": true,
@@ -349,6 +465,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:138 (LLM_TEXT_DELTA)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:41 (const); go_hive/go-hive/internal/eventbus/emit.go:240 (emitter); go_hive/go-hive/frontend/src/api/types.ts:268 (frontend)",
       "go_const": true,
@@ -361,6 +481,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:140 (LLM_TURN_COMPLETE)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:78 (const); go_hive/go-hive/internal/eventbus/bus.go:181 (emitter); go_hive/go-hive/frontend/src/api/types.ts:325 (frontend)",
       "go_const": true,
@@ -373,6 +497,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:209 (LOOP_STATE_CHANGED)"
     },
     {
+      "emitter_gap_category": "no_producer",
+      "emitter_gap_evidence": "core/framework/host/event_bus.py:277 (constant only; no Publish site)",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "only the EventType constant exists upstream; the resolve route does not publish this event",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:124 (const); go_hive/go-hive/frontend/src/pages/colony-chat.tsx:2435 (frontend)",
       "go_const": true,
@@ -385,6 +513,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:277 (MISSED_TRIGGERS)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:63 (const); go_hive/go-hive/internal/eventbus/emit.go:390 (emitter); go_hive/go-hive/frontend/src/api/types.ts:280 (frontend)",
       "go_const": true,
@@ -397,6 +529,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:189 (NODE_INPUT_BLOCKED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:62 (const); go_hive/go-hive/internal/eventbus/emit.go:366 (emitter); go_hive/go-hive/frontend/src/api/types.ts:279 (frontend)",
       "go_const": true,
@@ -409,6 +545,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:188 (NODE_INTERNAL_OUTPUT)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:35 (const); go_hive/go-hive/internal/eventbus/emit.go:168 (emitter); go_hive/go-hive/frontend/src/api/types.ts:263 (frontend)",
       "go_const": true,
@@ -421,6 +561,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:135 (NODE_LOOP_COMPLETED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:34 (const); go_hive/go-hive/internal/eventbus/emit.go:160 (emitter); go_hive/go-hive/frontend/src/api/types.ts:262 (frontend)",
       "go_const": true,
@@ -433,6 +577,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:134 (NODE_LOOP_ITERATION)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:33 (const); go_hive/go-hive/internal/eventbus/emit.go:148 (emitter); go_hive/go-hive/frontend/src/api/types.ts:261 (frontend)",
       "go_const": true,
@@ -445,6 +593,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:133 (NODE_LOOP_STARTED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:70 (const); go_hive/go-hive/internal/eventbus/emit.go:411 (emitter); go_hive/go-hive/frontend/src/api/types.ts:284 (frontend)",
       "go_const": true,
@@ -457,6 +609,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:197 (NODE_RETRY)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:64 (const); go_hive/go-hive/internal/colony/worker_doom_loop.go:79 (emitter); go_hive/go-hive/frontend/src/api/types.ts:281 (frontend)",
       "go_const": true,
@@ -469,6 +625,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:190 (NODE_STALLED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:65 (const); go_hive/go-hive/internal/colony/worker_doom_loop.go:44 (emitter); go_hive/go-hive/frontend/src/api/types.ts:282 (frontend)",
       "go_const": true,
@@ -481,6 +641,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:191 (NODE_TOOL_DOOM_LOOP)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:14 (const); go_hive/go-hive/internal/eventbus/emit.go:107 (emitter); go_hive/go-hive/frontend/src/api/types.ts:253 (frontend)",
       "go_const": true,
@@ -493,6 +657,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:117 (PAYMENT_REQUIRED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:113 (const); go_hive/go-hive/internal/server/routes_queens_sessions.go:73 (emitter); go_hive/go-hive/frontend/src/api/types.ts:305 (frontend)",
       "go_const": true,
@@ -505,6 +673,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:258 (QUEEN_IDENTITY_SELECTED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:111 (const); go_hive/go-hive/internal/server/queen_phase_state.go:238 (emitter); go_hive/go-hive/frontend/src/api/types.ts:294 (frontend)",
       "go_const": true,
@@ -517,6 +689,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:255 (QUEEN_PHASE_CHANGED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:80 (const); go_hive/go-hive/internal/eventbus/emit.go:473 (emitter); go_hive/go-hive/frontend/src/api/types.ts:323 (frontend)",
       "go_const": true,
@@ -529,6 +705,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:213 (REMINDER_INJECTED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:107 (const); go_hive/go-hive/internal/server/session_fork_handoff.go:304 (emitter); go_hive/go-hive/frontend/src/api/types.ts:317 (frontend)",
       "go_const": true,
@@ -541,6 +721,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:250 (SESSION_FORKED)"
     },
     {
+      "emitter_gap_category": "synthetic_sse",
+      "emitter_gap_evidence": "go_hive/go-hive/internal/server/chat_routes.go:314 (direct SSE frame)",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "fresh subscribers receive a synthesized first frame queued directly, not a bus Publish",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:135 (const); go_hive/go-hive/frontend/src/api/types.ts:311 (frontend)",
       "go_const": true,
@@ -553,6 +737,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:291 (SESSION_SNAPSHOT)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:109 (const); go_hive/go-hive/internal/server/session_titles.go:256 (emitter); go_hive/go-hive/frontend/src/api/types.ts:318 (frontend)",
       "go_const": true,
@@ -565,6 +753,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:252 (SESSION_TITLE_UPDATED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:58 (const); go_hive/go-hive/internal/server/routes_skills.go:1311 (emitter); go_hive/go-hive/frontend/src/api/types.ts:278 (frontend)",
       "go_const": true,
@@ -577,6 +769,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:185 (SKILL_INSTALL_DECIDED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:57 (const); go_hive/go-hive/internal/skills/agent_tools.go:362 (emitter); go_hive/go-hive/frontend/src/api/types.ts:277 (frontend)",
       "go_const": true,
@@ -589,6 +785,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:182 (SKILL_INSTALL_REQUESTED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:17 (const); go_hive/go-hive/internal/eventbus/emit.go:136 (emitter); go_hive/go-hive/frontend/src/api/types.ts:254 (frontend)",
       "go_const": true,
@@ -601,6 +801,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:120 (STATE_CHANGED)"
     },
     {
+      "emitter_gap_category": "no_producer",
+      "emitter_gap_evidence": "core/framework/host/event_bus.py:121 (constant only; no Publish site)",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "upstream defines the constant but has no production Publish site; not a Go defect",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:18 (const); go_hive/go-hive/frontend/src/api/types.ts:255 (frontend)",
       "go_const": true,
@@ -613,6 +817,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:121 (STATE_CONFLICT)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:74 (const); go_hive/go-hive/internal/eventbus/emit.go:434 (emitter); go_hive/go-hive/frontend/src/api/types.ts:321 (frontend)",
       "go_const": true,
@@ -625,6 +833,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:204 (STREAM_INACTIVE)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:75 (const); go_hive/go-hive/internal/eventbus/emit.go:462 (emitter); go_hive/go-hive/frontend/src/api/types.ts:322 (frontend)",
       "go_const": true,
@@ -637,6 +849,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:205 (STREAM_NUDGE_SENT)"
     },
     {
+      "emitter_gap_category": "graph_era",
+      "emitter_gap_evidence": "core/framework/host/execution_manager.py:302 (graph-host publish)",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "sole producer is the Python graph execution host, which Go does not port",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:28 (const); go_hive/go-hive/frontend/src/api/types.ts:259 (frontend)",
       "go_const": true,
@@ -649,6 +865,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:129 (STREAM_STARTED)"
     },
     {
+      "emitter_gap_category": "graph_era",
+      "emitter_gap_evidence": "core/framework/host/execution_manager.py:447 (graph-host publish)",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "sole producer is the Python graph execution host, which Go does not port",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:29 (const); go_hive/go-hive/frontend/src/api/types.ts:260 (frontend)",
       "go_const": true,
@@ -661,6 +881,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:130 (STREAM_STOPPED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:73 (const); go_hive/go-hive/internal/eventbus/emit.go:423 (emitter); go_hive/go-hive/frontend/src/api/types.ts:320 (frontend)",
       "go_const": true,
@@ -673,6 +897,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:203 (STREAM_TTFT_EXCEEDED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:115 (const); go_hive/go-hive/internal/colony/playbook_notify.go:45 (emitter); go_hive/go-hive/frontend/src/api/types.ts:296 (frontend)",
       "go_const": true,
@@ -685,6 +913,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:261 (SUBAGENT_REPORT)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:128 (const); go_hive/go-hive/internal/tasks/events.go:123 (emitter); go_hive/go-hive/frontend/src/api/types.ts:306 (frontend)",
       "go_const": true,
@@ -697,6 +929,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:280 (TASK_CREATED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:130 (const); go_hive/go-hive/internal/tasks/events.go:160 (emitter); go_hive/go-hive/frontend/src/api/types.ts:308 (frontend)",
       "go_const": true,
@@ -709,6 +945,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:282 (TASK_DELETED)"
     },
     {
+      "emitter_gap_category": "no_producer",
+      "emitter_gap_evidence": "core/framework/host/event_bus.py:284 (constant only; no Publish site)",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "only the EventType constant exists upstream; no production Publish site",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:132 (const); go_hive/go-hive/frontend/src/api/types.ts:310 (frontend)",
       "go_const": true,
@@ -721,6 +961,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:284 (TASK_LIST_REATTACH_MISMATCH)"
     },
     {
+      "emitter_gap_category": "no_producer",
+      "emitter_gap_evidence": "core/framework/host/event_bus.py:283 (constant only; no Publish site)",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "upstream only lists the event in the replay allowlist; no production Publish site",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:131 (const); go_hive/go-hive/frontend/src/api/types.ts:309 (frontend)",
       "go_const": true,
@@ -733,6 +977,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:283 (TASK_LIST_RESET)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:129 (const); go_hive/go-hive/internal/tasks/events.go:139 (emitter); go_hive/go-hive/frontend/src/api/tasks.ts:70 (frontend)",
       "go_const": true,
@@ -745,6 +993,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:281 (TASK_UPDATED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:46 (const); go_hive/go-hive/internal/eventbus/bus.go:209 (emitter); go_hive/go-hive/frontend/src/api/types.ts:270 (frontend)",
       "go_const": true,
@@ -757,6 +1009,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:144 (TOOL_CALL_COMPLETED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": false,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:82 (const); go_hive/go-hive/internal/eventbus/emit.go:485 (emitter)",
       "go_const": true,
@@ -769,6 +1025,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:214 (TOOL_CALL_REPLAY_DETECTED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:45 (const); go_hive/go-hive/internal/eventbus/bus.go:201 (emitter); go_hive/go-hive/frontend/src/api/types.ts:269 (frontend)",
       "go_const": true,
@@ -781,6 +1041,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:143 (TOOL_CALL_STARTED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:140 (const); go_hive/go-hive/internal/cli/sentinel_setup_tool.go:123 (emitter); go_hive/go-hive/frontend/src/api/types.ts:314 (frontend)",
       "go_const": true,
@@ -793,6 +1057,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:306 (TOOL_CATALOG_REFRESHED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:141 (const); go_hive/go-hive/internal/server/tools_config_changed.go:27 (emitter); go_hive/go-hive/frontend/src/api/types.ts:315 (frontend)",
       "go_const": true,
@@ -805,6 +1073,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:307 (TOOLS_CONFIG_CHANGED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:119 (const); go_hive/go-hive/internal/server/queen_lifecycle_triggers.go:259 (emitter); go_hive/go-hive/frontend/src/api/types.ts:300 (frontend)",
       "go_const": true,
@@ -817,6 +1089,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:265 (TRIGGER_ACTIVATED)"
     },
     {
+      "emitter_gap_category": "synthetic_sse",
+      "emitter_gap_evidence": "go_hive/go-hive/internal/server/chat_routes.go:507 (ephemeral trigger frame)",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "authoritative trigger replay builds ephemeral frames and never publishes them to the bus",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:118 (const); go_hive/go-hive/frontend/src/api/types.ts:299 (frontend)",
       "go_const": true,
@@ -829,6 +1105,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:264 (TRIGGER_AVAILABLE)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:120 (const); go_hive/go-hive/internal/server/queen_lifecycle_triggers.go:218 (emitter); go_hive/go-hive/frontend/src/api/types.ts:301 (frontend)",
       "go_const": true,
@@ -841,6 +1121,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:266 (TRIGGER_DEACTIVATED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:121 (const); go_hive/go-hive/internal/server/trigger_runtime.go:172 (emitter); go_hive/go-hive/frontend/src/api/types.ts:302 (frontend)",
       "go_const": true,
@@ -853,6 +1137,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:267 (TRIGGER_FIRED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:122 (const); go_hive/go-hive/internal/server/trigger_runtime.go:265 (emitter); go_hive/go-hive/frontend/src/api/types.ts:303 (frontend)",
       "go_const": true,
@@ -865,6 +1153,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:268 (TRIGGER_REMOVED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:123 (const); go_hive/go-hive/internal/server/routes_session_triggers.go:348 (emitter); go_hive/go-hive/frontend/src/api/types.ts:304 (frontend)",
       "go_const": true,
@@ -877,6 +1169,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:269 (TRIGGER_UPDATED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:95 (const); go_hive/go-hive/internal/eventbus/emit.go:540 (emitter); go_hive/go-hive/frontend/src/api/types.ts:288 (frontend)",
       "go_const": true,
@@ -889,6 +1185,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:226 (WEBHOOK_RECEIVED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:102 (const); go_hive/go-hive/internal/server/worker_colony_loaded.go:26 (emitter); go_hive/go-hive/frontend/src/api/types.ts:291 (frontend)",
       "go_const": true,
@@ -901,6 +1201,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:238 (WORKER_COLONY_LOADED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:85 (const); go_hive/go-hive/internal/eventbus/emit.go:505 (emitter); go_hive/go-hive/frontend/src/api/types.ts:297 (frontend)",
       "go_const": true,
@@ -913,6 +1217,10 @@
       "upstream_anchor": "core/framework/host/event_bus.py:217 (WORKER_COMPLETED)"
     },
     {
+      "emitter_gap_category": null,
+      "emitter_gap_evidence": "",
+      "emitter_gap_product": false,
+      "emitter_gap_rationale": "",
       "frontend_handler": true,
       "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:86 (const); go_hive/go-hive/internal/eventbus/emit.go:513 (emitter); go_hive/go-hive/frontend/src/api/types.ts:298 (frontend)",
       "go_const": true,
@@ -1060,6 +1368,13 @@
     }
   ],
   "metadata": {
+    "event_gap_categories": [
+      "synthetic_sse",
+      "graph_era",
+      "no_producer",
+      "reference_unreachable",
+      "true_gap"
+    ],
     "frontend_root": "go_hive/go-hive/frontend/src",
     "generator": "scripts/gen_coverage_registry.py",
     "go_root": "go_hive/go-hive",
@@ -1434,10 +1749,20 @@
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:206 (role prompt)"
     }
   ],
-  "schema_version": 1,
+  "schema_version": 2,
   "summary": {
     "events": {
+      "emitter_gap_categories": {
+        "graph_era": 3,
+        "no_producer": 5,
+        "reference_unreachable": 1,
+        "synthetic_sse": 2,
+        "true_gap": 0
+      },
       "emitter_missing": 11,
+      "emitter_missing_classified": 11,
+      "emitter_missing_product": 0,
+      "emitter_missing_product_events": [],
       "frontend_missing": 2,
       "go": 77,
       "go_const_only": 1,
