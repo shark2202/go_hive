@@ -1,6 +1,8 @@
 # 实际差异报告（go_hive ↔ Hive 参考）
 
 > 更新：2026-11-23（§2 工具契约 round 9：归一化残差 0；§5 补触发器登记；MCP 行改记 D3 终选 B′——默认裸名，前缀模式可选；总表与 §1–§4 保持 2026-11-22 快照，wave-76 全量重算）。
+>
+> **2026-11-29 口径提示**：本文件是历史叙事，不是当前数字源。当前生成契约已更新为：API Go **226**（旧 225）、env Go **127 / go-only 43**（旧 125/41）、configuration **131 / 4 / 1 / 1**（旧 128/4/4/1）、工具描述 live **48/48**（manifest 25/30 为 round-1 旧快照）；以 `go_hive/docs/consistency-matrix.json` + `contracts/*.json` 为准。
 > 分类：**一致** / **登记差异（有意保留，带复查条件）** / **已修（本轮闭环）** / **待拍板（需决策）** / **外部未验证**。
 >
 > **追记（2026-11-24，w96 / `34a274cc`）**：包一致性审计的 A1/A2（queen 工具预算固定 30/50、迭代上限每回合 50）已修复。`agentloop.QueenLoopConfig()` 现为 999999 迭代 + 30/150 工具预算，`ColonyQueenLoopConfig()` 为 999999 + 50/500；`internal/server/chat_memory_wiring.go::chatLoopConfig` 与 colony overseer（`internal/colony/overseer_loop_config.go`）均改用对应 profile，`DefaultLoopConfig()` 保持通用 50 迭代 / 30 软 / 50 硬不变。历史审计正文（含 A1/A2 行与风险清单）保留 2026-11-24 当日快照，不回写；该报告文件在 `go_hive/docs/reports/package-consistency-20261124/report.md`，未随本 worktree 检出。回归：`internal/agentloop/loop_config_profiles_test.go`、`internal/colony/overseer_loop_config_test.go`、`internal/server/config_slots_test.go`。

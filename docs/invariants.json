@@ -1,8 +1,8 @@
 {
   "schema": "hive-invariants-generated/1",
   "source": "go_hive/contracts/invariants.json",
-  "source_sha256": "87270b0564dcf4cbc0e359af4e85a897a756ae9b5193e98984cf38929a3289ee",
-  "source_bytes": 15069,
+  "source_sha256": "5af9dac2cb6ce0f166f81ac31c5a8b01df50edf285064ed2d20640bc28329682",
+  "source_bytes": 15198,
   "summary": {
     "total": 12,
     "by_level": {
@@ -441,7 +441,7 @@
       ],
       "rule": "同一模型可见 tool 的名称、描述、JSON Schema（类型/必填/默认值/枚举）和输出契约必须一致；扩展工具必须显式登记。",
       "status": "partial",
-      "current": "Python 59 / Go 149；shared 46；Python-only 13；Go-only 103；描述不同 25；schema 不同 30；原始 schema 逐字 16、归一化后 48（工具面统计口径）。",
+      "current": "Python 59 / Go 149；shared 46；Python-only 13；Go-only 103。live recheck：会话面在场 48/59，description 逐字 48/48，input schema 归一化 48/48、原始逐字 40/48；manifest 首轮另记 description 不同 25、schema 不同 30（历史统计口径，不再作为当前验收数）。",
       "evidence": [
         {
           "path": "go_hive/contracts/tool-definitions.json",
