@@ -148,8 +148,9 @@ func TestPlaybookVerbatimStartedPayloadAndMessage(t *testing.T) {
 	t.Setenv("HIVE_PLAYBOOK_FAST_GRACE", "0")
 	runtime := playbookTestRuntime(t, 2)
 	name := "verbatim-started"
+	script, fixture := newPlaybookFixture(t, name)
 	content, isError := RunPlaybook(context.Background(), runtime, map[string]any{
-		"playbook": sleepingPythonPlaybook(name),
+		"playbook": script,
 	})
 	if isError {
 		t.Fatalf("started payload reported an error: %s", content)
@@ -170,7 +171,28 @@ func TestPlaybookVerbatimStartedPayloadAndMessage(t *testing.T) {
 	if payload["message"] != want {
 		t.Fatalf("message =\n%q\nwant\n%q", payload["message"], want)
 	}
-	waitForPlaybookRun(t, filepath.Join(runtime.binding.Dir, "colony.db"), 90*time.Second)
+
+	// Same handshake as the grace test: the acknowledgement above provably
+	// happened before the run could leave its release loop. Release it, then
+	// wait for background completion with the eventually bound; the wait reads
+	// the registry (not colony.db) first so it cannot lose the finisher's only
+	// insert, and it distinguishes a still-registered slow writer/finished run
+	// from a finisher that exited without recording anything.
+	waitForPlaybookFile(t, fixture.started, runID, "started", playbookAsyncWaitBound)
+	if !playbookRunIsRegistered(runID) {
+		t.Fatalf("run %s already left the registry when its started marker appeared", runID)
+	}
+	if _, err := os.Stat(fixture.finished); !os.IsNotExist(err) {
+		t.Fatalf("background run finished before the test released it: grace=0 awaited the run (stat err=%v)", err)
+	}
+	if err := os.WriteFile(fixture.release, []byte("release"), 0o644); err != nil {
+		t.Fatalf("release fixture: %v", err)
+	}
+	waitForPlaybookFile(t, fixture.finished, runID, "finished", playbookAsyncWaitBound)
+	run := waitForPlaybookRunFinished(t, filepath.Join(runtime.binding.Dir, "colony.db"), runID, playbookAsyncWaitBound)
+	if run.Status != "done" || run.Dispatched != 2 {
+		t.Fatalf("background run = %#v, want done with 2 dispatches", run)
+	}
 }
 
 // Parity-exempt literal check of the run-log row: upstream _record_run passes

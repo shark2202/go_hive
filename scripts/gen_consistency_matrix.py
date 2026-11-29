@@ -41,6 +41,7 @@ TOOLS = CONTRACTS / "tool-definitions.json"
 SKILLS = CONTRACTS / "builtin-skills.json"
 COVERAGE = DOCS / "coverage-registry.json"
 INTEGRATION = DOCS / "integration-coverage.json"
+SURFACE = DOCS / "integration-surface.json"
 
 OUT_JSON = DOCS / "consistency-matrix.json"
 OUT_HTML = DOCS / "consistency-matrix.html"
@@ -249,7 +250,7 @@ def build() -> dict[str, Any]:
         },
     ]
 
-    input_paths = [PARITY, FUNCTIONS, MODULES, API, CLI, ENV, CONFIG, TOOLS, SKILLS, COVERAGE, INTEGRATION]
+    input_paths = [PARITY, FUNCTIONS, MODULES, API, CLI, ENV, CONFIG, TOOLS, SKILLS, COVERAGE, INTEGRATION, SURFACE]
     artifact_ids = {
         PARITY: "artifact:package-parity",
         FUNCTIONS: "artifact:function-parity",
@@ -262,6 +263,7 @@ def build() -> dict[str, Any]:
         SKILLS: "artifact:builtin-skills",
         COVERAGE: "artifact:coverage-registry",
         INTEGRATION: "artifact:integration-coverage",
+        SURFACE: "artifact:integration-surface",
     }
     source_artifact = {str(p.relative_to(ROOT)): artifact_ids[p] for p in input_paths}
     for r in contract_rows:
@@ -383,6 +385,7 @@ def build() -> dict[str, Any]:
             "integration_scope": {
                 "status": integration.get("status"),
                 "counts": integration.get("counts"),
+                "surface": (integration.get("machine_check") or {}).get("surface"),
                 "warning": integration.get("warning"),
             },
         },
@@ -527,7 +530,7 @@ main{{max-width:1600px;margin:auto;padding:28px 22px 70px}}h1{{font-size:27px;ma
 <li><b>事件：</b>Python {html_escape(ev.get('python'))} / Go {html_escape(ev.get('go'))}；emitter 缺失 {html_escape(ev.get('emitter_missing'))}；partial {html_escape(ev.get('partial'))}。</li>
 <li><b>测试登记：</b>{html_escape(test_map)}。</li>
 <li><b>已知缺口：</b>fixed {html_escape(gap.get('fixed'))} / open {html_escape(gap.get('open'))} / total {html_escape(gap.get('total'))}；详见 <code>coverage-registry.json</code>。</li>
-<li><b>集成面：</b>状态 <code>{html_escape(integration.get('status'))}</code>；{html_escape(integration.get('warning'))}</li>
+<li><b>集成面 surface：</b>状态 <code>{html_escape(integration.get('status'))}</code>；{html_escape(integration.get('warning'))}</li>
 </ul>
 <h2>④ 证据追踪</h2>
 <p>每个结论都有稳定 trace id；下表展开 artifact、package、contract 与 behavior registry，C12 模块的 273 条逐文件 trace 保留在 JSON 的 <code>evidence_catalog</code> 中。artifact 行附输入文件 SHA-256。可验证报告见 <a href="consistency-evidence-report.html">HTML</a> / <a href="consistency-evidence-report.md">Markdown</a> / <a href="consistency-evidence-report.json">JSON</a>；运行 <code>make consistency-matrix-check</code> 会逐条校验哈希、锚点与引用。</p>

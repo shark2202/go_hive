@@ -160,17 +160,22 @@
       "id": "INV-PROMPT-02",
       "surface": "prompt",
       "title": "Worker/colony 通用 system prompt 动态装配",
-      "level": "candidate",
+      "level": "scoped",
+      "scope": "worker/colony 通用 agent-loop system prompt 装配（build_system_prompt_parts_for_context 等价面）",
       "observable": ["model", "worker"],
-      "rule": "worker 应拼入 identity、binding、accounts、skills_catalog、protocols、memory、focus、report_schema，并在 catalog/memory/phase 变化时刷新。",
-      "status": "not_frozen",
-      "current": "Python 走 build_system_prompt_parts_for_context 并每轮刷新；Go 通用 worker 只拿 system_prompt + goal，skills_catalog 字段无消费者，protocols/identity/memory 未拼。",
+      "rule": "worker 应拼入 identity、binding、accounts、skills_catalog、protocols、memory、focus、report_schema，section 顺序与上游 build_system_prompt_static 一致，并在 catalog/memory/phase 变化时刷新。",
+      "status": "aligned",
+      "current": "worker 生命周期建/恢复会话时走 agentloop.BuildSystemPromptPartsForContext，并在每次模型调用前经 DynamicSystemPromptProvider 重建；identity/binding/accounts/catalog/protocols/memory/focus/report_schema 按上游顺序拼入，narrative 为 dynamic suffix。catalog 由 attachWorkerSkillSurface 注入，ReloadSkills 后可到达在飞 worker。worker 测试捕获真实 LLM request.System 断言全段顺序；queen static prompt golden 不变。",
       "evidence": [
-        {"path": "go_hive/docs/worker-prompt-parity-gap.md", "kind": "report"},
+        {"path": "go_hive/go-hive/internal/colony/worker_prompt_test.go", "kind": "test"},
+        {"path": "go_hive/go-hive/internal/agentloop/prompt_refresh_test.go", "kind": "test"},
+        {"path": "go_hive/go-hive/internal/server/chat_queen_prompt_refresh_test.go", "kind": "test"},
+        {"path": "core/tests/test_agent_loop_prompting_cache.py", "kind": "test"},
+        {"path": "go_hive/docs/reports/worker-prompt-parity-closure-20261130.md", "kind": "report"},
         {"path": "go_hive/docs/prompt-parity.md", "kind": "doc"}
       ],
-      "exceptions": ["queen DM / colony-bound queen chat 走 static prompt 是已对位路径，不属于本缺口。"],
-      "check": "worker prompt assembly tests (not yet frozen)"
+      "exceptions": ["queen DM / colony-bound queen chat 走 chatQueenStaticPrompt 是有意 bypass，不属于本缺口；fork worker 的 identity/memory 段为空，与 Python 参考上下文一致。catalog 正文逐字由 INV-PROMPT-01 覆盖，本项只断言分段存在与顺序。"],
+      "check": "go test ./internal/colony -run TestWorkerPrompt; go test ./internal/agentloop -run 'TestExecuteTurn|TestJoinSystemPromptParts'; go test ./internal/server -run TestQueenStaticPrompt; uv run --no-project python -m pytest core/tests/test_agent_loop_prompting_cache.py; bash go_hive/scripts/check_parity.sh"
     },
     {
       "id": "INV-SKILL-01",

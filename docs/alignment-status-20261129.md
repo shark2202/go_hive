@@ -1,7 +1,7 @@
 # go_hive ↔ Hive 对齐状态报告（2026-11-29）
 
 > 快照：HEAD `115a52186` · 日期：2026-11-29
-> **2026-11-30 01:14 合并后追记**：事件/工具/存储/env 四条 lane 已合并，worktree 仍保留；当前代码 HEAD `5b2acd39c`，full CI wave-97 **RC=0**（7,031 tests、parity refs 7,939/0、staticcheck 369 new0、deadcode 440 new0、gosec 774 new0、compat 13/13、C12 239/24/10/0、arch 313 edges、consistency 321/34/0）。事件 `emitter_missing_product=0`（11 条全部归类）；工具 13 个 Python-only 已归类（`csv_sql` out_of_scope，true model-visible gap 0）；env parse_differs 5、config 4/1/1 已登记；storage F1–F8 已收口（fixed 6 / intentional 1 / reference-no-op 2）。当前 HEAD 的后续提交为 docs-only；本页旧快照保留。
+> **2026-11-30 02:04 合并后追记**：事件/工具/存储/env/prompt/integration/playbook 车道已合并。当前 **full CI wave-99 @ `4a8598499` RC=0**（7,032 tests、parity refs 7,941/0、staticcheck 369 new0、deadcode 440 new0、gosec 774 new0、compat 13/13、C12 239/24/10/0、arch 313 edges、consistency 322/34/0）。事件 `emitter_missing_product=0`（11 条全部归类）；工具 13 个 Python-only 已归类（`csv_sql` out_of_scope，true model-visible gap 0）；env parse_differs 5、config 4/1/1 已登记；storage F1–F8 已收口（fixed 6 / intentional 1 / reference-no-op 2）；INV-PROMPT-02 aligned；integration 866/866 锚点。当前 HEAD 的后续 slot/CI 记录为 docs-only；本页旧快照保留。
 > 口径：以生成物（`consistency-matrix.json`、`contracts/*.json`）为准；本次复算了证据链、coverage registry、一致性矩阵与 full `make ci`，**未重跑** e2e / 真实网络。工作区仍有与本报告无关的未提交文件；full CI 的代码点是 `115a52186`。
 > 性质：状态报告，不是等价证明。生成物与本文冲突时，以生成物为准。
 >
@@ -182,7 +182,7 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 
 ### 3.8 Prompt / Skill 扫描面
 
-- **INV-PROMPT-02**：worker/colony 通用 system prompt 动态装配未对齐。Python 走 `build_system_prompt_parts_for_context` 并每轮刷新；Go 通用 worker 只拿 `system_prompt + goal`，`skills_catalog` 无消费者，protocols/identity/memory 未拼。queen DM / colony-bound queen chat 的 static prompt 是已对位路径，不属于本缺口。
+- **INV-PROMPT-02（已收口，2026-11-30）**：worker/colony 通用 system prompt 动态装配已按上游 `build_system_prompt_parts_for_context` 对位：`runWorker` 建/恢复会话时组装 identity/binding/accounts/skills_catalog/protocols/memory/focus/report_schema，每次模型调用前经 `DynamicSystemPromptProvider` 刷新（catalog reload 可到达在飞 worker）。证据：`docs/reports/worker-prompt-parity-closure-20261130.md`、`internal/colony/worker_prompt_test.go`、`internal/agentloop/prompt_refresh_test.go`。queen DM / colony-bound queen chat 的 static prompt 仍是已对位的 bypass 路径，未改动。
 - **INV-SKILL-01（已冻结，2026-11-25）**：`contracts/skill-discovery.json` 冻结 6 类 scope / 9 个扫描根 / 优先级 / depth 4 / 2000 dirs / 8 个跳过目录名 / last-wins；Go `internal/skills/skill_discovery_contract_test.go` 与 Python `core/tests/test_skill_discovery_contract.py` 双侧对位。代码不读 `.gitignore`（已作为 no-op 口径写入 08 §2.5）；内置 skill 的 `location` 路径形态差异（Python 包目录 vs Go `$HIVE_HOME/cache/skills/bundled-<id>`）保留登记，不属于扫描规则缺口。
 
 ### 3.9 MCP
@@ -203,8 +203,8 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 | tools（13+7） | 13 个 Python-only 含生命周期/动作分组；7 个工具未进 live 捕获 | 已按模型可见面 1:1 归类：13 ported + `csv_sql` out_of_scope，true gap 0；Go-only 集成目录单独登记（`docs/tool-p0-classification.md`、§20） |
 | storage F1–F8 | F1–F8 已逐条判定：fixed ×6、intentional ×1（F3 启动引导文件）、reference-no-op ×2（F4 helper、runs.jsonl）；P0-G2-1 已按决策 A 关闭 | 已收口；逐条锚点见 `go_hive/docs/reports/storage-lifecycle-closure-20261130.md`；不宣称整棵 `HIVE_HOME` 逐字节等价 |
 | C12（24+10） | `orchestrator` 缺失是 graph-era；`host` 22/83、`agent_loop` 3/12 是 registry 锚点/语义残余 | 重跑锚点审计；graph-era 走 out_of_scope 登记，普通模块补实现/测试 |
-| prompt / skill | worker 动态装配仍 not_frozen；skill 扫描规则已按 `contracts/skill-discovery.json` 冻结 | worker prompt 另立车道；skill 扫描新增 scope 必须同改契约与两侧测试 |
-| integration（866） | `tools/src/aden_tools` 未计算 | 先补 module surface 统计，再谈 parity |
+| prompt / skill | worker 动态装配已收口（INV-PROMPT-02 aligned）；skill 扫描规则已按 `contracts/skill-discovery.json` 冻结 | worker 装配 + 每轮刷新有真实 LLM 消息测试，queen static 路径 golden 不变；skill 扫描新增 scope 必须同改契约与两侧测试 |
+| integration（866） | 866 个 MCP tool 已按源码枚举（866/866 个 `file:line` 锚点；865 provider tools + 1 manifest sentinel） | surface 已计算：`docs/integration-surface.json`、`gen_integration_surface.py --check`；逐 provider Python↔Go 行为等价仍未建立，不列入 ported/unported |
 | API（5 extra） | 5 条 Go 额外路由已登记，1 条 DELETE 由 alias 服务 | 保留支持口径，不按缺失处理 |
 
 ---
@@ -254,7 +254,8 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 | **P1** | ~~存储生命周期 F1–F8 + P0-G2-1~~ **已完成 2026-11-30** | F1–F8 逐条判定 + 回归；P0-G2-1 决策 A 保持 |
 | **P1** | ~~`INV-TOOL-01` 与矩阵数字去旧快照~~ **已完成 2026-11-29** | `gen_invariants.py --check` PASS；`current` 已切到 `live_recheck` |
 | **P2** | 系统化双侧行为差分（tool/route/CLI/场景） | 差分套件覆盖全量，diff 0 或登记 |
-| **P2** | Prompt 动态装配（INV-PROMPT-02 仍 not_frozen） | 形成硬不变量并有可复算证据；Skill 扫描面已由 `contracts/skill-discovery.json` 冻结 |
+| **P2** | 集成面逐 provider Python↔Go parity（`tools/src/aden_tools` 866 个 MCP tool） | surface 已固定：`integration-surface.json` 逐 tool 锚点 + `--check`；需另立逐 provider 等价矩阵后才可给出 ported/unported |
+| **P2** | ~~Prompt 动态装配（INV-PROMPT-02）~~ **已完成 2026-11-30** | worker/colony 装配、每轮刷新、catalog 消费者、queen static 回归均有测试；`gen_invariants.py --check` PASS |
 | **P3** | 跨侧组件图/架构图结构 diff | 两侧生成器 + `--check` + 结构 diff |
 
 ---
@@ -285,6 +286,8 @@ uv run --no-project python3 go_hive/scripts/verify_consistency_evidence.py --che
 | `go_hive/contracts/config-keys.json` | 137 键 / 22 sections |
 | `contracts/module-inventory.json` | 273 条 C12 账本 |
 | `go_hive/docs/coverage-registry.json` | 77 事件、phase gates、known gaps |
+| `go_hive/docs/integration-coverage.json` | 集成面范围 + surface 清单指针（866 tool / 锚点状态） |
+| `go_hive/docs/integration-surface.json` | `tools/src/aden_tools` 逐 MCP tool 名单与 `file:line` 锚点（生成器：`gen_integration_surface.py`） |
 | `go_hive/docs/alignment-differences.md` | 历史叙事与登记例外（数字需以生成物为准） |
 
 ---

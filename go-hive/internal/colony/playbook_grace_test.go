@@ -2,7 +2,9 @@ package colony
 
 import (
 	"context"
+	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -14,40 +16,128 @@ import (
 // Upstream has no test for the grace window; these drive the production
 // run_playbook path (real Python bridge) and the bus notification.
 
-func sleepingPythonPlaybook(name string) string {
-	return strings.Join([]string{
+// playbookAsyncWaitBound bounds one background synchronization step. After the
+// test releases the fixture, the fake runtime finishes in milliseconds, so
+// this is orders of magnitude of slack; it stays below the bridge's
+// DefaultStallTimeout and go test's package timeout, so a wedged run fails as
+// a test failure instead of hanging the suite.
+const playbookAsyncWaitBound = 2 * time.Minute
+
+// playbookFixture is the file handshake between a test and the playbook's
+// run(): run() writes started, then blocks until the test writes release, and
+// writes finished just before returning. The test writes release only after
+// RunPlaybook has returned, so a "started" acknowledgement provably comes back
+// while the run is still in flight — no wall-clock threshold needed.
+type playbookFixture struct {
+	started  string
+	release  string
+	finished string
+}
+
+// gatedPythonPlaybook is the async fixture the grace-window tests share. Its
+// own bound keeps a regression that awaits the run (instead of acknowledging
+// it) a loud test failure rather than a deadlocked test binary.
+func gatedPythonPlaybook(name, controlDir string) (string, playbookFixture) {
+	fixture := playbookFixture{
+		started:  filepath.Join(controlDir, name+".started"),
+		release:  filepath.Join(controlDir, name+".release"),
+		finished: filepath.Join(controlDir, name+".finished"),
+	}
+	script := strings.Join([]string{
 		"import asyncio",
+		"import pathlib",
+		"import time",
 		`meta = {"name": "` + name + `", "description": "slow converge", "concurrency": 2}`,
 		"",
+		"STARTED = pathlib.Path(" + strconv.Quote(fixture.started) + ")",
+		"RELEASE = pathlib.Path(" + strconv.Quote(fixture.release) + ")",
+		"FINISHED = pathlib.Path(" + strconv.Quote(fixture.finished) + ")",
+		"",
 		"async def run(args):",
-		"    await asyncio.sleep(1.0)",
+		"    STARTED.write_text('started')",
+		"    deadline = time.monotonic() + 90.0",
+		"    while not RELEASE.exists():",
+		"        if time.monotonic() > deadline:",
+		"            raise TimeoutError('the fixture was never released; was run_playbook awaited with grace=0?')",
+		"        await asyncio.sleep(0.01)",
 		"    await converge(",
 		`        pending=lambda: tracker_query("SELECT id, name FROM jobs WHERE done=0"),`,
 		"        dispatch=lambda row, i: worker(",
 		`            task=f"Process job {row['name']} (id {row['id']})",`,
 		`            goal=f"Processing {row['name']}"),`,
 		"        max_rounds=1)",
-		`    return {"remaining": tracker_count("SELECT id FROM jobs WHERE done=0")}`,
+		`    result = {"remaining": tracker_count("SELECT id FROM jobs WHERE done=0")}`,
+		"    FINISHED.write_text('finished')",
+		"    return result",
 	}, "\n") + "\n"
+	return script, fixture
 }
 
-func waitForPlaybookRun(t *testing.T, dbPath string, timeout time.Duration) []PlaybookRun {
+func newPlaybookFixture(t *testing.T, name string) (string, playbookFixture) {
 	t.Helper()
-	deadline := time.Now().Add(timeout)
-	var lastErr error
-	for {
-		runs, err := ListPlaybookRuns(dbPath, 10)
-		// The background finisher writes the same colony.db; a busy database is
-		// a retry, not a failure.
-		lastErr = err
-		if err == nil && len(runs) > 0 {
-			return runs
+	script, fixture := gatedPythonPlaybook(name, t.TempDir())
+	// A failed assertion must never leave the interpreter parked on RELEASE;
+	// t.Cleanup runs before t.TempDir removes the control directory.
+	t.Cleanup(func() { _ = os.WriteFile(fixture.release, []byte("release"), 0o644) })
+	return script, fixture
+}
+
+// playbookRunIsRegistered reports whether the in-process registry still holds
+// runID. It is the slow-writer/hang discriminator: a registered run is still
+// making (or able to make) progress; a run that unregistered without its
+// marker or row is a real failure, not something more waiting can fix.
+func playbookRunIsRegistered(runID string) bool {
+	for _, row := range runningPlaybookRows("", time.Now()) {
+		if row["run_id"] == runID {
+			return true
 		}
-		if time.Now().After(deadline) {
-			t.Fatalf("background playbook run was never recorded (last error: %v)", lastErr)
-		}
-		time.Sleep(50 * time.Millisecond)
 	}
+	return false
+}
+
+// waitForPlaybookFile waits for one fixture marker with the package's
+// eventually discipline. A registered run is a slow async writer and keeps the
+// wait alive; a run that leaves the registry without writing the marker is a
+// real failure, reported without waiting out the bound.
+func waitForPlaybookFile(t *testing.T, path, runID, label string, bound time.Duration) {
+	t.Helper()
+	eventually(t, bound, func() bool {
+		if _, err := os.Stat(path); err == nil {
+			return true
+		}
+		return !playbookRunIsRegistered(runID)
+	})
+	if _, err := os.Stat(path); err == nil {
+		return
+	}
+	if !playbookRunIsRegistered(runID) {
+		t.Fatalf("background run %s exited without writing its %s marker: the run failed before completing (a real failure, not a slow writer)", runID, label)
+	}
+	t.Fatalf("background run %s is still registered after %s without writing its %s marker: treat that as a real hang, not a slow async writer", runID, bound, label)
+}
+
+// waitForPlaybookRunFinished waits for the background finisher to record runID
+// and return. It waits for the run to leave the in-process registry BEFORE
+// reading colony.db, so the test never contends with the finisher's only
+// insert attempt (a lost insert would leave a finished run permanently
+// unrecorded). A run still registered at the bound is a slow writer; an
+// unregistered run with no row lost its write and is a real failure.
+func waitForPlaybookRunFinished(t *testing.T, dbPath, runID string, bound time.Duration) PlaybookRun {
+	t.Helper()
+	if !eventually(t, bound, func() bool { return !playbookRunIsRegistered(runID) }) {
+		t.Fatalf("background run %s is still registered after %s: the finisher never completed (slow writer or hang)", runID, bound)
+	}
+	runs, err := ListPlaybookRuns(dbPath, 10)
+	if err != nil {
+		t.Fatalf("read playbook_runs after run %s finished: %v", runID, err)
+	}
+	for _, run := range runs {
+		if run.RunID == runID {
+			return run
+		}
+	}
+	t.Fatalf("background finisher for %s returned without recording a playbook_runs row (the DB write was lost)", runID)
+	return PlaybookRun{}
 }
 
 // Parity: framework/tools/playbook_tools.py::_fast_result_grace
@@ -55,12 +145,11 @@ func TestPlaybookFastGraceZeroReturnsStartedAndRecordsInBackground(t *testing.T)
 	requirePlaybookPython(t)
 	t.Setenv("HIVE_PLAYBOOK_FAST_GRACE", "0")
 	runtime := playbookTestRuntime(t, 2)
+	script, fixture := newPlaybookFixture(t, "slow-jobs")
 
-	start := time.Now()
 	content, isError := RunPlaybook(context.Background(), runtime, map[string]any{
-		"playbook": sleepingPythonPlaybook("slow-jobs"),
+		"playbook": script,
 	})
-	elapsed := time.Since(start)
 	if isError {
 		t.Fatalf("started payload reported an error: %s", content)
 	}
@@ -68,19 +157,33 @@ func TestPlaybookFastGraceZeroReturnsStartedAndRecordsInBackground(t *testing.T)
 	if payload["status"] != "started" {
 		t.Fatalf("status = %v, want started (grace 0 is pure async)", payload["status"])
 	}
-	if elapsed > 700*time.Millisecond {
-		t.Fatalf("grace=0 returned after %s; the run must not be awaited", elapsed)
-	}
-	if payload["run_id"] == "" || payload["playbook_name"] != "slow-jobs" {
+	runID, _ := payload["run_id"].(string)
+	if runID == "" || payload["playbook_name"] != "slow-jobs" {
 		t.Fatalf("payload = %#v", payload)
 	}
 	if payload["log_db"] != filepath.Join(runtime.binding.Dir, "colony.db") {
 		t.Fatalf("log_db = %v, want the colony.db path", payload["log_db"])
 	}
 
-	runs := waitForPlaybookRun(t, filepath.Join(runtime.binding.Dir, "colony.db"), 15*time.Second)
-	if runs[0].Status != "done" || runs[0].Dispatched != 2 {
-		t.Fatalf("background run = %#v, want done with 2 dispatches", runs[0])
+	// Non-await proof, without a wall-clock threshold: run() cannot leave its
+	// release loop until this test writes fixture.release, and that write
+	// happens only after STARTED exists and FINISHED is still absent. So
+	// RunPlaybook returned while the background run was provably in flight.
+	waitForPlaybookFile(t, fixture.started, runID, "started", playbookAsyncWaitBound)
+	if !playbookRunIsRegistered(runID) {
+		t.Fatalf("run %s already left the registry when its started marker appeared", runID)
+	}
+	if _, err := os.Stat(fixture.finished); !os.IsNotExist(err) {
+		t.Fatalf("background run finished before the test released it: grace=0 awaited the run (stat err=%v)", err)
+	}
+	if err := os.WriteFile(fixture.release, []byte("release"), 0o644); err != nil {
+		t.Fatalf("release fixture: %v", err)
+	}
+
+	waitForPlaybookFile(t, fixture.finished, runID, "finished", playbookAsyncWaitBound)
+	run := waitForPlaybookRunFinished(t, filepath.Join(runtime.binding.Dir, "colony.db"), runID, playbookAsyncWaitBound)
+	if run.Status != "done" || run.Dispatched != 2 {
+		t.Fatalf("background run = %#v, want done with 2 dispatches", run)
 	}
 	runtime.mu.Lock()
 	spawned := len(runtime.spawned)

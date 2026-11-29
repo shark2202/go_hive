@@ -1,18 +1,16 @@
 {
   "schema": "hive-invariants-generated/1",
   "source": "go_hive/contracts/invariants.json",
-  "source_sha256": "d93bec5d26db49ca677516386f13d80190045b29da3d0f3605246ce5e7842438",
-  "source_bytes": 16733,
+  "source_sha256": "a317574e56e3959cc04e095beac42ceafe444b8f1f5ae557eebfe636ca4af48e",
+  "source_bytes": 18017,
   "summary": {
     "total": 12,
     "by_level": {
-      "candidate": 1,
       "hard": 8,
-      "scoped": 3
+      "scoped": 4
     },
     "by_status": {
-      "aligned": 3,
-      "not_frozen": 1,
+      "aligned": 4,
       "partial": 8
     },
     "by_surface": {
@@ -381,21 +379,50 @@
       "id": "INV-PROMPT-02",
       "surface": "prompt",
       "title": "Worker/colony 通用 system prompt 动态装配",
-      "level": "candidate",
+      "level": "scoped",
+      "scope": "worker/colony 通用 agent-loop system prompt 装配（build_system_prompt_parts_for_context 等价面）",
       "observable": [
         "model",
         "worker"
       ],
-      "rule": "worker 应拼入 identity、binding、accounts、skills_catalog、protocols、memory、focus、report_schema，并在 catalog/memory/phase 变化时刷新。",
-      "status": "not_frozen",
-      "current": "Python 走 build_system_prompt_parts_for_context 并每轮刷新；Go 通用 worker 只拿 system_prompt + goal，skills_catalog 字段无消费者，protocols/identity/memory 未拼。",
+      "rule": "worker 应拼入 identity、binding、accounts、skills_catalog、protocols、memory、focus、report_schema，section 顺序与上游 build_system_prompt_static 一致，并在 catalog/memory/phase 变化时刷新。",
+      "status": "aligned",
+      "current": "worker 生命周期建/恢复会话时走 agentloop.BuildSystemPromptPartsForContext，并在每次模型调用前经 DynamicSystemPromptProvider 重建；identity/binding/accounts/catalog/protocols/memory/focus/report_schema 按上游顺序拼入，narrative 为 dynamic suffix。catalog 由 attachWorkerSkillSurface 注入，ReloadSkills 后可到达在飞 worker。worker 测试捕获真实 LLM request.System 断言全段顺序；queen static prompt golden 不变。",
       "evidence": [
         {
-          "path": "go_hive/docs/worker-prompt-parity-gap.md",
+          "path": "go_hive/go-hive/internal/colony/worker_prompt_test.go",
+          "kind": "test",
+          "selector": null,
+          "sha256": "6ca8613c8b7d23a178790a6dc48ec358176fdaf96292445e4fa3b97f88c5834e",
+          "bytes": 14647
+        },
+        {
+          "path": "go_hive/go-hive/internal/agentloop/prompt_refresh_test.go",
+          "kind": "test",
+          "selector": null,
+          "sha256": "df7140a9246355c7eda9ebafe5036aa44d93d48509301b0d55fec30c25222ea0",
+          "bytes": 5862
+        },
+        {
+          "path": "go_hive/go-hive/internal/server/chat_queen_prompt_refresh_test.go",
+          "kind": "test",
+          "selector": null,
+          "sha256": "ae4ba8e8ceb79f1ffb486e1e13716afb8ee27f960170b6c5d310e1fab3f27da7",
+          "bytes": 2681
+        },
+        {
+          "path": "core/tests/test_agent_loop_prompting_cache.py",
+          "kind": "test",
+          "selector": null,
+          "sha256": "19a77741ae305707d5145ebb8e1e60682ca89e9a5891010c775169ca693a5dec",
+          "bytes": 2346
+        },
+        {
+          "path": "go_hive/docs/reports/worker-prompt-parity-closure-20261130.md",
           "kind": "report",
           "selector": null,
-          "sha256": "2b0ff1d3f33fe819531c23672314c77cc7203534fef06dd839d6e4fbca4bfd08",
-          "bytes": 11961
+          "sha256": "17b53af3b4dc18d90582795c3fd610997da27eac733abe65e987d697080c563f",
+          "bytes": 7782
         },
         {
           "path": "go_hive/docs/prompt-parity.md",
@@ -406,9 +433,9 @@
         }
       ],
       "exceptions": [
-        "queen DM / colony-bound queen chat 走 static prompt 是已对位路径，不属于本缺口。"
+        "queen DM / colony-bound queen chat 走 chatQueenStaticPrompt 是有意 bypass，不属于本缺口；fork worker 的 identity/memory 段为空，与 Python 参考上下文一致。catalog 正文逐字由 INV-PROMPT-01 覆盖，本项只断言分段存在与顺序。"
       ],
-      "check": "worker prompt assembly tests (not yet frozen)",
+      "check": "go test ./internal/colony -run TestWorkerPrompt; go test ./internal/agentloop -run 'TestExecuteTurn|TestJoinSystemPromptParts'; go test ./internal/server -run TestQueenStaticPrompt; uv run --no-project python -m pytest core/tests/test_agent_loop_prompting_cache.py; bash go_hive/scripts/check_parity.sh",
       "trace_id": "inv:INV-PROMPT-02"
     },
     {
@@ -553,6 +580,12 @@
       "bytes": 3601
     },
     {
+      "id": "artifact:core/tests/test_agent_loop_prompting_cache.py",
+      "path": "core/tests/test_agent_loop_prompting_cache.py",
+      "sha256": "19a77741ae305707d5145ebb8e1e60682ca89e9a5891010c775169ca693a5dec",
+      "bytes": 2346
+    },
+    {
       "id": "artifact:core/tests/test_skill_discovery_contract.py",
       "path": "core/tests/test_skill_discovery_contract.py",
       "sha256": "539a2175c94154d629ea33dbe04c5aa259084fdacbe279ac7a4218644d1a566e",
@@ -679,6 +712,12 @@
       "bytes": 12648
     },
     {
+      "id": "artifact:go_hive/docs/reports/worker-prompt-parity-closure-20261130.md",
+      "path": "go_hive/docs/reports/worker-prompt-parity-closure-20261130.md",
+      "sha256": "17b53af3b4dc18d90582795c3fd610997da27eac733abe65e987d697080c563f",
+      "bytes": 7782
+    },
+    {
       "id": "artifact:go_hive/docs/skill-discovery.html",
       "path": "go_hive/docs/skill-discovery.html",
       "sha256": "d9325fa34ae7c94050f615235c12744b7bc0f4316e32eee8885818c20b0cd2a0",
@@ -709,16 +748,28 @@
       "bytes": 156139
     },
     {
-      "id": "artifact:go_hive/docs/worker-prompt-parity-gap.md",
-      "path": "go_hive/docs/worker-prompt-parity-gap.md",
-      "sha256": "2b0ff1d3f33fe819531c23672314c77cc7203534fef06dd839d6e4fbca4bfd08",
-      "bytes": 11961
+      "id": "artifact:go_hive/go-hive/internal/agentloop/prompt_refresh_test.go",
+      "path": "go_hive/go-hive/internal/agentloop/prompt_refresh_test.go",
+      "sha256": "df7140a9246355c7eda9ebafe5036aa44d93d48509301b0d55fec30c25222ea0",
+      "bytes": 5862
+    },
+    {
+      "id": "artifact:go_hive/go-hive/internal/colony/worker_prompt_test.go",
+      "path": "go_hive/go-hive/internal/colony/worker_prompt_test.go",
+      "sha256": "6ca8613c8b7d23a178790a6dc48ec358176fdaf96292445e4fa3b97f88c5834e",
+      "bytes": 14647
     },
     {
       "id": "artifact:go_hive/go-hive/internal/llmjudge/testdata/prompt-parity/judge.prompt.txt",
       "path": "go_hive/go-hive/internal/llmjudge/testdata/prompt-parity/judge.prompt.txt",
       "sha256": "f1cbb2fbaeea648f9ac9d4d9b7f0ef7da8a3b942926ec4d054b363ec108b4038",
       "bytes": 205
+    },
+    {
+      "id": "artifact:go_hive/go-hive/internal/server/chat_queen_prompt_refresh_test.go",
+      "path": "go_hive/go-hive/internal/server/chat_queen_prompt_refresh_test.go",
+      "sha256": "ae4ba8e8ceb79f1ffb486e1e13716afb8ee27f960170b6c5d310e1fab3f27da7",
+      "bytes": 2681
     },
     {
       "id": "artifact:go_hive/go-hive/internal/skills/skill_discovery_contract_test.go",

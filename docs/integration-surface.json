@@ -1,0 +1,5225 @@
+{
+ "checks": {
+  "anchor_format": "<repo-relative-path>:<decorator-line>",
+  "anchors_ok": 866,
+  "ast_decorated_functions": 866,
+  "decorator_occurrences": 866,
+  "duplicate_names": [],
+  "missing_anchors": []
+ },
+ "counts": {
+  "mcp_tool_definitions": 866,
+  "modules": 104,
+  "provider_tools": 865,
+  "sentinels": 1,
+  "source_files": 324,
+  "tool_dirs": 105
+ },
+ "digest": "c913b4ae3d84b92b38d593038aa05f51c33af290dbdf8469e35b4c229b516af8",
+ "generator": "go_hive/scripts/gen_integration_surface.py",
+ "schema_version": 1,
+ "source": {
+  "definition": "def/async def decorated with @mcp.tool; effective name from a positional or name= override",
+  "glob": "**/*.py",
+  "root": "tools/src/aden_tools"
+ },
+ "tools": [
+  {
+   "anchor": "tools/src/aden_tools/tools/__init__.py:283",
+   "kind": "sentinel",
+   "module": "tools",
+   "name": "__aden_verified_manifest",
+   "source_function": "aden_verified_manifest"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/senders_tool/senders_tool.py:450",
+   "kind": "tool",
+   "module": "senders_tool",
+   "name": "adjust_sender"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/airtable_tool/airtable_tool.py:160",
+   "kind": "tool",
+   "module": "airtable_tool",
+   "name": "airtable_create_records"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/airtable_tool/airtable_tool.py:337",
+   "kind": "tool",
+   "module": "airtable_tool",
+   "name": "airtable_delete_records"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/airtable_tool/airtable_tool.py:294",
+   "kind": "tool",
+   "module": "airtable_tool",
+   "name": "airtable_get_base_schema"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/airtable_tool/airtable_tool.py:128",
+   "kind": "tool",
+   "module": "airtable_tool",
+   "name": "airtable_get_record"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/airtable_tool/airtable_tool.py:266",
+   "kind": "tool",
+   "module": "airtable_tool",
+   "name": "airtable_list_bases"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/airtable_tool/airtable_tool.py:431",
+   "kind": "tool",
+   "module": "airtable_tool",
+   "name": "airtable_list_collaborators"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/airtable_tool/airtable_tool.py:66",
+   "kind": "tool",
+   "module": "airtable_tool",
+   "name": "airtable_list_records"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/airtable_tool/airtable_tool.py:378",
+   "kind": "tool",
+   "module": "airtable_tool",
+   "name": "airtable_search_records"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/airtable_tool/airtable_tool.py:212",
+   "kind": "tool",
+   "module": "airtable_tool",
+   "name": "airtable_update_records"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/apify_tool/apify_tool.py:179",
+   "kind": "tool",
+   "module": "apify_tool",
+   "name": "apify_get_dataset_items"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/apify_tool/apify_tool.py:307",
+   "kind": "tool",
+   "module": "apify_tool",
+   "name": "apify_get_kv_store_record"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/apify_tool/apify_tool.py:142",
+   "kind": "tool",
+   "module": "apify_tool",
+   "name": "apify_get_run"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/apify_tool/apify_tool.py:228",
+   "kind": "tool",
+   "module": "apify_tool",
+   "name": "apify_list_actors"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/apify_tool/apify_tool.py:266",
+   "kind": "tool",
+   "module": "apify_tool",
+   "name": "apify_list_runs"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/apify_tool/apify_tool.py:79",
+   "kind": "tool",
+   "module": "apify_tool",
+   "name": "apify_run_actor"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/apollo_tool/apollo_tool.py:657",
+   "kind": "tool",
+   "module": "apollo_tool",
+   "name": "apollo_bulk_enrich_people"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/apollo_tool/apollo_tool.py:517",
+   "kind": "tool",
+   "module": "apollo_tool",
+   "name": "apollo_enrich_company"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/apollo_tool/apollo_tool.py:451",
+   "kind": "tool",
+   "module": "apollo_tool",
+   "name": "apollo_enrich_person"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/apollo_tool/apollo_tool.py:612",
+   "kind": "tool",
+   "module": "apollo_tool",
+   "name": "apollo_get_person_activities"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/apollo_tool/apollo_tool.py:637",
+   "kind": "tool",
+   "module": "apollo_tool",
+   "name": "apollo_list_email_accounts"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/apollo_tool/apollo_tool.py:695",
+   "kind": "tool",
+   "module": "apollo_tool",
+   "name": "apollo_search_companies"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/apollo_tool/apollo_tool.py:550",
+   "kind": "tool",
+   "module": "apollo_tool",
+   "name": "apollo_search_people"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/asana_tool/asana_tool.py:403",
+   "kind": "tool",
+   "module": "asana_tool",
+   "name": "asana_add_comment"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/asana_tool/asana_tool.py:436",
+   "kind": "tool",
+   "module": "asana_tool",
+   "name": "asana_create_subtask"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/asana_tool/asana_tool.py:257",
+   "kind": "tool",
+   "module": "asana_tool",
+   "name": "asana_create_task"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/asana_tool/asana_tool.py:220",
+   "kind": "tool",
+   "module": "asana_tool",
+   "name": "asana_get_task"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/asana_tool/asana_tool.py:125",
+   "kind": "tool",
+   "module": "asana_tool",
+   "name": "asana_list_projects"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/asana_tool/asana_tool.py:167",
+   "kind": "tool",
+   "module": "asana_tool",
+   "name": "asana_list_tasks"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/asana_tool/asana_tool.py:104",
+   "kind": "tool",
+   "module": "asana_tool",
+   "name": "asana_list_workspaces"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/asana_tool/asana_tool.py:303",
+   "kind": "tool",
+   "module": "asana_tool",
+   "name": "asana_search_tasks"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/asana_tool/asana_tool.py:347",
+   "kind": "tool",
+   "module": "asana_tool",
+   "name": "asana_update_task"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/attach_file_tool/attach_file_tool.py:133",
+   "kind": "tool",
+   "module": "attach_file_tool",
+   "name": "attach_file"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/attio_tool/attio_tool.py:487",
+   "kind": "tool",
+   "module": "attio_tool",
+   "name": "attio_list_entries_get"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/attio_tool/attio_tool.py:539",
+   "kind": "tool",
+   "module": "attio_tool",
+   "name": "attio_list_entry_create"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/attio_tool/attio_tool.py:573",
+   "kind": "tool",
+   "module": "attio_tool",
+   "name": "attio_list_entry_delete"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/attio_tool/attio_tool.py:469",
+   "kind": "tool",
+   "module": "attio_tool",
+   "name": "attio_list_lists"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/attio_tool/attio_tool.py:720",
+   "kind": "tool",
+   "module": "attio_tool",
+   "name": "attio_member_get"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/attio_tool/attio_tool.py:702",
+   "kind": "tool",
+   "module": "attio_tool",
+   "name": "attio_members_list"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/attio_tool/attio_tool.py:439",
+   "kind": "tool",
+   "module": "attio_tool",
+   "name": "attio_record_assert"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/attio_tool/attio_tool.py:392",
+   "kind": "tool",
+   "module": "attio_tool",
+   "name": "attio_record_create"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/attio_tool/attio_tool.py:370",
+   "kind": "tool",
+   "module": "attio_tool",
+   "name": "attio_record_get"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/attio_tool/attio_tool.py:318",
+   "kind": "tool",
+   "module": "attio_tool",
+   "name": "attio_record_list"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/attio_tool/attio_tool.py:416",
+   "kind": "tool",
+   "module": "attio_tool",
+   "name": "attio_record_update"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/attio_tool/attio_tool.py:597",
+   "kind": "tool",
+   "module": "attio_tool",
+   "name": "attio_task_create"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/attio_tool/attio_tool.py:679",
+   "kind": "tool",
+   "module": "attio_tool",
+   "name": "attio_task_delete"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/attio_tool/attio_tool.py:658",
+   "kind": "tool",
+   "module": "attio_tool",
+   "name": "attio_task_get"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/attio_tool/attio_tool.py:636",
+   "kind": "tool",
+   "module": "attio_tool",
+   "name": "attio_task_list"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/azure_sql_tool/azure_sql_tool.py:154",
+   "kind": "tool",
+   "module": "azure_sql_tool",
+   "name": "azure_sql_get_database"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/azure_sql_tool/azure_sql_tool.py:106",
+   "kind": "tool",
+   "module": "azure_sql_tool",
+   "name": "azure_sql_get_server"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/azure_sql_tool/azure_sql_tool.py:128",
+   "kind": "tool",
+   "module": "azure_sql_tool",
+   "name": "azure_sql_list_databases"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/azure_sql_tool/azure_sql_tool.py:182",
+   "kind": "tool",
+   "module": "azure_sql_tool",
+   "name": "azure_sql_list_firewall_rules"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/azure_sql_tool/azure_sql_tool.py:79",
+   "kind": "tool",
+   "module": "azure_sql_tool",
+   "name": "azure_sql_list_servers"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/brevo_tool/brevo_tool.py:340",
+   "kind": "tool",
+   "module": "brevo_tool",
+   "name": "brevo_create_contact"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/brevo_tool/brevo_tool.py:517",
+   "kind": "tool",
+   "module": "brevo_tool",
+   "name": "brevo_delete_contact"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/brevo_tool/brevo_tool.py:386",
+   "kind": "tool",
+   "module": "brevo_tool",
+   "name": "brevo_get_contact"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/brevo_tool/brevo_tool.py:595",
+   "kind": "tool",
+   "module": "brevo_tool",
+   "name": "brevo_get_email_stats"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/brevo_tool/brevo_tool.py:467",
+   "kind": "tool",
+   "module": "brevo_tool",
+   "name": "brevo_list_contacts"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/brevo_tool/brevo_tool.py:543",
+   "kind": "tool",
+   "module": "brevo_tool",
+   "name": "brevo_list_email_campaigns"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/brevo_tool/brevo_tool.py:253",
+   "kind": "tool",
+   "module": "brevo_tool",
+   "name": "brevo_send_email"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/brevo_tool/brevo_tool.py:300",
+   "kind": "tool",
+   "module": "brevo_tool",
+   "name": "brevo_send_sms"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/brevo_tool/brevo_tool.py:425",
+   "kind": "tool",
+   "module": "brevo_tool",
+   "name": "brevo_update_contact"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calcom_tool/calcom_tool.py:397",
+   "kind": "tool",
+   "module": "calcom_tool",
+   "name": "calcom_cancel_booking"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calcom_tool/calcom_tool.py:336",
+   "kind": "tool",
+   "module": "calcom_tool",
+   "name": "calcom_create_booking"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calcom_tool/calcom_tool.py:432",
+   "kind": "tool",
+   "module": "calcom_tool",
+   "name": "calcom_get_availability"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calcom_tool/calcom_tool.py:309",
+   "kind": "tool",
+   "module": "calcom_tool",
+   "name": "calcom_get_booking"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calcom_tool/calcom_tool.py:569",
+   "kind": "tool",
+   "module": "calcom_tool",
+   "name": "calcom_get_event_type"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calcom_tool/calcom_tool.py:266",
+   "kind": "tool",
+   "module": "calcom_tool",
+   "name": "calcom_list_bookings"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calcom_tool/calcom_tool.py:545",
+   "kind": "tool",
+   "module": "calcom_tool",
+   "name": "calcom_list_event_types"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calcom_tool/calcom_tool.py:520",
+   "kind": "tool",
+   "module": "calcom_tool",
+   "name": "calcom_list_schedules"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calcom_tool/calcom_tool.py:477",
+   "kind": "tool",
+   "module": "calcom_tool",
+   "name": "calcom_update_schedule"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calendar_tool/calendar_tool.py:817",
+   "kind": "tool",
+   "module": "calendar_tool",
+   "name": "calendar_check_availability"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calendar_tool/calendar_tool.py:317",
+   "kind": "tool",
+   "module": "calendar_tool",
+   "name": "calendar_create_event"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calendar_tool/calendar_tool.py:576",
+   "kind": "tool",
+   "module": "calendar_tool",
+   "name": "calendar_delete_event"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calendar_tool/calendar_tool.py:691",
+   "kind": "tool",
+   "module": "calendar_tool",
+   "name": "calendar_get_calendar"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calendar_tool/calendar_tool.py:274",
+   "kind": "tool",
+   "module": "calendar_tool",
+   "name": "calendar_get_event"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calendar_tool/calendar_tool.py:628",
+   "kind": "tool",
+   "module": "calendar_tool",
+   "name": "calendar_list_calendars"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calendar_tool/calendar_tool.py:179",
+   "kind": "tool",
+   "module": "calendar_tool",
+   "name": "calendar_list_events"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calendar_tool/calendar_tool.py:432",
+   "kind": "tool",
+   "module": "calendar_tool",
+   "name": "calendar_update_event"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calendly_tool/calendly_tool.py:269",
+   "kind": "tool",
+   "module": "calendly_tool",
+   "name": "calendly_cancel_event"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calendly_tool/calendly_tool.py:50",
+   "kind": "tool",
+   "module": "calendly_tool",
+   "name": "calendly_get_current_user"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calendly_tool/calendly_tool.py:354",
+   "kind": "tool",
+   "module": "calendly_tool",
+   "name": "calendly_get_event_type"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calendly_tool/calendly_tool.py:188",
+   "kind": "tool",
+   "module": "calendly_tool",
+   "name": "calendly_get_scheduled_event"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calendly_tool/calendly_tool.py:78",
+   "kind": "tool",
+   "module": "calendly_tool",
+   "name": "calendly_list_event_types"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calendly_tool/calendly_tool.py:225",
+   "kind": "tool",
+   "module": "calendly_tool",
+   "name": "calendly_list_invitees"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calendly_tool/calendly_tool.py:129",
+   "kind": "tool",
+   "module": "calendly_tool",
+   "name": "calendly_list_scheduled_events"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/calendly_tool/calendly_tool.py:306",
+   "kind": "tool",
+   "module": "calendly_tool",
+   "name": "calendly_list_webhooks"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:622",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_check_domain_dns_health"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1766",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_create_access_policy"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:774",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_create_dns_record"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1256",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_create_firewall_rule"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1798",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_create_worker_route"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1615",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_delete_account_member"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:864",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_delete_dns_record"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1309",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_delete_firewall_rule"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1552",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_account_details"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1187",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_bot_management_settings"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:983",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_cache_analytics"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1363",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_cache_settings"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1235",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_ddos_protection_settings"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:506",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_dns_record"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:572",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_dns_settings"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:384",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_dnssec_status"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1035",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_http_analytics_report"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1391",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_http_config"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1419",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_network_settings"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1007",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_performance_analytics"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:959",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_security_analytics"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1098",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_security_settings"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1335",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_speed_settings"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:308",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_ssl_verification"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:925",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_top_analytics"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:221",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_zone"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:888",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_zone_analytics"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:258",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_get_zone_settings"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1596",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_invite_account_member"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1713",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_access_applications"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1580",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_account_members"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1520",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_accounts"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1488",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_advanced_services"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1660",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_audit_logs"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1635",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_custom_hostnames"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:596",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_dns_analytics_report"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:547",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_dns_record_scan"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:433",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_dns_records"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1070",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_firewall_events"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1684",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_firewall_rules"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1211",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_managed_transforms"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1127",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_page_rules"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1750",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_pages_projects"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1734",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_r2_buckets"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1163",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_waf_rulesets"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:333",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_zone_certificates"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:283",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_zone_custom_pages"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:359",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_zone_subscriptions"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:165",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_list_zones"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1447",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_purge_cache_all"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1467",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_purge_cache_files"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:1821",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_set_ssl_mode"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:818",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_update_dns_record"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudflare_tool/cloudflare_tool.py:408",
+   "kind": "tool",
+   "module": "cloudflare_tool",
+   "name": "cloudflare_update_zone_setting"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudinary_tool/cloudinary_tool.py:378",
+   "kind": "tool",
+   "module": "cloudinary_tool",
+   "name": "cloudinary_add_tag"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudinary_tool/cloudinary_tool.py:220",
+   "kind": "tool",
+   "module": "cloudinary_tool",
+   "name": "cloudinary_delete_resource"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudinary_tool/cloudinary_tool.py:181",
+   "kind": "tool",
+   "module": "cloudinary_tool",
+   "name": "cloudinary_get_resource"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudinary_tool/cloudinary_tool.py:295",
+   "kind": "tool",
+   "module": "cloudinary_tool",
+   "name": "cloudinary_get_usage"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudinary_tool/cloudinary_tool.py:136",
+   "kind": "tool",
+   "module": "cloudinary_tool",
+   "name": "cloudinary_list_resources"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudinary_tool/cloudinary_tool.py:334",
+   "kind": "tool",
+   "module": "cloudinary_tool",
+   "name": "cloudinary_rename_resource"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudinary_tool/cloudinary_tool.py:248",
+   "kind": "tool",
+   "module": "cloudinary_tool",
+   "name": "cloudinary_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/cloudinary_tool/cloudinary_tool.py:85",
+   "kind": "tool",
+   "module": "cloudinary_tool",
+   "name": "cloudinary_upload"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/confluence_tool/confluence_tool.py:223",
+   "kind": "tool",
+   "module": "confluence_tool",
+   "name": "confluence_create_page"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/confluence_tool/confluence_tool.py:385",
+   "kind": "tool",
+   "module": "confluence_tool",
+   "name": "confluence_delete_page"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/confluence_tool/confluence_tool.py:176",
+   "kind": "tool",
+   "module": "confluence_tool",
+   "name": "confluence_get_page"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/confluence_tool/confluence_tool.py:409",
+   "kind": "tool",
+   "module": "confluence_tool",
+   "name": "confluence_get_page_children"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/confluence_tool/confluence_tool.py:127",
+   "kind": "tool",
+   "module": "confluence_tool",
+   "name": "confluence_list_pages"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/confluence_tool/confluence_tool.py:94",
+   "kind": "tool",
+   "module": "confluence_tool",
+   "name": "confluence_list_spaces"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/confluence_tool/confluence_tool.py:271",
+   "kind": "tool",
+   "module": "confluence_tool",
+   "name": "confluence_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/confluence_tool/confluence_tool.py:330",
+   "kind": "tool",
+   "module": "confluence_tool",
+   "name": "confluence_update_page"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/csv_tool/csv_tool.py:134",
+   "kind": "tool",
+   "module": "csv_tool",
+   "name": "csv_append"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/csv_tool/csv_tool.py:193",
+   "kind": "tool",
+   "module": "csv_tool",
+   "name": "csv_info"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/csv_tool/csv_tool.py:15",
+   "kind": "tool",
+   "module": "csv_tool",
+   "name": "csv_read"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/csv_tool/csv_tool.py:244",
+   "kind": "tool",
+   "module": "csv_tool",
+   "name": "csv_sql"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/csv_tool/csv_tool.py:84",
+   "kind": "tool",
+   "module": "csv_tool",
+   "name": "csv_write"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/databricks_tool/databricks_tool.py:202",
+   "kind": "tool",
+   "module": "databricks_tool",
+   "name": "databricks_get_run"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/databricks_tool/databricks_tool.py:235",
+   "kind": "tool",
+   "module": "databricks_tool",
+   "name": "databricks_list_clusters"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/databricks_tool/databricks_tool.py:138",
+   "kind": "tool",
+   "module": "databricks_tool",
+   "name": "databricks_list_jobs"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/databricks_tool/databricks_tool.py:311",
+   "kind": "tool",
+   "module": "databricks_tool",
+   "name": "databricks_list_workspace"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/databricks_tool/databricks_tool.py:178",
+   "kind": "tool",
+   "module": "databricks_tool",
+   "name": "databricks_run_job"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/databricks_tool/databricks_tool.py:86",
+   "kind": "tool",
+   "module": "databricks_tool",
+   "name": "databricks_sql_query"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/databricks_tool/databricks_tool.py:265",
+   "kind": "tool",
+   "module": "databricks_tool",
+   "name": "databricks_start_cluster"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/databricks_tool/databricks_tool.py:287",
+   "kind": "tool",
+   "module": "databricks_tool",
+   "name": "databricks_terminate_cluster"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/bigquery_tool/bigquery_tool.py:268",
+   "kind": "tool",
+   "module": "bigquery_tool",
+   "name": "describe_dataset"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/discord_tool/discord_tool.py:358",
+   "kind": "tool",
+   "module": "discord_tool",
+   "name": "discord_create_reaction"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/discord_tool/discord_tool.py:389",
+   "kind": "tool",
+   "module": "discord_tool",
+   "name": "discord_delete_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/discord_tool/discord_tool.py:328",
+   "kind": "tool",
+   "module": "discord_tool",
+   "name": "discord_get_channel"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/discord_tool/discord_tool.py:295",
+   "kind": "tool",
+   "module": "discord_tool",
+   "name": "discord_get_messages"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/discord_tool/discord_tool.py:231",
+   "kind": "tool",
+   "module": "discord_tool",
+   "name": "discord_list_channels"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/discord_tool/discord_tool.py:208",
+   "kind": "tool",
+   "module": "discord_tool",
+   "name": "discord_list_guilds"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/discord_tool/discord_tool.py:258",
+   "kind": "tool",
+   "module": "discord_tool",
+   "name": "discord_send_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/dns_security_scanner/dns_security_scanner.py:32",
+   "kind": "tool",
+   "module": "dns_security_scanner",
+   "name": "dns_security_scan"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/docker_hub_tool/docker_hub_tool.py:297",
+   "kind": "tool",
+   "module": "docker_hub_tool",
+   "name": "docker_hub_delete_tag"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/docker_hub_tool/docker_hub_tool.py:213",
+   "kind": "tool",
+   "module": "docker_hub_tool",
+   "name": "docker_hub_get_repo"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/docker_hub_tool/docker_hub_tool.py:250",
+   "kind": "tool",
+   "module": "docker_hub_tool",
+   "name": "docker_hub_get_tag_detail"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/docker_hub_tool/docker_hub_tool.py:124",
+   "kind": "tool",
+   "module": "docker_hub_tool",
+   "name": "docker_hub_list_repos"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/docker_hub_tool/docker_hub_tool.py:169",
+   "kind": "tool",
+   "module": "docker_hub_tool",
+   "name": "docker_hub_list_tags"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/docker_hub_tool/docker_hub_tool.py:324",
+   "kind": "tool",
+   "module": "docker_hub_tool",
+   "name": "docker_hub_list_webhooks"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/docker_hub_tool/docker_hub_tool.py:83",
+   "kind": "tool",
+   "module": "docker_hub_tool",
+   "name": "docker_hub_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/arxiv_tool/arxiv_tool.py:126",
+   "kind": "tool",
+   "module": "arxiv_tool",
+   "name": "download_paper"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/duckduckgo_tool/duckduckgo_tool.py:124",
+   "kind": "tool",
+   "module": "duckduckgo_tool",
+   "name": "duckduckgo_images"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/duckduckgo_tool/duckduckgo_tool.py:74",
+   "kind": "tool",
+   "module": "duckduckgo_tool",
+   "name": "duckduckgo_news"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/duckduckgo_tool/duckduckgo_tool.py:23",
+   "kind": "tool",
+   "module": "duckduckgo_tool",
+   "name": "duckduckgo_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/exa_search_tool/exa_search_tool.py:340",
+   "kind": "tool",
+   "module": "exa_search_tool",
+   "name": "exa_answer"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/exa_search_tool/exa_search_tool.py:188",
+   "kind": "tool",
+   "module": "exa_search_tool",
+   "name": "exa_find_similar"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/exa_search_tool/exa_search_tool.py:268",
+   "kind": "tool",
+   "module": "exa_search_tool",
+   "name": "exa_get_contents"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/exa_search_tool/exa_search_tool.py:84",
+   "kind": "tool",
+   "module": "exa_search_tool",
+   "name": "exa_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/exa_search_tool/exa_search_tool.py:561",
+   "kind": "tool",
+   "module": "exa_search_tool",
+   "name": "exa_search_companies"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/exa_search_tool/exa_search_tool.py:404",
+   "kind": "tool",
+   "module": "exa_search_tool",
+   "name": "exa_search_news"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/exa_search_tool/exa_search_tool.py:485",
+   "kind": "tool",
+   "module": "exa_search_tool",
+   "name": "exa_search_papers"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/excel_tool/excel_tool.py:208",
+   "kind": "tool",
+   "module": "excel_tool",
+   "name": "excel_append"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/excel_tool/excel_tool.py:297",
+   "kind": "tool",
+   "module": "excel_tool",
+   "name": "excel_info"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/excel_tool/excel_tool.py:15",
+   "kind": "tool",
+   "module": "excel_tool",
+   "name": "excel_read"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/excel_tool/excel_tool.py:578",
+   "kind": "tool",
+   "module": "excel_tool",
+   "name": "excel_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/excel_tool/excel_tool.py:372",
+   "kind": "tool",
+   "module": "excel_tool",
+   "name": "excel_sheet_list"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/excel_tool/excel_tool.py:417",
+   "kind": "tool",
+   "module": "excel_tool",
+   "name": "excel_sql"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/excel_tool/excel_tool.py:134",
+   "kind": "tool",
+   "module": "excel_tool",
+   "name": "excel_write"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:485",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_add_ticket_reply"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:614",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_create_contact"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:361",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_create_ticket"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:244",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_filter_tickets"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:738",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_get_agent"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:863",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_get_company"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:572",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_get_contact"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:798",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_get_group"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:332",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_get_ticket"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:705",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_list_agents"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:826",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_list_companies"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:535",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_list_contacts"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:766",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_list_groups"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:287",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_list_ticket_conversations"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:201",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_list_tickets"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:657",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_update_contact"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/freshdesk_tool/freshdesk_tool.py:419",
+   "kind": "tool",
+   "module": "freshdesk_tool",
+   "name": "freshdesk_update_ticket"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_analytics_tool/google_analytics_tool.py:373",
+   "kind": "tool",
+   "module": "google_analytics_tool",
+   "name": "ga_get_conversion_events"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_analytics_tool/google_analytics_tool.py:412",
+   "kind": "tool",
+   "module": "google_analytics_tool",
+   "name": "ga_get_landing_pages"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_analytics_tool/google_analytics_tool.py:216",
+   "kind": "tool",
+   "module": "google_analytics_tool",
+   "name": "ga_get_realtime"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_analytics_tool/google_analytics_tool.py:251",
+   "kind": "tool",
+   "module": "google_analytics_tool",
+   "name": "ga_get_top_pages"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_analytics_tool/google_analytics_tool.py:293",
+   "kind": "tool",
+   "module": "google_analytics_tool",
+   "name": "ga_get_traffic_sources"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_analytics_tool/google_analytics_tool.py:334",
+   "kind": "tool",
+   "module": "google_analytics_tool",
+   "name": "ga_get_user_demographics"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_analytics_tool/google_analytics_tool.py:166",
+   "kind": "tool",
+   "module": "google_analytics_tool",
+   "name": "ga_run_report"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/account_info_tool/account_info_tool.py:19",
+   "kind": "tool",
+   "module": "account_info_tool",
+   "name": "get_account_info"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/time_tool/time_tool.py:19",
+   "kind": "tool",
+   "module": "time_tool",
+   "name": "get_current_time"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:779",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_create_issue"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:911",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_create_pull_request"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:1158",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_create_release"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:1005",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_get_branch"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:751",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_get_issue"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:883",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_get_pull_request"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:663",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_get_repo"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:1091",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_get_user_emails"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:1067",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_get_user_profile"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:977",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_list_branches"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:1120",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_list_commits"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:719",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_list_issues"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:851",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_list_pull_requests"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:633",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_list_repos"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:1035",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_list_stargazers"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:1198",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_list_workflow_runs"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:949",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_search_code"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:689",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_search_repos"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/github_tool/github_tool.py:813",
+   "kind": "tool",
+   "module": "github_tool",
+   "name": "github_update_issue"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gitlab_tool/gitlab_tool.py:322",
+   "kind": "tool",
+   "module": "gitlab_tool",
+   "name": "gitlab_create_issue"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gitlab_tool/gitlab_tool.py:528",
+   "kind": "tool",
+   "module": "gitlab_tool",
+   "name": "gitlab_create_merge_request_note"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gitlab_tool/gitlab_tool.py:279",
+   "kind": "tool",
+   "module": "gitlab_tool",
+   "name": "gitlab_get_issue"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gitlab_tool/gitlab_tool.py:482",
+   "kind": "tool",
+   "module": "gitlab_tool",
+   "name": "gitlab_get_merge_request"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gitlab_tool/gitlab_tool.py:178",
+   "kind": "tool",
+   "module": "gitlab_tool",
+   "name": "gitlab_get_project"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gitlab_tool/gitlab_tool.py:218",
+   "kind": "tool",
+   "module": "gitlab_tool",
+   "name": "gitlab_list_issues"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gitlab_tool/gitlab_tool.py:370",
+   "kind": "tool",
+   "module": "gitlab_tool",
+   "name": "gitlab_list_merge_requests"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gitlab_tool/gitlab_tool.py:122",
+   "kind": "tool",
+   "module": "gitlab_tool",
+   "name": "gitlab_list_projects"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gitlab_tool/gitlab_tool.py:422",
+   "kind": "tool",
+   "module": "gitlab_tool",
+   "name": "gitlab_update_issue"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gmail_tool/gmail_tool.py:416",
+   "kind": "tool",
+   "module": "gmail_tool",
+   "name": "gmail_batch_get_messages"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gmail_tool/gmail_tool.py:359",
+   "kind": "tool",
+   "module": "gmail_tool",
+   "name": "gmail_batch_modify_messages"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gmail_tool/gmail_tool.py:495",
+   "kind": "tool",
+   "module": "gmail_tool",
+   "name": "gmail_create_draft"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gmail_tool/gmail_tool.py:756",
+   "kind": "tool",
+   "module": "gmail_tool",
+   "name": "gmail_create_label"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gmail_tool/gmail_tool.py:162",
+   "kind": "tool",
+   "module": "gmail_tool",
+   "name": "gmail_get_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gmail_tool/gmail_tool.py:652",
+   "kind": "tool",
+   "module": "gmail_tool",
+   "name": "gmail_get_signature"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gmail_tool/gmail_tool.py:728",
+   "kind": "tool",
+   "module": "gmail_tool",
+   "name": "gmail_list_labels"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gmail_tool/gmail_tool.py:110",
+   "kind": "tool",
+   "module": "gmail_tool",
+   "name": "gmail_list_messages"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gmail_tool/gmail_tool.py:287",
+   "kind": "tool",
+   "module": "gmail_tool",
+   "name": "gmail_modify_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/email_tool/email_tool.py:309",
+   "kind": "tool",
+   "module": "email_tool",
+   "name": "gmail_reply_email"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/gmail_tool/gmail_tool.py:254",
+   "kind": "tool",
+   "module": "gmail_tool",
+   "name": "gmail_trash_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_docs_tool/google_docs_tool.py:692",
+   "kind": "tool",
+   "module": "google_docs_tool",
+   "name": "google_docs_add_comment"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_docs_tool/google_docs_tool.py:621",
+   "kind": "tool",
+   "module": "google_docs_tool",
+   "name": "google_docs_batch_update"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_docs_tool/google_docs_tool.py:402",
+   "kind": "tool",
+   "module": "google_docs_tool",
+   "name": "google_docs_create_document"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_docs_tool/google_docs_tool.py:655",
+   "kind": "tool",
+   "module": "google_docs_tool",
+   "name": "google_docs_create_list"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_docs_tool/google_docs_tool.py:761",
+   "kind": "tool",
+   "module": "google_docs_tool",
+   "name": "google_docs_export_content"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_docs_tool/google_docs_tool.py:561",
+   "kind": "tool",
+   "module": "google_docs_tool",
+   "name": "google_docs_format_text"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_docs_tool/google_docs_tool.py:430",
+   "kind": "tool",
+   "module": "google_docs_tool",
+   "name": "google_docs_get_document"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_docs_tool/google_docs_tool.py:527",
+   "kind": "tool",
+   "module": "google_docs_tool",
+   "name": "google_docs_insert_image"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_docs_tool/google_docs_tool.py:451",
+   "kind": "tool",
+   "module": "google_docs_tool",
+   "name": "google_docs_insert_text"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_docs_tool/google_docs_tool.py:722",
+   "kind": "tool",
+   "module": "google_docs_tool",
+   "name": "google_docs_list_comments"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_docs_tool/google_docs_tool.py:481",
+   "kind": "tool",
+   "module": "google_docs_tool",
+   "name": "google_docs_replace_all_text"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_sheets_tool/google_sheets_tool.py:572",
+   "kind": "tool",
+   "module": "google_sheets_tool",
+   "name": "google_sheets_add_sheet"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_sheets_tool/google_sheets_tool.py:429",
+   "kind": "tool",
+   "module": "google_sheets_tool",
+   "name": "google_sheets_append_values"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_sheets_tool/google_sheets_tool.py:540",
+   "kind": "tool",
+   "module": "google_sheets_tool",
+   "name": "google_sheets_batch_clear_values"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_sheets_tool/google_sheets_tool.py:507",
+   "kind": "tool",
+   "module": "google_sheets_tool",
+   "name": "google_sheets_batch_update_values"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_sheets_tool/google_sheets_tool.py:475",
+   "kind": "tool",
+   "module": "google_sheets_tool",
+   "name": "google_sheets_clear_values"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_sheets_tool/google_sheets_tool.py:316",
+   "kind": "tool",
+   "module": "google_sheets_tool",
+   "name": "google_sheets_create_spreadsheet"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_sheets_tool/google_sheets_tool.py:606",
+   "kind": "tool",
+   "module": "google_sheets_tool",
+   "name": "google_sheets_delete_sheet"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_sheets_tool/google_sheets_tool.py:286",
+   "kind": "tool",
+   "module": "google_sheets_tool",
+   "name": "google_sheets_get_spreadsheet"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_sheets_tool/google_sheets_tool.py:348",
+   "kind": "tool",
+   "module": "google_sheets_tool",
+   "name": "google_sheets_get_values"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_sheets_tool/google_sheets_tool.py:383",
+   "kind": "tool",
+   "module": "google_sheets_tool",
+   "name": "google_sheets_update_values"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/greenhouse_tool/greenhouse_tool.py:424",
+   "kind": "tool",
+   "module": "greenhouse_tool",
+   "name": "greenhouse_add_candidate_note"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/greenhouse_tool/greenhouse_tool.py:331",
+   "kind": "tool",
+   "module": "greenhouse_tool",
+   "name": "greenhouse_get_application"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/greenhouse_tool/greenhouse_tool.py:238",
+   "kind": "tool",
+   "module": "greenhouse_tool",
+   "name": "greenhouse_get_candidate"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/greenhouse_tool/greenhouse_tool.py:150",
+   "kind": "tool",
+   "module": "greenhouse_tool",
+   "name": "greenhouse_get_job"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/greenhouse_tool/greenhouse_tool.py:278",
+   "kind": "tool",
+   "module": "greenhouse_tool",
+   "name": "greenhouse_list_applications"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/greenhouse_tool/greenhouse_tool.py:186",
+   "kind": "tool",
+   "module": "greenhouse_tool",
+   "name": "greenhouse_list_candidates"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/greenhouse_tool/greenhouse_tool.py:103",
+   "kind": "tool",
+   "module": "greenhouse_tool",
+   "name": "greenhouse_list_jobs"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/greenhouse_tool/greenhouse_tool.py:372",
+   "kind": "tool",
+   "module": "greenhouse_tool",
+   "name": "greenhouse_list_offers"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/greenhouse_tool/greenhouse_tool.py:464",
+   "kind": "tool",
+   "module": "greenhouse_tool",
+   "name": "greenhouse_list_scorecards"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_search_console_tool/google_search_console_tool.py:404",
+   "kind": "tool",
+   "module": "google_search_console_tool",
+   "name": "gsc_delete_sitemap"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_search_console_tool/google_search_console_tool.py:208",
+   "kind": "tool",
+   "module": "google_search_console_tool",
+   "name": "gsc_inspect_url"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_search_console_tool/google_search_console_tool.py:171",
+   "kind": "tool",
+   "module": "google_search_console_tool",
+   "name": "gsc_list_sitemaps"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_search_console_tool/google_search_console_tool.py:145",
+   "kind": "tool",
+   "module": "google_search_console_tool",
+   "name": "gsc_list_sites"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_search_console_tool/google_search_console_tool.py:90",
+   "kind": "tool",
+   "module": "google_search_console_tool",
+   "name": "gsc_search_analytics"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_search_console_tool/google_search_console_tool.py:252",
+   "kind": "tool",
+   "module": "google_search_console_tool",
+   "name": "gsc_submit_sitemap"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_search_console_tool/google_search_console_tool.py:347",
+   "kind": "tool",
+   "module": "google_search_console_tool",
+   "name": "gsc_top_pages"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_search_console_tool/google_search_console_tool.py:289",
+   "kind": "tool",
+   "module": "google_search_console_tool",
+   "name": "gsc_top_queries"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/http_headers_scanner/http_headers_scanner.py:75",
+   "kind": "tool",
+   "module": "http_headers_scanner",
+   "name": "http_headers_scan"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/hubspot_tool/hubspot_tool.py:618",
+   "kind": "tool",
+   "module": "hubspot_tool",
+   "name": "hubspot_create_association"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/hubspot_tool/hubspot_tool.py:387",
+   "kind": "tool",
+   "module": "hubspot_tool",
+   "name": "hubspot_create_company"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/hubspot_tool/hubspot_tool.py:280",
+   "kind": "tool",
+   "module": "hubspot_tool",
+   "name": "hubspot_create_contact"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/hubspot_tool/hubspot_tool.py:496",
+   "kind": "tool",
+   "module": "hubspot_tool",
+   "name": "hubspot_create_deal"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/hubspot_tool/hubspot_tool.py:550",
+   "kind": "tool",
+   "module": "hubspot_tool",
+   "name": "hubspot_delete_object"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/hubspot_tool/hubspot_tool.py:361",
+   "kind": "tool",
+   "module": "hubspot_tool",
+   "name": "hubspot_get_company"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/hubspot_tool/hubspot_tool.py:253",
+   "kind": "tool",
+   "module": "hubspot_tool",
+   "name": "hubspot_get_contact"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/hubspot_tool/hubspot_tool.py:469",
+   "kind": "tool",
+   "module": "hubspot_tool",
+   "name": "hubspot_get_deal"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/hubspot_tool/hubspot_tool.py:584",
+   "kind": "tool",
+   "module": "hubspot_tool",
+   "name": "hubspot_list_associations"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/hubspot_tool/hubspot_tool.py:333",
+   "kind": "tool",
+   "module": "hubspot_tool",
+   "name": "hubspot_search_companies"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/hubspot_tool/hubspot_tool.py:224",
+   "kind": "tool",
+   "module": "hubspot_tool",
+   "name": "hubspot_search_contacts"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/hubspot_tool/hubspot_tool.py:440",
+   "kind": "tool",
+   "module": "hubspot_tool",
+   "name": "hubspot_search_deals"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/hubspot_tool/hubspot_tool.py:412",
+   "kind": "tool",
+   "module": "hubspot_tool",
+   "name": "hubspot_update_company"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/hubspot_tool/hubspot_tool.py:305",
+   "kind": "tool",
+   "module": "hubspot_tool",
+   "name": "hubspot_update_contact"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/hubspot_tool/hubspot_tool.py:521",
+   "kind": "tool",
+   "module": "hubspot_tool",
+   "name": "hubspot_update_deal"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/huggingface_tool/huggingface_tool.py:254",
+   "kind": "tool",
+   "module": "huggingface_tool",
+   "name": "huggingface_get_dataset"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/huggingface_tool/huggingface_tool.py:166",
+   "kind": "tool",
+   "module": "huggingface_tool",
+   "name": "huggingface_get_model"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/huggingface_tool/huggingface_tool.py:470",
+   "kind": "tool",
+   "module": "huggingface_tool",
+   "name": "huggingface_list_inference_endpoints"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/huggingface_tool/huggingface_tool.py:425",
+   "kind": "tool",
+   "module": "huggingface_tool",
+   "name": "huggingface_run_embedding"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/huggingface_tool/huggingface_tool.py:370",
+   "kind": "tool",
+   "module": "huggingface_tool",
+   "name": "huggingface_run_inference"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/huggingface_tool/huggingface_tool.py:203",
+   "kind": "tool",
+   "module": "huggingface_tool",
+   "name": "huggingface_search_datasets"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/huggingface_tool/huggingface_tool.py:114",
+   "kind": "tool",
+   "module": "huggingface_tool",
+   "name": "huggingface_search_models"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/huggingface_tool/huggingface_tool.py:288",
+   "kind": "tool",
+   "module": "huggingface_tool",
+   "name": "huggingface_search_spaces"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/huggingface_tool/huggingface_tool.py:339",
+   "kind": "tool",
+   "module": "huggingface_tool",
+   "name": "huggingface_whoami"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/image_gen_tool/image_gen_tool.py:254",
+   "kind": "tool",
+   "module": "image_gen_tool",
+   "name": "image_generate"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/intercom_tool/intercom_tool.py:507",
+   "kind": "tool",
+   "module": "intercom_tool",
+   "name": "intercom_add_note"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/intercom_tool/intercom_tool.py:529",
+   "kind": "tool",
+   "module": "intercom_tool",
+   "name": "intercom_add_tag"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/intercom_tool/intercom_tool.py:570",
+   "kind": "tool",
+   "module": "intercom_tool",
+   "name": "intercom_assign_conversation"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/intercom_tool/intercom_tool.py:614",
+   "kind": "tool",
+   "module": "intercom_tool",
+   "name": "intercom_close_conversation"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/intercom_tool/intercom_tool.py:641",
+   "kind": "tool",
+   "module": "intercom_tool",
+   "name": "intercom_create_contact"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/intercom_tool/intercom_tool.py:437",
+   "kind": "tool",
+   "module": "intercom_tool",
+   "name": "intercom_get_contact"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/intercom_tool/intercom_tool.py:414",
+   "kind": "tool",
+   "module": "intercom_tool",
+   "name": "intercom_get_conversation"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/intercom_tool/intercom_tool.py:680",
+   "kind": "tool",
+   "module": "intercom_tool",
+   "name": "intercom_list_conversations"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/intercom_tool/intercom_tool.py:601",
+   "kind": "tool",
+   "module": "intercom_tool",
+   "name": "intercom_list_teams"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/intercom_tool/intercom_tool.py:474",
+   "kind": "tool",
+   "module": "intercom_tool",
+   "name": "intercom_search_contacts"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/intercom_tool/intercom_tool.py:328",
+   "kind": "tool",
+   "module": "intercom_tool",
+   "name": "intercom_search_conversations"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/jira_tool/jira_tool.py:350",
+   "kind": "tool",
+   "module": "jira_tool",
+   "name": "jira_add_comment"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/jira_tool/jira_tool.py:219",
+   "kind": "tool",
+   "module": "jira_tool",
+   "name": "jira_create_issue"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/jira_tool/jira_tool.py:174",
+   "kind": "tool",
+   "module": "jira_tool",
+   "name": "jira_get_issue"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/jira_tool/jira_tool.py:314",
+   "kind": "tool",
+   "module": "jira_tool",
+   "name": "jira_get_project"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/jira_tool/jira_tool.py:272",
+   "kind": "tool",
+   "module": "jira_tool",
+   "name": "jira_list_projects"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/jira_tool/jira_tool.py:439",
+   "kind": "tool",
+   "module": "jira_tool",
+   "name": "jira_list_transitions"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/jira_tool/jira_tool.py:121",
+   "kind": "tool",
+   "module": "jira_tool",
+   "name": "jira_search_issues"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/jira_tool/jira_tool.py:478",
+   "kind": "tool",
+   "module": "jira_tool",
+   "name": "jira_transition_issue"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/jira_tool/jira_tool.py:384",
+   "kind": "tool",
+   "module": "jira_tool",
+   "name": "jira_update_issue"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/kafka_tool/kafka_tool.py:124",
+   "kind": "tool",
+   "module": "kafka_tool",
+   "name": "kafka_create_topic"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/kafka_tool/kafka_tool.py:225",
+   "kind": "tool",
+   "module": "kafka_tool",
+   "name": "kafka_get_consumer_group_lag"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/kafka_tool/kafka_tool.py:98",
+   "kind": "tool",
+   "module": "kafka_tool",
+   "name": "kafka_get_topic"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/kafka_tool/kafka_tool.py:199",
+   "kind": "tool",
+   "module": "kafka_tool",
+   "name": "kafka_list_consumer_groups"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/kafka_tool/kafka_tool.py:72",
+   "kind": "tool",
+   "module": "kafka_tool",
+   "name": "kafka_list_topics"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/kafka_tool/kafka_tool.py:160",
+   "kind": "tool",
+   "module": "kafka_tool",
+   "name": "kafka_produce_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/langfuse_tool/langfuse_tool.py:310",
+   "kind": "tool",
+   "module": "langfuse_tool",
+   "name": "langfuse_create_score"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/langfuse_tool/langfuse_tool.py:436",
+   "kind": "tool",
+   "module": "langfuse_tool",
+   "name": "langfuse_get_prompt"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/langfuse_tool/langfuse_tool.py:157",
+   "kind": "tool",
+   "module": "langfuse_tool",
+   "name": "langfuse_get_trace"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/langfuse_tool/langfuse_tool.py:366",
+   "kind": "tool",
+   "module": "langfuse_tool",
+   "name": "langfuse_list_prompts"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/langfuse_tool/langfuse_tool.py:232",
+   "kind": "tool",
+   "module": "langfuse_tool",
+   "name": "langfuse_list_scores"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/langfuse_tool/langfuse_tool.py:76",
+   "kind": "tool",
+   "module": "langfuse_tool",
+   "name": "langfuse_list_traces"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:1335",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_cycles_list"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:1006",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_issue_add_comment"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:1360",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_issue_comments_list"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:832",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_issue_create"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:942",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_issue_delete"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:878",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_issue_get"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:1381",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_issue_relation_create"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:963",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_issue_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:899",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_issue_update"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:1219",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_label_create"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:1253",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_labels_list"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:1030",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_project_create"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:1070",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_project_get"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:1128",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_project_list"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:1091",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_project_update"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:1175",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_team_get"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:1157",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_teams_list"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:1294",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_user_get"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:1276",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_users_list"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:1315",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_viewer"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/linear_tool/linear_tool.py:1196",
+   "kind": "tool",
+   "module": "linear_tool",
+   "name": "linear_workflow_states_get"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/senders_tool/senders_tool.py:266",
+   "kind": "tool",
+   "module": "senders_tool",
+   "name": "list_senders"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/senders_tool/senders_tool.py:560",
+   "kind": "tool",
+   "module": "senders_tool",
+   "name": "list_suppressed"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/lusha_tool/lusha_tool.py:307",
+   "kind": "tool",
+   "module": "lusha_tool",
+   "name": "lusha_bulk_enrich_persons"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/lusha_tool/lusha_tool.py:118",
+   "kind": "tool",
+   "module": "lusha_tool",
+   "name": "lusha_enrich_company"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/lusha_tool/lusha_tool.py:75",
+   "kind": "tool",
+   "module": "lusha_tool",
+   "name": "lusha_enrich_person"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/lusha_tool/lusha_tool.py:348",
+   "kind": "tool",
+   "module": "lusha_tool",
+   "name": "lusha_get_technologies"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/lusha_tool/lusha_tool.py:291",
+   "kind": "tool",
+   "module": "lusha_tool",
+   "name": "lusha_get_usage"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/lusha_tool/lusha_tool.py:229",
+   "kind": "tool",
+   "module": "lusha_tool",
+   "name": "lusha_search_companies"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/lusha_tool/lusha_tool.py:150",
+   "kind": "tool",
+   "module": "lusha_tool",
+   "name": "lusha_search_contacts"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/lusha_tool/lusha_tool.py:377",
+   "kind": "tool",
+   "module": "lusha_tool",
+   "name": "lusha_search_decision_makers"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_maps_tool/google_maps_tool.py:280",
+   "kind": "tool",
+   "module": "google_maps_tool",
+   "name": "maps_directions"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_maps_tool/google_maps_tool.py:410",
+   "kind": "tool",
+   "module": "google_maps_tool",
+   "name": "maps_distance_matrix"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_maps_tool/google_maps_tool.py:105",
+   "kind": "tool",
+   "module": "google_maps_tool",
+   "name": "maps_geocode"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_maps_tool/google_maps_tool.py:507",
+   "kind": "tool",
+   "module": "google_maps_tool",
+   "name": "maps_place_details"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_maps_tool/google_maps_tool.py:579",
+   "kind": "tool",
+   "module": "google_maps_tool",
+   "name": "maps_place_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/google_maps_tool/google_maps_tool.py:194",
+   "kind": "tool",
+   "module": "google_maps_tool",
+   "name": "maps_reverse_geocode"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/mattermost_tool/mattermost_tool.py:379",
+   "kind": "tool",
+   "module": "mattermost_tool",
+   "name": "mattermost_create_reaction"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/mattermost_tool/mattermost_tool.py:408",
+   "kind": "tool",
+   "module": "mattermost_tool",
+   "name": "mattermost_delete_post"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/mattermost_tool/mattermost_tool.py:274",
+   "kind": "tool",
+   "module": "mattermost_tool",
+   "name": "mattermost_get_channel"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/mattermost_tool/mattermost_tool.py:338",
+   "kind": "tool",
+   "module": "mattermost_tool",
+   "name": "mattermost_get_posts"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/mattermost_tool/mattermost_tool.py:249",
+   "kind": "tool",
+   "module": "mattermost_tool",
+   "name": "mattermost_list_channels"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/mattermost_tool/mattermost_tool.py:226",
+   "kind": "tool",
+   "module": "mattermost_tool",
+   "name": "mattermost_list_teams"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/mattermost_tool/mattermost_tool.py:301",
+   "kind": "tool",
+   "module": "mattermost_tool",
+   "name": "mattermost_send_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/mongodb_tool/mongodb_tool.py:281",
+   "kind": "tool",
+   "module": "mongodb_tool",
+   "name": "mongodb_aggregate"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/mongodb_tool/mongodb_tool.py:243",
+   "kind": "tool",
+   "module": "mongodb_tool",
+   "name": "mongodb_delete_one"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/mongodb_tool/mongodb_tool.py:53",
+   "kind": "tool",
+   "module": "mongodb_tool",
+   "name": "mongodb_find"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/mongodb_tool/mongodb_tool.py:106",
+   "kind": "tool",
+   "module": "mongodb_tool",
+   "name": "mongodb_find_one"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/mongodb_tool/mongodb_tool.py:151",
+   "kind": "tool",
+   "module": "mongodb_tool",
+   "name": "mongodb_insert_one"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/mongodb_tool/mongodb_tool.py:189",
+   "kind": "tool",
+   "module": "mongodb_tool",
+   "name": "mongodb_update_one"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/n8n_tool/n8n_tool.py:206",
+   "kind": "tool",
+   "module": "n8n_tool",
+   "name": "n8n_activate_workflow"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/n8n_tool/n8n_tool.py:245",
+   "kind": "tool",
+   "module": "n8n_tool",
+   "name": "n8n_deactivate_workflow"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/n8n_tool/n8n_tool.py:355",
+   "kind": "tool",
+   "module": "n8n_tool",
+   "name": "n8n_get_execution"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/n8n_tool/n8n_tool.py:151",
+   "kind": "tool",
+   "module": "n8n_tool",
+   "name": "n8n_get_workflow"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/n8n_tool/n8n_tool.py:284",
+   "kind": "tool",
+   "module": "n8n_tool",
+   "name": "n8n_list_executions"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/n8n_tool/n8n_tool.py:76",
+   "kind": "tool",
+   "module": "n8n_tool",
+   "name": "n8n_list_workflows"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/news_tool/news_tool.py:413",
+   "kind": "tool",
+   "module": "news_tool",
+   "name": "news_by_company"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/news_tool/news_tool.py:598",
+   "kind": "tool",
+   "module": "news_tool",
+   "name": "news_by_source"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/news_tool/news_tool.py:654",
+   "kind": "tool",
+   "module": "news_tool",
+   "name": "news_by_topic"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/news_tool/news_tool.py:362",
+   "kind": "tool",
+   "module": "news_tool",
+   "name": "news_headlines"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/news_tool/news_tool.py:524",
+   "kind": "tool",
+   "module": "news_tool",
+   "name": "news_latest"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/news_tool/news_tool.py:304",
+   "kind": "tool",
+   "module": "news_tool",
+   "name": "news_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/news_tool/news_tool.py:469",
+   "kind": "tool",
+   "module": "news_tool",
+   "name": "news_sentiment"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/notion_tool/notion_tool.py:775",
+   "kind": "tool",
+   "module": "notion_tool",
+   "name": "notion_append_blocks"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/notion_tool/notion_tool.py:431",
+   "kind": "tool",
+   "module": "notion_tool",
+   "name": "notion_create_database"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/notion_tool/notion_tool.py:232",
+   "kind": "tool",
+   "module": "notion_tool",
+   "name": "notion_create_page"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/notion_tool/notion_tool.py:749",
+   "kind": "tool",
+   "module": "notion_tool",
+   "name": "notion_delete_block"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/notion_tool/notion_tool.py:648",
+   "kind": "tool",
+   "module": "notion_tool",
+   "name": "notion_get_block"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/notion_tool/notion_tool.py:598",
+   "kind": "tool",
+   "module": "notion_tool",
+   "name": "notion_get_block_children"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/notion_tool/notion_tool.py:394",
+   "kind": "tool",
+   "module": "notion_tool",
+   "name": "notion_get_database"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/notion_tool/notion_tool.py:173",
+   "kind": "tool",
+   "module": "notion_tool",
+   "name": "notion_get_page"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/notion_tool/notion_tool.py:318",
+   "kind": "tool",
+   "module": "notion_tool",
+   "name": "notion_query_database"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/notion_tool/notion_tool.py:117",
+   "kind": "tool",
+   "module": "notion_tool",
+   "name": "notion_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/notion_tool/notion_tool.py:686",
+   "kind": "tool",
+   "module": "notion_tool",
+   "name": "notion_update_block"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/notion_tool/notion_tool.py:488",
+   "kind": "tool",
+   "module": "notion_tool",
+   "name": "notion_update_database"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/notion_tool/notion_tool.py:546",
+   "kind": "tool",
+   "module": "notion_tool",
+   "name": "notion_update_page"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/obsidian_tool/obsidian_tool.py:165",
+   "kind": "tool",
+   "module": "obsidian_tool",
+   "name": "obsidian_append_note"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/obsidian_tool/obsidian_tool.py:308",
+   "kind": "tool",
+   "module": "obsidian_tool",
+   "name": "obsidian_get_active"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/obsidian_tool/obsidian_tool.py:261",
+   "kind": "tool",
+   "module": "obsidian_tool",
+   "name": "obsidian_list_files"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/obsidian_tool/obsidian_tool.py:81",
+   "kind": "tool",
+   "module": "obsidian_tool",
+   "name": "obsidian_read_note"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/obsidian_tool/obsidian_tool.py:202",
+   "kind": "tool",
+   "module": "obsidian_tool",
+   "name": "obsidian_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/obsidian_tool/obsidian_tool.py:127",
+   "kind": "tool",
+   "module": "obsidian_tool",
+   "name": "obsidian_write_note"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/microsoft_graph_tool/microsoft_graph_tool.py:470",
+   "kind": "tool",
+   "module": "microsoft_graph_tool",
+   "name": "onedrive_download_file"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/microsoft_graph_tool/microsoft_graph_tool.py:426",
+   "kind": "tool",
+   "module": "microsoft_graph_tool",
+   "name": "onedrive_list_files"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/microsoft_graph_tool/microsoft_graph_tool.py:384",
+   "kind": "tool",
+   "module": "microsoft_graph_tool",
+   "name": "onedrive_search_files"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/microsoft_graph_tool/microsoft_graph_tool.py:539",
+   "kind": "tool",
+   "module": "microsoft_graph_tool",
+   "name": "onedrive_upload_file"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/microsoft_graph_tool/microsoft_graph_tool.py:149",
+   "kind": "tool",
+   "module": "microsoft_graph_tool",
+   "name": "outlook_get_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/microsoft_graph_tool/microsoft_graph_tool.py:93",
+   "kind": "tool",
+   "module": "microsoft_graph_tool",
+   "name": "outlook_list_messages"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/microsoft_graph_tool/microsoft_graph_tool.py:196",
+   "kind": "tool",
+   "module": "microsoft_graph_tool",
+   "name": "outlook_send_mail"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pagerduty_tool/pagerduty_tool.py:336",
+   "kind": "tool",
+   "module": "pagerduty_tool",
+   "name": "pagerduty_add_incident_note"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pagerduty_tool/pagerduty_tool.py:157",
+   "kind": "tool",
+   "module": "pagerduty_tool",
+   "name": "pagerduty_create_incident"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pagerduty_tool/pagerduty_tool.py:130",
+   "kind": "tool",
+   "module": "pagerduty_tool",
+   "name": "pagerduty_get_incident"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pagerduty_tool/pagerduty_tool.py:370",
+   "kind": "tool",
+   "module": "pagerduty_tool",
+   "name": "pagerduty_list_escalation_policies"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pagerduty_tool/pagerduty_tool.py:78",
+   "kind": "tool",
+   "module": "pagerduty_tool",
+   "name": "pagerduty_list_incidents"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pagerduty_tool/pagerduty_tool.py:280",
+   "kind": "tool",
+   "module": "pagerduty_tool",
+   "name": "pagerduty_list_oncalls"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pagerduty_tool/pagerduty_tool.py:237",
+   "kind": "tool",
+   "module": "pagerduty_tool",
+   "name": "pagerduty_list_services"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pagerduty_tool/pagerduty_tool.py:199",
+   "kind": "tool",
+   "module": "pagerduty_tool",
+   "name": "pagerduty_update_incident"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/serpapi_tool/serpapi_tool.py:483",
+   "kind": "tool",
+   "module": "serpapi_tool",
+   "name": "patents_get_details"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/serpapi_tool/serpapi_tool.py:398",
+   "kind": "tool",
+   "module": "serpapi_tool",
+   "name": "patents_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pdf_read_tool/pdf_read_tool.py:438",
+   "kind": "tool",
+   "module": "pdf_read_tool",
+   "name": "pdf_read"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/postgres_tool/postgres_tool.py:424",
+   "kind": "tool",
+   "module": "postgres_tool",
+   "name": "pg_describe_table"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/postgres_tool/postgres_tool.py:475",
+   "kind": "tool",
+   "module": "postgres_tool",
+   "name": "pg_explain"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/postgres_tool/postgres_tool.py:655",
+   "kind": "tool",
+   "module": "postgres_tool",
+   "name": "pg_get_foreign_keys"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/postgres_tool/postgres_tool.py:534",
+   "kind": "tool",
+   "module": "postgres_tool",
+   "name": "pg_get_table_stats"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/postgres_tool/postgres_tool.py:595",
+   "kind": "tool",
+   "module": "postgres_tool",
+   "name": "pg_list_indexes"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/postgres_tool/postgres_tool.py:355",
+   "kind": "tool",
+   "module": "postgres_tool",
+   "name": "pg_list_schemas"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/postgres_tool/postgres_tool.py:385",
+   "kind": "tool",
+   "module": "postgres_tool",
+   "name": "pg_list_tables"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/postgres_tool/postgres_tool.py:268",
+   "kind": "tool",
+   "module": "postgres_tool",
+   "name": "pg_query"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/senders_tool/senders_tool.py:604",
+   "kind": "tool",
+   "module": "senders_tool",
+   "name": "pick_sender"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pinecone_tool/pinecone_tool.py:135",
+   "kind": "tool",
+   "module": "pinecone_tool",
+   "name": "pinecone_create_index"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pinecone_tool/pinecone_tool.py:213",
+   "kind": "tool",
+   "module": "pinecone_tool",
+   "name": "pinecone_delete_index"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pinecone_tool/pinecone_tool.py:383",
+   "kind": "tool",
+   "module": "pinecone_tool",
+   "name": "pinecone_delete_vectors"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pinecone_tool/pinecone_tool.py:180",
+   "kind": "tool",
+   "module": "pinecone_tool",
+   "name": "pinecone_describe_index"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pinecone_tool/pinecone_tool.py:342",
+   "kind": "tool",
+   "module": "pinecone_tool",
+   "name": "pinecone_fetch_vectors"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pinecone_tool/pinecone_tool.py:428",
+   "kind": "tool",
+   "module": "pinecone_tool",
+   "name": "pinecone_index_stats"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pinecone_tool/pinecone_tool.py:104",
+   "kind": "tool",
+   "module": "pinecone_tool",
+   "name": "pinecone_list_indexes"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pinecone_tool/pinecone_tool.py:272",
+   "kind": "tool",
+   "module": "pinecone_tool",
+   "name": "pinecone_query_vectors"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pinecone_tool/pinecone_tool.py:238",
+   "kind": "tool",
+   "module": "pinecone_tool",
+   "name": "pinecone_upsert_vectors"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pipedrive_tool/pipedrive_tool.py:527",
+   "kind": "tool",
+   "module": "pipedrive_tool",
+   "name": "pipedrive_add_note"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pipedrive_tool/pipedrive_tool.py:684",
+   "kind": "tool",
+   "module": "pipedrive_tool",
+   "name": "pipedrive_create_activity"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pipedrive_tool/pipedrive_tool.py:218",
+   "kind": "tool",
+   "module": "pipedrive_tool",
+   "name": "pipedrive_create_deal"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pipedrive_tool/pipedrive_tool.py:640",
+   "kind": "tool",
+   "module": "pipedrive_tool",
+   "name": "pipedrive_create_person"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pipedrive_tool/pipedrive_tool.py:176",
+   "kind": "tool",
+   "module": "pipedrive_tool",
+   "name": "pipedrive_get_deal"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pipedrive_tool/pipedrive_tool.py:398",
+   "kind": "tool",
+   "module": "pipedrive_tool",
+   "name": "pipedrive_list_activities"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pipedrive_tool/pipedrive_tool.py:126",
+   "kind": "tool",
+   "module": "pipedrive_tool",
+   "name": "pipedrive_list_deals"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pipedrive_tool/pipedrive_tool.py:357",
+   "kind": "tool",
+   "module": "pipedrive_tool",
+   "name": "pipedrive_list_organizations"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pipedrive_tool/pipedrive_tool.py:269",
+   "kind": "tool",
+   "module": "pipedrive_tool",
+   "name": "pipedrive_list_persons"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pipedrive_tool/pipedrive_tool.py:456",
+   "kind": "tool",
+   "module": "pipedrive_tool",
+   "name": "pipedrive_list_pipelines"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pipedrive_tool/pipedrive_tool.py:487",
+   "kind": "tool",
+   "module": "pipedrive_tool",
+   "name": "pipedrive_list_stages"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pipedrive_tool/pipedrive_tool.py:311",
+   "kind": "tool",
+   "module": "pipedrive_tool",
+   "name": "pipedrive_search_persons"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pipedrive_tool/pipedrive_tool.py:572",
+   "kind": "tool",
+   "module": "pipedrive_tool",
+   "name": "pipedrive_update_deal"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/plaid_tool/plaid_tool.py:80",
+   "kind": "tool",
+   "module": "plaid_tool",
+   "name": "plaid_get_accounts"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/plaid_tool/plaid_tool.py:119",
+   "kind": "tool",
+   "module": "plaid_tool",
+   "name": "plaid_get_balance"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/plaid_tool/plaid_tool.py:276",
+   "kind": "tool",
+   "module": "plaid_tool",
+   "name": "plaid_get_institution"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/plaid_tool/plaid_tool.py:215",
+   "kind": "tool",
+   "module": "plaid_tool",
+   "name": "plaid_get_transactions"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/plaid_tool/plaid_tool.py:317",
+   "kind": "tool",
+   "module": "plaid_tool",
+   "name": "plaid_search_institutions"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/plaid_tool/plaid_tool.py:156",
+   "kind": "tool",
+   "module": "plaid_tool",
+   "name": "plaid_sync_transactions"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/port_scanner/port_scanner.py:153",
+   "kind": "tool",
+   "module": "port_scanner",
+   "name": "port_scan"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/powerbi_tool/powerbi_tool.py:194",
+   "kind": "tool",
+   "module": "powerbi_tool",
+   "name": "powerbi_get_refresh_history"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/powerbi_tool/powerbi_tool.py:91",
+   "kind": "tool",
+   "module": "powerbi_tool",
+   "name": "powerbi_list_datasets"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/powerbi_tool/powerbi_tool.py:128",
+   "kind": "tool",
+   "module": "powerbi_tool",
+   "name": "powerbi_list_reports"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/powerbi_tool/powerbi_tool.py:49",
+   "kind": "tool",
+   "module": "powerbi_tool",
+   "name": "powerbi_list_workspaces"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/powerbi_tool/powerbi_tool.py:164",
+   "kind": "tool",
+   "module": "powerbi_tool",
+   "name": "powerbi_refresh_dataset"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/prometheus_tool/prometheus_tool.py:92",
+   "kind": "tool",
+   "module": "prometheus_tool",
+   "name": "prometheus_query"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/prometheus_tool/prometheus_tool.py:168",
+   "kind": "tool",
+   "module": "prometheus_tool",
+   "name": "prometheus_query_range"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pushover_tool/pushover_tool.py:227",
+   "kind": "tool",
+   "module": "pushover_tool",
+   "name": "pushover_cancel_receipt"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pushover_tool/pushover_tool.py:187",
+   "kind": "tool",
+   "module": "pushover_tool",
+   "name": "pushover_check_receipt"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pushover_tool/pushover_tool.py:333",
+   "kind": "tool",
+   "module": "pushover_tool",
+   "name": "pushover_get_limits"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pushover_tool/pushover_tool.py:162",
+   "kind": "tool",
+   "module": "pushover_tool",
+   "name": "pushover_list_sounds"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pushover_tool/pushover_tool.py:45",
+   "kind": "tool",
+   "module": "pushover_tool",
+   "name": "pushover_send"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pushover_tool/pushover_tool.py:264",
+   "kind": "tool",
+   "module": "pushover_tool",
+   "name": "pushover_send_glance"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/pushover_tool/pushover_tool.py:126",
+   "kind": "tool",
+   "module": "pushover_tool",
+   "name": "pushover_validate_user"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/quickbooks_tool/quickbooks_tool.py:131",
+   "kind": "tool",
+   "module": "quickbooks_tool",
+   "name": "quickbooks_create_customer"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/quickbooks_tool/quickbooks_tool.py:170",
+   "kind": "tool",
+   "module": "quickbooks_tool",
+   "name": "quickbooks_create_invoice"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/quickbooks_tool/quickbooks_tool.py:364",
+   "kind": "tool",
+   "module": "quickbooks_tool",
+   "name": "quickbooks_create_payment"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/quickbooks_tool/quickbooks_tool.py:234",
+   "kind": "tool",
+   "module": "quickbooks_tool",
+   "name": "quickbooks_get_company_info"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/quickbooks_tool/quickbooks_tool.py:321",
+   "kind": "tool",
+   "module": "quickbooks_tool",
+   "name": "quickbooks_get_customer"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/quickbooks_tool/quickbooks_tool.py:106",
+   "kind": "tool",
+   "module": "quickbooks_tool",
+   "name": "quickbooks_get_entity"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/quickbooks_tool/quickbooks_tool.py:258",
+   "kind": "tool",
+   "module": "quickbooks_tool",
+   "name": "quickbooks_list_invoices"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/quickbooks_tool/quickbooks_tool.py:61",
+   "kind": "tool",
+   "module": "quickbooks_tool",
+   "name": "quickbooks_query"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/razorpay_tool/razorpay_tool.py:402",
+   "kind": "tool",
+   "module": "razorpay_tool",
+   "name": "razorpay_create_payment_link"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/razorpay_tool/razorpay_tool.py:513",
+   "kind": "tool",
+   "module": "razorpay_tool",
+   "name": "razorpay_create_refund"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/razorpay_tool/razorpay_tool.py:485",
+   "kind": "tool",
+   "module": "razorpay_tool",
+   "name": "razorpay_get_invoice"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/razorpay_tool/razorpay_tool.py:374",
+   "kind": "tool",
+   "module": "razorpay_tool",
+   "name": "razorpay_get_payment"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/razorpay_tool/razorpay_tool.py:451",
+   "kind": "tool",
+   "module": "razorpay_tool",
+   "name": "razorpay_list_invoices"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/razorpay_tool/razorpay_tool.py:338",
+   "kind": "tool",
+   "module": "razorpay_tool",
+   "name": "razorpay_list_payments"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/reddit_tool/reddit_tool.py:203",
+   "kind": "tool",
+   "module": "reddit_tool",
+   "name": "reddit_get_comments"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/reddit_tool/reddit_tool.py:350",
+   "kind": "tool",
+   "module": "reddit_tool",
+   "name": "reddit_get_post_detail"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/reddit_tool/reddit_tool.py:162",
+   "kind": "tool",
+   "module": "reddit_tool",
+   "name": "reddit_get_posts"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/reddit_tool/reddit_tool.py:312",
+   "kind": "tool",
+   "module": "reddit_tool",
+   "name": "reddit_get_subreddit_info"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/reddit_tool/reddit_tool.py:277",
+   "kind": "tool",
+   "module": "reddit_tool",
+   "name": "reddit_get_user"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/reddit_tool/reddit_tool.py:400",
+   "kind": "tool",
+   "module": "reddit_tool",
+   "name": "reddit_get_user_posts"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/reddit_tool/reddit_tool.py:114",
+   "kind": "tool",
+   "module": "reddit_tool",
+   "name": "reddit_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/redis_tool/redis_tool.py:107",
+   "kind": "tool",
+   "module": "redis_tool",
+   "name": "redis_delete"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/redis_tool/redis_tool.py:52",
+   "kind": "tool",
+   "module": "redis_tool",
+   "name": "redis_get"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/redis_tool/redis_tool.py:191",
+   "kind": "tool",
+   "module": "redis_tool",
+   "name": "redis_hgetall"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/redis_tool/redis_tool.py:162",
+   "kind": "tool",
+   "module": "redis_tool",
+   "name": "redis_hset"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/redis_tool/redis_tool.py:294",
+   "kind": "tool",
+   "module": "redis_tool",
+   "name": "redis_info"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/redis_tool/redis_tool.py:131",
+   "kind": "tool",
+   "module": "redis_tool",
+   "name": "redis_keys"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/redis_tool/redis_tool.py:216",
+   "kind": "tool",
+   "module": "redis_tool",
+   "name": "redis_lpush"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/redis_tool/redis_tool.py:241",
+   "kind": "tool",
+   "module": "redis_tool",
+   "name": "redis_lrange"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/redis_tool/redis_tool.py:268",
+   "kind": "tool",
+   "module": "redis_tool",
+   "name": "redis_publish"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/redis_tool/redis_tool.py:75",
+   "kind": "tool",
+   "module": "redis_tool",
+   "name": "redis_set"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/redis_tool/redis_tool.py:320",
+   "kind": "tool",
+   "module": "redis_tool",
+   "name": "redis_ttl"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/redshift_tool/redshift_tool.py:152",
+   "kind": "tool",
+   "module": "redshift_tool",
+   "name": "redshift_describe_statement"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/redshift_tool/redshift_tool.py:104",
+   "kind": "tool",
+   "module": "redshift_tool",
+   "name": "redshift_execute_sql"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/redshift_tool/redshift_tool.py:180",
+   "kind": "tool",
+   "module": "redshift_tool",
+   "name": "redshift_get_results"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/redshift_tool/redshift_tool.py:209",
+   "kind": "tool",
+   "module": "redshift_tool",
+   "name": "redshift_list_databases"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/redshift_tool/redshift_tool.py:246",
+   "kind": "tool",
+   "module": "redshift_tool",
+   "name": "redshift_list_tables"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/risk_scorer/risk_scorer.py:180",
+   "kind": "tool",
+   "module": "risk_scorer",
+   "name": "risk_score"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/bigquery_tool/bigquery_tool.py:146",
+   "kind": "tool",
+   "module": "bigquery_tool",
+   "name": "run_bigquery_query"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/aws_s3_tool/aws_s3_tool.py:329",
+   "kind": "tool",
+   "module": "aws_s3_tool",
+   "name": "s3_copy_object"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/aws_s3_tool/aws_s3_tool.py:305",
+   "kind": "tool",
+   "module": "aws_s3_tool",
+   "name": "s3_delete_object"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/aws_s3_tool/aws_s3_tool.py:402",
+   "kind": "tool",
+   "module": "aws_s3_tool",
+   "name": "s3_generate_presigned_url"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/aws_s3_tool/aws_s3_tool.py:225",
+   "kind": "tool",
+   "module": "aws_s3_tool",
+   "name": "s3_get_object"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/aws_s3_tool/aws_s3_tool.py:363",
+   "kind": "tool",
+   "module": "aws_s3_tool",
+   "name": "s3_get_object_metadata"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/aws_s3_tool/aws_s3_tool.py:134",
+   "kind": "tool",
+   "module": "aws_s3_tool",
+   "name": "s3_list_buckets"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/aws_s3_tool/aws_s3_tool.py:159",
+   "kind": "tool",
+   "module": "aws_s3_tool",
+   "name": "s3_list_objects"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/aws_s3_tool/aws_s3_tool.py:267",
+   "kind": "tool",
+   "module": "aws_s3_tool",
+   "name": "s3_put_object"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/salesforce_tool/salesforce_tool.py:173",
+   "kind": "tool",
+   "module": "salesforce_tool",
+   "name": "salesforce_create_record"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/salesforce_tool/salesforce_tool.py:337",
+   "kind": "tool",
+   "module": "salesforce_tool",
+   "name": "salesforce_delete_record"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/salesforce_tool/salesforce_tool.py:243",
+   "kind": "tool",
+   "module": "salesforce_tool",
+   "name": "salesforce_describe_object"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/salesforce_tool/salesforce_tool.py:136",
+   "kind": "tool",
+   "module": "salesforce_tool",
+   "name": "salesforce_get_record"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/salesforce_tool/salesforce_tool.py:415",
+   "kind": "tool",
+   "module": "salesforce_tool",
+   "name": "salesforce_get_record_count"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/salesforce_tool/salesforce_tool.py:298",
+   "kind": "tool",
+   "module": "salesforce_tool",
+   "name": "salesforce_list_objects"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/salesforce_tool/salesforce_tool.py:369",
+   "kind": "tool",
+   "module": "salesforce_tool",
+   "name": "salesforce_search_records"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/salesforce_tool/salesforce_tool.py:82",
+   "kind": "tool",
+   "module": "salesforce_tool",
+   "name": "salesforce_soql_query"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/salesforce_tool/salesforce_tool.py:207",
+   "kind": "tool",
+   "module": "salesforce_tool",
+   "name": "salesforce_update_record"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/sap_tool/sap_tool.py:123",
+   "kind": "tool",
+   "module": "sap_tool",
+   "name": "sap_get_purchase_order"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/sap_tool/sap_tool.py:157",
+   "kind": "tool",
+   "module": "sap_tool",
+   "name": "sap_list_business_partners"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/sap_tool/sap_tool.py:209",
+   "kind": "tool",
+   "module": "sap_tool",
+   "name": "sap_list_products"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/sap_tool/sap_tool.py:70",
+   "kind": "tool",
+   "module": "sap_tool",
+   "name": "sap_list_purchase_orders"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/sap_tool/sap_tool.py:260",
+   "kind": "tool",
+   "module": "sap_tool",
+   "name": "sap_list_sales_orders"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/serpapi_tool/serpapi_tool.py:538",
+   "kind": "tool",
+   "module": "serpapi_tool",
+   "name": "scholar_cited_by"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/serpapi_tool/serpapi_tool.py:319",
+   "kind": "tool",
+   "module": "serpapi_tool",
+   "name": "scholar_get_author"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/serpapi_tool/serpapi_tool.py:280",
+   "kind": "tool",
+   "module": "serpapi_tool",
+   "name": "scholar_get_citations"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/serpapi_tool/serpapi_tool.py:195",
+   "kind": "tool",
+   "module": "serpapi_tool",
+   "name": "scholar_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/serpapi_tool/serpapi_tool.py:598",
+   "kind": "tool",
+   "module": "serpapi_tool",
+   "name": "scholar_search_profiles"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/arxiv_tool/arxiv_tool.py:25",
+   "kind": "tool",
+   "module": "arxiv_tool",
+   "name": "search_papers"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/wikipedia_tool/wikipedia_tool.py:25",
+   "kind": "tool",
+   "module": "wikipedia_tool",
+   "name": "search_wikipedia"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/senders_tool/senders_tool.py:634",
+   "kind": "tool",
+   "module": "senders_tool",
+   "name": "send_campaign"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/email_tool/email_tool.py:213",
+   "kind": "tool",
+   "module": "email_tool",
+   "name": "send_email"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/senders_tool/senders_tool.py:291",
+   "kind": "tool",
+   "module": "senders_tool",
+   "name": "send_from_sender"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/senders_tool/senders_tool.py:569",
+   "kind": "tool",
+   "module": "senders_tool",
+   "name": "sender_history"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/serpapi_tool/serpapi_tool.py:655",
+   "kind": "tool",
+   "module": "serpapi_tool",
+   "name": "serpapi_google_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/senders_tool/senders_tool.py:358",
+   "kind": "tool",
+   "module": "senders_tool",
+   "name": "setup_email_sender"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/shopify_tool/shopify_tool.py:600",
+   "kind": "tool",
+   "module": "shopify_tool",
+   "name": "shopify_create_draft_order"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/shopify_tool/shopify_tool.py:534",
+   "kind": "tool",
+   "module": "shopify_tool",
+   "name": "shopify_get_customer"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/shopify_tool/shopify_tool.py:147",
+   "kind": "tool",
+   "module": "shopify_tool",
+   "name": "shopify_get_order"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/shopify_tool/shopify_tool.py:284",
+   "kind": "tool",
+   "module": "shopify_tool",
+   "name": "shopify_get_product"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/shopify_tool/shopify_tool.py:351",
+   "kind": "tool",
+   "module": "shopify_tool",
+   "name": "shopify_list_customers"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/shopify_tool/shopify_tool.py:82",
+   "kind": "tool",
+   "module": "shopify_tool",
+   "name": "shopify_list_orders"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/shopify_tool/shopify_tool.py:219",
+   "kind": "tool",
+   "module": "shopify_tool",
+   "name": "shopify_list_products"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/shopify_tool/shopify_tool.py:402",
+   "kind": "tool",
+   "module": "shopify_tool",
+   "name": "shopify_search_customers"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/shopify_tool/shopify_tool.py:457",
+   "kind": "tool",
+   "module": "shopify_tool",
+   "name": "shopify_update_product"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:261",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_ad_networks"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:318",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_audience_interests"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:329",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_audience_overlap"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:164",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_company_info"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:293",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_deduplicated_audience"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:153",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_demographics"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:282",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_demographics_traffic"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:133",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_geography"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:230",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_geography_details"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:422",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_keyword_competitors"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:433",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_keyword_opportunities"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:359",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_leading_folders"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:455",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_organic_keywords"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:476",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_paid_keywords"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:380",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_popular_pages"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:209",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_ppc_spend"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:188",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_referrals"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:540",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_segment_analysis"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:529",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_segments_list"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:444",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_serp_features"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:497",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_serp_players"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:250",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_similar_sites"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:508",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_social_referrals"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:401",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_subdomains"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:348",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_technologies"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:175",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_top_sites_by_category"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:65",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_traffic_and_engagement"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:112",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_traffic_sources"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/similarweb_tool/similarweb_tool.py:101",
+   "kind": "tool",
+   "module": "similarweb_tool",
+   "name": "similarweb_v5_website_rank"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2004",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_add_bookmark"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1418",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_add_reaction"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1629",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_archive_channel"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2710",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_create_canvas"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1592",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_create_channel"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2474",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_create_reminder"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2572",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_create_usergroup"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2970",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_delete_file"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1526",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_delete_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2544",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_delete_reminder"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2084",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_delete_scheduled_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2750",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_edit_canvas"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2915",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_find_user_by_email"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1373",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_get_channel_history"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:3016",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_get_channel_info"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2884",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_get_conversation_context"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:3083",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_get_file_info"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2804",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_get_messages_for_analysis"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2155",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_get_permalink"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2441",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_get_presence"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2996",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_get_team_stats"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1871",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_get_thread_replies"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1451",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_get_user_info"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1653",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_invite_to_channel"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2942",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_kick_user_from_channel"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1327",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_list_channels"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2680",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_list_emoji"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:3043",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_list_files"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1966",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_list_pins"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2511",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_list_reminders"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2047",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_list_scheduled_messages"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2643",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_list_usergroups"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1738",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_list_users"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2269",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_open_modal"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1916",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_pin_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2221",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_post_blocks"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1705",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_remove_reaction"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1553",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_schedule_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1825",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_search_messages"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2115",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_send_dm"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2183",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_send_ephemeral"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1289",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_send_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1678",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_set_channel_topic"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2415",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_set_presence"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2374",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_set_status"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2845",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_trigger_workflow"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1941",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_unpin_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2326",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_update_home_tab"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1491",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_update_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:2609",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_update_usergroup_members"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/slack_tool/slack_tool.py:1779",
+   "kind": "tool",
+   "module": "slack_tool",
+   "name": "slack_upload_file"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/snowflake_tool/snowflake_tool.py:138",
+   "kind": "tool",
+   "module": "snowflake_tool",
+   "name": "snowflake_cancel_statement"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/snowflake_tool/snowflake_tool.py:55",
+   "kind": "tool",
+   "module": "snowflake_tool",
+   "name": "snowflake_execute_sql"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/snowflake_tool/snowflake_tool.py:105",
+   "kind": "tool",
+   "module": "snowflake_tool",
+   "name": "snowflake_get_statement_status"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/ssl_tls_scanner/ssl_tls_scanner.py:36",
+   "kind": "tool",
+   "module": "ssl_tls_scanner",
+   "name": "ssl_tls_scan"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1533",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_cancel_payment_intent"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1403",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_cancel_subscription"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1641",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_capture_charge"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1505",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_confirm_payment_intent"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2710",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_create_checkout_session"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2383",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_create_coupon"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1107",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_create_customer"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1822",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_create_invoice"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1941",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_create_invoice_item"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1433",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_create_payment_intent"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2297",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_create_payment_link"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2158",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_create_price"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2038",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_create_product"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1673",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_create_refund"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1331",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_create_subscription"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2466",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_delete_coupon"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2012",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_delete_invoice_item"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2625",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_detach_payment_method"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1867",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_finalize_invoice"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2492",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_get_balance"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1617",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_get_charge"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1139",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_get_customer"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1163",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_get_customer_by_email"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1798",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_get_invoice"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1481",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_get_payment_intent"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2329",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_get_payment_link"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2601",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_get_payment_method"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2209",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_get_price"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2070",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_get_product"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1710",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_get_refund"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1253",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_get_subscription"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1277",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_get_subscription_status"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2511",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_list_balance_transactions"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1587",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_list_charges"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2440",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_list_coupons"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1223",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_list_customers"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2651",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_list_disputes"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2679",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_list_events"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1982",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_list_invoice_items"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1766",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_list_invoices"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1557",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_list_payment_intents"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2353",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_list_payment_links"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2569",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_list_payment_methods"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2233",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_list_prices"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2094",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_list_products"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1734",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_list_refunds"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1301",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_list_subscriptions"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2541",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_list_webhook_endpoints"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1891",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_pay_invoice"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1187",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_update_customer"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2263",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_update_price"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:2122",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_update_product"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1369",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_update_subscription"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/stripe_tool/stripe_tool.py:1915",
+   "kind": "tool",
+   "module": "stripe_tool",
+   "name": "stripe_void_invoice"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/subdomain_enumerator/subdomain_enumerator.py:78",
+   "kind": "tool",
+   "module": "subdomain_enumerator",
+   "name": "subdomain_enumerate"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/supabase_tool/supabase_tool.py:303",
+   "kind": "tool",
+   "module": "supabase_tool",
+   "name": "supabase_auth_signin"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/supabase_tool/supabase_tool.py:261",
+   "kind": "tool",
+   "module": "supabase_tool",
+   "name": "supabase_auth_signup"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/supabase_tool/supabase_tool.py:214",
+   "kind": "tool",
+   "module": "supabase_tool",
+   "name": "supabase_delete"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/supabase_tool/supabase_tool.py:346",
+   "kind": "tool",
+   "module": "supabase_tool",
+   "name": "supabase_edge_invoke"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/supabase_tool/supabase_tool.py:115",
+   "kind": "tool",
+   "module": "supabase_tool",
+   "name": "supabase_insert"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/supabase_tool/supabase_tool.py:59",
+   "kind": "tool",
+   "module": "supabase_tool",
+   "name": "supabase_select"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/supabase_tool/supabase_tool.py:161",
+   "kind": "tool",
+   "module": "supabase_tool",
+   "name": "supabase_update"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/senders_tool/senders_tool.py:532",
+   "kind": "tool",
+   "module": "senders_tool",
+   "name": "suppress_recipient"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/microsoft_graph_tool/microsoft_graph_tool.py:340",
+   "kind": "tool",
+   "module": "microsoft_graph_tool",
+   "name": "teams_get_channel_messages"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/microsoft_graph_tool/microsoft_graph_tool.py:269",
+   "kind": "tool",
+   "module": "microsoft_graph_tool",
+   "name": "teams_list_channels"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/microsoft_graph_tool/microsoft_graph_tool.py:242",
+   "kind": "tool",
+   "module": "microsoft_graph_tool",
+   "name": "teams_list_teams"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/microsoft_graph_tool/microsoft_graph_tool.py:304",
+   "kind": "tool",
+   "module": "microsoft_graph_tool",
+   "name": "teams_send_channel_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/tech_stack_detector/tech_stack_detector.py:114",
+   "kind": "tool",
+   "module": "tech_stack_detector",
+   "name": "tech_stack_detect"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/telegram_tool/telegram_tool.py:471",
+   "kind": "tool",
+   "module": "telegram_tool",
+   "name": "telegram_delete_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/telegram_tool/telegram_tool.py:433",
+   "kind": "tool",
+   "module": "telegram_tool",
+   "name": "telegram_edit_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/telegram_tool/telegram_tool.py:503",
+   "kind": "tool",
+   "module": "telegram_tool",
+   "name": "telegram_forward_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/telegram_tool/telegram_tool.py:633",
+   "kind": "tool",
+   "module": "telegram_tool",
+   "name": "telegram_get_chat"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/telegram_tool/telegram_tool.py:730",
+   "kind": "tool",
+   "module": "telegram_tool",
+   "name": "telegram_get_chat_member_count"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/telegram_tool/telegram_tool.py:662",
+   "kind": "tool",
+   "module": "telegram_tool",
+   "name": "telegram_pin_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/telegram_tool/telegram_tool.py:582",
+   "kind": "tool",
+   "module": "telegram_tool",
+   "name": "telegram_send_chat_action"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/telegram_tool/telegram_tool.py:393",
+   "kind": "tool",
+   "module": "telegram_tool",
+   "name": "telegram_send_document"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/telegram_tool/telegram_tool.py:355",
+   "kind": "tool",
+   "module": "telegram_tool",
+   "name": "telegram_send_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/telegram_tool/telegram_tool.py:542",
+   "kind": "tool",
+   "module": "telegram_tool",
+   "name": "telegram_send_photo"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/telegram_tool/telegram_tool.py:761",
+   "kind": "tool",
+   "module": "telegram_tool",
+   "name": "telegram_send_video"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/telegram_tool/telegram_tool.py:802",
+   "kind": "tool",
+   "module": "telegram_tool",
+   "name": "telegram_set_chat_description"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/telegram_tool/telegram_tool.py:696",
+   "kind": "tool",
+   "module": "telegram_tool",
+   "name": "telegram_unpin_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/terraform_tool/terraform_tool.py:221",
+   "kind": "tool",
+   "module": "terraform_tool",
+   "name": "terraform_create_run"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/terraform_tool/terraform_tool.py:194",
+   "kind": "tool",
+   "module": "terraform_tool",
+   "name": "terraform_get_run"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/terraform_tool/terraform_tool.py:126",
+   "kind": "tool",
+   "module": "terraform_tool",
+   "name": "terraform_get_workspace"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/terraform_tool/terraform_tool.py:152",
+   "kind": "tool",
+   "module": "terraform_tool",
+   "name": "terraform_list_runs"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/terraform_tool/terraform_tool.py:84",
+   "kind": "tool",
+   "module": "terraform_tool",
+   "name": "terraform_list_workspaces"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/tines_tool/tines_tool.py:170",
+   "kind": "tool",
+   "module": "tines_tool",
+   "name": "tines_get_action"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/tines_tool/tines_tool.py:202",
+   "kind": "tool",
+   "module": "tines_tool",
+   "name": "tines_get_action_logs"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/tines_tool/tines_tool.py:91",
+   "kind": "tool",
+   "module": "tines_tool",
+   "name": "tines_get_story"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/tines_tool/tines_tool.py:125",
+   "kind": "tool",
+   "module": "tines_tool",
+   "name": "tines_list_actions"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/tines_tool/tines_tool.py:44",
+   "kind": "tool",
+   "module": "tines_tool",
+   "name": "tines_list_stories"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/trello_tool/trello_tool.py:277",
+   "kind": "tool",
+   "module": "trello_tool",
+   "name": "trello_add_attachment"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/trello_tool/trello_tool.py:258",
+   "kind": "tool",
+   "module": "trello_tool",
+   "name": "trello_add_comment"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/trello_tool/trello_tool.py:161",
+   "kind": "tool",
+   "module": "trello_tool",
+   "name": "trello_create_card"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/trello_tool/trello_tool.py:322",
+   "kind": "tool",
+   "module": "trello_tool",
+   "name": "trello_create_list"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/trello_tool/trello_tool.py:302",
+   "kind": "tool",
+   "module": "trello_tool",
+   "name": "trello_get_card"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/trello_tool/trello_tool.py:95",
+   "kind": "tool",
+   "module": "trello_tool",
+   "name": "trello_get_member"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/trello_tool/trello_tool.py:69",
+   "kind": "tool",
+   "module": "trello_tool",
+   "name": "trello_list_boards"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/trello_tool/trello_tool.py:134",
+   "kind": "tool",
+   "module": "trello_tool",
+   "name": "trello_list_cards"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/trello_tool/trello_tool.py:113",
+   "kind": "tool",
+   "module": "trello_tool",
+   "name": "trello_list_lists"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/trello_tool/trello_tool.py:201",
+   "kind": "tool",
+   "module": "trello_tool",
+   "name": "trello_move_card"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/trello_tool/trello_tool.py:343",
+   "kind": "tool",
+   "module": "trello_tool",
+   "name": "trello_search_cards"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/trello_tool/trello_tool.py:220",
+   "kind": "tool",
+   "module": "trello_tool",
+   "name": "trello_update_card"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/twilio_tool/twilio_tool.py:320",
+   "kind": "tool",
+   "module": "twilio_tool",
+   "name": "twilio_delete_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/twilio_tool/twilio_tool.py:209",
+   "kind": "tool",
+   "module": "twilio_tool",
+   "name": "twilio_get_message"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/twilio_tool/twilio_tool.py:266",
+   "kind": "tool",
+   "module": "twilio_tool",
+   "name": "twilio_list_calls"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/twilio_tool/twilio_tool.py:174",
+   "kind": "tool",
+   "module": "twilio_tool",
+   "name": "twilio_list_messages"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/twilio_tool/twilio_tool.py:233",
+   "kind": "tool",
+   "module": "twilio_tool",
+   "name": "twilio_list_phone_numbers"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/twilio_tool/twilio_tool.py:96",
+   "kind": "tool",
+   "module": "twilio_tool",
+   "name": "twilio_send_sms"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/twilio_tool/twilio_tool.py:132",
+   "kind": "tool",
+   "module": "twilio_tool",
+   "name": "twilio_send_whatsapp"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/twitter_tool/twitter_tool.py:314",
+   "kind": "tool",
+   "module": "twitter_tool",
+   "name": "twitter_get_list_tweets"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/twitter_tool/twitter_tool.py:190",
+   "kind": "tool",
+   "module": "twitter_tool",
+   "name": "twitter_get_tweet"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/twitter_tool/twitter_tool.py:268",
+   "kind": "tool",
+   "module": "twitter_tool",
+   "name": "twitter_get_tweet_replies"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/twitter_tool/twitter_tool.py:111",
+   "kind": "tool",
+   "module": "twitter_tool",
+   "name": "twitter_get_user"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/twitter_tool/twitter_tool.py:223",
+   "kind": "tool",
+   "module": "twitter_tool",
+   "name": "twitter_get_user_followers"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/twitter_tool/twitter_tool.py:147",
+   "kind": "tool",
+   "module": "twitter_tool",
+   "name": "twitter_get_user_tweets"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/twitter_tool/twitter_tool.py:56",
+   "kind": "tool",
+   "module": "twitter_tool",
+   "name": "twitter_search_tweets"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/vercel_tool/vercel_tool.py:304",
+   "kind": "tool",
+   "module": "vercel_tool",
+   "name": "vercel_create_env_var"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/vercel_tool/vercel_tool.py:136",
+   "kind": "tool",
+   "module": "vercel_tool",
+   "name": "vercel_get_deployment"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/vercel_tool/vercel_tool.py:205",
+   "kind": "tool",
+   "module": "vercel_tool",
+   "name": "vercel_get_project"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/vercel_tool/vercel_tool.py:93",
+   "kind": "tool",
+   "module": "vercel_tool",
+   "name": "vercel_list_deployments"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/vercel_tool/vercel_tool.py:271",
+   "kind": "tool",
+   "module": "vercel_tool",
+   "name": "vercel_list_env_vars"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/vercel_tool/vercel_tool.py:236",
+   "kind": "tool",
+   "module": "vercel_tool",
+   "name": "vercel_list_project_domains"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/vercel_tool/vercel_tool.py:171",
+   "kind": "tool",
+   "module": "vercel_tool",
+   "name": "vercel_list_projects"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/vision_tool/vision_tool.py:393",
+   "kind": "tool",
+   "module": "vision_tool",
+   "name": "vision_detect_faces"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/vision_tool/vision_tool.py:357",
+   "kind": "tool",
+   "module": "vision_tool",
+   "name": "vision_detect_labels"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/vision_tool/vision_tool.py:453",
+   "kind": "tool",
+   "module": "vision_tool",
+   "name": "vision_detect_landmarks"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/vision_tool/vision_tool.py:433",
+   "kind": "tool",
+   "module": "vision_tool",
+   "name": "vision_detect_logos"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/vision_tool/vision_tool.py:377",
+   "kind": "tool",
+   "module": "vision_tool",
+   "name": "vision_detect_text"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/vision_tool/vision_tool.py:473",
+   "kind": "tool",
+   "module": "vision_tool",
+   "name": "vision_image_properties"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/vision_tool/vision_tool.py:413",
+   "kind": "tool",
+   "module": "vision_tool",
+   "name": "vision_localize_objects"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/vision_tool/vision_tool.py:505",
+   "kind": "tool",
+   "module": "vision_tool",
+   "name": "vision_safe_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/vision_tool/vision_tool.py:489",
+   "kind": "tool",
+   "module": "vision_tool",
+   "name": "vision_web_detection"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/wandb_tool/wandb_tool.py:208",
+   "kind": "tool",
+   "module": "wandb_tool",
+   "name": "wandb_get_run"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/wandb_tool/wandb_tool.py:273",
+   "kind": "tool",
+   "module": "wandb_tool",
+   "name": "wandb_get_run_metrics"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/wandb_tool/wandb_tool.py:392",
+   "kind": "tool",
+   "module": "wandb_tool",
+   "name": "wandb_get_summary"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/wandb_tool/wandb_tool.py:331",
+   "kind": "tool",
+   "module": "wandb_tool",
+   "name": "wandb_list_artifacts"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/wandb_tool/wandb_tool.py:87",
+   "kind": "tool",
+   "module": "wandb_tool",
+   "name": "wandb_list_projects"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/wandb_tool/wandb_tool.py:133",
+   "kind": "tool",
+   "module": "wandb_tool",
+   "name": "wandb_list_runs"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/openmeteo_tool/openmeteo_tool.py:17",
+   "kind": "tool",
+   "module": "openmeteo_tool",
+   "name": "weather_get_current"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/openmeteo_tool/openmeteo_tool.py:53",
+   "kind": "tool",
+   "module": "openmeteo_tool",
+   "name": "weather_get_forecast"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/web_scrape_tool/web_scrape_tool.py:122",
+   "kind": "tool",
+   "module": "web_scrape_tool",
+   "name": "web_scrape"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/web_search_tool/web_search_tool.py:155",
+   "kind": "tool",
+   "module": "web_search_tool",
+   "name": "web_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/yahoo_finance_tool/yahoo_finance_tool.py:114",
+   "kind": "tool",
+   "module": "yahoo_finance_tool",
+   "name": "yahoo_finance_financials"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/yahoo_finance_tool/yahoo_finance_tool.py:72",
+   "kind": "tool",
+   "module": "yahoo_finance_tool",
+   "name": "yahoo_finance_history"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/yahoo_finance_tool/yahoo_finance_tool.py:160",
+   "kind": "tool",
+   "module": "yahoo_finance_tool",
+   "name": "yahoo_finance_info"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/yahoo_finance_tool/yahoo_finance_tool.py:31",
+   "kind": "tool",
+   "module": "yahoo_finance_tool",
+   "name": "yahoo_finance_quote"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/yahoo_finance_tool/yahoo_finance_tool.py:200",
+   "kind": "tool",
+   "module": "yahoo_finance_tool",
+   "name": "yahoo_finance_search"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/youtube_tool/youtube_tool.py:226",
+   "kind": "tool",
+   "module": "youtube_tool",
+   "name": "youtube_get_channel"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/youtube_tool/youtube_tool.py:341",
+   "kind": "tool",
+   "module": "youtube_tool",
+   "name": "youtube_get_playlist"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/youtube_transcript_tool/youtube_transcript_tool.py:24",
+   "kind": "tool",
+   "module": "youtube_transcript_tool",
+   "name": "youtube_get_transcript"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/youtube_tool/youtube_tool.py:527",
+   "kind": "tool",
+   "module": "youtube_tool",
+   "name": "youtube_get_video_categories"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/youtube_tool/youtube_tool.py:472",
+   "kind": "tool",
+   "module": "youtube_tool",
+   "name": "youtube_get_video_comments"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/youtube_tool/youtube_tool.py:167",
+   "kind": "tool",
+   "module": "youtube_tool",
+   "name": "youtube_get_video_details"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/youtube_tool/youtube_tool.py:285",
+   "kind": "tool",
+   "module": "youtube_tool",
+   "name": "youtube_list_channel_videos"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/youtube_transcript_tool/youtube_transcript_tool.py:69",
+   "kind": "tool",
+   "module": "youtube_transcript_tool",
+   "name": "youtube_list_transcripts"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/youtube_tool/youtube_tool.py:418",
+   "kind": "tool",
+   "module": "youtube_tool",
+   "name": "youtube_search_channels"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/youtube_tool/youtube_tool.py:90",
+   "kind": "tool",
+   "module": "youtube_tool",
+   "name": "youtube_search_videos"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zendesk_tool/zendesk_tool.py:339",
+   "kind": "tool",
+   "module": "zendesk_tool",
+   "name": "zendesk_add_ticket_comment"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zendesk_tool/zendesk_tool.py:157",
+   "kind": "tool",
+   "module": "zendesk_tool",
+   "name": "zendesk_create_ticket"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zendesk_tool/zendesk_tool.py:133",
+   "kind": "tool",
+   "module": "zendesk_tool",
+   "name": "zendesk_get_ticket"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zendesk_tool/zendesk_tool.py:299",
+   "kind": "tool",
+   "module": "zendesk_tool",
+   "name": "zendesk_get_ticket_comments"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zendesk_tool/zendesk_tool.py:107",
+   "kind": "tool",
+   "module": "zendesk_tool",
+   "name": "zendesk_list_tickets"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zendesk_tool/zendesk_tool.py:380",
+   "kind": "tool",
+   "module": "zendesk_tool",
+   "name": "zendesk_list_users"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zendesk_tool/zendesk_tool.py:257",
+   "kind": "tool",
+   "module": "zendesk_tool",
+   "name": "zendesk_search_tickets"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zendesk_tool/zendesk_tool.py:208",
+   "kind": "tool",
+   "module": "zendesk_tool",
+   "name": "zendesk_update_ticket"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zoho_crm_tool/zoho_crm_tool.py:293",
+   "kind": "tool",
+   "module": "zoho_crm_tool",
+   "name": "zoho_crm_add_note"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zoho_crm_tool/zoho_crm_tool.py:165",
+   "kind": "tool",
+   "module": "zoho_crm_tool",
+   "name": "zoho_crm_create_record"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zoho_crm_tool/zoho_crm_tool.py:135",
+   "kind": "tool",
+   "module": "zoho_crm_tool",
+   "name": "zoho_crm_get_record"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zoho_crm_tool/zoho_crm_tool.py:265",
+   "kind": "tool",
+   "module": "zoho_crm_tool",
+   "name": "zoho_crm_list_modules"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zoho_crm_tool/zoho_crm_tool.py:82",
+   "kind": "tool",
+   "module": "zoho_crm_tool",
+   "name": "zoho_crm_list_records"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zoho_crm_tool/zoho_crm_tool.py:208",
+   "kind": "tool",
+   "module": "zoho_crm_tool",
+   "name": "zoho_crm_search_records"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zoom_tool/zoom_tool.py:247",
+   "kind": "tool",
+   "module": "zoom_tool",
+   "name": "zoom_create_meeting"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zoom_tool/zoom_tool.py:317",
+   "kind": "tool",
+   "module": "zoom_tool",
+   "name": "zoom_delete_meeting"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zoom_tool/zoom_tool.py:190",
+   "kind": "tool",
+   "module": "zoom_tool",
+   "name": "zoom_get_meeting"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zoom_tool/zoom_tool.py:76",
+   "kind": "tool",
+   "module": "zoom_tool",
+   "name": "zoom_get_user"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zoom_tool/zoom_tool.py:493",
+   "kind": "tool",
+   "module": "zoom_tool",
+   "name": "zoom_list_meeting_participants"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zoom_tool/zoom_tool.py:560",
+   "kind": "tool",
+   "module": "zoom_tool",
+   "name": "zoom_list_meeting_registrants"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zoom_tool/zoom_tool.py:118",
+   "kind": "tool",
+   "module": "zoom_tool",
+   "name": "zoom_list_meetings"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zoom_tool/zoom_tool.py:347",
+   "kind": "tool",
+   "module": "zoom_tool",
+   "name": "zoom_list_recordings"
+  },
+  {
+   "anchor": "tools/src/aden_tools/tools/zoom_tool/zoom_tool.py:434",
+   "kind": "tool",
+   "module": "zoom_tool",
+   "name": "zoom_update_meeting"
+  }
+ ]
+}

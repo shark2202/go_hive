@@ -160,12 +160,14 @@ func TestChatRuntimeReviewSoulSedimentStagesProposal(t *testing.T) {
 	waitForAssistantParts(t, runtime, 1)
 	waitForPath(t, filepath.Join(memory.QueenMemoryDir(homeRoot, "queen_technology"), "turn-learnings.md"), 5*time.Second)
 
-	proposalDir := filepath.Join(queenRoot, "soul", "proposals")
 	deadline := time.Now().Add(5 * time.Second)
-	var proposals []os.DirEntry
+	var pending *soul.Proposal
 	for {
-		proposals, _ = os.ReadDir(proposalDir)
-		if len(proposals) > 0 {
+		// SaveProposal writes a dot-prefixed temp file and renames it into
+		// place; wait for the visible proposal instead of the first directory
+		// entry, which can be that temp file under load.
+		pending = soul.PendingProposal(filepath.Join(homeRoot, "queens"), "queen_technology")
+		if pending != nil {
 			break
 		}
 		if time.Now().After(deadline) {
@@ -176,7 +178,6 @@ func TestChatRuntimeReviewSoulSedimentStagesProposal(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(queenRoot, "soul", "soul.json")); !os.IsNotExist(err) {
 		t.Fatalf("review-mode sediment wrote the soul: %v", err)
 	}
-	pending := soul.PendingProposal(filepath.Join(homeRoot, "queens"), "queen_technology")
 	if pending == nil || len(pending.Edits) != 1 {
 		t.Fatalf("pending proposal = %#v", pending)
 	}

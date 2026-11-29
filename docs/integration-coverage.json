@@ -1,5 +1,10 @@
 {
  "counts": {
+  "aden_tools_mcp_anchors_ok": 866,
+  "aden_tools_mcp_duplicate_names": 0,
+  "aden_tools_mcp_missing_anchors": 0,
+  "aden_tools_mcp_provider_tools": 865,
+  "aden_tools_mcp_sentinels": 1,
   "aden_tools_mcp_tools": 866,
   "aden_tools_python_files": 324,
   "aden_tools_python_loc": 71393,
@@ -38,25 +43,44 @@
    "core/frontend"
   ],
   "integration_parity": "not_computed",
-  "kind": "scope_marker",
-  "scope_id": "core-framework-only"
+  "kind": "surface_inventory",
+  "scope_id": "core-framework-only",
+  "surface": {
+   "anchors_ok": 866,
+   "artifact": "go_hive/docs/integration-surface.json",
+   "count": 866,
+   "digest": "c913b4ae3d84b92b38d593038aa05f51c33af290dbdf8469e35b4c229b516af8",
+   "duplicate_names": 0,
+   "generator": "go_hive/scripts/gen_integration_surface.py",
+   "missing_anchors": 0,
+   "provider_tools": 865,
+   "sentinels": 1,
+   "status": "enumerated"
+  }
  },
  "matrix": [
   {
    "area": "tools/src/aden_tools",
-   "coverage": "not_computed",
+   "coverage": "surface_enumerated",
    "evidence_actions": 864,
    "evidence_modules": 104,
    "go_counterpart": "go_hive/go-hive/internal/tools/integrations",
    "go_prod_files": 275,
    "go_prod_loc": 65671,
    "go_test_files": 109,
+   "mcp_anchors_ok": 866,
+   "mcp_duplicate_names": 0,
+   "mcp_missing_anchors": 0,
+   "mcp_provider_tools": 865,
+   "mcp_sentinels": 1,
    "mcp_tools": 866,
-   "note": "两侧规模可计数，但逐 provider 的 Python↔Go 行为等价未建立；本账本不对这些 MCP tool 给出 ported/unported。",
+   "note": "866 个 @mcp.tool 定义已按源码枚举（866/866 个 file:line 锚点，见 go_hive/docs/integration-surface.json）；逐 provider 的 Python↔Go 行为等价未建立，本账本仍不对这些 MCP tool 给出 ported/unported。",
    "python_files": 324,
    "python_loc": 71393,
    "python_non_test_files": 316,
    "role": "Python 工具实现与 MCP server（集成、扫描器、文件/媒体工具）",
+   "surface_artifact": "go_hive/docs/integration-surface.json",
+   "surface_digest": "c913b4ae3d84b92b38d593038aa05f51c33af290dbdf8469e35b4c229b516af8",
    "tool_dirs": 105,
    "tools_src_python_files": 400
   },
@@ -92,7 +116,7 @@
    "path": "go_hive/go-hive-cloud"
   }
  ],
- "status": "not_computed",
+ "status": "surface_enumerated",
  "unported_zero_scope": "C12 账本的 unported: 0 只覆盖 core/framework 的 273 个模块；不含 tools/src/aden_tools 与 core/frontend。",
- "warning": "本页是 core/framework 的包级对照，不是全仓 parity 证明：tools/src/aden_tools 的 866 个 MCP tool 与 core/frontend 未计入任何 ported/unported 统计；集成面逐 provider 覆盖为 not_computed。"
+ "warning": "本页是 core/framework 的包级对照，不是全仓 parity 证明：tools/src/aden_tools 的 866 个 MCP tool 已按源码枚举（866/866 个 file:line 锚点，见 go_hive/docs/integration-surface.json），但逐 provider 的 Python↔Go 行为等价尚未建立；core/frontend 未计入任何 ported/unported 统计。"
 }

@@ -33,6 +33,11 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from integration_surface_lib import ARTIFACT_REL as INTEGRATION_SURFACE_ARTIFACT  # noqa: E402
+from integration_surface_lib import collect as collect_integration_surface  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[2]
 GO_ROOT = REPO / "go_hive" / "go-hive"
 PY_ATLAS = REPO / "go_hive" / "docs" / "hive-package-graph.json"
@@ -493,13 +498,14 @@ def _count_lines(files: list[Path]) -> int:
 
 
 def integration_scope(c12_module_count: int) -> dict:
-    """Return the explicit out-of-ledger scope marker for the integrations face.
+    """Return the integrations-face scope marker plus its enumerated surface.
 
     The package ledger answers a core/framework question. The Python tool
-    catalog lives in ``tools/src/aden_tools`` and has no provider-by-provider
-    Python↔Go equivalence in this repository, so its coverage is reported as
-    ``not_computed`` with real file/tool counts. The marker exists so a reader
-    cannot take ``unported: 0`` as whole-repo parity.
+    catalog lives in ``tools/src/aden_tools``. Its *source surface* is fully
+    enumerable: ``integration_surface_lib.collect()`` records every
+    ``@mcp.tool`` definition with a stable ``path:line`` anchor. What is still
+    not computed is per-provider Python↔Go behavioural equivalence, which this
+    marker must never imply.
     """
     py_files = [
         f for f in ADEN_TOOLS.rglob("*.py") if f.is_file()
@@ -511,9 +517,9 @@ def integration_scope(c12_module_count: int) -> dict:
     tool_dirs = [d for d in tool_root.iterdir() if d.is_dir()] if tool_root.exists() else []
     tools_src = REPO / "tools" / "src"
     tools_src_py = [f for f in tools_src.rglob("*.py") if f.is_file()] if tools_src.exists() else []
-    mcp_tools = sum(
-        len(re.findall(r"@mcp\.tool\(", f.read_text(errors="ignore"))) for f in py_files
-    )
+    surface = collect_integration_surface(REPO)
+    mcp_tools = surface["counts"]["mcp_tool_definitions"]
+    surface_checks = surface["checks"]
     py_loc = _count_lines(py_files)
 
     go_files = (
@@ -568,6 +574,11 @@ def integration_scope(c12_module_count: int) -> dict:
         "aden_tools_python_non_test_files": len(py_non_test),
         "aden_tools_tool_dirs": len(tool_dirs),
         "aden_tools_mcp_tools": mcp_tools,
+        "aden_tools_mcp_provider_tools": surface["counts"]["provider_tools"],
+        "aden_tools_mcp_sentinels": surface["counts"]["sentinels"],
+        "aden_tools_mcp_anchors_ok": surface_checks["anchors_ok"],
+        "aden_tools_mcp_missing_anchors": len(surface_checks["missing_anchors"]),
+        "aden_tools_mcp_duplicate_names": len(surface_checks["duplicate_names"]),
         "aden_tools_python_loc": py_loc,
         "tools_src_python_files": len(tools_src_py),
         "go_integrations_prod_files": len(go_prod),
@@ -588,6 +599,13 @@ def integration_scope(c12_module_count: int) -> dict:
             "python_non_test_files": len(py_non_test),
             "tool_dirs": len(tool_dirs),
             "mcp_tools": mcp_tools,
+            "mcp_provider_tools": surface["counts"]["provider_tools"],
+            "mcp_sentinels": surface["counts"]["sentinels"],
+            "mcp_anchors_ok": surface_checks["anchors_ok"],
+            "mcp_missing_anchors": len(surface_checks["missing_anchors"]),
+            "mcp_duplicate_names": len(surface_checks["duplicate_names"]),
+            "surface_artifact": INTEGRATION_SURFACE_ARTIFACT.as_posix(),
+            "surface_digest": surface["digest"],
             "python_loc": py_loc,
             "tools_src_python_files": len(tools_src_py),
             "go_counterpart": "go_hive/go-hive/internal/tools/integrations",
@@ -596,8 +614,12 @@ def integration_scope(c12_module_count: int) -> dict:
             "go_prod_loc": go_loc,
             "evidence_modules": len(evidence_modules),
             "evidence_actions": evidence_actions,
-            "coverage": "not_computed",
-            "note": "两侧规模可计数，但逐 provider 的 Python↔Go 行为等价未建立；本账本不对这些 MCP tool 给出 ported/unported。",
+            "coverage": "surface_enumerated",
+            "note": (
+                f"{mcp_tools} 个 @mcp.tool 定义已按源码枚举（{surface_checks['anchors_ok']}/{mcp_tools} 个 "
+                f"file:line 锚点，见 {INTEGRATION_SURFACE_ARTIFACT.as_posix()}）；"
+                "逐 provider 的 Python↔Go 行为等价未建立，本账本仍不对这些 MCP tool 给出 ported/unported。"
+            ),
         },
         {
             "area": "core/frontend",
@@ -620,7 +642,7 @@ def integration_scope(c12_module_count: int) -> dict:
 
     return {
         "scope_id": "core-framework-only",
-        "status": "not_computed",
+        "status": "surface_enumerated",
         "ledger_scope": "core/framework 的包 + (root) ↔ go_hive/go-hive/internal 的包；C12 模块账本覆盖同一范围",
         "unported_zero_scope": (
             f"C12 账本的 unported: 0 只覆盖 core/framework 的 {c12_module_count} 个模块；"
@@ -628,15 +650,29 @@ def integration_scope(c12_module_count: int) -> dict:
         ),
         "warning": (
             "本页是 core/framework 的包级对照，不是全仓 parity 证明："
-            f"tools/src/aden_tools 的 {mcp_tools} 个 MCP tool 与 core/frontend "
-            "未计入任何 ported/unported 统计；集成面逐 provider 覆盖为 not_computed。"
+            f"tools/src/aden_tools 的 {mcp_tools} 个 MCP tool 已按源码枚举"
+            f"（{surface_checks['anchors_ok']}/{mcp_tools} 个 file:line 锚点，"
+            f"见 {INTEGRATION_SURFACE_ARTIFACT.as_posix()}），"
+            "但逐 provider 的 Python↔Go 行为等价尚未建立；core/frontend 未计入任何 ported/unported 统计。"
         ),
         "machine_check": {
-            "kind": "scope_marker",
+            "kind": "surface_inventory",
             "scope_id": "core-framework-only",
             "covered_paths": ["core/framework"],
             "excluded_paths": list(INTEGRATION_EXCLUDES),
             "integration_parity": "not_computed",
+            "surface": {
+                "status": "enumerated",
+                "artifact": INTEGRATION_SURFACE_ARTIFACT.as_posix(),
+                "generator": "go_hive/scripts/gen_integration_surface.py",
+                "count": mcp_tools,
+                "provider_tools": surface["counts"]["provider_tools"],
+                "sentinels": surface["counts"]["sentinels"],
+                "anchors_ok": surface_checks["anchors_ok"],
+                "missing_anchors": len(surface_checks["missing_anchors"]),
+                "duplicate_names": len(surface_checks["duplicate_names"]),
+                "digest": surface["digest"],
+            },
         },
         "covered_paths": ["core/framework"],
         "excluded_paths": list(INTEGRATION_EXCLUDES),
@@ -659,18 +695,45 @@ def integration_scope(c12_module_count: int) -> dict:
 
 
 def validate_scope(scope: dict) -> None:
-    """Fail generation when the scope marker stops being explicit."""
+    """Fail generation when the surface inventory or its parity caveat drifts."""
     problems = []
     if scope.get("scope_id") != "core-framework-only":
         problems.append("scope_id must be core-framework-only")
-    if scope.get("status") != "not_computed":
-        problems.append("integration coverage must stay explicitly not_computed")
+    if scope.get("status") != "surface_enumerated":
+        problems.append("integration surface must be explicitly enumerated")
     if "unported: 0" not in scope.get("unported_zero_scope", ""):
         problems.append("unported_zero_scope must name the unported: 0 claim")
     if "core/framework" not in scope.get("unported_zero_scope", ""):
         problems.append("unported_zero_scope must name core/framework")
     if scope.get("covered_paths") != ["core/framework"]:
         problems.append("covered_paths must be exactly [core/framework]")
+    machine = scope.get("machine_check", {})
+    if machine.get("integration_parity") != "not_computed":
+        problems.append("integration_parity must stay explicitly not_computed")
+    surface = machine.get("surface") or {}
+    count = int(surface.get("count") or 0)
+    if count <= 0:
+        problems.append("machine_check.surface.count must be positive")
+    if surface.get("status") != "enumerated":
+        problems.append("machine_check.surface.status must be enumerated")
+    if int(surface.get("anchors_ok") or 0) != count:
+        problems.append("machine_check.surface.anchors_ok must equal count")
+    if int(surface.get("missing_anchors") or 0) != 0:
+        problems.append("machine_check.surface.missing_anchors must be 0")
+    if int(surface.get("duplicate_names") or 0) != 0:
+        problems.append("machine_check.surface.duplicate_names must be 0")
+    artifact = surface.get("artifact")
+    if not artifact or not (REPO / artifact).exists():
+        problems.append(f"machine_check.surface.artifact missing: {artifact}")
+    else:
+        tracked = json.loads((REPO / artifact).read_text(encoding="utf-8"))
+        if tracked.get("digest") != surface.get("digest"):
+            problems.append(
+                f"{artifact} digest does not match the live scan; "
+                "run go_hive/scripts/gen_integration_surface.py"
+            )
+        if int((tracked.get("counts") or {}).get("mcp_tool_definitions") or 0) != count:
+            problems.append(f"{artifact} tool count does not match the live scan")
     counts = scope.get("counts", {})
     for key in (
         "aden_tools_python_files",
@@ -680,9 +743,11 @@ def validate_scope(scope: dict) -> None:
     ):
         if int(counts.get(key) or 0) <= 0:
             problems.append(f"counts.{key} must be positive")
+    if int(counts.get("aden_tools_mcp_tools") or 0) != count:
+        problems.append("counts.aden_tools_mcp_tools must equal the enumerated surface count")
     tool_row = next((r for r in scope.get("matrix", []) if r.get("area") == "tools/src/aden_tools"), None)
-    if not tool_row or tool_row.get("coverage") != "not_computed":
-        problems.append("tools/src/aden_tools row must be present and not_computed")
+    if not tool_row or tool_row.get("coverage") != "surface_enumerated":
+        problems.append("tools/src/aden_tools row must be present and surface_enumerated")
     for rel in scope.get("excluded_paths", []):
         if not (REPO / rel).exists():
             problems.append(f"excluded path does not exist: {rel}")
@@ -935,6 +1000,11 @@ def compute() -> dict:
         "scope_id": scope["scope_id"],
         "integration_coverage": scope["status"],
         "integration_mcp_tools": scope["counts"]["aden_tools_mcp_tools"],
+        "integration_mcp_provider_tools": scope["counts"]["aden_tools_mcp_provider_tools"],
+        "integration_mcp_sentinels": scope["counts"]["aden_tools_mcp_sentinels"],
+        "integration_mcp_anchors_ok": scope["counts"]["aden_tools_mcp_anchors_ok"],
+        "integration_mcp_missing_anchors": scope["counts"]["aden_tools_mcp_missing_anchors"],
+        "integration_mcp_duplicate_names": scope["counts"]["aden_tools_mcp_duplicate_names"],
     }
 
     data = {
@@ -1116,11 +1186,15 @@ def render(d: dict) -> str:
         else:
             source = f"{row['python_files']} 个 .py（再导出）"
             go = "—"
-        coverage = (
-            '<span class="pill bad">未计算（not_computed）</span>'
-            if row["coverage"] == "not_computed"
-            else '<span class="pill muted">不适用（再导出）</span>'
-        )
+        if row["coverage"] == "surface_enumerated":
+            coverage = (
+                '<span class="pill ok">已枚举（surface_enumerated）</span>'
+                f'<br><span class="sub">锚点 {row["mcp_anchors_ok"]}/{row["mcp_tools"]}</span>'
+            )
+        elif row["coverage"] == "not_computed":
+            coverage = '<span class="pill bad">未计算（not_computed）</span>'
+        else:
+            coverage = '<span class="pill muted">不适用（再导出）</span>'
         scope_rows.append((area, source, go, coverage, ESC(row["note"])))
 
     evidence_grade_text = " / ".join(
@@ -1171,13 +1245,13 @@ def render(d: dict) -> str:
 <title>Hive ↔ go_hive 源码包对照矩阵（Package Parity）</title>
 <style>{CSS}</style></head><body><div class="wrap">
 <header><div class="eyebrow">Hive · Package Parity</div><h1>Hive ↔ go_hive <span>源码包对照矩阵</span></h1>
-<p class="lede">逐包回答三件事：Python 包在 Go 侧的对应物是什么、对应物有没有生产导入方、行为登记册与外观维度是否覆盖它。<b>包级「已对齐」只在列出的维度内有实测证据</b>；结构对应不等于行为等价，逐行等价请回到源码 diff 与登记册行。<b>本页的 <code>unported: 0</code> 只覆盖 <code>core/framework</code></b>；<code>tools/src/aden_tools</code> 的集成面不在账本内，覆盖状态为「未计算」，见 <a href="#integrations">§05</a>。</p>
+<p class="lede">逐包回答三件事：Python 包在 Go 侧的对应物是什么、对应物有没有生产导入方、行为登记册与外观维度是否覆盖它。<b>包级「已对齐」只在列出的维度内有实测证据</b>；结构对应不等于行为等价，逐行等价请回到源码 diff 与登记册行。<b>本页的 <code>unported: 0</code> 只覆盖 <code>core/framework</code></b>；<code>tools/src/aden_tools</code> 的集成面已按源码枚举（每个 MCP tool 带 <code>file:line</code> 锚点），但逐 provider parity 不在账本内，见 <a href="#integrations">§05</a>。</p>
 <div class="meta"><span>方法：<b>静态扫描 + 登记册锚点归属 + 维度状态</b></span><span>Python 输入：<b>hive-package-graph.json</b></span><span>行为输入：<b>coverage-registry.json</b></span><span>维度输入：<b>appearance-master-matrix.html</b></span><span>范围输入：<b>integration-coverage.json</b></span></div>
 <div class="toc"><a href="#how">口径</a><a href="#overview">总览</a><a href="#pairs">Python 包对照</a><a href="#modules">模块归属</a><a href="#c12">C12 账本</a><a href="#integrations">集成面范围</a><a href="#goonly">Go 独有包</a><a href="#gaps">缺口与未接线</a><a href="#dims">维度状态</a><a href="#repro">证据与复现</a></div></header>
 
 <section id="how"><h2><span class="num">00</span>口径：什么叫「包级一致」</h2>
 <div class="callout info"><b>判定顺序（从强到弱）：</b>open 缺口 → 登记册 bad 行（partial / missing / builder_only / const_only）→ 相位门 ungated → 维度 partial → 已对齐（所有列出维度均为已实测一致）→ 结构对应（无行为登记）。<b>{v['missing']} 个 Python 包完全没有 Go 对应物</b>不代表 {s['python_packages']} 个包都对齐：{v['struct_only']} 个包只有结构对应，{v['aligned']} 个包在限定维度内已对齐，其余 {v['partial_gap'] + v['partial_registry'] + v['partial_phase'] + v['partial_dim']} 个仍有已登记差异。</div>
-<div class="callout"><b>四个不要混淆的数字：</b>① 包数（本页：Python {s['python_packages']} / Go internal {s['go_packages']}）；② 包级判定（{v['aligned']} 已对齐 + {v['partial_gap'] + v['partial_registry'] + v['partial_phase'] + v['partial_dim']} 部分 + {v['struct_only']} 结构对应 + {v['test_only']} 仅测试）；③ 行为登记册（{s['registry_rows_attributed']} 行可归属到包，另有 {s['registry_rows_total'] - s['registry_rows_attributed']} 行 test_mapping、{s['open_gaps']} 个 open 缺口）；④ 集成面（<code>tools/src/aden_tools</code>，{sc['aden_tools_mcp_tools']} 个 MCP tool）不在 ①②③ 任何分母内，其逐 provider 覆盖为<b>未计算</b>（见 <a href="#integrations">§05</a>）。四者不是同一分母。</div>
+<div class="callout"><b>四个不要混淆的数字：</b>① 包数（本页：Python {s['python_packages']} / Go internal {s['go_packages']}）；② 包级判定（{v['aligned']} 已对齐 + {v['partial_gap'] + v['partial_registry'] + v['partial_phase'] + v['partial_dim']} 部分 + {v['struct_only']} 结构对应 + {v['test_only']} 仅测试）；③ 行为登记册（{s['registry_rows_attributed']} 行可归属到包，另有 {s['registry_rows_total'] - s['registry_rows_attributed']} 行 test_mapping、{s['open_gaps']} 个 open 缺口）；④ 集成面（<code>tools/src/aden_tools</code>，{sc['aden_tools_mcp_tools']} 个 MCP tool）不在 ①②③ 任何分母内，其 surface 已按源码枚举，逐 provider parity 为<b>未建立</b>（见 <a href="#integrations">§05</a>）。四者不是同一分母。</div>
 <ul>
 <li><b>结构对应</b>：Go 侧有职责对应的包，但没有维度/登记册证据证明行为等价。只能说明「有实现」，不能说明「一致」。</li>
 <li><b>生产接线</b>：统计 Go 包被包外非测试文件 import 的次数；<code>0</code> 说明该包可能是未接线的遗留代码。</li>
@@ -1186,13 +1260,13 @@ def render(d: dict) -> str:
 <li><b>开发工具</b>：包内模块只被测试或开发命令引用，产品路径不消费；标为「开发工具（非产品面）」，不计产品缺口（当前：<code>testing</code> 的 <code>llm_judge</code> 被 <code>skills/cli.py</code> 引用，其余 7 个模块由隐藏 dev 命令 <code>hive test-approval</code> 调用）。</li>
 <li><b>规模比</b>只用于发现「一边明显更薄」，不作为等价证据；Go/Py 行数比受语言表达力和测试位置影响。</li>
 </ul>
-<div class="callout"><b>边界：</b>本页只对照 <code>core/framework</code> 的 {s['python_packages'] - 1} 个包 + <code>(root)</code> 与 <code>go_hive/go-hive/internal</code> 的 {s['go_packages']} 个包。<code>core/hive</code> 是公共再导出面；<code>tools/src/aden_tools</code>（{sc['aden_tools_python_files']} 个 py / {sc['aden_tools_mcp_tools']} 个 MCP tool）与 <code>core/frontend</code> <b>不逐包展开，也不计入任何 unported 数字</b>；集成面覆盖是未计算状态，见 <a href="#integrations">§05</a>。<code>go_hive/browserbridge</code> 与 <code>go_hive/go-hive-cloud</code> 是独立模块，另有专项矩阵。</div>
+<div class="callout"><b>边界：</b>本页只对照 <code>core/framework</code> 的 {s['python_packages'] - 1} 个包 + <code>(root)</code> 与 <code>go_hive/go-hive/internal</code> 的 {s['go_packages']} 个包。<code>core/hive</code> 是公共再导出面；<code>tools/src/aden_tools</code>（{sc['aden_tools_python_files']} 个 py / {sc['aden_tools_mcp_tools']} 个 MCP tool）与 <code>core/frontend</code> <b>不逐包展开，也不计入任何 unported 数字</b>；集成面 surface 已枚举，逐 provider parity 未建立，见 <a href="#integrations">§05</a>。<code>go_hive/browserbridge</code> 与 <code>go_hive/go-hive-cloud</code> 是独立模块，另有专项矩阵。</div>
 <div class="callout bad"><b>为什么维度矩阵有 {sum(1 for x in dims.values() if x == 'measured_aligned')} 维已实测一致，包级只有 {v['aligned']} 个？</b>两者分母不同：维度回答「这个对外面是否等价」，包回答「这个源码包的全部已登记行为是否都干净」。例如 <code>api-routes</code> 已实测一致，但 <code>server</code> 包仍有 {server_phase_ungated} 个相位工具未设门；<code>sse</code> 已实测一致，但 <code>eventbus</code> 所在的 <code>host</code> 行仍有 {host_partial_events} 条 partial 事件。维度绿不能替代包级收口。</div>
 </section>
 
 <section id="overview"><h2><span class="num">01</span>总览</h2>
 {cards}
-<div class="callout bad"><b>范围告警（<code>unported: 0</code> 的口径）：</b>本页的 <code>0 unported</code> 只覆盖 <code>core/framework</code> 的 {c12_total} 个 C12 模块；<code>tools/src/aden_tools</code> 的 <b>{sc['aden_tools_mcp_tools']} 个 MCP tool</b>（{sc['aden_tools_python_files']} 个 py 文件）与 <code>core/frontend</code> 不在这个分母里，集成面 parity 状态为 <b>未计算</b>，见 <a href="#integrations">§05</a>。不要把本页读成「全仓已全部移植」。</div>
+<div class="callout bad"><b>范围告警（<code>unported: 0</code> 的口径）：</b>本页的 <code>0 unported</code> 只覆盖 <code>core/framework</code> 的 {c12_total} 个 C12 模块；<code>tools/src/aden_tools</code> 的 <b>{sc['aden_tools_mcp_tools']} 个 MCP tool</b>（{sc['aden_tools_python_files']} 个 py 文件）与 <code>core/frontend</code> 不在这个分母里，集成面 surface 已枚举（{sc['aden_tools_mcp_anchors_ok']}/{sc['aden_tools_mcp_tools']} 锚点），逐 provider parity <b>未建立</b>，见 <a href="#integrations">§05</a>。不要把本页读成「全仓已全部移植」。</div>
 <div class="callout bad"><b>未接线告警：</b>{("、".join(CODE(x) for x in unwired_names)) if unwired_names else "无"}。生产导入方为 0 的包判定为「未接线」，不计入已对齐；<code>internal/quality</code> / <code>internal/toolgolden</code> / <code>internal/release</code> 是测试装置，不随产品面交付。</div>
 </section>
 
@@ -1212,14 +1286,14 @@ def render(d: dict) -> str:
 {table(["包", "未移植模块", "kind", "账本依据"], c12_rows, ["14%", "46%", "10%", "30%"])}
 </section>
 
-<section id="integrations"><h2><span class="num">05</span>集成面范围：<code>tools/src/aden_tools</code> 不在本账本内</h2>
-<div class="callout bad"><b>这是覆盖占位（not_computed），不是 parity 结论：</b>本页的包级判定与 C12 <code>unported: 0</code> 只覆盖 <code>core/framework</code>。<code>tools/src/aden_tools</code> 的 {sc['aden_tools_mcp_tools']} 个 MCP tool 没有逐 provider 的 Python↔Go 等价登记；因此本页不为集成面给出 ported/unported 数字，也不把两侧文件数相近当作已对齐。</div>
-<p>下表只给可数的规模和明确的判定状态。Python 侧按 <code>@mcp.tool(</code> 装饰器计数；Go 侧按 <code>internal/tools/integrations</code> 的 .go 文件计数；两者分母不同，不能直接相减。逐 tool 对照需要独立的集成矩阵，本页只负责把范围说清楚。</p>
+<section id="integrations"><h2><span class="num">05</span>集成面：<code>tools/src/aden_tools</code> 已枚举（parity 未建立）</h2>
+<div class="callout"><b>surface 已计算，parity 仍未建立：</b>本页的包级判定与 C12 <code>unported: 0</code> 只覆盖 <code>core/framework</code>。<code>tools/src/aden_tools</code> 的 {sc['aden_tools_mcp_tools']} 个 MCP tool 已按 <code>@mcp.tool</code> 定义逐个登记 <code>file:line</code> 锚点（{sc['aden_tools_mcp_anchors_ok']}/{sc['aden_tools_mcp_tools']}，见 <a href="integration-surface.json">integration-surface.json</a>）；但逐 provider 的 Python↔Go 行为等价未建立，因此本页不为集成面给出 ported/unported 数字，也不把两侧文件数相近当作已对齐。</div>
+<p>下表只给可数的规模和明确的判定状态。Python 侧从 <code>@mcp.tool</code> 装饰器解析函数定义并取有效注册名（含 positional / <code>name=</code> 覆盖）；Go 侧按 <code>internal/tools/integrations</code> 的 .go 文件计数；两者分母不同，不能直接相减。逐 tool 对照需要独立的集成矩阵，本页只负责把 surface 与 parity 边界说清楚。</p>
 {table(["区域", "Python / 来源侧规模", "Go 对应物与规模", "覆盖判定", "说明"], scope_rows, ["16%", "24%", "25%", "14%", "21%"])}
 <div class="callout"><b>Go 侧证据审计（独立口径）：</b><code>integrations-evidence-audit.json</code> 记 {sc['go_integrations_evidence_modules']} 个模块 / {sc['go_integrations_evidence_actions']} 个 action，证据等级 {evidence_grade_text}。这是 Go 侧自证，不是 Python↔Go parity，故不并入本页判定。</div>
 <ul>
-<li>集成面 parity 状态：<code>{scope['status']}</code>；<code>scope_id</code> = <code>{scope['scope_id']}</code>；机器可读清单见 <a href="integration-coverage.json">integration-coverage.json</a>。</li>
-<li>{ESC(scope['unported_zero_scope'])}</li>
+<li>集成面 surface 状态：<code>{scope['status']}</code>；<code>scope_id</code> = <code>{scope['scope_id']}</code>；机器可读清单见 <a href="integration-coverage.json">integration-coverage.json</a> 与 <a href="integration-surface.json">integration-surface.json</a>。</li>
+<li>逐 provider 行为等价：<b>未建立</b>（机器字段 <code>integration_parity</code> 明确保留该口径，不是 surface 计数）；{ESC(scope['unported_zero_scope'])}</li>
 <li>独立模块：<ul>{separate_modules}</ul></li>
 </ul>
 </section>
@@ -1246,16 +1320,19 @@ def render(d: dict) -> str:
 <pre>uv run python go_hive/scripts/gen_hive_package_atlas.py      # Python 包/导入面
 uv run python go_hive/scripts/gen_coverage_registry.py      # 行为登记册
 uv run python go_hive/scripts/gen_appearance_master_matrix.py  # 维度状态页
+uv run python go_hive/scripts/gen_integration_surface.py    # 集成面逐 tool 清单 + 锚点
+uv run python go_hive/scripts/gen_integration_surface.py --check  # 锚点/计数漂移检查
 uv run python go_hive/scripts/gen_package_parity.py         # 本页 + package-parity.json + integration-coverage.json
 uv run python go_hive/scripts/gen_package_parity.py --check # 漂移检查（含集成面范围清单）</pre>
 <ul>
 <li>输入指纹：Python 包图 <code>{d['inputs']['python_package_graph']}</code>；登记册 <code>{d['inputs']['coverage_registry']}</code>；维度状态 <code>{d['inputs']['dimension_statuses']}</code>；集成面范围 <code>{d['inputs']['integration_scope']}</code>。指纹按内容规范化后计算，不含生成时间。</li>
+<li>集成面 surface 清单：<a href="integration-surface.json">integration-surface.json</a>（{sc['aden_tools_mcp_tools']} 个定义，{sc['aden_tools_mcp_anchors_ok']}/{sc['aden_tools_mcp_tools']} 个锚点；{sc['aden_tools_mcp_provider_tools']} provider tools + {sc['aden_tools_mcp_sentinels']} manifest sentinel），由 <code>go_hive/scripts/gen_integration_surface.py</code> 从 <code>tools/src/aden_tools</code> 的 AST 生成。</li>
 <li>Go 侧数字为生成时现场扫描 <code>go_hive/go-hive/internal/**</code>；Python 侧数字来自 <code>hive-package-graph.json</code>；行为行来自 <code>coverage-registry.json</code>，不读登记册的 Markdown 渲染；集成面数字现场扫描 <code>tools/src/aden_tools</code>、<code>internal/tools/integrations</code> 与 <code>integrations-evidence-audit.json</code>。</li>
-<li>本页是<b>包级对照</b>，不替代：<a href="appearance-master-matrix.html">外观 24 维矩阵</a>（接口等价）、<a href="coverage-registry.md">行为登记册</a>（行为行）、<a href="hive-package-atlas.html">Package Atlas</a>（Python 侧依赖图）、<a href="integration-coverage.json">integration-coverage.json</a>（集成面范围占位，不含 parity 判定）。</li>
+<li>本页是<b>包级对照</b>，不替代：<a href="appearance-master-matrix.html">外观 24 维矩阵</a>（接口等价）、<a href="coverage-registry.md">行为登记册</a>（行为行）、<a href="hive-package-atlas.html">Package Atlas</a>（Python 侧依赖图）、<a href="integration-coverage.json">integration-coverage.json</a>（集成面 surface 清单 + parity 边界）。</li>
 </ul>
 </section>
 
-<footer>生成器：<code>go_hive/scripts/gen_package_parity.py</code> · 数据：<a href="package-parity.json">package-parity.json</a> · 范围：<a href="integration-coverage.json">integration-coverage.json</a> · 本页不写墙钟时间，<code>--check</code> 可做字节级漂移看守。</footer>
+<footer>生成器：<code>go_hive/scripts/gen_package_parity.py</code> · 数据：<a href="package-parity.json">package-parity.json</a> · 集成面：<a href="integration-surface.json">integration-surface.json</a> / <a href="integration-coverage.json">integration-coverage.json</a> · 本页不写墙钟时间，<code>--check</code> 可做字节级漂移看守。</footer>
 </div></body></html>"""
 
 

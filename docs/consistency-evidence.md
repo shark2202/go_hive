@@ -76,6 +76,7 @@ behavior:<name>          # 行为登记（c12/events/known-gaps/test-mapping）
 ```bash
 # 1) 先刷新上游静态/登记产物（按改动面选择）
 uv run --no-project python3 go_hive/scripts/gen_function_parity.py
+uv run --no-project python3 go_hive/scripts/gen_integration_surface.py
 uv run --no-project python3 go_hive/scripts/gen_package_parity.py
 
 # 2) 重建矩阵 + 证据报告
@@ -128,5 +129,5 @@ uv run --no-project python3 go_hive/scripts/verify_consistency_evidence.py \
 - **结构/契约计数 ≠ 行为等价**。矩阵是证据索引；真正的行为等价来自 C12 行、coverage registry 和实际执行的测试/探针。
 - **行为轴不执行测试**。`verify_consistency_evidence.py` 只验证“证据存在且未漂移”，不重新跑 `go test` 或 Python pytest。
 - **CodeGraph 是可选加速器**。没有 `codegraph` 时验证器 `skipped`，矩阵仍可校验。
-- **未计算面**：`tools/src/aden_tools` 的 866 个 MCP tool 与 `core/frontend` 仍不在 C12 分母内；矩阵会显式标注 `not_computed`，不冒充 `unported=0`。
+- **surface 已枚举、parity 未建立**：`tools/src/aden_tools` 的 866 个 MCP tool 已逐名登记到 `docs/integration-surface.json`（`file:line` 锚点 + `gen_integration_surface.py --check`），但它与 `core/frontend` 仍不在 C12 分母内；矩阵对集成面只标 `surface_enumerated`，不冒充 `unported=0`，逐 provider parity 仍未建立（机器字段保留该口径）。
 - **文档漂移以代码/最新账本为准**：`credentials-architecture.html` 的 C2/C3/C6、`alignment-differences.md §6` 的 C12 数字、`tool-definitions.json.statistics` 的 round-1 快照都可能过期；以 2026-11-28 的 `module-inventory.json`（239/24/10/0）和 `statistics.live_recheck` 为准。

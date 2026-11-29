@@ -1,25 +1,25 @@
 # Consistency evidence report
 
-- generated: `2026-11-29T16:56:12.265232+00:00`
-- commit: `e2635ea1a162467bd2f11cbb5dd9b9223547e0b8`
-- matrix: `go_hive/docs/consistency-matrix.json` (`71febab50c677eea71941b6d0615f60ecc579a87b0bac6808b758f8284003b97`)
+- generated: `2026-11-29T17:39:09.817428+00:00`
+- commit: `7596b8743f951ee9b53ef00f99fd87066a80b2ce`
+- matrix: `go_hive/docs/consistency-matrix.json` (`23102323b9065ee85c04f4714c4424b968debe246740df04255f87704bd140e4`)
 - status: **OK**
 
 ## Totals
 
 | metric | value |
 | --- | ---: |
-| evidence entries | 321 |
+| evidence entries | 322 |
 | rows | 34 |
 | row drift | 0 |
 | dangling refs | 0 |
-| evidence ok | 321 |
+| evidence ok | 322 |
 
 ## Evidence by kind
 
 | kind | ok | drift |
 | --- | ---: | ---: |
-| artifact | 11 | 0 |
+| artifact | 12 | 0 |
 | behavior-registry | 4 | 0 |
 | c12-module | 273 | 0 |
 | contract | 8 | 0 |
@@ -27,7 +27,7 @@
 
 ## CodeGraph anchors
 
-Index: 4107 files / 93406 nodes / 282267 edges · state `complete`
+Index: 4110 files / 93461 nodes / 282394 edges · state `complete`
 
 | symbol | expectation | Python | Go | status |
 | --- | --- | --- | --- | --- |

@@ -183,7 +183,7 @@
  },
  "gaps": [
   {
-   "go_anchor": "go_hive/go-hive/internal/agentloop/synthetic_tools.go:535",
+   "go_anchor": "go_hive/go-hive/internal/agentloop/synthetic_tools.go:548",
    "id": "gap:suggest_colony_dispatch",
    "notes": "Dispatch intercept, park reason, event payload and phase tool surface landed. The DM accept path still does not compact the source into a colony queen seed (separate open gap).",
    "owner": "agentloop",
@@ -223,7 +223,7 @@
    "upstream_anchor": "core/framework/server/routes_execution.py:2105"
   },
   {
-   "go_anchor": "go_hive/go-hive/internal/cli/colony_worker_definition.go:38",
+   "go_anchor": "go_hive/go-hive/internal/cli/colony_worker_definition.go:39",
    "id": "gap:dm_fork_worker_surface",
    "notes": "fork_session_into_colony now refuses a source without a queen executor or registered queen node with a 503 before the colony directory is created. writeColonyFromSession snapshots the live queen surface into worker.json: tool snapshot, rendered skills catalog filtered for her phase, protocols prompt, allowlisted skill dirs, loop config, queen phase/id, tracker binding in input_data, and the handoff goal. The fork also persists source provenance (agent_path/agent_name, spawn lock, colony binding on the source record) and metadata.json source_session_id/worker spawned_at.",
    "owner": "server",
@@ -233,7 +233,7 @@
    "upstream_anchor": "core/framework/agents/queen/worker_definition.py:292"
   },
   {
-   "go_anchor": "go_hive/go-hive/internal/colony/skills_surface.go:135",
+   "go_anchor": "go_hive/go-hive/internal/colony/skills_surface.go:159",
    "id": "gap:worker_skills_scope",
    "notes": "Worker surface now discovers framework/preset/user plus queen and colony scopes, with colony overriding same-name lower scopes.",
    "owner": "skills",
@@ -243,7 +243,7 @@
    "upstream_anchor": "core/framework/skills/manager.py:187"
   },
   {
-   "go_anchor": "go_hive/go-hive/internal/queen/profiles.go:143",
+   "go_anchor": "go_hive/go-hive/internal/queen/profiles.go:144",
    "id": "gap:queen_preset_defaults",
    "notes": "Role-default preset skills are applied when building the worker catalog.",
    "owner": "skills",
@@ -253,7 +253,7 @@
    "upstream_anchor": "core/framework/agents/queen/queen_profiles.py:165"
   },
   {
-   "go_anchor": "go_hive/go-hive/internal/server/chat_context_compacted.go:27",
+   "go_anchor": "go_hive/go-hive/internal/server/chat_context_compacted.go:31",
    "id": "gap:compaction_long_reflection",
    "notes": "The loop now computes the upstream payload and the session bus subscription runs one long reflection; proactive microcompaction emits nothing.",
    "owner": "memory",
@@ -406,14 +406,19 @@
   }
  ],
  "inputs": {
-  "c12_module_inventory": "20094d01fc61fee0",
-  "coverage_registry": "4ec9a4b7dd94618a",
+  "c12_module_inventory": "4046c9ca9f93d877",
+  "coverage_registry": "3e93b9c0e19bbb90",
   "dimension_statuses": "f167a650572660d8",
-  "integration_scope": "c53f3c4022bd23cb",
+  "integration_scope": "ec0913c2f163a07e",
   "python_package_graph": "cc325e8d96e3e704"
  },
  "integration_scope": {
   "counts": {
+   "aden_tools_mcp_anchors_ok": 866,
+   "aden_tools_mcp_duplicate_names": 0,
+   "aden_tools_mcp_missing_anchors": 0,
+   "aden_tools_mcp_provider_tools": 865,
+   "aden_tools_mcp_sentinels": 1,
    "aden_tools_mcp_tools": 866,
    "aden_tools_python_files": 324,
    "aden_tools_python_loc": 71393,
@@ -451,25 +456,44 @@
     "core/frontend"
    ],
    "integration_parity": "not_computed",
-   "kind": "scope_marker",
-   "scope_id": "core-framework-only"
+   "kind": "surface_inventory",
+   "scope_id": "core-framework-only",
+   "surface": {
+    "anchors_ok": 866,
+    "artifact": "go_hive/docs/integration-surface.json",
+    "count": 866,
+    "digest": "c913b4ae3d84b92b38d593038aa05f51c33af290dbdf8469e35b4c229b516af8",
+    "duplicate_names": 0,
+    "generator": "go_hive/scripts/gen_integration_surface.py",
+    "missing_anchors": 0,
+    "provider_tools": 865,
+    "sentinels": 1,
+    "status": "enumerated"
+   }
   },
   "matrix": [
    {
     "area": "tools/src/aden_tools",
-    "coverage": "not_computed",
+    "coverage": "surface_enumerated",
     "evidence_actions": 864,
     "evidence_modules": 104,
     "go_counterpart": "go_hive/go-hive/internal/tools/integrations",
     "go_prod_files": 275,
     "go_prod_loc": 65671,
     "go_test_files": 109,
+    "mcp_anchors_ok": 866,
+    "mcp_duplicate_names": 0,
+    "mcp_missing_anchors": 0,
+    "mcp_provider_tools": 865,
+    "mcp_sentinels": 1,
     "mcp_tools": 866,
-    "note": "两侧规模可计数，但逐 provider 的 Python↔Go 行为等价未建立；本账本不对这些 MCP tool 给出 ported/unported。",
+    "note": "866 个 @mcp.tool 定义已按源码枚举（866/866 个 file:line 锚点，见 go_hive/docs/integration-surface.json）；逐 provider 的 Python↔Go 行为等价未建立，本账本仍不对这些 MCP tool 给出 ported/unported。",
     "python_files": 324,
     "python_loc": 71393,
     "python_non_test_files": 316,
     "role": "Python 工具实现与 MCP server（集成、扫描器、文件/媒体工具）",
+    "surface_artifact": "go_hive/docs/integration-surface.json",
+    "surface_digest": "c913b4ae3d84b92b38d593038aa05f51c33af290dbdf8469e35b4c229b516af8",
     "tool_dirs": 105,
     "tools_src_python_files": 400
    },
@@ -504,9 +528,9 @@
     "path": "go_hive/go-hive-cloud"
    }
   ],
-  "status": "not_computed",
+  "status": "surface_enumerated",
   "unported_zero_scope": "C12 账本的 unported: 0 只覆盖 core/framework 的 273 个模块；不含 tools/src/aden_tools 与 core/frontend。",
-  "warning": "本页是 core/framework 的包级对照，不是全仓 parity 证明：tools/src/aden_tools 的 866 个 MCP tool 与 core/frontend 未计入任何 ported/unported 统计；集成面逐 provider 覆盖为 not_computed。"
+  "warning": "本页是 core/framework 的包级对照，不是全仓 parity 证明：tools/src/aden_tools 的 866 个 MCP tool 已按源码枚举（866/866 个 file:line 锚点，见 go_hive/docs/integration-surface.json），但逐 provider 的 Python↔Go 行为等价尚未建立；core/frontend 未计入任何 ported/unported 统计。"
  },
  "method": "静态包扫描 + 行为登记册锚点归属 + 外观维度状态；包级判定不等于逐行等价",
  "module_notes": [
@@ -598,12 +622,12 @@
     {
      "files": 82,
      "importers": 4,
-     "loc": 18847,
+     "loc": 18873,
      "name": "cli",
      "package": "internal/cli",
-     "parity_refs": 290,
-     "test_files": 97,
-     "test_funcs": 432
+     "parity_refs": 291,
+     "test_files": 98,
+     "test_funcs": 433
     },
     {
      "files": 3,
@@ -617,13 +641,13 @@
     },
     {
      "files": 1,
-     "importers": 11,
-     "loc": 225,
+     "importers": 13,
+     "loc": 256,
      "name": "pyenv",
      "package": "internal/pyenv",
-     "parity_refs": 2,
+     "parity_refs": 3,
      "test_files": 1,
-     "test_funcs": 5
+     "test_funcs": 6
     },
     {
      "files": 1,
@@ -648,12 +672,12 @@
    ],
    "go_totals": {
     "files": 89,
-    "loc": 21031,
-    "parity_refs": 328,
-    "test_funcs": 486
+    "loc": 21088,
+    "parity_refs": 330,
+    "test_funcs": 488
    },
    "importers_min": 4,
-   "loc_ratio": 9.97,
+   "loc_ratio": 9.99,
    "note": "根模块按文件拆分映射，不是一个 Go 包",
    "open_gaps": [],
    "py": "(root)",
@@ -727,22 +751,18 @@
    "py_loc": 17616,
    "py_test_files": 2,
    "registry": {
-    "bad_ids": [
-     "synthetic:collect_result",
-     "synthetic:credentials",
-     "synthetic:set_output"
-    ],
-    "bad_rows": 3,
-    "builder": 2,
-    "missing": 1,
+    "bad_ids": [],
+    "bad_rows": 0,
+    "builder": 0,
+    "missing": 0,
     "partial": 0,
-    "ported": 6,
-    "rows": 12,
+    "ported": 10,
+    "rows": 13,
     "ungated": 3
    },
    "unwired": [],
    "unwired_exempt": [],
-   "verdict": "partial_registry"
+   "verdict": "partial_phase"
   },
   {
    "basis": "agents/discovery→agents；agents/queen/*→queen + soul + memory",
@@ -781,7 +801,7 @@
      "package": "internal/queen",
      "parity_refs": 20,
      "test_files": 3,
-     "test_funcs": 22
+     "test_funcs": 23
     },
     {
      "files": 7,
@@ -808,7 +828,7 @@
     "files": 30,
     "loc": 11144,
     "parity_refs": 195,
-    "test_funcs": 266
+    "test_funcs": 267
    },
    "importers_min": 5,
    "loc_ratio": 1.59,
@@ -899,22 +919,22 @@
     {
      "files": 82,
      "importers": 4,
-     "loc": 18847,
+     "loc": 18873,
      "name": "cli",
      "package": "internal/cli",
-     "parity_refs": 290,
-     "test_files": 97,
-     "test_funcs": 432
+     "parity_refs": 291,
+     "test_files": 98,
+     "test_funcs": 433
     }
    ],
    "go_totals": {
     "files": 82,
-    "loc": 18847,
-    "parity_refs": 290,
-    "test_funcs": 432
+    "loc": 18873,
+    "parity_refs": 291,
+    "test_funcs": 433
    },
    "importers_min": 4,
-   "loc_ratio": 192.32,
+   "loc_ratio": 192.58,
    "note": "Go 不单独建包，落在 cli 内",
    "open_gaps": [],
    "py": "debugger",
@@ -1020,16 +1040,16 @@
     {
      "files": 52,
      "importers": 25,
-     "loc": 12273,
+     "loc": 12276,
      "name": "colony",
      "package": "internal/colony",
-     "parity_refs": 235,
+     "parity_refs": 237,
      "test_files": 61,
-     "test_funcs": 280
+     "test_funcs": 281
     },
     {
      "files": 9,
-     "importers": 54,
+     "importers": 58,
      "loc": 2302,
      "name": "eventbus",
      "package": "internal/eventbus",
@@ -1065,7 +1085,7 @@
      "package": "internal/session",
      "parity_refs": 11,
      "test_files": 4,
-     "test_funcs": 23
+     "test_funcs": 24
     },
     {
      "files": 7,
@@ -1098,24 +1118,24 @@
      "test_funcs": 15
     },
     {
-     "files": 147,
+     "files": 149,
      "importers": 35,
-     "loc": 47764,
+     "loc": 47843,
      "name": "server",
      "package": "internal/server",
-     "parity_refs": 823,
-     "test_files": 186,
-     "test_funcs": 1190
+     "parity_refs": 834,
+     "test_files": 188,
+     "test_funcs": 1198
     }
    ],
    "go_totals": {
-    "files": 236,
-    "loc": 71928,
-    "parity_refs": 1353,
-    "test_funcs": 1812
+    "files": 238,
+    "loc": 72010,
+    "parity_refs": 1366,
+    "test_funcs": 1822
    },
    "importers_min": 2,
-   "loc_ratio": 5.42,
+   "loc_ratio": 5.43,
    "note": "1:N 拆分最重的一行（10 个 Go 包）",
    "open_gaps": [],
    "py": "host",
@@ -1124,34 +1144,24 @@
    "py_test_files": 0,
    "registry": {
     "bad_ids": [
-     "event:context_compaction_started",
-     "event:credential_provider_connected",
-     "event:credential_provider_disconnected",
      "event:credentials_required",
-     "event:crm_changed",
      "event:execution_resurrected",
      "event:goal_achieved",
      "event:missed_triggers",
-     "event:payment_required",
      "event:session_snapshot",
-     "event:skill_install_requested",
      "event:state_conflict",
      "event:stream_started",
      "event:stream_stopped",
      "event:task_list_reattach_mismatch",
      "event:task_list_reset",
      "event:tool_call_replay_detected",
-     "event:tool_catalog_refreshed",
-     "event:tools_config_changed",
-     "event:trigger_available",
-     "event:trigger_removed",
-     "event:worker_colony_loaded"
+     "event:trigger_available"
     ],
-    "bad_rows": 22,
+    "bad_rows": 12,
     "builder": 0,
     "missing": 0,
-    "partial": 22,
-    "ported": 56,
+    "partial": 12,
+    "ported": 66,
     "rows": 83,
     "ungated": 5
    },
@@ -1702,14 +1712,14 @@
    ],
    "go": [
     {
-     "files": 147,
+     "files": 149,
      "importers": 35,
-     "loc": 47764,
+     "loc": 47843,
      "name": "server",
      "package": "internal/server",
-     "parity_refs": 823,
-     "test_files": 186,
-     "test_funcs": 1190
+     "parity_refs": 834,
+     "test_files": 188,
+     "test_funcs": 1198
     },
     {
      "files": 3,
@@ -1719,7 +1729,7 @@
      "package": "internal/session",
      "parity_refs": 11,
      "test_files": 4,
-     "test_funcs": 23
+     "test_funcs": 24
     },
     {
      "files": 1,
@@ -1773,13 +1783,13 @@
     }
    ],
    "go_totals": {
-    "files": 178,
-    "loc": 55699,
-    "parity_refs": 910,
-    "test_funcs": 1337
+    "files": 180,
+    "loc": 55778,
+    "parity_refs": 921,
+    "test_funcs": 1346
    },
    "importers_min": 1,
-   "loc_ratio": 2.06,
+   "loc_ratio": 2.07,
    "note": "3 个 open gap 中 2 个锚定本行（colony pivot 501、DM fork 不压缩）",
    "open_gaps": [],
    "py": "server",
@@ -1818,22 +1828,22 @@
     {
      "files": 21,
      "importers": 24,
-     "loc": 5273,
+     "loc": 5304,
      "name": "skills",
      "package": "internal/skills",
-     "parity_refs": 202,
+     "parity_refs": 205,
      "test_files": 21,
-     "test_funcs": 257
+     "test_funcs": 260
     }
    ],
    "go_totals": {
     "files": 21,
-    "loc": 5273,
-    "parity_refs": 202,
-    "test_funcs": 257
+    "loc": 5304,
+    "parity_refs": 205,
+    "test_funcs": 260
    },
    "importers_min": 24,
-   "loc_ratio": 1.05,
+   "loc_ratio": 1.06,
    "note": "builtin-skills 清单 195/195 已实测；安装事件仍在 server 侧",
    "open_gaps": [],
    "py": "skills",
@@ -2122,8 +2132,8 @@
     "builder": 0,
     "missing": 0,
     "partial": 0,
-    "ported": 2,
-    "rows": 2,
+    "ported": 1,
+    "rows": 1,
     "ungated": 0
    },
    "unwired": [],
@@ -2280,13 +2290,13 @@
     },
     {
      "files": 1,
-     "importers": 11,
-     "loc": 225,
+     "importers": 13,
+     "loc": 256,
      "name": "pyenv",
      "package": "internal/pyenv",
-     "parity_refs": 2,
+     "parity_refs": 3,
      "test_files": 1,
-     "test_funcs": 5
+     "test_funcs": 6
     },
     {
      "files": 3,
@@ -2301,12 +2311,12 @@
    ],
    "go_totals": {
     "files": 7,
-    "loc": 915,
-    "parity_refs": 6,
-    "test_funcs": 16
+    "loc": 946,
+    "parity_refs": 7,
+    "test_funcs": 17
    },
    "importers_min": 2,
-   "loc_ratio": 5.11,
+   "loc_ratio": 5.28,
    "note": "io/text 有对应实现；python_env.py（UV_INTERNAL 处理）与 task_registry.py 仍是 unported（P3，后者建议 wontfix）",
    "open_gaps": [],
    "py": "utils",
@@ -2340,12 +2350,17 @@
   "core_tests_files": 182,
   "dims": 24,
   "fixed_gaps": 11,
-  "go_files": 1069,
-  "go_loc": 294908,
+  "go_files": 1071,
+  "go_loc": 295078,
   "go_only": 10,
   "go_packages": 60,
-  "go_test_funcs": 6985,
-  "integration_coverage": "not_computed",
+  "go_test_funcs": 7001,
+  "integration_coverage": "surface_enumerated",
+  "integration_mcp_anchors_ok": 866,
+  "integration_mcp_duplicate_names": 0,
+  "integration_mcp_missing_anchors": 0,
+  "integration_mcp_provider_tools": 865,
+  "integration_mcp_sentinels": 1,
   "integration_mcp_tools": 866,
   "open_gaps": 0,
   "python_files": 351,
@@ -2362,8 +2377,8 @@
    "missing": 1,
    "partial_dim": 8,
    "partial_gap": 0,
-   "partial_phase": 5,
-   "partial_registry": 2,
+   "partial_phase": 6,
+   "partial_registry": 1,
    "struct_only": 6,
    "test_only": 1
   }

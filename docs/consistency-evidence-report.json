@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T16:56:12.265232+00:00",
-  "git_commit": "e2635ea1a162467bd2f11cbb5dd9b9223547e0b8",
+  "generated_at": "2026-11-29T17:39:09.817428+00:00",
+  "git_commit": "7596b8743f951ee9b53ef00f99fd87066a80b2ce",
   "matrix": {
     "path": "go_hive/docs/consistency-matrix.json",
-    "sha256": "71febab50c677eea71941b6d0615f60ecc579a87b0bac6808b758f8284003b97",
-    "generated_at_utc": "2026-11-29T16:56:07.912018+00:00"
+    "sha256": "23102323b9065ee85c04f4714c4424b968debe246740df04255f87704bd140e4",
+    "generated_at_utc": "2026-11-29T17:39:02.431910+00:00"
   },
   "status": "ok",
   "totals": {
-    "evidence": 321,
+    "evidence": 322,
     "by_status": {
-      "ok": 321
+      "ok": 322
     },
     "by_kind": {
       "artifact": {
-        "ok": 11
+        "ok": 12
       },
       "behavior-registry": {
         "ok": 4
@@ -261,6 +261,14 @@
       "status": "ok",
       "problems": [],
       "producer": "go_hive/scripts/gen_package_parity.py"
+    },
+    {
+      "id": "artifact:integration-surface",
+      "kind": "artifact",
+      "path": "go_hive/docs/integration-surface.json",
+      "status": "ok",
+      "problems": [],
+      "producer": "go_hive/scripts/gen_integration_surface.py"
     },
     {
       "id": "pkg:(root)",
@@ -2966,10 +2974,10 @@
     "problems": [],
     "index": {
       "version": "1.6.4",
-      "lastIndexed": "2026-11-29T16:51:42.035Z",
-      "fileCount": 4107,
-      "nodeCount": 93406,
-      "edgeCount": 282267,
+      "lastIndexed": "2026-11-29T17:38:41.207Z",
+      "fileCount": 4110,
+      "nodeCount": 93461,
+      "edgeCount": 282394,
       "pendingChanges": {
         "added": 0,
         "modified": 0,

@@ -14,8 +14,8 @@
       {
         "id": "artifact:package-parity",
         "path": "go_hive/docs/package-parity.json",
-        "sha256": "9b8f9819c1cbf0ea4e5d73a753cb6d4ebaf8a8932534fd7cf76e8728b1be644b",
-        "bytes": 58199
+        "sha256": "a5074cb9575ac452c9c799005d018fe9a6d1762bfffda65418082123ec84461d",
+        "bytes": 59038
       },
       {
         "id": "artifact:function-parity",
@@ -74,8 +74,14 @@
       {
         "id": "artifact:integration-coverage",
         "path": "go_hive/docs/integration-coverage.json",
-        "sha256": "587a67dfb5885cfdf225fa964fe8b5ad891fcc98f385eee940bef3a8124b522b",
-        "bytes": 3151
+        "sha256": "c6a66684cc14208e43d887de9d0c9937a61dd057339178dd375001e1a8381038",
+        "bytes": 4230
+      },
+      {
+        "id": "artifact:integration-surface",
+        "path": "go_hive/docs/integration-surface.json",
+        "sha256": "77c62f928a083ba737c08de5831b0ce8a581b0d867d20808917911e85373e6a5",
+        "bytes": 148236
       }
     ],
     "package_parity_baseline": "00eeecc8",
@@ -96,8 +102,8 @@
     "go_packages": 60,
     "python_files": 351,
     "python_loc": 123363,
-    "go_files": 1069,
-    "go_loc": 294908,
+    "go_files": 1071,
+    "go_loc": 295078,
     "python_functions": 3501,
     "go_functions": 11032,
     "python_ast_matched": 2033,
@@ -116,8 +122,8 @@
       "missing": 1,
       "partial_dim": 8,
       "partial_gap": 0,
-      "partial_phase": 5,
-      "partial_registry": 2,
+      "partial_phase": 6,
+      "partial_registry": 1,
       "struct_only": 6,
       "test_only": 1
     },
@@ -195,8 +201,8 @@
           "package": "internal/cli",
           "files": 82,
           "importers": 4,
-          "loc": 18847,
-          "parity_refs": 290
+          "loc": 18873,
+          "parity_refs": 291
         },
         {
           "name": "hiveconf",
@@ -210,9 +216,9 @@
           "name": "pyenv",
           "package": "internal/pyenv",
           "files": 1,
-          "importers": 11,
-          "loc": 225,
-          "parity_refs": 2
+          "importers": 13,
+          "loc": 256,
+          "parity_refs": 3
         },
         {
           "name": "envcontract",
@@ -293,9 +299,9 @@
         "python_loc": 2110,
         "python_test_files": 0,
         "go_files": 89,
-        "go_loc": 21031,
-        "go_parity_refs": 328,
-        "go_test_funcs": 486,
+        "go_loc": 21088,
+        "go_parity_refs": 330,
+        "go_test_funcs": 488,
         "python_functions": 85,
         "go_functions": 86,
         "python_ast_matched": 12,
@@ -338,8 +344,8 @@
           "ported": 4,
           "unported": 0
         },
-        "go_test_funcs": 486,
-        "go_parity_refs": 328,
+        "go_test_funcs": 488,
+        "go_parity_refs": 330,
         "registry_rows": 4,
         "registry_bad_rows": 0
       }
@@ -364,7 +370,7 @@
           "parity_refs": 0
         }
       ],
-      "verdict": "partial_registry",
+      "verdict": "partial_phase",
       "basis": "AgentLoop → agentloop；附件合成工具 → attachments/tools",
       "trace_id": "pkg:agent_loop",
       "evidence_refs": [
@@ -635,13 +641,9 @@
           }
         ],
         "partial_dimensions": 1,
-        "registry_rows": 12,
-        "registry_bad_rows": 3,
-        "registry_bad_ids": [
-          "synthetic:collect_result",
-          "synthetic:credentials",
-          "synthetic:set_output"
-        ],
+        "registry_rows": 13,
+        "registry_bad_rows": 0,
+        "registry_bad_ids": [],
         "open_gaps": []
       },
       "behavior": {
@@ -653,8 +655,8 @@
         },
         "go_test_funcs": 606,
         "go_parity_refs": 534,
-        "registry_rows": 12,
-        "registry_bad_rows": 3
+        "registry_rows": 13,
+        "registry_bad_rows": 0
       }
     },
     {
@@ -861,7 +863,7 @@
         "go_files": 30,
         "go_loc": 11144,
         "go_parity_refs": 195,
-        "go_test_funcs": 266,
+        "go_test_funcs": 267,
         "python_functions": 210,
         "go_functions": 351,
         "python_ast_matched": 113,
@@ -900,7 +902,7 @@
           "ported": 15,
           "unported": 0
         },
-        "go_test_funcs": 266,
+        "go_test_funcs": 267,
         "go_parity_refs": 195,
         "registry_rows": 2,
         "registry_bad_rows": 0
@@ -1154,8 +1156,8 @@
           "package": "internal/cli",
           "files": 82,
           "importers": 4,
-          "loc": 18847,
-          "parity_refs": 290
+          "loc": 18873,
+          "parity_refs": 291
         }
       ],
       "verdict": "partial_dim",
@@ -1180,9 +1182,9 @@
         "python_loc": 98,
         "python_test_files": 0,
         "go_files": 82,
-        "go_loc": 18847,
-        "go_parity_refs": 290,
-        "go_test_funcs": 432,
+        "go_loc": 18873,
+        "go_parity_refs": 291,
+        "go_test_funcs": 433,
         "python_functions": 2,
         "go_functions": 679,
         "python_ast_matched": 2,
@@ -1217,8 +1219,8 @@
           "ported": 1,
           "unported": 0
         },
-        "go_test_funcs": 432,
-        "go_parity_refs": 290,
+        "go_test_funcs": 433,
+        "go_parity_refs": 291,
         "registry_rows": 0,
         "registry_bad_rows": 0
       }
@@ -1335,14 +1337,14 @@
           "package": "internal/colony",
           "files": 52,
           "importers": 25,
-          "loc": 12273,
-          "parity_refs": 235
+          "loc": 12276,
+          "parity_refs": 237
         },
         {
           "name": "eventbus",
           "package": "internal/eventbus",
           "files": 9,
-          "importers": 54,
+          "importers": 58,
           "loc": 2302,
           "parity_refs": 119
         },
@@ -1397,10 +1399,10 @@
         {
           "name": "server",
           "package": "internal/server",
-          "files": 147,
+          "files": 149,
           "importers": 35,
-          "loc": 47764,
-          "parity_refs": 823
+          "loc": 47843,
+          "parity_refs": 834
         }
       ],
       "verdict": "partial_registry",
@@ -1600,10 +1602,10 @@
         "python_files": 24,
         "python_loc": 13272,
         "python_test_files": 0,
-        "go_files": 236,
-        "go_loc": 71928,
-        "go_parity_refs": 1353,
-        "go_test_funcs": 1812,
+        "go_files": 238,
+        "go_loc": 72010,
+        "go_parity_refs": 1366,
+        "go_test_funcs": 1822,
         "python_functions": 424,
         "go_functions": 722,
         "python_ast_matched": 167,
@@ -1635,30 +1637,20 @@
         ],
         "partial_dimensions": 3,
         "registry_rows": 83,
-        "registry_bad_rows": 22,
+        "registry_bad_rows": 12,
         "registry_bad_ids": [
-          "event:context_compaction_started",
-          "event:credential_provider_connected",
-          "event:credential_provider_disconnected",
           "event:credentials_required",
-          "event:crm_changed",
           "event:execution_resurrected",
           "event:goal_achieved",
           "event:missed_triggers",
-          "event:payment_required",
           "event:session_snapshot",
-          "event:skill_install_requested",
           "event:state_conflict",
           "event:stream_started",
           "event:stream_stopped",
           "event:task_list_reattach_mismatch",
           "event:task_list_reset",
           "event:tool_call_replay_detected",
-          "event:tool_catalog_refreshed",
-          "event:tools_config_changed",
-          "event:trigger_available",
-          "event:trigger_removed",
-          "event:worker_colony_loaded"
+          "event:trigger_available"
         ],
         "open_gaps": []
       },
@@ -1669,10 +1661,10 @@
           "ported": 18,
           "unported": 0
         },
-        "go_test_funcs": 1812,
-        "go_parity_refs": 1353,
+        "go_test_funcs": 1822,
+        "go_parity_refs": 1366,
         "registry_rows": 83,
-        "registry_bad_rows": 22
+        "registry_bad_rows": 12
       }
     },
     {
@@ -2828,10 +2820,10 @@
         {
           "name": "server",
           "package": "internal/server",
-          "files": 147,
+          "files": 149,
           "importers": 35,
-          "loc": 47764,
-          "parity_refs": 823
+          "loc": 47843,
+          "parity_refs": 834
         },
         {
           "name": "session",
@@ -3223,10 +3215,10 @@
         "python_files": 42,
         "python_loc": 26985,
         "python_test_files": 32,
-        "go_files": 178,
-        "go_loc": 55699,
-        "go_parity_refs": 910,
-        "go_test_funcs": 1337,
+        "go_files": 180,
+        "go_loc": 55778,
+        "go_parity_refs": 921,
+        "go_test_funcs": 1346,
         "python_functions": 702,
         "go_functions": 2023,
         "python_ast_matched": 496,
@@ -3281,8 +3273,8 @@
           "ported": 41,
           "unported": 0
         },
-        "go_test_funcs": 1337,
-        "go_parity_refs": 910,
+        "go_test_funcs": 1346,
+        "go_parity_refs": 921,
         "registry_rows": 6,
         "registry_bad_rows": 0
       }
@@ -3295,8 +3287,8 @@
           "package": "internal/skills",
           "files": 21,
           "importers": 24,
-          "loc": 5273,
-          "parity_refs": 202
+          "loc": 5304,
+          "parity_refs": 205
         }
       ],
       "verdict": "partial_phase",
@@ -3457,9 +3449,9 @@
         "python_loc": 5004,
         "python_test_files": 0,
         "go_files": 21,
-        "go_loc": 5273,
-        "go_parity_refs": 202,
-        "go_test_funcs": 257,
+        "go_loc": 5304,
+        "go_parity_refs": 205,
+        "go_test_funcs": 260,
         "python_functions": 144,
         "go_functions": 231,
         "python_ast_matched": 96,
@@ -3494,8 +3486,8 @@
           "ported": 18,
           "unported": 0
         },
-        "go_test_funcs": 257,
-        "go_parity_refs": 202,
+        "go_test_funcs": 260,
+        "go_parity_refs": 205,
         "registry_rows": 1,
         "registry_bad_rows": 0
       }
@@ -4094,7 +4086,7 @@
           }
         ],
         "partial_dimensions": 1,
-        "registry_rows": 2,
+        "registry_rows": 1,
         "registry_bad_rows": 0,
         "registry_bad_ids": [],
         "open_gaps": []
@@ -4108,7 +4100,7 @@
         },
         "go_test_funcs": 1934,
         "go_parity_refs": 1364,
-        "registry_rows": 2,
+        "registry_rows": 1,
         "registry_bad_rows": 0
       }
     },
@@ -4327,9 +4319,9 @@
           "name": "pyenv",
           "package": "internal/pyenv",
           "files": 1,
-          "importers": 11,
-          "loc": 225,
-          "parity_refs": 2
+          "importers": 13,
+          "loc": 256,
+          "parity_refs": 3
         },
         {
           "name": "arghelp",
@@ -4386,9 +4378,9 @@
         "python_loc": 179,
         "python_test_files": 0,
         "go_files": 7,
-        "go_loc": 915,
-        "go_parity_refs": 6,
-        "go_test_funcs": 16,
+        "go_loc": 946,
+        "go_parity_refs": 7,
+        "go_test_funcs": 17,
         "python_functions": 8,
         "go_functions": 44,
         "python_ast_matched": 1,
@@ -4418,8 +4410,8 @@
           "ported": 3,
           "unported": 0
         },
-        "go_test_funcs": 16,
-        "go_parity_refs": 6,
+        "go_test_funcs": 17,
+        "go_parity_refs": 7,
         "registry_rows": 0,
         "registry_bad_rows": 0
       }
@@ -4731,8 +4723,13 @@
       }
     ],
     "integration_scope": {
-      "status": "not_computed",
+      "status": "surface_enumerated",
       "counts": {
+        "aden_tools_mcp_anchors_ok": 866,
+        "aden_tools_mcp_duplicate_names": 0,
+        "aden_tools_mcp_missing_anchors": 0,
+        "aden_tools_mcp_provider_tools": 865,
+        "aden_tools_mcp_sentinels": 1,
         "aden_tools_mcp_tools": 866,
         "aden_tools_python_files": 324,
         "aden_tools_python_loc": 71393,
@@ -4748,13 +4745,25 @@
         "go_integrations_test_files": 109,
         "tools_src_python_files": 400
       },
-      "warning": "本页是 core/framework 的包级对照，不是全仓 parity 证明：tools/src/aden_tools 的 866 个 MCP tool 与 core/frontend 未计入任何 ported/unported 统计；集成面逐 provider 覆盖为 not_computed。"
+      "surface": {
+        "anchors_ok": 866,
+        "artifact": "go_hive/docs/integration-surface.json",
+        "count": 866,
+        "digest": "c913b4ae3d84b92b38d593038aa05f51c33af290dbdf8469e35b4c229b516af8",
+        "duplicate_names": 0,
+        "generator": "go_hive/scripts/gen_integration_surface.py",
+        "missing_anchors": 0,
+        "provider_tools": 865,
+        "sentinels": 1,
+        "status": "enumerated"
+      },
+      "warning": "本页是 core/framework 的包级对照，不是全仓 parity 证明：tools/src/aden_tools 的 866 个 MCP tool 已按源码枚举（866/866 个 file:line 锚点，见 go_hive/docs/integration-surface.json），但逐 provider 的 Python↔Go 行为等价尚未建立；core/frontend 未计入任何 ported/unported 统计。"
     }
   },
   "gaps": {
     "package_parity": [
       {
-        "go_anchor": "go_hive/go-hive/internal/agentloop/synthetic_tools.go:535",
+        "go_anchor": "go_hive/go-hive/internal/agentloop/synthetic_tools.go:548",
         "id": "gap:suggest_colony_dispatch",
         "notes": "Dispatch intercept, park reason, event payload and phase tool surface landed. The DM accept path still does not compact the source into a colony queen seed (separate open gap).",
         "owner": "agentloop",
@@ -4794,7 +4803,7 @@
         "upstream_anchor": "core/framework/server/routes_execution.py:2105"
       },
       {
-        "go_anchor": "go_hive/go-hive/internal/cli/colony_worker_definition.go:38",
+        "go_anchor": "go_hive/go-hive/internal/cli/colony_worker_definition.go:39",
         "id": "gap:dm_fork_worker_surface",
         "notes": "fork_session_into_colony now refuses a source without a queen executor or registered queen node with a 503 before the colony directory is created. writeColonyFromSession snapshots the live queen surface into worker.json: tool snapshot, rendered skills catalog filtered for her phase, protocols prompt, allowlisted skill dirs, loop config, queen phase/id, tracker binding in input_data, and the handoff goal. The fork also persists source provenance (agent_path/agent_name, spawn lock, colony binding on the source record) and metadata.json source_session_id/worker spawned_at.",
         "owner": "server",
@@ -4804,7 +4813,7 @@
         "upstream_anchor": "core/framework/agents/queen/worker_definition.py:292"
       },
       {
-        "go_anchor": "go_hive/go-hive/internal/colony/skills_surface.go:135",
+        "go_anchor": "go_hive/go-hive/internal/colony/skills_surface.go:159",
         "id": "gap:worker_skills_scope",
         "notes": "Worker surface now discovers framework/preset/user plus queen and colony scopes, with colony overriding same-name lower scopes.",
         "owner": "skills",
@@ -4814,7 +4823,7 @@
         "upstream_anchor": "core/framework/skills/manager.py:187"
       },
       {
-        "go_anchor": "go_hive/go-hive/internal/queen/profiles.go:143",
+        "go_anchor": "go_hive/go-hive/internal/queen/profiles.go:144",
         "id": "gap:queen_preset_defaults",
         "notes": "Role-default preset skills are applied when building the worker catalog.",
         "owner": "skills",
@@ -4824,7 +4833,7 @@
         "upstream_anchor": "core/framework/agents/queen/queen_profiles.py:165"
       },
       {
-        "go_anchor": "go_hive/go-hive/internal/server/chat_context_compacted.go:27",
+        "go_anchor": "go_hive/go-hive/internal/server/chat_context_compacted.go:31",
         "id": "gap:compaction_long_reflection",
         "notes": "The loop now computes the upstream payload and the session bus subscription runs one long reflection; proactive microcompaction emits nothing.",
         "owner": "memory",
@@ -4998,15 +5007,15 @@
         "upstream_anchor": "core/framework/agent_loop/internals/compaction.py:1007"
       }
     ],
-    "integration": "本页是 core/framework 的包级对照，不是全仓 parity 证明：tools/src/aden_tools 的 866 个 MCP tool 与 core/frontend 未计入任何 ported/unported 统计；集成面逐 provider 覆盖为 not_computed。"
+    "integration": "本页是 core/framework 的包级对照，不是全仓 parity 证明：tools/src/aden_tools 的 866 个 MCP tool 已按源码枚举（866/866 个 file:line 锚点，见 go_hive/docs/integration-surface.json），但逐 provider 的 Python↔Go 行为等价尚未建立；core/frontend 未计入任何 ported/unported 统计。"
   },
   "evidence_catalog": [
     {
       "id": "artifact:package-parity",
       "kind": "artifact",
       "path": "go_hive/docs/package-parity.json",
-      "sha256": "9b8f9819c1cbf0ea4e5d73a753cb6d4ebaf8a8932534fd7cf76e8728b1be644b",
-      "bytes": 58199
+      "sha256": "a5074cb9575ac452c9c799005d018fe9a6d1762bfffda65418082123ec84461d",
+      "bytes": 59038
     },
     {
       "id": "artifact:function-parity",
@@ -5075,8 +5084,15 @@
       "id": "artifact:integration-coverage",
       "kind": "artifact",
       "path": "go_hive/docs/integration-coverage.json",
-      "sha256": "587a67dfb5885cfdf225fa964fe8b5ad891fcc98f385eee940bef3a8124b522b",
-      "bytes": 3151
+      "sha256": "c6a66684cc14208e43d887de9d0c9937a61dd057339178dd375001e1a8381038",
+      "bytes": 4230
+    },
+    {
+      "id": "artifact:integration-surface",
+      "kind": "artifact",
+      "path": "go_hive/docs/integration-surface.json",
+      "sha256": "77c62f928a083ba737c08de5831b0ce8a581b0d867d20808917911e85373e6a5",
+      "bytes": 148236
     },
     {
       "id": "pkg:(root)",

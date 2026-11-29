@@ -1,5 +1,7 @@
 # Worker 通用 system prompt 装配差异（Python hive ↔ go_hive）
 
+> **状态更新（2026-11-30）**：本文记录的 wiring gap 已由 `f9601b410` 修复，并在 `lane/prompt-p2` 车道按 `INV-PROMPT-02` 收口。当前判定、生产锚点与复算证据见 `reports/worker-prompt-parity-closure-20261130.md`；以下 §0–§9 保留为修复前快照。
+
 > 结论文档。**未改动任何代码。** 所有判定附 `file:line`。
 > 基线：Python `core/framework` v1.0.15 ↔ Go `go_hive/go-hive` HEAD（2026-11-26）。
 > 相关文档：`docs/prompt-parity.md`、`docs/claude-code-queen-runner.md`。

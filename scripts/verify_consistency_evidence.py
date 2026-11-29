@@ -97,6 +97,10 @@ PRODUCERS: dict[str, dict[str, str]] = {
         "producer": "go_hive/scripts/gen_package_parity.py",
         "reproduce": "uv run --no-project python3 go_hive/scripts/gen_package_parity.py",
     },
+    "artifact:integration-surface": {
+        "producer": "go_hive/scripts/gen_integration_surface.py",
+        "reproduce": "uv run --no-project python3 go_hive/scripts/gen_integration_surface.py",
+    },
 }
 
 # Symbols the matrix uses as its structural anchors.  "expect" is "both" for a

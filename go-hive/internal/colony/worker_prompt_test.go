@@ -145,6 +145,101 @@ func (m *refreshScriptLLM) request(i int) (llm.CompletionRequest, bool) {
 	return m.calls[i], true
 }
 
+// Parity: core/tests/test_agent_loop_prompting_cache.py::test_static_prompt_section_order_matches_worker_contract
+// Parity: framework/agent_loop/prompting.py::build_system_prompt_static
+//
+// The real worker lifecycle (runWorker -> workerSystemPrompt ->
+// BuildSystemPromptPartsForContext) must feed every AgentContext section into
+// the actual LLM system message in upstream's order: identity, binding,
+// accounts, skills catalog, protocols, memory, focus, structured-output
+// instruction, then the narrative as the dynamic suffix. The queen static
+// prompt is a separate path (its no-refresh golden lives in internal/server).
+func TestWorkerPromptAssemblesAllContextPartsInUpstreamOrder(t *testing.T) {
+	colonyDir := t.TempDir()
+	writeColonySkill(t, colonyDir, "order-lens", "Order sentinel skill.")
+
+	spec := testAgentSpec()
+	base := "FOCUS SENTINEL: worker base prompt."
+	spec.SystemPrompt = &base
+	spec.ReportSchema = map[string]any{
+		"type": "object",
+		"properties": map[string]any{
+			"headline": map[string]any{"type": "string"},
+		},
+		"required": []string{"headline"},
+	}
+	provider := newScriptedLLM(textResponse("done"))
+	runtime := NewColonyRuntime(RuntimeOptions{
+		AgentSpec:       spec,
+		Goal:            testGoal(),
+		StoragePath:     colonyDir,
+		ProtocolsPrompt: "PROTOCOLS SENTINEL",
+		LLM:             provider,
+		Tools:           []llm.ToolDef{},
+		ToolExecutor: func(agentloop.ToolCallRequest) (agentloop.ToolResult, error) {
+			return agentloop.ToolResult{Content: "ok"}, nil
+		},
+		StreamID: "worker_prompt_order",
+	})
+	if err := runtime.Start(context.Background()); err != nil {
+		t.Fatalf("Start: %v", err)
+	}
+	t.Cleanup(runtime.Stop)
+	// A credential_resolver stage fills this in production; set the same field
+	// the stage writes so the context carries the accounts section.
+	runtime.accountsPrompt = "ACCOUNTS SENTINEL"
+
+	worker := runtime.BuildWorker(WorkerBuildOptions{WorkerID: "w_order", Task: "order the parts"})
+	if worker.Context == nil {
+		t.Fatal("worker context is nil")
+	}
+	worker.Context.IdentityPrompt = "IDENTITY SENTINEL"
+	worker.Context.MemoryPrompt = "MEMORY SENTINEL"
+	worker.Context.Narrative = "NARRATIVE SENTINEL"
+	worker.Context.ColonyBindingProvider = func() *agentloop.ColonyBinding {
+		return &agentloop.ColonyBinding{TrackerDB: "order-tracker.db"}
+	}
+	runtime.runWorker(context.Background(), worker)
+
+	request, ok := provider.firstCall()
+	if !ok {
+		t.Fatal("no LLM call recorded")
+	}
+	system := request.System
+	markers := []string{
+		"IDENTITY SENTINEL",
+		"Tracker DB: order-tracker.db",
+		"ACCOUNTS SENTINEL",
+		"<available_skills>",
+		"<name>order-lens</name>",
+		"PROTOCOLS SENTINEL",
+		"MEMORY SENTINEL",
+		base,
+		"<structured_output>",
+		"NARRATIVE SENTINEL",
+	}
+	position := -1
+	for _, marker := range markers {
+		index := strings.Index(system, marker)
+		if index < 0 {
+			t.Fatalf("worker system prompt missing %q:\n%s", marker, system)
+		}
+		if index <= position {
+			t.Fatalf("worker system prompt has %q out of upstream order:\n%s", marker, system)
+		}
+		position = index
+	}
+	// The narrative is the dynamic suffix, not a static section: upstream joins
+	// it after the static prefix with a blank line.
+	if !strings.HasSuffix(system, "\n\nNARRATIVE SENTINEL") {
+		t.Fatalf("narrative not appended as the dynamic suffix:\n%s", system)
+	}
+	// The goal still rides the first user turn, never the system prompt.
+	if strings.Contains(system, "\n\nGoal: ") {
+		t.Fatalf("worker system prompt leaked the goal block:\n%s", system)
+	}
+}
+
 // Parity: framework/agent_loop/agent_loop.py::_execute_impl (6b3) +
 // framework/host/colony_runtime.py::ColonyRuntime.reload_skills — a catalog
 // reload (a queen UI override) reaches an in-flight worker's next model call.
