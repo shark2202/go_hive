@@ -1,7 +1,7 @@
 # go_hive ↔ Hive 对齐状态报告（2026-11-29）
 
 > 快照：HEAD `115a52186` · 日期：2026-11-29
-> **2026-11-30 02:04 合并后追记**：事件/工具/存储/env/prompt/integration/playbook 车道已合并。当前 **full CI wave-99 @ `4a8598499` RC=0**（7,032 tests、parity refs 7,941/0、staticcheck 369 new0、deadcode 440 new0、gosec 774 new0、compat 13/13、C12 239/24/10/0、arch 313 edges、consistency 322/34/0）。事件 `emitter_missing_product=0`（11 条全部归类）；工具 13 个 Python-only 已归类（`csv_sql` out_of_scope，true model-visible gap 0）；env parse_differs 5、config 4/1/1 已登记；storage F1–F8 已收口（fixed 6 / intentional 1 / reference-no-op 2）；INV-PROMPT-02 aligned；integration 866/866 锚点。当前 HEAD 的后续 slot/CI 记录为 docs-only；本页旧快照保留。
+> **2026-11-30 02:04 合并后追记**：事件/工具/存储/env/prompt/integration/playbook 车道已合并。当前 **full CI wave-99 @ `4a8598499` RC=0**（7,032 tests、parity refs 7,941/0、staticcheck 369 new0、deadcode 440 new0、gosec 774 new0、compat 13/13、C12 239/24/10/0（34 条残余已分类：graph_era 15 / surface_reexport 7 / dead 4 / call_chain 4 / reference_no_op 3 / true_gap 1）、arch 313 edges、consistency 322/34/0）。事件 `emitter_missing_product=0`（11 条全部归类）；工具 13 个 Python-only 已归类（`csv_sql` out_of_scope，true model-visible gap 0）；env parse_differs 5、config 4/1/1 已登记；storage F1–F8 已收口（fixed 6 / intentional 1 / reference-no-op 2）；INV-PROMPT-02 aligned；integration 866/866 锚点。当前 HEAD 的后续 slot/CI 记录为 docs-only；本页旧快照保留。
 > 口径：以生成物（`consistency-matrix.json`、`contracts/*.json`）为准；本次复算了证据链、coverage registry、一致性矩阵与 full `make ci`，**未重跑** e2e / 真实网络。工作区仍有与本报告无关的未提交文件；full CI 的代码点是 `115a52186`。
 > 性质：状态报告，不是等价证明。生成物与本文冲突时，以生成物为准。
 >
@@ -151,34 +151,53 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 
 ### 3.7 C12 模块账本
 
-273 个上游单元 = **239 ported / 24 partial / 10 out_of_scope**。
+273 个上游单元 = **239 ported / 24 partial / 10 out_of_scope / 0 unported**（`contracts/module-inventory.json`，C12 `--check` PASS）。
 
-**24 个 partial：16 个实质 + 8 个 `__init__.py`/surface（无排期缺口）**：
+**34 条残余已全部给出唯一处置**（每条账本 entry 带 `residual{kind,python_anchor,go_anchor,reason}`；逐条锚点见 `go_hive/docs/reports/c12-residual-disposition-20261130.md`）：
 
-| 模块 | 差异 |
-|---|---|
-| `agent_loop/agent_loop.py` | Go loop 自述 subset：`judge_pipeline` 隐式判官、部分 reminder/持久化分支未覆盖 |
-| `agent_loop/internals/judge_pipeline.py` | Level 0/1 短路 + 隐式 output-key 判官未移植；Go 仅 criteria 判官 |
-| `agents/queen/agent.py` | colony 相位 loop 变体（50/10）未移植；`queen_goal` 无 Goal 对象 |
-| `agents/queen/config.py` | 有效行为（模型回退）已在 pipeline 移植；数据类属 dead surface |
-| `host/execution_manager.py` | 图执行主循环、checkpoint、node_worker 未移植（图时代） |
-| `credentials/setup.py` | 交互式 setup CLI 未移植 |
-| `credentials/validation.py` | `build_setup_session_from_error` / `_status_to_missing` 未移植；spawn preflight 未接线 |
-| `orchestrator/conversation_judge.py` | 协议不同：ACTION/CONFIDENCE 文本 vs JSON passes/explanation |
-| `orchestrator/goal.py` | Python 两份逐字定义，Go 只有一份 |
-| `orchestrator/node.py` | 节点图模型不移植 |
-| `schemas/goal.py` | `weight=0` 丢失、context 键序、id 校验 |
-| `tasks/tools/register.py` | 分散在 3 个 Go 文件 |
-| `host/isolation.py` | 三值校验与缓冲语义只服务图宿主 |
-| `tools/queen_lifecycle/context.py` | Python 管道 dataclass 在 Go 无对应物；行为由方法接收者承载 |
-| `utils/text.py` | `humanizeSlug` 无 Go 引用 |
-| `cloud_sync_hooks.py` | 上游本身空转（S2 平台差） |
+- 34 条残余全部有唯一 verdict：`call_chain` 4、`surface_reexport` 7、`dead` 4、`graph_era` 15、`reference_no_op` 3、`true_gap` 1。
 
-其余 8 个 `__init__.py` 多为 re-export 面，`note` 明确“无排期缺口”。
+| verdict | 数量 | 含义 | 动作 |
+|---|---:|---|---|
+| `graph_era` | 15 | 只服务 Python 图执行宿主（Go 不实现） | 关闭；10 条 out_of_scope + 5 条 partial 的图侧残余 |
+| `surface_reexport` | 7 | 仅包 `__init__`/re-export 面 | 关闭，无排期缺口 |
+| `dead` | 4 | 死代码/重复定义/无独立行为 plumbing | 关闭；可另行清理 |
+| `call_chain` | 4 | Go 有对应物，剩余分支/协议未接线或有界差异 | 接受差异并登记，或立 bounded 实现项 |
+| `reference_no_op` | 3 | 参考侧本身 no-op/逐字重复/schema-only | 关闭，Go 无工作可做 |
+| `true_gap` | 1 | `orchestrator/conversation_judge.py`：Level 2b conversation-aware judge 无 Go 等价实现 | 立实现项（本 lane 不实现） |
 
-**out_of_scope 10 个**：9 个图时代（`agent_host.py`、`shared_state.py`、`checkpoint_config.py`、`context.py`、`edge.py`、`node_worker.py`、`orchestrator.py`、`safe_eval.py`、`validator.py`）；`preload_validation.py` 是图 loader 半边，凭据校验半边另走 `credentials/validation.py`，不算本项已移植。
+**24 个 partial 逐条 verdict**：
 
-- 证据：`contracts/module-inventory.json`。
+| 模块 | verdict | 一句话依据 |
+|---|---|---|
+| `agent_loop/agent_loop.py` | `call_chain` | Go loop 自述 subset：loop.go 只覆盖非后台、非 preflight 的 `_execute_tool`；preflight/reminder/持久化分支未覆盖 |
+| `agent_loop/internals/judge_pipeline.py` | `call_chain` | Level 2 隐式 output-key gate 已移植；剩 Level 2b conversation judge（转 true_gap） |
+| `agents/queen/agent.py` | `call_chain` | colony 相位 loop 配置已移植；`queen_goal` 的 Goal/GoalContext 在 Go DM queen 无对应对象 |
+| `agents/queen/config.py` | `dead` | 模型回退已移植；RuntimeConfig/AgentMetadata 无运行时调用方 |
+| `cloud_sync_hooks.py` | `reference_no_op` | 本检出无 `framework.cloud_sync`，import 异常吞掉即 return；Go nil seam 同为空转 |
+| `credentials/setup.py` | `graph_era` | `load_agent_nodes` 已接 check-agent；交互式 session 仅 graph loader 可达，`run_credential_setup_cli` 无 caller |
+| `credentials/validation.py` | `graph_era` | 核心校验已移植；setup-session 仅 graph loader；`compute_unavailable_tools` 唯一 caller 是 graph legacy queen 工具 |
+| `host/execution_manager.py` | `graph_era` | 仅 chat turn emitter 片段；图执行主循环/checkpoint/node_worker 未移植 |
+| `host/isolation.py` | `graph_era` | 仅保留 IsolationLevel 字符串字段；三值校验/缓冲语义属图宿主 |
+| `orchestrator/goal.py` | `reference_no_op` | 与 `schemas/goal.py` 逐字重复；Go 只有一份 `schemas/goal.go` |
+| `orchestrator/node.py` | `graph_era` | `find_json_object` 已移植；NodeSpec/NodeContext/节点语义属图模型 |
+| `schemas/goal.py` | `reference_no_op` | weight=0/context 键序/id 校验已对齐；仅 Go metric 执行的 Parity-exempt 扩展 |
+| `tasks/tools/register.py` | `dead` | Go `RegisterTaskTools` 无 caller；注册行为由 3 个 Go bindings 承担 |
+| `tools/queen_lifecycle/context.py` | `dead` | Python dataclass 无独立行为；Go 用 `QueenLifecycleBinding` 方法接收者 |
+| `utils/text.py` | `call_chain` | `humanize_slug` 已移植；仅 C12 跨文件 caller 规则不命中，无行为缺口 |
+| `agents/__init__.py` | `dead` | `list_framework_agents` 全库无 caller；Go 不扫目录枚举 |
+| `agents/queen/__init__.py` | `surface_reexport` | 纯 re-export；Go queen/colony 包导出顶替 |
+| `credentials/__init__.py` | `surface_reexport` | 纯 re-export；Go credentials 包导出顶替 |
+| `host/__init__.py` | `surface_reexport` | 纯 `_EXPORTS` re-export；Go colony/eventbus 包导出顶替 |
+| `llm/__init__.py` | `surface_reexport` | provider/stream re-export；Go llm 包导出顶替 |
+| `orchestrator/__init__.py` | `surface_reexport` | 图类型 re-export（graph_era 家族）+ Goal 由 `schemas/goal.go` 承载 |
+| `__init__.py`（root） | `surface_reexport` | 顶层 `_EXPORTS` 惰性 re-export；Go 静态包导出顶替 |
+| `agent_loop/__init__.py` | `surface_reexport` | 类型 re-export；Go agentloop 包导出顶替 |
+| `orchestrator/conversation_judge.py` | `true_gap` | Level 2b 的 ACTION/CONFIDENCE/FEEDBACK 协议、最近 10 条消息与 accumulator 格式化无 Go 实现；llmjudge 是 JSON criteria judge |
+
+**10 个 out_of_scope 全部为 `graph_era`**：`agent_host.py`、`shared_state.py`、`preload_validation.py`、`checkpoint_config.py`、`context.py`、`edge.py`、`node_worker.py`、`orchestrator.py`、`safe_eval.py`、`validator.py`；Go 锚点统一为 `go_hive/go-hive/internal/agents/agent_spec.go:9`（loader 自述停在构造 AgentLoader/GraphSpec 之前）。
+
+- 证据：`contracts/module-inventory.json`（34/34 条 residual）；`go_hive/docs/reports/c12-residual-disposition-20261130.md`；`scripts/check_c12_residuals.py`。
 
 ### 3.8 Prompt / Skill 扫描面
 
@@ -202,7 +221,7 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 | configuration（6） | 4 个 `mcp.*` 是 Go-only 扩展；`channels.<name>.enabled` 是 go_partial；`created_at` unread | **已逐项固定**：mcp 4 键 = `go_only`/`go_extension`（保留，不删除）；channels = `go_partial`/`partial`；created_at = `unread`，不计为读取成功；`check_env_config_contract.py --check` 拒绝分类漂移 |
 | tools（13+7） | 13 个 Python-only 含生命周期/动作分组；7 个工具未进 live 捕获 | 已按模型可见面 1:1 归类：13 ported + `csv_sql` out_of_scope，true gap 0；Go-only 集成目录单独登记（`docs/tool-p0-classification.md`、§20） |
 | storage F1–F8 | F1–F8 已逐条判定：fixed ×6、intentional ×1（F3 启动引导文件）、reference-no-op ×2（F4 helper、runs.jsonl）；P0-G2-1 已按决策 A 关闭 | 已收口；逐条锚点见 `go_hive/docs/reports/storage-lifecycle-closure-20261130.md`；不宣称整棵 `HIVE_HOME` 逐字节等价 |
-| C12（24+10） | `orchestrator` 缺失是 graph-era；`host` 22/83、`agent_loop` 3/12 是 registry 锚点/语义残余 | 重跑锚点审计；graph-era 走 out_of_scope 登记，普通模块补实现/测试 |
+| C12（24+10） | 34 条残余全部逐条分类：`graph_era` 15（含 10 条 out_of_scope）、`surface_reexport` 7、`dead` 4、`call_chain` 4、`reference_no_op` 3、`true_gap` 1（`orchestrator/conversation_judge.py`）；无未分类 `partial` | 账本每条带 `residual{kind,python_anchor,go_anchor,reason}`；`check_module_inventory.py --check` PASS（residual=34）；逐条锚点与命令见 `docs/reports/c12-residual-disposition-20261130.md` |
 | prompt / skill | worker 动态装配已收口（INV-PROMPT-02 aligned）；skill 扫描规则已按 `contracts/skill-discovery.json` 冻结 | worker 装配 + 每轮刷新有真实 LLM 消息测试，queen static 路径 golden 不变；skill 扫描新增 scope 必须同改契约与两侧测试 |
 | integration（866） | 866 个 MCP tool 已按源码枚举（866/866 个 `file:line` 锚点；865 provider tools + 1 manifest sentinel） | surface 已计算：`docs/integration-surface.json`、`gen_integration_surface.py --check`；逐 provider Python↔Go 行为等价仍未建立，不列入 ported/unported |
 | API（5 extra） | 5 条 Go 额外路由已登记，1 条 DELETE 由 alias 服务 | 保留支持口径，不按缺失处理 |

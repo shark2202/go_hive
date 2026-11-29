@@ -14,7 +14,7 @@
       {
         "id": "artifact:package-parity",
         "path": "go_hive/docs/package-parity.json",
-        "sha256": "a5074cb9575ac452c9c799005d018fe9a6d1762bfffda65418082123ec84461d",
+        "sha256": "732e9bb2ced14e9f64e0a4be4c1851576f12d9ab901a55b304c5ad06066df203",
         "bytes": 59038
       },
       {
@@ -26,8 +26,8 @@
       {
         "id": "artifact:c12-module-inventory",
         "path": "contracts/module-inventory.json",
-        "sha256": "c3362376e63ca2e118c9c48428ffdecd8a50bbc62dc1a6084aec48727dbed3f9",
-        "bytes": 228858
+        "sha256": "c5cac9511fe464c28ff26e12375e41faef0c1caca54468424211b7ee2e292cd9",
+        "bytes": 242937
       },
       {
         "id": "artifact:api-routes",
@@ -488,7 +488,7 @@
           "python_path": "core/framework/agent_loop/internals/judge_pipeline.py",
           "status": "partial",
           "go_counterpart": "go_hive/go-hive/internal/agentloop/judge.go",
-          "basis": "go_hive/go-hive/internal/agentloop/judge.go:39 // Parity: judge_pipeline.py::judge_turn 与 judge.go:80,90；但只看 criteria：go_hive/go-hive/internal/agentloop/judge.go:108-124 shouldJudge 在 SuccessCriteria 为空时不触发，缺 Python Level 2 implicit judge（missing output keys -> RETRY）",
+          "basis": "go_hive/go-hive/internal/agentloop/judge.go:218 func implicitOutputKeyVerdict（Level 2 隐式 output-key gate 已移植：tool-results 静默 RETRY、missing keys RETRY、all-nullable set_output 提示）；残余 Level 2b conversation-aware judge 见 core/framework/orchestrator/conversation_judge.py:33",
           "evidence": "go_hive/go-hive/internal/agentloop/judge_test.go"
         },
         {
@@ -747,7 +747,7 @@
           "python_path": "core/framework/agents/queen/agent.py",
           "status": "partial",
           "go_counterpart": "go_hive/go-hive/internal/agentloop/loop_config.go",
-          "basis": "python: core/framework/agents/queen/agent.py:11 queen_goal / :20 queen_loop_config / :31 queen_colony_loop_config（colony 相位 budget 50 ×10=500）; python: core/framework/server/queen_orchestrator.py:1509 effective_phase 选择两套; go_hive/go-hive/internal/agentloop/loop_config.go:123 DefaultLoopConfig（queen profile：budget 30 / hard 50 / ctx 180_000，注释自述为审计缺口修复）",
+          "basis": "python: core/framework/agents/queen/agent.py:11 queen_goal / :20 queen_loop_config / :31 queen_colony_loop_config（colony 相位 budget 50 ×10=500）; python: core/framework/server/queen_orchestrator.py:1509 effective_phase 选择两套 / :1674 goal_context=queen_goal.to_prompt_context(); Go: go_hive/go-hive/internal/agentloop/loop_config.go:285 QueenLoopConfig / :304 ColonyQueenLoopConfig 已承接两套 loop 配置（caller go_hive/go-hive/internal/colony/overseer_loop_config.go:19）; queen_goal 的 Goal/GoalContext 在 Go DM queen 无对应对象",
           "evidence": "go_hive/go-hive/internal/agentloop/loop_context_limits_test.go"
         },
         {
@@ -2611,7 +2611,7 @@
           "python_path": "core/framework/schemas/goal.py",
           "status": "partial",
           "go_counterpart": "go_hive/go-hive/internal/schemas/goal.go",
-          "basis": "go_hive/go-hive/internal/schemas/goal.go:54 (Marshal 把 weight=0 改写成 1.0，python schemas/goal.py:31 允许 weight=0); goal.go:186 (context 键排序，python schemas/goal.py:111 保持插入序); goal.go:237 (Unmarshal 不校验 id，python schemas/goal.py:54 id 必填); go_hive/go-hive/internal/agentloop/goal_eval.go:141 (// Parity-exempt: Goal.is_success)",
+          "basis": "go_hive/go-hive/internal/schemas/goal.go:76 SuccessCriterion.MarshalJSON -> :54 EffectiveWeight（weightSet 区分显式 0 与缺省 1.0）; :284 Goal.UnmarshalJSON -> :296 requireFields(raw, \"goal\", \"id\", \"name\", \"description\")（id 必填）; context 用 OrderedMap.Keys() 保持插入序; Parity-exempt: go_hive/go-hive/internal/agentloop/goal_eval.go:141 Python Goal.is_success 只定义权重规则，Go 在 worker 完成时执行 metric（Go 扩展）",
           "evidence": "go_hive/go-hive/internal/agentloop/goal_eval_test.go"
         },
         {
@@ -5014,7 +5014,7 @@
       "id": "artifact:package-parity",
       "kind": "artifact",
       "path": "go_hive/docs/package-parity.json",
-      "sha256": "a5074cb9575ac452c9c799005d018fe9a6d1762bfffda65418082123ec84461d",
+      "sha256": "732e9bb2ced14e9f64e0a4be4c1851576f12d9ab901a55b304c5ad06066df203",
       "bytes": 59038
     },
     {
@@ -5028,8 +5028,8 @@
       "id": "artifact:c12-module-inventory",
       "kind": "artifact",
       "path": "contracts/module-inventory.json",
-      "sha256": "c3362376e63ca2e118c9c48428ffdecd8a50bbc62dc1a6084aec48727dbed3f9",
-      "bytes": 228858
+      "sha256": "c5cac9511fe464c28ff26e12375e41faef0c1caca54468424211b7ee2e292cd9",
+      "bytes": 242937
     },
     {
       "id": "artifact:api-routes",

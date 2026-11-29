@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T17:39:09.817428+00:00",
-  "git_commit": "7596b8743f951ee9b53ef00f99fd87066a80b2ce",
+  "generated_at": "2026-11-29T18:25:22.006964+00:00",
+  "git_commit": "e943603be96a8da4b7c6bf795c19d7566f37c2d0",
   "matrix": {
     "path": "go_hive/docs/consistency-matrix.json",
-    "sha256": "23102323b9065ee85c04f4714c4424b968debe246740df04255f87704bd140e4",
-    "generated_at_utc": "2026-11-29T17:39:02.431910+00:00"
+    "sha256": "9a8b8247217b1be84e2c5ee03d7ce718e3c88ade6a04c7c9ff483a23b082cc86",
+    "generated_at_utc": "2026-11-29T18:25:18.967368+00:00"
   },
   "status": "ok",
   "totals": {
@@ -2974,10 +2974,10 @@
     "problems": [],
     "index": {
       "version": "1.6.4",
-      "lastIndexed": "2026-11-29T17:38:41.207Z",
+      "lastIndexed": "2026-11-29T18:25:19.760Z",
       "fileCount": 4110,
-      "nodeCount": 93461,
-      "edgeCount": 282394,
+      "nodeCount": 93468,
+      "edgeCount": 282415,
       "pendingChanges": {
         "added": 0,
         "modified": 0,
