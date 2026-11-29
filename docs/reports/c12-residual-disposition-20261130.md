@@ -104,21 +104,21 @@
 
 ## 4. 数据与校验
 
-- `contracts/module-inventory.json`：34 条 partial/out_of_scope 各带 `residual{kind,python_anchor,go_anchor,reason}`；顶层新增 `residual_vocabulary` / `residual_rules`。
+- `contracts/module-inventory.json`：33 条 partial/out_of_scope 各带 `residual{kind,python_anchor,go_anchor,reason}`；顶层新增 `residual_vocabulary` / `residual_rules`。
 - `scripts/check_module_inventory.py`：`--check` 现在拒绝缺 residual、非法 kind、锚点越界/指向注释、reason 过短；`--self-test` 新增“删除 residual 必须 FAIL”探针。
-- `scripts/gen_module_inventory.py`：新增 `RESIDUAL` 表，重建账本时携带 34 条处置（与 `CURATED` 同一模式）。
-- `scripts/check_c12_residuals.py`：从账本复算 34 条 verdict/锚点，与生成器 `RESIDUAL` 表逐条比对，并与本报告机器标记、逐条清单对账。
+- `scripts/gen_module_inventory.py`：新增 `RESIDUAL` 表，重建账本时携带 33 条处置（与 `CURATED` 同一模式）。
+- `scripts/check_c12_residuals.py`：从账本复算 33 条 verdict/锚点，与生成器 `RESIDUAL` 表逐条比对，并与本报告机器标记、逐条清单对账。
 
 ## 5. 命令与原始结果
 
 ```text
 == check_module_inventory --check ==
-module-inventory: total=273 registered=273 unregistered=0 ported=239 partial=24 out_of_scope=10 unported=0 residual=34 (call_chain=4,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=1)
+module-inventory: total=273 registered=273 unregistered=0 ported=240 partial=23 out_of_scope=10 unported=0 residual=33 (call_chain=4,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=0)
 verdict=PASS
 rc=0
 
 == check_module_inventory --self-test ==
-[self-test] baseline registry: PASS (module-inventory: total=273 registered=273 unregistered=0 ported=239 partial=24 out_of_scope=10 unported=0 residual=34 (call_chain=4,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=1))
+[self-test] baseline registry: PASS (module-inventory: total=273 registered=273 unregistered=0 ported=240 partial=23 out_of_scope=10 unported=0 residual=33 (call_chain=4,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=0))
 [self-test] injected unregistered core/framework/utils/zz_module_inventory_probe.py: PASS -- rejected
 [self-test] probe cleanup: PASS -- clean tree again
 [self-test] deleted registry entry core/framework/orchestrator/goal.py: PASS -- reported unregistered
@@ -131,12 +131,12 @@ self-test: PASS (8 probes, tree restored)
 rc=0
 
 == check_c12_residuals ==
-c12-residuals: total=273 partial=24 out_of_scope=10 residual=34 (call_chain=4,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=1)
+c12-residuals: total=273 partial=23 out_of_scope=10 residual=33 (call_chain=4,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=0)
 verdict=PASS
 rc=0
 
 == gen_consistency_matrix --check ==
-consistency-matrix: OK (25 packages / C12 {'out_of_scope': 10, 'partial': 24, 'ported': 239})
+consistency-matrix: OK (25 packages / C12 {'out_of_scope': 10, 'partial': 23, 'ported': 240})
 rc=0
 
 == verify_consistency_evidence --check ==
@@ -149,7 +149,7 @@ consistency-evidence: OK — 322 entries ({'ok': 322}), 34 rows, 0 dangling refs
 rc=0
 
 == make -C go_hive/go-hive module-inventory-check ==
-module-inventory: total=273 registered=273 unregistered=0 ported=239 partial=24 out_of_scope=10 unported=0 residual=34 (call_chain=4,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=1)
+module-inventory: total=273 registered=273 unregistered=0 ported=240 partial=23 out_of_scope=10 unported=0 residual=33 (call_chain=4,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=0)
 verdict=PASS
 rc=0
 ```
@@ -157,14 +157,18 @@ rc=0
 ## 6. 阻塞与边界
 
 - 按任务约束未跑 full `make ci`；只跑 C12 门禁、自检与 targeted consistency checks。
-- `go_hive/scripts/gen_package_parity.py --check` 在本 lane 开始前即失败：`go_hive/docs/integration-surface.json` 与 `tools/src/aden_tools` 漂移（装饰器 866 != definitions 853；notion_tool 13 个 missing anchors）。因此未重生成 `package-parity.json`；C12 计数块本身仍与账本一致（239/24/10/0）。
-- `scripts/gen_module_inventory.py` 全量重建当前不幂等（试跑得到 226 ported / 37 partial，而账本是 239/24），原因是 `go_hive/go-hive/hive/` 导出门面的同名文件被跨包 basename 启发式抢占；本 lane 未改这条启发式，账本继续按 `CURATED`/`RESIDUAL` 人工维护，重建修复另立 lane。
-- `true_gap` 1 条（`orchestrator/conversation_judge.py`）仍是实现项，不在本 lane 修。
+- `go_hive/scripts/gen_package_parity.py --check` 在 C12 lane 起始时曾因 `integration-surface` 快照漂移失败；合并 integration lane 后已重生成并在主树复跑 **OK**（866/866 anchors），不是当前阻塞。
+- `scripts/gen_module_inventory.py` 全量重建当前不幂等（试跑得到 226 ported / 37 partial，而账本是 240/23），原因是 `go_hive/go-hive/hive/` 导出门面的同名文件被跨包 basename 启发式抢占；本 lane 未改这条启发式，账本继续按 `CURATED`/`RESIDUAL` 人工维护，重建修复另立 lane。
+- `true_gap` 已归零：`orchestrator/conversation_judge.py` 由 `lane/conversation-judge` 实现（commit `3f6c05597`），状态改为 ported。
 
 ```text
-== gen_package_parity --check (pre-existing) ==
+== gen_package_parity --check (historical: before integration merge) ==
 integration scope: machine_check.surface.missing_anchors must be 0; go_hive/docs/integration-surface.json digest does not match the live scan; run go_hive/scripts/gen_integration_surface.py; go_hive/docs/integration-surface.json tool count does not match the live scan
 rc=1
+
+== merged tree after integration + conversation-judge ==
+gen_integration_surface.py --check: OK (866/866 anchors, 0 missing)
+gen_package_parity.py: open_gaps=0; full CI wave-101 package parity: PASS
 
 == gen_module_inventory --dry-run (non-idempotence probe) ==
 files=273 ported=226 partial=37 out_of_scope=10 unported=0

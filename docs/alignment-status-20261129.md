@@ -5,7 +5,7 @@
 > 口径：以生成物（`consistency-matrix.json`、`contracts/*.json`）为准；本次复算了证据链、coverage registry、一致性矩阵与 full `make ci`，**未重跑** e2e / 真实网络。工作区仍有与本报告无关的未提交文件；full CI 的代码点是 `115a52186`。
 > 性质：状态报告，不是等价证明。生成物与本文冲突时，以生成物为准。
 >
-> **核验记录（2026-11-29，HEAD `115a52186`）**：`gen_coverage_registry.py --check`、`make -C go_hive/go-hive consistency-matrix-check`、`verify_consistency_evidence.py --codegraph --check` 均通过；full `make ci` **RC=0**，7,027 tests，staticcheck 369 / new 0，deadcode 440 / new 0，gosec 774 / new 0，compat 13/13，arch 106 packages / 312 edges，C12 239/24/10/0。当前 coverage 为 65/11、emitter missing 11、frontend missing 2。`tools_config_changed`、`worker_colony_loaded` 已修复；`credentials_required` 经复核为参考侧不可达，不能伪造 emitter。
+> **核验记录（2026-11-29，HEAD `115a52186`，历史快照）**：`gen_coverage_registry.py --check`、`make -C go_hive/go-hive consistency-matrix-check`、`verify_consistency_evidence.py --codegraph --check` 均通过；full `make ci` **RC=0**，7,027 tests，staticcheck 369 / new 0，deadcode 440 / new 0，gosec 774 / new 0，compat 13/13，arch 106 packages / 312 edges，C12 239/24/10/0。C12 后续已更新为 240/23/10/0、residual 33、true_gap 0（见 3.7）；当前 coverage 为 65/11、emitter missing 11、frontend missing 2。`tools_config_changed`、`worker_colony_loaded` 已修复；`credentials_required` 经复核为参考侧不可达，不能伪造 emitter。
 
 ---
 
@@ -196,7 +196,7 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 
 **10 个 out_of_scope 全部为 `graph_era`**：`agent_host.py`、`shared_state.py`、`preload_validation.py`、`checkpoint_config.py`、`context.py`、`edge.py`、`node_worker.py`、`orchestrator.py`、`safe_eval.py`、`validator.py`；Go 锚点统一为 `go_hive/go-hive/internal/agents/agent_spec.go:9`（loader 自述停在构造 AgentLoader/GraphSpec 之前）。
 
-- 证据：`contracts/module-inventory.json`（34/34 条 residual）；`go_hive/docs/reports/c12-residual-disposition-20261130.md`；`scripts/check_c12_residuals.py`。
+- 证据：`contracts/module-inventory.json`（33/33 条 residual）；`go_hive/docs/reports/c12-residual-disposition-20261130.md`；`scripts/check_c12_residuals.py`。
 
 ### 3.8 Prompt / Skill 扫描面
 
@@ -284,11 +284,11 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 
 ```bash
 make -C go_hive/go-hive consistency-matrix-check
-# consistency-matrix: OK (25 packages / C12 {'out_of_scope': 10, 'partial': 24, 'ported': 239})
-# consistency-evidence: OK — 321 entries ({'ok': 321}), 34 rows, 0 dangling refs
+# consistency-matrix: OK (25 packages / C12 {'out_of_scope': 10, 'partial': 23, 'ported': 240})
+# consistency-evidence: OK — 322 entries ({'ok': 322}), 34 rows, 0 dangling refs
 
 uv run --no-project python3 go_hive/scripts/verify_consistency_evidence.py --check
-# consistency-evidence: OK — 321 entries ({'ok': 321}), 34 rows, 0 dangling refs
+# consistency-evidence: OK — 322 entries ({'ok': 322}), 34 rows, 0 dangling refs
 ```
 
 主要证据文件：
