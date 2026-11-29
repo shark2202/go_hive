@@ -8166,7 +8166,7 @@
     },
     "/api/colonies/tools-index": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_tools.go:47.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_tools.go:49.",
         "operationId": "getApiColoniesToolsIndex",
         "responses": {
           "200": {
@@ -8198,7 +8198,7 @@
         "x-snapshot-endpoints": [
           "colonies_tools_index"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_colony_tools.go:47"
+        "x-source": "go_hive/go-hive/internal/server/routes_colony_tools.go:49"
       }
     },
     "/api/colonies/{colony_id}": {
@@ -8852,7 +8852,7 @@
     },
     "/api/colony/{colony_id}/tools": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_tools.go:50.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_tools.go:52.",
         "operationId": "getApiColonyByColonyIdTools",
         "parameters": [
           {
@@ -8895,10 +8895,10 @@
         "x-snapshot-endpoints": [
           "colony_tools_missing"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_colony_tools.go:50"
+        "x-source": "go_hive/go-hive/internal/server/routes_colony_tools.go:52"
       },
       "patch": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_tools.go:53.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_tools.go:55.",
         "operationId": "patchApiColonyByColonyIdTools",
         "parameters": [
           {
@@ -8924,7 +8924,7 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_colony_tools.go:53"
+        "x-source": "go_hive/go-hive/internal/server/routes_colony_tools.go:55"
       }
     },
     "/api/config/external-skills": {
@@ -29992,7 +29992,7 @@
     "sources": [
       {
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "24026da74b38963719398d5bde233d169611e3e41a32180a6d65d33952605fe4"
+        "sha256": "27e4aa75c888e786829c61aed7bc30a278ff4dfcd1cbacfb3af532e9d477c521"
       },
       {
         "path": "go_hive/contracts/api-responses/index.json",

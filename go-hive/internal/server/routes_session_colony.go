@@ -123,6 +123,10 @@ func handleLoadColony(w http.ResponseWriter, r *http.Request, deps SessionRouteD
 		return
 	}
 
+	// The bind succeeded: announce it once on the session bus, exactly where
+	// upstream's load_colony emits after its meta.json stamp.
+	publishWorkerColonyLoaded(session)
+
 	writeJSON(w, http.StatusOK, sessionToLiveDict(session))
 }
 

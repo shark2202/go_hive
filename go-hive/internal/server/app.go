@@ -375,8 +375,9 @@ func registerLiveRouteTables(mux *http.ServeMux, deps AppDeps) {
 		Reveal:  deps.Reveal,
 	})
 	RegisterColonyToolRoutes(mux, ColonyToolsDeps{
-		Home:    deps.Home,
-		Manager: deps.Manager,
+		Home:                      deps.Home,
+		Manager:                   deps.Manager,
+		PublishToolsConfigChanged: publishToolsConfigChanged,
 	})
 	RegisterQueenRoutes(mux, QueenRouteDeps{
 		Home:                deps.Home,
@@ -400,6 +401,9 @@ func registerLiveRouteTables(mux *http.ServeMux, deps AppDeps) {
 		// new allowlist; a session with no phase state or no MCP tools
 		// reports no refresh instead of a fabricated count.
 		RefreshSessionTools: RefreshQueenToolAllowlist,
+		// Every accepted PATCH/DELETE is broadcast on the global bus so other
+		// Tool Library windows editing the same queen silently refetch.
+		PublishToolsConfigChanged: publishToolsConfigChanged,
 	})
 	// Skills library + per-queen skill editing; the shared Skills page and
 	// queen profile call these routes directly.

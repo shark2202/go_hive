@@ -32,7 +32,7 @@
       {
         "id": "artifact:api-routes",
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "24026da74b38963719398d5bde233d169611e3e41a32180a6d65d33952605fe4",
+        "sha256": "27e4aa75c888e786829c61aed7bc30a278ff4dfcd1cbacfb3af532e9d477c521",
         "bytes": 134931
       },
       {
@@ -68,8 +68,8 @@
       {
         "id": "artifact:coverage-registry",
         "path": "go_hive/docs/coverage-registry.json",
-        "sha256": "9fd23f802ef8943a563c5474e49edf4f2c8a1f91d2a4c9e40035c104561ff0b0",
-        "bytes": 93427
+        "sha256": "5ba10200b2dcea83143abe05380c0278df2ad67bc91963c742322664158d5322",
+        "bytes": 93523
       },
       {
         "id": "artifact:integration-coverage",
@@ -133,14 +133,14 @@
     },
     "behavior": {
       "events": {
-        "emitter_missing": 13,
+        "emitter_missing": 11,
         "frontend_missing": 2,
         "go": 77,
         "go_const_only": 1,
         "go_only": 0,
         "missing_go_const": 0,
-        "partial": 13,
-        "ported": 63,
+        "partial": 11,
+        "ported": 65,
         "python": 77
       },
       "known_gaps": {
@@ -167,11 +167,11 @@
       },
       "test_mapping": {
         "directories": 22,
-        "go_tests": 7019,
+        "go_tests": 7027,
         "go_tests_no_parity_ref": 11,
         "mapped": 11,
         "missing": 0,
-        "parity_refs": 7615,
+        "parity_refs": 7630,
         "python_tests": 6217
       }
     }
@@ -4500,7 +4500,7 @@
       "reference": 77,
       "target": 77,
       "status": "partial",
-      "detail": "ported 63 · partial 13 · emitter missing 13 · frontend missing 2",
+      "detail": "ported 65 · partial 11 · emitter missing 11 · frontend missing 2",
       "source": "go_hive/docs/coverage-registry.json",
       "trace_id": "contract:events",
       "evidence_refs": [
@@ -4535,14 +4535,14 @@
       "ported": 239
     },
     "events": {
-      "emitter_missing": 13,
+      "emitter_missing": 11,
       "frontend_missing": 2,
       "go": 77,
       "go_const_only": 1,
       "go_only": 0,
       "missing_go_const": 0,
-      "partial": 13,
-      "ported": 63,
+      "partial": 11,
+      "ported": 65,
       "python": 77
     },
     "known_gaps": {
@@ -4569,11 +4569,11 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7019,
+      "go_tests": 7027,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7615,
+      "parity_refs": 7630,
       "python_tests": 6217
     },
     "coverage_registry_known_gaps": [
@@ -5006,7 +5006,7 @@
       "id": "artifact:api-routes",
       "kind": "artifact",
       "path": "go_hive/contracts/api-routes.json",
-      "sha256": "24026da74b38963719398d5bde233d169611e3e41a32180a6d65d33952605fe4",
+      "sha256": "27e4aa75c888e786829c61aed7bc30a278ff4dfcd1cbacfb3af532e9d477c521",
       "bytes": 134931
     },
     {
@@ -5048,8 +5048,8 @@
       "id": "artifact:coverage-registry",
       "kind": "artifact",
       "path": "go_hive/docs/coverage-registry.json",
-      "sha256": "9fd23f802ef8943a563c5474e49edf4f2c8a1f91d2a4c9e40035c104561ff0b0",
-      "bytes": 93427
+      "sha256": "5ba10200b2dcea83143abe05380c0278df2ad67bc91963c742322664158d5322",
+      "bytes": 93523
     },
     {
       "id": "artifact:integration-coverage",

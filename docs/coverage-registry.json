@@ -794,14 +794,14 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:141 (const); go_hive/go-hive/frontend/src/api/types.ts:315 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:141 (const); go_hive/go-hive/internal/server/tools_config_changed.go:27 (emitter); go_hive/go-hive/frontend/src/api/types.ts:315 (frontend)",
       "go_const": true,
-      "go_emitter": false,
+      "go_emitter": true,
       "id": "event:tools_config_changed",
       "name": "tools_config_changed",
-      "notes": "missing: Go emitter; 1 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=3",
+      "notes": "all three layers present; emitter sites=1; frontend refs=3",
       "owner": "eventbus",
-      "status": "partial",
+      "status": "ported",
       "upstream_anchor": "core/framework/host/event_bus.py:307 (TOOLS_CONFIG_CHANGED)"
     },
     {
@@ -890,14 +890,14 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:102 (const); go_hive/go-hive/frontend/src/api/types.ts:291 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:102 (const); go_hive/go-hive/internal/server/worker_colony_loaded.go:26 (emitter); go_hive/go-hive/frontend/src/api/types.ts:291 (frontend)",
       "go_const": true,
-      "go_emitter": false,
+      "go_emitter": true,
       "id": "event:worker_colony_loaded",
       "name": "worker_colony_loaded",
-      "notes": "missing: Go emitter; frontend refs=2",
+      "notes": "all three layers present; emitter sites=1; frontend refs=2",
       "owner": "eventbus",
-      "status": "partial",
+      "status": "ported",
       "upstream_anchor": "core/framework/host/event_bus.py:238 (WORKER_COLONY_LOADED)"
     },
     {
@@ -1067,7 +1067,7 @@
       "events": "30a7ef9f8b59cec03bd5a3d8b3afe9d3c0c5f5556b2f042293cabad46caf3e26",
       "phase": "8b3b20225a9b2818dd02f03f6bcb384b7e4b57c657ad5984756591ada1ac879b",
       "synthetic": "e5295c5906ffb92f4391da2250be3bdd24457d3e3a83109cdffb33a1ac7e2537",
-      "tests": "4e07095345e68c2eff0cfe956da3302cbad180ced2f4a840ca47618c38001788"
+      "tests": "c31b9c9072035e9145a35b3a03db75e65897a7a82d43f889f7f1538cf022e08d"
     },
     "note": "No wall-clock timestamp is emitted; reruns are byte-identical for identical inputs.",
     "upstream": [
@@ -1437,14 +1437,14 @@
   "schema_version": 1,
   "summary": {
     "events": {
-      "emitter_missing": 13,
+      "emitter_missing": 11,
       "frontend_missing": 2,
       "go": 77,
       "go_const_only": 1,
       "go_only": 0,
       "missing_go_const": 0,
-      "partial": 13,
-      "ported": 63,
+      "partial": 11,
+      "ported": 65,
       "python": 77
     },
     "known_gaps": {
@@ -1472,11 +1472,11 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7019,
+      "go_tests": 7027,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7615,
+      "parity_refs": 7630,
       "python_tests": 6217
     }
   },
@@ -1741,11 +1741,11 @@
       "go_packages": [
         "internal/server"
       ],
-      "go_tests": 1157,
+      "go_tests": 1165,
       "id": "tests:core/framework/server/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 1261,
+      "parity_refs": 1276,
       "path": "core/framework/server/tests",
       "python_tests": 293,
       "status": "mapped",
@@ -1771,7 +1771,7 @@
       "go_packages": [
         "internal"
       ],
-      "go_tests": 6988,
+      "go_tests": 6996,
       "id": "tests:core/tests",
       "notes": "cross-cutting aggregate; overlaps package rows",
       "owner": "qa",

@@ -31,16 +31,18 @@ type ColonyToolEntry struct {
 // used to refresh live colony runtimes; MCPCatalog is the registry snapshot
 // (nil means no registry is available yet, which the route reports as stale).
 type ColonyToolsDeps struct {
-	Home        hivehome.Home
-	Manager     *SessionManager
-	MCPCatalog  func() map[string][]map[string]any
-	Lifecycle   func(colonyID string) []map[string]any
-	Providers   func() map[string]string
-	Connected   func() []string
-	Publish     func(colonyID string)
-	AppVersion  func() string
-	Clock       func() time.Time
-	colonyGuard func(colonyID string) bool
+	Home       hivehome.Home
+	Manager    *SessionManager
+	MCPCatalog func() map[string][]map[string]any
+	Lifecycle  func(colonyID string) []map[string]any
+	Providers  func() map[string]string
+	Connected  func() []string
+	// PublishToolsConfigChanged broadcasts TOOLS_CONFIG_CHANGED on the global
+	// bus so other Tool Library tabs viewing this colony refetch.
+	PublishToolsConfigChanged func(scope, scopeID, action string)
+	AppVersion                func() string
+	Clock                     func() time.Time
+	colonyGuard               func(colonyID string) bool
 }
 
 func RegisterColonyToolRoutes(mux *http.ServeMux, deps ColonyToolsDeps) {
@@ -534,8 +536,8 @@ func handlePatchColonyTools(w http.ResponseWriter, r *http.Request, deps ColonyT
 			}
 		}
 	}
-	if deps.Publish != nil {
-		deps.Publish(colonyID)
+	if deps.PublishToolsConfigChanged != nil {
+		deps.PublishToolsConfigChanged("colony", colonyID, "update")
 	}
 
 	var enabledValue any
