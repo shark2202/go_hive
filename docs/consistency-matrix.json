@@ -68,8 +68,8 @@
       {
         "id": "artifact:coverage-registry",
         "path": "go_hive/docs/coverage-registry.json",
-        "sha256": "9c9c68153869e592fb0137d0858c0c23fe118b40b0a86a267a8e5c8e19b9b0dc",
-        "bytes": 93218
+        "sha256": "f93f46b87d1895fa9f349f5450d5e2a10ca8ff4290114cd9035685c653fba436",
+        "bytes": 93420
       },
       {
         "id": "artifact:integration-coverage",
@@ -133,14 +133,14 @@
     },
     "behavior": {
       "events": {
-        "emitter_missing": 20,
-        "frontend_missing": 3,
+        "emitter_missing": 18,
+        "frontend_missing": 2,
         "go": 77,
         "go_const_only": 1,
         "go_only": 0,
         "missing_go_const": 0,
-        "partial": 21,
-        "ported": 55,
+        "partial": 18,
+        "ported": 58,
         "python": 77
       },
       "known_gaps": {
@@ -160,19 +160,19 @@
         "prompt_only": 0
       },
       "synthetic_dispatch": {
-        "builder_only": 2,
-        "dispatch_port": 10,
-        "missing": 1,
+        "builder_only": 0,
+        "dispatch_port": 13,
+        "missing": 0,
         "total": 13
       },
       "test_mapping": {
         "directories": 22,
-        "go_tests": 6149,
+        "go_tests": 7016,
         "go_tests_no_parity_ref": 11,
         "mapped": 11,
         "missing": 0,
-        "parity_refs": 6376,
-        "python_tests": 6212
+        "parity_refs": 7611,
+        "python_tests": 6217
       }
     }
   },
@@ -4500,7 +4500,7 @@
       "reference": 77,
       "target": 77,
       "status": "partial",
-      "detail": "ported 55 · partial 21 · emitter missing 20 · frontend missing 3",
+      "detail": "ported 58 · partial 18 · emitter missing 18 · frontend missing 2",
       "source": "go_hive/docs/coverage-registry.json",
       "trace_id": "contract:events",
       "evidence_refs": [
@@ -4535,14 +4535,14 @@
       "ported": 239
     },
     "events": {
-      "emitter_missing": 20,
-      "frontend_missing": 3,
+      "emitter_missing": 18,
+      "frontend_missing": 2,
       "go": 77,
       "go_const_only": 1,
       "go_only": 0,
       "missing_go_const": 0,
-      "partial": 21,
-      "ported": 55,
+      "partial": 18,
+      "ported": 58,
       "python": 77
     },
     "known_gaps": {
@@ -4562,24 +4562,24 @@
       "prompt_only": 0
     },
     "synthetic_dispatch": {
-      "builder_only": 2,
-      "dispatch_port": 10,
-      "missing": 1,
+      "builder_only": 0,
+      "dispatch_port": 13,
+      "missing": 0,
       "total": 13
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 6149,
+      "go_tests": 7016,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 6376,
-      "python_tests": 6212
+      "parity_refs": 7611,
+      "python_tests": 6217
     },
     "coverage_registry_known_gaps": [
       {
         "commit": "f23550cb (merge 72e7ce0c)",
-        "go_anchor": "go_hive/go-hive/internal/agentloop/synthetic_tools.go:535",
+        "go_anchor": "go_hive/go-hive/internal/agentloop/synthetic_tools.go:548",
         "id": "gap:suggest_colony_dispatch",
         "lane": "colony-suggestion-dispatch",
         "notes": "Dispatch intercept, park reason, event payload and phase tool surface landed. The DM accept path still does not compact the source into a colony queen seed (separate open gap).",
@@ -4627,7 +4627,7 @@
       },
       {
         "commit": "de827224",
-        "go_anchor": "go_hive/go-hive/internal/cli/colony_worker_definition.go:38",
+        "go_anchor": "go_hive/go-hive/internal/cli/colony_worker_definition.go:39",
         "id": "gap:dm_fork_worker_surface",
         "lane": "",
         "notes": "fork_session_into_colony now refuses a source without a queen executor or registered queen node with a 503 before the colony directory is created. writeColonyFromSession snapshots the live queen surface into worker.json: tool snapshot, rendered skills catalog filtered for her phase, protocols prompt, allowlisted skill dirs, loop config, queen phase/id, tracker binding in input_data, and the handoff goal. The fork also persists source provenance (agent_path/agent_name, spawn lock, colony binding on the source record) and metadata.json source_session_id/worker spawned_at.",
@@ -4639,7 +4639,7 @@
       },
       {
         "commit": "f18d9e23 (merge 22170ab2)",
-        "go_anchor": "go_hive/go-hive/internal/colony/skills_surface.go:135",
+        "go_anchor": "go_hive/go-hive/internal/colony/skills_surface.go:159",
         "id": "gap:worker_skills_scope",
         "lane": "skills-worker-scope",
         "notes": "Worker surface now discovers framework/preset/user plus queen and colony scopes, with colony overriding same-name lower scopes.",
@@ -4651,7 +4651,7 @@
       },
       {
         "commit": "f18d9e23 (merge 22170ab2)",
-        "go_anchor": "go_hive/go-hive/internal/queen/profiles.go:143",
+        "go_anchor": "go_hive/go-hive/internal/queen/profiles.go:144",
         "id": "gap:queen_preset_defaults",
         "lane": "skills-worker-scope",
         "notes": "Role-default preset skills are applied when building the worker catalog.",
@@ -4663,7 +4663,7 @@
       },
       {
         "commit": "61acecb9 (merge 76c0835b)",
-        "go_anchor": "go_hive/go-hive/internal/server/chat_context_compacted.go:27",
+        "go_anchor": "go_hive/go-hive/internal/server/chat_context_compacted.go:31",
         "id": "gap:compaction_long_reflection",
         "lane": "memory-compaction-reflect",
         "notes": "The loop now computes the upstream payload and the session bus subscription runs one long reflection; proactive microcompaction emits nothing.",
@@ -4847,7 +4847,7 @@
     "coverage_registry": [
       {
         "commit": "f23550cb (merge 72e7ce0c)",
-        "go_anchor": "go_hive/go-hive/internal/agentloop/synthetic_tools.go:535",
+        "go_anchor": "go_hive/go-hive/internal/agentloop/synthetic_tools.go:548",
         "id": "gap:suggest_colony_dispatch",
         "lane": "colony-suggestion-dispatch",
         "notes": "Dispatch intercept, park reason, event payload and phase tool surface landed. The DM accept path still does not compact the source into a colony queen seed (separate open gap).",
@@ -4895,7 +4895,7 @@
       },
       {
         "commit": "de827224",
-        "go_anchor": "go_hive/go-hive/internal/cli/colony_worker_definition.go:38",
+        "go_anchor": "go_hive/go-hive/internal/cli/colony_worker_definition.go:39",
         "id": "gap:dm_fork_worker_surface",
         "lane": "",
         "notes": "fork_session_into_colony now refuses a source without a queen executor or registered queen node with a 503 before the colony directory is created. writeColonyFromSession snapshots the live queen surface into worker.json: tool snapshot, rendered skills catalog filtered for her phase, protocols prompt, allowlisted skill dirs, loop config, queen phase/id, tracker binding in input_data, and the handoff goal. The fork also persists source provenance (agent_path/agent_name, spawn lock, colony binding on the source record) and metadata.json source_session_id/worker spawned_at.",
@@ -4907,7 +4907,7 @@
       },
       {
         "commit": "f18d9e23 (merge 22170ab2)",
-        "go_anchor": "go_hive/go-hive/internal/colony/skills_surface.go:135",
+        "go_anchor": "go_hive/go-hive/internal/colony/skills_surface.go:159",
         "id": "gap:worker_skills_scope",
         "lane": "skills-worker-scope",
         "notes": "Worker surface now discovers framework/preset/user plus queen and colony scopes, with colony overriding same-name lower scopes.",
@@ -4919,7 +4919,7 @@
       },
       {
         "commit": "f18d9e23 (merge 22170ab2)",
-        "go_anchor": "go_hive/go-hive/internal/queen/profiles.go:143",
+        "go_anchor": "go_hive/go-hive/internal/queen/profiles.go:144",
         "id": "gap:queen_preset_defaults",
         "lane": "skills-worker-scope",
         "notes": "Role-default preset skills are applied when building the worker catalog.",
@@ -4931,7 +4931,7 @@
       },
       {
         "commit": "61acecb9 (merge 76c0835b)",
-        "go_anchor": "go_hive/go-hive/internal/server/chat_context_compacted.go:27",
+        "go_anchor": "go_hive/go-hive/internal/server/chat_context_compacted.go:31",
         "id": "gap:compaction_long_reflection",
         "lane": "memory-compaction-reflect",
         "notes": "The loop now computes the upstream payload and the session bus subscription runs one long reflection; proactive microcompaction emits nothing.",
@@ -5048,8 +5048,8 @@
       "id": "artifact:coverage-registry",
       "kind": "artifact",
       "path": "go_hive/docs/coverage-registry.json",
-      "sha256": "9c9c68153869e592fb0137d0858c0c23fe118b40b0a86a267a8e5c8e19b9b0dc",
-      "bytes": 93218
+      "sha256": "f93f46b87d1895fa9f349f5450d5e2a10ca8ff4290114cd9035685c653fba436",
+      "bytes": 93420
     },
     {
       "id": "artifact:integration-coverage",

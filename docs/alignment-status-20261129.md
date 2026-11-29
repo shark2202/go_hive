@@ -1,10 +1,10 @@
 # go_hive ↔ Hive 对齐状态报告（2026-11-29）
 
-> 快照：HEAD `6feba2951` · 日期：2026-11-29
-> 口径：以生成物（`consistency-matrix.json`、`contracts/*.json`）为准；本次复算了证据链与一致性矩阵门禁，**未重跑** `make ci` / `parity` / e2e 全套。
+> 快照：HEAD `867fea48d` · 日期：2026-11-29
+> 口径：以生成物（`consistency-matrix.json`、`contracts/*.json`）为准；本次复算了证据链、coverage registry 与一致性矩阵门禁，**未重跑** `make ci` / `parity` / e2e 全套。工作区仍有与本报告无关的未提交文件，生成物来自当前树，不等同于干净 HEAD 的 full gate。
 > 性质：状态报告，不是等价证明。生成物与本文冲突时，以生成物为准。
 >
-> **核验记录（2026-11-29，HEAD `6feba2951`）**：已运行 `make -C go_hive/go-hive consistency-matrix-check`（RC=0）与 `uv run --no-project python3 go_hive/scripts/verify_consistency_evidence.py --check`（RC=0），输出均为 `321 entries / 34 rows / 0 dangling refs`；`INV-TOOL-01.current` 已改用 `statistics.live_recheck`。本文未重跑 full CI / parity / e2e；第 4 节的 57 项、SSE 53/53、并发 50/50 等是既有实跑引用，不是本次 HEAD 复算。
+> **核验记录（2026-11-29，HEAD `867fea48d`）**：已运行 `gen_coverage_registry.py --check`（RC=0）、`make -C go_hive/go-hive consistency-matrix-check`（RC=0）与 `verify_consistency_evidence.py --check`（RC=0）；当前矩阵为 321 entries / 34 rows / 0 dangling refs。本文未重跑 full CI / parity / e2e；第 4 节的 57 项、SSE 53/53、并发 50/50 等是既有实跑引用，不是本次 HEAD 复算。
 
 ---
 
@@ -14,7 +14,7 @@
 
 - 对外硬不变量 **12 条中只有 2 条 `aligned`**（CLI、静态提示词），**8 条 `partial`**，**2 条 `not_frozen`**。
 - 默认可观察路径大体对齐：HTTP 有效缺失 0、CLI 74/74、内置 Skill 逐字节一致、MCP 默认裸名一致、SSE 帧 42/42、迁移 v1/v2/v3 通过。
-- 剩余缺口集中在四类：**事件 emitter（20）**、**env 解析（6）**、**configuration 的 mcp 4 键**、**工具 live 面与存储生命周期 F1–F8**。
+- 剩余缺口集中在四类：**事件 emitter（18）**、**env 解析（6）**、**configuration 的 mcp 4 键**、**工具 live 面与存储生命周期 F1–F8**。
 - **行为等价尚未成立**：一致性矩阵自述 behavior 轴 “execution is not re-run by this generator”，只有少量概念流场景有双侧实跑。
 - **证据链本身是干净的**：321/321 证据 OK、34 行、0 悬空引用，`consistency-matrix-check` 通过。这只证明“账本自洽”，不证明“实现等价”。
 
@@ -46,7 +46,7 @@
 | HTTP API | Python 222 / Go 226；有效缺失 **0**；method mismatch **0**；1 条由 alias 服务；Go 扩展 5 条 | 基本对齐（带登记扩展） |
 | CLI | 74/74 路径；probe drift 0；text diff 0 | **aligned** |
 | 内置 Skill | 25 文件逐字节一致（229,354 B） | **aligned** |
-| SSE / WS 事件 | 事件名 77/77；ported 55、partial 21；emitter missing 20；frontend missing 3 | **partial** |
+| SSE / WS 事件 | 事件名 77/77；ported 58、partial 18；emitter missing 18；frontend missing 2 | **partial** |
 | 工具定义 | Python 59 / Go 149；shared 46；Python-only 13；Go-only 103 | **partial** |
 | env | Python 90 / Go 127；common 84；Python-only 6；Go-only 43；parse 差异 6 | **partial** |
 | configuration.json | 137 键 / 22 sections；aligned 131、go_only 4、go_partial 1、unread 1 | **partial** |
@@ -73,12 +73,12 @@
 
 ### 3.2 事件面（WS / SSE）
 
-- 事件类型 77/77 存在；ported 55、partial 21。
-- **20 个事件只有 Go 常量、没有生产 emitter**：
+- 事件类型 77/77 存在；ported 58、partial 18。
+- **18 个事件只有 Go 常量、没有生产 emitter**：
 
-  `context_compaction_started`、`credential_provider_connected`、`credential_provider_disconnected`、`credentials_required`、`crm_changed`、`execution_resurrected`、`goal_achieved`、`missed_triggers`、`session_snapshot`、`skill_install_requested`、`state_conflict`、`stream_started`、`stream_stopped`、`task_list_reattach_mismatch`、`task_list_reset`、`tool_catalog_refreshed`、`tools_config_changed`、`trigger_available`、`trigger_removed`、`worker_colony_loaded`
+  `credential_provider_connected`、`credential_provider_disconnected`、`credentials_required`、`crm_changed`、`execution_resurrected`、`goal_achieved`、`missed_triggers`、`session_snapshot`、`skill_install_requested`、`state_conflict`、`stream_started`、`stream_stopped`、`task_list_reattach_mismatch`、`task_list_reset`、`tool_catalog_refreshed`、`tools_config_changed`、`trigger_available`、`worker_colony_loaded`
 
-- **3 个事件无前端 handler**：`execution_resurrected`、`payment_required`、`tool_call_replay_detected`。
+- **2 个事件无前端 handler**：`execution_resurrected`、`tool_call_replay_detected`。
 - `phase_gates.port_ungated = 24`：24 个 phase 工具未经过闸门；`phase_gates.missing = 1`。
 - 不能按“事件常量存在”算对齐；必须同时有 emitter 与消费方。
 - 证据：`go_hive/docs/coverage-registry.json`、`go_hive/docs/sse-payload-parity.md`。
@@ -200,7 +200,7 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 - 迁移 v1/v2/v3 每 slot 57 项 PASS；Go 写 → 旧二进制读回无写入。
 - judge J2、memory notes 1.0.15 全族、崩溃恢复 7/7、SSE 53/53（订阅投递，不等于帧级 42/42）、并发 50/50 已有实跑证据。
 - coverage registry 的 11 条 known gaps 全部 `fixed`、`open = 0`。
-- 测试映射：6,376 条 parity refs、0 missing；6,149 个 Go 测试中 11 个无 parity ref。
+- 测试映射：7,611 条 parity refs、0 missing；7,016 个 Go 测试中 11 个无 parity ref。
 
 ---
 
@@ -227,7 +227,7 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 
 | 优先级 | 事项 | 验收 |
 |---|---|---|
-| **P0** | 20 个事件的 emitter 或逐条登记为“无副作用常量” | `events.emitter_missing` 归零或全部带例外 |
+| **P0** | 18 个事件的 emitter 或逐条登记为“无副作用常量” | `events.emitter_missing` 归零或全部带例外 |
 | **P0** | 6 个 env 解析差异 | 每个变量有双侧差分用例，归一化输出 diff 0 |
 | **P0** | configuration mcp 4 键 + channels go_partial + created_at unread | 逐项决定保留/移植/登记 |
 | **P1** | 工具 live 缺口（13 python-only、7 未捕获） | 每个工具有可用性判定与证据 |

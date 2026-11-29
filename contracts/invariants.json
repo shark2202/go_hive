@@ -55,7 +55,7 @@
       "observable": ["client", "ws", "sse"],
       "rule": "事件类型名及其字段、SSE data 帧、心跳、types 过滤和背压语义必须与上游一致；缺 emitter 或前端 handler 必须登记。",
       "status": "partial",
-      "current": "事件 77/77；ported 55、partial 21、emitter missing 20、frontend missing 3；phase_gates.port_ungated 24。",
+      "current": "事件 77/77；ported 58、partial 18、emitter missing 18、frontend missing 2；phase_gates.port_ungated 24。",
       "evidence": [
         {"path": "go_hive/docs/coverage-registry.json", "kind": "contract", "selector": "summary.events"},
         {"path": "go_hive/docs/sse-payload-parity.md", "kind": "report"},

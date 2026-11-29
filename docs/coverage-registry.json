@@ -14,7 +14,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:54 (const); go_hive/go-hive/internal/eventbus/emit.go:324 (emitter); go_hive/go-hive/frontend/src/api/types.ts:271 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:54 (const); go_hive/go-hive/internal/eventbus/emit.go:324 (emitter); go_hive/go-hive/frontend/src/api/types.ts:274 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:client_input_committed",
@@ -26,7 +26,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:53 (const); go_hive/go-hive/internal/colony/seed.go:74 (emitter); go_hive/go-hive/frontend/src/api/types.ts:270 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:53 (const); go_hive/go-hive/internal/colony/seed.go:74 (emitter); go_hive/go-hive/frontend/src/api/types.ts:273 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:client_input_received",
@@ -38,7 +38,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:52 (const); go_hive/go-hive/internal/eventbus/emit.go:304 (emitter); go_hive/go-hive/frontend/src/api/types.ts:269 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:52 (const); go_hive/go-hive/internal/eventbus/emit.go:304 (emitter); go_hive/go-hive/frontend/src/api/types.ts:272 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:client_input_requested",
@@ -50,7 +50,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:50 (const); go_hive/go-hive/internal/eventbus/emit.go:277 (emitter); go_hive/go-hive/frontend/src/api/types.ts:268 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:50 (const); go_hive/go-hive/internal/eventbus/emit.go:277 (emitter); go_hive/go-hive/frontend/src/api/types.ts:271 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:client_output_delta",
@@ -62,7 +62,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:51 (const); go_hive/go-hive/internal/eventbus/emit.go:289 (emitter); go_hive/go-hive/frontend/src/api/types.ts:264 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:51 (const); go_hive/go-hive/internal/eventbus/emit.go:289 (emitter); go_hive/go-hive/frontend/src/api/types.ts:267 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:client_reasoning",
@@ -74,7 +74,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:103 (const); go_hive/go-hive/internal/cli/loader.go:874 (emitter); go_hive/go-hive/frontend/src/api/types.ts:289 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:103 (const); go_hive/go-hive/internal/cli/loader.go:839 (emitter); go_hive/go-hive/frontend/src/api/types.ts:292 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:colony_created",
@@ -86,7 +86,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:56 (const); go_hive/go-hive/internal/eventbus/emit.go:358 (emitter); go_hive/go-hive/frontend/src/api/types.ts:273 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:56 (const); go_hive/go-hive/internal/eventbus/emit.go:358 (emitter); go_hive/go-hive/frontend/src/api/types.ts:276 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:colony_suggestion_requested",
@@ -98,7 +98,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:24 (const); go_hive/go-hive/internal/eventbus/emit.go:126 (emitter); go_hive/go-hive/frontend/src/api/types.ts:255 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:24 (const); go_hive/go-hive/internal/eventbus/emit.go:126 (emitter); go_hive/go-hive/frontend/src/api/types.ts:258 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:constraint_violation",
@@ -110,7 +110,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:91 (const); go_hive/go-hive/internal/server/chat_context_compacted.go:47 (emitter); go_hive/go-hive/frontend/src/api/types.ts:283 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:91 (const); go_hive/go-hive/internal/server/chat_context_compacted.go:69 (emitter); go_hive/go-hive/frontend/src/api/types.ts:286 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:context_compacted",
@@ -122,19 +122,19 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:90 (const); go_hive/go-hive/frontend/src/api/types.ts:282 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:90 (const); go_hive/go-hive/internal/server/chat_context_compacted.go:51 (emitter); go_hive/go-hive/frontend/src/api/types.ts:285 (frontend)",
       "go_const": true,
-      "go_emitter": false,
+      "go_emitter": true,
       "id": "event:context_compaction_started",
       "name": "context_compaction_started",
-      "notes": "missing: Go emitter; frontend refs=3",
+      "notes": "all three layers present; emitter sites=1; frontend refs=3",
       "owner": "eventbus",
-      "status": "partial",
+      "status": "ported",
       "upstream_anchor": "core/framework/host/event_bus.py:221 (CONTEXT_COMPACTION_STARTED)"
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:92 (const); go_hive/go-hive/internal/server/chat_turn_emitter.go:157 (emitter); go_hive/go-hive/frontend/src/api/types.ts:284 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:92 (const); go_hive/go-hive/internal/server/chat_turn_emitter.go:162 (emitter); go_hive/go-hive/frontend/src/api/types.ts:287 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:context_usage_updated",
@@ -146,43 +146,43 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:138 (const); go_hive/go-hive/frontend/src/api/types.ts:309 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:138 (const); go_hive/go-hive/frontend/src/api/types.ts:312 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:credential_provider_connected",
       "name": "credential_provider_connected",
-      "notes": "missing: Go emitter; 1 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=4",
+      "notes": "missing: Go emitter; 2 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=4",
       "owner": "eventbus",
       "status": "partial",
       "upstream_anchor": "core/framework/host/event_bus.py:304 (CREDENTIAL_PROVIDER_CONNECTED)"
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:139 (const); go_hive/go-hive/frontend/src/api/types.ts:310 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:139 (const); go_hive/go-hive/frontend/src/api/types.ts:313 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:credential_provider_disconnected",
       "name": "credential_provider_disconnected",
-      "notes": "missing: Go emitter; 1 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=5",
+      "notes": "missing: Go emitter; 2 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=5",
       "owner": "eventbus",
       "status": "partial",
       "upstream_anchor": "core/framework/host/event_bus.py:305 (CREDENTIAL_PROVIDER_DISCONNECTED)"
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:104 (const); go_hive/go-hive/frontend/src/api/types.ts:290 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:104 (const); go_hive/go-hive/frontend/src/api/types.ts:293 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:credentials_required",
       "name": "credentials_required",
-      "notes": "missing: Go emitter; frontend refs=6",
+      "notes": "missing: Go emitter; 1 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=6",
       "owner": "eventbus",
       "status": "partial",
       "upstream_anchor": "core/framework/host/event_bus.py:244 (CREDENTIALS_REQUIRED)"
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:142 (const); go_hive/go-hive/frontend/src/api/types.ts:313 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:142 (const); go_hive/go-hive/frontend/src/api/types.ts:316 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:crm_changed",
@@ -194,7 +194,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:97 (const); go_hive/go-hive/internal/colony/improvement.go:155 (emitter); go_hive/go-hive/frontend/src/api/models.ts:3 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:97 (const); go_hive/go-hive/internal/colony/improvement.go:153 (emitter); go_hive/go-hive/frontend/src/api/models.ts:3 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:custom",
@@ -206,7 +206,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:99 (const); go_hive/go-hive/internal/colony/worker_escalation.go:48 (emitter); go_hive/go-hive/frontend/src/api/types.ts:287 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:99 (const); go_hive/go-hive/internal/colony/worker_escalation.go:48 (emitter); go_hive/go-hive/frontend/src/api/types.ts:290 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:escalation_requested",
@@ -218,7 +218,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:7 (const); go_hive/go-hive/internal/colony/run.go:480 (emitter); go_hive/go-hive/frontend/src/api/types.ts:247 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:7 (const); go_hive/go-hive/internal/colony/run.go:493 (emitter); go_hive/go-hive/frontend/src/api/types.ts:247 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:execution_completed",
@@ -230,7 +230,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:8 (const); go_hive/go-hive/internal/colony/run.go:482 (emitter); go_hive/go-hive/frontend/src/api/types.ts:248 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:8 (const); go_hive/go-hive/internal/colony/run.go:495 (emitter); go_hive/go-hive/frontend/src/api/types.ts:248 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:execution_failed",
@@ -278,7 +278,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:6 (const); go_hive/go-hive/internal/colony/run.go:461 (emitter); go_hive/go-hive/frontend/src/api/types.ts:246 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:6 (const); go_hive/go-hive/internal/colony/run.go:474 (emitter); go_hive/go-hive/frontend/src/api/types.ts:246 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:execution_started",
@@ -290,7 +290,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:23 (const); go_hive/go-hive/frontend/src/api/types.ts:254 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:23 (const); go_hive/go-hive/frontend/src/api/types.ts:257 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:goal_achieved",
@@ -302,7 +302,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:22 (const); go_hive/go-hive/internal/eventbus/emit.go:117 (emitter); go_hive/go-hive/frontend/src/api/types.ts:253 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:22 (const); go_hive/go-hive/internal/eventbus/emit.go:117 (emitter); go_hive/go-hive/frontend/src/api/types.ts:256 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:goal_progress",
@@ -314,7 +314,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:68 (const); go_hive/go-hive/internal/eventbus/emit.go:398 (emitter); go_hive/go-hive/frontend/src/api/types.ts:280 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:68 (const); go_hive/go-hive/internal/eventbus/emit.go:398 (emitter); go_hive/go-hive/frontend/src/api/types.ts:283 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:judge_verdict",
@@ -326,7 +326,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:40 (const); go_hive/go-hive/internal/eventbus/emit.go:195 (emitter); go_hive/go-hive/frontend/src/api/types.ts:263 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:40 (const); go_hive/go-hive/internal/eventbus/emit.go:195 (emitter); go_hive/go-hive/frontend/src/api/types.ts:266 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:llm_reasoning_delta",
@@ -338,7 +338,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:39 (const); go_hive/go-hive/internal/eventbus/emit.go:176 (emitter); go_hive/go-hive/frontend/src/api/types.ts:262 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:39 (const); go_hive/go-hive/internal/eventbus/emit.go:176 (emitter); go_hive/go-hive/frontend/src/api/types.ts:265 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:llm_text_delta",
@@ -350,7 +350,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:41 (const); go_hive/go-hive/internal/eventbus/emit.go:240 (emitter); go_hive/go-hive/frontend/src/api/types.ts:265 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:41 (const); go_hive/go-hive/internal/eventbus/emit.go:240 (emitter); go_hive/go-hive/frontend/src/api/types.ts:268 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:llm_turn_complete",
@@ -362,7 +362,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:78 (const); go_hive/go-hive/internal/eventbus/bus.go:181 (emitter); go_hive/go-hive/frontend/src/api/types.ts:322 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:78 (const); go_hive/go-hive/internal/eventbus/bus.go:181 (emitter); go_hive/go-hive/frontend/src/api/types.ts:325 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:loop_state_changed",
@@ -374,7 +374,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:124 (const); go_hive/go-hive/frontend/src/pages/colony-chat.tsx:2327 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:124 (const); go_hive/go-hive/frontend/src/pages/colony-chat.tsx:2435 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:missed_triggers",
@@ -386,7 +386,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:63 (const); go_hive/go-hive/internal/eventbus/emit.go:390 (emitter); go_hive/go-hive/frontend/src/api/types.ts:277 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:63 (const); go_hive/go-hive/internal/eventbus/emit.go:390 (emitter); go_hive/go-hive/frontend/src/api/types.ts:280 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:node_input_blocked",
@@ -398,7 +398,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:62 (const); go_hive/go-hive/internal/eventbus/emit.go:366 (emitter); go_hive/go-hive/frontend/src/api/types.ts:276 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:62 (const); go_hive/go-hive/internal/eventbus/emit.go:366 (emitter); go_hive/go-hive/frontend/src/api/types.ts:279 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:node_internal_output",
@@ -410,7 +410,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:35 (const); go_hive/go-hive/internal/eventbus/emit.go:168 (emitter); go_hive/go-hive/frontend/src/api/types.ts:260 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:35 (const); go_hive/go-hive/internal/eventbus/emit.go:168 (emitter); go_hive/go-hive/frontend/src/api/types.ts:263 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:node_loop_completed",
@@ -422,7 +422,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:34 (const); go_hive/go-hive/internal/eventbus/emit.go:160 (emitter); go_hive/go-hive/frontend/src/api/types.ts:259 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:34 (const); go_hive/go-hive/internal/eventbus/emit.go:160 (emitter); go_hive/go-hive/frontend/src/api/types.ts:262 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:node_loop_iteration",
@@ -434,7 +434,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:33 (const); go_hive/go-hive/internal/eventbus/emit.go:148 (emitter); go_hive/go-hive/frontend/src/api/types.ts:258 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:33 (const); go_hive/go-hive/internal/eventbus/emit.go:148 (emitter); go_hive/go-hive/frontend/src/api/types.ts:261 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:node_loop_started",
@@ -446,7 +446,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:70 (const); go_hive/go-hive/internal/eventbus/emit.go:411 (emitter); go_hive/go-hive/frontend/src/api/types.ts:281 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:70 (const); go_hive/go-hive/internal/eventbus/emit.go:411 (emitter); go_hive/go-hive/frontend/src/api/types.ts:284 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:node_retry",
@@ -458,19 +458,19 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:64 (const); go_hive/go-hive/internal/eventbus/emit.go:374 (emitter); go_hive/go-hive/frontend/src/api/types.ts:278 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:64 (const); go_hive/go-hive/internal/colony/worker_doom_loop.go:79 (emitter); go_hive/go-hive/frontend/src/api/types.ts:281 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:node_stalled",
       "name": "node_stalled",
-      "notes": "all three layers present; emitter sites=1; frontend refs=1",
+      "notes": "all three layers present; emitter sites=2; frontend refs=1",
       "owner": "eventbus",
       "status": "ported",
       "upstream_anchor": "core/framework/host/event_bus.py:190 (NODE_STALLED)"
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:65 (const); go_hive/go-hive/internal/colony/worker_doom_loop.go:41 (emitter); go_hive/go-hive/frontend/src/api/types.ts:279 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:65 (const); go_hive/go-hive/internal/colony/worker_doom_loop.go:44 (emitter); go_hive/go-hive/frontend/src/api/types.ts:282 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:node_tool_doom_loop",
@@ -481,32 +481,32 @@
       "upstream_anchor": "core/framework/host/event_bus.py:191 (NODE_TOOL_DOOM_LOOP)"
     },
     {
-      "frontend_handler": false,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:14 (const); go_hive/go-hive/internal/eventbus/emit.go:107 (emitter)",
+      "frontend_handler": true,
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:14 (const); go_hive/go-hive/internal/eventbus/emit.go:107 (emitter); go_hive/go-hive/frontend/src/api/types.ts:253 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:payment_required",
       "name": "payment_required",
-      "notes": "missing: frontend handler; emitter sites=1",
+      "notes": "all three layers present; emitter sites=1; frontend refs=11",
       "owner": "eventbus",
-      "status": "partial",
+      "status": "ported",
       "upstream_anchor": "core/framework/host/event_bus.py:117 (PAYMENT_REQUIRED)"
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:113 (const); go_hive/go-hive/internal/server/session_start_events.go:63 (emitter); go_hive/go-hive/frontend/src/api/types.ts:302 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:113 (const); go_hive/go-hive/internal/server/routes_queens_sessions.go:73 (emitter); go_hive/go-hive/frontend/src/api/types.ts:305 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:queen_identity_selected",
       "name": "queen_identity_selected",
-      "notes": "all three layers present; emitter sites=1; frontend refs=4",
+      "notes": "all three layers present; emitter sites=2; frontend refs=4",
       "owner": "eventbus",
       "status": "ported",
       "upstream_anchor": "core/framework/host/event_bus.py:258 (QUEEN_IDENTITY_SELECTED)"
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:111 (const); go_hive/go-hive/internal/server/queen_phase_state.go:238 (emitter); go_hive/go-hive/frontend/src/api/types.ts:291 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:111 (const); go_hive/go-hive/internal/server/queen_phase_state.go:238 (emitter); go_hive/go-hive/frontend/src/api/types.ts:294 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:queen_phase_changed",
@@ -518,7 +518,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:80 (const); go_hive/go-hive/internal/eventbus/emit.go:473 (emitter); go_hive/go-hive/frontend/src/api/types.ts:320 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:80 (const); go_hive/go-hive/internal/eventbus/emit.go:473 (emitter); go_hive/go-hive/frontend/src/api/types.ts:323 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:reminder_injected",
@@ -530,7 +530,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:107 (const); go_hive/go-hive/internal/server/session_fork_handoff.go:284 (emitter); go_hive/go-hive/frontend/src/api/types.ts:314 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:107 (const); go_hive/go-hive/internal/server/session_fork_handoff.go:304 (emitter); go_hive/go-hive/frontend/src/api/types.ts:317 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:session_forked",
@@ -542,7 +542,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:135 (const); go_hive/go-hive/frontend/src/api/types.ts:308 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:135 (const); go_hive/go-hive/frontend/src/api/types.ts:311 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:session_snapshot",
@@ -554,7 +554,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:109 (const); go_hive/go-hive/internal/server/session_titles.go:256 (emitter); go_hive/go-hive/frontend/src/api/types.ts:315 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:109 (const); go_hive/go-hive/internal/server/session_titles.go:256 (emitter); go_hive/go-hive/frontend/src/api/types.ts:318 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:session_title_updated",
@@ -566,7 +566,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:58 (const); go_hive/go-hive/internal/server/routes_skills.go:1311 (emitter); go_hive/go-hive/frontend/src/api/types.ts:275 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:58 (const); go_hive/go-hive/internal/server/routes_skills.go:1311 (emitter); go_hive/go-hive/frontend/src/api/types.ts:278 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:skill_install_decided",
@@ -578,19 +578,19 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:57 (const); go_hive/go-hive/frontend/src/api/types.ts:274 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:57 (const); go_hive/go-hive/frontend/src/api/types.ts:277 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:skill_install_requested",
       "name": "skill_install_requested",
-      "notes": "missing: Go emitter; frontend refs=3",
+      "notes": "missing: Go emitter; 1 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=3",
       "owner": "eventbus",
       "status": "partial",
       "upstream_anchor": "core/framework/host/event_bus.py:182 (SKILL_INSTALL_REQUESTED)"
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:17 (const); go_hive/go-hive/internal/eventbus/emit.go:136 (emitter); go_hive/go-hive/frontend/src/api/types.ts:251 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:17 (const); go_hive/go-hive/internal/eventbus/emit.go:136 (emitter); go_hive/go-hive/frontend/src/api/types.ts:254 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:state_changed",
@@ -602,7 +602,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:18 (const); go_hive/go-hive/frontend/src/api/types.ts:252 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:18 (const); go_hive/go-hive/frontend/src/api/types.ts:255 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:state_conflict",
@@ -614,7 +614,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:74 (const); go_hive/go-hive/internal/eventbus/emit.go:434 (emitter); go_hive/go-hive/frontend/src/api/types.ts:318 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:74 (const); go_hive/go-hive/internal/eventbus/emit.go:434 (emitter); go_hive/go-hive/frontend/src/api/types.ts:321 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:stream_inactive",
@@ -626,7 +626,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:75 (const); go_hive/go-hive/internal/eventbus/emit.go:462 (emitter); go_hive/go-hive/frontend/src/api/types.ts:319 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:75 (const); go_hive/go-hive/internal/eventbus/emit.go:462 (emitter); go_hive/go-hive/frontend/src/api/types.ts:322 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:stream_nudge_sent",
@@ -638,7 +638,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:28 (const); go_hive/go-hive/frontend/src/api/types.ts:256 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:28 (const); go_hive/go-hive/frontend/src/api/types.ts:259 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:stream_started",
@@ -650,7 +650,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:29 (const); go_hive/go-hive/frontend/src/api/types.ts:257 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:29 (const); go_hive/go-hive/frontend/src/api/types.ts:260 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:stream_stopped",
@@ -662,7 +662,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:73 (const); go_hive/go-hive/internal/eventbus/emit.go:423 (emitter); go_hive/go-hive/frontend/src/api/types.ts:317 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:73 (const); go_hive/go-hive/internal/eventbus/emit.go:423 (emitter); go_hive/go-hive/frontend/src/api/types.ts:320 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:stream_ttft_exceeded",
@@ -674,19 +674,19 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:115 (const); go_hive/go-hive/internal/colony/playbook_notify.go:45 (emitter); go_hive/go-hive/frontend/src/api/types.ts:293 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:115 (const); go_hive/go-hive/internal/colony/playbook_notify.go:45 (emitter); go_hive/go-hive/frontend/src/api/types.ts:296 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:subagent_report",
       "name": "subagent_report",
-      "notes": "all three layers present; emitter sites=4; frontend refs=3",
+      "notes": "all three layers present; emitter sites=3; frontend refs=3",
       "owner": "eventbus",
       "status": "ported",
       "upstream_anchor": "core/framework/host/event_bus.py:261 (SUBAGENT_REPORT)"
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:128 (const); go_hive/go-hive/internal/tasks/events.go:123 (emitter); go_hive/go-hive/frontend/src/api/types.ts:303 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:128 (const); go_hive/go-hive/internal/tasks/events.go:123 (emitter); go_hive/go-hive/frontend/src/api/types.ts:306 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:task_created",
@@ -698,7 +698,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:130 (const); go_hive/go-hive/internal/tasks/events.go:160 (emitter); go_hive/go-hive/frontend/src/api/types.ts:305 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:130 (const); go_hive/go-hive/internal/tasks/events.go:160 (emitter); go_hive/go-hive/frontend/src/api/types.ts:308 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:task_deleted",
@@ -710,7 +710,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:132 (const); go_hive/go-hive/frontend/src/api/types.ts:307 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:132 (const); go_hive/go-hive/frontend/src/api/types.ts:310 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:task_list_reattach_mismatch",
@@ -722,7 +722,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:131 (const); go_hive/go-hive/frontend/src/api/types.ts:306 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:131 (const); go_hive/go-hive/frontend/src/api/types.ts:309 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:task_list_reset",
@@ -746,7 +746,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:46 (const); go_hive/go-hive/internal/eventbus/bus.go:209 (emitter); go_hive/go-hive/frontend/src/api/types.ts:267 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:46 (const); go_hive/go-hive/internal/eventbus/bus.go:209 (emitter); go_hive/go-hive/frontend/src/api/types.ts:270 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:tool_call_completed",
@@ -770,7 +770,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:45 (const); go_hive/go-hive/internal/eventbus/bus.go:201 (emitter); go_hive/go-hive/frontend/src/api/types.ts:266 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:45 (const); go_hive/go-hive/internal/eventbus/bus.go:201 (emitter); go_hive/go-hive/frontend/src/api/types.ts:269 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:tool_call_started",
@@ -782,19 +782,19 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:140 (const); go_hive/go-hive/frontend/src/api/types.ts:311 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:140 (const); go_hive/go-hive/frontend/src/api/types.ts:314 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:tool_catalog_refreshed",
       "name": "tool_catalog_refreshed",
-      "notes": "missing: Go emitter; 2 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=4",
+      "notes": "missing: Go emitter; 3 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=4",
       "owner": "eventbus",
       "status": "partial",
       "upstream_anchor": "core/framework/host/event_bus.py:306 (TOOL_CATALOG_REFRESHED)"
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:141 (const); go_hive/go-hive/frontend/src/api/types.ts:312 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:141 (const); go_hive/go-hive/frontend/src/api/types.ts:315 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:tools_config_changed",
@@ -806,7 +806,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:119 (const); go_hive/go-hive/internal/server/queen_lifecycle_triggers.go:243 (emitter); go_hive/go-hive/frontend/src/api/types.ts:297 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:119 (const); go_hive/go-hive/internal/server/queen_lifecycle_triggers.go:259 (emitter); go_hive/go-hive/frontend/src/api/types.ts:300 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:trigger_activated",
@@ -818,19 +818,19 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:118 (const); go_hive/go-hive/frontend/src/api/types.ts:296 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:118 (const); go_hive/go-hive/frontend/src/api/types.ts:299 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:trigger_available",
       "name": "trigger_available",
-      "notes": "missing: Go emitter; 1 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=3",
+      "notes": "missing: Go emitter; 2 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=3",
       "owner": "eventbus",
       "status": "partial",
       "upstream_anchor": "core/framework/host/event_bus.py:264 (TRIGGER_AVAILABLE)"
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:120 (const); go_hive/go-hive/internal/server/queen_lifecycle_triggers.go:202 (emitter); go_hive/go-hive/frontend/src/api/types.ts:298 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:120 (const); go_hive/go-hive/internal/server/queen_lifecycle_triggers.go:218 (emitter); go_hive/go-hive/frontend/src/api/types.ts:301 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:trigger_deactivated",
@@ -842,7 +842,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:121 (const); go_hive/go-hive/internal/server/trigger_runtime.go:172 (emitter); go_hive/go-hive/frontend/src/api/types.ts:299 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:121 (const); go_hive/go-hive/internal/server/trigger_runtime.go:172 (emitter); go_hive/go-hive/frontend/src/api/types.ts:302 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:trigger_fired",
@@ -854,19 +854,19 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:122 (const); go_hive/go-hive/frontend/src/api/types.ts:300 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:122 (const); go_hive/go-hive/internal/server/trigger_runtime.go:265 (emitter); go_hive/go-hive/frontend/src/api/types.ts:303 (frontend)",
       "go_const": true,
-      "go_emitter": false,
+      "go_emitter": true,
       "id": "event:trigger_removed",
       "name": "trigger_removed",
-      "notes": "missing: Go emitter; 1 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=2",
+      "notes": "all three layers present; emitter sites=1; frontend refs=2",
       "owner": "eventbus",
-      "status": "partial",
+      "status": "ported",
       "upstream_anchor": "core/framework/host/event_bus.py:268 (TRIGGER_REMOVED)"
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:123 (const); go_hive/go-hive/internal/server/routes_session_triggers.go:332 (emitter); go_hive/go-hive/frontend/src/api/types.ts:301 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:123 (const); go_hive/go-hive/internal/server/routes_session_triggers.go:348 (emitter); go_hive/go-hive/frontend/src/api/types.ts:304 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:trigger_updated",
@@ -878,7 +878,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:95 (const); go_hive/go-hive/internal/eventbus/emit.go:540 (emitter); go_hive/go-hive/frontend/src/api/types.ts:285 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:95 (const); go_hive/go-hive/internal/eventbus/emit.go:540 (emitter); go_hive/go-hive/frontend/src/api/types.ts:288 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:webhook_received",
@@ -890,7 +890,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:102 (const); go_hive/go-hive/frontend/src/api/types.ts:288 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:102 (const); go_hive/go-hive/frontend/src/api/types.ts:291 (frontend)",
       "go_const": true,
       "go_emitter": false,
       "id": "event:worker_colony_loaded",
@@ -902,7 +902,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:85 (const); go_hive/go-hive/internal/eventbus/emit.go:505 (emitter); go_hive/go-hive/frontend/src/api/types.ts:294 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:85 (const); go_hive/go-hive/internal/eventbus/emit.go:505 (emitter); go_hive/go-hive/frontend/src/api/types.ts:297 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:worker_completed",
@@ -914,7 +914,7 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:86 (const); go_hive/go-hive/internal/eventbus/emit.go:513 (emitter); go_hive/go-hive/frontend/src/api/types.ts:295 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:86 (const); go_hive/go-hive/internal/eventbus/emit.go:513 (emitter); go_hive/go-hive/frontend/src/api/types.ts:298 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:worker_failed",
@@ -928,7 +928,7 @@
   "known_gaps": [
     {
       "commit": "f23550cb (merge 72e7ce0c)",
-      "go_anchor": "go_hive/go-hive/internal/agentloop/synthetic_tools.go:535",
+      "go_anchor": "go_hive/go-hive/internal/agentloop/synthetic_tools.go:548",
       "id": "gap:suggest_colony_dispatch",
       "lane": "colony-suggestion-dispatch",
       "notes": "Dispatch intercept, park reason, event payload and phase tool surface landed. The DM accept path still does not compact the source into a colony queen seed (separate open gap).",
@@ -976,7 +976,7 @@
     },
     {
       "commit": "de827224",
-      "go_anchor": "go_hive/go-hive/internal/cli/colony_worker_definition.go:38",
+      "go_anchor": "go_hive/go-hive/internal/cli/colony_worker_definition.go:39",
       "id": "gap:dm_fork_worker_surface",
       "lane": "",
       "notes": "fork_session_into_colony now refuses a source without a queen executor or registered queen node with a 503 before the colony directory is created. writeColonyFromSession snapshots the live queen surface into worker.json: tool snapshot, rendered skills catalog filtered for her phase, protocols prompt, allowlisted skill dirs, loop config, queen phase/id, tracker binding in input_data, and the handoff goal. The fork also persists source provenance (agent_path/agent_name, spawn lock, colony binding on the source record) and metadata.json source_session_id/worker spawned_at.",
@@ -988,7 +988,7 @@
     },
     {
       "commit": "f18d9e23 (merge 22170ab2)",
-      "go_anchor": "go_hive/go-hive/internal/colony/skills_surface.go:135",
+      "go_anchor": "go_hive/go-hive/internal/colony/skills_surface.go:159",
       "id": "gap:worker_skills_scope",
       "lane": "skills-worker-scope",
       "notes": "Worker surface now discovers framework/preset/user plus queen and colony scopes, with colony overriding same-name lower scopes.",
@@ -1000,7 +1000,7 @@
     },
     {
       "commit": "f18d9e23 (merge 22170ab2)",
-      "go_anchor": "go_hive/go-hive/internal/queen/profiles.go:143",
+      "go_anchor": "go_hive/go-hive/internal/queen/profiles.go:144",
       "id": "gap:queen_preset_defaults",
       "lane": "skills-worker-scope",
       "notes": "Role-default preset skills are applied when building the worker catalog.",
@@ -1012,7 +1012,7 @@
     },
     {
       "commit": "61acecb9 (merge 76c0835b)",
-      "go_anchor": "go_hive/go-hive/internal/server/chat_context_compacted.go:27",
+      "go_anchor": "go_hive/go-hive/internal/server/chat_context_compacted.go:31",
       "id": "gap:compaction_long_reflection",
       "lane": "memory-compaction-reflect",
       "notes": "The loop now computes the upstream payload and the session bus subscription runs one long reflection; proactive microcompaction emits nothing.",
@@ -1066,8 +1066,8 @@
     "manifests": {
       "events": "30a7ef9f8b59cec03bd5a3d8b3afe9d3c0c5f5556b2f042293cabad46caf3e26",
       "phase": "8b3b20225a9b2818dd02f03f6bcb384b7e4b57c657ad5984756591ada1ac879b",
-      "synthetic": "6a8206bdea61c7a16c93cb36e495746508bc58e8de9ac24c82853e5e44fcc6b2",
-      "tests": "80c8783a831a72f167a293c137ea7dc8055f7c7b92f11f3f29d36d0514d85d33"
+      "synthetic": "e5295c5906ffb92f4391da2250be3bdd24457d3e3a83109cdffb33a1ac7e2537",
+      "tests": "2a1d480f3c067d0eeb4fec603efd3fa66b0ae6ec041bef7925a540f7c61cc55a"
     },
     "note": "No wall-clock timestamp is emitted; reruns are byte-identical for identical inputs.",
     "upstream": [
@@ -1090,7 +1090,7 @@
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:143 (phase list); core/framework/agents/queen/nodes/__init__.py:144 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:139 (tool_def); go_hive/go-hive/internal/colony/playbook_tools.go:124 (builder); go_hive/go-hive/internal/cli/tool_surface_flat.go:494 (registration)",
+      "go_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:140 (tool_def); go_hive/go-hive/internal/colony/playbook_tools.go:125 (builder)",
       "id": "phase_tool:get_playbook_status",
       "name": "get_playbook_status",
       "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
@@ -1126,7 +1126,7 @@
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:93 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:171 (tool_def); go_hive/go-hive/internal/colony/playbook_tools.go:126 (builder); go_hive/go-hive/internal/cli/tool_surface_flat.go:495 (registration)",
+      "go_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:172 (tool_def); go_hive/go-hive/internal/colony/playbook_tools.go:127 (builder)",
       "id": "phase_tool:list_playbook_runs",
       "name": "list_playbook_runs",
       "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
@@ -1188,7 +1188,7 @@
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:113 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:94 (tool_def); go_hive/go-hive/internal/agentloop/colony_parallel_nudge.go:20 (builder); go_hive/go-hive/internal/colony/playbook_tools.go:58 (builder)",
+      "go_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:95 (tool_def); go_hive/go-hive/internal/agentloop/colony_parallel_nudge.go:20 (builder); go_hive/go-hive/internal/colony/playbook_tools.go:59 (builder)",
       "id": "phase_tool:run_playbook",
       "name": "run_playbook",
       "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
@@ -1200,7 +1200,7 @@
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:100 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/colony/overseer_tools.go:147 (dispatch); go_hive/go-hive/internal/colony/queen_tools.go:80 (tool_def); go_hive/go-hive/internal/colony/queen_tools.go:28 (builder)",
+      "go_anchor": "go_hive/go-hive/internal/colony/overseer_tools.go:147 (dispatch); go_hive/go-hive/internal/colony/queen_tools.go:86 (tool_def); go_hive/go-hive/internal/colony/queen_tools.go:26 (builder)",
       "id": "phase_tool:run_worker",
       "name": "run_worker",
       "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
@@ -1237,7 +1237,7 @@
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:112 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:155 (tool_def); go_hive/go-hive/internal/colony/playbook_tools.go:125 (builder); go_hive/go-hive/internal/cli/tool_surface_flat.go:496 (registration)",
+      "go_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:156 (tool_def); go_hive/go-hive/internal/colony/playbook_tools.go:126 (builder)",
       "id": "phase_tool:stop_playbook",
       "name": "stop_playbook",
       "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
@@ -1261,7 +1261,7 @@
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:105 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/agentloop/colony_dispatch.go:102 (dispatch); go_hive/go-hive/internal/agentloop/colony_dispatch.go:33 (builder); go_hive/go-hive/internal/agentloop/synthetic_tools.go:305 (builder); go_hive/go-hive/internal/agentloop/synthetic_tools.go:535 (registration)",
+      "go_anchor": "go_hive/go-hive/internal/agentloop/colony_dispatch.go:102 (dispatch); go_hive/go-hive/internal/cli/toolcatalog/surface.go:426 (dispatch); go_hive/go-hive/internal/agentloop/colony_dispatch.go:33 (builder); go_hive/go-hive/internal/agentloop/synthetic_tools.go:312 (builder)",
       "id": "phase_tool:suggest_colony",
       "name": "suggest_colony",
       "notes": "Python phases: independent; Go tool exists but has no explicit phase-list gate",
@@ -1273,7 +1273,7 @@
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:49 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/agentloop/colony_dispatch.go:104 (dispatch); go_hive/go-hive/internal/tasks/session_tools.go:765 (tool_def); go_hive/go-hive/internal/agentloop/colony_dispatch.go:39 (builder); go_hive/go-hive/internal/tasks/names.go:6 (builder)",
+      "go_anchor": "go_hive/go-hive/internal/agentloop/colony_dispatch.go:104 (dispatch); go_hive/go-hive/internal/tasks/session_tools.go:780 (tool_def); go_hive/go-hive/internal/agentloop/colony_dispatch.go:39 (builder); go_hive/go-hive/internal/tasks/names.go:6 (builder)",
       "id": "phase_tool:task_create",
       "name": "task_create",
       "notes": "Python phases: colony, independent; Go tool exists but has no explicit phase-list gate",
@@ -1286,7 +1286,7 @@
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:56 (phase list); core/framework/agents/queen/nodes/__init__.py:126 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/tasks/session_tools.go:786 (tool_def); go_hive/go-hive/internal/tasks/names.go:9 (builder)",
+      "go_anchor": "go_hive/go-hive/internal/tasks/session_tools.go:801 (tool_def); go_hive/go-hive/internal/tasks/names.go:9 (builder)",
       "id": "phase_tool:task_get",
       "name": "task_get",
       "notes": "Python phases: colony, independent; Go tool exists but has no explicit phase-list gate",
@@ -1299,7 +1299,7 @@
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:59 (phase list); core/framework/agents/queen/nodes/__init__.py:129 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/tasks/session_tools.go:779 (tool_def); go_hive/go-hive/internal/tasks/names.go:8 (builder)",
+      "go_anchor": "go_hive/go-hive/internal/tasks/session_tools.go:794 (tool_def); go_hive/go-hive/internal/tasks/names.go:8 (builder)",
       "id": "phase_tool:task_list",
       "name": "task_list",
       "notes": "Python phases: colony, independent; Go tool exists but has no explicit phase-list gate",
@@ -1312,7 +1312,7 @@
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:58 (phase list); core/framework/agents/queen/nodes/__init__.py:128 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/tasks/session_tools.go:772 (tool_def); go_hive/go-hive/internal/tasks/names.go:7 (builder)",
+      "go_anchor": "go_hive/go-hive/internal/tasks/session_tools.go:787 (tool_def); go_hive/go-hive/internal/tasks/names.go:7 (builder)",
       "id": "phase_tool:task_update",
       "name": "task_update",
       "notes": "Python phases: colony, independent; Go tool exists but has no explicit phase-list gate",
@@ -1325,7 +1325,7 @@
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:57 (phase list); core/framework/agents/queen/nodes/__init__.py:127 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/tracker/tools.go:985 (tool_def)",
+      "go_anchor": "go_hive/go-hive/internal/tracker/tools.go:1031 (tool_def)",
       "id": "phase_tool:tracker_query",
       "name": "tracker_query",
       "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
@@ -1337,7 +1337,7 @@
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:122 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/tracker/tools.go:932 (tool_def)",
+      "go_anchor": "go_hive/go-hive/internal/tracker/tools.go:978 (tool_def)",
       "id": "phase_tool:tracker_register_writable",
       "name": "tracker_register_writable",
       "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
@@ -1349,7 +1349,7 @@
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:120 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/tracker/tools.go:906 (tool_def)",
+      "go_anchor": "go_hive/go-hive/internal/tracker/tools.go:952 (tool_def)",
       "id": "phase_tool:tracker_sql",
       "name": "tracker_sql",
       "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
@@ -1361,7 +1361,7 @@
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:119 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/tracker/tools.go:965 (tool_def)",
+      "go_anchor": "go_hive/go-hive/internal/tracker/tools.go:1011 (tool_def)",
       "id": "phase_tool:tracker_upsert",
       "name": "tracker_upsert",
       "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
@@ -1437,14 +1437,14 @@
   "schema_version": 1,
   "summary": {
     "events": {
-      "emitter_missing": 20,
-      "frontend_missing": 3,
+      "emitter_missing": 18,
+      "frontend_missing": 2,
       "go": 77,
       "go_const_only": 1,
       "go_only": 0,
       "missing_go_const": 0,
-      "partial": 21,
-      "ported": 55,
+      "partial": 18,
+      "ported": 58,
       "python": 77
     },
     "known_gaps": {
@@ -1465,24 +1465,24 @@
     },
     "rows_total": 141,
     "synthetic_dispatch": {
-      "builder_only": 2,
-      "dispatch_port": 10,
-      "missing": 1,
+      "builder_only": 0,
+      "dispatch_port": 13,
+      "missing": 0,
       "total": 13
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 6149,
+      "go_tests": 7016,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 6376,
-      "python_tests": 6212
+      "parity_refs": 7611,
+      "python_tests": 6217
     }
   },
   "synthetic_dispatch": [
     {
-      "go_anchor": "go_hive/go-hive/internal/agentloop/loop.go:990 (dispatch); go_hive/go-hive/internal/agentloop/tool_batch_store.go:50 (dispatch); go_hive/go-hive/internal/colony/overseer_tools.go:151 (dispatch); go_hive/go-hive/internal/server/chat_runtime.go:1444 (dispatch)",
+      "go_anchor": "go_hive/go-hive/internal/agentloop/loop.go:1182 (dispatch); go_hive/go-hive/internal/agentloop/tool_batch_store.go:51 (dispatch); go_hive/go-hive/internal/colony/overseer_tools.go:151 (dispatch); go_hive/go-hive/internal/server/chat_runtime.go:1336 (dispatch)",
       "id": "synthetic:ask_user",
       "notes": "",
       "owner": "agentloop",
@@ -1507,32 +1507,32 @@
       "upstream_anchor": "core/framework/agent_loop/agent_loop.py:6651 (dispatch branch)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/agentloop/synthetic_tools.go:273 (builder); go_hive/go-hive/internal/agentloop/dynamic_tools.go:18 (registration); go_hive/go-hive/internal/cli/tool_surface_flat.go:175 (registration); go_hive/go-hive/internal/server/phase_tool_surface.go:36 (registration)",
+      "go_anchor": "go_hive/go-hive/internal/agentloop/background_tools.go:131 (dispatch); go_hive/go-hive/internal/agentloop/loop.go:1246 (dispatch); go_hive/go-hive/internal/cli/toolcatalog/surface.go:420 (dispatch); go_hive/go-hive/internal/agentloop/synthetic_tools.go:275 (builder)",
       "id": "synthetic:collect_result",
-      "notes": "builder/definition only; no same-name dispatch/intercept in Go",
+      "notes": "",
       "owner": "agentloop",
       "sources": [
         "agent_loop dispatch",
         "synthetic builder"
       ],
-      "status": "builder_only",
+      "status": "dispatch_port",
       "tool": "collect_result",
       "upstream_anchor": "core/framework/agent_loop/agent_loop.py:6550 (dispatch branch); core/framework/agent_loop/internals/synthetic_tools.py:191 (build_collect_result_tool)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/agentloop/dynamic_tools.go:15 (registration); go_hive/go-hive/internal/cli/tool_surface_flat.go:176 (registration); go_hive/go-hive/internal/server/phase_tool_surface.go:37 (registration)",
+      "go_anchor": "go_hive/go-hive/internal/agentloop/loop.go:1198 (dispatch); go_hive/go-hive/internal/tools/credentials_tool.go:35 (builder); go_hive/go-hive/internal/agentloop/dynamic_tools.go:15 (registration); go_hive/go-hive/internal/server/phase_tool_surface.go:37 (registration)",
       "id": "synthetic:credentials",
-      "notes": "name registered in Go but no callable tool definition",
+      "notes": "",
       "owner": "agentloop",
       "sources": [
         "agent_loop dispatch"
       ],
-      "status": "missing",
+      "status": "dispatch_port",
       "tool": "credentials",
       "upstream_anchor": "core/framework/agent_loop/agent_loop.py:4987 (dispatch branch)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/agentloop/loop.go:1017 (dispatch); go_hive/go-hive/internal/agentloop/tool_batch_store.go:50 (dispatch); go_hive/go-hive/internal/agentloop/escalate.go:45 (builder); go_hive/go-hive/internal/agentloop/synthetic_tools.go:391 (builder)",
+      "go_anchor": "go_hive/go-hive/internal/agentloop/loop.go:1254 (dispatch); go_hive/go-hive/internal/agentloop/tool_batch_store.go:51 (dispatch); go_hive/go-hive/internal/agentloop/escalate.go:45 (builder); go_hive/go-hive/internal/agentloop/synthetic_tools.go:404 (builder)",
       "id": "synthetic:escalate",
       "notes": "",
       "owner": "agentloop",
@@ -1545,7 +1545,7 @@
       "upstream_anchor": "core/framework/agent_loop/agent_loop.py:5338 (dispatch branch); core/framework/agent_loop/internals/synthetic_tools.py:328 (build_escalate_tool)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/colony/runtime.go:1112 (dispatch); go_hive/go-hive/internal/agentloop/worker_stall.go:332 (tool_def); go_hive/go-hive/internal/agentloop/synthetic_tools.go:434 (builder); go_hive/go-hive/internal/agentloop/worker_stall.go:45 (builder)",
+      "go_anchor": "go_hive/go-hive/internal/colony/runtime.go:1276 (dispatch); go_hive/go-hive/internal/agentloop/worker_stall.go:344 (tool_def); go_hive/go-hive/internal/agentloop/synthetic_tools.go:447 (builder); go_hive/go-hive/internal/agentloop/worker_stall.go:45 (builder)",
       "id": "synthetic:report_to_parent",
       "notes": "",
       "owner": "agentloop",
@@ -1570,7 +1570,7 @@
       "upstream_anchor": "core/framework/agent_loop/agent_loop.py:6565 (dispatch branch)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/sentinel/sentinel_tool.go:75 (tool_def); go_hive/go-hive/internal/sentinel/sentinel_tool.go:44 (builder); go_hive/go-hive/internal/agentloop/dynamic_tools.go:16 (registration); go_hive/go-hive/internal/cli/tool_surface_flat.go:178 (registration)",
+      "go_anchor": "go_hive/go-hive/internal/sentinel/sentinel_tool.go:75 (tool_def); go_hive/go-hive/internal/sentinel/sentinel_tool.go:44 (builder); go_hive/go-hive/internal/agentloop/dynamic_tools.go:16 (registration); go_hive/go-hive/internal/server/phase_tool_surface.go:38 (registration)",
       "id": "synthetic:sentinel_setup",
       "notes": "",
       "owner": "agentloop",
@@ -1582,20 +1582,20 @@
       "upstream_anchor": "core/framework/agent_loop/agent_loop.py:5050 (dispatch branch)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/agentloop/synthetic_tools.go:354 (builder)",
+      "go_anchor": "go_hive/go-hive/internal/agentloop/loop.go:1235 (dispatch); go_hive/go-hive/internal/agentloop/synthetic_tools.go:354 (builder); go_hive/go-hive/internal/agentloop/synthetic_tools.go:367 (builder)",
       "id": "synthetic:set_output",
-      "notes": "builder/definition only; no same-name dispatch/intercept in Go",
+      "notes": "",
       "owner": "agentloop",
       "sources": [
         "agent_loop dispatch",
         "synthetic builder"
       ],
-      "status": "builder_only",
+      "status": "dispatch_port",
       "tool": "set_output",
       "upstream_anchor": "core/framework/agent_loop/agent_loop.py:4860 (dispatch branch); core/framework/agent_loop/internals/synthetic_tools.py:294 (build_set_output_tool)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/agentloop/colony_dispatch.go:102 (dispatch); go_hive/go-hive/internal/agentloop/colony_dispatch.go:33 (builder); go_hive/go-hive/internal/agentloop/synthetic_tools.go:305 (builder); go_hive/go-hive/internal/agentloop/synthetic_tools.go:535 (registration)",
+      "go_anchor": "go_hive/go-hive/internal/agentloop/colony_dispatch.go:102 (dispatch); go_hive/go-hive/internal/cli/toolcatalog/surface.go:426 (dispatch); go_hive/go-hive/internal/agentloop/colony_dispatch.go:33 (builder); go_hive/go-hive/internal/agentloop/synthetic_tools.go:312 (builder)",
       "id": "synthetic:suggest_colony",
       "notes": "phase-gated synthetic (builders map only)",
       "owner": "agentloop",
@@ -1609,7 +1609,7 @@
       "upstream_anchor": "core/framework/agent_loop/agent_loop.py:5076 (dispatch branch); core/framework/agent_loop/internals/synthetic_tools.py:234 (build_suggest_colony_tool); core/framework/agent_loop/internals/synthetic_tools.py:544 (SYNTHETIC_PHASE_TOOL_BUILDERS)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/agentloop/colony_dispatch.go:104 (dispatch); go_hive/go-hive/internal/tasks/session_tools.go:765 (tool_def); go_hive/go-hive/internal/agentloop/colony_dispatch.go:39 (builder); go_hive/go-hive/internal/tasks/names.go:6 (builder)",
+      "go_anchor": "go_hive/go-hive/internal/agentloop/colony_dispatch.go:104 (dispatch); go_hive/go-hive/internal/tasks/session_tools.go:780 (tool_def); go_hive/go-hive/internal/agentloop/colony_dispatch.go:39 (builder); go_hive/go-hive/internal/tasks/names.go:6 (builder)",
       "id": "synthetic:task_create",
       "notes": "branch guard: new_colony=true; new_colony pivot absent at HEAD; see gap:task_create_new_colony_pivot",
       "owner": "agentloop",
@@ -1621,7 +1621,7 @@
       "upstream_anchor": "core/framework/agent_loop/agent_loop.py:5178 (dispatch branch)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/tools/builtin/builtin.go:137 (dispatch); go_hive/go-hive/internal/tools/builtin/builtin.go:328 (tool_def); go_hive/go-hive/internal/tools/builtin/builtin.go:26 (builder)",
+      "go_anchor": "go_hive/go-hive/internal/agentloop/background_tools.go:250 (dispatch); go_hive/go-hive/internal/tools/builtin/builtin.go:137 (dispatch); go_hive/go-hive/internal/tools/builtin/builtin.go:328 (tool_def); go_hive/go-hive/internal/tools/builtin/builtin.go:26 (builder)",
       "id": "synthetic:terminal_exec",
       "notes": "",
       "owner": "agentloop",
@@ -1633,7 +1633,7 @@
       "upstream_anchor": "core/framework/agent_loop/agent_loop.py:6673 (dispatch branch)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/agentloop/loop.go:1029 (dispatch); go_hive/go-hive/internal/tools/builtin/terminal_tools.go:129 (tool_def); go_hive/go-hive/internal/tools/builtin/terminal_tools.go:17 (builder)",
+      "go_anchor": "go_hive/go-hive/internal/agentloop/loop.go:1274 (dispatch); go_hive/go-hive/internal/tools/builtin/terminal_tools.go:129 (tool_def); go_hive/go-hive/internal/tools/builtin/terminal_tools.go:17 (builder)",
       "id": "synthetic:terminal_job_logs",
       "notes": "",
       "owner": "agentloop",
@@ -1651,11 +1651,11 @@
       "go_packages": [
         "internal/agentloop"
       ],
-      "go_tests": 485,
+      "go_tests": 601,
       "id": "tests:core/framework/agent_loop/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 567,
+      "parity_refs": 890,
       "path": "core/framework/agent_loop/tests",
       "python_tests": 5,
       "status": "mapped",
@@ -1666,41 +1666,41 @@
       "go_packages": [
         "internal/queen"
       ],
-      "go_tests": 21,
+      "go_tests": 22,
       "id": "tests:core/framework/agents/queen/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 139,
+      "parity_refs": 195,
       "path": "core/framework/agents/queen/tests",
       "python_tests": 13,
       "status": "mapped",
       "upstream_anchor": "core/framework/agents/queen/tests/ (13 def test_)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/credentials/ (first: go_hive/go-hive/internal/credentials/aden_client_test.go)",
+      "go_anchor": "go_hive/go-hive/internal/credentials/ (first: go_hive/go-hive/internal/credentials/adapter_env_test.go)",
       "go_packages": [
         "internal/credentials"
       ],
-      "go_tests": 126,
+      "go_tests": 193,
       "id": "tests:core/framework/credentials/aden/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 53,
+      "parity_refs": 100,
       "path": "core/framework/credentials/aden/tests",
       "python_tests": 37,
       "status": "mapped",
       "upstream_anchor": "core/framework/credentials/aden/tests/ (37 def test_)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/credentials/ (first: go_hive/go-hive/internal/credentials/aden_client_test.go)",
+      "go_anchor": "go_hive/go-hive/internal/credentials/ (first: go_hive/go-hive/internal/credentials/adapter_env_test.go)",
       "go_packages": [
         "internal/credentials"
       ],
-      "go_tests": 126,
+      "go_tests": 193,
       "id": "tests:core/framework/credentials/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 117,
+      "parity_refs": 212,
       "path": "core/framework/credentials/tests",
       "python_tests": 63,
       "status": "mapped",
@@ -1715,7 +1715,7 @@
       "id": "tests:core/framework/global_db/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 23,
+      "parity_refs": 44,
       "path": "core/framework/global_db/tests",
       "python_tests": 23,
       "status": "mapped",
@@ -1741,11 +1741,11 @@
       "go_packages": [
         "internal/server"
       ],
-      "go_tests": 1065,
+      "go_tests": 1157,
       "id": "tests:core/framework/server/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 1117,
+      "parity_refs": 1261,
       "path": "core/framework/server/tests",
       "python_tests": 293,
       "status": "mapped",
@@ -1756,11 +1756,11 @@
       "go_packages": [
         "internal/tasks"
       ],
-      "go_tests": 123,
+      "go_tests": 138,
       "id": "tests:core/framework/tasks/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 163,
+      "parity_refs": 171,
       "path": "core/framework/tasks/tests",
       "python_tests": 134,
       "status": "mapped",
@@ -1771,15 +1771,15 @@
       "go_packages": [
         "internal"
       ],
-      "go_tests": 6142,
+      "go_tests": 6985,
       "id": "tests:core/tests",
       "notes": "cross-cutting aggregate; overlaps package rows",
       "owner": "qa",
-      "parity_refs": 2324,
+      "parity_refs": 2323,
       "path": "core/tests",
-      "python_tests": 2458,
+      "python_tests": 2463,
       "status": "mapped",
-      "upstream_anchor": "core/tests/ (2458 def test_)"
+      "upstream_anchor": "core/tests/ (2463 def test_)"
     },
     {
       "go_anchor": "go_hive/go-hive/e2e/ (first: go_hive/go-hive/e2e/concept_flows_real_helpers_test.go)",
@@ -1790,7 +1790,7 @@
       "id": "tests:core/tests/e2e",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 31,
+      "parity_refs": 32,
       "path": "core/tests/e2e",
       "python_tests": 2,
       "status": "mapped",
@@ -1816,7 +1816,7 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 183,
+      "go_tests": 219,
       "id": "tests:tools/src/aden_tools/tools/attio_tool/tests",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -1831,7 +1831,7 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 183,
+      "go_tests": 219,
       "id": "tests:tools/src/aden_tools/tools/google_docs_tool/tests",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -1846,7 +1846,7 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 183,
+      "go_tests": 219,
       "id": "tests:tools/src/aden_tools/tools/google_sheets_tool/tests",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -1861,7 +1861,7 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 183,
+      "go_tests": 219,
       "id": "tests:tools/src/aden_tools/tools/hubspot_tool/tests",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -1876,7 +1876,7 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 183,
+      "go_tests": 219,
       "id": "tests:tools/src/aden_tools/tools/intercom_tool/tests",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -1891,7 +1891,7 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 183,
+      "go_tests": 219,
       "id": "tests:tools/src/aden_tools/tools/linear_tool/tests",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -1906,7 +1906,7 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 183,
+      "go_tests": 219,
       "id": "tests:tools/src/aden_tools/tools/pushover_tool/tests",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -1921,22 +1921,22 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 183,
+      "go_tests": 219,
       "id": "tests:tools/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 1206,
+      "parity_refs": 1237,
       "path": "tools/tests",
       "python_tests": 447,
       "status": "mapped",
       "upstream_anchor": "tools/tests/ (447 def test_)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/credentials/ (first: go_hive/go-hive/internal/credentials/aden_client_test.go)",
+      "go_anchor": "go_hive/go-hive/internal/credentials/ (first: go_hive/go-hive/internal/credentials/adapter_env_test.go)",
       "go_packages": [
         "internal/credentials"
       ],
-      "go_tests": 126,
+      "go_tests": 193,
       "id": "tests:tools/tests/credentials",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -1951,7 +1951,7 @@
       "go_packages": [
         "internal/tools/integrations"
       ],
-      "go_tests": 653,
+      "go_tests": 652,
       "id": "tests:tools/tests/integrations",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -1966,11 +1966,11 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 183,
+      "go_tests": 219,
       "id": "tests:tools/tests/tools",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 1086,
+      "parity_refs": 1117,
       "path": "tools/tests/tools",
       "python_tests": 2430,
       "status": "mapped",
