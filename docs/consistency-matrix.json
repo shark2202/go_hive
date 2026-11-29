@@ -14,7 +14,7 @@
       {
         "id": "artifact:package-parity",
         "path": "go_hive/docs/package-parity.json",
-        "sha256": "732e9bb2ced14e9f64e0a4be4c1851576f12d9ab901a55b304c5ad06066df203",
+        "sha256": "37b92d8bff1cad7f9bdb0f6d3ebec93c39eff1d69320a673849cbaf1b165fa76",
         "bytes": 59038
       },
       {
@@ -26,8 +26,8 @@
       {
         "id": "artifact:c12-module-inventory",
         "path": "contracts/module-inventory.json",
-        "sha256": "c5cac9511fe464c28ff26e12375e41faef0c1caca54468424211b7ee2e292cd9",
-        "bytes": 242937
+        "sha256": "843949c9ec3d297e8be12279f4e729163a242d8b1d0c7dfc6c3f3bb00136f2ac",
+        "bytes": 242379
       },
       {
         "id": "artifact:api-routes",
@@ -102,8 +102,8 @@
     "go_packages": 60,
     "python_files": 351,
     "python_loc": 123363,
-    "go_files": 1071,
-    "go_loc": 295078,
+    "go_files": 1072,
+    "go_loc": 295579,
     "python_functions": 3501,
     "go_functions": 11032,
     "python_ast_matched": 2033,
@@ -113,8 +113,8 @@
     "c12_total": 273,
     "c12_by_status": {
       "out_of_scope": 10,
-      "partial": 24,
-      "ported": 239
+      "partial": 23,
+      "ported": 240
     },
     "package_verdicts": {
       "aligned": 1,
@@ -356,10 +356,10 @@
         {
           "name": "agentloop",
           "package": "internal/agentloop",
-          "files": 69,
+          "files": 70,
           "importers": 64,
-          "loc": 17116,
-          "parity_refs": 534
+          "loc": 17617,
+          "parity_refs": 550
         },
         {
           "name": "attachments",
@@ -615,10 +615,10 @@
         "python_files": 30,
         "python_loc": 17616,
         "python_test_files": 2,
-        "go_files": 70,
-        "go_loc": 17275,
-        "go_parity_refs": 534,
-        "go_test_funcs": 606,
+        "go_files": 71,
+        "go_loc": 17776,
+        "go_parity_refs": 550,
+        "go_test_funcs": 616,
         "python_functions": 395,
         "go_functions": 718,
         "python_ast_matched": 251,
@@ -653,8 +653,8 @@
           "ported": 26,
           "unported": 0
         },
-        "go_test_funcs": 606,
-        "go_parity_refs": 534,
+        "go_test_funcs": 616,
+        "go_parity_refs": 550,
         "registry_rows": 13,
         "registry_bad_rows": 0
       }
@@ -1338,7 +1338,7 @@
           "files": 52,
           "importers": 25,
           "loc": 12276,
-          "parity_refs": 237
+          "parity_refs": 238
         },
         {
           "name": "eventbus",
@@ -1604,8 +1604,8 @@
         "python_test_files": 0,
         "go_files": 238,
         "go_loc": 72010,
-        "go_parity_refs": 1366,
-        "go_test_funcs": 1822,
+        "go_parity_refs": 1367,
+        "go_test_funcs": 1823,
         "python_functions": 424,
         "go_functions": 722,
         "python_ast_matched": 167,
@@ -1661,8 +1661,8 @@
           "ported": 18,
           "unported": 0
         },
-        "go_test_funcs": 1822,
-        "go_parity_refs": 1366,
+        "go_test_funcs": 1823,
+        "go_parity_refs": 1367,
         "registry_rows": 83,
         "registry_bad_rows": 12
       }
@@ -1674,7 +1674,7 @@
           "name": "llm",
           "package": "internal/llm",
           "files": 27,
-          "importers": 128,
+          "importers": 129,
           "loc": 9917,
           "parity_refs": 252
         },
@@ -2245,10 +2245,10 @@
         },
         {
           "python_path": "core/framework/orchestrator/conversation_judge.py",
-          "status": "partial",
-          "go_counterpart": "go_hive/go-hive/internal/agentloop/llm_judge.go",
-          "basis": "python call chain: core/framework/orchestrator/conversation_judge.py:33 <- core/framework/agent_loop/internals/judge_pipeline.py:128 (唯一调用方, Level 2b); Go 用 go_hive/go-hive/internal/agentloop/llm_judge.go:21 (Parity: framework/testing/llm_judge.py) 顶替 Level-2 角色",
-          "evidence": "go_hive/go-hive/internal/agentloop/llm_judge_test.go"
+          "status": "ported",
+          "go_counterpart": "go_hive/go-hive/internal/agentloop/conversation_judge.go",
+          "basis": "go_hive/go-hive/internal/agentloop/conversation_judge.go:102 func EvaluatePhaseCompletion; implementation of Python evaluate_phase_completion plus context/format/parse; judge.go:218 wires the implicit worker/overseer path",
+          "evidence": "go_hive/go-hive/internal/agentloop/conversation_judge_test.go"
         },
         {
           "python_path": "core/framework/orchestrator/edge.py",
@@ -2333,8 +2333,8 @@
       "contract": {
         "c12": {
           "out_of_scope": 7,
-          "partial": 4,
-          "ported": 2,
+          "partial": 3,
+          "ported": 3,
           "unported": 0
         },
         "dimensions": [
@@ -2352,8 +2352,8 @@
       "behavior": {
         "c12": {
           "out_of_scope": 7,
-          "partial": 4,
-          "ported": 2,
+          "partial": 3,
+          "ported": 3,
           "unported": 0
         },
         "go_test_funcs": 0,
@@ -4515,7 +4515,7 @@
       "reference": 273,
       "target": 273,
       "status": "partial",
-      "detail": "out_of_scope 10 · partial 24 · ported 239",
+      "detail": "out_of_scope 10 · partial 23 · ported 240",
       "source": "contracts/module-inventory.json",
       "trace_id": "contract:c12",
       "evidence_refs": [
@@ -4533,8 +4533,8 @@
     ],
     "c12_by_status": {
       "out_of_scope": 10,
-      "partial": 24,
-      "ported": 239
+      "partial": 23,
+      "ported": 240
     },
     "events": {
       "emitter_gap_categories": {
@@ -5014,7 +5014,7 @@
       "id": "artifact:package-parity",
       "kind": "artifact",
       "path": "go_hive/docs/package-parity.json",
-      "sha256": "732e9bb2ced14e9f64e0a4be4c1851576f12d9ab901a55b304c5ad06066df203",
+      "sha256": "37b92d8bff1cad7f9bdb0f6d3ebec93c39eff1d69320a673849cbaf1b165fa76",
       "bytes": 59038
     },
     {
@@ -5028,8 +5028,8 @@
       "id": "artifact:c12-module-inventory",
       "kind": "artifact",
       "path": "contracts/module-inventory.json",
-      "sha256": "c5cac9511fe464c28ff26e12375e41faef0c1caca54468424211b7ee2e292cd9",
-      "bytes": 242937
+      "sha256": "843949c9ec3d297e8be12279f4e729163a242d8b1d0c7dfc6c3f3bb00136f2ac",
+      "bytes": 242379
     },
     {
       "id": "artifact:api-routes",
@@ -6313,8 +6313,8 @@
       "kind": "c12-module",
       "source": "artifact:c12-module-inventory",
       "selector": "files[python_path=core/framework/orchestrator/conversation_judge.py]",
-      "status": "partial",
-      "go_counterpart": "go_hive/go-hive/internal/agentloop/llm_judge.go"
+      "status": "ported",
+      "go_counterpart": "go_hive/go-hive/internal/agentloop/conversation_judge.go"
     },
     {
       "id": "c12:core/framework/orchestrator/edge.py",

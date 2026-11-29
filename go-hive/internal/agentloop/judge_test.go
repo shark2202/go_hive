@@ -252,11 +252,15 @@ func TestJudgeWithoutCriteriaIsNeverCalled(t *testing.T) {
 	}
 }
 
-// Parity-exempt: the default-off contract is Go-specific; a nil Judge must
-// leave the upstream completion path untouched.
-func TestJudgeIsOffByDefault(t *testing.T) {
+// Parity: framework/agent_loop/internals/judge_pipeline.py::judge_turn
+// (Level 2b: success_criteria + ctx.llm arms the implicit conversation judge
+// even when no custom Judge is injected).
+func TestJudgeLevel2bRunsByDefaultWithCriteria(t *testing.T) {
 	criteria := "anything"
-	completer := &scriptedCompleter{scenarios: []scriptedResponse{{content: "done"}}}
+	completer := &scriptedCompleter{scenarios: []scriptedResponse{
+		{content: "done"},
+		{content: "ACTION: ACCEPT\nCONFIDENCE: 0.9\nFEEDBACK: "},
+	}}
 	events := &recordingJudgeEvents{}
 	loop := NewAgentLoop(LoopConfig{MaxIterations: 3}, nil)
 	loop.JudgeEvents = events
@@ -266,10 +270,37 @@ func TestJudgeIsOffByDefault(t *testing.T) {
 		t.Fatalf("ExecuteTurn: %v", err)
 	}
 	if !result.Success || result.FinalText != "done" {
-		t.Fatalf("result = %#v, want the untouched completion path", result)
+		t.Fatalf("result = %#v, want the completed turn", result)
 	}
-	if events.count() != 0 {
-		t.Fatalf("judge events = %d, want 0", events.count())
+	if completer.callCount() != 2 {
+		t.Fatalf("LLM calls = %d, want the turn plus one Level 2b judge call", completer.callCount())
+	}
+	if events.count() != 1 {
+		t.Fatalf("judge events = %d, want 1", events.count())
+	}
+	if event := events.events[0]; event.action != string(JudgeAccept) || event.judgeType != "implicit" {
+		t.Fatalf("event = %#v, want an implicit ACCEPT", event)
+	}
+}
+
+// Parity: framework/agent_loop/internals/judge_pipeline.py::judge_turn
+// (Level 2b requires ctx.llm; without it upstream has nothing to call, so the
+// loop never arms the judge for a criteria-only spec).
+func TestJudgeLevel2bIsOffWithoutAnLLM(t *testing.T) {
+	criteria := "anything"
+	loop := NewAgentLoop(LoopConfig{MaxIterations: 3}, nil)
+	agentCtx := &AgentContext{AgentSpec: NewAgentSpec("agent", "Agent", "d")}
+	agentCtx.AgentSpec.SuccessCriteria = &criteria
+	agentCtx.LLM = nil
+
+	if loop.shouldJudge(agentCtx, 0, true, false) {
+		t.Fatal("shouldJudge = true without an LLM, want false for a criteria-only spec")
+	}
+
+	// A spec with output keys still owes the local implicit gate.
+	agentCtx.AgentSpec.OutputKeys = []string{"summary"}
+	if !loop.shouldJudge(agentCtx, 0, true, false) {
+		t.Fatal("shouldJudge = false with output keys, want the local gate")
 	}
 }
 

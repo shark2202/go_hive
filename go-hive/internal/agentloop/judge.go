@@ -2,11 +2,14 @@ package agentloop
 
 // Judge evaluation shared by the loop hook and its llmjudge adapter.
 //
-// This is the generic turn-quality seam inherited from the graph-era agent
-// design. Callers opt in explicitly through ConfigureJudge; the Hive 1.0.15
-// queen and colony production paths do not (queen skip_judge=True, colony
-// worker/overseer loops built with judge=None), so a colony natural stop is
-// accepted without an extra model call or a [Judge feedback] injection.
+// This file owns the generic turn-quality seam. A custom judge is wired
+// explicitly through ConfigureJudge; when none is wired, a spec that declares
+// success criteria runs the Level 2b conversation judge (conversation_judge.go)
+// whenever an LLM is present, mirroring upstream judge_pipeline. The Hive
+// 1.0.15 queen sets skip_judge=True and the server-built colony spec declares
+// no criteria, so the default queen/colony natural stop still costs no extra
+// model call or [Judge feedback] injection; a worker/overseer spec that does
+// declare criteria is evaluated by Level 2b.
 
 import (
 	"context"
@@ -132,9 +135,10 @@ func (l *AgentLoop) ConfigureJudge(spec AgentSpec, completer llm.Completer, even
 // shouldJudge reports whether this iteration owes a judge evaluation.
 // Natural stops always judge; tool failures judge immediately; otherwise the
 // configured JudgeEveryNTurns cadence applies. A nil Judge disables the LLM
-// quality gate, but a spec that declares output keys still owes the local
-// implicit gate (upstream judge_pipeline Level 2 runs with no custom judge).
-// SkipJudge and missing criteria with no output keys disable evaluation.
+// criteria gate, but a spec that declares output keys still owes the local
+// implicit gate, and a spec that declares success criteria arms the Level 2b
+// conversation judge (upstream runs it whenever ctx.llm is set). SkipJudge and
+// a spec with neither output keys nor criteria disable evaluation.
 func (l *AgentLoop) shouldJudge(agentCtx *AgentContext, iteration int, naturalStop, toolFailure bool) bool {
 	if l == nil || agentCtx == nil {
 		return false
@@ -144,7 +148,13 @@ func (l *AgentLoop) shouldJudge(agentCtx *AgentContext, iteration int, naturalSt
 	}
 	hasOutputKeys := len(agentCtx.AgentSpec.OutputKeys) > 0
 	hasCriteria := hasSuccessCriteria(agentCtx.AgentSpec)
-	if !hasOutputKeys && (!hasCriteria || l.Judge == nil) {
+	if !hasOutputKeys && !hasCriteria {
+		return false
+	}
+	// No output keys: only a custom judge or the Level 2b conversation gate
+	// (criteria + LLM) has anything to evaluate. Upstream skips Level 2b when
+	// ctx.llm is nil and would ACCEPT anyway.
+	if !hasOutputKeys && l.Judge == nil && agentCtx.LLM == nil {
 		return false
 	}
 	if naturalStop || toolFailure {
@@ -169,17 +179,37 @@ func (l *AgentLoop) shouldJudge(agentCtx *AgentContext, iteration int, naturalSt
 // "Task incomplete" RETRY feedback, and a fully-nullable spec with nothing set
 // gets the set_output hint. The gate is local — it never spends an LLM call.
 //
+// When the gate passes and no custom judge is armed, a spec that declares
+// success criteria runs Level 2b: the conversation-aware quality judge reads
+// the recent transcript plus the accumulator and may RETRY with feedback.
+//
 // Parity: framework/agent_loop/internals/judge_pipeline.py::judge_turn
 // Parity: framework/agent_loop/agent_loop.py::_judge_turn
 func (l *AgentLoop) evaluateJudge(ctx context.Context, agentCtx *AgentContext, conv *NodeConversation, completion string, records []ToolCallRecord, iteration int) (JudgeVerdict, error) {
-	accumulator := conv.OutputAccumulator(agentCtx.AgentSpec.OutputKeys)
+	accumulator, accumulatorOrder := conv.OutputAccumulatorState(agentCtx.AgentSpec.OutputKeys)
 	missing := missingOutputKeys(accumulator, agentCtx.AgentSpec.OutputKeys, agentCtx.AgentSpec.NullableOutputKeys)
-	if verdict, ok := implicitOutputKeyVerdict(agentCtx.AgentSpec, accumulator, missing, records, l.Judge); ok {
-		l.bumpBy("judge_"+strings.ToLower(string(verdict.Action)), 1)
-		l.emitJudgeVerdict(agentCtx, verdict, iteration)
-		if l.OnJudgeVerdict != nil {
-			l.OnJudgeVerdict(verdict, iteration)
+	// Upstream Level 2 runs before the criteria quality gate: a turn that made
+	// real tool calls keeps working silently (feedback=None) so the next
+	// text-only turn is the first one allowed to inject feedback. The declared
+	// output keys are irrelevant here — this branch fires even for a spec with
+	// no output keys, where implicitOutputKeyVerdict returns ok=false early.
+	if l.Judge == nil && len(records) > 0 {
+		verdict := JudgeVerdict{Action: JudgeRetry, Silent: true, Implicit: true}
+		l.recordJudgeVerdict(agentCtx, verdict, iteration)
+		return verdict, nil
+	}
+	if verdict, ok := implicitOutputKeyVerdict(agentCtx.AgentSpec, accumulator, missing, records, l.Judge, agentCtx.LLM != nil); ok {
+		l.recordJudgeVerdict(agentCtx, verdict, iteration)
+		return verdict, nil
+	}
+	if l.Judge == nil {
+		// Level 2b: upstream upgrades the implicit judge to a conversation
+		// quality gate whenever success criteria and an LLM are present.
+		verdict, err := l.evaluateConversationJudge(ctx, agentCtx, conv, accumulator, accumulatorOrder)
+		if err != nil {
+			return JudgeVerdict{}, err
 		}
+		l.recordJudgeVerdict(agentCtx, verdict, iteration)
 		return verdict, nil
 	}
 	request := JudgeRequest{
@@ -198,24 +228,74 @@ func (l *AgentLoop) evaluateJudge(ctx context.Context, agentCtx *AgentContext, c
 	if err != nil {
 		return JudgeVerdict{}, err
 	}
+	l.recordJudgeVerdict(agentCtx, verdict, iteration)
+	return verdict, nil
+}
+
+// evaluateConversationJudge runs the Level 2b judge and maps its verdict onto
+// the loop's contract: a non-ACCEPT verdict is a RETRY carrying the judge's
+// feedback (or upstream's "Phase criteria not met." fallback); an ACCEPT drops
+// the confidence and any feedback, exactly like judge_turn.
+//
+// Parity: framework/agent_loop/internals/judge_pipeline.py::judge_turn (Level 2b)
+func (l *AgentLoop) evaluateConversationJudge(ctx context.Context, agentCtx *AgentContext, conv *NodeConversation, accumulator map[string]any, order []string) (JudgeVerdict, error) {
+	judge := &ConversationJudge{Completer: agentCtx.LLM}
+	verdict, err := judge.EvaluatePhaseCompletion(
+		ctx,
+		conv,
+		agentCtx.AgentSpec.Name,
+		agentCtx.AgentSpec.Description,
+		successCriteria(agentCtx.AgentSpec),
+		accumulator,
+		order,
+		l.conversationJudgeMaxContextTokens(),
+	)
+	if err != nil {
+		return JudgeVerdict{}, err
+	}
+	if verdict.Action != JudgeAccept {
+		feedback := verdict.Feedback
+		if feedback == "" {
+			feedback = "Phase criteria not met."
+		}
+		return JudgeVerdict{Action: JudgeRetry, Implicit: true, Feedback: feedback}, nil
+	}
+	return JudgeVerdict{Action: JudgeAccept, Implicit: true}, nil
+}
+
+// conversationJudgeMaxContextTokens mirrors upstream's configured
+// max_context_tokens (the judge gets 20% of it). A zero-value LoopConfig falls
+// back to the framework default, like the loop's other zero-means-default
+// accessors.
+func (l *AgentLoop) conversationJudgeMaxContextTokens() int {
+	if l != nil && l.Config.MaxContextTokens > 0 {
+		return l.Config.MaxContextTokens
+	}
+	return DefaultMaxContextTokens
+}
+
+// recordJudgeVerdict publishes one normalized verdict: the per-action counter,
+// the judge_verdict event and the in-process observer.
+func (l *AgentLoop) recordJudgeVerdict(agentCtx *AgentContext, verdict JudgeVerdict, iteration int) {
 	l.bumpBy("judge_"+strings.ToLower(string(verdict.Action)), 1)
 	l.emitJudgeVerdict(agentCtx, verdict, iteration)
 	if l.OnJudgeVerdict != nil {
 		l.OnJudgeVerdict(verdict, iteration)
 	}
-	return verdict, nil
 }
 
 // implicitOutputKeyVerdict is upstream judge_pipeline Level 2's local
 // output-key gate. It reports ok=false when the spec declares no output keys or
-// when the keys are satisfied and a configured criteria judge should run next.
+// when the gate passes and a configured judge (or the Level 2b conversation
+// judge) should run next.
 //
 // Order matters and follows upstream exactly:
 //  1. tool results in this turn -> silent RETRY (keep working);
 //  2. missing required keys -> RETRY with the "Task incomplete" feedback;
 //  3. every key nullable and none set -> RETRY with the set_output hint;
-//  4. otherwise ACCEPT when no criteria judge is armed.
-func implicitOutputKeyVerdict(spec AgentSpec, accumulator map[string]any, missing []string, records []ToolCallRecord, judge Judge) (JudgeVerdict, bool) {
+//  4. otherwise ACCEPT when neither a criteria judge nor a Level 2b LLM gate
+//     is armed.
+func implicitOutputKeyVerdict(spec AgentSpec, accumulator map[string]any, missing []string, records []ToolCallRecord, judge Judge, hasLLM bool) (JudgeVerdict, bool) {
 	if len(spec.OutputKeys) == 0 {
 		return JudgeVerdict{}, false
 	}
@@ -257,7 +337,7 @@ func implicitOutputKeyVerdict(spec AgentSpec, accumulator map[string]any, missin
 				pyStringListRepr(spec.OutputKeys),
 		}, true
 	}
-	if !hasSuccessCriteria(spec) || judge == nil {
+	if !hasSuccessCriteria(spec) || (judge == nil && !hasLLM) {
 		return JudgeVerdict{Action: JudgeAccept, Implicit: true}, true
 	}
 	return JudgeVerdict{}, false

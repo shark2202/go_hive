@@ -19,7 +19,16 @@ import "encoding/json"
 // Parity: framework/agent_loop/internals/types.py::OutputAccumulator
 // Parity: framework/agent_loop/agent_loop.py::_get_missing_output_keys
 func (c *NodeConversation) OutputAccumulator(outputKeys []string) map[string]any {
-	return c.outputValues(outputKeys, true)
+	return c.outputValues(outputKeys, true, nil)
+}
+
+// OutputAccumulatorState returns the successful-set accumulator plus the key
+// order its set_output calls first produced. Upstream's accumulator is a Python
+// dict, so the Level 2b judge prompt renders keys in that insertion order; a Go
+// map cannot carry it, so the order travels alongside.
+func (c *NodeConversation) OutputAccumulatorState(outputKeys []string) (map[string]any, []string) {
+	order := []string{}
+	return c.outputValues(outputKeys, true, &order), order
 }
 
 // OutputCallValues returns the value every `set_output` call carried for a
@@ -32,13 +41,14 @@ func (c *NodeConversation) OutputAccumulator(outputKeys []string) map[string]any
 // checkpoint reads them so a resumed run keeps its outputs, while the judge
 // gate keeps using OutputAccumulator's success-only view.
 func (c *NodeConversation) OutputCallValues(outputKeys []string) map[string]any {
-	return c.outputValues(outputKeys, false)
+	return c.outputValues(outputKeys, false, nil)
 }
 
 // outputValues is the shared transcript scan behind both views. successfulOnly
 // keeps just the calls whose stored result is a non-error (the live
-// accumulator); otherwise every declared-key call counts.
-func (c *NodeConversation) outputValues(outputKeys []string, successfulOnly bool) map[string]any {
+// accumulator); otherwise every declared-key call counts. order, when non-nil,
+// receives each key at its first assignment (Python dict insertion order).
+func (c *NodeConversation) outputValues(outputKeys []string, successfulOnly bool, order *[]string) map[string]any {
 	values := map[string]any{}
 	if c == nil || len(outputKeys) == 0 {
 		return values
@@ -76,6 +86,11 @@ func (c *NodeConversation) outputValues(outputKeys []string, successfulOnly bool
 			value, present := args["value"]
 			if !present || value == nil {
 				value = ""
+			}
+			if order != nil {
+				if _, exists := values[key]; !exists {
+					*order = append(*order, key)
+				}
 			}
 			values[key] = value
 		}

@@ -1,8 +1,9 @@
-# C12 残余处置：34 = 24 partial + 10 out_of_scope
+# C12 残余处置：33 = 23 partial + 10 out_of_scope
 
 - 日期：2026-11-30
 - 车道：`lane/c12-residuals`（worktree `/Users/mac/hive/.wt/lane-c12-residuals`，base `0c5dcfa39`）
-- 范围：`contracts/module-inventory.json` 当前账本 273 = **239 ported / 24 partial / 10 out_of_scope / 0 unported**
+- 范围：`contracts/module-inventory.json` 当前账本 273 = **240 ported / 23 partial / 10 out_of_scope / 0 unported**
+- 2026-11-30 追记：`conversation_judge` Level 2b 已由 `lane/conversation-judge` 实现，`conversation_judge.py` 从 partial/true_gap 转为 ported，true_gap 归零。
 - 目标：每条 partial/out_of_scope 只留一个处置 verdict，并带 Python + Go 双锚点；不再有未说明的泛化 `partial`
 
 ## 0. 判定口径
@@ -16,12 +17,12 @@
 | `call_chain` | Go 有对应物，但剩余分支/协议未接线或存在有界差异 | 决定：接受差异并登记，或立 bounded 实现项 |
 | `true_gap` | 有明确 Python 生产行为、Go 无等价实现 | 立实现项（本 lane 不实现） |
 
-## 1. 结论（34/34 已分类）
+## 1. 结论（33/33 已分类）
 
-- 34 条残余全部有唯一 verdict：`call_chain` 4、`surface_reexport` 7、`dead` 4、`graph_era` 15、`reference_no_op` 3、`true_gap` 1。
-- `partial` 24 = graph_era 5 + surface_reexport 7 + dead 4 + call_chain 4 + reference_no_op 3 + true_gap 1。
+- 33 条残余全部有唯一 verdict：`call_chain` 4、`surface_reexport` 7、`dead` 4、`graph_era` 15、`reference_no_op` 3、`true_gap` 0。
+- `partial` 23 = graph_era 5 + surface_reexport 7 + dead 4 + call_chain 4 + reference_no_op 3。
 - `out_of_scope` 10 = graph_era 10。
-- 唯一 `true_gap`：`core/framework/orchestrator/conversation_judge.py`（Python Level 2b conversation-aware judge 协议无 Go 等价实现；Go 现有 llmjudge 是 JSON criteria judge，不是同协议实现）。
+- `true_gap` 已归零：`core/framework/orchestrator/conversation_judge.py` 的 Level 2b 协议已由 `internal/agentloop/conversation_judge.go` 实现（commit `3f6c05597`）。
 - 本 lane 只做分类/登记/报告；未实现任何产品功能，未改 Makefile、依赖或门禁基线。
 
 ## 2. 逐条处置
@@ -31,7 +32,7 @@
 | 模块 | status | Python anchor | Go anchor | 理由 / 处置 |
 |---|---|---|---|---|
 | `core/framework/agent_loop/agent_loop.py` | partial | `core/framework/agent_loop/agent_loop.py:722` | `go_hive/go-hive/internal/agentloop/loop.go:84` | Go loop.go 自述只覆盖 AgentLoop 的 subset（非后台、非 preflight 的 _execute_tool 路径）；preflight/reminder/持久化分支仍在 Python 侧。 |
-| `core/framework/agent_loop/internals/judge_pipeline.py` | partial | `core/framework/agent_loop/internals/judge_pipeline.py:104` | `go_hive/go-hive/internal/agentloop/judge.go:218` | Level 2 implicit output-key gate 已移植到 judge.go implicitOutputKeyVerdict；残余是 Level 2b conversation-aware judge 协议，转 conversation_judge 条目的 true_gap。 |
+| `core/framework/agent_loop/internals/judge_pipeline.py` | partial | `core/framework/agent_loop/internals/judge_pipeline.py:104` | `go_hive/go-hive/internal/agentloop/judge.go:218` | Level 2 implicit output-key gate 已移植到 judge.go implicitOutputKeyVerdict；Level 2b 已由 `internal/agentloop/conversation_judge.go` 实现（2026-11-30），剩余仅是 Level 2 implicit gate 的其余分支。 |
 | `core/framework/agents/queen/agent.py` | partial | `core/framework/agents/queen/agent.py:31` | `go_hive/go-hive/internal/agentloop/loop_config.go:304` | colony 相位 loop 配置已移植为 ColonyQueenLoopConfig；残余是 queen_goal 的 Goal/GoalContext 面在 Go DM queen 无对应对象与 goal_context 注入。 |
 | `core/framework/utils/text.py` | partial | `core/framework/utils/text.py:6` | `go_hive/go-hive/internal/server/routes_colonies.go:498` | humanize_slug 行为已移植为 humanizeSlug；仅因 C12 跨文件调用规则不命中（唯一引用在定义文件内）保留 partial，无行为缺口。 |
 
@@ -84,11 +85,9 @@
 | `core/framework/orchestrator/goal.py` | partial | `core/framework/orchestrator/goal.py:49` | `go_hive/go-hive/internal/schemas/goal.go:54` | 与 schemas/goal.py 逐字重复的 Goal 定义；Go 只有一份 schemas/goal.go，无独立行为可移植。 |
 | `core/framework/schemas/goal.py` | partial | `core/framework/schemas/goal.py:31` | `go_hive/go-hive/internal/schemas/goal.go:192` | weight=0/context 键序/id 校验已对齐（weightSet、OrderedMap、requireFields）；唯一差异是 Go 在 worker 完成时执行 metric 的 Parity-exempt 扩展（goal_eval.go:141），无 Python 行为缺失。 |
 
-### true_gap（有明确 Python 生产行为，Go 无等价实现） — 1
+### true_gap（有明确 Python 生产行为、Go 无等价实现） — 0
 
-| 模块 | status | Python anchor | Go anchor | 理由 / 处置 |
-|---|---|---|---|---|
-| `core/framework/orchestrator/conversation_judge.py` | partial | `core/framework/orchestrator/conversation_judge.py:33` | `go_hive/go-hive/internal/agentloop/llm_judge.go:21` | Go 用 llmjudge 的 JSON passes/explanation 判官顶替；Python Level 2b 的 ACTION/CONFIDENCE/FEEDBACK 协议、最近 10 条消息与 accumulator 格式化无 Go 实现（_extract_recent_context/_format_outputs 无对应）。 |
+原唯一项 `core/framework/orchestrator/conversation_judge.py` 已于 2026-11-30 由 `lane/conversation-judge` 实现，状态改为 ported；不再计入 residual。
 
 ## 3. 本轮修正的过期依据
 
@@ -177,4 +176,4 @@ files=273 ported=226 partial=37 out_of_scope=10 unported=0
 rc=0
 ```
 
-<!-- c12-residuals: {"call_chain": 4, "surface_reexport": 7, "dead": 4, "graph_era": 15, "reference_no_op": 3, "true_gap": 1} -->
+<!-- c12-residuals: {"call_chain": 4, "surface_reexport": 7, "dead": 4, "graph_era": 15, "reference_no_op": 3, "true_gap": 0} -->

@@ -70,8 +70,8 @@
    },
    "orchestrator": {
     "out_of_scope": 7,
-    "partial": 4,
-    "ported": 2,
+    "partial": 3,
+    "ported": 3,
     "unported": 0
    },
    "pipeline": {
@@ -149,8 +149,8 @@
   },
   "totals": {
    "out_of_scope": 10,
-   "partial": 24,
-   "ported": 239,
+   "partial": 23,
+   "ported": 240,
    "unported": 0
   },
   "unported": []
@@ -406,7 +406,7 @@
   }
  ],
  "inputs": {
-  "c12_module_inventory": "ed12aebfd162f9e6",
+  "c12_module_inventory": "275f6522578f8a90",
   "coverage_registry": "3e93b9c0e19bbb90",
   "dimension_statuses": "f167a650572660d8",
   "integration_scope": "ec0913c2f163a07e",
@@ -716,14 +716,14 @@
    ],
    "go": [
     {
-     "files": 69,
+     "files": 70,
      "importers": 64,
-     "loc": 17116,
+     "loc": 17617,
      "name": "agentloop",
      "package": "internal/agentloop",
-     "parity_refs": 534,
-     "test_files": 78,
-     "test_funcs": 601
+     "parity_refs": 550,
+     "test_files": 79,
+     "test_funcs": 611
     },
     {
      "files": 1,
@@ -737,13 +737,13 @@
     }
    ],
    "go_totals": {
-    "files": 70,
-    "loc": 17275,
-    "parity_refs": 534,
-    "test_funcs": 606
+    "files": 71,
+    "loc": 17776,
+    "parity_refs": 550,
+    "test_funcs": 616
    },
    "importers_min": 3,
-   "loc_ratio": 0.98,
+   "loc_ratio": 1.01,
    "note": "synthetic dispatch 的 1 missing(credentials) / 2 builder-only 全部锚定本包",
    "open_gaps": [],
    "py": "agent_loop",
@@ -1043,9 +1043,9 @@
      "loc": 12276,
      "name": "colony",
      "package": "internal/colony",
-     "parity_refs": 237,
+     "parity_refs": 238,
      "test_files": 61,
-     "test_funcs": 281
+     "test_funcs": 282
     },
     {
      "files": 9,
@@ -1131,8 +1131,8 @@
    "go_totals": {
     "files": 238,
     "loc": 72010,
-    "parity_refs": 1366,
-    "test_funcs": 1822
+    "parity_refs": 1367,
+    "test_funcs": 1823
    },
    "importers_min": 2,
    "loc_ratio": 5.43,
@@ -1190,7 +1190,7 @@
    "go": [
     {
      "files": 27,
-     "importers": 128,
+     "importers": 129,
      "loc": 9917,
      "name": "llm",
      "package": "internal/llm",
@@ -1438,8 +1438,8 @@
    "basis": "13 vs 0 文件；Python 图编排引擎在 Go 侧不实现（out_of_scope，w201 删除无生产导入方的死包）",
    "c12": {
     "out_of_scope": 7,
-    "partial": 4,
-    "ported": 2,
+    "partial": 3,
+    "ported": 3,
     "unported": 0
    },
    "dims": [
@@ -2343,18 +2343,18 @@
   "c12_baseline": "00eeecc8",
   "c12_totals": {
    "out_of_scope": 10,
-   "partial": 24,
-   "ported": 239,
+   "partial": 23,
+   "ported": 240,
    "unported": 0
   },
   "core_tests_files": 182,
   "dims": 24,
   "fixed_gaps": 11,
-  "go_files": 1071,
-  "go_loc": 295078,
+  "go_files": 1072,
+  "go_loc": 295579,
   "go_only": 10,
   "go_packages": 60,
-  "go_test_funcs": 7001,
+  "go_test_funcs": 7012,
   "integration_coverage": "surface_enumerated",
   "integration_mcp_anchors_ok": 866,
   "integration_mcp_duplicate_names": 0,
