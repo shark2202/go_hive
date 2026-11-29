@@ -28,6 +28,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/shark2202/go_hive/go-hive/internal/eventbus"
 	"github.com/shark2202/go_hive/go-hive/internal/llm"
 )
 
@@ -41,11 +42,19 @@ const (
 // against. ColonyDir is set only when a colony is bound; QueenDir is the
 // queen's home (…/queens/<id>), and SessionDir is the queen session folder
 // that stores global install requests.
+//
+// EventBus and SessionID are the queen session's event stream and id, used
+// only to announce a filed global install request. They stay nil/empty on a
+// surface with no queen session (a colony worker's read-only catalogue), where
+// the request is filed without an event, exactly as upstream does when
+// session.event_bus is None.
 type ToolDirs struct {
 	ColonyDir  string
 	QueenDir   string
 	QueenID    string
 	SessionDir string
+	EventBus   *eventbus.EventBus
+	SessionID  string
 }
 
 // AgentToolDefs returns the three skill tool definitions in installation
@@ -325,6 +334,7 @@ func requestGlobalSkill(draft *SkillDraft, dirs ToolDirs) map[string]any {
 	if err != nil {
 		return map[string]any{"error": fmt.Sprintf("write_skill: failed to file the global skill request: %v", err)}
 	}
+	publishSkillInstallRequested(dirs, request.ID, draft.Name)
 	return map[string]any{
 		"success":    true,
 		"scope":      "global",
@@ -335,6 +345,27 @@ func requestGlobalSkill(draft *SkillDraft, dirs ToolDirs) map[string]any {
 			"this session. Nothing is installed until the user approves it; if they do, every queen and " +
 			"colony reads it. Carry on meanwhile, and don't put it in a skills folder any other way.",
 	}
+}
+
+// publishSkillInstallRequested announces a filed global install request on the
+// queen's event stream so the dashboard chat page can ask the user about it.
+// The envelope and data match upstream's _request_global_skill publish: stream
+// and node 'queen', execution id = the session id, data = request_id + name.
+// It runs only after AddRequest succeeded; a surface with no session bus files
+// the request silently (upstream's `if bus is not None`).
+//
+// Parity: framework/tools/queen_lifecycle_tools.py::_request_global_skill
+func publishSkillInstallRequested(dirs ToolDirs, requestID, name string) {
+	if dirs.EventBus == nil {
+		return
+	}
+	event := eventbus.NewAgentEvent(eventbus.EventSkillInstallRequested, "queen")
+	event.NodeID = eventbus.StrPtr("queen")
+	if strings.TrimSpace(dirs.SessionID) != "" {
+		event.ExecutionID = eventbus.StrPtr(dirs.SessionID)
+	}
+	event.Data = map[string]any{"request_id": requestID, "name": name}
+	dirs.EventBus.Publish(event)
 }
 
 // draftFromSourcePath copies an existing skill folder into a draft: SKILL.md's

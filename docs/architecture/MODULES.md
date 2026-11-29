@@ -1,6 +1,6 @@
 # 模块清单（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `d90acd8b4e9d`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `a16e1015994f`
 > 修改分层或职责请改 `architecture/model.yaml`，不要编辑本文件。
 
 ## 分层统计
@@ -17,7 +17,7 @@
 | 基础层（`foundation`） | 17 | 无业务语义的底座：事件总线、文件存储、schema、原子写、目录布局、限速、质量门禁。 |
 | 未映射层（`unmapped`） | 5 | 生成器为 model.yaml 尚未登记的包临时创建的层；补齐后应消失。 |
 
-共 106 个包、311 条包间 import 边。
+共 106 个包、312 条包间 import 边。
 
 ## 模块表
 
@@ -83,7 +83,7 @@
 | `internal/nativehttp` | capability | 原生 HTTP 工具面（http_request/download/upload）：请求、响应、下载/上传、原子落盘与会话 cookie；属 post-1.0 Go-only 扩展。 | 1 | 1 |  |
 | `internal/pipeline` | capability | 配置驱动的 trigger 中间件：Stage 接口、按 order 执行/reject 短路/transform 的 Runner、stage 注册表与 7 个内置 stage（llm_provider/credential_resolver/mcp_registry/skill_registry/input_validation/rate_limit/cost_guard）。 | 7 | 2 |  |
 | `internal/senders` | capability | 出站消息发送：正文渲染、抑制列表、每发件人锁与发送日志。 | 2 | 2 |  |
-| `internal/skills` | capability | 技能发现/安装/校验，以及 agent 侧的技能读取工具。 | 3 | 8 |  |
+| `internal/skills` | capability | 技能发现/安装/校验，以及 agent 侧的技能读取工具。 | 4 | 8 |  |
 | `internal/soul` | capability | Queen 的 soul：分区、字符上限、版本历史、提案与回滚。 | 1 | 3 |  |
 | `internal/tools` | capability | 工具注册表：eager/searchable 分层、MCP 服务器加载与代理执行、结果规范化与溢出落盘。 | 3 | 14 |  |
 | `internal/tools/builtin` | capability | 内置工具实现：read_file / write_file / terminal_exec 等，刻意不依赖 server 与 agentloop。 | 7 | 2 |  |
@@ -110,7 +110,7 @@
 | `internal/arghelp` | foundation | argparse HelpFormatter 的 Go 移植：usage 折行、选项列宽、choices 与 section 渲染，供 CLI/MCP 帮助共用。 | 0 | 2 |  |
 | `internal/atomicfs` | foundation | 原子文件写入与目录替换，避免半写状态。 | 0 | 18 |  |
 | `internal/envcontract` | foundation | 环境变量 / configuration.json 冻结契约的只读守卫（报告模式）。 | 0 | 0 |  |
-| `internal/eventbus` | foundation | 进程内事件总线：AgentEvent、订阅分发、SSE 事件源与事件日志。 | 0 | 6 |  |
+| `internal/eventbus` | foundation | 进程内事件总线：AgentEvent、订阅分发、SSE 事件源与事件日志。 | 0 | 7 |  |
 | `internal/hiveclock` | foundation | 可注入时钟：供基准与测试冻结对外可见时间。 | 0 | 3 |  |
 | `internal/hivehome` | foundation | ~/.hive 目录布局解析与 ensure（queens/colonies/memories/credentials/...）。 | 0 | 26 |  |
 | `internal/logging` | foundation | serve 路径共享的进程日志 sink（时间戳前缀、目标选择）。 | 1 | 2 |  |

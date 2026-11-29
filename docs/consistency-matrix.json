@@ -68,8 +68,8 @@
       {
         "id": "artifact:coverage-registry",
         "path": "go_hive/docs/coverage-registry.json",
-        "sha256": "f93f46b87d1895fa9f349f5450d5e2a10ca8ff4290114cd9035685c653fba436",
-        "bytes": 93420
+        "sha256": "9fd23f802ef8943a563c5474e49edf4f2c8a1f91d2a4c9e40035c104561ff0b0",
+        "bytes": 93427
       },
       {
         "id": "artifact:integration-coverage",
@@ -133,14 +133,14 @@
     },
     "behavior": {
       "events": {
-        "emitter_missing": 18,
+        "emitter_missing": 13,
         "frontend_missing": 2,
         "go": 77,
         "go_const_only": 1,
         "go_only": 0,
         "missing_go_const": 0,
-        "partial": 18,
-        "ported": 58,
+        "partial": 13,
+        "ported": 63,
         "python": 77
       },
       "known_gaps": {
@@ -167,11 +167,11 @@
       },
       "test_mapping": {
         "directories": 22,
-        "go_tests": 7016,
+        "go_tests": 7019,
         "go_tests_no_parity_ref": 11,
         "mapped": 11,
         "missing": 0,
-        "parity_refs": 7611,
+        "parity_refs": 7615,
         "python_tests": 6217
       }
     }
@@ -4500,7 +4500,7 @@
       "reference": 77,
       "target": 77,
       "status": "partial",
-      "detail": "ported 58 · partial 18 · emitter missing 18 · frontend missing 2",
+      "detail": "ported 63 · partial 13 · emitter missing 13 · frontend missing 2",
       "source": "go_hive/docs/coverage-registry.json",
       "trace_id": "contract:events",
       "evidence_refs": [
@@ -4535,14 +4535,14 @@
       "ported": 239
     },
     "events": {
-      "emitter_missing": 18,
+      "emitter_missing": 13,
       "frontend_missing": 2,
       "go": 77,
       "go_const_only": 1,
       "go_only": 0,
       "missing_go_const": 0,
-      "partial": 18,
-      "ported": 58,
+      "partial": 13,
+      "ported": 63,
       "python": 77
     },
     "known_gaps": {
@@ -4569,11 +4569,11 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7016,
+      "go_tests": 7019,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7611,
+      "parity_refs": 7615,
       "python_tests": 6217
     },
     "coverage_registry_known_gaps": [
@@ -5048,8 +5048,8 @@
       "id": "artifact:coverage-registry",
       "kind": "artifact",
       "path": "go_hive/docs/coverage-registry.json",
-      "sha256": "f93f46b87d1895fa9f349f5450d5e2a10ca8ff4290114cd9035685c653fba436",
-      "bytes": 93420
+      "sha256": "9fd23f802ef8943a563c5474e49edf4f2c8a1f91d2a4c9e40035c104561ff0b0",
+      "bytes": 93427
     },
     {
       "id": "artifact:integration-coverage",

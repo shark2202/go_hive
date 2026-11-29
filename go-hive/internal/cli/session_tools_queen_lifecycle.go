@@ -21,6 +21,13 @@ import (
 func enableQueenSessionTools(tools *sessionToolCatalogue, manager *hiveserver.SessionManager, sessionID string, session *hiveserver.Session, home hivehome.Home) func() {
 	onTurnStart := enableQueenMailTools(tools, manager, sessionID, session.QueenName)
 	enableQueenLifecycleTools(tools, session, home)
+	// write_skill(scope="global") announces a filed install request on this
+	// session's stream; a worker's catalogue never comes through here, so it
+	// keeps filing without an event (upstream's session.event_bus is None).
+	if tools != nil && session != nil {
+		tools.skillEventBus = session.EventBus
+		tools.skillSessionID = sessionID
+	}
 	return onTurnStart
 }
 

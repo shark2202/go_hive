@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/shark2202/go_hive/go-hive/internal/eventbus"
 )
 
 func skillTestDirs(t *testing.T) ToolDirs {
@@ -203,6 +205,119 @@ func TestWriteSkillToolGlobalScopeFilesRequest(t *testing.T) {
 	pending := PendingRequests(dirs.SessionDir)
 	if len(pending) != 1 || pending[0].Name != "shared-skill" {
 		t.Fatalf("pending requests = %#v", pending)
+	}
+}
+
+// Parity: core/framework/tools/queen_lifecycle_tools.py::_request_global_skill
+//
+// A filed global request is announced on the queen's stream with the request
+// id and skill name, so the dashboard chat page can ask the user about it.
+func TestWriteSkillToolGlobalScopePublishesInstallRequested(t *testing.T) {
+	dirs := skillTestDirs(t)
+	dirs.EventBus = eventbus.NewEventBus()
+	dirs.SessionID = "session_20261129_publish"
+
+	content, isError, _ := ExecuteAgentTool(WriteSkillToolName, map[string]any{
+		"skill_name":        "shared-skill",
+		"skill_description": "shared",
+		"skill_body":        "body",
+		"scope":             "global",
+	}, dirs)
+	if isError {
+		t.Fatalf("global scope failed: %s", content)
+	}
+	payload := decodeSkillPayload(t, content)
+	requestID, _ := payload["request_id"].(string)
+	if requestID == "" {
+		t.Fatalf("payload = %#v, want a request_id", payload)
+	}
+
+	events := dirs.EventBus.GetHistory(
+		eventbus.WithHistoryType(eventbus.EventSkillInstallRequested),
+		eventbus.WithHistoryLimit(-1),
+	)
+	if len(events) != 1 {
+		t.Fatalf("skill_install_requested events = %d, want 1", len(events))
+	}
+	event := events[0]
+	if event.StreamID != "queen" {
+		t.Fatalf("stream_id = %q, want queen", event.StreamID)
+	}
+	if event.NodeID == nil || *event.NodeID != "queen" {
+		t.Fatalf("node_id = %v, want queen", event.NodeID)
+	}
+	if event.ExecutionID == nil || *event.ExecutionID != dirs.SessionID {
+		t.Fatalf("execution_id = %v, want %q", event.ExecutionID, dirs.SessionID)
+	}
+	if got := event.Data["request_id"]; got != requestID {
+		t.Fatalf("data.request_id = %v, want %q", got, requestID)
+	}
+	if got := event.Data["name"]; got != "shared-skill" {
+		t.Fatalf("data.name = %v, want shared-skill", got)
+	}
+	if len(event.Data) != 2 {
+		t.Fatalf("data = %#v, want exactly request_id and name", event.Data)
+	}
+}
+
+// Parity: core/framework/tools/queen_lifecycle_tools.py::_request_global_skill
+//
+// No session folder means no request was filed, so the tool must not announce
+// one on the session bus.
+func TestWriteSkillToolGlobalScopeWithoutSessionDirPublishesNothing(t *testing.T) {
+	dirs := ToolDirs{QueenDir: t.TempDir(), QueenID: "default"}
+	dirs.EventBus = eventbus.NewEventBus()
+	dirs.SessionID = "session_20261129_no_dir"
+
+	content, isError, _ := ExecuteAgentTool(WriteSkillToolName, map[string]any{
+		"skill_name":        "shared-skill",
+		"skill_description": "shared",
+		"skill_body":        "body",
+		"scope":             "global",
+	}, dirs)
+	if !isError {
+		t.Fatalf("global scope without a session folder reported success: %s", content)
+	}
+	events := dirs.EventBus.GetHistory(
+		eventbus.WithHistoryType(eventbus.EventSkillInstallRequested),
+		eventbus.WithHistoryLimit(-1),
+	)
+	if len(events) != 0 {
+		t.Fatalf("skill_install_requested events = %d, want 0", len(events))
+	}
+}
+
+// Parity: core/framework/tools/queen_lifecycle_tools.py::_request_global_skill
+//
+// A failed AddRequest leaves no pending request, so nothing may be published:
+// a directory where the requests file belongs makes the atomic write fail.
+func TestWriteSkillToolGlobalScopeRequestFailurePublishesNothing(t *testing.T) {
+	dirs := skillTestDirs(t)
+	dirs.EventBus = eventbus.NewEventBus()
+	dirs.SessionID = "session_20261129_write_fail"
+	if err := os.Mkdir(filepath.Join(dirs.SessionDir, InstallRequestsFileName), 0o755); err != nil {
+		t.Fatal(err)
+	}
+
+	content, isError, _ := ExecuteAgentTool(WriteSkillToolName, map[string]any{
+		"skill_name":        "shared-skill",
+		"skill_description": "shared",
+		"skill_body":        "body",
+		"scope":             "global",
+	}, dirs)
+	if !isError {
+		t.Fatalf("global scope with a failing request file reported success: %s", content)
+	}
+	payload := decodeSkillPayload(t, content)
+	if message, _ := payload["error"].(string); !strings.Contains(message, "failed to file the global skill request") {
+		t.Fatalf("error = %q, want the AddRequest failure", message)
+	}
+	events := dirs.EventBus.GetHistory(
+		eventbus.WithHistoryType(eventbus.EventSkillInstallRequested),
+		eventbus.WithHistoryLimit(-1),
+	)
+	if len(events) != 0 {
+		t.Fatalf("skill_install_requested events = %d, want 0", len(events))
 	}
 }
 

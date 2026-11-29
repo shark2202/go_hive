@@ -15,6 +15,7 @@ import (
 	"strings"
 
 	"github.com/shark2202/go_hive/go-hive/internal/colony"
+	"github.com/shark2202/go_hive/go-hive/internal/eventbus"
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 	"github.com/shark2202/go_hive/go-hive/internal/llm"
 	hiveserver "github.com/shark2202/go_hive/go-hive/internal/server"
@@ -46,6 +47,13 @@ type sessionToolCatalogue struct {
 	// stays nil for colony workers and for non-queen catalogues, so a worker's
 	// tool inventory keeps the upstream worker surface.
 	queenLifecycle *hiveserver.QueenLifecycleBinding
+	// skillEventBus / skillSessionID carry the queen session's event stream and
+	// id to the skill tools, so write_skill(scope="global") can announce a
+	// filed install request on the session's stream. Both stay nil/empty on a
+	// catalogue with no queen session (a colony worker's), which files the
+	// request without an event.
+	skillEventBus  *eventbus.EventBus
+	skillSessionID string
 	// agentName is the agent package this catalogue belongs to (upstream's
 	// agent_path.name). Empty for a plain session catalogue; colony workers set
 	// it so their spawned subprocesses carry HIVE_AGENT_NAME.
@@ -647,7 +655,11 @@ func (c *sessionToolCatalogue) injectContextParams(name string, input map[string
 // searches the colony directory first — that is the catalog a worker actually
 // sees — then the queen's own skills.
 func (c *sessionToolCatalogue) skillToolDirs(ctx context.Context) skills.ToolDirs {
-	dirs := skills.ToolDirs{SessionDir: c.root}
+	dirs := skills.ToolDirs{
+		SessionDir: c.root,
+		EventBus:   c.skillEventBus,
+		SessionID:  c.skillSessionID,
+	}
 	if c.home.Root != "" {
 		queenID := queenScopeFromSessionRoot(c.home, c.root)
 		dirs.QueenID = queenID

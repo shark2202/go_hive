@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "d90acd8b4e9d",
+  "generated_at_commit": "a16e1015994f",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
     "packages": 106,
-    "package_edges": 311,
+    "package_edges": 312,
     "capabilities": 12,
     "capability_edges": 88,
     "layers": 9,
@@ -933,7 +933,7 @@
       "stability": "evolving",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 3,
+      "direct_dependencies": 4,
       "dependents": 8
     },
     {
@@ -1258,7 +1258,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 6
+      "dependents": 7
     },
     {
       "id": "pkg:internal/hiveclock",
@@ -3142,6 +3142,11 @@
     {
       "from": "pkg:internal/skills",
       "to": "pkg:internal/atomicfs",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/skills",
+      "to": "pkg:internal/eventbus",
       "kind": "depends"
     },
     {

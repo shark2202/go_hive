@@ -146,26 +146,26 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:138 (const); go_hive/go-hive/frontend/src/api/types.ts:312 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:138 (const); go_hive/go-hive/internal/server/credential_events.go:31 (emitter); go_hive/go-hive/frontend/src/api/types.ts:312 (frontend)",
       "go_const": true,
-      "go_emitter": false,
+      "go_emitter": true,
       "id": "event:credential_provider_connected",
       "name": "credential_provider_connected",
-      "notes": "missing: Go emitter; 2 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=4",
+      "notes": "all three layers present; emitter sites=1; frontend refs=4",
       "owner": "eventbus",
-      "status": "partial",
+      "status": "ported",
       "upstream_anchor": "core/framework/host/event_bus.py:304 (CREDENTIAL_PROVIDER_CONNECTED)"
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:139 (const); go_hive/go-hive/frontend/src/api/types.ts:313 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:139 (const); go_hive/go-hive/internal/server/credential_events.go:28 (emitter); go_hive/go-hive/frontend/src/api/types.ts:313 (frontend)",
       "go_const": true,
-      "go_emitter": false,
+      "go_emitter": true,
       "id": "event:credential_provider_disconnected",
       "name": "credential_provider_disconnected",
-      "notes": "missing: Go emitter; 2 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=5",
+      "notes": "all three layers present; emitter sites=1; frontend refs=5",
       "owner": "eventbus",
-      "status": "partial",
+      "status": "ported",
       "upstream_anchor": "core/framework/host/event_bus.py:305 (CREDENTIAL_PROVIDER_DISCONNECTED)"
     },
     {
@@ -182,14 +182,14 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:142 (const); go_hive/go-hive/frontend/src/api/types.ts:316 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:142 (const); go_hive/go-hive/internal/server/routes_events.go:161 (emitter); go_hive/go-hive/frontend/src/api/types.ts:316 (frontend)",
       "go_const": true,
-      "go_emitter": false,
+      "go_emitter": true,
       "id": "event:crm_changed",
       "name": "crm_changed",
-      "notes": "missing: Go emitter; 2 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=2",
+      "notes": "all three layers present; emitter sites=1; frontend refs=2",
       "owner": "eventbus",
-      "status": "partial",
+      "status": "ported",
       "upstream_anchor": "core/framework/host/event_bus.py:308 (CRM_CHANGED)"
     },
     {
@@ -578,14 +578,14 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:57 (const); go_hive/go-hive/frontend/src/api/types.ts:277 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:57 (const); go_hive/go-hive/internal/skills/agent_tools.go:362 (emitter); go_hive/go-hive/frontend/src/api/types.ts:277 (frontend)",
       "go_const": true,
-      "go_emitter": false,
+      "go_emitter": true,
       "id": "event:skill_install_requested",
       "name": "skill_install_requested",
-      "notes": "missing: Go emitter; 1 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=3",
+      "notes": "all three layers present; emitter sites=1; frontend refs=3",
       "owner": "eventbus",
-      "status": "partial",
+      "status": "ported",
       "upstream_anchor": "core/framework/host/event_bus.py:182 (SKILL_INSTALL_REQUESTED)"
     },
     {
@@ -782,14 +782,14 @@
     },
     {
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:140 (const); go_hive/go-hive/frontend/src/api/types.ts:314 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:140 (const); go_hive/go-hive/internal/cli/sentinel_setup_tool.go:123 (emitter); go_hive/go-hive/frontend/src/api/types.ts:314 (frontend)",
       "go_const": true,
-      "go_emitter": false,
+      "go_emitter": true,
       "id": "event:tool_catalog_refreshed",
       "name": "tool_catalog_refreshed",
-      "notes": "missing: Go emitter; 3 non-Publish reference(s) — may be a direct queue, not an Emit*/Publish emitter; frontend refs=4",
+      "notes": "all three layers present; emitter sites=2; frontend refs=4",
       "owner": "eventbus",
-      "status": "partial",
+      "status": "ported",
       "upstream_anchor": "core/framework/host/event_bus.py:306 (TOOL_CATALOG_REFRESHED)"
     },
     {
@@ -1067,7 +1067,7 @@
       "events": "30a7ef9f8b59cec03bd5a3d8b3afe9d3c0c5f5556b2f042293cabad46caf3e26",
       "phase": "8b3b20225a9b2818dd02f03f6bcb384b7e4b57c657ad5984756591ada1ac879b",
       "synthetic": "e5295c5906ffb92f4391da2250be3bdd24457d3e3a83109cdffb33a1ac7e2537",
-      "tests": "2a1d480f3c067d0eeb4fec603efd3fa66b0ae6ec041bef7925a540f7c61cc55a"
+      "tests": "4e07095345e68c2eff0cfe956da3302cbad180ced2f4a840ca47618c38001788"
     },
     "note": "No wall-clock timestamp is emitted; reruns are byte-identical for identical inputs.",
     "upstream": [
@@ -1373,7 +1373,7 @@
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:121 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/skills/agent_tools.go:163 (dispatch); go_hive/go-hive/internal/skills/agent_tools.go:66 (tool_def); go_hive/go-hive/internal/skills/agent_tools.go:35 (builder)",
+      "go_anchor": "go_hive/go-hive/internal/skills/agent_tools.go:172 (dispatch); go_hive/go-hive/internal/skills/agent_tools.go:75 (tool_def); go_hive/go-hive/internal/skills/agent_tools.go:36 (builder)",
       "id": "phase_tool:write_skill",
       "name": "write_skill",
       "notes": "Python phases: colony, independent; Go tool exists but has no explicit phase-list gate",
@@ -1437,14 +1437,14 @@
   "schema_version": 1,
   "summary": {
     "events": {
-      "emitter_missing": 18,
+      "emitter_missing": 13,
       "frontend_missing": 2,
       "go": 77,
       "go_const_only": 1,
       "go_only": 0,
       "missing_go_const": 0,
-      "partial": 18,
-      "ported": 58,
+      "partial": 13,
+      "ported": 63,
       "python": 77
     },
     "known_gaps": {
@@ -1472,11 +1472,11 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7016,
+      "go_tests": 7019,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7611,
+      "parity_refs": 7615,
       "python_tests": 6217
     }
   },
@@ -1771,7 +1771,7 @@
       "go_packages": [
         "internal"
       ],
-      "go_tests": 6985,
+      "go_tests": 6988,
       "id": "tests:core/tests",
       "notes": "cross-cutting aggregate; overlaps package rows",
       "owner": "qa",

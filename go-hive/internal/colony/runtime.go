@@ -1299,7 +1299,9 @@ func (r *ColonyRuntime) executorFor(worker *Worker) func(agentloop.ToolCallReque
 		// folder and the owning queen's skills/ folder: upstream's queen
 		// scope is visible to every colony she owns, and the colony's copy
 		// wins on a name collision (scopedSkillRoots searches colony first).
-		// Any other queen's tree stays unreachable.
+		// Any other queen's tree stays unreachable. No EventBus here: a
+		// worker's surface is read-only (write_skill is the queen's authoring
+		// tool upstream), so a global request is filed without an event.
 		if content, isError, handled := skills.ExecuteAgentTool(req.Name, req.Input, skills.ToolDirs{
 			ColonyDir:  r.storagePath,
 			QueenDir:   r.queenDir,

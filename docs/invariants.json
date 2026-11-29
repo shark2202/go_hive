@@ -1,7 +1,7 @@
 {
   "schema": "hive-invariants-generated/1",
   "source": "go_hive/contracts/invariants.json",
-  "source_sha256": "b35eeaea49317e6281da2d4c5d4a0aec8141dc630465f5cc1636d34300f24ddd",
+  "source_sha256": "25e98bae6ba39d62d0ea0fd2f79cec0332e784b6a584be74a05f0ebca2793b39",
   "source_bytes": 15198,
   "summary": {
     "total": 12,
@@ -125,14 +125,14 @@
       ],
       "rule": "事件类型名及其字段、SSE data 帧、心跳、types 过滤和背压语义必须与上游一致；缺 emitter 或前端 handler 必须登记。",
       "status": "partial",
-      "current": "事件 77/77；ported 58、partial 18、emitter missing 18、frontend missing 2；phase_gates.port_ungated 24。",
+      "current": "事件 77/77；ported 63、partial 13、emitter missing 13、frontend missing 2；phase_gates.port_ungated 24。",
       "evidence": [
         {
           "path": "go_hive/docs/coverage-registry.json",
           "kind": "contract",
           "selector": "summary.events",
-          "sha256": "f93f46b87d1895fa9f349f5450d5e2a10ca8ff4290114cd9035685c653fba436",
-          "bytes": 93420
+          "sha256": "9fd23f802ef8943a563c5474e49edf4f2c8a1f91d2a4c9e40035c104561ff0b0",
+          "bytes": 93427
         },
         {
           "path": "go_hive/docs/sse-payload-parity.md",
@@ -572,8 +572,8 @@
     {
       "id": "artifact:go_hive/docs/coverage-registry.json",
       "path": "go_hive/docs/coverage-registry.json",
-      "sha256": "f93f46b87d1895fa9f349f5450d5e2a10ca8ff4290114cd9035685c653fba436",
-      "bytes": 93420
+      "sha256": "9fd23f802ef8943a563c5474e49edf4f2c8a1f91d2a4c9e40035c104561ff0b0",
+      "bytes": 93427
     },
     {
       "id": "artifact:go_hive/docs/env-config-contract-diff.md",

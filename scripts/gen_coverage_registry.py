@@ -18,6 +18,7 @@ with a status (open / in_fix / fixed) and a link to the lane / commit / test.
 Usage:
     python3 go_hive/scripts/gen_coverage_registry.py           # write JSON + Markdown
     python3 go_hive/scripts/gen_coverage_registry.py --check   # exit 1 on drift
+    python3 go_hive/scripts/gen_coverage_registry.py --self-test  # emitter-detector checks
 
 The output is deterministic: sorted rows, no wall-clock timestamps, and all
 paths are repository-relative.  ``--check`` recomputes the registry and
@@ -456,6 +457,25 @@ def find_function(span_list: list[tuple[int, int, str, str]], line_index: int) -
     return chosen
 
 
+# Publish call shapes that put an event on a bus.  Matching the callee name
+# keeps package/receiver qualifiers (``eventbus.PublishGlobal``, ``bus.Publish``)
+# and chained receivers (``GetGlobalEventBus().Publish``) working, while
+# unrelated helpers such as ``integrations.PublishAttachFileResult`` do not
+# count as event emitters.
+PUBLISH_CALL = re.compile(r"\bPublish(?:Global)?\(")
+
+
+def is_emitter_function(func_name: str, body: str) -> bool:
+    """Whether a Go function is a producer for event-bus events.
+
+    An emitter is a dedicated ``Emit*`` helper or a function whose body calls
+    ``Publish`` / ``PublishGlobal``, bare or package/receiver-qualified.
+    """
+    if func_name.startswith("Emit"):
+        return True
+    return PUBLISH_CALL.search(body) is not None
+
+
 def build_event_emitter_index(
     go_files: list[Path],
 ) -> tuple[dict[str, list[tuple[str, int]]], dict[str, list[tuple[str, int]]]]:
@@ -476,10 +496,57 @@ def build_event_emitter_index(
                     continue
                 usages[ident].append((rel(path), number))
                 func_name, body = find_function(spans, number - 1)
-                is_emitter = func_name.startswith("Emit") or "Publish(" in body
-                if is_emitter:
+                if is_emitter_function(func_name, body):
                     index[ident].append((rel(path), number))
     return index, usages
+
+
+def self_test() -> int:
+    """Guard the emitter detector against regressing to a literal ``Publish(`` check."""
+    cases = [
+        ("EmitToolCallStarted", "b.Publish(event)", True),
+        ("publishCredentialCatalogEvent", "eventbus.PublishGlobal(&eventbus.AgentEvent{})", True),
+        ("handleCRMChanged", "eventbus.PublishGlobal(event)", True),
+        ("finish", "bus.Publish(event)", True),
+        ("flush", "GetGlobalEventBus().Publish(event)", True),
+        ("executeTool", "integrations.PublishAttachFileResult(content, refs, root)", False),
+        ("emitDeclared", "", False),
+        ("packageVar", "var catalog = []eventbus.EventType{eventbus.EventToolCatalogRefreshed}", False),
+    ]
+    failures = [
+        f"{func_name}: expected emitter={expected}, body={body!r}"
+        for func_name, body, expected in cases
+        if is_emitter_function(func_name, body) is not expected
+    ]
+    if failures:
+        print("coverage-registry: self-test FAILED", file=sys.stderr)
+        for failure in failures:
+            print(f"  - {failure}", file=sys.stderr)
+        return 1
+
+    # End-to-end guard on the production sites that exposed the PublishGlobal
+    # blind spot: a matcher change that drops them must fail loudly.
+    emitter_index, _ = build_event_emitter_index(
+        [path for path in iter_files(GO, "*.go") if not path.name.endswith("_test.go")]
+    )
+    expected_constants = (
+        "EventCredentialProviderConnected",
+        "EventCredentialProviderDisconnected",
+        "EventToolCatalogRefreshed",
+    )
+    missing = [constant for constant in expected_constants if not emitter_index.get(constant)]
+    if missing:
+        print(
+            "coverage-registry: self-test FAILED: no Go emitter found for " + ", ".join(missing),
+            file=sys.stderr,
+        )
+        return 1
+
+    print(
+        "coverage-registry: self-test OK "
+        f"({len(cases)} matcher cases, {len(expected_constants)} production emitters)"
+    )
+    return 0
 
 
 def build_frontend_event_index(values: set[str]) -> dict[str, list[tuple[str, int]]]:
@@ -1551,7 +1618,14 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="recompute and compare with the checked-in registry; exit 1 on drift",
     )
+    parser.add_argument(
+        "--self-test",
+        action="store_true",
+        help="run the emitter-detector regression checks and exit",
+    )
     args = parser.parse_args(argv)
+    if args.self_test:
+        return self_test()
     return check() if args.check else write()
 
 
