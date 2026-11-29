@@ -79,6 +79,11 @@
   `credentials_required`、`execution_resurrected`、`goal_achieved`、`missed_triggers`、`session_snapshot`、`state_conflict`、`stream_started`、`stream_stopped`、`task_list_reattach_mismatch`、`task_list_reset`、`tools_config_changed`、`trigger_available`、`worker_colony_loaded`
 
 - **2 个事件无前端 handler**：`execution_resurrected`、`tool_call_replay_detected`。
+- **逐个分类结果**：
+  - **synthetic SSE（2）**：`session_snapshot`、`trigger_available`。Go 在 `chat_routes.go` 直接构造并投递帧，不是 bus `Publish`；应修 coverage 检测口径，不应算产品缺口。
+  - **graph-era / out_of_scope（3）**：`execution_resurrected`、`stream_started`、`stream_stopped`。Python 生产点只在 `execution_manager.py` 的图执行器；Go 没有 graph host，登记为范围外。
+  - **参考侧无生产者（5）**：`goal_achieved`、`state_conflict`、`missed_triggers`、`task_list_reset`、`task_list_reattach_mismatch`。全仓只有 `event_bus.py` 常量或 `routes_events.py` replay allowlist，没有实际 `Publish`；登记为 no-producer，不伪造 emitter。
+  - **真实 Go 缺口（3）**：`credentials_required`、`tools_config_changed`、`worker_colony_loaded`。Python 有生产点（`queen_lifecycle_tools.py`、`routes_queen_tools.py`/`routes_colony_tools.py`、`session_manager.py`），Go 尚未发布；进入修复 lane。
 - `phase_gates.port_ungated = 24`：24 个 phase 工具未经过闸门；`phase_gates.missing = 1`。
 - 不能按“事件常量存在”算对齐；必须同时有 emitter 与消费方。
 - 证据：`go_hive/docs/coverage-registry.json`、`go_hive/docs/sse-payload-parity.md`。
@@ -186,6 +191,20 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 - R1/R2（namespace 折叠不可逆、长名前缀）保留登记；R4/R5/R6 已闭合。
 - 未全面验证：真实第三方 MCP server、部分 content/channel 边角。
 - 证据：`go_hive/docs/reports/mcp-parity-20261125.md`、`go_hive/docs/mcp-namespace-residuals.md`。
+
+### 3.10 差异逐项处置
+
+| 类别 | 逐项确认 | 当前处置 |
+|---|---|---|
+| 事件（13） | synthetic SSE 2：`session_snapshot`、`trigger_available`；graph-era 3：`execution_resurrected`、`stream_started`、`stream_stopped`；参考侧无生产者 5：`goal_achieved`、`state_conflict`、`missed_triggers`、`task_list_reset`、`task_list_reattach_mismatch`；真实 Go 缺口 3：`credentials_required`、`tools_config_changed`、`worker_colony_loaded` | 3 个真实缺口进入 `lane/event-true-gaps`；2 个 synthetic 修检测口径；3 个 graph-era 登记 out_of_scope；5 个 no-producer 登记，不伪造 emitter |
+| env（6） | `HIVE_SPLIT_WORKER_EVENTS` 只差 trim；`HIVE_MAX_ITER` 差 zero/negative/padded；`HIVE_BRIDGE_PORT` Python 自身 9229/14829 不一致且 invalid 抛错；`HIVE_DESKTOP_MODE` Python `bool()` vs Go `== "1"`；`HIVE_STORAGE_PATH` 是路径解析不是 parser；`HIVE_PAST_RECALL_TIMEOUT` Python invalid 抛错 vs Go fallback | 前两项可做行为对齐；bridge/recall 登记为有意可靠性差异；desktop/storage 需按上游生产路径决定，不能整体改 helper |
+| configuration（6） | 4 个 `mcp.*` 是 Go-only 扩展；`channels.<name>.enabled` 是 go_partial；`created_at` unread | 不删扩展；逐项写入支持口径，`unread` 不按“读取成功”计 |
+| tools（13+7） | 13 个 Python-only 含生命周期/动作分组；7 个工具未进 live 捕获 | 先按 API/模型可见面做 1:1 归类；Go-only 集成目录单独登记 |
+| storage F1–F8 | F1–F8 与 P0-G2-1 仍是生命周期差异，不是数据级差异 | 逐条收口或拍板；未收口前不能宣称整个 `HIVE_HOME` 等价 |
+| C12（24+10） | `orchestrator` 缺失是 graph-era；`host` 22/83、`agent_loop` 3/12 是 registry 锚点/语义残余 | 重跑锚点审计；graph-era 走 out_of_scope 登记，普通模块补实现/测试 |
+| prompt / skill | worker 动态装配、skill 扫描规则均 not_frozen | 先建契约和可复算测试，不把候选规则计入验收 |
+| integration（866） | `tools/src/aden_tools` 未计算 | 先补 module surface 统计，再谈 parity |
+| API（5 extra） | 5 条 Go 额外路由已登记，1 条 DELETE 由 alias 服务 | 保留支持口径，不按缺失处理 |
 
 ---
 
