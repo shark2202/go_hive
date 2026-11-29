@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worker Loop vs Queen Loop：流程差异与上下文压缩</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1000px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:18px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e8cf}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:860px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Agent Loop Reference · 2026-11-25</div>
+<h1>Worker Loop vs Queen Loop<br><span>流程差异与上下文压缩</span></h1>
+<p class="lede">Worker 和 queen 是否跑同一套 loop？worker 是否支持上下文压缩？本文对比两者共享的引擎与不同的策略层，并给出 Python / Go 的代码位置。</p>
+<div class="meta">
+<span>状态：<b>手写参考页 v1</b></span>
+<span>配套：<a href="colony-worker-construction.html">colony-worker-construction.html</a> · <a href="worker-profiles.html">worker-profiles.html</a> · <a href="queen-worker-tools.html">queen-worker-tools.html</a></span>
+</div>
+<div class="toc">
+<a href="#s1">01 结论</a><a href="#s2">02 相同的引擎</a><a href="#s3">03 不同的策略</a><a href="#s4">04 Worker 的压缩机制</a><a href="#s5">05 触发条件与参数</a><a href="#s6">06 实际会不会触发</a><a href="#s7">07 与 queen 压缩的差异</a><a href="#s8">08 常见误解</a><a href="#s9">09 代码地图</a>
+</div>
+</header>
+
+<section id="s1">
+<h2><span class="num">01</span>结论</h2>
+<div class="callout ok">
+<b>引擎层面是同一套 loop，策略/编排层面不一样。</b>两侧都是同一个 <code>AgentLoop</code> + <code>NodeConversation</code>；worker 也<b>完整支持上下文压缩</b>（microcompact / prune / LLM 摘要 / 图片驱逐 / 工具结果 spillover），只是默认寿命短，通常轮不到全量摘要。
+</div>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>相同的引擎</h2>
+<pre>输入 → 刷新 system prompt → LLM 调用 → 解析 tool calls
+     → 执行工具（并行/超时/截断）→ 写回结果
+     → 上下文维护（microcompact / mid-turn prune / 图片驱逐）
+     → 预算与停止条件 → 继续或结束</pre>
+<div class="tablewrap"><table><tr><th>环节</th><th>Python</th><th>Go</th></tr>
+<tr><td>Worker 的 AgentLoop</td><td><code>colony_runtime.py:1477</code>（<code>_build_worker</code>）</td><td><code>colony/worker_reminders.go:279</code>（<code>newWorkerAgentLoop</code>）</td></tr>
+<tr><td>Queen 的 AgentLoop</td><td><code>queen_orchestrator.py:1640</code></td><td><code>server/chat_runtime.go:619</code></td></tr>
+<tr><td>回合入口</td><td><code>AgentLoop.execute</code>（<code>agent_loop.py:1303</code>）</td><td><code>ExecuteTurn</code>（<code>agentloop/loop.go:664</code>）；worker <code>runtime_worker_lifecycle.go:179</code>，queen <code>chat_runtime.go:1033</code></td></tr>
+<tr><td>上下文对象</td><td>同一个 <code>NodeConversation</code></td><td>同一个 <code>NodeConversation</code></td></tr>
+<tr><td>预算/提醒/工具执行</td><td colspan="2">同一套 LoopConfig、ReminderHub、tool executor、结果截断与 spillover 协议</td></tr></table></div>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>不同的策略层</h2>
+<div class="tablewrap"><table><tr><th>维度</th><th>Queen</th><th>Worker</th></tr>
+<tr><td><b>生命周期</b></td><td>长期存在，多轮对话，等待用户 / trigger 输入</td><td>一次性任务，跑完即终止</td></tr>
+<tr><td><b>LoopConfig</b></td><td><code>max_iterations=999_999</code>（<code>HIVE_MAX_ITER</code> 可压）；budget 30×5=150（colony phase 50×10=500）；grace 0；lifetime 0</td><td>3 个工作回合 + 1 个 grace；budget 30×3=90；lifetime 200</td></tr>
+<tr><td><b>输入</b></td><td>client 消息 + trigger 队列；可 park 等输入</td><td>初始 task 消息；普通 worker 不接受插话（persistent overseer 例外）</td></tr>
+<tr><td><b>工具面</b></td><td>随 phase 变化；含 queen 生命周期工具</td><td>declared tools ∩ allowlist，去掉 queen 工具；加 tracker / task / <code>report_to_parent</code>；无 <code>escalate</code></td></tr>
+<tr><td><b>提示词</b></td><td>queen 身份、memory、phase、动态 prompt</td><td><code>WORKER_SYSTEM_PROMPT + Task</code>；identity / memory 为空</td></tr>
+<tr><td><b>终止</b></td><td>保持会话存活，等待下一轮</td><td><code>report_to_parent</code> / judge / 预算 → <code>SUBAGENT_REPORT</code> → 结束</td></tr>
+<tr><td><b>Judge</b></td><td><code>skip_judge=True</code>（永远在线的对话 agent）</td><td>有 success criteria 时启用 judge</td></tr>
+<tr><td><b>升级/阻塞</b></td><td>可 park、等 queen / 用户</td><td>fail-fast；阻塞就写 tracker + report；doom-loop 只做自动升级通知</td></tr>
+<tr><td><b>压缩副作用</b></td><td>压缩后触发 long-memory reflection</td><td><b>不触发</b> queen 的 reflection</td></tr>
+<tr><td><b>存储</b></td><td>queen session 目录</td><td><code>&lt;colony&gt;/workers/&lt;id&gt;/</code></td></tr></table></div>
+<p class="sub">预算：worker <code>worker_definition.py:70</code> / <code>colony/worker_loop_config.go:51</code>；queen <code>queen_orchestrator.py:1610-1636</code> / <code>agentloop/loop_config.go:285-296</code>。Grace 回合只允许 <code>report_to_parent</code> / <code>tracker_upsert</code> / <code>task_update</code>（<code>agentloop/loop.go:59-75</code>）。</p>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>Worker 的上下文压缩机制</h2>
+<p>Worker 与 queen 共用 <code>NodeConversation</code> 的上下文维护路径，因此不是“简化版”：</p>
+<div class="tablewrap"><table><tr><th>机制</th><th>触发时机</th><th>作用</th></tr>
+<tr><td><b>Microcompaction</b></td><td>每次 compactable 工具结果写入后</td><td>按数量清掉最老的可压缩 tool result（网页 / 文件读取等），换成占位符</td></tr>
+<tr><td><b>Mid-turn prune</b></td><td>工具批次结束后，用量 ≥ 60%</td><td>把旧的可恢复 tool result 换成 spillover 指针；保护最新 <code>max(2000, window/12)</code> tokens，最小回收 <code>max(1000, protect/3)</code></td></tr>
+<tr><td><b>全量 compaction</b></td><td>回合前 + 回合后，<code>needs_compaction()</code> 为真</td><td>截断超长 user 消息 → microcompact → prune → LLM 总结 → 摘要替换旧消息（保留最近 2 条）</td></tr>
+<tr><td><b>截图驱逐</b></td><td>每批工具后</td><td>只保留最新 2 条带图片的消息，旧图片移除、保留文本</td></tr>
+<tr><td><b>工具结果 spillover</b></td><td>结果超过 <code>max_tool_result_chars</code>（默认 30k）</td><td>落盘到 worker 的 <code>data/</code>，上下文只留指针</td></tr>
+<tr><td><b>失败熔断</b></td><td>LLM compaction 连续失败 3 次</td><td>停止再调 summarizer，保留原会话，避免每轮烧一次失败调用</td></tr></table></div>
+<p class="sub">Python：<code>agent_loop.py:2082-2085,2446-2461</code>（检查点）、<code>:6942</code>（<code>_compact</code>）、<code>internals/compaction.py:332-520</code>（管线）、<code>conversation.py:732-755</code>（microcompact）、<code>agent_loop.py:6023-6072</code>（mid-turn prune）。Go：<code>agentloop/loop.go:438-511</code>、<code>context_maintenance.go</code>、<code>conversation.go:730</code>。</p>
+<div class="callout info">
+<b>没有“粗暴删除式”兜底。</b>LLM 摘要失败时两侧都保留原会话，让下一次 LLM 调用暴露 context-too-large；Python 的 docstring 提到 emergency summary，但实现明确不这么做。压缩失败不是静默删历史。
+</div>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>触发条件与参数</h2>
+<div class="tablewrap"><table><tr><th>参数</th><th>默认 / 行为</th></tr>
+<tr><td><code>max_context_tokens</code></td><td>worker 默认 180k；可被 <code>worker_llm.max_context_tokens</code>、模型窗口或显式 loop override 覆盖</td></tr>
+<tr><td>压缩触发预算</td><td><code>window - (compaction_buffer_tokens + compaction_buffer_ratio × window)</code>；默认 buffer <code>8k + 0.4×window</code>，180k 窗口下约 <b>100k tokens</b> 触发</td></tr>
+<tr><td><code>max_tool_result_chars</code></td><td>默认 30k；超过即 spillover 到磁盘，上下文留指针</td></tr>
+<tr><td>mid-turn prune</td><td>用量 ≥ 60%（<code>midTurnPruneUsageRatio</code>）</td></tr>
+<tr><td>screenshot retention</td><td>最新 2 条（<code>max_retained_screenshots</code>）</td></tr>
+<tr><td>breaker</td><td>连续 3 次 LLM compaction 失败</td></tr>
+<tr><td>worker override 白名单</td><td><code>max_iterations</code> / <code>grace_iterations</code> / <code>tool_call_budget</code> / <code>tool_call_lifetime_budget</code> / <code>max_context_tokens</code>；有上下界，<code>tool_call_hard_multiple</code> 不允许改</td></tr></table></div>
+<p class="sub">Python worker override 边界：<code>max_iterations</code> 1–1000、<code>grace_iterations</code> 0–3、<code>tool_call_budget</code> 0–200、<code>lifetime</code> 0–2000、<code>max_context_tokens</code> 1k–1M（<code>colony_runtime.py:80-135</code>）。Go 同构（<code>colony/worker_loop_config.go</code>）。</p>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>实际会不会触发全量压缩</h2>
+<div class="grid g3">
+<div class="card"><div class="k">通常不会</div><div class="d">worker 默认 3+1 回合、90 次硬停、200 次 lifetime；工具结果先截到 30k 并落盘；microcompact + prune 往往先把用量压回去。</div></div>
+<div class="card"><div class="k">会触发</div><div class="d">queen 调大 <code>max_iterations</code>/<code>max_context_tokens</code>；长任务大量读文件/网页；<code>resume_worker</code> 从长转录继续；worker 模型窗口很小（如 32k 本地模型）。</div></div>
+<div class="card"><div class="k">压缩后</div><div class="d">摘要写入 worker 自己的转录；resume 从压缩后的状态继续；不会污染 queen 会话，也不会触发 queen 的长期记忆 reflection。</div></div>
+</div>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>与 queen 压缩的关键差异</h2>
+<div class="tablewrap"><table><tr><th>差异</th><th>Worker</th><th>Queen</th></tr>
+<tr><td>压缩后反思</td><td>无</td><td>有：Python <code>CONTEXT_COMPACTED</code> 且 <code>stream_id=="queen"</code> 才触发 reflection（<code>reflection_agent.py:995-1000</code>）；Go 只有 ChatRuntime 设置 <code>OnContextCompacted</code>（<code>chat_context_compacted.go:15-19</code>）</td></tr>
+<tr><td>摘要使用的 LLM</td><td><code>worker_llm</code> 优先，否则 colony/queen provider</td><td>queen 自己的 LLM</td></tr>
+<tr><td>转录归属</td><td>worker 自己的 <code>conversations/</code></td><td>queen session 目录</td></tr>
+<tr><td>会话级压缩</td><td>无（只有 loop 内压缩）</td><td>另有 fork 时 compact-and-fork、in-place compaction（<code>routes_execution.py:1177</code>、Go <code>compaction_in_place.go</code>）</td></tr>
+<tr><td>压缩失败后</td><td>可能失败并 <code>report_to_parent(status=failed)</code></td><td>可能 park / 等用户处理；会话继续存在</td></tr></table></div>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>常见误解</h2>
+<div class="tablewrap"><table><tr><th>误解</th><th>事实</th></tr>
+<tr><td>“worker 是简化版 loop，没有压缩”</td><td>错。同一个 AgentLoop + NodeConversation，压缩机制完整</td></tr>
+<tr><td>“worker 压缩会更新 queen 的长期记忆”</td><td>不会。reflection 只处理 queen 流；Go 只有 ChatRuntime 有回调</td></tr>
+<tr><td>“worker 能像 queen 一样等输入 / escalate”</td><td>普通 worker 不行；fail-fast，阻塞写 tracker + report；doom-loop 升级只是通知</td></tr>
+<tr><td>“worker 用 queen 的 system prompt”</td><td>不用。worker 用 <code>WORKER_SYSTEM_PROMPT + Task</code>，identity/memory 为空</td></tr>
+<tr><td>“压缩失败会删掉历史”</td><td>不会。保留原会话；下次调用可能报 context-too-large</td></tr>
+<tr><td>“max_iterations 可以无限调大”</td><td>有白名单与上下界；worker 还受 lifetime budget 和 hard stop 限制</td></tr></table></div>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>代码地图</h2>
+<div class="tablewrap"><table><tr><th>环节</th><th>Python</th><th>Go</th></tr>
+<tr><td>Worker AgentLoop</td><td><code>host/colony_runtime.py:1390,1477</code></td><td><code>colony/worker_reminders.go:272-279</code>；<code>runtime_worker_lifecycle.go:137,179</code></td></tr>
+<tr><td>Queen AgentLoop</td><td><code>server/queen_orchestrator.py:1640</code></td><td><code>server/chat_runtime.go:252,619,1033</code></td></tr>
+<tr><td>Worker 预算</td><td><code>agents/queen/worker_definition.py:70</code>；<code>colony_runtime.py:88-135</code></td><td><code>colony/worker_loop_config.go:51+</code></td></tr>
+<tr><td>Queen 预算</td><td><code>queen_orchestrator.py:1610-1636</code></td><td><code>agentloop/loop_config.go:285-296</code></td></tr>
+<tr><td>压缩检查 / 管线</td><td><code>agent_loop/agent_loop.py:2082-2085,2446-2461,6942</code>；<code>internals/compaction.py:332-520</code></td><td><code>agentloop/loop.go:438-511,783</code>；<code>agentloop/compaction.go</code></td></tr>
+<tr><td>Microcompact / prune</td><td><code>conversation.py:732-755</code>；<code>agent_loop.py:6023-6072</code></td><td><code>context_maintenance.go</code>；<code>conversation.go</code></td></tr>
+<tr><td>压缩反思</td><td><code>agents/queen/reflection_agent.py:995-1020</code></td><td><code>server/chat_context_compacted.go</code></td></tr>
+<tr><td>Grace 回合</td><td><code>agent_loop.py</code> grace 逻辑</td><td><code>agentloop/loop.go:59-75</code></td></tr></table></div>
+</section>
+
+<footer>
+手写参考页 v1 · 2026-11-25 · 事实源：<code>core/framework/agent_loop/{agent_loop,conversation}.py</code>、<code>core/framework/agent_loop/internals/compaction.py</code>、<code>core/framework/host/colony_runtime.py</code>、<code>core/framework/server/queen_orchestrator.py</code>、<code>core/framework/agents/queen/{worker_definition,reflection_agent}.py</code>；Go <code>go_hive/go-hive/internal/agentloop/*.go</code>、<code>internal/colony/{worker_loop_config,worker_reminders,runtime_worker_lifecycle}.go</code>、<code>internal/server/{chat_runtime,chat_context_compacted}.go</code>。<br>
+相关：<a href="colony-worker-construction.html">colony-worker-construction.html</a> · <a href="worker-profiles.html">worker-profiles.html</a> · <a href="queen-worker-tools.html">queen-worker-tools.html</a> · <a href="../contracts/worker.schema.json">worker.schema.json</a>。
+</footer>
+
+</div>
+</body></html>

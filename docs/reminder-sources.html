@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReminderHub 的 15 个 ReminderSource：逐个剖析</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1300px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:33px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3,.g4{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:18px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e8cf}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:900px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Reminder Sources · 2026-11-26</div>
+<h1>ReminderHub 的 15 个 ReminderSource<br><span>契约 · 逐源剖析 · 交付位置 · Python/Go 对照</span></h1>
+<p class="lede">AgentLoop 在初始化时注册 15 个生产 reminder 源。本文逐个拆解它们的 gate、状态、节奏、决策链、正文、交付位置与边界，并给出跨源重叠地图和排查手册。可作为排查“这段 &lt;system-reminder&gt; 是谁发的”的复用资料。</p>
+<div class="meta">
+<span>状态：<b>手写参考页 v1</b></span>
+<span>范围：Python <code>core/framework</code> + Go <code>go_hive/go-hive</code></span>
+<span>姊妹页：<a href="queen-dm-message-pipeline.html">queen-dm-message-pipeline.html</a>（注入位置） · <a href="queen-dm-first-prompt.html">queen-dm-first-prompt.html</a>（system prompt）</span>
+<span>注册点：<code>agent_loop/agent_loop.py:919-964</code></span>
+</div>
+<div class="toc">
+<a href="#s0">00 Hub 契约</a><a href="#s1">01 总览矩阵</a><a href="#s2">02 上下文面</a><a href="#s3">03 状态快照</a><a href="#s4">04 行为推动</a><a href="#s5">05 故障升级</a><a href="#s6">06 重叠地图</a><a href="#s7">07 Python/Go</a><a href="#s8">08 排查手册</a><a href="#s9">09 代码与测试</a><a href="#s10">10 细节与漂移</a>
+</div>
+</header>
+
+<section id="s0">
+<h2><span class="num">00</span>Hub 契约与交付路径</h2>
+<p><code>ReminderSource</code> 只有 5 个可覆写点（<code>agent_loop/reminders.py:279-345</code>）：</p>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">方法</th><th style="width:28%">何时调用</th><th>语义</th></tr>
+<tr><td><code>points()</code></td><td>每次 fan-out</td><td>声明在哪些 <code>ReminderPoint</code> 上被咨询</td></tr>
+<tr><td><code>applies_to(ctx)</code></td><td><b>每 session 一次</b>，<code>hub.bind()</code></td><td>False 则整个 session 不再 observe/render/poll；异常时 fail-open 保留</td></tr>
+<tr><td><code>observe_turn(tool_names)</code></td><td>每个外层 turn 一次</td><td>只改内部计数，不注入</td></tr>
+<tr><td><code>tick_interval()</code></td><td>ticker 启动时</td><td>仅时间型源返回秒数；hub 取所有源的最小值</td></tr>
+<tr><td><code>render(rctx)</code></td><td>到达对应 point 时</td><td>返回 str / <code>Reminder</code> / None；异常被吞掉</td></tr>
+</table></div>
+<p><code>ReminderContext</code> 携带 <code>point / agent_ctx / signals / tool_names / user_text</code>（<code>reminders.py:238-258</code>）。时间型源读 <code>LoopSignals</code>：<code>idle_seconds / awaiting_input / park_reason / user_stopped / stream_active / first_event_seen / stall_reason / stall_elapsed</code>（<code>:206-235</code>）。</p>
+
+<h3>交付路径</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">触发点</th><th style="width:30%">收集方式</th><th>落地</th></tr>
+<tr><td>SESSION_START / USER_PROMPT_SUBMIT / STOP / PRE_COMPACT / POST_COMPACT</td><td><code>_fire_reminder</code> → <code>fire_energized</code></td><td>所有源 body 合并成一个 <code>&lt;system-reminder&gt;</code> <b>user 消息</b></td></tr>
+<tr><td>POST_TOOL_USE</td><td><code>fire()</code></td><td>合并块贴到<b>最后一个非 ask_user/escalate 的 tool result 尾部</b></td></tr>
+<tr><td>TOOL_BUDGET_CHECKPOINT</td><td><code>collect()</code></td><td>与预算 checkpoint 文本合并，贴在 tool result 尾部</td></tr>
+<tr><td>IDLE_TICK</td><td>ticker <code>collect()</code> → <code>_pending</code></td><td>下一迭代边界 <code>_inject_reminder</code>：独立 user 消息，<code>is_system_reminder=True</code>，会打断 park</td></tr>
+<tr><td>STREAM_STALLED</td><td>内联 <code>collect()</code></td><td>重新 stream 前立即插入独立 user 消息，<code>is_system_reminder=True</code></td></tr>
+</table></div>
+<div class="callout bad">
+<b>两个容易踩的契约点：</b>
+<ul>
+<li><code>applies_to</code> 只跑一次。binding / phase / 配置若会在 session 中途变化，源必须在 <code>render</code> 里重新检查。</li>
+<li><code>Reminder.placement</code> 定义了 <code>USER_MESSAGE</code> / <code>TOOL_RESULT_TAIL</code>，但 Python 生产路径<b>没有任何地方读取它</b>，Go 侧也没有这个字段。实际落点由触发点和 loop 决定，不由源声明。</li>
+</ul>
+</div>
+</section>
+
+<section id="s1">
+<h2><span class="num">01</span>总览矩阵</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:14%">name</th><th style="width:15%">族</th><th style="width:18%">points</th><th style="width:15%">gate</th><th style="width:19%">节奏 / 状态</th><th>交付</th></tr>
+<tr><td><code>searchable_tools</code></td><td>A 上下文面</td><td>START, USER, POST_TOOL, POST_COMPACT</td><td>queen；或带 provider 的 tiered worker</td><td>delta 集合 <code>_announced</code></td><td>用户消息前 / tool tail</td></tr>
+<tr><td><code>skills_catalog</code></td><td>A 上下文面</td><td>同上 4 个</td><td>queen</td><td>内容 hash 守卫</td><td>用户消息前 / tool tail</td></tr>
+<tr><td><code>memory_recall</code></td><td>A 上下文面</td><td>START, USER, POST_COMPACT</td><td>queen + mode=wait</td><td>最多等 10s；去重上次</td><td>用户消息前</td></tr>
+<tr><td><code>memory_index</code></td><td>A 上下文面</td><td>同上 3 个</td><td>queen + mode=index</td><td>start/compact 全量；之后 delta</td><td>用户消息前</td></tr>
+<tr><td><code>past_conversations</code></td><td>A 上下文面</td><td>START, USER</td><td>queen + provider</td><td>3s 超时；&lt;8 字符跳过</td><td>用户消息前</td></tr>
+<tr><td><code>turn_context</code></td><td>A 上下文面</td><td>START, USER</td><td>queen + provider</td><td>provider 自限时</td><td>用户消息前</td></tr>
+<tr><td><code>tasks</code></td><td>B 状态 + C 推动</td><td>START, USER, POST_TOOL, POST_COMPACT, STOP</td><td>有 task 写工具</td><td>持久化 ReminderState；warmup 4 / cooldown 10</td><td>用户消息前 / tool tail / STOP 后</td></tr>
+<tr><td><code>tracker_snapshot</code></td><td>B 状态</td><td>POST_TOOL</td><td>queen + binding</td><td>首 3 工具轮；cooldown 10/20</td><td>tool tail</td></tr>
+<tr><td><code>worker_tracker_snapshot</code></td><td>B 状态</td><td>POST_TOOL</td><td>worker + binding</td><td>每 20 次工具调用</td><td>tool tail</td></tr>
+<tr><td><code>colony_worker_snapshot</code></td><td>B 状态</td><td>TOOL_BUDGET_CHECKPOINT</td><td>queen + binding</td><td>active/total &gt; 0</td><td>预算 tail</td></tr>
+<tr><td><code>active_workers</code></td><td>B 状态</td><td>USER</td><td>queen</td><td>无状态；有 worker 就发</td><td>用户消息前</td></tr>
+<tr><td><code>colony_parallel</code></td><td>C 推动</td><td>POST_TOOL</td><td>queen + colony phase</td><td>cooldown 4 / cap 4</td><td>tool tail</td></tr>
+<tr><td><code>idle_nudge</code></td><td>C 推动</td><td>IDLE_TICK</td><td>所有 agent，自筛</td><td>120/120/30s；cap 3</td><td>下一轮边界 user 消息</td></tr>
+<tr><td><code>stream_stall</code></td><td>D 故障</td><td>STREAM_STALLED</td><td>所有 agent</td><td>每轮 cap 3</td><td>内联 user 消息</td></tr>
+<tr><td><code>sentinel_escalation</code></td><td>D 升级</td><td>IDLE_TICK</td><td>queen + colony + opt-in</td><td>默认 300s；5 次后 heartbeat</td><td>drain nudge / 外部通知</td></tr>
+</table></div>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>A 族：上下文面公告</h2>
+<p>这一族回答“有什么可用”。它们不推动模型做具体动作，只把不可见的能力面或相关上下文摆到眼前。</p>
+
+<h3><code>searchable_tools</code> — SearchableToolsReminderSource</h3>
+<p class="sub"><code>agent_loop/tool_skill_reminders.py:64</code> · Go <code>internal/agentloop/tool_skill_reminders.go</code></p>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">项</th><th>行为</th></tr>
+<tr><td>points</td><td>SESSION_START、USER_PROMPT_SUBMIT、POST_TOOL_USE、POST_COMPACT</td></tr>
+<tr><td>applies_to</td><td>queen 恒 True；非 queen 必须有 <code>searchable_tools_provider</code>（tiered worker）</td></tr>
+<tr><td>状态</td><td><code>_announced: set[str]</code>，记录已告知“可搜索”的工具名</td></tr>
+<tr><td>决策</td><td>算 <code>added = current - announced</code>；<code>departed = announced - current</code>；离开但已在 loaded 集合 → 静默；POST_COMPACT → 全量重播并重置基线</td></tr>
+<tr><td>输出</td><td>新增：<code>The following tools are available but their schemas are NOT loaded…</code>；移除：<code>The following tools are no longer available:</code></td></tr>
+<tr><td>交付</td><td>USER 前部；POST_TOOL 贴 tool result 尾部</td></tr>
+</table></div>
+<p><b>坑：</b>非 queen 的 provider 在 bind 时决定；worker 如果是 spawn 后中途才接 provider，这个源不会复活。queen 路径则恒绑定，provider 可以晚接线。</p>
+
+<h3><code>skills_catalog</code> — SkillsCatalogReminderSource</h3>
+<p class="sub"><code>agent_loop/tool_skill_reminders.py:153</code> · Go 同文件</p>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">项</th><th>行为</th></tr>
+<tr><td>points</td><td>同上 4 个</td></tr>
+<tr><td>gate</td><td>queen only</td></tr>
+<tr><td>状态</td><td><code>_last_sig: int | None</code>（catalog 内容 hash）</td></tr>
+<tr><td>决策</td><td>空目录 → 重置 sig 并返回 None；非 POST_COMPACT 且 hash 未变 → None；POST_COMPACT 无条件全量</td></tr>
+<tr><td>输出</td><td>完整 <code>&lt;available_skills&gt;…&lt;/available_skills&gt;</code> 块（自带“先读 SKILL.md”的头）</td></tr>
+<tr><td>交付</td><td>USER 前部；POST_TOOL 贴 tool tail</td></tr>
+</table></div>
+<p><b>为什么不发 delta：</b>catalog 是一个结构完整的 XML 单元，拆成碎片会破坏“读取/选择”协议，所以只在整体变化时重发。</p>
+
+<h3><code>memory_recall</code> — MemoryRecallReminderSource</h3>
+<p class="sub"><code>agent_loop/memory_reminders.py:40</code> · Go <code>internal/agentloop/memory_reminders.go</code></p>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">项</th><th>行为</th></tr>
+<tr><td>points</td><td>SESSION_START、USER_PROMPT_SUBMIT、POST_COMPACT</td></tr>
+<tr><td>gate</td><td>queen + <code>memory_recall_provider</code>；且 <code>memory_recall.mode == "wait"</code></td></tr>
+<tr><td>输入</td><td><code>user_text</code> 非空；先 <code>wait_seconds</code>（默认 10s）等选择器</td></tr>
+<tr><td>决策</td><td>POST_COMPACT → 清空去重并返回 None；超时/异常/空选择 → None；与上次相同 → None</td></tr>
+<tr><td>输出</td><td><code>Recalled memories relevant to the latest user message (supersedes earlier recall reminders):</code> + 笔记正文</td></tr>
+<tr><td>交付</td><td>用户消息前部（同步等待在 USER_PROMPT_SUBMIT）</td></tr>
+</table></div>
+<p><b>注意：</b>“background”模式不走这个源，而是 orchestrator 的 passive injection；本源的 <code>_last</code> 去重只覆盖 wait 模式。</p>
+
+<h3><code>memory_index</code> — MemoryIndexReminderSource</h3>
+<p class="sub"><code>agent_loop/memory_reminders.py:82</code> · Go 同文件</p>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">项</th><th>行为</th></tr>
+<tr><td>points</td><td>同上 3 个</td></tr>
+<tr><td>gate</td><td>queen + <code>memory_index_provider</code>；且 <code>mode == "index"</code>（默认）</td></tr>
+<tr><td>状态</td><td><code>_shown</code>（每文件上次展示的行）、<code>_labels</code>（scope 标签）</td></tr>
+<tr><td>决策</td><td>SESSION_START / POST_COMPACT / 首次 → 全量；否则只发新增/变化/删除的文件行</td></tr>
+<tr><td>输出</td><td><code>Your memory notes: … one line per note …</code>；变化时 <code>Your memory notes changed since they were last listed:</code></td></tr>
+<tr><td>交付</td><td>用户消息前部</td></tr>
+</table></div>
+<p><b>与 recall 的区别：</b>index 不替女王挑，只给清单；女王自己决定 `cat` 哪条。默认配置走这个模式。</p>
+
+<h3><code>past_conversations</code> — PastConversationsReminderSource</h3>
+<p class="sub"><code>agent_loop/past_conversations_reminder.py:39</code> · Go <code>internal/agentloop/past_conversations_reminder.go</code></p>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">项</th><th>行为</th></tr>
+<tr><td>points</td><td>SESSION_START、USER_PROMPT_SUBMIT</td></tr>
+<tr><td>gate</td><td>queen + <code>past_conversation_recall_provider</code></td></tr>
+<tr><td>输入</td><td><code>user_text</code> ≥ 8 字符；provider 放线程池跑，3s 超时（<code>HIVE_PAST_RECALL_TIMEOUT</code>）</td></tr>
+<tr><td>输出</td><td>provider 返回的相关历史对话摘录；空串 → None（hub 丢弃空 body）</td></tr>
+<tr><td>交付</td><td>用户消息前部</td></tr>
+</table></div>
+<p><b>注意：</b>它给的是“历史对话摘录”，不是记忆笔记；与 <code>memory_index</code> / <code>memory_recall</code> 是三条不同的检索路径。</p>
+
+<h3><code>turn_context</code> — TurnContextReminderSource</h3>
+<p class="sub"><code>agent_loop/turn_context_reminder.py:15</code> · Go <code>internal/agentloop/turn_context_reminder.go</code></p>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">项</th><th>行为</th></tr>
+<tr><td>points</td><td>SESSION_START、USER_PROMPT_SUBMIT</td></tr>
+<tr><td>gate</td><td>queen + <code>turn_context_provider</code> 可调用</td></tr>
+<tr><td>输入</td><td><code>user_text</code> 非空</td></tr>
+<tr><td>输出</td><td>provider 返回的文本（安装的 turn-context 包，例如语音示例）；provider 自己限时并吞异常</td></tr>
+<tr><td>交付</td><td>用户消息前部</td></tr>
+</table></div>
+<p><b>注意：</b>没有 <code>initial_prompt</code> 的 SESSION_START <code>user_text</code> 为空，所以首轮不会注入。</p>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>B 族：状态快照</h2>
+
+<h3><code>tasks</code> — TaskReminderSource</h3>
+<p class="sub"><code>tasks/reminders.py:411</code> · Go <code>internal/tasks/reminders.go:458</code></p>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">项</th><th>行为</th></tr>
+<tr><td>points</td><td>SESSION_START、USER_PROMPT_SUBMIT、POST_TOOL_USE、POST_COMPACT、<b>STOP</b>（唯一用 STOP 的源）</td></tr>
+<tr><td>gate</td><td><code>available_tools</code> 含 <code>task_create</code> / <code>task_update</code></td></tr>
+<tr><td>状态</td><td><code>ReminderState</code> 持久化到 session 的 <code>reminder_state.json</code>；首次 render hydrate</td></tr>
+<tr><td>输出</td><td>任务快照（<code>Here are the existing tasks:</code> + 最多 12 条）和/或 drift 文案（untracked / stale / all_done / too_many_completed）</td></tr>
+<tr><td>交付</td><td>lifecycle → 用户消息前；POST_TOOL → tool tail；STOP → assistant 后、park 前</td></tr>
+</table></div>
+<h3>节奏与阈值</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">参数</th><th style="width:16%">默认</th><th>作用</th></tr>
+<tr><td><code>HIVE_TASK_REMINDER_WARMUP</code></td><td>4</td><td>前 4 轮不发任何提醒</td></tr>
+<tr><td><code>HIVE_TASK_UNTRACKED_TURNS</code></td><td>5</td><td>从未建过任务时，多少轮后催 tracking</td></tr>
+<tr><td><code>HIVE_TASK_REMINDER_TURNS</code></td><td>10</td><td>有 open task 但多久没更新 → stale</td></tr>
+<tr><td><code>HIVE_TASK_REMINDER_COOLDOWN</code></td><td>10</td><td>两次 drift 之间的最小轮数</td></tr>
+<tr><td><code>HIVE_TASK_REMINDER_SOFT_CAP / BACKOFF</code></td><td>2 / 2</td><td>连续忽略 2 次后阈值 ×2，不硬停</td></tr>
+<tr><td><code>HIVE_TASK_SNAPSHOT_HEARTBEAT</code></td><td>12</td><td>列表没变也每 12 轮重发一次</td></tr>
+<tr><td><code>HIVE_TASK_SNAPSHOT_MAX / ITEMS</code></td><td>40 / 12</td><td>快照总次数上限 / 每次最多条目</td></tr>
+<tr><td><code>HIVE_TASK_COMPLETED_CLEANUP</code></td><td>20</td><td>已完成未归档超过此数 → 催 archive</td></tr>
+</table></div>
+<h3>各 point 的差异</h3>
+<ul>
+<li><b>SESSION_START</b>：有任务就无条件快照；已有任务会把 <code>task_tool_ever_used</code> 置 True（兼容功能上线前的旧 session）。</li>
+<li><b>USER_PROMPT_SUBMIT</b>：只按 <code>snapshot_due</code> 发，避免每句话都贴列表。</li>
+<li><b>POST_TOOL_USE</b>：drift + snapshot 合并；本轮只有 <code>task_update</code>（无 create）时忽略指纹变化，避免把自己的修改回声再倒一遍；<code>too_many_completed</code> 可能在完成任务的当轮触发。</li>
+<li><b>POST_COMPACT</b>：无条件全量快照，趁摘要刚生成把列表钉回上下文。</li>
+<li><b>STOP</b>：只发 drift，不发快照。</li>
+</ul>
+<p><b>坑：</b>在 chat app（<code>chat_app_provider()</code> 非空）里 drift 被抑制——用户看不到任务面板；<code>all_done</code> 只发 goal + 文案，不打印已完成列表；<code>ARCHIVED</code> 任务不计入 open count。</p>
+
+<h3><code>tracker_snapshot</code> — TrackerSnapshotReminderSource</h3>
+<p class="sub"><code>agent_loop/tracker_snapshot_reminder.py:89</code> · Go <code>internal/agentloop/tracker_snapshot_reminder.go:83</code></p>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">项</th><th>行为</th></tr>
+<tr><td>points</td><td>POST_TOOL_USE</td></tr>
+<tr><td>gate</td><td>queen + <code>colony_binding_provider</code>；render 时重新解析 binding</td></tr>
+<tr><td>状态</td><td><code>_tool_turns</code>、<code>_turns_since_last_reminder</code>、<code>_has_fired</code></td></tr>
+<tr><td>节奏</td><td>首个 3 工具轮；之后无表 cooldown 10、有表 20；任何 <code>tracker_*</code> 调用重置 cooldown</td></tr>
+<tr><td>读取</td><td>只读 <code>mode=ro</code> sqlite；最多 10 张表、50ms；跳过 <code>_</code> 开头表；错误返回 <code>[]</code></td></tr>
+<tr><td>输出</td><td>无表：催建 tracker；有表：<code>Tracker state right now:</code> + 每表行数 + 建议落盘</td></tr>
+</table></div>
+<p><b>为什么没表也发：</b>这个源的 primary job 是促使女王建立 tracker，空表本身就是提示。使用 tracker 工具后不催，因为已经在做了。</p>
+
+<h3><code>worker_tracker_snapshot</code> — WorkerTrackerSnapshotReminderSource</h3>
+<p class="sub"><code>agent_loop/tracker_snapshot_reminder.py:171</code> · Go 同文件</p>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">项</th><th>行为</th></tr>
+<tr><td>points</td><td>POST_TOOL_USE</td></tr>
+<tr><td>gate</td><td><b>非 queen</b> + binding（worker）</td></tr>
+<tr><td>节奏</td><td>每 20 次工具调用（<code>HIVE_TRACKER_WORKER_TOOL_CALLS</code>）；tracker 调用重置</td></tr>
+<tr><td>空表</td><td>返回 None 且<b>不消耗</b> cadence——worker 不负责建表</td></tr>
+<tr><td>输出</td><td><code>Tracker state right now:</code> + 行数 + <code>tracker_upsert</code> 持久化提示；卡住可提前 report 失败</td></tr>
+</table></div>
+
+<h3><code>colony_worker_snapshot</code> — ColonyWorkerSnapshotReminderSource</h3>
+<p class="sub"><code>agent_loop/colony_worker_snapshot_reminder.py:34</code> · Go <code>internal/agentloop/colony_worker_snapshot_reminder.go</code></p>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">项</th><th>行为</th></tr>
+<tr><td>points</td><td><b>TOOL_BUDGET_CHECKPOINT</b>（唯一用这个点的源）</td></tr>
+<tr><td>gate</td><td>queen + binding；render 时再查 binding</td></tr>
+<tr><td>触发</td><td><code>active</code> 或 <code>total</code> 不为 0</td></tr>
+<tr><td>输出</td><td><code>Colony fleet: N active worker(s), M total this session.</code> + 最多 8 个 worker + 不要重复派发、优先等 WORKER_REPORT</td></tr>
+<tr><td>交付</td><td>并入工具预算 checkpoint，贴 tool result 尾部</td></tr>
+</table></div>
+<p><b>与 active_workers 的分工：</b>这个在女王自己烧工具的中途提醒；那个在用户重新开口时提醒。</p>
+
+<h3><code>active_workers</code> — ActiveWorkersReminderSource</h3>
+<p class="sub"><code>agent_loop/active_workers_reminder.py:48</code> · Go <code>internal/agentloop/active_workers_reminder.go</code></p>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">项</th><th>行为</th></tr>
+<tr><td>points</td><td>USER_PROMPT_SUBMIT</td></tr>
+<tr><td>gate</td><td>queen only；render 时 <code>active_workers_provider</code> 非空</td></tr>
+<tr><td>状态</td><td>无状态；无 cooldown / cap</td></tr>
+<tr><td>输出</td><td><code>You have N parallel workers still running…</code> + 最多 8 个（task 截 80 字符）+ 不要重复派发/提前总结</td></tr>
+<tr><td>交付</td><td>用户消息前部</td></tr>
+</table></div>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>C 族：行为推动</h2>
+
+<h3><code>colony_parallel</code> — ColonyParallelNudgeSource</h3>
+<p class="sub"><code>agent_loop/colony_parallel_nudge.py:83</code> · Go <code>internal/agentloop/colony_parallel_nudge.go</code></p>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">项</th><th>行为</th></tr>
+<tr><td>points</td><td>POST_TOOL_USE</td></tr>
+<tr><td>gate</td><td>queen；render 时确认 colony phase（tool list 有 <code>run_playbook</code> / <code>run_worker</code>）</td></tr>
+<tr><td>状态</td><td><code>_did_pilot_work</code>（sticky）、<code>_fanned_out</code>（sticky）、<code>_wrote_tracker_this_turn</code>（每轮）、cooldown、已发次数</td></tr>
+<tr><td>触发链</td><td>做过 pilot（<code>browser_*</code> / <code>web_scrape</code>）+ 本轮写 tracker（<code>tracker_upsert</code> / <code>tracker_sql</code>）+ 未调用 <code>run_playbook</code></td></tr>
+<tr><td>节奏</td><td>cooldown 4 轮（<code>HIVE_COLONY_PARALLEL_COOLDOWN</code>）；session cap 4（<code>HIVE_COLONY_PARALLEL_MAX</code>）</td></tr>
+<tr><td>输出</td><td>建议把已验证 protocol 写成 skill + playbook，然后 <code>run_playbook</code> 收敛剩余行</td></tr>
+</table></div>
+<p><b>为什么 gate 在 pilot 之后：</b>先自己做一遍才能发现真实 selector / 边界；在 pilot 前催会推动一个基于猜测的 fan-out。调用 <code>run_playbook</code> 后永久静默（sticky <code>_fanned_out</code>）。</p>
+
+<h3><code>idle_nudge</code> — IdleNudgeSource</h3>
+<p class="sub"><code>agent_loop/idle_nudge.py:131</code> · Go <code>internal/agentloop/idle_nudge.go</code></p>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">项</th><th>行为</th></tr>
+<tr><td>points</td><td>IDLE_TICK</td></tr>
+<tr><td>tick</td><td><code>max(0.01, min(5.0, min(budget)/2))</code>；默认最紧 30s → 5s</td></tr>
+<tr><td>gate</td><td>默认所有 agent；render 内按 park 状态自筛</td></tr>
+<tr><td>预算</td><td>general 120s、awaiting 120s、broken 30s（<code>types.py:274-287</code>）</td></tr>
+<tr><td>cap</td><td>每用户回合 3 次；<code>parked_no_question</code> 与干净 <code>TURN_DONE</code> 的 open-tasks 变体只 1 次</td></tr>
+<tr><td>reset</td><td>真实用户消息到来时 <code>reset()</code> 重新武装</td></tr>
+<tr><td>输出</td><td>5 类变体：between_turns / slow_ttft / parked_no_question / parked_open_tasks / parked_broken</td></tr>
+<tr><td>交付</td><td>ticker <code>_pending</code> → 下一迭代边界独立 user 消息；会打断 park</td></tr>
+</table></div>
+<h3>抑制矩阵</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">条件</th><th>结果</th></tr>
+<tr><td>用户点了 Stop（<code>user_stopped</code>）</td><td>完全静默，直到真实消息或 chat re-entry</td></tr>
+<tr><td>park 在 <code>ask_user</code> / <code>COLONY_SUGGESTION</code> / <code>AWAITING_QUEEN</code></td><td>外部等待，静默</td></tr>
+<tr><td>干净 <code>TURN_DONE</code> 且无 open tasks</td><td>静默（自然的停顿）</td></tr>
+<tr><td>Sentinel autopilot 已接管</td><td><code>idle_nudge</code> 自跳过，避免双重推动</td></tr>
+<tr><td>达到该变体 cap</td><td>静默，等待用户消息 reset</td></tr>
+<tr><td>stream 正在产出事件</td><td>交给 stream-level watchdog，不双重 nudge</td></tr>
+</table></div>
+<p><b>正文样本：</b></p>
+<pre>The session has been idle for 120s (between_turns) with no progress and no
+pending user input. Pick the next concrete step from the conversation above
+and take it. Do NOT ask the user a question unless absolutely necessary —
+prefer acting on already-available information.</pre>
+<pre>Your goal: &lt;goal&gt;. You have been parked awaiting user input for 120s with
+no pending question, and your task list still has open work: #1 "…", #2 "…".
+Resume now and finish those open tasks. Only block on the user via ask_user
+if a task genuinely needs their answer.</pre>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>D 族：故障与升级</h2>
+
+<h3><code>stream_stall</code> — StreamStallSource</h3>
+<p class="sub"><code>agent_loop/stream_stall.py:35</code> · Go <code>internal/agentloop/stream_stall.go</code></p>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">项</th><th>行为</th></tr>
+<tr><td>points</td><td>STREAM_STALLED</td></tr>
+<tr><td>gate</td><td>默认所有 agent；<code>enabled</code> / <code>max_per_turn</code> 来自 <code>LoopConfig.continue_nudge_*</code>（默认 true / 3）</td></tr>
+<tr><td>状态</td><td><code>_nudges_this_turn</code>；每轮 <code>reset_turn()</code></td></tr>
+<tr><td>触发</td><td>watchdog 取消流后同步 <code>collect</code>；<code>signals.stall_reason</code> 为 <code>ttft</code> 或 <code>inactive</code></td></tr>
+<tr><td>输出</td><td><code>The previous stream stalled (…). Continue from the last tool result already in this conversation. Do NOT repeat tool calls whose results are visible above…</code></td></tr>
+<tr><td>交付</td><td>重新 stream 前<b>内联</b>插入独立 user 消息，<code>is_system_reminder=True</code>；不经过迭代边界 drain</td></tr>
+</table></div>
+<p><b>为什么必须内联：</b>它要在同一轮重新发请求之前被模型看到；若排到下一轮边界，这次重试就白做了。</p>
+
+<h3><code>sentinel_escalation</code> — EscalationSource</h3>
+<p class="sub"><code>sentinel/escalation_source.py:70</code> · Go <code>internal/sentinel/escalation_source.go</code></p>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">项</th><th>行为</th></tr>
+<tr><td>points</td><td>IDLE_TICK</td></tr>
+<tr><td>tick</td><td><code>max(5, min(60, classify_after_seconds/2))</code>；默认预算 300s → 60s</td></tr>
+<tr><td>gate</td><td>queen + <code>colony_id</code>；render 再查该 colony <code>sentinel_enabled</code></td></tr>
+<tr><td>触发</td><td>parked、非 user_stopped、非 skip 原因、idle ≥ 预算、未被 rate-limit、未 held、park context 有 goal 或 open tasks</td></tr>
+<tr><td>决策</td><td>broken / hard_blocker → blocker；nudge ≥ 5 → heartbeat；TURN_DONE 无任务且已 nudge → heartbeat；否则 LLM classifier 判 needs_human / done / progress</td></tr>
+<tr><td>输出</td><td>只有 <code>progress</code> 返回 Reminder（推动女王）；其他 kind 走 Sentinel 通知并 <code>_held=True</code></td></tr>
+<tr><td>交付</td><td>progress → 下一轮 drain 的 <code>&lt;system-reminder&gt;</code>；其他 → Sentinel inbox / 远程通道</td></tr>
+</table></div>
+<h3>报告种类</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">kind</th><th>何时</th><th>是否推动女王</th></tr>
+<tr><td><code>blocker</code></td><td>broken park 或 classifier 判 needs_human（或 hard_blocker）</td><td>否；等人回复</td></tr>
+<tr><td><code>heartbeat</code></td><td>已 nudge 到 <code>max_nudges_before_escalate</code>（默认 5）；或 TURN_DONE 无任务且已 nudge 过</td><td>否；更响的检查点</td></tr>
+<tr><td><code>done</code></td><td>classifier 判 goal complete</td><td>否；完成报告</td></tr>
+<tr><td><code>progress</code></td><td>classifier 判 continue</td><td>是；返回 nudge</td></tr>
+</table></div>
+<p><b>与 idle_nudge 的关系：</b>autopilot 开启时 <code>idle_nudge</code> 自跳过（<code>_sentinel_autopilot_active</code>），由 Sentinel 独占 park 决策。classifier 故障时返回 None，不会在 parked 女王头上制造 nudge。</p>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>跨源重叠地图</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">关注点</th><th style="width:26%">源</th><th>分工</th></tr>
+<tr><td>worker 可见性</td><td><code>active_workers</code> / <code>colony_worker_snapshot</code> / <code>sentinel_escalation</code></td><td>用户回合 / 工具预算中途 / 无人值守升级（附 workers 注记）</td></tr>
+<tr><td>tracker</td><td><code>tracker_snapshot</code> / <code>worker_tracker_snapshot</code></td><td>queen 建表与保鲜 / worker 持久化进度</td></tr>
+<tr><td>任务</td><td><code>tasks</code></td><td>快照 + drift（untracked / stale / all_done / cleanup）</td></tr>
+<tr><td>记忆</td><td><code>memory_index</code> / <code>memory_recall</code> / <code>past_conversations</code></td><td>清单 / 按句挑选 / 历史对话摘录</td></tr>
+<tr><td>能力面</td><td><code>searchable_tools</code> / <code>skills_catalog</code></td><td>工具 schema 按需加载 / 技能目录</td></tr>
+<tr><td>推动</td><td><code>colony_parallel</code> / <code>tasks</code> drift / <code>idle_nudge</code> / <code>sentinel</code></td><td>pilot 后 fan-out / 任务跟踪 / 静默卡住 / 无人值守</td></tr>
+<tr><td>故障</td><td><code>stream_stall</code> / <code>sentinel_escalation</code></td><td>流卡住立即续 / park 后升级给人</td></tr>
+</table></div>
+<div class="callout info">
+<b>所有源都是 best-effort：</b><code>render</code> 异常在 hub 里被吞掉（debug 日志），<code>applies_to</code> 异常则 fail-open 保留源。任何一个源的故障都不应打断回合。
+</div>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>Python / Go 对照</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">source</th><th style="width:34%">Python</th><th>Go</th></tr>
+<tr><td><code>tasks</code></td><td><code>tasks/reminders.py:411</code></td><td><code>internal/tasks/reminders.go:458</code></td></tr>
+<tr><td><code>searchable_tools</code></td><td><code>agent_loop/tool_skill_reminders.py:64</code></td><td><code>internal/agentloop/tool_skill_reminders.go</code></td></tr>
+<tr><td><code>skills_catalog</code></td><td><code>agent_loop/tool_skill_reminders.py:153</code></td><td>同上</td></tr>
+<tr><td><code>memory_recall</code></td><td><code>agent_loop/memory_reminders.py:40</code></td><td><code>internal/agentloop/memory_reminders.go</code></td></tr>
+<tr><td><code>memory_index</code></td><td><code>agent_loop/memory_reminders.py:82</code></td><td>同上</td></tr>
+<tr><td><code>past_conversations</code></td><td><code>agent_loop/past_conversations_reminder.py:39</code></td><td><code>internal/agentloop/past_conversations_reminder.go</code></td></tr>
+<tr><td><code>turn_context</code></td><td><code>agent_loop/turn_context_reminder.py:15</code></td><td><code>internal/agentloop/turn_context_reminder.go</code></td></tr>
+<tr><td><code>tracker_snapshot</code></td><td><code>agent_loop/tracker_snapshot_reminder.py:89</code></td><td><code>internal/agentloop/tracker_snapshot_reminder.go</code></td></tr>
+<tr><td><code>worker_tracker_snapshot</code></td><td><code>agent_loop/tracker_snapshot_reminder.py:171</code></td><td>同上</td></tr>
+<tr><td><code>colony_worker_snapshot</code></td><td><code>agent_loop/colony_worker_snapshot_reminder.py:34</code></td><td><code>internal/agentloop/colony_worker_snapshot_reminder.go</code></td></tr>
+<tr><td><code>active_workers</code></td><td><code>agent_loop/active_workers_reminder.py:48</code></td><td><code>internal/agentloop/active_workers_reminder.go</code></td></tr>
+<tr><td><code>colony_parallel</code></td><td><code>agent_loop/colony_parallel_nudge.py:83</code></td><td><code>internal/agentloop/colony_parallel_nudge.go</code></td></tr>
+<tr><td><code>idle_nudge</code></td><td><code>agent_loop/idle_nudge.py:131</code></td><td><code>internal/agentloop/idle_nudge.go</code></td></tr>
+<tr><td><code>stream_stall</code></td><td><code>agent_loop/stream_stall.py:35</code></td><td><code>internal/agentloop/stream_stall.go</code></td></tr>
+<tr><td><code>sentinel_escalation</code></td><td><code>sentinel/escalation_source.py:70</code></td><td><code>internal/sentinel/escalation_source.go</code></td></tr>
+</table></div>
+<p class="sub">Go 注册点分散：<code>internal/colony/overseer_reminders.go</code>（queen 侧）、<code>internal/colony/worker_reminders.go</code>（worker 侧）、<code>internal/server/chat_reminders.go</code>（DM queen）、<code>internal/server/routes_reminders.go</code>（任务适配）。</p>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>排查手册：看到一段 reminder，怎么定位源</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">正文特征</th><th>source</th></tr>
+<tr><td><code>The following tools are available but their schemas are NOT loaded</code></td><td><code>searchable_tools</code></td></tr>
+<tr><td><code>&lt;available_skills&gt;</code></td><td><code>skills_catalog</code></td></tr>
+<tr><td><code>Recalled memories relevant to the latest user message</code></td><td><code>memory_recall</code></td></tr>
+<tr><td><code>Your memory notes:</code> / <code>Your memory notes changed</code></td><td><code>memory_index</code></td></tr>
+<tr><td>带日期的历史对话摘录（无固定头）</td><td><code>past_conversations</code></td></tr>
+<tr><td>安装包提供的自定义文本</td><td><code>turn_context</code></td></tr>
+<tr><td><code>Here are the existing tasks:</code> / <code>[task_reminder]</code></td><td><code>tasks</code></td></tr>
+<tr><td><code>It looks like there's no tracker table yet</code> / <code>Tracker state right now:</code></td><td><code>tracker_snapshot</code> 或 <code>worker_tracker_snapshot</code>（看是否 worker）</td></tr>
+<tr><td><code>Colony fleet: N active worker(s)</code></td><td><code>colony_worker_snapshot</code></td></tr>
+<tr><td><code>You have N parallel workers still running</code></td><td><code>active_workers</code></td></tr>
+<tr><td><code>You've completed a pilot unit and recorded it in the tracker</code></td><td><code>colony_parallel</code></td></tr>
+<tr><td><code>The session has been idle for Ns</code> / <code>You have been parked awaiting user input</code></td><td><code>idle_nudge</code></td></tr>
+<tr><td><code>The previous stream stalled (…)</code></td><td><code>stream_stall</code></td></tr>
+<tr><td><code>You paused, but the goal is not finished</code></td><td><code>sentinel_escalation</code></td></tr>
+</table></div>
+<p class="sub">运行时也可以看 <code>reminder_injected</code> 事件里的 <code>source</code> 字段；lifecycle 合并块的事件 source 是 <code>point:&lt;point&gt;</code>，需要按正文再定位具体源。</p>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>代码与测试地图</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">source</th><th style="width:40%">Python 测试</th><th>Go 测试</th></tr>
+<tr><td><code>tasks</code></td><td><code>core/framework/tasks/tests/test_reminders.py</code>（51 个）</td><td><code>internal/tasks/reminders_test.go</code></td></tr>
+<tr><td><code>searchable_tools</code> / <code>skills_catalog</code></td><td><code>core/tests/test_tool_skill_reminders.py</code></td><td><code>internal/agentloop/tool_skill_reminders_test.go</code></td></tr>
+<tr><td><code>memory_*</code></td><td><code>core/tests/test_memory_reminders.py</code></td><td><code>internal/agentloop/memory_reminders_test.go</code></td></tr>
+<tr><td><code>past_conversations</code></td><td><code>core/tests/test_memory_timeline_recall.py</code></td><td><code>internal/agentloop/past_conversations_reminder_test.go</code></td></tr>
+<tr><td><code>turn_context</code></td><td><code>core/framework/server/tests/test_turn_context.py</code></td><td><code>internal/agentloop/turn_context_reminder_test.go</code></td></tr>
+<tr><td><code>tracker_*</code></td><td>无独立模块；由 e2e / Go 矩阵覆盖</td><td><code>tracker_snapshot_reminder_test.go</code>、<code>reminder_source_matrix_test.go</code></td></tr>
+<tr><td><code>colony_worker_snapshot</code></td><td>无独立模块；由 Go 矩阵覆盖</td><td><code>reminder_source_matrix_test.go</code></td></tr>
+<tr><td><code>active_workers</code></td><td>由 e2e / 集成覆盖</td><td><code>active_workers_reminder.go</code> + 相关测试</td></tr>
+<tr><td><code>colony_parallel</code></td><td><code>core/tests/test_colony_parallel_nudge.py</code></td><td><code>colony_parallel_nudge_test.go</code></td></tr>
+<tr><td><code>idle_nudge</code></td><td><code>core/tests/test_idle_nudge.py</code>（37 个）、<code>test_cancel_user_stop_flow.py</code></td><td><code>idle_nudge_test.go</code></td></tr>
+<tr><td><code>stream_stall</code></td><td><code>core/tests/test_stream_stall.py</code></td><td><code>stream_stall_test.go</code>、<code>stream_stall_wiring_test.go</code></td></tr>
+<tr><td><code>sentinel_escalation</code></td><td><code>core/tests/test_sentinel_escalation_source.py</code>（25 个）</td><td><code>internal/sentinel/escalation_source_test.go</code></td></tr>
+</table></div>
+<h3>复现命令</h3>
+<pre>uv run pytest core/tests/test_idle_nudge.py core/tests/test_memory_reminders.py \
+  core/tests/test_tool_skill_reminders.py core/tests/test_colony_parallel_nudge.py \
+  core/tests/test_stream_stall.py core/tests/test_sentinel_escalation_source.py -q
+
+uv run pytest core/framework/tasks/tests/test_reminders.py -q
+
+cd go_hive/go-hive && go test ./internal/agentloop ./internal/tasks ./internal/sentinel -run 'Reminder|Nudge|Stall|Snapshot'</pre>
+</section>
+
+<section id="s10">
+<h2><span class="num">10</span>细节与文档漂移</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">细节</th><th>说明</th></tr>
+<tr><td><code>Placement</code> 未被消费</td><td><code>reminders.py:73-77</code> 定义了 <code>USER_MESSAGE</code> / <code>TOOL_RESULT_TAIL</code>，但生产路径没有读取；Go 侧无此字段。落点由 point + loop 决定。</td></tr>
+<tr><td>stale 文档引用</td><td>基类 docstring 提到 <code>CrmRevealReminderSource</code>，当前树里没有这个类；<code>energizes=True</code> 的生产源也为 0。</td></tr>
+<tr><td>lifecycle vs temporal 标记不一致</td><td><code>_fire_reminder</code> 只包 <code>&lt;system-reminder&gt;</code>，不设 <code>is_system_reminder</code>；<code>_inject_reminder</code> / stream-stall / recall 会设。判断“是否 reminder”应看内容包装，不要只看 flag。</td></tr>
+<tr><td>PRE_COMPACT 无源</td><td>loop 会 fire，但目前没有源声明这个 point；POST_COMPACT 才有实际订阅者。</td></tr>
+<tr><td>STOP 只有 tasks</td><td>纯文本回合结束时只有 task drift 可能追加消息。</td></tr>
+<tr><td><code>applies_to</code> 一次性</td><td>binding / phase / 配置变化必须在 render 里复查；tracker / colony / idle / sentinel 都这样做了。</td></tr>
+<tr><td>任务状态持久化</td><td>只有 <code>tasks</code> 的 <code>ReminderState</code> 落盘；其余源的计数重启即重置，设计上认为无害。</td></tr>
+<tr><td>空 body 一律丢弃</td><td>hub 在 collect 时检查 <code>res.body.strip()</code>，源可以放心返回 <code>""</code>。</td></tr>
+<tr><td>ticker 最小间隔</td><td>hub 取所有 <code>tick_interval()</code> 的最小值；默认由 idle_nudge 的 30s/2 → 5s 决定，Sentinel 的 60s 不会拖慢它。</td></tr>
+<tr><td>失败隔离</td><td>单个源 render 抛异常不影响同 point 的其他源；bind 时 <code>applies_to</code> 抛异常则 fail-open 保留。</td></tr>
+</table></div>
+</section>
+
+<footer>
+手写参考页 v1 · 2026-11-26 · 事实源：<code>core/framework/agent_loop/{reminders,idle_nudge,stream_stall,tool_skill_reminders,memory_reminders,past_conversations_reminder,turn_context_reminder,tracker_snapshot_reminder,colony_worker_snapshot_reminder,colony_parallel_nudge,active_workers_reminder}.py</code>、<code>core/framework/tasks/reminders.py</code>、<code>core/framework/sentinel/escalation_source.py</code>；
+Go：<code>go_hive/go-hive/internal/{agentloop,tasks,sentinel,colony,server}/**</code>。
+相关：<a href="queen-dm-message-pipeline.html">queen-dm-message-pipeline.html</a>（消息装配与注入位置） · <a href="phase-change-and-judge.html">phase-change-and-judge.html</a>（phase change 与 judge feedback） · <a href="queen-dm-first-prompt.html">queen-dm-first-prompt.html</a>（首轮 system prompt） · <a href="queen-dm-session-lifecycle.html">queen-dm-session-lifecycle.html</a>（DM 生命周期）。
+</footer>
+
+</div>
+</body></html>

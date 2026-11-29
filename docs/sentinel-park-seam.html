@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel × Park 的接缝 · Signals / ParkContext / Reminder</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15.5px;margin:22px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:12px} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid>*{min-width:0}
+@media(max-width:900px){.g4,.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g4,.g3,.g2{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:24px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:19px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2;max-width:100%}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622} .pill.bad{color:var(--bad);border-color:#4d1c1c;background:#1a0f0f}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4;overflow-wrap:anywhere} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0;max-width:100%}
+figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+@media(max-width:900px){.tablewrap table{min-width:760px}}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Hive · Sentinel × Park</div><h1>Sentinel 与 Park 的接缝 <span>Signals · ParkContext · Reminder</span></h1>
+<p class="lede">Sentinel 和 AgentLoop 的 park 状态之间确实有一条缝。缝的位置不是 classifier，而是 ReminderHub 与 EscalationSource 之间的 ReminderSource 契约。本文说明缝的形状、契约字段、真实缺口和验收方式。</p>
+<div class="meta"><span>核对时间：<b>2026-11-25</b></span><span>仓库 HEAD：<b>f293fa108</b></span><span>范围：<b>park seam / signals / context / reminder</b></span><span>配套：<b>sentinel-classifier-llm.html</b></span></div>
+<div class="toc"><a href="#s00">结论</a><a href="#s01">缝的位置</a><a href="#s02">契约</a><a href="#s03">是/不是</a><a href="#s04">缺口</a><a href="#s05">建议</a><a href="#s06">验收</a><a href="#s07">代码索引</a></div></header>
+
+<section id="s00"><h2><span class="num">00</span>结论</h2>
+<div class="callout info"><b>是缝，但不在 classifier。</b>缝是 <code>ReminderHub ↔ EscalationSource</code> 的 <code>ReminderSource</code> 契约：<code>Signals</code> + <code>ParkContext</code> 进来，<code>Reminder</code> / 空出去。classifier 坐在缝的 Sentinel 一侧，只处理“模糊停车”。</div>
+<div class="grid g4">
+<div class="card"><div class="k">缝的输入</div><div class="v">Signals + ParkContext</div><div class="d">IdleSeconds / AwaitingInput / ParkReason + goal/tasks/…</div></div>
+<div class="card"><div class="k">缝的触发</div><div class="v">IDLE_TICK</div><div class="d">pull/tick，不是 park 事件回调</div></div>
+<div class="card"><div class="k">缝的输出</div><div class="v">Reminder 或空</div><div class="d">progress 唤醒；其余保持 park / 走 Manager</div></div>
+<div class="card"><div class="k">classifier</div><div class="v">缝后的一次调用</div><div class="d">只处理 ambiguous park</div></div>
+</div>
+</section>
+
+<section id="s01"><h2><span class="num">01</span>缝的位置</h2>
+<figure class="diagram"><pre>
+AgentLoop park 状态
+   │ Signals{IdleSeconds, AwaitingInput, ParkReason, UserStopped, ...}
+   │ ParkContext{Goal, OpenTasks, LastAssistantText, RecentUserText,
+   │             PendingQuestions, RecentErrors, RunningWorkers, HardBlocker}
+   ▼
+ReminderHub（IDLE_TICK，5–60s tick）
+   │ 对每个注册的 ReminderSource 调 Render(rctx)
+   ▼
+EscalationSource   ← 这就是 Sentinel 与 park 的缝
+   ├─ AppliesTo：IsQueenStream + ColonyID
+   ├─ 确定性：broken park / hard blocker → blocker
+   ├─ 预算：nudge_count >= max_nudges → heartbeat
+   ├─ loop breaker：turn_done && 无 open tasks && 已 nudge ≥1 → heartbeat
+   └─ 模糊 → Classifier（Sentinel 内部）
+   │
+   ├─ progress → 返回 Reminder → hub → loop 继续
+   └─ blocker/heartbeat/done → Manager → Notifier
+</pre><figcaption>图 1：park 状态经 ReminderHub 的 tick 被 EscalationSource 拉取；classifier 只是其中一条分支。</figcaption></figure>
+<div class="callout"><b>关键：</b>这是 <b>pull/tick</b>，不是“park 事件推给 Sentinel”。没有 park 回调、没有订阅 park 状态变化；hub 在 tick 时来问 source。</div>
+</section>
+
+<section id="s02"><h2><span class="num">02</span>缝的契约</h2>
+<h3>2.1 ReminderSource</h3>
+<figure class="diagram"><pre>
+type ReminderSource interface {
+    Name() string
+    Points() []ReminderPoint
+    AppliesTo(agentCtx *ReminderAgentContext) bool
+    Render(rctx ReminderContext) (string, bool)
+}
+</pre><figcaption>图 2：所有 reminder source 的最小契约；Sentinel 还实现 RichReminderSource / TemporalSource。</figcaption></figure>
+
+<h3>2.2 Signals</h3>
+<div class="tablewrap"><table><colgroup><col style="width:24%"><col style="width:76%"></colgroup><thead><tr><th>字段</th><th>用途</th></tr></thead><tbody>
+<tr><td><code>IdleSeconds</code></td><td>判断是否达到 <code>classify_after_seconds</code></td></tr>
+<tr><td><code>AwaitingInput</code></td><td>必须是 park 等待输入；否则 source 不做</td></tr>
+<tr><td><code>ParkReason</code></td><td>skip / broken / ambiguous 分类</td></tr>
+<tr><td><code>UserStopped</code></td><td>用户显式停止 → 跳过</td></tr>
+<tr><td><code>Activity</code> / <code>StreamActive</code> / <code>StallReason</code></td><td>其他 source 使用；Sentinel 主要看前四项</td></tr>
+</tbody></table></div>
+
+<h3>2.3 ParkContext</h3>
+<div class="tablewrap"><table><colgroup><col style="width:26%"><col style="width:74%"></colgroup><thead><tr><th>字段</th><th>来源 / 用途</th></tr></thead><tbody>
+<tr><td><code>Goal</code></td><td>会话 goal；nudge 文案与 classifier 的“目标是否完成”</td></tr>
+<tr><td><code>OpenTasks</code></td><td>未完成 task 列表；loop breaker 与 classifier</td></tr>
+<tr><td><code>LastAssistantText</code></td><td>queen 最后一条消息；判断“说了没做”/完成报告</td></tr>
+<tr><td><code>RecentUserText</code></td><td>用户最近的 steer；可覆盖“继续”的默认授权</td></tr>
+<tr><td><code>PendingQuestions</code></td><td><code>ask_user</code> 的显式问题</td></tr>
+<tr><td><code>RecentErrors</code></td><td>最近工具错误；blocker 信号</td></tr>
+<tr><td><code>RunningWorkers</code></td><td>fan-out 仍在跑时，idle = waiting，不是 stalled</td></tr>
+<tr><td><code>HardBlocker</code></td><td>预计算的确定性 blocker；为 true 时**不调 classifier**</td></tr>
+</tbody></table></div>
+
+<h3>2.4 Reminder 返回</h3>
+<ul>
+<li><code>progress</code> → 返回 <code>Reminder{body, source, meta}</code>，hub 注入后 loop 继续。</li>
+<li><code>blocker</code> / <code>heartbeat</code> / <code>done</code> → 返回空，Manager 投递通知；source 置 <code>held</code>，直到真实 resume。</li>
+</ul>
+</section>
+
+<section id="s03"><h2><span class="num">03</span>什么是缝、什么不是</h2>
+<div class="tablewrap"><table><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th>组件</th><th>是否缝</th></tr></thead><tbody>
+<tr><td><code>ReminderHub</code> ↔ <code>EscalationSource</code></td><td><span class="pill ok">是</span> 缝</td></tr>
+<tr><td><code>ParkContextProvider</code></td><td><span class="pill ok">是</span> 缝的输入适配器</td></tr>
+<tr><td><code>Signals</code> / <code>ParkContext</code> 字段</td><td><span class="pill ok">是</span> 缝的契约</td></tr>
+<tr><td><code>classifier</code></td><td><span class="pill info">不是</span> 缝；缝后的一次可选判断</td></tr>
+<tr><td><code>Manager</code> / <code>Notifier</code> / <code>Listener</code></td><td><span class="pill info">不是</span> 外部侧，不在 park 缝上</td></tr>
+<tr><td><code>sentinel_setup</code> / <code>notifications.json</code></td><td><span class="pill info">不是</span> 配置面</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s04"><h2><span class="num">04</span>缝上的真实缺口</h2>
+<div class="tablewrap"><table><colgroup><col style="width:6%"><col style="width:24%"><col style="width:70%"></colgroup><thead><tr><th>#</th><th>缺口</th><th>影响</th></tr></thead><tbody>
+<tr><td>1</td><td><b>ParkContext 完整性</b></td><td>goal/tasks/last message/user message/workers 是 best-effort；字段缺失或过期时 classifier 在残缺输入上判断，可能误判“继续/找人”。</td></tr>
+<tr><td>2</td><td><b>LLM 依赖</b></td><td>classifier 用 queen 的 completer；nil/异常/坏 JSON → <code>errored</code> → 不动作。模糊停车静默什么都不做；只有确定性路径仍工作。</td></tr>
+<tr><td>3</td><td><b>tick 驱动，不是事件驱动</b></td><td>只在 IDLE_TICK 评估，且 <code>classify_after_seconds</code> 再限速；短停车可能错过；hub 不 tick / source 未注册 → 永不触发。</td></tr>
+<tr><td>4</td><td><b>held / nudge 状态只在内存</b></td><td><code>held</code>、<code>nudge_count</code>、<code>last_report_sig</code> 不落盘；Reset 依赖 client input → <code>notifySentinelLocalResume</code>；重启可能重复报告，绕过 Reset 则永远不再 nudge。</td></tr>
+<tr><td>5</td><td><b>ParkReason 映射是固定集合</b></td><td><code>skipReasons</code> + <code>IsBroken</code>；新增 park reason 没有契约测试，可能被当模糊项或错误跳过。</td></tr>
+<tr><td>6</td><td><b>session 身份不跟随后继</b></td><td>escalation record 存 <code>session_id</code>，reply 直接注入该 id；queen 在打开期间 fork/supersede，回复可能落到旧 session（channel 有 newest-successor，Sentinel 没有）。</td></tr>
+<tr><td>7</td><td><b>UI 附着判定单一</b></td><td>只看 <code>SSEClientCount &gt; 0</code>；通过其他方式看 dashboard 的用户可能不被识别，远端通道抑制错误。</td></tr>
+<tr><td>8</td><td><b>反向缝不完整</b></td><td>cold restore（Go 不支持）、Slack 入站（无 dialer）：出站能到人，回信回不到 park。</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s05"><h2><span class="num">05</span>建议</h2>
+<ol>
+<li><b>把缝当契约</b>：定义 <code>ParkSignals</code> + <code>ParkContext</code> 的必填字段，加测试断言“colony queen park 时这些字段总是可得”。</li>
+<li><b>持久化 source 状态</b>：<code>held</code>/<code>nudge_count</code>/<code>last_report_sig</code> 要么落盘，要么启动时从 open record 恢复，避免重启重复。</li>
+<li><b>reply 跟随后继</b>：解析 record 时沿 <code>superseded_by</code> 找最新 session，和 channel 的 <code>newestSuccessor</code> 对齐。</li>
+<li><b>errored 可观测</b>：classifier 失败要有日志/指标，不能只是静默 no-op。</li>
+<li><b>ParkReason 契约测试</b>：skip / broken / ambiguous 三类各一条；新增 reason 必须更新映射。</li>
+<li><b>独立分类器模型</b>：在 <code>LLMProvider</code>/<code>ClassifyFn</code> 注入，不改 park 缝。</li>
+</ol>
+</section>
+
+<section id="s06"><h2><span class="num">06</span>验收检查清单</h2>
+<div class="tablewrap"><table><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th>检查</th><th>通过标准</th></tr></thead><tbody>
+<tr><td>Signals</td><td>park 时 <code>AwaitingInput=true</code>、<code>ParkReason</code> 有值、<code>IdleSeconds</code> 单调增长</td></tr>
+<tr><td>Context</td><td>有 goal 或 open tasks 时至少一个非空；last assistant 可取；workers 快照正确</td></tr>
+<tr><td>Gate</td><td>非 queen / 非 colony / 未 opt-in / user_stopped 时 source 不做</td></tr>
+<tr><td>Budget</td><td><code>IdleSeconds &lt; budget</code> 不做；同 window 最多一次</td></tr>
+<tr><td>确定性</td><td>broken/hard → blocker，不调 LLM</td></tr>
+<tr><td>模糊</td><td>classifier continue→progress、needs_human→blocker、done→done、errored→不动作</td></tr>
+<tr><td>held</td><td>blocker/heartbeat/done 后不再评估；Reset 后重新开始</td></tr>
+<tr><td>反向</td><td>reply 能注入 live session；cold 明确错误（Go）或恢复（Python）</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s07"><h2><span class="num">07</span>代码索引</h2>
+<div class="tablewrap"><table><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th>主题</th><th>文件</th></tr></thead><tbody>
+<tr><td>ReminderSource / ReminderContext</td><td><code>internal/agentloop/reminders.go:104-118</code></td></tr>
+<tr><td>LoopSignals</td><td><code>internal/agentloop/park_reason.go:95-105</code></td></tr>
+<tr><td>EscalationSource</td><td><code>internal/sentinel/escalation_source.go</code></td></tr>
+<tr><td>ParkContext</td><td><code>internal/sentinel/classifier.go:31-49</code></td></tr>
+<tr><td>ParkContext 装配</td><td><code>internal/server/sentinel_runtime.go</code>（<code>sentinelParkContext</code>）</td></tr>
+<tr><td>注册 source</td><td><code>internal/server/sentinel_runtime.go</code>（<code>armSentinelSource</code>）</td></tr>
+<tr><td>Reset / local resume</td><td><code>internal/server/chat_runtime.go:1022</code>、<code>sentinel_runtime.go:323</code></td></tr>
+<tr><td>Python 对应</td><td><code>core/framework/sentinel/escalation_source.py</code>、<code>agent_loop/reminders.py</code></td></tr>
+</tbody></table></div>
+</section>
+
+<footer>Hive · Sentinel × Park Seam · 2026-11-25 · 缝的形状、缺口与验收；字段/行为以源码为准。</footer>
+</div></body></html>

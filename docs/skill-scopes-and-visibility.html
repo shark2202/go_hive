@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill 作用域与可见性：全局 / Queen / Colony / Worker</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121923; --panel2:#0f1620; --line:#233041;
+    --text:#e6edf3; --muted:#8b9bb0; --accent:#f0b429; --accent2:#58a6ff;
+    --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#0a0e13;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);
+       font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       overflow-wrap:anywhere}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:48px 28px 80px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:36px;line-height:1.2;margin:10px 0 12px;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .lede{color:var(--muted);max-width:880px;font-size:15.5px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:12.5px}
+  .meta b{color:var(--text);font-weight:600}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+  nav a{font-size:12.5px;border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:999px;color:var(--muted)}
+  nav a:hover{color:var(--text);border-color:#3a4b61;text-decoration:none}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:23px;margin:0 0 8px;letter-spacing:-.01em}
+  h2 .num{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:8px;font-size:15px}
+  h3{font-size:16px;margin:26px 0 8px;color:#cfdae6}
+  p{color:#c6d2df;margin:8px 0}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:-2px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}.wrap{padding:32px 18px 60px}h1{font-size:28px}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+  .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .card .v{font-size:21px;font-weight:700;margin-top:6px;letter-spacing:-.01em}
+  .card .d{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .card.hot{border-color:#4a3a12;background:linear-gradient(180deg,#1a160c,#121923)}
+  .card.hot .v{color:var(--accent)}
+  .card.info{border-color:#17324d;background:linear-gradient(180deg,#0d1826,#121923)}
+  .card.info .v{color:var(--accent2)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:14px 0}
+  table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word}
+  th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;background:var(--panel2)}
+  tr:hover td{background:#121a25}
+  code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  code{background:var(--code);border:1px solid #1e2937;border-radius:6px;padding:1px 5px;color:#d7e3f0;overflow-wrap:anywhere}
+  pre{background:var(--code);border:1px solid #1e2937;border-radius:12px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.6;max-width:100%}
+  pre code{background:none;border:0;padding:0}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13}
+  .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a}
+  .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f}
+  .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+  .callout{border-left:3px solid var(--accent);background:#161207;padding:12px 15px;border-radius:0 10px 10px 0;margin:16px 0;color:#e8d9b4}
+  .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7}
+  .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+  .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c9e9d1}
+  ul,ol{margin:8px 0 8px 20px;padding:0} li{margin:5px 0;color:#c6d2df}
+  .small{font-size:12px;color:var(--muted)}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}
+  figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0}
+  figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+  @media(max-width:560px){table{font-size:12.5px}th,td{padding:8px 7px}}
+  @media(max-width:560px){nav a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+  @media(max-width:820px){.tablewrap table{min-width:760px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Hive · Skills · Scope Reference</div>
+  <h1>Skill 作用域与可见性：<span>全局 / Queen / Colony / Worker</span></h1>
+  <p class="lede">
+    有没有全局 skill？有——但要区分“内置 framework”和“用户共享”。Queen 有自己的 skill；
+    Colony 有自己的 skill；<b>Worker 没有私有 skill 目录</b>，只继承合并视图并按可见性过滤。
+    本页给出作用域、目录、覆盖顺序、写入方式与 UI/API 边界。
+  </p>
+  <div class="meta">
+    <span>依据：<b>internal/skills · internal/server/routes_skills.go · internal/colony</b> 与 <b>07-memory-and-skills.md</b></span>
+    <span>撰写：<b>2026-11-27</b></span>
+    <span>性质：<b>Skill 作用域参考（未改代码）</b></span>
+  </div>
+  <nav>
+    <a href="#summary">00 速览</a>
+    <a href="#scopes">01 作用域表</a>
+    <a href="#dirs">02 目录</a>
+    <a href="#order">03 覆盖顺序</a>
+    <a href="#queen">04 Queen</a>
+    <a href="#colony">05 Colony</a>
+    <a href="#worker">06 Worker</a>
+    <a href="#global">07 “全局”的两种含义</a>
+    <a href="#write">08 写入与审批</a>
+    <a href="#api">09 UI / API</a>
+    <a href="#misread">10 常见误解</a>
+    <a href="#evidence">11 证据</a>
+  </nav>
+</header>
+
+<!-- ============================================================ -->
+<section id="summary">
+  <h2><span class="num">00</span>速览</h2>
+  <div class="grid g4">
+    <div class="card hot">
+      <div class="k">全局 skill</div>
+      <div class="v">有两种</div>
+      <div class="d">内置 framework/default；用户共享 <code>$HIVE_HOME/skills</code></div>
+    </div>
+    <div class="card info">
+      <div class="k">Queen skill</div>
+      <div class="v">有</div>
+      <div class="d"><code>queens/&lt;q&gt;/skills/</code>，她的所有会话/colony 可见</div>
+    </div>
+    <div class="card">
+      <div class="k">Colony skill</div>
+      <div class="v">有</div>
+      <div class="d"><code>colonies/&lt;id&gt;/skills/</code>，该 colony 的 worker/overseer 可见</div>
+    </div>
+    <div class="card">
+      <div class="k">Worker skill</div>
+      <div class="v">无私有目录</div>
+      <div class="d">只继承 framework/user/queen/colony 的合并视图</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>一句话：</b>skill 是“按作用域合并”的目录树，不是按 agent 各存一份。
+    Worker 没有自己的 skill；它看到的是一套继承视图，按 <code>visibility</code> 过滤。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="scopes">
+  <h2><span class="num">01</span>作用域表</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:22%">作用域</th><th style="width:32%">位置</th><th style="width:24%">谁可见</th><th style="width:22%">写入方式</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>framework/default</b></td>
+          <td>内置 <code>_default_skills/</code>（解包到 <code>HIVE_HOME/cache/skills</code>）</td>
+          <td>所有 agent</td>
+          <td>随二进制发布，用户不改</td>
+        </tr>
+        <tr>
+          <td><b>preset</b></td>
+          <td>内置 <code>_preset_skills/</code></td>
+          <td>预设场景</td>
+          <td>由 queen profile 的 <code>default_preset_skills</code> 启用；内置 13 个 queen 当前全为空</td>
+        </tr>
+        <tr>
+          <td><b>user / 共享</b>（<code>write_skill</code> 的 <code>global</code>）</td>
+          <td><code>$HIVE_HOME/skills</code>（默认 <code>~/.hive/skills</code>）</td>
+          <td><b>所有 queen / colony</b></td>
+          <td><code>write_skill(scope="global")</code> 只发起请求；用户批准后写入</td>
+        </tr>
+        <tr>
+          <td><b>queen</b></td>
+          <td><code>$HIVE_HOME/queens/&lt;q&gt;/skills/</code></td>
+          <td>该 queen 的所有会话与 colony</td>
+          <td><code>write_skill(scope="queen")</code></td>
+        </tr>
+        <tr>
+          <td><b>colony</b></td>
+          <td><code>$HIVE_HOME/colonies/&lt;id&gt;/skills/</code><br>兼容 <code>colonies/&lt;id&gt;/.hive/skills/</code></td>
+          <td><b>该 colony 的 worker / overseer</b></td>
+          <td><code>write_skill(scope="colony")</code>（colony 相位默认）</td>
+        </tr>
+        <tr>
+          <td><b>project</b></td>
+          <td>项目 <code>.hive/skills/</code></td>
+          <td>受 trust gate 控制</td>
+          <td>手动/安装流程；server 非交互时未信任项目技能跳过</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="small">
+    额外还有用户目录 <code>~/.agents/skills</code> 与 external skills，它们属于 user scope 的发现来源。
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<section id="dirs">
+  <h2><span class="num">02</span>目录</h2>
+
+  <figure class="diagram">
+<pre><code>HIVE_HOME/
+├── skills/                        # 用户共享（write_skill global 批准后）
+├── queens/&lt;q&gt;/skills/             # queen 专属
+└── colonies/&lt;id&gt;/
+    ├── skills/                    # colony 专属（新布局）
+    └── .hive/skills/              # colony 专属（旧兼容）
+
+~/.agents/skills/                  # user scope 发现来源
+&lt;project&gt;/.hive/skills/            # project scope（trust gate）</code></pre>
+    <figcaption>Worker 没有 <code>workers/&lt;id&gt;/skills/</code>；它读取的是合并视图。</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ -->
+<section id="order">
+  <h2><span class="num">03</span>覆盖顺序</h2>
+
+  <p>发现顺序固定（后扫覆盖先扫）：</p>
+  <pre><code>framework/default
+→ preset
+→ user（~/.agents/skills、external skills、~/.hive/skills）
+→ queen_ui
+→ colony_ui（含旧版 &lt;colony&gt;/.hive/skills）</code></pre>
+
+  <p>同名时：</p>
+  <ul>
+    <li>colony 覆盖 queen；</li>
+    <li>queen 覆盖 user；</li>
+    <li>user 覆盖 framework。</li>
+  </ul>
+
+  <div class="callout info">
+    <b>覆盖不是合并。</b>同名 skill 只有优先级最高的那一份生效；其余版本不会叠加。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="queen">
+  <h2><span class="num">04</span>Queen</h2>
+
+  <ul>
+    <li>她有自己的 <code>queens/&lt;q&gt;/skills/</code>；</li>
+    <li>她的所有 DM 会话可见；</li>
+    <li>她的 colony 也继承她的 queen scope（worker/overseer 的合并视图包含 queen_ui）；</li>
+    <li>同时可见 framework / preset（若启用）/ user / 共享。</li>
+  </ul>
+
+  <p><code>write_skill(scope="queen")</code> 写进她的目录；她的 colony 不需要再复制一份。</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="colony">
+  <h2><span class="num">05</span>Colony</h2>
+
+  <ul>
+    <li>colony 有自己的 <code>colonies/&lt;id&gt;/skills/</code> 与旧 <code>.hive/skills/</code>；</li>
+    <li>明确消费者是<b>该 colony 的 worker / overseer</b>；其他 colony 看不到；</li>
+    <li>worker/overseer 的目录提示按 phase <code>colony</code> 过滤：<code>visibility</code> 缺省或包含 <code>colony</code> 才出现；<code>[independent]</code> / <code>[worker]</code> 不出现；</li>
+    <li>API：<code>GET /api/sessions/{id}/colony/skills</code> 返回该 colony session 过滤后的完整目录。</li>
+  </ul>
+
+  <div class="callout warn">
+    <b>Colony skill 不是“所有 colony 共享”。</b>
+    每个 colony 自己的目录只服务它自己的团队。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="worker">
+  <h2><span class="num">06</span>Worker</h2>
+
+  <p><b>Worker 没有私有 skill 目录。</b>它看到的是合并视图：</p>
+  <pre><code>framework/default
++ preset（按启用）
++ user/global（~/.agents/skills、~/.hive/skills 等）
++ queen_ui（所属 queen）
++ colony_ui（所属 colony）</code></pre>
+
+  <ul>
+    <li>worker 不能写自己的 skill scope；</li>
+    <li>worker 能调用的“方法”来自上层/共享作用域；</li>
+    <li>worker 的可见性还受 <code>metadata.visibility</code> 过滤；</li>
+    <li>worker 不继承 memory（与 skill 无关，但常被一起误解）。</li>
+  </ul>
+
+  <div class="callout info">
+    <b>Worker 的 skill 是“继承”，不是“拥有”。</b>
+    它没有 <code>workers/&lt;id&gt;/skills/</code>，也没有跨任务持续的个人技能库。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="global">
+  <h2><span class="num">07</span>“全局”的两种含义</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:28%">说法</th><th style="width:34%">实际作用域</th><th style="width:38%">特征</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>“系统全局”</td>
+          <td><b>framework/default</b></td>
+          <td>内置、所有 agent 可见、用户不可编辑；同名时被上层覆盖</td>
+        </tr>
+        <tr>
+          <td>“全局 / 共享”</td>
+          <td><b>user scope</b>（<code>$HIVE_HOME/skills</code> 等）</td>
+          <td>所有 queen/colony 可读；<code>write_skill(scope="global")</code> 需要用户批准</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>不要把两者混为一谈：framework 是“随代码发布”，user/global 是“用户批准后加入共享库”。</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="write">
+  <h2><span class="num">08</span>写入与审批</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:20%">scope</th><th style="width:40%">写到哪里</th><th style="width:40%">流程</th></tr></thead>
+      <tbody>
+        <tr><td><code>queen</code></td><td><code>queens/&lt;q&gt;/skills/&lt;name&gt;/</code></td><td>直接写；她的 colony 继承</td></tr>
+        <tr><td><code>colony</code></td><td><code>colonies/&lt;id&gt;/skills/&lt;name&gt;/</code></td><td>直接写；仅该 colony 团队可见</td></tr>
+        <tr><td><code>global</code></td><td><code>$HIVE_HOME/skills/&lt;name&gt;/</code></td><td><b>不直接写</b>：在 session 目录生成 <code>skill_installs.json</code> 请求；用户批准后才写入</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>默认 scope：</p>
+  <ul>
+    <li>在 colony 里默认 <code>colony</code>；</li>
+    <li>不在 colony 里默认 <code>queen</code>；</li>
+    <li><code>global</code> 永远需要批准。</li>
+  </ul>
+
+  <p>批准接口：<code>POST /api/sessions/{id}/skill-installs/{request_id}</code>，body <code>{"decision":"approve"|"deny"}</code>。</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="api">
+  <h2><span class="num">09</span>UI / API</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:36%">端点</th><th style="width:64%">作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /api/skills</code></td><td>聚合视图：包含 queen/colony/user/framework 等所有发现到的 skill；每行有 <code>owner</code>、<code>visible_to.queens/colonies</code></td></tr>
+        <tr><td><code>GET /api/skills/scopes</code></td><td>可配置的 queens 与 colonies 列表</td></tr>
+        <tr><td><code>GET /api/queen/{id}/skills</code></td><td>某个 queen 视角的 skill（含启用状态）</td></tr>
+        <tr><td><code>GET /api/sessions/{id}/colony/skills</code></td><td>某个 colony session 的过滤后目录</td></tr>
+        <tr><td><code>POST /api/queen/{id}/skills</code></td><td>在 queen scope 创建</td></tr>
+        <tr><td><code>POST /api/sessions/{id}/skill-installs/{rid}</code></td><td>批准/拒绝 global skill 安装</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <b>Skills Library 页面是 queen-centric 的。</b>
+    选择器只有 queen；选中后只调 <code>/api/queen/{id}/skills</code>。
+    浏览模式虽然走 <code>/api/skills</code>（包含 colony），但没有 colony 选择器/分组，
+    卡片也只显示 “Used by N queens”。所以页面上看不到 colony 管理入口，不等于 colony 没有 skill。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="misread">
+  <h2><span class="num">10</span>常见误解</h2>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="k">“全局 skill 就是 framework”</div>
+      <div class="d">不完整；framework 是内置全局，user/共享是另一层全局（需批准）。</div>
+    </div>
+    <div class="card">
+      <div class="k">“worker 有自己的 skill”</div>
+      <div class="d">没有；worker 只继承合并视图，无私有目录。</div>
+    </div>
+    <div class="card">
+      <div class="k">“colony skill 所有 colony 共享”</div>
+      <div class="d">不是；每个 colony 的 <code>skills/</code> 只服务它自己的团队。</div>
+    </div>
+    <div class="card">
+      <div class="k">“preset 默认全开”</div>
+      <div class="d">不是；只有 profile 的 <code>default_preset_skills</code> 列出的才启用，内置 queen 当前全为空。</div>
+    </div>
+    <div class="card">
+      <div class="k">“write_skill global 会立即写入”</div>
+      <div class="d">不会；先生成安装请求，用户批准后才写 <code>$HIVE_HOME/skills</code>。</div>
+    </div>
+    <div class="card">
+      <div class="k">“Skills Library 没有 colony 就是没有 colony skill”</div>
+      <div class="d">页面 queen-centric；后端聚合包含 colony，但没有 colony 管理入口。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="evidence">
+  <h2><span class="num">11</span>证据</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:52%">位置</th><th style="width:48%">说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>go_hive/07-memory-and-skills.md §4.2</code></td><td>framework/preset/queen/colony/global 作用域表；发现顺序与 phase 过滤</td></tr>
+        <tr><td><code>internal/skills/agent_tools.go:101-102,190-241,320-337</code></td><td><code>write_skill</code> 的 scope 枚举、默认与 global 请求</td></tr>
+        <tr><td><code>internal/skills/write_skill_contract.go:18,44</code></td><td>global/queen/colony 的模型可见说明</td></tr>
+        <tr><td><code>internal/skills/discovery.go:336-385</code></td><td>发现顺序：framework → preset → user → extra scopes</td></tr>
+        <tr><td><code>internal/skills/installer.go:45</code></td><td><code>UserSkillsDir() = $HIVE_HOME/skills</code></td></tr>
+        <tr><td><code>internal/server/routes_skills.go:1272</code></td><td>批准后写入 <code>$HIVE_HOME/skills</code></td></tr>
+        <tr><td><code>internal/server/routes_skills.go:216-239,772-829</code></td><td>聚合视图加入 colony 的 <code>skills/</code> 与 <code>.hive/skills/</code></td></tr>
+        <tr><td><code>internal/colony/skills_surface.go:150-195</code></td><td>worker 技能层级：framework → preset → user → queen → colony；phase 过滤</td></tr>
+        <tr><td><code>internal/cli/session_tools_search.go</code></td><td>search_messages 的 scope 推导（另一个话题）</td></tr>
+        <tr><td><code>frontend/src/api/skills.ts:3</code></td><td>前端配置上下文只声明 <code>"queen" | "user"</code></td></tr>
+        <tr><td><code>frontend/src/pages/skills-library.tsx</code></td><td>页面 queen-centric；“Colony-scoped skill config was removed”</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <b>相关页面：</b>
+    <a href="tool-category-management.html">工具分类管理</a> ·
+    <a href="memory-scopes-queen-colony-worker.html">Memory 作用域</a> ·
+    <a href="colony-prompts-and-sop.html">Colony 提示词与 SOP</a> ·
+    <a href="hive-storage-path-and-roots.html">路径根</a>
+  </div>
+</section>
+
+<footer>
+  <div>本页是 skill 作用域的复用参考，不是契约冻结页；scope/顺序/可见性变更时请同步更新。</div>
+  <div style="margin-top:8px">单文件静态文档，无外部依赖；代码行号以 2026-11-27 的仓库状态为准。</div>
+</footer>
+
+</div>
+</body>
+</html>

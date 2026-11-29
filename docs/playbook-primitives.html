@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive Playbook · 原语与执行模型</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15.5px;margin:22px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:12px} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid>*{min-width:0}
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}} @media(max-width:560px){.g4,.g2{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:24px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:19px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2;max-width:100%}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4;overflow-wrap:anywhere} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0;max-width:100%}
+figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+@media(max-width:760px){.tablewrap table{min-width:760px}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Hive · Playbook</div><h1>Playbook <span>原语 · 执行模型 · 生命周期</span></h1>
+<p class="lede">Hive playbook 是一段 <b>异步 Python 协程</b>：查 tracker 的未完成行，派 colony worker，等报告，再查，直到收敛。本文列出脚本可用的全部原语、worker/converge 选项、工具与生命周期面、Go 原生 JSON 子集，以及明确不存在的抽象（parallel / pipeline / DAG / checkpoint）。</p>
+<div class="meta"><span>整理：<b>2026-11-25 16:39 CST</b></span><span>基线：<b>c5097b203</b></span><span>口径：<b>以代码为准</b></span><span>范围：<b>Python 参考 + Go 移植</b></span></div>
+<div class="toc"><a href="#s00">总览</a><a href="#s01">脚本契约</a><a href="#s02">8 个原语</a><a href="#s03">worker 选项</a><a href="#s04">converge/lane</a><a href="#s05">工具与生命周期</a><a href="#s06">Go 原生 JSON</a><a href="#s07">非原语</a><a href="#s08">组合示例</a><a href="#s09">代码索引</a><a href="#s10">语义边界</a></div></header>
+
+<section id="s00"><h2><span class="num">00</span>总览：三层原语</h2>
+
+<div class="grid g4">
+<div class="card"><div class="k">运行时原语</div><div class="v">8 个</div><div class="d">converge / worker / tracker / lane / deadletter / log / phase</div></div>
+<div class="card"><div class="k">工具原语</div><div class="v">4 个</div><div class="d">run_playbook / status / stop / list</div></div>
+<div class="card"><div class="k">并发</div><div class="v">8 → 32</div><div class="d">meta.concurrency 默认 8，最大 32</div></div>
+<div class="card"><div class="k">fast grace</div><div class="v">1.5s</div><div class="d">HIVE_PLAYBOOK_FAST_GRACE</div></div>
+</div>
+
+<div class="tablewrap"><table><thead><tr><th style="width:18%">层</th><th style="width:82%">内容</th></tr></thead><tbody>
+<tr><td><b>脚本内</b></td><td><code>converge</code> / <code>worker</code> / <code>tracker_query</code> / <code>tracker_count</code> / <code>lane</code> / <code>deadletter</code> / <code>log</code> / <code>phase</code></td></tr>
+<tr><td><b>工具/生命周期</b></td><td><code>run_playbook</code>（inline / saved name / path）、<code>get_playbook_status</code>、<code>stop_playbook</code>、<code>list_playbook_runs</code>；<code>run_id</code>、<code>[PLAYBOOK_COMPLETE]</code>、<code>colony.db</code> 运行日志</td></tr>
+<tr><td><b>Go 原生 JSON</b></td><td>声明式子集：<code>pending_sql</code> + <code>task</code> + <code>data_columns</code> + 并发/重试/轮次/熔断字段；不执行任意代码</td></tr>
+</tbody></table></div>
+
+<div class="callout info"><b>先记住：</b>playbook 不是 DAG 引擎，也不是通用 <code>agent()</code> 编排器。它的“图”在 <b>tracker 的 SQL</b> 里；“并行”只有 <b>converge</b> 一个官方入口。</div>
+</section>
+
+<section id="s01"><h2><span class="num">01</span>脚本契约</h2>
+
+<pre>meta = {
+    "name": "enrich-leads",          # 必需
+    "description": "...",            # 可选
+    "concurrency": 8,                # 可选；默认 8，最大 32
+}
+
+async def run(args):
+    ...
+    return {"remaining": ...}</pre>
+
+<ul>
+<li>脚本是 <b>Python</b>，在 colony 进程内 <code>exec</code>，有完整标准库；不是沙箱。</li>
+<li><code>meta</code> 至少要有 <code>name</code>；<code>concurrency</code> 大于 32 会在 load/run 前被拒绝。</li>
+<li>入口必须是 <code>async def run(args)</code>；<code>args</code> 来自 <code>run_playbook(args=...)</code>。</li>
+<li>返回值进入结果信封的 <code>result</code>。</li>
+<li>加载阶段同步完成：语法错误、缺 <code>meta</code>/<code>run</code>、模块级异常会在任何 worker 派发之前返回真实错误。</li>
+</ul>
+</section>
+
+<section id="s02"><h2><span class="num">02</span>8 个运行时原语</h2>
+
+<div class="tablewrap"><table><thead><tr><th style="width:13%">原语</th><th style="width:30%">签名</th><th style="width:9%">同步/异步</th><th style="width:18%">返回</th><th style="width:30%">作用</th></tr></thead><tbody>
+<tr><td><code>converge</code></td><td><code>converge(*, pending, dispatch, max_rounds=1, circuit_breaker=None, chunk=None)</code></td><td>async</td><td><code>{rounds, converged, remaining, dead_lettered}</code></td><td>每轮查 pending → 并发派发 → 再查；未解决行进 deadletter</td></tr>
+<tr><td><code>worker</code></td><td><code>worker(task, *, profile, lane, skill, retries, backoff, timeout, schema, phase, data, goal)</code></td><td>async</td><td><code>{status: "done"|"failed", receipt, attempts, error}</code></td><td>派一个 worker 并等终态报告；可重试</td></tr>
+<tr><td><code>tracker_query</code></td><td><code>tracker_query(sql) -&gt; list[dict]</code></td><td><b>同步</b></td><td>行 dict 列表</td><td>查 tracker 的未完成行</td></tr>
+<tr><td><code>tracker_count</code></td><td><code>tracker_count(sql) -&gt; int</code></td><td><b>同步</b></td><td>行数</td><td>计算 gap 大小；传 <code>SELECT 1 ...</code></td></tr>
+<tr><td><code>lane</code></td><td><code>lane(name, *, concurrency=1, rate_per_min=None)</code></td><td>同步</td><td>无</td><td>声明账号级并发信号量 + 启动速率门</td></tr>
+<tr><td><code>deadletter</code></td><td><code>.add(item)</code> / <code>.list()</code> / <code>.size</code> / <code>len()</code></td><td>同步</td><td>视方法而定</td><td>手动记录永久失败/未解决项</td></tr>
+<tr><td><code>log</code></td><td><code>log(message)</code></td><td>同步</td><td>无</td><td>运行日志（进入 run log/面板）</td></tr>
+<tr><td><code>phase</code></td><td><code>phase(title)</code></td><td>同步</td><td>无</td><td>给后续工作分组、写 phase 日志</td></tr>
+</tbody></table></div>
+
+<h3>2.1 converge</h3>
+<pre>await converge(
+    pending=lambda: tracker_query(
+        "SELECT id, url FROM leads WHERE done_at IS NULL"
+    ),
+    dispatch=lambda row, i: worker(
+        task=f"处理 {row['url']}",
+        data={"id": row["id"]},
+        profile="acct-1",
+        lane="account-1",
+        timeout=600,
+    ),
+    max_rounds=3,
+    circuit_breaker=0.5,
+    chunk=8,
+)</pre>
+<ul>
+<li><code>chunk</code> 默认等于 <code>meta["concurrency"]</code>；每轮用 <code>asyncio.Semaphore(chunk)</code> + <code>asyncio.gather</code> 并发。</li>
+<li>结果只用于失败计数和 circuit breaker；<b>不返回每个 receipt</b>。要结果就在 <code>dispatch</code> 闭包里收集，或让 worker 写 tracker/store。</li>
+<li>轮末再查 pending；未完成行进入 <code>deadletter</code>，只记一次。</li>
+<li>不做事后重排：每轮都从 <code>pending()</code> 重新推导工作集，所以重跑天然 resume。</li>
+</ul>
+
+<h3>2.2 worker</h3>
+<pre>receipt = await worker(
+    task="...",
+    profile="acct-1",      # 账号/profile 绑定
+    lane="account-1",      # 账号级并发 + 速率
+    skill="enrich",        # 在 task 末尾追加 “Follow the 'enrich' skill.”
+    retries=2,             # 只对生命周期失败重试
+    backoff="exp",         # "exp" | "linear" | 空
+    timeout=600,           # 单 worker 超时，默认 600s
+    schema=RECEIPT,        # worker 的 report_to_parent.data 契约
+    phase="Review",        # 覆盖当前 phase
+    data={"id": 1},        # 结构化输入
+    goal="处理 1 条 lead",  # 只用于 UI 标题，不展示给 worker
+)</pre>
+<pre>{"status": "done",   "receipt": {...}, "attempts": 1, "error": None}
+{"status": "failed", "receipt": {...}, "attempts": 3, "error": "..."}</pre>
+<ul>
+<li><code>schema</code> 的校验在 <b>worker 侧</b>（<code>report_to_parent</code> 的 <code>data</code> 参数 + system prompt）；playbook 不重复校验，也不因形状重试（避免非幂等重复）。</li>
+<li>重试只针对可恢复的生命周期失败（超时/连接/空输出）。</li>
+<li>一次 <code>worker()</code> 只派一个 worker；要批量就由 <code>converge</code> 每行调一次，或在 lambda 里传 chunk。</li>
+</ul>
+
+<h3>2.3 tracker_query / tracker_count</h3>
+<pre>rows = tracker_query("SELECT id, url FROM leads WHERE done_at IS NULL")
+count = tracker_count("SELECT 1 FROM leads WHERE done_at IS NULL")</pre>
+<ul>
+<li>同步，不要 <code>await</code>；返回行 dict 列表，<code>row["url"]</code> 取列。</li>
+<li>100,000 行上限；超过只 warning，不静默丢。</li>
+<li><code>pending</code> 必须 SELECT 未完成的行，不是 <code>SELECT COUNT(*)</code>；后者只会返回一行。</li>
+</ul>
+
+<h3>2.4 lane</h3>
+<pre>lane("acct-1", concurrency=1, rate_per_min=2)</pre>
+<ul>
+<li>先过速率门（<code>&gt;= 60/rate_per_min</code> 秒一个），再过并发信号量。</li>
+<li>声明的 <code>concurrency</code> 超过 colony 上限时只 warning，不会真的更高并发。</li>
+<li>未声明就使用 lane：只 warning，然后不节流派发。</li>
+</ul>
+
+<h3>2.5 deadletter / log / phase</h3>
+<table><tbody>
+<tr><td><code>deadletter.add(item)</code></td><td>手动记录永久失败项；<code>.list()</code> 返回副本，<code>.size</code> / <code>len()</code> 计数</td></tr>
+<tr><td><code>log(message)</code></td><td>观测日志，进入 run log 与进度面板；不会唤醒 queen</td></tr>
+<tr><td><code>phase(title)</code></td><td>给后续 agent 行分组；只是展示/日志，不是依赖边</td></tr>
+</tbody></table>
+</section>
+
+<section id="s03"><h2><span class="num">03</span>worker 选项</h2>
+
+<div class="tablewrap"><table><thead><tr><th style="width:14%">选项</th><th style="width:18%">默认</th><th style="width:68%">语义</th></tr></thead><tbody>
+<tr><td><code>task</code>（位置参数）</td><td>必需</td><td>worker 的任务文本；<code>skill</code> 会追加 “Follow the '…' skill.”</td></tr>
+<tr><td><code>profile</code></td><td>无</td><td>账号/profile 绑定；轮换账号就轮换 profile</td></tr>
+<tr><td><code>lane</code></td><td>无</td><td>使用已声明的 lane 并发 + 速率门</td></tr>
+<tr><td><code>skill</code></td><td>无</td><td>不改变工具面，只把技能名写进任务，促使 worker 激活</td></tr>
+<tr><td><code>retries</code></td><td>0</td><td>生命周期失败的重试次数；总尝试 = retries + 1</td></tr>
+<tr><td><code>backoff</code></td><td>无</td><td><code>"exp"</code>：<code>min(30, 2^attempt)</code>；<code>"linear"</code>：<code>min(30, 2·attempt)</code></td></tr>
+<tr><td><code>timeout</code></td><td>600</td><td>单次 worker 等待报告的超时（秒）</td></tr>
+<tr><td><code>schema</code></td><td>无</td><td>worker 的 <code>report_to_parent.data</code> 契约；worker 侧强制</td></tr>
+<tr><td><code>phase</code></td><td>当前 phase</td><td>覆盖该 worker 的 phase 标签</td></tr>
+<tr><td><code>data</code></td><td>无</td><td>结构化输入，进入 spawn spec 的 <code>data</code></td></tr>
+<tr><td><code>goal</code></td><td>无</td><td>一句 plain-language 的 UI 标题；不展示给 worker</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s04"><h2><span class="num">04</span>converge / 并发 / 队列</h2>
+
+<figure class="diagram"><pre>converge
+  ├─ pending() 查未完成行
+  ├─ _dispatch_round：
+  │    Semaphore(chunk)
+  │      └─ dispatch(row, i) → worker(...)
+  │           ├─ lane rate gate（启动间隔）
+  │           ├─ lane semaphore（账号并发）
+  │           └─ dispatch_one
+  │                ├─ colony.spawn_batch([entry])
+  │                └─ wait_for_worker_reports
+  ├─ 统计失败 / circuit breaker
+  └─ 再查 pending；未解决行 → deadletter</pre><figcaption>并发是分层的：chunk → lane → colony max_concurrent_workers；超过 colony 上限的 worker 进 pending 队列。</figcaption></figure>
+
+<table><thead><tr><th style="width:26%">层</th><th style="width:74%">作用</th></tr></thead><tbody>
+<tr><td><code>meta["concurrency"]</code></td><td>playbook 声明的并发；默认 8，最大 32</td></tr>
+<tr><td><code>chunk</code></td><td>单轮同时在飞的 worker 数；默认 = concurrency</td></tr>
+<tr><td><code>lane(name, concurrency)</code></td><td>账号级并发信号量；多个 lane 可叠加</td></tr>
+<tr><td><code>lane(rate_per_min)</code></td><td>账号级启动间隔门（如 30s 一个）</td></tr>
+<tr><td>colony <code>max_concurrent_workers</code></td><td>真正的调度上限；运行期临时抬到 <code>max(原值, concurrency)</code>，结束恢复</td></tr>
+<tr><td>pending 队列</td><td>超过 colony 上限的 worker 排队，有空位再启动</td></tr>
+</tbody></table>
+
+<div class="callout"><b>手动 <code>asyncio.gather</code>：</b>技术可行，但会绕过 <code>converge</code> 的 chunk/meta 并发门；实际仍受 colony cap 和队列约束。工具契约写的是“Parallel dispatch happens ONLY through converge”，要可观测、可限流、可 deadletter，用 <code>converge</code>。</div>
+</section>
+
+<section id="s05"><h2><span class="num">05</span>工具与生命周期原语</h2>
+
+<h3>5.1 run_playbook</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:24%">参数</th><th style="width:76%">含义</th></tr></thead><tbody>
+<tr><td><code>playbook</code></td><td>内联 Python 脚本；load 成功后按 <code>meta["name"]</code> 保存到 <code>colonies/&lt;id&gt;/playbooks/&lt;name&gt;.play.py</code></td></tr>
+<tr><td><code>playbook_name</code></td><td>运行已保存的 playbook（resume 的正常方式）</td></tr>
+<tr><td><code>playbook_path</code></td><td>运行磁盘上的脚本文件</td></tr>
+<tr><td><code>args</code></td><td>传给 <code>run(args)</code> 的 JSON 值</td></tr>
+</tbody></table></div>
+<p class="sub">三选一；内联保存后即可按名重跑，done 行自动从 pending 消失。</p>
+
+<h3>5.2 控制原语</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:30%">原语</th><th style="width:70%">作用</th></tr></thead><tbody>
+<tr><td><code>get_playbook_status(run_id)</code></td><td>查看运行中/历史 run 的进度、phase、dispatch、deadletter、token 总量</td></tr>
+<tr><td><code>stop_playbook(run_id)</code></td><td>取消 convergence loop（不再派新行）；在飞 worker 由 <code>stop_worker</code> 扫尾</td></tr>
+<tr><td><code>list_playbook_runs(limit=20)</code></td><td>从 <code>colony.db</code> 的 <code>playbook_runs</code> 读取历史（run_id/name/status/dispatched/dead_lettered/result/error）</td></tr>
+</tbody></table></div>
+
+<h3>5.3 返回状态与结果信封</h3>
+<table><thead><tr><th style="width:20%">状态</th><th style="width:80%">含义</th></tr></thead><tbody>
+<tr><td><code>started</code></td><td>超过 1.5s fast grace，后台继续；完成时发 <code>[PLAYBOOK_COMPLETE]</code></td></tr>
+<tr><td><code>completed</code></td><td>在 grace 窗口内完成，直接返回结果</td></tr>
+<tr><td><code>failed</code></td><td>加载/运行失败，带 <code>error</code> / <code>traceback</code></td></tr>
+</tbody></table>
+<pre>{
+  "meta": {...},
+  "result": &lt;run() 返回值&gt;,
+  "logs": [...],
+  "deadletter": [...],
+  "dispatched": 3,
+}</pre>
+<p class="sub">工具 payload 另含 <code>run_id</code>、<code>concurrency</code>、<code>dead_lettered</code>、<code>log_db</code>、<code>playbook_name</code>、<code>playbook_path</code>；0 派发时附 <code>hint</code>。</p>
+</section>
+
+<section id="s06"><h2><span class="num">06</span>Go 原生 JSON 的声明式子集</h2>
+
+<p><code>.play.json</code> 不执行任意代码，只有这些字段；未知字段会被拒绝（<code>DisallowUnknownFields</code>）：</p>
+<div class="tablewrap"><table><thead><tr><th style="width:24%">字段</th><th style="width:76%">作用</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>必需</td></tr>
+<tr><td><code>description</code></td><td>可选</td></tr>
+<tr><td><code>concurrency</code></td><td>并发；默认 8，最大 32</td></tr>
+<tr><td><code>pending_sql</code></td><td>必需；必须 SELECT 未完成的行，不是 <code>COUNT(*)</code></td></tr>
+<tr><td><code>task</code></td><td>必需；任务模板，支持 <code>{column}</code> / <code>{{column}}</code></td></tr>
+<tr><td><code>goal</code></td><td>可选；UI 标题模板</td></tr>
+<tr><td><code>profile</code> / <code>skill</code></td><td>账号绑定 / 技能提示</td></tr>
+<tr><td><code>data_columns</code></td><td>传给 worker 的列；缺省为整行</td></tr>
+<tr><td><code>retries</code> / <code>backoff</code></td><td>生命周期重试 / <code>"exp"</code>|<code>"linear"</code></td></tr>
+<tr><td><code>timeout_seconds</code></td><td>单 worker 超时</td></tr>
+<tr><td><code>max_rounds</code> / <code>chunk</code> / <code>circuit_breaker</code></td><td>收敛轮数 / 每轮并发 / 失败比例阈值</td></tr>
+</tbody></table></div>
+<p class="sub">Go 原生 JSON 没有 <code>lane</code>、<code>phase</code>、<code>log</code>、<code>deadletter</code> 显式 API，也没有任意分支/循环；这些只有 Python playbook 有。</p>
+</section>
+
+<section id="s07"><h2><span class="num">07</span>明确不是原语的东西</h2>
+
+<div class="tablewrap"><table><thead><tr><th style="width:30%">概念</th><th style="width:70%">状态</th></tr></thead><tbody>
+<tr><td><code>parallel()</code> / <code>pipeline()</code></td><td><b>无</b>；并行只通过 <code>converge</code>（手写 <code>asyncio.gather</code> 不是契约）</td></tr>
+<tr><td><code>agentType</code> / 模型 tier</td><td><b>无</b>；worker 模型/工具由 colony + profile 决定</td></tr>
+<tr><td><code>checkpoint</code> / 人工审批</td><td><b>无</b>；只有 worker 的 <code>report_to_parent</code></td></tr>
+<tr><td><code>budget</code> 对象</td><td><b>无</b>；worker 预算来自 profile/colony 配置，playbook 不直接暴露</td></tr>
+<tr><td>嵌套 playbook</td><td><b>无</b>；worker 工具被剥离，不能递归</td></tr>
+<tr><td>DAG / 依赖图</td><td><b>无</b>；依赖写进 tracker 的 <code>pending()</code> SQL 或 Python 控制流</td></tr>
+<tr><td>暂停/恢复</td><td><b>无</b>；只有 stop + 重跑（tracker 即 resume 点）</td></tr>
+<tr><td>定时调度</td><td><b>无</b>；由 queen 工具调用触发，playbook 本身不是 cron</td></tr>
+</tbody></table></div>
+
+<div class="callout bad"><b>不要混淆：</b><code>parallel()</code> / <code>pipeline()</code> / <code>workflow()</code> / <code>checkpoint()</code> / 模型 tier / worktree / 位置化 journal 是 <b>pi-dynamic-workflows</b> 的原语；Hive playbook 只有本文 §02 的 8 个 + §05 的工具面。</div>
+</section>
+
+<section id="s08"><h2><span class="num">08</span>组合示例</h2>
+
+<pre>meta = {
+    "name": "enrich-leads",
+    "description": "Enrich every pending lead, 8 at a time",
+    "concurrency": 8,
+}
+
+RECEIPT = {
+    "type": "object",
+    "required": ["processed"],
+    "properties": {"processed": {"type": "array"}},
+}
+
+async def run(args):
+    lane("acct-1", concurrency=2, rate_per_min=4)
+
+    def pending():
+        rows = tracker_query(
+            "SELECT id, url FROM leads WHERE done_at IS NULL"
+        )
+        # 每 8 行一个 chunk，减少 worker 的 orientation tax
+        return [
+            {"ids": [r["id"] for r in rows[i:i+8]],
+             "urls": [r["url"] for r in rows[i:i+8]]}
+            for i in range(0, len(rows), 8)
+        ]
+
+    phase("Enrich")
+    summary = await converge(
+        pending=pending,
+        dispatch=lambda chunk, i: worker(
+            task=f"Enrich EACH of these, upserting each row as you go: {chunk['urls']}",
+            goal=f"Researching {len(chunk['ids'])} leads",
+            profile="acct-1",
+            lane="acct-1",
+            skill="enrich",
+            schema=RECEIPT,
+            timeout=120 * len(chunk["ids"]),
+        ),
+        max_rounds=3,
+    )
+
+    phase("Report")
+    return {
+        "remaining": tracker_count("SELECT 1 FROM leads WHERE done_at IS NULL"),
+        "summary": summary,
+    }</pre>
+</section>
+
+<section id="s09"><h2><span class="num">09</span>代码索引</h2>
+
+<div class="tablewrap"><table><thead><tr><th style="width:44%">文件</th><th style="width:56%">职责</th></tr></thead><tbody>
+<tr><td><code>core/framework/host/playbook/runner.py</code></td><td><code>PlaybookRun</code>：worker / converge / tracker / lane / deadletter / log / phase；<code>_namespace</code> 注入</td></tr>
+<tr><td><code>core/framework/tools/playbook_tools.py</code></td><td><code>run_playbook</code> 装配：binding、<code>dispatch_one</code> → <code>spawn_batch</code> + <code>wait_for_worker_reports</code>、并发上限、fast grace、后台完成、<code>_worker_tools</code> 剥离递归</td></tr>
+<tr><td><code>core/framework/host/colony_runtime.py</code></td><td><code>spawn_batch</code> / <code>wait_for_worker_reports</code> / pending 队列 / <code>max_concurrent_workers</code></td></tr>
+<tr><td><code>core/framework/host/colony_db.py</code></td><td><code>playbook_runs</code> 运行日志</td></tr>
+<tr><td><code>go_hive/go-hive/internal/playbook/runner.go</code></td><td>Go 纯 runner：converge / worker / lane / deadletter</td></tr>
+<tr><td><code>go_hive/go-hive/internal/colony/playbook_tools.go</code></td><td>Go 装配：<code>run_playbook</code>、native JSON spec、<code>dispatchOne</code>、Python 桥入口</td></tr>
+<tr><td><code>go_hive/go-hive/internal/playbook/python.go</code></td><td>Python <code>.play.py</code> 外部解释器 + stdio JSON-RPC（仅 <code>dispatch_one</code> / <code>query_rows</code> 跨进程）</td></tr>
+<tr><td><code>go_hive/docs/playbook-python.md</code></td><td>Python playbook 契约、payload、迁移、超时/故障处置</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s10"><h2><span class="num">10</span>语义边界</h2>
+
+<ol>
+<li><b>worker() 返回 receipt，converge 不返回。</b>需要结果就在 dispatch 闭包里收集，或让 worker 写 tracker/store。</li>
+<li><b>重试只针对生命周期失败</b>，不因 receipt 形状重试；形状由 worker 侧 schema 强制。</li>
+<li><b>deadletter 只在 converge 末尾自动收集</b>；worker 失败的当轮不会自动 deadletter，下一轮 pending 仍能看到该行才会再派。</li>
+<li><b>tracker_query / tracker_count 是同步的</b>；<code>await</code> 会报错。</li>
+<li><b>phase / log 是观测</b>；不影响调度、不构成依赖。</li>
+<li><b>lane 必须先声明</b>；未声明只 warning，不节流。</li>
+<li><b>worker 不能递归</b>：<code>run_playbook</code>/<code>run_worker</code>/status/stop/list 被从 worker 工具面剥离。</li>
+<li><b>没有 DAG</b>：依赖用 tracker 状态/SQL 或 Python 顺序表达；没有拓扑排序、节点图、失败传播。</li>
+<li><b>没有暂停/恢复</b>：stop 取消 convergence；resume 就是重跑同一脚本，done 行消失。</li>
+<li><b>fast grace 1.5s</b>：窗口内失败/完成直接返回真实结果；长批次返回 <code>started</code>，后台完成发 <code>[PLAYBOOK_COMPLETE]</code>。</li>
+</ol>
+
+<div class="callout info"><b>相关：</b><a href="playbook-python.md">Python playbook 契约</a> · <a href="budget-reminder-park-design.html">控制平面设计</a> · <a href="doom-loop.html">Doom Loop</a> · <a href="reports/park-reminder-budget-audit-20261125.md">控制平面审计</a>。</div>
+</section>
+
+<footer>Hive playbook reference · 2026-11-25 · 以代码为准 · 相关：<a href="playbook-python.md">Python Playbook</a> · <a href="budget-reminder-park-design.html">控制平面</a> · <a href="doom-loop.html">Doom Loop</a> · <a href="budgets.html">Budget 参考</a></footer>
+</div></body></html>

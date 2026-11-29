@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session meta.json 与 Colony metadata.json：事实契约与字段梳理</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1300px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:33px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:18px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e8cf}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:900px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Storage Contract Reference · 2026-11-26</div>
+<h1>Session <span>meta.json</span> 与 Colony <span>metadata.json</span></h1>
+<p class="lede">源 DM 的 session meta 与 colony 根 metadata 到底有哪些字段？有没有正式 schema？本文给出代码级事实契约、实际样本统计、类型漂移与补 schema 的建议。</p>
+<div class="meta">
+<span>状态：<b>手写参考页 v1</b></span>
+<span>范围：Python + Go</span>
+<span>配套：<a href="queen-dm-session-lifecycle.html">queen-dm-session-lifecycle.html</a> · <a href="worker-profiles.html">worker-profiles.html</a> · <a href="agent-loader-design.html">agent-loader-design.html</a></span>
+</div>
+<div class="toc">
+<a href="#s1">01 结论</a><a href="#s2">02 三个 meta.json</a><a href="#s3">03 Session meta 字段</a><a href="#s4">04 实际样本</a><a href="#s5">05 Colony metadata 字段</a><a href="#s6">06 类型漂移</a><a href="#s7">07 正式化建议</a><a href="#s8">08 代码地图</a>
+</div>
+</header>
+
+<section id="s1">
+<h2><span class="num">01</span>结论：没有正式 schema</h2>
+<div class="callout bad">
+<b>没有 <code>session-meta.schema.json</code>，也没有 <code>colony-metadata.schema.json</code>。</b>目前只有事实契约（代码 writer/reader）和一张部分字段表。
+</div>
+<div class="tablewrap"><table><tr><th>对象</th><th>已有资料</th><th>是否正式 schema</th></tr>
+<tr><td><code>&lt;colony&gt;/metadata.json</code></td><td><code>agent-loader-design.html</code> 有一张 required/optional 字段表</td><td>❌ 只是文档表，不是 JSON Schema</td></tr>
+<tr><td>session <code>meta.json</code></td><td>没有完整字段表；字段散落在 writer/reader</td><td>❌</td></tr>
+<tr><td>worker <code>worker-profile</code> / <code>worker.json</code></td><td><code>contracts/worker-profile.schema.json</code> / <code>worker.schema.json</code></td><td>✅（2026-11-25 增补）</td></tr></table></div>
+<p class="sub">本页就是为 session meta 与 colony metadata 补一份可复用的“事实契约”参考；正式 JSON Schema 仍待补。</p>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>先区分三个 <code>meta.json</code></h2>
+<div class="tablewrap"><table><tr><th>文件</th><th>作用</th></tr>
+<tr><td><code>queens/&lt;q&gt;/sessions/&lt;sid&gt;/meta.json</code></td><td><b>session 级元数据</b>：身份、phase、colony/superseded 锁、title/channel</td></tr>
+<tr><td><code>.../conversations/meta.json</code></td><td>会话存储元数据：system prompt、context/compaction 参数、outputs 等</td></tr>
+<tr><td><code>&lt;colony&gt;/workers/&lt;id&gt;/meta.json</code></td><td>worker 元数据：task、goal、profile、queen_session_id、batch 坐标</td></tr></table></div>
+<div class="callout info">
+本页只讨论 <b>session root meta.json</b> 和 <b>colony root metadata.json</b>；不要把 conversations/worker 的字段混进来。
+</div>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>源 DM session 的 <code>meta.json</code> 字段</h2>
+
+<h3>3.1 基础字段</h3>
+<div class="tablewrap"><table><tr><th>字段</th><th>类型</th><th>常见性</th><th>写入方 / 含义</th></tr>
+<tr><td><code>queen_id</code></td><td>string</td><td>几乎总是</td><td>queen 身份；<code>stampSessionQueenMeta</code> / <code>_start_queen</code>。default queen 可能省略，读取方从目录推导</td></tr>
+<tr><td><code>created_at</code></td><td>number（epoch 秒）</td><td>几乎总是</td><td>首次创建时间；冷恢复不刷新</td></tr>
+<tr><td><code>phase</code></td><td><code>"independent"</code> \| <code>"colony"</code></td><td>总是</td><td>phase 持久化；boot 级联 initial_phase &gt; meta.phase &gt; bindings &gt; independent</td></tr>
+<tr><td><code>title</code></td><td>string</td><td>可选</td><td>会话标题</td></tr>
+<tr><td><code>title_source</code></td><td>string（如 <code>auto</code> / <code>user</code>）</td><td>可选</td><td>标题来源</td></tr>
+<tr><td><code>agent_name</code></td><td>string</td><td>可选</td><td>展示名</td></tr>
+<tr><td><code>agent_path</code></td><td>string</td><td>可选</td><td>指向 colony 目录；fork 后用于 UI 链接</td></tr>
+<tr><td><code>colony_id</code></td><td>string</td><td>可选</td><td>会话绑定的 colony id</td></tr></table></div>
+
+<h3>3.2 Colony fork 锁字段（源 DM 被锁）</h3>
+<div class="tablewrap"><table><tr><th>字段</th><th>类型</th><th>含义</th></tr>
+<tr><td><code>colony_spawned</code></td><td>bool</td><td>true = 已 fork 出 colony；不能再 fork、不能聊天</td></tr>
+<tr><td><code>spawned_colony_id</code></td><td>string</td><td>新 colony id</td></tr>
+<tr><td><code>spawned_colony_at</code></td><td>ISO8601 string</td><td>创建时间</td></tr></table></div>
+
+<h3>3.3 DM fork / retire 字段</h3>
+<div class="tablewrap"><table><tr><th>字段</th><th>类型</th><th>含义</th></tr>
+<tr><td><code>superseded_by</code></td><td>string</td><td>被哪个新 DM session 取代（retire 标记）</td></tr>
+<tr><td><code>superseded_at</code></td><td>ISO8601 string</td><td>retire 时间</td></tr>
+<tr><td><code>forked_from</code></td><td><b>string 或 object</b></td><td>见 §06 类型漂移</td></tr>
+<tr><td><code>colony_fork</code></td><td>bool</td><td>true = colony fork 副本，排除出 queen DM 历史</td></tr>
+<tr><td><code>compacted_from</code></td><td>string</td><td>compact-and-fork 新会话的来源 session id</td></tr>
+<tr><td><code>compacted_at</code></td><td>ISO8601 string</td><td>compact 时间</td></tr></table></div>
+
+<h3>3.4 Channel / queen mail / CRM</h3>
+<div class="tablewrap"><table><tr><th>字段</th><th>类型</th><th>含义</th></tr>
+<tr><td><code>channel</code></td><td>string</td><td>渠道名（如 <code>onebot</code>、<code>queens</code>）</td></tr>
+<tr><td><code>peer</code></td><td>string</td><td>channel 对端</td></tr>
+<tr><td><code>reply_to</code></td><td>string</td><td>queen mail 回复目标</td></tr>
+<tr><td><code>crm_setup</code></td><td>bool</td><td>CRM 配置会话的一次性标记，重启保留</td></tr></table></div>
+
+<h3>3.5 Python phase-state 额外字段</h3>
+<div class="tablewrap"><table><tr><th>字段</th><th>类型</th><th>含义</th></tr>
+<tr><td><code>loaded_tools</code></td><td>array&lt;string&gt;</td><td>通过 <code>search_tools</code> 加载过的工具；重启后恢复</td></tr></table></div>
+<p class="sub">Go 侧工具分级状态走其他存储，session meta 里不一定有 <code>loaded_tools</code>——窄面差异。</p>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>实际样本统计</h2>
+<p>对 29 个真实 session meta 的扫描结果：</p>
+<pre>created_at        29  (float)
+phase             29  (str)
+queen_id          29  (str)
+title             11  (str)
+title_source      11  (str)
+forked_from        4  (dict 或 str)
+agent_name         4  (str)
+agent_path         4  (str)
+colony_spawned     4  (bool)
+spawned_colony_at  4  (str)
+spawned_colony_id  4  (str)
+compacted_from     1  (str)
+superseded_at      1  (str)
+superseded_by      1  (str)</pre>
+<div class="callout">
+<b>形状结论：</b>基础字段（<code>created_at</code> / <code>phase</code> / <code>queen_id</code>）稳定；lifecycle 字段按路径出现；不存在所有 session 都完整的固定形状。
+</div>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span><code>&lt;colony&gt;/metadata.json</code> 字段</h2>
+<div class="tablewrap"><table><tr><th>字段</th><th>类型</th><th>含义 / 写入方</th></tr>
+<tr><td><code>name</code></td><td>string</td><td>展示名；discovery 的最低要求之一</td></tr>
+<tr><td><code>colony_id</code></td><td>string</td><td>colony slug（fork 写入；最小 bootstrap 可能只有 <code>name</code>）</td></tr>
+<tr><td><code>created_at</code></td><td>number <b>或 ISO string</b></td><td>创建时间；见 §06 类型漂移</td></tr>
+<tr><td><code>updated_at</code></td><td>ISO8601 string</td><td>最近更新时间</td></tr>
+<tr><td><code>queen_name</code></td><td>string</td><td>所属 queen</td></tr>
+<tr><td><code>queen_session_id</code></td><td>string</td><td>colony 的 queen session id；重启恢复用</td></tr>
+<tr><td><code>source_session_id</code></td><td>string</td><td>从哪个 DM/colony 源 fork 而来</td></tr>
+<tr><td><code>workers</code></td><td>object</td><td><code>{worker_name: {task, spawned_at}}</code>；fork 写入</td></tr>
+<tr><td><code>worker_profiles</code></td><td>array&lt;object&gt;</td><td>worker profile 注册表（schema 见 <code>worker-profile.schema.json</code>）</td></tr>
+<tr><td><code>max_concurrent_workers</code></td><td>integer</td><td>colony 级并发闸门</td></tr>
+<tr><td><code>adaptive_tool_budget</code></td><td>bool</td><td>是否启用自适应工具预算</td></tr>
+<tr><td><code>deleted</code></td><td>bool</td><td>软删除标记；discovery 隐藏，目录保留</td></tr>
+<tr><td><code>scaffolded</code></td><td>bool</td><td>最小 scaffold 占位 colony；打开时消费</td></tr>
+<tr><td><code>icon</code></td><td>string</td><td>UI 图标（<code>PATCH /api/agents/metadata</code>）</td></tr></table></div>
+
+<h3>文档已有的部分表</h3>
+<p><a href="agent-loader-design.html">agent-loader-design.html</a> 的 metadata 表写了：</p>
+<ul>
+<li><b>required</b>：<code>name</code>、<code>created_at</code></li>
+<li><b>optional</b>：<code>colony_id</code>、<code>queen_name</code>、<code>queen_session_id</code>、<code>source_session_id</code>、<code>updated_at</code>、<code>workers</code>、<code>worker_profiles</code>、<code>deleted</code>、<code>scaffolded</code>、<code>max_concurrent_workers</code>、<code>crm_setup</code></li>
+</ul>
+<p class="sub">注意：这不是 schema，且 <code>crm_setup</code> 更常出现在 session meta；不要把它当权威字段全集。</p>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>必须知道的形状 / 类型漂移</h2>
+
+<h3>6.1 <code>forked_from</code> 有两种形状</h3>
+<div class="tablewrap"><table><tr><th>来源</th><th>形状</th></tr>
+<tr><td><b>colony fork 副本</b>（Python <code>routes_execution.py:2072</code>；Go <code>colony_fork_seed.go:179</code>）</td><td><code>"forked_from": "&lt;source_session_id&gt;"</code>（string）</td></tr>
+<tr><td><b>session 分支 fork</b>（Python <code>session_fork.py:172</code>；Go <code>session/fork.go:307</code>）</td><td><code>"forked_from": {"session_id": "...", "before_input_at": ...}</code>（object）</td></tr></table></div>
+<div class="callout bad">
+Python 冷列表读取器假设它是 object（<code>meta.get("forked_from") or {}</code> 再 <code>.get("session_id")</code>）；遇到 colony fork 的 string 会不兼容。这类副本通常被 <code>colony_fork</code> 过滤，但字段本身仍是同名不同形。
+</div>
+
+<h3>6.2 <code>created_at</code> 类型漂移</h3>
+<ul>
+<li>session meta：number（epoch 秒）。</li>
+<li>colony metadata：Go fork / 最小 bootstrap 为 number；Python fork 的 <code>setdefault</code> 可能是 <b>ISO string</b>。</li>
+<li>读取方（discovery、tools-index、UI）必须同时容忍 number / ISO string。</li>
+</ul>
+
+<h3>6.3 无 schema version / 无迁移</h3>
+<ul>
+<li>两个文件都没有 <code>schema_version</code> / <code>version</code>。</li>
+<li>读取方普遍是 shallow dict + <code>.get</code> + 默认值；未知字段忽略。</li>
+<li>写入方是 merge / overwrite，字段随生命周期累积。</li>
+<li>没有统一必填校验；discovery 只依赖 <code>metadata.json</code> 存在，而不是完整字段。</li>
+</ul>
+
+<h3>6.4 Python / Go 字段面不完全相同</h3>
+<ul>
+<li><code>loaded_tools</code>：Python 写在 session meta；Go 的工具分级状态走其他存储。</li>
+<li><code>crm_setup</code>：Python 通过 <code>QueenPhaseState.persist_crm_setup</code> 写 session meta；Go 在 create 参数里接收，持久化路径需单独核对。</li>
+<li>colony metadata 的 <code>created_at</code> 类型如上。</li>
+</ul>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>如果要正式化</h2>
+<p>可以照 worker 的做法补两份手写文档 schema：</p>
+<div class="tablewrap"><table><tr><th>文件</th><th>校验对象</th><th>注意</th></tr>
+<tr><td><code>contracts/session-meta.schema.json</code></td><td><code>queens/&lt;q&gt;/sessions/&lt;sid&gt;/meta.json</code></td><td><code>forked_from</code> 用 <code>anyOf: [string, object]</code>；<code>created_at</code> number；建议 <code>additionalProperties: true</code></td></tr>
+<tr><td><code>contracts/colony-metadata.schema.json</code></td><td><code>&lt;colony&gt;/metadata.json</code></td><td><code>created_at</code> 用 <code>anyOf: [number, string]</code>；required 只放 <code>name</code>/<code>created_at</code>（或更宽松）</td></tr></table></div>
+<p>文档里必须明确：<b>session root meta / conversations meta / worker meta 是三个不同的文件</b>，避免再混。</p>
+<div class="callout ok">
+<b>建议顺序：</b>先补文档 schema（<code>additionalProperties: true</code>，不破坏 legacy），再在 writer 侧逐步规范化 <code>forked_from</code> 和 <code>created_at</code>，最后考虑严格校验。
+</div>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>代码地图</h2>
+<div class="tablewrap"><table><tr><th>字段 / 行为</th><th>Python</th><th>Go</th></tr>
+<tr><td>session meta 基础写入</td><td><code>session_manager.py:1500-1555</code></td><td><code>cli/loader_session_queen.go:99-111</code></td></tr>
+<tr><td><code>phase</code> 持久化</td><td><code>queen_lifecycle_tools.py:508-510</code></td><td><code>server/queen_phase_state.go:245-290</code></td></tr>
+<tr><td><code>loaded_tools</code></td><td><code>queen_lifecycle_tools.py:512-514</code></td><td>—（其他存储）</td></tr>
+<tr><td><code>crm_setup</code></td><td><code>queen_lifecycle_tools.py:516-523</code></td><td>create 参数接收；持久化待核对</td></tr>
+<tr><td>colony spawn 锁</td><td><code>routes_execution.py:1094-1138</code></td><td><code>cli/loader.go:891-913</code></td></tr>
+<tr><td>superseded 标记</td><td><code>routes_execution.py:1562-1576</code></td><td><code>server/session_fork_handoff.go:275-295</code></td></tr>
+<tr><td>colony fork 副本 meta</td><td><code>routes_execution.py:2065-2079</code></td><td><code>cli/colony_fork_seed.go:170-190</code></td></tr>
+<tr><td>session 分支 fork meta</td><td><code>session_fork.py:160-180</code></td><td><code>session/fork.go:300-315</code></td></tr>
+<tr><td>colony metadata fork 写入</td><td><code>routes_execution.py:2203-2244</code></td><td><code>cli/colony_worker_definition.go:156-175</code></td></tr>
+<tr><td>colony metadata 通用更新</td><td><code>host/colony_metadata.py:46-82</code></td><td><code>server/routes_colonies.go:159+</code></td></tr></table></div>
+</section>
+
+<footer>
+手写参考页 v1 · 2026-11-26 · 事实源：<code>core/framework/server/{session_manager,routes_execution,queen_orchestrator}.py</code>、<code>core/framework/tools/queen_lifecycle_tools.py</code>、<code>core/framework/host/{colony_metadata,worker_profiles}.py</code>、<code>core/framework/agents/discovery.py</code>、<code>core/framework/server/tests/test_session_supersession.py</code>；Go <code>go_hive/go-hive/internal/{server,cli,session,queen}/*.go</code>；真实样本：29 个 <code>go_hive/.hive_go/queens/*/sessions/*/meta.json</code>。<br>
+相关：<a href="agent-loader-design.html">agent-loader-design.html</a> · <a href="queen-dm-session-lifecycle.html">queen-dm-session-lifecycle.html</a> · <a href="worker-profiles.html">worker-profiles.html</a> · <a href="state-memory-disk-sync.html">state-memory-disk-sync.html</a>（内存 ↔ 磁盘状态矩阵） · <a href="../contracts/worker-profile.schema.json">worker-profile.schema.json</a>。
+</footer>
+
+</div>
+</body></html>

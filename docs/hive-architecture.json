@@ -1,0 +1,403 @@
+{
+ "schema": "hive-architecture/1",
+ "generated_at": "2026-11-23 22:55 CST",
+ "baseline": "42f2b932",
+ "scope": "Python Hive 1.0.15 参考实现 + go_hive 纯 Go 移植",
+ "counts": {
+  "primitives": 1,
+  "roles": 3,
+  "substrates": 4,
+  "longterm": 3,
+  "quality": 4,
+  "principles": 8,
+  "lifecycle": 7,
+  "anchors": 10
+ },
+ "principles": [
+  {
+   "name": "一个执行原语",
+   "what": "AgentLoop 是唯一的执行状态机；Queen 是它，Worker 是它的克隆。",
+   "why": "Worker 不需要第二套运行时。预算、工具执行、事件、持久化、提醒都在同一条 loop 语义里，行为可比较、可测试。"
+  },
+  {
+   "name": "运行时组织，不预设图",
+   "what": "Colony 不维护 DAG、边、节点或 data buffer；Queen 先做，发现需要并行才 spawn。",
+   "why": "真实业务流程的形状常常在开工前未知。先画图会把组织僵化在一次猜测上；Hive 把拓扑留到运行时。"
+  },
+  {
+   "name": "先打样，再系统化",
+   "what": "execute first, then systematize：先跑通一条路径，再固化成 skill + playbook。",
+   "why": "避免为了“平台化”先造抽象；只有被证明有效的路径才值得变成可复用程序。"
+  },
+  {
+   "name": "状态在文件/数据库里",
+   "what": "会话、计划、tracker、memory、soul、skills 都落盘；进程只持有执行中的临时状态。",
+   "why": "可审计、可迁移、可跨语言复刻，也能在进程崩溃或长时间停车后恢复。"
+  },
+  {
+   "name": "角色能力故意不对称",
+   "what": "Queen 拥有对话、计划、记忆和人的回路；Worker 没有记忆、没有人设、没有 escalation。",
+   "why": "Worker 要短命、可替换、失败快；需要判断和等人时交回 Queen，避免每个 worker 都变成一个小组织。"
+  },
+  {
+   "name": "信号与账本分离",
+   "what": "EventBus 是神经，Tracker 是账本；事件可以重放/丢弃，tracker 行是业务真相。",
+   "why": "把实时通知和持久事实混在一起，故障恢复时就不知道信谁。"
+  },
+  {
+   "name": "失败快、可恢复",
+   "what": "Worker 有 grace iteration 和 report_to_parent；Queen 提问会 park 落盘；写盘走原子 rename。",
+   "why": "长任务一定会遇到失败和等待；设计目标是“失败可见、状态可恢复”，不是“永不失败”。"
+  },
+  {
+   "name": "双实现、行为对等",
+   "what": "Python 1.0.15 是参考实现；Go 是移植，文件格式、prompt、错误文案尽量逐字一致。",
+   "why": "同一棵 HIVE_HOME 应能被两边读取；`// Parity:` 测试把“像”变成可审计的映射。"
+  }
+ ],
+ "roles": [
+  {
+   "name": "Queen",
+   "what": "有身份的主管，也是 colony 唯一对外对话面。",
+   "owns": "对话、持久计划、tracker 读写、需要人拍板的问题、memory/soul、12 个生命周期工具。",
+   "lacks": "不直接替 worker 执行所有任务；不把 colony 拓扑写死。",
+   "anchor": "core/framework/agent_loop/agent_loop.py · agents/queen/queen_profiles.py · tools/queen_lifecycle_tools.py"
+  },
+  {
+   "name": "Worker",
+   "what": "Queen loop 的克隆，注入一个任务和 worker prompt。",
+   "owns": "一个任务、一个工作区、一个 report_to_parent；可写 tracker 行、可加载 colony skills。",
+   "lacks": "无记忆、无人设、无 escalation、不能派发自己的 worker；终止必须汇报 success/partial/failed。",
+   "anchor": "core/framework/host/worker.py · agents/queen/worker_definition.py"
+  },
+  {
+   "name": "Colony",
+   "what": "一个目录 = 一个部署单位，也是一台“多 loop 组织”。",
+   "owns": "共享 tracker.db、任务计划、event bus、reminder hub、skills、triggers、worker 绑定。",
+   "lacks": "没有图、没有边、没有节点、没有 data buffer；worker 之间不直接通信。",
+   "anchor": "core/framework/host/colony_runtime.py · colony_binding.py · tracker_db.py"
+  }
+ ],
+ "substrates": [
+  {
+   "name": "Tracker",
+   "truth": "什么做了、什么没做；一行一个工作单元。",
+   "writer": "Worker 写行；Queen 用 SQL 验收/读取。",
+   "failure": "缺 binding 时工具拒绝执行，不猜路径；避免两个 colony 写错账本。",
+   "anchor": "core/framework/host/tracker_db.py · go_hive/go-hive/internal/tracker"
+  },
+  {
+   "name": "Task plan",
+   "truth": "接下来要做什么；持久任务表，跨 compaction 存活。",
+   "writer": "Queen/agent 的任务工具；worker 有私有 task store。",
+   "failure": "计划漂移要由 reminder 拉回；task 工具不是 tracker 的替代品。",
+   "anchor": "core/framework/tasks · go_hive/go-hive/internal/tasks"
+  },
+  {
+   "name": "EventBus",
+   "truth": "发生了什么；实时信号、worker 报告、UI 流。",
+   "writer": "AgentLoop/worker/colony 发布；handler、SSE、events.jsonl 消费。",
+   "failure": "事件不是账本；丢失不能作为业务真相丢失的理由，tracker 仍要能查。",
+   "anchor": "core/framework/host/event_bus.py · go_hive/go-hive/internal/eventbus"
+  },
+  {
+   "name": "ReminderHub",
+   "truth": "现在该把什么注意力拉回来；在生命周期点注入 source 的产出。",
+   "writer": "各 reminder source 按角色/phase 注册；hub 合并成 system-reminder。",
+   "failure": "结构注册不等于功能注入；需要真实链路测试，尤其是 worker/overseer。",
+   "anchor": "core/framework/agent_loop/reminders.py · go_hive/go-hive/internal/agentloop/*reminder*"
+  }
+ ],
+ "lifecycle": [
+  {
+   "step": "1. 接收",
+   "what": "用户消息进入 session；冷会话从 parts/state 恢复，colony 会话绑定 colony。",
+   "state": "session state、conversation parts、binding",
+   "failure": "未知会话 404；colony_spawned 的 DM 会话被锁，必须新开。"
+  },
+  {
+   "step": "2. 组装静态前缀",
+   "what": "identity → soul → phase base prompt；soul 只在启用且非空时渲染。",
+   "state": "queen profile、soul.json、phase",
+   "failure": "soul 关闭/损坏读作空；identity 永远优先于 soul。"
+  },
+  {
+   "step": "3. 注入提醒",
+   "what": "ReminderHub 在当前 point 收集 source 产出；合并成一个 `<system-reminder>`。",
+   "state": "tasks、memory manifest、skills catalog、worker/tracker snapshot",
+   "failure": "单个 source 失败不应阻塞主对话；注入内容未变不重复。"
+  },
+  {
+   "step": "4. 模型",
+   "what": "LLM 读取 prompt + 工具 schema，返回文本或 tool calls。",
+   "state": "Completion（内容、tool calls、usage）",
+   "failure": "流卡住由 stream stall 看门狗处理；模型失败走 loop 的错误/停车路径。"
+  },
+  {
+   "step": "5. 工具批",
+   "what": "执行 tool calls，结果回填；工具预算、超时、沙箱边界在这里生效。",
+   "state": "tool results、tracker 行、文件、浏览器状态",
+   "failure": "工具错误作为结果回给模型；结构性失败要修，不可修要停。"
+  },
+  {
+   "step": "6. 事件与落盘",
+   "what": "发布事件；transcript、state、checkpoint、memory 反思按策略写盘。",
+   "state": "events.jsonl、state.json、parts、memory log",
+   "failure": "EventBus 不是账本；写盘失败必须暴露，不能静默假装成功。"
+  },
+  {
+   "step": "7. 停车或继续",
+   "what": "text-only 回合可 STOP；提问则 park；静默由 idle nudge；无人值守由 Sentinel。",
+   "state": "park reason、idle state、Sentinel 决策",
+   "failure": "park 要能等数天；没有 Sentinel 时，问题会一直等人。"
+  }
+ ],
+ "longterm": [
+  {
+   "name": "Memory",
+   "what": "跨会话的事实层：纯 `.md` 文件，按 global/colony/queen/worker 分作用域。",
+   "how": "反思写入；recall 以 `<system-reminder>` 注入；index/wait/background 三模式；每作用域 200 文件、单文件 4 KB。",
+   "boundary": "不是向量库；只有 global + 本 queen 自动召回；worker 不参与。",
+   "anchor": "core/framework/agents/queen/queen_memory_v2.py · go_hive/go-hive/internal/memory"
+  },
+  {
+   "name": "Soul",
+   "what": "Queen 对自己的第一人称叙事，注入静态 system prompt 的 `<soul>`。",
+   "how": "每天从聊天反思；默认 review，提案需批准；evidence 必须逐字来自读过的对话；有 history/rollback。",
+   "boundary": "identity 在 soul 之前；soul 不能覆盖身份。Go-only sediment 会把 memory 结论写进 soul，绕过 review。",
+   "anchor": "core/framework/agents/queen/soul.py · soul_reflection.py · go_hive/go-hive/internal/soul"
+  },
+  {
+   "name": "Skills",
+   "what": "打样后固化的方法：`SKILL.md` + 作用域发现 + 信任/覆写。",
+   "how": "Queen 先做 pilot，再 `write_skill`；worker 可加载 colony skills；热重载。",
+   "boundary": "skill 不是任务状态；tracker 才是断点，playbook 重跑靠 tracker 续跑。",
+   "anchor": "core/framework/skills · go_hive/go-hive/internal/skills"
+  }
+ ],
+ "quality": [
+  {
+   "name": "Judge",
+   "what": "成功标准判定：ACCEPT / RETRY / ESCALATE。",
+   "when": "worker/agent 输出后，按 judge cadence。",
+   "failure": "judge 槽不可用时不能伪造通过；按配置/调用方策略降级。",
+   "anchor": "core/framework/server/judge.py · internals/judge_pipeline.py"
+  },
+  {
+   "name": "Stall check",
+   "what": "抓“说了没做”：Queen 声称完成但实际没有工具/状态支持时提醒一次。",
+   "when": "用户消息回合；每条用户消息最多一次。",
+   "failure": "这是提醒，不是自动改状态；真正验收仍看 tracker/SQL。",
+   "anchor": "core/framework/server/stall_check.py"
+  },
+  {
+   "name": "Sentinel",
+   "what": "colony 无人值守时的 supervisor：continue / needs_human / done。",
+   "when": "park/idle 后，按 colony 开关和间隔。",
+   "failure": "没有配置通道时只能停在本地；升级通道是另一条投递链。",
+   "anchor": "core/framework/sentinel · go_hive/go-hive/internal/sentinel"
+  },
+  {
+   "name": "Park / idle",
+   "what": "提问即停车，状态落盘；静默时 idle nudge 推一下；流卡住时 stream stall 重跑同一 inner turn。",
+   "when": "STOP / IDLE_TICK / STREAM_STALLED。",
+   "failure": "park 是持久等待，不是 sleep；没有唤醒源就永远等人。",
+   "anchor": "core/framework/agent_loop/idle_nudge.py · stream_stall.py"
+  }
+ ],
+ "python_map": [
+  {
+   "layer": "执行原语",
+   "path": "core/framework/agent_loop/agent_loop.py",
+   "note": "AgentLoop：模型/工具/压缩/park/judge/reminder 的接线中心"
+  },
+  {
+   "layer": "提醒",
+   "path": "core/framework/agent_loop/reminders.py + *_reminder.py",
+   "note": "ReminderHub、ReminderSource、ReminderPoint；15 个 source 分散实现"
+  },
+  {
+   "layer": "Queen",
+   "path": "core/framework/agents/queen/queen_profiles.py + queen_defaults/*.yaml",
+   "note": "13 份人设；profile 注入 system prompt"
+  },
+  {
+   "layer": "Worker",
+   "path": "core/framework/host/worker.py + agents/queen/worker_definition.py",
+   "note": "ephemeral/persistent 两种模式；worker.json 运行时身份"
+  },
+  {
+   "layer": "Colony",
+   "path": "core/framework/host/colony_runtime.py + colony_binding.py + tracker_db.py",
+   "note": "spawn clones；无图；不可变 binding；共享账本"
+  },
+  {
+   "layer": "基底",
+   "path": "core/framework/host/event_bus.py + tasks/ + tracker/",
+   "note": "事件、任务、tracker；信号与账本分离"
+  },
+  {
+   "layer": "Memory / Soul",
+   "path": "core/framework/agents/queen/queen_memory_v2.py + soul.py + soul_reflection.py",
+   "note": "文件记忆、召回、每日自我反思"
+  },
+  {
+   "layer": "质量 / 服务",
+   "path": "core/framework/server/judge.py + stall_check.py + session_manager.py",
+   "note": "judge、stall、会话生命周期、HTTP/SSE"
+  }
+ ],
+ "go_map": [
+  {
+   "layer": "执行原语",
+   "path": "go_hive/go-hive/internal/agentloop",
+   "note": "AgentLoop/LoopConfig/park/reminder/judge 接线；Go 侧唯一执行原语"
+  },
+  {
+   "layer": "Colony / Worker",
+   "path": "go_hive/go-hive/internal/colony",
+   "note": "ColonyRuntime、worker spawn、overseer、playbook、binding"
+  },
+  {
+   "layer": "Memory / Soul",
+   "path": "go_hive/go-hive/internal/memory · internal/soul",
+   "note": "文件记忆、反思、召回、timeline；soul 反思/sediment"
+  },
+  {
+   "layer": "事件",
+   "path": "go_hive/go-hive/internal/eventbus",
+   "note": "进程内 pub/sub；事件类型、持久化、handler 扇出"
+  },
+  {
+   "layer": "账本 / 计划",
+   "path": "go_hive/go-hive/internal/tracker · internal/tasks",
+   "note": "SQLite tracker、任务表、工具"
+  },
+  {
+   "layer": "服务 / CLI",
+   "path": "go_hive/go-hive/internal/server · cmd/hive",
+   "note": "HTTP/SSE、ChatRuntime、CLI、embedded UI"
+  },
+  {
+   "layer": "LLM / 工具",
+   "path": "go_hive/go-hive/internal/llm · internal/tools",
+   "note": "provider 纯逻辑/传输、工具注册与执行"
+  }
+ ],
+ "tradeoffs": [
+  {
+   "choice": "不预设 DAG",
+   "gain": "组织可以按真实流程生长；Queen 先打样，再决定 fan-out。",
+   "cost": "协调是隐式的：没有静态边可检查，必须靠 tracker/任务/事件和真实 E2E。"
+  },
+  {
+   "choice": "Worker 无记忆/无 escalation",
+   "gain": "worker 短命、可替换、失败快；不会把错误人设/记忆扩散到所有执行单元。",
+   "cost": "worker 没有跨任务连续性；上下文必须由 Queen 在任务里重新给。"
+  },
+  {
+   "choice": "文件式 memory",
+   "gain": "可读、可审计、可迁移、可跨语言复刻；不需要向量库。",
+   "cost": "没有语义检索；陈旧/错误事实会占位，质量靠反思和 owner 审计。"
+  },
+  {
+   "choice": "EventBus 只做信号",
+   "gain": "解耦实时消费者；UI/worker/reminder 可以各自订阅。",
+   "cost": "不能把事件当账本；业务真相必须落到 tracker/SQL。"
+  },
+  {
+   "choice": "prompt + 工具驱动",
+   "gain": "行为灵活，新增能力主要是加 prompt/工具，不是改状态机。",
+   "cost": "行为依赖模型；结构测试不能代替真实模型 E2E。"
+  },
+  {
+   "choice": "Python 参考 + Go 移植",
+   "gain": "同一棵 HIVE_HOME 两边可读；行为有可审计的 parity 映射。",
+   "cost": "Go 受纯 Go/离线/无 cgo 约束；某些 Python 语义要手写兼容助手。"
+  }
+ ],
+ "failures": [
+  {
+   "name": "Worker 失败",
+   "mechanism": "Worker 有 grace iteration；即使预算耗尽，最后仍放开 report_to_parent/task_update/tracker_upsert 收尾。",
+   "boundary": "report 三态：success / partial / failed；Queen 不用猜。"
+  },
+  {
+   "name": "Queen 提问",
+   "mechanism": "提问即 park，状态落盘，可等数天；用户回复后恢复。",
+   "boundary": "没有 Sentinel/唤醒源时，问题会一直等人。"
+  },
+  {
+   "name": "Colony 绑定缺失",
+   "mechanism": "tracker 工具拒绝执行，要求显式 colony_id 或 tracker_db_path。",
+   "boundary": "绝不猜路径；避免写错账本。"
+  },
+  {
+   "name": "事件丢失",
+   "mechanism": "事件不是账本；tracker/state 才是恢复依据。",
+   "boundary": "关键业务结果必须落行，不能只发事件。"
+  },
+  {
+   "name": "上下文压缩",
+   "mechanism": "压缩会丢旧消息；memory 不参与摘要，压缩后 long reflection 尝试沉淀。",
+   "boundary": "反思失败时可能丢学习；需要 pending/retry 设计。"
+  },
+  {
+   "name": "Memory/Soul 漂移",
+   "mechanism": "memory 有 owner guard/log/restore；soul 有 review/evidence/history。",
+   "boundary": "auto/sediment 会绕过人工 review；见 memory-and-soul 的故障分析。"
+  },
+  {
+   "name": "Go 行为漂移",
+   "mechanism": "`// Parity:` 注解 + parity 门禁 + 双跑。",
+   "boundary": "结构注册通过不等于真实链路通过。"
+  }
+ ],
+ "related": [
+  {
+   "path": "go_hive/docs/hive-core-designs.html",
+   "label": "核心机制调研",
+   "note": "Queen/Worker/Colony/Reminder/Memory/Judge 的代码锚点"
+  },
+  {
+   "path": "go_hive/docs/hive-package-atlas.html",
+   "label": "包结构与架构地图",
+   "note": "core/framework 的包、依赖、SCC"
+  },
+  {
+   "path": "go_hive/docs/package-parity-matrix.html",
+   "label": "源码包对照矩阵",
+   "note": "core/framework 包 → Go internal 包：对应物、接线、登记行为与判定"
+  },
+  {
+   "path": "go_hive/docs/memory-and-soul.html",
+   "label": "Memory & Soul",
+   "note": "记忆/召回/反思/soul 的深挖"
+  },
+  {
+   "path": "go_hive/docs/reminders-and-nudges.html",
+   "label": "Reminders & Nudges",
+   "note": "15 source、9 point、链路与矩阵"
+  },
+  {
+   "path": "go_hive/docs/event-bus.html",
+   "label": "Event Bus",
+   "note": "事件类型、发布管线、消费方"
+  },
+  {
+   "path": "go_hive/docs/loop-vocabulary.html",
+   "label": "术语表",
+   "note": "park/nudge/stall/Sentinel 的边界"
+  },
+  {
+   "path": "go_hive/docs/module-interfaces.html",
+   "label": "模块接口与不变量",
+   "note": "进程边界、存储契约"
+  },
+  {
+   "path": "go_hive/docs/support-matrix.md",
+   "label": "支持矩阵",
+   "note": "当前能力状态与未验证项"
+  }
+ ]
+}

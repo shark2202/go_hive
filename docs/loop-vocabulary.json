@@ -1,0 +1,309 @@
+{
+ "schema": "hive-loop-vocabulary/1",
+ "generated_at": "2026-11-22 18:30 CST",
+ "baseline": "9cebd5a6",
+ "park_reasons": [
+  [
+   "ASK_USER",
+   "ask_user"
+  ],
+  [
+   "CREDENTIAL_FORM",
+   "credential_form"
+  ],
+  [
+   "COLONY_SUGGESTION",
+   "colony_suggestion"
+  ],
+  [
+   "TURN_DONE",
+   "turn_done"
+  ],
+  [
+   "AWAITING_QUEEN",
+   "awaiting_queen"
+  ],
+  [
+   "USER_STOPPED",
+   "user_stopped"
+  ],
+  [
+   "COLD_INTERRUPTED",
+   "cold_interrupted"
+  ],
+  [
+   "LLM_ERROR",
+   "llm_error"
+  ],
+  [
+   "EMPTY_RESPONSES",
+   "empty_responses"
+  ],
+  [
+   "DOOM_LOOP",
+   "doom_loop"
+  ],
+  [
+   "UNKNOWN",
+   "unknown"
+  ]
+ ],
+ "reminder_points": [
+  [
+   "SESSION_START",
+   "session_start"
+  ],
+  [
+   "USER_PROMPT_SUBMIT",
+   "user_prompt_submit"
+  ],
+  [
+   "POST_TOOL_USE",
+   "post_tool_use"
+  ],
+  [
+   "TOOL_BUDGET_CHECKPOINT",
+   "tool_budget_checkpoint"
+  ],
+  [
+   "PRE_COMPACT",
+   "pre_compact"
+  ],
+  [
+   "POST_COMPACT",
+   "post_compact"
+  ],
+  [
+   "STOP",
+   "stop"
+  ],
+  [
+   "IDLE_TICK",
+   "idle_tick"
+  ],
+  [
+   "STREAM_STALLED",
+   "stream_stalled"
+  ]
+ ],
+ "sources": {
+  "TaskReminderSource": [
+   "tasks",
+   "core/framework/tasks/reminders.py",
+   "有 task 写工具的 agent"
+  ],
+  "ColonyParallelNudgeSource": [
+   "colony_parallel",
+   "core/framework/agent_loop/colony_parallel_nudge.py",
+   "colony queen"
+  ],
+  "ActiveWorkersReminderSource": [
+   "active_workers",
+   "core/framework/agent_loop/active_workers_reminder.py",
+   "queen"
+  ],
+  "PastConversationsReminderSource": [
+   "past_conversations",
+   "core/framework/agent_loop/past_conversations_reminder.py",
+   "queen + recall provider"
+  ],
+  "MemoryRecallReminderSource": [
+   "memory_recall",
+   "core/framework/agent_loop/memory_reminders.py",
+   "queen + recall provider"
+  ],
+  "MemoryIndexReminderSource": [
+   "memory_index",
+   "core/framework/agent_loop/memory_reminders.py",
+   "queen + index provider"
+  ],
+  "TurnContextReminderSource": [
+   "turn_context",
+   "core/framework/agent_loop/turn_context_reminder.py",
+   "queen + turn-context provider"
+  ],
+  "SearchableToolsReminderSource": [
+   "searchable_tools",
+   "core/framework/agent_loop/tool_skill_reminders.py",
+   "queen / 带 provider 的 agent"
+  ],
+  "SkillsCatalogReminderSource": [
+   "skills_catalog",
+   "core/framework/agent_loop/tool_skill_reminders.py",
+   "queen"
+  ],
+  "TrackerSnapshotReminderSource": [
+   "tracker_snapshot",
+   "core/framework/agent_loop/tracker_snapshot_reminder.py",
+   "colony queen"
+  ],
+  "WorkerTrackerSnapshotReminderSource": [
+   "worker_tracker_snapshot",
+   "core/framework/agent_loop/tracker_snapshot_reminder.py",
+   "colony worker"
+  ],
+  "ColonyWorkerSnapshotReminderSource": [
+   "colony_worker_snapshot",
+   "core/framework/agent_loop/colony_worker_snapshot_reminder.py",
+   "colony queen"
+  ],
+  "_idle_nudge_source": [
+   "idle_nudge",
+   "core/framework/agent_loop/idle_nudge.py",
+   "所有 loop"
+  ],
+  "_escalation_source": [
+   "sentinel_escalation",
+   "core/framework/sentinel/escalation_source.py",
+   "colony queen（opt-in）"
+  ],
+  "_stream_stall_source": [
+   "stream_stall",
+   "core/framework/agent_loop/stream_stall.py",
+   "所有 loop"
+  ]
+ },
+ "defaults": {
+  "ttft": "600.0",
+  "inter_event": "120.0",
+  "continue_max": "3",
+  "continue_enabled": "True",
+  "classify_after": "300.0",
+  "max_nudges": "5",
+  "default_channel": "hive",
+  "sentinel_enabled": "True",
+  "stall_threshold": "0.5",
+  "channels": [
+   "telegram",
+   "slack",
+   "hive"
+  ]
+ },
+ "state_terms": [
+  [
+   "turn（回合）",
+   "一次模型回复 + 其工具批 + 结果回填；loop 的最小推进单位。",
+   "不是一次会话。"
+  ],
+  [
+   "park",
+   "loop 主动挂起等输入（用户回答 / 凭据 / 下一句 / worker 回复）；状态与 cursor 落盘、可恢复。",
+   "不是退出、不是崩溃、不是 Stop。"
+  ],
+  [
+   "park reason",
+   "为什么停——见下表；`TURN_DONE` 是干净收尾，不是故障。",
+   "≠ InterruptCause（STREAM_STALL / CRASHED / STALE）。"
+  ],
+  [
+   "idle tick",
+   "ReminderHub 的后台节拍器；park 期间也运行，给 temporal source 一个 nudge 的机会。",
+   "不是用户消息，不产生对话气泡。"
+  ],
+  [
+   "resume / cold resume",
+   "输入到达后从落盘 cursor 继续；`COLD_INTERRUPTED` 是重启后恢复到等待点。",
+   "不等于自动续跑（要等真实输入）。"
+  ],
+  [
+   "activity",
+   "loop 顶层状态：`AWAITING_USER`（设计内等待）/ `INTERRUPTED`（异常/停止/未知）。",
+   "由 ParkReason.activity 单点推导，避免两处各自推理。"
+  ]
+ ],
+ "attention_terms": [
+  [
+   "reminder",
+   "框架在已知时点注入的 advisory 上下文，统一包成 `<system-reminder>…</system-reminder>`；建议而非指令，模型可忽略。",
+   "不是用户消息，也不是强制动作。"
+  ],
+  [
+   "reminder hub / source / point",
+   "注册表 / 生产者 / 注入时点（SESSION_START、POST_TOOL_USE、POST_COMPACT、IDLE_TICK…）。",
+   "temporal 点的提醒先 park、下一轮边界 drain，避免与 loop 写竞争。"
+  ],
+  [
+   "nudge",
+   "reminder 里带推力的一类：空闲 / 卡住 / 该推进时催一下；都带 cap 与 cooldown。",
+   "≠ escalate（找人）≠ retry（重跑）。"
+  ],
+  [
+   "energize",
+   "被 drain 的 reminder 是否叫醒 parked loop；大多数只是下一回合读到的上下文，只有「不叫醒就会烂掉」的才 opt-in。",
+   "默认不唤醒。"
+  ],
+  [
+   "reminder_injected",
+   "事件总线上的可观测事件：谁在何时插了哪条 reminder；UI/审计可见。",
+   "——"
+  ]
+ ],
+ "guard_terms": [
+  [
+   "stream stall",
+   "传输卡住：流开了没有首事件（TTFT）或出过事件后静默（inter-event），watchdog 取消该流并重跑同一轮。",
+   "治的是通道，不是模型。"
+  ],
+  [
+   "stall detector",
+   "行为原地打转：回复 n-gram 高度相似、工具调用指纹重复 → doom-loop 警告或 park。",
+   "治的是重复，不是传输。"
+  ],
+  [
+   "stall check",
+   "说了没做：回合宣称/承诺动作却没调用工具就收尾；judge 判概率 ≥ 阈值给一次提醒。",
+   "每条用户消息最多一次，防误判成环。"
+  ],
+  [
+   "doom loop",
+   "相同工具调用反复出现；breaker 阻断该调用并注入「换个做法」的引导。",
+   "阻断的是调用，不是整个 loop。"
+  ],
+  [
+   "judge（三件套）",
+   "LLMJudge（criteria 语义判分）/ conversation_judge（Level-2b 质量判分）/ judge 槽（typesafe 概率判官，stall check 用）。",
+   "「judge」不是单一组件。"
+  ]
+ ],
+ "autonomy_terms": [
+  [
+   "Sentinel",
+   "colony queen 的停车自动驾驶：queen park 后 classifier 看目标/未完成任务/最后一句/错误，判 continue / needs_human / done。",
+   "只对 colony queen + opt-in 生效。"
+  ],
+  [
+   "classify",
+   "一次廉价 LLM 判定，输出三值：`continue`（推一把）/ `needs_human`（升级）/ `done`（收工）。",
+   "硬阻塞（认证/崩溃类）在 classify 之前就决定。"
+  ],
+  [
+   "escalation",
+   "升级给人的记录 + 投递 + token 路由；人回复后按 token 恢复 queen。",
+   "≠ nudge（推自己继续）。"
+  ],
+  [
+   "resume",
+   "人回复后从 park 点继续（不是重跑整个任务）。",
+   "——"
+  ],
+  [
+   "channel",
+   "Sentinel 的出口：`hive`（默认，账号 JWT）/ `telegram` / `slack`；未知值发送时报 unknown channel。",
+   "只有 3 个，无注册表、无 webhook。"
+  ]
+ ],
+ "confusables": [
+  [
+   "三个 stall",
+   "stream stall（传输）≠ stall detector（重复）≠ stall check（言行不一致）。触发条件、预算、后果都不同。"
+  ],
+  [
+   "nudge / escalate / resume",
+   "nudge = 推它自己继续；escalate = 升级找人；resume = 人回复后继续。"
+  ],
+  [
+   "park / stop / crash",
+   "park = 设计内等待（可恢复）；stop = 用户主动停（不自动恢复）；crash = 异常退出（重启恢复但等你说话）。"
+  ]
+ ]
+}

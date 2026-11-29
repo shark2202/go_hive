@@ -1,0 +1,652 @@
+{
+ "schema": "hive-concepts-inventory/1",
+ "generated_at": "2026-11-22 18:30 CST",
+ "baseline": "9cebd5a6",
+ "counting_rules": {
+  "primitive": "runtime_spine 的最小集：缺少即无法构成 colony",
+  "mechanism": "有独立实现 + 独立状态/协议/生命周期；纯函数与字段不算",
+  "enumeration": "代码中可数的成员；不同维度不可相加"
+ },
+ "layers": [
+  {
+   "n": 1,
+   "name": "Execution",
+   "question": "How does any agent take a step?",
+   "primitives": [
+    "The Loop"
+   ]
+  },
+  {
+   "n": 2,
+   "name": "Organization",
+   "question": "Who owns what, and who talks to whom?",
+   "primitives": [
+    "Colony",
+    "Queen",
+    "Worker"
+   ]
+  },
+  {
+   "n": 3,
+   "name": "State",
+   "question": "What are we trying to do? What is actually done?",
+   "primitives": [
+    "Plan",
+    "Tracker"
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Signals",
+   "question": "What just happened? What should I attend to?",
+   "primitives": [
+    "Event Bus",
+    "Reminder Hub"
+   ]
+  },
+  {
+   "n": 5,
+   "name": "Methods",
+   "question": "How do we do it? How do we do it at scale?",
+   "primitives": [
+    "Skill",
+    "Playbook"
+   ]
+  },
+  {
+   "n": 6,
+   "name": "Autonomy",
+   "question": "When does it wake? When does it ask for help?",
+   "primitives": [
+    "Trigger",
+    "Sentinel"
+   ]
+  },
+  {
+   "n": 7,
+   "name": "Sedimentation",
+   "question": "What have we learned? Who have we become?",
+   "primitives": [
+    "Memory",
+    "Soul"
+   ]
+  },
+  {
+   "n": 8,
+   "name": "Capability & boundary",
+   "question": "What can it do, and what can't it?",
+   "primitives": [
+    "Tools",
+    "MCP",
+    "Credentials",
+    "Budgets"
+   ]
+  }
+ ],
+ "primitives_total": 18,
+ "mechanisms": [
+  {
+   "id": "M01",
+   "layer": 1,
+   "name": "AgentLoop",
+   "purpose": "唯一的执行原语：流式多轮 + 工具执行 + 预算。",
+   "code": "core/framework/agent_loop/agent_loop.py"
+  },
+  {
+   "id": "M02",
+   "layer": 1,
+   "name": "Turn（回合）",
+   "purpose": "一次模型回复 + 工具结果回填 + 是否继续的判定；无工具即 park。",
+   "code": "core/framework/agent_loop/agent_loop.py"
+  },
+  {
+   "id": "M03",
+   "layer": 1,
+   "name": "工具调用执行",
+   "purpose": "concurrency_safe 的工具并行，其余按序执行。",
+   "code": "core/framework/agent_loop/agent_loop.py"
+  },
+  {
+   "id": "M04",
+   "layer": 1,
+   "name": "工具预算",
+   "purpose": "每回合 / 生命周期 / 硬停（worker 30/90/200 口径）。",
+   "code": "core/framework/agent_loop/internals/types.py"
+  },
+  {
+   "id": "M05",
+   "layer": 1,
+   "name": "上下文压缩",
+   "purpose": "先清旧工具结果指向文件，再摘最旧回合，最近回合保留。",
+   "code": "core/framework/agent_loop/internals/compaction.py"
+  },
+  {
+   "id": "M06",
+   "layer": 1,
+   "name": "大结果外置",
+   "purpose": "超过阈值的结果落盘，只留预览 + 路径 + 检索提示。",
+   "code": "core/framework/agent_loop/internals/tool_result_handler.py"
+  },
+  {
+   "id": "M07",
+   "layer": 1,
+   "name": "Park / 冷恢复",
+   "purpose": "等待即落盘；重启从 cursor 精确续跑。",
+   "code": "core/framework/agent_loop/internals/cursor_persistence.py"
+  },
+  {
+   "id": "M08",
+   "layer": 1,
+   "name": "流停滞守卫",
+   "purpose": "TTFT 600s 与 inter-event 120s 双预算；超时取消并注入 continue-nudge。",
+   "code": "core/framework/agent_loop/stream_stall.py"
+  },
+  {
+   "id": "M09",
+   "layer": 1,
+   "name": "重复 / doom-loop 检测",
+   "purpose": "相似度与工具调用指纹，识别原地打转。",
+   "code": "core/framework/agent_loop/internals/stall_detector.py"
+  },
+  {
+   "id": "M10",
+   "layer": 1,
+   "name": "stall check",
+   "purpose": "judge 判定“说了没做”，给一次提醒（每用户回合最多一次）。",
+   "code": "core/framework/server/stall_check.py"
+  },
+  {
+   "id": "M11",
+   "layer": 1,
+   "name": "judge 流水线",
+   "purpose": "Level 0 短路 → custom judge → output-key 门 → 2b 质量判分。",
+   "code": "core/framework/agent_loop/internals/judge_pipeline.py"
+  },
+  {
+   "id": "M12",
+   "layer": 1,
+   "name": "限额",
+   "purpose": "迭代 / 超时 / 成本 / 并发上限。",
+   "code": "core/framework/agent_loop/internals/types.py"
+  },
+  {
+   "id": "M13",
+   "layer": 2,
+   "name": "Colony",
+   "purpose": "一个业务过程的组织与目录边界（一个 tracker、一套 skills/playbooks）。",
+   "code": "core/framework/host/colony_runtime.py"
+  },
+  {
+   "id": "M14",
+   "layer": 2,
+   "name": "Queen",
+   "purpose": "常驻、面向用户的 agent；拥有会话、计划与派活权。",
+   "code": "core/framework/agents/queen/"
+  },
+  {
+   "id": "M15",
+   "layer": 2,
+   "name": "Worker（ephemeral）",
+   "purpose": "一次性 AgentLoop 克隆：独立上下文、无记忆、结束即报。",
+   "code": "core/framework/host/worker.py"
+  },
+  {
+   "id": "M16",
+   "layer": 2,
+   "name": "Persistent worker / overseer",
+   "purpose": "常驻模式：用 inject 接收用户消息；colony 的 queen 即 overseer。",
+   "code": "core/framework/host/worker.py、core/framework/host/colony_runtime.py"
+  },
+  {
+   "id": "M17",
+   "layer": 2,
+   "name": "Session",
+   "purpose": "server 侧容器：EventBus + LLM + 会话目录；DM 与 colony 两种住所。",
+   "code": "core/framework/server/session_manager.py"
+  },
+  {
+   "id": "M18",
+   "layer": 2,
+   "name": "ColonyBinding",
+   "purpose": "不可变 {name, dir, tracker_db}，保证 queen/worker 打开同一库。",
+   "code": "core/framework/host/colony_binding.py"
+  },
+  {
+   "id": "M19",
+   "layer": 2,
+   "name": "WorkerProfile",
+   "purpose": "worker 的可复用规格（模型/工具/提示），colony 元数据的一部分。",
+   "code": "core/framework/host/worker_profiles.py"
+  },
+  {
+   "id": "M20",
+   "layer": 3,
+   "name": "Plan（tasks.json）",
+   "purpose": "意图：任务清单与状态，会话级、可恢复。",
+   "code": "core/framework/tasks/store.py"
+  },
+  {
+   "id": "M21",
+   "layer": 3,
+   "name": "Tracker（tracker.db）",
+   "purpose": "事实：每单位一行；queen 建表/声明可写列，worker upsert。",
+   "code": "core/framework/host/tracker_db.py、core/framework/tools/tracker_tools.py"
+  },
+  {
+   "id": "M22",
+   "layer": 3,
+   "name": "运行日志",
+   "purpose": "playbook run log 与 colony 账本（colony.db）。",
+   "code": "core/framework/host/colony_db.py、core/framework/host/playbook/runner.py"
+  },
+  {
+   "id": "M23",
+   "layer": 4,
+   "name": "EventBus",
+   "purpose": "事件信号：worker 报告、生命周期、SSE 都走它。",
+   "code": "core/framework/host/event_bus.py"
+  },
+  {
+   "id": "M24",
+   "layer": 4,
+   "name": "ReminderHub",
+   "purpose": "在固定注入点把短建议塞进 loop（15 个源 / 9 个点）。",
+   "code": "core/framework/agent_loop/reminders.py"
+  },
+  {
+   "id": "M25",
+   "layer": 4,
+   "name": "SSE / live transcript",
+   "purpose": "把事件流变成前端可见的实时对话。",
+   "code": "core/framework/server/sse.py"
+  },
+  {
+   "id": "M26",
+   "layer": 4,
+   "name": "Event log",
+   "purpose": "事件落盘（events.jsonl）供回放/审计。",
+   "code": "core/framework/host/event_log.py"
+  },
+  {
+   "id": "M27",
+   "layer": 5,
+   "name": "Skill",
+   "purpose": "SKILL.md 方法包：发现、解析、信任门控、按需注入。",
+   "code": "core/framework/skills/"
+  },
+  {
+   "id": "M28",
+   "layer": 5,
+   "name": "Playbook",
+   "purpose": "批量跑法：lane、重试退避、死信、断点续跑、熔断。",
+   "code": "core/framework/tools/playbook_tools.py、core/framework/host/playbook/runner.py"
+  },
+  {
+   "id": "M29",
+   "layer": 5,
+   "name": "Tool tiers / search_tools",
+   "purpose": "常开层（全 schema）+ 可搜索层（manifest），按需加载。",
+   "code": "core/framework/tools/tool_tiers.py"
+  },
+  {
+   "id": "M30",
+   "layer": 6,
+   "name": "Timer trigger",
+   "purpose": "interval / cron 唤醒 colony queen。",
+   "code": "core/framework/host/triggers.py"
+  },
+  {
+   "id": "M31",
+   "layer": 6,
+   "name": "Webhook trigger",
+   "purpose": "入站 HTTP → WEBHOOK_RECEIVED → queen 回合。",
+   "code": "core/framework/host/webhook_server.py、core/framework/host/triggers.py"
+  },
+  {
+   "id": "M32",
+   "layer": 6,
+   "name": "Missed-fire 补跑",
+   "purpose": "停机期间错过的触发，加载时补报（有上限）。",
+   "code": "core/framework/host/triggers.py"
+  },
+  {
+   "id": "M33",
+   "layer": 6,
+   "name": "Sentinel 分类器",
+   "purpose": "停车时判定 nudge / 判定完成 / 升级给人。",
+   "code": "core/framework/sentinel/classifier.py、core/framework/sentinel/manager.py"
+  },
+  {
+   "id": "M34",
+   "layer": 6,
+   "name": "Escalation 记录与回复",
+   "purpose": "升级落盘、token 路由、人类回复恢复 queen。",
+   "code": "core/framework/sentinel/store.py、core/framework/sentinel/listeners.py"
+  },
+  {
+   "id": "M35",
+   "layer": 7,
+   "name": "Memory 反思笔记",
+   "purpose": "定期把可复用事实写成 markdown（global/queen scope）。",
+   "code": "core/framework/agents/queen/queen_memory_v2.py"
+  },
+  {
+   "id": "M36",
+   "layer": 7,
+   "name": "Recall index",
+   "purpose": "按关键词从历史会话召回相关片段（索引按 owner）。",
+   "code": "core/framework/agents/queen/recall_selector.py、tools/src/memory_tools"
+  },
+  {
+   "id": "M37",
+   "layer": 7,
+   "name": "Timeline",
+   "purpose": "抽取带日期的事件/事实/计划（memory_timeline 开关）。",
+   "code": "core/framework/agents/queen/timeline.py"
+  },
+  {
+   "id": "M38",
+   "layer": 7,
+   "name": "Soul",
+   "purpose": "每日反思人格与行为准则，落盘到 queens/<id>/soul/。",
+   "code": "core/framework/agents/queen/soul.py、core/framework/agents/queen/soul_reflection.py"
+  },
+  {
+   "id": "M39",
+   "layer": 8,
+   "name": "Harness 工具组",
+   "purpose": "进程内 5 组：terminal / files / chart / memory / hive_tools。",
+   "code": "core/framework/tools/harness_tools.py"
+  },
+  {
+   "id": "M40",
+   "layer": 8,
+   "name": "MCP 外部工具",
+   "purpose": "外部 MCP server 注册、命名空间注入、与内置工具同 allowlist。",
+   "code": "core/framework/loader/mcp_registry.py"
+  },
+  {
+   "id": "M41",
+   "layer": 8,
+   "name": "Credentials / hive-cred",
+   "purpose": "Fernet 凭据库 + 按需取值 CLI（stdout 只打值）。",
+   "code": "core/framework/credentials/"
+  },
+  {
+   "id": "M42",
+   "layer": 8,
+   "name": "Browser bridge",
+   "purpose": "用户自己的 Chrome：扩展 + bridge + hive-browser CLI。",
+   "code": "tools/browser-extension/、tools/src/gcu/"
+  },
+  {
+   "id": "M43",
+   "layer": 8,
+   "name": "附件 / 多模态",
+   "purpose": "图片/PDF 进入模型请求；不支持的 provider 显式降级。",
+   "code": "core/framework/agent_loop/internals/vision_fallback.py、core/framework/agent_loop/conversation.py"
+  },
+  {
+   "id": "M44",
+   "layer": 8,
+   "name": "Chart / 图表",
+   "purpose": "ECharts/Mermaid 渲染（依赖浏览器）。",
+   "code": "tools/src/chart_tools/、core/framework/tools/harness_tools.py"
+  },
+  {
+   "id": "M45",
+   "layer": 8,
+   "name": "Global DB",
+   "purpose": "云端团队共享库（跨 colony GTM 数据）。",
+   "code": "core/framework/global_db/"
+  },
+  {
+   "id": "M46",
+   "layer": "HITL",
+   "name": "ask_user",
+   "purpose": "agent 提问 → loop park → 用户回答恢复。",
+   "code": "core/framework/agent_loop/internals/synthetic_tools.py、core/framework/agent_loop/agent_loop.py"
+  },
+  {
+   "id": "M47",
+   "layer": "HITL",
+   "name": "Credential form",
+   "purpose": "缺凭据时弹出安全表单 → park → 收到后继续。",
+   "code": "core/framework/agent_loop/internals/credential_tool.py、core/framework/server/routes_credentials.py"
+  },
+  {
+   "id": "M48",
+   "layer": "HITL",
+   "name": "Colony suggestion / 确认",
+   "purpose": "chat 转 colony 必须用户确认（suggest_colony）。",
+   "code": "core/framework/agent_loop/internals/synthetic_tools.py、core/framework/host/event_bus.py"
+  },
+  {
+   "id": "M49",
+   "layer": "HITL",
+   "name": "Queen mail",
+   "purpose": "queen 之间的信件；含 Claude Code queen 与 queen-mail MCP。",
+   "code": "core/framework/server/queen_mail.py、core/framework/server/queen_mail_mcp.py、core/framework/server/claude_code_queens.py"
+  },
+  {
+   "id": "M50",
+   "layer": "Pipeline",
+   "name": "Pipeline 中间件",
+   "purpose": "触发期 stage 链：校验/限流/成本/凭据/LLM/MCP/skills。",
+   "code": "core/framework/pipeline/"
+  }
+ ],
+ "enumerations": [
+  {
+   "name": "一级原语",
+   "count": 18,
+   "basis": "8 层之和",
+   "source": "docs/key_concepts/runtime_spine.md"
+  },
+  {
+   "name": "概念页",
+   "count": 8,
+   "basis": "key_concepts/*.md",
+   "source": "docs/key_concepts/"
+  },
+  {
+   "name": "Queen 生命周期工具",
+   "count": 12,
+   "basis": "Tool(...) 定义",
+   "source": "core/framework/tools/queen_lifecycle_tools.py"
+  },
+  {
+   "name": "Reminder 源",
+   "count": 15,
+   "basis": "ReminderSource 实现类（hub 全量注册）",
+   "source": "core/framework/agent_loop/agent_loop.py:898-964（注册点）"
+  },
+  {
+   "name": "Reminder 注入点",
+   "count": 9,
+   "basis": "ReminderPoint 枚举（8 lifecycle + 1 stream_stalled）",
+   "source": "core/framework/agent_loop/reminders.py:48"
+  },
+  {
+   "name": "Event 类型",
+   "count": 77,
+   "basis": "EventType 成员",
+   "source": "core/framework/host/event_bus.py:102"
+  },
+  {
+   "name": "Queen 人格 YAML",
+   "count": 13,
+   "basis": "queen_defaults/*.yaml",
+   "source": "core/framework/agents/queen/queen_defaults/"
+  },
+  {
+   "name": "Park 原因",
+   "count": 11,
+   "basis": "ParkReason 枚举（7 设计内 + 3 异常 + 1 unknown）",
+   "source": "core/framework/agent_loop/reminders.py:113"
+  },
+  {
+   "name": "Task 状态",
+   "count": 5,
+   "basis": "TaskStatus 枚举",
+   "source": "core/framework/tasks/models.py:18"
+  },
+  {
+   "name": "Worker 状态",
+   "count": 6,
+   "basis": "WorkerStatus 枚举",
+   "source": "core/framework/host/worker.py:69"
+  },
+  {
+   "name": "Judge 家族",
+   "count": "3 活跃 + 1 legacy",
+   "basis": "LLMJudge / conversation_judge / judge 槽 + SubagentJudge",
+   "source": "testing/llm_judge.py、orchestrator/conversation_judge.py、server/judge.py、judge_pipeline.py"
+  },
+  {
+   "name": "Stall 家族",
+   "count": 3,
+   "basis": "stream stall / doom-loop / stall check",
+   "source": "stream_stall.py、stall_detector.py、server/stall_check.py"
+  },
+  {
+   "name": "Sentinel 通道",
+   "count": 3,
+   "basis": "hive / telegram / slack",
+   "source": "core/framework/sentinel/notifier.py"
+  },
+  {
+   "name": "Harness 工具组",
+   "count": 5,
+   "basis": "HARNESS_GROUPS",
+   "source": "core/framework/tools/harness_tools.py:42"
+  },
+  {
+   "name": "Skill 扫描面",
+   "count": "9 类根 / 6 scope",
+   "basis": "discovery.py",
+   "source": "core/framework/skills/discovery.py:98"
+  },
+  {
+   "name": "四基底",
+   "count": 4,
+   "basis": "Plan / Tracker / EventBus / ReminderHub",
+   "source": "docs/key_concepts/runtime_spine.md"
+  },
+  {
+   "name": "Worker 模式",
+   "count": 2,
+   "basis": "ephemeral / persistent",
+   "source": "core/framework/host/worker.py"
+  },
+  {
+   "name": "Queen 阶段",
+   "count": 2,
+   "basis": "independent / colony",
+   "source": "core/framework/tools/queen_lifecycle_tools.py"
+  },
+  {
+   "name": "触发类型",
+   "count": 2,
+   "basis": "timer / webhook",
+   "source": "core/framework/host/triggers.py"
+  },
+  {
+   "name": "停滞预算",
+   "count": 2,
+   "basis": "TTFT 600s / inter-event 120s",
+   "source": "core/framework/agent_loop/stream_stall.py"
+  },
+  {
+   "name": "人机确认点",
+   "count": 4,
+   "basis": "ask_user / 凭据表单 / 建 colony / Sentinel 升级",
+   "source": "多处"
+  }
+ ],
+ "confusables": [
+  {
+   "topic": "stall 三兄弟",
+   "detail": "① stream stall：流不吐字（TTFT 600s / inter-event 120s）→ 取消并 nudge；② stall detector：重复/doom-loop（相似度、工具指纹）；③ stall check：judge 判定“说了没做”，每用户回合最多提醒一次。",
+   "why": "三者触发条件、预算、后果都不同，不能合并成一个“stall”。"
+  },
+  {
+   "topic": "judge 家族",
+   "detail": "① LLMJudge（testing/llm_judge.py）：{passes, explanation} 语义判分；② conversation_judge（orchestrator/）：Level-2b 质量判分（需 graph 节点 criteria）；③ judge 槽（server/judge.py）：typesafe 概率判官，stall check 用。另有 legacy SubagentJudge（无生产调用方）。",
+   "why": "“judge”不是单一组件；Go 侧 J1/J2/J6 对齐、J3 未移植、J4/J5 范围外。"
+  },
+  {
+   "topic": "三种状态",
+   "detail": "Plan = 意图（tasks.json）；Tracker = 事实（tracker.db）；decision_tracker = 运行/决策日志；另有 park 状态（等待原因）、idle nudge（仅内存）、Sentinel escalation（升级记录）。",
+   "why": "混用会导致“计划看起来完成、实际没人知道发生了什么”。"
+  }
+ ],
+ "code_map": [
+  {
+   "package": "agent_loop/",
+   "holds": "唯一执行原语及其 internals（reminders、compaction、judge、stall、cursor）"
+  },
+  {
+   "package": "host/",
+   "holds": "托管层：ColonyRuntime / Worker / EventBus / triggers / webhook / tracker_db / 旧 AgentHost"
+  },
+  {
+   "package": "server/",
+   "holds": "HTTP/SSE 门面、SessionManager、QueenOrchestrator、judge 槽、channels、queen mail"
+  },
+  {
+   "package": "tools/",
+   "holds": "Queen 生命周期工具、tracker/playbook/harness、tool_tiers、queen mail 工具"
+  },
+  {
+   "package": "agents/",
+   "holds": "Queen persona、worker 定义、记忆/反思/召回/时间线"
+  },
+  {
+   "package": "tasks/",
+   "holds": "会话任务清单（tasks.json）+ 事件 + hooks"
+  },
+  {
+   "package": "skills/",
+   "holds": "SKILL.md 发现/解析/信任/注入"
+  },
+  {
+   "package": "sentinel/",
+   "holds": "停车自动驾驶（分类、升级、通知）"
+  },
+  {
+   "package": "credentials/",
+   "holds": "Fernet 凭据库、hive-cred、OAuth2、Aden 云"
+  },
+  {
+   "package": "pipeline/",
+   "holds": "触发期中间件链（7 个内置 stage）"
+  },
+  {
+   "package": "storage/",
+   "holds": "会话与运行时存储"
+  },
+  {
+   "package": "orchestrator/",
+   "holds": "旧图执行引擎（保留但 colony 不再使用）"
+  }
+ ],
+ "parity_docs": [
+  {
+   "doc": "queen-worker-colony-parity-audit.html",
+   "conclusion": "12 aligned / 10 partial / 0 unaligned"
+  },
+  {
+   "doc": "concept-flows-real-e2e.md",
+   "conclusion": "5 scenarios aligned; escalation reference-only"
+  },
+  {
+   "doc": "judge-parity.md",
+   "conclusion": "J1/J2/J6 aligned; J3 not ported; J4/J5 out of scope"
+  },
+  {
+   "doc": "appearance-scope-registry.json",
+   "conclusion": "6 aligned / 17 partial / 1 out of scope"
+  }
+ ]
+}

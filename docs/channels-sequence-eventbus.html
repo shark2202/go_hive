@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive Channels 交互序列 · Event Bus → QueenOutput</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15.5px;margin:22px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:12px} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid>*{min-width:0}
+@media(max-width:900px){.g4,.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g4,.g3,.g2{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:24px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:19px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2;max-width:100%}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622} .pill.bad{color:var(--bad);border-color:#4d1c1c;background:#1a0f0f}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4;overflow-wrap:anywhere} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0;max-width:100%}
+figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+@media(max-width:900px){.tablewrap table{min-width:760px}}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Hive · Channels Sequence</div><h1>Channels 交互序列 <span>Event Bus → QueenOutput</span></h1>
+<p class="lede">本文是 <a href="channels-architecture.html">Channels 工作流架构</a> 的配套页：把启动、打开/订阅、一条用户消息、fork、停止画成序列，并说明 channel 内部如何把会话 Event Bus 的 6 类事件转换成 5 种 QueenOutput。重点纠正一个方向：Event Bus 是出站观察面，不是入站投递通道。</p>
+<div class="meta"><span>核对时间：<b>2026-11-25</b></span><span>仓库 HEAD：<b>f293fa108</b></span><span>上游基线：<b>1.0.15 · 6703b434</b></span><span>协议：<b>hive-channel/1</b></span><span>范围：<b>序列 / 事件转换 / 背压</b></span></div>
+<div class="toc"><a href="#s00">方向纠正</a><a href="#s01">启动/打开/订阅</a><a href="#s02">用户消息序列</a><a href="#s03">Event→Output</a><a href="#s04">Fork</a><a href="#s05">停止/故障</a><a href="#s06">两级队列</a><a href="#s07">不变量</a><a href="#s08">代码索引</a></div></header>
+
+<section id="s00"><h2><span class="num">00</span>方向纠正：Bus 是出站观察面</h2>
+<div class="callout info"><b>入站不经过 Event Bus。</b>平台消息 → 插件 → Host → <code>ChannelBackend.Send</code> → <code>ChatRuntime</code> → <code>AgentLoop</code>。唯一额外发布的是 <code>client_input_received</code>，用于 dashboard 回声和 <code>correlation_id</code> 关联，不是投递机制。</div>
+<div class="callout"><b>出站才经过 Event Bus。</b><code>AgentLoop</code> 把事件发布到<b>会话 Event Bus</b>；channel 订阅其中 6 类，转成 <code>QueenOutput</code>，再写回插件。所谓“channel 内部转换到 Event Bus”，准确说是“channel 从 Event Bus 转换出 5 种输出”。</div>
+<div class="grid g4">
+<div class="card"><div class="k">入站投递</div><div class="v">直接调用</div><div class="d">SessionBackend.Send</div></div>
+<div class="card"><div class="k">出站观察</div><div class="v">会话 Event Bus</div><div class="d">6 类事件 · 5 种输出</div></div>
+<div class="card"><div class="k">输出缓冲</div><div class="v">2 × 256</div><div class="d">backend 队列 + host 队列</div></div>
+<div class="card"><div class="k">订阅粒度</div><div class="v">每 session</div><div class="d">同会话重复订阅替换旧 handler</div></div>
+</div>
+</section>
+
+<section id="s01"><h2><span class="num">01</span>启动 + 打开/订阅序列</h2>
+<figure class="diagram"><pre>
+serve        Host            插件进程          ChannelBackend        SessionManager
+ │            │                 │                    │                     │
+ │ 读 channels.&lt;name&gt;           │                    │                     │
+ │───────────&gt;│                 │                    │                     │
+ │            │ spawn command   │                    │                     │
+ │            │────────────────&gt;│                    │                     │
+ │            │ hello{...}      │                    │                     │
+ │            │────────────────&gt;│                    │                     │
+ │            │ welcome{ver}    │                    │                     │
+ │            │&lt;────────────────│                    │                     │
+ │            │ start{}         │                    │                     │
+ │            │────────────────&gt;│                    │                     │
+ │            │ state=running   │                    │                     │
+ │            │                 │ open_session(queen)│                     │
+ │            │                 │───────────────────&gt;│                     │
+ │            │                 │                    │ 校验 queen profile   │
+ │            │                 │                    │────────────────────&gt;│
+ │            │                 │                    │ create independent   │
+ │            │                 │                    │&lt;────────────────────│
+ │            │                 │                    │ claim meta.channel   │
+ │            │                 │ session_id         │                     │
+ │            │                 │&lt;───────────────────│                     │
+ │            │                 │ subscribe(session) │                     │
+ │            │                 │───────────────────&gt;│                     │
+ │            │                 │                    │ 订阅会话 EventBus     │
+ │            │                 │                    │ 6 类事件, stream=queen
+ │            │                 │ subscription_id    │                     │
+ │            │                 │&lt;───────────────────│                     │
+</pre><figcaption>图 1：启动、握手、打开会话、订阅。订阅是每 session 的；同会话重复订阅会替换旧 handler。</figcaption></figure>
+<div class="tablewrap"><table><colgroup><col style="width:24%"><col style="width:76%"></colgroup><thead><tr><th>阶段</th><th>关键点</th></tr></thead><tbody>
+<tr><td>发现/启动</td><td><code>channels.&lt;name&gt;</code>：<code>enabled</code>、<code>command/args/cwd/env</code>；hello 10s、start/stop 30s；失败记 <code>failed</code>，不影响其他通道。</td></tr>
+<tr><td>open_session</td><td>可带或不带 <code>session_id</code>；不带则新建 <code>independent</code> queen DM；带则恢复或跟随后继；恢复失败回退新建。</td></tr>
+<tr><td>claim</td><td>写会话 <code>meta.json</code> 的 <code>channel=&lt;name&gt;</code>；按会话认领，不是全局绑定。</td></tr>
+<tr><td>subscribe</td><td>若会话未 live，先挂 session-listener；会话起来后 attach 到它的新 bus。</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s02"><h2><span class="num">02</span>一条用户消息的完整序列</h2>
+<figure class="diagram"><pre>
+平台        插件          Host         ChannelBackend      ChatRuntime/AgentLoop     EventBus
+ │           │             │                 │                     │                   │
+ │ 消息      │             │                 │                     │                   │
+ │──────────&gt;│             │                 │                     │                   │
+ │           │ send{sid,text,images}         │                     │                   │
+ │           │────────────&gt;│                 │                     │                   │
+ │           │             │ Send            │                     │                   │
+ │           │             │────────────────&gt;│                     │                   │
+ │           │             │                 │ queenOf/successor   │                   │
+ │           │             │                 │ resume if stopped   │                   │
+ │           │             │                 │ reject colony-locked│                   │
+ │           │             │                 │ prepare attachments │                   │
+ │           │             │                 │ publish input echo  │                   │
+ │           │             │                 │────────────────────&gt;│                   │
+ │           │             │                 │ DeliverClientInput  │                   │
+ │           │             │                 │────────────────────&gt;│                   │
+ │           │             │                 │                     │ turn: LLM/tools   │
+ │           │             │                 │                     │ emit events       │
+ │           │             │                 │                     │──────────────────&gt;│
+ │           │             │                 │  subscription       │                   │
+ │           │             │                 │&lt;───────────────────────────────────────│
+ │           │             │                 │  map event→Output   │                   │
+ │           │             │&lt;────────────────│  (backend queue 256)│                   │
+ │           │&lt;────────────│ output notification (host queue 256)   │                   │
+ │&lt;──────────│             │                 │                     │                   │
+</pre><figcaption>图 2：一条消息的入站与出站。入站直接调用 ChatRuntime；出站全部由 Event Bus 推送。</figcaption></figure>
+<div class="tablewrap"><table><colgroup><col style="width:12%"><col style="width:88%"></colgroup><thead><tr><th>步骤</th><th>语义</th></tr></thead><tbody>
+<tr><td>1</td><td>插件把平台消息归一化成 <code>send</code>；<code>display_text</code> 只影响 dashboard 回声。</td></tr>
+<tr><td>2</td><td><code>Send</code> 找会话属于哪个 queen；跟随后继；必要时从磁盘 resume。</td></tr>
+<tr><td>3</td><td>colony 会话直接 <code>session_locked</code>；文本与图片都为空则 <code>invalid_params</code>。</td></tr>
+<tr><td>4</td><td>图片落成会话附件；与 dashboard 上传同路径。</td></tr>
+<tr><td>5</td><td>发布 <code>client_input_received</code>（带 <code>correlation_id</code>）。</td></tr>
+<tr><td>6</td><td><code>DeliverClientInputWithImages</code> 交给 ChatRuntime，AgentLoop 跑一个 queen turn。</td></tr>
+<tr><td>7</td><td>输出不轮询、不回调插件；全部通过会话 Event Bus 推送。</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s03"><h2><span class="num">03</span>内部转换：Event Bus → QueenOutput</h2>
+<p>backend 订阅这 6 类事件，只认 <code>stream_id == "queen"</code>：</p>
+<div class="tablewrap"><table><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th>Event</th><th>用途</th></tr></thead><tbody>
+<tr><td><code>client_output_delta</code></td><td>流式文本快照，暂存到 <code>pending</code></td></tr>
+<tr><td><code>tool_call_started</code></td><td>工具开始，刷新暂存文本（ask_user 除外）</td></tr>
+<tr><td><code>llm_turn_complete</code></td><td>模型回合结束，刷新暂存文本</td></tr>
+<tr><td><code>client_input_requested</code></td><td>park：提问 / 错误 / 正常结束 + idle</td></tr>
+<tr><td><code>session_forked</code></td><td>会话搬家，迁移订阅</td></tr>
+<tr><td><code>tool_call_completed</code></td><td><code>attach_file</code> → files</td></tr>
+</tbody></table></div>
+
+<h3>3.1 状态机</h3>
+<figure class="diagram"><pre>
+pending = ""
+
+on client_output_delta(snapshot):
+    pending = snapshot
+
+on tool_call_started(tool):
+    if tool != "ask_user" and pending 非空:
+        emit(message|error, pending)
+        pending = ""
+
+on llm_turn_complete:
+    if pending 非空:
+        emit(message|error, pending)
+        pending = ""
+
+on client_input_requested(reason, questions):
+    if reason == "ask_user" and questions:
+        emit(question, questions)
+    elif reason == "llm_error" and pending 非空:
+        emit(error, pending)
+    elif pending 非空:
+        emit(message|error, pending)
+    pending = ""
+    emit(idle)
+
+on tool_call_completed(attach_file, !is_error):
+    emit(files, paths)
+
+on session_forked(new_id):
+    move subscription to new_id
+</pre><figcaption>图 3：<code>pending</code> 状态机。message/error 用 <code>visible_error</code> 区分。</figcaption></figure>
+
+<h3>3.2 事件 → 输出映射</h3>
+<div class="tablewrap"><table><colgroup><col style="width:26%"><col style="width:38%"><col style="width:36%"></colgroup><thead><tr><th>Event</th><th>条件</th><th>Output</th></tr></thead><tbody>
+<tr><td><code>client_output_delta</code></td><td>snapshot</td><td>暂存，不立即发</td></tr>
+<tr><td><code>tool_call_started</code></td><td>pending 非空且 tool ≠ ask_user</td><td><code>message</code> / <code>error</code></td></tr>
+<tr><td><code>llm_turn_complete</code></td><td>pending 非空</td><td><code>message</code> / <code>error</code></td></tr>
+<tr><td rowspan="4"><code>client_input_requested</code></td><td>ask_user 且有 questions</td><td><code>question</code></td></tr>
+<tr><td>llm_error 且 pending 非空</td><td><code>error</code></td></tr>
+<tr><td>其他且 pending 非空</td><td><code>message</code> / <code>error</code></td></tr>
+<tr><td>总是</td><td><code>idle</code></td></tr>
+<tr><td><code>session_forked</code></td><td>new_session_id</td><td>迁移订阅；之后 output 带新 id</td></tr>
+<tr><td><code>tool_call_completed</code></td><td>attach_file 且 !is_error</td><td><code>files</code></td></tr>
+</tbody></table></div>
+<div class="callout"><b>为什么在 tool_started 就发：</b>模型写完一段话就去调工具，工具可能跑几分钟；等 <code>llm_turn_complete</code> 会让用户等太久。<b>为什么 ask_user 不先发 message：</b>问题文本由 <code>questions</code> 携带，发了会重复。<b>为什么最后发 idle：</b>通道用它关掉“正在输入”。</div>
+</section>
+
+<section id="s04"><h2><span class="num">04</span>Fork 序列</h2>
+<figure class="diagram"><pre>
+旧 session bus
+   │ session_forked{new_session_id}
+   ▼
+backend subscription: sessionID = new_id
+   │ 重新 attach 到新 session 的 bus
+   ▼
+host subscription: sessionID = new_id
+   │ 之后 output.session_id = new_id
+   ▼
+插件：更新存储；下一次 send 用 new_id
+</pre><figcaption>图 4：fork 后订阅平移。插件下次用旧 id 调 open_session 也会沿 superseded_by 自动跟到新 id。</figcaption></figure>
+<div class="tablewrap"><table><colgroup><col style="width:30%"><col style="width:70%"></colgroup><thead><tr><th>点</th><th>说明</th></tr></thead><tbody>
+<tr><td>旧 bus</td><td>订阅先在旧会话上收到 <code>session_forked</code>；事件带 <code>new_session_id</code>。</td></tr>
+<tr><td>迁移</td><td>backend 更新 <code>sessionID</code> 并 attach 到新 bus；host 订阅的 sessionID 同步更新。</td></tr>
+<tr><td>之后</td><td>所有 <code>output</code> 的 <code>session_id</code> 是新 id；插件必须用它做下一次 <code>send</code>。</td></tr>
+<tr><td>兜底</td><td>插件用旧 id 调 <code>open_session(queen_id, old_id)</code>，沿 <code>superseded_by</code> 返回新 id。</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s05"><h2><span class="num">05</span>停止 / 故障序列</h2>
+<figure class="diagram"><pre>
+Host.Stop()
+  → 每个插件 stop{}（30s 预算）
+  → 关闭所有订阅（backend unsubscribe + host close）
+  → 插件退出 / 超时
+
+插件进程意外退出
+  → state=failed + error
+  → 关闭该插件所有订阅
+  → 其他通道与 HTTP 不受影响
+</pre><figcaption>图 5：停止与故障。关闭订阅会同时拆掉 Event Bus 订阅和 host 队列，不留悬挂 goroutine。</figcaption></figure>
+</section>
+
+<section id="s06"><h2><span class="num">06</span>两级有界队列</h2>
+<figure class="diagram"><pre>
+EventBus handler
+  → backend subscription queue (256, drop-oldest)
+  → deliver goroutine
+  → host subscription queue (256, drop-oldest)
+  → deliverOutputs goroutine
+  → process.notify("output")
+</pre><figcaption>图 6：出站其实有两级队列，不是一级。</figcaption></figure>
+<div class="tablewrap"><table><colgroup><col style="width:30%"><col style="width:70%"></colgroup><thead><tr><th>队列</th><th>语义</th></tr></thead><tbody>
+<tr><td>backend 队列</td><td>EventBus 回调只入队；满则丢最旧；丢弃只记日志。</td></tr>
+<tr><td>host 队列</td><td>Output → 插件；满则丢最旧；丢弃体现在 <code>output.seq</code> 缺口。</td></tr>
+<tr><td>线程模型</td><td>事件回调不做 I/O；每订阅一个 deliver goroutine；慢插件不会阻塞 queen 的 EventBus。</td></tr>
+<tr><td>Python 差异</td><td>上游 asyncio 队列无界；Go 有界 + seq 是已登记的传输层差异。</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s07"><h2><span class="num">07</span>关键不变量</h2>
+<ul>
+<li>入站只走 <code>SessionBackend.Send</code>，不直接写 Event Bus。</li>
+<li>出站只走会话 Event Bus 的 6 类事件，不轮询 AgentLoop。</li>
+<li>一个会话同一时刻只有一个有效订阅；重复订阅替换旧的。</li>
+<li>订阅只认 <code>stream_id == "queen"</code>；worker/colony 事件不会进通道。</li>
+<li>fork 后订阅必须迁移，之后用新 <code>session_id</code>。</li>
+<li>colony-locked 会话拒绝消息；通道只处理 queen DM。</li>
+<li>插件故障局限在自身：<code>failed</code>、关闭订阅、不影响其他通道和 HTTP。</li>
+<li>事件回调不做网络 I/O；输出必须经过有序队列。</li>
+</ul>
+</section>
+
+<section id="s08"><h2><span class="num">08</span>代码索引</h2>
+<div class="tablewrap"><table><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th>职责</th><th>文件</th></tr></thead><tbody>
+<tr><td>事件 → Output、fork、队列</td><td><code>internal/server/adapters_channels_subscription.go</code></td></tr>
+<tr><td>Send / Subscribe / OpenSession</td><td><code>internal/server/adapters_channels.go</code></td></tr>
+<tr><td>host 队列、seq、output 帧</td><td><code>internal/channels/subscription.go</code></td></tr>
+<tr><td>方法分发、插件进程</td><td><code>internal/channels/host.go</code>、<code>internal/channels/process.go</code></td></tr>
+<tr><td>协议契约</td><td><code>contracts/channel-plugin-protocol.json</code></td></tr>
+<tr><td>Python 参考实现</td><td><code>core/framework/server/channels.py::_Subscription</code></td></tr>
+</tbody></table></div>
+<div class="callout info"><b>配套阅读：</b><a href="channels-architecture.html">Channels 工作流架构</a>（分层、启动、内核接口、三种接入形态）。本文只讲序列与事件转换。</div>
+</section>
+
+<footer>Hive · Channels Sequence · 2026-11-25 · 协议字段以 contracts/channel-plugin-protocol.json 为唯一机器契约。</footer>
+</div></body></html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>report_to_parent：worker 的终止汇报工具与 report_schema</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1300px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:33px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3,.g4{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:18px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e8cf}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:900px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Worker Report · 2026-11-26</div>
+<h1><code>report_to_parent</code><br><span>worker 的终止汇报工具 · report_schema · WORKER_REPORT</span></h1>
+<p class="lede">这是 colony worker 向女王交付结构化结果并结束自己的唯一正规出口。本文拆解它的工具契约、调用后的完整链路、兜底路径，以及 <code>report_schema</code> 到底约束了什么、没有约束什么。</p>
+<div class="meta">
+<span>状态：<b>手写参考页 v1</b></span>
+<span>范围：Python <code>core/framework</code> + Go <code>go_hive/go-hive</code></span>
+<span>姊妹页：<a href="phase-change-and-judge.html">phase-change-and-judge.html</a>（judge 与 worker 监督） · <a href="queen-dm-message-pipeline.html">queen-dm-message-pipeline.html</a>（消息装配）</span>
+</div>
+<div class="toc">
+<a href="#s1">01 结论</a><a href="#s2">02 是什么 / 谁有</a><a href="#s3">03 参数</a><a href="#s4">04 调用链路</a><a href="#s5">05 WORKER_REPORT</a><a href="#s6">06 为什么需要</a><a href="#s7">07 兜底</a><a href="#s8">08 report_schema</a><a href="#s9">09 不是 reminder/judge</a><a href="#s10">10 代码地图</a><a href="#s11">11 验证</a>
+</div>
+</header>
+
+<section id="s1">
+<h2><span class="num">01</span>结论</h2>
+<div class="grid g3">
+<div class="card"><div class="k">本质</div><div class="v">synthetic tool</div><div class="d">框架内置，不走 MCP registry；worker 主动调用。</div></div>
+<div class="card"><div class="k">作用</div><div class="v">汇报 + 终止</div><div class="d">一次调用同时交付结果并结束 worker 的 loop。</div></div>
+<div class="card"><div class="k">去向</div><div class="v">[WORKER_REPORT]</div><div class="d">Worker 发 SUBAGENT_REPORT，女王收到结构化 user 消息。</div></div>
+</div>
+<div class="callout info">
+<b>一句话：</b><code>report_to_parent</code> 是 colony worker 的“交卷并离场”工具；<code>report_schema</code> 是可选的交卷格式契约，用来让 playbook/女王拿到可机器消费的 receipt。
+</div>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>是什么 / 谁有</h2>
+<p>一个 synthetic tool，只在以下 agent 上暴露：</p>
+<ul>
+<li><b>并行 worker</b>：<code>stream_id = "worker:*"</code>；</li>
+<li>或显式传了 <code>on_report</code> 回调的 loop。</li>
+</ul>
+<p><b>女王没有这个工具</b>。女王误调会得到：</p>
+<pre>ERROR: report_to_parent is only available to parallel workers
+(stream_id='worker:*'). The overseer talks to the user directly.</pre>
+<p class="sub">Python 暴露点：<code>agent_loop/agent_loop.py:1615-1620</code>；判断函数 <code>_reports_to_parent</code>（<code>:6192-6193</code>）。Go：<code>internal/agentloop/synthetic_tools.go:428</code>、<code>internal/colony/runtime.go:1276</code>。</p>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>参数</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:16%">字段</th><th style="width:14%">必需</th><th>含义</th></tr>
+<tr><td><code>status</code></td><td>是</td><td><code>success</code> / <code>partial</code> / <code>failed</code>。非法值归一化为 <code>success</code>。</td></tr>
+<tr><td><code>summary</code></td><td>是</td><td>一段话：做了什么、发现了什么、有什么问题。为空时归一化为 <code>(worker returned &lt;status&gt; with no summary)</code>。</td></tr>
+<tr><td><code>data</code></td><td>视 schema</td><td>结构化 payload。没有 <code>report_schema</code> 时可选、自由格式；有 schema 时变为必需，且参数定义就是该 schema。</td></tr>
+</table></div>
+<pre>report_to_parent(
+  status="success",
+  summary="Found 12 matching roles; 3 are still open.",
+  data={"rows_found": 12, "open": 3, "sheet": "jobs_2026_11"}
+)</pre>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>调用后发生什么</h2>
+<pre>worker 调用 report_to_parent(status, summary, data)
+  │
+  ├─ 1. 执行器拦截（不进 registry）
+  │       Python: agent_loop.py:5378-5418
+  │       Go:     colony/runtime.go:1276-1279
+  │
+  ├─ 2. 归一化 handle_report_to_parent / HandleReportToParent
+  │       status 非法 → success
+  │       summary 为空 → "(worker returned &lt;status&gt; with no summary)"
+  │       data 非 dict → {"value": ...}
+  │
+  ├─ 3. 记录到 Worker
+  │       Python: owner_worker.record_explicit_report(...)
+  │       Go:     worker.RecordExplicitReport(...)
+  │
+  ├─ 4. 终止 loop
+  │       Python: _report_terminated = True，下一迭代在 judge 之前退出
+  │       Go:     StopAfterToolBatch() 看到 ExplicitReport != nil，
+  │               batchStopsTurn 在 runJudgeStep 之前返回
+  │
+  └─ 5. 发 SUBAGENT_REPORT
+          colony 调度器排下一个 worker；
+          女王收到 [WORKER_REPORT]</pre>
+<div class="callout">
+<b>一次 run 只能交一次卷：</b>同一 run 的第二次调用会被拒绝——<code>ERROR: you have already reported; this run is over.</code>
+</div>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>女王看到的 [WORKER_REPORT]</h2>
+<pre>[WORKER_REPORT]
+&lt;worker_id&gt;w_7&lt;/worker_id&gt;
+&lt;batch_id&gt;rpw_20261126T…&lt;/batch_id&gt;
+&lt;task_index&gt;3&lt;/task_index&gt;
+&lt;task_count&gt;10&lt;/task_count&gt;
+&lt;batch_remaining&gt;2&lt;/batch_remaining&gt;
+&lt;original_task&gt;…&lt;/original_task&gt;
+&lt;status&gt;success&lt;/status&gt;
+&lt;duration_seconds&gt;42.3&lt;/duration_seconds&gt;
+&lt;tool_calls&gt;18/90&lt;/tool_calls&gt;
+&lt;summary&gt;Found 12 matching roles; 3 are still open.&lt;/summary&gt;
+&lt;data&gt;{"rows_found":12,"open":3,"sheet":"jobs_2026_11"}&lt;/data&gt;</pre>
+<p>这个块作为一条普通 user 消息注入女王会话（<code>inject_event</code>），不是 reminder。女王据此复核、重派、收敛 playbook 或向用户汇报。</p>
+<p class="sub">Python 格式：<code>server/queen_orchestrator.py:1857-1913</code>；Go 格式：<code>internal/colony/queen_tools.go:468-530</code>。</p>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>为什么需要它</h2>
+<ul>
+<li><b>worker 没有用户 I/O</b>：不能直接和用户说话，必须把结果交给女王。</li>
+<li><b>worker 没有 escalation 通道</b>：失败要快，不能无限重试；report 是终止信号。</li>
+<li><b>结构化</b>：<code>status</code> 区分成败，<code>summary</code> 给人读，<code>data</code> 给机器消费。</li>
+<li><b>可收敛</b>：playbook 用 <code>status</code> / <code>data</code> 决定 retry、dead-letter、下一行。</li>
+<li><b>避免空转</b>：调用即终止，不会在完成后继续烧 token。</li>
+</ul>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>兜底机制</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">情况</th><th>行为</th></tr>
+<tr><td>预算耗尽仍未 report</td><td>grace 回合只允许 <code>report_to_parent</code> / <code>tracker_upsert</code> / <code>task_update</code>，并明确催交卷（<code>agent_loop.py:214-240</code>）</td></tr>
+<tr><td>连续纯文本、不调工具</td><td>合成 <code>report_to_parent(status='failed')</code> 后终止（<code>agent_loop.py:2787-2832</code>）</td></tr>
+<tr><td>正常跑完但没 report</td><td>合成 <code>partial</code>，<code>data.no_explicit_report=True</code>（<code>host/worker.py:614-650</code>）</td></tr>
+<tr><td>worker 崩溃 / 被 stop</td><td>仍发一条 terminal <code>SUBAGENT_REPORT</code>（可能带 <code>timeout</code> / <code>stopped</code>）</td></tr>
+<tr><td>同一 run 第二次调用</td><td>拒绝，不重复投递</td></tr>
+<tr><td>女王调用</td><td>拒绝，只对 parallel worker 开放</td></tr>
+</table></div>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span><code>report_schema</code> 是什么</h2>
+<p>它是可选的 <b>JSON Schema 对象</b>，挂在 <code>AgentSpec.ReportSchema</code> 上（Python 字段名 <code>report_schema</code>）。它只约束 <code>report_to_parent</code> 的 <code>data</code> 负载，不约束 <code>status</code> / <code>summary</code>。</p>
+<h3>从哪里来</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">来源</th><th>说明</th></tr>
+<tr><td>playbook 的 <code>worker(..., schema=...)</code></td><td><code>dispatch_one</code> 把 schema 放进 spawn entry 的 <code>report_schema</code>（<code>tools/playbook_tools.py:340-370</code>；Go <code>colony/playbook_tools.go:796-815</code>）</td></tr>
+<tr><td>agent / worker 配置</td><td><code>AgentSpec.report_schema</code> 也出现在 agent 配置里（Go <code>internal/schemas/agent_config.go</code>、<code>internal/agents/agent_spec.go</code>）</td></tr>
+<tr><td>spawn 级覆盖</td><td><code>colony.spawn(..., report_schema=...)</code> 复制 spec 后绑定，避免污染共享 spec（<code>host/colony_runtime.py:1695-1700</code>）</td></tr>
+</table></div>
+<h3>它做两件事</h3>
+<ol>
+<li><b>特化工具参数</b>：<code>build_report_to_parent_tool(report_schema)</code> 把 <code>data</code> 参数换成该 schema，并把 required 改成 <code>status / summary / data</code>。</li>
+<li><b>写进 system prompt</b>：<code>build_structured_output_instruction</code> 生成 <code>&lt;structured_output&gt;</code> 段，告诉 worker 最终 report 的 <code>data</code> 必须符合该 JSON Schema（<code>synthetic_tools.py:356-378</code>；Go <code>internal/agentloop/prompting.go:53</code>）。</li>
+</ol>
+<h3>它不做什么</h3>
+<div class="callout bad">
+<b>它不做服务端 schema 校验。</b><code>handle_report_to_parent</code> 只做归一化（status 合法化、summary 兜底、data 转 dict），没有 JSON Schema 验证。worker 返回不符合 schema 的 data，仍然会被接受并投递。
+</div>
+<p>所以准确说法是：<b>report_schema 是“给模型看的契约 + 工具参数形状”，不是服务端强制校验。</b>“enforced worker-side” 的实现含义是 provider 在生成时按参数 schema 引导，而不是 handler 事后拒绝。</p>
+<h3>例子</h3>
+<pre>RECEIPT = {
+  "type": "object",
+  "properties": {
+    "company":  {"type": "string"},
+    "found":    {"type": "boolean"},
+    "url":      {"type": "string"}
+  },
+  "required": ["company", "found"]
+}
+
+# playbook 内
+result = await worker("Research Acme", schema=RECEIPT)</pre>
+<pre>report_to_parent(
+  status="success",
+  summary="Acme has a public careers page.",
+  data={"company": "Acme", "found": True, "url": "https://acme.example/careers"}
+)</pre>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>它不是 reminder / trigger / judge</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">机制</th><th style="width:30%">本质</th><th>与 report 的关系</th></tr>
+<tr><td>reminder</td><td>框架注入的 advisory context</td><td>不同：report 是 worker 主动发起的工具调用</td></tr>
+<tr><td>trigger</td><td>timer / webhook 事件</td><td>不同：report 是 worker 的终止汇报</td></tr>
+<tr><td>judge feedback</td><td>回合质量 / criteria 判定</td><td>不同：report 在 judge 之前终止 loop；显式 report 绕过 judge</td></tr>
+<tr><td><code>[WORKER_REPORT]</code></td><td>report 的投递形态</td><td>它是 report 的“女王侧投影”，不是另一个工具</td></tr>
+</table></div>
+</section>
+
+<section id="s10">
+<h2><span class="num">10</span>代码地图</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:38%">事实</th><th>位置</th></tr>
+<tr><td>AgentSpec.report_schema</td><td><code>core/framework/agent_loop/types.py:50</code>；Go <code>internal/agentloop/types.go:41</code></td></tr>
+<tr><td>工具构建</td><td><code>agent_loop/internals/synthetic_tools.py:380-446</code>；Go <code>internal/agentloop/synthetic_tools.go:428</code></td></tr>
+<tr><td>归一化 handler</td><td><code>synthetic_tools.py:447-475</code>；Go <code>synthetic_tools.go:474</code></td></tr>
+<tr><td>暴露给 worker</td><td><code>agent_loop/agent_loop.py:1615-1620</code></td></tr>
+<tr><td>执行与终止</td><td><code>agent_loop.py:5378-5418</code>、<code>:1797-1805</code>、<code>:6101-6111</code></td></tr>
+<tr><td>Go 执行拦截</td><td><code>internal/colony/runtime.go:1276-1279</code></td></tr>
+<tr><td>Go report 终止</td><td><code>internal/colony/decision_runtime.go:111</code>、<code>internal/agentloop/loop.go:1217-1225</code></td></tr>
+<tr><td>记录到 Worker</td><td><code>core/framework/host/worker.py:600-610</code>；Go <code>internal/colony/worker.go:214-234</code></td></tr>
+<tr><td>SUBAGENT_REPORT</td><td><code>host/worker.py:681-760</code></td></tr>
+<tr><td>女王 [WORKER_REPORT] 格式</td><td><code>server/queen_orchestrator.py:1857-1913</code>；Go <code>internal/colony/queen_tools.go:468-530</code></td></tr>
+<tr><td>worker 无 report 的合成</td><td><code>host/worker.py:614-650</code>；Go <code>internal/colony/runtime_worker_lifecycle.go:304-338</code></td></tr>
+<tr><td>纯文本卡死的合成 failed report</td><td><code>agent_loop.py:2787-2832</code>；Go <code>internal/agentloop/worker_stall.go:265</code></td></tr>
+<tr><td>playbook schema 下发</td><td><code>tools/playbook_tools.py:340-370</code>；Go <code>internal/colony/playbook_tools.go:796-815</code></td></tr>
+<tr><td>structured_output 提示</td><td><code>synthetic_tools.py:356-378</code>、<code>agent_loop/prompting.py:121,149-150</code>；Go <code>internal/agentloop/prompting.go:53,134,162</code></td></tr>
+</table></div>
+</section>
+
+<section id="s11">
+<h2><span class="num">11</span>验证</h2>
+<pre>uv run pytest core/tests -q -k 'report or worker'
+cd go_hive/go-hive && go test ./internal/colony ./internal/agentloop -run 'Report|Worker'</pre>
+<p>重点用例：</p>
+<ul>
+<li>worker 调用 report 后 loop 终止、只发一次 SUBAGENT_REPORT；</li>
+<li>同一 run 第二次 report 被拒绝；</li>
+<li>女王调用被拒绝；</li>
+<li>无 report 的 worker 合成 <code>partial</code> + <code>no_explicit_report</code>；</li>
+<li>纯文本卡死合成 <code>failed</code>；</li>
+<li>playbook 的 <code>report_schema</code> 出现在 spawn spec、工具参数和 system prompt。</li>
+</ul>
+</section>
+
+<footer>
+手写参考页 v1 · 2026-11-26 · 事实源：<code>core/framework/{agent_loop,host,server,tools}/**</code>、<code>go_hive/go-hive/internal/{agentloop,colony,server}/**</code>。
+相关：<a href="phase-change-and-judge.html">phase-change-and-judge.html</a>（judge 与 worker 监督） · <a href="queen-dm-message-pipeline.html">queen-dm-message-pipeline.html</a>（消息装配与注入位置） · <a href="reminder-sources.html">reminder-sources.html</a>（15 个 reminder 源） · <a href="colony-worker-construction.html">colony-worker-construction.html</a>（colony worker 构造）。
+</footer>
+
+</div>
+</body></html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colony 的提示词与 SOP / 工作流</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121923; --panel2:#0f1620; --line:#233041;
+    --text:#e6edf3; --muted:#8b9bb0; --accent:#f0b429; --accent2:#58a6ff;
+    --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#0a0e13;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);
+       font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       overflow-wrap:anywhere}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:48px 28px 80px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:36px;line-height:1.2;margin:10px 0 12px;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .lede{color:var(--muted);max-width:880px;font-size:15.5px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:12.5px}
+  .meta b{color:var(--text);font-weight:600}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+  nav a{font-size:12.5px;border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:999px;color:var(--muted)}
+  nav a:hover{color:var(--text);border-color:#3a4b61;text-decoration:none}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:23px;margin:0 0 8px;letter-spacing:-.01em}
+  h2 .num{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:8px;font-size:15px}
+  h3{font-size:16px;margin:26px 0 8px;color:#cfdae6}
+  p{color:#c6d2df;margin:8px 0}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:-2px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}.wrap{padding:32px 18px 60px}h1{font-size:28px}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+  .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .card .v{font-size:21px;font-weight:700;margin-top:6px;letter-spacing:-.01em}
+  .card .d{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .card.hot{border-color:#4a3a12;background:linear-gradient(180deg,#1a160c,#121923)}
+  .card.hot .v{color:var(--accent)}
+  .card.info{border-color:#17324d;background:linear-gradient(180deg,#0d1826,#121923)}
+  .card.info .v{color:var(--accent2)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:14px 0}
+  table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word}
+  th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;background:var(--panel2)}
+  tr:hover td{background:#121a25}
+  code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  code{background:var(--code);border:1px solid #1e2937;border-radius:6px;padding:1px 5px;color:#d7e3f0;overflow-wrap:anywhere}
+  pre{background:var(--code);border:1px solid #1e2937;border-radius:12px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.6;max-width:100%}
+  pre code{background:none;border:0;padding:0}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13}
+  .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a}
+  .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f}
+  .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+  .callout{border-left:3px solid var(--accent);background:#161207;padding:12px 15px;border-radius:0 10px 10px 0;margin:16px 0;color:#e8d9b4}
+  .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7}
+  .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+  .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c9e9d1}
+  ul,ol{margin:8px 0 8px 20px;padding:0} li{margin:5px 0;color:#c6d2df}
+  .small{font-size:12px;color:var(--muted)}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}
+  figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0}
+  figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+  @media(max-width:560px){table{font-size:12.5px}th,td{padding:8px 7px}}
+  @media(max-width:560px){nav a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+  @media(max-width:820px){.tablewrap table{min-width:760px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Hive · Colony · Prompt / SOP Reference</div>
+  <h1>Colony 的提示词与 <span>SOP / 工作流</span></h1>
+  <p class="lede">
+    Colony 没有“一个 colony 一个 prompt 文件”。它的提示词分三层：
+    <b>colony 相位的 queen prompt</b>、<b>worker prompt</b>、以及作为 SOP 的
+    <b>skills / playbooks / triggers / tracker</b>。本页说明每层的内容、共享与 per-colony 的边界。
+  </p>
+  <div class="meta">
+    <span>依据：<b>internal/queen · internal/colony · internal/playbook · internal/cli</b></span>
+    <span>撰写：<b>2026-11-27</b></span>
+    <span>性质：<b>Colony 提示词/SOP 参考（未改代码）</b></span>
+  </div>
+  <nav>
+    <a href="#summary">00 速览</a>
+    <a href="#queen">01 Colony 相位 queen prompt</a>
+    <a href="#worker">02 Worker prompt</a>
+    <a href="#sop">03 SOP / 工作流文件</a>
+    <a href="#shared">04 共享 vs per-colony</a>
+    <a href="#customize">05 如何自定义</a>
+    <a href="#distinction">06 Prompt 与 SOP 的区别</a>
+    <a href="#evidence">07 证据索引</a>
+  </nav>
+</header>
+
+<!-- ============================================================ -->
+<section id="summary">
+  <h2><span class="num">00</span>速览</h2>
+  <div class="grid g4">
+    <div class="card hot">
+      <div class="k">Colony 相位 prompt</div>
+      <div class="v">模板共享</div>
+      <div class="d"><code>ColonyPhasePrompt()</code>；phase 切换后生效</div>
+    </div>
+    <div class="card info">
+      <div class="k">Worker prompt</div>
+      <div class="v">模板共享</div>
+      <div class="d"><code>WorkerSystemPrompt</code> + <code>Task:</code></div>
+    </div>
+    <div class="card">
+      <div class="k">SOP / 工作流</div>
+      <div class="v">per-colony</div>
+      <div class="d"><code>skills/</code>、<code>playbooks/</code>、<code>triggers.json</code>、<code>tracker.db</code></div>
+    </div>
+    <div class="card">
+      <div class="k">单个 colony prompt 文件</div>
+      <div class="v">没有</div>
+      <div class="d">只有 <code>worker.json</code> 的 worker 定义；queen prompt 是组装的</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>一句话：</b>Colony 的提示词是“queen 相位模板 + worker 模板”；
+    真正的 per-colony SOP 是 skills、playbooks、triggers 和 tracker——
+    它们不是 prompt 文本，而是 prompt 教 queen 去使用的工件。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="queen">
+  <h2><span class="num">01</span>Colony 相位的 queen prompt</h2>
+
+  <p>Queen 有两个相位：<code>independent</code> 和 <code>colony</code>。切换后 base prompt 不同：</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:24%">相位</th><th style="width:76%">拼接顺序（<code>static_prompt.go</code>）</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>independent</code></td>
+          <td><code>queenCharacterCore + queenRoleIndependent + queenToolsIndependent + queenBehaviorAlways + queenBehaviorIndependent</code></td>
+        </tr>
+        <tr>
+          <td><code>colony</code></td>
+          <td><code>queenCharacterCore + queenRoleColony + queenToolsColony + queenBehaviorColony + queenBehaviorAlways</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout info">
+    Colony 相位把 <code>queenBehaviorAlways</code> 放在最后，是为了让 colony 专属的
+    “第一步是 <code>tracker_sql CREATE TABLE</code>”锚点先于通用的“<code>task_create</code> FIRST”默认。
+  </div>
+
+  <h3>1.1 Colony 专属段落</h3>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:22%">段落</th><th style="width:78%">内容</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>queenRoleColony</code></td>
+          <td>“You are in COLONY mode…”；scope 由 colony 构造确定；主要靠 delegation；colony 有自己的目录和预置 <code>tracker.db</code>，tracker 工具自动绑定。</td>
+        </tr>
+        <tr>
+          <td><code>queenToolsColony</code></td>
+          <td>colony 工具文档：tracker 工具、<code>run_worker</code>、<code>run_playbook</code>、<code>set_trigger/list_triggers/remove_trigger</code>（只用于本 colony 的周期运行）、<code>hive-cred</code> 用法。</td>
+        </tr>
+        <tr>
+          <td><code>queenBehaviorColony</code></td>
+          <td><b>五步 Delegation loop</b> + colony 操作规则（见下）。</td>
+        </tr>
+        <tr>
+          <td><code>queenBehaviorAlways</code></td>
+          <td>共享规则：ask_user、task plan、pivot、文件/分享/草稿、沟通、记忆。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>1.2 五步 Delegation loop（SOP 的核心）</h3>
+  <ol>
+    <li><b>Tracker table</b>：<code>tracker_sql('CREATE TABLE ...')</code> + <code>tracker_register_writable</code>；一行一个工作单元，留一个 done 谓词列（<code>*_at</code> 或 status，完成前为 NULL）。</li>
+    <li><b>Pilot one row yourself</b>：先自己端到端做第一行，upsert 为 done；验证协议/选择器/边界，再 fan-out。</li>
+    <li><b>Shared skill</b>：用 <code>write_skill</code> 把验证过的协议写成技能；任务串只引用技能名，不重复贴共享上下文。</li>
+    <li><b>Fan out with <code>run_playbook</code></b>：<code>pending</code> 选未完成行（不是 COUNT），<code>dispatch</code> 每行派 worker；<code>converge</code> 负责并发（<code>meta.concurrency</code>）；<code>tracker_query</code> 同步、返回 row dicts；<code>converge/worker</code> 异步。重跑即续跑。</li>
+    <li><b>Review</b>：<code>[PLAYBOOK_COMPLETE]</code> 后看 dead-letter / <code>list_playbook_runs</code>，按 gap 用 <code>run_playbook(playbook_name=...)</code> 重跑。</li>
+  </ol>
+
+  <h3>1.3 Colony 操作规则（摘要）</h3>
+  <ul>
+    <li>用户明确要 subagent/worker 时不要凭假设拒绝；不确定的共享行为先自己探。</li>
+    <li><code>write_skill</code> 前把最新用户约束写进协议。</li>
+    <li><code>[WORKER_REPORT]</code> 回合不要 poll、不要预测结果、不要未经要求读 worker transcript。</li>
+    <li>用户要求暂停/停止时，必须真调用 <code>stop_worker</code>；按返回的 <code>workers_stopped</code>/<code>playbooks_stopped</code> 汇报。</li>
+    <li>新 scope 开新 colony；不要静默吸收 off-goal 工作。</li>
+    <li>不要主动驱动闲聊。</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="worker">
+  <h2><span class="num">02</span>Worker prompt</h2>
+
+  <p><code>internal/colony/worker_definition.go::WorkerSystemPrompt</code> 是 worker 的共享 SOP，<code>BuildSystemPrompt(task)</code> 再把具体任务追加为 <code>Task: ...</code>。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:30%">段落</th><th style="width:70%">内容</th></tr></thead>
+      <tbody>
+        <tr><td>并行 worker 规则</td><td>你不是 queen；不能看见/消息/等待其他 worker；不能派活；不能问问题；不越界；歧义取最窄读法；按技能协议执行。</td></tr>
+        <tr><td>Task tracking</td><td>用 <code>task_create/update/list/get</code> 拆解步骤；按 phase 而不是按行建任务；完成后立即标记。</td></tr>
+        <tr><td>Shared state</td><td>用 <code>tracker_upsert</code> 记录结构化结果；<code>tracker_query</code> 只读；不要把 tracker 状态重复写进 prose。</td></tr>
+        <tr><td>Credentials</td><td>优先用带 <code>account=</code> 的工具；脚本用 <code>hive-cred token</code> 在请求时取，不要粘贴 token。</td></tr>
+        <tr><td>Fail fast</td><td>瞬时→重试一次；结构可修→修输入重试一次；结构不可修→不重试，报告。</td></tr>
+        <tr><td>Report</td><td>最后必须 <code>report_to_parent(status, summary, data)</code>，然后停止；不要静默丢失败项。</td></tr>
+        <tr><td>Output efficiency</td><td>直接给结果，少 preamble；起草对外消息时另按“像人写的”规则。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="small">
+    worker 的默认 loop 预算：3 次工作迭代 + 1 次宽限；每回合 30 次工具调用，生命周期 200 次；上下文 180k。
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<section id="sop">
+  <h2><span class="num">03</span>SOP / 工作流文件</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:28%">路径</th><th style="width:72%">作用</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>colonies/&lt;id&gt;/worker.json</code></td>
+          <td>worker 定义：<code>system_prompt</code>、<code>goal</code>、<code>skills_catalog_prompt</code>、<code>protocols_prompt</code>、<code>skill_dirs</code>、<code>tools</code>、<code>loop_config</code>、<code>input_data</code>、<code>report_schema</code>、<code>queen_phase</code>、<code>queen_id</code>。fork 时从源 queen 的 live surface 生成。</td>
+        </tr>
+        <tr>
+          <td><code>colonies/&lt;id&gt;/skills/</code></td>
+          <td>可复用方法（<code>SKILL.md</code>）；<code>write_skill</code> 写入；worker 在 <code>&lt;available_skills&gt;</code> 看到并按名加载。</td>
+        </tr>
+        <tr>
+          <td><code>colonies/&lt;id&gt;/playbooks/</code></td>
+          <td>可执行收敛流程（<code>.play.py</code> / <code>.play.json</code>）；<code>run_playbook</code> 保存/重跑；done 行自动从 pending 查询消失。</td>
+        </tr>
+        <tr>
+          <td><code>colonies/&lt;id&gt;/triggers.json</code></td>
+          <td>timer / webhook 定义与激活状态；<code>set_trigger</code> 只针对本 colony。</td>
+        </tr>
+        <tr>
+          <td><code>colonies/&lt;id&gt;/tracker/tracker.db</code></td>
+          <td>业务表、done 谓词、worker 写入列；playbook 的 <code>pending_sql</code> 事实源。</td>
+        </tr>
+        <tr>
+          <td><code>colonies/&lt;id&gt;/metadata.json</code></td>
+          <td>colony 身份、<code>queen_name</code>、<code>queen_session_id</code>、<code>source_session_id</code>。</td>
+        </tr>
+        <tr>
+          <td><code>colonies/&lt;id&gt;/seed_conversation/</code></td>
+          <td>DM fork 时带过来的种子对话。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <b><code>worker.json.system_prompt</code> 是 worker 级，不是 colony 级。</b>
+    它只影响 worker；colony queen 的 colony 相位 prompt 是共享模板，不在 <code>worker.json</code> 里。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="shared">
+  <h2><span class="num">04</span>共享 vs per-colony</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:32%">内容</th><th style="width:22%">共享模板</th><th style="width:46%">per-colony</th></tr></thead>
+      <tbody>
+        <tr><td>Queen identity（YAML 人格）</td><td><span class="pill info">按 queen</span></td><td>—</td></tr>
+        <tr><td><code>ColonyPhasePrompt</code></td><td><span class="pill ok">是</span></td><td>—</td></tr>
+        <tr><td><code>WorkerSystemPrompt</code></td><td><span class="pill ok">是</span></td><td>—</td></tr>
+        <tr><td><code>worker.json</code></td><td>—</td><td><span class="pill ok">是</span>（fork 时生成，可手改）</td></tr>
+        <tr><td><code>skills/</code></td><td>—</td><td><span class="pill ok">是</span></td></tr>
+        <tr><td><code>playbooks/</code></td><td>—</td><td><span class="pill ok">是</span></td></tr>
+        <tr><td><code>triggers.json</code></td><td>—</td><td><span class="pill ok">是</span></td></tr>
+        <tr><td><code>tracker.db</code></td><td>schema 由 queen 建</td><td><span class="pill ok">数据/表是</span></td></tr>
+        <tr><td>metadata / seed_conversation</td><td>—</td><td><span class="pill ok">是</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="customize">
+  <h2><span class="num">05</span>如何自定义 colony 的 SOP</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:36%">目标</th><th style="width:64%">做法</th></tr></thead>
+      <tbody>
+        <tr><td>改 worker 行为</td><td>编辑 <code>worker.json.system_prompt</code>（通常由 fork 生成，不推荐手改），或调整 <code>tools</code> / <code>loop_config</code></td></tr>
+        <tr><td>加业务流程</td><td>写 <code>skills/&lt;name&gt;/SKILL.md</code>，任务里按名引用</td></tr>
+        <tr><td>加可执行工作流</td><td>写 playbook（<code>pending_sql</code> + <code>task</code> + <code>max_rounds</code>），由 queen <code>run_playbook</code> 调用</td></tr>
+        <tr><td>加定时/触发</td><td><code>triggers.json</code>，由 <code>set_trigger</code> 管理</td></tr>
+        <tr><td>改 queen 的 colony 行为</td><td>只能改共享模板 <code>prompt_sections.go</code>（影响所有 colony），没有 per-colony 开关</td></tr>
+        <tr><td>新 scope</td><td>开新 colony（pivot），不要静默塞进当前 colony</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="distinction">
+  <h2><span class="num">06</span>Prompt 与 SOP 的区别</h2>
+
+  <figure class="diagram">
+<pre><code>Prompt（教她怎么干）
+  Queen: identity + ColonyPhasePrompt + credentials/MCP
+  Worker: WorkerSystemPrompt + Task
+
+SOP（实际怎么干）
+  skills/       prose protocols
+  playbooks/    executable convergence
+  triggers.json schedule/webhook
+  tracker.db    business rows + done predicate</code></pre>
+    <figcaption>Prompt 是“元 SOP”：它告诉 queen 先建表、先 pilot、写 skill、跑 playbook、看 dead-letter；真正的业务 SOP 在这些工件里。</figcaption>
+  </figure>
+
+  <div class="callout">
+    <b>为什么不是 per-colony prompt：</b>
+    Colony 的产品语义是“一个业务过程一个 colony”；过程差异应该体现在
+    <b>表结构、技能、playbook、触发器</b>上，而不是复制一份系统 prompt。
+    这样 queen 的通用行为可以保持一致，colony 之间也不会因为 prompt 分叉而漂移。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="evidence">
+  <h2><span class="num">07</span>证据索引</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:52%">位置</th><th style="width:48%">说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>internal/queen/prompt_sections.go:67-115</code></td><td><code>queenRoleColony</code> / <code>queenToolsColony</code> / <code>queenBehaviorColony</code> / <code>queenBehaviorAlways</code></td></tr>
+        <tr><td><code>internal/queen/static_prompt.go:37-68</code></td><td>Independent / Colony 的拼接顺序</td></tr>
+        <tr><td><code>internal/colony/worker_definition.go:39-114</code></td><td><code>WorkerSystemPrompt</code> / <code>BuildSystemPrompt</code> / 默认 loop 预算</td></tr>
+        <tr><td><code>internal/cli/colony_worker_definition.go</code></td><td>fork 时写 <code>worker.json</code>（system_prompt、tools、skills、loop_config）</td></tr>
+        <tr><td><code>internal/cli/colony_pivot_lean.go</code></td><td>sibling colony 的 worker 定义与 tracker 新建</td></tr>
+        <tr><td><code>internal/colony/playbook_tools.go</code></td><td><code>run_playbook</code> 的 colony 绑定、schema、异步完成</td></tr>
+        <tr><td><code>internal/playbook/runner.go</code></td><td>converge / retry / deadletter / resume 语义</td></tr>
+        <tr><td><code>internal/skills/*</code></td><td>SKILL.md 发现、catalog、<code>write_skill</code> 作用域</td></tr>
+        <tr><td><code>colonies/&lt;id&gt;/triggers.json</code></td><td>timer / webhook 定义</td></tr>
+        <tr><td><code>docs/04-colony-runtime.md §11</code></td><td>Queen 两阶段（independent / colony）与工具面</td></tr>
+        <tr><td><code>docs/key_concepts/colony.md</code></td><td>colony 的组成、tracker、plan、skills、triggers</td></tr>
+        <tr><td><code>docs/key_concepts/worker_agent.md</code></td><td>worker 与 queen 的关系、worker 模型、预算</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <b>相关页面：</b>
+    <a href="queen-defaults-prompt-mapping.html">Queen YAML ↔ Prompt 映射</a> ·
+    <a href="model-slots-queen-colony-worker.html">模型槽</a> ·
+    <a href="tool-category-management.html">工具分类管理</a> ·
+    <a href="hive-storage-path-and-roots.html">路径根与 HIVE_STORAGE_PATH</a>
+  </div>
+</section>
+
+<footer>
+  <div>本页是 Colony 提示词与 SOP 的复用参考，不是契约冻结页；段落/工件语义变更时请同步更新。</div>
+  <div style="margin-top:8px">单文件静态文档，无外部依赖；代码行号以 2026-11-27 的仓库状态为准。</div>
+</footer>
+
+</div>
+</body>
+</html>

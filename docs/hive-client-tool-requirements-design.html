@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hive_client 工具：需求 → 设计链条</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121923; --panel2:#0f1620; --line:#233041;
+    --text:#e6edf3; --muted:#8b9bb0; --accent:#f0b429; --accent2:#58a6ff;
+    --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#0a0e13;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);
+       font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       overflow-wrap:anywhere}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:48px 28px 80px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:36px;line-height:1.2;margin:10px 0 12px;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .lede{color:var(--muted);max-width:880px;font-size:15.5px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:12.5px}
+  .meta b{color:var(--text);font-weight:600}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+  nav a{font-size:12.5px;border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:999px;color:var(--muted)}
+  nav a:hover{color:var(--text);border-color:#3a4b61;text-decoration:none}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:23px;margin:0 0 8px;letter-spacing:-.01em}
+  h2 .num{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:8px;font-size:15px}
+  h3{font-size:16px;margin:26px 0 8px;color:#cfdae6}
+  p{color:#c6d2df;margin:8px 0}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:-2px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}.wrap{padding:32px 18px 60px}h1{font-size:28px}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+  .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .card .v{font-size:21px;font-weight:700;margin-top:6px;letter-spacing:-.01em}
+  .card .d{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .card.hot{border-color:#4a3a12;background:linear-gradient(180deg,#1a160c,#121923)}
+  .card.hot .v{color:var(--accent)}
+  .card.info{border-color:#17324d;background:linear-gradient(180deg,#0d1826,#121923)}
+  .card.info .v{color:var(--accent2)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:14px 0}
+  table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word}
+  th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;background:var(--panel2)}
+  tr:hover td{background:#121a25}
+  code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  code{background:var(--code);border:1px solid #1e2937;border-radius:6px;padding:1px 5px;color:#d7e3f0;overflow-wrap:anywhere}
+  pre{background:var(--code);border:1px solid #1e2937;border-radius:12px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.6;max-width:100%}
+  pre code{background:none;border:0;padding:0}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13}
+  .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a}
+  .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f}
+  .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+  .callout{border-left:3px solid var(--accent);background:#161207;padding:12px 15px;border-radius:0 10px 10px 0;margin:16px 0;color:#e8d9b4}
+  .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7}
+  .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+  .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c9e9d1}
+  ul,ol{margin:8px 0 8px 20px;padding:0} li{margin:5px 0;color:#c6d2df}
+  .small{font-size:12px;color:var(--muted)}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}
+  figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0}
+  figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+  @media(max-width:560px){table{font-size:12.5px}th,td{padding:8px 7px}}
+  @media(max-width:560px){nav a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+  @media(max-width:820px){.tablewrap table{min-width:760px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Hive · Tool Design · Requirements Chain</div>
+  <h1>hive_client 工具：<span>需求 → 设计链条</span></h1>
+  <p class="lede">
+    在 go_hive 内新增一个 in-process agent tool：<code>hive_client</code>。
+    它接受动态 Hive server base URL，能列出 queens / colonies / sessions，
+    并能 <code>ask_queen</code>、<code>ask_colony</code>、<code>send_*</code>、<code>get_result</code>。
+    本页把需求、约束、决策、接口、验收串成一条可追踪的链。
+  </p>
+  <div class="meta">
+    <span>状态：<b>设计稿（未实现）</b></span>
+    <span>撰写：<b>2026-11-27</b></span>
+    <span>依据：<b>internal/server · internal/agentloop · internal/tools · internal/cli</b></span>
+  </div>
+  <nav>
+    <a href="#summary">00 结论</a>
+    <a href="#requirements">01 需求</a>
+    <a href="#constraints">02 约束</a>
+    <a href="#decisions">03 设计决策</a>
+    <a href="#contract">04 Tool 契约</a>
+    <a href="#flows">05 回合流程</a>
+    <a href="#api">06 API 映射</a>
+    <a href="#security">07 安全</a>
+    <a href="#wiring">08 注册与分类</a>
+    <a href="#trace">09 追踪矩阵</a>
+    <a href="#tests">10 测试</a>
+    <a href="#risks">11 风险</a>
+    <a href="#plan">12 实施计划</a>
+    <a href="#evidence">13 证据</a>
+  </nav>
+</header>
+
+<!-- ============================================================ -->
+<section id="summary">
+  <h2><span class="num">00</span>结论</h2>
+  <div class="grid g4">
+    <div class="card hot">
+      <div class="k">形态</div>
+      <div class="v">Native tool</div>
+      <div class="d">不是独立 CLI、不是 MCP server；注册进 agent 工具面</div>
+    </div>
+    <div class="card info">
+      <div class="k">主 action</div>
+      <div class="v">ask_*</div>
+      <div class="d"><code>ask_queen</code> / <code>ask_colony</code>；“问一回合”，不是通用 RPC</div>
+    </div>
+    <div class="card">
+      <div class="k">超时策略</div>
+      <div class="v">≤55s</div>
+      <div class="d">工具默认 60s；超时返回 <code>running + session_id</code>，由 <code>get_result</code> 收尾</div>
+    </div>
+    <div class="card">
+      <div class="k">暴露范围</div>
+      <div class="v">Queen only</div>
+      <div class="d">worker 不获得该工具，避免跨 Hive 调用与递归</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>一句话：</b><code>hive_client</code> 是“让一个 Hive 的 queen 去问另一个 Hive 的 queen/colony”
+    的受控 HTTP 入口。它只做客户端可观察的 REST/SSE 调用，不读本地文件、不碰目标端内部状态。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="requirements">
+  <h2><span class="num">01</span>需求</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:8%">ID</th><th style="width:30%">需求</th><th style="width:30%">验收标准</th><th style="width:32%">备注</th></tr></thead>
+      <tbody>
+        <tr><td>R1</td><td>动态指定 Hive server base URL</td><td>每次调用可传 <code>base_url</code>；缺省用配置</td><td>只允许 http/https；受 allowlist 限制</td></tr>
+        <tr><td>R2</td><td>列出 queens</td><td>返回 id/name/title/custom</td><td><code>GET /api/queen/profiles</code></td></tr>
+        <tr><td>R3</td><td>列出 colonies</td><td>默认活跃、可包含软删除；返回 name/queen/created</td><td><code>/api/discover</code> 或 <code>/api/colonies/tools-index</code></td></tr>
+        <tr><td>R4</td><td>列出 sessions</td><td>live / history / 按 colony 过滤</td><td><code>/api/sessions</code>、<code>/history</code>、<code>/colonies/{id}/sessions</code></td></tr>
+        <tr><td>R5</td><td><code>ask_queen</code>：问一个 queen DM 并等这一回合</td><td>复用 live DM 或新建；返回文本；支持 <code>session_id</code> 续问</td><td>DM 锁定/被取代要明确报错</td></tr>
+        <tr><td>R6</td><td><code>ask_colony</code>：问一个 colony 并等这一回合</td><td>active session 存在则复用，否则新建</td><td>只代表 queen 回合，不代表 job 完成</td></tr>
+        <tr><td>R7</td><td>支持 queen 反问</td><td>返回 <code>needs_input</code> + <code>questions</code></td><td>不自动编造答案</td></tr>
+        <tr><td>R8</td><td>长回合不阻塞 agent loop</td><td>超过 <code>timeout_seconds</code> 返回 <code>running + session_id</code></td><td><code>get_result</code> 收尾</td></tr>
+        <tr><td>R9</td><td>结果结构化</td><td>统一 JSON：<code>ok/action/status/text/session_id/questions</code></td><td>错误也走 JSON</td></tr>
+        <tr><td>R10</td><td>鉴权</td><td>发送 <code>X-Hive-Token</code></td><td>token 只来自 env / credential store</td></tr>
+        <tr><td>R11</td><td>安全边界</td><td>scheme/host allowlist；响应大小/事件数上限</td><td>防 SSRF 与无界读取</td></tr>
+        <tr><td>R12</td><td>暴露范围</td><td>queen / colony queen 可用；worker 不可用</td><td>避免 worker 跨 Hive 调用</td></tr>
+        <tr><td>R13</td><td>无本地副作用</td><td>不读写 session 文件；不依赖 <code>session_cwd</code></td><td>纯 HTTP 客户端</td></tr>
+        <tr><td>R14</td><td>可审计</td><td>日志记录 action、host、session_id；不记录 token/消息体</td><td>便于排障</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="constraints">
+  <h2><span class="num">02</span>约束</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:8%">ID</th><th style="width:40%">约束</th><th style="width:52%">依据 / 影响</th></tr></thead>
+      <tbody>
+        <tr><td>C1</td><td>agent tool 默认超时 60s</td><td><code>ResolveToolTimeout</code> 默认 60；工具内等待必须 ≤55s，否则先被 loop 杀掉</td></tr>
+        <tr><td>C2</td><td>服务端鉴权头是 <code>X-Hive-Token</code></td><td><code>desktopAuth</code> 校验该头；不是 Bearer</td></tr>
+        <tr><td>C3</td><td>DM 与 colony 共用 <code>/api/sessions</code></td><td>DM 不带 <code>colony_id</code>；colony 带 <code>colony_id</code></td></tr>
+        <tr><td>C4</td><td>colony 的“当前会话”是派生值</td><td><code>active-session</code> = 最新且有消息；不是可选指针</td></tr>
+        <tr><td>C5</td><td>DM 在 colony 孵化后被锁</td><td><code>session_locked / colony_spawned</code>；不能继续写入</td></tr>
+        <tr><td>C6</td><td>回合结束信号是 SSE <code>execution_completed</code></td><td>不是 POST /chat 的响应；chat 只负责投递</td></tr>
+        <tr><td>C7</td><td>queen 可能反问</td><td><code>client_input_requested</code> + questions</td></tr>
+        <tr><td>C8</td><td>工具面按分类/角色装配</td><td><code>ToolCategories</code> / <code>AlwaysEnabledCategories</code> / installer gate</td></tr>
+        <tr><td>C9</td><td>worker 工具面独立</td><td><code>WorkerAlwaysEnabledCategories</code> 不包含该工具</td></tr>
+        <tr><td>C10</td><td>工具实现不得 import server 包</td><td>避免循环依赖；只依赖 <code>internal/hiveclient</code> 与标准库</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="decisions">
+  <h2><span class="num">03</span>设计决策</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:7%">ID</th><th style="width:30%">决策</th><th style="width:63%">理由 / 代价</th></tr></thead>
+      <tbody>
+        <tr><td>D1</td><td>做成 native agent tool，不做 CLI/MCP</td><td>目标是让 queen 在推理中调用；CLI 需要 terminal_exec 包装，MCP 会增加独立进程与协议层。代价：工具 schema 会被模型看到</td></tr>
+        <tr><td>D2</td><td>单工具 + action enum</td><td>避免 <code>list_queens</code>/<code>ask_queen</code>/… 工具爆炸；一个描述即可教模型完整用法</td></tr>
+        <tr><td>D3</td><td><code>ask_*</code> 与 <code>send_*</code> 分开</td><td><code>ask</code> 等回合；<code>send</code> 只投递。避免“call”被误解为同步 RPC</td></tr>
+        <tr><td>D4</td><td>默认复用最近 live DM / active colony session</td><td>保持对话连续性；<code>new=true</code> 才开新会话</td></tr>
+        <tr><td>D5</td><td>有界等待 + <code>running</code> 句柄</td><td>60s 工具上限内不可能保证所有回合完成；超时返回 session_id，后续 <code>get_result</code></td></tr>
+        <tr><td>D6</td><td>token 只从 env/credential store 取</td><td>base_url 已经模型可控；token 再可控就是凭证外带风险</td></tr>
+        <tr><td>D7</td><td>默认 allowlist 仅 loopback</td><td>防 SSRF/云元数据；远程 server 需显式配置 <code>allowed_hosts</code></td></tr>
+        <tr><td>D8</td><td>只给 queen，不给 worker</td><td>worker 是短任务执行者；跨 Hive 调用应由 queen 决策</td></tr>
+        <tr><td>D9</td><td>用 SSE 而不是轮询</td><td>已有事件流；能拿到流式文本、反问、完成/失败</td></tr>
+        <tr><td>D10</td><td>错误映射成结果 JSON</td><td>agent 需要可读原因；tool error 只用于参数/执行失败</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="contract">
+  <h2><span class="num">04</span>Tool 契约</h2>
+
+  <h3>4.1 输入 schema</h3>
+  <pre><code>{
+  "name": "hive_client",
+  "description": "Call another Hive server: list queens/colonies/sessions, ask a queen DM or a colony session, or collect a running turn's result.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": ["list_queens", "list_colonies", "list_sessions",
+                 "ask_queen", "ask_colony", "send_queen", "send_colony",
+                 "get_result"]
+      },
+      "base_url": {"type": "string"},
+      "queen_id": {"type": "string"},
+      "colony_id": {"type": "string"},
+      "session_id": {"type": "string"},
+      "message": {"type": "string"},
+      "new": {"type": "boolean", "default": false},
+      "wait": {"type": "boolean", "default": true},
+      "timeout_seconds": {"type": "integer", "minimum": 1, "maximum": 55},
+      "history": {"type": "boolean", "default": false},
+      "include_deleted": {"type": "boolean", "default": false}
+    },
+    "required": ["action"]
+  }
+}</code></pre>
+
+  <h3>4.2 输出</h3>
+  <pre><code>{
+  "ok": true,
+  "action": "ask_queen",
+  "base_url": "http://127.0.0.1:8787",
+  "session_id": "session_...",
+  "queen_id": "queen_growth",
+  "colony_id": null,
+  "status": "completed",
+  "text": "...",
+  "questions": [],
+  "truncated": false
+}</code></pre>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:22%">status</th><th style="width:78%">含义</th></tr></thead>
+      <tbody>
+        <tr><td><code>completed</code></td><td>回合结束，<code>text</code> 是最终文本</td></tr>
+        <tr><td><code>needs_input</code></td><td>queen 反问；<code>questions</code> 非空；用同 action + <code>session_id</code> 回答</td></tr>
+        <tr><td><code>running</code></td><td>超过等待预算；后续 <code>get_result</code></td></tr>
+        <tr><td><code>sent</code></td><td><code>send_*</code> 或 <code>wait=false</code>；只投递</td></tr>
+        <tr><td><code>failed</code></td><td>服务端/模型失败；<code>error</code> 说明</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.3 错误形状</h3>
+  <pre><code>{
+  "ok": false,
+  "error": {
+    "code": "session_locked",
+    "reason": "colony_spawned",
+    "spawned_colony_id": "lead-gen",
+    "message": "This DM spawned a colony; use ask_colony with spawned_colony_id."
+  }
+}</code></pre>
+</section>
+
+<!-- ============================================================ -->
+<section id="flows">
+  <h2><span class="num">05</span>回合流程</h2>
+
+  <h3>5.1 ask_queen</h3>
+  <figure class="diagram">
+<pre><code>tool call
+  │
+  ├─ resolve base_url / token
+  ├─ session:
+  │    session_id 给定 ─────────────► 用它
+  │    否则 GET /api/sessions
+  │         过滤 queen_id & colony_id=null & 最新 live
+  │         没有 ──► POST /api/sessions {"queen_name": Q}
+  │
+  ├─ 打开 GET /api/sessions/{id}/events（SSE）
+  ├─ POST /api/sessions/{id}/chat {"message": ...}
+  └─ 读事件直到：
+       execution_completed ──► completed + text
+       client_input_requested ─► needs_input + questions
+       超时 ─────────────────► running + session_id
+       错误 ─────────────────► failed</code></pre>
+    <figcaption>先订阅再投递，避免漏掉首帧。</figcaption>
+  </figure>
+
+  <h3>5.2 ask_colony</h3>
+  <figure class="diagram">
+<pre><code>tool call
+  │
+  ├─ session:
+  │    session_id 给定 ─────────────► 用它
+  │    否则 GET /api/colonies/{id}/active-session
+  │         {"session": null} ─────► POST /api/sessions {"colony_id": id}
+  │
+  ├─ 后续与 ask_queen 相同：SSE + chat
+  └─ 注意：完成的是 colony queen 的这一回合，
+            不是所有 worker/job 的最终结果</code></pre>
+    <figcaption><code>new=true</code> 会新建第二条 colony session；数据层允许，但 UI 只显示 active。</figcaption>
+  </figure>
+
+  <h3>5.3 超时与收尾</h3>
+  <pre><code>ask_* timeout_seconds=45
+  → 45s 未完成
+  → {"ok":true,"status":"running","session_id":"..."}
+  → 后续 get_result(session_id=...)
+      GET /api/sessions/{id}/events/history
+      取最后一回合的 client_output_delta / execution_completed</code></pre>
+</section>
+
+<!-- ============================================================ -->
+<section id="api">
+  <h2><span class="num">06</span>API 映射</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:22%">action</th><th style="width:38%">HTTP</th><th style="width:40%">说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>list_queens</code></td><td><code>GET /api/queen/profiles</code></td><td><code>{queens:[...]}</code></td></tr>
+        <tr><td><code>list_colonies</code>（默认）</td><td><code>GET /api/discover</code></td><td>活跃殖民地；过滤 <code>metadata.deleted</code></td></tr>
+        <tr><td><code>list_colonies include_deleted=true</code></td><td><code>GET /api/colonies/tools-index</code></td><td>全部 colony（含软删除）</td></tr>
+        <tr><td><code>list_sessions</code>（live）</td><td><code>GET /api/sessions</code></td><td>live session；含 queen_id/colony_id/phase</td></tr>
+        <tr><td><code>list_sessions history=true</code></td><td><code>GET /api/sessions/history</code></td><td>queen DM 历史（live + cold）</td></tr>
+        <tr><td><code>list_sessions colony_id=X</code></td><td><code>GET /api/colonies/X/sessions</code></td><td>colony 会话列表，newest-first</td></tr>
+        <tr><td><code>ask_queen</code> / <code>ask_colony</code></td><td><code>POST /api/sessions</code> + <code>POST /api/sessions/{id}/chat</code> + <code>GET /api/sessions/{id}/events</code></td><td>创建（如需要）、投递、流式读回合</td></tr>
+        <tr><td><code>send_*</code></td><td>同上，但不订阅 SSE</td><td>返回 <code>sent + session_id</code></td></tr>
+        <tr><td><code>get_result</code></td><td><code>GET /api/sessions/{id}/events/history</code></td><td>重建最后一回合</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>6.1 关键 payload</h3>
+  <ul>
+    <li>创建 DM：<code>POST /api/sessions {"queen_name":"queen_growth"}</code></li>
+    <li>创建 colony session：<code>POST /api/sessions {"colony_id":"lead-gen"}</code></li>
+    <li>发消息：<code>POST /api/sessions/{id}/chat {"message":"..."}</code></li>
+    <li>SSE：<code>GET /api/sessions/{id}/events</code>，data-only JSON 帧</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="security">
+  <h2><span class="num">07</span>安全模型</h2>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="k">base_url</div>
+      <div class="d">只允许 <code>http</code>/<code>https</code>；拒绝 userinfo；<code>allowed_hosts</code> 非空时 host 必须命中；默认仅 loopback。<b>这不是通用 fetch 工具</b>。</div>
+    </div>
+    <div class="card">
+      <div class="k">token</div>
+      <div class="d">只从 <code>hive_client.token_env</code>（默认 <code>HIVE_DESKTOP_TOKEN</code>）或 credential store 取；<b>不接受模型传入的裸 token</b>；请求头发 <code>X-Hive-Token</code>。</div>
+    </div>
+    <div class="card">
+      <div class="k">响应上限</div>
+      <div class="d">body ≤ 8 MiB；SSE ≤ 10k 事件；返回文本 ≤ 16k 字符，超出标 <code>truncated:true</code>。</div>
+    </div>
+    <div class="card">
+      <div class="k">审计</div>
+      <div class="d">记录 action、base_url host、session_id；不记录 token 和完整消息体。</div>
+    </div>
+    <div class="card">
+      <div class="k">自调用</div>
+      <div class="d"><code>allow_self=false</code> 时拒绝指向本机同一 serve 的调用；至少由 agent loop 的工具预算兜底。</div>
+    </div>
+    <div class="card">
+      <div class="k">暴露范围</div>
+      <div class="d">只进 <code>AlwaysEnabledCategories</code>（queen），不进 <code>WorkerAlwaysEnabledCategories</code>；worker 工具面看不到。</div>
+    </div>
+  </div>
+
+  <div class="callout bad">
+    <b>不要把它做成“任意 HTTP 请求”工具。</b>
+    动作集合固定为 Hive API；base_url 动态已经足够，不需要开放任意 path/method。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="wiring">
+  <h2><span class="num">08</span>注册与分类</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:34%">位置</th><th style="width:66%">改动</th></tr></thead>
+      <tbody>
+        <tr><td><code>internal/hiveclient/</code></td><td>新客户端包：HTTP、SSE、DTO、错误类型；不 import server</td></tr>
+        <tr><td><code>internal/tools/integrations/hive_client.go</code></td><td>ToolDef + executor + <code>InstallHiveClient</code></td></tr>
+        <tr><td><code>internal/cli/session_tools.go:378-383</code></td><td>加入 installer 列表，gate = <code>hiveClientEnabled(home)</code></td></tr>
+        <tr><td><code>internal/tools/tier_defaults.go</code></td><td>新增分类 <code>hive_client</code>；加入 <code>AlwaysEnabledCategories</code>（queen only）</td></tr>
+        <tr><td><code>internal/tools/category_additions.go</code></td><td>若不做 always-enabled，则加 <code>hive_client: {"hive_client":"&lt;version&gt;"}</code> 补旧 sidecar</td></tr>
+        <tr><td><code>configuration.json</code></td><td><code>hive_client.{enabled,base_url,token_env,allowed_hosts,default_timeout_seconds}</code></td></tr>
+        <tr><td><code>internal/cli/queen_tool_library.go</code></td><td>分类快照会自动包含；无需专门条目</td></tr>
+        <tr><td><code>docs/</code> / contracts</td><td>工具契约、分类、GA additions 文档更新</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <pre><code>hiveClientEnabled(home):
+  configuration.json["hive_client"]["enabled"] == true
+  （默认 false；这是会发起跨 Hive 请求的工具，应显式开启）</code></pre>
+</section>
+
+<!-- ============================================================ -->
+<section id="trace">
+  <h2><span class="num">09</span>需求 → 设计 → 验收 追踪矩阵</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:8%">需求</th><th style="width:24%">设计元素</th><th style="width:34%">接口 / 行为</th><th style="width:34%">验收</th></tr></thead>
+      <tbody>
+        <tr><td>R1</td><td>D1/D6/D7；<code>base_url</code> 输入</td><td><code>base_url</code> 覆盖配置；scheme/host 校验</td><td>合法 URL 成功；非法 scheme/host 返回明确错误</td></tr>
+        <tr><td>R2</td><td>D2；<code>list_queens</code></td><td><code>GET /api/queen/profiles</code></td><td>返回 id/name/title/custom</td></tr>
+        <tr><td>R3</td><td>D2；<code>list_colonies</code></td><td><code>/api/discover</code>；<code>include_deleted</code> 走 tools-index</td><td>默认不含软删除；显式 true 时包含</td></tr>
+        <tr><td>R4</td><td>D2；<code>list_sessions</code></td><td>live / history / colony 三种</td><td>字段与 API 一致；过滤生效</td></tr>
+        <tr><td>R5</td><td>D3/D4/D5；<code>ask_queen</code></td><td>复用 live DM / 新建；SSE 回合</td><td>completed/needs_input/running；锁定 409 映射</td></tr>
+        <tr><td>R6</td><td>D3/D4；<code>ask_colony</code></td><td>active-session / 新建</td><td>active 为 null 时创建；完成仅代表 queen 回合</td></tr>
+        <tr><td>R7</td><td>D9；SSE 解析</td><td><code>client_input_requested</code> → <code>needs_input</code></td><td>questions 原样返回；不自动回答</td></tr>
+        <tr><td>R8</td><td>D5；有界等待</td><td>≤55s；超时返回 running</td><td><code>get_result</code> 能取回最终文本</td></tr>
+        <tr><td>R9</td><td>D10；统一结果 JSON</td><td><code>ok/action/status/text/session_id/questions</code></td><td>成功与失败都符合 shape</td></tr>
+        <tr><td>R10</td><td>D6；token env</td><td><code>X-Hive-Token</code></td><td>401 映射；无 token 不启动调用</td></tr>
+        <tr><td>R11</td><td>D7；allowlist/上限</td><td>scheme/host 校验；body/事件上限</td><td>越界被拒绝；超限标 truncated</td></tr>
+        <tr><td>R12</td><td>D8；分类装配</td><td>queen always-enabled；worker 不含</td><td>queen 工具面有；worker 面没有</td></tr>
+        <tr><td>R13</td><td>D1；纯 HTTP</td><td>不读写 session 文件</td><td>调用前后本地状态不变</td></tr>
+        <tr><td>R14</td><td>审计日志</td><td>action/host/session_id</td><td>日志不含 token/消息体</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="tests">
+  <h2><span class="num">10</span>测试矩阵</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:30%">测试</th><th style="width:70%">覆盖</th></tr></thead>
+      <tbody>
+        <tr><td><code>TestHiveClientListQueens</code></td><td>profiles 解析、空列表、401</td></tr>
+        <tr><td><code>TestHiveClientListColoniesActiveAndAll</code></td><td>discover 过滤软删除；tools-index 包含</td></tr>
+        <tr><td><code>TestHiveClientListSessionsModes</code></td><td>live/history/colony 三种路径与字段</td></tr>
+        <tr><td><code>TestAskQueenReusesLatestLiveDM</code></td><td>复用、无 live 时创建、session_id 指定</td></tr>
+        <tr><td><code>TestAskQueenCreatesWhenNoLiveSession</code></td><td><code>POST /api/sessions {queen_name}</code></td></tr>
+        <tr><td><code>TestAskQueenMapsLockedAndSuperseded</code></td><td>409 colony_spawned / superseded</td></tr>
+        <tr><td><code>TestAskColonyUsesActiveSession</code></td><td>active-session 复用；null 时创建</td></tr>
+        <tr><td><code>TestAskReturnsNeedsInputQuestions</code></td><td><code>client_input_requested</code>；不自动回答</td></tr>
+        <tr><td><code>TestAskTimesOutAndGetResultCompletes</code></td><td>running + session_id；history 重建</td></tr>
+        <tr><td><code>TestSSEParserHandlesChunkBoundaries</code></td><td>半帧、多帧、heartbeat、EOF</td></tr>
+        <tr><td><code>TestHiveClientRejectsBadBaseURL</code></td><td>非 http(s)、userinfo、host 不在 allowlist</td></tr>
+        <tr><td><code>TestHiveClientTokenNeverInResult</code></td><td>结果/日志不含 token</td></tr>
+        <tr><td><code>TestHiveClientNotInWorkerSurface</code></td><td>queen 面有；worker 面没有</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="small">httptest 假 server 覆盖所有 API；SSE 用 chunked writer；超时用可取消 context。</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="risks">
+  <h2><span class="num">11</span>风险与未决问题</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:8%">#</th><th style="width:34%">风险 / 问题</th><th style="width:58%">处理</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>queen 回合可能远超 55s</td><td>MVP 用 <code>running + get_result</code>；后续可把 <code>hive_client</code> 加入 background tools（235s）</td></tr>
+        <tr><td>2</td><td>ask_user 的回答由谁给</td><td>工具只返回 questions；由调用方决定是否回答，不自动编造</td></tr>
+        <tr><td>3</td><td>colony job 完成 ≠ queen 回合完成</td><td>结果里明确 <code>note</code>；等最终结果需再次 ask 或 playbook 完成通知</td></tr>
+        <tr><td>4</td><td>A 调 B、B 又调 A 的递归</td><td><code>allow_self=false</code> + 工具预算；后续可加 hop/depth 头</td></tr>
+        <tr><td>5</td><td>多目标 server 的 token 不同</td><td>MVP 单 token；后续用命名 credential/profile</td></tr>
+        <tr><td>6</td><td>SSRF / 云元数据</td><td>默认 loopback allowlist；远程显式配置</td></tr>
+        <tr><td>7</td><td>响应过大污染上下文</td><td>body/事件/文本上限 + <code>truncated</code></td></tr>
+        <tr><td>8</td><td>目标端版本/路由差异</td><td>只使用稳定 API；404/405 映射成明确错误</td></tr>
+        <tr><td>9</td><td>worker 拿到工具会跨 Hive 派活</td><td>明确不注册到 worker 面</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="plan">
+  <h2><span class="num">12</span>实施计划</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:8%">阶段</th><th style="width:42%">内容</th><th style="width:50%">验收</th></tr></thead>
+      <tbody>
+        <tr><td>P1</td><td><code>internal/hiveclient</code>：HTTP、SSE、DTO、错误</td><td>单元测试；SSE 边界；401/locked 映射</td></tr>
+        <tr><td>P2</td><td><code>hive_client</code> tool：list_* + ask_* + get_result</td><td>httptest 全矩阵；queen/colony 流</td></tr>
+        <tr><td>P3</td><td>注册/分类/配置 gate</td><td>queen 面可见；worker 面不可见；disabled 时不安装</td></tr>
+        <tr><td>P4</td><td>安全与审计</td><td>allowlist、token 不外泄、响应上限</td></tr>
+        <tr><td>P5</td><td>真实 E2E（可选）</td><td>起两个 <code>hive serve</code> + fake LLM，A 的 queen ask B 的 queen/colony</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="small">
+    不进入本次 MVP：附件/图片、fork/compact、trigger 管理、多 server 并发、把结果直接注入 worker。
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<section id="evidence">
+  <h2><span class="num">13</span>证据索引</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:52%">位置</th><th style="width:48%">说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>internal/agentloop/loop_executor.go:20-39</code></td><td>工具默认 60s 超时；<code>hive_client</code> 等待预算依据</td></tr>
+        <tr><td><code>internal/server/app.go:668-679</code></td><td><code>X-Hive-Token</code> 鉴权；<code>/api/queen-mail/</code> 例外</td></tr>
+        <tr><td><code>internal/server/routes_session_create.go:44-80,129-176</code></td><td><code>POST /api/sessions</code> 的 <code>queen_name</code>/<code>colony_id</code>/<code>queen_resume_from</code></td></tr>
+        <tr><td><code>internal/server/chat_routes.go:67-70,137-190</code></td><td><code>POST /chat</code> 与 <code>GET /events</code>；chat 只投递</td></tr>
+        <tr><td><code>internal/server/chat_routes.go:302-344</code></td><td>SSE 帧：<code>data:</code> + 空行；heartbeat；重放</td></tr>
+        <tr><td><code>internal/eventbus/emit.go:272-281</code></td><td><code>client_output_delta</code> 的 <code>content/snapshot/iteration</code></td></tr>
+        <tr><td><code>internal/server/routes_sessions.go:181-238</code></td><td>live session 字段：<code>session_id/queen_id/colony_id/queen_phase</code></td></tr>
+        <tr><td><code>internal/server/routes_session_history.go:86-108</code></td><td><code>/api/sessions/history</code> 与 colony sessions</td></tr>
+        <tr><td><code>internal/server/routes_sessions.go:153-156</code></td><td><code>GET /api/colonies/{id}/sessions</code> / <code>active-session</code></td></tr>
+        <tr><td><code>internal/server/routes_agents.go:32,63-110</code></td><td><code>GET /api/discover</code> 的条目与软删除过滤</td></tr>
+        <tr><td><code>internal/server/routes_colony_tools.go:390-419</code></td><td><code>GET /api/colonies/tools-index</code>（含软删除）</td></tr>
+        <tr><td><code>internal/cli/session_tools.go:378-406</code></td><td>installer 列表与 gate 模式</td></tr>
+        <tr><td><code>internal/tools/tier_defaults.go:8,119,126</code></td><td>分类 / Queen / Worker 常开集合</td></tr>
+        <tr><td><code>internal/tools/tools.go</code> / <code>internal/llm/llm.go</code></td><td>Tool / ToolDef 结构</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <b>相关页面：</b>
+    <a href="colony-prompts-and-sop.html">Colony 提示词与 SOP</a> ·
+    <a href="model-slots-queen-colony-worker.html">模型槽</a> ·
+    <a href="tool-category-management.html">工具分类管理</a> ·
+    <a href="hive-storage-path-and-roots.html">路径根与 HIVE_STORAGE_PATH</a>
+  </div>
+</section>
+
+<footer>
+  <div>本页是设计稿，未实现；实现时以本页的 R/D/验收矩阵为准，任何偏离先更新需求链。</div>
+  <div style="margin-top:8px">单文件静态文档，无外部依赖；代码行号以 2026-11-27 的仓库状态为准。</div>
+</footer>
+
+</div>
+</body>
+</html>

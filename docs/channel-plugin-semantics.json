@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "feature": "channel-plugin-semantics",
+  "status": "reference",
+  "title": "Channel 插件语义：Python entry points vs Go stdio",
+  "scope": "Python Hive ChannelHost / hive.channels vs go_hive hive-channel/1",
+  "verdict": "词汇与对象模型对齐；发现、加载、传输、错误、订阅和交付契约不完全一致。",
+  "summary": [
+    "Python Hive 通过 importlib.metadata.entry_points(group=\"hive.channels\") 发现插件，在同一进程内导入并实例化 Channel。",
+    "go_hive 通过 configuration.json 的 channels.<name>.command 启动子进程，通过逐行 JSON-RPC 说话；不扫描 Python 包。",
+    "方法名、部分参数和 QueenOutput.kind 是有意对齐的；但 unsubscribe 参数、subscribe 返回、输出 seq/背压、files 类型和错误模型不同。",
+    "因此 Python 插件不能原样在 Go 端口运行；要复用必须有一个 Python 适配器，或把渠道按 Go 协议重写。",
+    "S-3 是已登记的已知差异，不是当前路由或配置错误。"
+  ],
+  "literal": {
+    "python": "hive.channels",
+    "go": "hive-channel/1",
+    "shared": "hive",
+    "explanation": "前者是 entry-point group 名，后者是 stdio 协议版本；不是别名，也不是逐字对应。"
+  },
+  "at_a_glance": [
+    {
+      "dimension": "发现",
+      "python": "importlib.metadata.entry_points(group=\"hive.channels\") 扫描已安装包",
+      "go": "读 channels.<name>.enabled；不扫描包",
+      "same": "否"
+    },
+    {
+      "dimension": "加载",
+      "python": "导入 factory，在 Hive 进程内实例化 Channel",
+      "go": "exec.Command 起一个子进程",
+      "same": "否"
+    },
+    {
+      "dimension": "生命周期",
+      "python": "Channel.start() / stop() 协程",
+      "go": "hello -> start -> stop 的 JSON-RPC 请求",
+      "same": "概念对齐，机制不同"
+    },
+    {
+      "dimension": "传输",
+      "python": "直接 await ChannelHost 方法",
+      "go": "stdin/stdout 一行一个 JSON 对象，JSON-RPC 2.0 形状",
+      "same": "否"
+    },
+    {
+      "dimension": "隔离",
+      "python": "插件崩溃可能影响 Hive 进程",
+      "go": "插件崩溃只影响子进程",
+      "same": "否"
+    },
+    {
+      "dimension": "语言",
+      "python": "Python 包",
+      "go": "任何能执行并说协议的进程",
+      "same": "否"
+    },
+    {
+      "dimension": "配置",
+      "python": "channels.<name> section + entry point",
+      "go": "channels.<name> section + command/args/cwd/env",
+      "same": "section 语义接近"
+    },
+    {
+      "dimension": "状态目录",
+      "python": "$HIVE_HOME/channels/<name>",
+      "go": "StateRoot/<name>（serve 时即 $HIVE_HOME/channels/<name>）",
+      "same": "路径语义接近，类型不同"
+    }
+  ],
+  "methods": [
+    {
+      "name": "open_session",
+      "python": "async open_session(queen_id, *, session_id=None, title=None) -> str；resume/newest successor/new/claim/title",
+      "go": "params {queen_id, session_id?, title?} -> result {session_id}；backend 注释明确对齐 upstream",
+      "verdict": "对齐",
+      "note": "行为意图相同；Python 抛 ChannelError，Go 返回 JSON-RPC error + data.kind。"
+    },
+    {
+      "name": "send",
+      "python": "async send(session_id, text, *, images: Sequence[bytes]=(), display_text=None, correlation_id=None) -> str",
+      "go": "params {session_id, text, images?: [base64], display_text?, correlation_id?} -> result {session_id}",
+      "verdict": "对齐（图片近似）",
+      "note": "文本发送对齐；Python 收 bytes，Go 收 base64 字符串；Go 另有 8 张/4 MiB/8 MiB 限制，且不做 Pillow 缩放。"
+    },
+    {
+      "name": "subscribe",
+      "python": "subscribe(session_id, handler) -> None；再次订阅替换旧 handler；输出通过回调到达",
+      "go": "params {session_id} -> result {subscription_id}；再次订阅替换旧订阅；输出走 output notification",
+      "verdict": "对齐（接口不同）",
+      "note": "订阅意图和替换语义一致；Go 多出 subscription_id；输出信封多出 subscription_id 和 seq，队列/丢帧另算。"
+    },
+    {
+      "name": "unsubscribe",
+      "python": "unsubscribe(session_id) -> None",
+      "go": "params {subscription_id} -> result {}",
+      "verdict": "近似（API 键不同）",
+      "note": "这是最明确的 API 差异：Python 按 session 取消，Go 按 subscription 取消。适配器必须保存 session_id -> subscription_id；行为和上游矩阵一样记为 approximate，不是完全一致。"
+    },
+    {
+      "name": "set_title",
+      "python": "set_title(session_id, title)；空标题清除，source=user",
+      "go": "params {session_id, title} -> result {}",
+      "verdict": "对齐",
+      "note": "错误文案/载体不同；空标题清除、source=user 语义一致。"
+    },
+    {
+      "name": "judge",
+      "python": "async judge(question, state, *, criteria=None) -> float | None",
+      "go": "params {question, state, criteria?} -> result {probability: float | null}",
+      "verdict": "对齐",
+      "note": "None 对应 null；judge 不可用的日志/错误行为不是同一套异常契约。"
+    }
+  ],
+  "outputs": [
+    {
+      "field": "kind",
+      "python": "message / question / error / files / idle",
+      "go": "同名五种",
+      "verdict": "词汇一致"
+    },
+    {
+      "field": "session_id",
+      "python": "有",
+      "go": "有",
+      "verdict": "一致"
+    },
+    {
+      "field": "text",
+      "python": "str，默认空",
+      "go": "string",
+      "verdict": "一致"
+    },
+    {
+      "field": "questions",
+      "python": "list[{id,prompt,options?}]",
+      "go": "[]map[string]any",
+      "verdict": "形状一致"
+    },
+    {
+      "field": "files",
+      "python": "list[Path]，session data/attachments 副本",
+      "go": "[]string 绝对路径",
+      "verdict": "语义接近，类型不同"
+    },
+    {
+      "field": "subscription_id",
+      "python": "无（handler 绑定 session）",
+      "go": "输出信封有",
+      "verdict": "Go 扩展"
+    },
+    {
+      "field": "seq",
+      "python": "无",
+      "go": "每订阅从 1 递增；gap 表示丢帧",
+      "verdict": "Go 扩展，交付保证不同"
+    }
+  ],
+  "delivery": [
+    {
+      "aspect": "顺序",
+      "python": "handler 一次一个，按顺序",
+      "go": "每订阅一个 goroutine，按顺序",
+      "same": "意图一致"
+    },
+    {
+      "aspect": "背压",
+      "python": "handler 抛错只记日志，后续输出继续",
+      "go": "有界队列 256，满时丢最旧；seq 出现 gap",
+      "same": "否"
+    },
+    {
+      "aspect": "再次订阅",
+      "python": "替换同一 session 的旧 handler",
+      "go": "替换同一 session 的旧订阅",
+      "same": "意图一致"
+    },
+    {
+      "aspect": "取消",
+      "python": "按 session_id",
+      "go": "按 subscription_id",
+      "same": "否"
+    }
+  ],
+  "config": [
+    {
+      "item": "channel section",
+      "python": "configuration.json 的 channels.<name>",
+      "go": "同一 section；hello.config 传 map",
+      "same": "是"
+    },
+    {
+      "item": "state_dir",
+      "python": "$HIVE_HOME/channels/<name>，Path，属性惰性创建",
+      "go": "StateRoot/<name>；启动前 MkdirAll，hello 传字符串",
+      "same": "路径语义接近"
+    },
+    {
+      "item": "discovery",
+      "python": "entry point 名；安装包即出现",
+      "go": "config key；必须有 command",
+      "same": "否"
+    },
+    {
+      "item": "命令/参数",
+      "python": "无（in-process）",
+      "go": "command/args/cwd/env",
+      "same": "Go 专属"
+    }
+  ],
+  "sequence_matrix": [
+    {
+      "step": "启动",
+      "python": "start_channels() 扫描 entry points；工厂(ChannelHost) 返回 Channel；await start()",
+      "go": "读 channels.<name>；exec.Command 起进程；hello → start",
+      "same": "概念对齐，机制不同"
+    },
+    {
+      "step": "入站",
+      "python": "channel → ChannelHost.send → SessionManager → Queen",
+      "go": "plugin → send JSON-RPC → SessionBackend → Queen",
+      "same": "意图一致"
+    },
+    {
+      "step": "订阅",
+      "python": "subscribe(session_id, handler)；回调 QueenOutput",
+      "go": "subscribe → subscription_id；output notification",
+      "same": "近似，接口/交付不同"
+    },
+    {
+      "step": "标题/判定",
+      "python": "set_title(session_id, title)；judge(question, state) → float | None",
+      "go": "set_title；judge → {probability: float | null}",
+      "same": "基本一致"
+    },
+    {
+      "step": "取消",
+      "python": "unsubscribe(session_id)",
+      "go": "unsubscribe(subscription_id)",
+      "same": "近似（API 键不同）"
+    },
+    {
+      "step": "停机",
+      "python": "await channel.stop()；ChannelHost.close()",
+      "go": "stop RPC；进程退出/超时杀进程",
+      "same": "概念对齐"
+    }
+  ],
+  "sequences": [
+    {
+      "id": "S1",
+      "title": "Python：发现 → 实例化 → start",
+      "actors": "hive serve · importlib.metadata · channel package · ChannelHost",
+      "diagram": "hive serve                importlib.metadata          channel package         ChannelHost\n|                         |                           |                       |\n|-- start_channels() ---->|\n                          |-- entry_points(...) ----->|\n|<-- [EntryPoint...] -----|\n|-- load()(ChannelHost) ----------------------------->|\n|<-- Channel -----------------------------------------|\n|-- start() ----------------------------------------->|\n                                                      |-- open_session ------>|\n                                                      |-- send -------------->|\n                                                      |-- subscribe --------->|\n                                                      |<-- QueenOutput -------|\n                                                      |<-- handler(output) ---|",
+      "note": "入口由 entry point 自动发现；ChannelHost 是进程内活对象；没有 subscription_id，unsubscribe 按 session_id。"
+    },
+    {
+      "id": "S2",
+      "title": "Python：一条入站消息与回信",
+      "actors": "chat app · channel · ChannelHost · SessionManager · Queen",
+      "diagram": "chat app              channel                 ChannelHost             SessionManager            Queen\n|                     |                       |                       |                         |\n|-- inbound --------->|\n                      |-- open_session ------>|\n                                              |-- create/resume ----->|\n                                              |<-- session_id --------|\n                      |-- subscribe --------->|\n                      |-- send -------------->|\n                                              |-- deliver ----------->|\n                                                                      |-- run turn ------------>|\n                                                                      |<-- events --------------|\n                                              |<-- QueenOutput -------|\n                      |<-- handler(output) ---|\n|<-- output ----------|",
+      "note": "send 返回的 session_id 可能因 fork/successor 变化，channel 必须更新；question 的下一步消息就是回答；files 是 Path；输出 kind 为 message/question/error/files/idle。"
+    },
+    {
+      "id": "S3",
+      "title": "Go：stdio 插件启动 → 请求 → output → stop",
+      "actors": "hive serve/host · plugin process · Queen",
+      "diagram": "hive serve/host             plugin process                    Queen\n|                           |                                 |\n|-- exec.Command ---------->|\n|-- hello ----------------->|\n|<-- hello result ----------|\n|-- start ----------------->|\n|<-- started ---------------|\n|<-- open_session ----------|\n|-- session_id ------------>|\n|<-- subscribe -------------|\n|-- subscription_id ------->|\n|<-- send ------------------|\n|-- session_id ------------>|\n|-- deliver ------------------------------------------------->|\n|<-- events --------------------------------------------------|\n|-- output {seq} ---------->|\n|-- stop ------------------>|\n|<-- stopped ---------------|",
+      "note": "Go 的 hello/start/stop 是 host→plugin；open_session/send/subscribe 是 plugin→host；output 是 host→plugin 通知。host 在内部把请求转给 SessionBackend，图中省略。帧是一行一个 JSON 对象。"
+    },
+    {
+      "id": "S4",
+      "title": "Python 适配器：复用原插件",
+      "actors": "Go host · adapter process · importlib.metadata · Python plugin",
+      "diagram": "Go host               adapter process           importlib.metadata              Python plugin\n|                     |                         |                               |\n|-- hello/start ----->|\n                      |-- entry_points -------->|\n                      |<-- [EntryPoint...] -----|\n                      |-- factory(proxy_host) --------------------------------->|\n                      |<-- Channel ---------------------------------------------|\n                      |-- start() --------------------------------------------->|\n                      |<-- open_session/send -----------------------------------|\n|<-- JSON-RPC --------|\n|-- output ---------->|\n                      |-- handler(output) ------------------------------------->|\n|-- stop ------------>|\n                      |-- stop() ---------------------------------------------->|\n                      |<-- {} --------------------------------------------------|",
+      "note": "适配器是双向翻译层：session_id ↔ subscription_id、bytes ↔ base64、Exception ↔ JSON-RPC data.kind、回调 ↔ output notification。不是沙箱，也不能让插件直接访问 Go 对象。"
+    },
+    {
+      "id": "S5",
+      "title": "Python：控制面（title / judge / unsubscribe）",
+      "actors": "Python channel · ChannelHost",
+      "diagram": "Python channel                ChannelHost\n|                             |\n|-- set_title --------------->|\n|<-- ok ----------------------|\n|-- judge ------------------->|\n|<-- float | null ------------|\n|-- unsubscribe(session_id) ->|\n                              | handler 不再收到该 session 输出",
+      "note": "Python 的 unsubscribe 接收 session_id；judge 返回 float 或 None；set_title 的空标题表示清除。"
+    },
+    {
+      "id": "S6",
+      "title": "Go：控制面（title / judge / unsubscribe）",
+      "actors": "plugin process · hive serve/host",
+      "diagram": "plugin process                          hive serve/host\n|                                       |\n|-- set_title ------------------------->|\n|<-- {} --------------------------------|\n|-- judge ----------------------------->|\n|<-- {probability} ---------------------|\n|-- unsubscribe {subscription_id} ----->|\n                                        | output notification 停止",
+      "note": "Go 的 unsubscribe 接收 subscription_id；judge 的 null 对应 Python None；set_title 同样用空标题清除。"
+    }
+  ],
+  "errors": [
+    {
+      "case": "no queen",
+      "python": "ChannelError(\"No queen ...\")",
+      "go": "JSON-RPC error data.kind=no_queen"
+    },
+    {
+      "case": "no session",
+      "python": "ChannelError(\"No session ...\")",
+      "go": "data.kind=no_session"
+    },
+    {
+      "case": "session locked",
+      "python": "ChannelError(\"Session ... locked ...\")",
+      "go": "data.kind=session_locked"
+    },
+    {
+      "case": "queen unavailable",
+      "python": "ChannelError(\"The queen ... can't be started\")",
+      "go": "data.kind=queen_unavailable"
+    },
+    {
+      "case": "bad params",
+      "python": "ValueError / TypeError",
+      "go": "data.kind=invalid_params（或 -32602）"
+    },
+    {
+      "case": "unknown method",
+      "python": "AttributeError / factory mismatch",
+      "go": "-32601 + data.kind=invalid_params"
+    }
+  ],
+  "adapter_rules": [
+    "若要复用 Python channel：适配器进程用 importlib.metadata.entry_points(group=\"hive.channels\") 加载 factory，再把上游 ChannelHost 调用翻译成 Go 的 JSON-RPC。",
+    "必须维护 session_id -> subscription_id 映射；Go 的 unsubscribe 不接受 session_id。",
+    "把 Python bytes 图片编码成 base64 放入 images；Go 端解码后仍是 bytes 语义。",
+    "把 Python 异常映射成 JSON-RPC error；用 data.kind 保留 no_queen/no_session/session_locked/queen_unavailable/invalid_params/internal。",
+    "把 Python handler 回调翻译成 output notification；保留 kind/text/questions/files；必要时补 subscription_id/seq。",
+    "处理 seq gap 和 256 队列 drop-oldest；不能假设输出一定不丢。",
+    "插件启动顺序是 hello -> start -> stop；Python 的 start()/stop() 协程要包在这两个 RPC 里。",
+    "配置只传 channels.<name> section；不要依赖 Python ChannelHost 的 manager、session 对象或进程内全局状态。",
+    "Go 端不会扫描 site-packages；entry point 发现必须由适配器自己完成，或改成 Go 原生渠道。"
+  ],
+  "reuse": [
+    "需要兼容现有 Python 渠道插件：写 Python 适配器进程，配置 channels.<name>.command 指向它。",
+    "需要纯 Go/无 Python 运行时：按 hive-channel/1 重写渠道；可复用协议和 QueenOutput 词汇，但不能复用 Channel 类。",
+    "只需要最小可用渠道：先实现 open_session/send/subscribe/unsubscribe/set_title 五条；judge 可选。",
+    "如果只验证 Go 宿主：用 fake stdio plugin 覆盖 hello/start/stop/output/error；不要把它当成真实渠道 E2E。"
+  ],
+  "limits": [
+    "Go start/stop 默认 30s；handshake 10s；普通调用 60s。",
+    "Go frame 上限 16 MiB；图片 8 张/4 MiB 单张/8 MiB 总计。",
+    "Go 订阅队列 256，满时丢最旧；seq 从 1 递增。",
+    "Python start 预算 30s；handler 抛错只记日志。",
+    "state_dir 都是 $HIVE_HOME/channels/<name> 语义。"
+  ],
+  "open_questions": [
+    "是否给 Go unsubscribe 增加 session_id 别名，以降低 Python 插件迁移成本？",
+    "是否把 seq/drop-oldest 写进 Python 契约，或让 Go 改成阻塞/无丢帧？",
+    "files 是否统一为 path 还是 URI？当前 Python 是 Path，Go 是绝对路径字符串。",
+    "是否值得在 Go 内嵌 Python 适配器，还是坚持 stdio 外部适配器？",
+    "S-3 是否只登记，还是在后续版本实现 entry-point 发现桥？",
+    "错误 data.kind 是否作为稳定公共契约发布？"
+  ],
+  "sources": [
+    {
+      "path": "go_hive/docs/channels-host.html",
+      "use": "existing comprehensive channels host design and consistency matrix; this page is the focused semantic reference"
+    },
+    {
+      "path": "core/framework/server/channels.py",
+      "use": "ChannelHost, QueenOutput, start_channels, entry point group, state_dir/config"
+    },
+    {
+      "path": "go_hive/go-hive/internal/channels/doc.go",
+      "use": "stdio protocol, hello/start/stop, plugin methods, outputs, errors, queue semantics"
+    },
+    {
+      "path": "go_hive/go-hive/internal/channels/protocol.go",
+      "use": "ProtocolVersion hive-channel/1; params/results; Output fields"
+    },
+    {
+      "path": "go_hive/go-hive/internal/channels/subscription.go",
+      "use": "subscribe replacement, subscription_id, unsubscribe"
+    },
+    {
+      "path": "go_hive/go-hive/internal/server/adapters_channels.go",
+      "use": "Go backend parity for open_session/send/subscribe/set_title/judge"
+    },
+    {
+      "path": "go_hive/go-hive/internal/channels/host.go",
+      "use": "no command / S-3 adapter message; config/state_dir/hello"
+    },
+    {
+      "path": "go_hive/docs/reports/package-parity-20261125.md",
+      "use": "S-3 registered gap"
+    }
+  ]
+}

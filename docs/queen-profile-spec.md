@@ -6,6 +6,8 @@ One YAML file per built-in queen. The **filename stem is the queen id** (`queen_
 - Go port: `go_hive/go-hive/internal/queen/queen_defaults/*.yaml`, embedded with `//go:embed queen_defaults/*.yaml` (`internal/queen/profiles.go`).
 - Parity: all 13 files are **byte-identical** between the two trees (checked by `scripts/check_queen_profiles.py --check`).
 - JSON Schema: `contracts/queen-profile.schema.json`.
+- 中文参考副本（docs-only，不被代码加载）：`go_hive/docs/queen_defaults_zh/`，说明见该目录的 `README.md`。
+- Org chart / Leader Catalog 与职位、removed 的前后端归属：`go_hive/docs/org-chart-leader-catalog.html`。
 
 ## Fields
 

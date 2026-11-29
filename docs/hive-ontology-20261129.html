@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive 与 go_hive 的本体论</title>
+<meta name="description" content="从第一性原理看 Hive 与 go_hive 的本质、等价关系，以及领域专家的思考方式与输入输出。">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f5f0;
+    --surface: #fffdf8;
+    --surface-2: #f0ede5;
+    --ink: #1d2422;
+    --ink-soft: #3c4744;
+    --muted: #6d7874;
+    --line: #d8d4c9;
+    --line-strong: #b9b3a5;
+    --accent: #0f5c54;
+    --accent-soft: #dcebe7;
+    --accent-2: #9a5b16;
+    --accent-2-soft: #f4e7d6;
+    --danger-soft: #f3ded9;
+    --code-bg: #ece8de;
+    --shadow: 0 1px 2px rgba(29, 36, 34, .06), 0 10px 30px rgba(29, 36, 34, .05);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121614;
+      --surface: #191f1c;
+      --surface-2: #202723;
+      --ink: #e9ece7;
+      --ink-soft: #c4cbc6;
+      --muted: #949e98;
+      --line: #2f3833;
+      --line-strong: #48534d;
+      --accent: #7cc7b9;
+      --accent-soft: #1c3733;
+      --accent-2: #e0a565;
+      --accent-2-soft: #3a2b1a;
+      --danger-soft: #3a2521;
+      --code-bg: #232a26;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 40px rgba(0, 0, 0, .25);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121614;
+    --surface: #191f1c;
+    --surface-2: #202723;
+    --ink: #e9ece7;
+    --ink-soft: #c4cbc6;
+    --muted: #949e98;
+    --line: #2f3833;
+    --line-strong: #48534d;
+    --accent: #7cc7b9;
+    --accent-soft: #1c3733;
+    --accent-2: #e0a565;
+    --accent-2-soft: #3a2b1a;
+    --danger-soft: #3a2521;
+    --code-bg: #232a26;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 40px rgba(0, 0, 0, .25);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    font-size: 17px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--accent-2); }
+  code, pre {
+    font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: .88em;
+  }
+  code {
+    background: var(--code-bg);
+    padding: .12em .38em;
+    border-radius: 5px;
+  }
+  pre {
+    background: var(--code-bg);
+    padding: 16px 18px;
+    border-radius: 10px;
+    overflow-x: auto;
+    line-height: 1.65;
+    border: 1px solid var(--line);
+  }
+  pre code { background: none; padding: 0; }
+
+  .page {
+    width: min(1040px, 100% - 32px);
+    margin: 0 auto;
+    padding: 40px 0 72px;
+  }
+  header.hero {
+    padding: 36px 0 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .kicker::before {
+    content: "";
+    width: 26px;
+    height: 1px;
+    background: var(--accent);
+  }
+  h1 {
+    font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    font-size: clamp(34px, 6vw, 58px);
+    line-height: 1.18;
+    letter-spacing: -.02em;
+    margin: 0 0 18px;
+    font-weight: 600;
+  }
+  .subtitle {
+    font-size: clamp(17px, 2.2vw, 21px);
+    color: var(--ink-soft);
+    max-width: 760px;
+    margin: 0 0 24px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .meta span { display: inline-flex; align-items: center; gap: 7px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+  .thesis {
+    margin: 30px 0 0;
+    padding: 26px 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    box-shadow: var(--shadow);
+  }
+  .thesis p { margin: 0; font-size: clamp(18px, 2.4vw, 22px); line-height: 1.7; }
+  .thesis p + p { margin-top: 12px; color: var(--ink-soft); font-size: 17px; }
+  .thesis strong { color: var(--accent); font-weight: 650; }
+
+  nav.toc {
+    margin: 36px 0 8px;
+    padding: 18px 22px;
+    background: var(--surface-2);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+  }
+  nav.toc h2 {
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 10px;
+    font-weight: 600;
+  }
+  nav.toc ol {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2;
+    column-gap: 32px;
+    font-size: 15px;
+  }
+  nav.toc li { margin: 3px 0; break-inside: avoid; }
+
+  section { margin-top: 56px; }
+  h2 {
+    font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    font-size: clamp(25px, 3.4vw, 33px);
+    line-height: 1.3;
+    margin: 0 0 18px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+  h3 {
+    font-size: 19px;
+    line-height: 1.5;
+    margin: 30px 0 10px;
+    color: var(--ink);
+  }
+  p { margin: 0 0 16px; }
+  .lede { font-size: 18.5px; color: var(--ink-soft); }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+
+  .stack {
+    display: grid;
+    gap: 8px;
+    margin: 24px 0 8px;
+  }
+  .layer {
+    display: grid;
+    grid-template-columns: 42px minmax(150px, 1.1fr) minmax(200px, 1.7fr) minmax(180px, 1.4fr);
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .layer .num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--accent);
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-soft);
+    border-radius: 8px;
+  }
+  .layer .name { font-weight: 650; }
+  .layer .q { color: var(--ink-soft); font-size: 15px; }
+  .layer .mech { color: var(--muted); font-size: 14px; }
+  .layer.core { border-color: var(--accent); }
+  .layer.core .num { background: var(--accent); color: var(--surface); }
+
+  .split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .card h3 { margin-top: 0; }
+  .card p:last-child { margin-bottom: 0; }
+  .card .tag {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .06em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .card.warm .tag { background: var(--accent-2-soft); color: var(--accent-2); }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  th, td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 650;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    letter-spacing: .03em;
+  }
+  tr:last-child td { border-bottom: none; }
+  td code { white-space: nowrap; }
+
+  .callout {
+    padding: 20px 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    margin: 24px 0;
+  }
+  .callout.warn { border-color: var(--accent-2); background: var(--accent-2-soft); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout strong { color: var(--accent-2); }
+
+  .tree {
+    margin: 24px 0;
+    padding: 20px 22px;
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre;
+    color: var(--ink-soft);
+  }
+
+  .diagram {
+    margin: 26px 0;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .diagram svg { display: block; width: 100%; height: auto; }
+  .diagram figcaption {
+    margin-top: 14px;
+    font-size: 13.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin: 26px 0;
+  }
+  .step {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 16px;
+  }
+  .step .n {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .step h3 { font-size: 16px; margin: 0 0 6px; }
+  .step p { font-size: 13.5px; color: var(--ink-soft); margin: 0; line-height: 1.6; }
+  .steps .step:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--line-strong);
+    font-size: 16px;
+    background: var(--bg);
+    padding: 0 3px;
+  }
+
+  .four {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .answer {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .answer .q {
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .answer .a { font-size: 17px; line-height: 1.7; }
+  .answer .a strong { color: var(--accent); }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13.5px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  footer .refs { max-width: 720px; }
+
+  @media (max-width: 900px) {
+    .steps { grid-template-columns: 1fr; }
+    .steps .step:not(:last-child)::after {
+      content: "↓";
+      right: 50%;
+      top: auto;
+      bottom: -17px;
+      transform: translateX(50%);
+    }
+    .layer { grid-template-columns: 36px 1fr; }
+    .layer .q, .layer .mech { grid-column: 2; }
+  }
+  @media (max-width: 720px) {
+    .split, .four { grid-template-columns: 1fr; }
+    nav.toc ol { columns: 1; }
+    .page { width: calc(100% - 32px); padding-top: 24px; }
+    header.hero { padding-top: 18px; }
+  }
+  @media print {
+    body { background: #fff; color: #111; font-size: 11pt; }
+    .page { width: 100%; padding: 0; }
+    nav.toc { display: none; }
+    section { break-inside: avoid; margin-top: 28px; }
+    .card, .diagram, .table-wrap, .answer, .callout { box-shadow: none; }
+    a { color: #111; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="kicker">第一性原理 · 本体论 · 等价关系</div>
+    <h1>Hive 与 go_hive 的本质</h1>
+    <p class="subtitle">从“什么东西存在”出发，理解一个 Agent 运行时为什么长成这样，以及领域专家如何判断两个实现是不是同一个东西。</p>
+    <div class="meta">
+      <span><i class="dot"></i>快照 2026-11-29</span>
+      <span><i class="dot"></i>HEAD 6feba2951</span>
+      <span><i class="dot"></i>参考 1.0.15 / 6703b434</span>
+    </div>
+
+    <div class="thesis">
+      <p><strong>Hive 的本质不是“多 Agent 框架”</strong>，而是一台把概率性模型的调用序列，转化成可持久、可观测、可治理、可恢复的组织行为的机器。</p>
+      <p><strong>go_hive 的本质不是“Hive 的副本”</strong>，而是同一个观察等价类里的第二个实现。</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="目录">
+    <h2>目录</h2>
+    <ol>
+      <li><a href="#ontology">本体论：Hive 里有什么</a></li>
+      <li><a href="#why">为什么是这套机制</a></li>
+      <li><a href="#equivalence">go_hive 的本质：等价类</a></li>
+      <li><a href="#expert">领域专家如何思考</a></li>
+      <li><a href="#io">专家思考的输入与输出</a></li>
+      <li><a href="#repo">映射回仓库</a></li>
+      <li><a href="#answers">四句话回答四个问题</a></li>
+      <li><a href="#tracker-db">附论：为什么 Tracker 用数据库</a></li>
+      <li><a href="#dikw">附论二：数据、信息、关系、知识、判断</a></li>
+      <li><a href="#capabilities">附论三：现有能力审计</a></li>
+      <li><a href="#playbook">附论四：Playbook 与 tools / MCP / skills</a></li>
+    </ol>
+  </nav>
+
+  <section id="ontology">
+    <h2>一、本体论：Hive 里到底有什么</h2>
+    <p class="lede">按项目自己的运行时分层，Hive 的本体可以压成 <strong>1 个原子 + 4 个基质 + 3 个角色 + 3 个边界 + 2 个时间机制 + 2 个沉积层</strong>。</p>
+
+    <div class="stack" role="list">
+      <div class="layer" role="listitem"><span class="num">8</span><span class="name">能力与边界</span><span class="q">能做什么？不能做什么？</span><span class="mech">Tool · MCP · Credential · Budget</span></div>
+      <div class="layer" role="listitem"><span class="num">7</span><span class="name">沉积</span><span class="q">学到了什么？成为了谁？</span><span class="mech">Memory · Soul</span></div>
+      <div class="layer" role="listitem"><span class="num">6</span><span class="name">自治</span><span class="q">什么时候醒？什么时候求救？</span><span class="mech">Trigger · Sentinel</span></div>
+      <div class="layer" role="listitem"><span class="num">5</span><span class="name">方法</span><span class="q">怎么做？批量怎么做？</span><span class="mech">Skill · Playbook</span></div>
+      <div class="layer" role="listitem"><span class="num">4</span><span class="name">信号</span><span class="q">刚刚发生了什么？现在该注意什么？</span><span class="mech">Event Bus · Reminder Hub</span></div>
+      <div class="layer" role="listitem"><span class="num">3</span><span class="name">状态</span><span class="q">想做什么？实际做完了什么？</span><span class="mech">Plan（意图）· Tracker（事实）</span></div>
+      <div class="layer" role="listitem"><span class="num">2</span><span class="name">组织</span><span class="q">谁拥有什么？谁和谁说话？</span><span class="mech">Colony · Queen · Worker</span></div>
+      <div class="layer core" role="listitem"><span class="num">1</span><span class="name">执行</span><span class="q">一个 Agent 如何走一步？</span><span class="mech">The AgentLoop</span></div>
+    </div>
+
+    <p>三条关键的本体论事实：</p>
+
+    <div class="split">
+      <div class="card">
+        <span class="tag">原子</span>
+        <h3>只有一个执行原语</h3>
+        <p>Queen 不是另一种程序，Worker 也不是。它们是同一个 <code>AgentLoop</code> 的不同配置：不同 prompt、不同工具、不同预算。理解 loop，就理解了整个系统如何运行。</p>
+      </div>
+      <div class="card">
+        <span class="tag">去图</span>
+        <h3>Colony 没有 workflow graph</h3>
+        <p>没有 nodes，没有 edges，没有共享数据缓冲。协调靠 tracker（事实）、plan（意图）、event bus（信号）、reminder hub（注意力）。这是 Hive 与“工作流编排框架”的分界线。</p>
+      </div>
+      <div class="card warm">
+        <span class="tag">负空间</span>
+        <h3>Worker 的本质是“缺什么”</h3>
+        <p>没有记忆、没有观众、不能提问、不能委派、预算更紧。定义它的不是它拥有什么，而是它被刻意拿掉了什么。</p>
+      </div>
+      <div class="card warm">
+        <span class="tag">身份</span>
+        <h3>Queen 是 persona，不是通用调度器</h3>
+        <p>身份不是 UI 装饰，而是责任归属的锚点。可问责需要“谁做的”这个问题有答案。</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>一句话：</strong>Hive 是一组持久化状态 + 一条事件流 + 一个能力注册表 + 一个循环原语，共同支撑“有身份、有记忆、有预算、可中断、可恢复、可审计”的持续执行。</p>
+    </div>
+  </section>
+
+  <section id="why">
+    <h2>二、为什么是这套机制</h2>
+    <p class="lede">本体不是设计者凭空选的，是被两组约束逼出来的：模型有三个本质缺陷，组织有三个本质需求。</p>
+
+    <div class="split">
+      <div class="card">
+        <span class="tag">约束 A</span>
+        <h3>模型的三个本质缺陷</h3>
+        <div class="table-wrap" style="margin:12px 0 0;border:none;background:none;">
+          <table>
+            <thead><tr><th>缺陷</th><th>Hive 的回答</th></tr></thead>
+            <tbody>
+              <tr><td><strong>无状态</strong></td><td>Session、cursor、events.jsonl、resume、冷恢复</td></tr>
+              <tr><td><strong>不可靠</strong></td><td>Reflexion、judge、stall check、doom-loop window、grace iteration</td></tr>
+              <tr><td><strong>上下文有限</strong></td><td>compaction、past-conversation recall、scoped memory</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card warm">
+        <span class="tag">约束 B</span>
+        <h3>组织的三个本质需求</h3>
+        <div class="table-wrap" style="margin:12px 0 0;border:none;background:none;">
+          <table>
+            <thead><tr><th>需求</th><th>Hive 的回答</th></tr></thead>
+            <tbody>
+              <tr><td><strong>并行</strong></td><td>Colony + Worker + tracker：worker 不互相对话，只写行</td></tr>
+              <tr><td><strong>长时</strong></td><td>Trigger、Sentinel、park/resume、持久化 task plan</td></tr>
+              <tr><td><strong>可问责</strong></td><td>Tracker 账本、事件流、报告协议、park reason</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3>为什么是事件总线，而不是直接函数调用？</h3>
+    <p>因为跨进程、跨会话、跨重启之后，唯一还能传递的东西是“发生过什么”的记录。<strong>事件是 Hive 在时间维度上的存在方式。</strong></p>
+
+    <h3>为什么是磁盘，而不是内存？</h3>
+    <p>因为“可恢复”要求状态活在进程之外。SQLite、JSONL、markdown memory 不是实现细节，它们是 Hive 对抗“无状态”的本体论承诺。</p>
+
+    <h3>为什么 Queen 要有身份？</h3>
+    <p>因为可问责需要归属。一个通用 orchestrator 无法回答“这是谁的决定”。Persona 是责任的最小单位。</p>
+  </section>
+
+  <section id="equivalence">
+    <h2>三、go_hive 的本质：同一等价类的第二个实现</h2>
+    <p class="lede">Hive 是“规范 + 参考实现”的复合体；go_hive 是同一规范下的另一个实现。两者是不是“同一个东西”，不取决于代码结构，取决于观察者能否区分。</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 920 330" role="img" aria-label="Hive 规范与参考实现，通过观察者集合与等价关系，连接到 go_hive 实现">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--line-strong)"></path>
+          </marker>
+        </defs>
+
+        <rect x="24" y="40" width="230" height="104" rx="14" fill="var(--surface-2)" stroke="var(--line-strong)"></rect>
+        <text x="139" y="78" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="650">Hive</text>
+        <text x="139" y="103" text-anchor="middle" fill="var(--ink-soft)" font-size="13.5">规范 + 参考实现</text>
+        <text x="139" y="125" text-anchor="middle" fill="var(--muted)" font-size="12.5">Python · core/framework</text>
+
+        <rect x="345" y="40" width="230" height="104" rx="14" fill="var(--accent-soft)" stroke="var(--accent)"></rect>
+        <text x="460" y="72" text-anchor="middle" fill="var(--ink)" font-size="15.5" font-weight="650">观察者集合 O</text>
+        <text x="460" y="97" text-anchor="middle" fill="var(--ink-soft)" font-size="13">model · client · disk</text>
+        <text x="460" y="118" text-anchor="middle" fill="var(--ink-soft)" font-size="13">cli · ws · api</text>
+
+        <rect x="666" y="40" width="230" height="104" rx="14" fill="var(--surface-2)" stroke="var(--line-strong)"></rect>
+        <text x="781" y="78" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="650">go_hive</text>
+        <text x="781" y="103" text-anchor="middle" fill="var(--ink-soft)" font-size="13.5">实现实例</text>
+        <text x="781" y="125" text-anchor="middle" fill="var(--muted)" font-size="12.5">Go · single binary</text>
+
+        <line x1="256" y1="92" x2="341" y2="92" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#arrow)"></line>
+        <line x1="579" y1="92" x2="662" y2="92" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#arrow)"></line>
+
+        <text x="460" y="185" text-anchor="middle" fill="var(--muted)" font-size="13">同一输入下，每个观察者的可观察输出相等</text>
+        <text x="460" y="207" text-anchor="middle" fill="var(--accent)" font-size="14" font-weight="650">等价关系 ~</text>
+
+        <line x1="460" y1="146" x2="460" y2="162" stroke="var(--line-strong)" stroke-width="1.5"></line>
+
+        <rect x="118" y="238" width="684" height="58" rx="12" fill="var(--surface)" stroke="var(--line)"></rect>
+        <text x="460" y="262" text-anchor="middle" fill="var(--ink-soft)" font-size="13.5">代码结构 · 并发模型（goroutine / asyncio） · 存储布局 · AST · 架构图</text>
+        <text x="460" y="282" text-anchor="middle" fill="var(--muted)" font-size="12.5">这些是偶性（accidental），不是本质（essential）</text>
+      </svg>
+      <figcaption>图 1 · 两个实现是否“同一个东西”，由观察者集合与等价关系判定，而不是由代码相似度判定。</figcaption>
+    </figure>
+
+    <h3>为什么要有第二个实现</h3>
+    <p><code>go_hive/README.md</code> 把优先级写死了：<strong>功能对等 &gt; 质量对等 &gt; 平台优势</strong>。平台优势（单二进制、<code>CGO_ENABLED=0</code>、六平台、离线构建）是新的产品约束，不是语义目标。它解释了“为什么用 Go”，但不解释“什么是 Hive”。</p>
+
+    <div class="callout">
+      <p><strong>反事实判据：</strong>如果两个实现行为完全等价、结构完全不同，它们在本体上是同一个东西；如果结构逐行相似、行为不同，它们是两个东西。删掉所有代码、只留契约与事件轨迹，Hive 仍然“在”；行为变了，代码再像也不是 Hive。</p>
+    </div>
+  </section>
+
+  <section id="expert">
+    <h2>四、领域专家如何思考</h2>
+    <p class="lede">专家不是从代码开始，而是从观察面和等价关系开始。思维顺序是固定的五步。</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="n">STEP 01</div>
+        <h3>谁在看？</h3>
+        <p>先列观察者：模型、客户端、磁盘、CLI、WS/SSE、API。先问“这个差异谁能看见”。</p>
+      </div>
+      <div class="step">
+        <div class="n">STEP 02</div>
+        <h3>看什么？</h3>
+        <p>把系统还原成实体、关系、状态转移：Session、Queen、Worker、Event、Task、Memory、Cursor。</p>
+      </div>
+      <div class="step">
+        <div class="n">STEP 03</div>
+        <h3>什么必须不变？</h3>
+        <p>从不变量出发，而不是从功能列表出发。不变量是公理，实现是模型。</p>
+      </div>
+      <div class="step">
+        <div class="n">STEP 04</div>
+        <h3>差异属于哪一类？</h3>
+        <p>实现自由 / 有意扩展 / 真实缺口 / 上游 bug。核心是归因，不是计数。</p>
+      </div>
+      <div class="step">
+        <div class="n">STEP 05</div>
+        <h3>怎么证明？</h3>
+        <p>claim → trace_id → artifact → SHA-256 → producer → CI → 复查条件。结论必须可失败。</p>
+      </div>
+    </div>
+
+    <h3>专家的三层地图</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>层</th><th>问题</th><th>产物</th></tr></thead>
+        <tbody>
+          <tr><td><strong>领域层</strong></td><td>角色、生命周期、责任如何组织？</td><td>runtime spine、colony / queen / worker 模型</td></tr>
+          <tr><td><strong>契约层</strong></td><td>外部能观察到什么？</td><td>API、事件、磁盘布局、CLI、tool/skill/prompt</td></tr>
+          <tr><td><strong>机制层</strong></td><td>用什么语言、并发、存储实现？</td><td>goroutine、SQLite 驱动、缓存、序列化</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>专家会把机制层的大部分差异判为<strong>偶性</strong>：goroutine 与 asyncio、JSON 字段顺序、SQLite 页布局、函数拆分粒度。它们只在影响契约层时才有意义。</p>
+
+    <div class="callout warn">
+      <p><strong>反例：</strong>这次 P0 审计发现 <code>coverage-registry.json</code> 说 20 个事件缺 emitter，但回源扫描后 8 个其实已经实现。账本不是本体，账本会过期。<strong>“事件常量存在”不等于“事件会被发出”</strong>——常量、允许名单、emitter 是三个不同的本体层级。</p>
+    </div>
+  </section>
+
+  <section id="io">
+    <h2>五、专家思考的输入与输出</h2>
+
+    <div class="split">
+      <div class="card">
+        <span class="tag">输入</span>
+        <h3>事实与约束</h3>
+        <ul>
+          <li><strong>参考基线：</strong>上游 commit、版本、发布形态</li>
+          <li><strong>观察者与判定线：</strong>谁看、看什么、什么算一致</li>
+          <li><strong>契约与证据：</strong>contracts、SSE 帧、磁盘快照</li>
+          <li><strong>真实运行：</strong>日志、e2e、崩溃恢复、升级迁移</li>
+          <li><strong>约束：</strong>平台、时间、团队、依赖政策</li>
+          <li><strong>现有账本：</strong>invariants、matrix、C12、known gaps</li>
+        </ul>
+      </div>
+      <div class="card warm">
+        <span class="tag">输出</span>
+        <h3>可执行的判断</h3>
+        <ul>
+          <li><strong>本体模型：</strong>实体、关系、状态机</li>
+          <li><strong>不变量清单：</strong>hard / scoped / candidate + 证据 + 例外 + 复查</li>
+          <li><strong>差异处置表：</strong>port / register / out_of_scope / fix / no_gap</li>
+          <li><strong>可执行判据：</strong>probe、gate、evidence bundle、差分用例</li>
+          <li><strong>决策记录：</strong>为什么保留、何时复查、谁负责</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>输出的四条硬标准：</strong>可判定、可复算、可失败、可追溯。</p>
+    </div>
+
+    <h3>中间产物：认知过程</h3>
+    <p>假设 → 探针 → 反例 → 归因 → 等价类划分。专家会主动找<strong>反例</strong>，而不是找支持自己的证据。</p>
+  </section>
+
+  <section id="repo">
+    <h2>六、映射回这个仓库</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>仓库产物</th><th>在本体论里的位置</th></tr></thead>
+        <tbody>
+          <tr><td><code>docs/key_concepts/runtime_spine.md</code></td><td>领域本体</td></tr>
+          <tr><td><code>contracts/invariants.json</code></td><td>公理</td></tr>
+          <tr><td><code>docs/consistency-matrix.json</code></td><td>模型 ↔ 证据的索引</td></tr>
+          <tr><td><code>docs/coverage-registry.json</code></td><td>事件本体的实例表（会过期）</td></tr>
+          <tr><td><code>contracts/module-inventory.json</code></td><td>实现映射账本</td></tr>
+          <tr><td><code>docs/p0-differential-cases-20261129.*</code></td><td>差异 → 可执行判据的桥</td></tr>
+          <tr><td><code>function-parity-matrix</code> / AST / 架构图</td><td>认识论工具，不是本体</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="answers">
+    <h2>七、四句话回答四个问题</h2>
+    <div class="four">
+      <div class="answer">
+        <div class="q">本质是什么？</div>
+        <div class="a">Hive 是把概率性模型组织成<strong>可持久、可观测、可问责</strong>的持续执行过程的运行时；go_hive 是它在观察等价关系下的第二个实现。</div>
+      </div>
+      <div class="answer">
+        <div class="q">为什么？</div>
+        <div class="a">因为模型有<strong>无状态、不可靠、上下文有限</strong>三个缺陷，组织有<strong>并行、长时、可问责</strong>三个需求；这套机制是两组约束的交集解。</div>
+      </div>
+      <div class="answer">
+        <div class="q">专家如何思考？</div>
+        <div class="a">先定观察者和等价关系，再定本体和不变量；先问“<strong>谁能看见</strong>”，再问“代码哪里不同”；先找反例，再谈结论。</div>
+      </div>
+      <div class="answer">
+        <div class="q">输入输出是什么？</div>
+        <div class="a">输入是<strong>事实、约束和现有账本</strong>；输出是<strong>本体模型、不变量、差异归因、可执行判据、复查条件</strong>。</div>
+      </div>
+    </div>
+
+    <div class="thesis" style="margin-top:28px;">
+      <p><strong>本质 = 观察等价类 ∩ 领域角色。</strong></p>
+      <p>领域专家的思考，就是在无限实现空间中找出对所有观察者都不可区分的那个等价类，并把它压缩成可执行判据。所以“go_hive 是不是 Hive”的正确答案不是“代码像不像”，而是“对模型、客户端、磁盘和 CLI 来说，能不能区分”。</p>
+    </div>
+  </section>
+
+  <section id="tracker-db">
+    <h2>八、附论：为什么 Tracker 用数据库</h2>
+    <p class="lede">在 Hive 当前这组约束下，SQLite 是最佳默认；但它不是无条件最佳。换掉任何一条约束，答案就可能变成“追加日志 + 快照”或“每单元一个文件”。</p>
+
+    <h3>先定目标函数</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>需求</th><th>为什么不能省</th></tr></thead>
+        <tbody>
+          <tr><td><strong>多写入者</strong></td><td>多个 worker 并行写结果</td></tr>
+          <tr><td><strong>幂等 upsert</strong></td><td>重派 worker 不能产生重复行</td></tr>
+          <tr><td><strong>schema 约束</strong></td><td>Queen 声明哪些列可写、哪些列是 key</td></tr>
+          <tr><td><strong>临时 SQL 验证</strong></td><td>Queen 要能随时查“做到哪、缺什么”</td></tr>
+          <tr><td><strong>崩溃安全</strong></td><td>colony 跨 session、跨重启存活</td></tr>
+          <tr><td><strong>单目录可移植</strong></td><td>colony 是一个目录，拷走就能用</td></tr>
+          <tr><td><strong>零运维</strong></td><td>本地运行，不能要求用户装数据库服务</td></tr>
+          <tr><td><strong>与 Python 对等</strong></td><td>两侧都能读同一个 <code>tracker.db</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>能同时满足这八条的，基本只有嵌入式关系库。SQLite 是其中唯一“零依赖、单文件、Python 标准库和纯 Go 驱动都支持”的选项。</p>
+
+    <h3>这不是“随手选了个 DB”</h3>
+    <div class="split">
+      <div class="card">
+        <span class="tag">连接层</span>
+        <h3>为并发与崩溃安全调参</h3>
+        <p><code>journal_mode=WAL</code> 允许多读 + 单写；<code>synchronous=NORMAL</code> 是安全与吞吐的折中；<code>busy_timeout=5000</code> 让写冲突等待而不是立刻失败。见 <code>tracker.go:59</code> 与 <code>tracker_db.py:78</code>。</p>
+      </div>
+      <div class="card">
+        <span class="tag">写入层</span>
+        <h3>把“谁能写什么”变成数据</h3>
+        <p><code>_tracker_registry</code> 记录 <code>write_columns</code> / <code>key_columns</code> / <code>mode</code>；key 列必须有唯一索引；<code>tracker_upsert</code> 用 <code>INSERT … ON CONFLICT(&lt;keys&gt;) DO UPDATE</code>，重派不会重复。</p>
+      </div>
+      <div class="card">
+        <span class="tag">读取层</span>
+        <h3>查询能力与攻击面分开</h3>
+        <p><code>tracker_query</code> 只允许 SELECT；<code>tracker_sql</code> 仅 Queen 可用，带 denylist（ATTACH / PRAGMA / VACUUM / load_extension 等）和 20 条语句上限；快照提醒走只读连接。</p>
+      </div>
+      <div class="card">
+        <span class="tag">变更与绑定</span>
+        <h3>增量读，且不猜路径</h3>
+        <p><code>_tracker_changes</code> 带触发器、单调 id、每表游标，支持 “since” 增量读；binding 缺失时工具拒绝运行，避免两个 colony 写错账本。</p>
+      </div>
+    </div>
+
+<pre><code>PRAGMA journal_mode = WAL;      -- 多读 + 单写
+PRAGMA synchronous = NORMAL;    -- 崩溃安全与吞吐的折中
+PRAGMA foreign_keys = ON;
+PRAGMA busy_timeout = 5000;     -- 写冲突等待</code></pre>
+
+    <h3>替代方案的真实代价</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>方案</th><th>能做什么</th><th>缺什么</th><th>适用条件</th></tr></thead>
+        <tbody>
+          <tr><td><strong>JSONL + 文件锁</strong></td><td>追加、可 diff、易审计</td><td>无事务、无唯一约束、查询全扫、并发要自己加锁</td><td>单写者、审计优先</td></tr>
+          <tr><td><strong>每单元一个 JSON</strong></td><td>原子 rename、人类可读</td><td>无跨行事务、无聚合查询、无唯一键</td><td>结果彼此独立</td></tr>
+          <tr><td><strong>bbolt / Badger</strong></td><td>事务、并发、单文件</td><td>无 SQL、无临时查询、Python 无对等</td><td>纯 Go、访问模式固定</td></tr>
+          <tr><td><strong>DuckDB</strong></td><td>分析查询强</td><td>并发 OLTP 写弱、体积大、偏分析</td><td>只读分析</td></tr>
+          <tr><td><strong>Postgres</strong></td><td>多机、高并发、成熟</td><td>需要服务、破坏单目录可移植、零运维失败</td><td>多用户 / 多机部署</td></tr>
+          <tr><td><strong>纯事件日志</strong></td><td>完整审计、可重放</td><td>当前状态要物化，查询 O(history)</td><td>审计是唯一权威诉求</td></tr>
+          <tr><td><strong>SQLite</strong></td><td>事务、唯一约束、SQL、单文件、WAL、触发器</td><td>单写者锁、二进制、跨机不行</td><td>Hive 当前约束</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>关键点：<strong>tracker 的主要访问模式是“当前状态的验证查询”，不是“重放历史”。</strong>如果是后者，事件日志更合适；但 Queen 需要的是“现在哪些行完成了、哪些列缺失”，这天然是关系查询。</p>
+
+    <h3>SQLite 的真实代价</h3>
+    <ol>
+      <li><strong>单写者锁。</strong>WAL 允许多读 + 单写；worker 很多、写入很密时写会串行化。<code>busy_timeout=5s</code> 是缓冲，不是无限。缓解：按 colony 串行写入、批量 upsert、失败重试、避免长事务。</li>
+      <li><strong>动态 schema 的迁移成本。</strong>Queen 在运行时 <code>CREATE TABLE</code>，每 colony schema 不同；<code>SchemaVersion=3</code> 是自定义迁移。灵活，但 schema 漂移只能靠 <code>_tracker_registry</code> 和测试兜底。</li>
+      <li><strong>SQL 是攻击面。</strong><code>tracker_sql</code> 给 Queen 原始 SQL；denylist 是黑名单，不是完整解析器。真正的边界是“Queen 可信 + worker 只有 SELECT/受限 upsert”。</li>
+      <li><strong>二进制不可 diff。</strong>git 里看不到行级变化；审计需要导出 JSONL。<code>_tracker_changes</code> 缓解增量读，但不是完整审计日志。</li>
+      <li><strong>大对象不该进 DB。</strong>文件内容、图片、长文本应存磁盘，DB 只存路径/摘要；否则备份、迁移、查询都会被拖慢。</li>
+      <li><strong>跨机不行。</strong>SQLite 的文件锁在 NFS/共享盘上不可靠；要跨机器协作，必须换 Postgres 或对象存储。</li>
+      <li><strong>“权威副本”风险。</strong>当前 <code>tracker.db</code> 是事实的权威源；丢了就是丢账。需要定期导出快照/备份，不能只依赖 WAL。</li>
+    </ol>
+
+    <h3>什么时候它不是最佳</h3>
+<pre class="tree">写入者 &gt; 1 且需要唯一约束/事务？
+├─ 否 → 追加 JSONL + 定期快照（更简单、可审计）
+└─ 是
+   ├─ 需要临时 SQL / 聚合验证？
+   │  ├─ 否 → KV（bbolt）或每单元文件
+   │  └─ 是
+   │     ├─ 单机、单目录、零运维？
+   │     │  ├─ 是 → SQLite ✅
+   │     │  └─ 否 → Postgres
+   │     └─ 是否要求“日志即权威、可重放”？
+   │        ├─ 是 → 追加日志 + SQLite 物化视图
+   │        └─ 否 → SQLite 直接作事实源 ✅
+   └─ 大二进制结果？
+      └─ 是 → 对象存储/文件 + DB 存引用</pre>
+
+    <h3>更深一层：事实源还是物化视图</h3>
+    <p>这是比“用不用 DB”更重要的问题。</p>
+    <div class="split">
+      <div class="card">
+        <span class="tag">当前设计</span>
+        <h3>表是事实源</h3>
+        <p><code>tracker.db</code> 的表是权威事实，<code>_tracker_changes</code> 只是变更反馈。优点是简单、可直接查询、schema 可变；代价是审计与重建要额外做。</p>
+      </div>
+      <div class="card warm">
+        <span class="tag">事件溯源</span>
+        <h3>日志是权威源</h3>
+        <p>追加日志是权威，SQLite 只是可重建投影。优点是审计完整、可重放；代价是动态 schema 难表达、每次查询要物化、compaction 与版本迁移都要自己做。</p>
+      </div>
+    </div>
+    <p>Hive 选择了前者，这是合理的：<strong>Queen 需要的是可变的、可查询的当前事实，而不是不可变历史。</strong>但如果“审计 / 可重建”变成硬需求，正确做法不是换掉 SQLite，而是：</p>
+    <ol>
+      <li>把 <code>_tracker_changes</code> 升级为完整、可导出的事件流；</li>
+      <li>提供 <code>tracker.db → JSONL</code> 导出与从 JSONL 重建的工具；</li>
+      <li>保持 SQLite 作为物化视图，而不是唯一副本。</li>
+    </ol>
+
+    <h3>结论</h3>
+    <div class="thesis">
+      <p><strong>SQLite 不是因为它“是数据库”而正确</strong>，而是因为它是唯一能同时提供事务、唯一约束、SQL 验证、单文件可移植和零运维的嵌入式存储。</p>
+      <p>真正的最佳不是“DB vs 文件”，而是：<strong>权威事实放在哪、如何保证多写者正确、如何验证、如何审计、如何重建。</strong>SQLite 只是这五个问题在当前约束下的最优组合。</p>
+    </div>
+  </section>
+
+  <section id="dikw">
+    <h2>九、附论二：数据、信息、关系、知识、判断</h2>
+    <p class="lede">Tracker 确实只停留在“数据—信息”层。但 Hive 不是没有上层，而是上层分散、隐式、没有成为一等公民。</p>
+
+    <div class="thesis">
+      <p><strong>Tracker 回答“发生了什么”，Plan 回答“打算做什么”，中间缺的是 Decision：“为什么这样打算”。</strong></p>
+      <p>事实 → 决策 → 意图，这三者才是完整的状态链。现在 Hive 有事实（tracker）、有意图（plan），但决策大多留在会话里，没有落成可查询、可复盘的记录。</p>
+    </div>
+
+    <h3>把 DIKW 映射到 Hive</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>层</th><th>Hive 里的载体</th><th>现状</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Data</strong></td><td><code>tracker.db</code> 行、<code>events.jsonl</code>、session 文件、memory 文件、credentials</td><td>显式、持久、可查询</td></tr>
+          <tr><td><strong>Information</strong></td><td>SQL 查询、<code>compute_session_snapshot</code>、计数、reminder、SSE 投影</td><td>派生、瞬时</td></tr>
+          <tr><td><strong>Relationships</strong></td><td>schema 的 key / 外键、<code>_tracker_registry</code>、binding、plan 顺序、stream → decision 边</td><td><strong>只在 schema 声明处存在；没有通用实体关系层</strong></td></tr>
+          <tr><td><strong>Knowledge</strong></td><td>memory、skills、playbooks、soul、past-conversation recall、prompts</td><td><strong>文本 + 检索，不是结构化知识；不可组合、不可验证</strong></td></tr>
+          <tr><td><strong>Judgment / Decision</strong></td><td>judge pipeline、Sentinel 分类器、Queen 的 plan/park/escalate、人类回答</td><td><strong>大多在上下文里，未落成决策记录</strong></td></tr>
+          <tr><td><strong>Meta / Wisdom</strong></td><td>reflection、improvement、governance、memory 策展</td><td>弱结构化，靠人和模型</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>所以直觉是对的：<strong>tracker 被刻意设计成 Data / Information 层</strong>。但 Hive 的高层不是空白，而是“有实体、没有骨架”。</p>
+
+    <h3>决策 schema 其实存在，但接线不完整</h3>
+    <p><code>core/framework/schemas/decision.py</code> 定义了相当完整的决策本体：</p>
+    <ul>
+      <li><strong>Decision</strong>：一次“在选项之间做选择”；</li>
+      <li><strong>Option</strong>：每个选项的 <code>description</code>、<code>pros</code>、<code>cons</code>、<code>confidence</code>；</li>
+      <li><strong>Outcome</strong>：执行后的结果、错误、耗时、token、摘要；</li>
+      <li><strong>DecisionEvaluation</strong>：事后评估。</li>
+    </ul>
+    <p><code>DecisionTracker</code> 也真的会持久化：一个 run 累积 decisions / outcomes / problems，<code>EndRun</code> 时通过 <code>ConcurrentStorage</code> 落盘。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>路径</th><th>是否记录决策</th></tr></thead>
+        <tbody>
+          <tr><td>图时代 <code>orchestrator/node.py:633</code></td><td>调用 <code>ctx.runtime.decide(...)</code></td></tr>
+          <tr><td>Queen 的 <code>AgentContext</code></td><td>构造了 <code>DecisionTracker(queen_dir)</code>，但 <code>agent_loop/types.py:134</code> 明说 “the agent loop never reads it”</td></tr>
+          <tr><td>实时 colony</td><td><code>StreamDecisionTracker</code> 记录的是 <strong>stream 生命周期决策</strong>，不是业务选择</td></tr>
+          <tr><td>工具选择 / 参数选择 / 路径选择</td><td>大多没有被记录</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>结论：<strong>Hive 有决策的“数据结构”，但实时路径没有把它变成“决策账本”。</strong>判断发生在模型、judge、Queen、Sentinel 和人类身上，但判断的理由、备选项、证据、置信度、复查条件没有系统性地落盘。</p>
+
+    <h3>真正缺的三样东西</h3>
+    <div class="split">
+      <div class="card">
+        <span class="tag">关系</span>
+        <h3>只有“声明过的关系”</h3>
+        <p>现在能查询的只有 key 列、唯一索引、外键、<code>_tracker_registry</code>、binding、plan 顺序、<code>_tracker_changes</code> 的行级变更。</p>
+        <p>缺的是语义关系：哪条 tracker 行支持哪个结论？哪个决策影响了哪些行？哪个 worker 的产出被谁消费？哪条 memory 来自哪次会话？没有这些边，知识只能靠模型在上下文里临时拼。</p>
+      </div>
+      <div class="card warm">
+        <span class="tag">知识</span>
+        <h3>文本，不是可计算的知识</h3>
+        <p>memory、skills、playbooks、soul 都是文本 + 检索：没有统一 claim 结构（主体、谓词、范围、来源、置信度、有效期），不能查矛盾，不能自动过期或复查，不能从事实归纳规则再反哺决策。</p>
+        <p>它们是“给模型读的资料”，不是“系统能推理的知识”。</p>
+      </div>
+      <div class="card">
+        <span class="tag">判断</span>
+        <h3>决策不是一等公民</h3>
+        <p>一个可复盘的决策至少需要：问题、选项、证据、选择、理由、置信度、可逆性、复查条件、结果、事后评价。</p>
+        <p>现在只有 <code>Decision</code> schema 提供了其中一部分；实时路径没有稳定写入，tracker 也没有引用决策 id。所以“为什么这样干”今天只能去翻会话记录。</p>
+      </div>
+      <div class="card warm">
+        <span class="tag">边界</span>
+        <h3>DIKW 不是严格阶梯</h3>
+        <p>知识不是信息的简单汇总，判断也不只是知识的应用。判断的本质是价值取舍；它需要目标、约束和责任，而不只是更多数据。</p>
+      </div>
+    </div>
+
+    <h3>但这是不是缺陷？不一定</h3>
+    <p>Hive 的设计哲学是 <strong>outcome-driven、no graph</strong>。它刻意避免把工作形状写死。如果把每个判断都形式化，会带来三个风险：</p>
+    <ol>
+      <li><strong>重新造出工作流引擎</strong>——用决策节点和关系边替代它明确拒绝的 graph；</li>
+      <li><strong>记录噪声</strong>——模型每轮都在做大量微决策，全记等于没记；</li>
+      <li><strong>判断的本质是价值取舍</strong>，不是数据聚合。</li>
+    </ol>
+
+    <div class="callout">
+      <p><strong>正确的原则不是“把所有判断都落盘”，而是：只把那些“不可逆、跨角色、需要审计或复查”的判断变成一等公民。</strong></p>
+    </div>
+
+    <p>例如：是否 fork colony、是否升级 worker、是否花预算、是否接受 judge 的 retry、是否覆盖用户的明确指令、是否修改 tracker schema、是否把一次经验沉淀为 skill 或 playbook。工具选哪个、参数怎么填，不必全部记录。</p>
+
+    <h3>如果要补，最小可行形态</h3>
+    <p>不是建知识图谱，而是加一张<strong>决策账本</strong>，和 tracker 平级：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>字段</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>决策 id</td></tr>
+          <tr><td><code>scope</code></td><td>session / colony / worker</td></tr>
+          <tr><td><code>actor</code></td><td>queen / worker / sentinel / human</td></tr>
+          <tr><td><code>decision_type</code></td><td>delegation / termination / retry / schema / budget / custom</td></tr>
+          <tr><td><code>question</code></td><td>当时要决定什么</td></tr>
+          <tr><td><code>options</code></td><td>选项 + pros / cons + confidence</td></tr>
+          <tr><td><code>evidence_refs</code></td><td>tracker 行 id、event id、memory 路径</td></tr>
+          <tr><td><code>chosen</code> / <code>rationale</code></td><td>选了什么、为什么</td></tr>
+          <tr><td><code>reversible</code> / <code>review_at</code></td><td>可逆性、何时复查</td></tr>
+          <tr><td><code>outcome_ref</code> / <code>evaluation</code></td><td>结果、事后评价</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>关系层只需要三类边，不必做通用图：</p>
+<pre><code>decision --evidenced_by--&gt; tracker_row / event
+decision --produced--&gt; plan_item
+decision --evaluated_by--&gt; outcome</code></pre>
+
+    <p>知识层则从“决策 + 结果 + 评价”中提炼 claim，而不是从原始行里硬猜。</p>
+
+    <h3>回到问题</h3>
+    <div class="split">
+      <div class="card">
+        <span class="tag">对 Tracker</span>
+        <h3>是</h3>
+        <p>它就是事实账本，不应该承担判断；把判断塞进 tracker 会污染事实。</p>
+      </div>
+      <div class="card warm">
+        <span class="tag">对 Hive</span>
+        <h3>不完全是</h3>
+        <p>它有关系、知识、判断的<strong>载体</strong>，但缺少<strong>显式、可查询、可审计的骨架</strong>。</p>
+      </div>
+    </div>
+
+    <p>真正缺的不是“判断”，而是：</p>
+    <ol>
+      <li><strong>可审计的关系</strong>：谁支持谁、谁影响谁；</li>
+      <li><strong>可查询的知识</strong>：claim 级，而不是文本级；</li>
+      <li><strong>可复盘的决策</strong>：理由、选项、证据、复查条件。</li>
+    </ol>
+
+    <div class="thesis">
+      <p><strong>Tracker 是“发生了什么”，Plan 是“打算做什么”，Decision 才是“为什么”。</strong></p>
+      <p>Hive 现在把“为什么”留在了对话里，而不是留在系统里。</p>
+    </div>
+  </section>
+
+  <section id="capabilities">
+    <h2>十、附论三：现有能力审计</h2>
+    <p class="lede">只盘点仓库里已经存在的东西，不提新方案。关系、知识、决策、运行日志、离线分析工具链都已经有实体；但完整度分三档，不能一概而论。</p>
+
+    <h3>三档完整度</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>档</th><th>含义</th><th>代表</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A. 已落盘、可直接离线分析</strong></td><td>结构化、稳定、有路径</td><td>Tracker、Events、Tasks、Session、Memory、Soul、Engineering contracts</td></tr>
+          <tr><td><strong>B. 已落盘、但未接线或不完整</strong></td><td>schema / API 在，生产路径没有稳定写入</td><td>DecisionTracker / StreamDecisionTracker、Judge verdict、Sentinel</td></tr>
+          <tr><td><strong>C. 不存在或无法 join</strong></td><td>没有共同 ID，没有跨层边</td><td>decision → tracker row、memory → decision、跨子系统因果图</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>已存在的数据面</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>资产</th><th>写入者</th><th>位置</th><th>格式</th><th>离线可查</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Tracker</strong></td><td>Queen / Worker</td><td><code>$HIVE_HOME/colonies/&lt;name&gt;/tracker/tracker.db</code></td><td>SQLite WAL</td><td><strong>SQL 直接查</strong></td></tr>
+          <tr><td><strong>Events</strong></td><td>所有参与者</td><td>会话 / worker 的 <code>events.jsonl</code></td><td>JSONL append-only</td><td>jq / DuckDB</td></tr>
+          <tr><td><strong>Session</strong></td><td>Runtime</td><td><code>meta.json</code>、<code>state.json</code>、<code>conversations/parts/*.json</code></td><td>JSON</td><td>直接解析</td></tr>
+          <tr><td><strong>Tasks</strong></td><td>Queen</td><td><code>&lt;session&gt;/tasks.json</code></td><td>JSON</td><td>含 <code>blocks</code> / <code>blocked_by</code> / <code>owner</code></td></tr>
+          <tr><td><strong>Memory</strong></td><td>Queen / reflection</td><td>global / colony / queen / agent 四类目录</td><td><code>.md</code> + <code>log.jsonl</code></td><td>文本 + JSONL</td></tr>
+          <tr><td><strong>Soul</strong></td><td>Queen / owner</td><td><code>soul.json</code>、<code>history/v&lt;n&gt;.json</code>、<code>proposals/&lt;id&gt;.json</code>、<code>log.jsonl</code>、<code>state.json</code></td><td>JSON / JSONL</td><td><strong>直接解析</strong></td></tr>
+          <tr><td><strong>Runtime logs</strong></td><td>GraphExecutor / ChatRuntime</td><td><code>{storage}/sessions/&lt;id&gt;/logs/</code> 下的 <code>summary.json</code>、<code>details.jsonl</code>、<code>tool_logs.jsonl</code></td><td>JSON / JSONL</td><td><strong>直接解析</strong></td></tr>
+          <tr><td><strong>LLM debug</strong></td><td>LLM 层（opt-in）</td><td><code>$HIVE_HOME/llm_logs/&lt;ts&gt;.jsonl</code></td><td>JSONL</td><td>可重放</td></tr>
+          <tr><td><strong>Run decisions</strong></td><td>DecisionTracker</td><td><code>runs/{run_id}.json</code>（base 下）</td><td>JSON</td><td>仅在 <code>end_run</code> 时</td></tr>
+          <tr><td><strong>Credentials</strong></td><td>Credential store</td><td><code>.enc</code> + 索引</td><td>加密</td><td>需密钥 / 脱敏</td></tr>
+          <tr><td><strong>Engineering</strong></td><td>生成器 / 人</td><td><code>contracts/*.json</code>、<code>docs/*.json/html/md</code></td><td>JSON / MD / HTML</td><td>直接解析</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>关系：已经存在的边</h3>
+    <p>不是“没有关系”，而是关系分散在四处：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>关系</th><th>载体</th><th>字段</th></tr></thead>
+        <tbody>
+          <tr><td>任务依赖</td><td><code>tasks.json</code></td><td><code>blocks</code> / <code>blocked_by</code> / <code>owner</code></td></tr>
+          <tr><td>表间 / 行间</td><td><code>tracker.db</code></td><td>主键、唯一索引、外键、<code>_tracker_registry</code>、<code>_tracker_changes</code></td></tr>
+          <tr><td>作用域</td><td>Binding</td><td>colony → <code>tracker.db</code> 路径</td></tr>
+          <tr><td>事件关联</td><td><code>events.jsonl</code></td><td><code>stream_id</code>、<code>node_id</code>、<code>execution_id</code>、<code>correlation_id</code>、<code>colony_id</code>、<code>run_id</code>、<code>seq</code></td></tr>
+          <tr><td>记忆来源</td><td><code>memory/log.jsonl</code></td><td><code>sources</code></td></tr>
+          <tr><td>灵魂版本</td><td><code>soul.json</code> / <code>history</code> / <code>proposals</code> / <code>log</code></td><td>版本、提案、谁改的、为什么</td></tr>
+          <tr><td>决策-选项</td><td><code>runs/*.json</code></td><td><code>options</code>、<code>chosen_option_id</code>、<code>outcome</code>、<code>evaluation</code></td></tr>
+          <tr><td>运行日志关联</td><td><code>tool_logs.jsonl</code> / <code>details.jsonl</code></td><td><code>trace_id</code>、<code>span_id</code>、<code>parent_span_id</code>、<code>execution_id</code></td></tr>
+          <tr><td>工程映射</td><td><code>contracts/*.json</code>、<code>consistency-matrix.json</code></td><td>模块、证据、trace id</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>缺口是事实，不是判断：</strong>这些边都只在自己的子系统内闭合；没有 <code>decision_id</code> 出现在 tracker 行、事件或 memory 里。</p>
+
+    <h3>知识：已经存在的形态</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>知识</th><th>载体</th><th>结构化程度</th></tr></thead>
+        <tbody>
+          <tr><td>记忆</td><td>memory <code>.md</code> + frontmatter（<code>author/learned/confirmed</code>）+ <code>log.jsonl</code>（含 <code>sources</code>）</td><td>半结构化</td></tr>
+          <tr><td>人格 / 价值观</td><td>soul 的 <code>sections</code>、版本历史、提案与处理结果</td><td>结构化</td></tr>
+          <tr><td>技能</td><td><code>SKILL.md</code> + frontmatter</td><td>目录 + 文本</td></tr>
+          <tr><td>方法</td><td>playbook spec / rows</td><td>部分结构化</td></tr>
+          <tr><td>提示词</td><td>prompt catalog / 模板</td><td>静态文本</td></tr>
+          <tr><td>工程知识</td><td><code>invariants.json</code>、contracts、<code>docs/key_concepts</code></td><td>规则化</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>这里有一个明显的事实：<strong>产品运行时的知识是“给模型读的”，工程侧的知识是“给 CI 和人读的”，两者没有共享 schema。</strong></p>
+
+    <h3>决策：完整 schema + 未接线的 writer</h3>
+    <p><code>Decision</code> / <code>Run</code> schema 很完整：</p>
+    <ul>
+      <li><strong>Decision</strong>：<code>intent</code>、<code>decision_type</code>、<code>options</code>、<code>chosen_option_id</code>、<code>reasoning</code>、<code>active_constraints</code>、<code>input_context</code>、<code>outcome</code>、<code>evaluation</code>；</li>
+      <li><strong>Option</strong>：<code>description</code>、<code>action_type</code>、<code>pros</code>、<code>cons</code>、<code>confidence</code>；</li>
+      <li><strong>Outcome</strong>：<code>success</code>、<code>result</code>、<code>error</code>、<code>state_changes</code>、<code>tokens_used</code>、<code>latency_ms</code>、<code>summary</code>；</li>
+      <li><strong>Run</strong>：decisions、problems、metrics、<code>success_rate</code>；</li>
+      <li><strong>DecisionEvaluation</strong>：<code>goal_aligned</code>、<code>better_option_existed</code>、<code>why_better</code>、<code>outcome_quality</code>。</li>
+    </ul>
+
+    <div class="callout warn">
+      <p><strong>仓库自己的结论：</strong>the decision audit chain is <strong>PARTIAL, not complete</strong>. No production code calls <code>Decide</code> / <code>RecordOutcome</code> on either side. The Go colony seam installs a stream on <code>AgentContext.Runtime</code>, which the agent loop never reads. Do not present runs in this ledger as a complete audit chain.</p>
+      <p class="small">来源：<code>go_hive/go-hive/internal/tracker/decision_tracker.go</code> 的 writer-status 注释。</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>路径</th><th>现状</th></tr></thead>
+        <tbody>
+          <tr><td><code>core/framework/agent_loop/types.py:134</code></td><td>“the agent loop never reads it”</td></tr>
+          <tr><td><code>go_hive/.../colony/decision_runtime.go:88</code></td><td>“wiring only … records nothing by itself”</td></tr>
+          <tr><td><code>core/framework/host/execution_manager.py:688</code></td><td>只有 GraphExecutor 真正创建 <code>RuntimeLogger</code></td></tr>
+          <tr><td><code>go_hive/.../server/chat_runtime_logs.go:25</code></td><td>Go 的 live ChatRuntime 反而接了三层 runtime log</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>已经落盘的其他“决策”：</strong></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>形态</th><th>落盘</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>judge_verdict</code> 事件</td><td>是（events.jsonl）</td><td>只有 <code>action/feedback/judge_type/iteration</code>，不是 <code>Decision</code> 记录</td></tr>
+          <tr><td>Soul 提案</td><td>是</td><td><code>proposals/&lt;id&gt;.json</code> + <code>log.jsonl</code>，有“谁、为什么、结果”</td></tr>
+          <tr><td>人类回答 / Queen park</td><td>是（会话 / 事件）</td><td>文本与事件，不是结构化决策</td></tr>
+          <tr><td>工程 D1–D3、例外登记</td><td>是（markdown）</td><td>有推荐、影响面、回滚、复查条件——<strong>全仓最成熟的决策记录</strong></td></tr>
+          <tr><td>Sentinel</td><td>配置 / 通知落盘</td><td><code>notifications.json</code>、<code>sentinel_secret</code>；分类决策本身没有账本</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>已存在的离线分析工具链</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>工具</th><th>分析对象</th></tr></thead>
+        <tbody>
+          <tr><td><code>runtime_logs_dual_run.sh</code> + <code>runtime_logs_diff.py</code> + <code>runtime_logs_python_probe.py</code> + <code>e2e/cmd/runtimelogs</code></td><td>三层 runtime log 的两侧逐字段 diff</td></tr>
+          <tr><td><code>sse_frames_canonical.py</code> / <code>sse_payload_parity.py</code></td><td>SSE 帧级对比</td></tr>
+          <tr><td><code>concept_flows_real_compare.py</code></td><td>概念流双跑的结构化对比</td></tr>
+          <tr><td><code>e2e_browser_final_parity.py</code></td><td>浏览器面板 / CLI 最终对比</td></tr>
+          <tr><td><code>gen_consistency_matrix.py</code> + <code>verify_consistency_evidence.py</code></td><td>三轴矩阵与证据复算</td></tr>
+          <tr><td><code>gen_package_parity.py</code> / <code>gen_function_parity.py</code></td><td>包 / 函数级映射</td></tr>
+          <tr><td><code>deadcode_gate.py</code> / <code>surface_audit.py</code> / <code>storage_filenames_audit.py</code> / <code>qa_audit.py</code></td><td>静态审计</td></tr>
+          <tr><td><code>gen_report.py</code> / <code>morning_report.sh</code> / <code>watchdog_report.sh</code></td><td>定期报告与治理留档</td></tr>
+          <tr><td><code>debugger</code> CLI + <code>llm_debug_logger</code></td><td>LLM 回合重放</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>它们的共同点：分析的是<strong>工程对齐与运行日志</strong>，不是产品级行为分析；也没有统一的数据湖。</p>
+
+    <h3>只靠已有数据能回答什么</h3>
+    <div class="split">
+      <div class="card">
+        <span class="tag">能</span>
+        <ul>
+          <li>一个 colony 的事实状态：tracker SQL；</li>
+          <li>一个会话发生了什么：events 时间线；</li>
+          <li>计划与依赖：tasks.json；</li>
+          <li>记住了什么、何时确认、来源是什么：memory + log；</li>
+          <li>人格如何演进：soul history + proposals；</li>
+          <li>已记录的 run 决策：<code>runs/*.json</code>；</li>
+          <li>LLM 回合重放：<code>llm_logs</code>（需开启）；</li>
+          <li>图路径 / 部分 live 路径的步骤与工具日志。</li>
+        </ul>
+      </div>
+      <div class="card warm">
+        <span class="tag">不能</span>
+        <ul>
+          <li>某条 tracker 行是哪个决策产生的；</li>
+          <li>某次 judge retry 对应哪个 Decision、结果如何；</li>
+          <li>某条 memory 是从哪次决策/失败中提炼的；</li>
+          <li>live colony 的业务决策（没有稳定写入）；</li>
+          <li>跨 colony 的统一因果图；</li>
+          <li>超过 1 万条的 tracker 变更历史。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>结论</h3>
+    <div class="thesis">
+      <p><strong>存储层已经相当完整；决策层有一个“完整 schema + 未接线的 writer”；关系层有局部图，没有全局图；离线工具链已经存在，但面向的是 parity，不是产品行为分析。</strong></p>
+      <p>一句话：Hive / go_hive 已经具备“分库考古”的全部原料和一部分工具；缺的不是存储，而是让这些库互相可指的 ID 与边。</p>
+    </div>
+  </section>
+
+  <section id="playbook">
+    <h2>十一、附论四：Playbook 能调用 tools / MCP / skills 吗</h2>
+    <p class="lede">支持，但分两层：<strong>Playbook 是编排层，不直接碰工具；它派发的 Worker 才是执行层</strong>，可以调用 tools、MCP，并按名字激活 skills。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>层</th><th>直接调 tools</th><th>直接调 MCP</th><th>使用 skills</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Playbook 脚本</strong></td><td>❌</td><td>❌</td><td>❌（只能 <code>worker(skill=...)</code> 点名）</td></tr>
+          <tr><td><strong>Playbook worker（Python）</strong></td><td>✅ colony tools − queen-only</td><td>✅ 受 <code>_enabled_mcp_tools</code> / 凭据过滤</td><td>✅ catalog 可见，按 task 文本激活</td></tr>
+          <tr><td><strong>Playbook worker（Go）</strong></td><td>✅ 同左</td><td>✅ <code>filterUnavailableMCPTools</code></td><td>✅ catalog + <code>skill_view</code> / <code>list_skills</code></td></tr>
+          <tr><td><strong>Queen</strong></td><td>✅</td><td>✅</td><td>✅</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Playbook 脚本能调用什么</h3>
+    <p>Python runner 的 <code>_namespace()</code> 只注入这些钩子：</p>
+<pre><code>{
+  "converge": self.converge,
+  "worker": self.worker,
+  "tracker_query": self.tracker_query,
+  "tracker_count": self.tracker_count,
+  "lane": self.lane,
+  "deadletter": self.deadletter,
+  "log": self.log,
+  "phase": self.phase,
+}</code></pre>
+    <p class="small">来源：<code>core/framework/host/playbook/runner.py:388-408</code>。</p>
+
+    <p>也就是说，脚本能：</p>
+    <ul>
+      <li>查 tracker（只读 SELECT）；</li>
+      <li>派发 worker（<code>await worker(...)</code>）；</li>
+      <li>用 <code>converge</code> 做收敛循环；</li>
+      <li>用 <code>lane</code> 限速、<code>deadletter</code> 记失败、<code>log/phase</code> 记进度。</li>
+    </ul>
+
+    <p>它<strong>没有</strong> <code>call_tool(...)</code>、<code>call_mcp(...)</code>、<code>use_skill(...)</code> 这类接口。Go 的 Python bridge（<code>internal/playbook/python_bootstrap.py</code>）暴露的也是同一组钩子；原生 JSON playbook 更窄，只有 <code>pending_sql</code>、<code>task</code>、<code>profile</code>、<code>skill</code>、<code>schema</code> 等字段。</p>
+
+    <div class="callout warn">
+      <p><strong>边界：</strong>Python 脚本是 <code>exec</code> 在进程内跑的，有完整标准库和已安装包，<strong>技术上</strong>可以 <code>import</code> 任何模块；但这不是契约。Go 侧 Python 桥是子进程，没有 colony 对象，所以不要把“直接 import 调工具”当成可移植能力。</p>
+    </div>
+
+    <h3>Playbook 派发的 Worker 能调用什么</h3>
+    <div class="split">
+      <div class="card">
+        <span class="tag">Python</span>
+        <h3>colony tools 减去 queen-only</h3>
+        <p><code>playbook_tools.py::_worker_tools</code> 取 <code>colony._tools</code>，去掉 <code>run_playbook</code>、<code>run_worker</code>、<code>list_playbook_runs</code>、<code>get_playbook_status</code>、<code>stop_playbook</code>，剩下的交给 worker。</p>
+        <p>MCP 工具在 colony 工具面里，受两层门控：<code>_enabled_mcp_tools is None</code> 时默认全允许，否则只保留名单内；<code>filterUnavailableMCPTools</code> 再按凭据可用性过滤。</p>
+      </div>
+      <div class="card warm">
+        <span class="tag">Go</span>
+        <h3>baseWorkerTools + 追加</h3>
+        <p><code>runtime.go::workerTools</code> 先 <code>filterUnavailableMCPTools(baseWorkerTools())</code>，再追加 worker tracker、<code>report_to_parent</code>、task 工具、<code>skill_view</code> / <code>list_skills</code>。</p>
+        <p><code>baseWorkerTools</code> 会去掉 <code>run_playbook</code> 和三个控制工具，防止 worker 递归。</p>
+      </div>
+    </div>
+
+<pre><code>// internal/colony/runtime.go::workerTools
+tools := r.filterUnavailableMCPTools(r.baseWorkerTools())
+tools = appendMissingToolDefs(tools, trackerToolDefs("worker")...)
+tools = appendMissingToolDefs(tools, agentloop.BuildReportToParentTool(...))
+tools = appendMissingToolDefs(tools, workerTaskToolDefs()...)
+tools = appendMissingToolDefs(tools, skills.SkillViewToolDef(), skills.ListSkillsToolDef())</code></pre>
+
+    <h3>Skills 的特殊之处：不是“调用”，是“激活”</h3>
+    <p><code>worker(skill=...)</code> 并不会执行一个 skill 函数。它只做一件事：</p>
+<pre><code>task_text = f"{task_text}\n\nFollow the '{skill}' skill."</code></pre>
+    <p class="small">来源：<code>runner.py:226-230</code>；Go 侧同形 <code>runner.go:310</code>、<code>python_bootstrap.py:435</code>。</p>
+
+    <p>真正的 skill 加载靠 worker 自己：</p>
+    <ul>
+      <li><strong>Python</strong>：worker 的 prompt 里带 colony skills catalog，按名字看到 skill；</li>
+      <li><strong>Go</strong>：worker 除 catalog 外，还显式有 <code>skill_view</code> 和 <code>list_skills</code> 工具，以及 <code>SkillDirs</code> 的 <code>view_file</code> 拦截器。</li>
+    </ul>
+    <p>所以准确说法是：<strong>playbook 通过 task 文本“点名” skill，worker 在 catalog 里读它并执行。</strong>不是 playbook 直接调用 skill。</p>
+
+    <h3>几个容易踩的边界</h3>
+    <ol>
+      <li><strong>不能递归</strong>：worker 被剥掉 <code>run_playbook</code> / <code>run_worker</code> / playbook 控制工具；fan-out 只能由 queen 发起。</li>
+      <li><strong>MCP 不是无条件可用</strong>：受 colony 的 MCP allowlist 和凭据过滤；没有 live 凭据的 provider，工具不会出现在 worker 面上。</li>
+      <li><strong><code>skill</code> 参数只改 task 文本</strong>：如果 worker 的 catalog 里没有这个 skill，它不会自动出现；skill 必须已经在 colony 的 skills 目录里。</li>
+      <li><strong>Python 脚本能 import 不等于可移植</strong>：Go 侧 Python 桥是子进程，只有 hooks；依赖内部对象的写法在 Go 下会断。</li>
+      <li><strong>原生 JSON playbook 更窄</strong>：没有 per-row 自定义逻辑，只能模板化 <code>task</code> + <code>data_columns</code>；要复杂逻辑就写 Python 脚本，或用 worker 执行。</li>
+    </ol>
+
+    <div class="thesis">
+      <p><strong>Playbook 是“编排层”，不直接碰工具；它派发的 worker 才是“执行层”，可以调用 tools、MCP，并按名字激活 skills。</strong></p>
+      <p>如果你要的是“在 playbook 脚本里直接调用某个 MCP 工具”，当前不支持；正确做法是 <code>await worker(task=..., skill=...)</code>，让 worker 去调用。</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="refs">
+      依据：<code>docs/key_concepts/runtime_spine.md</code>、<code>the_loop.md</code>、<code>colony.md</code>、<code>queen.md</code>、<code>worker_agent.md</code>、<code>coordination.md</code>、<code>contracts/invariants.json</code>、<code>docs/consistency-matrix.json</code>、<code>docs/playbook-spec.md</code>、<code>core/framework/host/playbook/runner.py</code>、<code>core/framework/tools/playbook_tools.py</code>、<code>core/framework/tools/tracker_tools.py</code>、<code>core/framework/host/tracker_db.py</code>、<code>core/framework/schemas/decision.py</code>、<code>core/framework/tracker/decision_tracker.py</code>、<code>core/framework/tracker/runtime_logger.py</code>、<code>core/framework/tracker/runtime_log_store.py</code>、<code>core/framework/tracker/llm_debug_logger.py</code>、<code>core/framework/host/stream_runtime.py</code>、<code>go_hive/go-hive/internal/playbook/runner.go</code>、<code>go_hive/go-hive/internal/playbook/python_bootstrap.py</code>、<code>go_hive/go-hive/internal/colony/playbook_tools.go</code>、<code>go_hive/go-hive/internal/tracker/tracker.go</code>、<code>go_hive/go-hive/internal/runtimelogs</code>、<code>go_hive/scripts/runtime_logs_diff.py</code>、<code>go_hive/README.md</code>。
+    </div>
+    <div>go_hive/docs/hive-ontology-20261129.html</div>
+  </footer>
+
+</div>
+</body>
+</html>

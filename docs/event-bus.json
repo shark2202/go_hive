@@ -1,0 +1,529 @@
+{
+ "schema": "hive-event-bus/1",
+ "generated_at": "2026-11-22 18:30 CST",
+ "baseline": "9cebd5a6",
+ "counts": {
+  "types_python": 77,
+  "types_go": 77,
+  "missing_in_go": [],
+  "extra_in_go": []
+ },
+ "groups": [
+  {
+   "name": "执行生命周期",
+   "members": [
+    {
+     "const": "EXECUTION_STARTED",
+     "value": "execution_started"
+    },
+    {
+     "const": "EXECUTION_COMPLETED",
+     "value": "execution_completed"
+    },
+    {
+     "const": "EXECUTION_FAILED",
+     "value": "execution_failed"
+    },
+    {
+     "const": "EXECUTION_PAUSED",
+     "value": "execution_paused"
+    },
+    {
+     "const": "EXECUTION_RESUMED",
+     "value": "execution_resumed"
+    },
+    {
+     "const": "EXECUTION_RESURRECTED",
+     "value": "execution_resurrected"
+    },
+    {
+     "const": "PAYMENT_REQUIRED",
+     "value": "payment_required"
+    }
+   ]
+  },
+  {
+   "name": "状态 / 目标",
+   "members": [
+    {
+     "const": "STATE_CHANGED",
+     "value": "state_changed"
+    },
+    {
+     "const": "STATE_CONFLICT",
+     "value": "state_conflict"
+    },
+    {
+     "const": "GOAL_PROGRESS",
+     "value": "goal_progress"
+    },
+    {
+     "const": "GOAL_ACHIEVED",
+     "value": "goal_achieved"
+    },
+    {
+     "const": "CONSTRAINT_VIOLATION",
+     "value": "constraint_violation"
+    }
+   ]
+  },
+  {
+   "name": "流 / 节点循环",
+   "members": [
+    {
+     "const": "STREAM_STARTED",
+     "value": "stream_started"
+    },
+    {
+     "const": "STREAM_STOPPED",
+     "value": "stream_stopped"
+    },
+    {
+     "const": "NODE_LOOP_STARTED",
+     "value": "node_loop_started"
+    },
+    {
+     "const": "NODE_LOOP_ITERATION",
+     "value": "node_loop_iteration"
+    },
+    {
+     "const": "NODE_LOOP_COMPLETED",
+     "value": "node_loop_completed"
+    }
+   ]
+  },
+  {
+   "name": "LLM 输出与工具",
+   "members": [
+    {
+     "const": "LLM_TEXT_DELTA",
+     "value": "llm_text_delta"
+    },
+    {
+     "const": "LLM_REASONING_DELTA",
+     "value": "llm_reasoning_delta"
+    },
+    {
+     "const": "LLM_TURN_COMPLETE",
+     "value": "llm_turn_complete"
+    },
+    {
+     "const": "TOOL_CALL_STARTED",
+     "value": "tool_call_started"
+    },
+    {
+     "const": "TOOL_CALL_COMPLETED",
+     "value": "tool_call_completed"
+    },
+    {
+     "const": "TOOL_CALL_REPLAY_DETECTED",
+     "value": "tool_call_replay_detected"
+    }
+   ]
+  },
+  {
+   "name": "客户端交互 / 人机确认",
+   "members": [
+    {
+     "const": "CLIENT_OUTPUT_DELTA",
+     "value": "client_output_delta"
+    },
+    {
+     "const": "CLIENT_REASONING",
+     "value": "client_reasoning"
+    },
+    {
+     "const": "CLIENT_INPUT_REQUESTED",
+     "value": "client_input_requested"
+    },
+    {
+     "const": "CLIENT_INPUT_RECEIVED",
+     "value": "client_input_received"
+    },
+    {
+     "const": "CLIENT_INPUT_COMMITTED",
+     "value": "client_input_committed"
+    },
+    {
+     "const": "CLIENT_CREDENTIAL_FORM_REQUESTED",
+     "value": "client_credential_form_requested"
+    },
+    {
+     "const": "CREDENTIALS_REQUIRED",
+     "value": "credentials_required"
+    },
+    {
+     "const": "SKILL_INSTALL_REQUESTED",
+     "value": "skill_install_requested"
+    },
+    {
+     "const": "SKILL_INSTALL_DECIDED",
+     "value": "skill_install_decided"
+    },
+    {
+     "const": "COLONY_SUGGESTION_REQUESTED",
+     "value": "colony_suggestion_requested"
+    }
+   ]
+  },
+  {
+   "name": "诊断 / 判定 / 卡死",
+   "members": [
+    {
+     "const": "NODE_INTERNAL_OUTPUT",
+     "value": "node_internal_output"
+    },
+    {
+     "const": "NODE_INPUT_BLOCKED",
+     "value": "node_input_blocked"
+    },
+    {
+     "const": "NODE_STALLED",
+     "value": "node_stalled"
+    },
+    {
+     "const": "NODE_TOOL_DOOM_LOOP",
+     "value": "node_tool_doom_loop"
+    },
+    {
+     "const": "JUDGE_VERDICT",
+     "value": "judge_verdict"
+    },
+    {
+     "const": "NODE_RETRY",
+     "value": "node_retry"
+    },
+    {
+     "const": "STREAM_TTFT_EXCEEDED",
+     "value": "stream_ttft_exceeded"
+    },
+    {
+     "const": "STREAM_INACTIVE",
+     "value": "stream_inactive"
+    },
+    {
+     "const": "STREAM_NUDGE_SENT",
+     "value": "stream_nudge_sent"
+    },
+    {
+     "const": "LOOP_STATE_CHANGED",
+     "value": "loop_state_changed"
+    },
+    {
+     "const": "REMINDER_INJECTED",
+     "value": "reminder_injected"
+    }
+   ]
+  },
+  {
+   "name": "Worker / Colony / Queen",
+   "members": [
+    {
+     "const": "WORKER_COMPLETED",
+     "value": "worker_completed"
+    },
+    {
+     "const": "WORKER_FAILED",
+     "value": "worker_failed"
+    },
+    {
+     "const": "WORKER_COLONY_LOADED",
+     "value": "worker_colony_loaded"
+    },
+    {
+     "const": "COLONY_CREATED",
+     "value": "colony_created"
+    },
+    {
+     "const": "SUBAGENT_REPORT",
+     "value": "subagent_report"
+    },
+    {
+     "const": "QUEEN_PHASE_CHANGED",
+     "value": "queen_phase_changed"
+    },
+    {
+     "const": "QUEEN_IDENTITY_SELECTED",
+     "value": "queen_identity_selected"
+    },
+    {
+     "const": "SESSION_FORKED",
+     "value": "session_forked"
+    },
+    {
+     "const": "SESSION_TITLE_UPDATED",
+     "value": "session_title_updated"
+    }
+   ]
+  },
+  {
+   "name": "上下文管理",
+   "members": [
+    {
+     "const": "CONTEXT_COMPACTION_STARTED",
+     "value": "context_compaction_started"
+    },
+    {
+     "const": "CONTEXT_COMPACTED",
+     "value": "context_compacted"
+    },
+    {
+     "const": "CONTEXT_USAGE_UPDATED",
+     "value": "context_usage_updated"
+    }
+   ]
+  },
+  {
+   "name": "触发 / 外部事件",
+   "members": [
+    {
+     "const": "WEBHOOK_RECEIVED",
+     "value": "webhook_received"
+    },
+    {
+     "const": "TRIGGER_AVAILABLE",
+     "value": "trigger_available"
+    },
+    {
+     "const": "TRIGGER_ACTIVATED",
+     "value": "trigger_activated"
+    },
+    {
+     "const": "TRIGGER_DEACTIVATED",
+     "value": "trigger_deactivated"
+    },
+    {
+     "const": "TRIGGER_FIRED",
+     "value": "trigger_fired"
+    },
+    {
+     "const": "TRIGGER_REMOVED",
+     "value": "trigger_removed"
+    },
+    {
+     "const": "TRIGGER_UPDATED",
+     "value": "trigger_updated"
+    },
+    {
+     "const": "MISSED_TRIGGERS",
+     "value": "missed_triggers"
+    }
+   ]
+  },
+  {
+   "name": "任务计划",
+   "members": [
+    {
+     "const": "TASK_CREATED",
+     "value": "task_created"
+    },
+    {
+     "const": "TASK_UPDATED",
+     "value": "task_updated"
+    },
+    {
+     "const": "TASK_DELETED",
+     "value": "task_deleted"
+    },
+    {
+     "const": "TASK_LIST_RESET",
+     "value": "task_list_reset"
+    },
+    {
+     "const": "TASK_LIST_REATTACH_MISMATCH",
+     "value": "task_list_reattach_mismatch"
+    }
+   ]
+  },
+  {
+   "name": "快照 / 自定义",
+   "members": [
+    {
+     "const": "SESSION_SNAPSHOT",
+     "value": "session_snapshot"
+    },
+    {
+     "const": "CUSTOM",
+     "value": "custom"
+    }
+   ]
+  },
+  {
+   "name": "升级",
+   "members": [
+    {
+     "const": "ESCALATION_REQUESTED",
+     "value": "escalation_requested"
+    }
+   ]
+  },
+  {
+   "name": "全局 app 事件",
+   "members": [
+    {
+     "const": "CREDENTIAL_PROVIDER_CONNECTED",
+     "value": "credential_provider_connected"
+    },
+    {
+     "const": "CREDENTIAL_PROVIDER_DISCONNECTED",
+     "value": "credential_provider_disconnected"
+    },
+    {
+     "const": "TOOL_CATALOG_REFRESHED",
+     "value": "tool_catalog_refreshed"
+    },
+    {
+     "const": "TOOLS_CONFIG_CHANGED",
+     "value": "tools_config_changed"
+    },
+    {
+     "const": "CRM_CHANGED",
+     "value": "crm_changed"
+    }
+   ]
+  }
+ ],
+ "ungrouped": [],
+ "consumers": [
+  {
+   "name": "会话 SSE 实时流",
+   "where": "server/routes_events.py:304",
+   "purpose": "subscribe 全量/过滤后写入每客户端 Queue(1000)"
+  },
+  {
+   "name": "会话 SSE 回放",
+   "where": "server/routes_events.py:390",
+   "purpose": "按 seq 重放环缓冲中可见聊天/工具/任务子集，先注 SESSION_SNAPSHOT"
+  },
+  {
+   "name": "全局 SSE",
+   "where": "server/routes_events.py:533",
+   "purpose": "/api/events/global：凭据/工具目录/CRM 等 app 级刷新"
+  },
+  {
+   "name": "colony 调度器",
+   "where": "host/colony_runtime.py:1281",
+   "purpose": "SUBAGENT_REPORT → drain 待办队列（worker 终态自动排下一单）"
+  },
+  {
+   "name": "wait_worker_reports",
+   "where": "host/colony_runtime.py:2191",
+   "purpose": "临时订阅 SUBAGENT_REPORT，按 worker_id 收敛结果"
+  },
+  {
+   "name": "Queen timeline",
+   "where": "agents/queen/timeline.py:420",
+   "purpose": "订阅 LLM_TURN_COMPLETE 抽日期事实"
+  },
+  {
+   "name": "Queen reflection",
+   "where": "agents/queen/reflection_agent.py:1010",
+   "purpose": "订阅轮次/工具事件触发反思笔记"
+  },
+  {
+   "name": "会话标题",
+   "where": "server/session_titles.py:141",
+   "purpose": "订阅 CLIENT_OUTPUT_DELTA 生成标题"
+  },
+  {
+   "name": "Webhook 触发器",
+   "where": "tools/queen_lifecycle_tools.py:963",
+   "purpose": "WEBHOOK_RECEIVED + filter_stream=trigger_id → 注入女王回合"
+  },
+  {
+   "name": "Sentinel 在场判断",
+   "where": "server/routes_events.py:311",
+   "purpose": "sse_client_count：有人看时才不必升级到消息渠道"
+  }
+ ],
+ "boundaries": [
+  {
+   "title": "进程内，不是网络总线",
+   "detail": "asyncio pub/sub；跨机不可用。对外只经 SSE（/api/sessions/{id}/events、/api/events/global）与 events/history。"
+  },
+  {
+   "title": "有界环缓冲",
+   "detail": "每会话默认 max_history=1000，全局 200；老事件被丢弃，回放不是无限历史。"
+  },
+  {
+   "title": "best-effort 扇出",
+   "detail": "handler 并发上限 10、单 handler 15s 超时；异常只记日志。慢订阅者最多拖 publisher 15s。"
+  },
+  {
+   "title": "SSE 队列会丢",
+   "detail": "每客户端 Queue(1000)；关键事件满则断开重同步，非关键事件满则丢弃（前端靠快照兜底）。"
+  },
+  {
+   "title": "日志不是账本",
+   "detail": "events.jsonl 会裁掉 full_request 等重诊断字段；业务真相在 tracker / tasks.json / conversation parts。"
+  },
+  {
+   "title": "worker 碎屑默认不上行",
+   "detail": "女王 SSE 只带 worker 的 meta（start/progress/finish）；看某个 worker 要 ?watch=worker:<id>。"
+  }
+ ],
+ "jobs": [
+  {
+   "job": "解耦",
+   "detail": "生产者（AgentLoop / colony / sentinel / trigger）只发布，不知道消费者是谁；消费者（SSE / 调度器 / 标题 / 反思）各自订阅。"
+  },
+  {
+   "job": "控制信号",
+   "detail": "不只是遥测：SUBAGENT_REPORT 驱动调度与等待；WEBHOOK_RECEIVED 驱动触发器；CLIENT_INPUT_REQUESTED 解锁输入；LOOP_STATE_CHANGED 是 UI 权威状态。"
+  },
+  {
+   "job": "可重放 / 可审计",
+   "detail": "seq + 环缓冲 + events.jsonl + events/history 支撑刷新、重连、冷恢复与事后取证。"
+  },
+  {
+   "job": "多消费者扇出",
+   "detail": "同一条事件同时喂前端、调度、标题、记忆反思，不需要彼此知道。"
+  }
+ ],
+ "separation": [
+  {
+   "mechanism": "Event Bus",
+   "nature": "瞬时信号：发生了什么、现在该注意什么",
+   "storage": "内存环缓冲 + events.jsonl（诊断/回放）"
+  },
+  {
+   "mechanism": "Tracker",
+   "nature": "持久事实：每个工作单元一行、结果可查",
+   "storage": "tracker.db"
+  },
+  {
+   "mechanism": "Plan",
+   "nature": "意图：要做什么、做到哪一步",
+   "storage": "tasks.json"
+  },
+  {
+   "mechanism": "Reminder Hub",
+   "nature": "注意力：在固定时点注入短建议",
+   "storage": "注入对话，不落盘"
+  },
+  {
+   "mechanism": "Trigger",
+   "nature": "外部唤醒：定时 / webhook",
+   "storage": "colony triggers.json"
+  },
+  {
+   "mechanism": "Sentinel",
+   "nature": "停车决策：催办 / 收工 / 升级给人",
+   "storage": "escalations/*.json"
+  }
+ ],
+ "surfaces": [
+  "GET /api/sessions/{session_id}/events",
+  "GET /api/sessions/{session_id}/events/history",
+  "GET /api/events/global"
+ ],
+ "go_files": [
+  "internal/eventbus/bus.go",
+  "internal/eventbus/emit.go",
+  "internal/eventbus/event_type.go",
+  "internal/eventbus/event_log.go",
+  "internal/eventbus/global.go",
+  "internal/eventbus/snapshot.go",
+  "internal/eventbus/events_policy.go"
+ ]
+}

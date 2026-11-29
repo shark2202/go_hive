@@ -52,7 +52,7 @@ go_hive/
 ├── TIME_POLICY.json           # 时间治理策略（预算/上限/停止规则）
 ├── TIME_REPORT.md             # 六维裁决报告
 ├── QA_REPORT.md / QC_REPORT.md
-├── watchdog.log / ALERTS.md   # 看门狗日志与告警
+├── WATCHDOG_ALERTS.log / WATCHDOG_REPORT.md   # 看门狗告警与汇报
 ├── scripts/
 │   ├── check_parity.sh        # parity 注解门禁
 │   ├── checkpoint.sh          # 检查点台账（路由/测试/工具/parity 计数）
@@ -62,8 +62,7 @@ go_hive/
 │   ├── qc_check.py            # QC 结果检验（制品 / cgo / 口径 / 回归）
 │   ├── timegov.py             # 时间治理六维裁决
 │   ├── timegov_record.sh      # 独立时间记录器（常驻）
-│   ├── watchdog_loop.sh       # 独立看门狗（常驻，异常告警）
-│   └── watchdog.sh            # 单次状态快照
+│   ├── watchdog_report.sh     # 常驻看门狗（每 5 分钟采样，异常告警+汇报）
 ├── .github/workflows/go.yml   # CI（评审后并入根 .github）
 └── go-hive/
     ├── go.mod
@@ -204,6 +203,7 @@ P0 集成后（2026-11-18）整树 `make ci` 实测退出码 0：`fmt-check`、`
 | [docs/budgets.html](docs/budgets.html) | Budget 参考：迭代/工具/上下文/时间/成本五层预算，三档 profile、自适应 colony、优先级与生命周期 |
 | [docs/playbook-primitives.html](docs/playbook-primitives.html) | Playbook 原语：8 个运行时原语、worker/converge/lane 选项、工具与生命周期面、Go 原生 JSON 子集与语义边界 |
 | [docs/hive-architecture.html](docs/hive-architecture.html) | Hive 设计与实现总览：一个 AgentLoop 原语、Queen/Worker/Colony、四块共享基底、Memory/Soul/Skills、Python 参考与 Go 移植 |
+| [docs/distributed-hive.md](docs/distributed-hive.md) | 并联 / 串联设计草案：单机耦合点清单、四个可插拔 seam（Runner/TrackerStore/EventSink/ColonyLease）、远程 worker 与 handoff 串联路线、安全边界与验证实验 |
 | [docs/cwd-root-inventory.html](docs/cwd-root-inventory.html) | 路径根（serve/session/queen/colony/worker cwd）与沙盒现状：使用点、Python/Go 差异、workspace 绑定约束 |
 | [docs/llm-wiki-spec.html](docs/llm-wiki-spec.html) | LLM-Wiki 研究/规范/移植设计：论文方法、实验结果、批判、Wiki 一等实体与 Binding、工具面、wiki-spec-v1、生命周期与 go_hive 落地 |
 | [docs/tracker-report-internals.html](docs/tracker-report-internals.html) | Tracker / Report 原语：`tracker_query`、`tracker_upsert`、`report_to_parent` 的角色边界、数据模型、执行路径、端到端流程、并发/失败/安全与多 Queen 差距 |

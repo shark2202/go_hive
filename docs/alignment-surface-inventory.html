@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对齐面清单：元素 × 范围 × 三层判定</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:980px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6} h4{font-size:13.5px;margin:18px 0 6px;color:#b9c7d6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:19px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2)}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;text-align:right} code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px} .missing{color:#f2a3a3}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e9d0}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:760px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style></head><body><div class="wrap">
+
+<header>
+<div class="eyebrow">Alignment Surface Inventory</div>
+<h1>对齐面清单：<span>元素 × 范围 × 三层判定</span></h1>
+<p class="lede">回答一个问题：<b>除了「agent loop / colony / queen / worker / goal / task / plan / tracker / memory / soul / park / reminder / playbook / skill / mcp / stall check / nudge / sentinel」这 18 项之外，hive 还有哪些元素与范围需要一致？</b> 做法是把 Go 的 <b>53 个 internal 包</b>与 Python 的 <b>23 个子包 + 5 个 tools/src 子包</b>做 1:1 归属，再用「值层 / 类型层 / 产物层」三层判定每一项到底对没对。</p>
+<div class="meta">
+<span>落盘：<b>2026-11-22</b></span>
+<span>Go：<b>1.0.26-go.1 · 53 个 internal 包</b></span>
+<span>Python：<b>23 个子包 + tools/src 5 个</b></span>
+<span>口径：<b>源码实测 &gt; 文档 &gt; 未核</b></span>
+</div>
+<div class="toc">
+<a href="#how">00 怎么读</a><a href="#own">01 你的 18 项</a><a href="#b1">02 八层器官</a><a href="#b2">03 平台运维面</a><a href="#b3">04 Go-only 基础设施</a><a href="#b4">05 Python-only 缺口</a><a href="#scopes">06 14 个范围</a><a href="#three">07 三层判定</a><a href="#todo">08 优先级</a><a href="#verify">09 复验与边界</a>
+</div>
+</header>
+
+<section id="how"><h2><span class="num">00</span>怎么读</h2>
+<div class="callout info"><b>判定口径：</b>「<b>值层</b>」= 枚举值/常量/阈值/白名单/排序/动作语义是否逐个相同；「<b>类型层</b>」= Go 侧是否有<b>具名类型</b>承载该闭集（有类型才能被门禁断言）；「<b>产物层</b>」= 落盘格式与子树覆盖是否互通。<b>三层不是同一个问题</b>——本页最大的发现就是它们结论相反。</div>
+<div class="tablewrap"><table><thead><tr><th style="width:20%">证据级别</th><th>含义</th></tr></thead><tbody>
+<tr><td><span class="pill ok">源码实测</span></td><td>本机 grep / 逐值比对 / 逐段读实现（附命中行号或计数）</td></tr>
+<tr><td><span class="pill info">存在性</span></td><td>只确认了对端有对应包/文件，未逐语义比对</td></tr>
+<tr><td><span class="pill warn">文档</span></td><td>引用仓库文档或 Go doc 注释自述</td></tr>
+<tr><td><span class="pill bad">未核</span></td><td>明确列出，不当成已对齐</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="own"><h2><span class="num">01</span>你的 18 项 → Go 侧契约形态</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:16%">你的项</th><th style="width:26%">Go 落地</th><th style="width:40%">是否有具名闭集类型</th><th>状态</th></tr></thead><tbody>
+<tr><td>agent loop</td><td><code>internal/agentloop</code>（40 文件）</td><td><code>ParkReason</code>(11) ✅ <code>LoopActivity</code>(3) ✅ <b><code>InterruptCause</code>(3) ❌ 散在 3 个包</b></td><td><span class="pill warn">2 真缺口</span></td></tr>
+<tr><td>colony runtime</td><td><code>internal/colony</code></td><td><code>WorkerStatus</code>(6) ✅ · <code>RunPhase</code>(6) ⚠️ 裸常量</td><td><span class="pill ok">值同</span></td></tr>
+<tr><td>queen</td><td><code>internal/queen</code> + <code>internal/soul</code></td><td>13 个档案 YAML <b>逐字节相同</b></td><td><span class="pill ok">✅</span></td></tr>
+<tr><td>worker</td><td><code>internal/colony</code> + <code>internal/cli</code></td><td><code>WorkerStatus</code>(6) ✅；<code>WorkerLifecycle</code>(4) 属图引擎 out_of_scope</td><td><span class="pill ok">✅</span></td></tr>
+<tr><td>goal</td><td><code>schemas/goal.go</code> + <code>colony/goal_{outcome,eval}.go</code></td><td><code>GoalStatus</code>(6) ✅</td><td><span class="pill ok">✅</span></td></tr>
+<tr><td>task</td><td><code>internal/tasks</code></td><td><code>TaskStatus</code>(5) ✅；<b><code>ClaimResult.Kind</code>(5) ⚠️ 裸 string</b></td><td><span class="pill warn">类型缺</span></td></tr>
+<tr><td>plan</td><td><code>internal/tasks</code>（tasks.json）</td><td>⚠️ 无类型</td><td><span class="pill warn">仅存在</span></td></tr>
+<tr><td>tracker</td><td><code>internal/tracker</code></td><td>schema v3 DDL <b>逐行一致</b>（<code>_tracker_registry</code> / <code>_tracker_changes</code> / 剪枝 SQL）</td><td><span class="pill ok">✅</span></td></tr>
+<tr><td>memory</td><td><code>internal/memory</code>（11 文件）</td><td><code>Author</code>(3) ⚠️ 裸 string</td><td><span class="pill warn">类型缺</span></td></tr>
+<tr><td>soul</td><td><code>internal/soul</code>（7 文件 / 4,317 行）</td><td><code>SoulEdit.op</code>(3) ⚠️ 裸 string</td><td><span class="pill warn">类型缺</span></td></tr>
+<tr><td>park</td><td><code>agentloop/park_reason.go</code></td><td>✅ 11/11 逐值 + 三视图（<code>is_external_wait</code>/<code>is_silent_park</code>/<code>is_broken</code>）+ <code>activity</code> 映射</td><td><span class="pill ok">✅</span></td></tr>
+<tr><td>reminder</td><td><code>agentloop/reminder_hub.go</code> + 各源</td><td><code>ReminderPoint</code>(9) ✅；<b><code>Placement</code>(2) ❌ Go 无</b></td><td><span class="pill bad">1 真缺口</span></td></tr>
+<tr><td>playbook</td><td><code>internal/playbook</code></td><td>无类型（自由脚本 + Go 独有 <code>.play.json</code>）</td><td><span class="pill warn">见 D1</span></td></tr>
+<tr><td>skill</td><td><code>internal/skills</code>（9,834 行）</td><td><code>SkillScope</code>(3) ✅ <code>TrustStatus</code>(3) ✅ <code>Provenance</code>(8) ✅ <code>SkillErrorCode</code>(7) ✅</td><td><span class="pill ok">✅</span></td></tr>
+<tr><td>mcp</td><td><code>internal/mcpregistry</code> + <code>tools/mcp*.go</code></td><td><b><code>MCPErrorCode</code>(7) ❌ Go 无同名类型</b></td><td><span class="pill bad">1 缺</span></td></tr>
+<tr><td>stall check</td><td><code>server/stall_check.go</code></td><td>REMINDER 文案<b>逐字一致</b></td><td><span class="pill ok">✅</span></td></tr>
+<tr><td>nudge</td><td><code>idle_nudge.go</code> + <code>colony_parallel_nudge.go</code></td><td>⚠️ <b>触发条件已过期</b>（<code>browser_</code> 前缀只剩 <code>browser_setup</code>）</td><td><span class="pill bad">L1</span></td></tr>
+<tr><td>sentinel</td><td><code>internal/sentinel</code>（11 文件）</td><td>8/8 模块同名</td><td><span class="pill ok">✅</span></td></tr>
+</tbody></table></div>
+<div class="callout bad"><b>结论：18 项全部存在；但 6 项的闭集是"值在类型不在"（task/plan/memory/soul/colony/nudge），2 项真缺（<code>InterruptCause</code> / <code>Placement</code>），1 项类型缺（<code>MCPErrorCode</code>）。</b></div>
+</section>
+
+<section id="b1"><h2><span class="num">02</span>清单外的元素 · B1：八层内的"器官"（21 个，需要一致）</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:22%">元素</th><th style="width:30%">Python</th><th style="width:28%">Go</th><th>备注</th></tr></thead><tbody>
+<tr><td><b>Turn（回合）</b></td><td><code>agent_loop.py</code></td><td><code>agentloop/loop.go</code></td><td>「无工具即 park」是行为契约</td></tr>
+<tr><td><b>上下文压缩</b></td><td><code>internals/compaction.py</code>（903 行）</td><td><code>agentloop/compaction.go</code></td><td>顺序与阈值都是契约</td></tr>
+<tr><td><b>大结果外置</b></td><td><code>internals/tool_result_handler.py</code></td><td><code>agentloop/tool_result_spillover.go</code></td><td>阈值 + 预览 + 检索提示</td></tr>
+<tr><td><b>cursor 落盘 / 冷恢复</b></td><td><code>internals/cursor_persistence.py</code></td><td><code>agentloop/store.go</code></td><td>重启从 cursor 精确续跑</td></tr>
+<tr><td><b>judge 流水线（4 级）</b></td><td><code>internals/judge_pipeline.py</code></td><td><code>agentloop/{judge,llm_judge,loop_judge}.go</code></td><td><b>Go 缺 L0 短路 + L2 output-key 门</b></td></tr>
+<tr><td><b>tool tiers / search_tools</b></td><td><code>tools/tool_tiers.py</code></td><td><code>tools/tier_defaults.go</code></td><td><b>常开层 + 可搜索层</b>（不是"工具"本身）</td></tr>
+<tr><td><b>Session（server 侧容器）</b></td><td><code>server/session_manager.py</code></td><td><code>server/session.go</code> + <code>internal/session</code></td><td>DM / colony 两种住所 · 承载 EventBus + LLM + 目录</td></tr>
+<tr><td><b>ColonyBinding</b></td><td><code>host/colony_binding.py</code></td><td><code>tracker/binding.go</code></td><td>不可变 {name, dir, tracker_db}；无它拒绝运行</td></tr>
+<tr><td><b>WorkerProfile</b></td><td><code>host/worker_profiles.py</code></td><td><code>server/routes_colony_workers.go</code></td><td>可复用 worker 规格</td></tr>
+<tr><td><b>overseer / persistent worker</b></td><td><code>host/worker.py</code> + <code>colony_runtime.py</code></td><td><code>colony/runtime.go</code> + <code>overseer_*.go</code></td><td>常驻模式，inject 收用户消息</td></tr>
+<tr><td><b>Trigger（三种）</b></td><td><code>host/{triggers,webhook_server}.py</code></td><td><code>internal/triggers</code> + <code>server/trigger_runtime.go</code></td><td><b>timer / webhook / missed-fire 补跑</b></td></tr>
+<tr><td><b>Escalation 存取与回复</b></td><td><code>sentinel/{store,listeners}.py</code></td><td><code>sentinel/{store,listeners}.go</code></td><td>升级落盘 + token 路由 + 人类回复恢复</td></tr>
+<tr><td><b>recall index</b></td><td><code>tools/src/memory_tools/turn_index.py</code>（SQLite 倒排）</td><td><code>memory/recall_index.go</code>（JSON）</td><td><b>打分已对齐，产物不互通</b>（见 §07 产物层）</td></tr>
+<tr><td><b>timeline / memory_log</b></td><td><code>agents/queen/{timeline,memory_log}.py</code></td><td><code>memory/{timeline,memory_log}.go</code></td><td>log.jsonl 变更日志 + owner 守卫</td></tr>
+<tr><td><b>SSE / live transcript</b></td><td><code>server/sse.py</code></td><td><code>server/chat_stream.go</code> + <code>eventbus/snapshot.go</code></td><td>8 种流事件 <b>8/8 对齐</b>（<code>AllStreamEventTypes()</code>）</td></tr>
+<tr><td><b>event log（events.jsonl）</b></td><td><code>host/event_log.py</code></td><td><code>eventbus/</code></td><td>回放 / 审计</td></tr>
+<tr><td><b>events policy</b></td><td><code>host/events_policy.py</code></td><td><code>eventbus/</code></td><td>事件过滤/裁剪策略</td></tr>
+<tr><td><b>Tool budget</b></td><td><code>internals/types.py</code></td><td><code>agentloop/loop_config.go</code></td><td>30/90/200 + 软检查点</td></tr>
+<tr><td><b>limits</b></td><td><code>internals/types.py</code></td><td><code>agentloop/context_limits.go</code></td><td>迭代/超时/成本/并发</td></tr>
+<tr><td><b>Agent runner</b>（Claude Code queen + queen mail）</td><td><code>server/{claude_code_queens,queen_mail*}.py</code></td><td><code>internal/claudecode</code> + <code>internal/queenmail</code></td><td>两条独立运行器 + 一封信件协议（含 MCP 面）</td></tr>
+<tr><td><b>agents/discovery</b></td><td><code>agents/discovery.py</code></td><td><code>internal/agents</code></td><td>框架 agent 发现面</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="b2"><h2><span class="num">03</span>清单外的元素 · B2：平台与运维面（16 个，需要一致）</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:24%">元素</th><th style="width:28%">Python</th><th style="width:26%">Go</th><th>核实</th></tr></thead><tbody>
+<tr><td><b>Pipeline 中间件（7 stage）</b></td><td><code>pipeline/</code>（787 行 / 12 文件）</td><td><code>internal/pipeline</code>（2,686 行）</td><td><span class="pill ok">7/7 stage + 7/7 order 逐值一致</span></td></tr>
+<tr><td><b>janitor / retention</b></td><td><code>maintenance/</code>（1,834 行）</td><td><code>internal/maintenance</code>（4,212 行）</td><td><span class="pill ok">13 默认值 + 3 常量 + 3 白名单全同</span></td></tr>
+<tr><td><b>runtime logs 三级</b></td><td><code>observability/logging.py</code></td><td><code>internal/runtimelogs</code>（doc: <i>"ports the three-level runtime logging system: L1…"</i>）</td><td><span class="pill info">存在性</span></td></tr>
+<tr><td><b>迁移链</b></td><td><code>storage/</code>（2,279 行 / 9 文件）</td><td><code>storage/migrate_{v2,v3,colony_sessions}.go</code></td><td><span class="pill warn">只核文件名，未核判定条件</span></td></tr>
+<tr><td><b>Credentials</b>（Fernet / hive-cred / OAuth2 / 115 specs）</td><td><code>credentials/</code>（7,922 行 / 25 文件）</td><td><code>internal/credentials</code></td><td><span class="pill warn">TokenPlacement(4) ✅；刷新路径未核</span></td></tr>
+<tr><td><b>附件 / 多模态 / vision fallback</b></td><td><code>internals/vision_fallback.py</code>、<code>conversation.py</code></td><td><code>internal/attachments</code> + <code>internal/visionfallback</code></td><td><span class="pill info">存在性</span></td></tr>
+<tr><td><b>chart</b></td><td><code>tools/src/chart_tools/</code>（1,060 行）</td><td><code>internal/charts</code>（doc: <i>"libraries are copied <b>verbatim</b> from the upstream tree"</i>）</td><td><span class="pill ok">逐字声称</span></td></tr>
+<tr><td><b>Global DB</b></td><td><code>global_db/</code>（713 行）</td><td><code>internal/globaldb</code></td><td><span class="pill info">库已接 server；CLI 面缺</span></td></tr>
+<tr><td><b>社交平台限流器</b></td><td>在 <code>tools/src/aden_tools</code> 集成里</td><td><code>internal/ratelimit</code>（<b>Go 提成独立包</b>）</td><td><span class="pill info">四层限额 + 停用判定</span></td></tr>
+<tr><td><b>runtime health</b></td><td><code>host/runtime_health.py</code></td><td><code>internal/runtimehealth</code></td><td><span class="pill info">存在性</span></td></tr>
+<tr><td><b>session report</b></td><td><code>server/_session_report.py</code></td><td><code>internal/sessionreport</code></td><td><span class="pill info">存在性</span></td></tr>
+<tr><td><b>LLM judge</b></td><td><code>testing/llm_judge.py</code></td><td><code>internal/llmjudge</code></td><td><span class="pill info">存在性</span></td></tr>
+<tr><td><b>janitor CLI / debugger</b></td><td><code>maintenance/cli.py</code>、<code>debugger/</code></td><td><code>internal/cli</code>（janitor 2 子命令 + debugger）</td><td><span class="pill info">存在性</span></td></tr>
+<tr><td><b>exports 基准</b></td><td>repo / CWD 相对</td><td><code>server/storage_startup.go</code>（<code>$HIVE_HOME</code> 相对）</td><td><span class="pill bad">D4 未拍板</span></td></tr>
+<tr><td><b>slot / release / install / upgrade</b></td><td>无（Python 是 pip 包）</td><td><code>internal/release</code> + <code>scripts/release*.sh</code> + <code>dist/slots/</code></td><td><span class="pill info">Go 独有的一整套分发面</span></td></tr>
+<tr><td><b>frontend / i18n / desktop</b></td><td><code>core/frontend/</code></td><td>内嵌 <code>frontend/dist</code> + <code>hivehome</code> 的 <code>desktop</code></td><td><span class="pill info">appearance 的 frontend 维</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="b3"><h2><span class="num">04</span>清单外的元素 · B3：<b>Go-only 的"移植基础设施"</b>（10 个，不适用一致）</h2>
+<div class="callout"><b>这一类是我这轮才看清的：Go 为了对齐 Python 而自己长出来的层，Python 侧没有对应物。</b>所以「是否需要一致」对它们不成立——但它们必须满足一条：<b>不改变对外可观测行为</b>。它们的存在本身就是证据：Go 移植需要额外的对齐工具。</div>
+<div class="tablewrap"><table><thead><tr><th style="width:18%">包</th><th>doc 注释自述（决定它为什么存在）</th></tr></thead><tbody>
+<tr><td><code>arghelp</code></td><td><i>"renders command help pages in <b>argparse's layout</b>"</i></td></tr>
+<tr><td><code>envcontract</code></td><td><i>"carries the <b>report-only guard</b> for the frozen [env config]"</i></td></tr>
+<tr><td><code>pyenv</code></td><td><i>"parses environment overrides with the <b>Python semantics</b>"</i></td></tr>
+<tr><td><code>hiveclock</code></td><td><i>"the seam a benchmark harness uses to <b>freeze the clock</b>"</i></td></tr>
+<tr><td><code>toolgolden</code></td><td><i>"<b>canonicalises tool result text so the two runtimes can</b> [compare]"</i></td></tr>
+<tr><td><code>resources</code></td><td><i>"System-memory probe for macOS <b>without cgo/psutil</b>"</i></td></tr>
+<tr><td><code>quality</code></td><td><i>"the repository's <b>static quality gates</b>"</i></td></tr>
+<tr><td><code>platform</code></td><td>终端 / PTY 层（purego，无 cgo）</td></tr>
+<tr><td><code>atomicfs</code></td><td>原子写（替代 Python 的 <code>utils/io.py::atomic_write</code>）</td></tr>
+<tr><td><code>version</code> · <code>longmemeval</code></td><td>版本串 / 评测数据集加载</td></tr>
+</tbody></table></div>
+<div class="callout info"><b>读法提示：</b>看到这 10 个包时不要问"Python 对应哪个"——答案是"没有"。要问的是：「它的行为会不会泄漏到用户可见面」。例如 <code>arghelp</code> 必须复刻 argparse 版面，<code>pyenv</code> 必须复刻 Python 的 env 语义（否则同一份 <code>HIVE_*</code> 两边解析不同）。</div>
+</section>
+
+<section id="b4"><h2><span class="num">05</span>清单外的元素 · B4：Python-only 真缺口（需要一致或裁决）</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:34%">元素</th><th style="width:20%">性质</th><th>裁决方向</th></tr></thead><tbody>
+<tr><td><code>framework/testing/*</code>（approval_cli / approval_types / categorizer / debug_tool / test_case / test_result / test_storage · 7 文件）</td><td><b>产品代码</b>（内部互引）</td><td><span class="pill warn">移植 / 改判 out_of_scope</span></td></tr>
+<tr><td><code>credentials/{aden/client, setup, validation, oauth2/{zoho,hubspot}}</code>（9 条）</td><td>真缺口</td><td>按上游调用方权重排期</td></tr>
+<tr><td><code>agents/queen/{config, tools_ga_migration, recall_selector}</code></td><td>真缺口（有 pipeline/启动调用方）</td><td>同上</td></tr>
+<tr><td><code>global_db/cli.py</code>（6 子命令）</td><td>库在 Go、<b>CLI 面缺</b></td><td>补命令面</td></tr>
+<tr><td><code>loader/{mcp_errors, preload_validation}.py</code></td><td>缺</td><td><code>MCPErrorCode</code> 一起补</td></tr>
+<tr><td><code>host/{isolation, shared_state, stream_runtime}.py</code></td><td>在 unported，实为图引擎面</td><td><span class="pill ok">改判 out_of_scope(graph)</span></td></tr>
+<tr><td><code>utils/{io,text}</code> · <code>llm/{antigravity, key_check, key_pool, model_catalog}</code> · <code>credentials/key_storage</code> · <code>skills/skill_errors</code> · <code>tools/{browser_tools, harness_tools}</code> · <code>agent_loop/memory_reminders</code> …（16 条）</td><td><b>误登记</b>（Go 已有等价实现，只是换名）</td><td><span class="pill ok">只改清单，不改代码</span></td></tr>
+<tr><td><code>debug_logs</code> 目录</td><td>Go 侧 <b>0 命中</b></td><td>补齐或登记</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="scopes"><h2><span class="num">06</span>需要一致的「范围」——14 个维度</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:5%">#</th><th style="width:22%">范围</th><th style="width:18%">体量</th><th>核实结论</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><b>闭集枚举</b></td><td>Python <b>28</b> 个 Enum 类</td><td><b>17 逐值相同</b> / 1 伪差（<code>WorkerLifecycle</code> 属 graph）/ <b>10 Go 无</b>（8 在既有 unported·out_of_scope，<b>2 真缺口</b>）</td></tr>
+<tr><td class="num">2</td><td><b>闭集字面量</b></td><td>29 处 <code>Literal[...]</code></td><td><b>3 有具名类型</b>（<code>pipeline.Action</code> / <code>stream events</code> / <code>EventType</code>）/ <b>4–5 "值在类型不在"</b> / 1 排除（<code>Session.mode</code>）</td></tr>
+<tr><td class="num">3</td><td><b>HIVE_HOME 目录布局</b></td><td>py 27 ↔ go 24 个一级目录</td><td>假阳性排除后<b>布局基本一致</b>；真差异 <code>exports</code> + <code>debug_logs</code></td></tr>
+<tr><td class="num">4</td><td><b>落盘子树与格式</b></td><td><code>.message_index</code> <b>5 棵子树</b></td><td><b>Go 只实现 1 棵</b>（<code>recall/</code>），且 <code>.json</code> vs <code>.sqlite3</code> ❌</td></tr>
+<tr><td class="num">5</td><td>env 变量</td><td><b>131</b></td><td>契约在册（<code>env-vars.json</code>）</td></tr>
+<tr><td class="num">6</td><td>config.json</td><td><b>22 sections / 135 keys</b></td><td>契约在册；Go <code>hiveconf</code> 对读</td></tr>
+<tr><td class="num">7</td><td>HTTP 路由</td><td><b>217 ↔ 220</b></td><td>✅ missing 2 被 alias 服务（effective 0）、extra 5 是 Go 扩展</td></tr>
+<tr><td class="num">8</td><td>CLI 面</td><td>10 顶级 + 47/47 help</td><td>契约在册（<code>cli-surface.json</code>）</td></tr>
+<tr><td class="num">9</td><td>落盘字段</td><td><code>storage-fields.json</code> 10 类</td><td>契约在册</td></tr>
+<tr><td class="num">10</td><td>内置 skill</td><td>25 文件</td><td>契约在册（<code>builtin-skills.json</code>）</td></tr>
+<tr><td class="num">11</td><td>工具契约</td><td>41 共享 / 103 集成模块 / 863 action</td><td>契约在册；<code>exa_search</code> 是唯一 recorded partial</td></tr>
+<tr><td class="num">12</td><td>事件 + SSE + 流事件</td><td>77 事件 / 8 流事件 / 帧级 golden</td><td>✅ 全对齐（<code>AllStreamEventTypes()</code> 8/8）</td></tr>
+<tr><td class="num">13</td><td>错误码</td><td><code>MCPErrorCode</code>(7) / <code>SkillErrorCode</code>(7) / error taxonomy</td><td><b>MCP 缺</b>，Skill 7/7 ✅</td></tr>
+<tr><td class="num">14</td><td>提示词面 / 前端面 / 分发面</td><td>prompt-catalog / turn_context / frontend / 6 平台归档</td><td>部分已对齐（首轮 system prompt 逐字）</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="three"><h2><span class="num">07</span>三层判定 —— 本页最重要的结论</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:12%">层</th><th style="width:26%">问什么</th><th style="width:16%">状况</th><th>典型证据</th></tr></thead><tbody>
+<tr><td><b>① 值层</b></td><td>枚举值 / 常量 / 阈值 / 白名单 / 排序 / 动作语义，是否逐个相同？</td><td><span class="pill ok">对齐度很高</span></td><td>Pipeline <b>7 stage × 7 order</b> 全同（10/40/50/60/100/200/300）· janitor <b>13 默认值 + 3 常量 + 3 白名单</b>全同 · BM25（k1=1.2 b=0.75 + IDF 平滑 + 0.35×best + rare 阈值）逐行同 · tracker schema v3 DDL 逐行同 · queen <b>13 个 YAML 逐字节同</b> · EventType 77/77 · ParkReason 11/11 · WorkerStatus 6/6</td></tr>
+<tr><td><b>② 类型层</b></td><td>该闭集在 Go 侧<b>有没有具名类型</b>？</td><td><span class="pill bad">系统性缺失</span></td><td><code>InterruptCause</code>(3) 散在 <code>eventbus</code>/<code>chat_stream</code>/<code>sentinel_runtime</code> 三个包 · <code>Placement</code>(2) 完全没有 · <code>Role</code>(3)/<code>ClaimKind</code>(5)/<code>SoulOp</code>(3)/<code>McpMode</code>(2) 是裸 string · <code>MCPErrorCode</code>(7) 无同名类型</td></tr>
+<tr><td><b>③ 产物层</b></td><td>落盘格式与子树覆盖是否互通？</td><td><span class="pill bad">不互通但不报错</span></td><td><code>.message_index/recall/&lt;owner&gt;.sqlite3</code> ↔ <code>.json</code>；镜像三棵子树（<code>events/</code> <code>data/</code> <code>meta/</code>）<b>Go 全无</b>；两边都声明 derived / deletable / rebuilds on first query → <b>交替跑静默重建</b></td></tr>
+</tbody></table></div>
+<div class="callout bad"><b>三层对应三种失败模式：</b>
+<ol>
+<li><b>② → 门禁抓不住。</b><code>check_parity</code> 只能数注解，因为<b>没有可枚举的类型作为抓手</b>。这是"注解全绿但语义分叉"的机制性根因。</li>
+<li><b>③ → 静默降级。</b>同一 <code>HIVE_HOME</code> 交替跑 Python / Go，互不读对方索引，各自重建；磁盘上留下两套派生文件；Go 还少了镜像缓存 → 召回要回读 <code>events.jsonl</code>（Go 注释自算："costs <b>seconds</b> on a store of a few dozen sessions"）。</li>
+<li><b>① 既然对齐 → 正确性风险不在"算错"，而在"抓不住"和"不互通"。</b></li>
+</ol></div>
+</section>
+
+<section id="todo"><h2><span class="num">08</span>该做什么（排序）</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:6%">优先</th><th style="width:46%">动作</th><th style="width:12%">成本</th><th>为什么这个顺序</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><b>补 2 个真缺口</b>：<code>InterruptCause</code>(3) 收成一源；<code>Placement</code>(2)</td><td>极小</td><td>都在 agent loop 层（最核心），且是"三处裸字符串"的结构性问题</td></tr>
+<tr><td class="num">2</td><td><b>给 4 个"值在类型不在"加具名类型</b>：<code>type Role string</code>(3) / <code>ClaimKind</code>(5) / <code>SoulOp</code>(3) / <code>McpMode</code>(2)</td><td>极小</td><td>这是"门禁能断言值集合"的前提；不做，<code>check_parity</code> 永远只能数注解</td></tr>
+<tr><td class="num">3</td><td><b><code>.message_index</code> 登记成契约</b>：Go 只做 <code>recall/</code>、格式 <code>.json</code>、无镜像缓存</td><td>小</td><td>现在只有源码注释承认，契约里没有 → 用户交替跑无预期</td></tr>
+<tr><td class="num">4</td><td><b>B4 的 9 条真缺口</b>按上游调用方权重排期（decision_tracker → pipeline 配置面 → global_db CLI → isolation → credentials → GA 迁移 → sentinel 工具面）</td><td>中</td><td>有生产调用方的先做</td></tr>
+<tr><td class="num">5</td><td><b><code>framework/testing</code> 7 条裁决</b>：移植 / 改判 <code>out_of_scope</code></td><td>裁决</td><td>不裁决就永远是"未登记缺口"</td></tr>
+<tr><td class="num">6</td><td><b>给 pipeline / janitor 的"值全同"加集合断言</b></td><td>中</td><td>这两处已有具名类型，能做成真正的机检（而不是文本对拍）</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="verify"><h2><span class="num">09</span>复验命令与证据边界</h2>
+<h4>闭集枚举全扫（值层 / 类型层）</h4>
+<pre>cd /Users/mac/hive
+# Python 全部 Enum 类
+grep -rnE '^class \w+\((StrEnum|Enum|IntEnum)\)' core/framework --include=*.py
+# Go 全部具名常量类型（446 个唯一字符串值 / 286 个类型）
+grep -rhnE '\w+ +[A-Z]\w* += +"[^"]*"' go_hive/go-hive/internal --include=*.go | wc -l
+# 抽样：任务/目标/决策/技能/信任/凭据 六个闭集的逐值比对
+python3 - &lt;&lt;'PY'
+import re,os
+def py_vals(p,cls):
+    s=open(p).read(); m=re.search(r'^class\s+%s\s*\(\s*(?:StrEnum|Enum)\s*\)\s*:'%cls,s,re.M)
+    seg=s[m.end():]; c=re.search(r'^(class |def )',seg,re.M)
+    return dict(re.findall(r'^\s{4}([A-Z][A-Z0-9_]*)\s*=\s*["\']([^"\']+)["\']', seg[:c.start()] if c else seg, re.M))
+print(len(py_vals('core/framework/tasks/models.py','TaskStatus')))
+PY</pre>
+
+<h4>存储产物（产物层）</h4>
+<pre># Python 的 .message_index 五棵子树
+sed -n '1,40p' tools/src/memory_tools/paths.py
+sed -n '85,115p' tools/src/memory_tools/paths.py      # index_root / turn_index_path(.sqlite3)
+# Go 只有 recall 一棵，且是 .json
+grep -rn "message_index" go_hive/go-hive/internal --include=*.go | grep -v _test</pre>
+
+<h4>pipeline / janitor（值层已全同的两处）</h4>
+<pre>cd /Users/mac/hive
+# stage order 对照
+grep -n "order = " core/framework/pipeline/stages/*.py
+grep -rn "StageOrder:" go_hive/go-hive/internal/pipeline/stage_*.go
+# janitor 白名单与默认值
+sed -n '50,66p' core/framework/maintenance/retention.py
+sed -n '24,56p' go_hive/go-hive/internal/maintenance/retention.go
+sed -n '1504,1520p' core/framework/config.py
+sed -n '34,52p' go_hive/go-hive/internal/maintenance/config.go</pre>
+
+<div class="callout bad"><b>证据边界（请连同结论引用）：</b>
+<ul>
+<li><b>已实测</b>：28 个枚举的逐值比对（17 同 / 1 伪差 / 10 无）、12 处 Literal 的类型判定、G2 白名单与 13 个 retention 默认值、pipeline 7×2 order 与 runner 语义、tracker DDL、queen 13 YAML 逐字节、BM25 公式、<code>AllStreamEventTypes()</code> 8 值、<code>InterruptCause</code>/<code>Placement</code>/<code>MCPErrorCode</code> 缺失、<code>Session.mode</code> 排除。</li>
+<li><b>只到存在性</b>：runtime logs、attachments/vision、chart（仅 doc 声称 verbatim）、globaldb、ratelimit、runtime health、session report、llmjudge、trigger 三型、escalation store。</li>
+<li><b>未核</b>：① <code>credentials/</code> 的 Fernet 双向互读与 OAuth2 刷新路径（G2 宣称已验，我没读实现）；② <code>storage/</code> 迁移链 9 个文件的判定条件；③ <code>maintenance/janitor.py</code>（399 行）的 tier 编排与 <code>--execute</code> 门禁（只核了 <code>retention.py</code> 的白名单与窗口）；④ <code>tools/src/aden_tools</code> 的 850 个 action 输出/失败文案；⑤ B3 那 10 个 Go-only 包是否真的不改变对外可观测面（只读 doc 注释）；⑥ 18 处内联 <code>Literal</code> 里的通用词型（判据本身不成立，明确放弃）。</li>
+</ul></div>
+</section>
+
+<footer>
+<b>对齐面清单：元素 × 范围 × 三层判定</b> · 落盘 2026-11-22 · Go 1.0.26-go.1 / Python hive 1.0.14
+<br>姊妹文档：<a href="runtime-elements-and-gap-matrix.html">运行时元素图谱 &amp; 对齐缺口矩阵</a>（元素是什么 / 为什么 / 怎么连 + P0–P5 缺口）· <a href="learning-assets-lifecycle.html">学习资产：skill / playbook 的生命周期</a> · <a href="agent-harness-comparison.html">三种 agent 运行时对照</a> · <a href="program-sedimentation.html">程序化沉淀</a> · <a href="alignment-dimensions.html">对齐维度矩阵</a>
+<br><b>请以本文给出的命令输出为准；file:line 与包内行数会随 HEAD 变化而过期。</b>
+</footer>
+
+</div></body></html>

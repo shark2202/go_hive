@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Queen · 常驻模式可行性评估</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121923; --panel2:#0f1620; --line:#233041;
+    --text:#e6edf3; --muted:#8b9bb0; --accent:#f0b429; --accent2:#58a6ff;
+    --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#0a0e13;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);
+       font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       overflow-wrap:anywhere}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:48px 28px 80px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:36px;line-height:1.2;margin:10px 0 12px;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .lede{color:var(--muted);max-width:880px;font-size:15.5px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:12.5px}
+  .meta b{color:var(--text);font-weight:600}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+  nav a{font-size:12.5px;border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:999px;color:var(--muted)}
+  nav a:hover{color:var(--text);border-color:#3a4b61;text-decoration:none}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:23px;margin:0 0 8px;letter-spacing:-.01em}
+  h2 .num{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:8px;font-size:15px}
+  h3{font-size:16px;margin:26px 0 8px;color:#cfdae6}
+  p{color:#c6d2df;margin:8px 0}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:-2px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}.wrap{padding:32px 18px 60px}h1{font-size:28px}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+  .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .card .v{font-size:21px;font-weight:700;margin-top:6px;letter-spacing:-.01em}
+  .card .d{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .card.hot{border-color:#4a3a12;background:linear-gradient(180deg,#1a160c,#121923)}
+  .card.hot .v{color:var(--accent)}
+  .card.info{border-color:#17324d;background:linear-gradient(180deg,#0d1826,#121923)}
+  .card.info .v{color:var(--accent2)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:14px 0}
+  table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word}
+  th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;background:var(--panel2)}
+  tr:hover td{background:#121a25}
+  code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  code{background:var(--code);border:1px solid #1e2937;border-radius:6px;padding:1px 5px;color:#d7e3f0;overflow-wrap:anywhere}
+  pre{background:var(--code);border:1px solid #1e2937;border-radius:12px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.6;max-width:100%}
+  pre code{background:none;border:0;padding:0}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13}
+  .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a}
+  .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f}
+  .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+  .callout{border-left:3px solid var(--accent);background:#161207;padding:12px 15px;border-radius:0 10px 10px 0;margin:16px 0;color:#e8d9b4}
+  .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7}
+  .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+  .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c9e9d1}
+  ul,ol{margin:8px 0 8px 20px;padding:0} li{margin:5px 0;color:#c6d2df}
+  .small{font-size:12px;color:var(--muted)}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}
+  figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0}
+  figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+  @media(max-width:560px){table{font-size:12.5px}th,td{padding:8px 7px}}
+  @media(max-width:560px){nav a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+  @media(max-width:820px){.tablewrap table{min-width:760px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Hive · Claude Code Queen · Feasibility</div>
+  <h1>Claude Code Queen <span>常驻模式可行性评估</span></h1>
+  <p class="lede">
+    围绕四个问题：<b>Claude Code 支持常驻吗？Hive 现在为什么不常驻？能改成常驻吗？代价是什么？</b>
+    并补两条容易混淆的边界：<b>一个进程只能服务一个会话</b>，以及
+    <b><code>HIVE_HOME/claude_code/&lt;queen id&gt;/</code> 下每个文件归谁所有</b>。
+    本页是《<a href="claude-code-queen-model.html">Claude Code Queen 关系模型</a>》与
+    《<a href="claude-code-queen-runner.md">运行器说明</a>》的补充评估，不是实现承诺。
+  </p>
+  <div class="meta">
+    <span>依据：<b>go_hive/internal/claudecode · internal/queenmail · internal/server</b> 与上游 <b>core/framework/server/claude_code_queens.py</b></span>
+    <span>CLI 实测：<b>Claude Code 2.1.329</b>（本地 <code>claude --help</code>）</span>
+    <span>撰写：<b>2026-11-25</b></span>
+    <span>性质：<b>可行性评估 / 复用资料</b></span>
+  </div>
+  <nav>
+    <a href="#summary">00 速览</a>
+    <a href="#forms">01 Claude Code 的运行形态</a>
+    <a href="#why-oneshot">02 Hive 为什么用 one-shot</a>
+    <a href="#design">03 常驻改造方案</a>
+    <a href="#cost">04 代价与判断标准</a>
+    <a href="#one-session">05 一个进程一个会话</a>
+    <a href="#dirs">06 目录归属</a>
+    <a href="#evidence">07 证据与未确认项</a>
+  </nav>
+</header>
+
+<!-- ============================================================ -->
+<section id="summary">
+  <h2><span class="num">00</span>速览</h2>
+  <div class="grid g4">
+    <div class="card hot">
+      <div class="k">Claude Code 能否常驻</div>
+      <div class="v">能</div>
+      <div class="d">交互式 REPL、后台会话、<code>--input-format stream-json</code> 都是常驻形态；<code>-p</code> 纯文本才是一次性。</div>
+    </div>
+    <div class="card">
+      <div class="k">Hive 当前模型</div>
+      <div class="v">one-shot</div>
+      <div class="d">每封信起一次 <code>claude -p --output-format json</code>，回合结束即退出；常驻的是状态，不是进程。</div>
+    </div>
+    <div class="card info">
+      <div class="k">能否改造</div>
+      <div class="v">能，opt-in</div>
+      <div class="d">用 stream-json supervisor 做 per-conversation 常驻；默认仍保留 one-shot 作为正确性基线。</div>
+    </div>
+    <div class="card">
+      <div class="k">默认建议</div>
+      <div class="v">先测量</div>
+      <div class="d">只有启动开销在短回合里占比显著时才值得；分钟级编码回合里它是噪声。</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>一句话结论：</b>Claude Code 支持常驻，Hive 不用常驻是刻意的设计取舍；
+    技术上可以按“每条会话一个常驻进程”改造，但收益主要只有摊薄启动与 MCP 握手，
+    代价是进程数、内存、监督复杂度、协议耦合与上游 parity 分叉。
+    <b>不建议默认开启。</b>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="forms">
+  <h2><span class="num">01</span>Claude Code 的运行形态</h2>
+  <p class="sub">以本地 <code>claude --help</code>（2.1.329）与官方文档为准。要点：常驻能力存在，但面向的消费者不同。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:18%">形态</th><th style="width:27%">命令 / 入口</th><th style="width:20%">生命周期</th><th style="width:18%">谁用</th><th style="width:17%">能否被 Hive 程序化驱动</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>交互式 REPL</td>
+          <td><code>claude</code></td>
+          <td>进程常驻；同一时刻一个活动会话，<code>/resume</code> 是替换不是并行</td>
+          <td>人</td>
+          <td><span class="pill bad">不适合</span> 需要终端交互</td>
+        </tr>
+        <tr>
+          <td>后台会话</td>
+          <td><code>claude --bg …</code> + <code>claude agents / attach / logs / stop / respawn</code></td>
+          <td>CLI 自己托管的常驻会话</td>
+          <td>人</td>
+          <td><span class="pill bad">不适合</span> 没有文档化的“投递消息并等回合结果”接口；<code>attach</code> 是终端，<code>logs</code> 是读输出</td>
+        </tr>
+        <tr>
+          <td>流式输入（SDK 传输层）</td>
+          <td><code>claude -p --input-format stream-json --output-format stream-json --verbose</code></td>
+          <td>一个进程用 JSONL 连续收多条 user 消息，多回合</td>
+          <td>SDK / 宿主程序</td>
+          <td><span class="pill ok">适合</span> Hive 要实现常驻就走这条</td>
+        </tr>
+        <tr>
+          <td>纯 print</td>
+          <td><code>claude -p --output-format json</code></td>
+          <td>一次 prompt → 一个 result → 退出</td>
+          <td>脚本</td>
+          <td><span class="pill info">Hive 当前用法</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>硬性细节（实现前必须知道）</h3>
+  <div class="callout bad">
+    <b><code>--verbose</code> 是硬性要求。</b>
+    <code >claude -p --input-format stream-json --output-format stream-json</code> 不带 <code>--verbose</code> 会立即退出：
+    <pre><code>Error: When using --print, --output-format=stream-json requires --verbose</code></pre>
+    已在 2.1.329 实测；官方文档的全部 stream-json 示例也都带 <code>--verbose</code>。
+  </div>
+
+  <ul>
+    <li><b>输入协议</b>：stdin 每行一条 JSON。最小形状（<code>parent_tool_use_id</code> 必填，<code>string | null</code>）：
+      <pre><code>{"type":"user","message":{"role":"user","content":"..."},"parent_tool_use_id":null}</code></pre>
+    </li>
+    <li><b>回合边界</b>：以输出流里的 <code>result</code> 消息为准，不是最后一条 assistant delta。流开始时通常先有 <code>system/init</code>。</li>
+    <li><b>权限</b>：<code>--permission-prompts</code> 默认 <code>host</code>，会向宿主发 <code>control_request</code>；无人值守应显式传 <code>none</code>，被拒的工具以 <code>permission_denied</code> 系统消息出现，最终 <code>result</code> 的 <code>permission_denials</code> 会列出它们。
+      <code>--permission-mode</code> / <code>--allowedTools</code> 的求值顺序不变（hooks → deny → mode → allow → host 兜底）。</li>
+    <li><b>MCP 生命周期</b>：stdio MCP server 在 <b>session 启动时连接</b>并整个会话保持，不是每回合重连。</li>
+    <li><b>空闲退出</b>：没有文档化的 idle timeout / 最大生命周期。<code>CLAUDE_CODE_EXIT_AFTER_STOP_DELAY</code> 是 opt-in；<code>CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS</code>（默认 600000）只约束 <code>-p</code> 最后一回合之后等待后台工作的时长，不是进程总寿命。</li>
+  </ul>
+
+  <div class="callout info">
+    <b>为什么 <code>-p</code> 默认是一次性？</b>
+    会话本身是磁盘上的持久对象（<code>--session-id</code> / <code>--resume</code> / <code>--fork-session</code>），
+    进程活不活都不影响上下文；<code>-p</code> 又是 Unix 过滤器语义（stdin → stdout、退出码确定），
+    所以默认让 OS 回收进程。需要双向长连接时才用 stream-json；需要人回来接管时才用 <code>--bg</code>。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="why-oneshot">
+  <h2><span class="num">02</span>Hive 为什么用 one-shot</h2>
+  <p class="sub">实现位置：<code>internal/claudecode/claude_runner_turn.go</code>；上游对位：<code>core/framework/server/claude_code_queens.py</code>。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:30%">代码事实</th><th style="width:18%">位置</th><th style="width:52%">含义</th></tr></thead>
+      <tbody>
+        <tr><td>每回合 <code>-p --output-format json</code></td><td><code>claude_runner_turn.go:278</code></td><td>进程只服务一个 prompt，打印一个 result 后退出</td></tr>
+        <tr><td>首轮 <code>--session-id</code>，之后 <code>--resume</code></td><td><code>claude_runner_turn.go:279-283</code></td><td>连续性来自磁盘 session，不来自活着的进程</td></tr>
+        <tr><td><code>exec.Command</code> 起进程、等待、超时杀进程树</td><td><code>claude_runner_turn.go:120-173</code></td><td>每回合一个独立进程组，可整树回收</td></tr>
+        <tr><td>worker goroutine 取空收件箱即退出</td><td><code>claude_runner.go:121-149</code></td><td>连“每会话一个 goroutine”也不是常驻的</td></tr>
+        <tr><td><code>max_parallel_turns</code>（默认 2）</td><td><code>internal/queenmail/config.go:29</code></td><td>同时存在的 Claude 进程数有上限</td></tr>
+        <tr><td>关闭时杀所有在跑回合的进程树</td><td><code>internal/claudecode/claude_runner.go:192-212</code>、<code>internal/cli/loader.go:321</code></td><td>子进程生命周期严格嵌套在 serve 进程内</td></tr>
+        <tr><td>信在磁盘收件箱，启动后 <code>NotifyAll</code> 补扫</td><td><code>internal/claudecode/conversations.go:313-328</code>、<code>internal/queenmail/mail.go:123-131</code></td><td>不靠常驻进程也能不丢信</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>项目自己的设计文档也写得很明确：</p>
+  <ul>
+    <li><code>go_hive/docs/claude-code-queen-model.html</code> §05：<b>“常驻的是状态，不是进程”</b>。</li>
+    <li>同页 §06：Claude Code queen 是<b>“邮局里的外部专家席”</b>，Hive queen 才是常驻主管。</li>
+    <li>上游 docstring：每个回合在<b>自己的进程树</b>里运行，超时或停服时被杀掉。</li>
+  </ul>
+
+  <h3>四个取舍</h3>
+  <div class="grid g2">
+    <div class="card">
+      <div class="k">资源有界</div>
+      <div class="d">空闲 queen 成本为 0；只有正在跑的回合占用进程。常驻则每条会话都可能挂一个 Node 进程。</div>
+    </div>
+    <div class="card">
+      <div class="k">故障隔离</div>
+      <div class="d">每回合新进程，卡死/污染一次就丢弃，下一封干净重来。常驻进程一旦 wedge 或流错位，会影响后续回合，直到被看门狗重启。</div>
+    </div>
+    <div class="card">
+      <div class="k">Parity</div>
+      <div class="d">上游是 one-shot；现有测试、文档、审计矩阵都按这条路径建立。常驻会成为 Hive 特有分叉，需要第二条执行路径和测试。</div>
+    </div>
+    <div class="card">
+      <div class="k">安全窗口</div>
+      <div class="d">API key 只在该回合子进程的环境里存在；MCP 配置 0600、回合结束删除。常驻会拉长这些凭证在内存/磁盘上的存活时间。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="design">
+  <h2><span class="num">03</span>常驻改造方案</h2>
+  <p class="sub">目标：保留现有邮件语义与数据模型，只替换“回合执行器”。常驻是优化层，正确性不得依赖它。</p>
+
+  <figure class="diagram">
+<pre><code>Mail ──> inbox.jsonl / inbox/*.json（磁盘，持久队列）
+             │  Notify / NotifyAll
+             ▼
+        Runner.work(ref)  ── 每会话串行，仍受 max_parallel_turns 约束
+             │
+             ▼
+   turnExecutor 接口
+     ├── OneShotExecutor      （默认：每回合 claude -p，退出即结束）
+     └── PersistentExecutor   （可选：每条会话一个常驻 claude 进程）
+             │  stdin:  {"type":"user","message":{...},"parent_tool_use_id":null}
+             │  stdout: system/init … assistant … result   ← result = 回合边界
+             ▼
+        claude（常驻，一进程一会话）
+             ├── stdio MCP: hive queen-mail-mcp（会话启动时连接，常驻保持）
+             └── CLAUDE_CONFIG_DIR = …/claude_code/&lt;id&gt;/config</code></pre>
+    <figcaption>常驻只改变执行器的进程生命周期；收件箱、会话映射、路由、审计、dashboard 都不变。</figcaption>
+  </figure>
+
+  <h3>3.1 启动参数</h3>
+  <pre><code>claude -p \
+  --input-format stream-json \
+  --output-format stream-json \
+  --verbose \
+  --session-id &lt;uuid&gt;            # 首轮；之后换成 --resume &lt;uuid&gt;
+  --permission-mode &lt;mode&gt; \
+  --permission-prompts none \    # 无人值守：要问的一律拒绝
+  --allowedTools … --disallowedTools … --add-dir … \
+  --mcp-config &lt;path&gt; --strict-mcp-config \
+  --append-system-prompt &lt;note&gt;</code></pre>
+  <p class="small">其余参数沿用现有 <code>turnArgs</code>（<code>claude_runner_turn.go:266-317</code>），只替换输出格式并加流式输入与 <code>--verbose</code>。</p>
+
+  <h3>3.2 需要改动的面</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:24%">面</th><th style="width:40%">改法</th><th style="width:36%">为什么</th></tr></thead>
+      <tbody>
+        <tr><td>执行器</td><td>把 <code>turn()</code> 拆成 <code>OneShot</code> / <code>Persistent</code> 两种实现，接口不变</td><td>默认路径与上游 parity 原样保留</td></tr>
+        <tr><td>输入</td><td>每封信写一行 user JSON 到 stdin</td><td>流式模式一次进程多回合</td></tr>
+        <tr><td>输出</td><td>增量解析 stdout；累积 assistant 文本；<code>result</code> 结束回合；保留 <code>permission_denials</code></td><td>回合边界不再是进程退出</td></tr>
+        <tr><td>超时</td><td>保留 per-turn 计时器；到点杀整个进程树，标记死亡；下一封信冷启动 <code>--resume</code></td><td>现有超时语义不变，常驻只是省下一次启动</td></tr>
+        <tr><td>崩溃/EOF</td><td>读到进程退出或流中断 → 标记 dead、移除；不自动无限重试</td><td>避免坏进程反复吞信</td></tr>
+        <tr><td>空闲回收</td><td>新增 <code>resident_idle_minutes</code>，超时关 stdin → 等待 → 杀树</td><td>CLI 没有内建 idle timeout；内存会增长，SDK 文档也建议周期性回收 subprocess</td></tr>
+        <tr><td>进程上限</td><td>新增 <code>max_resident</code> + LRU，只淘汰空闲进程</td><td>常驻粒度是每条会话，不是每位 queen；不设上限会线性增长</td></tr>
+        <tr><td>MCP 配置</td><td>每进程写一次，进程退出时删除</td><td>token 仍只对一条会话有效；生命周期随进程</td></tr>
+        <tr><td>Dashboard</td><td><code>running</code> 改为“回合进行中”，与“进程活着”分离</td><td>常驻后进程大部分时间空闲，不能当作 running</td></tr>
+        <tr><td>关闭</td><td>先关所有 stdin，宽限等待，再杀树</td><td>优雅退出，避免孤儿 MCP 子进程</td></tr>
+        <tr><td>配置</td><td><code>turn_mode: "one_shot" | "persistent"</code>，默认 <code>one_shot</code></td><td>可回滚；冷启动路径始终可用</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3.3 必须覆盖的测试</h3>
+  <ul>
+    <li>同一 fake CLI 进程连续处理两封信：第二轮不重新启动、session 不换。</li>
+    <li>回合超时：杀整棵进程树，下一封信冷启动 <code>--resume</code> 成功。</li>
+    <li>进程中途崩溃 / stdout 截断：标记死亡，不产生假回复，下一封可恢复。</li>
+    <li>空闲回收：超过阈值后进程消失；再次来信重新拉起。</li>
+    <li>两条会话并发：两个进程、token 不串、互不阻塞。</li>
+    <li><code>--permission-prompts none</code>：被拒工具出现在 <code>permission_denials</code>，回合仍正常结束。</li>
+    <li>服务关闭：所有常驻进程被回收，不留下 <code>queen-mail-mcp</code> 孤儿。</li>
+  </ul>
+
+  <div class="callout warn">
+    <b>未文档化组合，上线前必须实测：</b>官方文档没有逐字写明
+    <code>--resume</code> + <code>--input-format stream-json</code> 的组合。
+    它可以从“一个 session 对应一个 subprocess + resume 载入磁盘 transcript”强推出来，
+    但冷启动重进常驻进程必须用真实 CLI 验证，不能只靠文档推断。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="cost">
+  <h2><span class="num">04</span>代价与判断标准</h2>
+
+  <div class="grid g2">
+    <div class="card info">
+      <div class="k">常驻真正的收益</div>
+      <div class="d">
+        <ul>
+          <li>摊薄每回合的 Node 启动、配置加载、MCP stdio 握手（MCP 是会话启动时连接并保持的）。</li>
+          <li>回合内启动的后台状态（后台命令、连接）可以跨信存活——这是能力变化，不只是延迟变化。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="k">不会改变的</div>
+      <div class="d">
+        <ul>
+          <li>投递延迟：信仍然先落磁盘收件箱，再由 worker 取走。</li>
+          <li>模型成本与 prompt cache：cache 在服务端；<code>--resume</code> 本来就会复用磁盘会话。</li>
+          <li>上下文正确性：仍依赖 session 文件与 resume，而不是进程内存。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>新增的代价</h3>
+  <ul>
+    <li><b>进程数</b>：一位 queen 有 N 个写信人，就可能挂 N 个常驻 Node 进程；空闲也占内存。</li>
+    <li><b>内存增长</b>：Agent SDK 文档建议“限制会话长度或周期性回收 subprocess”；Hive 必须自己实现回收策略。</li>
+    <li><b>监督复杂度</b>：启动、健康、超时、崩溃、重启、空闲回收、优雅关闭、并发去重，全部要做对。</li>
+    <li><b>协议耦合</b>：stream-json 是 CLI 的版本化接口，不是给任意宿主的稳定 ABI；Go 没有官方 Agent SDK，这层得自己维护。</li>
+    <li><b>Parity 分叉</b>：上游 Python 仍是 one-shot；多一条执行路径就多一套测试与文档维护。</li>
+    <li><b>安全窗口</b>：API key 与 MCP token 在常驻进程里的存活时间变长。</li>
+  </ul>
+
+  <div class="callout ok">
+    <b>判断标准：先测量，不要先架构。</b>
+    量短回合里 <code>claude -p</code> 的启动 + MCP 握手占回合总时长的比例。
+    如果 queen 邮件是秒级短问答，常驻可能有意义；如果回合本身是分钟级编码任务，启动就是噪声。
+    默认应保持 one-shot；只有当测量证明启动占比显著时，才加 <code>persistent</code>，并保留 one-shot 作为回退与正确性基线。
+  </div>
+
+  <div class="callout info">
+    <b>如果目标是“她一直在线、能主动工作”：</b>
+    那不该靠 Claude Code 常驻进程，而该用原生 Hive queen（server 内持久 AgentLoop + trigger/sentinel）。
+    项目把两种 queen 分开，正是这个原因。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="one-session">
+  <h2><span class="num">05</span>一个进程只能服务一个会话</h2>
+
+  <div class="callout">
+    <b>是。</b>在 Hive 这种无头、程序化驱动的用法下，<b>一个常驻 <code>claude</code> 进程 = 一个 Claude Code 会话</b>。
+    Agent SDK 文档的原话是：<b>“One agent session maps to one subprocess.”</b>
+  </div>
+
+  <h3>依据</h3>
+  <ul>
+    <li>会话在启动时由 <code>--session-id &lt;uuid&gt;</code> 或 <code>--resume &lt;id&gt;</code> 绑定。</li>
+    <li>stdin 的 user 消息虽然带可选的 <code>session_id</code> 字段，但文档没有提供“中途切换 / 多路复用会话”的能力。</li>
+    <li>SDK 的 <code>query()</code> 每次新调用（含 resume）都会启动新 subprocess；要跨回合保留进程，必须持有同一个 query / client。</li>
+  </ul>
+
+  <h3>容易混淆的三点</h3>
+  <ul>
+    <li><b>交互式 REPL 可以 <code>/resume</code> 换会话</b>，但那是替换当前会话，不是同时服务多条；而且不是宿主可调用的接口。</li>
+    <li><b>后台会话不是多路复用</b>：<code>claude agents</code> 列出多个后台会话，就是多个独立会话。</li>
+    <li><b>subagent 不算独立会话</b>：它属于所在会话，不会让一个进程变成多个会话。</li>
+  </ul>
+
+  <h3>对 Hive 的直接后果</h3>
+  <p>Hive 的会话粒度本来就是 <code>(queen, 写信人)</code> 一条：</p>
+  <pre><code>ConversationRef = "claude_code:&lt;queen id&gt;:&lt;session id&gt;"   // internal/queenmail/ref.go:16
+conversations.json 按 session id 存 peer / reply_to / started</code></pre>
+  <p>所以“常驻一位 queen”实际是：</p>
+  <div class="callout bad">
+    <b>N 个写信人 = N 条会话 = N 个常驻 Node 进程</b>，不是一位 queen 一个进程。
+  </div>
+  <p>想减少进程数，唯一的应用层杠杆是把多个写信人合并进同一条会话，让一个进程服务他们。代价是：</p>
+  <ul>
+    <li>他们共享上下文（当前设计明确：Ava 和 Ivy 各一条会话，互相看不到）；</li>
+    <li>每会话的 MCP token（<code>Mail.TokenFor(ref)</code>）与 <code>reply_to</code> 路由失去明确归属；</li>
+    <li>dashboard 的“每位对应人一条会话”视图失效。</li>
+  </ul>
+  <p>因此可调的只有<b>常驻策略</b>：按会话做上限和 LRU 回收，而不是指望一个进程扛多条会话。</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="dirs">
+  <h2><span class="num">06</span>目录归属：<code>HIVE_HOME/claude_code/&lt;queen id&gt;/</code></h2>
+  <p class="sub">不是二选一。这是一个由 Hive 拥有的根目录，根下是三个归属不同的分区。默认不读用户自己的 <code>~/.claude</code>。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:22%">子路径</th><th style="width:17%">写者（所有者）</th><th style="width:16%">读者</th><th style="width:45%">用途与原因</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>conversations.json</code></td>
+          <td><b>Hive</b></td>
+          <td>Hive</td>
+          <td>peer / <code>reply_to</code> / <code>started</code>。跨重启决定首轮 <code>--session-id</code> 还是 <code>--resume</code>，并与 Python 版互读。</td>
+        </tr>
+        <tr>
+          <td><code>inbox.jsonl</code><br><code>inbox/&lt;letter&gt;.json</code></td>
+          <td><b>Hive</b></td>
+          <td>Hive</td>
+          <td>持久信件队列；取走即删。Claude Code 完全不知道它存在，所以不依赖常驻进程也不丢信。</td>
+        </tr>
+        <tr>
+          <td><code>mcp/&lt;session&gt;.json</code></td>
+          <td><b>Hive 写 → Claude Code 读 → Hive 删</b></td>
+          <td>两者</td>
+          <td><code>--mcp-config --strict-mcp-config</code> 的输入契约；含只对该会话有效的 HMAC token；0600。</td>
+        </tr>
+        <tr>
+          <td><code>config/</code></td>
+          <td><b>Claude Code</b></td>
+          <td>Claude Code；Hive 只读 <code>projects/*.jsonl</code></td>
+          <td>她的 <code>CLAUDE_CONFIG_DIR</code>：设置、订阅登录、session 转录。与用户的 <code>~/.claude</code> 隔离。Hive 连目录都不创建。</td>
+        </tr>
+        <tr>
+          <td><code>workspace/</code></td>
+          <td><b>Claude Code 及其工具</b></td>
+          <td>同左</td>
+          <td>她回合的 cwd。Hive 只负责 <code>MkdirAll</code>，随后把 cwd 交给子进程。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="diagram">
+<pre><code>HIVE_HOME/claude_code/&lt;queen id&gt;/
+├── conversations.json     Hive 的会话映射        （Hive 读写）
+├── inbox.jsonl            Hive 的持久队列索引    （Hive 读写）
+├── inbox/&lt;letter&gt;.json    Hive 的待处理信件      （Hive 读写）
+├── mcp/&lt;session&gt;.json     Hive → Claude Code 的交接（Hive 写完删除）
+├── config/                Claude Code 的私有家目录（Claude Code 读写；Hive 只读转录）
+└── workspace/             Claude Code 的工作目录  （Claude Code 读写；Hive 只建目录）</code></pre>
+    <figcaption>单一写者原则：同一个文件不会两边都写。唯一跨界读是 dashboard 只读 Claude Code 的转录。</figcaption>
+  </figure>
+
+  <h3>为什么这样分</h3>
+  <ol>
+    <li><b>格式主权</b>：谁写谁拥有格式。Hive 不解析、不改写 Claude Code 的 settings 与 session 格式；Claude Code 也不碰 Hive 的 <code>conversations.json</code> 和 <code>inbox</code>。CLI 升级换格式不会破坏邮件层。</li>
+    <li><b>隔离</b>：每位 queen 独立 <code>CLAUDE_CONFIG_DIR</code>，既隔离用户的 <code>~/.claude</code>，也让多位 queen 之间互不污染登录与设置。</li>
+    <li><b>持久性职责不同</b>：Hive 的文件负责“信不丢、映射不丢、跨重启可恢复”；Claude Code 的 session 文件负责“对话可 resume”。二者不能互相替代。</li>
+    <li><b>安全</b>：MCP 文件是短命能力凭证，Hive 写、0600、用完即删；子进程环境也不继承 Hive 的 secrets。</li>
+  </ol>
+
+  <div class="callout info">
+    <b>常驻不改变归属</b>，只改变 <code>mcp/&lt;session&gt;.json</code> 的生命周期：从“每回合写删”变成“每进程写删”。根目录仍归 Hive，<code>config/</code> 与 <code>workspace/</code> 仍归 Claude Code。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="evidence">
+  <h2><span class="num">07</span>证据与未确认项</h2>
+
+  <h3>代码证据（Go / 上游）</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:40%">位置</th><th style="width:60%">说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>internal/claudecode/claude_runner_turn.go:120-173</code></td><td>每回合 <code>exec.Command</code>、进程组、超时杀树、结果解析</td></tr>
+        <tr><td><code>internal/claudecode/claude_runner_turn.go:266-317</code></td><td><code>turnArgs</code>：<code>-p</code>、输出格式、session 参数、权限、MCP、系统提示</td></tr>
+        <tr><td><code>internal/claudecode/claude_runner.go:121-149</code></td><td>worker 取空收件箱即退出，不是常驻 goroutine</td></tr>
+        <tr><td><code>internal/claudecode/claude_runner.go:192-212</code></td><td><code>Close</code> 杀掉所有在跑回合的进程树</td></tr>
+        <tr><td><code>internal/claudecode/conversations.go:110-175</code></td><td><code>conversations.json</code> 读一次、原子写回</td></tr>
+        <tr><td><code>internal/claudecode/conversations.go:313-371</code></td><td>收件箱读取、批次取走、删除</td></tr>
+        <tr><td><code>internal/claudecode/claude_transcript.go:49-90</code></td><td>只读 <code>projects/*.jsonl</code>，供 dashboard</td></tr>
+        <tr><td><code>internal/server/claude_code_queens.go:64,91</code></td><td>transcript 的唯一调用方</td></tr>
+        <tr><td><code>internal/queenmail/config.go:29</code></td><td><code>DefaultMaxParallelTurns = 2</code></td></tr>
+        <tr><td><code>internal/queenmail/mail.go:123-131</code></td><td><code>SetBaseURL → NotifyAll</code> 启动补扫</td></tr>
+        <tr><td><code>internal/queenmail/ref.go:16</code></td><td><code>claude_code:&lt;queen&gt;:&lt;session&gt;</code> 的会话归属</td></tr>
+        <tr><td><code>internal/cli/loader.go:321</code></td><td>serve 退出时关闭 queen mail / runner</td></tr>
+        <tr><td><code>core/framework/server/claude_code_queens.py:358</code></td><td>上游同样是每回合 <code>-p --output-format json</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>外部文档</h3>
+  <ul>
+    <li><a href="https://code.claude.com/docs/en/cli-reference">CLI reference</a>：<code>--input-format</code>、<code>--output-format</code>、<code>--permission-prompts</code>、<code>--verbose</code>、session 参数。</li>
+    <li><a href="https://code.claude.com/docs/en/headless">Headless mode</a>：<code>result</code> 消息、<code>permission_denied</code>、<code>permission_denials</code>、stream-json 用法。</li>
+    <li><a href="https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode">Agent SDK · streaming vs single mode</a>：一个进程多回合、<code>SDKUserMessage</code> 形状。</li>
+    <li><a href="https://code.claude.com/docs/en/agent-sdk/hosting">Agent SDK · hosting</a>：<b>“One agent session maps to one subprocess.”</b>、内存增长与回收建议。</li>
+    <li><a href="https://code.claude.com/docs/en/agent-sdk/permissions">Agent SDK · permissions</a>：权限求值顺序、<code>control_request</code> / <code>canUseTool</code>。</li>
+    <li><a href="https://code.claude.com/docs/en/sessions">Sessions</a>：转录落盘位置与 resume 语义。</li>
+    <li><a href="https://code.claude.com/docs/en/env-vars">Environment variables</a>：<code>CLAUDE_CODE_EXIT_AFTER_STOP_DELAY</code>、<code>CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS</code>。</li>
+    <li><a href="https://code.claude.com/docs/en/mcp">MCP</a>：会话启动时连接、reload 时保持连接。</li>
+  </ul>
+
+  <h3>未确认项（实现前需要实测）</h3>
+  <ul>
+    <li>没有公开页面正式定义裸 stdin 的完整 schema；<code>SDKUserMessage</code> 与 <code>control_request</code> 是 SDK 类型参考里的形状。</li>
+    <li><code>--resume</code> + <code>--input-format stream-json</code> 的组合未被逐字写明，属强推断。</li>
+    <li>“stdio MCP server 跨回合保持”是从“一个 session 一个 subprocess + 会话启动时连接”推断，文档没有逐字写“跨回合保持”。</li>
+    <li>行为验证于 2.1.329；部分行为是版本门控的，升级后需重测。</li>
+  </ul>
+
+  <div class="callout">
+    <b>复用建议：</b>把本页当作“要不要做常驻”的决策材料；若决定实现，按 §03 的竖切做 opt-in，并把 §07 的未确认项逐条变成真实 CLI 的验收测试。
+  </div>
+</section>
+
+<footer>
+  <div>相关页面：<a href="claude-code-queen-model.html">claude-code-queen-model.html</a> ·
+    <a href="claude-code-queen.html">claude-code-queen.html</a> ·
+    <a href="claude-code-queen-runner.md">claude-code-queen-runner.md</a> ·
+    <a href="claude-code-dashboard.md">claude-code-dashboard.md</a></div>
+  <div style="margin-top:8px">本页为单文件静态文档，无外部依赖；代码行号以 2026-11-25 的仓库状态为准。</div>
+</footer>
+
+</div>
+</body>
+</html>

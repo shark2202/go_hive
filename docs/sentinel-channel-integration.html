@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel 新通道接入规范 · Channel Adapter 清单</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15.5px;margin:22px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:12px} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid>*{min-width:0}
+@media(max-width:900px){.g4,.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g4,.g3,.g2{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:24px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:19px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2;max-width:100%}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622} .pill.bad{color:var(--bad);border-color:#4d1c1c;background:#1a0f0f}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4;overflow-wrap:anywhere} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0;max-width:100%}
+figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+@media(max-width:900px){.tablewrap table{min-width:760px}}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Hive · Sentinel Channel Adapter</div><h1>Sentinel 新通道接入 <span>规范 · 清单 · 不变量</span></h1>
+<p class="lede">给 Sentinel 接入一个新通知 API（Discord / Teams / WhatsApp / 新云通道）时需要改什么、必须遵守什么、如何验收。当前没有正式的 channel adapter 契约，本文把事实上的接缝、硬编码点和建议的 registry 方案整理成可复用清单。</p>
+<div class="meta"><span>核对时间：<b>2026-11-25</b></span><span>仓库 HEAD：<b>f293fa108</b></span><span>范围：<b>Sentinel 入站/出站/配置/工具</b></span><span>配套：<b>senders-sentinel-architecture.html</b></span></div>
+<div class="toc"><a href="#s00">结论</a><a href="#s01">三类新 API</a><a href="#s02">现有接缝</a><a href="#s03">接入清单</a><a href="#s04">不变量</a><a href="#s05">硬编码摩擦</a><a href="#s06">建议契约</a><a href="#s07">示例</a><a href="#s08">验收矩阵</a><a href="#s09">代码索引</a><a href="#s10">半成品案例</a></div></header>
+
+<section id="s00"><h2><span class="num">00</span>结论与边界</h2>
+<div class="callout info"><b>有事实规范，没有正式契约。</b>Sentinel 的扩展面由四个 Go 接口（<code>Notifier</code>、<code>ChannelTokenProvider</code>、<code>Listener</code>、<code>InboundSink</code>）加一组硬编码 switch 组成；没有 <code>contracts/sentinel-channel.json</code>，也没有独立的“新通道接入”文档。接新 API 要同时改：出站、入站、token、配置校验、<code>sentinel_setup</code>、路由/UI、测试、Python/Go 两侧。</div>
+<div class="grid g4">
+<div class="card"><div class="k">出站</div><div class="v">Notifier.Send</div><div class="d">switch 硬编码 telegram/slack/hive</div></div>
+<div class="card"><div class="k">入站</div><div class="v">Listener.Run</div><div class="d">DefaultListenerFactory switch</div></div>
+<div class="card"><div class="k">token</div><div class="v">ChannelTokenProvider</div><div class="d">固定三方法接口</div></div>
+<div class="card"><div class="k">校验</div><div class="v">hive/telegram/slack</div><div class="d">routes + tool 两处</div></div>
+</div>
+</section>
+
+<section id="s01"><h2><span class="num">01</span>三类“新 API”</h2>
+<div class="tablewrap"><table><colgroup><col style="width:26%"><col style="width:44%"><col style="width:30%"></colgroup><thead><tr><th>类型</th><th>要改什么</th><th>是否走本规范</th></tr></thead><tbody>
+<tr><td>新通知通道（Discord/Teams/WhatsApp）</td><td>outbound notifier + inbound listener + token + config + anchor + setup/UI + tests</td><td><span class="pill ok">是</span></td></tr>
+<tr><td>Hive Inbox 类云通道</td><td>上述 + runtime identity + JWT + SSE/HTTP + resolve</td><td><span class="pill ok">是</span></td></tr>
+<tr><td>只换分类器/LLM API</td><td>注入 <code>llm.Completer</code>，改 provider</td><td><span class="pill bad">否</span> 与 channel 无关</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s02"><h2><span class="num">02</span>现有接缝</h2>
+<div class="tablewrap"><table><colgroup><col style="width:24%"><col style="width:30%"><col style="width:46%"></colgroup><thead><tr><th>接缝</th><th>位置</th><th>作用</th></tr></thead><tbody>
+<tr><td><code>Notifier</code></td><td><code>internal/sentinel/notifier.go:54-58</code></td><td>出站：<code>Send(ctx, channel, target, text, threadRef, meta)</code></td></tr>
+<tr><td><code>ChannelTokenProvider</code></td><td><code>notifier.go:60-64</code></td><td>告诉 manager 哪些通道有 token</td></tr>
+<tr><td><code>Listener</code></td><td><code>listeners.go</code></td><td>入站长连接/长轮询：<code>Run(ctx) error</code></td></tr>
+<tr><td><code>InboundSink</code></td><td><code>listeners.go</code></td><td><code>RecordRecentChat</code> + <code>OnInbound(channel, senderID, text, threadRef, source)</code></td></tr>
+<tr><td><code>DefaultListenerFactory</code></td><td><code>manager.go:738-773</code></td><td>按 channel 名构造 listener（硬编码三条）</td></tr>
+<tr><td><code>RefreshListeners</code></td><td><code>manager.go:229-244</code></td><td>按 token 条件启动 listener（硬编码三条）</td></tr>
+<tr><td><code>ReplyAnchor</code> / <code>ThreadRefFor</code> / <code>ThreadMatches</code></td><td><code>manager.go:567-598,671-687</code></td><td>线程锚点形状（Telegram message_id / Slack ts）</td></tr>
+<tr><td>合法 channel 集合</td><td>Python <code>routes_sentinel.py:31</code>；Go <code>sentinel_tool.go:46</code></td><td><code>hive</code> / <code>telegram</code> / <code>slack</code></td></tr>
+<tr><td><code>sentinel_setup</code></td><td><code>sentinel_tool.go:200-270</code>；<code>cli/sentinel_setup_tool.go:108-115</code></td><td>provider 枚举、credential/env 绑定</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s03"><h2><span class="num">03</span>接入清单</h2>
+<h3>3.1 定义通道与 token</h3>
+<ul>
+<li><code>notifier.go</code> 加 <code>ChannelX = "x"</code>。</li>
+<li>决定 token 形态：单 token / bot+app token / 无 token（像 Hive）。</li>
+<li>凭据 ID、env 名、<code>sentinel_setup store_token</code> 的 provider 枚举。</li>
+<li><code>ChannelTokenProvider</code> 增加方法；更推荐改成通用 <code>ChannelToken(name) string</code>，否则所有实现都要改。</li>
+</ul>
+
+<h3>3.2 出站</h3>
+<ul>
+<li><code>Notifier.Send</code> 加 <code>case ChannelX</code>（<code>notifier.go:156-163</code>）。</li>
+<li>实现 <code>sendX</code>：context 绑定、超时、token 脱敏、返回 <code>OK/MessageID/Error</code>。</li>
+<li>线程：<code>ThreadRefFor</code> / <code>ReplyAnchor</code> 加该通道的锚点形状（如 <code>message_id</code> / <code>ts</code> / <code>thread_id</code>）。</li>
+<li>消息模板：<code>FormatMessage</code> / <code>HiveTitle</code> 是否需要通道特化。</li>
+</ul>
+
+<h3>3.3 入站</h3>
+<ul>
+<li>实现 <code>Listener</code>：<code>Run(ctx) error</code>，outbound 连接（长轮询 / WS / SSE）。</li>
+<li>解析平台消息 → <code>Sink.OnInbound(channel, senderID, text, threadRef, source)</code>。</li>
+<li>需要 <code>detect_chat</code> 的通道：在 text gate 之前 <code>RecordRecentChat</code>。</li>
+<li><code>DefaultListenerFactory</code> 加 <code>case "x"</code>。</li>
+<li><code>RefreshListeners</code> 加 token 条件（<code>manager.go:240-243</code>）。</li>
+<li>单消费者约束：同一 token 只能有一个 listener；<code>ensureListener</code> 已保证幂等。</li>
+</ul>
+
+<h3>3.4 配置与校验</h3>
+<ul>
+<li><code>notifications.json.channel</code> 接受 <code>x</code>（store 接受任意字符串，但 routes/tool 会校验）。</li>
+<li>更新 <code>_VALID_CHANNELS</code> / Go valid channel 集（<code>routes_sentinel.py:31</code>、<code>sentinel_tool.go:46</code>）。</li>
+<li>定义 <code>target</code> 形状并校验（如 Discord <code>{"channel_id": ...}</code>）。</li>
+<li><code>sentinel_setup configure/test</code> 支持 <code>x</code>；<code>store_token</code> 支持对应 provider。</li>
+<li><code>/api/sentinel/credentials</code>、<code>/validate</code>、<code>/detect-chat</code> 路由与前端下拉/i18n。</li>
+</ul>
+
+<h3>3.5 测试与文档</h3>
+<ul>
+<li>单元：入站解析、出站 payload、token 缺失、锚点 round-trip、allowlist。</li>
+<li>集成：fake HTTP server / fake WS dialer（Slack 的教训：没有 dialer 就等于没有入站）。</li>
+<li>manager：resolve → allowlist → resume → resolve record → 删 token。</li>
+<li>E2E（可选）：真实 token 一条消息 → 通知 → 回复 → queen 继续。</li>
+<li>更新 <code>support-matrix.md</code>、<code>alignment-differences.md</code>、<code>cloud-dependencies.md</code>；Python/Go 两侧同步。</li>
+<li>最好加一份 <code>contracts/sentinel-channel.json</code>（name/target/token env/锚点形状），配一条两侧对位测试。</li>
+</ul>
+</section>
+
+<section id="s04"><h2><span class="num">04</span>必须遵守的不变量</h2>
+<div class="tablewrap"><table><colgroup><col style="width:6%"><col style="width:94%"></colgroup><thead><tr><th>#</th><th>不变量</th></tr></thead><tbody>
+<tr><td>1</td><td><b>入站只走 <code>OnInbound</code></b>；listener 不直接注入 session。auth/routing/resume 全在 manager。</td></tr>
+<tr><td>2</td><td><b>出站只走 <code>Notifier.Send</code></b>；返回 <code>OK/MessageID/Error</code>，不 panic、不吞错。</td></tr>
+<tr><td>3</td><td><b>token 只进加密凭据库/env</b>；不写 <code>notifications.json</code>、不进日志、不进消息正文。</td></tr>
+<tr><td>4</td><td><b>单 token 单 listener</b>；重复 refresh 不叠加（<code>ensureListener</code> 幂等）。</td></tr>
+<tr><td>5</td><td><b>thread 锚点必须 round-trip</b>：出站 <code>ReplyAnchor</code> 存什么，入站 <code>ThreadMatches</code> 就能匹配什么。</td></tr>
+<tr><td>6</td><td><b>channel 名在所有层一致</b>：config / notifier / listener / record / 锚点 / UI。</td></tr>
+<tr><td>7</td><td><b>不对第三方平台暴露 <code>session_id</code></b>；回信靠 token/thread，record 本地查 session。</td></tr>
+<tr><td>8</td><td><b>listener 必须 ctx 可取消、失败退避、不向外抛</b>；坏通道不能拖垮 manager。</td></tr>
+<tr><td>9</td><td><b>缺 token → listener 不启动 / Send 返回错误</b>，不能崩溃或静默假装成功。</td></tr>
+<tr><td>10</td><td><b><code>hive</code> 是默认通道且不需要 per-channel token</b>；新通道不能改变这个默认。</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s05"><h2><span class="num">05</span>当前硬编码摩擦点</h2>
+<div class="tablewrap"><table><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th>点</th><th>现状</th></tr></thead><tbody>
+<tr><td><code>ChannelTokenProvider</code></td><td>固定三方法：<code>TelegramToken</code> / <code>SlackAppToken</code> / <code>HiveConnected</code>；新增通道要改接口或所有实现</td></tr>
+<tr><td><code>RefreshListeners</code></td><td>硬编码三条 <code>ensureListener("telegram"/"slack"/"hive")</code></td></tr>
+<tr><td><code>DefaultListenerFactory</code></td><td>switch 三条；新通道要加 case</td></tr>
+<tr><td><code>Notifier.Send</code></td><td>switch 三条；新通道要加 case + <code>sendX</code></td></tr>
+<tr><td><code>ReplyAnchor</code> / <code>ThreadRefFor</code></td><td>只认 Telegram <code>message_id</code> 与 Slack <code>ts</code></td></tr>
+<tr><td>合法 channel 集合</td><td>Python routes、Go tool、前端各有一份</td></tr>
+<tr><td><code>sentinel_setup</code></td><td>provider/channel 枚举、credential/env 绑定硬编码</td></tr>
+<tr><td>Python/Go 契约</td><td>无共享 JSON；两侧手工同步</td></tr>
+<tr><td>conformance test</td><td>没有“新通道必须通过”的统一测试；Slack 只覆盖了解析，没覆盖传输</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s06"><h2><span class="num">06</span>建议：Channel Adapter 契约</h2>
+<p>把“一个通道”收敛成一个对象，Manager 只依赖 registry：</p>
+<figure class="diagram"><pre>
+type SentinelChannel interface {
+    Name() string
+    TokenPresent() bool
+    NewListener(m *Manager) Listener
+    Send(ctx context.Context, target map[string]any, text string,
+         threadRef map[string]any, meta map[string]any) NotifierResult
+    ReplyAnchor(messageID string) map[string]any
+    ThreadRef(thread map[string]any) map[string]any
+    ValidateTarget(target map[string]any) error
+}
+</pre><figcaption>图 1：Go 侧建议接口。Manager 持 <code>map[string]SentinelChannel</code>；<code>RefreshListeners</code> / <code>Notifier.Send</code> / 锚点全部走 registry。</figcaption></figure>
+<figure class="diagram"><pre>
+class ChannelAdapter(Protocol):
+    name: str
+    def token_present(self) -> bool: ...
+    def new_listener(self, manager) -> Listener: ...
+    async def send(self, target, text, thread_ref, meta) -> NotifierResult: ...
+    def reply_anchor(self, message_id: str | None) -> dict: ...
+    def thread_ref(self, thread: dict) -> dict | None: ...
+    def validate_target(self, target: dict) -> None: ...
+</pre><figcaption>图 2：Python 侧同构 protocol。两侧用同一份 <code>contracts/sentinel-channel.json</code> 冻结 name/target/token env/锚点形状。</figcaption></figure>
+<div class="tablewrap"><table><colgroup><col style="width:30%"><col style="width:70%"></colgroup><thead><tr><th>契约字段</th><th>含义</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>稳定 channel 字符串，config/record/UI 共用</td></tr>
+<tr><td><code>requires_token</code></td><td>false 仅 Hive 类账号绑定通道</td></tr>
+<tr><td><code>credential_ids</code> / <code>env_vars</code></td><td>token 存储与回退名</td></tr>
+<tr><td><code>target_schema</code></td><td>如 <code>{"channel_id": "string"}</code> / <code>{"chat_id": "string"}</code></td></tr>
+<tr><td><code>anchor_kind</code></td><td><code>message_id</code> / <code>ts</code> / <code>thread_id</code> / <code>none</code></td></tr>
+<tr><td><code>inbound_transport</code></td><td><code>long_poll</code> / <code>websocket</code> / <code>sse</code></td></tr>
+<tr><td><code>detect_chat</code></td><td>是否需要 recent_chat 支持</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s07"><h2><span class="num">07</span>示例：新增一个 X 通道</h2>
+<figure class="diagram"><pre>
+1. config
+   notifications.json: {"channel":"x","target":{"channel_id":"C1"}}
+
+2. token
+   credential id = "x"; env = "X_BOT_TOKEN"
+   sentinel_setup store_token(provider="x", token=...)
+   store→env bridge: X_BOT_TOKEN
+
+3. outbound
+   Notifier.Send case ChannelX → POST /api/messages
+   token 不落日志；失败返回 {OK:false, Error}
+   ReplyAnchor("x", message_id) → {"message_id": id}
+   ThreadRefFor("x", thread) → {"message_id": id}
+
+4. inbound
+   XListener.Run(ctx):
+      outbound WS/long-poll
+      解析 sender/text/thread
+      Sink.OnInbound("x", sender, text, threadRef, source)
+      错误退避，ctx 取消即退出
+
+5. wiring
+   DefaultListenerFactory case "x" → NewXListener(...)
+   RefreshListeners: ensureListener("x", provider.XToken() != "", factory)
+
+6. validation / tool / UI
+   _VALID_CHANNELS += "x"
+   sentinel_setup provider/channel enum += "x"
+   /api/sentinel/credentials、/validate、/detect-chat
+   前端下拉 + i18n
+
+7. tests
+   fake X server: send / reply / thread anchor
+   fake dialer: 收/发、断线重连
+   manager: token→record→allowlist→resume→resolve
+</pre><figcaption>图 3：新增通道的最小改动路径。</figcaption></figure>
+</section>
+
+<section id="s08"><h2><span class="num">08</span>验收矩阵</h2>
+<div class="tablewrap"><table><colgroup><col style="width:22%"><col style="width:44%"><col style="width:34%"></colgroup><thead><tr><th>验收项</th><th>通过标准</th><th>证据</th></tr></thead><tbody>
+<tr><td>出站</td><td>一条 escalation 到达目标；返回 message id；错误不回滚 record</td><td>fake HTTP server 断言 payload</td></tr>
+<tr><td>入站</td><td>回复进入 <code>OnInbound</code>，token/thread 能解析</td><td>fake WS/long-poll + manager spy</td></tr>
+<tr><td>allowlist</td><td>不在名单的 sender 被拒绝</td><td>manager 测试</td></tr>
+<tr><td>锚点</td><td><code>ReplyAnchor</code> 存的值能被 <code>ThreadMatches</code> 匹配</td><td>round-trip 测试</td></tr>
+<tr><td>token 缺失</td><td>listener 不启动；Send 返回错误；进程不崩</td><td>启动/refresh 测试</td></tr>
+<tr><td>幂等</td><td>重复 <code>RefreshListeners</code> 不叠加 listener</td><td>manager 测试</td></tr>
+<tr><td>ctx/退避</td><td>取消后退出；网络错误退避重试</td><td>fake clock/HTTP</td></tr>
+<tr><td>resume</td><td>live 注入；cold 走恢复或明确错误</td><td>server seam 测试</td></tr>
+<tr><td>隐私</td><td>日志/消息无 token、无 session_id</td><td>日志快照</td></tr>
+<tr><td>两侧</td><td>Python/Go 同名/同 target/同锚点</td><td>contract 对位测试</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s09"><h2><span class="num">09</span>代码索引</h2>
+<div class="tablewrap"><table><colgroup><col style="width:30%"><col style="width:70%"></colgroup><thead><tr><th>主题</th><th>文件</th></tr></thead><tbody>
+<tr><td>Notifier / token provider</td><td><code>internal/sentinel/notifier.go</code></td></tr>
+<tr><td>Listener / InboundSink</td><td><code>internal/sentinel/listeners.go</code></td></tr>
+<tr><td>Manager / factory / refresh / anchor</td><td><code>internal/sentinel/manager.go</code></td></tr>
+<tr><td>Store / notifications.json / records</td><td><code>internal/sentinel/store.go</code></td></tr>
+<tr><td>Token / runtime identity / logging</td><td><code>internal/sentinel/{token,runtime_identity,logging}.go</code></td></tr>
+<tr><td>sentinel_setup</td><td><code>internal/sentinel/sentinel_tool.go</code>、<code>internal/cli/sentinel_setup_tool.go</code></td></tr>
+<tr><td>Routes / config</td><td><code>internal/server/{routes_sentinel,routes_config}.go</code></td></tr>
+<tr><td>Python 对应</td><td><code>core/framework/sentinel/*.py</code>、<code>server/routes_sentinel.py</code></td></tr>
+<tr><td>架构说明</td><td><code>go_hive/docs/senders-sentinel-architecture.html</code></td></tr>
+<tr><td>详细审计</td><td><code>go_hive/docs/reports/senders-sentinel-parity-20261125.md</code></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s10"><h2><span class="num">10</span>半成品案例：Slack</h2>
+<div class="callout bad"><b>Slack 出站完整、入站未接线。</b><code>DefaultListenerFactory</code> 给 <code>SlackSocketListener</code> 传 <code>Dialer: nil</code>，全仓没有生产 <code>SocketDialer</code>；listener 启动后打日志并永久退避。结果是：能发通知，收不到回复。这正是“只做出站不做入站”的反面教材。</div>
+<div class="tablewrap"><table><colgroup><col style="width:26%"><col style="width:74%"></colgroup><thead><tr><th>检查项</th><th>Slack 现状</th></tr></thead><tbody>
+<tr><td>出站 Send</td><td><span class="pill ok">完成</span> <code>chat.postMessage</code></td></tr>
+<tr><td>入站 Listener 解析</td><td><span class="pill ok">完成</span> envelope/ack/events_api/message</td></tr>
+<tr><td>入站传输（WS dialer）</td><td><span class="pill bad">缺失</span> 生产无 <code>SocketDialer</code></td></tr>
+<tr><td>锚点</td><td><span class="pill ok">完成</span> <code>ts</code> / <code>thread_ts</code></td></tr>
+<tr><td>token</td><td><span class="pill ok">完成</span> <code>slack</code> / <code>slack_app</code></td></tr>
+<tr><td>结论</td><td>接入只完成了一半；必须补 dialer 或明确标注“仅单向”</td></tr>
+</tbody></table></div>
+</section>
+
+<footer>Hive · Sentinel Channel Adapter · 2026-11-25 · 扩展清单与不变量；字段/行为以源码与 contracts 为准。</footer>
+</div></body></html>

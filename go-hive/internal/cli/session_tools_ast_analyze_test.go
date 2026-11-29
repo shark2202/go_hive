@@ -27,6 +27,7 @@ func writeAstAnalyzeFixture(t *testing.T, root string) {
 	write("lib/lib.go", "package lib\n\nfunc Run() {}\n")
 }
 
+// Parity-exempt: Go-only post-1.0 ast_analyze catalogue wiring; no Python counterpart.
 func TestSessionCatalogueAstAnalyzeLazyTier(t *testing.T) {
 	t.Setenv(ToolSurfaceEnvVar, "")
 	sessionDir := testTempDir(t)
@@ -68,6 +69,7 @@ func TestSessionCatalogueAstAnalyzeLazyTier(t *testing.T) {
 	}
 }
 
+// Parity-exempt: Go-only post-1.0 ast_analyze catalogue wiring; no Python counterpart.
 func TestSessionCatalogueAstAnalyzeConfigGate(t *testing.T) {
 	t.Setenv(ToolSurfaceEnvVar, "")
 	sessionDir := testTempDir(t)
@@ -121,6 +123,7 @@ func TestSessionCatalogueAstAnalyzeConfigGate(t *testing.T) {
 	_ = killed.Close()
 }
 
+// Parity-exempt: Go-only post-1.0 ast_analyze catalogue wiring; no Python counterpart.
 func TestSessionCatalogueAstAnalyzeWithRoot(t *testing.T) {
 	t.Setenv(ToolSurfaceEnvVar, "")
 	sessionDir := testTempDir(t)

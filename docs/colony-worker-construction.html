@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colony 里的 Worker 是怎么构建的（Python / Go 双实现）</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1000px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:21px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e8cf}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:860px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Colony Reference · 2026-11-25</div>
+<h1>Colony 里的 Worker 是<span>怎么构建的</span></h1>
+<p class="lede">从<b>磁盘定义（worker.json）</b>、<b>运行时构造（BuildWorker：Worker + AgentContext + AgentLoop）</b>到<b>准入、运行与回报</b>，完整梳理 Python 上游与 go_hive 的 worker 构建链路。结论以代码为准，附文件与行号。</p>
+<div class="meta">
+<span>状态：<b>手写参考页 v1</b></span>
+<span>范围：<code>core/</code> + <code>go_hive/go-hive/</code></span>
+<span>配套：<a href="agent-loader-design.html">agent-loader-design.html</a> · <a href="queen-worker-tools.html">queen-worker-tools.html</a> · <a href="webhook-set-trigger-design.html">webhook-set-trigger-design.html</a></span>
+</div>
+<div class="toc">
+<a href="#s1">01 总览</a><a href="#s2">02 定义：worker.json</a><a href="#s3">03 构造：BuildWorker</a><a href="#s4">04 工具面与身份</a><a href="#s5">05 准入与生命周期</a><a href="#s6">06 Python vs Go</a><a href="#s7">07 代码地图</a><a href="#s8">08 常见误解</a>
+</div>
+</header>
+
+<section id="s1">
+<h2><span class="num">01</span>总览：三段式</h2>
+<div class="callout ok">
+<b>Worker 不是独立进程</b>，而是 colony 运行时里的一个 in-process 执行单元（Python 是 asyncio task，Go 是 goroutine）。构建分三段：<b>定义 → 构造 → 运行</b>。
+</div>
+<pre>定义（磁盘模板）              构造（运行时对象）                运行（生命周期）
+─────────────────           ─────────────────────           ──────────────────────
+worker.json / profiles  →   Worker 状态对象               →  QUEUED → RUNNING → 终态
++ tracker.db / metadata     AgentContext（工具/提示/绑定）      ↓
+                            AgentLoop（循环/转录/预算）        report_to_parent
+                            + 独立存储目录                     → SUBAGENT_REPORT
+                                                              → queen 的 [WORKER_REPORT]</pre>
+<p class="sub">一句话：<b>colony 创建时把 queen 的工作面序列化成 <code>worker.json</code>；<code>run_worker</code> 时 ColonyRuntime 按模板/运行期 spec 为每个 task 构造一个带独立 AgentLoop、上下文、工具、技能、存储和身份绑定的 Worker，准入后跑一轮并回报 queen。</b></p>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>定义阶段：<code>worker.json</code></h2>
+<p>Colony 创建/fork 时按顺序落盘：</p>
+<ol>
+<li><code>tracker.db</code> —— 先建，绝对路径要写进 worker 的 <code>input_data.binding</code>。</li>
+<li><code>worker.json</code> —— 默认 profile 的 worker 定义。</li>
+<li><code>profiles/&lt;name&gt;/worker.json</code> —— 命名 profile（可选）。</li>
+<li><code>metadata.json</code> —— <code>worker_profiles</code>、<code>max_concurrent_workers</code>、queen 信息等。</li>
+<li>复制 queen 会话目录 —— colony 的“大脑 fork”。</li>
+</ol>
+<div class="callout info">
+<b><code>worker.json</code> 是模板，不是运行时。</b>它描述“这个 colony 的 worker 应该长什么样”，真正跑的 Worker 对象每个 task 重新构造一次。
+</div>
+<div class="tablewrap"><table><tr><th>字段</th><th>含义</th></tr>
+<tr><td><code>name / description / version</code></td><td>worker 定义身份</td></tr>
+<tr><td><code>goal</code></td><td>任务目标（description / success_criteria / constraints）</td></tr>
+<tr><td><code>system_prompt</code></td><td><code>WORKER_SYSTEM_PROMPT + "\nTask: &lt;task&gt;"</code>；身份、fail-fast、report_to_parent、tracker 规则都在里面</td></tr>
+<tr><td><code>tools</code></td><td>从 queen 工具面剥离 queen-only 后的 worker 工具名</td></tr>
+<tr><td><code>searchable_tools</code></td><td>工具分级（eager / searchable）入口</td></tr>
+<tr><td><code>skills_catalog_prompt</code> / <code>protocols_prompt</code> / <code>skill_dirs</code></td><td>继承的技能目录与协议</td></tr>
+<tr><td><code>identity_prompt</code> / <code>memory_prompt</code></td><td>worker 恒为空：不是 queen 人格，也没有长期记忆</td></tr>
+<tr><td><code>loop_config</code></td><td>迭代 / 工具预算 / 上下文上限</td></tr>
+<tr><td><code>queen_phase</code> / <code>queen_id</code> / <code>spawned_from</code> / <code>spawned_at</code></td><td>来源与分阶段信息</td></tr>
+<tr><td><code>input_data.binding</code></td><td>colony 名、目录、<code>tracker.db</code> 绝对路径</td></tr>
+<tr><td><code>concurrency_hint</code></td><td>并发提示（colony 级 <code>max_concurrent_workers</code> 才是实际闸门）</td></tr></table></div>
+
+<h3>谁写、谁读</h3>
+<div class="tablewrap"><table><tr><th></th><th>Python</th><th>Go</th></tr>
+<tr><td>写入</td><td><code>build_meta</code>（<code>agents/queen/worker_definition.py:292</code>）由 <code>fork_session_into_colony</code>（<code>server/routes_execution.py:1971</code>）调用；profile 在 <code>:1989</code> 物化</td><td><code>BuildMeta</code>（<code>internal/colony/worker_definition.go</code>）由 <code>writeColonyFromSession</code>（<code>internal/cli/colony_worker_definition.go:56</code>）调用</td></tr>
+<tr><td>读取（运行期）</td><td><b>serve 路径不读</b>：<code>SessionManager._load_worker_core</code> 只绑定 colony / worker_path / triggers；<code>AgentLoader.load</code> 在 serve 中 0 调用点（source-audited），留给 SDK / 单 agent runner</td><td>colony host 启动时 <code>agents.LoadAgentSpec</code>（<code>internal/cli/loader_colony_host.go:61</code>）读取 <code>worker.json</code> → AgentSpec / Goal / 声明工具</td></tr></table></div>
+<p class="sub">Python serve 的 ColonyRuntime 由 <code>session_manager.py:1732-1784</code> 以合成 <code>colony_spec</code>（空 system prompt、工具=queen 工具）构造；worker 继承该运行期 spec。<code>worker.json</code> 仍是 colony 的持久定义，供独立 loader 与审计使用。Go 则把 <code>worker.json</code> 作为运行期 spec 的来源。</p>
+<div class="callout info">
+<b>Schema（2026-11-25 增补）：</b><a href="../contracts/worker.schema.json">worker.schema.json</a> 校验 <code>worker.json</code> / <code>profiles/&lt;name&gt;/worker.json</code>；<a href="../contracts/worker-profile.schema.json">worker-profile.schema.json</a> 校验 <code>metadata.json::worker_profiles[]</code> 的单个条目。两者是手写文档契约，不是生成物；字段的最终事实源仍是两侧的 writer / reader 代码。
+</div>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>构造阶段：<code>run_worker</code> → <code>spawn_batch</code> → <code>BuildWorker</code></h2>
+<pre>queen.run_worker(tasks=[{task, data, profile_name?, goal?,
+                         report_schema?, preload_tools?}])
+  → ColonyRuntime.spawn_batch
+      → 每个 task 分配 worker_id
+      → 解析 worker profile（integrations / browser_profile）
+      → BuildWorker（Python _build_worker）
+      → 入队，受 max_concurrent_workers 限制
+      → 启动后台任务</pre>
+<p class="sub">Python：<code>queen_lifecycle_tools.py:1741</code> → <code>colony_runtime.py:2019</code>（spawn_batch）→ <code>:1390</code>（_build_worker）。Go：<code>internal/colony/queen_tools.go</code> → <code>runtime.go:774</code>（spawnBatchOn）→ <code>:452</code>（BuildWorker）。</p>
+
+<h3>BuildWorker 组装的四样东西</h3>
+
+<h3>1）Worker 状态对象</h3>
+<ul>
+<li>id、task、stream_id（<code>worker:&lt;id&gt;</code>）、batch 坐标（batch_id / index / size / seq）。</li>
+<li>profile 绑定：<code>profile_name</code>、<code>integrations</code>（provider→账号别名）、<code>browser_profile</code>。</li>
+<li>状态：QUEUED / PENDING / RUNNING / COMPLETED / FAILED / STOPPED；<code>persistent</code> 标记（普通 worker false，overseer true）。</li>
+<li>预算标记 <code>budget_pinned</code>：重跑/overseer/playbook 派发不被自适应预算压缩。</li>
+</ul>
+<p class="sub">Python <code>host/worker.py:131</code>；Go <code>internal/colony/worker.go:75</code>。</p>
+
+<h3>2）独立存储目录</h3>
+<ul>
+<li>Python：<code>&lt;colony&gt;/workers/&lt;worker_id&gt;/</code>（<code>colony_runtime.py:1224</code>）。</li>
+<li>Go：<code>&lt;colony&gt;/workers/&lt;id&gt;/</code>。</li>
+<li>内容：<code>conversations/parts/</code>（转录）、<code>data/</code>（工具结果 spillover）、状态与 meta。文件工具沙箱根、终端默认 cwd 都指向这里，而不是 colony 根。</li>
+</ul>
+
+<h3>3）AgentContext</h3>
+<div class="tablewrap"><table><tr><th>内容</th><th>说明</th></tr>
+<tr><td><code>agent_spec</code></td><td>worker 运行的 spec（system prompt / report schema / 输出契约）</td></tr>
+<tr><td><code>llm</code></td><td><code>worker_llm</code> 优先，否则 colony/queen 的 LLM</td></tr>
+<tr><td><code>available_tools</code></td><td>本次 spawn 的工具集</td></tr>
+<tr><td><code>input_data</code></td><td><code>{task, data, binding}</code>；binding 让 tracker 工具找到同一个 <code>tracker.db</code></td></tr>
+<tr><td><code>goal_context</code> / <code>goal</code></td><td>colony goal 的提示上下文</td></tr>
+<tr><td><code>skills_catalog_prompt</code> / <code>protocols_prompt</code> / <code>skill_dirs</code></td><td>技能与协议</td></tr>
+<tr><td><code>stream_id</code> / <code>session_id</code> / <code>colony_id</code></td><td><code>worker:&lt;id&gt;</code>、自身 id、colony 作用域</td></tr>
+<tr><td><code>tool_tier_state</code></td><td>eager/searchable 分级与 <code>search_tools</code> 动态工具面</td></tr>
+<tr><td><code>escalation_sink</code></td><td>doom-loop 自动升级到 queen 的通道（Go）</td></tr></table></div>
+<p class="sub">Python <code>colony_runtime.py:1568</code>；Go <code>internal/colony/runtime.go:490</code>。</p>
+
+<h3>4）AgentLoop + LoopConfig</h3>
+<ul>
+<li>独立 <code>FileConversationStore</code>（worker 转录）。</li>
+<li>默认预算（<code>worker_definition.py:70</code> / Go <code>DefaultWorkerLoopConfig</code>）：
+  <ul>
+  <li><code>max_iterations=3</code>（3 个工作回合 + 1 个 grace 回合）</li>
+  <li><code>tool_call_budget=30</code>，<code>tool_call_hard_multiple=3</code> → 90 次硬停</li>
+  <li><code>tool_call_lifetime_budget=200</code>（跨回合累计）</li>
+  <li><code>max_context_tokens=180_000</code></li>
+  </ul>
+</li>
+<li>queen 可按批次/任务用白名单覆盖（<code>max_iterations</code>、<code>tool_call_budget</code>、<code>max_context_tokens</code>、<code>tool_call_lifetime_budget</code> 等）；硬倍数不允许改。</li>
+<li>工具执行器带沙箱根、MCP 凭证解析、超时 probe/kill；Go 还挂 doom-loop / stall sink 和 judge。</li>
+</ul>
+<p>Go 的 <code>runWorker</code>（<code>internal/colony/runtime_worker_lifecycle.go:77</code>）在第一次模型调用前还会：</p>
+<ol>
+<li>浏览器 profile 预检：指定 Chrome profile 的扩展没连上 → 直接失败，不发模型请求。</li>
+<li>用 <code>workerSystemPrompt</code>（worker.json 的 prompt + goal context）建 conversation，把 task 作为第一条 user 消息。</li>
+<li>挂 judge（有 success criteria 时）、doom-loop 检测与工具执行器。</li>
+</ol>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>工具面、身份与凭证</h2>
+<p><b>Worker 不是 queen 的缩小版，工具面是独立裁剪的：</b></p>
+<div class="tablewrap"><table><tr><th>类别</th><th>内容</th></tr>
+<tr><td>保留</td><td>colony <code>worker.json</code> 声明的工具 ∩ 凭据可用工具 ∩ colony allowlist；file / shell / browser / 集成工具</td></tr>
+<tr><td>追加</td><td><code>tracker_upsert</code> / <code>tracker_query</code>（worker 角色，只能写 queen 声明的列）、task 工具、<code>report_to_parent</code>、skill 查看/列举</td></tr>
+<tr><td>移除</td><td>queen 生命周期工具（<code>run_worker</code>、<code>stop_worker</code>、<code>set_trigger</code>…）、playbook 控制工具、<code>escalate</code>（parallel worker 没有升级工具，阻塞就报失败）</td></tr>
+<tr><td>分级</td><td>常驻工具 + 可搜索工具（<code>search_tools</code> 按需加载）；<code>preload_tools</code> 可在 spawn 时提前提升</td></tr></table></div>
+<p><b>凭证与浏览器：</b>profile 的 <code>integrations</code> 是该 worker 调 MCP 工具的默认 <code>account</code> 别名，调用里显式传 <code>account=</code> 仍然优先；<code>browser_profile</code> 决定它驱动哪个 Chrome profile。spawn 时不可用的 MCP 工具会被过滤掉，避免 prompt 里出现用不了的工具。</p>
+<p class="sub">Python：<code>worker.py:170-181</code>（integrations / browser）；Go：<code>worker.go:125-139</code>、<code>runtime.go:1148-1212</code>（baseWorkerTools / declared tools）。</p>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>准入与生命周期</h2>
+<pre>spawn_batch 立即返回 worker_id（后台跑）
+  → 准入闸门：max_concurrent_workers（默认 4，HIVE_MAX_CONCURRENT_WORKERS 可覆盖）
+      超出 → QUEUED，等运行中的 worker 释放槽位
+  → RUNNING：AgentLoop.execute 一轮
+  → 结束：
+      显式 report_to_parent → 结构化 report
+      否则从 AgentResult 合成报告
+  → 发布 SUBAGENT_REPORT
+  → queen 收到 [WORKER_REPORT] 作为新回合</pre>
+<div class="tablewrap"><table><tr><th>机制</th><th>行为</th></tr>
+<tr><td>软超时</td><td>默认 600s，向仍运行的 worker 注入“立刻 report_to_parent”</td></tr>
+<tr><td>硬超时</td><td><code>min(max(soft×4, soft+600), 3600)</code>，强制停止并合成报告</td></tr>
+<tr><td>恢复</td><td>保存的 transcript + cursor；<code>resume_worker</code> 用<b>同一条构建路径</b>重建，预算计数继续累计</td></tr>
+<tr><td>stop</td><td><code>stop_worker</code> 先给宽限收集报告，再强制停止所有非 persistent worker</td></tr>
+<tr><td>overseer</td><td>唯一 persistent worker，拿 queen 工具面（含 <code>run_worker</code>），不参与普通终态机</td></tr></table></div>
+<p class="sub">状态机：Python <code>worker.py:69</code>；Go <code>internal/colony/worker_status.go</code>。准入：<code>colony_runtime.py</code> <code>_enqueue_or_admit_worker</code> / Go <code>runGatedWorker</code>（<code>runtime.go:1325</code>）。</p>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>Python 与 Go 的关键差异</h2>
+<div class="tablewrap"><table><tr><th>维度</th><th>Python（上游）</th><th>Go（go_hive）</th></tr>
+<tr><td>定义写入</td><td><code>fork_session_into_colony</code> + <code>build_meta</code></td><td><code>writeColonyFromSession</code> + <code>BuildMeta</code></td></tr>
+<tr><td>运行期 spec 来源</td><td>serve 路径继承会话 <code>ColonyRuntime</code> 的 <code>colony_spec</code> / tools；<code>AgentLoader.load</code> 不在 serve 链路</td><td>colony host 用 <code>LoadAgentSpec</code> 读 <code>worker.json</code> → AgentSpec / Goal / 工具</td></tr>
+<tr><td>构造函数</td><td><code>ColonyRuntime._build_worker</code>（<code>colony_runtime.py:1390</code>）</td><td><code>ColonyRuntime.BuildWorker</code>（<code>runtime.go:452</code>）+ <code>runWorker</code></td></tr>
+<tr><td>工具面</td><td>运行时工具过滤 + worker keep-set + report / tracker / task</td><td><code>worker.json</code> declared tools + <code>baseWorkerTools</code> + report / tracker / task</td></tr>
+<tr><td>准入</td><td><code>_pending_queue</code> + <code>max_concurrent_workers</code>（默认 4）</td><td><code>workerSlotGate</code>（默认 4）</td></tr>
+<tr><td>存储</td><td><code>&lt;colony&gt;/workers/&lt;id&gt;/</code></td><td>同左</td></tr>
+<tr><td>profile 模板字段</td><td>fork 时物化进 <code>profiles/&lt;name&gt;/worker.json</code>；spawn 应用 integrations / browser</td><td>运行期应用 integrations / browser；模板字段留在 metadata</td></tr>
+<tr><td>单 agent loader</td><td><code>AgentLoader.load</code>（SDK / 独立 runner，serve 不用）</td><td><code>agents.LoadAgentSpec</code>（colony host 启动时用）</td></tr></table></div>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>代码地图</h2>
+<div class="tablewrap"><table><tr><th>环节</th><th>Python</th><th>Go</th></tr>
+<tr><td>worker.json 模板</td><td><code>agents/queen/worker_definition.py:292</code>（build_meta）</td><td><code>internal/colony/worker_definition.go</code>（BuildMeta）</td></tr>
+<tr><td>colony fork</td><td><code>server/routes_execution.py:1804+</code></td><td><code>internal/cli/colony_worker_definition.go:56</code></td></tr>
+<tr><td>运行期 spec</td><td><code>server/session_manager.py:1732-1784</code>（colony_spec）</td><td><code>internal/agents/agent_spec.go:123</code>（LoadAgentSpec）</td></tr>
+<tr><td>spawn / 构造</td><td><code>host/colony_runtime.py:2019</code>、<code>:1390</code></td><td><code>internal/colony/runtime.go:774</code>、<code>:452</code></td></tr>
+<tr><td>AgentContext</td><td><code>colony_runtime.py:1568</code></td><td><code>internal/colony/runtime.go:490</code></td></tr>
+<tr><td>Worker 对象 / 状态机</td><td><code>host/worker.py:69, 131</code></td><td><code>internal/colony/worker.go:75</code>、<code>worker_status.go</code></td></tr>
+<tr><td>运行与 prompt</td><td><code>worker.py:310</code>（Worker.run）</td><td><code>runtime_worker_lifecycle.go:77</code>、<code>goal_outcome.go:34</code></td></tr>
+<tr><td>工具面</td><td><code>colony_runtime.py</code> spawn_tools / keep-set</td><td><code>runtime.go:1138, 1202</code></td></tr></table></div>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>常见误解</h2>
+<div class="tablewrap"><table><tr><th>误解</th><th>事实</th></tr>
+<tr><td>“每个 worker 是一个子进程”</td><td>不是。同一进程内的 asyncio task / goroutine，共享 colony 运行时；只有工具（如 terminal / MCP）可能起独立进程。</td></tr>
+<tr><td>“worker.json 就是运行中的 worker”</td><td>它是模板。每个 task 用 <code>BuildWorker</code> 重新构造 Worker / AgentContext / AgentLoop。</td></tr>
+<tr><td>“serve 通过 AgentLoader.load 加载 colony”</td><td>没有。serve 走 <code>SessionManager._load_worker_core</code>（只绑定 colony / triggers）与 <code>ColonyRuntime._build_worker</code>；<code>AgentLoader.load</code> 是 SDK / 单 agent runner（<a href="agent-loader-design.html">agent-loader-design.html</a>）。</td></tr>
+<tr><td>“worker 可以再 spawn worker”</td><td>不能。worker 工具面没有 <code>run_worker</code>，也不能升级（无 <code>escalate</code>），只能做任务并 <code>report_to_parent</code>。</td></tr>
+<tr><td>“worker 会记住上一次运行”</td><td>默认每次全新；只有显式 <code>resume_worker</code> 才从保存的 transcript 继续，且预算计数延续。</td></tr>
+<tr><td>“worker 直接和用户对话”</td><td>不能。结果通过 <code>SUBAGENT_REPORT</code> 回到 queen，由 queen 面向用户。</td></tr></table></div>
+<div class="callout info">
+<b>一句话记忆：</b><code>worker.json</code> 定义“应该长什么样”，<code>BuildWorker</code> 决定“这一次实际长什么样”，准入与超时决定“什么时候跑、跑多久”，<code>report_to_parent</code> 决定“怎么交卷”。
+</div>
+</section>
+
+<footer>
+手写参考页 v1 · 2026-11-25 · 事实源：<code>core/framework/agents/queen/worker_definition.py</code>、<code>core/framework/host/{colony_runtime,worker}.py</code>、<code>core/framework/server/{routes_execution,session_manager}.py</code>、<code>core/framework/tools/queen_lifecycle_tools.py</code>、<code>core/framework/loader/agent_loader.py</code>；Go <code>go_hive/go-hive/internal/{colony,agents,cli,server}/*.go</code>。<br>
+相关：<a href="report-to-parent.html">report-to-parent.html</a>（worker 终止汇报与 report_schema） · <a href="agent-loader-design.html">agent-loader-design.html</a>（worker.json 与 AgentLoader 的边界） · <a href="queen-worker-tools.html">queen-worker-tools.html</a>（queen 如何指挥/体检/配置 worker） · <a href="worker-profiles.html">worker-profiles.html</a>（metadata.json::worker_profiles） · <a href="worker-vs-queen-loop.html">worker-vs-queen-loop.html</a>（loop 与上下文压缩） · <a href="queen-session-to-colony.html">queen-session-to-colony.html</a>（DM → colony 全流程） · <a href="../04-colony-runtime.md">04-colony-runtime.md</a>。
+</footer>
+
+</div>
+</body></html>

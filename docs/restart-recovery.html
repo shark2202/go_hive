@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive 重启恢复：按需冷恢复、状态来源与已知缺口</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1320px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:33px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3,.g4{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:18px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e8cf}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:900px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Recovery Reference · 2026-11-26</div>
+<h1>Hive 重启恢复<br><span>按需冷恢复 · 状态来源 · 已知缺口</span></h1>
+<p class="lede">进程重启后 Hive 到底恢复什么、按什么顺序恢复、哪些东西会丢，以及 Python / Go 的差异。本文把“重启”拆成进程启动与会话冷恢复两层。</p>
+<div class="meta">
+<span>状态：<b>手写参考页 v1</b></span>
+<span>范围：Python + Go</span>
+<span>配套：<a href="state-memory-disk-sync.html">state-memory-disk-sync.html</a> · <a href="queen-dm-session-lifecycle.html">queen-dm-session-lifecycle.html</a> · <a href="session-meta-and-colony-metadata.html">session-meta-and-colony-metadata.html</a></span>
+</div>
+<div class="toc">
+<a href="#s1">01 两种重启</a><a href="#s2">02 启动时恢复什么</a><a href="#s3">03 冷恢复顺序</a><a href="#s4">04 子系统恢复表</a><a href="#s5">05 会丢的状态</a><a href="#s6">06 Python/Go 差异</a><a href="#s7">07 已知缺口</a><a href="#s8">08 代码地图与验证</a>
+</div>
+</header>
+
+<section id="s1">
+<h2><span class="num">01</span>先分清两种“重启”</h2>
+<div class="tablewrap"><table><tr><th>含义</th><th>发生什么</th></tr>
+<tr><td><b>进程重启</b></td><td><code>hive serve</code> 停止/重启；所有内存对象丢失；进程启动只做应用级 bootstrap，不自动加载全部 session</td></tr>
+<tr><td><b>会话冷恢复</b></td><td>进程活着，但某个 session 不在内存；用户打开它时从磁盘重建 live Session</td></tr></table></div>
+<div class="callout info">
+<b>恢复是按需的：</b>普通 DM / 未预加载的 colony 在启动时只是磁盘冷记录；打开 queen DM 或 session 时才触发冷恢复。<code>serve --colony &lt;colony&gt;</code> 是例外：启动时预加载指定 colony session。
+</div>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>进程启动时恢复什么</h2>
+<ul>
+<li><b>应用级 bootstrap</b>：配置、日志、资源采样、Sentinel、queen mail、soul scheduler、streamtoken refresh、janitor、启动状态等。</li>
+<li><b><code>serve --colony</code></b>：构建 colony host + chat runtime，调用 <code>RestoreSessionTriggers</code> 恢复 triggers；Go 的 <code>ColonyRuntime.Start</code> 还会 <code>ResumeInFlightWorkers</code>。</li>
+<li><b>普通 session</b>：不自动加载。用户打开 queen DM 时走 <code>handle_queen_session</code> / <code>handleQueenSession</code> 的冷恢复选择；显式 API 则传 <code>queen_resume_from</code>。</li>
+</ul>
+<p class="sub">冷恢复选择会跳过：<code>colony_fork</code>、<code>superseded_by</code>、<code>colony_spawned</code>、<code>channel</code> 的目录；优先选可继续的 DM/colony session。</p>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>一次冷恢复的顺序</h2>
+<pre>1. 解析 session id / queen 身份 / 目录
+2. 解析 phase
+   initial_phase &gt; meta.json["phase"] &gt; bindings &gt; independent
+3. 创建新的 live Session 对象 + 新 EventBus
+4. 设置事件日志
+   events.jsonl 路径 + 扫描 max(iteration) 作为 offset
+5. 恢复 conversation
+   parts/*.json + conversations/meta.json + cursor
+6. 恢复 session 级状态
+   title / title_source / channel
+   colony_spawned / spawned_colony_id（Python 恢复）
+   superseded_by（目前恢复缺口）
+7. 恢复 triggers
+   triggers.json → 定义；enabled 的重新启动 timer/webhook
+   missed tick 不补跑，只生成报告
+8. 恢复 colony / workers
+   colony runtime start
+   Go：ResumeInFlightWorkers 自动恢复 in-flight worker
+   Python：worker 自动 resume 路径较弱，通常需 run_worker(resume_worker_ids=...)
+9. 启动 queen loop / ChatRuntime
+10. SSE / UI 回放：通过 events.jsonl replay，而不是恢复内存 ring</pre>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>每个子系统恢复什么</h2>
+<div class="tablewrap"><table><tr><th style="width:15%">子系统</th><th style="width:26%">恢复来源</th><th>恢复行为</th></tr>
+<tr><td><b>Conversation</b></td><td><code>conversations/parts/*.json</code> + <code>meta.json</code> + <code>cursor</code></td><td>消息、system prompt、context/compaction 参数、下一 seq、pending input、工具计数；AgentLoop <code>_restore</code> 从停止处继续</td></tr>
+<tr><td><b>Events</b></td><td><code>events.jsonl</code></td><td>内存 ring 不恢复；扫描 max(iteration) 设置 offset；历史通过文件 replay 给 SSE</td></tr>
+<tr><td><b>Session meta</b></td><td><code>meta.json</code></td><td>queen_id、phase、title、channel；<code>colony_spawned</code> 在 Python 恢复；<code>superseded_by</code> 目前不恢复</td></tr>
+<tr><td><b>Triggers</b></td><td><code>triggers.json</code></td><td>定义全部载入；enabled 的重新启动 timer/webhook；<b>错过 tick 不补跑</b></td></tr>
+<tr><td><b>Colony runtime</b></td><td><code>&lt;colony&gt;/metadata.json</code>、worker 目录</td><td>重新构建 runtime；Go 自动恢复 in-flight workers；Python 较弱</td></tr>
+<tr><td><b>Worker</b></td><td><code>workers/&lt;id&gt;/{meta,state}.json</code>、transcript、cursor</td><td>从保存的对话继续；不从头重跑；预算计数延续</td></tr>
+<tr><td><b>Task plan</b></td><td><code>tasks.json</code></td><td>没有 boot 恢复步骤；第一次 task 操作时按需读文件</td></tr>
+<tr><td><b>Config</b></td><td><code>configuration.json</code></td><td>每次 <code>get_hive_config()</code> 重新读；无 boot 恢复</td></tr>
+<tr><td><b>Skills</b></td><td><code>SKILL.md</code> 目录</td><td>session/runtime 构建时 load；watcher 继续热重载</td></tr>
+<tr><td><b>Credentials</b></td><td>加密存储</td><td>懒加载；cache 重启清零，按需读存储/刷新</td></tr>
+<tr><td><b>Tracker</b></td><td><code>tracker.db</code>（SQLite）</td><td>DB 本来就在磁盘；runtime 重新接 binding</td></tr>
+<tr><td><b>Memory / Soul</b></td><td>memory 文件、timeline、index</td><td>文件为主；按需读取/重建索引</td></tr></table></div>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>重启后会丢的状态</h2>
+<div class="tablewrap"><table><tr><th>丢失项</th><th>后果</th></tr>
+<tr><td>Chat runtime 队列 / trigger 队列</td><td>未处理完的消息/触发丢失；部分 pending input 可能由 cursor 恢复</td></tr>
+<tr><td>Active timers / webhook subscriptions</td><td>旧对象消失；按 triggers.json 的 enabled 重建</td></tr>
+<tr><td><code>trigger_fire_stats</code></td><td>fire_count / 徽标清零；durable 的只有 trigger/session 的 last/next 时间戳</td></tr>
+<tr><td>Worker slot / queued 状态</td><td>运行期准入状态丢失；Go 按磁盘 in-flight 记录恢复，Python 较弱</td></tr>
+<tr><td><code>PendingEscalations</code></td><td>收件箱丢失；durable 一半在 queen transcript 的 <code>[WORKER_ESCALATION]</code></td></tr>
+<tr><td>Adaptive tool budget 样本</td><td>colony 预算自适应重新学习</td></tr>
+<tr><td>Dispatch blocked / stop 状态</td><td>运行期闸门状态丢失，按 session 生命周期重建</td></tr>
+<tr><td>内存事件 ring（最近 1000 条）</td><td>内存历史丢失；完整历史仍在 events.jsonl</td></tr>
+<tr><td>未落盘的内存变更</td><td>依赖 write-through 的最后一次成功写</td></tr></table></div>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>Python / Go 差异</h2>
+<div class="tablewrap"><table><tr><th>面</th><th>Python</th><th>Go</th></tr>
+<tr><td>预加载 colony</td><td><code>serve --colony</code> 路径</td><td><code>loadPreloadedColonySession</code>：build colony host + chat runtime + <code>RestoreSessionTriggers</code></td></tr>
+<tr><td>事件 offset</td><td><code>_start_queen</code> 扫描 <code>events.jsonl</code> 的 max(iteration) 设置 session log</td><td>EventLogFile / 对应 runtime 逻辑</td></tr>
+<tr><td>会话锁恢复</td><td><code>colony_spawned</code> 显式从 meta 恢复（<code>session_manager.py:1540-1546</code>）；<code>superseded_by</code> 未恢复</td><td><code>ColonySpawned</code>/<code>SupersededBy</code> 主要靠 live 字段；cold resume 是否恢复需按入口核对</td></tr>
+<tr><td>Worker 自动恢复</td><td>ColonyRuntime 启动，但自动 resume 路径较弱；通常 <code>run_worker(resume_worker_ids=...)</code></td><td><code>ColonyRuntime.Start</code> → <code>ResumeInFlightWorkers</code>，自动恢复 in-flight worker</td></tr>
+<tr><td>Phase</td><td><code>create_queen</code> 从 <code>meta.json["phase"]</code> 解析</td><td><code>AttachSessionPhaseState</code> 级联解析</td></tr>
+<tr><td>Trigger missed</td><td>加载时 stamp <code>last_fired_at</code>，报告 missed</td><td><code>RestoreSessionTriggers</code> 同样 stamp；不重放</td></tr></table></div>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>已知缺口</h2>
+<div class="tablewrap"><table><tr><th style="width:6%">#</th><th>缺口</th><th>影响 / 建议</th></tr>
+<tr><td>1</td><td><b><code>superseded_by</code> 不恢复</b></td><td>重启后显式 resume 旧 id 可能得到 <code>SupersededBy</code> 为空的新 Session；正常 UI 靠冷恢复过滤绕过，API 可绕过。建议 resume 时从 meta 恢复并拒绝/重定向</td></tr>
+<tr><td>2</td><td><b><code>colony_spawned</code> 恢复不对称</b></td><td>Python 显式恢复；Go cold resume 路径需核对。不恢复则显式 resume 可绕过 <code>/chat</code> 锁</td></tr>
+<tr><td>3</td><td><b>Python worker 不自动 resume</b></td><td>磁盘记录在，但需要显式 <code>resume_worker_ids</code>；Go 自动恢复。建议对齐或文档明确</td></tr>
+<tr><td>4</td><td><b>事件 ring 不恢复</b></td><td>只靠 events.jsonl replay；内存查询重启后为空直到 replay</td></tr>
+<tr><td>5</td><td><b>fire stats / timers / escalations</b></td><td>纯内存；重启丢失或重建。属于设计选择，但 UI 需能解释清零</td></tr>
+<tr><td>6</td><td><b>missed tick 不补跑</b></td><td>只报告不执行；需要用户 resolve_missed 才补一次</td></tr>
+<tr><td>7</td><td><b>meta 多 writer / 无版本</b></td><td>恢复时可能读到类型漂移或旧字段；建议单一 merge + schema_version</td></tr>
+<tr><td>8</td><td><b>真实冷重启 E2E 不足</b></td><td>P3 验证缺口：进程 Stop/冷重启、真实网络 stream stall、Sentinel 投递等未跑</td></tr></table></div>
+<div class="callout bad">
+<b>优先修复：</b>把生命周期闸门字段（<code>superseded_by</code>、<code>colony_spawned</code>）在 cold resume 时恢复到 live Session，并加“显式 resume retired/locked id”测试。
+</div>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>代码地图与验证</h2>
+<div class="tablewrap"><table><tr><th>环节</th><th>Python</th><th>Go</th></tr>
+<tr><td>启动 / 预加载</td><td><code>server/app.py</code> on_startup；<code>handle_queen_session</code></td><td><code>cli/loader_preloaded_session.go:60-95</code>；<code>cli/loader.go:489+</code></td></tr>
+<tr><td>session meta / phase</td><td><code>session_manager.py:1500-1555</code></td><td><code>server/queen_phase_state.go</code>；<code>cli/loader_session_queen.go:99-111</code></td></tr>
+<tr><td>conversation 恢复</td><td><code>agent_loop/agent_loop.py</code> <code>_restore</code>；<code>storage/conversation_store.py</code></td><td><code>internal/agentloop/conversation.go</code> restore；session store</td></tr>
+<tr><td>事件日志 / replay</td><td><code>host/event_bus.py:1550-1614</code>；<code>routes_events.py</code></td><td><code>internal/eventbus</code> EventLogFile</td></tr>
+<tr><td>triggers 恢复</td><td><code>session_manager.py:1036-1110</code>；<code>triggers.py:155+</code></td><td><code>internal/server/trigger_runtime.go:288-383</code></td></tr>
+<tr><td>worker 恢复</td><td><code>colony_runtime.py:1856+</code>（手动 resume）</td><td><code>internal/colony/worker_state.go:231+</code>（自动）</td></tr>
+<tr><td>tasks / config</td><td><code>tasks/store.py</code>；<code>config.py</code></td><td><code>internal/tasks/store.go</code>；<code>internal/hiveconf</code></td></tr></table></div>
+<pre># Python 相关测试
+uv run pytest core/framework/server/tests/test_session_supersession.py -q
+uv run pytest core/tests/test_missed_triggers.py core/tests/test_sse_trigger_rehydration.py -q
+
+# Go 相关测试（示例）
+go test ./internal/server -run 'Trigger|Fork|Supersession'
+go test ./internal/colony -run 'Resume|Worker'
+go test ./internal/triggers</pre>
+</section>
+
+<footer>
+手写参考页 v1 · 2026-11-26 · 事实源：<code>core/framework/server/{app,session_manager,routes_queens,routes_execution}.py</code>、<code>core/framework/{host/event_bus,host/triggers,host/colony_runtime,agent_loop,storage,tasks,config}.py</code>；Go <code>go_hive/go-hive/internal/{cli,server,colony,eventbus,triggers,tasks}/**.go</code>。<br>
+相关：<a href="state-memory-disk-sync.html">state-memory-disk-sync.html</a> · <a href="queen-dm-session-lifecycle.html">queen-dm-session-lifecycle.html</a> · <a href="session-meta-and-colony-metadata.html">session-meta-and-colony-metadata.html</a> · <a href="colony-worker-construction.html">colony-worker-construction.html</a>。
+</footer>
+
+</div>
+</body></html>

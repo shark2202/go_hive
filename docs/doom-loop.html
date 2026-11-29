@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive · Doom Loop：工具死循环的检测与处置</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15.5px;margin:22px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:12px} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid>*{min-width:0}
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}} @media(max-width:560px){.g4,.g2{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:24px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:19px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2;max-width:100%}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4;overflow-wrap:anywhere} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0;max-width:100%}
+figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+@media(max-width:760px){.tablewrap table{min-width:760px}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Hive · Guard</div><h1>Doom Loop <span>工具死循环：定义 · 检测 · 处置 · 生命周期</span></h1>
+<p class="lede">Doom loop 是 agent 连续多轮发出<b>完全相同的工具调用</b>（同名 + 同参数）、拿回同样结果却继续重复、没有进展。它是<b>确定性</b>检测：不调模型、不做语义判断。本文覆盖指纹规则、两种检测形状、豁免表、按角色分流、Park 生命周期与四条交互序列，并标注 Python/Go 的实现边界。</p>
+<div class="meta"><span>整理：<b>2026-11-25 12:53 CST</b></span><span>基线：<b>b5e0a1071</b></span><span>口径：<b>以代码为准</b></span><span>范围：<b>Python 参考 + Go 移植</b></span></div>
+<div class="toc"><a href="#s00">定义与边界</a><a href="#s01">为什么存在</a><a href="#s02">怎么判定</a><a href="#s03">发现后做什么</a><a href="#s04">Park 生命周期</a><a href="#s05">交互序列</a><a href="#s06">配置</a><a href="#s07">代码索引</a><a href="#s08">边界与对位</a></div></header>
+
+<section id="s00"><h2><span class="num">00</span>定义与边界</h2>
+
+<div class="callout info"><b>一句话：</b>同一工具、同一参数、同一结果，连续重复且没有进展——再试一次不会改变任何东西。Doom loop 用零模型成本的精确指纹，在预算耗尽之前止损。</div>
+
+<div class="grid g4">
+<div class="card"><div class="k">指纹</div><div class="v">tool + args</div><div class="d">参数 canonical JSON（键排序）</div></div>
+<div class="card"><div class="k">警告阈值</div><div class="v">3</div><div class="d"><code>tool_doom_loop_threshold</code></div></div>
+<div class="card"><div class="k">Go 单调用 park</div><div class="v">5</div><div class="d">port 的确定性止损</div></div>
+<div class="card"><div class="k">豁免工具</div><div class="v">10</div><div class="d">polls / 幂等读 / synthetic</div></div>
+</div>
+
+<h3>与相邻机制的区别</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:22%">现象</th><th style="width:30%">检测方式</th><th style="width:48%">抓的是什么</th></tr></thead><tbody>
+<tr><td><b>doom loop</b></td><td>工具调用指纹（确定性）</td><td>同一组工具调用反复执行</td></tr>
+<tr><td>响应 n-gram stall</td><td>回复文本 bigram 相似度 ≥0.85（确定性）</td><td>反复说同一段话，不调工具</td></tr>
+<tr><td>worker text-only stall</td><td>连续纯文本 turn 计数</td><td>只说不做、没有工具进展</td></tr>
+<tr><td>stream stall</td><td>TTFT / inter-event 超时（传输层）</td><td>流卡住，不是模型逻辑</td></tr>
+<tr><td>stall_check</td><td>judge 模型打分</td><td>“说了要做、turn 结束却没做”</td></tr>
+<tr><td>silent tool streak</td><td>连续只有工具、没有用户可见文本</td><td>不解释在干什么，不是重复</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s01"><h2><span class="num">01</span>为什么存在</h2>
+<ol>
+<li><b>确定性工具重试是徒劳的</b>：<code>search("x")</code> 第一次和第五次返回一样；再调只是烧 token。</li>
+<li><b>重复可能带副作用</b>：非幂等写操作重复执行会重复发消息 / 写库 / 下单。</li>
+<li><b>它是“卡住”的早期信号</b>：模型往往不是在想新方案，而是在原地打转；等预算硬停才止损太晚、太贵。</li>
+<li><b>需要确定性证据</b>：judge 可能误判，文本相似度可能误伤；<code>(tool, canonical args)</code> 指纹是精确的。</li>
+<li><b>分层防御</b>：预算负责“最终止损”，doom loop 负责“早期纠偏”，stall_check 负责“语义层说了没做”，stream stall 负责“传输层”。</li>
+</ol>
+
+<div class="callout"><b>为什么不是预算/提示词：</b>预算会停，但停得晚且贵；提示词无法保证模型真的停止重复。Doom loop 在第二次/第三次就能给出针对性提醒，并在必要时提前停车。</div>
+</section>
+
+<section id="s02"><h2><span class="num">02</span>怎么判定</h2>
+
+<h3>2.1 指纹</h3>
+<pre>fingerprint = (tool_name, canonical_json(arguments))</pre>
+<ul>
+<li>JSON 键排序后再序列化，所以参数顺序不同视为同一个调用。</li>
+<li><b>turn 级批次指纹是顺序敏感、保留重复的</b>：<code>[search(a), fetch(b)]</code> ≠ <code>[fetch(b), search(a)]</code>。</li>
+<li><b>失败调用也计入</b>：一个工具反复用同样参数报同一个错，正是最典型的 doom loop。</li>
+</ul>
+
+<h3>2.2 两种检测形状</h3>
+<figure class="diagram"><pre>A. 单调用连续重复（per-call streak）
+   X, X, X, X, X ...
+   达到阈值（默认 3）先发一次提醒；Go 在第 5 次 park；
+   Python 的 replay breaker 在阈值处直接拒绝执行。
+
+B. 整批调用跨 turn 重复（turn-level window）
+   turn 1: [A, B]
+   turn 2: [A, B]
+   turn 3: [A, B]   ← 窗口内全部相同 → doom
+   单调用 streak 看不到这种“交替计划”：[A,B] 永远不形成单调用连续。
+   窗口保留最近 tool_doom_loop_threshold（默认 3）个 turn 的批次指纹。</pre><figcaption>两条守卫是叠加关系，不是替代：per-call 抓单点重复，window 抓批次形状重复。文本-only turn 会清空窗口/链。</figcaption></figure>
+
+<h3>2.3 豁免表</h3>
+<p>polls / 幂等读 / 合成控制工具重复是设计如此，不能算 doom：</p>
+<pre>ask_user, escalate, collect_result,
+terminal_job_logs, terminal_job_manage, terminal_output_get,
+search_tools, search_messages, get_current_time, get_account_info</pre>
+<p class="sub">否则一个正常的 3 分钟图片/任务轮询会在第 5 次被误杀。表由 <code>LoopConfig.replay_exempt_tools</code> 统一提供，doom 守卫与 replay breaker 共用；豁免工具对两者都不可见。</p>
+</section>
+
+<section id="s03"><h2><span class="num">03</span>发现之后做什么</h2>
+
+<div class="tablewrap"><table><thead><tr><th style="width:30%">角色 / 条件</th><th style="width:70%">行为（上游 6f' 分流）</th></tr></thead><tbody>
+<tr><td><b>worker</b>，无直接用户 IO、非 queen/judge</td><td>发 <code>ESCALATION_REQUESTED</code> 给 queen，写一条 <code>[SYSTEM]</code> 消息，清空窗口；由 queen 决定换方案/停 worker</td></tr>
+<tr><td><b>queen / 有直接用户 IO</b></td><td>写警告，<code>_await_user_input(ParkReason.DOOM_LOOP)</code> 停车等用户</td></tr>
+<tr><td><b>其他</b></td><td>只写警告，清空窗口</td></tr>
+</tbody></table></div>
+
+<p>Go 的对应分流（<code>loop.go:1095-1185</code>）：</p>
+<ul>
+<li>单调用：第 3 次发提醒 + 向 queen 升级一次；第 5 次 park。</li>
+<li>批次窗口：命中后 worker 升级、queen park、其他只警告。</li>
+<li>每个 turn 最多报一次 <code>node_tool_doom_loop</code>；park 与升级共用同一份描述，避免事件和文案互相矛盾。</li>
+<li>命中后清空窗口，保证同一个重复不会被两个守卫重复报告。</li>
+</ul>
+
+<h3>事件面</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:40%">事件</th><th style="width:60%">含义</th></tr></thead><tbody>
+<tr><td><code>tool_doom_loop</code> / <code>node_tool_doom_loop</code></td><td>检测到 doom loop（批次窗口或单调用）；payload 带描述</td></tr>
+<tr><td><code>tool_call_replay_detected</code></td><td>软层“检测到但仍在执行”的 steer</td></tr>
+<tr><td><code>ParkReason.DOOM_LOOP</code></td><td>停车原因；归入 <b>broken</b> 类</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s04"><h2><span class="num">04</span>Park 之后的生命周期</h2>
+<figure class="diagram"><pre>park(DOOM_LOOP) → activity=INTERRUPTED → broken 分类
+  → idle_nudge 用短预算（默认 30s）重试
+  → 仍无进展：预算用尽，等用户
+  → 用户新消息：reset per-call streak / idle caps
+  → 冷启动：Python 恢复 recent_tool_fingerprints；Go 不恢复（A5 残余）</pre><figcaption>对 queen，DOOM_LOOP 是故障型停车，不是 silent_park；对 worker，升级给 queen 后由 queen 重新派单。</figcaption></figure>
+
+<p>关键点：park 之后不是“无限重试”。<code>broken</code> 类走短预算，用尽就安静等用户；用户的新消息才会重新武装计数与 nudge 预算。</p>
+</section>
+
+<section id="s05"><h2><span class="num">05</span>交互序列</h2>
+
+<h3>序列 1：单调用重复</h3>
+<figure class="diagram"><pre>turn N   : search("q")  → 结果 R
+turn N+1 : search("q")  → R        （streak=2）
+turn N+2 : search("q")  → R        （streak=3）
+             → 发一次 &lt;system-reminder&gt;
+             → worker: escalate 给 queen
+             → queen : warn + park(DOOM_LOOP)
+turn N+3 : 若继续 → streak=5 → park（Go 确定性守卫）</pre></figure>
+
+<h3>序列 2：整批交替计划</h3>
+<figure class="diagram"><pre>turn 1: [A, B] → 指纹 B1
+turn 2: [A, B] → 窗口 [B1, B1]
+turn 3: [A, B] → 窗口 [B1, B1, B1] → 命中
+         （per-call streak 始终是 1，永远看不到）</pre></figure>
+
+<h3>序列 3：同一响应内的并行重复（replay breaker）</h3>
+<figure class="diagram"><pre>model 一次返回 [X, X, X]
+  → 派发前计数：in_batch_dup = 3 ≥ 阈值
+  → 拒绝执行全部 3 个，写入 stub
+  → 同批其他调用也取消（避免悬挂 tool_use / 漏副作用）
+  → park(DOOM_LOOP)</pre></figure>
+
+<h3>序列 4：软层 steer</h3>
+<figure class="diagram"><pre>同一调用第 2 次出现（低于阈值）
+  → 仍执行
+  → 在结果前加：
+     "[Replay detected: ... matches N prior turn(s) + M duplicate(s) ...]"
+  → 模型看到提示，自行换方案</pre></figure>
+</section>
+
+<section id="s06"><h2><span class="num">06</span>配置</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:38%">键</th><th style="width:18%">默认</th><th style="width:44%">作用</th></tr></thead><tbody>
+<tr><td><code>tool_doom_loop_threshold</code></td><td>3</td><td>批次窗口大小 / 单调用警告阈值 / replay breaker 阈值</td></tr>
+<tr><td><code>replay_detector_enabled</code></td><td>true</td><td>是否启用派发前的软 steer + 硬 breaker</td></tr>
+<tr><td><code>replay_detector_within_last_turns</code></td><td>3</td><td>跨 turn 重复的回看窗口</td></tr>
+<tr><td><code>replay_exempt_tools</code></td><td>上述 10 个</td><td>豁免表；doom 守卫与 breaker 共用</td></tr>
+<tr><td>Go 单调用 park 阈值</td><td>5</td><td>port 独有的确定性止损（上游 per-call 无 park）</td></tr>
+</tbody></table></div>
+<p class="sub">阈值属于 <code>LoopConfig</code>，随 queen / colony queen / worker profile 生效；不是 <code>configuration.json</code> 的运行时开关。</p>
+</section>
+
+<section id="s07"><h2><span class="num">07</span>代码索引</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:10%">侧</th><th style="width:38%">文件</th><th style="width:52%">职责</th></tr></thead><tbody>
+<tr><td>Python</td><td><code>agent_loop/internals/stall_detector.py:57-110</code></td><td><code>fingerprint_tool_calls</code> / <code>is_tool_doom_loop</code></td></tr>
+<tr><td>Python</td><td><code>agent_loop/agent_loop.py:2635-2690</code></td><td>6f' 批次窗口与按角色分流</td></tr>
+<tr><td>Python</td><td><code>agent_loop/agent_loop.py:5435-5525</code></td><td>replay breaker 软/硬两层</td></tr>
+<tr><td>Python</td><td><code>agent_loop/agent_loop.py:6382-6432</code></td><td>指纹/检测包装、park 描述</td></tr>
+<tr><td>Python</td><td><code>agent_loop/internals/types.py:185</code></td><td><code>tool_doom_loop_threshold=3</code>；<code>replay_*</code> 字段</td></tr>
+<tr><td>Go</td><td><code>internal/agentloop/doom_loop_window.go</code></td><td>批次窗口（顺序敏感、保留重复）</td></tr>
+<tr><td>Go</td><td><code>internal/agentloop/doom_loop.go</code></td><td>单调用指纹守卫：warn 3 / park 5</td></tr>
+<tr><td>Go</td><td><code>internal/agentloop/replay.go</code></td><td>派发前 breaker、软 steer、豁免表</td></tr>
+<tr><td>Go</td><td><code>internal/agentloop/loop.go:1095-1185</code></td><td>按角色分流、窗口与 per-call 去重</td></tr>
+<tr><td>事件</td><td><code>eventbus</code></td><td><code>tool_doom_loop</code>、<code>node_tool_doom_loop</code>、<code>tool_call_replay_detected</code></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s08"><h2><span class="num">08</span>边界与对位</h2>
+<ul>
+<li><b>Python 的 replay breaker 并非无条件拒绝跨 turn 重复</b>：colony worker 保留“warn 3 → escalate → park 5”的升级通道；同一响应内的并行重复则直接拒绝执行。</li>
+<li><b>Go 的单调用 park 5 是 port 独有的确定性止损</b>：上游 per-call 没有 park，依赖派发前 breaker；Go 用 warn 3 + park 5 实现同一契约，并在窗口命中时按角色分流。</li>
+<li><b>冷恢复</b>：Python 把 <code>recent_tool_fingerprints</code> 写进 cursor，resume 后窗口保留；Go 只恢复 <code>recent_responses</code>，窗口清空。已登记为 A5 残余（<a href="alignment-differences.md">alignment-differences.md</a> §7.1）。</li>
+<li><b>验证边界</b>：两侧都有窗口/单调用/breaker 的单测；真实网络下的 worker/overseer doom 触发以脚本化 provider 验证为主。</li>
+</ul>
+
+<div class="callout info"><b>相关：</b><a href="budget-reminder-park-design.html">Budget / Reminder / Park 设计</a>（控制平面总览） · <a href="reports/park-reminder-budget-audit-20261125.md">Budget/Reminder/Park 审计</a>（P0/P1 与残余） · <a href="reminders-and-nudges.html">Reminder 与 Nudge</a>（15 source / 9 point）。</div>
+</section>
+
+<footer>Hive doom-loop reference · 2026-11-25 · 以代码为准 · 相关：<a href="budget-reminder-park-design.html">控制平面设计</a> · <a href="reports/park-reminder-budget-audit-20261125.md">审计</a> · <a href="reminders-and-nudges.html">Reminder/Nudge</a> · <a href="memory-and-soul.html">Memory &amp; Soul</a></footer>
+</div></body></html>

@@ -49,9 +49,6 @@ func (t *AstAnalyzeToolbox) WithRoot(root string) *AstAnalyzeToolbox {
 	return &AstAnalyzeToolbox{root: root, home: t.home, cfg: t.cfg}
 }
 
-// Close is a no-op; the analyzer holds no long-lived resources.
-func (t *AstAnalyzeToolbox) Close() error { return nil }
-
 // Def returns the model-visible definition.
 func (t *AstAnalyzeToolbox) Def() llm.ToolDef { return AstAnalyzeToolDef() }
 

@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake Claude Link：短进程 fake ↔ 常驻 fake-claudecode-server</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1300px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:33px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:18px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e8cf}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:900px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Fake Claude Link · 2026-11-26</div>
+<h1>Fake Claude Link<br><span>短进程 fake ↔ 常驻 fake-claudecode-server</span></h1>
+<p class="lede">让两个未修改的 Hive 通过 fake-claudecode 互通：Hive 与 fake 都保持短进程模型；唯一常驻的是 fake-claudecode-server（队列/路由/幂等/TTL）。收信是 <b>pull-on-turn</b>，不是 push；本地注入仍由 fake 用 Hive 自己的 queen-mail MCP token 完成。</p>
+<div class="meta">
+<span>状态：<b>link 设计 v1</b></span>
+<span>约束：<b>不修改 Hive</b> · fake 短进程 · 无 daemon</span>
+<span>相关：<a href="fake-claude-queen-contract.html">fake-claude-queen-contract.html</a> · <a href="runner-workstreams.html">runner-workstreams.html</a> · <a href="lan-pipes-design.html">lan-pipes-design.html</a></span>
+</div>
+<div class="toc">
+<a href="#s0">00 结论</a><a href="#s1">01 架构</a><a href="#s2">02 原则</a><a href="#s3">03 动作序列</a><a href="#s4">04 协议</a><a href="#s5">05 本地注入</a><a href="#s6">06 同步 vs 异步</a><a href="#s7">07 失败</a><a href="#s8">08 安全</a><a href="#s9">09 边界</a><a href="#s10">10 验收</a><a href="#s11">11 落地</a><a href="#s12">12 待拍板</a><a href="#s13">13 Server 端</a>
+</div>
+</header>
+
+<section id="s0">
+<h2><span class="num">00</span>结论</h2>
+<div class="grid g3">
+<div class="card"><div class="k">Hive</div><div class="v">短进程</div><div class="d">Claude Code queen 每封信一轮；不改。</div></div>
+<div class="card"><div class="k">fake</div><div class="v">短进程</div><div class="d">由 Hive Runner spawn；连 server，send/poll，退出。</div></div>
+<div class="card"><div class="k">server</div><div class="v">常驻</div><div class="d">唯一长生命周期组件：队列、路由、幂等、TTL。</div></div>
+</div>
+<div class="callout info">
+<b>一句话：</b>短进程 fake 是“连接器”，常驻 server 是“邮箱”。A 的 send 可以在本轮等 reply；B 的收信只能在 Hive B 给 fake B 一轮时 pull。server 不能唤醒闲置 Hive。
+</div>
+</section>
+
+<section id="s1">
+<h2><span class="num">01</span>架构</h2>
+<pre>Hive A（短进程，不改）                       Hive B（短进程，不改）
+Queen A                                      Queen B
+  │ message_queen("peer_b")                    ▲
+  ▼                                            │
+Mail A → peer_b 的 Claude inbox               Mail B → Queen B 的 thread
+  │ Runner A                                   ▲
+  ▼                                            │
+fake-claude A（per-turn） ──┐        ┌── fake-claude B（per-turn）
+                             ▼        ▲
+                      fake-claudecode-server
+                （常驻：队列 / 路由 / 幂等 / TTL / 认证）</pre>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">角色</th><th style="width:24%">生命周期</th><th>职责</th></tr>
+<tr><td>Hive A / B</td><td>长驻进程，但 Claude queen 是短进程</td><td>本地 Mail/queue/inbox/审计；spawn fake</td></tr>
+<tr><td>fake A / B</td><td>每轮一个进程</td><td>读 stdin；连 server；send 或 poll；输出 Claude JSON</td></tr>
+<tr><td>server</td><td>常驻</td><td>消息队列、peer 路由、幂等、TTL、认证、限流</td></tr>
+</table></div>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>设计原则</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">原则</th><th>含义</th></tr>
+<tr><td><b>短进程一致</b></td><td>fake 和 Hive 的 Claude queen 一样，每轮 spawn、回合结束退出；不引入 daemon。</td></tr>
+<tr><td><b>状态在 server</b></td><td>未投递消息、幂等记录、TTL、cursor 都在 server；fake 不在内存里持有可丢失的状态。</td></tr>
+<tr><td><b>pull-on-turn</b></td><td>server 不能唤醒闲置 Hive；fake B 只在 Hive B 给它一轮时拉取队列。</td></tr>
+<tr><td><b>本地注入</b></td><td>把消息变成 Hive 的 queen mail，必须由 fake B 用 Hive B 的本地 token/MCP 完成。</td></tr>
+<tr><td><b>不改 Hive</b></td><td>只新增 fake 与 server；Hive 只增加 `queen_mail.claude_code` 配置项。</td></tr>
+<tr><td><b>每个 peer 一个 bridge</b></td><td>Hive A 上 `peer_b`，Hive B 上 `peer_a`；一条静态配置对应一个远端。</td></tr>
+</table></div>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>动作序列</h2>
+
+<h3>3.1 A 发送并等待（同步）</h3>
+<pre>Queen A
+  → message_queen("peer_b", "…")
+  → Mail A → peer_b inbox
+  → Runner A spawn fake A
+  → fake A 连 server
+  → POST /v1/send {from:A/peer_b, to:B/queen_b, body, msg_id, wait_ms}
+  → server 转给 fake B（若在线）
+  → fake B 注入 Hive B → Queen B 回复
+  → fake B 把 reply send 回 server
+  → server 返回 reply 给 fake A
+  → fake A stdout {"result": reply, ...}
+  → Hive A DeliverReply → Queen A</pre>
+<p class="sub">A 侧不需要本地注入；reply 就是这一轮的 result。受 Hive `timeout_minutes` 限制。</p>
+
+<h3>3.2 A 发送，B 离线（排队，pull-on-turn）</h3>
+<pre>fake A → send → server 返回 202 queued
+fake A stdout {"result":"queued", ...} → Queen A 收到“已排队”
+
+稍后：
+Queen B 给 peer_a 写信 / 回信
+  → Runner B spawn fake B
+  → fake B 连 server
+  → GET /v1/inbox?peer=B&cursor=…&wait_ms=…
+  → 拿到 A 的消息
+  → fake B 用 Hive B 的 queen-mail MCP token 给 Queen B 写信
+  → Queen B 回复 peer_a
+  → Mail B → peer_a inbox → Runner B spawn fake B
+  → fake B 把 Queen B 的回复 send 回 server（排队给 A）
+  → 下一次 fake A 的一轮 poll 到回复</pre>
+
+<h3>3.3 回复给 A</h3>
+<pre>若 A 的 send 仍在 wait_ms 内：reply 直接返回。
+否则：reply 存在 server 的 A 队列；
+      A 的下一轮 fake A 先 poll，再注入 Queen A。
+</pre>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>协议：<code>hive-link/1</code></h2>
+<h3>Long-poll</h3>
+<pre>POST /v1/send
+Authorization: Bearer &lt;peer-token&gt;
+{
+  "protocol": "hive-link/1",
+  "msg_id": "msg_…",
+  "from": {"peer":"a","queen":"peer_b"},
+  "to":   {"peer":"b","queen":"queen_b"},
+  "body": "[Alice(queen_a)]: …",
+  "trace_id": "…",
+  "wait_ms": 25000
+}
+→ 200 {"status":"delivered","reply":{"msg_id":"…","body":"…"}}
+→ 202 {"status":"queued","msg_id":"…"}</pre>
+<pre>GET /v1/inbox?peer=b&cursor=…&wait_ms=25000
+→ {"messages":[{"msg_id":"…","from":…,"to":…,"body":…,"trace_id":"…"}],"cursor":"…"}
+
+POST /v1/ack {"peer":"b","msg_id":"…"}</pre>
+<h3>WebSocket（每轮短连接）</h3>
+<pre>C→S hello  {peer, token, capabilities}
+C→S send   {msg_id, from, to, body, trace_id, wait_ms}
+S→C deliver{msg_id, from, to, body, trace_id}
+C→S ack    {msg_id}
+S→C ping / C→S pong</pre>
+<h3>共同约束</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">项</th><th>要求</th></tr>
+<tr><td>认证</td><td>每 peer 一个 bearer token；TLS；token 不进 URL/日志</td></tr>
+<tr><td>幂等</td><td><code>msg_id</code> 去重；重复 send 返回同一结果</td></tr>
+<tr><td>投递</td><td>至少一次；client <code>ack</code> 后 server 删除/推进 cursor</td></tr>
+<tr><td>离线</td><td>server 持久队列 + TTL；fake 上线即拉</td></tr>
+<tr><td>顺序</td><td>按 conversation 保序；cursor</td></tr>
+<tr><td>上限</td><td>body、队列长度、每 peer 速率、连接数</td></tr>
+<tr><td>取消</td><td>Hive 超时杀 fake 时，server 可按 <code>msg_id</code> 取消等待</td></tr>
+<tr><td>关联</td><td><code>trace_id</code> 把 A 的请求与 B 的回复串起来</td></tr>
+</table></div>
+
+<h3>身份：<code>--name</code> 与 token</h3>
+<p>fake 用命令行参数标记自己在 server 中的 seat 名称：</p>
+<pre>command: ["/abs/fake-claude", "--name=peer_b", "--transport=longpoll"]</pre>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">项</th><th>规则</th></tr>
+<tr><td><code>--name</code></td><td>建议取 Hive 配置键 <code>queen_mail.claude_code.&lt;id&gt;</code>（如 <code>peer_b</code>），稳定且唯一；server 用它做路由/队列/幂等 key</td></tr>
+<tr><td>token</td><td>必须单独提供（<code>Authorization: Bearer</code>）；server 绑定 <code>name + token</code></td></tr>
+<tr><td>校验</td><td>name 与 token 不匹配、name 重复、token 错误 → 401/409，不落库</td></tr>
+<tr><td>fallback</td><td>未传 <code>--name</code> 时，可从 <code>HIVE_QUEEN_MAIL_FROM=claude_code:&lt;queen&gt;:&lt;sid&gt;</code> 取 <code>&lt;queen&gt;</code>；再没有则报错</td></tr>
+<tr><td>安全</td><td><code>--name</code> 只是标签，不是认证；不能靠它冒充另一个 peer</td></tr>
+</table></div>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>本地注入：最后一公里</h2>
+<p>server 只负责 A↔B；把消息变成 Hive 的 queen mail 由 fake 完成。</p>
+<h3>5.1 fake B 用什么注入</h3>
+<ul>
+<li>fake B 被 Hive B 的 Runner 当作 Claude Code queen <code>peer_a</code> 启动；</li>
+<li><code>--mcp-config</code> 里有 <code>HIVE_QUEEN_MAIL_URL/TOKEN/FROM</code>；</li>
+<li>fake B 调 <code>message_queen {queen_id:"queen_b", message}</code>（MCP 或直接 HTTP）→ Hive B 的 Mail 给 Queen B 写信。</li>
+</ul>
+<div class="callout bad">
+<b>前提：</b>fake B 必须先被 Hive B 的 Runner 启动一次，才有 token。触发方式：Queen B 先给 <code>peer_a</code> 写一封信（bootstrap），或 Queen B 回复 <code>peer_a</code> 的上一封。Hive B 重启后 <code>Mail.secret</code> 变化，token 失效，需要重新 bootstrap。
+</div>
+<h3>5.2 备选：本地 session chat</h3>
+<p>fake B 也可以走 loopback <code>/api/sessions/{id}/chat</code> + SSE；不需要 queen-mail token，但绕过 mail 语义/审计/限额；若设了 <code>HIVE_DESKTOP_TOKEN</code> 还要带 <code>X-Hive-Token</code>。不建议作为首选。</p>
+<h3>5.3 没有 token 时</h3>
+<p>fake B 不能注入；server 的消息只能继续排队。这是“不改 Hive + 短进程”的硬边界。</p>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>同步 vs 异步</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:16%">模式</th><th style="width:34%">行为</th><th>A 侧本地注入</th><th>B 侧</th></tr>
+<tr><td><b>同步等待</b></td><td>fake A 的 <code>send</code> 带 <code>wait_ms</code>，拿 reply 作为本轮 result</td><td>不需要</td><td>仍需注入 Hive B 并产生回复</td></tr>
+<tr><td><b>异步队列</b></td><td>send 返回 queued；reply 排队给 A</td><td>需要（A 下一轮 poll 后注入 Queen A）</td><td>需要</td></tr>
+<tr><td><b>混合</b></td><td>先等 <code>wait_ms</code>；超时返回 queued</td><td>只有超时后才需要</td><td>需要</td></tr>
+</table></div>
+<p>建议 v1 用**同步等待 + 有限 wait_ms**：A 侧零注入，链路最短；异步作为后续增强。</p>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>失败与离线</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:30%">场景</th><th>结果</th></tr>
+<tr><td>B 离线/没有 fake B 在跑</td><td>server 202 queued；消息留队列，等 B 下一轮 poll</td></tr>
+<tr><td>A 的 wait_ms 超时</td><td>返回 queued；reply 稍后排队给 A</td></tr>
+<tr><td>重复 <code>msg_id</code></td><td>server 返回缓存结果，不重复投递</td></tr>
+<tr><td>fake 被杀（Hive 超时）</td><td>server 检测断连，按 <code>msg_id</code> 取消等待；消息仍可保留</td></tr>
+<tr><td>server 重启</td><td>持久队列 + TTL 恢复；幂等记录保留</td></tr>
+<tr><td>B 没有 token / 未 bootstrap</td><td>fake B 无法注入；消息继续排队，不谎报 delivered</td></tr>
+<tr><td>Hive B 重启</td><td>旧 token 失效；需要 Queen B 再写一封 bootstrap</td></tr>
+</table></div>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>安全</h2>
+<ul>
+<li>每 peer 一个 token；TLS；token 只放 Authorization；不写日志。</li>
+<li><code>msg_id</code> 幂等；<code>trace_id</code> 关联；拒绝重放。</li>
+<li>body / 队列 / 速率 / 连接数上限；TTL 清理。</li>
+<li>server 只做 relay，不解析 Hive 内部会话；不暴露 Hive API。</li>
+<li>fake 的本地 token 只用于本地 queen mail；不发给 server。</li>
+<li>不要把 <code>HIVE_DESKTOP_TOKEN</code> 当 peer token。</li>
+</ul>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>边界</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">边界</th><th>说明</th></tr>
+<tr><td>不能 push 到闲置 Hive</td><td>没有常驻 fake；server 只能排队，等 B 下一轮 pull</td></tr>
+<tr><td>不能没有 bootstrap</td><td>fake B 首次注入需要 Hive B 的一轮/token</td></tr>
+<tr><td>不是 queen mail 联邦</td><td>一个本地假 queen 对应一个 peer；没有 roster/三段地址</td></tr>
+<tr><td>不是 daemon 架构</td><td>fake 短进程；server 常驻</td></tr>
+<tr><td>C（LAN peers）不在范围</td><td>没有自动发现/身份/qmail/resolver</td></tr>
+<tr><td>不改 Hive</td><td>只加 <code>queen_mail.claude_code</code> 配置；Hive 代码不变</td></tr>
+</table></div>
+</section>
+
+<section id="s10">
+<h2><span class="num">10</span>验收矩阵</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:10%">ID</th><th style="width:40%">用例</th><th>通过条件</th></tr>
+<tr><td>L1</td><td>A send + B 在线 + reply 在 wait_ms 内</td><td>fake A 输出 reply；Queen A 收到</td></tr>
+<tr><td>L2</td><td>B 离线</td><td>server 202 queued；A 收到 queued</td></tr>
+<tr><td>L3</td><td>B 下一轮 poll</td><td>fake B 拉到消息并注入 Queen B</td></tr>
+<tr><td>L4</td><td>B 回复 A</td><td>reply 回到 A；A 收到</td></tr>
+<tr><td>L5</td><td>重复 msg_id</td><td>只投递一次</td></tr>
+<tr><td>L6</td><td>Hive 超时杀 fake</td><td>server 取消等待；消息不丢</td></tr>
+<tr><td>L7</td><td>Hive B 重启</td><td>token 失效被识别；bootstrap 后可继续</td></tr>
+<tr><td>L8</td><td>不改 Hive</td><td>Hive 代码零改动；只加配置</td></tr>
+<tr><td>L9</td><td>认证/错误 token</td><td>401；无消息落库</td></tr>
+<tr><td>L10</td><td>TTL 过期</td><td>queued 消息过期并审计</td></tr>
+<tr><td>L11</td><td><code>--name</code> 与 token 绑定</td><td>name 不匹配 / 重复 / 错误 token → 401/409；正确 → 路由到该 seat</td></tr>
+</table></div>
+</section>
+
+<section id="s11">
+<h2><span class="num">11</span>落地顺序</h2>
+<ol>
+<li><b>L0</b>：fake-claude 契约 L0/L1（argv/stdin/stdout/session）。</li>
+<li><b>L1</b>：server 最小版：`/v1/send`、`/v1/inbox`、`/v1/ack`、msg_id 幂等、内存/文件队列。</li>
+<li><b>L2</b>：fake A 的 send + wait；fake B 的 poll + queen-mail MCP 注入。</li>
+<li><b>L3</b>：离线队列 + TTL + 重连/取消。</li>
+<li><b>L4</b>：WS（仍每轮短连接）；HTTP 足够时可不做。</li>
+<li><b>L5</b>：reply 的异步队列（A 下一轮 poll + 注入）。</li>
+</ol>
+</section>
+
+<section id="s12">
+<h2><span class="num">12</span>待拍板</h2>
+<ol>
+<li><b>wait_ms 默认值</b>：Hive timeout 内取多少？建议 20–25s。</li>
+<li><b>队列 TTL</b>：24h？与 bootstrap 周期匹配。</li>
+<li><b>B 侧注入</b>：queen-mail MCP token（首选）还是 session chat？</li>
+<li><b>bootstrap</b>：Queen B 手动写一封，还是给一个启动提示/操作手册？</li>
+<li><b>A 侧异步注入</b>：v1 是否只做同步等待，避免 A 侧 token 问题？</li>
+<li><b>server 部署</b>：独立二进制 / hive 子命令 / 外部服务？不改变 Hive 运行时即可。</li>
+<li><b><code>--name</code> 的唯一性作用域</b>：全局唯一，还是 tenant/group 内唯一？建议 server 绑定 <code>name + token</code>，同名不同 token 拒绝。</li>
+</ol>
+</section>
+
+<section id="s13">
+<h2><span class="num">13</span>Server 端设计</h2>
+<p class="sub">目标：一个常驻的 relay/mailbox，服务多个短进程 fake；不执行 agent、不解析 Hive、不调用 Hive API。</p>
+
+<h3>13.1 职责与非职责</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:30%">职责</th><th>非职责</th></tr>
+<tr><td>认证、seat 绑定、消息路由</td><td>不执行 Claude/Codex/pi；不是 agent runner</td></tr>
+<tr><td>持久队列、cursor、ack、幂等、TTL</td><td>不解析 Hive 会话/会话文件</td></tr>
+<tr><td>wait/reply 关联、取消、限流</td><td>不调用 Hive 的 queen mail / sessions API</td></tr>
+<tr><td>观测、健康检查、审计元数据</td><td>不做 LAN 发现、roster、三段地址（C 不在范围）</td></tr>
+</table></div>
+
+<h3>13.2 身份与并发</h3>
+<ul>
+<li><b>seat = <code>--name</code> = bridge queen id = 远端 peer</b>；一个 seat 对应一个远端 peer、一个 conversation。</li>
+<li>token 绑定 seat；server 存 <code>token_sha256</code>，constant-time 比较；<code>name + token</code> 不匹配 → 401。</li>
+<li>Hive 对同一 conversation 串行，因此 server 每个 seat 只允许一个活跃 poll；第二个 poll 返回 409（或排队等待，v1 建议 409）。</li>
+<li>可选 <code>group</code>/<code>tenant</code>：跨组投递拒绝；同名不同 token 拒绝。</li>
+</ul>
+<pre>{
+  "listen": ":8787",
+  "seats": [
+    {"name": "peer_b", "token_sha256": "…", "group": "office"}
+  ],
+  "limits": {
+    "body_bytes": 65536,
+    "queue_per_seat": 1000,
+    "wait_max_ms": 25000,
+    "ttl_hours": 24
+  }
+}</pre>
+
+<h3>13.3 数据模型</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">表</th><th>关键字段</th></tr>
+<tr><td><code>seats</code></td><td><code>name</code> (PK), <code>token_sha256</code>, <code>group_id</code>, <code>disabled</code>, <code>last_seen</code></td></tr>
+<tr><td><code>messages</code></td><td><code>seq</code> (PK), <code>msg_id</code> (UNIQUE), <code>from_name</code>, <code>to_name</code>, <code>body</code>, <code>trace_id</code>, <code>reply_to</code>, <code>state</code>, <code>attempts</code>, <code>created_at</code>, <code>expires_at</code></td></tr>
+<tr><td><code>cursors</code></td><td><code>seat_name</code> (PK), <code>last_acked_seq</code></td></tr>
+<tr><td><code>idempotency</code></td><td><code>msg_id</code> (PK), <code>response_json</code>, <code>created_at</code></td></tr>
+<tr><td><code>dead_letters</code></td><td>过期/超限消息的元数据，不含 body 或按策略脱敏</td></tr>
+</table></div>
+
+<h3>13.4 存储</h3>
+<ul>
+<li>建议 SQLite（<code>modernc.org/sqlite</code>，已是纯 Go 依赖）：WAL、<code>busy_timeout</code>、单写者或 <code>SetMaxOpenConns(1)</code>。</li>
+<li>迁移：启动时 <code>CREATE TABLE IF NOT EXISTS</code> + 版本表；不引入第二套数据库。</li>
+<li>TTL sweeper：定期把 <code>expires_at &lt; now</code> 的消息标为 expired / 移入 dead_letters。</li>
+<li>幂等记录保留 ≥ 24h（与 TTL 对齐），避免重复 send 重放。</li>
+</ul>
+
+<h3>13.5 API</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">端点</th><th style="width:22%">认证</th><th>行为</th></tr>
+<tr><td><code>POST /v1/send</code></td><td>Bearer seat token</td><td>投递或排队；<code>wait_ms</code> 内可等 reply；200 delivered / 202 queued</td></tr>
+<tr><td><code>GET /v1/inbox?cursor&amp;wait_ms</code></td><td>Bearer</td><td>按 seat 拉取未 ack 消息；空则 long-poll 等待</td></tr>
+<tr><td><code>POST /v1/ack</code></td><td>Bearer</td><td>ack <code>msg_id</code>，推进 cursor</td></tr>
+<tr><td><code>POST /v1/cancel</code></td><td>Bearer</td><td>取消正在 wait 的 send；消息仍可留在队列</td></tr>
+<tr><td><code>GET /healthz</code></td><td>无/最小</td><td>DB、队列深度、sweeper 状态</td></tr>
+<tr><td><code>GET /v1/ws</code></td><td>hello 内 token</td><td>每轮短连接：hello / send / deliver / ack / ping</td></tr>
+</table></div>
+<pre>POST /v1/send
+{
+  "protocol": "hive-link/1",
+  "msg_id": "msg_…",
+  "from": {"peer":"a","queen":"peer_b"},
+  "to":   {"peer":"b","queen":"queen_b"},
+  "body": "[Alice(queen_a)]: …",
+  "trace_id": "…",
+  "wait_ms": 25000
+}
+→ 200 {"status":"delivered","reply":{"msg_id":"…","body":"…"}}
+→ 202 {"status":"queued","msg_id":"…"}</pre>
+
+<h3>13.6 队列语义</h3>
+<ul>
+<li><b>至少一次</b>：未 ack 的消息会在下一次 poll 重投；fake 按 <code>msg_id</code> 去重。</li>
+<li><b>cursor</b>：按 seat 单调递增；ack 推进；poll 带 cursor 获取增量。</li>
+<li><b>幂等</b>：重复 <code>msg_id</code> 返回缓存响应，不重复入队/投递。</li>
+<li><b>reply 关联</b>：reply 消息带 <code>reply_to=msg_id</code>（或同 <code>trace_id</code>）；server 完成等待中的 send。</li>
+<li><b>顺序</b>：同一 seat 内按 <code>seq</code> 保序；跨 seat 不保证。</li>
+<li><b>TTL</b>：到期未投递/未 ack 的消息移入 dead_letters；审计只记元数据。</li>
+</ul>
+
+<h3>13.7 生命周期</h3>
+<ol>
+<li>启动：加载配置、打开 SQLite、迁移、启动 TTL sweeper、监听。</li>
+<li>运行：接受短连接；每个 seat 一个活跃 poll；send 可等待 reply。</li>
+<li>关闭：停止接受新连接；等待当前请求/事务完成；关闭 DB；不丢已 ack 进度。</li>
+<li>重启：消息、cursor、幂等都持久化；fake 重连后继续。</li>
+</ol>
+
+<h3>13.8 限额</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:30%">限制</th><th>建议值</th></tr>
+<tr><td>body</td><td>64 KiB</td></tr>
+<tr><td>每 seat 队列</td><td>1000 条；满则 429</td></tr>
+<tr><td>wait</td><td>≤ 25s；默认 20s</td></tr>
+<tr><td>TTL</td><td>24h</td></tr>
+<tr><td>连接</td><td>每 seat 1 个活跃 poll；全局连接上限</td></tr>
+<tr><td>速率</td><td>每 seat 每秒/每分钟上限；超限 429</td></tr>
+</table></div>
+
+<h3>13.9 观测</h3>
+<ul>
+<li><code>/healthz</code>：DB 可写、队列深度、sweeper 最近成功时间。</li>
+<li>结构化日志：<code>msg_id</code> / seat / state / latency；<b>不记 body、token</b>。</li>
+<li>指标（可选）：send/deliver/ack/expired/dead/401/429、每 seat 队列深度。</li>
+<li>审计：过期、dead-letter、auth 失败、重复 msg_id。</li>
+</ul>
+
+<h3>13.10 部署</h3>
+<ul>
+<li>独立二进制 <code>fake-claude-server</code>（或独立子命令）；不链接 Hive runtime。</li>
+<li>TLS 终止：自带证书或反向代理；token 只走 Authorization。</li>
+<li>持久卷：SQLite 文件 + 备份；不要放在临时目录。</li>
+<li>配置：JSON/YAML 均可；seats/token/limits/TTL；不读取 Hive 配置。</li>
+<li>不改 Hive：Hive 只增加 <code>queen_mail.claude_code</code> 的 bridge 配置。</li>
+</ul>
+
+<h3>13.11 失败矩阵</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">场景</th><th>server 行为</th></tr>
+<tr><td>未知 seat / token 不匹配</td><td>404 / 401；不落库</td></tr>
+<tr><td>同名第二个活跃 poll</td><td>409；或按 lease 排队（v1 建议 409）</td></tr>
+<tr><td>队列满</td><td>429；不丢弃已有消息</td></tr>
+<tr><td>wait 超时</td><td>202 queued；消息保留</td></tr>
+<tr><td>sender 断连</td><td>取消等待；消息仍入队</td></tr>
+<tr><td>server 重启</td><td>DB 恢复；未 ack 重投</td></tr>
+<tr><td>TTL 到期</td><td>dead_letters + 审计</td></tr>
+<tr><td>重复 msg_id</td><td>返回缓存响应</td></tr>
+</table></div>
+
+<h3>13.12 测试</h3>
+<ul>
+<li>单元：认证/seat 绑定/路由/幂等/TTL/cursor/lease/队列满。</li>
+<li>集成：两个 fake client 收发；离线排队；重连；并发多 seat；重启恢复；TLS。</li>
+<li>负例：错误 token、同名并发、跨组、超大 body、过期、重复 msg_id。</li>
+</ul>
+</section>
+
+<footer>
+link 设计 v1 · 2026-11-26 · 事实源：<code>go_hive/go-hive/internal/{claudecode,queenmail,server}/**</code>；相关：<a href="fake-claude-queen-contract.html">fake-claude-queen-contract.html</a>（CLI/stdio 契约） · <a href="runner-workstreams.html">runner-workstreams.html</a>（A/B/C 拆分） · <a href="lan-pipes-design.html">lan-pipes-design.html</a>（C，不在本设计范围）。
+</footer>
+
+</div>
+</body></html>

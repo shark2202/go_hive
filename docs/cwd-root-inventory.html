@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive / go_hive 路径根（cwd）与沙盒现状</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1020px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g4,.g3{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:21px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:860px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Hive / go_hive · Engineering Reference</div>
+<h1>路径根（cwd）与沙盒现状</h1>
+<p class="lede">本页回答三个问题：Hive 里到底有几个“cwd”、每个根被哪些工具和功能使用、以及当前哪些面真的有沙盒。它是 2026-11-25 的代码现状快照，用于后续设计 workspace / project 绑定、排查路径落点和评估迁移影响。</p>
+<div class="meta"><span>状态：<b>手写参考页 v1</b> · 2026-11-25</span><span>事实源：<code>core/framework/**</code>、<code>tools/src/**</code>、<code>go_hive/go-hive/internal/**</code></span><span>口径：以本 worktree 当前代码为准；行号会漂移，优先按符号名检索</span></div>
+<div class="toc">
+<a href="#summary">结论速览</a><a href="#roots">五个根</a><a href="#serve">serve cwd</a><a href="#session">session cwd</a><a href="#queen">queen 根</a><a href="#colony">colony / worker</a><a href="#sandbox">沙盒矩阵</a><a href="#gaps">已知不一致</a><a href="#workspace">workspace 绑定约束</a><a href="#evidence">证据索引</a><a href="#grep">检索命令</a>
+</div>
+</header>
+
+<section id="summary">
+<h2><span class="num">00</span>结论速览</h2>
+<div class="grid g4">
+<div class="card"><div class="k">不同的根</div><div class="v">5 类</div><div class="d">serve cwd / session cwd / queen home / colony dir / worker dir</div></div>
+<div class="card"><div class="k">路径沙盒</div><div class="v">只有 1 个</div><div class="d">Go 的 in-process fileops 有 root 约束；Python fileops 只有 deny list</div></div>
+<div class="card"><div class="k">终端沙盒</div><div class="v">0 个</div><div class="d">两侧都是 loose default；仅浏览器 kill/launch 命令硬阻断</div></div>
+<div class="card"><div class="k">OS 级沙盒</div><div class="v">0 个</div><div class="d">本地 serve 没有；云端 e2b VM 属于部署层</div></div>
+</div>
+<div class="callout bad"><b>最关键的一条：</b><code>session_cwd</code> 同时被用作“终端默认目录”和 <code>HIVE_STORAGE_PATH</code>（附件、截图、抓取产物、MCP 落盘）。因此<strong>不能</strong>把 <code>session_cwd</code> 直接改成用户项目目录；workspace 绑定必须新增独立字段，并保持 storage 根不变。</div>
+</section>
+
+<section id="roots">
+<h2><span class="num">01</span>五个根：名字很像，语义不同</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:14%">根</th><th style="width:30%">实际路径</th><th>谁在使用（摘要）</th></tr>
+<tr><td><b>serve cwd</b></td><td>启动 <code>hive serve</code> / <code>hive</code> 的进程目录（<code>os.Getwd()</code> / <code>Path.cwd()</code>）</td><td>凭据 <code>.env</code>、前端资源查找、CLI 的 <code>--project-dir</code> 默认值、fileops 的兜底锚点、playbook 子进程继承目录</td></tr>
+<tr><td><b>session cwd</b></td><td>Queen 聊天：<code>~/.hive/queens/&lt;q&gt;/sessions/&lt;id&gt;</code>；Worker：<code>&lt;colony&gt;/workers/&lt;id&gt;</code>（Python）</td><td>终端工具默认 cwd、Python read/edit、attach_file、MCP 的 <code>HIVE_STORAGE_PATH</code></td></tr>
+<tr><td><b>queen home</b></td><td><code>~/.hive/queens/&lt;q&gt;</code></td><td><code>profile.yaml</code>、<code>skills/</code>、<code>skills_overrides.json</code>、<code>tools.json</code>、<code>sessions/</code></td></tr>
+<tr><td><b>queen memory</b></td><td><code>~/.hive/memories/agents/queens/&lt;q&gt;</code></td><td>memory notes、recall 索引、reflection、soul、timeline</td></tr>
+<tr><td><b>colony dir</b></td><td><code>~/.hive/colonies/&lt;name&gt;</code></td><td><code>tracker/tracker.db</code>、<code>workers/</code>、<code>playbooks/</code>、<code>runs/</code>、<code>triggers.json</code>、<code>skills/</code>、<code>notifications.json</code>、Go fileops 根</td></tr>
+<tr><td><b>worker dir</b></td><td><code>~/.hive/colonies/&lt;name&gt;/workers/&lt;id&gt;</code></td><td>worker conversations/parts、meta、tasks、result；Python 终端默认 cwd</td></tr>
+</table></div>
+<p class="sub">另有全局根 <code>HIVE_HOME</code>（默认 <code>~/.hive</code>）：skills、credentials、memories/global、mcp_registry、agents、queens、colonies、tool-artifacts、logs、cache、lsp-servers。</p>
+</section>
+
+<section id="serve">
+<h2><span class="num">02</span>serve cwd（进程 cwd）的使用点</h2>
+<p class="sub">这里既包括 <code>hive serve</code> 进程，也包括 <code>hive</code> CLI 进程；两者是不同进程，但都使用“启动目录”这一概念。</p>
+
+<h3>Python</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">位置</th><th style="width:30%">用法</th><th>影响</th></tr>
+<tr><td><code>tools/src/aden_tools/file_ops.py:484</code></td><td><code>_FilePolicy.home</code> 默认 = <code>os.getcwd()</code></td><td><code>write_file</code>、<code>search_files</code>、<code>apply_patch</code> 的相对路径锚定 serve cwd</td></tr>
+<tr><td><code>tools/src/aden_tools/tools/attach_file_tool/attach_file_tool.py:114-119</code></td><td>解析顺序：绝对 → <code>session_cwd</code> → <code>HIVE_STORAGE_PATH</code> → <code>Path.cwd()</code></td><td>前三个都不存在时，附件从 serve cwd 找</td></tr>
+<tr><td><code>core/framework/credentials/storage.py:444</code>、<code>tools/src/aden_tools/credentials/base.py:191</code></td><td><code>.env</code> 默认路径 = <code>Path.cwd()/".env"</code></td><td>环境变量优先；<code>.env</code> 作为回退从启动目录读</td></tr>
+<tr><td><code>core/framework/skills/cli.py:267,475,675,937</code></td><td><code>project_dir = Path.cwd()</code>（可用 <code>--project-dir</code> 覆盖）</td><td><code>hive skill list/validate/doctor/...</code> 的 project scope</td></tr>
+<tr><td><code>core/framework/loader/mcp_cli.py:98</code>、<code>core/framework/loader/tool_registry.py:633</code></td><td>保存/恢复 cwd；MCP server 配置缺 cwd 时回退 <code>Path.cwd()/tools</code></td><td><code>hive mcp run</code> 与本地 MCP 子进程的启动目录</td></tr>
+<tr><td><code>core/framework/cli.py:40</code></td><td>找不到 <code>core/</code> 时用 <code>Path.cwd()</code> 作为 import root</td><td>源码运行时的模块解析，不是业务路径</td></tr>
+<tr><td><code>core/framework/host/playbook/runner.py:427</code></td><td>进程内 <code>exec(code, namespace)</code></td><td>Playbook 脚本里的相对文件路径落在 serve cwd</td></tr>
+</table></div>
+
+<h3>Go</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">位置</th><th style="width:30%">用法</th><th>影响</th></tr>
+<tr><td><code>internal/cli/loader.go:563</code>、<code>loader_preloaded_session.go:183</code>、<code>longmemeval.go:109</code>、<code>queen_tool_library.go:96</code></td><td><code>builtin.New("")</code>；空 root 在调用时解析为 <code>os.Getwd()</code>（<code>internal/tools/builtin/paths.go:27</code>）</td><td>Chat/Queen 的 <code>read_file/write_file/edit_file/search_files</code> 沙盒根 = serve cwd</td></tr>
+<tr><td><code>internal/tools/builtin/terminal_paths.go:9-31</code></td><td>终端 base dir = <code>session_cwd</code>，否则 Toolbox root（chat 即 serve cwd）</td><td>没有 <code>session_cwd</code> 时的终端默认 cwd</td></tr>
+<tr><td><code>internal/tools/integrations/attach_file.go:106-125</code></td><td>绝对 → <code>session_cwd</code> → <code>storage_path</code>/<code>HIVE_STORAGE_PATH</code> → <code>os.Getwd()</code></td><td>附件兜底</td></tr>
+<tr><td><code>internal/credentials/storage.go:538</code></td><td><code>dotenvPath = cwd/.env</code></td><td>凭据 <code>.env</code> 回退</td></tr>
+<tr><td><code>internal/cli/skill.go:283,501,671,778,1032</code></td><td><code>r.workDir()</code>（<code>os.Getwd()</code>，见 <code>internal/cli/cli.go:484</code>）</td><td><code>hive skill</code> 的 project dir</td></tr>
+<tr><td><code>internal/mcpregistry/cli.go:129</code></td><td><code>cwd/exports</code>、<code>cwd/core/exports</code></td><td><code>hive mcp run</code> 的默认 agent 候选</td></tr>
+<tr><td><code>internal/cli/loader.go:1649-1650</code></td><td><code>workDir()/core/frontend</code>、<code>workDir()/frontend</code></td><td>前端构建/静态资源查找</td></tr>
+<tr><td><code>internal/longmemeval/dataset.go:194</code></td><td><code>os.Getwd()</code></td><td>LongMemEval 数据集路径解析</td></tr>
+<tr><td><code>internal/playbook/python.go:377</code></td><td><code>exec.Command(interpreter, "-u", bootstrapPath)</code>，未设置 <code>cmd.Dir</code></td><td>Python playbook 子进程继承 serve cwd</td></tr>
+</table></div>
+
+<div class="callout"><b>注意：</b>Go 的 Chat/Queen fileops 根是 serve cwd，但同一会话的 <code>ast_grep</code> / LSP 根是 <code>sessionDir</code>。三个“当前目录”不是同一个。</div>
+</section>
+
+<section id="session">
+<h2><span class="num">03</span>session cwd：注入值与消费者</h2>
+<p class="sub"><code>session_cwd</code> 是框架注入的 CONTEXT_PARAM：模型看不到它（schema 被 strip），值由宿主提供，且宿主值覆盖模型伪造值。</p>
+
+<h3>3.1 注入值</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">场景</th><th style="width:34%">值</th><th>证据</th></tr>
+<tr><td>Python Queen 聊天</td><td><code>~/.hive/queens/&lt;q&gt;/sessions/&lt;id&gt;</code></td><td><code>core/framework/server/queen_orchestrator.py:1582</code></td></tr>
+<tr><td>Python Worker</td><td><code>&lt;colony&gt;/workers/&lt;id&gt;</code></td><td><code>core/framework/host/worker.py:399</code>；<code>colony_runtime.py:1230</code></td></tr>
+<tr><td>Python orchestrator 节点</td><td><code>_storage_path</code></td><td><code>core/framework/orchestrator/orchestrator.py:666</code></td></tr>
+<tr><td>Go Chat/Queen</td><td>catalogue 根 = sessionDir</td><td><code>internal/cli/session_tools.go:563-570</code>（<code>injectContextParams</code> 使用 <code>c.root</code>）</td></tr>
+<tr><td>Go Colony / Worker</td><td>catalogue 根 = <b>colonyPath</b></td><td><code>internal/cli/colony_worker_definition.go:241</code>；<code>loader_colony_host.go:66</code></td></tr>
+<tr><td>Go LongMemEval</td><td>sessionDir</td><td><code>internal/cli/longmemeval.go:109-110</code></td></tr>
+</table></div>
+
+<h3>3.2 消费它的工具与功能</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">工具 / 功能</th><th style="width:36%">行为</th><th>证据</th></tr>
+<tr><td><code>terminal_exec</code></td><td>省略 <code>cwd</code> 时用它；显式 <code>cwd</code> 绝对路径可指向任何地方</td><td>Python <code>terminal_tools/exec.py:185-188</code>；Go <code>builtin/terminal_paths.go:11-13</code></td></tr>
+<tr><td><code>terminal_job_start</code></td><td>后台作业的默认 cwd</td><td>Python <code>jobs/tools.py:131</code></td></tr>
+<tr><td><code>terminal_pty_open</code></td><td>PTY 的默认 cwd</td><td>Python <code>pty/tools.py:148</code></td></tr>
+<tr><td><code>terminal_rg</code> / <code>terminal_glob</code></td><td>相对 <code>path</code> 拼到 session cwd</td><td>Python <code>search/tools.py:373,510</code></td></tr>
+<tr><td>Python <code>read_file</code> / <code>edit_file</code></td><td>相对路径锚定 <code>home or session_cwd</code></td><td><code>file_ops.py:1456,1608</code></td></tr>
+<tr><td>Python <code>write_file</code> / <code>search_files</code></td><td><b>不</b>用 session_cwd；用注册时的 policy（serve cwd）</td><td><code>file_ops.py:1543,1666</code></td></tr>
+<tr><td><code>attach_file</code></td><td>第二候选路径</td><td>Python <code>attach_file_tool.py:114</code>；Go <code>attach_file.go:111</code></td></tr>
+<tr><td>MCP 环境 <code>HIVE_STORAGE_PATH</code></td><td>由 session_cwd 注入，供 MCP 工具落盘</td><td>Python <code>tool_registry.py:1151-1152</code>；Go <code>tools/mcp_registry.go:717-718</code></td></tr>
+<tr><td>浏览器产物</td><td>优先 <code>HIVE_STORAGE_PATH/data</code></td><td>Python <code>gcu/browser/tools/inspection.py:45</code>；Go <code>cli/browser_cli_artifacts.go:35</code></td></tr>
+<tr><td>图片生成 / 网页抓取</td><td>输出到 <code>HIVE_STORAGE_PATH/data</code></td><td>Python <code>image_gen_tool.py:92</code>、<code>web_scrape_tool.py:49</code>；Go <code>integrations/image.go:565</code>、<code>scrape.go:607</code></td></tr>
+<tr><td>Go Tool Library</td><td>把 <code>session_cwd</code> 作为 context param 加回 schema 展示</td><td><code>cli/queen_tool_library.go:58,159</code>；<code>cli/session_tools.go:556-561</code></td></tr>
+</table></div>
+<div class="callout bad"><b>陷阱：</b><code>HIVE_STORAGE_PATH</code> 是从 <code>session_cwd</code> 派生的。把 session_cwd 改成 workspace，会同时把附件、截图、抓取产物、MCP 落盘搬进项目目录。workspace 绑定必须把 <code>workdir</code> 与 <code>storage_path</code> 拆开。</div>
+</section>
+
+<section id="queen">
+<h2><span class="num">04</span>Queen 相关根</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">根</th><th style="width:28%">路径</th><th>内容 / 功能</th></tr>
+<tr><td><b>Queen session dir</b></td><td><code>~/.hive/queens/&lt;q&gt;/sessions/&lt;id&gt;</code></td><td><code>conversations/</code>、<code>data/</code>（spillover）、<code>logs/</code>、<code>meta.json</code>、<code>tasks.json</code>、<code>events.jsonl</code>、runtime logs；终端默认 cwd、Python read/edit 锚点、MCP 存储</td></tr>
+<tr><td><b>Queen home</b></td><td><code>~/.hive/queens/&lt;q&gt;</code></td><td><code>profile.yaml</code>、<code>skills/</code>、<code>skills_overrides.json</code>、<code>tools.json</code>；<code>write_skill(scope="queen")</code> 的目标</td></tr>
+<tr><td><b>Queen memory</b></td><td><code>~/.hive/memories/agents/queens/&lt;q&gt;</code></td><td>memory notes、recall 索引、reflection、soul、timeline（<code>queen_memory_v2.py:39-54</code>）</td></tr>
+</table></div>
+<p class="sub">相关工具/功能：<code>write_skill</code>、<code>skill_view</code>、<code>search_messages</code>、memory recall/notes、soul reflection、queen mail 配置、spillover（<code>queen_dir/data</code>，见 <code>queen_orchestrator.py:1634</code>）、conversation store（<code>:1638</code>）。</p>
+</section>
+
+<section id="colony">
+<h2><span class="num">05</span>Colony / Worker 相关根</h2>
+<h3>5.1 Colony dir（<code>~/.hive/colonies/&lt;name&gt;</code>）</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">路径</th><th>用途</th></tr>
+<tr><td><code>tracker/tracker.db</code></td><td>Tracker 唯一事实来源；<code>tracker_sql/query/upsert/register_writable</code></td></tr>
+<tr><td><code>metadata.json</code>、<code>worker.json</code>、<code>tools.json</code></td><td>Colony 身份、worker 定义、工具 allowlist</td></tr>
+<tr><td><code>workers/&lt;id&gt;/</code></td><td>Worker conversations、meta、tasks、result；Python 的 session_cwd</td></tr>
+<tr><td><code>playbooks/</code>、<code>runs/</code></td><td>已保存 playbook 与运行记录</td></tr>
+<tr><td><code>triggers.json</code></td><td>Timer / webhook 定义与激活状态</td></tr>
+<tr><td><code>skills/</code>、<code>.hive/skills/</code></td><td>Colony 技能（新扁平目录 + 旧嵌套兼容）</td></tr>
+<tr><td><code>notifications.json</code>、<code>escalations/</code></td><td>Sentinel opt-in 与升级记录（<code>sentinel/store.py:102,259</code>）</td></tr>
+<tr><td><code>conversations/</code></td><td>Colony/overseer 会话</td></tr>
+</table></div>
+<p class="sub"><b>作为根使用：</b>Go fileops <code>builtin.New(colonyPath)</code>；Go <code>ast_grep</code>/LSP catalogue root；Go worker 的 <code>session_cwd</code>；playbook 的 tracker binding 与 worker dispatch。</p>
+
+<h3>5.2 Worker dir（<code>&lt;colony&gt;/workers/&lt;id&gt;</code>）</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">路径 / 用途</th><th>说明</th></tr>
+<tr><td>Python <code>session_cwd</code> / 终端默认 cwd</td><td><code>worker.py:399</code> 注入 <code>str(self._storage_path)</code></td></tr>
+<tr><td><code>conversations/parts/</code></td><td>Worker 对话分段（<code>worker.py:293-295</code>）</td></tr>
+<tr><td><code>meta.json</code>、<code>tasks.json</code>、<code>result.json</code></td><td>Worker 身份、任务、结果</td></tr>
+<tr><td><code>_misc/&lt;id&gt;/tasks.json</code></td><td>Worker task list（<code>colony/worker_task_tools.go:40-46</code>）</td></tr>
+</table></div>
+<div class="callout bad"><b>不一致：</b>Python worker 的 <code>session_cwd</code> 是 worker dir；Go worker 的 <code>session_cwd</code> 是 <b>colony dir</b>（catalogue root = <code>colonyPath</code>）。两侧终端默认目录不同。</div>
+</section>
+
+<section id="sandbox">
+<h2><span class="num">06</span>沙盒矩阵：谁真的有边界</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">面</th><th style="width:30%">Python（Hive）</th><th style="width:30%">Go（go_hive）</th><th>结论</th></tr>
+<tr><td><b>terminal_exec / job / pty / rg / glob</b></td><td>无路径沙盒：<code>cwd</code> 默认 <code>session_cwd</code>，显式绝对路径任意（<code>exec.py:185-188</code>）；仅浏览器 kill/launch 命令硬阻断（<code>common/command_guard.py</code>）；destructive warning 仅提示（<code>common/destructive_warning.py:1-5</code>）；可选 rlimit</td><td>同左：<code>terminalBaseDir</code> 是 loose default，绝对路径任意（<code>terminal_paths.go:9-31</code>）；同一组浏览器命令守卫（<code>terminal_guard.go:192-210</code>）</td><td><span class="pill bad">无路径沙盒</span></td></tr>
+<tr><td><b>read/write/edit/search（fileops）</b></td><td>无 root 约束：相对路径锚定 <code>home</code>（默认 serve cwd；read/edit 用 <code>session_cwd</code>），绝对路径任意；只有凭据/系统 deny list（<code>_READ_DENY_*</code> / <code>_WRITE_DENY_*</code>）；<code>write_safe_root</code> 可选但 Hive 未传（<code>harness_tools.py:267-270</code>）</td><td>有 root 约束：<code>resolvePath</code>/<code>resolveWritePath</code> 拒绝逃逸 root 的绝对路径与 symlink（<code>builtin/paths.go:44-110</code>）；root 在 Toolbox 构造时固定（chat=serve cwd，colony=colony dir）；<code>SetWriteSafeRoots</code> 生产未调用</td><td><span class="pill warn">仅 Go 有 root 沙盒</span></td></tr>
+<tr><td><b>OS 级沙盒</b></td><td>本地没有；云端 e2b VM 是部署层</td><td>同左</td><td><span class="pill bad">无</span></td></tr>
+</table></div>
+
+<h3>6.1 Python fileops 的路径模型</h3>
+<pre>绝对路径            → 原样使用
+相对路径            → _FilePolicy.home / session_cwd
+~                   → 用户 home
+读：仅凭据文件 deny
+写：系统/凭据目录 deny；可选 write_safe_root（Hive 未配置）</pre>
+<p class="sub">证据：<code>tools/src/aden_tools/file_ops.py:377-535</code>、<code>1403-1428</code>、<code>1453-1610</code>、<code>1660-1675</code>。</p>
+
+<h3>6.2 Go fileops 的路径模型</h3>
+<pre>相对路径 → root/raw
+绝对路径 → 必须仍在 root 内（含 symlink 解析）
+写路径   → resolveWritePath：root + 可选 write_safe_root
+root     → Toolbox 构造参数；空 root = 进程 cwd</pre>
+<p class="sub">证据：<code>internal/tools/builtin/paths.go:18-110</code>、<code>read.go:47</code>、<code>write.go:35</code>、<code>edit.go:87</code>、<code>search.go:169</code>、<code>builtin.go:83-90</code>。</p>
+
+<h3>6.3 不是沙盒的防护</h3>
+<ul>
+<li><b>命令守卫</b>：只拦浏览器/运行时进程的 kill 与 launch；<code>rm -rf</code> 等不在阻断范围。</li>
+<li><b>destructive warning</b>：只把警告塞进 envelope，不改执行（<code>destructive_warning.py:1-5</code>）。</li>
+<li><b>rlimit</b>：<code>limits</code> 参数可选设置 cpu/rss/fsize/nofile，是资源上限，不是路径边界。</li>
+<li><b>凭据 deny list</b>：保护 SSH/AWS 等文件，不是项目隔离。</li>
+</ul>
+</section>
+
+<section id="gaps">
+<h2><span class="num">07</span>当前已知的不一致与风险</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:5%">#</th><th style="width:28%">不一致</th><th>具体表现 / 影响</th></tr>
+<tr><td>1</td><td><b>Go worker 的 session_cwd 是 colony dir</b></td><td>Python worker 是 <code>&lt;colony&gt;/workers/&lt;id&gt;</code>（<code>worker.py:399</code>）；Go 的 catalogue root 是 <code>colonyPath</code>（<code>colony_worker_definition.go:241</code>）。两侧 worker 的终端默认 cwd 不同。</td></tr>
+<tr><td>2</td><td><b>Python fileops 内部锚点不一致</b></td><td><code>read_file/edit_file</code> 用 <code>session_cwd</code>；<code>write_file/search_files</code> 用注册时的 policy（serve cwd）。同一轮里读 A 写 B 可能落到不同根。</td></tr>
+<tr><td>3</td><td><b>Go 聊天 fileops 根 ≠ 代码搜索根</b></td><td>fileops root = serve cwd（<code>builtin.New("")</code>）；<code>ast_grep</code>/LSP root = sessionDir（<code>session_tools_code_intel.go:30</code>）。两者都不是用户项目目录。</td></tr>
+<tr><td>4</td><td><b>session_cwd 与 HIVE_STORAGE_PATH 绑定</b></td><td><code>tool_registry.py:1152</code> / <code>mcp_registry.go:718</code> 把 session_cwd 注入为存储根；改 cwd 会移动附件/截图/抓取产物。</td></tr>
+<tr><td>5</td><td><b>Go Toolbox root 构造时固定</b></td><td><code>builtin.New(root)</code> 之后没有生产路径修改 root；会话中途切 workspace 需要新机制。</td></tr>
+<tr><td>6</td><td><b>skills project scope 在服务端几乎不生效</b></td><td>Queen 显式 <code>project_root=None</code>；Colony 用 extra scope；只有 AgentLoader/CLI 使用 project_root。<code>&lt;project&gt;/.hive/skills</code> 在 colony 里是 legacy 兼容路径。</td></tr>
+<tr><td>7</td><td><b>write_safe_root 两侧都“有接口、未配置”</b></td><td>Python <code>register_file_tools</code> 未传；Go <code>SetWriteSafeRoots</code> 只在测试调用。生产没有额外写入上限。</td></tr>
+<tr><td>8</td><td><b>Playbook 的相对路径根是 serve cwd</b></td><td>Python 进程内 exec；Go 子进程未设置 <code>cmd.Dir</code>（<code>python.go:377</code>）。脚本若直接读写本地文件，会落在启动目录。</td></tr>
+</table></div>
+</section>
+
+<section id="workspace">
+<h2><span class="num">08</span>如果要做 workspace / project 绑定</h2>
+<div class="callout info"><b>推荐原则：</b>新增独立的 <code>workspace_root</code>，<b>不要改 <code>session_cwd</code></b>；<code>workdir</code>（工作目录）与 <code>storage_path</code>（状态/附件）分离。绑定是“默认目录与作用域”，<b>不是安全边界</b>。</div>
+
+<h3>8.1 需要接线的点</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">面</th><th>建议</th></tr>
+<tr><td>终端</td><td>新增 <code>workdir</code> CONTEXT_PARAM，优先于 <code>session_cwd</code>；绝对路径仍按现状放行。若要限制，另加 allowed-roots 策略。</td></tr>
+<tr><td>Go fileops</td><td>Chat/Colony 的 <code>builtin.New(workspaceRoot)</code>，或改成 multi-root（workspace + colony storage）；否则 colony fileops 看不到用户 repo。</td></tr>
+<tr><td>Python fileops</td><td><code>register_file_tools(mcp, home=workspaceRoot, write_safe_root=workspaceRoot)</code>；同时修掉 <code>write_file/search_files</code> 与 <code>read_file/edit_file</code> 的锚点不一致。</td></tr>
+<tr><td><code>ast_grep</code> / LSP</td><td>catalogue root 改为 workspaceRoot；LSP 的 <code>rootDir</code> 仍可覆盖。</td></tr>
+<tr><td><code>attach_file</code></td><td>项目文件从 workspace 找；附件继续从 <code>HIVE_STORAGE_PATH</code> 找。保持现有顺序，只在前面插入 workspace。</td></tr>
+<tr><td>MCP</td><td><code>HIVE_STORAGE_PATH</code> 保持 session/colony 存储；不要把 workspace 注入成 storage。</td></tr>
+<tr><td>Skills</td><td><code>project_root=workspaceRoot</code>，保留 TrustGate；服务端 <code>interactive=False</code> 时未信任的项目技能跳过。</td></tr>
+<tr><td>Playbook</td><td>需要读 repo 时，Go 子进程设置 <code>cmd.Dir=workspaceRoot</code>；Python 进程内执行不要用 <code>os.chdir</code>（全局副作用）。</td></tr>
+<tr><td>凭据 <code>.env</code></td><td>明确是否从 workspace 读取；当前只从 serve cwd 回退。</td></tr>
+<tr><td>UI / API / 持久化</td><td>创建会话/colony 时选择 workspace；显示当前路径；恢复时路径不存在要显式报“unavailable”，不要静默回退。</td></tr>
+<tr><td>并发</td><td>同一个 repo 被多个 colony 绑定时，写任务用 git worktree 或只读模式；否则会互相踩。</td></tr>
+<tr><td>可移植性</td><td>绝对路径不要写进可 fork/clone 的 <code>metadata.json</code>；用 <code>project_id</code> + 机器本地 <code>~/.hive/projects.json</code> 映射。</td></tr>
+</table></div>
+
+<h3>8.2 一句话判断</h3>
+<ul>
+<li><b>Colony 绑定外部 workspace：</b>合理，且符合“colony = project workspace”的产品语义。</li>
+<li><b>Queen 绑定项目作为身份：</b>不建议；queen 应保持跨项目身份，workspace 放在会话/colony 级。</li>
+<li><b>把 workspace 当存储根：</b>坏设计，会污染 repo、破坏附件路径与可移植性。</li>
+<li><b>把绑定当沙盒：</b>不成立；当前终端本来就不做路径限制，fileops 两侧语义也不一致。</li>
+</ul>
+</section>
+
+<section id="evidence">
+<h2><span class="num">09</span>证据索引</h2>
+<h3>Python</h3>
+<ul>
+<li>fileops 默认 home / policy：<code>tools/src/aden_tools/file_ops.py:377-535,1403-1428,1453-1610,1660-1675</code></li>
+<li>terminal cwd / 命令守卫 / destructive warning：<code>tools/src/terminal_tools/exec.py:185-188</code>、<code>common/command_guard.py</code>、<code>common/destructive_warning.py:1-5</code></li>
+<li>attach_file 解析：<code>tools/src/aden_tools/tools/attach_file_tool/attach_file_tool.py:96-130</code></li>
+<li>credentials <code>.env</code>：<code>core/framework/credentials/storage.py:444</code>、<code>tools/src/aden_tools/credentials/base.py:191</code></li>
+<li>Queen session cwd / spillover / conversations：<code>core/framework/server/queen_orchestrator.py:1582,1634,1638</code></li>
+<li>Worker storage：<code>core/framework/host/worker.py:399</code>、<code>core/framework/host/colony_runtime.py:1230</code></li>
+<li>MCP storage env：<code>core/framework/loader/tool_registry.py:1151-1152</code></li>
+<li>skills discovery / project scope：<code>core/framework/skills/discovery.py:99-106,178-191</code></li>
+<li>queen memory dirs：<code>core/framework/agents/queen/queen_memory_v2.py:39-54</code></li>
+<li>sentinel store：<code>core/framework/sentinel/store.py:102,258-263</code></li>
+<li>playbook exec：<code>core/framework/host/playbook/runner.py:427</code></li>
+</ul>
+<h3>Go</h3>
+<ul>
+<li>Toolbox / file path resolvers：<code>go_hive/go-hive/internal/tools/builtin/{builtin,paths,read,write,edit,search,edit_patch}.go</code></li>
+<li>terminal base dir：<code>go_hive/go-hive/internal/tools/builtin/terminal_paths.go:9-31</code></li>
+<li>terminal guard：<code>go_hive/go-hive/internal/tools/builtin/terminal_guard.go:192-210</code></li>
+<li>session context injection：<code>go_hive/go-hive/internal/cli/session_tools.go:550-570</code></li>
+<li>chat toolbox roots：<code>go_hive/go-hive/internal/cli/loader.go:563</code>、<code>loader_preloaded_session.go:183</code>、<code>longmemeval.go:109</code>、<code>queen_tool_library.go:96</code></li>
+<li>colony toolbox root：<code>go_hive/go-hive/internal/cli/loader_colony_host.go:66</code>；worker surface <code>colony_worker_definition.go:241</code></li>
+<li>MCP storage env：<code>go_hive/go-hive/internal/tools/mcp_registry.go:717-718</code></li>
+<li>attach_file：<code>go_hive/go-hive/internal/tools/integrations/attach_file.go:106-125</code></li>
+<li>credentials <code>.env</code>：<code>go_hive/go-hive/internal/credentials/storage.go:538</code></li>
+<li>frontend / mcp CLI / skill CLI：<code>go_hive/go-hive/internal/cli/loader.go:1649-1650</code>、<code>internal/mcpregistry/cli.go:129</code>、<code>internal/cli/skill.go:283</code></li>
+<li>playbook subprocess：<code>go_hive/go-hive/internal/playbook/python.go:377</code></li>
+<li>ast_grep / LSP root：<code>go_hive/go-hive/internal/cli/session_tools_code_intel.go:30</code>、<code>internal/astgrep/search.go:31</code>、<code>internal/lsp/doc.go:29-32</code></li>
+<li>tracker db：<code>go_hive/go-hive/internal/tracker/tracker.go:245</code>、<code>internal/hivehome/home.go:178</code></li>
+</ul>
+</section>
+
+<section id="grep">
+<h2><span class="num">10</span>复现与检索命令</h2>
+<pre># 所有 session_cwd 引用
+rg -n "session_cwd|SessionCwd" core tools go_hive/go-hive/internal
+
+# 进程 cwd 引用
+rg -n "Path\.cwd\(\)|os\.getcwd\(\)|os\.Getwd\(\)|workDir\(\)" core tools go_hive/go-hive/internal
+
+# 存储根
+rg -n "HIVE_STORAGE_PATH|StoragePath|storage_path" core tools go_hive/go-hive/internal
+
+# Queen / Colony 根
+rg -n "queen_dir|QueenDir|queen_memory_dir" core go_hive/go-hive/internal
+rg -n "colonyPath|COLONIES_DIR|ColonyDir" core go_hive/go-hive/internal
+
+# 沙盒 / 路径策略
+rg -n "resolvePath|resolveWritePath|write_safe_root|SetWriteSafeRoots|ErrPathEscape" core tools go_hive/go-hive/internal</pre>
+<p class="sub">建议：改路径语义时，先跑上面的检索，再按“根 → 工具 → 状态目录”更新本页，避免只改一处导致读写落点分裂。</p>
+</section>
+
+<footer>
+手写维护：本文是 2026-11-25 的代码现状快照，不是契约冻结页。路径/沙盒语义变更时请同步更新；行号漂移时以符号名和文件为准。相关页：<code>docs/triggers-webhook.html</code>、<code>docs/playbook-python.md</code>、<code>docs/alignment-differences.md</code>。
+</footer>
+</div>
+</body></html>

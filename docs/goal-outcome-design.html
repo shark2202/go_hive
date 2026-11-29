@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hive 有没有 goal 模式？——目标与结果驱动设计的源码审计</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:32px;line-height:1.25;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:980px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6} h4{font-size:13.5px;margin:18px 0 6px;color:#b9c7d6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:23px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:18px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2)}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;text-align:right} code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e9d0}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:760px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style></head><body><div class="wrap">
+
+<header>
+<div class="eyebrow">Goal &amp; Outcome-Driven Design</div>
+<h1>hive 有没有 <span>goal 模式</span>？——目标与结果驱动设计的源码审计</h1>
+<p class="lede">问题很直接：<b>hive / go_hive 有没有 goal 模式，或 goal 驱动的设计？</b> 答案是三层的，而且三层结论不一致：<b>口号层</b>自称 goal-driven，<b>文档层</b>自我修正为更强的 outcome-driven（ODD），<b>机制层</b>只有半个——有"目标判据"，没有"目标模式"。</p>
+<div class="meta">
+<span>落盘：<b>2026-11-22</b></span>
+<span>Go：<b>1.0.26-go.1</b> · Python：<b>hive 1.0.14</b></span>
+<span>口径：<b>源码实测 &gt; 文档 &gt; 未核</b></span>
+</div>
+<div class="toc">
+<a href="#how">00 怎么读</a><a href="#slogan">01 口号层（三档）</a><a href="#schema">02 Goal schema</a><a href="#live">03 机制层：三个活的环节</a><a href="#missing">04 缺席层：六条证据</a><a href="#pattern">05 第三处「schema 比执行层丰富」</a><a href="#prime">06 与 prime-agent 对照</a><a href="#concl">07 结论</a><a href="#verify">08 复验与边界</a>
+</div>
+</header>
+
+<section id="how"><h2><span class="num">00</span>怎么读</h2>
+<div class="callout info"><b>判定分四档：</b><span class="pill ok">活</span> = 有真实调用链；<span class="pill warn">仅声明</span> = 有字段/常量但无执行体；<span class="pill bad">死</span> = 有定义但全仓零调用点；<span class="pill info">未核</span> = §08 列出。</div>
+<div class="callout bad"><b>本页最容易被误读的一点：</b>「有 <code>Goal</code> 这个类和它的事件类型」<b>不等于</b>「有 goal 驱动模式」。判断后者要看四件事：<b>① 谁在用（内置 agent 用不用）② 状态有没有人推进 ③ 约束有没有检查器 ④ 循环会不会因为"目标未达成"而继续</b>。这四条本页逐条给了证据。</div>
+</section>
+
+<section id="slogan"><h2><span class="num">01</span>口号层：自称 goal-driven，文档自我修正为 outcome-driven</h2>
+<p><code>core/pyproject.toml:4</code>：</p>
+<pre>description = "Hive: a goal-driven agent runtime. Build on its primitives with `from hive import ...`."</pre>
+<p>但 <code>docs/key_concepts/goals_outcome.md</code> 立刻把话收回来，把三档范式排开：</p>
+<div class="tablewrap"><table><thead><tr><th style="width:16%">范式</th><th style="width:30%">它问的问题</th><th>文档的评价</th></tr></thead><tbody>
+<tr><td><b>TDD</b><br>task-driven</td><td><i>"Is the code correct?"</i></td><td><i>"an agent can execute every step perfectly and still produce a useless result. The steps become the goal, not the actual outcome."</i></td></tr>
+<tr><td><b>GDD</b><br><b>goal</b>-driven</td><td><i>"Are we solving the right problem?"</i></td><td><i>"Better than TDD because it captures intent. <b>But goals can be vague</b> — 'improve customer satisfaction' doesn't tell you when you're done."</i></td></tr>
+<tr><td><b>ODD</b><br>outcome-driven</td><td><i>"Did the system produce the desired result?"</i></td><td><b><i>"This is what Hive implements."</i></b></td></tr>
+</tbody></table></div>
+<div class="callout"><b>所以口径是：包装上写 goal-driven，设计文档说"我们做的是更进一步的 outcome-driven"，并把 goal-driven 明确定位为<u>不够</u>的那一档。</b></div>
+<p>文档还给了"两种陈述结果的方式"：</p>
+<ul>
+<li><b>在对话里</b>：<i>"With the built-in Queens, <b>your message is the goal</b>. The Queen turns it into a task plan … and, once the work becomes a colony, defines 'done' concretely as the columns of the colony's tracker."</i></li>
+<li><b>作为结构化 <code>Goal</code></b>：从 agent definition 加载的 agent 可以声明 <code>Goal</code>；<i>"Its success criteria become the agent's judge check, and its criteria, constraints, and context are written into the agent's prompt."</i></li>
+</ul>
+<div class="callout bad"><b>关键半句（文档自己写的）：</b><i>"The built-in Queens and workers carry an <b>empty <code>Goal</code></b> and rely on the conversation, the plan, and the tracker instead."</i></div>
+</section>
+
+<section id="schema"><h2><span class="num">02</span>Goal schema：真有，而且字段不少</h2>
+<pre># core/framework/schemas/goal.py
+class GoalStatus(StrEnum):
+    DRAFT="draft"; READY="ready"; ACTIVE="active"
+    COMPLETED="completed"; FAILED="failed"; SUSPENDED="suspended"
+
+class SuccessCriterion(BaseModel):
+    id: str; description: str
+    metric: str          # 'output_contains' | 'output_equals' | 'llm_judge' | 'custom'
+    type: str = "success_rate"
+    target: Any
+    weight: float = 1.0  # ge=0.0, le=1.0  ← 加权
+    met: bool = False
+
+class Constraint(BaseModel):
+    id: str; description: str
+    constraint_type: str   # 'hard' (MUST NOT violate) | 'soft' (prefer not to)
+    category: str = "general"   # 'time' | 'cost' | 'safety' | 'scope' | 'quality'
+    check: str = ""        # expression | function name | 'llm_judge'
+
+class Goal(BaseModel):
+    id; name; description
+    status: GoalStatus = GoalStatus.DRAFT
+    success_criteria: list[SuccessCriterion]
+    constraints: list[Constraint]</pre>
+<p class="sub">注意 <code>Constraint.category</code> 的注释里 <b>含 <code>'time'</code> 和 <code>'cost'</code></b>——这条在本页 §05 会再出现一次。</p>
+</section>
+
+<section id="live"><h2><span class="num">03</span>机制层：三个环节真的在跑（<span class="pill ok">活</span>）</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:22%">环节</th><th style="width:14%">状态</th><th>证据</th></tr></thead><tbody>
+<tr><td><b>提示投影</b></td><td><span class="pill ok">活</span></td><td>criteria + <b>MUST / SHOULD</b> constraints + context 写进 worker 的 system prompt。<code>agent_loader.py:1971</code> 把它们投影成 <code>[{"id","description","type"}]</code>；Go <code>colony/goal_outcome.go</code> 的 doc 自称 <i>"seam 1 — Prompt projection"</i></td></tr>
+<tr><td><b>判据执行</b></td><td><span class="pill ok">活</span></td><td>worker 完成时 <code>agentloop.EvaluateGoal</code> 对<b>最终输出</b>跑<b>加权</b> success criteria，verdict 随 worker result/report 上报，并发 <code>goal_progress</code>（Go 同文件 <i>"seam 2 — Criteria execution"</i>，Parity 指向 <code>OutcomeAggregator.evaluate_goal_progress</code>）</td></tr>
+<tr><td><b>进度查询</b></td><td><span class="pill ok">活</span></td><td><code>get_goal_progress()</code>（<code>agent_host.py:1644-1652</code> → <code>_outcome_aggregator.evaluate_goal_progress()</code>）被 <code>queen_lifecycle_tools.py:3206</code> 与 <code>:3491</code>（worker 状态工具）调用</td></tr>
+<tr><td><code>goal_progress</code> 事件</td><td><span class="pill ok">活</span></td><td>Python <code>emit_goal_progress</code>（<code>event_bus.py:1029</code>）+ Go <code>EmitGoalProgress</code>（<code>eventbus/emit.go:116</code>）</td></tr>
+</tbody></table></div>
+<div class="callout ok"><b>这一段是真实实现，不是空壳。</b>所以"hive 有 goal 相关机制"是对的——<b>问题在于它是"目标判据"，不是"目标模式"。</b></div>
+</section>
+
+<section id="missing"><h2><span class="num">04</span>缺席层：六条证据说明这不是「goal 模式」</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:6%">#</th><th style="width:26%">缺什么</th><th style="width:12%">判定</th><th>证据</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><b><code>GoalStatus</code> 是死枚举</b></td><td><span class="pill bad">死</span></td><td>6 值 <code>draft / ready / active / completed / failed / suspended</code>，grep 全仓<b>只有 2 处定义</b>（<code>schemas/goal.py:57</code>、<code>orchestrator/goal.py:113</code>）、<b>0 处赋值或转换</b></td></tr>
+<tr><td class="num">2</td><td><b>内置 Queen / worker 带空 <code>Goal</code></b></td><td><span class="pill bad">不用</span></td><td><code>worker_definition.py:40 constraints=[]</code>、<code>agents/queen/agent.py:16 constraints=[]</code>；<code>goals_outcome.md</code> 原句：<i>"The built-in Queens and workers carry an <b>empty Goal</b>"</i></td></tr>
+<tr><td class="num">3</td><td><b>constraints 没有检查器</b></td><td><span class="pill bad">仅声明</span></td><td><code>hard</code>/<code>soft</code> 只变成 prompt 里的<b>文案前缀</b>：<code>orchestrator/goal.py:180</code> <code>severity = "MUST" if c.constraint_type == "hard" else "SHOULD"</code>。全仓<b>没有任何代码检查约束是否被违反</b></td></tr>
+<tr><td class="num">4</td><td><code>constraint_violation</code> 是<b>死方法</b></td><td><span class="pill bad">死</span></td><td>两侧都定义了 —— Python <code>event_bus.py:1047 emit_constraint_violation</code>、Go <code>emit.go:125 EmitConstraintViolation</code> —— <b>两侧都零调用点</b>（grep 只命中定义行）</td></tr>
+<tr><td class="num">5</td><td><code>goal_achieved</code> <b>连方法都没有</b></td><td><span class="pill bad">死常量</span></td><td>只有事件类型常量 <code>EventGoalAchieved</code>（在 <code>event_type.go</code> / <code>event_type_lookup.go</code> / <code>AllEventTypes</code> 里）；<b>没有 <code>emit_goal_achieved</code>，也没有 <code>EmitGoalAchieved</code></b></td></tr>
+<tr><td class="num">6</td><td><b>没有 goal 驱动的自动延续</b></td><td><span class="pill bad">无</span></td><td>没有 <code>/goal</code> 命令、没有"跑到目标达成为止"的循环。loop 终止靠 <b>judge / 预算 / park</b>，不靠"目标未达成"</td></tr>
+</tbody></table></div>
+<div class="callout bad"><b>六条合起来的意思是：</b>目标是一个<b>输入</b>（进 prompt）和一个<b>评分</b>（完成时算），不是一个<b>状态</b>（没人推进 <code>GoalStatus</code>）也不是一个<b>契约</b>（constraints 无检查器）。</div>
+</section>
+
+<section id="pattern"><h2><span class="num">05</span>第三处「schema 比执行层丰富」的证据</h2>
+<p><code>Constraint.category</code> 的注释是 <code>'time' | 'cost' | 'safety' | 'scope' | 'quality'</code>。<b>schema 里连 <code>'time'</code> 和 <code>'cost'</code> 都有类别，但它们只是 prompt 文本，没有任何执行体。</b></p>
+<div class="tablewrap"><table><thead><tr><th style="width:6%">#</th><th style="width:42%">声明</th><th>执行体</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>agent_config.max_cost_per_run: float | None = None</code>（<code>schemas/agent_config.py:206</code>）</td><td><span class="pill bad">无消费点</span>（Go 的 <code>session_cost.go</code> 自述：<i>"Upstream carries <code>max_cost_per_run</code> as a schema field <b>with no executor</b>"</i>）</td></tr>
+<tr><td class="num">2</td><td><code>llm.aux_max_tokens</code> 一个共享旋钮</td><td><span class="pill warn">有，但已合并</span> —— 文档自述曾用 per-site 细粒度（150~2048），<i>"thinking models spend the budget on hidden reasoning … <b>silently starved these calls into empty responses</b>"</i>，于是退回一个粗旋钮</td></tr>
+<tr><td class="num">3</td><td><code>Constraint(category='time' | 'cost')</code></td><td><span class="pill bad">无</span>（只进 prompt 文本）</td></tr>
+</tbody></table></div>
+<div class="callout"><b>规律：hive 的 schema 层比执行层"更丰富"</b>——凡涉及<b>时间 / 成本 / 约束</b>，往往是先有字段、后有（或永远没有）执行器。这三处是同一现象的三个样本。</div>
+</section>
+
+<section id="prime"><h2><span class="num">06</span>与 prime-agent 的对照（这才是"goal 模式"的样子）</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:22%"></th><th style="width:38%">hive</th><th>prime-agent</th></tr></thead><tbody>
+<tr><td><b>持久目标</b></td><td><span class="pill bad">❌ 无</span></td><td><span class="pill ok">✅ <code>/goal</code></span> —— <i>"keeps an objective and its progress across turns <b>until it is completed, paused, or cleared</b>"</i></td></tr>
+<tr><td>目标状态机</td><td><span class="pill bad">❌ <code>GoalStatus</code> 死枚举</span></td><td><span class="pill ok">✅</span> 有 progress 追踪与终态</td></tr>
+<tr><td>自动推进</td><td><span class="pill bad">❌</span> loop 靠 judge / 预算 / park 收束</td><td><span class="pill ok">✅</span> bounded autonomous mode（turn / token / time 预算 + 用户定义 quality gates）</td></tr>
+<tr><td>目标判据</td><td><span class="pill ok">✅</span> 加权 criteria + 完成时评分 + <code>goal_progress</code> 事件</td><td><span class="pill ok">✅</span> quality gates</td></tr>
+</tbody></table></div>
+<div class="callout bad"><b>结论：hive 有「目标判据」，没有「目标模式」。prime-agent 才有后者。</b></div>
+</section>
+
+<section id="concl"><h2><span class="num">07</span>结论</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:30%">问题</th><th style="width:12%">判定</th><th>理由</th></tr></thead><tbody>
+<tr><td>产品自称 goal-driven？</td><td><span class="pill ok">是</span></td><td><code>pyproject.toml:4</code></td></tr>
+<tr><td>设计文档认同 GDD？</td><td><span class="pill bad">不</span></td><td>文档把它排在 <b>ODD</b> 之下，并说 <i>"This is what Hive implements"</i></td></tr>
+<tr><td>有结构化 <code>Goal</code>？</td><td><span class="pill ok">有</span></td><td>criteria（加权）/ constraints / status 全套字段</td></tr>
+<tr><td>有 goal <b>判据执行</b>？</td><td><span class="pill ok">有</span></td><td><code>EvaluateGoal</code> 完成时跑加权判据 + <code>goal_progress</code> 事件 + <code>get_goal_progress()</code></td></tr>
+<tr><td>有 goal <b>模式</b>？</td><td><span class="pill bad">无</span></td><td>状态机死枚举 / 内置 agent 带空 Goal / constraints 无检查器 / 无自动延续</td></tr>
+</tbody></table></div>
+<div class="callout ok"><b>一句话：</b>hive 里的 "goal-driven" 实际含义是——<b>你可以给一个从 agent definition 加载的自定义 agent 声明一份带权判据 + 提示级约束的目标，worker 完成时按判据打分并上报进度。</b>它不是一个"持久目标驱动 loop 一直跑到达成为止"的模式；内置的 Queen 与 worker 甚至带着<b>空 <code>Goal</code></b>——它们的目标就是「你这句话 + task plan + tracker」。</div>
+</section>
+
+<section id="verify"><h2><span class="num">08</span>复验命令与证据边界</h2>
+<h4>三层判定</h4>
+<pre>cd /Users/mac/hive
+grep -n "description" core/pyproject.toml | head -2                  # 自称 goal-driven
+sed -n '1,45p' docs/key_concepts/goals_outcome.md                    # 三档 + ODD + 空 Goal 原句
+sed -n '1,60p' core/framework/schemas/goal.py                        # GoalStatus / SuccessCriterion / Constraint</pre>
+<h4>活的三个环节</h4>
+<pre>grep -rn "\.constraints\|constraints=" core/framework --include=*.py | grep -v test | head
+sed -n '1965,1975p' core/framework/loader/agent_loader.py            # constraints 投影成 {id,description,type}
+head -20 go_hive/go-hive/internal/colony/goal_outcome.go             # seam 1 / seam 2 doc
+grep -rn "get_goal_progress" core/framework --include=*.py | grep -v test
+grep -rn "EmitGoalProgress\|emit_goal_progress" core/framework go_hive/go-hive --include=*.py --include=*.go | grep -v test</pre>
+<h4>缺席的六条</h4>
+<pre>grep -rn "GoalStatus\." core/framework --include=*.py | grep -v test   # 只有定义，无赋值
+grep -n "constraints=\[\]" core/framework/agents/queen/worker_definition.py core/framework/agents/queen/agent.py
+sed -n '175,185p' core/framework/orchestrator/goal.py                  # MUST/SHOULD 只是文案前缀
+grep -rn "emit_constraint_violation\|EmitConstraintViolation" core/framework go_hive/go-hive --include=*.py --include=*.go | grep -v test
+grep -rn "goal_achieved\|GoalAchieved" core/framework go_hive/go-hive --include=*.py --include=*.go | grep -v test</pre>
+<div class="callout bad"><b>证据边界：</b>
+<ul>
+<li><b>已实测</b>：<code>pyproject.toml:4</code>、<code>goals_outcome.md:1-45</code>（含 "empty Goal" 与 "This is what Hive implements" 原句）、<code>schemas/goal.py:1-60</code> 全文、<code>orchestrator/goal.py:180</code>、<code>agent_loader.py:916/1108/1347/1971</code>、<code>worker_definition.py:40</code>、<code>agents/queen/agent.py:16</code>、<code>event_bus.py:1029/1047</code>、<code>eventbus/emit.go:116/125</code>、<code>queen_lifecycle_tools.py:3206/3491</code>、<code>agent_host.py:118/1644-1652</code>、Go <code>colony/goal_outcome.go</code> doc 全文、以及 <code>GoalStatus</code> / <code>constraint_violation</code> / <code>goal_achieved</code> 的 grep 结果。</li>
+<li><b>未核</b>：① <code>agentloop.EvaluateGoal</code> 的<b>评分公式</b>（我只读了 <code>goal_outcome.go</code> 的 doc，没读实现）；② <code>OutcomeAggregator.evaluate_goal_progress</code> 的加权算法；③ <code>Constraint.check</code> 字段（注释写 <code>expression | function name | 'llm_judge'</code>）<b>是否真的被任何地方读取</b> —— <b>如果被读，"constraints 无检查器"这句要修正为"检查器只支持某几类"</b>；④ <code>goal_achieved</code> 是否通过其他通用事件路径发射（我没做动态调用分析）。</li>
+</ul></div>
+</section>
+
+<footer>
+<b>hive 有没有 goal 模式？——目标与结果驱动设计的源码审计</b> · 落盘 2026-11-22 · Go 1.0.26-go.1 / Python hive 1.0.14
+<br>姊妹文档：<a href="time-and-efficiency-governance.html">资源·时间·效率治理（6 类预算 · 7 个超时 · 0 个截止期 · 三本账）</a>（§05 三处样本的前两处）· <a href="alignment-surface-inventory.html">对齐面清单</a> · <a href="runtime-elements-and-gap-matrix.html">运行时元素图谱 &amp; 对齐缺口矩阵</a> · <a href="alignment-dimensions.html">对齐维度矩阵</a>
+<br><b>请以本文给出的命令输出为准；file:line 与默认值会随 HEAD 变化而过期。</b>
+</footer>
+
+</div></body></html>

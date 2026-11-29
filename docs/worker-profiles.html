@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worker 模板三件套：worker.json / profiles/&lt;name&gt;/worker.json / metadata.json::worker_profiles</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1000px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:18px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e8cf}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:860px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Colony Reference · 2026-11-25</div>
+<h1>Worker 模板三件套<br><span>worker.json · profiles/&lt;name&gt;/worker.json · metadata.json::worker_profiles</span></h1>
+<p class="lede">这三份文件共同定义 colony 的 worker：默认模板、命名模板、以及 spawn 时读取的 profile 注册表。本文说明它们各自是什么、字段、谁写谁读、怎么创建与应用，以及为什么“改了没生效”。</p>
+<div class="meta">
+<span>状态：<b>手写参考页 v2</b></span>
+<span>Schema：<a href="../contracts/worker.schema.json">worker.schema.json</a> · <a href="../contracts/worker-profile.schema.json">worker-profile.schema.json</a></span>
+<span>配套：<a href="colony-worker-construction.html">colony-worker-construction.html</a> · <a href="queen-worker-tools.html">queen-worker-tools.html</a></span>
+</div>
+<div class="toc">
+<a href="#s1">01 三件套关系</a><a href="#s2">02 worker.json</a><a href="#s3">03 profiles/&lt;name&gt;/worker.json</a><a href="#s4">04 metadata 注册表</a><a href="#s5">05 字段生效矩阵</a><a href="#s6">06 创建 profile</a><a href="#s7">07 API 参考</a><a href="#s8">08 spawn 应用</a><a href="#s9">09 校验与默认值</a><a href="#s10">10 维护配方</a><a href="#s11">11 坑与边界</a><a href="#s12">12 代码地图</a>
+</div>
+</header>
+
+<section id="s1">
+<h2><span class="num">01</span>三件套的关系</h2>
+<pre>$HIVE_HOME/colonies/&lt;colony_id&gt;/
+├── worker.json                         # 默认 profile 的完整定义（模板）
+├── profiles/&lt;profile_name&gt;/worker.json # 命名 profile 的定义（fork 时物化）
+├── metadata.json                       # worker_profiles[]：注册表 + spawn 绑定
+├── triggers.json / tools.json
+└── tracker/tracker.db</pre>
+<div class="tablewrap"><table><tr><th>文件</th><th>回答什么问题</th><th>谁在什么时候读</th></tr>
+<tr><td><code>worker.json</code></td><td>“这个 colony 的默认 worker 长什么样”：prompt、tools、goal、loop 预算、binding</td><td>Go colony host 启动时；Python 独立 <code>AgentLoader.load</code>（SDK/单 agent）；<b>Python serve 运行期不读</b></td></tr>
+<tr><td><code>profiles/&lt;name&gt;/worker.json</code></td><td>“这个命名 profile 的完整模板长什么样”：worker.json + <code>profile_name</code> + profile 覆盖</td><td><b>serve 只写不读</b>；只有把该目录交给独立 <code>AgentLoader.load</code> 时才消费</td></tr>
+<tr><td><code>metadata.json::worker_profiles</code></td><td>“有哪些 profile、spawn 时用哪个账号/浏览器绑定”</td><td><b>spawn 时</b>两侧都读（integrations / browser_profile）</td></tr></table></div>
+<div class="callout ok">
+<b>一句话：</b><code>worker.json</code> 是默认模板；<code>profiles/&lt;name&gt;/worker.json</code> 是命名模板的物化副本；<code>metadata.json::worker_profiles</code> 是注册表，也是运行期唯一真正读取 profile 的地方。
+</div>
+<p class="sub">路径由 <code>HIVE_HOME + colony_id</code> 推导，没有 URI scheme / 注册表键；软删除会移动目录，所以路径不是稳定 ID。</p>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span><code>worker.json</code>：默认 profile 的完整定义</h2>
+<p>Colony 创建/fork 时把当时 queen 的工作面序列化成这个模板。它不是运行中的 worker，也不是 worker 实例；每个 task 在 spawn 时重新构造实例。</p>
+
+<h3>字段</h3>
+<div class="tablewrap"><table><tr><th>分组</th><th>字段</th><th>含义</th></tr>
+<tr><td>身份</td><td><code>name</code> / <code>version</code> / <code>description</code> / <code>profile_name</code> / <code>queen_name</code> / <code>queen_id</code> / <code>queen_phase</code></td><td><code>version</code> 恒为 1.0.0，仅标记，不做版本协商；<code>profile_name</code> 只出现在 profiles 下的副本里</td></tr>
+<tr><td>任务与提示</td><td><code>goal</code> / <code>system_prompt</code> / <code>identity_prompt</code> / <code>memory_prompt</code></td><td><code>system_prompt</code> = <code>WORKER_SYSTEM_PROMPT + "\nTask: &lt;task&gt;"</code>；后两者恒为空（worker 不是 queen 人格）</td></tr>
+<tr><td>工具与技能</td><td><code>tools</code> / <code>searchable_tools</code> / <code>skills_catalog_prompt</code> / <code>protocols_prompt</code> / <code>skill_dirs</code></td><td><code>tools</code> 支持列表或 <code>{policy, allowed}</code>；后三者是快照，两侧 loader 实际会重建技能面</td></tr>
+<tr><td>运行</td><td><code>loop_config</code> / <code>input_data.binding</code> / <code>concurrency_hint</code> / <code>spawned_from</code> / <code>spawned_at</code></td><td><code>binding</code> 携带 tracker.db 绝对路径；<code>concurrency_hint</code> 仅是提示</td></tr>
+<tr><td>reader-only</td><td><code>agent_type</code> / <code>node_type</code> / <code>model</code> / <code>input_keys</code> / <code>output_keys</code> / <code>nullable_output_keys</code> / <code>report_schema</code> / <code>max_tokens</code> / <code>conversation_mode</code> / <code>max_retries</code> / <code>retry_on</code> / <code>max_node_visits</code> / <code>client_facing</code> / <code>success_criteria</code> / <code>skip_judge</code></td><td>导出的 agent 目录可能出现；colony fork 不写，读取方按需接受</td></tr></table></div>
+
+<h3>谁写、谁读</h3>
+<div class="tablewrap"><table><tr><th></th><th>Python</th><th>Go</th></tr>
+<tr><td>写入</td><td><code>build_meta</code>（<code>agents/queen/worker_definition.py:292</code>）← <code>fork_session_into_colony</code>（<code>server/routes_execution.py:1971</code>）；最小 colony bootstrap 写占位版本（<code>session_manager.py:342</code>）</td><td><code>BuildMeta</code>（<code>internal/colony/worker_definition.go</code>）← <code>writeColonyFromSession</code>（<code>internal/cli/colony_worker_definition.go:56</code>）；最小 bootstrap 同形（<code>routes_colonies.go::ensureMinimalColony</code>）</td></tr>
+<tr><td>读取</td><td><code>AgentLoader.load</code>（<code>loader/agent_loader.py:1290-1400</code>）：扫描目录下第一个 <code>*.json</code>（排除 agent/flowchart/triggers/configuration/metadata），读 name/system_prompt/tools/goal/loop_config/identity_prompt。serve 不调用它</td><td><code>agents.LoadAgentSpec</code>（<code>internal/agents/agent_spec.go:123</code>）：colony host 启动时读，JSON / YAML 均可</td></tr>
+<tr><td>运行期</td><td>serve 的 ColonyRuntime 用合成 <code>colony_spec</code>（<code>server/session_manager.py:1732-1784</code>），<b>不重读</b> worker.json</td><td>colony host 用 <code>worker.json</code> 的 AgentSpec / Goal / declared tools 作为运行期 spec</td></tr></table></div>
+
+<h3>最小占位模板</h3>
+<pre>{"name": "P", "description": "Colony p", "tools": [],
+ "goal": {"description": "Work on tasks for colony p"},
+ "queen_name": "queen_custom_72601"}</pre>
+<p class="sub">字段均可缺失：读取方用默认值兜底；<code>name</code> 缺失时用文件 stem。完整契约见 <a href="../contracts/worker.schema.json">worker.schema.json</a>。</p>
+
+<h3>手改注意</h3>
+<ul>
+<li><b>Python serve 不热重载</b>：改完对当前会话无效，需重建/重启 colony 或走独立 loader。</li>
+<li><b>Go</b>：colony host 构建/重启时读取，改完重启生效。</li>
+<li><b>不要随手在 colony 根目录放 JSON</b>：Python 的独立 loader 取排序后的第一个 <code>*.json</code>，可能改变它认为的 worker 定义。Go 还接受 <code>.yaml/.yml</code>，Python 只认 JSON。</li>
+<li><b>不是所有字段都被所有 reader 消费</b>：<code>skills_catalog_prompt</code> / <code>protocols_prompt</code> / <code>skill_dirs</code> 会被两侧 loader 忽略，技能面在运行时重建。</li>
+<li>校验语法：<code>jq empty &lt;colony&gt;/worker.json</code>；结构校验用 schema（见 §10）。</li>
+</ul>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span><code>profiles/&lt;name&gt;/worker.json</code>：命名 profile 的物化定义</h2>
+<p>它是 colony fork 时从 <code>worker.json</code> 克隆并按 profile 覆盖后的完整定义，额外带 <code>profile_name</code>。默认 profile 不写这个文件——默认定义就是根目录的 <code>worker.json</code>。</p>
+
+<h3>物化规则（Python fork）</h3>
+<div class="tablewrap"><table><tr><th>profile 字段</th><th>写入 profiles/&lt;name&gt;/worker.json 的方式</th></tr>
+<tr><td><code>profile_name</code></td><td>写入 profile 名</td></tr>
+<tr><td><code>task</code></td><td>覆盖 <code>goal.description</code></td></tr>
+<tr><td><code>prompt_override</code></td><td>追加到 <code>system_prompt</code> 末尾（<code>\n\n&lt;override&gt;</code>）</td></tr>
+<tr><td><code>tool_filter</code></td><td>过滤 <code>tools</code> 列表，只保留交集</td></tr>
+<tr><td><code>concurrency_hint</code></td><td>写入 <code>concurrency_hint</code></td></tr>
+<tr><td><code>integrations</code></td><td>写入 <code>integrations</code>（此文件里的副本；运行期实际从 metadata 读取）</td></tr>
+<tr><td><code>browser_profile</code></td><td><b>不写入</b>；只存在于 metadata，spawn 时读取</td></tr></table></div>
+<p class="sub">代码：<code>server/routes_execution.py:1989-2030</code>；路径函数 <code>host/worker_profiles.py:103</code>。</p>
+
+<div class="callout bad">
+<b>关键：serve 运行路径只写不读这个文件。</b>Python 没有任何生产代码读取 <code>profiles/&lt;name&gt;/worker.json</code>；Go 也不读。只有在 SDK/单 agent 场景把该 profile 目录交给 <code>AgentLoader.load</code> 时，它才会作为普通 worker 定义被读。因此手改它通常对运行中的 colony 没有效果。
+</div>
+
+<h3>与 metadata 的关系</h3>
+<ul>
+<li>fork 时同时写 <code>metadata.json::worker_profiles</code> 和这个文件；metadata 是权威注册表。</li>
+<li><code>update_worker_profile</code> / REST 只改 <code>metadata.json</code>，<b>不会回写</b>这个文件；所以 profile 的 task/prompt/tool_filter 改动不会反映到这里。</li>
+<li>要重新生成这个文件，只能重新 fork 或手动改；没有专门 API。</li>
+<li>文件形状与 worker.json 相同，另加 <code>profile_name</code>；校验用 <a href="../contracts/worker.schema.json">worker.schema.json</a>。</li>
+</ul>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span><code>metadata.json::worker_profiles</code>：注册表</h2>
+<div class="callout ok">
+<b>它是 colony 的 worker profile 注册表：</b>一个数组，每个元素是一套“模板 + 账号/浏览器绑定”。它不是运行中的 worker，也不是 worker 实例；<code>run_worker</code> 在 spawn 时按 <code>profile_name</code> 查它。
+</div>
+<div class="tablewrap"><table><tr><th>字段</th><th>类型</th><th>含义</th><th>spawn 时生效</th></tr>
+<tr><td><code>name</code></td><td>string，<code>^[a-z0-9][a-z0-9_-]{0,63}$</code></td><td>profile 名；查找键</td><td><b>是</b></td></tr>
+<tr><td><code>integrations</code></td><td><code>{provider: alias}</code></td><td>MCP 工具默认账号别名；显式 <code>account=</code> 仍优先</td><td><b>是</b></td></tr>
+<tr><td><code>browser_profile</code></td><td>string</td><td>Chrome profile 标签；空 = 默认浏览器</td><td><b>是</b></td></tr>
+<tr><td><code>task</code> / <code>skill_name</code> / <code>prompt_override</code> / <code>tool_filter</code> / <code>concurrency_hint</code></td><td>模板字段</td><td>fork 时物化进 profiles 副本</td><td>否</td></tr></table></div>
+<pre>{
+  "name": "acme",
+  "worker_profiles": [
+    {
+      "name": "slack_work",
+      "task": "处理 Slack 工作区客户消息",
+      "integrations": {"slack": "work-2"},
+      "concurrency_hint": 2,
+      "prompt_override": "回复保持简短",
+      "tool_filter": ["read_file", "terminal_exec", "write_file"],
+      "browser_profile": "Work Chrome"
+    },
+    {
+      "name": "personal",
+      "integrations": {"slack": "personal"}
+    }
+  ]
+}</pre>
+<p><b><code>default</code> 是合成的：</b>文件里没有 <code>worker_profiles</code>（旧 colony、最小 scaffold）时，读取方返回虚拟的 <code>[{"name":"default"}]</code>；<code>default</code> 不能删除。</p>
+<p class="sub">模型：Python <code>host/worker_profiles.py:44</code>；Go <code>server/routes_colonies_profiles.go:25</code>。Schema：<a href="../contracts/worker-profile.schema.json">worker-profile.schema.json</a>。</p>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>字段生效矩阵</h2>
+<div class="tablewrap"><table><tr><th>字段</th><th>worker.json（独立 loader / Go host）</th><th>profiles 副本</th><th>metadata 注册表</th><th>spawn 运行期</th></tr>
+<tr><td><code>name</code></td><td>读（fallback stem）</td><td>读</td><td>查找键</td><td>worker name / profile 标签</td></tr>
+<tr><td><code>system_prompt</code></td><td>读</td><td>读（含 prompt_override）</td><td>—</td><td>Python serve 用运行时 spec；Go 用 worker.json</td></tr>
+<tr><td><code>tools</code></td><td>读</td><td>读（已按 tool_filter 过滤）</td><td>—</td><td>declared tools ∩ allowlist ∩ 凭据可用</td></tr>
+<tr><td><code>goal</code> / <code>task</code></td><td>读</td><td>读（task 覆盖 goal.description）</td><td>模板字段</td><td>queen 派工时以 task/input_data 为准</td></tr>
+<tr><td><code>loop_config</code></td><td>读</td><td>读</td><td>—</td><td>作为默认，queen 可白名单覆盖</td></tr>
+<tr><td><code>concurrency_hint</code></td><td>读（仅提示）</td><td>读</td><td>模板字段</td><td>实际闸门是 metadata 的 <code>max_concurrent_workers</code></td></tr>
+<tr><td><code>integrations</code></td><td>不在 worker.json 根字段（fork 不写）</td><td>副本里可能有，但 reader 不读</td><td><b>读</b></td><td><b>生效：默认 account 别名</b></td></tr>
+<tr><td><code>browser_profile</code></td><td>不写</td><td>不写</td><td><b>读</b></td><td><b>生效：Chrome profile 绑定</b></td></tr>
+<tr><td><code>skills_catalog_prompt</code> / <code>protocols_prompt</code> / <code>skill_dirs</code></td><td>写但两侧 loader 忽略</td><td>写但忽略</td><td>—</td><td>运行时从技能目录重建</td></tr>
+<tr><td><code>input_data.binding</code></td><td>读（worker 首轮 input）</td><td>读</td><td>—</td><td>tracker 工具定位 tracker.db</td></tr></table></div>
+<div class="callout info">
+<b>这就是“改了没生效”的根源：</b>同一个名字的字段分布在三个文件里，但不同阶段只读其中一份。运行期只认 metadata 的 <code>integrations</code> / <code>browser_profile</code>；模板字段在 fork 时已经固化。
+</div>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>怎么创建 profile</h2>
+
+<h3>6.1 REST（推荐，受校验）</h3>
+<pre>curl -s -X POST http://127.0.0.1:8788/api/colonies/acme/worker_profiles \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "name": "slack_work",
+    "task": "处理 Slack 工作区客户消息",
+    "integrations": {"slack": "work-2"},
+    "browser_profile": "Work Chrome",
+    "tool_filter": ["read_file", "terminal_exec"]
+  }'</pre>
+<div class="callout bad"><b>REST POST 是“整条替换”。</b>请求体没给的字段会回到默认值。局部更新请先 GET 合并，或使用 queen 工具。</div>
+
+<h3>6.2 Queen 工具 <code>update_worker_profile</code>（局部合并）</h3>
+<pre>update_worker_profile(colony_id="acme", profile_name="slack_work",
+                      integrations={"slack": "work-3"})</pre>
+<p>读取现有 profile → 只覆盖传入字段 → 保留 sibling → 写回 metadata。省略 = 不动；显式空对象/空数组 = 清空。</p>
+
+<h3>6.3 Colony fork 时带入（代码支持，生产未用）</h3>
+<p><code>fork_session_into_colony(worker_profiles=[...])</code> 支持声明 profile（<code>routes_execution.py:1811,1993</code>），会写 metadata 并物化 profiles 副本。但当前 <code>POST /api/sessions</code> 只传 session/colony_id/task（<code>routes_sessions.py:364</code>），UI 也不发这个字段。今天实际入口是 REST + queen 工具。</p>
+
+<h3>6.4 手改 metadata（不推荐）</h3>
+<p>读侧无 schema 校验：非法名字会被跳过，类型宽松转换，写坏无迁移。优先 REST/工具。</p>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>API 参考</h2>
+<div class="tablewrap"><table><tr><th>方法 / 路径</th><th>成功</th><th>失败</th></tr>
+<tr><td><code>GET /api/colonies/{id}/worker_profiles</code></td><td>200 <code>{"worker_profiles":[...]}</code></td><td>400 非法 colony id；404 colony 不存在</td></tr>
+<tr><td><code>POST /api/colonies/{id}/worker_profiles</code></td><td>201 <code>{"worker_profiles":[...]}</code></td><td>400 非法 colony id / 非法 JSON / body 非对象 / 非法 profile 名；404 colony 不存在</td></tr>
+<tr><td><code>DELETE /api/colonies/{id}/worker_profiles/{name}</code></td><td>200 <code>{"deleted":true,"profile_name":"..."}</code></td><td>400 非法 colony id / 删除 default；404 colony 或 profile 不存在；<b>409</b> <code>{"error":"profile is bound to live workers; stop them first","bound_workers":[...]}</code></td></tr></table></div>
+<p class="sub">删除保护：Go <code>routes_colonies_profiles.go:305-334</code>；Python <code>routes_colonies.py:1279-1287</code>。</p>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>spawn 时怎么应用</h2>
+<pre>run_worker(tasks=[
+  {"task": "...", "profile_name": "slack_work"},
+  {"task": "...", "profile_name": "personal"}
+])
+  → 单任务 profile_name 覆盖批次默认
+  → spawn 解析 metadata profile
+      → integrations：设为该 worker 调 MCP 工具的默认 account
+      → browser_profile：绑定 Chrome profile（扩展未连接则预检失败）
+  → Worker.ProfileName 写入 meta/state/transcript（UI 只读展示）</pre>
+<div class="tablewrap"><table><tr><th>环节</th><th>Python</th><th>Go</th></tr>
+<tr><td>任务级 profile</td><td><code>queen_lifecycle_tools.py:1693</code></td><td><code>colony/queen_tools.go:347</code></td></tr>
+<tr><td>spawn 解析</td><td><code>colony_runtime.py:1680-1690</code></td><td><code>colony/worker_profiles.go:128</code> → <code>runtime.go:790-806</code></td></tr>
+<tr><td>resume 重新解析</td><td>同 spawn 路径</td><td><code>colony/resume_workers.go:101</code></td></tr></table></div>
+<p><b>未知 profile 不报错：</b>Python 保留原始名字、无账号绑定、默认浏览器；Go 同样。拼错会静默失效。</p>
+<p><b>只影响之后的 spawn：</b>运行中的 worker 不重读 profile；调整运行中行为用 <code>inject_message</code>。</p>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>校验与默认值</h2>
+<div class="tablewrap"><table><tr><th>项</th><th>行为</th></tr>
+<tr><td>profile 名</td><td><code>^[a-z0-9][a-z0-9_-]{0,63}$</code>；REST/工具写入前校验；读取时非法条目被跳过</td></tr>
+<tr><td><code>default</code></td><td>缺失时合成；不可删除</td></tr>
+<tr><td><code>integrations</code></td><td>写入时过滤空 key/value</td></tr>
+<tr><td><code>concurrency_hint</code></td><td>仅正整数；≤0 视为未设置</td></tr>
+<tr><td><code>worker.json</code></td><td>没有运行时 schema 校验；未知字段忽略，缺失字段用默认值；<code>version</code> 不做协商。编辑期校验用 <a href="../contracts/worker.schema.json">worker.schema.json</a></td></tr>
+<tr><td>profile 条目</td><td>编辑期校验用 <a href="../contracts/worker-profile.schema.json">worker-profile.schema.json</a>（严格，<code>additionalProperties:false</code>）</td></tr></table></div>
+<p class="sub">Schema 是 2026-11-25 增补的手写文档契约，不是运行时 gate；最终事实源仍是两侧 writer/reader 代码。</p>
+</section>
+
+<section id="s10">
+<h2><span class="num">10</span>维护配方</h2>
+
+<h3>校验文件</h3>
+<pre># JSON 语法
+jq empty ~/.hive/colonies/acme/worker.json
+
+# 结构校验（jsonschema 已在项目 uv 环境中）
+uv run python - &lt;&lt;'PY'
+import json
+from jsonschema import Draft202012Validator
+schema = json.load(open("go_hive/contracts/worker.schema.json"))
+data = json.load(open("/Users/me/.hive/colonies/acme/worker.json"))
+errs = list(Draft202012Validator(schema).iter_errors(data))
+print("OK" if not errs else "\n".join(f"{list(e.path)}: {e.message}" for e in errs))
+PY</pre>
+
+<h3>切换账号绑定（局部更新）</h3>
+<pre># 方式 A：queen 工具
+update_worker_profile(colony_id="acme", profile_name="slack_work",
+                      integrations={"slack": "work-3"})
+
+# 方式 B：REST 先读后写（整条替换）
+curl -s http://127.0.0.1:8788/api/colonies/acme/worker_profiles | jq</pre>
+
+<h3>多浏览器 / 多账号并跑</h3>
+<pre>list_browser_profiles
+update_worker_profile(colony_id="acme", profile_name="work",
+                      browser_profile="Work Chrome")
+update_worker_profile(colony_id="acme", profile_name="personal",
+                      browser_profile="Personal Chrome")
+run_worker(tasks=[{"task":"...","profile_name":"work"},
+                  {"task":"...","profile_name":"personal"}])</pre>
+
+<h3>验证</h3>
+<pre>curl -s http://127.0.0.1:8788/api/colonies/acme/worker_profiles | jq
+jq '.worker_profiles' ~/.hive/colonies/acme/metadata.json
+# 下一次 spawn 后看 worker 详情：Profile: &lt;name&gt;</pre>
+</section>
+
+<section id="s11">
+<h2><span class="num">11</span>坑与边界</h2>
+<div class="tablewrap"><table><tr><th>现象 / 边界</th><th>原因与处理</th></tr>
+<tr><td>UI 里找不到模板/profile 编辑入口</td><td>后端 API 齐全，前端没有调用/页面；Workers 详情只读展示 <code>Profile: &lt;name&gt;</code>。用 REST 或 queen 工具，或手动改文件</td></tr>
+<tr><td>改了 <code>worker.json</code> 没生效</td><td>Python serve 不重读；Go 需重启 colony host。重建/重启后再验证</td></tr>
+<tr><td>改了 <code>profiles/&lt;name&gt;/worker.json</code> 没生效</td><td>serve 运行路径不读它；只有独立 <code>AgentLoader.load</code> 消费</td></tr>
+<tr><td>POST 后其他字段被清空</td><td>REST POST 整条替换；先 GET 合并或用 <code>update_worker_profile</code></td></tr>
+<tr><td>改了 profile 的 task/prompt/tool_filter 没效果</td><td>这些是 fork 时模板字段；工具只改 metadata，不重写 profiles 副本；spawn 只读 integrations/browser</td></tr>
+<tr><td>拼错 profile 名没有报错</td><td>未知 profile 静默回退：无账号别名、默认浏览器</td></tr>
+<tr><td>删除返回 409</td><td>有活跃 worker 绑定；先 <code>stop_worker</code> 或等其结束</td></tr>
+<tr><td>删除 default 返回 400</td><td><code>default</code> 是 fallback，不允许删除</td></tr>
+<tr><td>根目录多了一个 JSON 后 loader 行为变了</td><td>Python 独立 loader 取排序后的第一个 <code>*.json</code>（排除 5 个 sidecar stem）；不要在 colony 根放杂物</td></tr>
+<tr><td>运行中的 worker 绑定没变</td><td>profile 编辑只影响之后的 spawn / resume</td></tr></table></div>
+</section>
+
+<section id="s12">
+<h2><span class="num">12</span>代码地图</h2>
+<div class="tablewrap"><table><tr><th>环节</th><th>Python</th><th>Go</th></tr>
+<tr><td>worker.json 写入</td><td><code>agents/queen/worker_definition.py:292</code>（build_meta）</td><td><code>internal/colony/worker_definition.go</code>（BuildMeta）</td></tr>
+<tr><td>colony fork</td><td><code>server/routes_execution.py:1804+,1971,1989-2030,2239</code></td><td><code>internal/cli/colony_worker_definition.go:56</code></td></tr>
+<tr><td>worker.json 读取</td><td><code>loader/agent_loader.py:1290-1400</code></td><td><code>internal/agents/agent_spec.go:123</code>；host <code>loader_colony_host.go:61</code></td></tr>
+<tr><td>profile 模型 / 存储</td><td><code>host/worker_profiles.py:44,103,121,157,183,194</code></td><td><code>server/routes_colonies_profiles.go:25,122,154,183,198</code></td></tr>
+<tr><td>REST handlers</td><td><code>server/routes_colonies.py:1206,1221,1264</code></td><td><code>routes_colonies_profiles.go:253,266,305</code></td></tr>
+<tr><td>queen 工具</td><td><code>tools/queen_lifecycle_tools.py:2553</code></td><td><code>server/queen_lifecycle_workers.go:229</code></td></tr>
+<tr><td>spawn 解析</td><td><code>host/colony_runtime.py:1680-1690</code></td><td><code>colony/worker_profiles.go:128</code>、<code>runtime.go:790-806</code>、<code>resume_workers.go:101</code></td></tr>
+<tr><td>serve 合成 spec</td><td><code>server/session_manager.py:1732-1784</code></td><td>—（host 读 worker.json）</td></tr></table></div>
+</section>
+
+<footer>
+手写参考页 v2 · 2026-11-25 · 事实源：<code>core/framework/agents/queen/worker_definition.py</code>、<code>core/framework/host/{worker_profiles,colony_runtime}.py</code>、<code>core/framework/server/{routes_colonies,routes_execution,routes_sessions,session_manager}.py</code>、<code>core/framework/loader/agent_loader.py</code>、<code>core/framework/tools/queen_lifecycle_tools.py</code>；Go <code>go_hive/go-hive/internal/{agents,colony,cli,server}/*.go</code>。<br>
+Schema：<a href="../contracts/worker.schema.json">worker.schema.json</a> · <a href="../contracts/worker-profile.schema.json">worker-profile.schema.json</a>。相关：<a href="colony-worker-construction.html">colony-worker-construction.html</a> · <a href="queen-worker-tools.html">queen-worker-tools.html</a> · <a href="agent-loader-design.html">agent-loader-design.html</a>。
+</footer>
+
+</div>
+</body></html>

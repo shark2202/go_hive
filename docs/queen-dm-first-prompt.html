@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queen DM 首轮提示词：一个大的提示词还是一组提示词？</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1300px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:33px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3,.g4{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:18px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e8cf}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:900px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Queen DM Prompt · 2026-11-26</div>
+<h1>Queen DM 首轮提示词<br><span>一个大提示词，还是一组提示词？</span></h1>
+<p class="lede">结论先说：线上是 <b>1 条 system 消息</b>（一个大的 system prompt），但它由运行时多段拼装；整个首轮上下文则是 <b>一小组消息</b>——system、合并的 <code>&lt;system-reminder&gt;</code>、可选的首条用户输入，以及独立的 <code>tools</code> 数组。</p>
+<div class="meta">
+<span>状态：<b>手写参考页 v1</b></span>
+<span>范围：Python <code>core/framework</code> + Go <code>go_hive/go-hive</code></span>
+<span>证据：<a href="e2e-assets/prompt-catalog/README.md">prompt-catalog 双跑</a></span>
+<span>配套：<a href="queen-dm-message-pipeline.html">queen-dm-message-pipeline.html</a>（跨轮变化与注入位置） · <a href="queen-dm-session-lifecycle.html">queen-dm-session-lifecycle.html</a> · <a href="queen-session-to-colony.html">queen-session-to-colony.html</a> · <a href="colony-worker-construction.html">colony-worker-construction.html</a></span>
+</div>
+<div class="toc">
+<a href="#s1">01 结论</a><a href="#s2">02 首轮线上形状</a><a href="#s3">03 system 分段</a><a href="#s4">04 首轮 messages</a><a href="#s5">05 为什么这样设计</a><a href="#s6">06 DM vs colony</a><a href="#s7">07 选妃分类器</a><a href="#s8">08 Python/Go 对齐</a><a href="#s9">09 代码地图</a>
+</div>
+</header>
+
+<section id="s1">
+<h2><span class="num">01</span>结论：三个层次要分开看</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:16%">层次</th><th style="width:38%">形态</th><th>是否“一个大的提示词”</th></tr>
+<tr><td>system 角色</td><td><b>1 条</b> system 消息</td><td>是：单条发送、整体缓存</td></tr>
+<tr><td>system 内部</td><td>最多 6 个具名段落，用空行拼接</td><td>不是单段字面量，是拼装结果</td></tr>
+<tr><td>首轮 messages</td><td>1 个合并的 <code>&lt;system-reminder&gt;</code> +（可选）首条用户消息</td><td>不是：框架消息与用户输入分组出现</td></tr>
+<tr><td>tools</td><td>独立的 JSON 数组</td><td>不在提示词文本里</td></tr>
+</table></div>
+<div class="callout info">
+<b>一句话：</b>女王 DM 的“第一个提示词”是一条约 2.1 万字符、由 6 段拼成的<b>单条 system 消息</b>；首轮请求则是它加一个合并的 <code>&lt;system-reminder&gt;</code>（再加可选的首条用户输入），工具走独立参数——不是多条 system prompt，也不是一个未分段的巨大字符串。
+</div>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>首轮请求的线上形状</h2>
+<p>仓库已有 live 双跑证据：同一 fixture、同一 <code>configuration.json</code>，分别启动 Python <code>hive serve</code> 与 Go <code>hive serve</code>，用本地 recording stub 记录首轮请求体。fixture 条件是 <code>queen_growth</code>、independent 相位、无 soul、无 MCP CLI、无 protocols。</p>
+<div class="tablewrap"><table>
+<tr><th style="width:14%">位置</th><th style="width:56%">内容</th><th>大小</th></tr>
+<tr><td><code>system</code></td><td>女王静态提示词（identity + soul + phase base + credentials + mcp_cli + protocols）</td><td><b>21,584 chars</b>（约 5.4k tokens）</td></tr>
+<tr><td><code>messages[0]</code></td><td>合并的 <code>&lt;system-reminder&gt;</code>：searchable-tools manifest + skills catalog</td><td><b>4,344 chars</b></td></tr>
+<tr><td><code>messages[1]</code></td><td><code>[2026-11-26 20:48 CST] user_request: &lt;用户输入&gt;</code>（仅创建时带 <code>initial_prompt</code> 或用户发第一条 <code>/chat</code> 时出现）</td><td>随输入</td></tr>
+<tr><td><code>tools</code></td><td>24 个工具 schema</td><td>独立数组</td></tr>
+</table></div>
+<p class="sub">两侧逐字一致：system 21,584 / 21,584，opening messages 4,344 / 4,344，工具 24 / 24。见 <a href="e2e-assets/prompt-catalog/live-diff.json">live-diff.json</a> 与 <a href="e2e-assets/prompt-catalog/summary.txt">summary.txt</a>。</p>
+
+<h3>请求骨架</h3>
+<pre>POST /v1/chat/completions
+{
+  "model": "...",
+  "system": "&lt;21,584 chars 的静态提示词&gt;",
+  "messages": [
+    { "role": "user", "content": "&lt;system-reminder&gt;\n  &lt;searchable tools manifest&gt;\n  &lt;available_skills&gt;…&lt;/available_skills&gt;\n&lt;/system-reminder&gt;" },
+    { "role": "user", "content": "[2026-11-26 20:48 CST] user_request: 帮我看下这个方案" }
+  ],
+  "tools": [ … 24 个 schema … ],
+  "stream": true
+}</pre>
+<div class="callout">
+<b>注意：</b>如果创建会话时没有 <code>initial_prompt</code>，首轮通常<b>没有</b>第二条用户消息——AgentLoop 不会凭空造 “Hello”，它会带着 reminder 等待 <code>/chat</code>。只有恢复模式之外、且确实存在首条输入时，才会出现带时间戳的 <code>user_request</code>。
+</div>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>system prompt 的分段构成</h2>
+<p>女王路径不使用通用 <code>build_prompt_spec</code>，而是把 <code>QueenPhaseState.get_static_prompt</code> 作为 <code>dynamic_prompt_provider</code> 传给 loop。该函数按固定顺序拼接，段间用两个换行分隔（<code>core/framework/tools/queen_lifecycle_tools.py:402-444</code>）：</p>
+<pre>identity（女王人设，最多 8 个 XML 段）
+soul（女王自己写的笔记，可选）
+phase base（independent 或 colony 基础提示词）
+credentials（连接凭据摘要）
+mcp_cli（CLI 型 MCP server 列表，可选）
+protocols（默认技能协议，当前为空）</pre>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">fixture 分段</th><th style="width:20%">字符数</th><th>说明</th></tr>
+<tr><td>identity + soul</td><td>2,576</td><td>queen_growth 人设；运行时 <code>max_examples=0</code>，省略 <code>&lt;roleplay_examples&gt;</code>；soul 为空</td></tr>
+<tr><td>phase base</td><td>18,820</td><td>independent 组合，见下表</td></tr>
+<tr><td>credentials</td><td>184</td><td>“未连接任何凭据”的摘要块</td></tr>
+<tr><td>mcp_cli / protocols</td><td>0</td><td>无 CLI server；progressive disclosure 下 protocols 为空</td></tr>
+<tr><td><b>合计</b></td><td><b>21,584</b></td><td>2,576 + 18,820 + 184 + 两个 <code>\n\n</code> 分隔符</td></tr>
+</table></div>
+
+<h3>identity 段：最多 8 个具名 XML 块</h3>
+<p>由 <code>format_queen_identity_prompt</code> 渲染（<code>core/framework/agents/queen/queen_profiles.py:556-629</code>）：</p>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">块</th><th>内容</th></tr>
+<tr><td><code>&lt;core_identity&gt;</code></td><td>名字、头衔、core traits</td></tr>
+<tr><td><code>&lt;hidden_background&gt;</code></td><td>Past Wound / Deep Motive / Behavioral Mapping；明确“对用户隐藏”</td></tr>
+<tr><td><code>&lt;psychological_profile&gt;</code></td><td>社交面具、反刻板规则</td></tr>
+<tr><td><code>&lt;behavior_rules&gt;</code></td><td>每次回复前的内部校准步骤 + 交互触发器</td></tr>
+<tr><td><code>&lt;negative_constraints&gt;</code></td><td>禁用企业黑话、禁止出戏</td></tr>
+<tr><td><code>&lt;world_lore&gt;</code></td><td>Habitat / Lexicon</td></tr>
+<tr><td><code>&lt;core_skills&gt;</code></td><td>功能性技能摘要</td></tr>
+<tr><td><code>&lt;roleplay_examples&gt;</code></td><td>few-shot 示例；<b>运行时裁掉</b></td></tr>
+</table></div>
+
+<h3>phase base：5 个子块拼成 18,820 chars</h3>
+<p>DM 用 independent 组合（<code>core/framework/server/queen_orchestrator.py:1167-1190</code>）：</p>
+<div class="tablewrap"><table>
+<tr><th style="width:46%">子块</th><th style="width:16%">字符数</th><th>职责</th></tr>
+<tr><td><code>_queen_character_core</code></td><td>529</td><td>回复前校准；不出戏、不发隐藏标签</td></tr>
+<tr><td><code>_queen_role_independent</code></td><td>2,012</td><td>INDEPENDENT 模式职责、suggest_colony、write_skill</td></tr>
+<tr><td><code>_queen_tools_independent</code></td><td>1,788</td><td>terminal / browser / suggest_colony 工具文档</td></tr>
+<tr><td><code>_queen_behavior_always</code></td><td>13,404</td><td>System Rules + pivot + file_creation + sharing_files + draft_outbound + 沟通 + 记忆</td></tr>
+<tr><td><code>_queen_behavior_independent</code></td><td>1,087</td><td>独立模式专属规则</td></tr>
+<tr><td><b>合计</b></td><td><b>18,820</b></td><td>与 live 抓包一致</td></tr>
+</table></div>
+<p class="sub">源码：<code>core/framework/agents/queen/nodes/__init__.py:151</code>（character core）、<code>:168</code>（role）、<code>:264</code>（tools）、<code>:473-755</code>（behavior / communication / memory）、<code>:774</code>（静态 NodeSpec 的默认组合）。</p>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>首轮 messages 是分组出现的</h2>
+<h3>4.1 SESSION_START reminder 合并成一个块</h3>
+<p>loop 在写入首条用户消息<b>之前</b>先触发 <code>SESSION_START</code> hooks 与 reminders，让“情境框架”排在用户请求前面（<code>core/framework/agent_loop/agent_loop.py:1546-1574</code>）。<code>ReminderHub.fire_energized</code> 会把所有源渲染出的 body 合并成<b>一个</b> <code>&lt;system-reminder&gt;</code> 用户消息（<code>core/framework/agent_loop/reminders.py:450-478</code>），不是每个源一条消息。</p>
+<div class="tablewrap"><table>
+<tr><th style="width:30%">源</th><th>SESSION_START 是否可能贡献内容</th></tr>
+<tr><td><code>SearchableToolsReminderSource</code></td><td>是：可延迟加载的工具清单（fixture 307 chars）</td></tr>
+<tr><td><code>SkillsCatalogReminderSource</code></td><td>是：<code>&lt;available_skills&gt;</code> 目录（fixture 3,985 chars）</td></tr>
+<tr><td><code>TaskReminderSource</code></td><td>有持久任务列表时：完整快照</td></tr>
+<tr><td><code>PastConversationsReminderSource</code></td><td>有相关历史对话时</td></tr>
+<tr><td><code>MemoryRecall / MemoryIndex</code></td><td>memory_recall.mode 为 wait/index 且有笔记时</td></tr>
+<tr><td><code>TurnContextReminderSource</code></td><td>安装了 turn_context 包时</td></tr>
+<tr><td>colony / worker / tracker 类源</td><td>DM 无 binding，通常自跳过</td></tr>
+</table></div>
+<p class="sub">fixture 中只有 manifest + catalog 两个源，所以是一个 4,344 chars 的块；真实会话里任务快照、历史、记忆若有内容，会并进同一个块。</p>
+
+<h3>4.2 recall 是唯一可能另起一条的 reminder</h3>
+<p><code>memory_recall.mode=background</code> 时，<code>_recall_on_user_input</code> 会用 <code>inject_event(..., wake=False)</code> 注入独立的 <code>&lt;system-reminder&gt;</code>（<code>core/framework/server/queen_orchestrator.py:1290-1305</code>）。它只在有缓存记忆且内容变化时出现，不属于 SESSION_START 的合并块。</p>
+
+<h3>4.3 首条用户消息</h3>
+<pre>[2026-11-26 20:48 CST] user_request: 帮我看下这个方案</pre>
+<p>格式来自 <code>_build_initial_message</code>：遍历 <code>ctx.input_data</code> 输出 <code>key: value</code>，再由 loop 加 <code>[YYYY-MM-DD HH:MM TZ]</code> 前缀（<code>core/framework/agent_loop/agent_loop.py:6293-6318</code>、<code>:1562-1563</code>）。女王的 <code>input_data</code> 在 <code>queen_orchestrator.py:1975</code> 设置：</p>
+<pre>ctx.input_data = {"user_request": None if _is_restore_mode else (initial_prompt or None)}</pre>
+<p class="sub">恢复模式（<code>queen_resume_from</code> 且无 <code>initial_prompt</code>）下为 <code>None</code>，不会伪造首条消息；fresh 且无 prompt 时同样为 <code>None</code>，等 <code>/chat</code>。</p>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>为什么不是“一组 system prompt”</h2>
+<div class="grid g3">
+<div class="card"><div class="k">Cache</div><div class="v">前缀必须字节稳定</div><div class="d">system 位于整个消息历史之前，任何每轮变化都会击穿 prompt cache。</div></div>
+<div class="card"><div class="k">Progressive disclosure</div><div class="v">技能目录按需读</div><div class="d">catalog 与 searchable manifest 以 reminder 形式随对话尾部刷新，不占缓存前缀。</div></div>
+<div class="card"><div class="k">Tools</div><div class="v">独立参数</div><div class="d">工具 schema 走请求的 <code>tools</code> 数组，不写进提示词文本。</div></div>
+</div>
+<p>关键实现选择：</p>
+<ul>
+<li><b>女王路径绕开通用 builder。</b><code>get_static_prompt</code> 直接作为 <code>dynamic_prompt_provider</code>（<code>queen_orchestrator.py:1690-1700</code>），不经过会做 tool-gated 技能预激活的 <code>build_prompt_spec</code>。否则 <code>browser-automation</code>（约 49 KB）与 <code>terminal-tools-foundations</code>（约 10.7 KB）会被整篇塞进缓存前缀。</li>
+<li><b>每轮变化的东西全部外移。</b>recall、时间戳、skills catalog、searchable tools、任务快照都通过 <code>&lt;system-reminder&gt;</code> 注入到对话里（<code>queen_lifecycle_tools.py:412-421</code> 的注释明确列出三样不在 static prompt 的东西）。</li>
+<li><b>没有 dynamic suffix。</b><code>queen_orchestrator</code> 刻意不接 <code>dynamic_prompt_suffix_provider</code>：女王 system prompt 完全静态。因此 <code>_build_system_message</code> 走单字符串路径，只发一条 system 消息（<code>core/framework/llm/litellm.py:398-443</code>）。</li>
+</ul>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>DM 与 colony 的提示词差异</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">关注点</th><th>DM（independent）</th><th>Colony</th></tr>
+<tr><td>phase base</td><td><code>_queen_character_core + role_independent + tools_independent + behavior_always + behavior_independent</code></td><td><code>character_core + role_colony + tools_colony + behavior_colony + behavior_always</code></td></tr>
+<tr><td>顺序差异</td><td>共享规则在前，独立规则在后</td><td><b>colony 专属规则在前</b>，让 “第一步 tracker_sql CREATE TABLE” 压过通用的 “task_create FIRST”</td></tr>
+<tr><td>工具面</td><td>suggest_colony 可用；无 tracker / playbook / trigger</td><td>suggest_colony 隐藏；增加 tracker_sql / run_playbook / set_trigger 等</td></tr>
+<tr><td>绑定</td><td>无 colony binding</td><td>colony 目录、tracker.db、worker 绑定；提示词内直接声明 tracker 工具自动指向该 DB</td></tr>
+<tr><td>首条用户消息</td><td><code>user_request: …</code></td><td>同左；fork 场景可能带 goal / handover 作为 initial_prompt</td></tr>
+</table></div>
+<p class="sub">DM → colony 时整条 system prompt 会随 phase 切换重建；这不是新会话，而是同一会话内 <code>update_system_prompt</code> 换 base。phase 切换的完整语义见 <a href="queen-dm-session-lifecycle.html">queen-dm-session-lifecycle.html</a> 与 <a href="queen-session-to-colony.html">queen-session-to-colony.html</a>。</p>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>第一次 LLM 调用可能还不是女王提示词</h2>
+<div class="callout bad">
+如果新建 DM 会话时没有传 <code>queen_name</code>，第一次 LLM 调用是<b>选妃分类器</b>，不是女王主循环。
+</div>
+<p><code>_ensure_session_queen_identity</code> 在身份未知时会调用 <code>select_queen(selector_input=initial_prompt)</code>，使用独立的 <code>_queen_selector_system_prompt</code>（“You are a routing classifier acting as the CEO…”），要求只返回 <code>{"reason", "queen_id"}</code> JSON（<code>core/framework/agents/queen/queen_profiles.py:667-690</code>）。只有显式预绑定 <code>queen_name</code>，或分类器返回之后，才进入女王主提示词。</p>
+<p>Go 侧同样有这条路径：<code>SelectQueenWithReason</code> / <code>SelectQueenAndColony</code>（<code>go_hive/go-hive/internal/server/routes_messages_extra.go:225-379</code>）。</p>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>Python / Go 对齐与证据</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">环节</th><th>Python</th><th>Go</th></tr>
+<tr><td>静态提示词拼装</td><td><code>QueenPhaseState.get_static_prompt</code>（<code>queen_lifecycle_tools.py:402-444</code>）</td><td><code>chatQueenStaticPrompt</code> → <code>queen.StaticPrompt</code>（<code>internal/server/chat_queen_static.go:26-34</code>、<code>internal/queen/static_prompt.go:63-110</code>）</td></tr>
+<tr><td>phase 文本</td><td><code>agents/queen/nodes/__init__.py</code> 常量</td><td><code>internal/queen/prompt_sections.go</code>（由 Python 源逐字节生成，DO NOT EDIT）</td></tr>
+<tr><td>身份渲染</td><td><code>format_queen_identity_prompt</code></td><td><code>internal/queen/identity.go</code></td></tr>
+<tr><td>soul 段</td><td><code>soul.prompt_for</code></td><td><code>soul.PromptFor</code> / <code>Render</code></td></tr>
+<tr><td>reminder 注入</td><td><code>ReminderHub.fire_energized</code></td><td><code>internal/agentloop</code> 同名机制 + <code>tasks/reminders.go</code></td></tr>
+<tr><td>选妃分类器</td><td><code>select_queen</code></td><td><code>SelectQueenWithReason</code></td></tr>
+</table></div>
+<h3>live 双跑结论</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">指标</th><th>Python</th><th>Go</th><th>结论</th></tr>
+<tr><td>system prompt</td><td>21,584 chars</td><td>21,584 chars</td><td><span class="pill ok">逐字一致</span></td></tr>
+<tr><td>opening messages（非 system）</td><td>4,344 chars</td><td>4,344 chars</td><td><span class="pill ok">逐字一致</span></td></tr>
+<tr><td>skills catalog 段</td><td>3,985 chars</td><td>3,985 chars</td><td><span class="pill ok">逐字一致</span></td></tr>
+<tr><td>searchable manifest</td><td>307 chars</td><td>307 chars</td><td><span class="pill ok">逐字一致</span></td></tr>
+<tr><td>工具数</td><td>24</td><td>24</td><td><span class="pill ok">一致</span></td></tr>
+</table></div>
+<p class="sub">证据文件：<a href="e2e-assets/prompt-catalog/system-prompt.python.txt">system-prompt.python.txt</a> / <a href="e2e-assets/prompt-catalog/system-prompt.go.txt">.go.txt</a> · <a href="e2e-assets/prompt-catalog/first-turn-messages.python.txt">first-turn-messages</a> · <a href="e2e-assets/prompt-catalog/reminder-catalog.python.txt">reminder-catalog</a> · <a href="e2e-assets/prompt-catalog/live-summary.txt">live-summary</a>。</p>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>代码地图与复现</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:40%">事实</th><th>位置</th></tr>
+<tr><td>static prompt 的段序与拼接</td><td><code>core/framework/tools/queen_lifecycle_tools.py:402-444</code></td></tr>
+<tr><td>phase base 组合与顺序</td><td><code>core/framework/server/queen_orchestrator.py:1167-1190</code></td></tr>
+<tr><td>identity 的 8 个 XML 段</td><td><code>core/framework/agents/queen/queen_profiles.py:556-629</code></td></tr>
+<tr><td>character core / role / tools / behavior</td><td><code>core/framework/agents/queen/nodes/__init__.py:151-774</code></td></tr>
+<tr><td>dynamic_prompt_provider 接线</td><td><code>core/framework/server/queen_orchestrator.py:1690-1700</code></td></tr>
+<tr><td>SESSION_START 先于首条用户消息</td><td><code>core/framework/agent_loop/agent_loop.py:1546-1574</code></td></tr>
+<tr><td>reminder 合并成一个块</td><td><code>core/framework/agent_loop/reminders.py:450-478</code></td></tr>
+<tr><td>system 消息的单/双块判定</td><td><code>core/framework/llm/litellm.py:398-443</code></td></tr>
+<tr><td>input_data 的 user_request</td><td><code>core/framework/server/queen_orchestrator.py:1975</code></td></tr>
+<tr><td>选妃分类器</td><td><code>core/framework/agents/queen/queen_profiles.py:667-690</code></td></tr>
+<tr><td>Go 静态提示词</td><td><code>go_hive/go-hive/internal/server/chat_queen_static.go:26-34</code>、<code>internal/queen/static_prompt.go:63-110</code></td></tr>
+<tr><td>Go phase 文本生成</td><td><code>go_hive/go-hive/internal/queen/prompt_sections.go</code>、<code>go_hive/scripts/gen_queen_prompt_sections.py</code></td></tr>
+</table></div>
+<h3>复现 live 双跑</h3>
+<pre>uv run --offline python go_hive/scripts/prompt_system_parity.py
+# 输出：go_hive/docs/e2e-assets/prompt-catalog/
+# 关注 system-prompt.*、first-turn-messages.*、live-diff.json</pre>
+<h3>复现分段字数（Python）</h3>
+<pre>uv run python -c "
+from framework.agents.queen.nodes import (
+  _queen_character_core, _queen_role_independent,
+  _queen_tools_independent, _queen_behavior_always,
+  _queen_behavior_independent)
+from framework.agents.queen.queen_profiles import (
+  ensure_default_queens, load_queen_profile, format_queen_identity_prompt)
+ensure_default_queens()
+p = load_queen_profile('queen_growth')
+print('identity', len(format_queen_identity_prompt(p, max_examples=0)))
+base = (_queen_character_core + _queen_role_independent
+        + _queen_tools_independent + _queen_behavior_always
+        + _queen_behavior_independent)
+print('phase base', len(base))
+"</pre>
+</section>
+
+<footer>
+手写参考页 v1 · 2026-11-26 · 事实源：<code>core/framework/{agents/queen,agent_loop,server,llm,tools}/**</code>、<code>go_hive/go-hive/internal/{queen,agentloop,server}/**</code>；live 证据：<a href="e2e-assets/prompt-catalog/README.md">go_hive/docs/e2e-assets/prompt-catalog</a>。
+相关：<a href="queen-dm-message-pipeline.html">queen-dm-message-pipeline.html</a>（跨轮变化、reminder/recall/trigger 位置） · <a href="queen-dm-session-lifecycle.html">queen-dm-session-lifecycle.html</a> · <a href="queen-session-to-colony.html">queen-session-to-colony.html</a> · <a href="colony-worker-construction.html">colony-worker-construction.html</a> · <a href="worker-profiles.html">worker-profiles.html</a>。
+</footer>
+
+</div>
+</body></html>

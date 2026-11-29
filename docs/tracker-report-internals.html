@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracker / Report 原语：tracker_query、tracker_upsert、report_to_parent</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1040px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g4,.g3{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:21px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2;max-width:100%}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:860px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Hive / go_hive · Runtime Primitives</div>
+<h1>Tracker / Report 原语：<span>tracker_query、tracker_upsert、report_to_parent</span></h1>
+<p class="lede">本页把 Colony 的“共享数据 + 工作分配 + 结果回传”拆成四个问题：<b>角色边界</b>、<b>Tracker 数据模型</b>、<b>三个原语的现状</b>、<b>端到端流程与多 Queen 差距</b>。核心结论：现有三件套是 <b>Queen 集中派活 + Worker 读写 Tracker + report_to_parent 终态回传</b> 的闭环；它不是 pull-based 认领任务板，也不支持 Queen 作为 report 目标。</p>
+<div class="meta"><span>状态：<b>手写参考页 v1</b> · 2026-11-25</span><span>基线：<b>c5097b203</b></span><span>范围：Python <code>core/framework/**</code> ↔ Go <code>go_hive/go-hive/internal/**</code></span></div>
+<div class="toc">
+<a href="#summary">结论速览</a><a href="#roles">角色边界</a><a href="#model">Tracker 模型</a><a href="#query">tracker_query</a><a href="#upsert">tracker_upsert</a><a href="#report">report_to_parent</a><a href="#flow">端到端流程</a><a href="#concurrency">并发/失败/安全</a><a href="#multiqueen">多 Queen 差距</a><a href="#recommend">建议</a><a href="#evidence">证据索引</a>
+</div>
+</header>
+
+<section id="summary">
+<h2><span class="num">00</span>结论速览</h2>
+<div class="grid g4">
+<div class="card"><div class="k">三原语</div><div class="v">Query · Upsert · Report</div><div class="d">读上下文 → 写结果 → 终止回传</div></div>
+<div class="card"><div class="k">拓扑</div><div class="v">Push-based</div><div class="d">Queen 派活；Worker 不认领</div></div>
+<div class="card"><div class="k">数据面</div><div class="v">SQLite + Registry</div><div class="d">WAL、列白名单、唯一键、change log</div></div>
+<div class="card"><div class="k">闭环缺口</div><div class="v">Claim · Queen Report · Roster</div><div class="d">无 owner/lease；无 report_to_primary；无 team roster</div></div>
+</div>
+<div class="callout bad"><b>最重要的三个判断：</b>① <code>tracker_upsert</code> 是 <b>upsert</b>，不是 <b>claim</b>；两个 Worker 可以同时做同一行。② <code>report_to_parent</code> 只允许 <b>worker stream</b>；Queen 不能 report，也没有 <code>report_to_primary</code>。③ <code>_*</code> 保护表可通过 <code>main._tracker_meta</code> 这种 schema-qualified 名字绕过 denylist（Python 实测；Go 同构待补测试）。</div>
+</section>
+
+<section id="roles">
+<h2><span class="num">01</span>角色与边界</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:16%">角色</th><th style="width:38%">能做什么</th><th>不能做什么</th></tr>
+<tr><td><b>Queen</b></td><td><code>tracker_sql</code>（DDL/DML 全权）、<code>tracker_register_writable</code>、<code>run_worker</code>、<code>run_playbook</code>、<code>tracker_query</code></td><td>不能 <code>report_to_parent</code>（不是 worker stream）</td></tr>
+<tr><td><b>Worker</b></td><td><code>tracker_query</code>（只读）、<code>tracker_upsert</code>（窄写）、<code>report_to_parent</code>、私有 task list</td><td>不能 <code>tracker_sql</code>、不能 <code>tracker_register_writable</code>、不能 spawn、不能找用户</td></tr>
+<tr><td><b>ColonyRuntime</b></td><td>worker 准入、<code>max_concurrent_workers</code> + pending queue、生命周期、<code>SUBAGENT_REPORT</code> 路由</td><td>不是任务板；不提供 claim/lease</td></tr>
+<tr><td><b>Overseer</b></td><td>一个 persistent Worker，包 queen loop；生产默认 dormant</td><td>不参与 worker 的 tracker 写路径</td></tr>
+<tr><td><b>Tracker</b></td><td>每 colony 一个 <code>tracker.db</code>；Queen 的域模型；Worker 的结果账本</td><td>不是通用任务队列；没有 owner/lease</td></tr>
+</table></div>
+</section>
+
+<section id="model">
+<h2><span class="num">02</span>Tracker 数据模型</h2>
+
+<h3>2.1 路径与 schema</h3>
+<pre>~/.hive/colonies/&lt;colony&gt;/tracker/tracker.db
+  SCHEMA_VERSION = 3
+
+  _tracker_registry(table_name, write_columns, key_columns, mode, registered_at)
+  _tracker_meta(key, value, updated_at)
+  _tracker_changes(id, table_name, pk, op, changed_at)</pre>
+
+<ul>
+<li><b>WAL</b> + <code>synchronous=NORMAL</code> + <code>foreign_keys=ON</code> + <code>busy_timeout=5000</code>。</li>
+<li><b>change log 触发器</b>：注册表时安装 AFTER INSERT/UPDATE 触发器，每次写行都记录 <code>pk</code>；<code>CHANGE_LOG_MAX=10_000</code>，写路径机会式裁剪。</li>
+<li><b><code>_*</code> 是框架命名空间</b>：DDL/DML 被 denylist 拒绝；SELECT 允许。</li>
+<li><b>denylist</b>：<code>ATTACH/DETACH/PRAGMA/VACUUM/REINDEX/load_extension</code>；单次最多 20 条语句。</li>
+<li><b>global scope</b>：<code>scope='global'</code> 走 team cloud DB（<code>hive-backend /v1/global-db/*</code>）；没有 <code>_tracker_registry</code>，自由 DDL；Worker 不能访问 global（<code>_reject_global_scope</code>），Queen 可以。</li>
+</ul>
+
+<h3>2.2 设计意图</h3>
+<p>Tracker 是 Colony 的<b>唯一领域事实来源</b>：Queen 设计 schema、seed 主键；Worker 只填 Queen 白名单里的列；Queen 用 SQL 验收。它同时承担：任务行、结果行、进度、变更日志、CRM promotion watermark。</p>
+</section>
+
+<section id="query">
+<h2><span class="num">03</span><code>tracker_query</code> 现状</h2>
+
+<h3>3.1 契约</h3>
+<pre>{
+  "sql": "SELECT ... WHERE status='pending' LIMIT 10",
+  "row_cap": 1000,
+  "scope": "colony"
+}</pre>
+<ul>
+<li><b>只允许单条</b> <code>SELECT</code> / <code>EXPLAIN</code>；脚本、DDL、DML 全部拒绝。</li>
+<li><code>WITH</code> 前缀会解析主语句；<code>WITH ... INSERT/UPDATE/DELETE</code> 会被识别为写并拒绝。</li>
+<li>返回：</li>
+</ul>
+<pre>{
+  "kind": "rows",
+  "columns": ["id", "status"],
+  "rows": [[1, "pending"]],
+  "rowcount": 1,
+  "truncated": false
+}</pre>
+<ul>
+<li><code>row_cap</code> 默认 1000，最大 10000；超过即 <code>truncated=true</code>，用 <code>LIMIT/OFFSET</code> 分页。</li>
+<li>绑定解析：<code>ColonyBinding</code> → 旧 <code>tracker_db_path</code> / <code>colony_id</code>；没有 binding 返回明确错误，不猜路径。</li>
+<li>Worker 的 <code>scope='global'</code> 被 <code>_reject_global_scope</code> 拒绝；Queen 可以 global。</li>
+</ul>
+
+<h3>3.2 设计意图</h3>
+<p>Worker 用它读 <b>assignment context</b>：哪些 row 还没做、表有哪些列/key、自己负责的 batch/row 当前状态。它让 Worker 不需要 <code>tracker_sql</code> 也能“看懂活”，同时没有写权限。</p>
+
+<h3>3.3 限制/风险</h3>
+<ul>
+<li>没有 cursor/分页 token；只能 <code>LIMIT/OFFSET</code>。</li>
+<li>没有 <code>EXPLAIN QUERY PLAN</code> 特殊处理；<code>EXPLAIN</code> 允许。</li>
+<li>没有行级锁；读到的是快照，不是 claim。</li>
+<li>没有自动重试；<code>sqlite3.Error</code> 原样返回。</li>
+<li>大结果只截断，不自动落盘；Worker 需自己分页。</li>
+</ul>
+</section>
+
+<section id="upsert">
+<h2><span class="num">04</span><code>tracker_upsert</code> 现状</h2>
+
+<h3>4.1 契约</h3>
+<pre>{
+  "table": "leads",
+  "row": {"id": 7, "status": "done", "result": "..."},
+  "scope": "colony"
+}</pre>
+
+<h3>4.2 执行路径</h3>
+<ol>
+<li>拒绝 <code>_*</code> 表。</li>
+<li>查 <code>_tracker_registry</code>；没有注册 → <code>table 'X' is not registered for worker writes</code>。</li>
+<li>校验 <code>row</code> 的列 ∈ <code>write_columns ∪ key_columns</code>；未知列拒绝。</li>
+<li><code>mode=upsert</code> 时要求 row 含全部 <code>key_columns</code>。</li>
+<li>复杂值 JSON 编码；bool → 1/0；None → NULL。</li>
+<li>生成 <code>INSERT ... ON CONFLICT (key_columns) DO UPDATE SET ...</code>。</li>
+<li>返回 <code>rowcount</code> / <code>last_insert_rowid</code>；<code>prune_change_log</code> 机会式裁剪。</li>
+</ol>
+
+<h3>4.3 注册契约</h3>
+<p><code>tracker_register_writable(table, write_columns, key_columns)</code>：</p>
+<ul>
+<li>表必须存在；列必须存在；</li>
+<li><b><code>key_columns</code> 必填</b>；</li>
+<li><code>key_columns</code> 必须被 <b>UNIQUE index / PRIMARY KEY</b> 精确覆盖；</li>
+<li>注册时安装 change-log 触发器。</li>
+</ul>
+<p>设计意图：<b>幂等写</b>。重派 Worker 用同一 key upsert，不会产生重复行；Queen 通过 Tracker 直接验收。</p>
+
+<h3>4.4 关键限制</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">限制</th><th>影响</th></tr>
+<tr><td><b>不是 claim</b></td><td>两个 Worker 可同时读到同一 pending row，然后都 upsert；最后写者赢，前一个白做</td></tr>
+<tr><td><b>没有 owner/lease</b></td><td>崩溃/超时无法回收；没有 <code>owner_queen_id</code>、<code>lease_until</code></td></tr>
+<tr><td><b>key 列可写</b></td><td>Worker 可以改 key，产生“新行 + 旧行”；不是严格不可变主键</td></tr>
+<tr><td><b>不要求所有 write_columns</b></td><td>允许部分更新；对“完成行”没有完整性强制</td></tr>
+<tr><td><b>无自动事务</b></td><td><code>_connect</code> 是 autocommit；多语句脚本不自动包事务，中途失败会部分落盘</td></tr>
+<tr><td><b>append mode 是死代码</b></td><td>Python/Go 都固定 <code>mode="upsert"</code>，且拒绝空 key；描述里的 append 不可达</td></tr>
+<tr><td><b>无重试</b></td><td><code>database is locked</code> 直接返回错误；依赖 <code>busy_timeout</code></td></tr>
+</table></div>
+</section>
+
+<section id="report">
+<h2><span class="num">05</span><code>report_to_parent</code> 现状</h2>
+
+<h3>5.1 契约</h3>
+<pre>{
+  "status": "success | partial | failed",
+  "summary": "one-paragraph narrative",
+  "data": { "row_ids": [1,2], "files": ["..."] }
+}</pre>
+<ul>
+<li><code>status</code> 非法 → 归一为 <code>success</code>。</li>
+<li>空 <code>summary</code> → <code>(worker returned &lt;status&gt; with no summary)</code>。</li>
+<li>非 dict <code>data</code> → <code>{"value": &lt;raw&gt;}</code>。</li>
+<li>返回：<code>Report delivered to overseer (status=...). This worker will terminate now.</code></li>
+<li>只有 <b>worker stream</b>（<code>worker:*</code>）或 loop 配了 <code>on_report</code> 才能调用；Queen 调用会得到错误：<br>
+<code>report_to_parent is only available to parallel workers ... The overseer talks to the user directly.</code></li>
+<li><b>一次 run 只能 report 一次</b>；第二次返回 <code>ERROR: you have already reported; this run is over.</code></li>
+</ul>
+
+<h3>5.2 终止链路</h3>
+<pre>Worker LLM 调 report_to_parent
+  → handle_report_to_parent 归一化
+  → Worker.record_explicit_report(status, summary, data)
+  → AgentLoop._report_terminated = True
+  → 下一轮退出
+  → Worker._build_result:
+      显式 report → 原样使用
+      无 report + success → 合成 partial + data.no_explicit_report=True
+      无 report + failure → 合成 failed
+  → Worker._emit_terminal_events:
+      EXECUTION_COMPLETED/FAILED
+      SUBAGENT_REPORT
+  → Queen _on_worker_report:
+      忽略 event.stream_id == "queen"
+      跳过 stop_worker 已同步收集的 report
+      计算 batch_remaining（同 batch 的 active/queued worker，排除自己）
+      注入 [WORKER_REPORT] 用户 turn
+  → Queen 下一轮看到报告</pre>
+
+<h3>5.3 <code>SUBAGENT_REPORT</code> 字段</h3>
+<pre>worker_id, colony_id, task,
+status (success|partial|failed|timeout|stopped),
+summary, data, error,
+duration_seconds, tokens_used,
+tool_calls_used, budget_limited,
+tool_call_lifetime_budget, budget_pinned,
+batch_id, batch_index, batch_size,
+output_file</pre>
+
+<h3>5.4 <code>[WORKER_REPORT]</code> 格式</h3>
+<pre>[WORKER_REPORT]
+&lt;worker_id&gt;...&lt;/worker_id&gt;
+&lt;batch_id&gt;...&lt;/batch_id&gt;
+&lt;task_index&gt;...&lt;/task_index&gt;
+&lt;task_count&gt;...&lt;/task_count&gt;
+&lt;batch_remaining&gt;0&lt;/batch_remaining&gt;
+&lt;original_task&gt;...&lt;/original_task&gt;
+&lt;output_file&gt;...&lt;/output_file&gt;
+&lt;status&gt;success&lt;/status&gt;
+&lt;duration_seconds&gt;...&lt;/duration_seconds&gt;
+&lt;tokens_used&gt;...&lt;/tokens_used&gt;
+&lt;tool_calls&gt;M/N&lt;/tool_calls&gt;
+&lt;summary&gt;...&lt;/summary&gt;
+&lt;data&gt;{...}&lt;/data&gt;
+&lt;error&gt;...&lt;/error&gt;</pre>
+<p>Queen 只在 <code>&lt;batch_remaining&gt;0&lt;/batch_remaining&gt;</code> 后验收，避免半批就宣布完成。</p>
+
+<h3>5.5 宽限/超时/停止</h3>
+<ul>
+<li>Grace 回合只允许 <code>report_to_parent</code> / <code>tracker_upsert</code> / <code>task_update</code>；Worker 耗尽预算也能体面汇报。</li>
+<li><code>stop_worker</code> / <code>stop_workers</code> 会同步收集报告并抑制重复注入；被停止的 worker 仍发 <code>SUBAGENT_REPORT</code>（<code>status=stopped</code>）。</li>
+<li>硬超时强制停止；显式 report 优先于合成报告。</li>
+<li>没有 report 的 Worker 由 <code>_build_result</code> 合成 <code>partial</code>（success 但没报告）或 <code>failed</code>。</li>
+</ul>
+
+<h3>5.6 关键限制</h3>
+<ul>
+<li><b>没有 <code>report_to_primary</code></b>：Queen 不能是 report 目标；多 queen 协作不能复用这条路径。</li>
+<li><b>没有 ack/重试</b>：report 是终态事件，丢了就丢了；依赖 EventBus 同步/publish。</li>
+<li><b>没有 broadcast</b>：只回 parent。</li>
+<li><b>没有结构化 schema 时 <code>data</code> 是自由对象</b>；只有 <code>report_schema</code> 时才强制 receipt 形状。</li>
+<li><b>一次 run 只能 report 一次</b>；二次 report 被拒绝。</li>
+<li><b>report 是 user turn</b>，会唤醒 Queen；不是后台静默。</li>
+</ul>
+</section>
+
+<section id="flow">
+<h2><span class="num">06</span>端到端流程（现有）</h2>
+<pre>Queen
+  ├─ tracker_sql CREATE TABLE tasks(...)
+  ├─ tracker_sql INSERT ... (seed rows, status='pending')
+  ├─ tracker_register_writable(tasks, write_columns, key_columns=['task_id'])
+  ├─ run_worker(tasks=[{task, data}, ...])
+  │     └─ ColonyRuntime: admit / queue (max_concurrent_workers)
+  │
+  ▼
+Worker
+  ├─ tracker_query("SELECT ... WHERE status='pending' ...")
+  ├─ 执行
+  ├─ tracker_upsert(tasks, {task_id, status:'done', result})
+  └─ report_to_parent(status='success', summary, data)
+        │
+        ▼
+  SUBAGENT_REPORT
+        │
+        ▼
+Queen
+  ├─ 收到 [WORKER_REPORT] + batch_remaining
+  ├─ tracker_query 验收
+  └─ 完成 / 重派 / stop_worker</pre>
+
+<p>Playbook 变体：<code>run_playbook</code> → <code>converge(pending=tracker_query, dispatch=worker)</code> → 每个 row 一个 worker → 失败重试/退避/死信/断路器 → 完成通知 Queen。</p>
+</section>
+
+<section id="concurrency">
+<h2><span class="num">07</span>并发、失败、安全</h2>
+
+<h3>7.1 并发</h3>
+<ul>
+<li>SQLite WAL：一写多读；写串行化。</li>
+<li><code>busy_timeout=5000</code>；<code>BEGIN IMMEDIATE</code> 只在 Queen 显式写时使用。</li>
+<li><code>tracker_upsert</code> 是单条 <code>INSERT ... ON CONFLICT</code>，本身原子；但 <b>read-then-upsert 不是 claim</b>。</li>
+<li>没有全局 worker cap；<code>max_concurrent_workers</code> 是 <b>per ColonyRuntime</b>。</li>
+<li>没有 lease/heartbeat；崩溃 worker 的行不会自动回收。</li>
+</ul>
+
+<h3>7.2 失败</h3>
+<ul>
+<li>Worker 崩溃：<code>_build_result</code> 合成报告；<code>SUBAGENT_REPORT</code> 仍发。</li>
+<li>硬超时：<code>stop_workers</code> 强制停止；显式 report 保留。</li>
+<li>没 report：success → 合成 partial；failure → 合成 failed。</li>
+<li>多语句脚本：autocommit，中途失败可能部分落盘；Queen 需自己 <code>BEGIN/COMMIT</code>。</li>
+</ul>
+
+<h3>7.3 安全</h3>
+<ul>
+<li><code>tracker_upsert</code> 只能写已注册表的 <code>write_columns ∪ key_columns</code>；<code>_*</code> 拒绝。</li>
+<li><code>tracker_query</code> 只读；<code>tracker_sql</code> 有 denylist。</li>
+</ul>
+<div class="callout bad"><b>发现缺口：<code>_*</code> 保护可通过 schema-qualified 名字绕过。</b><br>
+Python 实测：
+<pre>validate_sql("INSERT INTO main._tracker_meta(...) VALUES (...)")  # ALLOWED
+validate_sql("UPDATE main._tracker_registry SET ...")              # ALLOWED
+validate_sql("DELETE FROM main._tracker_changes")                  # ALLOWED</pre>
+Go 的 <code>referencedTablesForMutation</code> 也是按 token 前缀判断，结构同源；需补测试确认。<br>
+<b>影响：</b>Queen 的 <code>tracker_sql</code> 可以写框架表（<code>_tracker_registry</code> / <code>_tracker_changes</code> / <code>_tracker_meta</code>），破坏 registry/change log 的完整性。Queen 是受信角色，但框架明确承诺 <code>_*</code> 受保护。</div>
+</section>
+
+<section id="multiqueen">
+<h2><span class="num">08</span>与多 Queen 设计的映射</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:28%">多 Queen 需要</th><th>现有原语</th><th>差距</th></tr>
+<tr><td>Secondary queen 列表</td><td>无</td><td>需要 colony team roster / ACL</td></tr>
+<tr><td>自主认领</td><td><code>tracker_query</code> + <code>tracker_upsert</code></td><td><b>不是 claim</b>；需要 <code>tracker_claim</code> + lease/heartbeat</td></tr>
+<tr><td>行 owner</td><td>无 <code>owner_queen_id</code></td><td>加列或 <code>_tracker_owners</code> 影子表</td></tr>
+<tr><td>唯一键</td><td><code>key_columns</code> + UNIQUE index</td><td>已有；但 key 目前可变，需不可变/幂等</td></tr>
+<tr><td>结果回传</td><td><code>report_to_parent</code> 只给 worker</td><td>需要 <code>report_to_primary</code>（queen stream）</td></tr>
+<tr><td>通知</td><td>Queen mail 1:1</td><td>需要 broadcast/ack/inbox</td></tr>
+<tr><td>工作分配</td><td><code>run_worker</code> push</td><td>需要 pull claim，或 primary 指派 + ack</td></tr>
+<tr><td>触发/worker 所有权</td><td>无</td><td>只有 primary 启动 triggers/workers</td></tr>
+<tr><td>文件隔离</td><td>无 worktree</td><td>需要 per-member worktree/所有权</td></tr>
+</table></div>
+</section>
+
+<section id="recommend">
+<h2><span class="num">09</span>建议</h2>
+
+<h3>9.1 最小闭环改造</h3>
+<ol>
+<li><b>Tracker 任务契约</b>：
+<pre>team_tasks(
+  task_id TEXT PRIMARY KEY,
+  status TEXT,              -- pending|claimed|in_progress|done|failed
+  owner_queen_id TEXT,
+  lease_until TEXT,
+  attempt INTEGER,
+  result_json TEXT,
+  updated_at TEXT
+)</pre></li>
+<li><b>新增工具</b>：
+<ul>
+<li><code>tracker_claim(task_id, owner_queen_id, lease_seconds)</code>：<code>UPDATE ... WHERE status='pending' AND (owner IS NULL OR lease_until &lt; now)</code>，返回 <code>claimed|already_owned|blocked|not_found</code>。</li>
+<li><code>tracker_heartbeat</code> / <code>tracker_release</code>。</li>
+<li><code>report_to_primary(task_id, status, summary, data)</code>：复用 <code>report_to_parent</code> 的归一化/事件，但允许 <code>queen:&lt;id&gt;</code> stream。</li>
+</ul></li>
+<li><b>角色 gating</b>：
+<ul>
+<li>Primary：<code>tracker_sql</code> + <code>tracker_register_writable</code> + 建表/监控。</li>
+<li>Secondary：<code>tracker_query</code> + <code>tracker_claim</code> + <code>tracker_upsert</code> + <code>report_to_primary</code> + queen mail；<b>不拿 <code>tracker_sql</code></b>。</li>
+</ul></li>
+<li><b>Primary 汇总</b>：读 team_tasks + tracker，处理 lease 过期/重派/冲突。</li>
+<li><b>Broadcast</b>：<code>team_broadcast</code> + <code>team_inbox</code> + <code>team_ack</code>；持久化、去重、限流。</li>
+<li><b>Trigger/worker 所有权</b>：只有 primary 启动；secondary 只读。</li>
+<li><b>Worktree</b>：多 secondary 写同一 repo 时隔离。</li>
+</ol>
+
+<h3>9.2 安全修复</h3>
+<ul>
+<li>修复 <code>_*</code> 保护表的 schema-qualified 绕过：解析 <code>main._tracker_meta</code>、<code>"main"."_tracker_meta"</code> 等，统一取最后一段做前缀检查；补 Python/Go 双侧测试。</li>
+<li>明确 <code>mode=append</code> 是死代码还是恢复：当前 <code>key_columns</code> 必填 + 固定 <code>mode="upsert"</code>，append 不可达。</li>
+<li><code>tracker_upsert</code> 禁止修改 key 列（或明确“改 key = 新行”），避免旧行残留。</li>
+<li>多语句脚本默认拒绝或强制事务；不要让半脚本落盘。</li>
+</ul>
+</section>
+
+<section id="evidence">
+<h2><span class="num">10</span>证据索引</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:30%">主题</th><th>文件</th></tr>
+<tr><td>Tracker 工具契约</td><td><code>core/framework/tools/tracker_tools.py:1-30,260-720,855-946</code></td></tr>
+<tr><td>Tracker DB/denylist/execute</td><td><code>core/framework/host/tracker_db.py:40-120,130-160,433-535,769-903</code></td></tr>
+<tr><td>Worker 报告</td><td><code>core/framework/host/worker.py:595-800</code></td></tr>
+<tr><td>合成 report 工具</td><td><code>core/framework/agent_loop/internals/synthetic_tools.py:360-520</code></td></tr>
+<tr><td>AgentLoop report 分支</td><td><code>core/framework/agent_loop/agent_loop.py:6191-6202,5378-5425</code></td></tr>
+<tr><td>Queen 报告格式化</td><td><code>core/framework/server/queen_orchestrator.py:1783-1875</code></td></tr>
+<tr><td>Go tracker</td><td><code>go_hive/go-hive/internal/tracker/{tools,tracker}.go</code></td></tr>
+<tr><td>Go report</td><td><code>go_hive/go-hive/internal/agentloop/synthetic_tools.go:414-490</code></td></tr>
+<tr><td>Go worker report</td><td><code>go_hive/go-hive/internal/colony/{worker,queen_tools,runtime_publish}.go</code></td></tr>
+</table></div>
+<p class="sub">本页是现状快照，不是契约冻结页；行号会漂移，以符号名为准。安全探针在本机 Python 3.11 / SQLite 上实测；Go 侧同名解析器结构同源，修复时需双侧补测试。</p>
+</section>
+
+<footer>
+手写维护：基线 <code>c5097b203</code>。相关页：<code>docs/llm-wiki-spec.html</code>、<code>docs/hive-architecture.html</code>、<code>docs/playbook-primitives.html</code>、<code>docs/budgets.html</code>。
+</footer>
+</div>
+</body></html>

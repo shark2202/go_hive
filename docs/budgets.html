@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive · Budget 配置与特性参考</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15.5px;margin:22px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:12px} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid>*{min-width:0}
+@media(max-width:900px){.g4,.g3{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}} @media(max-width:560px){.g4,.g3,.g2{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:24px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:19px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2;max-width:100%}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4;overflow-wrap:anywhere} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0;max-width:100%}
+figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+@media(max-width:760px){.tablewrap table{min-width:760px}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Hive · Budgets</div><h1>Budget <span>配置面 · 默认值 · 语义 · 生命周期</span></h1>
+<p class="lede">把 agent 的“花费”拆成五层：迭代、工具调用、上下文、时间/传输、成本/容量。每一层都有软引导与硬上限，另有自适应 colony 预算与速率/并发预算。数值以 Python `core/framework` 与 Go `go_hive/go-hive` 的实现为准。</p>
+<div class="meta"><span>整理：<b>2026-11-25 13:10 CST</b></span><span>基线：<b>7320847aa</b></span><span>口径：<b>以代码为准</b></span><span>范围：<b>Python 参考 + Go 移植</b></span></div>
+<div class="toc"><a href="#s00">总览</a><a href="#s01">迭代/工具</a><a href="#s02">上下文/结果</a><a href="#s03">时间/流/idle</a><a href="#s04">成本/并发/速率</a><a href="#s05">自适应</a><a href="#s06">来源与优先级</a><a href="#s07">生命周期</a><a href="#s08">对位与差异</a></div></header>
+
+<section id="s00"><h2><span class="num">00</span>总览：五层预算</h2>
+
+<div class="grid g4">
+<div class="card"><div class="k">迭代</div><div class="v">max_iterations</div><div class="d">+ grace_iterations</div></div>
+<div class="card"><div class="k">工具调用</div><div class="v">soft / hard / lifetime</div><div class="d">+ 自适应 colony + rate limits</div></div>
+<div class="card"><div class="k">上下文</div><div class="v">context / compact</div><div class="d">+ 工具结果 / 截图 / output</div></div>
+<div class="card"><div class="k">时间/成本/容量</div><div class="v">timeout / USD / workers</div><div class="d">+ 速率与流重试</div></div>
+</div>
+
+<div class="tablewrap"><table><thead><tr><th style="width:16%">层</th><th style="width:30%">管什么</th><th style="width:54%">主要机制</th></tr></thead><tbody>
+<tr><td><b>迭代</b></td><td>一个 execute 能跑多少轮</td><td><code>max_iterations</code> + <code>grace_iterations</code></td></tr>
+<tr><td><b>工具调用</b></td><td>一个 turn / 整个 worker 能调多少次</td><td>每 turn 软/硬预算、lifetime 预算、自适应 colony 预算、rate limits</td></tr>
+<tr><td><b>上下文</b></td><td>prompt 能装多少</td><td><code>max_context_tokens</code>、compaction buffer、工具结果 spillover、截图淘汰</td></tr>
+<tr><td><b>时间/传输</b></td><td>一次调用等多久、卡住怎么办</td><td>tool timeout、TTFT、inter-event、stream retry、continue-nudge、idle nudge</td></tr>
+<tr><td><b>成本/容量</b></td><td>花多少钱、并发多少</td><td>session USD cap（Go）、<code>max_concurrent_workers</code>、dispatch 阻塞</td></tr>
+</tbody></table></div>
+
+<div class="callout info"><b>先分清：</b><code>tool_doom_loop_threshold</code>、<code>replay_*</code>、stall 阈值也在 LoopConfig 里，但它们是<b>守卫</b>，不是花费预算；详见 <a href="doom-loop.html">Doom Loop</a> 与 <a href="budget-reminder-park-design.html">控制平面设计</a>。</div>
+</section>
+
+<section id="s01"><h2><span class="num">01</span>迭代与工具调用预算</h2>
+
+<h3>1.1 三档 profile</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:34%">字段</th><th style="width:16%">queen</th><th style="width:17%">colony queen</th><th style="width:14%">worker</th><th style="width:19%">通用默认</th></tr></thead><tbody>
+<tr><td><code>max_iterations</code></td><td>999999</td><td>999999</td><td>3</td><td>50</td></tr>
+<tr><td><code>grace_iterations</code></td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td><code>tool_call_budget</code>（每 turn 软检查点）</td><td>30</td><td>50</td><td>30</td><td>30</td></tr>
+<tr><td><code>tool_call_hard_multiple</code></td><td>5</td><td>10</td><td>3</td><td>5</td></tr>
+<tr><td><code>tool_call_hard_limit</code>（绝对硬停）</td><td>0（→150）</td><td>0（→500）</td><td>0（→90）</td><td>50</td></tr>
+<tr><td><code>tool_call_lifetime_budget</code></td><td>0（关）</td><td>0（关）</td><td>200</td><td>0</td></tr>
+</tbody></table></div>
+
+<h3>1.2 语义</h3>
+<ul>
+<li><b>软检查点</b>：每 <code>budget</code> 的整数倍、且严格低于 hard stop，发一次 <code>TOOL_BUDGET_CHECKPOINT</code> 提醒（可带 colony fleet/tracker 快照）；只 steer，不停。</li>
+<li><b>每 turn 硬停</b>：达到 <code>budget × hard_multiple</code>（或显式 hard_limit）后，停止派发本批剩余工具调用，退出本 turn。</li>
+<li><b>lifetime 硬停</b>：整个 execute 累计到 200 时进入 <b>grace wind-down</b>：只允许终态工具（report / tracker / task），要求 <code>report_to_parent</code> 带 partial result 收尾。</li>
+<li><b>迭代 grace</b>：<code>max_iterations</code> 用尽后给 1 个收尾 turn，同样限制终态工具，避免 worker 无声消失。</li>
+</ul>
+
+<h3>1.3 per-worker 覆盖范围</h3>
+<pre>max_iterations            1 – 1000
+grace_iterations          0 – 3
+tool_call_budget          0 – 200
+tool_call_lifetime_budget 0 – 2000
+max_context_tokens        1000 – 1,000,000</pre>
+<p class="sub">越界直接拒绝 spawn（<code>LoopOverrideError</code>）；<code>tool_call_hard_multiple</code> 由框架锁定，worker 不可覆盖。</p>
+</section>
+
+<section id="s02"><h2><span class="num">02</span>上下文与结果预算</h2>
+
+<div class="tablewrap"><table><thead><tr><th style="width:36%">配置</th><th style="width:18%">默认</th><th style="width:46%">作用</th></tr></thead><tbody>
+<tr><td><code>max_context_tokens</code></td><td>180k</td><td>模型窗口预算；worker 可由 <code>worker_llm.max_context_tokens</code> 或模型 catalog 解析</td></tr>
+<tr><td><code>compaction_buffer_tokens</code></td><td>8k</td><td>压缩预留的绝对 headroom</td></tr>
+<tr><td><code>compaction_buffer_ratio</code></td><td>0.4</td><td>按窗口比例追加 headroom</td></tr>
+<tr><td><code>compaction_warning_buffer_tokens</code></td><td>12k</td><td>提前一个 buffer 发“上下文将满”警告</td></tr>
+<tr><td><code>max_tool_result_chars</code></td><td>30k</td><td>单个工具结果上限；超出写 spillover 文件，上下文只留预览 + 路径</td></tr>
+<tr><td><code>max_retained_screenshots</code></td><td>2</td><td>每批工具结果后淘汰旧截图，只保留最近 N 张的 <code>image_content</code></td></tr>
+<tr><td><code>max_output_value_chars</code></td><td>2000</td><td><code>set_output</code> 大值自动落盘，返回引用</td></tr>
+</tbody></table></div>
+
+<h3>压缩触发公式</h3>
+<pre>estimate &gt;= max_context_tokens - (compaction_buffer_tokens
+                                  + compaction_buffer_ratio × max_context_tokens)</pre>
+<p>在 180k 窗口上约 <b>100k 触发</b>；32k 窗口上约 20.8k。压缩后 <code>POST_COMPACT</code> 重新公告 tasks / memory / tools / skills，避免“刚做过又想不起来”。</p>
+
+<div class="callout"><b>为什么是混合 buffer：</b>固定 8k 保证最坏情况下一个工具结果仍装得下；比例部分让大窗口上的触发点仍然有意义。只用固定值会在 1M 窗口上几乎不触发，只用比例会在 32k 窗口上过早压缩。</div>
+</section>
+
+<section id="s03"><h2><span class="num">03</span>时间、流与 idle 预算</h2>
+
+<div class="tablewrap"><table><thead><tr><th style="width:42%">配置</th><th style="width:16%">默认</th><th style="width:42%">作用</th></tr></thead><tbody>
+<tr><td><code>tool_call_timeout_seconds</code></td><td>60</td><td>单次工具调用超时</td></tr>
+<tr><td><code>tool_timeout_overrides</code></td><td><code>browser_</code>: 180</td><td>按工具名前缀覆盖（最长前缀优先）</td></tr>
+<tr><td><code>background_tool_timeout_seconds</code></td><td>235</td><td>后台工具底层调用的超时</td></tr>
+<tr><td><code>background_tool_grace_seconds</code></td><td>5</td><td>超过该窗口才真正转后台；10ms 命令不会白等</td></tr>
+<tr><td><code>tool_wait_limit_seconds</code></td><td>600</td><td><code>collect_result</code> / job 日志一次最长等待</td></tr>
+<tr><td><code>max_stream_retries</code></td><td>5</td><td>流 / judge 的有界重试次数</td></tr>
+<tr><td><code>stream_retry_backoff_base</code> / <code>max_delay</code></td><td>2s / 60s</td><td>指数退避</td></tr>
+<tr><td><code>llm_stream_ttft_timeout_seconds</code></td><td>600</td><td>流打开到首个事件</td></tr>
+<tr><td><code>llm_stream_inter_event_idle_seconds</code></td><td>120</td><td>首事件之后的事件间静默</td></tr>
+<tr><td><code>llm_stream_inactivity_timeout_seconds</code></td><td>120</td><td>旧别名；非默认值时覆盖 inter-event</td></tr>
+<tr><td><code>continue_nudge_max_per_turn</code></td><td>3</td><td>stream stall 的 continue-nudge 上限</td></tr>
+<tr><td><code>session_idle_nudge_seconds</code> / <code>max_per_session</code></td><td>120 / 3</td><td>会话静默唤醒预算</td></tr>
+<tr><td><code>session_idle_nudge_awaiting_seconds</code></td><td>120</td><td>questionless park 的预算</td></tr>
+<tr><td><code>session_idle_nudge_broken_seconds</code></td><td>30</td><td>broken park 的短预算</td></tr>
+<tr><td><code>capacity_retry_max_seconds</code> / <code>max_delay</code></td><td>600 / 60</td><td>Python：429/529/overloaded 的持久重试墙钟预算</td></tr>
+</tbody></table></div>
+
+<ul>
+<li><b>TTFT 与 inter-event 分开</b>：慢首 token 不等于死连接；只有“已经开始产出又静默”才按 120s 判 stall。</li>
+<li><b>stream stall 不重跑整个任务</b>：取消流 → 注入 continue-nudge → 重跑同一 inner turn，保留已产生的部分文本/工具调用；超过 3 次才走错误/重试路径。</li>
+<li><b>idle nudge 的预算按 substate 分</b>：broken 30s 快速恢复，awaiting 120s 避免用户打字时抢答，normal idle 120s/3 次；caps 按“用户回复周期”重置。</li>
+</ul>
+</section>
+
+<section id="s04"><h2><span class="num">04</span>成本、并发与速率预算</h2>
+
+<div class="tablewrap"><table><thead><tr><th style="width:38%">配置</th><th style="width:18%">默认</th><th style="width:44%">说明</th></tr></thead><tbody>
+<tr><td><code>HIVE_SESSION_COST_LIMIT_USD</code></td><td>未设=关</td><td>Go：会话累计花费硬上限；到顶后下一次 <code>ExecuteTurn</code> 在模型调用前返回 <code>SessionCostLimitError</code></td></tr>
+<tr><td><code>max_concurrent_workers</code></td><td>4（<code>HIVE_MAX_CONCURRENT_WORKERS</code>）</td><td>同时在跑的 worker 上限；超出的进 pending 队列；可按 colony <code>metadata.json</code> 覆盖</td></tr>
+<tr><td><code>rate_limits.llm.requests_per_minute</code> / <code>min_interval_s</code></td><td>未设=无限</td><td>进程级模型请求节流</td></tr>
+<tr><td><code>rate_limits.tools.requests_per_minute</code> / <code>tools.&lt;name&gt;...</code></td><td>未设=无限</td><td>工具调用节流；共享 <code>tools</code> bucket，可按工具覆盖</td></tr>
+<tr><td><code>calls.max_wait_s</code></td><td>5</td><td>等 bucket 的最长时间；超过返回可重试错误，而不是拖死 turn</td></tr>
+<tr><td><code>subagent_timeout_seconds</code></td><td>3600</td><td>Python：子代理墙钟上限</td></tr>
+<tr><td><code>subagent_inactivity_timeout_seconds</code></td><td>300</td><td>Python：子代理无活动超时，有进展就重置</td></tr>
+</tbody></table></div>
+
+<ul>
+<li>Stop 时 <code>stop_workers(block_dispatch=True)</code> 会<b>阻塞新 worker 派发</b>，直到用户下一条消息，避免 stop 扫尾期间又派单。</li>
+<li>并发是“容量预算”，不是花费；它与队列、playbook 的 concurrency 上限共同约束 fan-out。</li>
+<li>rate limit 未配置时完全 no-op，不改变既有行为。</li>
+</ul>
+</section>
+
+<section id="s05"><h2><span class="num">05</span>自适应 colony 预算</h2>
+
+<div class="tablewrap"><table><thead><tr><th style="width:34%">参数</th><th style="width:18%">默认</th><th style="width:48%">作用</th></tr></thead><tbody>
+<tr><td><code>adaptive_tool_budget</code></td><td>true</td><td>总开关；顶层 configuration、per-colony metadata、<code>HIVE_ADAPTIVE_TOOL_BUDGET</code> 都能覆盖</td></tr>
+<tr><td><code>HIVE_ADAPTIVE_BUDGET_MIN_SAMPLES</code></td><td>3</td><td>至少几个成功样本才开始估计</td></tr>
+<tr><td><code>HIVE_ADAPTIVE_BUDGET_FLOOR</code></td><td>30</td><td>nominal 永不低于 30，保住“慢但合法”的 worker</td></tr>
+<tr><td>multiplier</td><td>2.0</td><td>nominal ≥ 2 × median</td></tr>
+<tr><td>max-guard</td><td>1.25</td><td>nominal ≥ 1.25 × 历史最贵成功，防死亡螺旋</td></tr>
+<tr><td>dispersion limit</td><td>4.0</td><td>p90 &gt; 4 × median 视为工作异质，不收紧</td></tr>
+<tr><td>sample window</td><td>50</td><td>滚动样本窗口</td></tr>
+<tr><td>基准</td><td>worker lifetime 200</td><td>nominal 不超过 profile 基准</td></tr>
+</tbody></table></div>
+
+<p><b>样本准入</b>：<code>status=success</code>、非 <code>budget_limited</code>、非 <code>budget_pinned</code>、<code>tool_calls_used&gt;0</code>；pinned worker（queen 显式覆盖、playbook dispatch、resume、常驻 overseer）不参与。</p>
+
+<figure class="diagram"><pre>worker 成功报告 + tool_calls_used
+  → 样本窗口（50）
+  → median / p90 / lifetime max
+  → nominal = max(2×median, 1.25×max_success)
+      再 clamp 到 [floor 30, profile 基准 200]
+  → 只降不升（shrink-only）
+  → 立即 clamp 在跑 worker；新 worker 用新 nominal
+  → get_stats / session stats 暴露 enabled / nominal / samples</pre><figcaption>自适应是“观察成功成本，给偏贵的 worker 更紧的上限”，不是给便宜 worker 加预算。</figcaption></figure>
+</section>
+
+<section id="s06"><h2><span class="num">06</span>配置来源与优先级</h2>
+
+<figure class="diagram"><pre>最具体
+  per-worker loop_config_overrides
+    &gt; per-colony metadata（max_concurrent_workers / adaptive_tool_budget）
+    &gt; LoopConfig profile（queen / colony queen / worker）
+    &gt; configuration.json（llm.max_tokens、llm/worker_llm.max_context_tokens、
+                          loop.max_tool_result_chars、rate_limits、adaptive_tool_budget）
+    &gt; 代码默认 / 模型 catalog 窗口
+    &gt; 环境变量（HIVE_*，部分为 kill switch / 覆盖）
+最通用</pre></figure>
+
+<div class="tablewrap"><table><thead><tr><th style="width:30%">来源</th><th style="width:70%">典型键</th></tr></thead><tbody>
+<tr><td>LoopConfig profile</td><td><code>agent.py</code> 的 queen / colony queen；<code>worker_definition.py</code> 的 worker</td></tr>
+<tr><td>per-worker override</td><td><code>loop_config_overrides</code> 白名单（见 §01.3）</td></tr>
+<tr><td>per-colony metadata</td><td><code>max_concurrent_workers</code>、<code>adaptive_tool_budget</code></td></tr>
+<tr><td>configuration.json</td><td><code>llm.max_tokens</code>、<code>llm.max_context_tokens</code>、<code>worker_llm.max_context_tokens</code>、<code>loop.max_tool_result_chars</code>、<code>rate_limits</code>、<code>adaptive_tool_budget</code></td></tr>
+<tr><td>env</td><td><code>HIVE_ADAPTIVE_TOOL_BUDGET</code>、<code>HIVE_ADAPTIVE_BUDGET_MIN_SAMPLES</code>、<code>HIVE_ADAPTIVE_BUDGET_FLOOR</code>、<code>HIVE_MAX_CONCURRENT_WORKERS</code>、<code>HIVE_SESSION_COST_LIMIT_USD</code></td></tr>
+<tr><td>模型 catalog</td><td><code>max_tokens</code> / <code>max_context_tokens</code>（配置未显式给时的回退）</td></tr>
+</tbody></table></div>
+
+<p class="sub">容易混淆：<code>llm.max_tokens</code> / <code>worker_llm.max_tokens</code> 是单次输出 token 预算；记忆反思、soul 反思等辅助调用另有 <code>max(llm.max_tokens, 8192)</code> 的 aux 预算。<code>LoopConfig</code> 在 session/spawn 时构建；<code>configuration.json</code> 的改动通常下一次构建生效，<code>adaptive_tool_budget</code> 等 features 有热应用路径。</p>
+</section>
+
+<section id="s07"><h2><span class="num">07</span>生命周期与交互</h2>
+
+<figure class="diagram"><pre>turn start
+  ├─ 每 turn 工具计数 = 0（lifetime 计数不清）
+  ├─ 每 N 次工具调用：TOOL_BUDGET_CHECKPOINT（软提醒）
+  ├─ 到 hard：defer 剩余调用，退出 turn
+  ├─ lifetime 到 200：grace wind-down（终态工具 + report）
+  ├─ context 到触发点：warning → compact → POST_COMPACT 重公告
+  ├─ 流 TTFT/静默超时：取消 → continue-nudge → 同一 inner turn，≤3
+  └─ 工具超时 / rate limit：单次失败或可重试错误，不改变 turn 预算
+
+adaptive（colony 级，跨 worker）
+  success report → 样本准入 → 窗口统计 → nominal（只降）
+  → clamp 在跑/新 worker；pinned/persistent 不动
+
+stop
+  → block dispatch；用户下一条消息才重新开放</pre><figcaption>预算不是一次性阈值：软层持续 steer，硬层在边界止损，自适应在 colony 生命周期内缓慢收紧。</figcaption></figure>
+
+<h3>关键不变量</h3>
+<ol>
+<li>软提醒先于硬停；hard stop 之前模型至少有一次改变行为的机会。</li>
+<li>lifetime 是真正的累计上限；per-turn 每个 turn 重置。</li>
+<li>grace 只允许终态工具，保证 worker 能 report 而不是无声消失。</li>
+<li>自适应只降不升，且有 floor / max-guard / dispersion guard。</li>
+<li>rate limit 未配置即 no-op；配置后等待有时限，超时返回可重试错误。</li>
+</ol>
+</section>
+
+<section id="s08"><h2><span class="num">08</span>对位与已知差异</h2>
+
+<div class="tablewrap"><table><thead><tr><th style="width:24%">项</th><th style="width:76%">状态</th></tr></thead><tbody>
+<tr><td>核心数值</td><td>三档 profile、软/硬规则、context/compaction、tool result、stream、idle、自适应算法均与 Python 同值（<code>loop_config.go</code> ↔ <code>types.py</code>、<code>agent.py</code>、<code>worker_definition.py</code>）</td></tr>
+<tr><td>P1 未闭环</td><td>Python cursor 恢复 <code>tool_calls_used</code>，resume 后 lifetime 预算继续累计；Go 只恢复 <code>recent_responses</code>，resume 会重置 lifetime 计数（<a href="reports/park-reminder-budget-audit-20261125.md">audit P1</a>）</td></tr>
+<tr><td>Go-only</td><td><code>HIVE_SESSION_COST_LIMIT_USD</code> 目前是 Go 的 LoopConfig 字段，Python 未见对应实现</td></tr>
+<tr><td>潜在差异</td><td>Go 通用 <code>DefaultLoopConfig</code> 是 30/50，Python 裸 <code>LoopConfig</code> 是 0（无限制）；当前生产全走 profile，不可观测</td></tr>
+<tr><td>Python-only 字段</td><td><code>capacity_retry_*</code>、<code>background_tools</code>、<code>max_output_value_chars</code>、<code>subagent_*</code> 在 Go 的 LoopConfig 未见同名字段，需按调用面单独确认</td></tr>
+<tr><td>契约</td><td><code>contracts/config-keys.json</code>、<a href="limits-surface.md">limits-surface.md</a> T8 是逐键/逐范围对照表</td></tr>
+</tbody></table></div>
+
+<div class="callout info"><b>相关：</b><a href="budget-reminder-park-design.html">Budget / Reminder / Park 设计</a>（控制平面） · <a href="doom-loop.html">Doom Loop</a>（工具死循环） · <a href="reports/park-reminder-budget-audit-20261125.md">控制平面审计</a> · <a href="reminders-and-nudges.html">Reminder 与 Nudge</a>。</div>
+</section>
+
+<footer>Hive budget reference · 2026-11-25 · 以代码为准 · 相关：<a href="budget-reminder-park-design.html">控制平面设计</a> · <a href="doom-loop.html">Doom Loop</a> · <a href="limits-surface.md">Limits 表面</a> · <a href="reports/park-reminder-budget-audit-20261125.md">审计</a></footer>
+</div></body></html>

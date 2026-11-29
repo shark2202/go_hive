@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colony Tracker 与 report_schema · 架构与生命周期</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121923; --panel2:#0f1620; --line:#233041;
+    --text:#e6edf3; --muted:#8b9bb0; --accent:#f0b429; --accent2:#58a6ff;
+    --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#0a0e13;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);
+       font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       overflow-wrap:anywhere}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:48px 28px 80px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:36px;line-height:1.2;margin:10px 0 12px;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .lede{color:var(--muted);max-width:880px;font-size:15.5px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:12.5px}
+  .meta b{color:var(--text);font-weight:600}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+  nav a{font-size:12.5px;border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:999px;color:var(--muted)}
+  nav a:hover{color:var(--text);border-color:#3a4b61;text-decoration:none}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:23px;margin:0 0 8px;letter-spacing:-.01em}
+  h2 .num{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:8px;font-size:15px}
+  h3{font-size:16px;margin:26px 0 8px;color:#cfdae6}
+  p{color:#c6d2df;margin:8px 0}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:-2px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}.wrap{padding:32px 18px 60px}h1{font-size:28px}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+  .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .card .v{font-size:21px;font-weight:700;margin-top:6px;letter-spacing:-.01em}
+  .card .d{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .card.hot{border-color:#4a3a12;background:linear-gradient(180deg,#1a160c,#121923)}
+  .card.hot .v{color:var(--accent)}
+  .card.info{border-color:#17324d;background:linear-gradient(180deg,#0d1826,#121923)}
+  .card.info .v{color:var(--accent2)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:14px 0}
+  table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word}
+  th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;background:var(--panel2)}
+  tr:hover td{background:#121a25}
+  code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  code{background:var(--code);border:1px solid #1e2937;border-radius:6px;padding:1px 5px;color:#d7e3f0;overflow-wrap:anywhere}
+  pre{background:var(--code);border:1px solid #1e2937;border-radius:12px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.6;max-width:100%}
+  pre code{background:none;border:0;padding:0}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13}
+  .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a}
+  .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f}
+  .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+  .callout{border-left:3px solid var(--accent);background:#161207;padding:12px 15px;border-radius:0 10px 10px 0;margin:16px 0;color:#e8d9b4}
+  .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7}
+  .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+  .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c9e9d1}
+  ul,ol{margin:8px 0 8px 20px;padding:0} li{margin:5px 0;color:#c6d2df}
+  .small{font-size:12px;color:var(--muted)}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}
+  figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0}
+  figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+  @media(max-width:560px){table{font-size:12.5px}th,td{padding:8px 7px}}
+  @media(max-width:560px){nav a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+  @media(max-width:820px){.tablewrap table{min-width:760px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Hive · Colony Runtime · Reference</div>
+  <h1>Colony Tracker 与 <span>report_schema</span></h1>
+  <p class="lede">
+    一个 colony 的<b>共享账本</b>（tracker）和一个 worker 的<b>终态回执合同</b>（report_schema）
+    是两层不同的东西。本页把它们各自的架构、生命周期、以及"一个 colony 能否有多张表"
+    这类边界问题讲清楚，并附代码证据。
+  </p>
+  <div class="meta">
+    <span>依据：<b>internal/tracker · internal/agentloop · internal/colony</b> 与 Python <b>core/framework</b> 对位</span>
+    <span>撰写：<b>2026-11-26</b></span>
+    <span>性质：<b>架构 / 生命周期参考（未改代码）</b></span>
+  </div>
+  <nav>
+    <a href="#summary">00 速览</a>
+    <a href="#report-schema">01 report_schema</a>
+    <a href="#tracker">02 tracker 架构</a>
+    <a href="#lifecycle">03 生命周期</a>
+    <a href="#multi-table">04 多表能力</a>
+    <a href="#together">05 两者如何配合</a>
+    <a href="#edges">06 边界与容易混淆点</a>
+    <a href="#evidence">07 证据索引</a>
+  </nav>
+</header>
+
+<!-- ============================================================ -->
+<section id="summary">
+  <h2><span class="num">00</span>速览</h2>
+  <div class="grid g4">
+    <div class="card hot">
+      <div class="k">Tracker 是什么</div>
+      <div class="v">共享账本</div>
+      <div class="d">一个 colony 一个 <code>tracker/tracker.db</code>（SQLite），业务行的唯一事实来源。</div>
+    </div>
+    <div class="card info">
+      <div class="k">report_schema 是什么</div>
+      <div class="v">回执合同</div>
+      <div class="d">一次 worker 派发的 <code>report_to_parent.data</code> 形状，不建表、不落行。</div>
+    </div>
+    <div class="card">
+      <div class="k">多张表</div>
+      <div class="v">可以</div>
+      <div class="d">queen 用 <code>tracker_sql</code> 建任意多张表；每张表独立注册 worker 可写列与 key。</div>
+    </div>
+    <div class="card">
+      <div class="k">会话隔离</div>
+      <div class="v">无</div>
+      <div class="d">同 colony 的所有 session 共享同一份表；要隔离只能开新 colony 或约定表名前缀。</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>一句话：</b>worker 用 <code>tracker_upsert</code> 把结果写进 colony 的持久账本，
+    用 <code>report_to_parent</code> 把本次派发的结构化回执交回 queen/playbook；
+    tracker 决定“还剩什么”，report_schema 决定“这次返回什么”。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="report-schema">
+  <h2><span class="num">01</span>report_schema：worker 的终态回执</h2>
+  <p class="sub">它不是数据库 schema，而是 <code>report_to_parent</code> 工具 <code>data</code> 参数的 JSON Schema。</p>
+
+  <h3>1.1 来源（后者覆盖前者）</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:26%">层</th><th style="width:40%">如何传入</th><th style="width:34%">代码</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>colony 默认</td>
+          <td><code>worker.json</code> 的 <code>report_schema</code> → <code>AgentSpec.ReportSchema</code></td>
+          <td><code>internal/agents/agent_spec.go</code></td>
+        </tr>
+        <tr>
+          <td>单次派发</td>
+          <td>playbook 的 <code>worker(schema=...)</code> → <code>BatchTask.ReportSchema</code> → <code>Worker.ReportSchema</code></td>
+          <td><code>internal/colony/playbook_tools.go:796-814</code>、<code>runtime_worker_lifecycle.go:52</code></td>
+        </tr>
+        <tr>
+          <td>覆盖顺序</td>
+          <td>worker 自带 schema 优先，否则用 colony 默认</td>
+          <td><code>internal/colony/runtime.go:1098-1120</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>1.2 它改变了什么</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:22%">有无 schema</th><th style="width:39%">report_to_parent 参数</th><th style="width:39%">说明</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>无</td>
+          <td><code>status</code> + <code>summary</code> 必填；<code>data</code> 可选自由对象</td>
+          <td>默认形态</td>
+        </tr>
+        <tr>
+          <td>有</td>
+          <td><code>data</code> 变成<b>必填</b>，参数 schema 就是 report_schema</td>
+          <td>工具描述要求 required fields / enum 精确匹配</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">实现：<code>internal/agentloop/synthetic_tools.go:428-471</code>（<code>BuildReportToParentTool</code>）。</p>
+
+  <div class="callout warn">
+    <b>Go 当前只靠工具 schema 传达回执合同。</b>
+    上游还会把 <code>&lt;structured_output&gt;</code> 指令写进 system prompt；
+    Go 的 <code>BuildStructuredOutputInstruction</code> 存在，但 worker 的提示词装配路径没有调用它。
+    详见 <a href="worker-prompt-parity-gap.md">worker-prompt-parity-gap.md</a>。
+  </div>
+
+  <h3>1.3 消费路径</h3>
+  <figure class="diagram">
+<pre><code>worker 调 report_to_parent(status, summary, data)
+  → HandleReportToParent 归一化（不跑 JSON Schema 校验）
+  → [WORKER_REPORT] 事件 / worker result.json
+  → playbook 的 dispatch_one 把 data 当作 receipt</code></pre>
+    <figcaption><code>internal/agentloop/synthetic_tools.go:473-501</code>；playbook receipt：<code>internal/playbook/runner.go:321-365</code>。</figcaption>
+  </figure>
+
+  <div class="callout bad">
+    <b>report_schema 的 <code>data</code> 不会自动写进 tracker。</b>
+    worker 想持久化业务结果，必须自己调用 <code>tracker_upsert</code>。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="tracker">
+  <h2><span class="num">02</span>Tracker 架构</h2>
+
+  <figure class="diagram">
+<pre><code>┌────────────────────────────────────────────────────────────┐
+│ 访问层   tracker_sql / tracker_register_writable  (queen)   │
+│          tracker_upsert / tracker_query  (queen + worker)   │
+├────────────────────────────────────────────────────────────┤
+│ 协议层   Binding {name, dir, tracker_db}   ← 唯一指针       │
+│          _tracker_registry / _tracker_meta / _tracker_changes│
+├────────────────────────────────────────────────────────────┤
+│ 存储层   &lt;colony&gt;/tracker/tracker.db   (SQLite, WAL)        │
+└────────────────────────────────────────────────────────────┘</code></pre>
+    <figcaption>一个 colony 一个库；binding 不可变，queen 与每个 worker 必须解析到同一个库。</figcaption>
+  </figure>
+
+  <h3>2.1 物理与连接</h3>
+  <ul>
+    <li>库路径：<code>&lt;colony&gt;/tracker/tracker.db</code>（<code>hivehome.Colony.TrackerDB</code>）。</li>
+    <li>PRAGMA：<code>WAL</code>、<code>synchronous=NORMAL</code>、<code>foreign_keys=ON</code>、<code>busy_timeout=5000</code>。</li>
+    <li>每次工具调用 <code>openDB</code> → 用完关闭，没有常驻连接；每个 handle <code>MaxOpenConns(1)</code>。</li>
+    <li>单文件、零外部依赖，符合“一个 colony 一个目录”的便携性。</li>
+  </ul>
+
+  <h3>2.2 系统表</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:24%">表</th><th style="width:76%">作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>_tracker_registry</code></td><td>哪些表允许 worker 写、可写列、key 列、mode、注册时间。每张业务表一行。</td></tr>
+        <tr><td><code>_tracker_meta</code></td><td>键值元数据（<code>schema_version</code> 等）。</td></tr>
+        <tr><td><code>_tracker_changes</code></td><td>insert/update 变更流（id 游标、表名、pk JSON、op、时间）；上限 10,000，ensure 时裁剪。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small"><code>SchemaVersion = 3</code>、<code>ChangeLogMax = 10_000</code>、<code>MaxStatementsPerCall = 20</code>：<code>internal/tracker/tracker.go:21-56</code>。</p>
+
+  <h3>2.3 Binding：谁能碰这个库</h3>
+  <ul>
+    <li>结构不可变：<code>{name, dir, tracker_db}</code>（<code>internal/tracker/binding.go</code>）。</li>
+    <li>Queen 通过工具上下文拿到；worker 通过 <code>input_data.binding</code> 拿到。</li>
+    <li>解析顺序：显式 binding → <code>tracker_db</code> 路径 → <code>colony_id</code> → 失败。</li>
+    <li><b>没有 binding 的调用直接拒绝</b>（<code>ErrNoBinding</code>），绝不猜路径。</li>
+  </ul>
+
+  <h3>2.4 工具面（按角色）</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:26%">工具</th><th style="width:10%">Queen</th><th style="width:10%">Worker</th><th style="width:54%">说明</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>tracker_sql</code></td>
+          <td><span class="pill ok">✅</span></td>
+          <td><span class="pill bad">❌</span></td>
+          <td>原始 SQL（DDL/脚本/事务/CTE/视图）；拒绝 ATTACH/DETACH/PRAGMA/VACUUM/REINDEX/load_extension；单次最多 20 条语句。</td>
+        </tr>
+        <tr>
+          <td><code>tracker_register_writable</code></td>
+          <td><span class="pill ok">✅</span></td>
+          <td><span class="pill bad">❌</span></td>
+          <td>声明表、可写列、key 列；表必须已存在；key 必须有 PK/UNIQUE 索引；写 <code>_tracker_registry</code> 并安装变更触发器。</td>
+        </tr>
+        <tr>
+          <td><code>tracker_upsert</code></td>
+          <td><span class="pill ok">✅</span></td>
+          <td><span class="pill ok">✅</span></td>
+          <td>只能写已注册的表/列；按 key <code>ON CONFLICT</code> 更新；列表/对象 JSON 编码后写入。</td>
+        </tr>
+        <tr>
+          <td><code>tracker_query</code></td>
+          <td><span class="pill ok">✅</span></td>
+          <td><span class="pill ok">✅</span></td>
+          <td>单条 SELECT / WITH … SELECT，只读；<code>row_cap</code> 默认 1000，上限 10000。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">worker 注册时会过滤 queen-only 工具，并把 <code>scope='global'</code> 从枚举里去掉（worker 只能 colony 范围）。<code>internal/tracker/tools.go:1079-1125</code>。</p>
+
+  <h3>2.5 标准数据流</h3>
+  <figure class="diagram">
+<pre><code>Queen:   tracker_sql("CREATE TABLE leads (id TEXT PRIMARY KEY, url TEXT, status TEXT, done_at TEXT)")
+Queen:   tracker_register_writable(leads, [status, done_at], [id])
+
+Worker:  tracker_upsert(leads, {id, url, status, done_at})   # 每个工作单元一行
+
+Queen:   tracker_query("SELECT ... WHERE done_at IS NULL")   # 验收
+Playbook: pending_sql 重查 → 已完成行消失 → 下一轮只做缺口</code></pre>
+    <figcaption>DDL/授权只走 queen；写入走 worker；读取由 queen 或 playbook 执行。</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ -->
+<section id="lifecycle">
+  <h2><span class="num">03</span>生命周期</h2>
+
+  <h3>3.1 ensure：创建 / 迁移（幂等）</h3>
+  <p><code>EnsureTrackerDB(colonyDir)</code> 的步骤（<code>internal/tracker/tracker.go:240-292</code>）：</p>
+  <ol>
+    <li><code>mkdir &lt;colony&gt;/tracker/</code>；</li>
+    <li>打开 <code>tracker.db</code>，设置 PRAGMA；</li>
+    <li>读 <code>PRAGMA user_version</code>；小于 3 则执行 bootstrap schema，写 <code>user_version=3</code> 与 <code>_tracker_meta.schema_version</code>；</li>
+    <li><code>backfillChangeTriggers</code>：为已注册表补建 insert/update 触发器；</li>
+    <li><code>PruneChangeLog</code>：把 <code>_tracker_changes</code> 裁到最近 10,000 条；</li>
+    <li>解析绝对/真实路径；<code>patchWorkerConfigs</code> 把 binding 写进 colony 下各 worker 配置的 <code>input_data</code>。</li>
+  </ol>
+
+  <h3>3.2 触发时机</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:34%">时机</th><th style="width:66%">行为</th></tr></thead>
+      <tbody>
+        <tr><td>serve 启动</td><td><code>RunStorageStartupMigrations</code> 第 4 步：<code>EnsureAllColonyTrackerDBs</code> 遍历所有 colony 补库；失败非致命，只 warn。</td></tr>
+        <tr><td>colony 创建 / DM fork</td><td>先 ensure tracker，再写 <code>worker.json</code>；新 colony 一份空库。</td></tr>
+        <tr><td>colony → sibling lean pivot</td><td>新建一份空 tracker；只搬 goal/plan，不复制源行。</td></tr>
+        <tr><td>run_worker</td><td>防御性 ensure，确保 binding 指向的库存在。</td></tr>
+        <tr><td>每次 tracker 工具调用</td><td><code>tracker_sql</code> / <code>tracker_register_writable</code> 会 ensure。</td></tr>
+        <tr><td>UI 读取路由</td><td>ensure 后做一个短 TTL 的只读快照，避免直接锁生产库。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3.3 运行期：写入、读取、收敛</h3>
+  <ul>
+    <li>worker 只能 upsert 注册过的表和列；未注册表会提示 “queen must call tracker_register_writable first”。</li>
+    <li>注册表自动带 insert/update 触发器，变更进入 <code>_tracker_changes</code>（capped 流，不是完整审计）。</li>
+    <li>playbook 的收敛完全基于 tracker：<code>pending_sql</code> 是事实来源；<b>重跑即续跑</b>。</li>
+    <li>崩溃/重启不丢状态：所有事实在 <code>tracker.db</code>，“还剩什么”永远是一次新查询。</li>
+  </ul>
+
+  <h3>3.4 终点：删除、导入、多 session</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:28%">事件</th><th style="width:72%">行为</th></tr></thead>
+      <tbody>
+        <tr><td>软删除 colony</td><td><code>metadata.json</code> 标 <code>deleted</code>；tracker 原样保留。</td></tr>
+        <tr><td>彻底删除（purge）</td><td>删除整个 colony 目录，<code>tracker.db</code>（含 WAL/SHM）一起消失。</td></tr>
+        <tr><td>导入 colony</td><td>tar 里的 tracker 文件随 colony 恢复；下次 ensure 补 schema / 触发器。</td></tr>
+        <tr><td>多 session 共存</td><td>同一个 colony 只有一份 tracker，所有 session/runtime 共享；没有按 session 的隔离或所有权。</td></tr>
+        <tr><td>schema 升级</td><td>当前只有 <code>user_version &lt; 3</code> 的 bootstrap；没有逐版本增量迁移。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout info">
+    <b>连接生命周期：</b>没有长期持有的 tracker 连接。每次工具调用/ensure 打开、用完关闭；
+    并发靠 WAL + <code>busy_timeout</code>，高并发写与长事务是已知边界。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="multi-table">
+  <h2><span class="num">04</span>一个 colony 能建多张表吗？</h2>
+  <div class="callout ok">
+    <b>可以，而且是正常用法。</b>一个 colony 一个 SQLite 库，库里可以有任意多张业务表。
+  </div>
+
+  <pre><code>-- queen：建两张表
+CREATE TABLE leads (
+  id TEXT PRIMARY KEY,
+  url TEXT,
+  status TEXT,
+  done_at TEXT
+);
+
+CREATE TABLE ci_failures (
+  id TEXT PRIMARY KEY,
+  job TEXT,
+  status TEXT,
+  attempted_at TEXT
+);
+
+-- 每张表分别授权
+tracker_register_writable(table=leads,
+                          write_columns=[status, done_at],
+                          key_columns=[id]);
+tracker_register_writable(table=ci_failures,
+                          write_columns=[status, attempted_at],
+                          key_columns=[id]);</code></pre>
+
+  <ul>
+    <li>每张表在 <code>_tracker_registry</code> 里一行，独立配置 <code>write_columns</code> / <code>key_columns</code>。</li>
+    <li>每张注册表自动安装一对变更触发器；<code>_tracker_changes</code> 用 <code>table_name</code> 区分。</li>
+    <li>worker 一次 upsert 写一张表的一行，可以跨调用写多张表。</li>
+    <li>playbook 的 <code>pending_sql</code> 可以 JOIN / CTE / 视图跨表查询。</li>
+  </ul>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:30%">约束</th><th style="width:70%">说明</th></tr></thead>
+      <tbody>
+        <tr><td>建表权限</td><td>只有 queen 的 <code>tracker_sql</code> 能 DDL/DML；worker 不能建/改表。</td></tr>
+        <tr><td>保护前缀</td><td><code>_*</code> 是框架表：<code>tracker_sql</code> 拒绝改写，<code>tracker_register_writable</code> 拒绝注册。</td></tr>
+        <tr><td>worker 写</td><td>表必须先注册；未注册表 upsert 直接失败。</td></tr>
+        <tr><td>upsert key</td><td>每张注册表的 key 列必须有 PK/UNIQUE 索引。</td></tr>
+        <tr><td>会话隔离</td><td><b>没有按 session 分表/分 namespace</b>；同一 colony 的所有 session 共享同一份数据。</td></tr>
+        <tr><td>作用域</td><td>以上都是 colony 库；<code>scope='global'</code> 是另一套库，worker 不可用。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <b>“多个 session 各自一套表”不是 tracker 的能力。</b>
+    想隔离只能用不同 colony，或约定表名前缀（如 <code>s_&lt;session&gt;_leads</code>），框架不强制。
+    另外 <code>DROP TABLE</code> 不会自动清 <code>_tracker_registry</code>，重建后应再注册一次（按表名 UPSERT 覆盖）。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="together">
+  <h2><span class="num">05</span>report_schema 与 tracker 如何配合</h2>
+
+  <figure class="diagram">
+<pre><code>                 ┌────────────── tracker.db ──────────────┐
+Worker ──upsert──► 业务行（done/undone，唯一事实源）        │
+   │             └───────────────┬────────────────────────┘
+   │ report_to_parent(data)      │ tracker_query / pending_sql
+   ▼                             ▼
+[WORKER_REPORT] / receipt     Queen 验收、playbook 收敛</code></pre>
+    <figcaption>tracker 决定“还剩什么”；report_schema 决定“这次返回什么”。</figcaption>
+  </figure>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:22%">维度</th><th style="width:39%">Tracker</th><th style="width:39%">report_schema</th></tr></thead>
+      <tbody>
+        <tr><td>粒度</td><td>colony 级，长期存在</td><td>单次 worker 派发</td></tr>
+        <tr><td>形态</td><td>SQLite 表 / 行</td><td>JSON Schema（工具参数）</td></tr>
+        <tr><td>写入者</td><td>worker（+ queen）</td><td>worker 的终态 report</td></tr>
+        <tr><td>用途</td><td>验收、续跑、跨 worker 共享</td><td>结构化回执、重试判断、playbook receipt</td></tr>
+        <tr><td>是否自动关联</td><td colspan="2">否：report 的 <code>data</code> 不会自动落 tracker；worker 需要自己 upsert</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="edges">
+  <h2><span class="num">06</span>边界与容易混淆点</h2>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="k">DecisionTracker ≠ colony tracker</div>
+      <div class="d">
+        <code>internal/tracker/decision_tracker.go</code> 是另一套 runs/decisions/outcomes 审计，
+        走 <code>storage.ConcurrentStorage</code>；不要和 <code>tracker/tracker.db</code> 混为一谈。
+      </div>
+    </div>
+    <div class="card">
+      <div class="k">global scope</div>
+      <div class="d">
+        queen 可用 <code>scope='global'</code> 访问 global DB（<code>globaldb</code> 客户端）；
+        worker 的 scope 枚举已被限制为 colony，调用 global 会失败。
+      </div>
+    </div>
+    <div class="card">
+      <div class="k">变更日志不是审计</div>
+      <div class="d">
+        <code>_tracker_changes</code> 只保留最近 10,000 条，且只在 ensure 时裁剪；
+        需要完整历史请自己落专门的表。
+      </div>
+    </div>
+    <div class="card">
+      <div class="k">UI 读的是快照</div>
+      <div class="d">
+        tracker 读取路由会复制到 <code>/var/tmp/hive-tracker-snapshots</code>，
+        短 TTL 缓存，避免直接锁生产库。
+      </div>
+    </div>
+  </div>
+
+  <h3>未确认 / 已知限制</h3>
+  <ul>
+    <li><b>report_schema 运行时不校验</b>：<code>HandleReportToParent</code> 只归一化；约束靠工具 schema + prompt（上游同样如此）。</li>
+    <li><b>system prompt 回执指令</b>：Go 的 worker 路径未注入 <code>&lt;structured_output&gt;</code>；见 worker 提示词差异报告。</li>
+    <li><b>多 session 写同一 tracker</b>：数据层允许，但“哪个 session 拥有这些行”没有产品语义；并发写靠 WAL/busy_timeout，不是隔离。</li>
+    <li><b>WAL 复制</b>：在 colony 运行中直接复制 <code>tracker.db</code> 可能漏掉 <code>-wal</code> 中的最新事务；需要一致性快照时走 UI 的 snapshot 机制或先 checkpoint。</li>
+    <li><b>schema 迁移</b>：目前只有 v3 bootstrap；未来版本需要逐版本迁移策略。</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="evidence">
+  <h2><span class="num">07</span>证据索引</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:44%">位置</th><th style="width:56%">说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>internal/tracker/tracker.go:21-56</code></td><td><code>SchemaVersion=3</code>、<code>ChangeLogMax</code>、系统表 bootstrap、PRAGMA</td></tr>
+        <tr><td><code>internal/tracker/tracker.go:116-129</code></td><td><code>openDB</code>：WAL / busy_timeout / 单连接</td></tr>
+        <tr><td><code>internal/tracker/tracker.go:143-218</code></td><td>变更触发器、backfill、变更日志裁剪</td></tr>
+        <tr><td><code>internal/tracker/tracker.go:240-292</code></td><td><code>EnsureTrackerDB</code>：建库 / 迁移 / patch worker 配置</td></tr>
+        <tr><td><code>internal/tracker/tracker.go:294-316</code></td><td><code>EnsureAllColonyTrackerDBs</code></td></tr>
+        <tr><td><code>internal/tracker/tracker.go:671-715</code></td><td><code>ValidateSQL</code>：拒绝关键字 / 函数 / <code>_*</code> 改写</td></tr>
+        <tr><td><code>internal/tracker/tools.go:186-285</code></td><td><code>RegisterWritable</code>：列/表/key 唯一索引校验 + 注册 + 触发器</td></tr>
+        <tr><td><code>internal/tracker/tools.go:414-566</code></td><td><code>Upsert</code>：只写注册列、按 key 冲突更新</td></tr>
+        <tr><td><code>internal/tracker/tools.go:642-698</code></td><td><code>Query</code>：单条 SELECT、只读、row_cap</td></tr>
+        <tr><td><code>internal/tracker/tools.go:940-1050</code></td><td>四个工具的 schema 与 QueenOnly 标记</td></tr>
+        <tr><td><code>internal/tracker/tools.go:1079-1125</code></td><td>按角色注册：worker 过滤 queen-only、限制 scope</td></tr>
+        <tr><td><code>internal/tracker/binding.go</code></td><td>Binding 的解析与 <code>BindingForColonyDir</code></td></tr>
+        <tr><td><code>internal/server/storage_startup.go:20-50</code></td><td>启动时 tracker backfill（非致命）</td></tr>
+        <tr><td><code>internal/agentloop/synthetic_tools.go:428-501</code></td><td><code>BuildReportToParentTool</code> / <code>HandleReportToParent</code></td></tr>
+        <tr><td><code>internal/colony/runtime.go:1098-1120</code></td><td><code>specForWorker</code> / <code>reportSchemaFor</code></td></tr>
+        <tr><td><code>internal/colony/playbook_tools.go:796-814</code></td><td>playbook <code>schema</code> 进入 spawn spec</td></tr>
+        <tr><td><code>internal/playbook/runner.go:321-365</code></td><td>receipt = report 的 <code>data</code></td></tr>
+        <tr><td><code>internal/cli/colony_pivot_lean.go:82</code></td><td>sibling colony 新建空 tracker</td></tr>
+        <tr><td><code>internal/server/routes_colonies.go:272-320</code></td><td>软删除 / purge 对 colony 目录（含 tracker）的处理</td></tr>
+        <tr><td><code>internal/server/routes_colony_workers_data.go:89-170</code></td><td>UI 读取的 tracker 快照</td></tr>
+        <tr><td><code>docs/key_concepts/coordination.md</code></td><td>tracker = 共享账本的概念说明</td></tr>
+        <tr><td><code>go_hive/04-colony-runtime.md §4</code></td><td>数据流与关键约束</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <b>复用建议：</b>设计新的 colony 流程时，先定表结构和 key（幂等 upsert 的前提），
+    再决定哪些列开放给 worker；report_schema 只用于“本次派发要交什么回执”，
+    不要把持久状态设计成只存在于 report 的 <code>data</code> 里。
+  </div>
+</section>
+
+<footer>
+  <div>相关页面：<a href="worker-prompt-parity-gap.md">worker-prompt-parity-gap.md</a> ·
+    <a href="claude-code-queen-runner.md">claude-code-queen-runner.md</a> ·
+    <a href="../04-colony-runtime.md">04-colony-runtime.md</a> ·
+    <a href="../02-architecture.md">02-architecture.md</a></div>
+  <div style="margin-top:8px">单文件静态文档，无外部依赖；代码行号以 2026-11-26 的仓库状态为准。</div>
+</footer>
+
+</div>
+</body>
+</html>

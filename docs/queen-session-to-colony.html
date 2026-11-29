@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从 Queen Session 到 Create Colony：完整流程与 fork/clone/create 分解</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1300px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:33px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3,.g4{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:18px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e8cf}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:900px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Colony Flow Reference · 2026-11-26</div>
+<h1>从 Queen Session 到 Create Colony<br><span>完整流程与 fork / clone / create 分解</span></h1>
+<p class="lede">独立 queen（DM）如何变成一个 colony？每一步到底是在 fork、clone、create，还是 compaction / lock？本文给出一条端到端链路，并区分 DM 路径与 colony→sibling 路径。</p>
+<div class="meta">
+<span>状态：<b>手写参考页 v1</b></span>
+<span>范围：Python <code>core/framework/**</code> + Go <code>go_hive/go-hive/**</code></span>
+<span>配套：<a href="colony-worker-construction.html">colony-worker-construction.html</a> · <a href="worker-profiles.html">worker-profiles.html</a> · <a href="package-consistency-report-20261126.html">package-consistency-report-20261126.html</a></span>
+</div>
+<div class="toc">
+<a href="#s1">01 总览</a><a href="#s2">02 触发路径</a><a href="#s3">03 DM → Colony 全流程</a><a href="#s4">04 操作分类</a><a href="#s5">05 哪些不复制</a><a href="#s6">06 Colony → sibling</a><a href="#s7">07 Python/Go 顺序差异</a><a href="#s8">08 代码地图</a>
+</div>
+</header>
+
+<section id="s1">
+<h2><span class="num">01</span>总览</h2>
+<div class="callout ok">
+<b>DM queen → colony 不是“原地升级”，而是一次逻辑 fork：</b>create 一套新的 colony 工件，clone 源 queen 的会话树，对克隆转录做 compaction，然后把源 DM 锁死。新 colony 是一个独立 session；worker 运行时不在此时创建，而是在后续 <code>run_worker</code> 时新建。
+</div>
+<pre>独立 queen (DM, independent)
+  │ 1. 触发：suggest_colony / 手动 Create Colony
+  ▼
+POST /api/sessions {colony_id, source_session_id, ...}
+  │ 2. 校验 / 路由
+  ▼
+fork_session_into_colony / writeColonyFromSession
+  │ 3. create colony 目录 + tracker.db
+  │ 4. create worker.json（从 queen 实时工作面序列化）
+  │ 5. clone queen session 树 → 新 colony queen session
+  │ 6. compact 克隆转录（LLM 摘要）
+  │ 7. create metadata.json / copy tools.json allowlist
+  ▼
+8. lock 源 DM（colony_spawned + spawn lock）
+9. wake 源 queen / publish COLONY_CREATED
+10. create + start 新 colony session（phase=colony）
+  ▼
+新 colony 运行；worker 在 run_worker 时才创建</pre>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>触发路径</h2>
+<div class="tablewrap"><table><tr><th>路径</th><th>触发</th><th>说明</th></tr>
+<tr><td><b>A：suggest_colony</b></td><td>independent queen 调 <code>suggest_colony</code></td><td>framework 在 executor 前拦截；<code>StopsTurn=true</code>，queen park；发布 <code>COLONY_SUGGESTION_REQUESTED</code>；前端打开弹窗</td></tr>
+<tr><td><b>B：DM 手动</b></td><td>用户在 DM 头部点 Create Colony</td><td>没有 tool call、没有 park；前端本地打开弹窗；确认时仍发送 <code>source_session_id</code>，所以也是 fork</td></tr>
+<tr><td><b>C：全局 Create</b></td><td>侧边栏 / HiveMap / profile / prompt 库的 Create Colony</td><td><b>不带 <code>source_session_id</code></b>；创建全新 colony，不走本文 fork 流程</td></tr></table></div>
+<div class="callout info">
+A 与 B 的服务端 fork 流程相同；差别只在：A 有一个被 park 的 <code>suggest_colony</code> 调用需要解阻塞，B 没有；A 取消需要 dismiss 消息，B 关闭即结束；A 的弹窗可被所有 SSE 客户端看到，B 只在当前 tab。
+</div>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>DM → Colony 全流程</h2>
+
+<h3>3.1 校验 / 路由（不产生文件）</h3>
+<ul>
+<li>source 必须是 live session、<code>phase=independent</code>、未 <code>colony_spawned</code>。</li>
+<li><code>colony_id</code> 必须匹配 slug；软删除 colony 先 vacate；live 同名由路由 dedupe。</li>
+<li>目标 colony 目录必须不存在；queen loop 必须活着（否则 503）。</li>
+<li>Python 入口：<code>_create_colony_from_source</code>（<code>routes_sessions.py:250-430</code>）；Go：<code>CreateColonyFromSource</code>（<code>cli/loader_colony_fork.go:26-208</code>）。</li>
+</ul>
+
+<h3>3.2 磁盘产物（create + clone）</h3>
+<div class="tablewrap"><table><tr><th>产物</th><th>操作</th><th>说明</th></tr>
+<tr><td><code>&lt;colony&gt;/</code></td><td><b>create</b></td><td>全新 colony 根</td></tr>
+<tr><td><code>&lt;colony&gt;/tracker/tracker.db</code></td><td><b>create</b></td><td>先建；绝对路径写入 worker 的 <code>input_data.binding</code></td></tr>
+<tr><td><code>&lt;colony&gt;/worker.json</code></td><td><b>create / serialize</b></td><td><b>不是复制文件</b>；从源 queen 的实时工作面构建：工具名去掉 queen-only、skills/protocols、loop config、binding</td></tr>
+<tr><td><code>&lt;colony&gt;/profiles/&lt;name&gt;/worker.json</code></td><td><b>create</b></td><td>仅当 fork 请求携带 <code>worker_profiles</code>；当前 UI 不发送，可选</td></tr>
+<tr><td><code>&lt;colony&gt;/queens/&lt;q&gt;/sessions/&lt;newid&gt;/</code></td><td><b>create + clone</b></td><td>新 session id；目录内容由源 queen session <b>copytree</b> 而来</td></tr>
+<tr><td>新 session <code>meta.json</code></td><td><b>clone + rewrite</b></td><td>改写 <code>agent_path</code>、<code>agent_name</code>、<code>queen_id</code>、<code>forked_from</code>、<code>colony_fork</code>；清掉父会话带来的 spawn-lock 字段</td></tr>
+<tr><td><code>conversations/</code>（克隆目录内）</td><td><b>clone</b></td><td>完整复制，随后被压缩</td></tr>
+<tr><td><code>&lt;colony&gt;/seed_conversation/</code></td><td><b>clone</b></td><td>压缩后的 conversations（或压缩失败时原始转录）复制到这里，作为 worker 初始上下文</td></tr>
+<tr><td><code>&lt;colony&gt;/metadata.json</code></td><td><b>create</b></td><td><code>colony_id</code> / <code>queen_name</code> / <code>queen_session_id</code> / <code>source_session_id</code> / <code>workers</code> / 可选 profiles / <code>max_concurrent_workers</code></td></tr>
+<tr><td><code>&lt;colony&gt;/tools.json</code></td><td><b>copy content</b></td><td>Python 继承 queen 的 live MCP allowlist；Go DM fork 当前代码未见这一步（见 §7）</td></tr>
+<tr><td>源 DM <code>meta.json</code> 的 <code>agent_path/agent_name</code></td><td><b>modify</b></td><td>指回新 colony，供发现</td></tr>
+<tr><td>源 DM 的 <code>colony_spawned</code> / <code>spawned_colony_id</code> / <code>spawned_colony_at</code></td><td><b>modify（lock）</b></td><td>源 DM 被锁定；后续 <code>/chat</code> 被拒绝</td></tr>
+<tr><td>源 session 的 <code>binding</code> / <code>colony_id</code></td><td><b>modify</b></td><td>让源 queen 后续 tracker 调用指向新 colony DB</td></tr>
+</table></div>
+
+<h3>3.3 Compaction（不是 copy）</h3>
+<ul>
+<li>压缩的是<b>克隆出来的那份 queen 转录</b>，把 DM 中“如何决定建 colony”的长对话替换成一条带 <code>inherited_from</code> 的摘要。</li>
+<li>源 DM 的原始转录不被改写；源会话只是被锁定。</li>
+<li>LLM 调用有 180s 上限；失败/超时回退到原始转录，colony 仍可打开。</li>
+<li>Python：后台任务 + <code>compaction_status.json</code>，新会话加载时 <code>await_completion</code>；Go：先压缩并 await，再打开新会话。</li>
+<li>代码：Python <code>routes_execution.py:2050-2185</code>；Go <code>colony_fork_seed.go:187-360</code>。</li>
+</ul>
+
+<h3>3.4 新 colony session 与运行时（create）</h3>
+<ul>
+<li>新 session：<code>session_id = colony_session_id</code>，<code>queen_resume_from = 克隆的 session id</code>，<code>initial_phase = colony</code>，<code>initial_prompt</code> 来自弹窗的 goal/handover。</li>
+<li>启动 colony runtime/host；从 <code>triggers.json</code> 恢复触发器（fork 不复制触发器，所以通常为空）。</li>
+<li><b>worker 不是 fork 出来的</b>：这里只创建 colony 的 queen/执行环境；worker 在后续 <code>run_worker</code> 时按模板新建。</li>
+</ul>
+
+<h3>3.5 源会话收尾</h3>
+<ul>
+<li>锁源 DM（<code>colony_spawned</code> + spawn lock）。</li>
+<li>注入确认消息，唤醒源 queen：A 解阻塞 <code>suggest_colony</code>；B 只是多一条 synthetic 消息/收尾轮。</li>
+<li>发布 <code>COLONY_CREATED</code>，源 UI 显示新 colony 链接。</li>
+<li>返回新 colony session，前端导航过去。</li>
+</ul>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>操作分类总表</h2>
+<div class="tablewrap"><table><tr><th>类型</th><th>具体对象</th><th>说明</th></tr>
+<tr><td><b>Fork（逻辑）</b></td><td>整个“新 colony + 新 session 身份”</td><td>不是 OS fork；没有复制进程</td></tr>
+<tr><td><b>Clone / Copy</b></td><td>源 queen session 树、<code>seed_conversation</code>、Python 的 MCP allowlist、metadata 字段</td><td>文件级复制</td></tr>
+<tr><td><b>Create</b></td><td>colony 目录、tracker.db、worker.json、metadata.json、新 session id/记录、colony runtime/host、compaction marker、profiles（可选）</td><td>新工件</td></tr>
+<tr><td><b>Compaction</b></td><td>克隆转录的 LLM 摘要</td><td>不是复制；源转录不改</td></tr>
+<tr><td><b>Lock / Modify</b></td><td>源 DM spawn lock、session binding、meta 链接</td><td>改源会话状态</td></tr>
+<tr><td><b>不 fork / 不 clone</b></td><td>源进程/运行时、源 worker 实例、<code>triggers.json</code>、tracker 行数据、源原始转录</td><td>worker 实例等到 <code>run_worker</code> 才新建</td></tr>
+</table></div>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>哪些明确不复制</h2>
+<div class="tablewrap"><table><tr><th>对象</th><th>为什么不复制</th></tr>
+<tr><td><code>triggers.json</code></td><td>fork 不为新 colony 继承触发器；新 colony 从空开始，后续由 <code>set_trigger</code> 创建</td></tr>
+<tr><td>tracker 行数据</td><td><code>tracker.db</code> 是新建的；源 colony/DM 的账本不会带过去</td></tr>
+<tr><td>源 worker 实例 / AgentLoop</td><td>worker 不是 fork 出来的；后续 <code>run_worker</code> 才按模板新建</td></tr>
+<tr><td>源进程 / 运行时对象</td><td>这是逻辑 fork，不是 OS 进程 fork</td></tr>
+<tr><td>源 DM 的原始转录</td><td>只有克隆出来的一份被 compaction；源转录保持原样但被锁定</td></tr>
+</table></div>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>Colony → sibling colony：另一条路径</h2>
+<p>Colony session 里再次 Create Colony，走的是 <b>lean handoff</b>，不是 DM fork：</p>
+<div class="tablewrap"><table><tr><th>步骤 / 产物</th><th>操作</th></tr>
+<tr><td>新 colony 目录、tracker.db、worker.json、metadata.json</td><td><b>create</b></td></tr>
+<tr><td>新 queen session 目录</td><td><b>create</b>；只写 handoff brief，<b>不 clone 源会话</b></td></tr>
+<tr><td>goal + tasks</td><td><b>seed/create</b>：直接写进新 colony 的 <code>tasks.json</code></td></tr>
+<tr><td>MCP allowlist</td><td><b>copy content</b>（<code>colonySiblingInheritMCPAllowlist</code>）</td></tr>
+<tr><td>源会话转录</td><td><b>不复制、不压缩</b></td></tr>
+<tr><td>源 colony</td><td><b>不锁、不关</b>；pivot 清空后可再次发起</td></tr>
+<tr><td>新 session</td><td><b>create</b>，标 <code>fork_kickoff_pending</code>，防止 synthetic kickoff 立刻再 pivot</td></tr>
+</table></div>
+<div class="callout info">
+前提是源 colony 有 <code>session.pending_colony_pivot</code>（由 <code>task_create(new_colony=true)</code> 的 framework intercept 生成）；否则 POST 带 <code>source_session_id</code> 会返回 <b>409</b>。源 colony 本身不会被“升级”或变成另一个 colony。
+</div>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>Python / Go 顺序与 parity 差异</h2>
+<div class="tablewrap"><table><tr><th>面</th><th>Python</th><th>Go</th></tr>
+<tr><td>compaction 时机</td><td>fork 返回前调度后台任务；新会话加载时 <code>await_completion</code></td><td>先压缩并 await（180s 上限），再创建 session</td></tr>
+<tr><td>源锁时机</td><td>路由在 fork 后、创建新 session 前锁源</td><td>新 session 创建成功后再锁源</td></tr>
+<tr><td>失败清理</td><td>源可能已锁；colony 目录保留（需单独核查）</td><td>创建/启动失败时 <code>os.RemoveAll(colonyPath)</code>，不锁源</td></tr>
+<tr><td>tools.json 继承</td><td>fork 明确继承 queen live allowlist</td><td>DM fork 当前代码未见该写入；sibling 路径有 <code>colonySiblingInheritMCPAllowlist</code></td></tr>
+<tr><td>session 恢复</td><td><code>create_session(queen_resume_from=克隆 id)</code></td><td><code>CreateSessionParams.QueenResumeFrom</code> + 校验 session id 一致</td></tr>
+</table></div>
+<p class="sub">以上是顺序/接线差异，不改变“fork + clone + compaction + lock”的总体语义；细节以 <code>package-consistency-report-20261126.html</code> 的验证缺口登记为准。</p>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>代码地图</h2>
+<div class="tablewrap"><table><tr><th>环节</th><th>Python</th><th>Go</th></tr>
+<tr><td>Create Colony 路由</td><td><code>server/routes_sessions.py:250-430</code></td><td><code>server/routes_session_create.go:135-270</code></td></tr>
+<tr><td>fork 实现</td><td><code>server/routes_execution.py:1804-2320</code></td><td><code>cli/loader_colony_fork.go:26-208</code>；<code>cli/colony_worker_definition.go:39-100</code></td></tr>
+<tr><td>worker.json 生成</td><td><code>agents/queen/worker_definition.py:292</code>（build_meta）</td><td><code>internal/colony/worker_definition.go</code>（BuildMeta）</td></tr>
+<tr><td>session 克隆</td><td><code>shutil.copytree</code>（routes_execution.py:2045）</td><td><code>cli/colony_fork_seed.go:76-95,137+</code>（copyTreeMerge）</td></tr>
+<tr><td>压缩</td><td><code>routes_execution.py:2050-2185</code></td><td><code>cli/colony_fork_seed.go:187-360</code></td></tr>
+<tr><td>源锁</td><td><code>routes_execution.py:1094</code>（persist_colony_spawn_lock）</td><td><code>colonyForkLockSource</code>（loader_colony_fork.go:210+）</td></tr>
+<tr><td>唤醒 / 事件</td><td><code>routes_sessions.py:891</code>；<code>COLONY_CREATED</code></td><td><code>colonyForkAnnounceSource</code>（loader_colony_fork.go:238+）</td></tr>
+<tr><td>colony → sibling</td><td><code>routes_sessions.py:494-790</code></td><td><code>cli/colony_pivot_lean.go:39-160</code></td></tr>
+<tr><td>suggest_colony 拦截</td><td><code>agent_loop/agent_loop.py:5076-5175</code></td><td><code>agentloop/colony_dispatch.go:145-210</code></td></tr>
+<tr><td>new_colony 拦截</td><td><code>agent_loop/agent_loop.py:5178-5260</code></td><td><code>agentloop/colony_dispatch.go</code>（interceptNewColonyPivot）</td></tr>
+</table></div>
+</section>
+
+<footer>
+手写参考页 v1 · 2026-11-26 · 事实源：<code>core/framework/server/{routes_sessions,routes_execution,session_manager}.py</code>、<code>core/framework/agent_loop/agent_loop.py</code>、<code>core/framework/agents/queen/worker_definition.py</code>；Go <code>go_hive/go-hive/internal/{cli,server,agentloop,colony}/*.go</code>。<br>
+相关：<a href="colony-worker-construction.html">colony-worker-construction.html</a> · <a href="worker-profiles.html">worker-profiles.html</a> · <a href="queen-dm-session-lifecycle.html">queen-dm-session-lifecycle.html</a>（DM 创建/fork/retire） · <a href="package-consistency-report-20261126.html">package-consistency-report-20261126.html</a> · <a href="queen-worker-tools.html">queen-worker-tools.html</a>。
+</footer>
+
+</div>
+</body></html>

@@ -25,6 +25,7 @@ func writeAstFixture(t *testing.T, root string) {
 	write("lib/lib.go", "package lib\n\nfunc Run() {}\n")
 }
 
+// Parity-exempt: Go-only post-1.0 ast_analyze adapter; no Python counterpart.
 func TestAstAnalyzeToolDefinition(t *testing.T) {
 	def := AstAnalyzeToolDef()
 	if def.Name != ToolAstAnalyze {
@@ -40,6 +41,7 @@ func TestAstAnalyzeToolDefinition(t *testing.T) {
 	}
 }
 
+// Parity-exempt: Go-only post-1.0 ast_analyze adapter; no Python counterpart.
 func TestAstAnalyzeHandlerExecute(t *testing.T) {
 	root := t.TempDir()
 	home := t.TempDir()
@@ -100,6 +102,7 @@ func TestAstAnalyzeHandlerExecute(t *testing.T) {
 	}
 }
 
+// Parity-exempt: Go-only post-1.0 ast_analyze adapter; no Python counterpart.
 func TestAstAnalyzeConfigGate(t *testing.T) {
 	home := t.TempDir()
 	if !AstAnalyzeEnabled(home) {

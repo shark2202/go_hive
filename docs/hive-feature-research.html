@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive 特性调研总览 · 控制平面 / 无人值守 / 联邦 / 资产</title>
+<style>
+  :root{
+    --bg:#f7f7f4; --panel:#ffffff; --ink:#1d2327; --muted:#5c6670;
+    --line:#d9ddd8; --accent:#9a4d00; --accent2:#245c73; --code:#f0f1ee;
+    --ok:#1d6b3a; --warn:#8a5a00; --bad:#8b2b2b; --design:#5b4b8a;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;font-size:15px}
+  header{background:linear-gradient(135deg,#20262b,#2f3a40 55%,#5a3a1c);color:#fff;padding:42px 28px 34px}
+  header .wrap{max-width:1120px;margin:0 auto}
+  header h1{margin:0 0 8px;font-size:30px;letter-spacing:.2px}
+  header p{margin:6px 0;color:#d8ddd9;max-width:900px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .badge{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:4px 9px;border-radius:999px}
+  main{max-width:1120px;margin:0 auto;padding:26px 22px 70px}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+  h2{font-size:22px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+  h3{font-size:17px;margin:22px 0 8px;color:#2b343b}
+  h4{font-size:15px;margin:16px 0 6px}
+  p{margin:8px 0}
+  a{color:var(--accent2);text-decoration:none;border-bottom:1px solid #b9d0d8}
+  a:hover{color:var(--accent)}
+  code{font-family:var(--mono);background:var(--code);padding:1px 5px;border-radius:4px;font-size:13px}
+  pre{background:#20262b;color:#e9ece8;padding:14px 16px;border-radius:8px;overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.5}
+  pre code{background:none;color:inherit;padding:0}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+  th{background:#eef0ec;font-weight:600}
+  tr:nth-child(even) td{background:#fbfbf9}
+  .muted{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+  .toc a{display:block;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfbf9;border-bottom:1px solid var(--line);font-size:14px}
+  .toc a:hover{background:#f3f0e8}
+  .note{border-left:4px solid var(--accent);background:#fbf6ec;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+  .warn{border-left:4px solid var(--warn);background:#fbf6e8;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+  .danger{border-left:4px solid var(--bad);background:#fbefef;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+  .ok{color:var(--ok);font-weight:600}
+  .partial{color:var(--warn);font-weight:600}
+  .design{color:var(--design);font-weight:600}
+  .missing{color:var(--bad);font-weight:600}
+  .tag{font-family:var(--mono);font-size:12px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:#f3f4f1;color:var(--muted)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:820px){.two{grid-template-columns:1fr}header h1{font-size:24px}}
+  footer{max-width:1120px;margin:0 auto;padding:0 22px 50px;color:var(--muted);font-size:13px}
+  hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+  .anchor{scroll-margin-top:18px}
+  .kv{font-family:var(--mono);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Hive 特性调研总览</h1>
+    <p>控制平面 · 无人值守 · 入口/联邦 · 记忆/自我 · 学习资产 · 代码智能 · Tracker/Report</p>
+    <p>为 <strong>pi_hive（pi-agent 内核 + 终端 TUI）</strong> 的移植做的事实底稿。不是 Hive 官方文档；所有结论标注证据级别与状态。</p>
+    <div class="badges">
+      <span class="badge">snapshot 2026-11-25</span>
+      <span class="badge">Python Hive 1.0.15</span>
+      <span class="badge">go_hive HEAD f293fa108 / audit 5486a5fab</span>
+      <span class="badge">pi-agent-core 1.5.2</span>
+      <span class="badge">pi-coding-agent 1.5.2</span>
+      <span class="badge">plan A+ = daemon + extension</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <h2>0. 读法与状态图例</h2>
+  <p>本页是 <strong>总览 + 索引</strong>。每个主题的完整细节在
+    <a href="../../pi_hive/hive_docs/README.md">pi_hive/hive_docs</a> 的 Markdown 分册里；
+    本页保留可复用的关键表、数字、状态与决策。</p>
+  <table>
+    <tr><th>标记</th><th>含义</th></tr>
+    <tr><td><span class="ok">✅</span></td><td>已实现，且有代码/测试或真实路径证据</td></tr>
+    <tr><td><span class="partial">🟡</span></td><td>已实现但语义更窄，或只在一部分角色/传输上验证</td></tr>
+    <tr><td><span class="design">⬜</span></td><td>design-only / 未实现</td></tr>
+    <tr><td><span class="missing">➖</span></td><td>明确不在范围</td></tr>
+    <tr><td><span class="partial">⚠️</span></td><td>文档与代码冲突，或验证边界未覆盖</td></tr>
+  </table>
+  <div class="note">
+    <strong>证据优先级：</strong>更新的专项审计 &gt; 代码 + 测试 &gt; 生成的参考页 &gt; 较早的架构页/对齐报告。
+    文档漂移清单见 §18。
+  </div>
+  <h3>目录</h3>
+  <div class="grid toc">
+    <a href="#findings">1. 一页结论</a>
+    <a href="#control">2. 控制平面</a>
+    <a href="#budget">3. Budget</a>
+    <a href="#park">4. Park</a>
+    <a href="#reminder">5. Reminder</a>
+    <a href="#guards">6. Guards / Sentinel</a>
+    <a href="#unattended">7. 无人值守 / Trigger / Webhook</a>
+    <a href="#channels">8. Channels</a>
+    <a href="#queenmail">9. Queen Mail</a>
+    <a href="#stall">10. Stall Check / judge</a>
+    <a href="#memory">11. Memory + Soul</a>
+    <a href="#assets">12. Learning Assets</a>
+    <a href="#codeintel">13. Code Intelligence（ast_grep / LSP）</a>
+    <a href="#tracker">14. Tracker / Report</a>
+    <a href="#kernel">15. pi-agent 内核 + TUI</a>
+    <a href="#gaps">16. pi_hive 差距</a>
+    <a href="#roadmap">17. 路线图与验收</a>
+    <a href="#sources">18. 来源与文档漂移</a>
+  </div>
+</section>
+
+<section id="findings" class="anchor">
+  <h2>1. 一页结论</h2>
+  <ol>
+    <li><strong>Hive 只有一个执行原语：AgentLoop。</strong>Queen 是一个 loop；每个 Worker 是同一 loop 的克隆（不同 prompt、工具子集、预算）。没有 graph/node/edge。</li>
+    <li><strong>控制平面不是功能：</strong>Reminder 解决失忆，Budget 解决失控，Park 解决失联，Supervisor 解决“停下后没人管”。</li>
+    <li><strong>Reminder = 15 source / 9 point / 按角色注册：</strong>chat queen 13+Sentinel，worker 4，colony overseer 6；有 cap/cooldown，单写者 drain，异常 fail-open。</li>
+    <li><strong>Park = 11 reason / 3 类</strong>（external_wait / silent_park / broken）；<code>pending_input</code> 是冷启动唯一真相；<code>user_stopped</code> 优先级最高。</li>
+    <li><strong>Budget = 5 层：</strong>迭代 / 工具 / 上下文 / 时间流 / 成本容量。软检查点 steer，硬停止损，grace 收尾；超额调用返回非错误中性结果。</li>
+    <li><strong>看门狗必须分开：</strong>stream stall、n-gram、worker text-only、doom loop、stall_check、Sentinel；不要都叫 nudge。</li>
+    <li><strong>入口最终都汇成一次输入：</strong>dashboard / trigger / webhook / channel / sentinel reply / queen mail / LAN mail。真实输入清 <code>user_stopped</code> 与 park。</li>
+    <li><strong>无人值守没有魔法：</strong>Hive 靠 <code>serve/open --colony X</code> 显式预加载 + resume；没有全局扫描；崩溃恢复靠 parts/cursor 写穿、悬空 tool call 修复、pending_input 保留。</li>
+    <li><strong>Channel 是 host/plugin 边界：</strong>宿主 6 个会话方法 + 5 种输出；插件拥有平台连接与 conversation→session 映射；输出 at-most-once、两级 256 队列、drop-oldest、seq 缺口。</li>
+    <li><strong>Memory/Soul 是文件 + 反思 + 召回 + 证据：</strong>不是向量库；Memory 让 queen 不失忆，Soul 让她有连续性。</li>
+    <li><strong>Learning Assets 有变异、有遗传、没有选择：</strong>是漂变，不是进化；要补的是发现、版本、使用计数、显式退休。</li>
+    <li><strong>TUI-only 可行：</strong>Pi 的 TUI 就是 <code>@earendil-works/pi-tui</code>；复用同一套组件/主题/键位；最大化无人值守需要 daemon + extension，而不是纯 extension。</li>
+  </ol>
+</section>
+
+<section id="control" class="anchor">
+  <h2>2. 控制平面：Reminder × Budget × Park × Supervisor</h2>
+  <pre><code>AgentLoop park 状态
+  → Signals + ParkContext
+  → ReminderHub（IDLE_TICK，5–60s tick）
+  → EscalationSource（Sentinel 与 park 的缝）
+       ├─ 确定性：broken / HardBlocker → blocker
+       ├─ 预算：nudge_count ≥ max_nudges → heartbeat
+       ├─ loop breaker：turn_done + 无任务 + 已 nudge → heartbeat
+       └─ 模糊 → classifier（一次 LLM）
+  → progress：Reminder → loop 继续
+  → blocker/heartbeat/done：Manager → Notifier → 人</code></pre>
+  <table>
+    <tr><th>机制</th><th>回答</th><th>是什么</th><th>不是什么</th></tr>
+    <tr><td>Reminder</td><td>这一轮它该知道什么</td><td>source 在生命周期点产出 body，合并成一个 <code>&lt;system-reminder&gt;</code></td><td>不是 system prompt；不是普通用户消息</td></tr>
+    <tr><td>Nudge</td><td>该不该催它行动</td><td>reminder 中“带行动推力”的子集</td><td>不是独立类型；有 cap/cooldown/energize</td></tr>
+    <tr><td>Budget</td><td>还能花多少</td><td>软 steer / 硬停 / grace 收尾</td><td>不是模型可自行放宽的建议</td></tr>
+    <tr><td>Park</td><td>为什么停、等谁</td><td>持久状态：reason + activity + pending_input</td><td>不是一条消息</td></tr>
+    <tr><td>Supervisor</td><td>停下后谁来管</td><td>idle_nudge / Sentinel / stream_stall / stall_check / worker_stall / doom</td><td>不是 ReminderHub 的一部分</td></tr>
+  </table>
+  <h3>八条不变量</h3>
+  <ol>
+    <li>Reminder 在用户消息之前；所有 body 合并成一个块；无 source 时安静退化。</li>
+    <li>Source 异常隔离：render/applies_to 抛错只跳过该 source。</li>
+    <li>单写者：ticker/post 只进 pending，loop 在迭代边界 drain。</li>
+    <li>每用户回复周期重置 caps；<code>user_stopped</code> 最高；external_wait/silent_park 永不打扰。</li>
+    <li>Park 是持久状态，不是内存 flag；<code>pending_input</code> 是冷启动唯一真相。</li>
+    <li>先软后硬；lifetime 给 grace 收尾。</li>
+    <li>自适应预算只降不升，有 floor / max-guard / dispersion guard。</li>
+    <li>看门狗分层：stream stall 治传输；stall_check 治言行；worker_stall 治 turn；doom 治重复；Sentinel 负责升级。</li>
+  </ol>
+</section>
+
+<section id="budget" class="anchor">
+  <h2>3. Budget：五层确定性预算</h2>
+  <table>
+    <tr><th>字段</th><th>Queen DM</th><th>Colony Queen</th><th>Worker</th><th>通用默认</th></tr>
+    <tr><td><code>max_iterations</code></td><td>999999</td><td>999999</td><td><strong>3</strong></td><td>50</td></tr>
+    <tr><td><code>grace_iterations</code></td><td>0</td><td>0</td><td><strong>1</strong></td><td>0</td></tr>
+    <tr><td><code>tool_call_budget</code>（每 turn 软）</td><td>30</td><td>50</td><td>30</td><td>30</td></tr>
+    <tr><td><code>tool_call_hard_multiple</code></td><td>5</td><td>10</td><td>3</td><td>5</td></tr>
+    <tr><td>绝对硬停</td><td>150</td><td>500</td><td><strong>90</strong></td><td>50</td></tr>
+    <tr><td><code>tool_call_lifetime_budget</code></td><td>0（关）</td><td>0（关）</td><td><strong>200</strong></td><td>0</td></tr>
+    <tr><td><code>max_context_tokens</code></td><td>180k</td><td>180k</td><td>180k</td><td>180k</td></tr>
+    <tr><td><code>max_tool_result_chars</code></td><td>30k</td><td>30k</td><td>30k</td><td>30k</td></tr>
+  </table>
+  <h3>语义</h3>
+  <ul>
+    <li><strong>软检查点：</strong>每 budget 的整数倍、严格低于 hard，发提醒；只 steer，不停。</li>
+    <li><strong>每 turn 硬停：</strong>执行数恰好达到 budget×multiple 后停止派发；超额调用返回非错误中性结果；退出本 turn，下一 turn 重新给预算。</li>
+    <li><strong>lifetime：</strong>累计到 200 → 下一 turn grace；只允许 <code>report_to_parent / tracker_upsert / task_update</code>。</li>
+    <li><strong>上下文：</strong>触发公式 <code>max_context − (8000 + 0.4×max_context)</code>；180k 约 100k（56%）；摘要失败不删会话。</li>
+    <li><strong>时间/流：</strong>工具 60s（browser 180s）；TTFT 600s、inter-event 120s；流重试 5 次、2–60s；continue-nudge ≤3/turn。</li>
+    <li><strong>成本/容量：</strong>Go-only <code>HIVE_SESSION_COST_LIMIT_USD</code>；并发默认 4；rate limit 未配置即 no-op。</li>
+    <li><strong>自适应 colony：</strong>只降不升；样本 success、非 budget_limited、非 pinned；nominal = max(2×median, 1.25×max_success)，clamp [30, 200]。</li>
+  </ul>
+  <p class="muted">完整细节：<a href="../../pi_hive/hive_docs/03-budget.md">03-budget.md</a></p>
+</section>
+
+<section id="park" class="anchor">
+  <h2>4. Park：11 个 reason / 3 类状态</h2>
+  <table>
+    <tr><th>类</th><th>reason</th><th>Supervisor 行为</th></tr>
+    <tr><td>external_wait</td><td><code>ask_user</code> / <code>credential_form</code> / <code>colony_suggestion</code> / <code>awaiting_queen</code></td><td>合法等待，永不 nudge；等对方回应</td></tr>
+    <tr><td>silent_park</td><td><code>turn_done</code> / <code>user_stopped</code> / <code>cold_interrupted</code></td><td>不自动恢复；等真实用户消息</td></tr>
+    <tr><td>broken</td><td><code>llm_error</code> / <code>empty_responses</code> / <code>doom_loop</code></td><td>短预算 30s 快速重试；仍失败则停</td></tr>
+    <tr><td>unknown</td><td>无 reason 的 questionless park</td><td>按 awaiting 预算，只问一次</td></tr>
+  </table>
+  <h3>Idle 闸门顺序</h3>
+  <pre><code>user_stopped → external_wait → silent_park → broken/awaiting 预算 → turn_done_idle</code></pre>
+  <h3>持久化</h3>
+  <p><code>park_reason / parked_at / activity / pending_input / user_stopped / tool_calls_used / recent_tool_fingerprints</code>。
+    醒来时若 <code>pending_input</code> 仍在且没有新输入 → 重新等待，不重复弹问题。
+    Queen 中途崩溃 → <code>cold_interrupted</code>，不静默续跑；worker 只恢复 queued/running。
+    悬空 tool call 修复为 <code>ERROR: Tool execution was interrupted.</code></p>
+  <p class="muted">完整细节：<a href="../../pi_hive/hive_docs/04-park.md">04-park.md</a></p>
+</section>
+
+<section id="reminder" class="anchor">
+  <h2>5. Reminder：15 source / 9 point / 角色矩阵</h2>
+  <table>
+    <tr><th>#</th><th>source</th><th>points</th><th>角色</th></tr>
+    <tr><td>1</td><td><code>tasks</code></td><td>START / PROMPT / TOOL / POST_COMPACT / STOP</td><td>有 task 写工具的 agent</td></tr>
+    <tr><td>2</td><td><code>colony_parallel</code></td><td>POST_TOOL_USE</td><td>colony queen</td></tr>
+    <tr><td>3</td><td><code>active_workers</code></td><td>USER_PROMPT_SUBMIT</td><td>queen</td></tr>
+    <tr><td>4</td><td><code>past_conversations</code></td><td>START / PROMPT</td><td>queen + recall provider</td></tr>
+    <tr><td>5</td><td><code>memory_recall</code></td><td>START / PROMPT / POST_COMPACT</td><td>queen + recall provider</td></tr>
+    <tr><td>6</td><td><code>memory_index</code></td><td>START / PROMPT / POST_COMPACT</td><td>queen + index provider</td></tr>
+    <tr><td>7</td><td><code>turn_context</code></td><td>START / PROMPT</td><td>queen + provider</td></tr>
+    <tr><td>8</td><td><code>searchable_tools</code></td><td>START / PROMPT / TOOL / POST_COMPACT</td><td>queen / tiered worker</td></tr>
+    <tr><td>9</td><td><code>skills_catalog</code></td><td>同上</td><td>queen</td></tr>
+    <tr><td>10</td><td><code>tracker_snapshot</code></td><td>POST_TOOL_USE</td><td>queen + colony</td></tr>
+    <tr><td>11</td><td><code>worker_tracker_snapshot</code></td><td>POST_TOOL_USE</td><td><strong>worker</strong> + colony</td></tr>
+    <tr><td>12</td><td><code>colony_worker_snapshot</code></td><td>TOOL_BUDGET_CHECKPOINT</td><td>queen + colony</td></tr>
+    <tr><td>13</td><td><code>idle_nudge</code></td><td>IDLE_TICK</td><td>所有 agent</td></tr>
+    <tr><td>14</td><td><code>sentinel_escalation</code></td><td>IDLE_TICK</td><td>colony queen + opt-in</td></tr>
+    <tr><td>15</td><td><code>stream_stall</code></td><td>STREAM_STALLED</td><td>所有 agent</td></tr>
+  </table>
+  <h3>角色注册</h3>
+  <table>
+    <tr><th>角色</th><th>source 数</th><th>说明</th></tr>
+    <tr><td>chat queen</td><td>13 + Sentinel = 14</td><td>含 memory/past/turn context/searchable tools</td></tr>
+    <tr><td>worker</td><td>4</td><td>tasks / worker_tracker / idle / stream_stall</td></tr>
+    <tr><td>colony overseer</td><td>6</td><td>colony_parallel / active_workers / tracker / fleet / tasks / stream_stall；无 idle ticker</td></tr>
+  </table>
+  <p><strong>纪律：</strong>合并一个 <code>&lt;system-reminder&gt;</code>；放在用户消息前；source 有 cap/cooldown；只在真实用户输入 reset；external_wait/silent_park 不打扰；Sentinel 开启时 colony queen 的 IdleNudge 让位。</p>
+  <p class="muted">完整细节：<a href="../../pi_hive/hive_docs/05-reminders.md">05-reminders.md</a></p>
+</section>
+
+<section id="guards" class="anchor">
+  <h2>6. Guards / Sentinel</h2>
+  <table>
+    <tr><th>守卫</th><th>检测</th><th>动作</th><th>与 Sentinel 的区别</th></tr>
+    <tr><td>stream stall</td><td>TTFT 600s / inter-event 120s</td><td>取消流 → continue-nudge → 重跑同一 inner turn，≤3/turn</td><td>只在流活跃；不找人</td></tr>
+    <tr><td>n-gram stall</td><td>最近 3 条回复 bigram Jaccard ≥0.85</td><td>turn 失败 / park</td><td>纯函数；不管停车</td></tr>
+    <tr><td>doom loop</td><td><code>(tool, canonical args)</code> 重复</td><td>warn / escalate / park；breaker 阻断</td><td>确定性、早于 Sentinel</td></tr>
+    <tr><td>worker text-only</td><td>连续 text-only turn</td><td>parallel worker 合成 failed report；legacy 升级</td><td>worker-only</td></tr>
+    <tr><td>stall_check</td><td>judge 判断“说了没做”，p≥0.5</td><td>注入一次提醒</td><td>queen-only、turn_done、默认关</td></tr>
+    <tr><td>Sentinel</td><td>IDLE_TICK + park signals</td><td>nudge / escalate / done</td><td>唯一能通知人并持久化回复路由</td></tr>
+  </table>
+  <h3>Sentinel 决策</h3>
+  <table>
+    <tr><th>条件</th><th>结果</th></tr>
+    <tr><td>无 goal 且无 open tasks</td><td>不做</td></tr>
+    <tr><td>broken / HardBlocker</td><td><code>blocker</code>，不调 LLM</td></tr>
+    <tr><td>nudge ≥ 5</td><td><code>heartbeat</code></td></tr>
+    <tr><td><code>turn_done</code> + 无任务 + 已 nudge</td><td><code>heartbeat</code>（loop breaker）</td></tr>
+    <tr><td>classifier errored</td><td>no-op，下窗口重试</td></tr>
+    <tr><td>needs_human</td><td><code>blocker</code></td></tr>
+    <tr><td>done</td><td><code>done</code></td></tr>
+    <tr><td>continue</td><td><code>progress</code> → nudge</td></tr>
+  </table>
+  <p><strong>Sentinel 的真实缺口：</strong>ParkContext best-effort；LLM 失败静默；tick 驱动会漏短停车；held/nudge_count 只在内存；ParkReason 映射固定；reply 不跟随后继；UI 只靠 SSE 连接数；Go cold restore 不支持；Slack 入站无 dialer；出站无持久队列；真实投递未验证。</p>
+  <p class="muted">完整细节：<a href="../../pi_hive/hive_docs/06-guards-supervisors.md">06</a> / <a href="../../pi_hive/hive_docs/18-sentinel.md">18-sentinel.md</a></p>
+</section>
+
+<section id="unattended" class="anchor">
+  <h2>7. 无人值守 / Trigger / Webhook</h2>
+  <h3>Trigger</h3>
+  <pre><code>{
+  "id": "nightly",
+  "type": "interval|cron|webhook",
+  "interval_minutes": 60,
+  "cron": "0 9 * * *",
+  "webhook": {"path": "/hooks/nightly", "methods": ["POST"], "secret": "..."},
+  "task": "Run the nightly review.",
+  "enabled": true,
+  "last_fired_at": "...",
+  "next_due_at": "..."
+}</code></pre>
+  <ul>
+    <li>注入格式：<code>[TRIGGER: type/id]</code> + task + JSON payload，作为 user message（<code>is_trigger</code>）。</li>
+    <li>多个 pending trigger 合并成一条，FIFO。</li>
+    <li>missed-fire：Hive 实际静默丢弃；pi_hive 建议 <code>fire_latest_once</code>，每个只补一次。</li>
+    <li>幂等：Hive 没有；建议 <code>X-Hive-Delivery</code> + 先落 pending 再 202。</li>
+    <li>HMAC：代码支持 <code>X-Hub-Signature-256</code>，但 Hive 的 set_trigger 从不设置 secret；复刻要真正启用。</li>
+  </ul>
+  <h3>启动 / 24×7</h3>
+  <p>Hive <strong>没有全局扫描</strong>；靠 <code>hive open --colony X</code> / <code>hive serve --colony X</code>
+    显式预加载并 resume。崩溃恢复靠 parts/cursor 写穿、悬空 tool call 修复、pending_input 保留；
+    冷恢复不自动开 turn，等真实用户消息。</p>
+  <div class="warn"><strong>最大化无人值守需要 daemon：</strong>纯 pi extension 依附于打开的 TUI；TUI 一关就停。
+    A+ = headless daemon + extension TUI。</div>
+  <p class="muted">完整细节：<a href="../../pi_hive/hive_docs/07-unattended-ingress.md">07-unattended-ingress.md</a> / <a href="../../pi_hive/hive_docs/16-max-unattended.md">16-max-unattended.md</a></p>
+</section>
+
+<section id="channels" class="anchor">
+  <h2>8. Channels：host / plugin 边界</h2>
+  <table>
+    <tr><th>方法</th><th>语义</th></tr>
+    <tr><td><code>open_session</code></td><td>恢复/跟随后继/新建 independent queen；claim；title</td></tr>
+    <tr><td><code>send</code></td><td>恢复/跟随后继；拒绝 colony-locked；图片 base64；display_text/correlation_id</td></tr>
+    <tr><td><code>subscribe</code></td><td>同会话重复订阅替换旧；返回 subscription_id</td></tr>
+    <tr><td><code>unsubscribe</code></td><td>未知 id 幂等</td></tr>
+    <tr><td><code>set_title</code></td><td>空标题清除；source=user</td></tr>
+    <tr><td><code>judge</code></td><td>概率 0..1 或 null；每次一次 vendor 请求</td></tr>
+  </table>
+  <h3>五种输出</h3>
+  <p><code>message</code> / <code>question</code> / <code>error</code> / <code>files</code> / <code>idle</code>；
+    <code>question</code> 的 text 为空，下一次 send 就是回答；每个 input_requested 最后总是 idle；
+    同会话重复订阅替换旧；输出每订阅 FIFO。</p>
+  <h3>背压 / 交付</h3>
+  <ul>
+    <li>两级 256 队列（backend + host），满则丢最旧；seq 从 1，缺口是唯一丢帧信号。</li>
+    <li>at-most-once；没有 ack/replay/cursor/inbox；重连 = open_session + subscribe。</li>
+    <li>send 不按会话串行；插件自己排队。</li>
+    <li>插件拥有 conversation→session 映射；宿主没有 conversation 注册表。</li>
+    <li>colony-locked 会话拒绝；channel 只处理 queen DM。</li>
+  </ul>
+  <p class="muted">完整细节：<a href="../../pi_hive/hive_docs/08-channels.md">08-channels.md</a></p>
+</section>
+
+<section id="queenmail" class="anchor">
+  <h2>9. Queen Mail</h2>
+  <p><strong>异步信件：</strong><code>message_queen</code> 立即返回 <code>{sent,to,depth}</code>；每个
+    <code>(收信 queen, 写信 queen)</code> 一个持久线程会话；收信 queen 在线程里直接回答，回答自动回传。</p>
+  <table>
+    <tr><th>项</th><th>语义</th></tr>
+    <tr><td>线程</td><td>channel=<code>queens</code>，peer/reply_to/queen_id/title；真实会话，memory/soul 生效</td></tr>
+    <tr><td>信件格式</td><td><code>[Name(id)]: text</code>；正文里的 <code>]:</code> 被拆开防冒充</td></tr>
+    <tr><td>深度</td><td>每封信/回复比它回应的深一跳；max_depth 默认 8；超限拒绝/丢弃并审计</td></tr>
+    <tr><td>日限</td><td>每 queen 每天 100 封；回复不计数；失败释放配额</td></tr>
+    <tr><td>审计</td><td><code>queens/mail.jsonl</code>：id/at/kind/from/to/sessions/caused_by/depth/chars/dropped；不写正文</td></tr>
+    <tr><td>回复收集</td><td>6 类事件；questions → <code>(She asks:) ...</code>；错误 → <code>(Her reply failed: ...)</code>；attach_file → files</td></tr>
+    <tr><td>恢复</td><td>写信人会话停止 → 恢复再投递；失败 dropped=unavailable</td></tr>
+  </table>
+  <h3>Claude Code / LAN / WAN</h3>
+  <ul>
+    <li>Claude Code queen：MCP stdio + HMAC token + HTTP routes + <code>claude -p</code> runner；MVP 可后置。</li>
+    <li>LAN peers：UDP 组播 + 组密钥 proof + ed25519 + HTTPS；三级地址；max_hops=4；设计。</li>
+    <li>WAN peers：公网 A + NAT B/C/D；A 必须 rendezvous + relay + mailbox；独立 <code>peer_hub</code>/<code>wan_peers</code>；design-only。</li>
+  </ul>
+  <p class="muted">完整细节：<a href="../../pi_hive/hive_docs/14-queen-mail.md">14-queen-mail.md</a> / <a href="../../pi_hive/hive_docs/19-wan-peers.md">19-wan-peers.md</a></p>
+</section>
+
+<section id="stall" class="anchor">
+  <h2>10. Stall Check / judge</h2>
+  <p><strong>judge 槽</strong>只回答“是”的概率；<strong>stall check</strong> 是它的第一个消费者：
+    queen 在 <code>turn_done</code> 说“马上做/我来改”，但本轮没有调用任何工具 → 概率过阈值 → 注入一条提醒。</p>
+  <table>
+    <tr><th>项</th><th>值</th></tr>
+    <tr><td>judge 协议</td><td><code>typesafe</code> → POST <code>{api_base}/systemone</code>；取 <code>answers.answer.noul</code>；20s 超时</td></tr>
+    <tr><td>阈值</td><td>默认 0.5；p≥threshold 才提醒</td></tr>
+    <tr><td>范围</td><td>只 queen；只 <code>turn_done</code>；每条用户消息最多一次判定/一次提醒</td></tr>
+    <tr><td>默认</td><td>关闭；<code>HIVE_STALL_CHECK</code> 覆盖配置；每回合读取</td></tr>
+    <tr><td>失败</td><td>judge 不可用/超时/坏 JSON → no-op，不影响回合</td></tr>
+    <tr><td>实测</td><td>说而不做 p=0.936；阈值间 p=0.672；有工具 p=0.021；真实 judge 确定性；state 键序会影响 p</td></tr>
+  </table>
+  <p><strong>pi extension 映射：</strong><code>input</code> 记录用户；<code>message_update</code> 记录 reply/reasoning；
+    <code>tool_execution_start</code> 记录工具；<code>agent_before_settle</code> 判定并返回
+    <code>custom_message + continue:true</code>（只一次）。不要用 <code>agent_settled</code> 做事后补偿。</p>
+  <p class="muted">完整细节：<a href="../../pi_hive/hive_docs/15-stall-check.md">15-stall-check.md</a></p>
+</section>
+
+<section id="memory" class="anchor">
+  <h2>11. Memory + Soul</h2>
+  <h3>Memory 五层</h3>
+  <table>
+    <tr><th>层</th><th>回答</th><th>机制</th></tr>
+    <tr><td>Memory notes</td><td>她知道什么</td><td>markdown + frontmatter；四作用域；200 文件 / 4KB</td></tr>
+    <tr><td>Recall</td><td>此刻想起哪些</td><td>index（默认）/ wait（≤3/scope，≤10s）/ background</td></tr>
+    <tr><td>Past conversations</td><td>原话说过什么</td><td>BM25；6 主命中 + ≤4 同会话扩展；500/500；3s</td></tr>
+    <tr><td>Timeline</td><td>何时发生</td><td>默认关；3 条或 300s；12k/2k；search_timeline</td></tr>
+    <tr><td>Soul</td><td>她成了谁</td><td>每日反思；5 段；review/auto</td></tr>
+  </table>
+  <h3>写入 / 召回</h3>
+  <ul>
+    <li>Reflection：每 6 个完成回合 short；每 4 次 short → long；压缩 → long；关闭 → final short；失败写 <code>.reflection_error.txt</code>，不标记完成。</li>
+    <li>文件：global/colony/queen/agent；只有 global + 本 queen 参与自动召回。</li>
+    <li>owner 保护：<code>author: owner</code> 的文件，queen/reflection 不能覆盖/退休；log/history/restore。</li>
+    <li>选择器失败 → 回退到 <code>type: profile</code> 的 pinned 笔记，绝不阻塞。</li>
+    <li>注入是 <code>&lt;system-reminder&gt;</code>，不是 system prompt；内容未变不重复；压缩后重置。</li>
+  </ul>
+  <h3>Soul</h3>
+  <table>
+    <tr><th>段</th><th>limit</th><th>evidence</th><th>过期</th></tr>
+    <tr><td>now</td><td>300</td><td>1</td><td>14 天</td></tr>
+    <tr><td>people</td><td>800</td><td>2</td><td>–</td></tr>
+    <tr><td>threads</td><td>600</td><td>1</td><td>–</td></tr>
+    <tr><td>views</td><td>600</td><td>2</td><td>–</td></tr>
+    <tr><td>changes</td><td>400</td><td>2</td><td>–</td></tr>
+  </table>
+  <ul>
+    <li>位置：identity → soul → phase base → credentials → MCP → protocols；冲突时 identity 优先。</li>
+    <li>每日 hour 4；2 分钟 settle、10 分钟 tick；review 默认；max_edits 5 / bootstrap 30；8/16 轮。</li>
+    <li>证据逐字（≥4 字符）、不同来源、section limit、90 天日期窗口；bootstrap 永远人审。</li>
+    <li>LongMemEval：S 88.4 / M 82.0；notes 91.0→93.4；preferences 70→87。</li>
+    <li>Go-only sediment 会旁路 review；Python memory 写入非原子/无锁；移植取 Go 的原子做法。</li>
+  </ul>
+  <p class="muted">完整细节：<a href="../../pi_hive/hive_docs/17-memory-soul.md">17-memory-soul.md</a></p>
+</section>
+
+<section id="assets" class="anchor">
+  <h2>12. Learning Assets：Skill / Playbook</h2>
+  <table>
+    <tr><th></th><th>产生</th><th>应用</th><th>发现</th><th>消亡</th></tr>
+    <tr><td>skill</td><td><code>write_skill</code></td><td>Queen 每回合 catalog；worker spawn 快照；tool_gating</td><td>六 scope 扫描；<code>&lt;available_skills&gt;</code></td><td>janitor KEEP_ALWAYS，永不清</td></tr>
+    <tr><td>playbook</td><td><code>run_playbook</code> 内联脚本副作用</td><td>run/get/stop/list runs</td><td>运行日志 name；踩空报错；对话历史</td><td>无 delete/GC；删文件≠不可执行</td></tr>
+  </table>
+  <ul>
+    <li>playbook 是“被宿主收编的脚本”：meta + run；窄 API；必须幂等可重入；tracker 是唯一事实源。</li>
+    <li>保存是副作用：写内联 → 跑 → 自动存；同名直接覆盖，无版本/备份/锁。</li>
+    <li>skill 覆盖默认 <code>replace_existing=True</code>；Queen 下一回合生效，运行中 worker 不变（spawn 边界）。</li>
+    <li><strong>没有进化：</strong>有变异、有遗传、没有选择 = 漂变；没有 effectiveness/usage/淘汰。</li>
+    <li>三个缺口：L1 pilot 信号过期（browser_* 已迁 terminal）；L2 无发现机制；L3 无下架/回滚。</li>
+    <li>最小改法：创建前告知已有；覆盖前留痕；修 pilot 信号；计数与归因。</li>
+  </ul>
+  <p class="muted">完整细节：<a href="../../pi_hive/hive_docs/20-learning-assets.md">20-learning-assets.md</a></p>
+</section>
+
+<section id="codeintel" class="anchor">
+  <h2>13. Code Intelligence：ast_grep / LSP</h2>
+  <div class="note"><strong>状态修正：</strong>设计页写 <code>design</code>，代码已实现：
+    <code>internal/astgrep</code> 15 文件/51 测试 + gotreesitter v0.57.0；
+    <code>internal/lsp</code> 27 文件，只读 v1；内置 server 实际 7 个（不是设计页的 55）。</div>
+  <table>
+    <tr><th>工具</th><th>回答</th><th>契约</th></tr>
+    <tr><td><code>ast_grep</code></td><td>结构在哪里</td><td>pat/path/lang/skip；<code>$NAME</code>/<code>$_</code>/<code>$$$NAME</code>/<code>$$$</code>；cap 50；workspace/symlink/binary 安全</td></tr>
+    <tr><td><code>lsp</code></td><td>语义是什么</td><td>9 只读 action：status/capabilities/diagnostics/definition/type_definition/implementation/references/hover/symbols</td></tr>
+  </table>
+  <ul>
+    <li>LSP 配置四级：built-in &lt; user &lt; project &lt; local；JSON only；浅合并；整体替换对象字段。</li>
+    <li>rootDir：默认 cwd-only；queen 会话 cwd 是 session 目录，必须给 server 配绝对 rootDir。</li>
+    <li>LSP 位置是 UTF-16；CRLF/CJK/emoji 必须测；不要用 byte 当列。</li>
+    <li>LSP 限额：tool 5–300s（默认 20）、request 1–300s（默认 10）、references 50、workspace symbols 200、process 8、doc idle 5min。</li>
+    <li>写动作（rename/code_actions/rename_file）、reload、raw request 未暴露。</li>
+    <li>缺 server/CLI → 明确失败，不伪造结果。</li>
+  </ul>
+  <p class="muted">完整细节：<a href="../../pi_hive/hive_docs/21-code-intelligence.md">21-code-intelligence.md</a></p>
+</section>
+
+<section id="tracker" class="anchor">
+  <h2>14. Tracker / Report</h2>
+  <pre><code>Queen 派活
+  → Worker tracker_query 读上下文
+  → Worker tracker_upsert 写结果
+  → Worker report_to_parent 终态回传
+  → Queen 收到 [WORKER_REPORT] 并验收</code></pre>
+  <table>
+    <tr><th>原语</th><th>关键事实</th></tr>
+    <tr><td><code>tracker_query</code></td><td>单条 SELECT/EXPLAIN；row_cap 1000/10000；无 cursor/行锁；Worker 不能 global</td></tr>
+    <tr><td><code>tracker_upsert</code></td><td>只写已注册表；列 ⊆ write∪key；key 必填；<code>INSERT ON CONFLICT</code>；<strong>不是 claim</strong></td></tr>
+    <tr><td><code>report_to_parent</code></td><td>只 worker；一次；grace 白名单；无 report 合成 partial/failed；是 user turn</td></tr>
+  </table>
+  <ul>
+    <li>Schema：Queen 用 <code>tracker_sql</code> 建表；<code>tracker_register_writable</code> 声明可写列/key；注册校验唯一/PK 并装 change-log 触发器。</li>
+    <li>Worker 自省：<code>tracker_query</code> SELECT <code>sqlite_master</code> / 表本身 / <code>_tracker_registry</code>；upsert 错误会列出 Allowed 列。</li>
+    <li>缺口：upsert 不是 claim；无 owner/lease；key 可变；无自动事务；append 死代码；无重试。</li>
+    <li>安全：<code>_*</code> 保护可被 <code>main._tracker_meta</code> schema-qualified 绕过（Python 实测；Go 需补测试）。</li>
+    <li>多 Queen：需要 claim/lease、report_to_primary、broadcast/ack/inbox、worktree 隔离。</li>
+  </ul>
+  <p class="muted">完整细节：<a href="../../pi_hive/hive_docs/22-tracker-report.md">22-tracker-report.md</a></p>
+</section>
+
+<section id="kernel" class="anchor">
+  <h2>15. pi-agent 内核 + TUI</h2>
+  <h3>内核能接什么</h3>
+  <table>
+    <tr><th>需求</th><th>pi 缝</th><th>限制</th></tr>
+    <tr><td>预算/grace</td><td><code>beforeToolCall</code> + <code>finishTurn</code> + <code>state.tools</code></td><td>block 是 error；中性 defer 需包装工具</td></tr>
+    <tr><td>park</td><td>工具 terminate + finishTurn end + 外部 ParkStore</td><td>run 原子；abort 终态</td></tr>
+    <tr><td>reminder</td><td><code>transformContext</code>（临时）/ <code>prepareNextTurn</code>（持久）</td><td><code>prepareRequest</code> 不能 append</td></tr>
+    <tr><td>spill</td><td><code>afterToolCall</code> 改 content</td><td>要显式带回 structuredContent</td></tr>
+    <tr><td>compaction</td><td><code>prepareNextTurnWithContext</code> + state.messages</td><td>无内建摘要；transform 不持久</td></tr>
+    <tr><td>stream stall</td><td>自己包 <code>streamFn</code></td><td><code>provider_stream_event</code> 只读，不能同 turn 重试</td></tr>
+  </table>
+  <h3>TUI：可以，不要 Web</h3>
+  <p>Pi TUI 底层是 <code>@earendil-works/pi-tui</code>：Text/Markdown/Image/Container/VStack/HStack/
+    ScrollView/Editor/SelectList/Loader/MouseRegion；TuiMainScreen/TuiAltScreen；主题/键位/IME/差分渲染。
+    pi extension 可加命令、工具、widget、status、custom screen/overlay、footer/editor。</p>
+  <h3>最大化无人值守：A+ = daemon + extension</h3>
+  <pre><code>pi-hive daemon（headless，常驻）
+  ├─ SessionSupervisor：preload/scan/health/restart
+  ├─ InputBus：统一输入队列（持久、幂等、pending）
+  ├─ Queen/Worker sessions（pi-agent-core Agent）
+  ├─ ParkStore / ReminderHub / IdleNudge
+  ├─ TriggerScheduler / Sentinel / QueenMail / LanPeer
+  ├─ MemoryService / SoulService / SkillStore / PlaybookStore
+  └─ Unix socket JSONL（TUI/CLI attach）
+        ▲
+pi-hive extension / TUI：只做工具、命令、面板、mail/sentinel 视图</code></pre>
+  <p><strong>纯 extension 不够：</strong>TUI 关闭即停；多 colony/多 queen 需要多 session；crash 需要 supervisor；
+    trigger/timer 需要常驻。A+ 才能最大化无人值守。</p>
+  <p class="muted">完整细节：<a href="../../pi_hive/hive_docs/10-pi-agent-kernel.md">10-pi-agent-kernel.md</a> / <a href="../../pi_hive/hive_docs/12-tui-first-design.md">12-tui-first-design.md</a></p>
+</section>
+
+<section id="gaps" class="anchor">
+  <h2>16. pi_hive 差距（基线 HEAD e83979b）</h2>
+  <table>
+    <tr><th>维度</th><th>pi_hive HEAD</th><th>目标</th></tr>
+    <tr><td>Reminder</td><td>4 source / 2 point</td><td>15 / 9 / 角色矩阵</td></tr>
+    <tr><td>Park</td><td>无</td><td>11 reason / 3 类 / pending_input</td></tr>
+    <tr><td>Budget</td><td>只有 maxTurns</td><td>5 层 + 软/硬/grace</td></tr>
+    <tr><td>Compaction / spill</td><td>无</td><td>56% 触发 / 30k spill</td></tr>
+    <tr><td>Guards</td><td>弱 loop-guard</td><td>stream/n-gram/doom/text-only/stall_check</td></tr>
+    <tr><td>Sentinel</td><td>idle + inbox</td><td>park-aware + records/token + 多渠道入站</td></tr>
+    <tr><td>Trigger</td><td>interval/cron；webhook 只 fire</td><td>timer/webhook + 签名/幂等/rehydrate</td></tr>
+    <tr><td>Channel</td><td>无</td><td>6 方法 / 5 输出 / 两级队列</td></tr>
+    <tr><td>Queen Mail</td><td>无</td><td>线程/深度/日限/审计</td></tr>
+    <tr><td>Memory/Soul</td><td>有基础，窄</td><td>15/9、reflection、soul daily</td></tr>
+    <tr><td>Learning assets</td><td>有 skill/playbook，无发现/版本</td><td>资产册/备份/计数/retire</td></tr>
+    <tr><td>TUI</td><td>Web only</td><td>pi-tui / extension</td></tr>
+  </table>
+  <p class="muted">完整差距：<a href="../../pi_hive/hive_docs/11-pi-hive-gaps.md">11-pi-hive-gaps.md</a></p>
+</section>
+
+<section id="roadmap" class="anchor">
+  <h2>17. 路线图与验收</h2>
+  <table>
+    <tr><th>阶段</th><th>内容</th><th>为什么先做</th></tr>
+    <tr><td>U0</td><td>daemon 骨架 + 统一输入队列 + park store + health</td><td>没有常驻与恢复，其他都是 demo</td></tr>
+    <tr><td>U1</td><td>reminder（6 核心 source）+ IdleNudge</td><td>长会话不失忆、有限唤醒</td></tr>
+    <tr><td>U2</td><td>TriggerScheduler + webhook 签名/幂等</td><td>colony 自己醒</td></tr>
+    <tr><td>U3</td><td>Sentinel（park-aware + 记录/token + 渠道 + 回复）</td><td>真阻塞时找人</td></tr>
+    <tr><td>U4</td><td>Queen Mail（本地线程 + 深度/日限/审计）</td><td>多 queen 协作</td></tr>
+    <tr><td>U4.5</td><td>Memory + Soul（reflection/recall/past；soul daily review）</td><td>几天后仍记得、仍是她</td></tr>
+    <tr><td>U5</td><td>lan_peers（发现/身份/HTTPS/信封/幂等/队列）</td><td>跨机器联邦</td></tr>
+    <tr><td>U6</td><td>TUI/extension attach/detach + 面板</td><td>人看的时候好用，不看也能跑</td></tr>
+    <tr><td>U7</td><td>stream stall / doom / worker text-only / stall check</td><td>硬化守卫</td></tr>
+  </table>
+  <h3>验收纪律</h3>
+  <ul>
+    <li><strong>结构门禁 ≠ 功能门禁：</strong>路由覆盖/注册不证明行为；必须有真实路径证据。</li>
+    <li>三层证据：单测 / 生产路径（fake model）/ 真实进程 E2E。</li>
+    <li>未验证项显式登记，不能拿 fake 当 PASS。</li>
+  </ul>
+</section>
+
+<section id="sources" class="anchor">
+  <h2>18. 来源与文档漂移</h2>
+  <h3>来源</h3>
+  <ul>
+    <li>Python Hive：<code>core/framework/**</code>（1.0.15）</li>
+    <li>go_hive：<code>go_hive/go-hive/internal/**</code>、<code>go_hive/docs/**</code></li>
+    <li>pi-agent：<code>@earendil-works/pi-agent-core</code> 1.5.2、<code>pi-ai</code> 1.5.2</li>
+    <li>pi TUI：<code>@earendil-works/pi-coding-agent</code> 1.5.2、<code>@earendil-works/pi-tui</code> 1.5.2</li>
+  </ul>
+  <h3>文档漂移清单</h3>
+  <table>
+    <tr><th>#</th><th>文档说</th><th>代码/审计说</th></tr>
+    <tr><td>D1</td><td><code>budgets.html</code> P1 cursor 未闭环</td><td>14:35 审计：已修复（<code>53fd28042</code>）</td></tr>
+    <tr><td>D2</td><td>Channel Python adapter 未实现</td><td><code>python.go</code> + <code>bridge.py</code> 已落地（<code>d0278945b</code>）</td></tr>
+    <tr><td>D3</td><td><code>doom-loop.html</code> fingerprint 恢复是残余</td><td>审计 P1 已关闭</td></tr>
+    <tr><td>D4</td><td>14 source / past 在 hub 外</td><td>15/15、past 已在 hub</td></tr>
+    <tr><td>D5</td><td>channels host “not merged”</td><td>stdio host 已在 main</td></tr>
+    <tr><td>D6</td><td>pi_hive PARITY 171/0</td><td>README/API_COMPAT 107/64</td></tr>
+    <tr><td>D7</td><td>trigger <code>enabled</code> 默认 false</td><td>持久化加载默认 true</td></tr>
+    <tr><td>D8</td><td>ast-grep / lsp status = design</td><td>代码已实现（astgrep 15 文件、lsp 27 文件）</td></tr>
+    <tr><td>D9</td><td>LSP 内置 55 个 server</td><td><code>defaults.json</code> 实际 7 个</td></tr>
+    <tr><td>D10</td><td>past “最多 6”</td><td>6 主命中 + ≤4 扩展 = 最多 10</td></tr>
+    <tr><td>D11</td><td>soul spec 路径/PUT 409/problems</td><td>路径 <code>queens/&lt;id&gt;/soul</code>；PUT 超限 400；view 无 problems</td></tr>
+    <tr><td>D12</td><td>Python memory 写入原子/有锁</td><td>实际直接 write_text、无锁；Go 才是 atomicfs + mutex</td></tr>
+  </table>
+  <div class="note">
+    <strong>复用方式：</strong>本页无外部依赖，可离线打开、Ctrl+F 搜索、直接打印。
+    机器可读元数据在页面底部的 <code>application/json</code> 块；Markdown 分册在
+    <a href="../../pi_hive/hive_docs/README.md">pi_hive/hive_docs</a>。
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Hive 特性调研总览 · 2026-11-25 · 为 pi_hive（pi-agent + TUI）移植整理。
+    不是 Hive 官方文档；状态以代码/审计为准。</p>
+  <p>详细分册：<a href="../../pi_hive/hive_docs/README.md">pi_hive/hive_docs/README.md</a> ·
+    原始文档：<code>go_hive/docs/*.html</code> · 参考实现：<code>core/framework/**</code></p>
+</footer>
+
+<script type="application/json" id="hive-research-meta">
+{
+  "schema": "hive-feature-research/1",
+  "generated": "2026-11-25",
+  "baseline": {
+    "python_hive": "1.0.15",
+    "go_hive_docs": "HEAD f293fa108 / audit 5486a5fab",
+    "pi_agent_core": "1.5.2",
+    "pi_coding_agent": "1.5.2",
+    "pi_hive": "HEAD e83979b"
+  },
+  "topics": [
+    "control-plane", "budget", "park", "reminders", "guards", "sentinel",
+    "unattended", "triggers-webhook", "channels", "queen-mail", "lan-peers", "wan-peers",
+    "stall-check", "memory", "soul", "learning-assets", "ast-grep", "lsp",
+    "tracker-report", "pi-agent-kernel", "tui-first", "pi-hive-gaps", "roadmap"
+  ],
+  "detail_docs": "../../pi_hive/hive_docs/"
+}
+</script>
+</body>
+</html>

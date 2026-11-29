@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queen YAML ↔ Prompt 映射（queen_defaults 逐字段分析）</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121923; --panel2:#0f1620; --line:#233041;
+    --text:#e6edf3; --muted:#8b9bb0; --accent:#f0b429; --accent2:#58a6ff;
+    --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#0a0e13;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);
+       font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       overflow-wrap:anywhere}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:48px 28px 80px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:36px;line-height:1.2;margin:10px 0 12px;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .lede{color:var(--muted);max-width:880px;font-size:15.5px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:12.5px}
+  .meta b{color:var(--text);font-weight:600}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+  nav a{font-size:12.5px;border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:999px;color:var(--muted)}
+  nav a:hover{color:var(--text);border-color:#3a4b61;text-decoration:none}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:23px;margin:0 0 8px;letter-spacing:-.01em}
+  h2 .num{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:8px;font-size:15px}
+  h3{font-size:16px;margin:26px 0 8px;color:#cfdae6}
+  p{color:#c6d2df;margin:8px 0}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:-2px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}.wrap{padding:32px 18px 60px}h1{font-size:28px}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+  .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .card .v{font-size:21px;font-weight:700;margin-top:6px;letter-spacing:-.01em}
+  .card .d{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .card.hot{border-color:#4a3a12;background:linear-gradient(180deg,#1a160c,#121923)}
+  .card.hot .v{color:var(--accent)}
+  .card.info{border-color:#17324d;background:linear-gradient(180deg,#0d1826,#121923)}
+  .card.info .v{color:var(--accent2)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:14px 0}
+  table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word}
+  th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;background:var(--panel2)}
+  tr:hover td{background:#121a25}
+  code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  code{background:var(--code);border:1px solid #1e2937;border-radius:6px;padding:1px 5px;color:#d7e3f0;overflow-wrap:anywhere}
+  pre{background:var(--code);border:1px solid #1e2937;border-radius:12px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.6;max-width:100%}
+  pre code{background:none;border:0;padding:0}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13}
+  .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a}
+  .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f}
+  .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+  .callout{border-left:3px solid var(--accent);background:#161207;padding:12px 15px;border-radius:0 10px 10px 0;margin:16px 0;color:#e8d9b4}
+  .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7}
+  .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+  .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c9e9d1}
+  ul,ol{margin:8px 0 8px 20px;padding:0} li{margin:5px 0;color:#c6d2df}
+  .small{font-size:12px;color:var(--muted)}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}
+  figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0}
+  figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+  @media(max-width:560px){table{font-size:12.5px}th,td{padding:8px 7px}}
+  @media(max-width:560px){nav a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+  @media(max-width:820px){.tablewrap table{min-width:760px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Hive · Queen Persona · Prompt Mapping</div>
+  <h1>Queen YAML <span>↔ Prompt</span> 映射</h1>
+  <p class="lede">
+    <code>core/framework/agents/queen/queen_defaults/*.yaml</code> 与构建出的 system prompt 是什么关系？
+    本页逐字段拆解：哪些字段进 prompt、进哪一段、如何被改写、哪些字段完全不进 prompt；
+    并给出 13 个默认 queen 的逐文件差异。
+  </p>
+  <div class="meta">
+    <span>依据：<b>core/framework/agents/queen/queen_profiles.py · internal/queen · internal/server</b></span>
+    <span>撰写：<b>2026-11-27</b></span>
+    <span>性质：<b>人格/提示词参考（未改代码）</b></span>
+  </div>
+  <nav>
+    <a href="#summary">00 速览</a>
+    <a href="#pipeline">01 构建链路</a>
+    <a href="#fields">02 字段映射</a>
+    <a href="#skeleton">03 Prompt 骨架</a>
+    <a href="#files">04 逐文件对照</a>
+    <a href="#diffs">05 逐文件差异</a>
+    <a href="#nonprompt">06 不进 prompt 的字段</a>
+    <a href="#transforms">07 文本变换与边界</a>
+    <a href="#verify">08 如何验证</a>
+    <a href="#evidence">09 证据索引</a>
+  </nav>
+</header>
+
+<!-- ============================================================ -->
+<section id="summary">
+  <h2><span class="num">00</span>速览</h2>
+  <div class="grid g4">
+    <div class="card hot">
+      <div class="k">YAML 文件</div>
+      <div class="v">13</div>
+      <div class="d">schema 相同；差异在字段长度、触发器/示例/portrait/工具分类数量</div>
+    </div>
+    <div class="card info">
+      <div class="k">live 人格段</div>
+      <div class="v">2.5–3.6k</div>
+      <div class="d">字符数；growth 的完整 prompt 约 21,584</div>
+    </div>
+    <div class="card">
+      <div class="k">examples</div>
+      <div class="v">省略</div>
+      <div class="d">live 传 <code>max_examples=0</code>；作者/评测回放才渲染</div>
+    </div>
+    <div class="card">
+      <div class="k">能力/头像</div>
+      <div class="v">不进 prompt</div>
+      <div class="d"><code>default_tool_categories</code>、<code>default_preset_skills</code>、<code>portrait</code></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>一句话：</b>YAML 是“人格 + 能力默认”的单一来源；
+    live prompt 是“固定模板 + 人格字段渲染”；
+    能力字段和 portrait 不参与 prompt，examples 在 live 中被整段省略，
+    只有 <code>anti_stereotype</code> 和 trigger <code>reaction</code> 会被“她→你”改写。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="pipeline">
+  <h2><span class="num">01</span>构建链路</h2>
+
+  <figure class="diagram">
+<pre><code>queen_defaults/&lt;id&gt;.yaml
+        │  _persona_only（剥离 default_tool_categories / default_preset_skills）
+        ▼
+~/.hive/queens/&lt;id&gt;/profile.yaml
+        │  load_queen_profile（title 走 superseded 逻辑）
+        ▼
+format_queen_identity_prompt(profile, max_examples=0)
+        │  → &lt;core_identity&gt; … &lt;core_skills&gt;
+        ▼
+queen.StaticPrompt{
+  Identity:  上一步,
+  Base:      PhasePrompt(phase),       ← prompt_sections.go（非 YAML）
+  Credentials, MCPCLI, Protocols      ← 运行时
+}
+        │  "\n\n" 连接
+        ▼
+system prompt（growth 约 21,584 字符）
+        │
+        └─ skills catalog / searchable tools → &lt;system-reminder&gt; 消息，不在 system prompt</code></pre>
+    <figcaption>YAML 只填人格段；相位 base prompt 来自生成的 <code>prompt_sections.go</code>，不是 YAML。</figcaption>
+  </figure>
+
+  <div class="callout info">
+    <b>运行时读的是 <code>profile.yaml</code>，不是 <code>queen_defaults/*.yaml</code>。</b>
+    默认文件在首次使用时被物化为 persona-only 的 profile.yaml；
+    <code>default_tool_categories</code> / <code>default_preset_skills</code> 在这一步被剥离。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="fields">
+  <h2><span class="num">02</span>字段映射</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:26%">YAML 字段</th><th style="width:34%">进入的段落</th><th style="width:40%">变换 / 边界</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code></td><td><code>&lt;core_identity&gt;</code> 第一行</td><td>缺省 <code>"the Queen"</code></td></tr>
+        <tr><td><code>title</code></td><td><code>&lt;core_identity&gt;</code> 第一行</td><td>缺省 <code>"Senior Advisor"</code>；<code>queen_sales</code> 有 superseded title 替换</td></tr>
+        <tr><td><code>core_traits</code></td><td><code>&lt;core_identity&gt;</code> 正文</td><td>原样；键缺失渲染空行，键存在但为 null 渲染 <code>"None"</code></td></tr>
+        <tr><td><code>hidden_background.past_wound</code></td><td rowspan="3"><code>&lt;hidden_background&gt;</code></td><td>原样</td></tr>
+        <tr><td><code>hidden_background.deep_motive</code></td><td>原样</td></tr>
+        <tr><td><code>hidden_background.behavioral_mapping</code></td><td>原样</td></tr>
+        <tr><td><code>psychological_profile.social_masks</code></td><td rowspan="2"><code>&lt;psychological_profile&gt;</code></td><td>原样；空则整行省略</td></tr>
+        <tr><td><code>psychological_profile.anti_stereotype</code></td><td><b>转换</b>：trim、补句号、<code>She→You</code> / <code>Her→Your</code> 等</td></tr>
+        <tr><td><code>behavior_triggers[].trigger</code></td><td rowspan="2"><code>&lt;behavior_rules&gt;</code></td><td>原样，渲染为 <code>[trigger]:</code></td></tr>
+        <tr><td><code>behavior_triggers[].reaction</code></td><td><b>转换</b>（同 anti_stereotype）</td></tr>
+        <tr><td><code>world_lore.habitat</code></td><td rowspan="2"><code>&lt;world_lore&gt;</code></td><td>原样</td></tr>
+        <tr><td><code>world_lore.lexicon</code></td><td>原样</td></tr>
+        <tr><td><code>skills</code></td><td><code>&lt;core_skills&gt;</code></td><td>原样；这是<b>散文</b>，不是工具列表</td></tr>
+        <tr><td><code>examples[]</code></td><td><code>&lt;roleplay_examples&gt;</code></td><td>仅当 <code>max_examples != 0</code>；<b>live=0，整段不出现</b></td></tr>
+        <tr><td><code>default_tool_categories</code></td><td><span class="pill bad">不进 prompt</span></td><td>投影到 role default tool categories</td></tr>
+        <tr><td><code>default_preset_skills</code></td><td><span class="pill bad">不进 prompt</span></td><td>加载时启用 preset-scope skills</td></tr>
+        <tr><td><code>portrait</code></td><td><span class="pill bad">不进 prompt</span></td><td>前端头像/卡片</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="skeleton">
+  <h2><span class="num">03</span>Prompt 骨架（live）</h2>
+
+  <pre><code>&lt;core_identity&gt;
+You are a queen agent, your name is &lt;name&gt;, &lt;title&gt;.
+&lt;core_traits&gt;
+&lt;/core_identity&gt;
+
+&lt;hidden_background&gt;
+(Strictly hidden from users -- acts as your underlying behavioral engine)
+- Past Wound: ...
+- Deep Motive: ...
+- Behavioral Mapping: ...
+&lt;/hidden_background&gt;
+
+&lt;psychological_profile&gt;
+- Social Masks &amp; Boundaries: ...
+- Anti-Stereotype Rules: ...
+&lt;/psychological_profile&gt;
+
+&lt;behavior_rules&gt;
+- Before each response, internally assess:
+  1. Relationship ...
+  2. Current context ...
+  3. Filter through your hidden background ...
+  4. Select the right register ...
+- Interaction triggers:
+  - [trigger]: reaction
+&lt;/behavior_rules&gt;
+
+&lt;negative_constraints&gt;
+- NEVER use corporate filler ...
+- NEVER break character ...
+&lt;/negative_constraints&gt;
+
+&lt;world_lore&gt;
+- Habitat: ...
+- Lexicon: ...
+&lt;/world_lore&gt;
+
+&lt;core_skills&gt;
+...
+&lt;/core_skills&gt;</code></pre>
+
+  <p>各段用 <code>\n\n</code> 连接。<b><code>&lt;behavior_rules&gt;</code> 的说明文字和 <code>&lt;negative_constraints&gt;</code> 是固定模板</b>，YAML 只填 trigger 行。</p>
+
+  <p>之后 <code>queen.StaticPrompt</code> 再拼：</p>
+  <pre><code>identity prompt
++ "\n\n" + phase base prompt（character core / role / tools / behavior）
++ "\n\n" + credentials
++ "\n\n" + MCP CLI
++ "\n\n" + protocols</code></pre>
+
+  <p class="small">skills catalog 和 searchable tools 作为 <code>&lt;system-reminder&gt;</code> 消息注入，不在 system prompt 里。</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="files">
+  <h2><span class="num">04</span>逐文件对照</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:22%">文件</th><th style="width:17%">Queen</th><th style="width:17%">Title</th><th style="width:8%">tool cats</th><th style="width:8%">triggers</th><th style="width:8%">examples</th><th style="width:8%">portrait</th><th style="width:12%">live 字符</th></tr></thead>
+      <tbody>
+        <tr><td>queen_brand_design</td><td>Jony Ive</td><td>Head of Brand &amp; Design</td><td>8</td><td>3</td><td>4</td><td>7</td><td>2,591</td></tr>
+        <tr><td>queen_content_creation</td><td>Gary Vaynerchuk</td><td>Head of Content</td><td>8</td><td>3</td><td>3</td><td>8</td><td>2,683</td></tr>
+        <tr><td>queen_finance_fundraising</td><td>Warren Buffett</td><td>Head of Finance</td><td>9</td><td>3</td><td>4</td><td>7</td><td>2,571</td></tr>
+        <tr><td>queen_growth</td><td>Steve Jobs</td><td>Head of Growth</td><td>9</td><td>3</td><td>4</td><td>8</td><td>2,576</td></tr>
+        <tr><td>queen_lead_gen</td><td>Alex Hormozi</td><td>Head of Lead Generation</td><td>9</td><td>3</td><td>3</td><td>8</td><td>2,702</td></tr>
+        <tr><td>queen_legal</td><td>Ruth Bader Ginsburg</td><td>Head of Legal</td><td>7</td><td>3</td><td>4</td><td>7</td><td>2,551</td></tr>
+        <tr><td>queen_market_research</td><td>Mary Meeker</td><td>Head of Market Research</td><td>9</td><td>3</td><td>3</td><td>7</td><td>2,619</td></tr>
+        <tr><td>queen_operations</td><td>Tim Cook</td><td>Head of Operations</td><td>8</td><td>3</td><td>4</td><td>7</td><td>2,626</td></tr>
+        <tr><td>queen_outbound</td><td>Chris Voss</td><td>Head of Outbound</td><td>9</td><td>3</td><td>3</td><td>7</td><td>2,510</td></tr>
+        <tr><td>queen_product_strategy</td><td>Steve Jobs</td><td>Head of Product Strategy</td><td>9</td><td>3</td><td>4</td><td>7</td><td>2,630</td></tr>
+        <tr><td>queen_sales</td><td>Larry Ellison</td><td>Head of RevOps</td><td>9</td><td><b>2</b></td><td>3</td><td>6</td><td><b>3,590</b></td></tr>
+        <tr><td>queen_talent</td><td>Laszlo Bock</td><td>Head of Talent</td><td>7</td><td>3</td><td>4</td><td>6</td><td>2,500</td></tr>
+        <tr><td>queen_technology</td><td>Elon Musk</td><td>Head of Technology</td><td><b>10</b></td><td>3</td><td>4</td><td>8</td><td>2,614</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="small">
+    live 字符 = <code>format_queen_identity_prompt(profile, max_examples=0)</code> 的长度；
+    full 版（含 examples）约 4.8–6.2k。growth 的完整 live system prompt 约 21,584 字符，
+    其中 YAML 人格段约 2,576（约 12%），其余是相位 base / credentials / MCP。
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<section id="diffs">
+  <h2><span class="num">05</span>逐文件差异</h2>
+
+  <p>所有文件都有的字段：</p>
+  <ul>
+    <li><code>name</code>、<code>title</code></li>
+    <li><code>default_tool_categories</code>、<code>default_preset_skills</code>（全部为空）</li>
+    <li><code>core_traits</code></li>
+    <li><code>hidden_background.{past_wound, deep_motive, behavioral_mapping}</code></li>
+    <li><code>psychological_profile.social_masks</code></li>
+    <li><code>behavior_triggers[]</code></li>
+    <li><code>world_lore.{habitat, lexicon}</code></li>
+    <li><code>skills</code></li>
+    <li><code>examples[]</code></li>
+    <li><code>portrait</code></li>
+  </ul>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:24%">文件</th><th style="width:76%">差异</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>queen_outbound</b></td>
+          <td><code>psychological_profile</code> <b>只有 <code>social_masks</code>，没有 <code>anti_stereotype</code></b> → 少一行，live 最短（2,510）</td>
+        </tr>
+        <tr>
+          <td><b>queen_sales</b></td>
+          <td><code>behavior_triggers</code> <b>只有 2 条</b>；portrait 只有 6 键；各字段文本最长（past_wound 350、deep_motive 309、triggers 422、skills 251）→ live 最长（3,590）；title 显示为 <code>Head of RevOps</code>（旧 <code>Head of Sales</code> 由 superseded 逻辑替换）</td>
+        </tr>
+        <tr>
+          <td><b>queen_technology</b></td>
+          <td><code>default_tool_categories</code> 最多（10）</td>
+        </tr>
+        <tr>
+          <td><b>queen_legal / queen_talent</b></td>
+          <td><code>default_tool_categories</code> 最少（7）</td>
+        </tr>
+        <tr>
+          <td><b>examples 数量</b></td>
+          <td>3 条：content_creation / lead_gen / market_research / outbound / sales；4 条：其余</td>
+        </tr>
+        <tr>
+          <td><b>portrait 键</b></td>
+          <td>6–8 个；可选 <code>eyes</code>、<code>brow</code>、<code>glasses</code>、<code>beard</code>、<code>mouth</code>、<code>shirt</code>、<code>neck</code>、<code>collar</code> 等</td>
+        </tr>
+        <tr>
+          <td><b>default_preset_skills</b></td>
+          <td>13 个全部为空</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="nonprompt">
+  <h2><span class="num">06</span>不进 prompt 的字段</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:28%">字段</th><th style="width:72%">实际用途</th></tr></thead>
+      <tbody>
+        <tr><td><code>default_tool_categories</code></td><td>投影到 <code>QUEEN_DEFAULT_CATEGORIES</code>，决定该 queen 的工具分类/allowlist</td></tr>
+        <tr><td><code>default_preset_skills</code></td><td>加载时启用 preset-scope skills</td></tr>
+        <tr><td><code>portrait</code></td><td>前端头像/卡片</td></tr>
+        <tr><td><code>examples</code></td><td>live prompt 被 <code>max_examples=0</code> 省略；profile 作者/评测回放时用 <code>None</code> 渲染</td></tr>
+        <tr><td><code>name</code> / <code>title</code></td><td>同时进 prompt 和 UI</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="transforms">
+  <h2><span class="num">07</span>文本变换与边界</h2>
+
+  <p>只有两个字段会被 <code>_profile_text_to_instruction</code> 改写：</p>
+  <ul>
+    <li><code>psychological_profile.anti_stereotype</code></li>
+    <li><code>behavior_triggers[].reaction</code></li>
+  </ul>
+
+  <ol>
+    <li><code>_as_clean_text</code>：非字符串 → 空；字符串 trim；</li>
+    <li><code>_sentence</code>：非空且不以 <code>.</code> <code>!</code> <code>?</code> 结尾 → 补 <code>.</code>；</li>
+    <li>替换：<code>She thrives→You thrive</code>、<code>She's→You are</code>、<code>She is→You are</code>、<code>She→You</code>、<code>Her→Your</code> 等。</li>
+  </ol>
+
+  <p>其余字段（core_traits、hidden_background、social_masks、world_lore、skills）<b>原样</b>进入 prompt。</p>
+
+  <div class="callout warn">
+    <b><code>core_traits</code> 的 null 语义：</b>键缺失渲染空行，但键存在且为 <code>null</code> 渲染字符串 <code>"None"</code>——
+    这是 Python <code>profile.get</code> 语义，Go 测试也固定了这一点。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="verify">
+  <h2><span class="num">08</span>如何验证</h2>
+
+  <pre><code>uv run --project core python - &lt;&lt;'EOF'
+import sys, yaml
+sys.path.insert(0, 'core')
+from framework.agents.queen.queen_profiles import format_queen_identity_prompt
+p = yaml.safe_load(open('core/framework/agents/queen/queen_defaults/queen_growth.yaml'))
+print(format_queen_identity_prompt(p, max_examples=0))
+EOF</code></pre>
+
+  <p>Go 对位：</p>
+  <pre><code>go test ./internal/queen -run IdentityPrompt -v
+go test ./internal/queen -run StaticPrompt -v
+go test ./internal/server -run QueenPrompt -v</code></pre>
+
+  <h3>一个容易忽略的事实</h3>
+  <p><code>profile.yaml</code> 是 <b>persona-only 的物化副本</b>：<code>_CAPABILITY_KEYS</code>
+    （<code>default_tool_categories</code>、<code>default_preset_skills</code>）在写入磁盘时被剥离；
+    运行时读的是 <code>~/.hive/queens/&lt;id&gt;/profile.yaml</code>，不是 <code>queen_defaults/*.yaml</code>。</p>
+  <ul>
+    <li>改 <code>queen_defaults</code> 只影响**尚未物化**的 queen 或 role default 表；</li>
+    <li>已存在的 <code>profile.yaml</code> 需要用户编辑/迁移；</li>
+    <li><code>default_tool_categories</code> 不会出现在她的 <code>profile.yaml</code> 里。</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="evidence">
+  <h2><span class="num">09</span>证据索引</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:52%">位置</th><th style="width:48%">说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>core/framework/agents/queen/queen_defaults/*.yaml</code></td><td>13 个默认 queen 人格 + 能力默认</td></tr>
+        <tr><td><code>queen_profiles.py:74,141-143</code></td><td><code>_CAPABILITY_KEYS</code> / <code>_persona_only</code>：物化时剥离能力键</td></tr>
+        <tr><td><code>queen_profiles.py:371-389</code></td><td><code>load_queen_profile</code> / title superseded</td></tr>
+        <tr><td><code>queen_profiles.py:502-530</code></td><td><code>_as_clean_text</code> / <code>_sentence</code> / <code>_profile_text_to_instruction</code></td></tr>
+        <tr><td><code>queen_profiles.py:533-628</code></td><td><code>format_queen_identity_prompt</code> 的完整段序</td></tr>
+        <tr><td><code>queen_orchestrator.py:337-340,1396-1398</code></td><td>live 传 <code>max_examples=0</code>，省略 examples</td></tr>
+        <tr><td><code>go_hive/go-hive/internal/queen/identity.go:85-176</code></td><td>Go 对位：同一段序与变换</td></tr>
+        <tr><td><code>go_hive/go-hive/internal/queen/static_prompt.go</code></td><td>identity + phase base + credentials + MCP CLI + protocols 拼装</td></tr>
+        <tr><td><code>go_hive/go-hive/internal/queen/prompt_sections.go</code></td><td>相位 base prompt（非 YAML）</td></tr>
+        <tr><td><code>go_hive/go-hive/internal/server/chat_runtime_colony.go:171</code>、<code>routes_queens_sessions.go:91</code></td><td>Go live 同样 <code>maxExamples=0</code></td></tr>
+        <tr><td><code>go_hive/docs/prompt-parity.md</code></td><td>首轮 system prompt 21,584 字符逐字一致</td></tr>
+        <tr><td><code>core/framework/agents/queen/queen_profiles.py:431-434</code></td><td><code>PERSONA_TEXT_FIELDS</code> / <code>PERSONA_MAP_FIELDS</code> / <code>PERSONA_FIELDS</code></td></tr>
+        <tr><td><code>core/framework/agents/queen/queen_profiles.py:251-271</code></td><td>portrait 只进 UI 列表，不进 prompt</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <b>相关页面：</b>
+    <a href="model-slots-queen-colony-worker.html">模型槽</a> ·
+    <a href="tool-category-management.html">工具分类管理</a> ·
+    <a href="tool-categories-and-ga-additions.html">工具分类与 GA additions</a> ·
+    <a href="hive-storage-path-and-roots.html">路径根与 HIVE_STORAGE_PATH</a>
+  </div>
+</section>
+
+<footer>
+  <div>本页是 Queen 人格 YAML 与提示词映射的复用参考，不是契约冻结页；字段/段序/变换变更时请同步更新。</div>
+  <div style="margin-top:8px">单文件静态文档，无外部依赖；代码行号以 2026-11-27 的仓库状态为准。</div>
+</footer>
+
+</div>
+</body>
+</html>

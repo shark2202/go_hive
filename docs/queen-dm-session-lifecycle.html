@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queen DM 会话生命周期：创建、fork、retire 与重启恢复</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1300px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:33px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3,.g4{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:18px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e8cf}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:900px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Queen DM Lifecycle · 2026-11-26</div>
+<h1>Queen DM 会话生命周期<br><span>创建 · fork · retire · 重启恢复</span></h1>
+<p class="lede">本文汇总当前讨论：DM queen session 如何创建、如何 fork 新 DM、retire 与 lock 的区别，以及 <code>hive serve</code> 重启后 retired DM 的实际行为。</p>
+<div class="meta">
+<span>状态：<b>手写参考页 v1</b></span>
+<span>范围：Python + Go</span>
+<span>配套：<a href="queen-session-to-colony.html">queen-session-to-colony.html</a> · <a href="colony-worker-construction.html">colony-worker-construction.html</a> · <a href="worker-profiles.html">worker-profiles.html</a></span>
+</div>
+<div class="toc">
+<a href="#s1">01 DM 创建</a><a href="#s2">02 两种 DM fork</a><a href="#s3">03 new_session 何时触发</a><a href="#s4">04 retire vs lock</a><a href="#s5">05 重启后的行为</a><a href="#s6">06 与 colony 的关系</a><a href="#s7">07 操作分类</a><a href="#s8">08 代码地图</a><a href="#s9">09 已知缺口</a>
+</div>
+</header>
+
+<section id="s1">
+<h2><span class="num">01</span>DM session 是怎么创建的</h2>
+<p>DM session = <b>不带 <code>colony_id</code> 的 queen-only session</b>。</p>
+<pre>POST /api/sessions
+  { queen_name?, model?, initial_prompt?, initial_phase? }
+  （没有 colony_id，也没有 source_session_id）
+  │
+  ▼
+SessionManager.create_session / createSessionWithRuntime
+  - 生成/采用 session_id
+  - 解析 queen 身份（显式 queen_name 或自动选择）
+  - 创建 queens/&lt;q&gt;/sessions/&lt;session_id&gt;/
+  - 写 meta.json / 初始化 conversations
+  - phase = independent（除非显式 initial_phase=colony）
+  - 创建 ChatRuntime / AgentLoop
+  - 可选 initial_prompt 作为第一轮
+  → 返回 live session</pre>
+<div class="tablewrap"><table><tr><th>产物</th><th>是否创建</th></tr>
+<tr><td><code>queens/&lt;q&gt;/sessions/&lt;sid&gt;/</code></td><td>✅ create</td></tr>
+<tr><td><code>meta.json</code>、<code>conversations/</code>、<code>events.jsonl</code></td><td>✅ create</td></tr>
+<tr><td>ChatRuntime / AgentLoop</td><td>✅ create</td></tr>
+<tr><td>colony 目录 / tracker.db / worker.json</td><td>❌ 不创建</td></tr>
+<tr><td>colony runtime / worker</td><td>❌ 不创建</td></tr></table></div>
+<p class="sub">Python：<code>session_manager.py:677-780</code>（no-colony 分支）、<code>_create_session_core</code> / <code>_start_queen</code>；Go：<code>cli/loader.go:489+</code>、<code>server/routes_session_create.go</code>。</p>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>DM → 新 DM：两种 fork 模式</h2>
+<p>两者都创建全新的 session 目录，<b>不复制原始 transcript</b>；区别在于新会话继承什么、是否跑 LLM、旧会话是否 retire。</p>
+<div class="tablewrap"><table><tr><th style="width:16%"></th><th>A：<code>task_create(new_session=true)</code></th><th>B：<code>POST /compact-and-fork</code></th></tr>
+<tr><td>触发</td><td>DM queen 的工具调用（模型判断）</td><td>用户在已锁定会话上手动 compact</td></tr>
+<tr><td>新会话内容</td><td><b>handoff brief + task plan</b></td><td><b>旧对话的 LLM 压缩摘要</b></td></tr>
+<tr><td>是否复制旧 transcript</td><td>❌ 完全不复制</td><td>❌ 不复制原文</td></tr>
+<tr><td>是否需要 LLM</td><td>❌ 不需要</td><td>✅ 需要 live queen context/LLM</td></tr>
+<tr><td>seed task plan</td><td>✅ 写进新 session 的 tasks.json</td><td>❌ 不 seed</td></tr>
+<tr><td>新 session 首轮</td><td><code>&lt;hive-internal&gt;</code> kickoff：直接 task_list/开工</td><td>无 kickoff，保持 restore 语义</td></tr>
+<tr><td>旧 session 命运</td><td><b>retire</b>：superseded + 停止 + 隐藏</td><td><b>保留存活但锁定</b></td></tr>
+<tr><td>前端切换</td><td><code>SESSION_FORKED</code> 事件，静默换 URL</td><td>HTTP 响应带 <code>new_session_id</code>，前端自行导航</td></tr>
+<tr><td>递归保护</td><td>新 session 标 <code>fork_kickoff_pending</code></td><td>无 pivot 递归问题</td></tr></table></div>
+
+<h3>A：new_session handoff fork</h3>
+<pre>task_create(goal, handoff, tasks, new_session=true)
+  → 创建空目录（不复制任何旧内容）
+  → 写 seq-0：[Session handoff]\n&lt;handoff&gt;
+  → 写 meta：{queen_id, compacted_from, created_at}
+  → 把 tasks 批量写进新 session 的 tasks.json
+  → create_session(queen_resume_from=new_id, phase=independent,
+                   initial_prompt=&lt;hive-internal kickoff&gt;)
+  → new_session.fork_kickoff_pending = True
+  → 旧 session：superseded_by=new_id、/chat 锁定、停止 loop
+  → 新 session emit TASK_CREATED
+  → 旧 bus emit SESSION_FORKED</pre>
+
+<h3>B：compact-and-fork</h3>
+<pre>POST /api/sessions/{id}/compact-and-fork
+  → 要求 queen session 目录存在、queen context/LLM 可用
+  → 创建新 session 目录
+  → 旧 conversation → LLM 压缩 → 摘要写入新目录 seq-0
+  → 写 meta：{queen_id, compacted_from, created_at, compacted_at}
+  → create_session(queen_resume_from=new_id, phase=independent)
+  → 返回 {new_session_id, summary_chars, messages_compacted, ...}
+  → 旧 session 保留存活但锁定（不 retire）</pre>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span><code>new_session=true</code> 什么时候触发</h2>
+<div class="callout info">
+不是系统自动触发，也不是 UI 按钮；是 DM queen 在判断“用户切到了与当前 task list goal 无关的新工作”时，主动在 <code>task_create</code> 里把 <code>new_session</code> 设成 true。
+</div>
+<div class="tablewrap"><table><tr><th>场景</th><th>触发</th></tr>
+<tr><td>刚做完新闻摘要，用户说“现在开始一个 CTO 招聘计划”</td><td>✅ true：新目标、新文件、新话题</td></tr>
+<tr><td>正在做 CTO 招聘，用户说“调整评分标准”</td><td>❌ false：同一计划的细化</td></tr>
+<tr><td>用户补充数据、改措辞、继续上一步</td><td>❌ false</td></tr>
+<tr><td>不确定是否算新工作</td><td>❌ 先 <code>ask_user</code></td></tr></table></div>
+<p>Prompt 契约：<b>只在 clean pivot 时设 true；在当轮第一个工具调用就设置，同时提供 goal + handoff + tasks，然后结束本轮。</b></p>
+
+<h3>运行时门（即使模型设了 true 也会逐项检查）</h3>
+<div class="tablewrap"><table><tr><th>条件</th><th>不满足时</th></tr>
+<tr><td>phase = independent</td><td>拒绝；colony phase 用 <code>new_colony</code></td></tr>
+<tr><td>不是刚 fork 出来的 session</td><td><code>fork_kickoff_pending</code> 拒绝，直到首条真实用户消息</td></tr>
+<tr><td>没有绑定 chat channel（QQ 群等）</td><td>409：新 session 会丢掉群里的上下文</td></tr>
+<tr><td><code>handoff</code> 非空</td><td>拒绝：新 session 会“盲开”</td></tr>
+<tr><td>session factory / new id 可用</td><td>拒绝，不留半成品</td></tr></table></div>
+<p class="sub">代码：Python <code>queen_orchestrator.py:786-880</code>；Go <code>session_fork_handoff.go:85-245</code>、<code>session_tools_task_pivot.go:37-78</code>。</p>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>retire 和 lock 的区别</h2>
+<div class="callout ok">
+<b>lock 是“门关了”；retire 是“这间屋子已经交接给下一间，灯也关了”。</b>retire 是一个生命周期结束状态，lock 只是它的效果之一。
+</div>
+<div class="tablewrap"><table><tr><th></th><th>锁定（lock）</th><th>退休（retire / superseded）</th></tr>
+<tr><td>本质</td><td>拒绝 <code>/chat</code>、拒绝写入</td><td>标记已被后继取代，并停止、隐藏</td></tr>
+<tr><td>停止 queen loop</td><td>不一定</td><td>✅ 会停止</td></tr>
+<tr><td>后继 session</td><td>不一定</td><td>✅ 必有 <code>superseded_by</code></td></tr>
+<tr><td>live / 冷恢复候选</td><td>可能仍在</td><td>❌ 被过滤</td></tr>
+<tr><td>磁盘数据</td><td>保留</td><td>保留</td></tr>
+<tr><td>状态字段</td><td><code>colony_spawned</code> / <code>fork_kickoff_pending</code> / 调用方自己的锁</td><td><code>superseded_by</code> + <code>superseded_at</code></td></tr>
+<tr><td>典型来源</td><td>colony fork 锁源 DM；compact-and-fork 锁旧会话</td><td><code>task_create(new_session=true)</code> 成功</td></tr></table></div>
+
+<h3>几种锁不要混淆</h3>
+<div class="tablewrap"><table><tr><th>状态</th><th>含义</th><th>是否 retire</th></tr>
+<tr><td><code>colony_spawned</code></td><td>源 DM 已 spawn colony，不能继续聊天；提示 compact-and-fork</td><td>❌ 不停止、不 supersede</td></tr>
+<tr><td><code>superseded_by</code></td><td>源 DM 已被新 DM 取代</td><td>✅ retire</td></tr>
+<tr><td><code>fork_kickoff_pending</code></td><td>刚 fork 出的新 session，synthetic kickoff 回合不允许再次 pivot</td><td>❌ 临时保护，首条真实用户消息后解除</td></tr>
+<tr><td>compact-and-fork 的旧会话</td><td>旧会话保留存活但锁定</td><td>❌ 不 retire</td></tr></table></div>
+
+<h3>retire 具体发生什么</h3>
+<ol>
+<li>内存：<code>session.superseded_by = new_id</code>。</li>
+<li>磁盘：<code>meta.json</code> 写 <code>superseded_by</code> + <code>superseded_at</code>。</li>
+<li><code>/chat</code> 返回 409：<code>{"error":"session_locked","reason":"superseded","superseded_by":"…"}</code>。</li>
+<li>停止旧 queen loop：Python 等 fork 的 <code>TOOL_CALL_COMPLETED</code>（15s 上限）后 <code>stop_session</code>；Go 标记后等当前 turn 结束（无 mid-turn cancel seam）。</li>
+<li>从 live DM 选择、冷恢复、历史候选中隐藏；channel 沿 <code>superseded_by</code> 找 successor。</li>
+</ol>
+<p><b>数据保留：</b>session 目录、<code>conversations/</code>、<code>events.jsonl</code>、<code>meta.json</code>、旧 task list 都还在；没有自动 GC。它只是被标记、被锁、被隐藏的历史记录。</p>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span><code>hive serve</code> 重启后，retired DM 还能对话吗？</h2>
+<h3>正常路径：不能，而且不会自动出现</h3>
+<ul>
+<li>retire 时已把 <code>superseded_by</code> 写入 <code>meta.json</code>。</li>
+<li>重启后 queen DM 页的冷恢复会<b>跳过</b> retired 目录（Python <code>routes_queens.py:683</code>；Go <code>routes_queens_sessions.go:232</code>）。</li>
+<li>live DM 选择 / 会话列表会过滤 retired session（<code>queenLiveDM</code> / <code>superseded_by</code> 检查）。</li>
+<li>历史解析会沿 <code>superseded_by</code> 链找到 successor（Python <code>routes_queens.py:747</code>；Go <code>routes_queens_sessions.go:318</code>；channels 同）。</li>
+<li>若旧 session 以 live 对象存在，<code>/chat</code> 返回 409 <code>session_locked / reason=superseded</code>。</li>
+</ul>
+
+<h3>但存在一个恢复缺口</h3>
+<div class="callout bad">
+<b><code>superseded_by</code> 目前只在 live <code>Session</code> 对象上做 <code>/chat</code> 闸门；重启后显式 resume 旧 id 时，没有从 <code>meta.json</code> 把它恢复到新的 Session 对象。</b>
+</div>
+<ul>
+<li>Python：<code>_create_session_core</code> 新建 <code>Session</code>（<code>session_manager.py:563-601</code>），没有读取 meta 的 <code>superseded_by</code>；<code>/chat</code> 锁只检查 live 字段。</li>
+<li>Go：<code>createSessionWithRuntime</code> 新建 record（<code>loader.go:523+</code>），<code>SupersededBy</code> 只在 fork 时赋值（<code>session_fork_handoff.go:232</code>），resume 路径没有恢复它。</li>
+<li>冷恢复选择虽然跳过 retired 目录；但调用方若<b>显式指定</b> <code>queen_resume_from=&lt;旧 id&gt;</code> 或 <code>session_id=&lt;旧 id&gt;</code>，当前 create/resume 层没有拒绝。</li>
+</ul>
+<div class="tablewrap"><table><tr><th>入口</th><th>重启后能否对话</th></tr>
+<tr><td>正常 queen DM 页 / 历史 / 旧链接（走 successor 解析）</td><td>❌ 不会进旧会话，会去新会话</td></tr>
+<tr><td>直接 <code>POST /api/sessions</code> 显式 resume 旧 session id</td><td>⚠️ 按当前代码路径，新 Session 的 <code>superseded_by</code> 为空，<code>/chat</code> 的 superseded 闸门不会触发</td></tr>
+<tr><td>重启前持有的旧 live 对象</td><td>❌ 409 superseded</td></tr>
+<tr><td>channel 跟随</td><td>沿 <code>superseded_by</code> 到 successor</td></tr></table></div>
+<p class="sub">当前测试覆盖了 live <code>/chat</code> 锁、冷恢复跳过、successor 链与 channel 跟随；<b>没有覆盖“显式 resume retired id”</b>。</p>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>与 colony 路径的关系</h2>
+<div class="tablewrap"><table><tr><th>路径</th><th>新会话/colony</th><th>旧会话</th><th>是否复制旧 transcript</th></tr>
+<tr><td><b>DM → 新 DM（A handoff）</b></td><td>新 DM；handoff + plan</td><td><b>retire</b></td><td>❌</td></tr>
+<tr><td><b>DM → 新 DM（B compact）</b></td><td>新 DM；LLM 摘要</td><td>保留存活但 lock</td><td>❌（只写摘要）</td></tr>
+<tr><td><b>DM → Colony</b></td><td>新 colony；clone 会话 + compaction</td><td>colony_spawned lock（不 retire）</td><td>✅ clone 到新 colony queen session</td></tr>
+<tr><td><b>Colony → sibling colony</b></td><td>新 colony；handoff + task plan</td><td>保留存活、不锁</td><td>❌</td></tr>
+<tr><td><b>全局 Create Colony</b></td><td>全新 colony</td><td>无 source</td><td>❌</td></tr></table></div>
+<p class="sub">DM → colony 的完整磁盘产物与 compaction 顺序见 <a href="queen-session-to-colony.html">queen-session-to-colony.html</a>。</p>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>操作分类</h2>
+<div class="tablewrap"><table><tr><th>类型</th><th>DM A</th><th>DM B</th><th>DM → Colony</th></tr>
+<tr><td><b>create</b></td><td>新 session 目录、meta、tasks.json</td><td>新 session 目录、meta、summary</td><td>colony 目录、tracker.db、worker.json、metadata、新 colony session</td></tr>
+<tr><td><b>clone / copy</b></td><td>❌ 无</td><td>❌ 无（只写压缩摘要）</td><td>✅ queen session 树 + seed_conversation</td></tr>
+<tr><td><b>LLM compaction</b></td><td>❌ 无</td><td>✅ 旧对话 → 摘要</td><td>✅ 克隆转录 → 摘要</td></tr>
+<tr><td><b>retire</b></td><td>✅ 旧 DM</td><td>❌</td><td>❌（只 lock）</td></tr>
+<tr><td><b>lock</b></td><td>旧 DM 的 superseded 锁</td><td>旧会话可能已被 colony spawn 锁</td><td>源 DM 的 colony_spawned 锁</td></tr></table></div>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>代码地图</h2>
+<div class="tablewrap"><table><tr><th>环节</th><th>Python</th><th>Go</th></tr>
+<tr><td>DM 创建</td><td><code>session_manager.py:677-780,563-601</code></td><td><code>cli/loader.go:489+</code></td></tr>
+<tr><td>A 入口</td><td><code>queen_orchestrator.py:786-880</code></td><td><code>session_tools_task_pivot.go:93-155</code></td></tr>
+<tr><td>A 实现</td><td><code>routes_execution.py:1367-1645</code></td><td><code>session_fork_handoff.go:85-245</code></td></tr>
+<tr><td>B 入口</td><td><code>routes_execution.py:1647-1675</code></td><td><code>routes_execution.go:470-630</code></td></tr>
+<tr><td>retire / superseded</td><td><code>routes_execution.py:1321-1360,154-170,1562-1576</code></td><td><code>session_fork_handoff.go:232-233,275-295</code>；<code>chat_routes.go:119-126</code></td></tr>
+<tr><td>冷恢复过滤 / successor 链</td><td><code>routes_queens.py:635,683,747</code>；<code>channels.py:419</code></td><td><code>routes_queens_sessions.go:26-40,232,318</code>；<code>adapters_channels.go:323</code></td></tr>
+<tr><td>测试</td><td><code>core/framework/server/tests/test_session_supersession.py</code></td><td><code>session_fork_handoff_test.go</code>、<code>chat_routes_supersession_test.go</code>、<code>adapters_channels_test.go</code></td></tr></table></div>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>已知缺口与建议</h2>
+<div class="tablewrap"><table><tr><th style="width:6%">#</th><th>缺口 / 风险</th><th>建议</th></tr>
+<tr><td>1</td><td><b>显式 resume retired id 可绕过 superseded 闸门</b>：重启恢复路径没有把 meta 的 <code>superseded_by</code> 写回 Session</td><td>在 Python <code>create_session</code>/resume、Go <code>planChatSession</code>/resume 读取并恢复 <code>superseded_by</code>；或在 create 层拒绝/重定向到 successor</td></tr>
+<tr><td>2</td><td>测试未覆盖“显式 resume retired id”</td><td>给 <code>test_session_supersession.py</code> 与 Go <code>session_fork_handoff_test.go</code> 增加用例</td></tr>
+<tr><td>3</td><td>Python 与 Go retire 的停止时机不同：Python 等 tool-completion 后 stop；Go 无 mid-turn cancel seam，等 turn 结束</td><td>保持现状可接受；若要统一，Go 需补 turn 级取消 seam</td></tr>
+<tr><td>4</td><td>compact-and-fork 的旧会话不 retire，仅锁</td><td>这是设计选择；需在 UI/文档明确“旧会话仍可查看但不能再聊”</td></tr>
+<tr><td>5</td><td>A 路径的 handoff 完全依赖 queen 写作质量；空 handoff 被拒绝，但内容质量无硬校验</td><td>保持 prompt 契约；必要时在 UI 显示“handoff 摘要”供用户确认</td></tr>
+<tr><td>6</td><td>fork_kickoff_pending 只在首条真实用户消息清除；若前端未发送真实消息，新会话暂时不能再次 pivot</td><td>符合设计；文档已说明</td></tr></table></div>
+<div class="callout info">
+<b>复现与验证：</b>Python <code>uv run pytest core/framework/server/tests/test_session_supersession.py -q</code>；Go <code>go test ./internal/server -run 'Fork|Supersession'</code>。若要验证缺口 1，需要额外构造“重启后显式 resume 旧 id”的用例。
+</div>
+</section>
+
+<footer>
+手写参考页 v1 · 2026-11-26 · 事实源：<code>core/framework/server/{session_manager,routes_execution,routes_queens,channels}.py</code>、<code>core/framework/server/tests/test_session_supersession.py</code>、<code>core/framework/agent_loop/agent_loop.py</code>、<code>core/framework/agents/queen/nodes/__init__.py</code>；Go <code>go_hive/go-hive/internal/{cli,server,agentloop,tasks}/*.go</code>。<br>
+相关：<a href="queen-session-to-colony.html">queen-session-to-colony.html</a> · <a href="colony-worker-construction.html">colony-worker-construction.html</a> · <a href="worker-profiles.html">worker-profiles.html</a> · <a href="session-meta-and-colony-metadata.html">session-meta-and-colony-metadata.html</a>（meta 字段表） · <a href="package-consistency-report-20261126.html">package-consistency-report-20261126.html</a>。
+</footer>
+
+</div>
+</body></html>

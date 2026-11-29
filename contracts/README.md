@@ -1,5 +1,21 @@
 # Contracts: OpenAPI 3.1 + AsyncAPI 3
 
+## Worker definition schemas (hand-maintained)
+
+| File | Validates |
+| --- | --- |
+| `worker.schema.json` | `<colony>/worker.json` and `<colony>/profiles/<name>/worker.json` |
+| `worker-profile.schema.json` | one entry in `<colony>/metadata.json` → `worker_profiles[]` |
+
+These are additive documentation schemas, not generated contracts. The source of truth remains
+`core/framework/agents/queen/worker_definition.py` + `core/framework/host/worker_profiles.py`
+and, for Go, `internal/colony/worker_definition.go` + `internal/agents/agent_spec.go`.
+Readers tolerate unknown fields and fill defaults for missing ones, so `worker.schema.json`
+marks no field as required; `worker-profile.schema.json` is strict because the profile entry is
+small, stable and written by validated APIs. See `docs/colony-worker-construction.html` for the
+full construction chain.
+
+
 This directory now carries two **canonical, generated** contract documents next to the
 existing frozen evidence:
 

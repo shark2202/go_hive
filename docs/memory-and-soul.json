@@ -1,0 +1,150 @@
+{
+ "schema": "hive-memory-soul/1",
+ "generated_at": "2026-11-22 18:23 CST",
+ "baseline": "9cebd5a6",
+ "stores": [
+  {
+   "scope": "global",
+   "dir": "~/.hive/memories/global/",
+   "purpose": "所有 queen / colony 共享（关于你与业务的事实）"
+  },
+  {
+   "scope": "colony",
+   "dir": "~/.hive/memories/colonies/<name>/",
+   "purpose": "单个 colony 的事实"
+  },
+  {
+   "scope": "queen",
+   "dir": "~/.hive/memories/agents/queens/<name>/",
+   "purpose": "单个 queen 的事实"
+  },
+  {
+   "scope": "agent",
+   "dir": "~/.hive/memories/agents/<name>/",
+   "purpose": "单个 worker-agent 的事实"
+  }
+ ],
+ "layers": [
+  {
+   "layer": "Memory notes",
+   "question": "她知道什么",
+   "what": "提炼后的结论性事实，markdown 文件"
+  },
+  {
+   "layer": "Recall",
+   "question": "此刻该想起哪些",
+   "what": "选择器：把相关笔记挑出来注入 reminder（不是存储）"
+  },
+  {
+   "layer": "Past conversations",
+   "question": "原话里说过什么",
+   "what": "往期会话的带日期摘录，自动放在每条消息前"
+  },
+  {
+   "layer": "Timeline",
+   "question": "什么时候发生了什么",
+   "what": "从用户消息抽取的带日期条目，供 search_timeline"
+  },
+  {
+   "layer": "Soul",
+   "question": "她成了谁",
+   "what": "第一人称自述，每天反思修订，骑在 system prompt"
+  }
+ ],
+ "memory": {
+  "max_files": 200,
+  "max_file_bytes": 4096,
+  "categories": [
+   "profile",
+   "preference",
+   "environment",
+   "feedback"
+  ]
+ },
+ "reflection": {
+  "every_turns": 6,
+  "long_every": 4,
+  "model": "worker"
+ },
+ "recall": {
+  "mode": "index",
+  "wait_seconds": 10.0
+ },
+ "recall_modes": [
+  "index",
+  "wait",
+  "background"
+ ],
+ "past": {
+  "top_k": 6,
+  "max_terms": 12,
+  "user_chars": 500,
+  "reply_chars": 500,
+  "expand_per_session": 2,
+  "expand_total": 4,
+  "expand_floor": 0.15,
+  "timeout_s": 3.0
+ },
+ "timeline": {
+  "file": "timeline.jsonl",
+  "meta": "timeline_meta.json",
+  "batch_messages": 3,
+  "cooldown_s": 300.0,
+  "backfill_sessions": 10
+ },
+ "soul": {
+  "sections": [
+   {
+    "key": "now",
+    "description": "Now: what's on my mind, what I'm working on",
+    "limit": 300,
+    "evidence": 1,
+    "max_age_days": 14
+   },
+   {
+    "key": "people",
+    "description": "Me and them",
+    "limit": 800,
+    "evidence": 2,
+    "max_age_days": null
+   },
+   {
+    "key": "threads",
+    "description": "Open threads and promises",
+    "limit": 600,
+    "evidence": 1,
+    "max_age_days": null
+   },
+   {
+    "key": "views",
+    "description": "What I think, and why",
+    "limit": 600,
+    "evidence": 2,
+    "max_age_days": null
+   },
+   {
+    "key": "changes",
+    "description": "How I've changed",
+    "limit": 400,
+    "evidence": 2,
+    "max_age_days": null
+   }
+  ],
+  "config": {
+   "mode": "review",
+   "hour": 4,
+   "model": "queen",
+   "max_edits": 5,
+   "bootstrap_edits": 30,
+   "include_titles": [],
+   "exclude_titles": [],
+   "source_file": null,
+   "source_keys": [],
+   "bootstrap_memories": [],
+   "sections": "_DEFAULT_SOUL_SECTIONS",
+   "header": "_DEFAULT_SOUL_HEADER",
+   "session_chars": 12000,
+   "message_chars": 400
+  }
+ }
+}

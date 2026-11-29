@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive Channels 工作流架构 · 数据流 · 与 Agent 内核交互</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15.5px;margin:22px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:12px} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid>*{min-width:0}
+@media(max-width:900px){.g4,.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g4,.g3,.g2{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:24px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:19px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2;max-width:100%}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622} .pill.bad{color:var(--bad);border-color:#4d1c1c;background:#1a0f0f}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4;overflow-wrap:anywhere} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0;max-width:100%}
+figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+@media(max-width:900px){.tablewrap table{min-width:760px}}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Hive · Channels Architecture</div><h1>Channels 工作流架构 <span>数据流 · 与 Agent 内核交互</span></h1>
+<p class="lede">一份可复用的架构说明：外部聊天平台如何通过 channel 插件接入 queen，宿主如何发现/启停插件，消息如何进入 AgentLoop，输出如何从会话事件流转回平台。覆盖 Python 进程内 entry-point、Go stdio 插件宿主、以及设计中的 WebSocket 接入。</p>
+<div class="meta"><span>核对时间：<b>2026-11-25</b></span><span>仓库 HEAD：<b>f293fa108</b></span><span>上游基线：<b>1.0.15 · 6703b434</b></span><span>协议：<b>hive-channel/1</b></span><span>范围：<b>架构 / 数据流 / 生命周期</b></span></div>
+<div class="toc"><a href="#s00">结论与边界</a><a href="#s01">分层架构</a><a href="#s02">入站数据流</a><a href="#s03">出站数据流</a><a href="#s04">启动与关闭</a><a href="#s05">Agent 内核接口</a><a href="#s06">三种接入形态</a><a href="#s07">背压/错误/安全</a><a href="#s08">代码索引与实例</a><a href="#s09">维护与复用</a></div></header>
+
+<section id="s00"><h2><span class="num">00</span>结论与边界</h2>
+<div class="callout info"><b>一句话：</b>Channel 只有两层——<b>一个独立插件进程</b> + <b>宿主适配层</b>。宿主不碰平台协议，只做“发现、启停、会话代理、输出提取”；agent 内核只看到一个普通的 queen session，完全不知道 WeChat/Slack/Telegram 的存在。</div>
+<div class="grid g4">
+<div class="card"><div class="k">宿主</div><div class="v">hive serve 进程内</div><div class="d">internal/channels.Host</div></div>
+<div class="card"><div class="k">插件</div><div class="v">独立进程</div><div class="d">语言不限；stdio 或设计中的 WS</div></div>
+<div class="card"><div class="k">内核边界</div><div class="v">queen session</div><div class="d">SessionManager → ChatRuntime → AgentLoop</div></div>
+<div class="card"><div class="k">输出</div><div class="v">5 种</div><div class="d">message / question / error / files / idle</div></div>
+<div class="card"><div class="k">协议</div><div class="v">hive-channel/1</div><div class="d">JSON-RPC 2.0 · 11 个方法</div></div>
+<div class="card"><div class="k">传输</div><div class="v">stdio JSONL</div><div class="d">一行一个 JSON；stderr 只做日志</div></div>
+<div class="card"><div class="k">输出队列</div><div class="v">256 / 订阅</div><div class="d">满则丢最旧；seq 缺口提示</div></div>
+<div class="card"><div class="k">状态</div><div class="v">running / off / failed</div><div class="d">GET /api/channels</div></div>
+</div>
+<div class="callout"><b>职责分界：</b>宿主负责发现/启动/停止、会话打开与恢复、消息投递、输出提取、顺序与背压、状态上报；插件负责平台连接、鉴权、消息归一化、渲染、重试、平台侧限速。插件故障不能拖垮 serve。</div>
+</section>
+
+<section id="s01"><h2><span class="num">01</span>分层架构</h2>
+<figure class="diagram"><pre>
+外部聊天平台（WeChat / Slack / Telegram / QQ / …）
+        │  平台 SDK、webhook、长轮询
+        ▼
+┌─────────────────────────────────────────────┐
+│ Channel plugin（独立进程，语言不限）          │
+│  - 平台连接、鉴权、消息归一化、渲染、重试      │
+│  - 只通过 stdin/stdout 说 hive-channel/1     │
+└───────────────┬─────────────────────────────┘
+                │ stdin/stdout：一行一个 JSON（JSON-RPC 2.0）
+                │ 宿主→插件：hello / start / stop / output
+                │ 插件→宿主：open_session / send / subscribe /
+                │            unsubscribe / set_title / judge
+                ▼
+┌─────────────────────────────────────────────┐
+│ internal/channels.Host（hive serve 进程内）   │
+│  ├─ pluginProcess：spawn、帧 I/O、请求匹配    │
+│  ├─ subscription：每会话有序输出、256 有界队列 │
+│  └─ states：running / off / failed           │
+└───────────────┬─────────────────────────────┘
+                │ SessionBackend 接口
+                ▼
+┌─────────────────────────────────────────────┐
+│ internal/server.ChannelBackend                │
+│  ├─ OpenSession / Send / SetTitle → SessionManager
+│  ├─ Subscribe → 会话 EventBus                │
+│  └─ Judge → judge 槽                         │
+└───────────────┬─────────────────────────────┘
+                │ DeliverClientInputWithImages
+                ▼
+┌─────────────────────────────────────────────┐
+│ SessionManager → ChatRuntime → AgentLoop     │
+│  LLM / tools / tracker / memory / skills /   │
+│  colony / reminders / park                   │
+└───────────────┬─────────────────────────────┘
+                │ 会话 EventBus（stream_id = "queen"）
+                ▼
+channelSubscription → QueenOutput 队列 → Host
+                │ output notification
+                ▼
+Channel plugin → 平台
+</pre><figcaption>图 1：channel 的完整分层。实线箭头是控制/数据方向；内核只通过 SessionBackend 暴露 6 个方法。</figcaption></figure>
+<div class="callout info"><b>Python 上游的差异：</b>插件是<b>进程内</b>的。<code>hive.channels</code> entry point 加载后拿到 <code>ChannelHost</code> 对象，直接调用 <code>open_session/send/subscribe</code>，没有 stdio 这一层。Go 不能加载 Python entry point，因此把同一条分界线改成“进程边界 + stdio JSON-line”。</div>
+</section>
+
+<section id="s02"><h2><span class="num">02</span>入站数据流：用户消息 → AgentLoop</h2>
+<figure class="diagram"><pre>
+平台消息
+  → 插件归一化成 send{session_id, text, images?, display_text?, correlation_id?}
+  → Host.handlePluginRequest("send")
+  → ChannelBackend.Send
+      ├─ queenOf(session_id)：找会话属于哪个 queen
+      ├─ newestSuccessor：如果会话被 fork 过，跟到最新后继
+      ├─ 未存活则从磁盘 resume（CreateSession + QueenResumeFrom）
+      ├─ 拒绝 colony-locked：session.colony_spawned / colony_id != ""
+      ├─ 清 fork_kickoff_pending（真实用户消息结束 kickoff）
+      ├─ prepareChatInput：文本清洗、图片落成会话附件
+      ├─ 发布 client_input_received（带 correlation_id）
+      └─ session.Chat.DeliverClientInputWithImages
+  → ChatRuntime → AgentLoop 跑一个 queen turn
+</pre><figcaption>图 2：入站链路。插件不直接调用 AgentLoop；它只调用 SessionBackend.Send。</figcaption></figure>
+
+<h3>2.1 Send 的关键语义</h3>
+<div class="tablewrap"><table><colgroup><col style="width:22%"><col style="width:78%"></colgroup><thead><tr><th>行为</th><th>说明</th></tr></thead><tbody>
+<tr><td>会话恢复</td><td>session_id 未存活时按磁盘 meta 恢复；恢复出的会话是同一个 queen DM，不是新会话。</td></tr>
+<tr><td>跟随后继</td><td>如果该会话被 fork 过，沿 <code>superseded_by</code> 找到最新后继；返回值是真正收到消息的 session_id。</td></tr>
+<tr><td>colony 锁</td><td>会话 spawn 过 colony 时拒绝，返回 <code>session_locked</code>；插件应 <code>open_session</code> 新开一个。</td></tr>
+<tr><td>图片</td><td>base64 进入；单张解码上限 4 MiB、单次最多 8 张、总计 8 MiB；落成会话附件后与 dashboard 上传同路径。</td></tr>
+<tr><td>重复/回声</td><td><code>display_text</code> 只替换 dashboard 里的用户回声；<code>correlation_id</code> 标记 <code>client_input_received</code>。</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s03"><h2><span class="num">03</span>出站数据流：AgentLoop → 平台</h2>
+<figure class="diagram"><pre>
+AgentLoop 发布事件到会话 EventBus
+  → channelSubscription.handleEvent（只认 stream_id == "queen"）
+      ├─ CLIENT_OUTPUT_DELTA        → pending = snapshot（不立即发）
+      ├─ TOOL_CALL_STARTED          → 有 pending 且不是 ask_user → 发 message/error
+      ├─ LLM_TURN_COMPLETE          → 有 pending → 发 message/error
+      ├─ CLIENT_INPUT_REQUESTED     → ask_user? question；llm_error? error；
+      │                               否则把 pending 作为 message；最后发 idle
+      ├─ TOOL_CALL_COMPLETED        → attach_file 且成功 → files
+      └─ SESSION_FORKED             → 订阅迁到 new_session_id
+  → 每会话有界队列（256，满则丢最旧）
+  → 单独 goroutine 调插件
+  → Host 写 {"method":"output","params":{subscription_id,session_id,kind,...}}
+  → 插件 stdout 读到，再发到平台
+</pre><figcaption>图 3：出站链路。事件回调只入队；真正调插件在独立 goroutine，慢插件不会阻塞 queen 的 EventBus。</figcaption></figure>
+
+<h3>3.1 事件 → QueenOutput 映射</h3>
+<div class="tablewrap"><table><colgroup><col style="width:26%"><col style="width:38%"><col style="width:36%"></colgroup><thead><tr><th>EventBus 事件</th><th>条件</th><th>QueenOutput</th></tr></thead><tbody>
+<tr><td><code>client_output_delta</code></td><td>snapshot</td><td>暂存，不立即发</td></tr>
+<tr><td><code>tool_call_started</code></td><td>pending 非空且 tool ≠ ask_user</td><td><code>message</code> / <code>error</code></td></tr>
+<tr><td><code>llm_turn_complete</code></td><td>pending 非空</td><td><code>message</code> / <code>error</code></td></tr>
+<tr><td rowspan="4"><code>client_input_requested</code></td><td>park_reason = ask_user 且有 questions</td><td><code>question</code></td></tr>
+<tr><td>park_reason = llm_error 且 pending 非空</td><td><code>error</code></td></tr>
+<tr><td>其他且 pending 非空</td><td><code>message</code> / <code>error</code></td></tr>
+<tr><td>总是</td><td><code>idle</code></td></tr>
+<tr><td><code>session_forked</code></td><td>new_session_id</td><td>迁移订阅；之后 output 带新 id</td></tr>
+<tr><td><code>tool_call_completed</code></td><td>tool = attach_file 且 !is_error</td><td><code>files</code></td></tr>
+</tbody></table></div>
+<div class="callout"><b>message vs error：</b>用 <code>visible_error</code> 判定。模型网关有时把失败调用当普通回复返回；识别成 error 后，通道可以展示错误而不是把它当正文。</div>
+</section>
+
+<section id="s04"><h2><span class="num">04</span>启动与关闭生命周期</h2>
+<figure class="diagram"><pre>
+读 configuration.json 的 channels.&lt;name&gt;
+  → 按名字排序
+  → enabled=false        → state=off
+  → enabled=true 但没有 command → state=failed（Go 不支持 entry point）
+  → spawn 子进程（command / args / cwd / env）
+  → hello{protocol:"hive-channel/1", name, config, state_dir}
+  → welcome{plugin_version, capabilities?}
+  → start{}
+  → state=running
+  → GET /api/channels 返回 [{name, state, error?}]
+</pre><figcaption>图 4：启动握手。hello 10s、start/stop 30s、普通方法 60s。</figcaption></figure>
+<figure class="diagram"><pre>
+Host.Stop()
+  → 对每个 running 插件发 stop{}（30s 预算）
+  → 关闭所有订阅
+  → 插件进程退出 / 超时
+  → 进程意外退出 → state=failed + 关闭该插件所有订阅
+</pre><figcaption>图 5：关闭与故障。坏插件只影响自己，不拖垮 serve。</figcaption></figure>
+<div class="tablewrap"><table><colgroup><col style="width:26%"><col style="width:74%"></colgroup><thead><tr><th>项</th><th>值</th></tr></thead><tbody>
+<tr><td>state_dir</td><td><code>$HIVE_HOME/channels/&lt;name&gt;</code>；宿主只保证目录存在，不解释内容</td></tr>
+<tr><td>状态</td><td><code>running</code> / <code>off</code> / <code>failed</code>（failed 带 error 文案）</td></tr>
+<tr><td>发现</td><td>Python：<code>hive.channels</code> entry point；Go：<code>channels.&lt;name&gt;.command/args/cwd/env</code></td></tr>
+<tr><td>enabled 语义</td><td>Python truthiness（true / 1 / 非空字符串都算）；Go 同口径</td></tr>
+<tr><td>超时</td><td>handshake 10s；start/stop 30s；插件请求 60s</td></tr>
+<tr><td>帧/图片上限</td><td>帧 16 MiB；单图 4 MiB；每次最多 8 张；总计 8 MiB</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s05"><h2><span class="num">05</span>与 Agent 内核的接口</h2>
+<p>宿主对内核只暴露 6 个方法（<code>channels.SessionBackend</code>）。这是整个系统最重要的接缝：它让插件不依赖 AgentLoop、EventBus、tracker 的内部结构。</p>
+<div class="tablewrap"><table><colgroup><col style="width:26%"><col style="width:74%"></colgroup><thead><tr><th>方法</th><th>内核动作</th></tr></thead><tbody>
+<tr><td><code>OpenSession(queen_id, session_id?, title?)</code></td><td>校验 queen profile；按 session_id 恢复或找最新后继；否则新建 <code>independent</code> queen session；写 <code>meta.channel=&lt;name&gt;</code> 认领</td></tr>
+<tr><td><code>Send(session_id, text, images, display_text, correlation_id)</code></td><td>恢复/跟随后继；拒绝 colony-locked；准备附件；投递到 <code>ChatRuntime</code></td></tr>
+<tr><td><code>Subscribe(session_id, fn)</code></td><td>订阅该会话的 EventBus；resume 后重新挂载；同一会话重复订阅替换旧的</td></tr>
+<tr><td><code>Unsubscribe</code></td><td>由 <code>Subscribe</code> 返回的闭包完成</td></tr>
+<tr><td><code>SetTitle(session_id, title)</code></td><td>写 dashboard 标题（<code>source=user</code>）；空串清除</td></tr>
+<tr><td><code>Judge(question, state, criteria)</code></td><td>调 judge 槽，返回 yes 概率；无 judge 返回 nil</td></tr>
+</tbody></table></div>
+
+<h3>5.1 会话语义</h3>
+<div class="tablewrap"><table><colgroup><col style="width:24%"><col style="width:76%"></colgroup><thead><tr><th>场景</th><th>行为</th></tr></thead><tbody>
+<tr><td>会话被 fork</td><td>收到 <code>session_forked</code>，订阅迁到新 session；之后 output 的 <code>session_id</code> 是新 id，插件下次 <code>send</code> 必须用它</td></tr>
+<tr><td>会话被 colony 占用</td><td><code>send</code> 返回 <code>session_locked</code>；插件应 <code>open_session</code> 新开一个</td></tr>
+<tr><td>会话停止后再来消息</td><td><code>send</code>/<code>open_session</code> 会从磁盘 resume，不需要插件自己重启</td></tr>
+<tr><td>重启 hive serve</td><td>插件重新 <code>open_session(queen_id, session_id)</code>，按磁盘 meta 恢复并重新 claim</td></tr>
+<tr><td><code>ask_user</code></td><td>作为 <code>question</code> 输出，不再重复当 message；用户下一条消息就是回答</td></tr>
+<tr><td><code>attach_file</code></td><td>作为 <code>files</code> 输出，路径在会话的 <code>data/attachments</code>；插件与宿主同机，可直接读</td></tr>
+<tr><td><code>idle</code></td><td>一个 turn 结束、等用户；插件可用来关掉“正在输入”</td></tr>
+</tbody></table></div>
+
+<h3>5.2 认领与可见性</h3>
+<ul>
+<li>会话被通道打开后，<code>meta.json</code> 写 <code>channel=&lt;name&gt;</code>；dashboard 不抢通道会话。</li>
+<li>通道只处理 queen 的 DM 会话；colony worker/overseer 的输出不进入通道订阅。</li>
+<li>事件过滤固定为 <code>stream_id == "queen"</code>；worker、colony bridge 的事件不会误发到平台。</li>
+<li>同一个会话重复 <code>subscribe</code> 会替换旧 handler；旧订阅不再收到输出。</li>
+</ul>
+</section>
+
+<section id="s06"><h2><span class="num">06</span>三种接入形态</h2>
+<div class="tablewrap"><table><colgroup><col style="width:16%"><col style="width:46%"><col style="width:38%"></colgroup><thead><tr><th>形态</th><th>插件如何接入</th><th>状态</th></tr></thead><tbody>
+<tr><td>Python 上游</td><td><code>hive.channels</code> entry point；进程内 <code>ChannelHost</code> 对象；工厂 <code>entry_point.load()(host)</code></td><td><span class="pill ok">参考实现</span></td></tr>
+<tr><td>Go stdio</td><td><code>channels.&lt;name&gt;.command/args/cwd/env</code>；独立子进程 + <code>hive-channel/1</code> JSON-RPC</td><td><span class="pill ok">已实现</span> internal/channels + adapters_channels*.go</td></tr>
+<tr><td>Go WebSocket</td><td><code>type="ws"</code>；现有 listener 的 <code>/channel/websocket/&lt;name&gt;</code>；<code>Authorization: Bearer</code>；每 channel 单连接；同一套 JSON-RPC</td><td><span class="pill warn">设计稿</span> HEAD 未实现</td></tr>
+<tr><td>Python adapter 桥</td><td><code>scripts/hive_channel_adapter.py</code> 把 entry point 包成 stdio 插件</td><td><span class="pill bad">未实现</span> S-3 的根因</td></tr>
+</tbody></table></div>
+<div class="callout bad"><b>兼容性结论：</b>pip 安装的 Python channel 包在 Go 端口不能直接跑。Go 需要原生 stdio 插件，或等 adapter 桥；WebSocket 是另一种传输，不是 entry-point 兼容层。</div>
+</section>
+
+<section id="s07"><h2><span class="num">07</span>背压、错误与安全</h2>
+<h3>7.1 背压</h3>
+<ul>
+<li>每订阅 256 条有界队列；满则丢最旧，累计 <code>drops</code>；<code>output.seq</code> 出现缺口即表示丢帧。</li>
+<li>事件回调只入队；真正调插件在独立 goroutine，慢插件不会阻塞 queen 的 EventBus。</li>
+<li>Python 上游的 asyncio 队列是无界的；Go 的有界队列是已登记的传输层差异。</li>
+</ul>
+<h3>7.2 错误模型</h3>
+<div class="tablewrap"><table><colgroup><col style="width:30%"><col style="width:70%"></colgroup><thead><tr><th>项</th><th>值</th></tr></thead><tbody>
+<tr><td>JSON-RPC 码</td><td><code>-32600</code> invalid request、<code>-32601</code> method not found、<code>-32602</code> invalid params、<code>-32603</code> internal、<code>-32000</code> channel error</td></tr>
+<tr><td><code>data.kind</code></td><td><code>no_queen</code>、<code>no_session</code>、<code>session_locked</code>、<code>queen_unavailable</code>、<code>invalid_params</code>、<code>internal</code></td></tr>
+<tr><td>进程失败</td><td>握手失败、start 失败、stdout 出现非协议行、帧超 16 MiB、进程退出 → <code>state=failed</code> + 关闭订阅</td></tr>
+<tr><td>请求超时</td><td>普通方法 60s；超时返回 typed error，不挂住 EventBus</td></tr>
+</tbody></table></div>
+<h3>7.3 安全边界</h3>
+<ul>
+<li>插件以当前用户权限运行；宿主不做沙箱。</li>
+<li>stdout 只允许协议帧，日志必须走 stderr；一行非协议内容即判失败。</li>
+<li>channel 名做路径穿越校验（不能含 <code>/</code>、<code>\</code>、NUL、<code>.</code>、<code>..</code>）。</li>
+<li><code>command/args/cwd/env</code> 来自配置；与 MCP 注册面一样，是“改变执行面”的写操作，需要可信配置来源。</li>
+<li>WebSocket 设计额外要求 bearer token + 每 channel 单连接；stdio 没有网络入口。</li>
+</ul>
+</section>
+
+<section id="s08"><h2><span class="num">08</span>代码索引与实例</h2>
+<div class="tablewrap"><table><colgroup><col style="width:26%"><col style="width:74%"></colgroup><thead><tr><th>层</th><th>文件</th></tr></thead><tbody>
+<tr><td>Python 宿主/协议</td><td><code>core/framework/server/channels.py</code></td></tr>
+<tr><td>Go 宿主</td><td><code>internal/channels/{host,process,protocol,subscription,backend,config}.go</code></td></tr>
+<tr><td>Go 内核适配</td><td><code>internal/server/adapters_channels.go</code>、<code>adapters_channels_subscription.go</code></td></tr>
+<tr><td>Go 接线</td><td><code>internal/cli/loader_channels.go</code>、<code>internal/server/routes_credentials_channels.go</code>（<code>GET /api/channels</code>）</td></tr>
+<tr><td>协议契约</td><td><code>go_hive/contracts/channel-plugin-protocol.json</code>、<code>go_hive/docs/channels-host.{html,json}</code></td></tr>
+<tr><td>WebSocket 设计</td><td><code>go_hive/docs/channel-websocket-design.{html,json}</code></td></tr>
+<tr><td>现成插件示例</td><td><code>go_hive/wxbot_channel/</code></td></tr>
+</tbody></table></div>
+<h3>8.1 wxbot_channel 实例</h3>
+<pre>WeChat iLink  ⇄  wechatbot-sdk  ⇄  wxbot-channel  ⇄ stdio JSON-RPC ⇄  hive serve</pre>
+<p>它证明宿主和内核的边界是对的：插件完全不知道 AgentLoop、EventBus、tracker 的存在，只会 <code>open_session</code>、<code>send</code>、<code>subscribe</code>，然后消费 <code>output</code>；内核也完全不知道 WeChat 的存在，只看到一个普通的 queen session。</p>
+</section>
+
+<section id="s09"><h2><span class="num">09</span>维护与复用</h2>
+<h3>9.1 加一个新 channel（stdio）</h3>
+<ol>
+<li>在 <code>configuration.json</code> 增加 <code>channels.&lt;name&gt;</code>：<code>enabled</code>、<code>command</code>、可选 <code>args/cwd/env</code>。</li>
+<li>插件实现 <code>hive-channel/1</code>：读 <code>hello</code>、回 <code>welcome</code>、接 <code>start/stop</code>、处理 <code>output</code>；按需发 <code>open_session/send/subscribe/unsubscribe/set_title/judge</code>。</li>
+<li>用 <code>state_dir</code> 存平台 token、游标、缓存；不要把状态写到宿主目录之外。</li>
+<li>启动 <code>hive serve</code>，用 <code>GET /api/channels</code> 确认 <code>running</code>；失败时看 <code>error</code>。</li>
+<li>写协议测试：伪造 stdio 对端，覆盖 hello/welcome、send、subscribe、output、超时与非法帧。</li>
+</ol>
+<h3>9.2 加一个新 transport（如 WebSocket）</h3>
+<ol>
+<li>复用 <code>SessionBackend</code> 与 <code>hive-channel/1</code> 方法表；不要新造一套会话语义。</li>
+<li>在 <code>channels.Host</code> 里加 transport 选择（stdio / ws），保持 <code>HostOptions</code> 与 states 不变。</li>
+<li>鉴权、单连接、帧上限、关闭码、health 单独定义；不要把 token 放进 URL。</li>
+<li>补 E2E：一个真实进程/连接完成 open → send → output → fork → stop。</li>
+</ol>
+<h3>9.3 不要破坏的不变量</h3>
+<ul>
+<li>插件不能直接调用 AgentLoop/EventBus；只能走 SessionBackend。</li>
+<li>输出必须经过每会话有序队列；不能从事件回调直接做网络 I/O。</li>
+<li>一个会话同一时刻只有一个有效订阅；重复订阅替换旧的。</li>
+<li>fork 后必须迁移订阅，且之后用新 session_id。</li>
+<li>colony-locked 会话必须拒绝，不能把消息塞进一个已交给 colony 的会话。</li>
+<li>插件故障必须局限在自身：<code>failed</code>、关闭订阅、不影响其他通道与 HTTP。</li>
+<li>协议变更必须改 <code>contracts/channel-plugin-protocol.json</code> 并重新生成文档。</li>
+</ul>
+<h3>9.4 证据与边界</h3>
+<ul>
+<li>本文的代码锚点来自 HEAD <code>f293fa108</code>；协议细节以 <code>contracts/channel-plugin-protocol.json</code> 为准。</li>
+<li>未运行：真实平台长连接、真实插件崩溃注入、WebSocket（设计稿）、Python adapter 桥（未实现）。</li>
+<li>Python entry-point 兼容仍是已知缺口（S-3）；本文不把它说成“已支持”。</li>
+</ul>
+</section>
+
+<footer>Hive · Channels Architecture · 2026-11-25 · 本文只描述架构与数据流；协议字段以 contracts/channel-plugin-protocol.json 为唯一机器契约。</footer>
+</div></body></html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queen / Colony 资源访问与路由规则</title>
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --fg: #1f2328;
+    --muted: #656d76;
+    --line: #d8dee4;
+    --card: #ffffff;
+    --accent: #0b6bcb;
+    --accent-soft: #e7f1fc;
+    --warn-bg: #fff8e6;
+    --warn-line: #e6c45a;
+    --ok-bg: #eaf6ec;
+    --ok-line: #7cc48a;
+    --code-bg: #f1f3f5;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1216;
+      --fg: #e6edf3;
+      --muted: #9aa4af;
+      --line: #2b323a;
+      --card: #161b22;
+      --accent: #4da3ff;
+      --accent-soft: #16283d;
+      --warn-bg: #2a2415;
+      --warn-line: #8a7426;
+      --ok-bg: #14261a;
+      --ok-line: #2f6b3d;
+      --code-bg: #1b2027;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 24px 80px; }
+  header.page {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+  }
+  header.page h1 {
+    margin: 0 0 6px;
+    font-size: 30px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  header.page .sub { color: var(--muted); font-size: 15px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .meta code { font-size: 12px; }
+  nav.toc {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 32px;
+  }
+  nav.toc strong { display: block; margin-bottom: 8px; font-size: 14px; }
+  nav.toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+  @media (max-width: 680px) { nav.toc ol { columns: 1; } }
+  nav.toc li { margin: 3px 0; font-size: 14px; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  h2 {
+    font-size: 22px;
+    margin: 44px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 16px;
+  }
+  h3 { font-size: 17px; margin: 26px 0 10px; }
+  p { margin: 10px 0; }
+  a { color: var(--accent); }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--code-bg);
+    padding: 0.12em 0.38em;
+    border-radius: 4px;
+    word-break: break-word;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    line-height: 1.55;
+    font-size: 13.5px;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--code-bg); font-weight: 600; font-size: 13px; }
+  tr:last-child td { border-bottom: none; }
+  .callout {
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 18px 0;
+  }
+  .callout.warn { border-color: var(--warn-line); background: var(--warn-bg); }
+  .callout.ok { border-color: var(--ok-line); background: var(--ok-bg); }
+  .callout strong { display: block; margin-bottom: 4px; }
+  .callout p:last-child { margin-bottom: 0; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 5px 0; }
+  .pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    vertical-align: 1px;
+  }
+  .pill.get { color: #1a7f37; border-color: #2da44e; }
+  .pill.post { color: #8250df; border-color: #a475f9; }
+  .pill.put { color: #bf8700; border-color: #d4a72c; }
+  .pill.del { color: #cf222e; border-color: #f85149; }
+  .file { color: var(--muted); font-size: 12.5px; font-family: var(--mono); }
+  .lead { font-size: 17px; color: var(--muted); }
+  footer.page {
+    margin-top: 60px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="page">
+  <h1>Queen / Colony 资源访问与路由规则</h1>
+  <div class="sub">上传附件、生成资源，以及 <code>hive-attachment://</code> 规范引用</div>
+  <div class="meta">
+    <span>代码基准：<code>go_hive/go-hive</code> · <code>core/framework</code> · <code>frontend</code></span>
+    <span>分支：<code>main</code></span>
+    <span>更新：2026-11-28</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <strong>目录</strong>
+  <ol>
+    <li><a href="#summary">结论速览</a></li>
+    <li><a href="#routes">两条核心路由</a></li>
+    <li><a href="#layout">磁盘布局</a></li>
+    <li><a href="#lookup">GET 的查找顺序</a></li>
+    <li><a href="#scheme">hive-attachment:// 是什么</a></li>
+    <li><a href="#flow">端到端链路</a></li>
+    <li><a href="#generated">生成资源的落盘与访问</a></li>
+    <li><a href="#security">安全约束</a></li>
+    <li><a href="#others">其它易混的资源路由</a></li>
+    <li><a href="#index">代码索引</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ol>
+</nav>
+
+<h2 id="summary">1. 结论速览</h2>
+<div class="callout">
+  <strong>没有目录级静态路由。</strong>
+  <p><code>HIVE_HOME/queens/…</code> 与 <code>HIVE_HOME/colonies/…</code> 不会被 HTTP 直接暴露。所有 queen / colony 会话内的上传文件、生成文件，都只通过<strong>一条会话附件路由</strong>访问，而且 URL 只携带 <strong>basename（文件名）</strong>，不携带子目录。</p>
+</div>
+<ul>
+  <li>上传：<code>POST /api/sessions/{session_id}/upload-attachment</code>，multipart 字段名必须是 <code>file</code>。</li>
+  <li>读取：<code>GET /api/sessions/{session_id}/attachment/{filename}</code>。</li>
+  <li>前端不直接记住 HTTP URL，而是统一记住 <code>hive-attachment://&lt;rel_path&gt;</code>，渲染时再转成上面的路由 URL。</li>
+  <li>工具生成的资源（如 <code>image_generate</code>）默认落在 <code>tool-artifacts</code>，<strong>没有 HTTP 路由</strong>；必须先 <code>attach_file</code> 复制进会话目录，才能通过附件路由访问。</li>
+</ul>
+
+<h2 id="routes">2. 两条核心路由</h2>
+<p>注册位置：<span class="file">internal/server/routes_sessions.go:105-110</span></p>
+<table>
+  <thead>
+    <tr><th>方法</th><th>路径</th><th>作用</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="pill post">POST</span></td>
+      <td><code>/api/sessions/{session_id}/upload-attachment</code></td>
+      <td>multipart 上传，字段名必须是 <code>file</code>；上限 100&nbsp;MB（<span class="file">internal/server/http_limits.go:17</span>）。落盘到 <code>&lt;session_dir&gt;/data/attachments/&lt;basename&gt;</code>。</td>
+    </tr>
+    <tr>
+      <td><span class="pill get">GET</span></td>
+      <td><code>/api/sessions/{session_id}/attachment/{filename}</code></td>
+      <td>按文件名在若干候选目录中查找并返回文件；底层是 <code>http.ServeFile</code>，支持 <code>Range</code> 与 <code>Last-Modified</code>。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>上传返回的 JSON</h3>
+<pre><code>{
+  "filename":       "report.pdf",
+  "path":           "data/attachments/report.pdf",
+  "session_id":     "session_20261124_232923_d74c6e44",
+  "content_type":   "application/pdf",
+  "original_name":  "report.pdf",
+  "extracted_text": "…",
+  "page_images":    []
+}</code></pre>
+<p class="file">internal/server/routes_session_attachment.go:285-293</p>
+
+<h3>访问示例</h3>
+<pre><code># 上传
+curl -X POST http://127.0.0.1:&lt;port&gt;/api/sessions/&lt;sid&gt;/upload-attachment \
+  -F "file=@./report.pdf"
+
+# 读取
+curl -O http://127.0.0.1:&lt;port&gt;/api/sessions/&lt;sid&gt;/attachment/report.pdf</code></pre>
+
+<h2 id="layout">3. 磁盘布局</h2>
+<pre><code>$HIVE_HOME/
+├── queens/&lt;queen&gt;/sessions/&lt;session_id&gt;/
+│   └── data/attachments/            # DM 会话的附件
+└── colonies/&lt;colony&gt;/queens/&lt;queen&gt;/sessions/&lt;session_id&gt;/
+    └── data/attachments/            # Colony 会话的附件
+
+$HIVE_STORAGE_PATH/data               # 工具产物（若设置了 HIVE_STORAGE_PATH）
+  ├─ 否则 $HIVE_HOME/tool-artifacts
+  └─ 否则 ~/.hive/tool-artifacts</code></pre>
+<p class="file">internal/tools/integrations/batch3_shared.go:59-71</p>
+
+<h2 id="lookup">4. GET 的查找顺序</h2>
+<p>对每个匹配的 session 目录，按固定顺序尝试（<span class="file">internal/server/routes_session_attachment.go:296-306</span>）：</p>
+<ol>
+  <li><code>&lt;session_dir&gt;/data/attachments/</code> —— 新上传、<code>attach_file</code> 发布的位置</li>
+  <li><code>&lt;session_dir&gt;/attachments/</code> —— 旧版遗留位置（兼容）</li>
+  <li><code>&lt;session_dir&gt;/</code> 会话根目录 —— queen / worker 运行期生成的文件（如 <code>csv_write</code>、<code>write_file</code> 的产出）</li>
+  <li>所属 Colony 根目录 —— colony 共享输出（<code>colonyRootForSessionDir</code>，<span class="file">:308-320</span>）</li>
+</ol>
+<p>两级兜底：</p>
+<ul>
+  <li>按 id 找不到会话目录时，用 <code>FindQueenSessionDir</code> 猜默认目录（<span class="file">:122-129</span>）。</li>
+  <li>仍找不到时，用 live session 的 <code>QueenDir</code>（<span class="file">:139-145</span>）——解决冷恢复后 <code>queen_resume_from</code> 源目录不在当前 id 下的问题。</li>
+</ul>
+<div class="callout warn">
+  <strong>session_id 在不同 colony 间可能重复</strong>
+  <p>DM 会话被 fork 进多个 colony 后会保留同一个 id。代码会遍历所有匹配的 session 目录，<strong>谁真正持有该文件就返回谁</strong>，避免“第一个匹配就 404”。Python 侧同逻辑见 <span class="file">core/framework/server/routes_sessions.py:2639-2715</span>。</p>
+</div>
+
+<h2 id="scheme">5. <code>hive-attachment://</code> 是什么</h2>
+<div class="callout ok">
+  <strong>它不是 URL，也不是真正的协议。</strong>
+  <p>它是运行时内部约定的“规范附件引用”（canonical attachment ref），只表示：<em>“这个文件在会话目录下的相对路径是 …”</em>。真正能被 <code>&lt;img&gt;</code> / <code>&lt;embed&gt;</code> / <code>&lt;a&gt;</code> 加载的地址，是渲染时转换出来的 <code>/api/sessions/{sid}/attachment/{name}</code>。</p>
+</div>
+
+<h3>5.1 没有协议处理器</h3>
+<p>全仓库没有 <code>registerSchemesAsPrivileged</code> / <code>protocol.handle</code> 之类的注册。代码注释直接说明：</p>
+<blockquote>
+  <p>“An unresolved <code>hive-attachment://</code> ref can't load (no protocol handler, CSP refuses it).”<br>
+  <span class="file">frontend/src/components/ChatPanel.tsx:4799-4801</span></p>
+</blockquote>
+<p>把 <code>hive-attachment://…</code> 直接塞进 <code>&lt;img src&gt;</code> 只会加载失败；它必须经过 <code>resolveAttachmentUrl</code> 转换。</p>
+
+<h3>5.2 语法与语义</h3>
+<pre><code>hive-attachment://&lt;相对会话目录的路径&gt;
+
+例如：
+hive-attachment://data/attachments/1777589697032_0.pdf</code></pre>
+<p>含义 = “会话目录（queen_dir）下的 <code>data/attachments/1777589697032_0.pdf</code>”。可以把它理解成一个<strong>伪 URN</strong>。</p>
+<p class="file">frontend/src/lib/attachments.ts:33-42</p>
+
+<h3>5.3 为什么需要它（Layer F2）</h3>
+<p>上传接口返回的 <code>path</code> 是 <code>data/attachments/&lt;name&gt;</code>。前端在三个地方都要“记住这个文件在哪”：</p>
+<ol>
+  <li>提交时构造 LLM payload</li>
+  <li>历史消息重放</li>
+  <li>消息持久化后恢复</li>
+</ol>
+<p>如果三处各存一种形式（磁盘路径 / HTTP URL / data URI），就会漂移。于是统一只存一个字符串 <code>hive-attachment://&lt;rel_path&gt;</code>，<strong>“磁盘路径 → HTTP URL”的转换只发生在渲染时</strong>。注释原话：<em>“the route-URL shape lives only here”</em>。</p>
+
+<h3>5.4 转换规则</h3>
+<pre><code>export function resolveAttachmentUrl(url: string, sessionId: string): string {
+  if (!url || !url.startsWith("hive-attachment://")) return url;
+  const relPath = url.slice("hive-attachment://".length).replace(/^\/+/, "");
+  // 只取 basename：路由端只接受文件名，且会拒绝包含斜杠的路径
+  const basename = relPath.split("/").pop() ?? relPath;
+  return apiUrl(`/sessions/${sessionId}/attachment/${encodeURIComponent(basename)}`);
+}</code></pre>
+<p class="file">frontend/src/lib/attachments.ts:44-54</p>
+<pre><code>hive-attachment://data/attachments/report.pdf
+        │
+        ▼  resolveAttachmentUrl(url, sessionId)
+/api/sessions/session_20261124_232923_d74c6e44/attachment/report.pdf</code></pre>
+<p>注意它<strong>只保留 basename</strong>，所以 <code>hive-attachment://data/attachments/X</code> 与旧格式 <code>hive-attachment://attachments/X</code> 都能解析。</p>
+
+<h3>5.5 谁生产、谁消费</h3>
+<table>
+  <thead><tr><th>角色</th><th>位置</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>生产</td><td><span class="file">internal/tools/integrations/attach_file.go:396</span></td><td><code>attach_file</code> 复制文件进 <code>data/attachments/</code> 后注入 <code>hive_attachment_url</code></td></tr>
+    <tr><td>生产</td><td><span class="file">frontend/src/components/ChatPanel.tsx:3831</span></td><td>上传成功后 <code>hive-attachment://${result.path}</code></td></tr>
+    <tr><td>生产</td><td><span class="file">frontend/src/lib/chat-helpers.ts:225</span></td><td>历史恢复时由 <code>image_paths</code> 重建</td></tr>
+    <tr><td>消费（前端）</td><td><span class="file">frontend/src/lib/attachments.ts:44</span></td><td>转成会话附件路由 URL</td></tr>
+    <tr><td>消费（后端）</td><td><span class="file">internal/server/prepare_chat_input.go:240-280</span></td><td><code>handle_chat</code> 看到前缀即知“文件已在磁盘”，不再重传字节</td></tr>
+  </tbody>
+</table>
+
+<h2 id="flow">6. 端到端链路</h2>
+<pre><code>① 用户选择文件
+        │
+        ▼
+② POST /api/sessions/{sid}/upload-attachment        (multipart: file)
+        │
+        ▼
+③ 落盘 &lt;session_dir&gt;/data/attachments/&lt;basename&gt;
+   返回 { path: "data/attachments/&lt;basename&gt;", … }
+        │
+        ▼
+④ 前端记下规范引用
+   hive-attachment://data/attachments/&lt;basename&gt;
+        │
+        ├── 渲染时：resolveAttachmentUrl(ref, sid)
+        │        └── ▶ GET /api/sessions/{sid}/attachment/&lt;basename&gt;
+        │                  └── ▶ http.ServeFile   （浏览器拿到字节）
+        │
+        └── 提交时：handle_chat
+                 └── prepareChatInput 解析 ref
+                       ├── 图片 → data URI 内联
+                       ├── PDF  → file block
+                       └── 文本 → 文本前缀 + 磁盘路径提示</code></pre>
+
+<h2 id="generated">7. 生成资源的落盘与访问</h2>
+<p>工具生成的资源（例如 <code>image_generate</code>）<strong>默认不落在 session 目录</strong>：</p>
+<pre><code>$HIVE_STORAGE_PATH/data          # 优先
+  ├─ 否则 $HIVE_HOME/tool-artifacts
+  └─ 否则 ~/.hive/tool-artifacts</code></pre>
+<p class="file">internal/tools/integrations/batch3_shared.go:59-71</p>
+<div class="callout warn">
+  <strong>这些目录没有 HTTP 路由。</strong>
+  <p>要访问必须经过 <code>attach_file(path)</code>：它把文件复制到 <code>&lt;session_dir&gt;/data/attachments/</code>，并在结果里注入 <code>hive_attachment_url = "hive-attachment://data/attachments/&lt;name&gt;"</code>（<span class="file">internal/tools/integrations/attach_file.go:349-400</span>）。只有这一步之后，前端才能用会话附件路由拿到字节。</p>
+</div>
+<p><code>image_generate</code> 的返回摘要甚至直接提示模型：<em>“Call attach_file(path) on an image path to show the user a downloadable chip.”</em>（<span class="file">internal/tools/integrations/image.go:458</span>）</p>
+
+<h2 id="security">8. 安全约束</h2>
+<table>
+  <thead><tr><th>约束</th><th>行为</th><th>位置</th></tr></thead>
+  <tbody>
+    <tr><td>文件名只能是 basename</td><td>含 <code>/</code>、<code>\</code>、<code>..</code> 直接 400 <code>Invalid filename</code></td><td><span class="file">routes_session_attachment.go:112-115</span></td></tr>
+    <tr><td>上传写入锚定会话树</td><td><code>os.Root</code> 拒绝符号链接逃逸出 <code>HIVE_HOME</code></td><td><span class="file">:186-203</span></td></tr>
+    <tr><td>读取校验</td><td>目录 <code>EvalSymlinks</code> + 必须在 <code>HIVE_HOME</code> 内；最终文件用 <code>Lstat</code> 拒绝符号链接</td><td><span class="file">:339-355</span></td></tr>
+    <tr><td>聊天引用校验</td><td><code>resolveChatAttachmentRef</code>：Clean + EvalSymlinks + 必须落在 <code>queen_dir</code> 内 + 必须是 regular file</td><td><span class="file">prepare_chat_input.go:168-200</span></td></tr>
+    <tr><td>Content-Type</td><td>按扩展名映射；文本 / JSON / YAML / XML 追加 <code>charset=utf-8</code>；未知为 <code>application/octet-stream</code></td><td><span class="file">routes_session_attachment.go:22-62</span></td></tr>
+    <tr><td>下载头</td><td>不设置 <code>Content-Disposition</code>，由浏览器决定内联或下载</td><td>同上</td></tr>
+  </tbody>
+</table>
+<p><code>hive-attachment://</code> 本身只是字符串，<strong>不是信任边界</strong>；真正的边界在“前端只取 basename”和“后端 EvalSymlinks + queen_dir 校验”两处。</p>
+
+<h2 id="others">9. 其它易混的资源路由</h2>
+<p>下面这些<strong>不是</strong> queen / colony 会话附件，别混用：</p>
+<table>
+  <thead><tr><th>功能</th><th>路由</th><th>存储</th></tr></thead>
+  <tbody>
+    <tr><td>用户头像</td><td><code>POST/GET/DELETE /api/config/profile/avatar</code></td><td>用户配置目录</td></tr>
+    <tr><td>Queen 头像</td><td><code>POST/GET/DELETE /api/queen/{queen_id}/avatar</code></td><td><code>&lt;queen_dir&gt;/avatar.&lt;ext&gt;</code></td></tr>
+    <tr><td>Colony 导入分片</td><td><code>POST /api/colonies/import/init</code> · <code>PUT …/chunk/{upload_id}</code> · <code>GET …/status/{upload_id}</code> · <code>POST …/finalize/{upload_id}</code> · <code>DELETE …/{upload_id}</code></td><td>导入暂存区（传的是 colony 打包文件，不是资源服务）</td></tr>
+    <tr><td>前端 SPA 静态资源</td><td><code>/api/*</code> 以外的路径</td><td><code>frontend/dist</code> + <code>index.html</code> 兜底（<span class="file">internal/server/app.go:801-830</span>）</td></tr>
+  </tbody>
+</table>
+
+<h2 id="index">10. 代码索引</h2>
+<table>
+  <thead><tr><th>主题</th><th>位置</th></tr></thead>
+  <tbody>
+    <tr><td>路由注册</td><td><span class="file">internal/server/routes_sessions.go:105-110</span></td></tr>
+    <tr><td>GET 处理 / 候选目录 / 查找</td><td><span class="file">internal/server/routes_session_attachment.go:108-155, 296-355</span></td></tr>
+    <tr><td>上传处理 / 落盘 / 预览提取</td><td><span class="file">internal/server/routes_session_attachment.go:157-294</span></td></tr>
+    <tr><td>上传大小上限</td><td><span class="file">internal/server/http_limits.go:17</span></td></tr>
+    <tr><td>session 目录遍历</td><td><span class="file">internal/server/session_dirs.go:111-150</span></td></tr>
+    <tr><td>前端引用解析</td><td><span class="file">frontend/src/lib/attachments.ts:44-54</span></td></tr>
+    <tr><td>apiUrl / API base</td><td><span class="file">frontend/src/api/client.ts:20-23</span></td></tr>
+    <tr><td>chat 输入解析 / 路径校验</td><td><span class="file">internal/server/prepare_chat_input.go:168-200, 240-300</span></td></tr>
+    <tr><td>attach_file 发布 &amp; 注入 URL</td><td><span class="file">internal/tools/integrations/attach_file.go:349-400</span></td></tr>
+    <tr><td>工具产物目录</td><td><span class="file">internal/tools/integrations/batch3_shared.go:59-71</span></td></tr>
+    <tr><td>Python 参考实现</td><td><span class="file">core/framework/server/routes_sessions.py:2639-2715</span></td></tr>
+  </tbody>
+</table>
+
+<h2 id="faq">11. FAQ</h2>
+<h3>能不能直接 URL 访问 <code>tool-artifacts</code> 里的生成图？</h3>
+<p>不能。没有任何路由指向 <code>tool-artifacts</code>。必须 <code>attach_file(path)</code> 复制进会话目录，拿到 <code>hive-attachment://…</code>，再由前端转成会话附件 URL。</p>
+
+<h3>URL 能不能带子目录，比如 <code>/attachment/sub/dir/x.png</code>？</h3>
+<p>不能。路由的 <code>{filename}</code> 不跨斜杠匹配，且 handler 会拒绝含 <code>/</code>、<code>\</code>、<code>..</code> 的文件名（400）。前端也只取 basename。</p>
+
+<h3>同名文件会不会互相覆盖？</h3>
+<p>上传时用 <code>attachments.DisambiguateFilename</code> 生成 <code>name (2).ext</code> 之类的名字，不会覆盖；读取时按第 4 节的目录顺序取<strong>第一个命中</strong>。</p>
+
+<h3>旧数据里文件在 <code>attachments/</code> 而不是 <code>data/attachments/</code> 还能访问吗？</h3>
+<p>能。候选目录包含旧的 <code>&lt;session_dir&gt;/attachments/</code>，且 <code>resolveAttachmentUrl</code> 只取 basename，两种前缀都能解析。</p>
+
+<h3>为什么不能把 <code>hive-attachment://</code> 直接写进 <code>&lt;img src&gt;</code>？</h3>
+<p>因为它没有协议处理器，CSP 也不放行；必须先 <code>resolveAttachmentUrl(ref, sessionId)</code> 转成 <code>/api/…</code>。如果 <code>sessionId</code> 还没就绪，界面应显示占位符，而不是原样渲染。</p>
+
+<footer class="page">
+  <p>本文基于 <code>main</code> 分支当前代码整理；行为以代码为准。Python 参考实现与 Go 移植在附件查找顺序上保持一致。</p>
+</footer>
+
+</div>
+</body>
+</html>

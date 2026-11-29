@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Trigger 能干嘛：能力、边界与使用姿势</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1000px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:21px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e8cf}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:860px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Capability Reference · 2026-11-25</div>
+<h1>Time Trigger 能干嘛：<span>能力、边界与使用姿势</span></h1>
+<p class="lede">timer trigger（cron / interval）到底解决什么问题、注入后发生什么、哪些事做不到、以及实际可复用的配方。结论以 Python 上游与 Go 移植的代码为准，附文件行号。</p>
+<div class="meta">
+<span>状态：<b>手写能力页 v1</b></span>
+<span>配套：<a href="webhook-set-trigger-design.html">webhook-set-trigger-design.html</a>（设计综述） · <a href="triggers-webhook.html">triggers-webhook.html</a>（字段契约） · <a href="webhook-guide.html">webhook-guide.html</a>（使用手册）</span>
+</div>
+<div class="toc">
+<a href="#s1">01 一句话结论</a><a href="#s2">02 到点后发生什么</a><a href="#s3">03 能做什么</a><a href="#s4">04 前提与做不到</a><a href="#s5">05 cron / interval</a><a href="#s6">06 典型配方</a><a href="#s7">07 与 webhook / 渠道的关系</a><a href="#s8">08 排障</a>
+</div>
+</header>
+
+<section id="s1">
+<h2><span class="num">01</span>一句话结论</h2>
+<div class="callout ok">
+<b>timer trigger 是“按计划给 queen 会话塞一条 user 消息，从而启动一轮完整的 queen 回合”。</b>它不是给用户发通知，也不是定时执行一段固定脚本；它是一个<b>定时唤醒 agent</b> 的入口。task 是自然语言指令，queen 拿到后拥有全部工具能力。
+</div>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>到点后到底发生了什么</h2>
+<pre>timer 到点（cron/interval）
+  → 构造 TriggerEvent {
+        trigger_type: "timer",
+        source_id:    &lt;trigger_id&gt;,
+        payload:      { task, trigger_config }
+    }
+  → queen.inject_trigger()            # 放进会话队列，不是直接执行
+  → 下一轮 loop 批量 drain 成一条 user 消息（is_trigger=true）
+  → queen 正常跑一轮：可调工具、可 run_worker、可写文件、可汇报
+  → 回复写入会话转录，并通过 SSE 推给连着的客户端</pre>
+<p>注入后的消息形态（LLM 看到逐字文本，UI 渲染成 banner，不计入 client input）：</p>
+<pre>[2026-11-25 10:30 CST]
+[TRIGGER: timer/daily-report]
+Task: 汇总今天各 worker 的进展并给出结论
+{"task":"汇总今天各 worker 的进展并给出结论","trigger_config":{"cron":"0 10 * * *"}}</pre>
+<p class="sub">实现：Python <code>queen_lifecycle_tools.py:810</code>（timer loop）、<code>agent_loop.py:3618</code>（入队）、<code>agent_loop/internals/cursor_persistence.py:291</code>（批量渲染）；Go <code>trigger_runtime.go:512</code>（timer loop）、<code>chat_runtime_delivery.go:129</code>（入队）、<code>chat_runtime.go:928</code>（批量渲染）。</p>
+
+<h3>时序细节</h3>
+<div class="tablewrap"><table><tr><th>点</th><th>语义</th></tr>
+<tr><td>入队</td><td>触发消息进队列；若 queen 正在跑，等当前回合结束后再 drain</td></tr>
+<tr><td>合并</td><td>多个待触发一次 drain 合并成一条消息，让模型原子地看到全部</td></tr>
+<tr><td><code>TRIGGER_FIRED</code></td><td>在<b>入队时</b>发出（含 <code>fire_count</code> / <code>last_fired_at</code>），不是回合结束时</td></tr>
+<tr><td>时间戳落盘</td><td>tick 注入成功后写 <code>last_fired_at</code> / <code>next_due_at</code>，供重启后的 missed 数学使用</td></tr>
+<tr><td><code>fire_count</code></td><td>会话生命周期内的内存计数，重启清零；durable 的只有 last/next 时间戳</td></tr></table></div>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>能做什么</h2>
+<div class="tablewrap"><table><tr><th>能力</th><th>说明</th></tr>
+<tr><td>定时让 queen 主动工作</td><td>日报/巡检/定期整理/定期检查 worker 状态/周期性复盘</td></tr>
+<tr><td>执行任意 queen 能力</td><td>task 是自然语言指令；queen 可调用全部工具，包括 <code>run_worker</code> 扇出、playbook、文件与终端</td></tr>
+<tr><td>cron 或固定间隔</td><td>cron 5/6/7 字段；或 <code>interval_minutes</code>（可为小数，0.5 = 30 秒）</td></tr>
+<tr><td>近似“一次性延迟任务”</td><td>用 interval + 在 task 里要求 queen 完成后调用 <code>remove_trigger</code> 自删；没有原生 one-shot 类型</td></tr>
+<tr><td>手动补跑一次</td><td><code>POST /api/sessions/{sid}/triggers/{id}/run</code>，payload 带 <code>forced:true</code></td></tr>
+<tr><td>UI 可观察</td><td>列表接口的 <code>next_fire_in/next_fire_at</code>、banner、fire 徽标都来自运行期与 <code>TRIGGER_FIRED</code></td></tr></table></div>
+
+<h3>适合 / 不适合</h3>
+<div class="grid g3">
+<div class="card"><div class="k">适合</div><div class="d">周期性、可容忍分钟级误差、需要在无人输入时让 agent 自己推进的任务。</div></div>
+<div class="card"><div class="k">不适合</div><div class="d">精确到秒的闹钟、必须唤醒已关闭会话的提醒、需要保证一定送达的外部通知。</div></div>
+<div class="card"><div class="k">替代品</div><div class="d">外部事件用 webhook；一次性立即执行用 REST <code>/run</code>；外部推送由会话渠道负责。</div></div>
+</div>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>必须满足的前提 &amp; 做不到的事</h2>
+<div class="tablewrap"><table><tr><th>#</th><th>边界</th><th>行为 / 代码依据</th></tr>
+<tr><td>1</td><td>不能唤醒已关闭或未加载的会话</td><td>timer 是会话进程内的 asyncio task / goroutine；没有加载 colony 就没有 timer。错过的 tick 不补跑，只在下次加载时报告 missed，由用户选 <code>fire_latest</code> 补一次（<code>triggers.py:155</code>；<code>trigger_runtime.go:288</code>）</td></tr>
+<tr><td>2</td><td>tick 时 colony 必须已绑定</td><td><code>colony_id</code> 为空 → 该次 tick 静默跳过（<code>continue</code>），不报错也不排队（Python <code>queen_lifecycle_tools.py:867</code>；Go <code>trigger_runtime.go:601</code>）</td></tr>
+<tr><td>3</td><td>queen 节点必须存在</td><td>没有 executor / queen node / chat runtime 时同样跳过；Go 入队到已关闭 runtime 会返回 <code>ErrChatRuntimeClosed</code>，timer loop 记录后继续</td></tr>
+<tr><td>4</td><td><b>cron 按 UTC 计算</b></td><td>两侧都用 <code>datetime.now(tz=UTC)</code> / <code>time.Now().UTC()</code>（Python <code>:827,839</code>；Go <code>:530,562</code>）。<code>0 9 * * *</code> 是北京时间 17:00；<code>interval_minutes</code> 是相对时间，不受时区影响</td></tr>
+<tr><td>5</td><td>不是实时/精确调度器</td><td>interval 首触发要等满一个 interval；cron 等下一个匹配；多个待触发合并；queen 忙时触发排队</td></tr>
+<tr><td>6</td><td>task 必须非空</td><td><code>set_trigger</code> 激活前强制校验，否则 <code>Trigger '&lt;id&gt;' has no task configured…</code></td></tr>
+<tr><td>7</td><td>卸载 colony 会取消 timer</td><td>Python <code>unload_colony</code> 取消 timer；Go <code>StopAllTriggers</code> 同。定义文件保留，重新加载时 <code>enabled=true</code> 的自动重启</td></tr>
+<tr><td>8</td><td>没有原生 one-shot / delay 类型</td><td>只有 cron 与 interval；延迟需 interval 近似或外部承担</td></tr></table></div>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>cron 与 interval 的准确语义</h2>
+<div class="tablewrap"><table><tr><th>项</th><th>cron</th><th>interval_minutes</th></tr>
+<tr><td>表达式</td><td>croniter 6.0.0 语法：5 字段（秒=0）、6 字段（秒在最后）、7 字段（+年）；宏、<code>L</code>/<code>L5</code>/<code>#n</code>/<code>?</code>、跨夜区间</td><td>数字，&gt;0，可小数</td></tr>
+<tr><td>时区</td><td><b>UTC</b></td><td>相对时间，无时区问题</td></tr>
+<tr><td>首次触发</td><td>下一个匹配时刻</td><td>激活后等待一个 interval（不是立即）</td></tr>
+<tr><td>重复</td><td>按表达式持续</td><td>每隔 N 分钟持续</td></tr>
+<tr><td><code>next_due_at</code></td><td>下一个匹配（落盘）</td><td>fire 时间 + interval（落盘）</td></tr>
+<tr><td>错过的 tick</td><td colspan="2">都不补跑；加载时把 <code>last_fired_at</code> 戳成 now，并生成 missed 报告（上限 100 条/trigger）</td></tr></table></div>
+<div class="callout">
+<b>时区换算：</b>北京时间 = UTC+8。想要“每天北京时间 09:00”，cron 写 <code>0 1 * * *</code>；想要“每天北京时间 18:00”，写 <code>0 10 * * *</code>。若部署机与服务时区不同，也只以 UTC 为准。
+</div>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>典型配方</h2>
+
+<h3>每天北京时间 18:00 汇总</h3>
+<pre>set_trigger(
+  trigger_id      = "daily-summary",
+  trigger_type    = "timer",
+  trigger_config  = {"cron": "0 10 * * *"},      # UTC 10:00 = CST 18:00
+  task            = "汇总今天各 worker 的进展、未完成项与风险，给出明日建议。"
+)</pre>
+
+<h3>每 30 分钟巡检</h3>
+<pre>set_trigger(
+  trigger_id      = "health-check",
+  trigger_type    = "timer",
+  trigger_config  = {"interval_minutes": 30},
+  task            = "检查所有 worker 的健康状态；发现卡死或反复失败的，汇报并给出处置建议。"
+)</pre>
+
+<h3>近似一次性：10 分钟后跑一次然后自删</h3>
+<pre>set_trigger(
+  trigger_id      = "one-shot-check",
+  trigger_type    = "timer",
+  trigger_config  = {"interval_minutes": 10},
+  task            = "执行一次部署后检查并汇报。完成后立刻调用 remove_trigger('one-shot-check')，不要再次运行。"
+)</pre>
+<p class="sub">注意：<code>remove_trigger</code> 会把定义从 <code>triggers.json</code> 删除，之后要再跑需重新创建。如果 queen 没按指令自删，它会继续按 interval 触发。</p>
+
+<h3>配合 worker 扇出</h3>
+<pre>task = "读取 tracker 中所有 in_progress 的任务；对每个任务用 run_worker 派一个 worker
+        处理其下一步，等待 report 后汇总；无进展的标记为 blocked 并说明原因。"</pre>
+<p class="sub">timer 本身不直接给 worker 发消息；它唤醒 queen，由 queen 通过 <code>run_worker</code> / <code>inject_message</code> 等工具调度 worker。</p>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>与 webhook、REST、会话渠道的关系</h2>
+<div class="tablewrap"><table><tr><th></th><th>timer</th><th>webhook</th></tr>
+<tr><td>触发源</td><td>cron / interval</td><td>本地 HTTP 请求</td></tr>
+<tr><td>注入链路</td><td colspan="2">完全相同：<code>TriggerEvent</code> → queen 队列 → 批量 user 消息</td></tr>
+<tr><td>会话必须加载</td><td>是</td><td>是</td></tr>
+<tr><td>错过是否报告</td><td>是（missed 握手）</td><td>否（事件型，不重建）</td></tr>
+<tr><td><code>next_due_at</code></td><td>有</td><td>恒 null</td></tr>
+<tr><td>创建入口</td><td>set_trigger / REST POST / UI</td><td>仅 set_trigger（REST 创建只允许 timer）</td></tr></table></div>
+<p><b>触发器不做外部通知。</b>它只让 queen 产生一轮回复；回复是否被看到，取决于是否有 SSE 客户端连着、以及会话是否绑定了渠道运行时。需要“主动推送到 Telegram/Slack”时，那是渠道 / 集成层的事，不是 timer 的职责。</p>
+<p class="sub">REST 入口：<code>POST /api/sessions/{sid}/triggers</code>（仅 timer）、<code>POST .../{id}/run</code>（立即执行一次）、<code>.../activate</code>、<code>.../deactivate</code>、<code>PATCH .../{id}</code>（改 task/config）、<code>POST /api/sessions/{sid}/colony/resolve_missed</code>。</p>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>排障：到点没反应怎么查</h2>
+<div class="tablewrap"><table><tr><th>现象</th><th>优先检查</th></tr>
+<tr><td>列表里没有该 trigger</td><td><code>triggers.json</code> 是否在正确的 colony 目录；会话是否加载了同一个 colony</td></tr>
+<tr><td>列表有、<code>enabled=false</code></td><td>没有激活；调 activate / set_trigger；或文件里 enabled 为 false</td></tr>
+<tr><td>有 <code>next_fire_at</code> 但一直不动</td><td>会话是否已绑定 colony（<code>colony_id</code>）；queen/chat runtime 是否存在；服务进程是否重启过</td></tr>
+<tr><td>时间对不上</td><td>cron 是 UTC；把本地时间换算成 UTC 再写表达式</td></tr>
+<tr><td>重启后没跑</td><td>定义应保留且 enabled=true；加载时会重新 autostart。宕机期间错过的 tick 不会自动补</td></tr>
+<tr><td>跑了但没看到回复</td><td>没有 SSE 客户端；或 queen 回合仍在队列中；查会话转录与 <code>TRIGGER_FIRED</code> 事件</td></tr>
+<tr><td>一次性任务反复跑</td><td>task 里要求调用 <code>remove_trigger</code> 但 queen 没执行；手动 remove 后重建</td></tr></table></div>
+<div class="callout info">
+<b>验证最小闭环：</b>设一个 <code>interval_minutes: 1</code> 的 trigger，task 写“只回复 OK”。等 1 分钟，观察会话出现 <code>[TRIGGER: timer/&lt;id&gt;]</code> 消息、列表 <code>last_fired_at</code> 更新、<code>fire_count</code> +1；确认后再改成正式 cron。
+</div>
+</section>
+
+<footer>
+手写能力页 v1 · 2026-11-25 · 事实源：<code>core/framework/tools/queen_lifecycle_tools.py</code>（timer loop / set_trigger）、<code>core/framework/host/triggers.py</code>、<code>core/framework/agent_loop/{agent_loop.py,internals/cursor_persistence.py}</code>；Go <code>go_hive/go-hive/internal/server/{trigger_runtime,queen_lifecycle_triggers}.go</code>、<code>internal/triggers/*.go</code>、<code>internal/server/chat_runtime*.go</code>。<br>
+设计与字段契约见 <a href="webhook-set-trigger-design.html">webhook-set-trigger-design.html</a> 与 <a href="triggers-webhook.html">triggers-webhook.html</a>；语义变更时请同步本页。
+</footer>
+
+</div>
+</body></html>

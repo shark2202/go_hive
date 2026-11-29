@@ -72,7 +72,7 @@ QC_LINE="$(grep -h '8/8 PASS' "$LATEST_QC" 2>/dev/null | tail -1)"
   echo "## 告警"
   echo
   echo '```'
-  tail -12 go_hive/ALERTS.md 2>/dev/null
+  tail -12 go_hive/WATCHDOG_ALERTS.log 2>/dev/null
   echo '```'
   echo
   echo "## 契约/待办快照"

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工具分类（tier_defaults）与 GA Additions（sidecar 愈合）</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121923; --panel2:#0f1620; --line:#233041;
+    --text:#e6edf3; --muted:#8b9bb0; --accent:#f0b429; --accent2:#58a6ff;
+    --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#0a0e13;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);
+       font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       overflow-wrap:anywhere}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:48px 28px 80px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:36px;line-height:1.2;margin:10px 0 12px;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .lede{color:var(--muted);max-width:880px;font-size:15.5px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:12.5px}
+  .meta b{color:var(--text);font-weight:600}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+  nav a{font-size:12.5px;border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:999px;color:var(--muted)}
+  nav a:hover{color:var(--text);border-color:#3a4b61;text-decoration:none}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:23px;margin:0 0 8px;letter-spacing:-.01em}
+  h2 .num{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:8px;font-size:15px}
+  h3{font-size:16px;margin:26px 0 8px;color:#cfdae6}
+  p{color:#c6d2df;margin:8px 0}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:-2px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}.wrap{padding:32px 18px 60px}h1{font-size:28px}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+  .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .card .v{font-size:21px;font-weight:700;margin-top:6px;letter-spacing:-.01em}
+  .card .d{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .card.hot{border-color:#4a3a12;background:linear-gradient(180deg,#1a160c,#121923)}
+  .card.hot .v{color:var(--accent)}
+  .card.info{border-color:#17324d;background:linear-gradient(180deg,#0d1826,#121923)}
+  .card.info .v{color:var(--accent2)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:14px 0}
+  table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word}
+  th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;background:var(--panel2)}
+  tr:hover td{background:#121a25}
+  code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  code{background:var(--code);border:1px solid #1e2937;border-radius:6px;padding:1px 5px;color:#d7e3f0;overflow-wrap:anywhere}
+  pre{background:var(--code);border:1px solid #1e2937;border-radius:12px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.6;max-width:100%}
+  pre code{background:none;border:0;padding:0}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13}
+  .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a}
+  .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f}
+  .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+  .callout{border-left:3px solid var(--accent);background:#161207;padding:12px 15px;border-radius:0 10px 10px 0;margin:16px 0;color:#e8d9b4}
+  .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7}
+  .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+  .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c9e9d1}
+  ul,ol{margin:8px 0 8px 20px;padding:0} li{margin:5px 0;color:#c6d2df}
+  .small{font-size:12px;color:var(--muted)}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}
+  figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0}
+  figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+  @media(max-width:560px){table{font-size:12.5px}th,td{padding:8px 7px}}
+  @media(max-width:560px){nav a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+  @media(max-width:820px){.tablewrap table{min-width:760px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Hive · Tool Surface · Reference</div>
+  <h1>工具分类与 <span>GA Additions</span></h1>
+  <p class="lede">
+    <code>tier_defaults.go</code> 定义“分类里有哪些工具、哪些分类常开”；
+    <code>category_additions.go</code> 定义“后来新增的 GA 工具如何补进旧的 <code>tools.json</code> sidecar”。
+    本页把两者的职责、调用时机、版本语义和新增工具的流程讲清楚。
+  </p>
+  <div class="meta">
+    <span>依据：<b>internal/tools · internal/queen · internal/server</b> 与 Python <b>queen_tools_defaults.py</b> 对位</span>
+    <span>撰写：<b>2026-11-27</b></span>
+    <span>性质：<b>工具面参考（未改代码）</b></span>
+  </div>
+  <nav>
+    <a href="#summary">00 速览</a>
+    <a href="#sidecar">01 tools.json sidecar</a>
+    <a href="#tier-defaults">02 tier_defaults.go</a>
+    <a href="#additions">03 category_additions.go</a>
+    <a href="#when">04 什么时候用</a>
+    <a href="#how">05 新增 GA 工具</a>
+    <a href="#eager">06 Eager vs Lazy</a>
+    <a href="#edges">07 边界与陷阱</a>
+    <a href="#evidence">08 证据索引</a>
+  </nav>
+</header>
+
+<!-- ============================================================ -->
+<section id="summary">
+  <h2><span class="num">00</span>速览</h2>
+  <div class="grid g4">
+    <div class="card hot">
+      <div class="k">分类目录</div>
+      <div class="v">20</div>
+      <div class="d"><code>ToolCategories</code>：工具名 + <code>@server:</code> MCP 简写</div>
+    </div>
+    <div class="card info">
+      <div class="k">常开分类</div>
+      <div class="v">4 / 5</div>
+      <div class="d">Queen 4 个、Worker 5 个 <code>*AlwaysEnabledCategories</code></div>
+    </div>
+    <div class="card">
+      <div class="k">GA 补偿</div>
+      <div class="v">6 类</div>
+      <div class="d"><code>CategoryAdditions</code>：分类 → 工具 → 晋升版本</div>
+    </div>
+    <div class="card">
+      <div class="k">Sidecar 愈合</div>
+      <div class="v">2 个时机</div>
+      <div class="d">启动迁移写盘 + 读取工具面内存兜底</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>一句话：</b><code>tier_defaults.go</code> 是静态分类目录；<code>category_additions.go</code> 是
+    “工具后来才 GA，但旧 <code>tools.json</code> 冻结了扁平 allowlist” 的版本化迁移表。
+    前者回答“有什么”，后者回答“怎么补上”。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="sidecar">
+  <h2><span class="num">01</span>先理解 <code>tools.json</code> sidecar</h2>
+  <p>每个 queen / colony 可以有一份工具配置 sidecar：</p>
+  <pre><code>{
+  "enabled_mcp_tools": ["terminal_exec", "attach_file", ...],
+  "saved_on_version": "0.2.19",
+  "updated_at": "2026-11-27T00:00:00.000000+00:00"
+}</code></pre>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:26%">字段</th><th style="width:74%">语义</th></tr></thead>
+      <tbody>
+        <tr><td><code>enabled_mcp_tools</code></td><td>扁平 allowlist。<code>null</code> = 默认允许全部；<code>[]</code> = 显式全部禁用；非空数组 = 显式允许列表</td></tr>
+        <tr><td><code>saved_on_version</code></td><td>保存时的 app 版本。GA 迁移用它判断“这个 addition 对用户是不是新东西”</td></tr>
+        <tr><td><code>updated_at</code></td><td>迁移/保存后的时间戳</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <b>Sidecar 是冻结的。</b>它是一份保存时的扁平名单，不会自动感知分类里后来新增的工具。
+    <code>category_additions.go</code> 就是补这个缺口。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="tier-defaults">
+  <h2><span class="num">02</span><code>tier_defaults.go</code> 分析</h2>
+
+  <p>它是<b>分类目录 + 常开集合</b>，不是 tier 算法本身。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:28%">内容</th><th style="width:72%">作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>ToolCategories</code>（<code>:8</code>）</td><td>20 个分类 → 成员工具名；支持 <code>@server:chart-tools</code> 这种 MCP 简写</td></tr>
+        <tr><td><code>categoryOrder</code>（<code>:98</code>）</td><td>稳定顺序，供 UI/配置渲染</td></tr>
+        <tr><td><code>AlwaysEnabledCategories</code>（<code>:119</code>）</td><td>Queen/chat 常开：<code>file_ops</code>、<code>terminal_basic</code>、<code>context_awareness</code>、<code>browser_core</code></td></tr>
+        <tr><td><code>WorkerAlwaysEnabledCategories</code>（<code>:126</code>）</td><td>Worker 常开：<code>browser_core</code>、<code>terminal_core</code>、<code>files_core</code>、<code>context_core</code>、<code>web_core</code></td></tr>
+        <tr><td><code>ResolveCategoryTools</code>（<code>:141</code>）</td><td>展开 <code>@server:</code>、去重、保持顺序</td></tr>
+        <tr><td><code>AlwaysEnabledToolNames</code> / <code>WorkerAlwaysEnabledToolNames</code>（<code>:169-175</code>）</td><td>把常开分类展开成工具名集合</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2.1 分类清单与默认归属</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:24%">分类</th><th style="width:58%">成员（摘要）</th><th style="width:18%">默认</th></tr></thead>
+      <tbody>
+        <tr><td><code>file_ops</code></td><td>pdf_read, attach_file</td><td><span class="pill ok">Queen 常开</span></td></tr>
+        <tr><td><code>code_editing</code></td><td>read_file, edit_file</td><td>按 role</td></tr>
+        <tr><td><code>terminal_basic</code></td><td>terminal_exec/rg/glob/output_get/job_logs/job_manage</td><td><span class="pill ok">Queen 常开</span></td></tr>
+        <tr><td><code>terminal_advanced</code></td><td>job_start、pty_*</td><td>按 role</td></tr>
+        <tr><td><code>spreadsheet_advanced</code></td><td>csv_* / excel_*</td><td>按 role</td></tr>
+        <tr><td><code>browser_basic / interaction / core / extended</code></td><td>browser_setup</td><td><span class="pill ok">core 常开</span></td></tr>
+        <tr><td><code>terminal_core / extended</code></td><td>exec/output/job + rg/glob</td><td><span class="pill info">Worker 常开 core</span></td></tr>
+        <tr><td><code>files_core</code></td><td>attach_file</td><td><span class="pill info">Worker 常开</span></td></tr>
+        <tr><td><code>context_core</code></td><td>get_current_time / get_account_info</td><td><span class="pill info">Worker 常开</span></td></tr>
+        <tr><td><code>web_core</code></td><td>web_scrape</td><td><span class="pill info">Worker 常开</span></td></tr>
+        <tr><td><code>http_core</code></td><td>http_request/download/upload</td><td>按 role；lazy</td></tr>
+        <tr><td><code>research</code></td><td>web_scrape, pdf_read</td><td>按 role</td></tr>
+        <tr><td><code>context_awareness</code></td><td>time/account/search_messages/search_timeline</td><td><span class="pill ok">Queen 常开</span></td></tr>
+        <tr><td><code>charts</code></td><td><code>@server:chart-tools</code></td><td>按 role + MCP 可用性</td></tr>
+        <tr><td><code>media</code></td><td>image_generate</td><td>按 role</td></tr>
+        <tr><td><code>email_senders</code></td><td>senders 套件（10 个）</td><td>按 role</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout info">
+    <b>分类有重叠是正常的。</b><code>terminal_basic</code> vs <code>terminal_core</code>、<code>file_ops</code> vs
+    <code>files_core</code>、<code>web_core</code> vs <code>http_core</code>/<code>research</code>；
+    <code>ResolveCategoryTools</code> 会去重，角色默认里重复列分类不会重复工具。
+  </div>
+
+  <h3>2.2 它和 <code>tiers.go</code> 的分工</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:34%">文件</th><th style="width:66%">回答的问题</th></tr></thead>
+      <tbody>
+        <tr><td><code>tier_defaults.go</code></td><td>什么属于哪个分类？哪些分类默认常开？</td></tr>
+        <tr><td><code>tiers.go</code> 的 <code>ToolTierState</code></td><td>当前哪些工具 eager、哪些进 searchable？</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><code>ToolTierState</code> 用 <code>AlwaysEnabledNames</code>、<code>GateableNames</code>、<code>EnabledAllowlist</code>、<code>LoadedToolNames</code> 决定 <code>IsEager</code>；非 eager 的进入 <code>GetSearchableTools</code>，由 <code>search_tools</code> 按需加载。</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="additions">
+  <h2><span class="num">03</span><code>category_additions.go</code> 分析</h2>
+
+  <p>一张“分类 → 工具 → GA 晋升版本”的表，外加四个函数。</p>
+
+  <h3>3.1 表内容</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:24%">分类</th><th style="width:46%">工具</th><th style="width:30%">晋升版本</th></tr></thead>
+      <tbody>
+        <tr><td><code>browser_core</code></td><td>browser_setup</td><td>0.3.0</td></tr>
+        <tr><td><code>file_ops</code></td><td>attach_file</td><td>0.2.19</td></tr>
+        <tr><td><code>web_core</code></td><td>http_request / http_download / http_upload</td><td>1.0.27</td></tr>
+        <tr><td><code>context_awareness</code></td><td>search_timeline</td><td>0.7.2</td></tr>
+        <tr><td><code>media</code></td><td>image_generate</td><td>0.3.0</td></tr>
+        <tr><td><code>email_senders</code></td><td>send 套件 / setup / history / suppress / adjust</td><td>0.2.30 / 0.3.0</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3.2 四个函数</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:34%">函数</th><th style="width:66%">作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>ParseAppVersion</code></td><td>点分版本 → <code>[0,2,19]</code>；缺失/非法 → <code>(0,0,0)</code>，让旧 sidecar 收到所有 addition</td></tr>
+        <tr><td><code>CategoryFullyResolvable</code></td><td>分类里的 <code>@server:</code> 必须能在 MCP catalog 里解析，否则跳过，避免部分授权</td></tr>
+        <tr><td><code>InferCategoryAdditions</code></td><td>自定义 queen 的内存兜底：只有保存时已覆盖该分类基线，才补 additions</td></tr>
+        <tr><td><code>GrantRoleDefaultAdditions</code></td><td>已知 role 的确定性授权：分类在角色默认列表里就补；版本 ≤ <code>saved_on_version</code> 视为用户主动取消</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <b>只补不删。</b>Additions 处理“新增 GA”，不处理工具删除/重命名。
+    旧 sidecar 里已经不存在于注册表的工具名会被过滤/忽略，但不会靠这张表清理。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="when">
+  <h2><span class="num">04</span>什么时候用</h2>
+
+  <h3>4.1 启动迁移（写盘）</h3>
+  <pre><code>internal/cli/loader_serve_setup.go:24
+  → internal/cli/tools_ga_migration.go::runGAToolMigration
+  → internal/server/tools_ga_migration.go::RunGAToolMigration
+      → MigrateQueenSidecars   queens/&lt;q&gt;/tools.json
+      → MigrateColonySidecars  colonies/&lt;name&gt;/tools.json</code></pre>
+
+  <ul>
+    <li>只处理 <code>enabled_mcp_tools</code> 是<b>非空数组</b>的 sidecar；<code>null</code> / <code>[]</code> 不动。</li>
+    <li>只补、不删；有新增才原子写回，并把 <code>saved_on_version</code> 前进到当前版本。</li>
+    <li>幂等：没有新 addition 时重复运行是 no-op。</li>
+    <li>自定义 queen（不在 role 表）跳过，避免过度授权。</li>
+    <li>单个 sidecar 读/写失败只 warn，不阻塞启动。</li>
+  </ul>
+
+  <h3>4.2 读取工具面（内存）</h3>
+  <pre><code>internal/server/routes_queens_tools.go:380-390
+  known queen  → GrantRoleDefaultAdditions(categories, list, savedOnVersion)
+  custom queen → InferCategoryAdditions(list, savedOnVersion, catalog)</code></pre>
+
+  <h3>4.3 什么时候不用</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:34%">场景</th><th style="width:66%">行为</th></tr></thead>
+      <tbody>
+        <tr><td>没有 sidecar</td><td>直接用 role default categories，不经过 additions</td></tr>
+        <tr><td><code>enabled_mcp_tools = null</code></td><td>默认允许全部，没有列表可增长</td></tr>
+        <tr><td><code>enabled_mcp_tools = []</code></td><td>显式全部禁用，不自动加回</td></tr>
+        <tr><td>自定义 queen</td><td>启动迁移跳过；读取时走 <code>InferCategoryAdditions</code></td></tr>
+        <tr><td>版本 ≤ <code>saved_on_version</code></td><td>视为用户主动 untick，不补</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="how">
+  <h2><span class="num">05</span>怎么新增一个 GA 工具</h2>
+
+  <ol>
+    <li>在 <code>tier_defaults.go</code> 的 <code>ToolCategories[category]</code> 加入工具名。</li>
+    <li>在 <code>category_additions.go</code> 的 <code>CategoryAdditions[category][tool]</code> 写入晋升版本（发布该工具的版本）。</li>
+    <li>确认目标 role 的 <code>default_tool_categories</code> 包含该分类（<code>internal/queen/profiles.go:112</code>）。</li>
+    <li>若必须 eager，加入 <code>AlwaysEnabledCategories</code>；否则默认走 lazy/search_tools。</li>
+    <li>发布时提升 app 版本；启动迁移会给 <code>saved_on_version</code> 更旧的 sidecar 补上。</li>
+    <li>补测试：<code>internal/tools/category_additions_test.go</code>、<code>internal/server/tools_ga_migration_test.go</code>、<code>internal/server/routes_queens_tools_test.go</code>。</li>
+  </ol>
+
+  <div class="callout bad">
+    <b>不要手工改 sidecar。</b><code>saved_on_version</code> 是用户意图标记；
+    手工加名会破坏“版本 ≤ saved_on_version 代表用户主动 untick”的语义。
+  </div>
+
+  <h3>验证命令</h3>
+  <pre><code>go test ./internal/tools -run 'CategoryAdditions|ResolveCategory|AlwaysEnabled' -count=1
+go test ./internal/server -run 'GAToolMigration|MigrateQueen|MigrateColony' -count=1
+go test ./internal/queen -run 'DefaultToolsFor' -count=1</code></pre>
+</section>
+
+<!-- ============================================================ -->
+<section id="eager">
+  <h2><span class="num">06</span>Eager vs Lazy</h2>
+
+  <figure class="diagram">
+<pre><code>role profile.default_tool_categories
+        │
+        ▼
+tier_defaults.ToolCategories ──► ResolveCategoryTools ──► 工具名集合
+        │                                      │
+        │                                      ├─ AlwaysEnabled → eager
+        │                                      └─ 其他 → searchable / allowlist
+        ▼
+tools.json（扁平、冻结）
+        │
+        ├─ 启动迁移：GrantRoleDefaultAdditions + CategoryAdditions
+        └─ 读取时兜底：InferCategoryAdditions（自定义 queen）</code></pre>
+    <figcaption>分类目录是静态的；sidecar 是冻结的；additions 是两者之间的版本化桥。</figcaption>
+  </figure>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:26%">概念</th><th style="width:74%">含义</th></tr></thead>
+      <tbody>
+        <tr><td><b>Eager</b></td><td>完整 schema 进入每轮请求的工具列表；常开分类 + 已通过 allowlist 的非 gateable 工具</td></tr>
+        <tr><td><b>Searchable / Lazy</b></td><td>只以名字出现在 <code>&lt;searchable_tools&gt;</code>；<code>search_tools</code> 加载后才可调用</td></tr>
+        <tr><td><code>GateableNames</code></td><td>需要通过 allowlist 才可用的工具</td></tr>
+        <tr><td><code>EnabledAllowlist</code></td><td>用户/role 的允许列表；<code>null</code> 表示不限制</td></tr>
+        <tr><td><code>LoadedToolNames</code></td><td>运行中通过 <code>search_tools</code> 提升为 eager 的工具</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="edges">
+  <h2><span class="num">07</span>边界与陷阱</h2>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="k">版本语义</div>
+      <div class="d">addition 版本高于 <code>saved_on_version</code> 才补；低于或等于视为用户主动取消。缺失/非法版本按 <code>0.0.0</code> 处理。</div>
+    </div>
+    <div class="card">
+      <div class="k">MCP 简写</div>
+      <div class="d"><code>@server:chart-tools</code> 只有 server 已连接、catalog 有工具时才解析；<code>CategoryFullyResolvable</code> 阻止部分授权。</div>
+    </div>
+    <div class="card">
+      <div class="k">自定义 queen</div>
+      <div class="d">启动迁移跳过（避免过度授权）；读取时走 baseline-coverage 推断，只有保存时覆盖该分类基线才补。</div>
+    </div>
+    <div class="card">
+      <div class="k">只增不删</div>
+      <div class="d">Additions 不处理删除/重命名；旧工具名靠注册表过滤，不能靠这张表清理。</div>
+    </div>
+    <div class="card">
+      <div class="k">分类重叠</div>
+      <div class="d"><code>terminal_basic/core</code>、<code>file_ops/files_core</code>、<code>web_core/http_core/research</code> 有重叠；解析时去重。</div>
+    </div>
+    <div class="card">
+      <div class="k">Worker vs Queen</div>
+      <div class="d">常开集合不同：Queen 开 <code>file_ops/terminal_basic/context_awareness/browser_core</code>；Worker 开 <code>browser_core/terminal_core/files_core/context_core/web_core</code>。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="evidence">
+  <h2><span class="num">08</span>证据索引</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:48%">位置</th><th style="width:52%">说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>internal/tools/tier_defaults.go:8</code></td><td><code>ToolCategories</code></td></tr>
+        <tr><td><code>internal/tools/tier_defaults.go:98</code></td><td><code>categoryOrder</code></td></tr>
+        <tr><td><code>internal/tools/tier_defaults.go:119,126</code></td><td>Queen / Worker 常开分类</td></tr>
+        <tr><td><code>internal/tools/tier_defaults.go:141,169-175</code></td><td>分类解析与常开展开</td></tr>
+        <tr><td><code>internal/tools/category_additions.go:27</code></td><td><code>CategoryAdditions</code></td></tr>
+        <tr><td><code>internal/tools/category_additions.go:67,103,126,172</code></td><td>版本解析 / 可解析性 / 推断 / 角色授权</td></tr>
+        <tr><td><code>internal/tools/tiers.go:152-260</code></td><td><code>ToolTierState</code> / eager / searchable</td></tr>
+        <tr><td><code>internal/server/tools_ga_migration.go:135,193,214</code></td><td>Queen/Colony sidecar 迁移 + 入口</td></tr>
+        <tr><td><code>internal/cli/loader_serve_setup.go:24</code></td><td>启动时调用 GA 迁移</td></tr>
+        <tr><td><code>internal/server/routes_queens_tools.go:380-390</code></td><td>读取工具面时的内存兜底</td></tr>
+        <tr><td><code>internal/queen/profiles.go:112</code></td><td><code>DefaultToolsFor</code> 读取 role 的 <code>default_tool_categories</code></td></tr>
+        <tr><td><code>internal/tools/category_additions_test.go</code>、<code>internal/server/tools_ga_migration_test.go</code></td><td>回归测试</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <b>相关页面：</b>
+    <a href="hive-storage-path-and-roots.html">路径根与 HIVE_STORAGE_PATH</a>、
+    <a href="cwd-root-inventory.html">cwd/root 清单</a>、
+    <a href="internal-server-cli-package-split-review.md">子包化评估</a>。
+  </div>
+</section>
+
+<footer>
+  <div>本页是工具分类与 GA sidecar 愈合的复用参考，不是契约冻结页；分类/版本/role 默认变更时请同步更新。</div>
+  <div style="margin-top:8px">单文件静态文档，无外部依赖；代码行号以 2026-11-27 的仓库状态为准。</div>
+</footer>
+
+</div>
+</body>
+</html>

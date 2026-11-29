@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>程序化沉淀：hive playbook · prime-agent factory · OMH 产物账本</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:980px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6} h4{font-size:13.5px;margin:18px 0 6px;color:#b9c7d6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:19px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2)}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;text-align:right} code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px} .missing{color:#f2a3a3}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e9d0}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:760px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style></head><body><div class="wrap">
+
+<header>
+<div class="eyebrow">Program Sedimentation</div>
+<h1>程序化沉淀：<span>hive playbook · prime-agent factory · OMH 产物账本</span></h1>
+<p class="lede">一个很具体的问题：<b>agent 会不会把"这次怎么干成的"固化成一段可重跑的程序？</b> hive 用 playbook 回答"会"，但它是自由脚本；prime-agent 也用"会"回答，但它是<b>写时受校验的声明式状态机</b>；oh-my-hermes 则<b>不沉淀程序</b>，它沉淀证据账本，并且把"退役"做成只读投影。这页把三者并排放，附各自的机制边界。</p>
+<div class="meta">
+<span>落盘：<b>2026-11-22</b></span>
+<span>hive：<b>代码确认</b></span>
+<span>prime-agent：<b>代码级（factory.py 5759 行）</b></span>
+<span>OMH：<b>官方文档级</b></span>
+</div>
+<div class="toc">
+<a href="#how">00 怎么读</a><a href="#answer">01 直接回答</a><a href="#factory">02 prime-agent 的 factory</a><a href="#vs">03 playbook vs factory</a><a href="#pointer">04 另一半：skill 条目只是指针</a><a href="#omh">05 OMH 不沉淀程序</a><a href="#table">06 三方总表</a><a href="#learn">07 对 hive 的启示</a><a href="#verify">08 复验与边界</a>
+</div>
+</header>
+
+<section id="how"><h2><span class="num">00</span>怎么读</h2>
+<div class="callout info"><b>证据强度（三方不对等，引用请带上）：</b>
+<ul>
+<li><b>hive</b> — <span class="pill ok">代码确认</span> 本仓库，可直接跑。</li>
+<li><b>prime-agent</b> — <span class="pill ok">代码级</span> 已克隆；本页的 factory 机制来自 <code>prime-agent-runtime/src/rlm/factory.py</code>（<b>5759 行</b>）与 <code>harness.py</code>（1381 行）的模块文档原文。未读 validator 的规则实现与 <code>rlm.watch.*</code> 的细节。</li>
+<li><b>oh-my-hermes</b> — <span class="pill warn">官方文档级</span> 仓库 412 MB 超克隆阈值。<b>本轮证据从"仅 README"升级为 README + <code>docs/ARCHITECTURE.md</code>（175 KB）+ <code>docs/WORKFLOWS.md</code>（1.5 MB）</b>，但仍<b>不是代码级</b>；关键词检索未命中不等于不存在。</li>
+</ul></div>
+</section>
+
+<section id="answer"><h2><span class="num">01</span>直接回答</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:16%"></th><th style="width:22%">会沉淀"程序"吗</th><th>沉淀什么</th></tr></thead><tbody>
+<tr><td><b>prime-agent</b></td><td><span class="pill ok">会，两种</span></td><td><b><code>factory</code></b>（可重跑的工作流程序）+ <b><code>subagent</code></b>（可复用委派规格）—— 都由 <code>/refine</code> 写入 harness，写时受校验</td></tr>
+<tr><td><b>oh-my-hermes</b></td><td><span class="pill bad">不会</span></td><td>skill 目录（<b>构建期从单一源生成</b>，drift-gated）· memory（<b>reviewer-gated</b>，每个候选带书面理由）· <b>证据账本</b>（<code>runtime_observation/v1</code> · <code>coding_briefing/v1</code> · <code>generated_artifact/v1</code> · goal ledger）</td></tr>
+<tr><td><b>hive</b></td><td><span class="pill ok">会</span></td><td><b><code>playbook</code></b> = 自由的命令式 Python 脚本；skill = markdown 指令</td></tr>
+</tbody></table></div>
+<div class="callout"><b>三者对"固化成程序"的取舍：</b>hive 选<b>表达力最强、约束最弱</b>的一端（脚本，跑起来就行）；prime 选<b>表达力受束、写时不可写错</b>的一端（声明式状态机）；OMH 干脆<b>不把程序当资产</b>，只把"发生了什么"记成账。</div>
+</section>
+
+<section id="factory"><h2><span class="num">02</span>prime-agent 的 <code>factory</code>：一个 5759 行的状态机引擎</h2>
+<p><code>factory</code> 是 <b>Continual Harness 的 5 类条目之一</b>（<code>prompt / memory / skill / subagent / factory</code>）。它的模块文档第一段就把性质讲清了：</p>
+<div class="callout ok"><i>"A continual-harness <code>factory</code> entry stores a <b>declarative state machine of subagent states</b> in <code>arguments["machine"]</code>: entry states (whose inputs are all optional), guarded transitions between states, and bounded re-entry (<code>max_entries</code>). The original <b>DAG form in <code>arguments["dag"]</code> stays as sugar: it compiles to machine form</b> (each node becomes a state entered once; a node's full effective dependency set compiles to <b>ONE join transition</b> that waits for every predecessor, so <b>fan-in nodes never start after a single parent settles with a blocked second transition</b>)."</i></div>
+
+<h3>它包含四个部件</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:26%">部件</th><th>作用</th></tr></thead><tbody>
+<tr><td><b>machine validator</b></td><td>写时校验状态机语义</td></tr>
+<tr><td><b>dag→machine compiler</b></td><td>DAG 写法编译成 machine；<b>扇入编译成一个 join 转换</b>（保证 join 语义正确，这是 DAG sugar 最容易写错的地方）</td></tr>
+<tr><td><b><code>validate_factory_spec</code></b></td><td>统一入口：自动识别是 dag 还是 machine 形态，并 canonicalize 成 canonical machine</td></tr>
+<tr><td><b><code>FactoryExecutor</code> + <code>rlm.factory</code></b></td><td>命名空间 <code>run / status / stop / resume</code>；状态用 <code>rlm.spawn</code> 准入、<code>rlm.collect</code> 落定、<code>rlm.delete_subagent</code> 取消</td></tr>
+</tbody></table></div>
+
+<h3>四条只有读代码才知道的边界</h3>
+<div class="callout bad"><ol>
+<li><b>运行态不跨内核重启</b>：<i>"The supervisor owns the children; the executor owns the run state <b>in kernel memory</b>. <b>Runs do not survive a kernel restart</b> (the registry lives in this module's state); children are supervisor-owned and keep running, so <code>rlm.list_subagents</code> can still see them after a restart."</i> —— 与 hive 的 <code>playbook_runs</code> 落 <code>colony.db</code> 跨重启<b>恰好相反</b>。</li>
+<li><b>未实现的特性在写时就被拒</b>：<i>"Wait states are specified for the communication series but <b>gated here</b>: the watch host handlers (<code>rlm.watch.*</code>) do not exist yet, so <b>a state carrying a <code>wait</code> block is rejected at write time</b>."</i></li>
+<li><b>默认关闭</b>：<code>factory.enabled</code> 默认 off（用 <code>/factory on</code> 开）。关着时，除 <code>help()</code> 外<b>所有 <code>rlm.factory</code> 调用与 factory 条目写入都拒绝</b>，且是"一条干净消息"而非崩溃（<code>FACTORY_DISABLED_MESSAGE</code>）。</li>
+<li><b>文档随模块走</b>：完整参考（写作规则、guards/joins/cycles、foreach、budgets、stall detectors、worked examples）内嵌为 <code>FACTORY_HELP</code>，<code>rlm.factory.help()</code> <b>不做文件系统解析</b> —— 打包后的 kernel 看到同一份指南。</li>
+</ol></div>
+<p class="sub">配套的 harness store：<code>harness/harness_state.json</code>，kind 5 类、scope local/global，带 <b>文件锁</b>（<code>_LOCK_STALE_AFTER</code> / <code>_LOCK_ATTEMPTS</code>，darwin 走 <code>fcntl</code>）与 <code>_state_cache</code>。</p>
+</section>
+
+<section id="vs"><h2><span class="num">03</span>playbook vs factory：逐项对照</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:16%">维度</th><th style="width:34%">hive playbook</th><th>prime-agent <code>factory</code></th></tr></thead><tbody>
+<tr><td><b>谁写</b></td><td>Queen <b>内联写</b>，跑一次就落盘（保存是 <code>run_playbook</code> 的副作用）</td><td><b><code>/refine</code> 写 harness 条目</b>（JSON 的 create/update/delete）</td></tr>
+<tr><td><b>形态</b></td><td><b>命令式 Python 脚本</b>（自由）</td><td><b>声明式状态机</b>（DAG 只是 sugar）</td></tr>
+<tr><td><b>落盘位置</b></td><td><code>&lt;colony&gt;/playbooks/&lt;slug&gt;.play.py</code></td><td><code>harness/harness_state.json</code> 里的<b>一条 entry</b>（local 或 global）</td></tr>
+<tr><td><b>写时校验</b></td><td>只验 <code>meta</code> + <code>async def run</code> + concurrency 上限（<b>能加载就行</b>）</td><td><b>写时 dry run</b>：machine 校验器 + dag→machine 编译器 + canonicalizer；<b>带 <code>wait</code> 块的状态被拒</b></td></tr>
+<tr><td><b>身份</b></td><td>文件名（sanitize 后的 slug）</td><td><b>条目 <code>id</code></b></td></tr>
+<tr><td><b>调用</b></td><td><code>run_playbook(playbook_name=...)</code></td><td><code>await rlm.factory.run('&lt;id&gt;')</code></td></tr>
+<tr><td><b>状态观测</b></td><td><code>get_playbook_status(run_id)</code> / <code>list_playbook_runs</code></td><td><code>await rlm.factory.status(run_id)</code></td></tr>
+<tr><td><b>停止 / 续跑</b></td><td><code>stop_playbook</code>（停收敛循环）；<b>重跑 = 续跑</b>（靠每次重查 tracker）</td><td><code>stop</code> / <b><code>resume</code></b>（可续跑 escalate-paused 的 run）</td></tr>
+<tr><td><b>运行态持久化</b></td><td><span class="pill ok">✅ 跨重启</span> 落 <code>colony.db</code> 的 <code>playbook_runs</code></td><td><span class="pill bad">❌ 不跨内核重启</span> 只在 kernel 内存；子 agent 由 supervisor 持有可存活</td></tr>
+<tr><td><b>并发</b></td><td><code>meta.concurrency</code>（默认 8 / 上限 32）<b>临时抬升 colony 上限</b></td><td><code>max_entries</code>（有界重入）+ supervisor 管子 agent</td></tr>
+<tr><td><b>默认开关</b></td><td>默认可用</td><td><b>默认关闭</b>（<code>factory.enabled</code> off；<code>/factory on</code> 打开）</td></tr>
+<tr><td><b>回滚</b></td><td><span class="pill bad">❌ 无</span>（覆盖无痕）</td><td><span class="pill ok">✅</span> harness history + snapshot</td></tr>
+<tr><td><b>文档附带</b></td><td>无</td><td><code>FACTORY_HELP</code> 内嵌，<code>rlm.factory.help()</code> 直接返回</td></tr>
+</tbody></table></div>
+<div class="callout"><b>一句话：</b>hive 沉淀的是「<b>自由的命令式脚本，跑起来就行</b>」；prime 沉淀的是「<b>受校验的声明式状态机，写的时候就不许乱写</b>」。前者表达力更强、风险更高（我前面查到的 playbook 无注册表/无下架/无回滚都在这一端）；后者表达力受束，但<b>不可写错的语义在写时就被挡住</b>。</div>
+</section>
+
+<section id="pointer"><h2><span class="num">04</span>另一半：prime 的 <code>skill</code> 条目<b>不是它写的代码</b></h2>
+<p>容易被误读的一点：prime-agent 的 skill <b>是可执行的 Python</b>（<code>skills/&lt;name&gt;/src/&lt;name&gt;/__init__.py</code> 导入 REPL kernel），但 <code>/refine</code> <b>不写那些 .py</b>。它写的是<b>指针型条目</b>：</p>
+<div class="callout ok"><i>"skill: installed Python REPL skill. Skill create/update edits <b>MUST include a <code>reference</code> object with <code>{"type":"python"}</code></b>, a Python import, and a callable or call pattern; they also MUST include an <code>arguments</code> object… Include the RLM-native call form <code>await &lt;skill_import&gt;(...)</code>."</i></div>
+<p>README 给了明确边界：</p>
+<div class="callout bad"><i>"It <b>does not replace packaging and reviewing new executable skills</b>."</i></div>
+<p><b>也就是说：可执行代码的作者是人（打包 + 评审），不是 agent。</b> agent 能自写的只有四类：<code>factory</code>（声明式程序）、<code>subagent</code>（委派规格）、<code>memory</code>、<code>prompt</code>。这条边界划得很清楚，也是它敢叫 "self-improving" 的前提之一 —— <b>自改的是"规格与指针"，不是"会跑的字节"</b>。</p>
+<div class="tablewrap"><table><thead><tr><th style="width:26%">harness 条目种类</th><th style="width:22%">agent 能自写吗</th><th>形态</th></tr></thead><tbody>
+<tr><td><code>factory</code></td><td><span class="pill ok">✅</span></td><td>声明式状态机（DAG sugar → machine，写时校验）</td></tr>
+<tr><td><code>subagent</code></td><td><span class="pill ok">✅</span></td><td>可复用委派规格（purpose / instructions / when to invoke + RLM 调用形式）</td></tr>
+<tr><td><code>memory</code></td><td><span class="pill ok">✅</span></td><td>持久事实/决策/失败/偏好/结果</td></tr>
+<tr><td><code>prompt</code></td><td><span class="pill ok">✅</span>（仅便签）</td><td>supplemental prompt notes；<b>base system prompt 不可变</b></td></tr>
+<tr><td><code>skill</code></td><td><span class="pill bad">❌ 只写指针</span></td><td><code>reference{type:python, import, callable, call_pattern}</code> + <code>arguments</code> 契约</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="omh"><h2><span class="num">05</span>oh-my-hermes：不沉淀程序，沉淀账本</h2>
+<p>检索它的官方文档（README + <code>ARCHITECTURE.md</code> + <code>WORKFLOWS.md</code>）：<code>reusable artifact</code> / <code>promote</code> / <code>workflow file</code> / <code>state directory</code> / <code>graph is not persisted</code> / <code>saved graph</code> —— <b>无一命中</b>。它实际沉淀三类东西：</p>
+<div class="tablewrap"><table><thead><tr><th style="width:22%">沉淀物</th><th style="width:20%">谁写</th><th>关键限制</th></tr></thead><tbody>
+<tr><td><b>skill 目录</b>（一百多个 <code>omh-*</code>）</td><td><b>构建期</b></td><td><i>"A deterministic catalog … <b>generated from one source</b> … and <b>drift gates that fail CI on a single divergent byte</b>"</i> —— <b>agent 运行时不写 skill</b></td></tr>
+<tr><td><b>memory</b></td><td>有门</td><td><i>"<b>Nothing is remembered silently</b>: each candidate is kept, refused or deferred <b>with a written reason</b>"</i>、<i>"<b>reviewer-gated writes</b>"</i></td></tr>
+<tr><td><b>证据账本</b></td><td>runtime</td><td><code>runtime_observation/v1</code> · <code>coding_briefing/v1</code> · <code>omh_worktree_observation/v1</code> · <code>generated_artifact/v1</code> · goal ledger（<code>file_lock</code> + <code>mutation_id</code> 幂等："同 operation 同 mutation_id = replay"）</td></tr>
+</tbody></table></div>
+<p>它还有一种叫 <b>recipe</b> 的东西，但那是<b>按需生成的片段</b>，不是持久可复用程序：<code>omh worktree bind</code> 返回"在这个 worktree 里打开某执行器的 wrapper recipe"，<code>omh mcp config-recipe</code> 打印宿主配置片段 —— 而且文档明确标注它们<b>不是</b>执行或结果证据。</p>
+
+<h3>值得单独看：它的「退役」答案 —— <code>generated_artifact/v1</code></h3>
+<div class="callout info"><i>"answers which locally generated artifact is <b>current</b>, <b>what replaced it</b>, why it is retained, and which ones <b>could be removed</b>. It is a <b>read-side projection</b>: nothing is stamped onto an artifact at write time, and no producing workflow was changed to support it."</i><br><br>
+<i>"<code>generated_artifact_cleanup_preview/v1</code> is a <b>dry run</b>. It lists what could be removed and why, and <b>removes nothing — there is no delete path in the module, and <code>tests/test_generated_artifact_cleanup.py</code> walks its AST to keep it that way</b>."</i><br><br>
+<i>"Every listed artifact, eligible or not, carries <b>a sentence naming the condition that decided it</b>; a record without one fails validation."</i></div>
+<p>而且它<b>自己把缺口登记成可机检的 finding</b>：</p>
+<pre>storage retention — generated_artifact/v1 and its dry-run cleanup preview now say which
+generated artifact is current, what replaced it, and which ones could go, but nothing removes
+one and no window expires a run artifact, so artifacts persist until the operator deletes them
+（finding id: the_preview_lists_what_could_be_removed_and_no_surface_removes_anything）</pre>
+<div class="callout"><b>三家的"退役"答案完全不同 —— 对照我前面给 hive 的 L3（无下架、无回滚）：</b>
+<div class="tablewrap"><table><thead><tr><th style="width:20%">hive</th><th style="width:40%">oh-my-hermes</th><th>prime-agent</th></tr></thead><tbody>
+<tr><td><b>完全没有</b>：无 delete、无 GC、无标记；删文件还能被 <code>playbook_path</code> 执行（<b>假下架</b>）</td><td><b>完整生命周期投影</b>：current / superseded 双向命名 / 保留理由 / 反向引用扫描 / 清理预览 —— 但<b>故意不删</b>（AST 保证没有删除路径），缺口自己登记在册</td><td><b>每条 harness 条目的 history + snapshot rollback</b>（可退回到某个版本）</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section id="table"><h2><span class="num">06</span>三方总表</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:18%">维度</th><th style="width:26%">hive</th><th style="width:26%">oh-my-hermes</th><th>prime-agent</th></tr></thead><tbody>
+<tr><td><b>agent 自写程序？</b></td><td><span class="pill ok">✅</span> 自由 Python 脚本（playbook）</td><td><span class="pill bad">❌</span> 不写程序</td><td><span class="pill ok">✅</span> 声明式状态机（factory）+ 委派规格（subagent）</td></tr>
+<tr><td>形态</td><td>命令式脚本</td><td>—</td><td>声明式 DAG/状态机</td></tr>
+<tr><td>写时校验</td><td>只验语法与 <code>meta</code></td><td>—</td><td><b>dry-run 编译 + 校验；非法/未实现特性写时即拒</b></td></tr>
+<tr><td>可执行代码谁写</td><td><b>agent 自己</b></td><td>人（构建期生成 + drift gate）</td><td><b>人</b>（packaging + review；agent 只写指针）</td></tr>
+<tr><td>运行态持久化</td><td><span class="pill ok">✅</span> 落 DB，跨重启</td><td>账本持久</td><td><span class="pill bad">❌</span> kernel 内存，不跨内核重启</td></tr>
+<tr><td>续跑语义</td><td>重跑 = 续跑（查 tracker）</td><td>—</td><td><code>resume</code>（可续 escalate-paused）</td></tr>
+<tr><td>退役</td><td><span class="pill bad">无</span></td><td>投影 + 预览，<b>故意不删</b></td><td>history + snapshot 回滚</td></tr>
+<tr><td>默认开</td><td><span class="pill ok">✅</span></td><td>—</td><td><span class="pill bad">❌</span> 需 <code>/factory on</code></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="learn"><h2><span class="num">07</span>对 hive 的两点启示</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:5%">#</th><th style="width:32%">做法</th><th>为什么</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><b>"写时校验 + canonical 形态"不必放弃自由脚本</b>。playbook 现在连 <code>concurrency</code> 超限都是<b>运行期</b>才判 <code>failed</code>；把 <code>meta</code> 校验、依赖声明、必填参数在<b>写下去那一刻</b>就拒掉，成本很低</td><td>能挡掉大量"跑起来才发现"的错。prime 的 <code>validate_factory_spec</code> 就是这条 —— 它连"依赖了还没实现的 <code>wait</code>"都在写时拒</td></tr>
+<tr><td class="num">2</td><td><b>先做投影，不做删除</b>。OMH 的 <code>generated_artifact/v1</code> 只回答：哪个是 current、谁取代了谁、为什么留、哪些可删 —— 并且<b>把删除显式留空，还写测试锁住"没有删除路径"</b></td><td>比我原先给 hive L3 建议的"加 delete"更稳：不会出现"删了但还被 <code>playbook_path</code> 引用"的<b>假下架</b></td></tr>
+</tbody></table></div>
+<div class="callout info">还有一条不属于"抄"，属于"确认"：prime 明确把<b>可执行代码的写入留给人和评审</b>，agent 只自改规格与指针。hive 现在让 Queen 直接 <code>write_skill</code> / 写 playbook（即"自改会跑的字节"），<b>这是三者中最激进的一档</b>，也正是它需要 <code>KEEP_ALWAYS</code> 之类护栏的原因。</div>
+</section>
+
+<section id="verify"><h2><span class="num">08</span>复验与证据边界</h2>
+<h4>prime-agent（本地已克隆）</h4>
+<pre>R=/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/pi-github-repos/runtime-4uQNdi/744c3af57322a39f2e91ad3884be06dcb206378767d01970816cfbe7753198af
+wc -l "$R/prime-agent-runtime/src/rlm/factory.py"          # 5759
+sed -n '1,40p' "$R/prime-agent-runtime/src/rlm/factory.py" # 声明式状态机 / DAG sugar / 写时拒 wait / 不跨内核重启
+sed -n '1,32p' "$R/prime-agent-runtime/src/rlm/harness.py" # 5 类条目 local/global + 文件锁
+ls "$R/scripts" | grep factory                             # check_factory_{validation,resumption,navigation}.py
+ls "$R/skills/goal/src/goal"                               # __init__.py → skill 是可执行 Python</pre>
+
+<h4>oh-my-hermes（只有官方文档）</h4>
+<pre># 仓库 412 MB 超克隆阈值 → 只取到 README + docs/{ARCHITECTURE,WORKFLOWS}.md
+#   README.md"Evidence before claims"          → 两段式证据状态
+#   ARCHITECTURE.md "Generated Artifact Lifecycle" → generated_artifact/v1 + dry-run cleanup
+#   ARCHITECTURE.md 缺口登记                    → the_preview_lists_..._removes_anything
+#   WORKFLOWS.md ulw-* 目录                     → 十个工作流，构建期生成
+# 要代码级核实需：fetch_content(url, forceClone: true)</pre>
+
+<h4>hive（本仓库）</h4>
+<pre>cd /Users/mac/hive
+grep -n "_persist_script" -A 6 core/framework/tools/playbook_tools.py   # 保存是 run_playbook 的副作用
+grep -n "def _resolve_concurrency" -A 14 core/framework/tools/playbook_tools.py  # 运行期才判 concurrency
+grep -rn "playbook_path" core/framework/tools/playbook_tools.py | head    # 任意路径可执行 → 假下架
+grep -rn "delete_playbook\|remove_playbook" core/framework --include=*.py | wc -l   # 0 → 无下架</pre>
+
+<div class="callout bad"><b>边界（请连同结论引用）：</b>
+<ul>
+<li><b>prime-agent 未读</b>：validator 的规则实现、<code>rlm.watch.*</code> 缺口细节、harness 锁的实现、<code>subagent</code> 条目的完整 schema。本页 factory 相关结论全部来自<b>模块文档字符串</b>（虽是源码原文，但不是逐步跟踪调用链）。</li>
+<li><b>oh-my-hermes 是文档级</b>：<code>reusable artifact</code> / <code>promote</code> / <code>saved graph</code> 等关键词未命中，<b>只能说"官方文档里没有这个概念的痕迹"</b>，不能断言实现里没有。要断言必须读代码。</li>
+<li><b>没做的事</b>：没跑 <code>/refine</code>、<code>/factory</code>、<code>/dag-ulw</code> 中的任何一个；没读 arXiv 论文（2608.23552 / 2605.09998）；没验证 OMH 的 Learn 阶段产出落在哪个文件。</li>
+</ul></div>
+</section>
+
+<footer>
+<b>程序化沉淀：hive playbook · prime-agent factory · OMH 产物账本</b> · 落盘 2026-11-22
+<br>姊妹文档：<a href="agent-harness-comparison.html">三种 agent 运行时对照</a>（本页是其 §03「资产层」的深挖）· <a href="learning-assets-lifecycle.html">Hive 学习资产：skill / playbook 的产生·应用·消亡</a>（hive 侧 L1–L3 缺口）· <a href="runtime-elements-and-gap-matrix.html">运行时元素图谱 &amp; 对齐缺口矩阵</a>
+<br><b>证据强度：hive = 代码确认 · prime-agent = 代码级（模块文档原文）· oh-my-hermes = 仅官方文档。</b>
+</footer>
+
+</div></body></html>

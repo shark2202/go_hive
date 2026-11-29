@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake Claude Code Queen：CLI 与 stdio 契约</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1300px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:33px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:18px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e8cf}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:900px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Fake Claude Queen · 2026-11-26</div>
+<h1>Fake Claude Code Queen<br><span>CLI 参数 · stdio 规范 · 单机契约</span></h1>
+<p class="lede">把任意本地程序伪装成 <code>queen_mail.claude_code</code> 里的一位 Claude Code queen，需要满足的对外契约：Hive 如何调用它、stdin 给什么、stdout 必须是什么、会话怎么续、失败怎么表达。<b>本文覆盖 A（harness adapter）与 B（shim 内部 transport）；LAN peers 的发现/roster/三段地址（C）不在本契约范围。</b></p>
+<div class="meta">
+<span>状态：<b>契约 v1</b></span>
+<span>范围：Go <code>internal/claudecode</code> + <code>internal/queenmail</code></span>
+<span>相关：<a href="claude-code-queen-runner.md">claude-code-queen-runner.md</a> · <a href="queen-mail.md">queen-mail.md</a> · <a href="queen-mail-api.md">queen-mail-api.md</a></span>
+</div>
+<div class="toc">
+<a href="#s1">01 边界</a><a href="#s2">02 argv</a><a href="#s3">03 stdin</a><a href="#s4">04 stdout</a><a href="#s5">05 stderr/exit</a><a href="#s6">06 session</a><a href="#s7">07 cwd/env</a><a href="#s8">08 MCP 配置</a><a href="#s9">09 配置样例</a><a href="#s10">10 失败语义</a><a href="#s11">11 一致性等级</a><a href="#s12">12 最小实现</a><a href="#s13">13 验收矩阵</a><a href="#s14">14 不要做</a><a href="#s15">15 交互序列图</a>
+</div>
+</header>
+
+<section id="s1">
+<h2><span class="num">01</span>边界：这不是 daemon 接口</h2>
+<div class="grid g3">
+<div class="card"><div class="k">调用单位</div><div class="v">一轮一个进程</div><div class="d">不是常驻守护进程；stdin/stdout 都是 pipe。</div></div>
+<div class="card"><div class="k">输入</div><div class="v">prompt 走 stdin</div><div class="d"><code>-p</code> 是 flag，不是 <code>-p &lt;prompt&gt;</code>。</div></div>
+<div class="card"><div class="k">输出</div><div class="v">单个 JSON 对象</div><div class="d">Hive 取整个 stdout 或最后一个 JSON 行。</div></div>
+</div>
+<div class="callout info">
+<b>适用：</b>单机把一个本地程序（echo、脚本、另一个 agent）伪装成 Claude Code queen，用于打通“queen A → fake_claude → queen A 收到回复”的链路；shim 内部也可以换成 long-poll/WebSocket/ACP（B）。<b>LAN peers（C）的发现、roster 和三段地址不在本契约范围。</b>
+</div>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>argv 契约</h2>
+<p>Hive 实际执行（<code>claudecode/claude_runner_turn.go:266-317</code>）：</p>
+<pre>&lt;command[0]&gt; [command[1:]...] \
+  -p --output-format json \
+  ( --resume &lt;session_id&gt; | --session-id &lt;session_id&gt; ) \
+  --permission-mode &lt;mode&gt; \
+  [ --mcp-config &lt;path&gt; --strict-mcp-config ] \
+  [ --allowedTools &lt;tool&gt;... ] \
+  [ --disallowedTools &lt;tool&gt;... ] \
+  [ --add-dir &lt;dir&gt;... ] \
+  [ --model &lt;model&gt; ] \
+  --append-system-prompt &lt;note&gt;</pre>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">参数</th><th style="width:26%">出现条件</th><th>fake 的要求</th></tr>
+<tr><td><code>command[0]</code></td><td>总是</td><td>程序；经 <code>exec.LookPath</code> 解析，建议用绝对路径</td></tr>
+<tr><td><code>command[1:]</code></td><td>配置里有时</td><td>原样接收；可用来传 fake 自己的参数，例如 <code>--name=peer_b</code>、<code>--transport=longpoll</code></td></tr>
+<tr><td><code>-p</code></td><td>总是</td><td>接受；不要求 TTY；<b>prompt 不在它后面</b></td></tr>
+<tr><td><code>--output-format json</code></td><td>总是</td><td>输出 JSON</td></tr>
+<tr><td><code>--session-id &lt;uuid&gt;</code></td><td>首轮</td><td>建会话</td></tr>
+<tr><td><code>--resume &lt;uuid&gt;</code></td><td>后续轮</td><td>续会话</td></tr>
+<tr><td><code>--permission-mode &lt;mode&gt;</code></td><td>总是；默认 <code>default</code></td><td>可忽略，不能报错</td></tr>
+<tr><td><code>--mcp-config &lt;path&gt;</code></td><td><code>Mail.BaseURL()</code> 非空</td><td>可读取或忽略</td></tr>
+<tr><td><code>--strict-mcp-config</code></td><td>与上同时</td><td>可忽略</td></tr>
+<tr><td><code>--allowedTools ...</code></td><td>非空时</td><td>可忽略</td></tr>
+<tr><td><code>--disallowedTools ...</code></td><td>非空时</td><td>可忽略</td></tr>
+<tr><td><code>--add-dir ...</code></td><td>非空时</td><td>可忽略</td></tr>
+<tr><td><code>--model ...</code></td><td>非空时</td><td>可忽略</td></tr>
+<tr><td><code>--append-system-prompt &lt;note&gt;</code></td><td>总是</td><td>可作为 system prompt；内容是 Hive 的 queen mail 说明 + 配置的 system_prompt</td></tr>
+</table></div>
+<div class="callout bad">
+<b>硬要求：</b>所有参数都必须能被接受。不要用会“遇到未知 flag 就退出”的默认解析器——Hive 以后可能加参数。
+</div>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>stdin：一轮的输入</h2>
+<p><code>executeClaude</code> 把 prompt 写到子进程 stdin（<code>claude_runner_turn.go:120-160</code>）。prompt 来自 <code>batchPrompt</code>（<code>claude_runner.go:272-282</code>），可能是多封信：</p>
+<pre>[Alice(queen_a)]: 你好，帮我查一下……
+
+[Bob(queen_b)]: 补充一点上下文……</pre>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">项</th><th>规范</th></tr>
+<tr><td>编码</td><td>UTF-8</td></tr>
+<tr><td>次数</td><td>一次调用一份完整 prompt；不要在 stdin 上等第二份</td></tr>
+<tr><td>结构</td><td>可能是多封信，以空行分隔；fake 可整段当一个 user message</td></tr>
+<tr><td>交互</td><td>不要等 TTY、不要弹交互提示</td></tr>
+<tr><td>结束</td><td>读到 EOF 即输入结束</td></tr>
+</table></div>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>stdout：结果 JSON</h2>
+<p><code>parseClaudeResult</code> 取整个 stdout，或最后一个 JSON 行（<code>claude_runner_turn.go:393-413</code>）。<code>Runner.turn</code> 只读三个字段：</p>
+<pre>{
+  "result": "……回复正文……",
+  "is_error": false,
+  "num_turns": 1
+}</pre>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">字段</th><th style="width:14%">必需</th><th>语义</th></tr>
+<tr><td><code>result</code></td><td>是</td><td>非空字符串；最终回复。为空会导致信件被静默丢弃</td></tr>
+<tr><td><code>is_error</code></td><td>建议</td><td>true 时 Hive 把 result 当错误文本投递</td></tr>
+<tr><td><code>num_turns</code></td><td>可选</td><td>&gt;0 时 Hive 标记会话已建立，后续用 <code>--resume</code></td></tr>
+</table></div>
+<div class="callout">
+<b>日志放 stderr。</b>stdout 只放最终 JSON；如果一定要先打日志，确保最后一个 JSON 行是结果，且日志行不是合法 JSON 对象。
+</div>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>stderr 与退出码</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">项</th><th>Hive 行为</th></tr>
+<tr><td>stderr</td><td>只在没有 JSON 时用于错误文本，截断 500 字符；可能被拼进给写信人的回复</td></tr>
+<tr><td>退出码非 0 + 合法 JSON</td><td>仍使用 JSON 的 result</td></tr>
+<tr><td>退出码非 0 + 无 JSON</td><td><code>(Her reply failed: Claude Code ended with &lt;code&gt;: &lt;tail&gt;)</code></td></tr>
+<tr><td>推荐</td><td>成功 <code>exit 0</code> + JSON；灾难性失败才非 0</td></tr>
+</table></div>
+<p><b>不要把 token、密钥、完整 prompt 写进 stderr</b>，它可能被投递出去。</p>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>会话：<code>--session-id</code> / <code>--resume</code></h2>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">轮次</th><th style="width:30%">Hive 传的 flag</th><th>fake 应做</th></tr>
+<tr><td>首轮</td><td><code>--session-id &lt;uuid&gt;</code></td><td>建会话，记录映射</td></tr>
+<tr><td>后续</td><td><code>--resume &lt;uuid&gt;</code></td><td>续同一个会话</td></tr>
+<tr><td>建立判定</td><td><code>!is_error || num_turns &gt; 0</code></td><td>返回一致的 <code>is_error/num_turns</code></td></tr>
+<tr><td>续会话失败</td><td>fake 返回 <code>is_error: true</code></td><td>不要假装成功</td></tr>
+</table></div>
+<p><code>&lt;uuid&gt;</code> 是 <code>queenmail.NewSessionID()</code> 生成的 UUIDv4；一个 conversation 一个 id。fake 可以把状态存在 <code>HIVE_HOME/claude_code/&lt;id&gt;/…</code> 或 <code>config.env</code> 指定的目录。</p>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>cwd 与环境变量</h2>
+<pre>cwd = config.Cwd 或 HIVE_HOME/claude_code/&lt;queen_id&gt;/workspace</pre>
+<p>环境来自 <code>turnEnv</code>（<code>:181-265</code>）：</p>
+<ul>
+<li>继承：PATH、HOME、TMP、代理、locale 等白名单；</li>
+<li>设置：<code>CLAUDE_CONFIG_DIR</code>；</li>
+<li><code>auth: api_key</code> 时设置 <code>ANTHROPIC_API_KEY</code> / <code>ANTHROPIC_BASE_URL</code>；</li>
+<li><code>config.Env</code> 的键会合并进来；</li>
+<li><b>不包含</b> <code>HIVE_QUEEN_MAIL_URL/TOKEN/FROM</code>。</li>
+</ul>
+<div class="callout bad">
+<b>前置条件：</b>如果 <code>auth != "subscription"</code> 且 <code>api_key</code> 为空，<code>turnEnv</code> 会在启动命令前直接返回错误，命令根本不会执行。本地 fake 可以设 <code>"auth": "subscription"</code>，或设一个占位 <code>"api_key": "local-fake-unused"</code>。
+</div>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>MCP 配置（可选）</h2>
+<p>如果 <code>Mail.BaseURL()</code> 非空，会传 <code>--mcp-config &lt;path&gt;</code>，内容：</p>
+<pre>{
+  "mcpServers": {
+    "hive": {
+      "type": "stdio",
+      "command": "&lt;hive 可执行文件&gt;",
+      "args": ["queen-mail-mcp"],
+      "env": {
+        "HIVE_QUEEN_MAIL_URL": "http://…",
+        "HIVE_QUEEN_MAIL_TOKEN": "&lt;per-conversation token&gt;",
+        "HIVE_QUEEN_MAIL_FROM": "claude_code:&lt;queen&gt;:&lt;session&gt;"
+      }
+    }
+  }
+}</pre>
+<ul>
+<li>路径：<code>HIVE_HOME/claude_code/&lt;queen&gt;/mcp/&lt;session&gt;.json</code>，mode 0600，轮次结束删除。</li>
+<li>L0/L1 的 fake 可以完全忽略它。</li>
+<li>L2 的 fake 可以解析它，拿 URL/token/from 直接 POST <code>/api/queen-mail/letters</code>（带 <code>X-Queen-Mail-Token</code>），或实现 MCP client。</li>
+<li>BaseURL 为空时<b>不会传这个参数</b>，fake 必须能处理缺失。</li>
+</ul>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>配置样例</h2>
+<pre>{
+  "queen_mail": {
+    "enabled": true,
+    "claude_code": {
+      "fake_claude": {
+        "name": "Fake Claude",
+        "title": "Local Adapter",
+        "command": ["/absolute/path/fake-claude"],
+        "auth": "api_key",
+        "api_key": "local-fake-unused",
+        "permission_mode": "default",
+        "timeout_minutes": 1,
+        "env": {
+          "FAKE_CLAUDE_STATE": "/tmp/fake-claude-state"
+        }
+      }
+    }
+  }
+}</pre>
+<p><code>fake_claude</code> 会自动出现在 <code>list_queens</code> 中，并且可以被 <code>message_queen("fake_claude", ...)</code> 写信；它不受 <code>queen_mail.queens</code> 限制（Claude Code queen 的参与规则）。</p>
+</section>
+
+<section id="s10">
+<h2><span class="num">10</span>失败语义</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:34%">情况</th><th>结果</th></tr>
+<tr><td><code>result</code> 为空</td><td><code>runBatch</code> 直接返回，信件被静默丢弃（<code>claude_runner.go:145-175</code>）</td></tr>
+<tr><td><code>is_error: true</code></td><td>Hive 把 result 当错误文本投递给写信人；不重试</td></tr>
+<tr><td>stdout 无 JSON</td><td>生成 <code>(Her reply failed: Claude Code ended with &lt;code&gt;: &lt;tail&gt;)</code></td></tr>
+<tr><td>超时</td><td>进程组被 SIGKILL（<code>procsys_unix.go:19-24</code>）；远端/子进程可能继续</td></tr>
+<tr><td>首轮 <code>--resume</code> 失败</td><td>fake 应返回错误 JSON；Hive 不会自动改回 <code>--session-id</code></td></tr>
+</table></div>
+<div class="callout bad">
+<b>失败不会自动重试。</b><code>TakePending</code> 已把信从 inbox 取走；turn 失败只产生一条错误回复。fake 的 L0 必须保证：任何输入都返回一条非空 JSON result，哪怕是错误文本。
+</div>
+</section>
+
+<section id="s11">
+<h2><span class="num">11</span>一致性等级</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:12%">等级</th><th>要求</th></tr>
+<tr><td><b>L0</b></td><td>接受 argv；读 stdin；输出 <code>{"result":"...","is_error":false,"num_turns":1}</code></td></tr>
+<tr><td><b>L1</b></td><td>用 <code>--session-id/--resume</code> 维护会话状态</td></tr>
+<tr><td><b>L2</b></td><td>解析 <code>--mcp-config</code>，能用 token 调 <code>/api/queen-mail/letters</code></td></tr>
+<tr><td><b>L3</b></td><td>错误语义、超时清理、并发、重启恢复</td></tr>
+</table></div>
+<p>单机集成测试先做 L0/L1 就够。</p>
+</section>
+
+<section id="s12">
+<h2><span class="num">12</span>最小实现（Go 伪代码）</h2>
+<pre>func main() {
+    sessionID := ""
+    resume := ""
+    // 用自定义解析器：未知 flag 不能导致退出。
+    args := os.Args[1:]
+    for i := 0; i &lt; len(args); i++ {
+        switch args[i] {
+        case "--session-id":
+            if i+1 &lt; len(args) { sessionID = args[i+1]; i++ }
+        case "--resume":
+            if i+1 &lt; len(args) { resume = args[i+1]; i++ }
+        // 其余 flag 可忽略
+        }
+    }
+    prompt, _ := io.ReadAll(os.Stdin)
+    if resume != "" { sessionID = resume }
+
+    reply := "received: " + strings.TrimSpace(string(prompt))
+    json.NewEncoder(os.Stdout).Encode(map[string]any{
+        "result":    reply,
+        "is_error":  false,
+        "num_turns": 1,
+    })
+}</pre>
+<p class="sub">注意：Go 标准 <code>flag</code> 遇到未知 flag 会 <code>os.Exit(2)</code>；fake 必须自己解析或忽略未知参数。</p>
+</section>
+
+<section id="s13">
+<h2><span class="num">13</span>验收矩阵</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:12%">ID</th><th style="width:44%">用例</th><th>断言</th></tr>
+<tr><td>A1</td><td>用完整 argv 调用</td><td>退出 0；stdout 是合法 JSON</td></tr>
+<tr><td>A2</td><td>多封信 prompt 从 stdin 读完</td><td>result 非空；记录到完整输入</td></tr>
+<tr><td>A3</td><td>stdout 只有 JSON；stderr 有日志</td><td>解析不受影响</td></tr>
+<tr><td>A4</td><td>首轮 <code>--session-id</code>，第二轮 <code>--resume</code></td><td>状态文件存在；会话连续</td></tr>
+<tr><td>A5</td><td>返回 <code>is_error:true</code></td><td>写信人收到错误回复；信件不重试</td></tr>
+<tr><td>A6</td><td>返回空 result</td><td>确认信件被丢（用于证明不能这么做）</td></tr>
+<tr><td>A7</td><td>超时</td><td>进程组被杀</td></tr>
+<tr><td>A8</td><td>有/无 <code>--mcp-config</code></td><td>两种都能运行</td></tr>
+<tr><td>A9</td><td>环境</td><td>没有 <code>HIVE_QUEEN_MAIL_*</code>；<code>config.env</code> 存在</td></tr>
+<tr><td>A10</td><td>两个 conversation 并发</td><td>session 状态互不污染</td></tr>
+</table></div>
+</section>
+
+<section id="s14">
+<h2><span class="num">14</span>不要做</h2>
+<ul>
+<li>不要要求 TTY。</li>
+<li>不要在最终 JSON 之后继续向 stdout 写非 JSON 内容。</li>
+<li>不要返回空 <code>result</code>。</li>
+<li>不要假设 <code>HIVE_QUEEN_MAIL_*</code> 在环境变量里。</li>
+<li>不要假设 <code>--mcp-config</code> 一定存在。</li>
+<li>不要把 token/密钥/完整 prompt 写进 stderr。</li>
+<li>不要在超时后继续跑（会被 SIGKILL，远端可能继续）。</li>
+<li>不要忽略 <code>--session-id/--resume</code> 的会话连续性（除非明确无状态）。</li>
+</ul>
+</section>
+
+<section id="s15">
+<h2><span class="num">15</span>交互序列图</h2>
+<p>参与者：<code>queen_a</code>（写信人）、<code>Mail</code>、<code>Store/Inbox</code>（claudecode）、<code>Runner</code>、<code>fake-claude</code>、<code>MCP server</code>（hive queen-mail-mcp）、<code>HTTP routes</code>、<code>target queen</code>。</p>
+
+<h3>15.1 启动</h3>
+<pre>hive serve
+  │
+  ├─ NewQueenMailAdapter
+  │    ├─ QueenMail = queenmail.New(home, LoadConfig, adapter)
+  │    ├─ ClaudeStore = claudecode.NewStore(home)
+  │    ├─ QueenMail.SetClaudeInboxes(ClaudeStore)
+  │    ├─ ClaudeRunner = claudecode.NewRunner(QueenMail, ClaudeStore)
+  │    └─ QueenMail.SetClaudeRunner(ClaudeRunner)
+  │
+  ├─ HTTP listener ready
+  │    └─ QueenMail.SetBaseURL(url)
+  │         ├─ ClaudeRunner.NotifyAll()
+  │         │    └─ for each queen_mail.claude_code entry:
+  │         │         Store.PendingRefs(queen) ──► 有等待信件的 conversation?
+  │         │              └─ yes → Runner.kick(ref) → Runner.work(ref)
+  │         └─ QueenMail.KickDrain()        // 本地 queue 补投
+  │
+  └─ idle
+       ├─ 新信 → Mail.Send → notifyClaude → Runner.Notify
+       └─ 重启 → NotifyAll 重新补跑</pre>
+<p class="sub">代码：<code>server/adapters_qmail.go</code>（NewQueenMailAdapter / SetBaseURL）、<code>claudecode/claude_runner.go</code>（Notify / NotifyAll / work）、<code>queenmail/mail.go</code>（KickDrain）。</p>
+
+<h3>15.2 一封信 → <code>-p</code> 轮次 → 回复</h3>
+<pre>queen_a          Mail                 Store/Inbox           Runner              fake-claude
+  │                │                       │                   │                    │
+  │ message_queen  │                       │                   │                    │
+  │ ("fake_claude",│                       │                   │                    │
+  │  "hello")      │                       │                   │                    │
+  ├───────────────►│                       │                   │                    │
+  │                │ Send(A → fake_claude) │                   │                    │
+  │                │  ├─ takingPart check  │                   │                    │
+  │                │  ├─ Letter + enqueue  │                   │                    │
+  │                │  └─ deliver()         │                   │                    │
+  │                ├──────────────────────►│ DeliverLetter     │                    │
+  │                │                       │  ├─ find/create   │                    │
+  │                │                       │  │  conversation  │                    │
+  │                │                       │  ├─ meta.ReplyTo=A│                    │
+  │                │                       │  └─ inbox enqueue │                    │
+  │                │◄──────────────────────┤                   │                    │
+  │                │ ToSession=ref         │                   │                    │
+  │                │ Ack queue + audit     │                   │                    │
+  │                │ notifyClaude()        │                   │                    │
+  │                ├──────────────────────────────────────────►│ Notify(q)          │
+  │                │                       │                   ├─ PendingRefs      │
+  │                │                       │◄──────────────────┤                    │
+  │                │                       │                   ├─ TakePending      │
+  │                │                       │──────────────────►│                    │
+  │                │                       │                   ├─ batchPrompt      │
+  │                │                       │                   ├─ turnArgs         │
+  │                │                       │                   ├─ exec             │
+  │                │                       │                   ├───────────────────►│
+  │                │                       │                   │ stdin: prompt      │
+  │                │                       │                   │ stdout: JSON       │
+  │                │                       │                   │◄───────────────────┤
+  │                │                       │                   ├─ parseClaudeResult│
+  │                │                       │                   ├─ DeliverReply(    │
+  │                │                       │                   │   route,A,text)    │
+  │                │◄──────────────────────────────────────────┤                    │
+  │                │ inject into A's session                   │                    │
+  │◄───────────────┤                                          │                    │
+  │  收到回复      │                                          │                    │</pre>
+<p class="sub">代码：<code>queenmail/mail.go</code>（Send / deliver / DeliverReply）、<code>claudecode/conversations.go</code>（DeliverLetter / Letter）、<code>claudecode/claude_runner.go</code>（work / runBatch）、<code>claudecode/claude_runner_turn.go</code>（turnArgs / executeClaude / parseClaudeResult）。</p>
+
+<h3>15.3 MCP：queen mail</h3>
+<pre>fake-claude / claude -p
+  │
+  │ (1) list_queens
+  ├──────────────────────────► hive MCP server (stdio)
+  │                              │ GET /api/queen-mail/queens?from=&lt;ref&gt;
+  │                              │ X-Queen-Mail-Token: &lt;token&gt;
+  │                              ├──────────────────────────► HTTP routes
+  │                              │                              │ Authorizes(ref,token)
+  │                              │                              │ QueenOf(ref)
+  │                              │                              │ Correspondents(queen)
+  │                              │◄─────────────────────────────┤
+  │◄─────────────────────────────┤ {"queens":[...]}
+  │
+  │ (2) message_queen(to=B, ...)
+  ├──────────────────────────► MCP server
+  │                              │ POST /api/queen-mail/letters
+  │                              │ {from:&lt;ref&gt;, to:B, message:...}
+  │                              ├──────────────────────────► HTTP routes
+  │                              │                              │ SendFromConversation
+  │                              │                              │  ├─ QueenOf(ref)
+  │                              │                              │  ├─ CauseOf(ref)
+  │                              │                              │  └─ Mail.Send
+  │                              │                              │       └─ deliver(B)
+  │                              │◄─────────────────────────────┤
+  │◄─────────────────────────────┤ {"sent":...}</pre>
+<p class="sub">代码：<code>queenmail/mcp_stdio.go</code>、<code>cli/queen_mail_mcp.go</code>、<code>server/routes_queens_mail.go</code>、<code>queenmail/mail.go</code>（SendFromConversation / Send）。token 与 URL 来自 <code>--mcp-config</code> 的 <code>HIVE_QUEEN_MAIL_*</code>。</p>
+
+<h3>15.4 失败与超时</h3>
+<pre>Runner.turn
+  ├─ turnEnv: auth != subscription && api_key == ""
+  │    └─ 直接返回 error；命令根本不执行
+  │
+  ├─ exec fake-claude
+  │    ├─ stdout 无 JSON
+  │    │    └─ "(Her reply failed: Claude Code ended with &lt;code&gt;: &lt;tail&gt;)"
+  │    ├─ is_error: true
+  │    │    └─ "(Her reply failed: &lt;result&gt;)"
+  │    ├─ result 为空
+  │    │    └─ runBatch 直接 return；信件被丢弃
+  │    └─ timeout
+  │         └─ SIGKILL 进程组 → "(Her reply failed: her turn ran out of time...)"
+  │
+  └─ 非空错误文本仍经 Mail.DeliverReply 投递给写信人
+       └─ 不重试：TakePending 已把信取走</pre>
+<p class="sub">代码：<code>claudecode/claude_runner_turn.go</code>（turnEnv / turn）、<code>claudecode/claude_runner.go</code>（runBatch）、<code>procsys_unix.go</code>（killProcessTree）。</p>
+</section>
+
+<footer>
+契约 v1 · 2026-11-26 · 事实源：<code>go_hive/go-hive/internal/claudecode/{claude_runner.go,claude_runner_turn.go,conversations.go,procsys_unix.go}</code>、<code>internal/queenmail/{config.go,mail.go,ref.go}</code>、<code>internal/server/routes_queens_mail.go</code>。
+相关：<a href="runner-workstreams.html">runner-workstreams.html</a>（Provider / Transport / Addressing 拆分） · <a href="fake-claude-link-server.html">fake-claude-link-server.html</a>（短进程 fake ↔ 常驻 server） · <a href="claude-code-queen-runner.md">claude-code-queen-runner.md</a>（运行器全貌） · <a href="queen-mail.md">queen-mail.md</a>（Mail 引擎） · <a href="queen-mail-api.md">queen-mail-api.md</a>（HTTP 回调端点） · <a href="qmail-mcp-http-design.html">qmail-mcp-http-design.html</a>（MCP/HTTP 边界）。
+</footer>
+
+</div>
+</body></html>

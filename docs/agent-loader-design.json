@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "doc": "agent-loader",
+  "title": "AgentLoader 与 Colony JSON 生命周期",
+  "status": "source-audited",
+  "baseline": {
+    "hive": "1.0.15 @ 6703b434",
+    "go_hive": "1.0.27-go.1",
+    "audited_on": "2026-11-25",
+    "scope": "AgentLoader.load, colony root JSON producers, cleanup paths"
+  },
+  "summary": "AgentLoader.load is a single-agent loader/runner facade: it turns one flat worker definition into a one-node GraphSpec + Goal, wires the runtime pipeline, and returns a runner. It does not generate colony worker JSON, and it is not the current hive serve colony scheduler. Colony root JSON is produced by minimal-colony bootstrap, colony fork, profile/trigger/tools sidecars, imports and manual edits; it is not garbage-collected automatically. Only explicit purge, CLI delete or profile delete removes it. Soft delete parks the name and leaves data.",
+  "metrics": [
+    {
+      "value": "1",
+      "label": "node in the built GraphSpec",
+      "note": "one flat worker -> one event_loop node"
+    },
+    {
+      "value": "5",
+      "label": "sidecar stems excluded",
+      "note": "agent, flowchart, triggers, configuration, metadata"
+    },
+    {
+      "value": "4",
+      "label": "default pipeline stages",
+      "note": "LLM, credentials, MCP, skills"
+    },
+    {
+      "value": "0",
+      "label": "AgentLoader.load call sites in serve",
+      "note": "1.0.15 source audit; SDK/tests only"
+    },
+    {
+      "value": "0",
+      "label": "automatic cleanup of worker.json",
+      "note": "janitor does not touch colony root definitions"
+    }
+  ],
+  "purpose": {
+    "one_line": "Turn a worker definition directory into a runnable single-agent runner, not a colony scheduler.",
+    "what": [
+      "Read the first discoverable worker definition.",
+      "Build a one-node GraphSpec and a Goal from the flat config.",
+      "Resolve storage, model, credentials, tools.py, MCP refs and skills.",
+      "Expose run() for a one-shot worker, or start()/trigger() for a long-lived queen."
+    ],
+    "not": [
+      "It does not dispatch workers; ColonyRuntime does that.",
+      "It does not own queen sessions; SessionManager does that.",
+      "It does not write worker.json/metadata.json; colony creation does that.",
+      "It does not prune colony data; retention/janitor and explicit delete do that."
+    ]
+  },
+  "chain": [
+    {
+      "n": "01",
+      "title": "Caller supplies a colony directory",
+      "body": "AgentLoader.load(agent_path) is the public facade. It is exported from core/hive/__init__.py and is used by SDK callers and tests; the current hive serve create_session path does not call it.",
+      "source": "core/hive/__init__.py:50,127; core/framework/loader/agent_loader.py:1290"
+    },
+    {
+      "n": "02",
+      "title": "First JSON is selected",
+      "body": "The loader sorts *.json files under the directory, excludes agent/flowchart/triggers/configuration/metadata, and takes the first one. It is not a worker*.json prefix filter. If no JSON exists, it raises 'No worker config found'.",
+      "source": "core/framework/loader/agent_loader.py:1320-1340"
+    },
+    {
+      "n": "03",
+      "title": "Flat config becomes GraphSpec + Goal",
+      "body": "name, system_prompt, tools, goal, loop_config and identity_prompt are read. The graph has one NodeSpec with node_type=event_loop, no edges, entry_node=worker name, and max_tokens from loop_config.max_tokens (default 4096).",
+      "source": "core/framework/loader/agent_loader.py:1342-1390"
+    },
+    {
+      "n": "04",
+      "title": "Runner is constructed",
+      "body": "The AgentLoader constructor sets model/storage, runs structural and credential preflight validation, discovers tools.py, and attaches MCP subprocess environment. Default storage is ~/.hive/agents/<agent_dir>/<worker_name>.",
+      "source": "core/framework/loader/agent_loader.py:1150-1290,1390-1415"
+    },
+    {
+      "n": "05",
+      "title": "Pipeline and AgentHost are built lazily",
+      "body": "_setup() builds LlmProviderStage, CredentialResolverStage, McpRegistryStage and SkillRegistryStage, merges user/agent pipeline stages, creates AgentHost, and registers the default manual entry point.",
+      "source": "core/framework/loader/agent_loader.py:1460-1575"
+    },
+    {
+      "n": "06",
+      "title": "run() or start()/trigger() executes",
+      "body": "run() validates, starts AgentHost and waits for the default entry point, returning ExecutionResult. start()/trigger() keep the runtime alive for long-lived callers. AgentHost is the graph host; event_loop nodes use the agent loop.",
+      "source": "core/framework/loader/agent_loader.py:1724-1845; core/framework/host/agent_host.py"
+    }
+  ],
+  "serve_chain": [
+    "POST /api/sessions (existing colony) -> SessionManager.create_session",
+    "-> _create_session_for_existing_colony",
+    "-> _load_worker_core: binds colony, worker_path, triggers; no AgentLoader.load",
+    "-> _start_queen: queen session and AgentLoop",
+    "run_worker -> ColonyRuntime._build_worker -> Worker + AgentLoop"
+  ],
+  "parity": [
+    {
+      "axis": "Candidate files",
+      "hive": "Any *.json except five sidecar stems; first sorted file.",
+      "go_hive": "JSON plus .yaml/.yml; same sidecar exclusions; YAML is Go-only.",
+      "verdict": "not identical (A31)"
+    },
+    {
+      "axis": "Tools shape",
+      "hive": "takes the value directly; expected list of tool names.",
+      "go_hive": "accepts a list or {policy, allowed} object.",
+      "verdict": "Go is broader (A31)"
+    },
+    {
+      "axis": "node_type",
+      "hive": "hardcoded event_loop.",
+      "go_hive": "uses agent_type or node_type when present.",
+      "verdict": "Go-only override"
+    },
+    {
+      "axis": "max_tokens / conversation_mode",
+      "hive": "top-level fields are ignored; graph max_tokens comes from loop_config.",
+      "go_hive": "top-level max_tokens and conversation_mode are consumed.",
+      "verdict": "Go-only extension"
+    },
+    {
+      "axis": "Description decoding",
+      "hive": "non-string values survive the initial get().",
+      "go_hive": "a non-string description fails the whole JSON decode.",
+      "verdict": "stricter failure"
+    },
+    {
+      "axis": "Production ownership",
+      "hive": "AgentLoader is a public single-agent runner; serve uses SessionManager + ColonyRuntime.",
+      "go_hive": "loader/AgentLoader is an SDK/port surface; production colony path is chat queen + ColonyRuntime.",
+      "verdict": "do not infer serve behavior from load()"
+    }
+  ],
+  "json_files": [
+    {
+      "file": "worker.json",
+      "producer": "Minimal-colony bootstrap, colony fork, worker profile API, import, manual edit.",
+      "role": "The worker definition AgentLoader reads: name, prompt, tools, goal, loop_config.",
+      "cleanup": "Purged with the colony; default API delete only flags metadata.deleted. Janitor does not touch it."
+    },
+    {
+      "file": "metadata.json",
+      "producer": "Minimal bootstrap, fork, rename/delete/phase updates.",
+      "role": "Provenance: queen_name, queen_session_id, created_at, worker_profiles, deleted, scaffolded, source_session_id.",
+      "cleanup": "Purged with the colony; soft delete leaves it with deleted=true; name reuse parks the whole directory as <id>.deleted.N."
+    },
+    {
+      "file": "triggers.json",
+      "producer": "Trigger tools and persisted trigger updates.",
+      "role": "timer/webhook definitions; runtime state is restored from this file.",
+      "cleanup": "Removed with the colony or when the trigger is removed; not a worker definition."
+    },
+    {
+      "file": "tools.json",
+      "producer": "Colony tools config editor and legacy metadata migration.",
+      "role": "Colony tool/MCP sidecar, separate from worker.json.",
+      "cleanup": "Removed with the colony."
+    },
+    {
+      "file": "profiles/<name>/worker.json",
+      "producer": "Worker profile API.",
+      "role": "Non-default worker profile; the root worker.json remains the default profile.",
+      "cleanup": "Profile delete removes that profile's worker.json; colony purge removes all."
+    },
+    {
+      "file": "tasks.json",
+      "producer": "Task tools (worker or colony scope).",
+      "role": "Task list, not a worker definition; AgentLoader's exclusions do not include it.",
+      "cleanup": "Worker janitor keeps it as a UI tombstone; colony purge removes it."
+    }
+  ],
+  "path_scheme": {
+    "root": "$HIVE_HOME (default ~/.hive; desktop passes a platform userData dir; this repo uses .hive_go when HIVE_HOME points there)",
+    "tree": [
+      "HIVE_HOME/",
+      "  colonies/<colony_id>/",
+      "    metadata.json                 # discovery marker + provenance + soft-delete flags",
+      "    worker.json                   # default worker definition",
+      "    tools.json                    # optional MCP allowlist sidecar",
+      "    triggers.json                 # list of persisted trigger definitions",
+      "    skills_overrides.json         # optional colony skill overrides",
+      "    profiles/<profile>/worker.json # named worker profiles",
+      "    seed_conversation/            # queen transcript snapshot inherited by workers",
+      "    queens/<queen>/sessions/<session_id>/  # queen-as-overseer session state",
+      "    workers/<session_id>/          # worker run state (state.json, result.json, meta.json)",
+      "    runs/<worker>.json             # batch/run correlation state",
+      "    tracker/tracker.db (+ -wal, -shm)",
+      "    skills/                        # colony-scoped skills",
+      "  queens/<queen>/sessions/<session_id>/  # DM sessions",
+      "  agents/<agent_dir>/<worker_name>/       # AgentLoader default storage"
+    ],
+    "notes": [
+      "There is no URI scheme or manifest: paths are derived from HIVE_HOME + colony_id; AgentLoader accepts an arbitrary agent_path.",
+      "colony_id is the directory identity and may be vacated to <id>.deleted.N after a soft delete; a rename changes the path, not just metadata.",
+      "metadata.json is the discovery marker; worker.json is the loader definition; tools/triggers/profiles are sidecars and must not be treated as worker definitions.",
+      "The layout is documented in framework/config.py colony_dir() and worker_profiles.py, but is not machine-validated as a path schema."
+    ]
+  },
+  "data_scheme": [
+    {
+      "file": "worker.json",
+      "shape": "object",
+      "required": "name, description, tools, goal (minimal bootstrap)",
+      "optional": "version, system_prompt, identity_prompt, memory_prompt, input_data, searchable_tools, skills_catalog_prompt, protocols_prompt, skill_dirs, queen_phase, queen_id, loop_config, spawned_from, spawned_at, concurrency_hint, queen_name",
+      "version": "version='1.0.0' at fork, but no schema version enforcement",
+      "validated": "No JSON Schema. AgentLoader fills defaults for missing fields; fork writer is the de facto serializer."
+    },
+    {
+      "file": "metadata.json",
+      "shape": "object",
+      "required": "name, created_at (discovery minimum)",
+      "optional": "colony_id, queen_name, queen_session_id, source_session_id, updated_at, workers, worker_profiles, deleted, scaffolded, max_concurrent_workers, crm_setup",
+      "version": "No schema_version; absent in current colonies",
+      "validated": "Shallow dict, missing fields treated as defaults; created_at is numeric epoch seconds, updated_at is ISO-8601."
+    },
+    {
+      "file": "tools.json",
+      "shape": "object",
+      "required": "enabled_mcp_tools (null means allow all)",
+      "optional": "updated_at, saved_on_version",
+      "version": "Sidecar version stamp saved_on_version; no schema_version",
+      "validated": "Documented schema in colony_tools_config.py; null = default-allow, [] = deny all, list = allowlist."
+    },
+    {
+      "file": "triggers.json",
+      "shape": "array",
+      "required": "id, name, trigger_type, trigger_config, task, enabled",
+      "optional": "last_fired_at, next_due_at, active",
+      "version": "No schema_version; invalid JSON or non-list is treated as empty",
+      "validated": "List of trigger dicts; trigger tools own add/remove/enable updates."
+    },
+    {
+      "file": "tasks.json",
+      "shape": "object",
+      "required": "meta, highwatermark, tasks",
+      "optional": "meta.role, meta.creator_agent_id, meta.goal, meta.created_at, meta.schema_version",
+      "version": "meta.schema_version=1 in observed task stores",
+      "validated": "Task store shape, not an AgentLoader input; worker janitor keeps it as a tombstone."
+    },
+    {
+      "file": "profiles/<name>/worker.json",
+      "shape": "object",
+      "required": "same worker shape as the default profile",
+      "optional": "profile-specific task/prompt/tool_filter/concurrency_hint/browser_profile via metadata.worker_profiles",
+      "version": "No separate schema version",
+      "validated": "Profile name regex ^[a-z0-9][a-z0-9_-]{0,63}$; profile metadata is shallow-merged into metadata.json."
+    }
+  ],
+  "cleanup": [
+    {
+      "action": "DELETE /api/colonies/{id}",
+      "effect": "Soft delete: metadata.json.deleted=true; directory, worker.json and all data remain; /discover hides it.",
+      "permanent": "no",
+      "source": "routes_colonies.py:1436-1518"
+    },
+    {
+      "action": "DELETE /api/colonies/{id}?purge=true",
+      "effect": "Stops bound live sessions, removes colonies/<id> and agents/<id> recursively.",
+      "permanent": "yes",
+      "source": "routes_colonies.py:1436-1518"
+    },
+    {
+      "action": "hive colony delete <name>",
+      "effect": "CLI rmtree of colonies/<id>; --purge-storage additionally removes agents/<id>.",
+      "permanent": "yes",
+      "source": "core/framework/loader/cli.py:726-760"
+    },
+    {
+      "action": "Reuse a soft-deleted colony name",
+      "effect": "vacate_soft_deleted_colony renames colonies/<id> and agents/<id> to <id>.deleted.N; no deletion.",
+      "permanent": "no",
+      "source": "core/framework/host/colony_metadata.py:103-143"
+    },
+    {
+      "action": "hive janitor run --execute / POST /api/maintenance/janitor/run",
+      "effect": "Manual retention: logs, worker transcripts, cold queen hygiene. Keeps meta.json/tasks.json/result.json in worker dirs; does not delete colony root worker.json.",
+      "permanent": "partial",
+      "source": "maintenance/retention.py:1-15,561; maintenance/__init__.py"
+    },
+    {
+      "action": "Delete a worker profile",
+      "effect": "Removes that profile's worker.json; default root worker.json is not a profile.",
+      "permanent": "yes (profile only)",
+      "source": "worker_profiles.py; routes_colonies.py profile delete"
+    }
+  ],
+  "rules": [
+    "Do not claim AgentLoader.load is the hive serve colony path; source-audit 1.0.15 shows no production call site there.",
+    "Do not claim upstream scans only worker*.json; it scans any *.json except five sidecar stems.",
+    "Treat YAML/object tools/node_type/top-level token-mode as A31 Go extensions, not Hive parity.",
+    "Never assume worker.json is auto-cleaned. Soft delete leaves it; only purge/CLI delete removes it.",
+    "Janitor is manual and scoped: worker transcripts and logs, not colony root definitions."
+  ],
+  "verification": [
+    "python3 go_hive/scripts/gen_agent_loader_design.py --check",
+    "python3 -c 'import json; d=json.load(open(\"go_hive/docs/agent-loader-design.json\")); print(d[\"status\"])'",
+    "Open the generated HTML at 1440 and 390 px; page-level scrollWidth must not exceed innerWidth.",
+    "Re-run the source searches before changing this page: AgentLoader.load call sites, worker.json writers, colony delete handlers."
+  ],
+  "sources": [
+    {
+      "label": "AgentLoader.load",
+      "path": "core/framework/loader/agent_loader.py:1290-1415"
+    },
+    {
+      "label": "GraphSpec / Goal build",
+      "path": "core/framework/loader/agent_loader.py:1342-1390"
+    },
+    {
+      "label": "Pipeline / AgentHost setup",
+      "path": "core/framework/loader/agent_loader.py:1460-1575"
+    },
+    {
+      "label": "AgentHost",
+      "path": "core/framework/host/agent_host.py"
+    },
+    {
+      "label": "Minimal colony bootstrap",
+      "path": "core/framework/server/session_manager.py:342-390"
+    },
+    {
+      "label": "Colony fork writes worker.json",
+      "path": "core/framework/server/routes_execution.py:1814-1913"
+    },
+    {
+      "label": "Worker definition serializer",
+      "path": "core/framework/agents/queen/worker_definition.py:307-350"
+    },
+    {
+      "label": "Scaffold route",
+      "path": "core/framework/server/routes_colonies.py:1521-1556"
+    },
+    {
+      "label": "Delete route",
+      "path": "core/framework/server/routes_colonies.py:1436-1518"
+    },
+    {
+      "label": "Soft-deleted vacate",
+      "path": "core/framework/host/colony_metadata.py:103-143"
+    },
+    {
+      "label": "Retention policy",
+      "path": "core/framework/maintenance/retention.py:1-15,561"
+    },
+    {
+      "label": "A31 registration",
+      "path": "go_hive/docs/alignment-differences.md:89"
+    }
+  ]
+}

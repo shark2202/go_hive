@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive Skills · 技能目录规范与扫描 / 维护面</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:1040px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15.5px;margin:22px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:12px} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .grid>*{min-width:0}
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g4,.g3{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:24px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:20px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2;max-width:100%}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4;overflow-wrap:anywhere} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0;max-width:100%}
+figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+.tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+.tag.on{border-color:#2a5b34;background:#0f1c13;color:#7ee08c}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+@media(max-width:760px){.tablewrap table{min-width:760px}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Hive · Skills</div><h1>Skills <span>技能目录规范 · 扫描面 · 维护面</span></h1>
+<p class="lede">回答两个问题：一个 skill 在磁盘上长什么样；Hive 会扫描、维护哪些目录。以 <code>core/framework/skills/</code> 代码为准，逐条标注锚点。扫描细节的逐行审计与 Go 对位见 <a href="skill-discovery.html">skill-discovery.html</a>；本页补上「写入与维护」这一半。</p>
+<div class="meta"><span>整理：<b>2026-11-25 09:21 CST</b></span><span>基线：<b>core @ f293fa108</b></span><span>口径：<b>以代码为准</b></span><span>范围：<b>Python core 运行时</b></span></div>
+<div class="toc"><a href="#s00">结论速览</a><a href="#s01">目录规范</a><a href="#s02">扫描面全表</a><a href="#s03">优先级与冲突</a><a href="#s04">扫描限制</a><a href="#s05">维护面</a><a href="#s06">自己加目录</a><a href="#s07">信任与安全</a><a href="#s08">代码索引</a><a href="#s09">文档对位与注意</a></div></header>
+
+<section id="s00"><h2><span class="num">00</span>结论速览</h2>
+
+<div class="grid g4">
+<div class="card"><div class="k">一个 skill</div><div class="v">1 目录 + SKILL.md</div><div class="d">可带任意辅助文件；目录名即 slug</div></div>
+<div class="card"><div class="k">扫描根</div><div class="v">9 类</div><div class="d">6 个固定 scope + queen_ui / colony_ui 注入</div></div>
+<div class="card"><div class="k">优先级</div><div class="v">0 – 5</div><div class="d">framework &lt; preset &lt; user &lt; queen_ui &lt; colony_ui &lt; project</div></div>
+<div class="card"><div class="k">自定义根</div><div class="v">external_skills</div><div class="d">configuration.json 里的任意路径列表</div></div>
+</div>
+
+<div class="callout info"><b>判定规则：</b>扫描顺序即优先级，<b>后扫到的同名 skill 覆盖先扫到的</b>（last-wins）；<code>_SCOPE_PRIORITY</code> 常量用于语义标注，真正裁决靠扫描顺序（<code>discovery.py:34-46</code>）。</div>
+</section>
+
+<section id="s01"><h2><span class="num">01</span>目录规范：一个 skill 长什么样</h2>
+
+<p>采用开放 <a href="https://agentskills.io">Agent Skills</a> 规范：一个技能是一个目录，核心文件 <code>SKILL.md</code>；目录中的其他文件（脚本、参考、模板）视为技能的一部分，复制 / 安装时整体带走。</p>
+
+<figure class="diagram"><pre>&lt;skills-root&gt;/
+└── my-skill/
+    ├── SKILL.md          # 必需：YAML frontmatter + Markdown body
+    ├── scripts/run.py    # 可选：辅助脚本，随技能目录整体复制
+    ├── references/...    # 可选：参考材料
+    └── ...               # 除 SKILL.md 外都算 aux files</pre><figcaption>判定规则：某目录下有 <code>SKILL.md</code> → 该目录就是一个 skill，<b>不再向下递归</b>；没有才继续递归子目录（<code>discovery.py:242-247</code>）。</figcaption></figure>
+
+<h3>frontmatter 字段</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:24%">字段</th><th style="width:76%">用途 / 解析行为</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>技能标识；目录名通常与之一致，冲突解析按 name 而非目录名</td></tr>
+<tr><td><code>description</code></td><td>进入 <code>&lt;available_skills&gt;</code> 目录的摘要；<b>缺失则跳过该 skill</b></td></tr>
+<tr><td><code>license</code> / <code>compatibility</code></td><td>元信息，原样保留</td></tr>
+<tr><td><code>metadata</code></td><td>自由字典；<code>metadata.visibility</code> 控制 colony phase 可见性（缺省或含 <code>colony</code> 才对 worker / overseer 展示）</td></tr>
+<tr><td><code>allowed_tools</code></td><td>技能依赖的工具类别；配合 <code>skills/tool_gating.py</code> 做工具门控</td></tr>
+<tr><td><code>visibility</code></td><td>目录提示过滤用（与 <code>metadata.visibility</code> 同语义）</td></tr>
+</tbody></table></div>
+
+<p>解析是宽松的：YAML 完全无法解析或 description 缺失才跳过；常见 YAML 错误（未加引号的冒号）会尝试修复（<code>skills/parser.py</code>）。</p>
+
+<div class="callout"><b>手工放目录的代价：</b>直接把 <code>SKILL.md</code> 写进 skills 目录不会经过 <code>write_skill</code>，因此<b>跳过用户审批、也不会触发同步 reload</b>。已运行的队列要等热重载 watcher（约 1s debounce）或新会话才看到它。这正是工具描述里劝阻「用 terminal / write_file 手写 SKILL.md」的原因（<code>queen_lifecycle_tools.py:2427</code>）。</div>
+</section>
+
+<section id="s02"><h2><span class="num">02</span>扫描面全表（按扫描顺序 = 优先级从低到高）</h2>
+
+<div class="tablewrap"><table><thead><tr><th style="width:4%">#</th><th style="width:32%">根目录</th><th style="width:10%">scope</th><th style="width:6%">优先级</th><th style="width:48%">说明 / 锚点</th></tr></thead><tbody>
+<tr><td>1</td><td><code>core/framework/skills/_default_skills/</code></td><td>framework</td><td>0</td><td>随包内置、常开的基础能力（<code>discovery.py:113-118</code>）</td></tr>
+<tr><td>2</td><td><code>core/framework/skills/_preset_skills/</code></td><td>preset</td><td>1</td><td>随包内置但<b>默认关闭</b>；由 queen profile 的 <code>default_preset_skills</code> 或覆盖项启用（<code>discovery.py:120-127</code>；<code>queen_profiles.py:165-170</code>）</td></tr>
+<tr><td>3</td><td><code>~/.agents/skills/</code></td><td>user</td><td>2</td><td>跨客户端标准路径（Claude Code / Cursor 等共用）；user scope 内最低（<code>discovery.py:133-137</code>）</td></tr>
+<tr><td>4</td><td><code>configuration.json</code> → <code>external_skills[]</code></td><td>user</td><td>2</td><td>外部生态根，如 <code>~/.claude/skills</code>、<code>~/.codex/skills</code>；逐项 <code>expandvars + expanduser</code>，不存在只 warning（<code>discovery.py:139-160</code>）</td></tr>
+<tr><td>5</td><td><code>$HIVE_HOME/skills/</code>（默认 <code>~/.hive/skills</code>）</td><td>user</td><td>2</td><td>Hive 共享技能库；user scope 内最高，同名覆盖 3 / 4（<code>discovery.py:161-169</code>）</td></tr>
+<tr><td>6</td><td><code>$HIVE_HOME/queens/&lt;queen_id&gt;/skills/</code></td><td>queen_ui</td><td>3</td><td>由运行时以 <code>ExtraScope</code> 注入；覆盖 user（<code>colony_runtime.py:713-716</code>、<code>routes_skills.py:147/166</code>）</td></tr>
+<tr><td>7</td><td><code>$HIVE_HOME/colonies/&lt;name&gt;/skills/</code><br><code>$HIVE_HOME/colonies/&lt;name&gt;/.hive/skills/</code>（旧版）</td><td>colony_ui</td><td>4</td><td>两个路径都注入，覆盖 queen_ui；旧版嵌套目录保留兼容（<code>colony_runtime.py:724-740</code>）</td></tr>
+<tr><td>8</td><td><code>&lt;project_root&gt;/.agents/skills/</code></td><td>project</td><td>5</td><td>项目级跨客户端；仅当设置 <code>DiscoveryConfig.project_root</code> 时扫描（<code>discovery.py:179-186</code>）</td></tr>
+<tr><td>9</td><td><code>&lt;project_root&gt;/.hive/skills/</code></td><td>project</td><td>5</td><td>项目级 Hive 专属，全局最高（<code>discovery.py:188-192</code>）</td></tr>
+</tbody></table></div>
+
+<p class="sub">补充：<code>skip_user_scope</code> 关闭 3–5；<code>skip_framework_scope</code> 同时关闭 1+2；<code>extra_scopes</code> 在 user 之后、project 之前扫描（<code>discovery.py:171-176</code>）。<code>HIVE_HOME</code> 由环境变量覆盖时，上表所有 <code>~/.hive</code> 路径整体平移（<code>config.py:41-51</code>）。</p>
+
+<h3>谁在扫（project_root 从哪来）</h3>
+<div class="callout"><b>&lt;project&gt; 是什么：</b>它不是某个固定目录，而是 <code>DiscoveryConfig.project_root</code> 这个注入点，<b>不等于 <code>hive serve</code> 的 cwd</b>。<code>hive serve</code> 本身不传 cwd：Queen DM 会话与实时的 ColonyRuntime 都传 <code>None</code>（colony 目录改由 <code>extra_scopes</code> 注入）。只有 AgentLoader（独立 / 导出的 agent）传 <code>agent_path</code>，以及 CLI <code>hive skill ...</code> 传 <code>--project-dir</code> 或 cwd。</div>
+<div class="tablewrap"><table><thead><tr><th style="width:26%">运行形态</th><th style="width:30%">project_root</th><th style="width:44%">结果</th></tr></thead><tbody>
+<tr><td>Queen 会话（DM）</td><td><code>None</code></td><td>只扫 framework → preset → user → queen_ui（<code>queen_orchestrator.py:1204-1214</code>）</td></tr>
+<tr><td>Colony worker / overseer</td><td><code>None</code>，另注入 colony_ui</td><td>framework → preset → user → queen_ui → colony_ui（<code>colony_runtime.py:693-755</code>）</td></tr>
+<tr><td>独立 agent（agent 目录）</td><td><code>agent_path</code></td><td>再扫 agent 目录下 <code>.agents/skills</code>、<code>.hive/skills</code>；并把 <code>&lt;agent&gt;/skills</code> 作为 colony_ui 注入（<code>agent_loader.py:1518-1540</code>）</td></tr>
+<tr><td>CLI <code>hive skill list</code></td><td>当前目录或 <code>--project-dir</code></td><td>同上；用于本地盘点（<code>skills/cli.py:263-270</code>）</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s03"><h2><span class="num">03</span>优先级与冲突解析</h2>
+
+<figure class="diagram"><pre>低 ─────────────────────────────────────────────────────► 高
+framework  preset  user            queen_ui  colony_ui  project
+  #1         #2     #3 #4 #5         #6        #7        #8 #9
+                    │  │  └─ $HIVE_HOME/skills（Hive 副本胜出）
+                    │  └──── external_skills[]
+                    └─────── ~/.agents/skills
+
+同 scope 内：跨客户端路径先扫，Hive 专属路径后扫 → Hive 胜出
+跨 scope：project &gt; colony_ui &gt; queen_ui &gt; user &gt; preset &gt; framework</pre><figcaption>last-wins；冲突时写 <code>SKILL_COLLISION</code> warning（含双方路径 + 修复建议），不是静默丢弃（<code>discovery.py:251-272</code>）。</figcaption></figure>
+
+<ul>
+<li><b>colony 覆盖 queen</b>：colony_ui 在 queen_ui 之后扫描，所以同名时该 colony 的 worker 看到自己的版本。</li>
+<li><b>Hive 覆盖外部</b>：<code>~/.hive/skills</code> 在 <code>external_skills</code> 之后扫描；把 <code>~/.claude/skills</code> 加进 <code>external_skills</code> 后，想覆盖某个同名技能只需在 <code>~/.hive/skills</code> 放一份。</li>
+<li><b>顺序稳定</b>：<code>iterdir()</code> 结果先 <code>sorted()</code>，同目录枚举确定（<code>discovery.py:232</code>）。</li>
+<li><b>同名怎么判</b>：比较的是 SKILL.md frontmatter 里的 <code>name</code>（<code>strip()</code> 后），<b>不是目录名</b>；<code>name</code> 缺失时回退到父目录名。比较是<b>大小写敏感</b>的精确字符串匹配，不做归一化（<code>discovery.py:259</code>、<code>parser.py:188-202</code>）。</li>
+<li><b>覆盖发生在过滤之前</b>：<code>_resolve_collisions</code> 在 discovery 内完成，之后才做 trust gate 与 override 过滤。后果：一个不可信的 project 同名技能会先覆盖 user 版本、随后被 trust gate 丢弃，user 版本不会回补（<code>manager.py:169-190</code>、<code>trust.py:325-345</code>）。</li>
+</ul>
+</section>
+
+<section id="s04"><h2><span class="num">04</span>扫描算法限制</h2>
+
+<div class="tablewrap"><table><thead><tr><th style="width:20%">规则</th><th style="width:56%">行为</th><th style="width:24%">位置</th></tr></thead><tbody>
+<tr><td>递归深度</td><td><code>max_depth = 4</code>；<code>depth &gt; 4</code> 停止递归</td><td><code>discovery.py:74, 226-227</code></td></tr>
+<tr><td>目录预算</td><td><code>max_dirs = 2000</code>，<b>每个 scope 独立计数</b>；超限 warning 并 break</td><td><code>discovery.py:75, 209-215</code></td></tr>
+<tr><td>跳过目录名</td><td><code>.git</code>、<code>node_modules</code>、<code>__pycache__</code>、<code>.venv</code>、<code>venv</code>、<code>.mypy_cache</code>、<code>.pytest_cache</code>、<code>.ruff_cache</code></td><td><code>discovery.py:16-25</code></td></tr>
+<tr><td>skill 判定</td><td>目录下有 <code>SKILL.md</code> 即视为 skill，不再向下递归；没有才递归</td><td><code>discovery.py:242-247</code></td></tr>
+<tr><td>读取失败</td><td><code>iterdir()</code> 抛 <code>OSError</code> → 该目录返回空，不影响其他 scope</td><td><code>discovery.py:231-234</code></td></tr>
+<tr><td>解析失败</td><td><code>parse_skill_md()</code> 返回 <code>None</code> 时跳过该 skill</td><td><code>discovery.py:217-220</code></td></tr>
+<tr><td>扫描结果暴露</td><td><code>scanned_directories</code> 返回真实存在的已扫目录，供热重载订阅</td><td><code>discovery.py:89-96</code></td></tr>
+<tr><td>.gitignore</td><td><b>不读取、不感知</b>；只按 <code>_SKIP_DIRS</code> 过滤</td><td>全仓无引用</td></tr>
+</tbody></table></div>
+
+<div class="callout bad"><b>易漏点：</b><code>max_dirs</code> 是「每个 scope 调用」的预算，不是全局。9 类根都存在时，实际可扫目录数远大于 2000。</div>
+</section>
+
+<section id="s05"><h2><span class="num">05</span>维护面：谁写、写哪里、怎么生效</h2>
+
+<div class="tablewrap"><table><thead><tr><th style="width:22%">写入方</th><th style="width:38%">目标目录</th><th style="width:40%">生效 / 治理</th></tr></thead><tbody>
+<tr><td><code>write_skill(scope="queen")</code></td><td><code>$HIVE_HOME/queens/&lt;id&gt;/skills/&lt;name&gt;/</code></td><td>同步 reload 该 queen 的 catalog；不能覆盖用户在 Skills 页手写的同名技能（<code>queen_lifecycle_tools.py:2333-2345</code>）</td></tr>
+<tr><td><code>write_skill(scope="colony")</code></td><td><code>$HIVE_HOME/colonies/&lt;name&gt;/skills/&lt;name&gt;/</code></td><td>同步 reload；<b>只有本调用之后 spawn 的 worker</b> 能看到（<code>queen_lifecycle_tools.py:2276-2325</code>）</td></tr>
+<tr><td><code>write_skill(scope="global")</code></td><td><code>$HIVE_HOME/skills/&lt;name&gt;/</code>（批准后）</td><td>先写会话内安装请求，用户在 dashboard 批准后才落盘并 reload；关闭对话框不等于拒绝（<code>routes_skills.py:1058-1165</code>）</td></tr>
+<tr><td>Skills 页 / HTTP 路由</td><td>queen_ui / colony_ui 目录</td><td>同一批目录；并写 <code>skills_overrides.json</code> 记录启用 / 禁用 / 来源，随后 reload 所有活跃 runtime（<code>routes_skills.py:136-176</code>、<code>live_reload.py:60-74</code>）</td></tr>
+<tr><td><code>hive skill install</code> / <code>fork</code></td><td>默认 <code>$HIVE_HOME/skills/</code>，可用 <code>--target</code> 覆盖</td><td>首次安装展示第三方技能安全提示；同名目录存在则拒绝（<code>skills/installer.py:28-140</code>）</td></tr>
+<tr><td><code>hive skill remove</code></td><td>同上</td><td>校验 name 防目录穿越，rmtree（<code>skill_writer.py:190-215</code>）</td></tr>
+</tbody></table></div>
+
+<h3>状态文件（不在 skills 目录里，但决定技能是否可见）</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:44%">文件</th><th style="width:56%">作用</th></tr></thead><tbody>
+<tr><td><code>$HIVE_HOME/queens/&lt;id&gt;/skills_overrides.json</code></td><td>per-queen 启用 / 禁用 + provenance（queen 自建 / 学习 / 用户）；colony 运行时读取其所属 queen 的这一份（<code>colony_runtime.py:713-716</code>、<code>skills/overrides.py</code>）</td></tr>
+<tr><td>会话目录下的安装请求</td><td><code>write_skill(scope="global")</code> 的待决请求；持久化，重启仍在（<code>skills/install_requests.py</code>）</td></tr>
+<tr><td><code>$HIVE_HOME/trusted_repos.json</code></td><td>project scope 的信任仓库记录（<code>skills/trust.py:34-37</code>）</td></tr>
+<tr><td><code>$HIVE_HOME/configuration.json</code></td><td><code>external_skills</code> 列表；<code>GET/PUT /api/config/external-skills</code> 管理（<code>routes_config.py:1380-1481</code>）</td></tr>
+</tbody></table></div>
+
+<h3>热重载</h3>
+<p><code>SkillsManager</code> 在 <code>watchfiles</code> 可用时监视 <b>实际扫描到的目录</b> + <code>skills_overrides.json</code>；只对 <code>SKILL.md</code> 和 override 文件变化触发 <code>_reload()</code>，debounce 1s（<code>manager.py:160-185, 306-400</code>）。没有 <code>watchfiles</code> 时静默降级：改动要等下一次显式 <code>reload_skills()</code> 或新会话。写入路径（<code>write_skill</code>、Skills 页、安装批准）都会主动调用 reload，不依赖 watcher。</p>
+</section>
+
+<section id="s06"><h2><span class="num">06</span>能不能自己加 skill 目录？可以，分两种</h2>
+
+<h3>6.1 只加一个技能（最常见）</h3>
+<p>把含 <code>SKILL.md</code> 的目录放进上表任一已扫描位置即可，例如：</p>
+<div class="tablewrap"><table><thead><tr><th style="width:34%">放置位置</th><th style="width:22%">可见范围</th><th style="width:44%">备注</th></tr></thead><tbody>
+<tr><td><code>&lt;project&gt;/.hive/skills/my-skill/</code></td><td>该项目加载的 agent</td><td>最高优先级；受 project trust gate 约束</td></tr>
+<tr><td><code>~/.agents/skills/my-skill/</code></td><td>本机所有客户端</td><td>跨客户端标准；user scope 始终可信</td></tr>
+<tr><td><code>$HIVE_HOME/skills/my-skill/</code></td><td>所有 queen / colony</td><td>Hive 共享库；覆盖 <code>~/.agents</code> 与 <code>external_skills</code> 同名项</td></tr>
+<tr><td><code>$HIVE_HOME/queens/&lt;id&gt;/skills/my-skill/</code></td><td>该 queen 及其 colony</td><td>等价于 Skills 页新建；同名时覆盖 user</td></tr>
+</tbody></table></div>
+<p class="sub">手工放入的技能在新会话或热重载后生效；不会经过审批流程。</p>
+
+<h3>6.2 加一个全新的根目录（任意路径）</h3>
+<ol>
+<li><b>配置文件（推荐）</b>：编辑 <code>$HIVE_HOME/configuration.json</code>：
+<pre>{
+  "external_skills": [
+    "~/my-skills",
+    "$TEAM_SKILLS_ROOT/skills"
+  ]
+}</pre>
+支持 <code>~</code> 与 <code>$VAR</code> 展开；按 <b>user scope</b> 扫描。扫描序为 <code>~/.agents/skills</code> → <code>external_skills</code> → <code>$HIVE_HOME/skills</code>，后扫覆盖先扫，因此它低于 <code>$HIVE_HOME/skills</code>、高于 <code>~/.agents/skills</code>。也可用 <code>PUT /api/config/external-skills</code> 或配置页写入。</li>
+<li><b>代码 / 插件</b>：构造 <code>ExtraScope(directory=..., label=...)</code> 传给 <code>SkillsManagerConfig.extra_scope_dirs</code> 或 <code>SkillRegistryStage</code>，在 user 与 project 之间插入自定义 scope（<code>discovery.py:45-64</code>、<code>pipeline/stages/skill_registry.py:29-48</code>）。</li>
+<li><b>换整个根</b>：设置 <code>HIVE_HOME</code> 环境变量，所有 <code>~/.hive</code> 路径整体平移（桌面端就是这样做的）。</li>
+<li><b>不值得做的</b>：目前没有「单独指定一个 skills 目录」的专用环境变量；<code>external_skills</code> 就是官方给自定义目录留的口子。</li>
+</ol>
+
+<div class="callout"><b>注意：</b><code>external_skills</code> 里的目录按 <b>user scope</b> 扫描，<b>不经过 project 的信任门控</b>。把不可信路径加进配置，等价于信任该路径下所有 <code>SKILL.md</code>——技能本质是可执行指令，会进入系统提示。</div>
+</section>
+
+<section id="s07"><h2><span class="num">07</span>信任与安全（只作用于 project scope）</h2>
+
+<div class="tablewrap"><table><thead><tr><th style="width:26%">来源</th><th style="width:34%">信任判定</th><th style="width:40%">行为</th></tr></thead><tbody>
+<tr><td>framework / preset / user（含 <code>external_skills</code>）</td><td>始终可信</td><td>直接加载进系统提示</td></tr>
+<tr><td>project，无 <code>.git</code> 或无 remote</td><td><code>ALWAYS_TRUSTED</code></td><td>直接加载</td></tr>
+<tr><td>project，remote 已在 <code>trusted_repos.json</code> 或 localhost</td><td><code>TRUSTED_BY_USER</code></td><td>直接加载</td></tr>
+<tr><td>project，未知 remote</td><td><code>UNTRUSTED</code></td><td>加载前需用户明确同意；无头环境静默跳过。<code>HIVE_TRUST_PROJECT_SKILLS</code> 可显式绕过，<code>HIVE_OWN_REMOTES</code> 支持通配自己的仓库（<code>skills/trust.py:148-191</code>）</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s08"><h2><span class="num">08</span>代码索引</h2>
+
+<div class="tablewrap"><table><thead><tr><th style="width:38%">文件</th><th style="width:62%">职责</th></tr></thead><tbody>
+<tr><td><code>core/framework/skills/discovery.py</code></td><td>扫描面、优先级、深度 / 预算、冲突解析、<code>scanned_directories</code></td></tr>
+<tr><td><code>core/framework/skills/manager.py</code></td><td><code>SkillsManager</code>：发现 → 加载 → 提示渲染；override 过滤；热重载 watcher</td></tr>
+<tr><td><code>core/framework/skills/parser.py</code></td><td>SKILL.md frontmatter + body 宽松解析</td></tr>
+<tr><td><code>core/framework/skills/config.py</code></td><td><code>SkillsConfig</code> / <code>DefaultSkillConfig</code>：内置技能启停</td></tr>
+<tr><td><code>core/framework/skills/skill_writer.py</code></td><td>写 / 删技能目录，name 校验防穿越</td></tr>
+<tr><td><code>core/framework/skills/installer.py</code></td><td>git / registry 安装、fork；默认目标 <code>$HIVE_HOME/skills</code></td></tr>
+<tr><td><code>core/framework/skills/install_requests.py</code></td><td><code>scope="global"</code> 的待决安装请求</td></tr>
+<tr><td><code>core/framework/skills/overrides.py</code></td><td><code>skills_overrides.json</code>：启用 / 禁用 + provenance</td></tr>
+<tr><td><code>core/framework/skills/live_reload.py</code></td><td>变更后 reload 所有活跃 queen / colony runtime</td></tr>
+<tr><td><code>core/framework/skills/trust.py</code></td><td>project scope 信任门控 + <code>trusted_repos.json</code></td></tr>
+<tr><td><code>core/framework/skills/tool_gating.py</code></td><td>技能 ↔ 工具类别门控</td></tr>
+<tr><td><code>core/framework/skills/registry.py</code></td><td>社区 registry 索引（GitHub，缓存 1h，失败降级）</td></tr>
+<tr><td><code>core/framework/skills/cli.py</code></td><td><code>hive skill list/install/remove/info/init/validate/doctor/update/search/fork/test/trust</code></td></tr>
+<tr><td><code>core/framework/server/routes_skills.py</code></td><td>Skills 页 API、聚合目录、安装审批</td></tr>
+<tr><td><code>core/framework/server/routes_config.py</code></td><td><code>GET/PUT /api/config/external-skills</code></td></tr>
+<tr><td><code>core/framework/tools/queen_lifecycle_tools.py</code></td><td><code>write_skill</code> 工具：scope 解析、queen / colony / global 三条写入路径</td></tr>
+<tr><td><code>core/framework/config.py</code></td><td><code>HIVE_HOME</code>、<code>QUEENS_DIR</code>、<code>COLONIES_DIR</code>、<code>queen_skills_dir()</code>、<code>colony_skills_dir()</code></td></tr>
+<tr><td><code>core/framework/host/colony_runtime.py</code></td><td><code>_build_default_skills_config()</code>：queen_ui / colony_ui 注入</td></tr>
+<tr><td><code>core/framework/loader/agent_loader.py</code></td><td>独立 agent 的 <code>project_root</code> 与 agent 级 extra scope</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s09"><h2><span class="num">09</span>文档对位与注意事项</h2>
+
+<div class="tablewrap"><table><thead><tr><th style="width:30%">载体</th><th style="width:70%">与本页 / 代码的关系</th></tr></thead><tbody>
+<tr><td><a href="skill-discovery.html">skill-discovery.html</a></td><td>扫描面逐行审计（2026-11-21，基线 1af0f1ee）+ Go 对位；本页的扫描结论与其一致，新增维护面与自定义目录指引</td></tr>
+<tr><td><a href="../07-memory-and-skills.md">go_hive/07-memory-and-skills.md §4</a></td><td>上游导读：列出 5 个作用域，<b>未提</b> <code>external_skills</code>、queen_ui / colony_ui、热重载；以代码为准</td></tr>
+<tr><td><code>docs/skills-user-guide.md</code></td><td>「scans five directories」已漂移：实际 9 类根、6 个 scope（见 skill-discovery.html §05）</td></tr>
+<tr><td><code>docs/internal/skill-registry-prd.md</code></td><td>声称支持 <code>.gitignore</code> 过滤，代码未实现；只按 <code>_SKIP_DIRS</code> 跳过</td></tr>
+<tr><td><code>contracts/builtin-skills.json</code></td><td>只冻结 <code>_default_skills</code> 的文件 hash；无扫描面契约（<code>contracts/skill-discovery.json</code> 尚缺）</td></tr>
+</tbody></table></div>
+
+<div class="callout info"><b>复用提示：</b>本页是静态资料页，行号对应 <code>core @ f293fa108</code>。若 <code>skills/discovery.py</code>、<code>config.py</code> 或写入路径变动，先跑 <code>python3 go_hive/scripts/check_doc_paths.py --check</code>，再按本页 §08 清单同步锚点。</div>
+</section>
+
+<footer>Hive Skills reference · 2026-11-25 · 以代码为准 · 相关：<a href="skill-discovery.html">Skill Discovery 扫描面审计</a> · <a href="memory-and-soul.html">Memory &amp; Soul</a> · <a href="hive-architecture.html">Hive 架构总览</a> · <a href="../07-memory-and-skills.md">07-memory-and-skills.md</a></footer>
+</div></body></html>

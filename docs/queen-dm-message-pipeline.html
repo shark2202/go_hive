@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queen DM 消息装配与注入管线：System / Reminder / Recall / Trigger</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1300px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:33px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3,.g4{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:18px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e8cf}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:900px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Queen DM Message Pipeline · 2026-11-26</div>
+<h1>Queen DM 消息装配与注入管线<br><span>System · Reminder · Recall · Trigger 的位置与跨轮变化</span></h1>
+<p class="lede">本文汇总“首轮提示词之后”的讨论：一个 session 两轮之间消息列表会不会变、用户输入是否在最后、<code>&lt;system-reminder&gt;</code> 到底落在哪，以及 <code>IDLE_TICK</code>、<code>recall</code>、<code>trigger</code> 分别是什么。可作为后续排查 prompt / 消息顺序的复用参考。</p>
+<div class="meta">
+<span>状态：<b>手写参考页 v1</b></span>
+<span>范围：Python <code>core/framework</code> + Go <code>go_hive/go-hive</code></span>
+<span>姊妹页：<a href="queen-dm-first-prompt.html">queen-dm-first-prompt.html</a>（首轮 system prompt 分段） · <a href="reminder-sources.html">reminder-sources.html</a>（15 个 reminder 源逐个剖析）</span>
+<span>相关：<a href="queen-dm-session-lifecycle.html">queen-dm-session-lifecycle.html</a> · <a href="session-meta-and-colony-metadata.html">session-meta-and-colony-metadata.html</a></span>
+</div>
+<div class="toc">
+<a href="#s1">01 结论</a><a href="#s2">02 三层结构</a><a href="#s3">03 跨轮变化</a><a href="#s4">04 存储 vs 线上</a><a href="#s5">05 注入矩阵</a><a href="#s6">06 IDLE_TICK</a><a href="#s7">07 recall</a><a href="#s8">08 trigger</a><a href="#s9">09 一轮顺序</a><a href="#s10">10 代码地图</a><a href="#s11">11 细节与坑</a>
+</div>
+</header>
+
+<section id="s1">
+<h2><span class="num">01</span>结论</h2>
+<div class="grid g3">
+<div class="card"><div class="k">System</div><div class="v">1 条，静态</div><div class="d">女王同 phase 下逐字节不变；由多段拼装。</div></div>
+<div class="card"><div class="k">Messages</div><div class="v">追加为主</div><div class="d">正常轮次只追加；压缩/截断会改旧消息。</div></div>
+<div class="card"><div class="k">Tools</div><div class="v">独立数组</div><div class="d">不写进提示词文本；可随 search_tools 变化。</div></div>
+</div>
+<div class="callout info">
+<b>一句话：</b>system 是“一个大的静态提示词”；messages 是“追加式历史 + 每轮注入的几条 user 消息”；reminder、recall、trigger 最终都走 user 角色，但来源、包装、队列和落点各不相同。
+</div>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">对象</th><th style="width:30%">是什么</th><th>落点</th></tr>
+<tr><td><code>&lt;system-reminder&gt;</code></td><td>框架建议性上下文（技能目录、工具清单、任务快照、记忆、闲时催促）</td><td>通常 user 消息前部；<code>POST_TOOL_USE</code> 在 tool result 尾部</td></tr>
+<tr><td><code>recall</code></td><td>女王的长期记忆笔记（全局 + 本 queen）</td><td><code>index</code>/<code>wait</code> 在用户消息前；<code>background</code> 可能在用户文本后</td></tr>
+<tr><td><code>trigger</code></td><td>timer / webhook 事件（仅 colony 会话）</td><td>每轮最后一批 <code>[TRIGGER: …]</code> user 消息</td></tr>
+</table></div>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>三层结构（回顾）</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:14%">位置</th><th style="width:56%">内容</th><th>大小（parity fixture）</th></tr>
+<tr><td><code>system</code></td><td>女王静态提示词：identity + soul + phase base + credentials + mcp_cli + protocols</td><td>21,584 chars</td></tr>
+<tr><td><code>messages[0]</code></td><td>合并的 <code>&lt;system-reminder&gt;</code>：searchable-tools manifest + skills catalog</td><td>4,344 chars</td></tr>
+<tr><td><code>messages[1]</code></td><td><code>[stamp] user_request: …</code>（有 initial_prompt 时）</td><td>随输入</td></tr>
+<tr><td><code>tools</code></td><td>工具 schema 数组</td><td>24 个</td></tr>
+</table></div>
+<p class="sub">system prompt 的分段构成、为什么不是“一组 system prompt”、以及 Python/Go 逐字一致的证据，见 <a href="queen-dm-first-prompt.html">queen-dm-first-prompt.html</a>。</p>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>两轮之间，什么会变</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:22%">对象</th><th>同 phase 的普通两轮</th><th>例外</th></tr>
+<tr><td>system prompt</td><td><b>不变</b>，逐字节相同</td><td>phase 切换（DM→colony）、soul 新版本、凭据 attach/detach、MCP CLI / protocols 变化</td></tr>
+<tr><td>历史 messages</td><td><b>只追加</b></td><td>microcompact、超长 user 截断、完整 compaction</td></tr>
+<tr><td>tools 数组</td><td>通常不变</td><td><code>search_tools</code> 中途加载了新工具</td></tr>
+<tr><td>线上请求形态</td><td>旧消息内容不变</td><td>会丢弃旧 <code>reasoning_content</code>、修复孤儿 tool_call、合并连续 user 消息</td></tr>
+</table></div>
+
+<h3>会改写旧消息的三条路径</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:30%">路径</th><th>行为</th><th style="width:26%">依据</th></tr>
+<tr><td>microcompact</td><td>把旧的、可压缩的 tool result 换成 <code>Old tool result (N chars) at &lt;path&gt;. Use terminal_rg …</code> 占位；默认保留最近 6 条</td><td><code>agent_loop/internals/compaction.py:209-275</code></td></tr>
+<tr><td>超长 user 消息</td><td>&gt;100,000 chars 时保留头 4,000 + 尾 4,000，中间插入截断提示</td><td><code>compaction.py:149-196</code></td></tr>
+<tr><td>完整 compaction</td><td>旧历史 → LLM 摘要；真实的 <code>is_client_input</code> 用户原话按上限保留，近期消息保留</td><td><code>agent_loop/conversation.py:1564-1622</code></td></tr>
+</table></div>
+
+<h3>请求整形（不改存储）</h3>
+<ul>
+<li><code>_reasoning_for_this_turn</code>：最后一条 user 消息之前的 <code>reasoning_content</code> 不再发送（<code>conversation.py:925-938</code>）。</li>
+<li><code>_repair_orphaned_tool_calls</code>：丢弃没有配对 <code>tool_use</code> 的 tool result（<code>conversation.py:1070+</code>）。</li>
+<li><code>_sanitize_for_api</code>：把连续的同 role user 消息合并成一条，用 <code>\n</code> 连接（<code>conversation.py:1023-1068</code>）。</li>
+</ul>
+<div class="callout">
+<b>准确说法：</b>存储层是“追加为主”的对话日志，但不是不可变日志；线上请求是存储层经过整形后的投影。
+</div>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>内部存储 vs 线上请求</h2>
+<p>lifecycle reminder 在内部是<b>独立的前一条 user 消息</b>；到线上请求时，<code>_sanitize_for_api</code> 把它和用户输入合并成一条 user 消息，reminder 位于内容前部。</p>
+<pre>内部 NodeConversation
+  seq0 user  &lt;system-reminder&gt; SESSION_START … &lt;/system-reminder&gt;
+  seq1 assistant …
+  seq2 user  &lt;system-reminder&gt; USER_PROMPT_SUBMIT … &lt;/system-reminder&gt;
+  seq3 user  [2026-11-26 21:10 CST] 用户输入
+
+线上 messages[]
+  system    &lt;21,584 chars&gt;
+  user      &lt;system-reminder&gt; SESSION_START … &lt;/system-reminder&gt;
+  assistant …
+  user      &lt;system-reminder&gt; USER_PROMPT_SUBMIT … &lt;/system-reminder&gt;
+            [2026-11-26 21:10 CST] 用户输入</pre>
+<p class="sub">parity 抓包 <a href="e2e-assets/prompt-catalog/user-turn-messages.python.txt">user-turn-messages.python.txt</a> 就是这个形态：最后一轮 user 内容同时包含 turn-context reminder 和带时间戳的用户文本。</p>
+<p><b>所以：用户输入通常在该轮最后一条消息里，但不保证是该消息内容的最后一段</b>——trigger 批次、background recall 都可能排在其后。</p>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>注入源与位置矩阵</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">来源</th><th style="width:15%">触发点</th><th style="width:12%">包装</th><th style="width:12%">标记</th><th>位置</th><th style="width:10%">唤醒</th></tr>
+<tr><td>skills catalog / searchable tools</td><td>SESSION_START, USER_PROMPT_SUBMIT, POST_COMPACT</td><td><code>&lt;system-reminder&gt;</code></td><td>无（内容包装）</td><td>用户消息前部</td><td>不单独唤醒</td></tr>
+<tr><td>任务快照 / 漂移提醒</td><td>SESSION_START, USER_PROMPT_SUBMIT, POST_TOOL_USE, POST_COMPACT, STOP</td><td><code>&lt;system-reminder&gt;</code></td><td>无（lifecycle）</td><td>用户消息前 / tool result 尾部 / 回合结束后</td><td>STOP 可变 energizing</td></tr>
+<tr><td>past conversations</td><td>SESSION_START, USER_PROMPT_SUBMIT</td><td><code>&lt;system-reminder&gt;</code></td><td>无</td><td>用户消息前部</td><td>不单独唤醒</td></tr>
+<tr><td>memory index / recall（wait）</td><td>SESSION_START, USER_PROMPT_SUBMIT, POST_COMPACT</td><td><code>&lt;system-reminder&gt;</code></td><td>无</td><td>用户消息前部</td><td>不单独唤醒</td></tr>
+<tr><td>recall（background）</td><td>CLIENT_INPUT_RECEIVED 后</td><td><code>&lt;system-reminder&gt;</code></td><td>无（external event）</td><td>drain 队尾，可能在用户文本后</td><td><code>wake=False</code></td></tr>
+<tr><td>turn context</td><td>SESSION_START, USER_PROMPT_SUBMIT</td><td><code>&lt;system-reminder&gt;</code></td><td>无</td><td>用户消息前部</td><td>不单独唤醒</td></tr>
+<tr><td>IDLE_TICK（idle nudge / sentinel）</td><td>后台 ticker</td><td><code>&lt;system-reminder&gt;</code></td><td><b>是</b> <code>is_system_reminder</code></td><td>下一轮边界追加，通常列表末尾</td><td>是，打断 park</td></tr>
+<tr><td>trigger batch</td><td>timer / webhook</td><td><code>[TRIGGER: …]</code></td><td><b>是</b> <code>is_trigger</code></td><td>用户输入之后 drain</td><td>是</td></tr>
+</table></div>
+<p class="sub">“唤醒”指如果 loop 正处于 parked/等待输入状态，这条注入是否会主动让它开始一轮。temporal reminder 与 trigger 都会；普通 lifecycle reminder 只是随下一轮上下文出现。</p>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span><code>IDLE_TICK</code>：定时器触发的自我唤醒检查点</h2>
+<p><code>IDLE_TICK</code> 是 <code>ReminderPoint</code> 的<b>时间型检查点</b>，不是消息类型（<code>agent_loop/reminders.py:48-70</code>）。ReminderHub 的后台 ticker 每隔一段时间调用 <code>collect(IDLE_TICK, signals=LoopSignals)</code>（<code>reminders.py:531-545</code>）。</p>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">项</th><th>值 / 行为</th></tr>
+<tr><td>响应源</td><td><code>IdleNudgeSource</code>（所有 session）；Sentinel <code>EscalationSource</code>（仅开启 autopilot 的 colony queen）</td></tr>
+<tr><td>轮询周期</td><td><code>max(0.01, min(5.0, min(budget)/2))</code> 秒；默认最紧预算 30s → 约 5s 一次</td></tr>
+<tr><td>一般预算</td><td>120s（<code>between_turns</code> / <code>slow_ttft</code>）</td></tr>
+<tr><td>无问题 park 预算</td><td>120s（<code>parked_no_question</code> / <code>parked_open_tasks</code>）</td></tr>
+<tr><td>失败 park 预算</td><td>30s（<code>parked_broken</code>：LLM 错误 / doom loop / 空回复）</td></tr>
+<tr><td>次数上限</td><td>默认每用户回合 3 次；<code>parked_no_question</code> 与干净 <code>TURN_DONE</code> 的 open-tasks 变体只 1 次</td></tr>
+<tr><td>抑制条件</td><td>用户点过 Stop；停在 <code>ask_user</code> / colony 建议 / 等 worker；干净结束且无未完成任务；达到次数上限</td></tr>
+<tr><td>注入方式</td><td><code>_inject_reminder</code>：包成 <code>&lt;system-reminder&gt;</code>，标 <code>is_system_reminder=True</code>，在下一迭代边界 drain；会打断 park</td></tr>
+</table></div>
+<h3>典型正文</h3>
+<pre>The session has been idle for 120s (between_turns) with no progress and no
+pending user input. Pick the next concrete step from the conversation above
+and take it. Do NOT ask the user a question unless absolutely necessary —
+prefer acting on already-available information.</pre>
+<p class="sub">其他变体：<code>parked_open_tasks</code> 会列出未完成任务并催促完成；<code>parked_broken</code> 要求从失败中恢复（doom-loop 变体会明确说“不要重复同一个调用”）。源码：<code>agent_loop/idle_nudge.py:424-486</code>；默认值：<code>agent_loop/internals/types.py:274-287</code>。</p>
+<div class="callout">
+<b>归属：</b><code>IDLE_TICK</code> 是“检查点”，真正产出内容的是 <code>IdleNudgeSource</code> / Sentinel。它属于 reminder 体系，不属于 trigger 体系。
+</div>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span><code>recall</code>：女王的长期记忆笔记</h2>
+<p><code>recall</code> 指 <b>memory recall</b>，不是回放聊天记录。记忆是 markdown 笔记，带 <code>name / description / type</code> frontmatter，分两个 scope：</p>
+<ul>
+<li><b>全局</b>：所有 queen 共享（<code>initialize_memory_scopes</code> 的 <code>global_dir</code>）；</li>
+<li><b>本 queen 专属</b>：<code>agents/queens/&lt;queen&gt;/memories</code>。</li>
+</ul>
+<h3>三种模式</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:14%">模式</th><th style="width:40%">做法</th><th>注入时机 / 位置</th></tr>
+<tr><td><b>index</b>（默认）</td><td>列出每条笔记的一行摘要（<code>type · filename: description</code>）；女王自己用 <code>terminal_exec</code> 读想读的那条</td><td>SESSION_START / POST_COMPACT 全量；USER_PROMPT_SUBMIT 只列变化；在用户消息前</td></tr>
+<tr><td><b>wait</b></td><td>小 LLM 按用户这句话挑最多 5 条笔记，最多等 <code>wait_seconds</code>（默认 10s）</td><td>USER_PROMPT_SUBMIT；在用户消息前</td></tr>
+<tr><td><b>background</b></td><td>回合先开始，缓存的 recall 立即注入；后台刷新后如有变化再补</td><td>drain 队尾；可能在用户文本后；<code>wake=False</code></td></tr>
+</table></div>
+<p class="sub">模式来自 <code>configuration.json</code> 的 <code>memory_recall.mode</code>（<code>config.py:1054-1092</code>），默认 <code>index</code>。</p>
+<h3>注入正文</h3>
+<pre>Recalled memories relevant to the latest user message (supersedes earlier
+recall reminders):
+&lt;note bodies&gt;
+
+Your memory notes: what earlier conversations taught you, one line per note
+(type, file name, what it holds). When one may bear on the conversation,
+read it with terminal_exec (cat "&lt;folder&gt;/&lt;file&gt;") …
+</pre>
+<p>源码：<code>agent_loop/memory_reminders.py:1-20</code>、<code>:42-120</code>；挑选器 <code>agents/queen/recall_selector.py:42-64</code>；background 注入 <code>server/queen_orchestrator.py:1290-1346</code>。</p>
+<div class="callout info">
+<b>不要混淆：</b><code>PastConversationsReminderSource</code> 给的是“相关历史对话摘要”，不是记忆笔记；两者都以 <code>&lt;system-reminder&gt;</code> 出现，但来源不同。
+</div>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span><code>trigger</code>：timer / webhook 事件批次</h2>
+<p>trigger 不是 reminder，是独立通道。</p>
+<ul>
+<li>事件类型：<code>TriggerEvent(trigger_type, source_id, payload)</code>；目前只有 <b>timer</b> 与 <b>webhook</b>（<code>agent_loop/internals/types.py:21-27</code>）。</li>
+<li>只挂在 <b>colony 会话</b>：timer / webhook 启动处都先检查 <code>session.colony_id</code>，DM 会话没有触发器（<code>tools/queen_lifecycle_tools.py:860-960</code>）。</li>
+<li>独立队列：<code>AgentLoop.inject_trigger()</code> → <code>_trigger_queue</code>（<code>agent_loop.py:3618-3624</code>）。</li>
+<li>drain 时原子合并成一条消息（<code>internals/cursor_persistence.py:299-325</code>），标记 <code>is_trigger=True</code>。</li>
+</ul>
+<pre>[2026-11-26 21:10 CST]
+[TRIGGER: timer/daily_digest]
+Task: 每天早上汇总 HN 热帖
+{"task": "…", "trigger_config": {…}}</pre>
+<p>模型把它当普通用户回合处理；前端用 <code>is_trigger</code> 渲染触发横幅，而不是聊天气泡（<code>conversation.py:115-120</code>）。</p>
+<h3>与 reminder 的区别</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:14%"></th><th>reminder</th><th>trigger</th></tr>
+<tr><td>来源</td><td><code>ReminderHub</code> 的 <code>ReminderSource</code></td><td>timer / webhook 的 <code>TriggerEvent</code></td></tr>
+<tr><td>包装</td><td><code>&lt;system-reminder&gt;…&lt;/system-reminder&gt;</code></td><td><code>[TRIGGER: type/id]</code> 纯文本</td></tr>
+<tr><td>标记</td><td><code>is_system_reminder</code>（temporal）/ 无标记（lifecycle）</td><td><code>is_trigger</code></td></tr>
+<tr><td>语义</td><td>建议性上下文</td><td>真实发生的事件，要求开始干活</td></tr>
+<tr><td>队列</td><td><code>_pending</code> / 注入队列</td><td>独立 <code>_trigger_queue</code></td></tr>
+<tr><td>适用</td><td>所有 agent</td><td>仅 colony 会话</td></tr>
+<tr><td>顺序</td><td>先 fire reminder</td><td>最后 drain trigger</td></tr>
+</table></div>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>一轮的完整顺序</h2>
+<pre>loop 到达用户回合边界
+  │
+  ├─ 1. will_drain?  → fire USER_PROMPT_SUBMIT reminders
+  │       &lt;system-reminder&gt; 追加为独立 user 消息（用户输入之前）
+  │
+  ├─ 2. drain injection queue
+  │       [stamp] 用户输入（is_client_input=True）
+  │       [stamp] [External event] …（background recall 等 passive 注入，排在已有队列之后）
+  │
+  ├─ 3. drain trigger queue
+  │       [stamp] [TRIGGER: …] 批次（仅 colony）
+  │
+  ├─ 4. 开始 stream LLM
+  │       线上请求：连续 user 消息被 _sanitize_for_api 合并成一条
+  │
+  ├─ 5. 工具批次执行
+  │       POST_TOOL_USE reminder 贴到最后一个 tool result 尾部
+  │
+  └─ 6. 回合结束（纯文本）
+          STOP reminder 可能追加为 user 消息，然后 park</pre>
+<p class="sub">顺序依据：<code>agent_loop.py:1847-1867</code>（reminder → injection → trigger）；<code>agent_loop.py:5718-5755</code>（tool tail）；<code>agent_loop.py:2150-2160</code>（STOP）。</p>
+</section>
+
+<section id="s10">
+<h2><span class="num">10</span>代码地图</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:42%">事实</th><th>位置</th></tr>
+<tr><td>ReminderPoint 枚举（含 IDLE_TICK）</td><td><code>core/framework/agent_loop/reminders.py:48-70</code></td></tr>
+<tr><td>ticker 轮询与 pending drain</td><td><code>agent_loop/reminders.py:531-575</code></td></tr>
+<tr><td>IdleNudgeSource 判定 / 预算 / 正文</td><td><code>agent_loop/idle_nudge.py:120-235</code>、<code>:424-486</code></td></tr>
+<tr><td>idle 默认值</td><td><code>agent_loop/internals/types.py:274-287</code></td></tr>
+<tr><td>Sentinel 时间型源</td><td><code>sentinel/escalation_source.py:1-60</code>、<code>:126</code></td></tr>
+<tr><td>memory index / recall 源</td><td><code>agent_loop/memory_reminders.py:42-120</code></td></tr>
+<tr><td>memory 模式配置</td><td><code>config.py:1054-1092</code></td></tr>
+<tr><td>recall 选择器</td><td><code>agents/queen/recall_selector.py:42-64</code></td></tr>
+<tr><td>background recall 注入</td><td><code>server/queen_orchestrator.py:1290-1346</code></td></tr>
+<tr><td>TriggerEvent</td><td><code>agent_loop/internals/types.py:21-27</code></td></tr>
+<tr><td>trigger 入队</td><td><code>agent_loop/agent_loop.py:3618-3624</code></td></tr>
+<tr><td>trigger 批量格式</td><td><code>agent_loop/internals/cursor_persistence.py:299-325</code></td></tr>
+<tr><td>timer / webhook 发射</td><td><code>tools/queen_lifecycle_tools.py:860-960</code></td></tr>
+<tr><td>连续 user 合并</td><td><code>agent_loop/conversation.py:1023-1068</code></td></tr>
+<tr><td>请求整形（reasoning / 孤儿 tool）</td><td><code>agent_loop/conversation.py:906-938</code>、<code>:1070+</code></td></tr>
+<tr><td>microcompact / 超长截断</td><td><code>agent_loop/internals/compaction.py:149-275</code></td></tr>
+<tr><td>完整 compaction 重写历史</td><td><code>agent_loop/conversation.py:1550-1622</code></td></tr>
+<tr><td>system prompt 重建与比较</td><td><code>server/queen_orchestrator.py:1690-1700</code>、<code>agent_loop/agent_loop.py:2047-2055</code></td></tr>
+</table></div>
+</section>
+
+<section id="s11">
+<h2><span class="num">11</span>细节与坑</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:36%">细节</th><th>说明</th></tr>
+<tr><td>“已发送消息不变”不是绝对</td><td>microcompact 会替换旧 tool result；超长 user 会截断；完整 compaction 会用摘要替换旧历史。</td></tr>
+<tr><td>lifecycle reminder 与 temporal reminder 标记不一致</td><td><code>_fire_reminder</code> 只包 <code>&lt;system-reminder&gt;</code>，不设 <code>is_system_reminder</code>；<code>_inject_reminder</code> 会设。<b>不要依赖该 flag 判断“是否 reminder”</b>，内容包装才是稳定信号。</td></tr>
+<tr><td>background recall 可能在用户文本之后</td><td>passive injection 在 drain 时排到队尾，晚于已入队的用户消息；并且带 <code>[External event]</code> 前缀。</td></tr>
+<tr><td>trigger 仅 colony</td><td>DM 会话的 <code>set_trigger</code> / webhook 不生效；<code>session.colony_id</code> 是门槛。</td></tr>
+<tr><td>不是每轮都有 reminder</td><td>skills catalog 有内容指纹，未变不重复；任务快照有 cadence；没笔记/没变化时 recall 不注入。</td></tr>
+<tr><td>system prompt 同 phase 稳定</td><td>但 <code>get_static_prompt</code> 每次迭代都会重新读取；soul 日更、凭据 pin/unpin、phase 切换都会改变它。</td></tr>
+<tr><td>线上请求的“最后一条”</td><td>通常是合并后的 user 消息；但内容末尾可能是 trigger / external event，而不是用户原话。</td></tr>
+</table></div>
+</section>
+
+<footer>
+手写参考页 v1 · 2026-11-26 · 事实源：<code>core/framework/{agent_loop,agents/queen,server,tools,host}/**</code>、<code>go_hive/go-hive/internal/{agentloop,queen,server}/**</code>；live 证据：<a href="e2e-assets/prompt-catalog/README.md">go_hive/docs/e2e-assets/prompt-catalog</a>。
+相关：<a href="queen-dm-first-prompt.html">queen-dm-first-prompt.html</a>（首轮 system prompt） · <a href="reminder-sources.html">reminder-sources.html</a>（15 个 reminder 源逐个剖析） · <a href="phase-change-and-judge.html">phase-change-and-judge.html</a>（phase change 与 judge feedback） · <a href="queen-dm-session-lifecycle.html">queen-dm-session-lifecycle.html</a>（DM 创建/fork/retire） · <a href="queen-session-to-colony.html">queen-session-to-colony.html</a>（DM → colony） · <a href="worker-vs-queen-loop.html">worker-vs-queen-loop.html</a>（loop 与上下文压缩）。
+</footer>
+
+</div>
+</body></html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型槽：Queen / Colony / Worker 谁能单独指定</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121923; --panel2:#0f1620; --line:#233041;
+    --text:#e6edf3; --muted:#8b9bb0; --accent:#f0b429; --accent2:#58a6ff;
+    --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#0a0e13;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);
+       font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       overflow-wrap:anywhere}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:48px 28px 80px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:36px;line-height:1.2;margin:10px 0 12px;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .lede{color:var(--muted);max-width:880px;font-size:15.5px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:12.5px}
+  .meta b{color:var(--text);font-weight:600}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+  nav a{font-size:12.5px;border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:999px;color:var(--muted)}
+  nav a:hover{color:var(--text);border-color:#3a4b61;text-decoration:none}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:23px;margin:0 0 8px;letter-spacing:-.01em}
+  h2 .num{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:8px;font-size:15px}
+  h3{font-size:16px;margin:26px 0 8px;color:#cfdae6}
+  p{color:#c6d2df;margin:8px 0}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:-2px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}.wrap{padding:32px 18px 60px}h1{font-size:28px}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+  .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .card .v{font-size:21px;font-weight:700;margin-top:6px;letter-spacing:-.01em}
+  .card .d{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .card.hot{border-color:#4a3a12;background:linear-gradient(180deg,#1a160c,#121923)}
+  .card.hot .v{color:var(--accent)}
+  .card.info{border-color:#17324d;background:linear-gradient(180deg,#0d1826,#121923)}
+  .card.info .v{color:var(--accent2)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:14px 0}
+  table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word}
+  th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;background:var(--panel2)}
+  tr:hover td{background:#121a25}
+  code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  code{background:var(--code);border:1px solid #1e2937;border-radius:6px;padding:1px 5px;color:#d7e3f0;overflow-wrap:anywhere}
+  pre{background:var(--code);border:1px solid #1e2937;border-radius:12px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.6;max-width:100%}
+  pre code{background:none;border:0;padding:0}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13}
+  .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a}
+  .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f}
+  .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+  .callout{border-left:3px solid var(--accent);background:#161207;padding:12px 15px;border-radius:0 10px 10px 0;margin:16px 0;color:#e8d9b4}
+  .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7}
+  .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+  .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c9e9d1}
+  ul,ol{margin:8px 0 8px 20px;padding:0} li{margin:5px 0;color:#c6d2df}
+  .small{font-size:12px;color:var(--muted)}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}
+  figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0}
+  figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+  @media(max-width:560px){table{font-size:12.5px}th,td{padding:8px 7px}}
+  @media(max-width:560px){nav a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+  @media(max-width:820px){.tablewrap table{min-width:760px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Hive · Model Slots · Reference</div>
+  <h1>模型槽：<span>Queen / Colony / Worker</span></h1>
+  <p class="lede">
+    Queen 可以一位一模型；Worker 只有全局一档；Colony 没有独立模型槽，继承 queen。
+    本页把槽位、优先级、配置入口和容易踩的坑讲清楚。
+  </p>
+  <div class="meta">
+    <span>依据：<b>docs/configuration.md · internal/server/routes_models.go · internal/colony · internal/agentloop</b></span>
+    <span>撰写：<b>2026-11-27</b></span>
+    <span>性质：<b>模型配置参考（未改代码）</b></span>
+  </div>
+  <nav>
+    <a href="#summary">00 速览</a>
+    <a href="#matrix">01 支持矩阵</a>
+    <a href="#precedence">02 优先级</a>
+    <a href="#queen">03 Queen</a>
+    <a href="#worker">04 Worker</a>
+    <a href="#colony">05 Colony</a>
+    <a href="#aux">06 辅助模型</a>
+    <a href="#how">07 怎么设置</a>
+    <a href="#edges">08 边界与陷阱</a>
+    <a href="#evidence">09 证据索引</a>
+  </nav>
+</header>
+
+<!-- ============================================================ -->
+<section id="summary">
+  <h2><span class="num">00</span>速览</h2>
+  <div class="grid g4">
+    <div class="card hot">
+      <div class="k">Queen</div>
+      <div class="v">一位一模型</div>
+      <div class="d"><code>queen_llm.&lt;id&gt;</code>；slot <code>queen:&lt;id&gt;</code></div>
+    </div>
+    <div class="card info">
+      <div class="k">Worker</div>
+      <div class="v">全局一档</div>
+      <div class="d"><code>worker_llm</code>；未设则用 colony 的 queen 模型</div>
+    </div>
+    <div class="card">
+      <div class="k">Colony</div>
+      <div class="v">无独立槽</div>
+      <div class="d">没有 <code>colony_llm</code>；继承 queen</div>
+    </div>
+    <div class="card">
+      <div class="k">Claude Code queen</div>
+      <div class="v">独立</div>
+      <div class="d"><code>queen_mail.claude_code.&lt;id&gt;.model</code> → <code>--model</code></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>一句话：</b>模型槽只有 <code>llm</code>、<code>worker_llm</code>、<code>vision_fallback</code> 和动态的
+    <code>queen:&lt;id&gt;</code>；<b>没有 per-colony、per-worker、per-task 槽</b>。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="matrix">
+  <h2><span class="num">01</span>支持矩阵</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:18%">对象</th><th style="width:16%">能否单独指定</th><th style="width:34%">配置位置</th><th style="width:32%">优先级</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>Queen</b></td>
+          <td><span class="pill ok">✅ 每位</span></td>
+          <td><code>queen_llm.&lt;queen_id&gt;</code>；仪表盘 profile；slot <code>queen:&lt;id&gt;</code></td>
+          <td><code>queen_llm[id]</code> &gt; <code>llm</code></td>
+        </tr>
+        <tr>
+          <td><b>Worker</b></td>
+          <td><span class="pill warn">✅ 全局</span></td>
+          <td><code>worker_llm</code>；slot <code>worker_llm</code></td>
+          <td><code>worker_llm</code> &gt; colony 的 queen 模型</td>
+        </tr>
+        <tr>
+          <td><b>Colony</b></td>
+          <td><span class="pill bad">❌</span></td>
+          <td>无 <code>colony_llm</code></td>
+          <td>继承 queen / worker</td>
+        </tr>
+        <tr>
+          <td><b>Claude Code queen</b></td>
+          <td><span class="pill ok">✅ 每位</span></td>
+          <td><code>queen_mail.claude_code.&lt;id&gt;.model</code></td>
+          <td>独立外部适配器，不走 <code>llm</code>/<code>queen_llm</code></td>
+        </tr>
+        <tr>
+          <td><b>辅助槽</b></td>
+          <td><span class="pill ok">✅</span></td>
+          <td><code>vision_fallback</code>、<code>judge</code>、<code>memory_reflection.model</code>、soul reflection model</td>
+          <td>各自独立</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="precedence">
+  <h2><span class="num">02</span>优先级</h2>
+
+  <figure class="diagram">
+<pre><code>Queen:
+  queen_llm[&lt;id&gt;]  ──有则用──►  她的模型
+        │ 没有
+        ▼
+      llm（主模型）
+
+Worker:
+  worker_llm ──有则用──►  所有 colony 的 worker
+        │ 没有
+        ▼
+  所在 colony 的 queen 模型（queen_llm[id] 或 llm）
+
+AgentSpec.Model（worker.json 的 model）:
+  仅当 LLM 不实现 ModelNamer 时才生效；
+  ProviderSlot 实现了 ModelName，通常被上面的槽覆盖。</code></pre>
+    <figcaption>Queen 的独立模型会被她的 colony worker 继承；<code>worker_llm</code> 一旦设置则覆盖该继承。</figcaption>
+  </figure>
+
+  <div class="callout warn">
+    <b><code>worker.json</code> 的 <code>model</code> 不要依赖。</b>
+    <code>modelName()</code> 先取 <code>LLM.ModelName()</code>，而 colony 的 provider slot 实现了它，
+    所以 per-worker <code>model</code> 通常被 <code>worker_llm</code>/queen 模型覆盖。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="queen">
+  <h2><span class="num">03</span>Queen</h2>
+
+  <p><code>queen_llm</code> 按 queen id 覆盖主 <code>llm</code>，结构与 <code>llm</code> 相同：</p>
+  <pre><code>"queen_llm": {
+  "queen_archivist": {
+    "provider": "openai",
+    "model": "model-id",
+    "api_base": "https://api.example.com/v1",
+    "api_key": "sk-..."
+  }
+}</code></pre>
+
+  <ul>
+    <li>仪表盘：她的 profile 页（Org Chart 卡片，或聊天上方名字 → Mind）选择模型。</li>
+    <li>运行中的会话在<b>下一次模型调用</b>切换；上下文窗口跟着模型。</li>
+    <li>改主模型不会影响有自己模型的 queen。</li>
+    <li>她的 colony worker 默认也使用她的模型，除非设置了 <code>worker_llm</code>。</li>
+    <li>订阅登录（Claude Code / Codex / Kimi / Antigravity）只对主模型有效；独立模型建议用 API key。</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="worker">
+  <h2><span class="num">04</span>Worker</h2>
+
+  <p><code>worker_llm</code> 是<b>全局 worker 模型</b>：</p>
+  <ul>
+    <li>未设置时，worker 用所在 colony 的 queen 模型（<code>workerCompleter</code> 回退到 <code>r.llm</code>）。</li>
+    <li>设置后，所有 colony 的所有 worker 都用它；不能按 colony/任务/批次单独指定。</li>
+    <li><code>run_worker</code> / playbook 没有 <code>model</code> 参数。</li>
+    <li><code>worker.json</code> 的 <code>model</code> 会被解析，但通常被 provider slot 的 <code>ModelName</code> 覆盖。</li>
+  </ul>
+
+  <div class="callout info">
+    <b>Worker 的“独立”只到全局一档。</b>
+    如果你需要不同 colony 用不同 worker 模型，当前只能拆成不同 Hive 实例/配置，
+    或给不同 colony 绑定不同 queen 并接受 worker_llm 的全局覆盖。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="colony">
+  <h2><span class="num">05</span>Colony</h2>
+
+  <p>Colony 运行时没有独立模型字段：</p>
+  <ul>
+    <li>colony 的 LLM = 绑定 queen 的模型（<code>queen_llm[id]</code> 或 <code>llm</code>）。</li>
+    <li>colony worker 的 LLM = <code>worker_llm</code>，未设则回退到 colony 的 LLM。</li>
+    <li>没有 <code>colony_llm</code> 配置段，也没有 <code>colony:&lt;id&gt;</code> 模型槽。</li>
+  </ul>
+
+  <div class="callout bad">
+    <b>“给这个 colony 单独换模型”目前不支持。</b>
+    能改的是它 queen 的 <code>queen_llm</code>（会影响该 queen 的所有会话/colony），
+    或全局 <code>worker_llm</code>（影响所有 worker）。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="aux">
+  <h2><span class="num">06</span>辅助模型</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:30%">槽 / 配置</th><th style="width:70%">用途</th></tr></thead>
+      <tbody>
+        <tr><td><code>vision_fallback</code></td><td>主模型不支持图片时，用来 caption 工具结果里的图片</td></tr>
+        <tr><td><code>judge</code>（Advanced）</td><td>质量判定/评审的模型配置</td></tr>
+        <tr><td><code>memory_reflection.model</code></td><td><code>"worker"</code>（默认，worker_llm 或她的模型）或 <code>"main"</code>（她对话的模型）</td></tr>
+        <tr><td>soul reflection <code>model</code></td><td><code>"queen"</code>（她的模型，否则主模型）或 <code>"worker"</code></td></tr>
+        <tr><td>标题生成</td><td>使用 <code>worker_llm</code> 段（未设则回退）</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="how">
+  <h2><span class="num">07</span>怎么设置</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:30%">入口</th><th style="width:70%">说明</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>仪表盘 → Models</td>
+          <td>设置 <code>llm</code>、<code>worker_llm</code>、<code>vision_fallback</code>；queen 的独立模型在 profile 页</td>
+        </tr>
+        <tr>
+          <td><code>PUT /api/models/slots/{slot}</code></td>
+          <td>slot 可为 <code>llm</code>、<code>worker_llm</code>、<code>vision_fallback</code>、<code>queen:&lt;id&gt;</code></td>
+        </tr>
+        <tr>
+          <td><code>configuration.json</code></td>
+          <td><code>llm</code> / <code>worker_llm</code> / <code>queen_llm.&lt;id&gt;</code> / <code>vision_fallback</code></td>
+        </tr>
+        <tr>
+          <td>Claude Code queen</td>
+          <td><code>queen_mail.claude_code.&lt;id&gt;.model</code>，传给 <code>--model</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>槽的写入语义</h3>
+  <ul>
+    <li>一次写入整个 section；换 provider/endpoint 时不保留旧 key/extra_body。</li>
+    <li>同一 provider/endpoint 内，<code>extra_body</code> 会延续。</li>
+    <li><code>llm</code> 切换会热切运行中的 chat 与 colony runtime，但跳过有自己模型的 queen。</li>
+    <li><code>worker_llm</code> 切换会重配 colony 的 worker provider slot。</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="edges">
+  <h2><span class="num">08</span>边界与陷阱</h2>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="k">没有 per-colony 槽</div>
+      <div class="d">Colony 继承 queen；要独立只能拆 Hive 实例或按 queen 分。</div>
+    </div>
+    <div class="card">
+      <div class="k">没有 per-worker 槽</div>
+      <div class="d"><code>worker_llm</code> 是全局；worker.json 的 model 通常被覆盖。</div>
+    </div>
+    <div class="card">
+      <div class="k">没有 per-task 槽</div>
+      <div class="d"><code>run_worker</code>/playbook 无 model 参数。</div>
+    </div>
+    <div class="card">
+      <div class="k">订阅只对主模型</div>
+      <div class="d">Claude Code/Codex/Kimi/Antigravity 登录不能用于 queen 独立模型；用 API key。</div>
+    </div>
+    <div class="card">
+      <div class="k">queen 模型影响 colony</div>
+      <div class="d">她的 colony worker 默认用她的模型，除非 worker_llm 覆盖。</div>
+    </div>
+    <div class="card">
+      <div class="k">热切换范围</div>
+      <div class="d">改 llm 影响所有无独立模型的 chat/colony；改 queen 槽只影响该 queen。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="evidence">
+  <h2><span class="num">09</span>证据索引</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:52%">位置</th><th style="width:48%">说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>docs/configuration.md:38-44,73-89,278</code></td><td>主/worker/vision/queen 模型与 Claude Code queen 的 <code>model</code></td></tr>
+        <tr><td><code>internal/server/routes_models.go:28</code></td><td><code>modelRoleSlots = llm / worker_llm / vision_fallback</code></td></tr>
+        <tr><td><code>internal/server/routes_models.go:30,443-460</code></td><td><code>queen:&lt;id&gt;</code> 前缀与 <code>queen_llm</code> 写入</td></tr>
+        <tr><td><code>internal/server/routes_models.go:508-575</code></td><td>切换 llm 时重配运行中的 chat/colony，跳过有独立模型的 queen</td></tr>
+        <tr><td><code>internal/colony/runtime_options.go:49-52</code></td><td><code>WorkerLLM</code>：nil 回退到 <code>LLM</code></td></tr>
+        <tr><td><code>internal/colony/runtime.go:1125-1132</code></td><td><code>workerCompleter</code> 的回退顺序</td></tr>
+        <tr><td><code>internal/cli/loader_colony_host.go:76</code></td><td>colony host 注入 <code>WorkerLLM: workerProvider</code></td></tr>
+        <tr><td><code>internal/agentloop/loop.go:1353-1360</code></td><td><code>modelName</code>：LLM.ModelName 优先于 AgentSpec.Model</td></tr>
+        <tr><td><code>internal/llm/hotswap.go:134</code></td><td><code>ProviderSlot.ModelName</code></td></tr>
+        <tr><td><code>internal/agents/agent_spec.go:488</code></td><td><code>worker.json</code> 的 <code>model</code> 被解析进 <code>AgentSpec.Model</code></td></tr>
+        <tr><td><code>internal/queenmail/config.go:73-74,359</code></td><td>Claude Code queen 的 <code>model</code> → <code>--model</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <b>相关页面：</b>
+    <a href="tool-category-management.html">工具分类管理</a> ·
+    <a href="tool-categories-and-ga-additions.html">工具分类与 GA additions</a> ·
+    <a href="hive-storage-path-and-roots.html">路径根与 HIVE_STORAGE_PATH</a>
+  </div>
+</section>
+
+<footer>
+  <div>本页是模型槽的复用参考，不是契约冻结页；槽位/优先级变更时请同步更新。</div>
+  <div style="margin-top:8px">单文件静态文档，无外部依赖；代码行号以 2026-11-27 的仓库状态为准。</div>
+</footer>
+
+</div>
+</body>
+</html>

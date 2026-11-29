@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel Classifier · LLM 来源与配置</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15.5px;margin:22px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:12px} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid>*{min-width:0}
+@media(max-width:900px){.g4,.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g4,.g3,.g2{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:24px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:19px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2;max-width:100%}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622} .pill.bad{color:var(--bad);border-color:#4d1c1c;background:#1a0f0f}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4;overflow-wrap:anywhere} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0;max-width:100%}
+figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+@media(max-width:900px){.tablewrap table{min-width:760px}}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Hive · Sentinel Classifier</div><h1>Sentinel Classifier <span>LLM 来源 · 配置 · 降级</span></h1>
+<p class="lede">Sentinel 的 nudge-vs-escalate 分类器是否需要配置 LLM？是不是另一个模型？本文把调用时机、请求形态、模型来源、配置键、失败语义和“如何单独换模型”整理成可复用说明。</p>
+<div class="meta"><span>核对时间：<b>2026-11-25</b></span><span>仓库 HEAD：<b>f293fa108</b></span><span>范围：<b>classifier / LLM seam / 配置</b></span><span>配套：<b>senders-sentinel-architecture.html</b></span></div>
+<div class="toc"><a href="#s00">结论</a><a href="#s01">何时调用</a><a href="#s02">调用形态</a><a href="#s03">模型来源</a><a href="#s04">是否另一个 LLM</a><a href="#s05">失败与降级</a><a href="#s06">单独换模型</a><a href="#s07">classifier vs judge</a><a href="#s08">代码索引</a><a href="#s09">验收</a></div></header>
+
+<section id="s00"><h2><span class="num">00</span>结论</h2>
+<div class="callout info"><b>需要 LLM，但不是“另一个已配置的 LLM”。</b>默认复用 <b>queen 自己的模型</b>（Go <code>r.deps.LLM</code>；Python <code>agent_ctx.llm</code>），只发一次独立的一次性请求。没有 <code>sentinel.classifier_model</code> 这类独立配置。</div>
+<div class="grid g4">
+<div class="card"><div class="k">调用时机</div><div class="v">ambiguous park</div><div class="d">硬阻塞/心跳不调</div></div>
+<div class="card"><div class="k">模型来源</div><div class="v">queen 的 Completer</div><div class="d">默认不是独立模型</div></div>
+<div class="card"><div class="k">请求形态</div><div class="v">one-shot JSON</div><div class="d">无工具、无历史、JSONMode</div></div>
+<div class="card"><div class="k">失败语义</div><div class="v">errored → 不动作</div><div class="d">不 nudge、不 escalate</div></div>
+</div>
+</section>
+
+<section id="s01"><h2><span class="num">01</span>何时调用 LLM</h2>
+<figure class="diagram"><pre>
+park
+  ├─ broken park / hard_blocker  → blocker            （不调 LLM）
+  ├─ nudge_count >= max_nudges   → heartbeat          （不调 LLM）
+  ├─ turn_done && 无 open tasks && 已 nudge ≥1
+  │                               → heartbeat（loop breaker；不调 LLM）
+  └─ 其余 ambiguous park ────────→ classifier（一次 LLM 调用）
+                                       ├─ continue    → progress（nudge）
+                                       ├─ needs_human → blocker
+                                       ├─ done        → done
+                                       └─ errored     → 不动作
+</pre><figcaption>图 1：只有模糊停车才调 LLM；硬阻塞和心跳走确定性路径。</figcaption></figure>
+</section>
+
+<section id="s02"><h2><span class="num">02</span>调用形态</h2>
+<figure class="diagram"><pre>
+ClassifyPark(ctx, park, completer)
+  → completer.AComplete(ctx, CompletionRequest{
+        System:    classifierSystemPrompt,          // 固定 prompt
+        Messages:  [user: BuildClassifierPrompt(park)],
+        MaxTokens: AuxMaxTokens(),                  // llm.aux_max_tokens
+        JSONMode:  true,
+    })
+  → JSON {"verdict":"continue|needs_human|done","reason":"..."}
+  → ClassifierVerdict{Verdict, Reason, Errored}
+</pre><figcaption>图 2：一次性调用；输入只有 ParkContext，不读 conversation、不调工具、不写记忆。</figcaption></figure>
+<div class="tablewrap"><table><colgroup><col style="width:26%"><col style="width:74%"></colgroup><thead><tr><th>请求字段</th><th>值</th></tr></thead><tbody>
+<tr><td><code>System</code></td><td><code>classifierSystemPrompt</code>（固定文本；含 continue/needs_human/done、BLOCKED-REMAINDER、用户意图覆盖等规则）</td></tr>
+<tr><td><code>Messages</code></td><td>单条 user：goal / open tasks / park reason / last assistant / recent user / questions / errors / running workers</td></tr>
+<tr><td><code>MaxTokens</code></td><td><code>AuxMaxTokens()</code> / <code>get_aux_max_tokens()</code></td></tr>
+<tr><td><code>JSONMode</code></td><td><code>true</code></td></tr>
+<tr><td><code>Tools</code></td><td>无</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s03"><h2><span class="num">03</span>模型来源与配置</h2>
+<div class="tablewrap"><table><colgroup><col style="width:26%"><col style="width:34%"><col style="width:40%"></colgroup><thead><tr><th>项</th><th>Go</th><th>Python</th></tr></thead><tbody>
+<tr><td>默认 completer</td><td><code>EscalationSourceOptions.LLMProvider</code> → <code>r.deps.LLM</code>（<code>sentinel_runtime.go:169-174</code>）</td><td><code>agent_ctx.llm</code>，传入 <code>classify_park</code>（<code>escalation_source.py:219,264</code>）</td></tr>
+<tr><td>分类器函数</td><td><code>ClassifyFn</code>，默认 <code>ClassifyPark</code></td><td><code>classify_fn</code>，默认 <code>classify_park</code></td></tr>
+<tr><td>独立模型配置</td><td><span class="pill bad">没有</span></td><td><span class="pill bad">没有</span></td></tr>
+<tr><td>输出预算</td><td><code>llm.aux_max_tokens</code>（<code>AuxMaxTokens</code>）</td><td><code>llm.aux_max_tokens</code>（<code>get_aux_max_tokens</code>）</td></tr>
+<tr><td>provider 选择</td><td>queen 的模型槽 / pipeline 解析</td><td>queen 的模型槽 / pipeline 解析</td></tr>
+</tbody></table></div>
+<div class="callout"><b>共享预算：</b><code>llm.aux_max_tokens</code> 是“小工具调用”的共享输出预算，覆盖 memory recall、queen routing、sentinel/edge classifier、evaluator、skill test 等；不是 Sentinel 专属键。</div>
+</section>
+
+<section id="s04"><h2><span class="num">04</span>是不是“另一个 LLM”</h2>
+<div class="tablewrap"><table><colgroup><col style="width:36%"><col style="width:64%"></colgroup><thead><tr><th>问题</th><th>答案</th></tr></thead><tbody>
+<tr><td>是另一个模型/供应商配置吗？</td><td><b>否</b>。默认用 queen 的同一个 <code>Completer</code> / provider</td></tr>
+<tr><td>是另一次独立 API 调用吗？</td><td><b>是</b>。一次性、无工具、无历史、JSON 模式</td></tr>
+<tr><td>有独立 <code>sentinel</code> 模型槽吗？</td><td><b>没有</b>。全局 <code>sentinel</code> 块只有三个调参键</td></tr>
+<tr><td>queen 换模型会跟着换吗？</td><td><b>会</b></td></tr>
+<tr><td>会消耗额外 token 吗？</td><td><b>会</b>。每个评估 window 最多一次（受 <code>classify_after_seconds</code> 限速）</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s05"><h2><span class="num">05</span>失败与降级</h2>
+<div class="tablewrap"><table><colgroup><col style="width:30%"><col style="width:70%"></colgroup><thead><tr><th>情况</th><th>结果</th></tr></thead><tbody>
+<tr><td>没有 LLM（nil completer）</td><td><code>ClassifierVerdict{continue, errored=true}</code>；EscalationSource 不动作</td></tr>
+<tr><td>LLM 调用异常</td><td>同上；日志记录；下一 window 再试</td></tr>
+<tr><td>返回非 JSON / 坏 JSON</td><td>同上；Reason = <code>classifier error</code></td></tr>
+<tr><td>返回未知 verdict</td><td>按 <code>continue</code> 处理（非 errored）</td></tr>
+<tr><td>返回 <code>needs_human</code></td><td>blocker</td></tr>
+<tr><td>返回 <code>done</code></td><td>done 报告</td></tr>
+<tr><td>硬阻塞</td><td>不调 LLM，直接 blocker</td></tr>
+</tbody></table></div>
+<div class="callout bad"><b>关键：</b>失败不会被当成真正的 <code>continue</code> 去 nudge。<code>errored</code> 是独立标志，调用方据此跳过本轮动作。</div>
+</section>
+
+<section id="s06"><h2><span class="num">06</span>如何让 Sentinel 单独用便宜/本地模型</h2>
+<div class="tablewrap"><table><colgroup><col style="width:24%"><col style="width:46%"><col style="width:30%"></colgroup><thead><tr><th>方式</th><th>做法</th><th>影响</th></tr></thead><tbody>
+<tr><td>换 classifier 实现</td><td>注入 <code>ClassifyFn</code>（Go）/ <code>classify_fn</code>（Python），内部用另一个 provider，返回 <code>ClassifierVerdict</code></td><td>只影响 Sentinel</td></tr>
+<tr><td>换 LLMProvider</td><td>Go <code>EscalationSourceOptions.LLMProvider</code> 返回另一个 <code>llm.Completer</code></td><td>只影响 Sentinel</td></tr>
+<tr><td>新增配置槽</td><td>加 <code>sentinel.classifier_model</code> + provider 构造 + 注入</td><td>需要改配置契约/两侧实现；当前没有</td></tr>
+</tbody></table></div>
+<figure class="diagram"><pre>
+// Go：注入一个便宜的 completer
+source := sentinel.NewEscalationSource(sentinel.EscalationSourceOptions{
+    LLMProvider: func(ctx *agentloop.ReminderAgentContext) llm.Completer {
+        return cheapCompleter   // 实现 AComplete
+    },
+    // ...
+})
+</pre><figcaption>图 3：不新增配置键，只在装配处换 completer。</figcaption></figure>
+<div class="callout info"><b>注意：</b><code>AComplete</code> 必须尊重 <code>ctx</code>，并支持 <code>JSONMode</code> 与 <code>MaxTokens</code>；否则可能卡住 reminder hub 或返回不可解析文本。</div>
+</section>
+
+<section id="s07"><h2><span class="num">07</span>classifier vs judge</h2>
+<div class="tablewrap"><table><colgroup><col style="width:22%"><col style="width:38%"><col style="width:40%"></colgroup><thead><tr><th>组件</th><th>作用</th><th>模型来源</th></tr></thead><tbody>
+<tr><td>Sentinel classifier</td><td>park 时判断 continue / needs_human / done</td><td>queen 的 <code>Completer</code></td></tr>
+<tr><td>loop judge</td><td>质量闸门：turn 是否完成、RETRY / ESCALATE</td><td>judge 槽 / queen 模型（另一个调用点）</td></tr>
+</tbody></table></div>
+<div class="callout"><b>不要混淆：</b>两者都用 LLM，但 prompt、调用点、语义不同；换 Sentinel 分类器不会改 judge。</div>
+</section>
+
+<section id="s08"><h2><span class="num">08</span>代码索引</h2>
+<div class="tablewrap"><table><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th>主题</th><th>文件</th></tr></thead><tbody>
+<tr><td>分类器（prompt/verdict）</td><td><code>internal/sentinel/classifier.go</code>；<code>core/framework/sentinel/classifier.py</code></td></tr>
+<tr><td>决策引擎</td><td><code>internal/sentinel/escalation_source.go</code>；<code>core/framework/sentinel/escalation_source.py</code></td></tr>
+<tr><td>LLM 注入点</td><td><code>internal/server/sentinel_runtime.go:169-174</code>；Python <code>agent_ctx.llm</code></td></tr>
+<tr><td>Completer / CompletionRequest</td><td><code>internal/llm/llm.go:48-93</code></td></tr>
+<tr><td>Aux tokens</td><td><code>internal/llm/complete.go:83-88</code>；<code>core/framework/config.py:690-705</code></td></tr>
+<tr><td>全局 sentinel 配置</td><td><code>internal/sentinel/store.go:35-39,101-160</code>；<code>core/framework/sentinel/store.py:35-72</code></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s09"><h2><span class="num">09</span>验收</h2>
+<div class="tablewrap"><table><colgroup><col style="width:28%"><col style="width:72%"></colgroup><thead><tr><th>项</th><th>通过标准</th></tr></thead><tbody>
+<tr><td>无 LLM</td><td>verdict=continue + errored=true；不 nudge</td></tr>
+<tr><td>坏 JSON</td><td>verdict=continue + errored=true；不 nudge</td></tr>
+<tr><td>needs_human</td><td>blocker 报告</td></tr>
+<tr><td>done</td><td>done 报告</td></tr>
+<tr><td>硬阻塞</td><td>不调用 LLM，直接 blocker</td></tr>
+<tr><td>预算</td><td>请求 <code>MaxTokens=AuxMaxTokens()</code>、<code>JSONMode=true</code></td></tr>
+<tr><td>限速</td><td>同一 window 最多一次调用</td></tr>
+</tbody></table></div>
+</section>
+
+<footer>Hive · Sentinel Classifier · 2026-11-25 · 说明 LLM 来源与配置；字段/行为以源码为准。</footer>
+</div></body></html>

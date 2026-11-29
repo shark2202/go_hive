@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM-Wiki：研究、规范与 go_hive 移植设计</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1040px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g4,.g3{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:21px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2;max-width:100%}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:860px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Hive / go_hive · Research &amp; Spec</div>
+<h1>LLM-Wiki：研究、规范与 <span>go_hive 移植设计</span></h1>
+<p class="lede">本页把 arXiv 2605.25480 的 LLM-Wiki 拆成四层：<b>论文定义了什么</b>、<b>有哪些能力与证据</b>、<b>哪些是规范空白</b>、<b>在 go_hive 中如何以“Wiki 一等实体 + Binding”解耦落地</b>。核心结论：LLM-Wiki 不是 MCP、不是向量库，也没有官方 spec；它是一套“编译式知识树 + 组合遍历 + 持久 Error Book”的参考架构。</p>
+<div class="meta"><span>状态：<b>手写参考页 v1</b> · 2026-11-25</span><span>论文：<b>arXiv:2605.25480v2</b>（cs.CL，2026-05-25）</span><span>配套：<b>arXiv:2605.25382</b>（AuthTrace）</span><span>基线：仓库 HEAD <code>371977c93</code></span></div>
+<div class="toc">
+<a href="#summary">速览</a><a href="#paper">论文名片</a><a href="#problem">问题与范式</a><a href="#method">方法</a><a href="#results">实验</a><a href="#critique">批判</a><a href="#decoupled">解耦架构</a><a href="#tools">工具面</a><a href="#spec">wiki-spec-v1</a><a href="#lifecycle">生命周期</a><a href="#gohive">go_hive 落地</a><a href="#sources">来源</a>
+</div>
+</header>
+
+<section id="summary">
+<h2><span class="num">00</span>速览</h2>
+<div class="grid g4">
+<div class="card"><div class="k">论文</div><div class="v">2605.25480</div><div class="d">Retrieval as Reasoning: Self-Evolving Agent-Native Retrieval via LLM-Wiki</div></div>
+<div class="card"><div class="k">核心三件套</div><div class="v">Compile · Traverse · Correct</div><div class="d">Wiki 页面 + 双向链接、wiki_search/wiki_read、Error Book</div></div>
+<div class="card"><div class="k">公开基准</div><div class="v">+2.0–8.1 F1</div><div class="d">HotpotQA / MuSiQue / 2Wiki，对 LightRAG / HippoRAG 2 / GraphRAG</div></div>
+<div class="card"><div class="k">AuthTrace</div><div class="v">70.4 AC</div><div class="d">High multi-doc 55.4，比 HippoRAG 2 高 8.9</div></div>
+</div>
+<div class="callout info"><b>最重要的设计判断：</b>Wiki 是<b>一等知识实体</b>，不是 colony/queen 的附件。Queen/Colony 只是 principal；<code>Binding(wiki_id, principal, role)</code> 才是连接点。否则 colony 的 fork/clone/delete 会复制、移动或销毁知识库。</div>
+</section>
+
+<section id="paper">
+<h2><span class="num">01</span>论文名片</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">项</th><th>内容</th></tr>
+<tr><td>标题</td><td><b>Retrieval as Reasoning: Self-Evolving Agent-Native Retrieval via LLM-Wiki</b></td></tr>
+<tr><td>作者</td><td>Haoliang Ming, Feifei Li, Xiaoqing Wu, Wenhui Que</td></tr>
+<tr><td>单位</td><td>WeChat, Tencent Inc., Beijing, China</td></tr>
+<tr><td>arXiv</td><td><code>2605.25480</code>（v2；2026-05-25 提交，05-26 修订）</td></tr>
+<tr><td>学科 / 篇幅</td><td>cs.CL；15 页，3 图，10 表，1 个算法</td></tr>
+<tr><td>配套基准</td><td>AuthTrace（<code>2605.25382</code>），同一批作者参与</td></tr>
+<tr><td>代码 / 数据</td><td>论文未提及公开代码或数据 release</td></tr>
+</table></div>
+<p class="sub">论文把 Karpathy (2026) 的 “LLM Wiki” 抽象设计模式具体化为：编译、质量保证、组合式检索三层。</p>
+</section>
+
+<section id="problem">
+<h2><span class="num">02</span>问题与范式</h2>
+<h3>2.1 从 retrieval-as-lookup 到 retrieval-as-reasoning</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:26%">范式</th><th>行为</th><th>瓶颈</th></tr>
+<tr><td><b>retrieval-as-lookup</b></td><td>一次性 top-k 段落 → 推理器消费；检索不随中间观察改变</td><td>跨文档比较、属性聚合、关系追踪失效</td></tr>
+<tr><td><b>retrieval-as-reasoning</b></td><td>搜索、阅读、沿链接跳转、改写检索计划、判断证据是否充分</td><td>需要可遍历的知识结构 + 组合式工具</td></tr>
+</table></div>
+
+<h3>2.2 三个限制</h3>
+<ol>
+<li><b>Flat chunks 只能匹配，不能推理</b>：局部事实可以，多跳关系会断。</li>
+<li><b>检索是单次黑盒</b>：Agent 不能决定下一个实体、不能顺着新发现继续查。</li>
+<li><b>知识库会静默退化</b>：悬空链接、缺页、引用格式、无依据事实、跨页矛盾没有持久修复回路。</li>
+</ol>
+
+<h3>2.3 三个原则</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">原则</th><th>含义</th><th>对应机制</th></tr>
+<tr><td><b>Compilability</b></td><td>原始文档 → 结构化、显式链接、可维护的持久知识库</td><td>Wiki 页面 + 目录索引 + sources 归档</td></tr>
+<tr><td><b>Composability</b></td><td>检索拆成 search / read / link-following 原子操作，由 Agent 组合</td><td><code>wiki_search</code> / <code>wiki_read</code></td></tr>
+<tr><td><b>Evolvability</b></td><td>知识结构跨批次自校正，而不是静默退化</td><td>Error Book + 两层修复</td></tr>
+</table></div>
+</section>
+
+<section id="method">
+<h2><span class="num">03</span>方法</h2>
+
+<h3>3.1 Wiki 结构化知识</h3>
+<pre>wiki/
+├── index.md                     # 全局知识概览 + 目录目录
+├── people/
+│   ├── _index.md                # 目录索引：别名、标签、一行摘要
+│   └── John-V-Prince-of-Anhalt-Zerbst.md
+├── history/...
+└── sources/
+    ├── digests/                 # 段落级摘要
+    └── articles/                # 原文归档</pre>
+
+<p>页面固定 schema：YAML frontmatter（<code>type/created/updated/aliases/tags</code>）+ 一行 blockquote 摘要 + <b>Key Facts</b> + <b>Related Pages</b>（双向 wikilink + relation）+ <b>Related Sources</b>（source digest/article）。</p>
+
+<pre>---
+type: people
+created: 2026-05-25
+updated: 2026-05-25
+aliases: [John V of Anhalt-Zerbst, Johann V von Anhalt-Zerbst]
+tags: [German nobility, House of Ascania, Prince]
+---
+# John V, Prince of Anhalt-Zerbst
+
+&gt; German prince of the House of Ascania who ruled Anhalt-Dessau...
+
+## Key Facts
+- John V was born on 4 September 1504 in Dessau...
+- John V was the second but eldest surviving son of Ernest I...
+
+## Related Pages
+- [[people/Ernest-I-Prince-of-Anhalt-Dessau]] -- father of John V
+- [[people/Karl-I-Prince-of-Anhalt-Zerbst]] -- eldest son and successor
+
+## Related Sources
+- [[sources/digests/john-v-prince-anhalt-zerbst]] -- Wikipedia paragraph</pre>
+
+<h3>3.2 编译算法（Algorithm 1）</h3>
+<pre>输入：Source batch X，当前 Wiki W，目录索引 I，source archives A，Error Book 约束 C
+
+for each source passage x ∈ X:
+  S ← SelectPages(x, I)              # 选相关页面，k ≤ 5
+  U ← CompileWikiPages(x, S, C)      # 生成页面/链接/索引更新
+  E_s ← StructuralValidate(U, W)     # 悬空链接、缺页、引用格式、未选中覆盖、索引不一致
+  E_c ← ContentValidate(U, W, A)     # 无依据事实、跨页矛盾
+  E ← E_s ∪ E_c
+  if E ≠ ∅:
+      B ← UpdateErrorBook(B, E)
+      C ← ActiveConstraints(B)
+      U ← CodeAutoFix(U, E_s)
+  W ← ApplyUpdates(W, U)
+
+periodically:
+  W ← LLMPeriodicFix(W, B)
+  B ← VerifyAndClose(B, W)
+
+finalization:
+  3 轮 CodeFix ↔ LLMFix，直到稳定
+return W, B</pre>
+
+<h3>3.3 组合式检索</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">工具</th><th>语义</th></tr>
+<tr><td><code>wiki_search(query)</code></td><td>优先匹配页面名、别名、标签、描述，再回退正文；返回候选页面 + 元数据</td></tr>
+<tr><td><code>wiki_read(paths)</code></td><td>批量读目录 <code>_index.md</code> 或整页；页面里的 inter-page links 是下一跳 affordance</td></tr>
+</table></div>
+
+<div class="tablewrap"><table>
+<tr><th style="width:24%">策略</th><th>适用</th><th>行为</th></tr>
+<tr><td>Direct access</td><td>已知实体</td><td>直接读页，或先 search 再读 top 结果</td></tr>
+<tr><td>Bridge traversal</td><td>A → B → answer</td><td>读 A，顺链接到 B，再读 B</td></tr>
+<tr><td>Exploratory browsing</td><td>开放式/枚举型</td><td>先读目录索引拿全局结构，再选页读</td></tr>
+</table></div>
+
+<p>终止：推理链走完 / <code>T_max=15</code> 工具调用 / 连续空搜索 <code>P=3</code>；回答前至少一次 <code>wiki_read</code>。</p>
+
+<h3>3.4 Error Book</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">错误类型</th><th>检测方式</th></tr>
+<tr><td>Dangling Links</td><td>文件系统交叉验证</td></tr>
+<tr><td>Incomplete Pages</td><td>模板完整性检查</td></tr>
+<tr><td>Malformed Refs</td><td>正则校验</td></tr>
+<tr><td>Unseen Overwrite</td><td>被修改页面是否在 SelectPages 集合内</td></tr>
+<tr><td>Index Inconsistency</td><td>索引 ↔ 文件系统双向 diff</td></tr>
+<tr><td>Unsupported Facts</td><td>源 grounded LLM 验证</td></tr>
+<tr><td>Cross-Page Contradictions</td><td>采样一致性检查</td></tr>
+</table></div>
+
+<p>五阶段：<b>Discover → Attribute → Constrain → Inject → Verify &amp; Close</b>。约束写入 <code>error_book.yaml</code>，每条含现象、根因、约束、验证方法、<code>open/closed</code>；open 约束追加到下一次编译 prompt。</p>
+
+<p>两层修复：<b>Layer 1 Code Auto-fix</b>（每个批次后确定性修复结构错误）+ <b>Layer 2 LLM Periodic Fix</b>（每 N 篇修复语义/内容错误）；收尾 3 轮 code ↔ LLM 交替。</p>
+</section>
+
+<section id="results">
+<h2><span class="num">04</span>实验</h2>
+
+<h3>4.1 设置</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:18%">项</th><th>内容</th></tr>
+<tr><td>公开 QA</td><td>HotpotQA / MuSiQue / 2WikiMultiHopQA 各取前 500 题；语料是这 500 题关联段落的并集（2Wiki 3,440 段落），不是全 Wikipedia</td></tr>
+<tr><td>AuthTrace</td><td>2,099 条诊断题，来自 5 位现代中文散文作家的 860 篇公版作品；Single / Low multi-doc / High multi-doc</td></tr>
+<tr><td>模型</td><td>答案 LLM：GLM-5.1；embedding：Qwen3-Embedding-8B；baselines 官方实现 + 推荐超参</td></tr>
+<tr><td>LLM-Wiki 超参</td><td><code>T_max=15</code>、<code>P=3</code>、<code>k=5</code>、每 10 个编译批次 re-validation</td></tr>
+</table></div>
+
+<h3>4.2 主结果（F1）</h3>
+<div class="tablewrap"><table>
+<tr><th>方法</th><th>HotpotQA</th><th>MuSiQue</th><th>2Wiki</th></tr>
+<tr><td>Dense RAG</td><td>0.764</td><td>0.611</td><td>0.815</td></tr>
+<tr><td>LightRAG</td><td>0.819</td><td>0.659</td><td>0.847</td></tr>
+<tr><td>HippoRAG 2</td><td>0.805</td><td>0.624</td><td>0.831</td></tr>
+<tr><td><b>LLM-Wiki</b></td><td><b>0.839</b></td><td><b>0.739</b></td><td><b>0.911</b></td></tr>
+</table></div>
+<p>MuSiQue：比 Dense RAG +12.9 F1，比 LightRAG +8.1；2Wiki：比 LightRAG +6.4；HotpotQA：+2.0（提升最小，但仍是最好）。</p>
+
+<h3>4.3 AuthTrace（AC）</h3>
+<div class="tablewrap"><table>
+<tr><th>方法</th><th>Single</th><th>Low</th><th>High</th><th>All</th></tr>
+<tr><td>HippoRAG 2</td><td><b>78.3</b></td><td>59.6</td><td>46.5</td><td>68.3</td></tr>
+<tr><td><b>LLM-Wiki</b></td><td>76.0</td><td><b>64.6</b></td><td><b>55.4</b></td><td><b>70.4</b></td></tr>
+</table></div>
+<p>多文档越高 fan-in，优势越大（High +8.9）；Single-doc 输给 HippoRAG 2 2.3 分，作者解释为 Wiki 页面压缩了局部细节。</p>
+
+<h3>4.4 消融</h3>
+<div class="tablewrap"><table>
+<tr><th>变体</th><th>HotpotQA</th><th>MuSiQue</th><th>2Wiki</th></tr>
+<tr><td>Full</td><td>0.839</td><td>0.739</td><td>0.911</td></tr>
+<tr><td>w/o Wiki Structure</td><td>0.778</td><td>0.669</td><td>0.844</td></tr>
+<tr><td>w/o Progressive Traversal</td><td>0.722</td><td>0.601</td><td>0.789</td></tr>
+<tr><td>w/o Error Book</td><td>0.801</td><td>0.699</td><td>0.877</td></tr>
+</table></div>
+<p>去掉渐进遍历跌幅最大（11.7–13.8 F1），说明 Wiki 本身不是收益来源，<b>多轮 search/read/link-follow 的组合</b>才是。</p>
+
+<h3>4.5 细粒度 / 效率 / 人类审计</h3>
+<ul>
+<li>2Wiki 4-hop：LLM-Wiki 0.983 F1，Dense 0.924；与 LightRAG 的差距从 2-hop 5.7 扩大到 4-hop 8.3。</li>
+<li>Compositional 提升最大：比 Dense +15.6，比 LightRAG +7.3。</li>
+<li>GPT-4o 作为答案模型仍保持 +5.1 / +10.5 / +16.9 的优势（Wiki 固定）。</li>
+<li>查询延迟：14.9 / 27.1 / 15.9 秒；与 BM25/Dense 相当，明显快于 LightRAG（41.4/51.3/39.7）、HippoRAG 2（33.5/38.2/32.4）、RAPTOR（19.9/40.2/28.0）。</li>
+<li>AuthTrace 人类审计：240 条分层样本，人机一致率 89.6%，Cohen's κ=0.79；人类分数低 1.6–2.2，但排名保持。</li>
+</ul>
+</section>
+
+<section id="critique">
+<h2><span class="num">05</span>批判性评估</h2>
+
+<h3>5.1 强项</h3>
+<ul>
+<li>问题定义清楚，三个原则（Compilability / Composability / Evolvability）和方法一一对应。</li>
+<li>消融能分离 Wiki 结构、渐进遍历、Error Book；渐进遍历跌幅说明组合式检索是核心。</li>
+<li>AuthTrace 补上了多文档结构化查询，且做了人类审计；效率分析没有回避延迟。</li>
+<li>页面是 human-readable Markdown + provenance，可审计、可人工修复，比纯向量/图结构更适合 Agent 产品。</li>
+</ul>
+
+<h3>5.2 主要问题</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">问题</th><th>说明</th></tr>
+<tr><td><b>不是开放域</b></td><td>语料是 500 题关联段落的并集，不是全 Wikipedia；“SOTA”只能在这个 provided-context 设定下成立。</td></tr>
+<tr><td><b>没有 compute-matched 迭代 RAG baseline</b></td><td>LLM-Wiki 最多 15 次工具调用、平均读 2.5–3.9 页；baselines 是 top-5 单次检索。没有同预算的 IRCoT / Self-RAG / ReAct-RAG 对照，是最大方法论缺口。</td></tr>
+<tr><td><b>编译成本未量化</b></td><td>5,825 知识页 + 6,840 source 页对应 500 题；没有 token/美元/构建时间/break-even 查询数。</td></tr>
+<tr><td><b>统计强度不足</b></td><td>500 题、单次运行、无置信区间/显著性/多 seed；2–8 F1 的差距需要方差估计。</td></tr>
+<tr><td><b>Error Book 归因不细</b></td><td>只做整体消融；悬空链接/引用格式占 29–64%/19–29%，可能主要是确定性 code fix 在起作用；没有按错误类型消融、约束依从率、冲突/复发分析。</td></tr>
+<tr><td><b>编译模型 = 答案模型</b></td><td>都是 GLM-5.1，可能自洽偏差；GPT-4o 只换了答案模型。</td></tr>
+<tr><td><b>可复现性有限</b></td><td>无代码/数据 release；prompt 未完整给出；GLM-5.1 闭源；无 temperature/seed/运行次数。</td></tr>
+<tr><td><b>安全未评估</b></td><td>源文档 untrusted；编译和 Error Book 都是自然语言，存在 prompt injection / 页面投毒 / 约束操纵；无 ACL、多租户、敏感信息分析。</td></tr>
+<tr><td><b>规模/动态性未验证</b></td><td>5,825 页已让目录索引吃紧；数万页需要分片、stale-fact 处理；论文自己承认。</td></tr>
+<tr><td><b>“首个”是强主张</b></td><td>IRCoT、Self-RAG、MemWalker 已做 agentic retrieval 的一部分；novelty 在“编译式 Wiki + 组合遍历 + 跨批次 Error Book”的组合。</td></tr>
+</table></div>
+
+<div class="callout bad"><b>结论：</b>方向正确、工程完整、实验有说服力，但还不是“生产级检索架构”的证明。最值得学的是<b>知识组织前移 + 显式遍历 + 持久 Error Book</b>，而不是具体分数。</div>
+</section>
+
+<section id="decoupled">
+<h2><span class="num">06</span>解耦架构：Wiki 是一等实体</h2>
+
+<h3>6.1 为什么必须解耦</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:32%">耦合做法的问题</th><th>后果</th></tr>
+<tr><td>Wiki 放在 colony 目录下</td><td>colony fork/clone/rename/purge 会复制、移动或删除知识库</td></tr>
+<tr><td>Wiki 属于某个 queen</td><td>多个 queen 不能共享同一领域知识；queen 删除/迁移会带走知识</td></tr>
+<tr><td>一个 colony 一个 wiki</td><td>同一领域知识被重复编译 N 份；跨 colony 无法复用</td></tr>
+<tr><td>权限 = 目录权限</td><td>ACL、共享、只读绑定、租户隔离都无处表达</td></tr>
+<tr><td>生命周期绑定 colony</td><td>备份/导出/索引重建/Error Book 关闭都被 colony 生命周期绑架</td></tr>
+</table></div>
+
+<h3>6.2 实体模型</h3>
+<pre>Wiki（一等实体）  ←  Binding（Principal, Role）  →  Queen / Colony / Session / Worker
+   │
+   ├── pages/
+   ├── sources/
+   ├── index.md
+   └── error_book.yaml</pre>
+<ul>
+<li>Wiki 有稳定 <code>wiki_id</code>，独立于任何 queen/colony。</li>
+<li>Queen/Colony 只是 <b>principal</b>；通过 <b>binding</b> 获得 <code>reader|writer|admin</code> 角色。</li>
+<li>一个 wiki 可被多个 queen/colony 绑定；一个 queen/colony 可绑定多个 wiki。</li>
+<li>Colony fork/clone 默认<b>引用</b>同一个 wiki，不复制；需要副本时显式 clone/export。</li>
+<li>Colony 删除只解除 binding，不删除 wiki；wiki 删除必须显式且检查绑定。</li>
+</ul>
+
+<h3>6.3 存储布局</h3>
+<pre>$HIVE_HOME/knowledge/
+├── registry.json                 # wiki 目录 + ACL + bindings（权威）
+└── wikis/
+    └── &lt;wiki_id&gt;/
+        ├── manifest.json         # schema_version, page hashes, counts, last_compile
+        ├── index.md
+        ├── _index.md
+        ├── pages/
+        │   └── &lt;type&gt;/&lt;page&gt;.md
+        ├── sources/
+        │   ├── digests/
+        │   └── articles/
+        ├── error_book.yaml
+        └── .wiki/
+            ├── journal.jsonl
+            └── locks/</pre>
+
+<pre>{
+  "version": 1,
+  "wikis": {
+    "wiki_fintech_7f3a": {
+      "name": "Fintech Knowledge",
+      "description": "Payments, lending, risk, regulation",
+      "owner": "queen:queen_finance",
+      "visibility": "shared",
+      "tags": ["fintech", "payments"],
+      "created_at": "2026-11-25T14:00:00Z",
+      "schema_version": 1
+    }
+  },
+  "bindings": [
+    {"wiki_id": "wiki_fintech_7f3a", "principal": "queen:queen_finance", "role": "admin", "default": true},
+    {"wiki_id": "wiki_fintech_7f3a", "principal": "colony:payments_research", "role": "writer", "default": true},
+    {"wiki_id": "wiki_fintech_7f3a", "principal": "colony:risk_audit", "role": "reader", "default": false}
+  ]
+}</pre>
+
+<ul>
+<li><code>wiki_id</code> 是 opaque 稳定 ID（slug + 短 uuid），不参与目录路径；改名不改存储。</li>
+<li><code>principal</code> 统一字符串：<code>queen:&lt;id&gt;</code>、<code>colony:&lt;id&gt;</code>、<code>session:&lt;id&gt;</code>、<code>worker:&lt;id&gt;</code>。</li>
+<li><code>default=true</code> 是该 principal 的默认 wiki；<code>wiki_read</code> 省略 <code>wiki</code> 时用它。</li>
+<li>页面 ID 只在 wiki 内唯一：<code>&lt;type&gt;/&lt;Title-Slug&gt;</code>。</li>
+<li>跨 wiki 链接默认禁用；如启用，用 <code>wiki://&lt;wiki_id&gt;/&lt;path&gt;</code>，读取时做 ACL 检查。</li>
+</ul>
+</section>
+
+<section id="tools">
+<h2><span class="num">07</span>工具面</h2>
+
+<h3>7.1 Agent 面（只读，常开）</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:20%">工具</th><th>作用</th></tr>
+<tr><td><code>wiki_list</code></td><td>列出当前 principal 可读的 wiki（含 role/default/page_count）</td></tr>
+<tr><td><code>wiki_search</code></td><td>搜索一个/多个绑定 wiki；结果带 <code>wiki_id</code></td></tr>
+<tr><td><code>wiki_read</code></td><td>批量读某 wiki 的页面/索引；返回 links/backlinks/sources</td></tr>
+</table></div>
+
+<pre>// wiki_search
+{
+  "query": "John V father death",
+  "wiki": "wiki_fintech_7f3a",
+  "wikis": ["wiki_fintech_7f3a", "wiki_legal_2b1c"],
+  "limit": 10,
+  "include_content": false
+}
+
+// wiki_read
+{
+  "wiki": "wiki_fintech_7f3a",
+  "paths": ["people/John-V.md", "_index.md"],
+  "max_chars": 20000
+}</pre>
+
+<p>规则：给 <code>wiki</code> 只搜该 wiki；给 <code>wikis</code> 搜这些；都不给则搜所有绑定可读 wiki。跨 wiki 结果按 score 合并，不自动跨 wiki 跟链接。<code>wiki_read</code> 的 <code>wiki</code> 仅在 principal 只有一个默认绑定时可省略。</p>
+
+<h3>7.2 管理面（Queen/管理员，受控）</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">工具</th><th>作用</th></tr>
+<tr><td><code>wiki_create</code></td><td>创建 wiki（name/description/visibility/tags）</td></tr>
+<tr><td><code>wiki_bind</code> / <code>wiki_unbind</code></td><td>绑定/解绑 principal + role + default</td></tr>
+<tr><td><code>wiki_ingest</code></td><td>导入 source 到指定 wiki（异步 job）</td></tr>
+<tr><td><code>wiki_validate</code></td><td>结构/语义校验</td></tr>
+<tr><td><code>wiki_repair</code></td><td>code fix + LLM periodic fix</td></tr>
+<tr><td><code>wiki_error_book</code></td><td>list/show/close 错误条目</td></tr>
+<tr><td><code>wiki_rebuild_index</code></td><td>从页面重建索引/backlinks</td></tr>
+<tr><td><code>wiki_export</code> / <code>wiki_import</code></td><td>打包/迁移</td></tr>
+<tr><td><code>wiki_clone</code></td><td>复制 wiki（fork 可选 copy 模式）</td></tr>
+<tr><td><code>wiki_delete</code></td><td>软删/归档；有绑定则拒绝，除非 force</td></tr>
+</table></div>
+
+<p class="sub">这些不注册给 worker；worker 只拿 <code>wiki_list</code>/<code>wiki_search</code>/<code>wiki_read</code> 的只读 token。</p>
+
+<h3>7.3 REST / CLI</h3>
+<pre>GET    /api/wikis
+POST   /api/wikis
+GET    /api/wikis/{wiki_id}
+POST   /api/wikis/{wiki_id}/bindings
+DELETE /api/wikis/{wiki_id}/bindings/{principal}
+POST   /api/wikis/{wiki_id}/ingest
+POST   /api/wikis/{wiki_id}/validate
+POST   /api/wikis/{wiki_id}/repair
+GET    /api/wikis/{wiki_id}/error-book
+POST   /api/wikis/{wiki_id}/export
+DELETE /api/wikis/{wiki_id}
+
+hive wiki create|list|bind|ingest|search|read|validate|repair|export|delete</pre>
+</section>
+
+<section id="spec">
+<h2><span class="num">08</span>wiki-spec-v1：论文没有官方 spec，这是建议的规范</h2>
+
+<div class="callout info"><b>先明确：</b>LLM-Wiki 不是 MCP、不是 wire protocol，也没有官方 JSON Schema。论文只给了参考架构、页面/索引示例、两个工具接口、编译算法和 Error Book 语义。要在 go_hive 复用，必须自己定义 <code>wiki-spec-v1</code>，把可机检部分落成 contracts + golden fixtures。</div>
+
+<h3>8.1 规范文件</h3>
+<pre>contracts/
+├── wiki-registry.schema.json      # registry.json：wiki catalog + bindings
+├── wiki-page.schema.json          # 页面 frontmatter + 结构
+├── wiki-index.schema.json         # index.md / _index.md 结构
+├── wiki-source.schema.json        # digest/article 元数据
+├── wiki-error-book.schema.json    # error_book.yaml
+├── wiki-tools.json                # 工具请求/响应
+├── wiki-storage.json              # 目录布局、文件命名、原子写
+├── wiki-lifecycle.json            # 状态机：compile/validate/repair/archive
+└── wiki-conformance/              # golden fixtures + 校验脚本</pre>
+
+<h3>8.2 页面 schema（节选）</h3>
+<pre>{
+  "$id": "https://hive.local/wiki/page.schema.json",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "title", "type", "summary",
+    "facts", "links", "sources", "created_at", "updated_at"
+  ],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "id": {"type": "string", "pattern": "^[a-z0-9_-]+/[A-Za-z0-9._-]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "type": {"type": "string", "minLength": 1},
+    "aliases": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "summary": {"type": "string", "maxLength": 2000},
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "source_ids"],
+        "properties": {
+          "text": {"type": "string"},
+          "source_ids": {"type": "array", "items": {"type": "string"}},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["target", "relation"],
+        "properties": {
+          "target": {"type": "string"},
+          "relation": {"type": "string"},
+          "label": {"type": "string"}
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "digest_path"],
+        "properties": {
+          "source_id": {"type": "string"},
+          "digest_path": {"type": "string"},
+          "article_path": {"type": "string"},
+          "url": {"type": "string"},
+          "hash": {"type": "string"},
+          "contributed_by": {"type": "string"}
+        }
+      }
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}</pre>
+
+<h3>8.3 Error Book schema（节选）</h3>
+<pre>schema_version: 1
+entries:
+  - id: err_01J...
+    type: dangling_link          # 七类之一
+    status: open                 # open | closed
+    page: people/John-V.md
+    phenomenon: "link target not found: people/Ernest-I.md"
+    root_cause: "assumed linked page exists without checking index"
+    constraint: "NEVER create a link to a page not present in _index.md"
+    verification: "re-run structural validate; target exists"
+    created_at: 2026-11-25T14:00:00Z
+    updated_at: 2026-11-25T14:00:00Z
+    closed_at: null
+    evidence:
+      - sources/digests/john-v.md</pre>
+
+<p>七类 <code>type</code>：<code>dangling_link</code>、<code>incomplete_page</code>、<code>malformed_ref</code>、<code>unseen_overwrite</code>、<code>index_inconsistency</code>、<code>unsupported_fact</code>、<code>cross_page_contradiction</code>。</p>
+
+<h3>8.4 工具契约（节选）</h3>
+<pre>wiki_search 请求:
+{
+  "query": "string",
+  "wiki": "wiki_id?",
+  "wikis": ["wiki_id"],
+  "type": "string?",
+  "tags": ["string"],
+  "limit": 10,
+  "include_content": false
+}
+
+wiki_search 响应:
+{
+  "query": "string",
+  "total": 2,
+  "hits": [{
+    "wiki_id": "wiki_fintech_7f3a",
+    "path": "people/John-V.md",
+    "page_id": "people/John-V",
+    "title": "John V...",
+    "type": "people",
+    "aliases": ["..."],
+    "tags": ["..."],
+    "summary": "...",
+    "score": 0.87,
+    "match": "alias|title|tag|description|content",
+    "content": "..."
+  }]
+}</pre>
+
+<h3>8.5 生命周期状态机</h3>
+<pre>draft → compiling → validating → repairing → ready
+                                  │
+                                  └→ failed
+ready → archived → deleted
+
+Error Book: open → (revalidate) → closed
+Bindings:   bound → unbound
+Schema:     v1 → v2 (explicit migration)</pre>
+
+<h3>8.6 Conformance 测试</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">测试</th><th>断言</th></tr>
+<tr><td>page round-trip</td><td>读写页面，frontmatter/字段不丢</td></tr>
+<tr><td>index rebuild</td><td>从页面重建 <code>index.md</code>/<code>_index.md</code>/backlinks，字节/语义稳定</td></tr>
+<tr><td>link integrity</td><td>所有 wikilink 目标存在；无悬空</td></tr>
+<tr><td>search golden</td><td>固定 query 的 top-k 结果稳定（排序/分数）</td></tr>
+<tr><td>error book lifecycle</td><td>open → inject → repair → revalidate → closed</td></tr>
+<tr><td>path traversal</td><td><code>../</code>、绝对路径、symlink 逃逸被拒</td></tr>
+<tr><td>crash recovery</td><td>写入中断后 manifest/页面可恢复</td></tr>
+<tr><td>ACL</td><td>reader 不能写；无绑定不能读；worker 只读</td></tr>
+<tr><td>migration</td><td>v1 → v2 页面/索引/错误书可迁移</td></tr>
+</table></div>
+</section>
+
+<section id="lifecycle">
+<h2><span class="num">09</span>导入与生命周期</h2>
+
+<h3>9.1 原始资料从哪来</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">来源</th><th>说明</th></tr>
+<tr><td>论文公开基准</td><td>HotpotQA / MuSiQue / 2Wiki 各 500 题关联段落（并集；2Wiki 3,440 段落）；不是全 Wikipedia</td></tr>
+<tr><td>AuthTrace</td><td>5 位现代中文散文作家的 860 篇公版作品，2,099 条诊断 QA</td></tr>
+<tr><td>go_hive 允许来源</td><td>当前 colony 工作区/仓库文档、<code>$HIVE_HOME</code> 附件/导出、用户显式上传的 Markdown/Text/PDF/HTML/CSV、显式 URL（先落盘再 ingest）</td></tr>
+<tr><td>source archive</td><td><code>sources/digests</code>（段落摘要）+ <code>sources/articles</code>（原文）；页面只引用 source id</td></tr>
+</table></div>
+
+<h3>9.2 导入流水线</h3>
+<pre>wiki_ingest(wiki_id, sources, mode=incremental|rebuild, dry_run, batch_size)
+  → 解析允许根目录（拒绝 .. / 绝对路径 / symlink 逃逸）
+  → source hash 去重（incremental 跳过未变）
+  → 归一化/切分
+  → sources/articles + sources/digests
+  → SelectPages → CompileWikiPages → StructuralValidate → ContentValidate
+  → ErrorBook → ActiveConstraints → CodeAutoFix → ApplyUpdates
+  → RebuildIndex / Backlinks / manifest
+  → 事件：wiki_compiled / wiki_error_opened
+  → 报告：pages created/updated/skipped, errors, cost</pre>
+
+<h3>9.3 三段生命周期</h3>
+<pre>索引期: 外部文档 → 归一化/切分 → source archive → SelectPages
+        → CompileWikiPages → StructuralValidate → ContentValidate
+        → ErrorBook → ActiveConstraints → CodeAutoFix → ApplyUpdates
+        → Index/Backlinks/Manifest → Periodic LLM Fix → Verify &amp; Close
+
+查询期: wiki_search → wiki_read → 沿链接跳转 → 充分性判断 → 回答
+        终止：推理链走完 / T_max=15 / 连续空搜索 P=3 / 至少一次 read
+
+维护期: 增量导入 / 全量重建 / 定期 revalidate / Error Book 关闭 / 修复
+        索引重建 / 导出导入 / 保留清理 / 迁移 / 回滚 / 审计</pre>
+
+<h3>9.4 硬不变量</h3>
+<ol>
+<li><b>文件是事实来源</b>：Markdown + YAML frontmatter + <code>sources/</code> 权威；索引/搜索是派生。</li>
+<li><b>每个事实有 source ref</b>：页面不能凭空生成事实；<code>Related Sources</code> 必须可追溯。</li>
+<li><b>每次写入原子</b>：temp + fsync + rename；<code>error_book.yaml</code>、manifest 同样。</li>
+<li><b>单写者</b>：同一 wiki 同时只有一个编译/修复 job；读者用快照。</li>
+<li><b>Scope 隔离</b>：不跨 wiki 泄漏；worker 只读当前绑定。</li>
+<li><b>幂等导入</b>：source hash + stable page ID；重复 ingest 不产生重复页面。</li>
+<li><b>Error Book 不静默关闭</b>：必须 revalidation 通过才 closed。</li>
+<li><b>失败可回滚</b>：journal + dry-run + 备份；不破坏旧 Wiki。</li>
+</ol>
+</section>
+
+<section id="gohive">
+<h2><span class="num">10</span>go_hive 落地</h2>
+
+<h3>10.1 包设计（依赖倒置）</h3>
+<pre>internal/wiki/
+├── types.go        # Wiki, Page, Link, SourceRef, Binding, Principal, Role
+├── registry.go     # registry.json：wiki catalog + bindings + ACL
+├── store.go        # 文件读写、路径安全、原子写、manifest、journal
+├── index.go        # 倒排索引 / 可选 SQLite FTS5
+├── search.go       # 结构化优先 + 正文回退
+├── read.go         # 批量读、links/backlinks/sources
+├── compile.go      # SelectPages/CompileWikiPages/ApplyUpdates
+├── validate.go     # 七类错误
+├── errorbook.go    # error_book.yaml
+├── repair.go       # code fix + LLM periodic fix
+└── tools.go        # ToolDef + 执行器</pre>
+
+<p><b>关键：<code>internal/wiki</code> 不 import <code>internal/colony</code> 或 <code>internal/queen</code>。</b> Host 只做 wiring：从 session 解析 <code>Principal</code>，调用 <code>wiki.ResolveBindings(principal)</code>；colony fork 只决定 reference vs clone，不拥有 wiki。</p>
+
+<h3>10.2 接入点</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:24%">层</th><th>文件 / 动作</th></tr>
+<tr><td>路径</td><td><code>internal/hivehome/home.go</code> 增加 <code>KnowledgeDir()</code> / <code>WikiDir(wikiID)</code></td></tr>
+<tr><td>Agent 工具</td><td><code>internal/server/session_tools.go</code>（<code>wiki_list</code>/<code>wiki_search</code>/<code>wiki_read</code>）</td></tr>
+<tr><td>Worker 只读</td><td><code>internal/colony/worker_surface.go</code> 只挂只读三件套</td></tr>
+<tr><td>管理面</td><td><code>internal/server/wiki_routes.go</code> + <code>internal/cli/wiki.go</code></td></tr>
+<tr><td>事件</td><td><code>internal/eventbus/event_type.go</code>：<code>wiki_created</code>/<code>wiki_bound</code>/<code>wiki_compiled</code>/<code>wiki_error_opened</code>/<code>wiki_error_closed</code>/<code>wiki_deleted</code></td></tr>
+<tr><td>提示词</td><td><code>internal/queen/prompt_sections.go</code> 增加 <code>&lt;wiki&gt;</code> 使用说明</td></tr>
+<tr><td>契约</td><td><code>contracts/wiki-*.json</code> + <code>contracts/wiki-conformance/</code></td></tr>
+</table></div>
+
+<h3>10.3 分阶段</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:12%">阶段</th><th>范围</th><th>验收</th></tr>
+<tr><td><b>P0</b></td><td>只读 <code>wiki_search</code>/<code>wiki_read</code> + 预编译 fixture</td><td>路径安全、搜索排序、批量读、links/sources 返回</td></tr>
+<tr><td><b>P1</b></td><td><code>wiki_ingest</code> + 编译 + 结构校验</td><td>增量、原子写、页面 schema、索引重建</td></tr>
+<tr><td><b>P2</b></td><td>Error Book + 语义校验 + <code>wiki_repair</code></td><td>七类错误、两层修复、约束注入、关闭</td></tr>
+<tr><td><b>P3</b></td><td>规模/性能/评测</td><td>10k 页、CJK、延迟、与 <code>search_files</code> A/B</td></tr>
+<tr><td><b>P4</b></td><td>UI/CLI/导出</td><td>Wiki 面板、<code>hive wiki</code>、colony 打包</td></tr>
+</table></div>
+
+<h3>10.4 需要拍板的决策</h3>
+<ol>
+<li><b>默认绑定</b>：一个 principal 只能有一个 <code>default=true</code>，还是允许多个？（建议一个；多个时 <code>wiki_read</code> 必须显式 <code>wiki</code>。）</li>
+<li><b>跨 wiki 搜索</b>：默认搜所有绑定，还是必须显式指定？（建议默认所有绑定，结果带 <code>wiki_id</code>。）</li>
+<li><b>fork 语义</b>：colony fork 默认 reference 还是 copy？（建议 reference；copy 走 <code>wiki_clone</code>。）</li>
+<li><b>ACL 存储</b>：registry 单文件还是每 wiki <code>acl.json</code>？（建议 registry 为权威，<code>acl.json</code> 仅缓存。）</li>
+<li><b>搜索后端</b>：内存倒排 vs SQLite FTS5？（建议 MVP 内存，规模上来再 FTS5。）</li>
+<li><b>管理面</b>：<code>wiki_ingest</code>/<code>wiki_repair</code> 是否暴露给 Queen 工具，还是只走 REST/CLI？（建议只走 REST/CLI + 受控 Queen 生命周期。）</li>
+</ol>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span>来源与证据</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2605.25480">arXiv:2605.25480 — Retrieval as Reasoning: Self-Evolving Agent-Native Retrieval via LLM-Wiki</a>（v2，2026-05-25；cs.CL；15 页/3 图/10 表/1 算法）</li>
+<li><a href="https://arxiv.org/pdf/2605.25480">PDF</a></li>
+<li><a href="https://arxiv.org/abs/2605.25382">AuthTrace（arXiv:2605.25382）</a> — 2,099 条诊断题 / 860 篇公版作品 / 5 位作者；fan-in 标注</li>
+<li>论文 Appendix D（Algorithm 1）、Appendix E（页面/目录 schema）、Appendix F（七类错误分布）、Appendix G（细粒度/效率）、Appendix H（案例）</li>
+</ul>
+<p class="sub">本页是研究/设计参考，不是论文的官方规范。论文没有发布代码、数据或 JSON Schema；<code>wiki-spec-v1</code> 是 go_hive 侧的建议规范，落地时以 <code>contracts/wiki-*.json</code> 与 conformance fixtures 为准。</p>
+</section>
+
+<footer>
+手写维护：论文结论以 arXiv v2 为准；go_hive 设计以当前 HEAD <code>371977c93</code> 为基线。相关页：<code>docs/hive-architecture.html</code>、<code>docs/memory-and-soul.html</code>、<code>docs/queen-mail.html</code>、<code>docs/reports/mcp-parity-20261125.md</code>。
+</footer>
+</div>
+</body></html>

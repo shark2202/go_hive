@@ -310,7 +310,10 @@ GO_ONLY = {
     "release": "发布脚本（release_slot 等）的回归测试；Go 测试装置",
     "longmemeval": "LongMemEval 基准运行器（数据集/播种/判分/汇总）；内部评测工具，Python 侧无对应包",
     "astgrep": "Go 结构化代码搜索（AST pattern / 语言注册 / 结果渲染）；Python 侧无对应包",
+    "astanalyze": "只读仓库 AST 分析核心（ast_analyze）；Python 侧无对应包，属 post-1.0 Go extension",
     "lsp": "Go LSP 客户端、诊断与 server 目录；Python 侧无对应包",
+    "nativehttp": "Go net/http 原生 HTTP 客户端（http_request/download/upload）；Python 侧无对应包，属 post-1.0 Go extension",
+    "netguard": "Go 出站 URL/IP 安全策略（SSRF、私网/回环/元数据地址）；Python 侧无对应包，属 post-1.0 Go extension",
 }
 
 # Each Go package has exactly one primary Python package for behaviour-row
@@ -341,7 +344,7 @@ GO_PRIMARY = {
     "tools": "tools", "charts": "tools", "senders": "tools",
     "atomicfs": "utils", "platform": "utils", "hiveclock": "utils", "pyenv": "utils", "arghelp": "utils",
     "version": None, "toolgolden": None, "quality": None, "release": None, "longmemeval": None,
-    "astgrep": None, "lsp": None,
+    "astgrep": None, "astanalyze": None, "lsp": None, "nativehttp": None, "netguard": None,
 }
 
 # Packages whose zero-importer state is by design (test harness / guard script),

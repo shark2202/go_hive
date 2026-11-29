@@ -200,6 +200,7 @@ func TestUserPathsMustBeAbsolute(t *testing.T) {
 	}
 }
 
+// Parity-exempt: Go-only post-1.0 native HTTP transfer surface; no Python counterpart.
 func TestUploadMultipartAndRaw(t *testing.T) {
 	var method, contentType, field, fileContent, filename string
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

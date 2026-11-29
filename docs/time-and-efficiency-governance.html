@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hive 的资源、时间与效率治理：6 类预算 · 7 个超时 · 0 个截止期 · 三本账</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:32px;line-height:1.25;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:980px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6} h4{font-size:13.5px;margin:18px 0 6px;color:#b9c7d6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:23px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:19px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2)}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;text-align:right} code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c8e9d0}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:760px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style></head><body><div class="wrap">
+
+<header>
+<div class="eyebrow">Resource · Time · Efficiency Governance</div>
+<h1>hive 的资源、时间与效率治理：<span>6 类预算 · 7 个超时 · 0 个截止期 · 三本账</span></h1>
+<p class="lede">起点是两个质疑：<b>①</b>「Budgets 是什么？之前怎么提到过？」<b>②</b>「hive 的设计里没有时间预算和时间治理、没有效率治理，是吗？」这页把两件事一起答完——先把 <b>Budgets 这个文档伞词拆成 6 类实际机制</b>（附两侧值层对照），再分<b>运行时 / 交付过程 / 两者之间</b>三层判定时间与效率治理，并给出一个关键区分：<b>timeout ≠ time budget</b>。</p>
+<div class="meta">
+<span>落盘：<b>2026-11-22</b></span>
+<span>Go：<b>1.0.26-go.1</b> · Python：<b>hive 1.0.14</b></span>
+<span>口径：<b>源码实测 &gt; 文档 &gt; 未核</b></span>
+</div>
+<div class="toc">
+<a href="#how">00 怎么读</a><a href="#budgets">01 Budgets 是伞词</a><a href="#delivery">02 交付侧时间治理</a><a href="#runtime">03 运行时：7 超时 0 截止</a><a href="#eff">04 效率三维</a><a href="#loop">05 零闭环</a><a href="#why">06 为什么</a><a href="#cost">07 代价</a><a href="#concl">08 结论</a><a href="#verify">09 复验与边界</a>
+</div>
+</header>
+
+<section id="how"><h2><span class="num">00</span>怎么读</h2>
+<div class="callout bad"><b>先纠一个词：本文的 "Budgets" 不是我发明的，也不是一个模块。</b>它是仓库概念文档 <code>docs/key_concepts/runtime_spine.md</code> 第 8 层的措辞（原文 <code>│ 8. Capability &amp; boundary   Tools / MCP · Credentials · Budgets│</code>，表行 <i>"Tools, MCP, credentials, budgets | What can it do, and what can't it do?"</i>）。<b>源码里既没有 <code>type Budget</code>、也没有 <code>budget.py</code></b>——它是 6 类互不相关的上限的伞词。</div>
+<div class="tablewrap"><table><thead><tr><th style="width:20%">证据级别</th><th>含义</th></tr></thead><tbody>
+<tr><td><span class="pill ok">源码实测</span></td><td>逐字段读默认值 / grep 零命中 / 读文件全文</td></tr>
+<tr><td><span class="pill info">文档</span></td><td>引用概念文档措辞（本文明确标出）</td></tr>
+<tr><td><span class="pill bad">未核</span></td><td>§09 明确列出</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="budgets"><h2><span class="num">01</span>先把伞词拆开：Budgets 实际是 6 类上限</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:6%">#</th><th style="width:20%">预算种类</th><th style="width:34%">源码字段</th><th style="width:16%">默认值</th><th>两侧一致</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><b>工具调用预算</b><br>（per-turn）</td><td><code>LoopConfig.tool_call_budget</code> + <code>tool_call_hard_multiple</code></td><td>worker <b>30 × 3</b><br>queen <b>30 × 5</b></td><td><span class="pill ok">✅ 300/90 · 150 硬停</span></td></tr>
+<tr><td class="num">1b</td><td>↳ <b>累计预算</b>（lifetime）</td><td><code>tool_call_lifetime_budget</code></td><td>worker <b>200</b><br>queen <b>0</b>（不设）</td><td><span class="pill ok">✅</span></td></tr>
+<tr><td class="num">2</td><td><b>迭代预算</b></td><td><code>max_iterations</code> + <code>grace_iterations</code></td><td>worker <b>3 + 1</b><br>queen <b>50 + 0</b></td><td><span class="pill ok">✅</span></td></tr>
+<tr><td class="num">3</td><td><b>上下文 / token 预算</b></td><td><code>max_context_tokens</code> · <code>compaction_buffer_tokens</code> + <code>_ratio</code> · <code>llm.aux_max_tokens</code> · <code>loop.max_tool_result_chars</code></td><td><b>180,000</b> · 8,000 + ratio · …</td><td><span class="pill warn">部分（aux/result_chars 未核）</span></td></tr>
+<tr><td class="num">4</td><td><b>成本预算</b></td><td><code>pipeline/stages/cost_guard.py</code> → <code>max_cost_per_request</code></td><td><b>1.0</b> 美元；超了 <b>reject</b>（<b>只看单请求预估</b>）</td><td><span class="pill bad">上游<b>无</b>会话级上限</span></td></tr>
+<tr><td class="num">5</td><td><b>并发预算</b></td><td><code>max_concurrent_workers</code>（<code>HIVE_MAX_CONCURRENT_WORKERS</code>）· <b>adaptive worker budget</b>（<code>colony/adaptive_budget.go</code>，p50/p90 样本，<code>adaptiveBudgetDispersionLimit=4.0</code>）· playbook <code>meta.concurrency</code></td><td><b>4</b> · 自适应 · 8~32</td><td><span class="pill ok">✅ 4 = 4</span></td></tr>
+<tr><td class="num">6</td><td><b>超时预算</b></td><td>见 §03 的 7 项</td><td>多组</td><td><span class="pill ok">部分已核</span></td></tr>
+</tbody></table></div>
+
+<h3>顺手查出的三处数字不一致（其中一处是我传播的）</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:34%">出处</th><th style="width:34%">说的</th><th>真相</th></tr></thead><tbody>
+<tr><td><b>代码 · 单一真源</b><br><code>worker_definition.py:70-77</code> <code>DEFAULT_LOOP_CONFIG</code></td><td><code>tool_call_lifetime_budget: 200</code></td><td><span class="pill ok">← 这是对的</span></td></tr>
+<tr><td><b>代码 · 注释</b><br><code>colony_runtime.py:112</code></td><td><i>"tool_call_lifetime_budget=<b>150</b>: cumulative cap across ALL turns"</i></td><td><span class="pill bad">陈旧注释</span>，与同目录真源的 200 不符</td></tr>
+<tr><td><b>文档</b><br><code>the_loop.md:38</code></td><td><i>"soft checkpoints every 30 calls (<b>50 in a colony</b>)"</i> + <i>"30 per turn (hard stop at 90), <b>200</b> over its life"</i></td><td>200 ✅ 对；<b>"50 in a colony" 全仓无出处</b>（queen 也是 30）</td></tr>
+<tr><td><b>我（前几轮对话与 HTML）</b></td><td>"30/90/200" + "queen 软检查点每 30（<b>colony 内 50</b>）"</td><td>200 ✅ 对；<b>"colony 内 50" 是照抄文档传播的错</b></td></tr>
+</tbody></table></div>
+<p class="sub">Go 侧 <code>internal/colony/worker_definition.go:10-14</code> 与 Python 真源<b>逐值相同</b>：<code>max_iterations 3</code> / <code>grace_iterations 1</code> / <code>tool_call_budget 30</code> / <code>tool_call_hard_multiple 3</code> / <code>tool_call_lifetime_budget 200</code>。<b>值层完全对齐；错在文档、陈旧注释、和我。</b></p>
+</section>
+
+<section id="delivery"><h2><span class="num">02</span>交付侧：确实有一整套独立的时间治理</h2>
+<p><code>go_hive/TIME_POLICY.json</code> 自己写明定位：<b>"独立时间治理策略：约束与调节，不是记账"</b>。</p>
+<pre>{
+  "deadline":        "2026-11-19 18:00",
+  "internal_freeze": "2026-11-19 16:00",   // 之后只准修缺陷
+  "scope_freeze":    "2026-11-19 12:00",
+  "lane_budget_h": 1.5,
+  "lane_hard_stop_h": 2.5,
+  "wave_budget_multiplier": 2.0,
+  "decision_latency_cap_min": 20,   // 提交→合并超 20min，协调者必须当轮合并
+  "dirty_wait_cap_min": 45,         // worktree 脏且 25min 无提交 = 卡死，改派
+  "stop_rules": {
+    "overrun_cut":    "任一 wave 实际耗时 > 2× 预算 → 冻结该 wave 未完成项，转 backlog",
+    "progress_floor": "任一阶段进度落后计划 > 40% → 削减该阶段范围，不延期封版",
+    "waiting_breach": "worktree 脏且 25 分钟无提交 → 视为卡死，stop 并改派",
+    "decision_breach":"lane 提交到合并 > 20 分钟 → 协调者必须当轮合并，不得积压",
+    "hard_freeze":    "16:00 后只允许修缺陷，任何功能请求进 backlog"
+  }
+}</pre>
+<div class="tablewrap"><table><thead><tr><th style="width:26%">账本</th><th>记什么</th></tr></thead><tbody>
+<tr><td><code>TIME_LEDGER.csv</code></td><td><code>milestone, planned_start/end, actual_start/end, planned_h, actual_h, <b>variance_h</b>, status</code> —— <b>这一列就是效率账</b></td></tr>
+<tr><td><code>TIME_EVENTS.csv</code></td><td>每 5 分钟采样 <code>ts, head, routes, tests, dirty_worktrees, open_lanes</code></td></tr>
+<tr><td><code>.time_governance.conf</code></td><td><code>milestone</code> / <code>started_at</code> / <code>expected_delivery</code> —— watchdog 据此算 <b>elapsed / remaining / schedule grade</b></td></tr>
+</tbody></table></div>
+<p>配套：每 2h slot 交付 · 每 6h 治理汇报 · <code>lane_hours_today.txt</code> · <code>dist/slots/governance.{json,log}</code> · <code>GOVERNANCE_LEDGER.csv</code> · <code>docs/reports/</code> 全量留档。</p>
+<div class="callout ok"><b>所以「hive 没有时间治理」是错的。</b>恰恰相反，交付侧是我在这类仓库里见过最硬的一层：<b>有独立策略文件、三本账、schedule grade、5 条硬 stop_rules</b>，而且每条 stop_rule 都是可判定的（阈值 + 动作）。</div>
+</section>
+
+<section id="runtime"><h2><span class="num">03</span>运行时侧：<b>7 个 timeout，0 个 time budget</b></h2>
+<div class="callout"><b>本文最重要的区分：</b>
+<div class="tablewrap">
+<table><thead><tr><th style="width:24%"></th><th>timeout（超时）</th><th>time budget（时间预算）</th></tr></thead><tbody>
+<tr><td>语义</td><td>「太久就中止」= <b>防挂死</b></td><td>「你只有 N 分钟，用得好」= <b>约束投入</b></td></tr>
+<tr><td>hive 有几个</td><td><b>7 个</b></td><td><b>0 个</b></td></tr>
+</tbody></table>
+</div>
+</div>
+<h4>7 个 timeout（全在 <code>agentloop/internals/types.py</code> 的 <code>LoopConfig</code>）</h4>
+<pre>tool_call_timeout_seconds           =   60.0    # 单次工具调用
+background_tool_timeout_seconds     =  235.0    # 后台工具
+llm_stream_ttft_timeout_seconds     =  600.0    # 首字节
+llm_stream_inactivity_timeout_secs  =  120.0    # 事件间隔
+subagent_timeout_seconds            = 3600.0    # 子代理墙钟
+subagent_inactivity_timeout_secs    =  300.0    # 子代理静默
+playbook default_timeout            =  600.0    # 单次 worker 派发
+                                     (+ Go DefaultStallTimeout: 父侧静默守卫)</pre>
+<h4>没有任何"任务级总时长"</h4>
+<pre>$ grep -rnE "wall_clock|total_timeout|run_timeout|max_runtime|budget_seconds" \
+    core/framework go_hive/go-hive --include=*.py --include=*.go | grep -v test
+# 唯一命中：idle_nudge 的 3 个 budget_seconds
+#   session_idle_nudge_seconds / _awaiting_seconds / _broken_seconds</pre>
+<div class="callout info"><b>这三个 <code>budget_seconds</code> 的语义是「闲多久了，该催一句」</b>（<code>idle_nudge.py</code>），不是「该给多少时间」。<br><b>也就是说：hive 运行时唯一拿时间当判据的地方，是用来催人，不是用来限额。</b></div>
+<h4>一个容易误认的：<code>internal/hiveclock</code></h4>
+<div class="callout bad"><code>hiveclock</code> 不是时间预算，是<b>评测冻钟</b>。它自己的 doc 写着：<i>"the seam a benchmark harness uses to freeze the clock the user-facing surfaces report … The LongMemEval harness asks each question on <b>the question's own date</b>, so the queen's dated context (message stamps, get_current_time) must report that date rather than today. Upstream gets this by <b>monkeypatching datetime.now</b> … Go has no such hook, so the same three surfaces read this package and honor <code>HIVE_FAKE_NOW</code> (RFC3339)."</i></div>
+</section>
+
+<section id="eff"><h2><span class="num">04</span>效率维度：有三维，都不是时间</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:14%">维度</th><th style="width:44%">机制</th><th>单位</th></tr></thead><tbody>
+<tr><td><b>成本</b></td><td><code>cost_guard</code> → 超 <code>max_cost_per_request</code> 直接 reject：<code>Estimated cost $X exceeds budget $Y</code>；+ 每会话 cost 遥测（价目表带来源；不可计价读 <code>unknown</code> 而非 <code>$0</code>）</td><td><b>美元</b></td></tr>
+<tr><td><b>速率</b></td><td><code>rate_limit</code> stage → <code>max_requests_per_minute: 60</code>；<code>internal/ratelimit</code> 四层限额 + 停用判定</td><td><b>每分钟请求</b></td></tr>
+<tr><td><b>调用数</b></td><td><code>adaptive_tool_budget</code>：按 p50/p90 成功样本自适应 worker 的 <code>tool_call_lifetime_budget</code>（<code>base = DefaultWorkerLoopConfig["tool_call_lifetime_budget"]</code>，<code>adaptiveBudgetDispersionLimit = 4.0</code>）</td><td><b>工具调用次数</b></td></tr>
+<tr><td><b>会话花销</b><br><span class="sub">（上游无）</span></td><td><b>上游 Python：<code>max_cost_per_run: float | None = None</code> —— 只是 <code>schemas/agent_config.py:206</code> 的一个 schema 字段，<span class="pill bad">全仓没有任何消费点</span>（没有读取、没有执行）。</b>Go 补了执行器：<code>SessionCostLimitUSD</code>（<code>loop_config.go:106</code>），从 <code>HIVE_SESSION_COST_LIMIT_USD</code> 读，<b>默认禁用</b>，超了下一个 <code>ExecuteTurn</code> 返回 <code>*SessionCostLimitError</code>（<b>turn 边界强制，不 mid-turn kill</b>），阻塞计数 <code>session_cost_limit_blocked</code>。源码自述 <code>Parity-exempt</code>：<i>"upstream has no session-level spend cap to mirror"</i>。</td><td><b>美元</b></td></tr>
+</tbody></table></div>
+<pre>$ grep -rniE "per_hour|per_minute|tokens_per|cost_per|throughput|efficiency|progress_rate" \
+    core/framework go_hive/go-hive/internal --include=*.py --include=*.go | grep -v test
+# 命中只有：rate_limit 的 max_requests_per_minute、cost_guard、
+#          litellm 的 cost_per_token（计价原语）
+# → 没有任何 "每小时产出 / 每个产出多少 token / 效率" 的判据</pre>
+<div class="callout bad"><b>结论：hive 的"效率"度量单位是 美元 / 每分钟请求 / 工具调用次数，<u>从来不是小时</u>。</b>没有第四个维度。</div>
+</section>
+
+<section id="loop"><h2><span class="num">05</span>最关键的一条：两套系统之间<b>零闭环</b></h2>
+<pre>$ grep -rn "TIME_POLICY\|TIME_LEDGER\|time_governance\|lane_hours" \
+    core/framework go_hive/go-hive --include=*.py --include=*.go
+（零命中）
+
+$ grep -rln "TIME_POLICY\|time_governance" go_hive/scripts/ scripts/ .omp
+go_hive/scripts/timegov.py</pre>
+<div class="callout bad"><b>含义：开发延误不会让运行时改行为。</b>
+<ul>
+<li>项目交付超时 40% → 运行时 budget 一个都不变（<code>max_iterations</code> 还是 3、<code>tool_call_budget</code> 还是 30）；</li>
+<li>运行时的效率退化（每单成本翻倍）→ 也不会进 <code>TIME_LEDGER</code> 的 <code>variance_h</code>。</li>
+</ul>
+<b>两个"效率"是两个数字体系，永不汇合。</b></div>
+</section>
+
+<section id="why"><h2><span class="num">06</span>为什么会这样（设计上的解释）</h2>
+<p>hive 的运行模型是 <b>事件驱动 + park</b>：</p>
+<ul>
+<li><b>不设截止期</b> → 靠 <code>trigger</code>（cron / interval）唤醒、靠 <code>park</code> <b>无限期等待</b>（一个 colony 可以等几天；<code>COLD_INTERRUPTED</code> 也算正常停车）</li>
+<li><b>不设时间预算</b> → 靠<b>次数预算</b>（3 轮 + 1 grace / 30×3 硬停 90 / lifetime 200）与<b>成本上限</b>收手</li>
+</ul>
+<div class="callout"><b>在这个模型里，时间不是资源，只有两个角色：触发条件（cron）＋ 保护阈值（timeout）。</b><br>
+所以八层栈的 layer 8 里写 "Budgets" 而不是 "Time"——因为时间在这一层确实不构成一个可分配的维度。</div>
+</section>
+
+<section id="cost"><h2><span class="num">07</span>代价：这类需求在 hive 里无法表达</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:44%">你想说的</th><th>hive 里能说吗</th></tr></thead><tbody>
+<tr><td>"这个任务最多用 200 次工具调用"</td><td><span class="pill ok">✅ 能</span>（<code>tool_call_lifetime_budget</code>）</td></tr>
+<tr><td>"这个任务最多花 1 美元"</td><td><span class="pill ok">✅ 能</span>（<code>cost_guard</code>）</td></tr>
+<tr><td>"这个任务最多开 4 个 worker"</td><td><span class="pill ok">✅ 能</span>（<code>max_concurrent_workers</code>）</td></tr>
+<tr><td><b>"这个调研必须在 2 小时内出报告"</b></td><td><span class="pill bad">❌ 不能</span></td></tr>
+<tr><td><b>"这一波活给 1.5 小时预算，超了砍范围"</b></td><td><span class="pill bad">❌ 运行时不能</span>（<code>TIME_POLICY</code> 里能，但那是给人看的）</td></tr>
+<tr><td><b>"每小时要产出 N 条"</b></td><td><span class="pill bad">❌ 不能</span></td></tr>
+</tbody></table></div>
+<div class="callout bad"><b>更深一层的困难：</b>因为 <code>park</code> 是无限期的，<b>"跑太久"根本不是一个可判定状态</b>——它长得和"在等用户"一模一样（<code>ParkReason.AWAITING_QUEUE</code>/<code>ASK_USER</code> 与 <code>COLD_INTERRUPTED</code> 在 activity 上是同一类）。要加时间预算，先得能区分"在等别人"与"自己在磨"——而 hive 现在的答案是不区分，两者都算合法的健康状态。</div>
+</section>
+
+<section id="concl"><h2><span class="num">08</span>结论</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:22%">问题</th><th style="width:12%">判定</th><th>理由</th></tr></thead><tbody>
+<tr><td>"hive 没有时间治理"</td><td><span class="pill bad">错</span></td><td>交付侧有独立策略文件 + 三本账 + schedule grade + 5 条硬 stop_rules</td></tr>
+<tr><td>"hive 运行时没有时间预算"</td><td><span class="pill ok">对</span></td><td>7 个 timeout、0 个 deadline；无任务级总时长</td></tr>
+<tr><td>"hive 没有效率治理"</td><td><span class="pill warn">半对</span></td><td>有成本/速率/调用数<b>三维</b>，<b>缺时间维</b>；且过程账本不回馈运行时</td></tr>
+<tr><td>"Budgets 是一个 primitive"</td><td><span class="pill bad">文档口径</span></td><td>源码里是 <b>6 类</b>互不相关的上限的伞词</td></tr>
+</tbody></table></div>
+<div class="callout ok"><b>一句话：</b>hive 有<b>两个"效率"</b>——一个是人的（小时，活在 <code>TIME_POLICY</code> 与三本账里），一个是机器的（美元 / 次数 / 速率，活在 <code>LoopConfig</code> 与 pipeline stage 里），<b>而它们互不相识</b>。时间在运行时里只有两个角色：<b>触发条件</b>与<b>保护阈值</b>——从来不是"预算"。</div>
+</section>
+
+<section id="verify"><h2><span class="num">09</span>复验命令与证据边界</h2>
+<h4>交付侧（时间治理）</h4>
+<pre>cd /Users/mac/hive/go_hive
+cat TIME_POLICY.json
+cat .time_governance.conf
+head -5 TIME_LEDGER.csv          # planned_h / actual_h / variance_h
+head -3 TIME_EVENTS.csv
+ls docs/reports/ | head           # 每 2h slot + 每 6h governance</pre>
+<h4>运行时侧（7 超时 · 0 截止）</h4>
+<pre>cd /Users/mac/hive
+grep -nE "_timeout_seconds\s*[:=]\s*[0-9]" core/framework/agent_loop/internals/types.py
+grep -rnE "wall_clock|total_timeout|run_timeout|max_runtime|budget_seconds" \
+  core/framework go_hive/go-hive --include=*.py --include=*.go | grep -v test
+grep -rn "budget_seconds" core/framework/agent_loop/idle_nudge.py
+sed -n '1,12p' go_hive/go-hive/internal/hiveclock/*.go      # 是冻钟，不是预算</pre>
+<h4>6 类预算的值层对照</h4>
+<pre>cd /Users/mac/hive
+sed -n '70,77p' core/framework/agents/queen/worker_definition.py            # Python 真源
+sed -n '8,16p'  go_hive/go-hive/internal/colony/worker_definition.go        # Go 真源
+sed -n '62,120p' core/framework/host/colony_runtime.py                      # override 白名单 + bounds
+sed -n '16,35p'  core/framework/pipeline/stages/cost_guard.py
+sed -n '20,30p'  core/framework/pipeline/stages/rate_limit.py
+grep -n "adaptiveBudgetDispersionLimit" go_hive/go-hive/internal/colony/adaptive_budget.go</pre>
+<h4>零闭环</h4>
+<pre>grep -rn "TIME_POLICY\|TIME_LEDGER\|time_governance" \
+  core/framework go_hive/go-hive --include=*.py --include=*.go    # 零命中
+grep -rln "TIME_POLICY\|time_governance" go_hive/scripts/ scripts/</pre>
+<div class="callout bad"><b>证据边界：</b>
+<ul>
+<li><b>已实测</b>：<code>TIME_POLICY.json</code> 全文、<code>.time_governance.conf</code>、<code>TIME_LEDGER.csv</code> 表头与 variance 实际数据、<code>TIME_EVENTS.csv</code> 表头、7 个 timeout 默认值、<code>cost_guard</code>/<code>rate_limit</code> 默认值、<code>idle_nudge</code> 的三个 budget_seconds、<code>hiveclock</code> 全文、Python/Go 两侧 <code>worker_definition</code> 默认值逐值相同、三本账在运行时的零命中、任务级总时长的零命中、效率类指标的零命中。</li>
+<li><b>未核</b>：① <code>llm.aux_max_tokens</code> 与 <code>loop.max_tool_result_chars</code> 的两侧默认值；② Go 的 <code>cost_guard</code> 默认值仍未读（Python 读到 1.0；<b>会话花销上限已核实为 Go-only / env-only / 默认关</b>，上游 <code>max_cost_per_run</code> 是无执行器的 schema 字段）；③ <code>internal/ratelimit</code> 四层限额具体数值（只读了包 doc）；④ <code>adaptive_tool_budget</code> 完整公式（只看到 base 与 p50/p90 采样）；⑤ <code>go_hive/scripts/timegov.py</code> 的 schedule grade 算法 —— <b>我没验它在自己变红时是否真会报警</b>；⑥ <code>the_loop.md</code> 的 "50 in a colony" 是否在别处（如某个 colony 覆盖）有出处——我在 <code>queen_orchestrator.py</code> 只找到默认 30。</li>
+</ul></div>
+</section>
+
+<footer>
+<b>hive 的资源、时间与效率治理：6 类预算 · 7 个超时 · 0 个截止期 · 三本账</b> · 落盘 2026-11-22 · Go 1.0.26-go.1 / Python hive 1.0.14
+<br>姊妹文档：<a href="alignment-surface-inventory.html">对齐面清单（元素 × 范围 × 三层判定）</a> · <a href="runtime-elements-and-gap-matrix.html">运行时元素图谱 &amp; 对齐缺口矩阵</a> · <a href="learning-assets-lifecycle.html">学习资产的产生·应用·消亡</a> · <a href="alignment-dimensions.html">对齐维度矩阵</a>
+<br><b>请以本文给出的命令输出为准；file:line 与默认值会随 HEAD 变化而过期。</b>
+</footer>
+
+</div></body></html>

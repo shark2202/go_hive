@@ -10,6 +10,7 @@ import (
 	"testing"
 )
 
+// Parity-exempt: Go-only post-1.0 ast_analyze model schema; no Python counterpart.
 func TestAstAnalyzeSchemaMatchesDesign(t *testing.T) {
 	raw, err := os.ReadFile("../../../../docs/ast-analyze-design.json")
 	if err != nil {

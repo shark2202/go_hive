@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive Senders / Sentinel 架构与交互序列</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:1080px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15.5px;margin:22px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:12px} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid>*{min-width:0}
+@media(max-width:900px){.g4,.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g4,.g3,.g2{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:24px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:19px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2;max-width:100%}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622} .pill.bad{color:var(--bad);border-color:#4d1c1c;background:#1a0f0f}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4;overflow-wrap:anywhere} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0;max-width:100%}
+figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+@media(max-width:900px){.tablewrap table{min-width:760px}}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Hive · Senders / Sentinel</div><h1>Senders / Sentinel <span>架构 · 交互序列 · 生命周期</span></h1>
+<p class="lede">一份可复用的架构说明：Senders 如何从模型调用走到 SMTP/云端投递，Sentinel 如何从 park 决策走到通知与回复唤醒。覆盖两侧（Python 1.0.15 / Go 1.0.27-go.1）的配置、状态文件、交互序列与当前缺口。</p>
+<div class="meta"><span>核对时间：<b>2026-11-25</b></span><span>仓库 HEAD：<b>f293fa108</b></span><span>Python：<b>aden-tools/aden-hive 1.0.15</b></span><span>协议/接口：<b>senders tool · sentinel_setup · Inbox REST</b></span><span>范围：<b>架构 / 序列 / 生命周期</b></span></div>
+<div class="toc"><a href="#s00">三分法</a><a href="#s01">Senders 架构</a><a href="#s02">Senders 序列</a><a href="#s03">Sentinel 架构</a><a href="#s04">Sentinel 出站</a><a href="#s05">Sentinel 入站</a><a href="#s06">session_id 语义</a><a href="#s07">thread 锚点</a><a href="#s08">long-poll</a><a href="#s09">配置与生命周期</a><a href="#s10">缺口</a><a href="#s11">代码索引</a></div></header>
+
+<section id="s00"><h2><span class="num">00</span>三分法：单向 / 持续监督 / 连续对话</h2>
+<div class="grid g3">
+<div class="card"><div class="k">Senders</div><div class="v">单向请求/响应</div><div class="d">调用 → 发送 → 返回；不订阅回信</div></div>
+<div class="card"><div class="k">Sentinel</div><div class="v">事件驱动的持久监督</div><div class="d">park → nudge/escalate → 等回复 → resume；多轮、跨重启</div></div>
+<div class="card"><div class="k">Channel</div><div class="v">长连接双向对话</div><div class="d">open → subscribe → send/output → fork → idle</div></div>
+</div>
+<div class="callout info"><b>连续性光谱：</b>Senders「发出去就完事」 → Sentinel「每次停车判断一次，但监督关系长期存在」 → Channel「一直连着聊」。Sentinel 不是 one-shot；同一 session 同时只有一条 open escalation，但可以多轮 nudge/heartbeat/reply/reset。</div>
+</section>
+
+<section id="s01"><h2><span class="num">01</span>Senders 架构</h2>
+<h3>Go（本地 SMTP 版）</h3>
+<figure class="diagram"><pre>
+LLM
+ │ senders(action, params)          ← 1 个 grouped 工具，9 个 action
+ ▼
+internal/senders.Engine
+ ├─ Store            $HIVE_HOME/senders/senders.json       发送器池
+ ├─ CursorStore      $HIVE_HOME/senders/usage.json         轮换游标 + 当日用量
+ ├─ SendLog          $HIVE_HOME/senders/sends.json         reserve/complete/幂等/历史
+ ├─ SuppressionStore $HIVE_HOME/senders/suppressions.json  do-not-contact
+ ├─ BodyResolver     text ↔ html / legacy html_content
+ └─ Mailer           SMTP（STARTTLS 587 / implicit TLS 465）
+        │
+        ▼
+    目标邮箱
+</pre><figcaption>图 1：Go 的本地发送器引擎。</figcaption></figure>
+<h3>Python（云端版）</h3>
+<figure class="diagram"><pre>
+9 个 MCP 工具
+ │
+ ├─ get_registry() ──► Aden cloud /v1/senders/runtime（60s TTL）
+ ├─ providers.send_one ──► Gmail/HubSpot OAuth、SendGrid/Mailjet API，或 SMTP
+ ├─ sendlog.reserve/complete ──► 云端事务（团队级配额）；本地兜底
+ ├─ rotation.pick ──► 本地 cursor + 云端 usage
+ ├─ threads.record_send ──► threads.json（Message-ID token → colony）
+ └─ setup.setup_sender ──► 云端创建 + credential/verified；否则 hive:// 深链
+</pre><figcaption>图 2：上游云端发送器池与投递路径。</figcaption></figure>
+<div class="tablewrap"><table><colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup><thead><tr><th>层</th><th>Python</th><th>Go</th></tr></thead><tbody>
+<tr><td>发送器池</td><td>Aden cloud（60s TTL）</td><td>本地 <code>senders.json</code></td></tr>
+<tr><td>投递</td><td>云端 Gmail/HubSpot/SendGrid/Mailjet + SMTP</td><td>仅 SMTP</td></tr>
+<tr><td>配额</td><td>云端事务，团队级</td><td>本地，设备级</td></tr>
+<tr><td>回复线程</td><td><code>threads.json</code> + Message-ID token</td><td>仅 <code>sends.json</code> 行内 token</td></tr>
+<tr><td>工具形态</td><td>9 个独立工具</td><td>1 个 grouped 工具（9 actions）</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s02"><h2><span class="num">02</span>Senders 交互序列</h2>
+<h3>2.1 单封发送</h3>
+<figure class="diagram"><pre>
+send_from_sender{sender, to_email, subject, html/text, colony_id}
+  → 解析 sender（id/name）
+  → 解析 body（html ↔ text；legacy html_content）
+  → trackable = sender.can_receive && colony_id
+       └─ true：mint Message-ID + conversation token
+  → reserve：
+       suppression 命中 → allowed=false
+       幂等键重复      → duplicate=true
+       达到 daily_limit → denied_because=daily_limit
+  → deliver（Go: SMTP；Python: 云端 connector / SMTP）
+  → complete(send_id, status, provider_message_id, error)
+  → trackable → 记录线程；返回 conversation token
+  → 返回 {success, provider, id, remaining_today, conversation?}
+</pre><figcaption>图 3：单封发送；reserve 先于投递，失败释放配额。</figcaption></figure>
+
+<h3>2.2 批量 campaign</h3>
+<figure class="diagram"><pre>
+send_campaign{recipients, pool?, tags?, policy?, ...}
+  → 解析 recipients
+  → candidate_pool（启用且未达日限）
+  → for each recipient:
+       reserve（抑制/重复/日限，逐个重查）
+       pick sender（round_robin / weighted / least_used）
+       deliver → complete
+  → 无可用发送器时停止并报告
+  → 返回 {sent, failed, tracked, skipped, ...}
+</pre><figcaption>图 4：批量发送逐收件人重查所有守卫，不跳过配额。</figcaption></figure>
+
+<h3>2.3 设置 / 选择</h3>
+<figure class="diagram"><pre>
+setup_email_sender{provider, from_email, ...}
+  → normalize_provider
+  ├─ SMTP：host + password → 保存；IMAP 推断 → can_receive=true
+  ├─ Go ESP/OAuth：needs_user + setup_url
+  └─ Python 云端：创建 + credential/verified 检查，或 needs_user
+
+pick_sender{pool?, tags?, policy?}
+  → usage_today（Python 云端；Go 本地）
+  → eligible（enabled && usage < daily_limit）
+  → least_used / weighted / round_robin
+  → 返回 sender + remaining_today（不发送）
+</pre><figcaption>图 5：设置与选择。</figcaption></figure>
+</section>
+
+<section id="s03"><h2><span class="num">03</span>Sentinel 架构</h2>
+<figure class="diagram"><pre>
+              ┌──────────── AgentLoop / ChatRuntime ────────────┐
+              │ queen park（turn_done / ask_user / llm_error）   │
+              │ ReminderHub(IDLE_TICK) → EscalationSource       │
+              └───────────────────────┬─────────────────────────┘
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│ EscalationSource                                                        │
+│  gates：queen + colony + sentinel_enabled + idle budget                  │
+│  ParkContext：goal / tasks / last msg / user msg / questions / errors /  │
+│               running workers                                            │
+│  decide：blocker / heartbeat / done / progress                          │
+│  report：progress → Reminder（唤醒 loop）；其他 → OnEscalate + held      │
+└───────────────────────────────┬─────────────────────────────────────────┘
+                                │ payload{esc_id, colony, session, token, kind,
+                                │         question, channel, target}
+                                ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│ SentinelManager                                                         │
+│  enqueue → drain                                                        │
+│  1. 写 colonies/&lt;id&gt;/escalations/&lt;esc&gt;.json（open）                       │
+│  2. token → (colony, escalation) 索引                                    │
+│  3. 同 session 旧 open → resolved_by=superseded                          │
+│  4. Notifier.Send（telegram / slack / hive）                             │
+│  5. 首个线程 anchor → notifications.json.thread                           │
+└───────────────┬────────────────────────────────────┬────────────────────┘
+                ▼                                    ▼
+        Notifier（HTTP）                     Inbound listeners（outbound）
+        ├─ Telegram sendMessage              ├─ Telegram getUpdates
+        ├─ Slack chat.postMessage            ├─ Slack Socket Mode（⚠ Go 无 dialer）
+        └─ Hive POST /v1/inbox/messages      └─ Hive SSE /v1/inbox/runtime/stream
+                                                    │
+                                                    ▼
+                                             Manager.OnInbound
+                                             ├─ token → record
+                                             ├─ 唯一 open / thread 回退
+                                             ├─ allowlist
+                                             ├─ StripRef
+                                             ├─ live session → inject(client_input=true)
+                                             └─ resolve record + 删 token
+</pre><figcaption>图 6：Sentinel 总览。出站 push；入站靠 outbound 长连接/长轮询。</figcaption></figure>
+
+<h3>3.1 辅助组件</h3>
+<div class="tablewrap"><table><colgroup><col style="width:28%"><col style="width:72%"></colgroup><thead><tr><th>组件</th><th>职责</th></tr></thead><tbody>
+<tr><td><code>Store</code></td><td><code>notifications.json</code> + <code>escalations/*.json</code></td></tr>
+<tr><td><code>TokenManager</code></td><td><code>sentinel_secret</code>；HMAC(escalation_id) → 16 字符</td></tr>
+<tr><td><code>RuntimeIdentity</code></td><td><code>runtime_id</code> / kind；Hive Inbox 路由键</td></tr>
+<tr><td><code>Classifier</code></td><td>一次性 LLM：<code>continue</code> / <code>needs_human</code> / <code>done</code></td></tr>
+<tr><td><code>Logging</code></td><td><code>HIVE_SENTINEL_LOG</code> → <code>logs/sentinel.log</code></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s04"><h2><span class="num">04</span>Sentinel 出站序列（park → 通知）</h2>
+<figure class="diagram"><pre>
+AgentLoop park
+  → ReminderHub(IDLE_TICK)
+  → EscalationSource.Render
+      ├─ idle &lt; budget → 等下一 tick
+      ├─ 无 goal 且无 open tasks → 不做
+      ├─ classifier：
+      │    continue    → progress
+      │    needs_human → blocker
+      │    done        → done
+      │    errored     → 不动作（不 nudge）
+      └─ report：
+           progress → Reminder → loop 继续
+           blocker/heartbeat/done → EnqueueEscalation → held
+  → Manager.drain
+      → 写 record
+      → 索引 token
+      → Notifier.Send
+      → 成功：线程 anchor 回写
+      → 失败：record 仍 open，日志告警
+</pre><figcaption>图 7：逃逸决策与投递。progress 唤醒；其余保持 park。</figcaption></figure>
+</section>
+
+<section id="s05"><h2><span class="num">05</span>Sentinel 入站序列（回复 → 唤醒）</h2>
+<figure class="diagram"><pre>
+Telegram/Slack/Hive 入站
+  → Listener 解析（sender / text / thread / chat）
+  → Manager.OnInbound
+      ├─ ResolveRecord：token → 唯一 open → thread anchor
+      ├─ allowlist 校验
+      ├─ reply = StripRef(text)
+      ├─ Resume：
+      │    ├─ live session → QueenNode.InjectEvent(reply, client_input=true)
+      │    └─ cold session → Python cold restore / Go 返回不支持
+      └─ 成功：resolve record + 删 token
+  → ChatRuntime.InjectEvent
+      └─ client_input=true → Deliver → enqueueTurn
+  → runTurn：
+      ├─ clear pending questions / credential form / colony pivot
+      ├─ idleSource.Reset()
+      ├─ sentinelSource.Reset()
+      ├─ Manager.OnLocalResume（幂等清账）
+      └─ AgentLoop 以 reply 作为 user message 跑新 turn
+</pre><figcaption>图 8：入站不是“恢复旧 turn”，而是把回复作为新的 user message 注入同一 session。</figcaption></figure>
+
+<h3>5.1 三种 listener</h3>
+<div class="tablewrap"><table><colgroup><col style="width:16%"><col style="width:24%"><col style="width:60%"></colgroup><thead><tr><th>通道</th><th>传输</th><th>入站解析</th></tr></thead><tbody>
+<tr><td>Telegram</td><td>getUpdates 长轮询（30s hold；客户端 45s）</td><td>chat/sender/text；<code>reply_to_message.message_id</code>；text gate 之前记录 recent chat</td></tr>
+<tr><td>Slack</td><td>Socket Mode WebSocket</td><td>ack envelope；只处理 <code>events_api/message</code>；忽略 bot/subtype；<code>thread_ts or ts</code></td></tr>
+<tr><td>Hive Inbox</td><td>SSE <code>/v1/inbox/runtime/stream</code></td><td><code>event: reply</code>；<code>correlation_token</code> + <code>text</code>；包成 <code>(ref: token) text</code></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s06"><h2><span class="num">06</span>出站是否携带 session_id</h2>
+<div class="tablewrap"><table><colgroup><col style="width:34%"><col style="width:14%"><col style="width:52%"></colgroup><thead><tr><th>出站面</th><th>带 session_id？</th><th>实际字段</th></tr></thead><tbody>
+<tr><td>Channel → 插件 <code>output</code></td><td><span class="pill ok">是</span></td><td><code>subscription_id, session_id, kind, text, questions, files, seq</code></td></tr>
+<tr><td>Sentinel → 内部 payload / record</td><td><span class="pill ok">是</span></td><td><code>escalation_id, colony_id, session_id, correlation_token, park_reason, kind, ...</code></td></tr>
+<tr><td>Sentinel → Hive Inbox</td><td><span class="pill ok">是</span></td><td>POST <code>/v1/inbox/messages</code> 的 <code>session_id</code></td></tr>
+<tr><td>Sentinel → Telegram</td><td><span class="pill bad">否</span></td><td><code>chat_id, text, reply_to_message_id</code></td></tr>
+<tr><td>Sentinel → Slack</td><td><span class="pill bad">否</span></td><td><code>channel, text, thread_ts</code></td></tr>
+<tr><td>Senders → 邮件</td><td><span class="pill bad">否</span></td><td><code>colony_id</code>（可选）、<code>conversation_token</code>/Message-ID、收发件人/主题</td></tr>
+</tbody></table></div>
+<div class="callout"><b>原因：</b>session_id 是内部路由/持久化键，不是平台可见身份。Sentinel 留在本地 record 和账号内 Hive Inbox；Telegram/Slack 只给 token/thread；Senders 用随机 conversation token，避免向陌生人泄露工作区结构。</div>
+</section>
+
+<section id="s07"><h2><span class="num">07</span>thread 锚点 vs 断点 id</h2>
+<div class="tablewrap"><table><colgroup><col style="width:20%"><col style="width:38%"><col style="width:42%"></colgroup><thead><tr><th>对比项</th><th><code>reply_to_message_id</code> / <code>thread_ts</code></th><th>真正的断点/续跑 id</th></tr></thead><tbody>
+<tr><td>指向</td><td>平台上的消息/线程</td><td>session 或执行检查点</td></tr>
+<tr><td>作用域</td><td>Telegram 每 chat；Slack 每 channel</td><td><code>session_id</code> 定位会话树</td></tr>
+<tr><td>含状态</td><td>否</td><td>是：<code>state.json</code> / <code>parts</code> / <code>cursor.json</code> / <code>checkpoints</code></td></tr>
+<tr><td>单独恢复</td><td>否；还要 escalation record 的 <code>session_id</code></td><td>是</td></tr>
+<tr><td>权威性</td><td>弱回退键（token 缺失/唯一 open 时才用）</td><td>权威键</td></tr>
+</tbody></table></div>
+<div class="callout info"><b>Sentinel 入站优先级：</b><code>(ref: token)</code> → 该 channel 唯一 open → thread 锚点匹配 → 丢弃。thread 锚点只参与第 3 步。</div>
+</section>
+
+<section id="s08"><h2><span class="num">08</span>Sentinel 是否 long-poll</h2>
+<div class="tablewrap"><table><colgroup><col style="width:26%"><col style="width:26%"><col style="width:48%"></colgroup><thead><tr><th>组件</th><th>形态</th><th>是否 long-poll</th></tr></thead><tbody>
+<tr><td>Telegram 入站</td><td>getUpdates，30s hold</td><td><span class="pill ok">是</span></td></tr>
+<tr><td>Slack 入站</td><td>Socket Mode WebSocket</td><td><span class="pill bad">否</span> 长连接推送</td></tr>
+<tr><td>Hive Inbox 入站</td><td>SSE</td><td><span class="pill bad">否</span> 长连接流</td></tr>
+<tr><td>Sentinel 通知</td><td>HTTP POST</td><td><span class="pill bad">否</span> push</td></tr>
+<tr><td>决策触发</td><td>ReminderHub IDLE_TICK（5–60s）</td><td><span class="pill bad">否</span> 进程内 tick</td></tr>
+<tr><td>投递队列</td><td>内存队列 + wake</td><td><span class="pill bad">否</span></td></tr>
+</tbody></table></div>
+<div class="callout"><b>方向：</b>Sentinel 主动连平台去收信，不是平台来连 Sentinel；因此不需要公网入口/NAT 穿透。整体是“事件驱动 + 持久 escalation 状态机 + outbound 推送/收信”，不是 client long-poll 架构。</div>
+</section>
+
+<section id="s09"><h2><span class="num">09</span>配置与生命周期</h2>
+<div class="tablewrap"><table><colgroup><col style="width:24%"><col style="width:30%"><col style="width:46%"></colgroup><thead><tr><th>数据</th><th>位置</th><th>说明</th></tr></thead><tbody>
+<tr><td>全局调参</td><td><code>configuration.json</code> → <code>sentinel</code></td><td><code>classify_after_seconds</code> / <code>max_nudges_before_escalate</code> / <code>escalate_when_ui_attached</code></td></tr>
+<tr><td>每 colony 配置</td><td><code>colonies/&lt;id&gt;/notifications.json</code></td><td><code>sentinel_enabled</code> / <code>channel</code> / <code>target</code> / <code>allowlist</code> / <code>thread</code> / <code>classify_after_seconds</code></td></tr>
+<tr><td>Escalation 记录</td><td><code>colonies/&lt;id&gt;/escalations/&lt;id&gt;.json</code></td><td>状态，不是配置；跨重启保留</td></tr>
+<tr><td>令牌</td><td>加密凭据库</td><td><code>telegram</code> / <code>slack</code> / <code>slack_app</code></td></tr>
+<tr><td>HMAC 密钥</td><td><code>$HIVE_HOME/sentinel_secret</code></td><td>0600；生成/校验 <code>(ref: token)</code></td></tr>
+<tr><td>运行时身份</td><td><code>$HIVE_HOME/runtime_id</code></td><td>Hive Inbox 路由键</td></tr>
+<tr><td>日志</td><td><code>logs/sentinel.log</code></td><td><code>HIVE_SENTINEL_LOG</code> 开启时</td></tr>
+</tbody></table></div>
+<div class="callout info"><b>热加载：</b>全局调参与 <code>notifications.json</code> 在每次决策/渲染时重新读；保存配置后 <code>refresh_listeners()</code> 热启 listener。token 变更仍走 store→env 桥或重启。原子写 0600；<code>notifications.json</code> 合并保留 <code>thread</code> 与未知键。</div>
+</section>
+
+<section id="s10"><h2><span class="num">10</span>一致性与当前缺口</h2>
+<h3>10.1 Senders</h3>
+<div class="tablewrap"><table><colgroup><col style="width:8%"><col style="width:10%"><col style="width:82%"></colgroup><thead><tr><th>#</th><th>级别</th><th>差异</th></tr></thead><tbody>
+<tr><td>S1</td><td><span class="pill warn">中高</span></td><td>Go 无云端发送器池；不能同步团队发送器</td></tr>
+<tr><td>S2</td><td><span class="pill warn">中高</span></td><td>Go 仅 SMTP；Gmail/HubSpot OAuth、SendGrid/Mailjet API 返回 <code>needs_user</code></td></tr>
+<tr><td>S3</td><td><span class="pill warn">中</span></td><td>配额：Python 团队级云事务 vs Go 设备级本地计数</td></tr>
+<tr><td>S4</td><td><span class="pill warn">中</span></td><td>无云时有 daily_limit：Python fail-closed vs Go 本地允许</td></tr>
+<tr><td>S5</td><td><span class="pill warn">中</span></td><td>Go 无 <code>threads.json</code> / <code>record_reply</code>；回复路由持久层缺</td></tr>
+<tr><td>S6</td><td><span class="pill info">中低</span></td><td>Python 9 个独立工具 vs Go 1 个 grouped 工具；flat 面是否暴露待活会话验证</td></tr>
+<tr><td>S7</td><td><span class="pill info">低</span></td><td>无云端 <code>credential_valid</code>/<code>from_verified</code>/OAuth 绑定</td></tr>
+</tbody></table></div>
+
+<h3>10.2 Sentinel</h3>
+<div class="tablewrap"><table><colgroup><col style="width:8%"><col style="width:10%"><col style="width:82%"></colgroup><thead><tr><th>#</th><th>级别</th><th>差异</th></tr></thead><tbody>
+<tr><td>N1</td><td><span class="pill bad">高</span></td><td><b>Slack Socket Mode 入站未接线</b>：<code>DefaultListenerFactory</code> 传 <code>Dialer: nil</code>，全仓无生产 <code>SocketDialer</code>；Slack 只能出站</td></tr>
+<tr><td>N2</td><td><span class="pill bad">高/中</span></td><td><b>冷会话回复无法 resume</b>：Go <code>CreateSession</code> 返回 <code>ErrSentinelColdRestoreUnsupported</code></td></tr>
+<tr><td>N3</td><td><span class="pill info">低</span></td><td>日志文件只有时间戳，缺 <code>[LEVEL]</code> / logger 名</td></tr>
+<tr><td>N4</td><td><span class="pill info">低/待验</span></td><td>manager notifier 默认 env-only；靠启动 <code>SyncCredentialEnv</code> + store→env 桥</td></tr>
+<tr><td>N5</td><td><span class="pill warn">验证</span></td><td>真实 Telegram/Slack/Inbox 投递未验证；无真实多机</td></tr>
+<tr><td>N6</td><td><span class="pill info">低</span></td><td>注入 clock、日志字段、Render 持锁跨分类器调用等小项</td></tr>
+</tbody></table></div>
+<div class="callout bad"><b>结论：</b>Sentinel 的配置、决策、分类器、报告、存储、token、路由、工具一致；但 Slack 入站和冷恢复是会影响用户的实际缺口。Senders 本地 SMTP 子集一致，云/ESP/OAuth 是有意缺失。</div>
+</section>
+
+<section id="s11"><h2><span class="num">11</span>代码索引</h2>
+<div class="tablewrap"><table><colgroup><col style="width:26%"><col style="width:74%"></colgroup><thead><tr><th>主题</th><th>文件</th></tr></thead><tbody>
+<tr><td>Senders Go</td><td><code>internal/senders/{sender,store,rotation,sendlog,suppress,mailer,body,args,tool,engine}.go</code></td></tr>
+<tr><td>Senders Python</td><td><code>tools/src/aden_tools/senders/{registry,providers,rotation,sendlog,setup,threads}.py</code>、<code>tools/senders_tool/senders_tool.py</code></td></tr>
+<tr><td>Sentinel Go</td><td><code>internal/sentinel/{manager,classifier,escalation_source,listeners,notifier,runtime_identity,store,token,logging,sentinel_tool}.go</code></td></tr>
+<tr><td>Sentinel Python</td><td><code>core/framework/sentinel/{manager,classifier,escalation_source,listeners,notifier,runtime_identity,store,token}.py</code></td></tr>
+<tr><td>内核接缝</td><td><code>internal/server/{sentinel_runtime,adapters_sentinel,adapters_senders,routes_sentinel,routes_config,config_features}.go</code></td></tr>
+<tr><td>详细审计</td><td><code>go_hive/docs/reports/senders-sentinel-parity-20261125.md</code></td></tr>
+</tbody></table></div>
+</section>
+
+<footer>Hive · Senders / Sentinel Architecture · 2026-11-25 · 架构与序列说明；字段/行为以对应源码与 contracts 为准。</footer>
+</div></body></html>

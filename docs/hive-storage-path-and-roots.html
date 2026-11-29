@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIVE_STORAGE_PATH 与 Hive 路径根（cwd）参考</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121923; --panel2:#0f1620; --line:#233041;
+    --text:#e6edf3; --muted:#8b9bb0; --accent:#f0b429; --accent2:#58a6ff;
+    --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#0a0e13;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);
+       font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       overflow-wrap:anywhere}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:48px 28px 80px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:36px;line-height:1.2;margin:10px 0 12px;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .lede{color:var(--muted);max-width:880px;font-size:15.5px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:12.5px}
+  .meta b{color:var(--text);font-weight:600}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+  nav a{font-size:12.5px;border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:999px;color:var(--muted)}
+  nav a:hover{color:var(--text);border-color:#3a4b61;text-decoration:none}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:23px;margin:0 0 8px;letter-spacing:-.01em}
+  h2 .num{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:8px;font-size:15px}
+  h3{font-size:16px;margin:26px 0 8px;color:#cfdae6}
+  p{color:#c6d2df;margin:8px 0}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:-2px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}.wrap{padding:32px 18px 60px}h1{font-size:28px}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+  .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .card .v{font-size:21px;font-weight:700;margin-top:6px;letter-spacing:-.01em}
+  .card .d{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .card.hot{border-color:#4a3a12;background:linear-gradient(180deg,#1a160c,#121923)}
+  .card.hot .v{color:var(--accent)}
+  .card.info{border-color:#17324d;background:linear-gradient(180deg,#0d1826,#121923)}
+  .card.info .v{color:var(--accent2)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:14px 0}
+  table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word}
+  th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;background:var(--panel2)}
+  tr:hover td{background:#121a25}
+  code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  code{background:var(--code);border:1px solid #1e2937;border-radius:6px;padding:1px 5px;color:#d7e3f0;overflow-wrap:anywhere}
+  pre{background:var(--code);border:1px solid #1e2937;border-radius:12px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.6;max-width:100%}
+  pre code{background:none;border:0;padding:0}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13}
+  .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a}
+  .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f}
+  .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+  .callout{border-left:3px solid var(--accent);background:#161207;padding:12px 15px;border-radius:0 10px 10px 0;margin:16px 0;color:#e8d9b4}
+  .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7}
+  .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+  .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c9e9d1}
+  ul,ol{margin:8px 0 8px 20px;padding:0} li{margin:5px 0;color:#c6d2df}
+  .small{font-size:12px;color:var(--muted)}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}
+  figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0}
+  figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+  @media(max-width:560px){table{font-size:12.5px}th,td{padding:8px 7px}}
+  @media(max-width:560px){nav a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+  @media(max-width:820px){.tablewrap table{min-width:760px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Hive · Storage Roots · Reference</div>
+  <h1>HIVE_STORAGE_PATH 与 <span>路径根（cwd）</span></h1>
+  <p class="lede">
+    Hive 里没有统一的 cwd；只有多个“根”和一个按会话注入的 <code>session_cwd</code>。
+    <code>HIVE_STORAGE_PATH</code> 是这些根传递到子进程的<b>落盘约定</b>，不是用户配置，也不是沙盒。
+    本页把“有哪些根、谁读写、什么时候生效”讲清楚，作为后续 workspace 绑定与排障的复用资料。
+  </p>
+  <div class="meta">
+    <span>依据：<b>core/framework · tools/src · go_hive/internal</b> 与 <code>contracts/env-vars.json</code></span>
+    <span>撰写：<b>2026-11-27</b></span>
+    <span>性质：<b>路径/环境变量参考（未改代码）</b></span>
+  </div>
+  <nav>
+    <a href="#summary">00 速览</a>
+    <a href="#roots">01 五个核心根</a>
+    <a href="#derived">02 派生根与适配器</a>
+    <a href="#storage-path">03 HIVE_STORAGE_PATH</a>
+    <a href="#effective">04 谁读谁生效</a>
+    <a href="#order">05 解析优先级</a>
+    <a href="#gaps">06 已知不一致</a>
+    <a href="#workspace">07 workspace 绑定</a>
+    <a href="#evidence">08 证据索引</a>
+  </nav>
+</header>
+
+<!-- ============================================================ -->
+<section id="summary">
+  <h2><span class="num">00</span>速览</h2>
+  <div class="grid g4">
+    <div class="card hot">
+      <div class="k">核心根</div>
+      <div class="v">5 类</div>
+      <div class="d">serve cwd / session cwd / queen 系 / colony dir / worker dir</div>
+    </div>
+    <div class="card info">
+      <div class="k">HIVE_STORAGE_PATH</div>
+      <div class="v">env</div>
+      <div class="d">框架按会话注入给 MCP 子进程；值 = <code>session_cwd</code></div>
+    </div>
+    <div class="card">
+      <div class="k">谁生效</div>
+      <div class="v">读它的程序</div>
+      <div class="d">环境变量只是字符串；不读它的工具完全不受影响</div>
+    </div>
+    <div class="card">
+      <div class="k">沙盒</div>
+      <div class="v">不是</div>
+      <div class="d">终端无路径限制；只有 Go in-process fileops 有 root 约束</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>一句话：</b><code>HIVE_STORAGE_PATH</code> 是“会话存储根”的传递通道。
+    Hive 把 <code>session_cwd</code> 注入到声明了 <code>env</code> 的 MCP 子进程；
+    工具用它把附件、截图、抓取产物写到 <code>&lt;HIVE_STORAGE_PATH&gt;/data</code>。
+    它不是 <code>HIVE_HOME</code>，不是进程 cwd，也不是安全边界。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="roots">
+  <h2><span class="num">01</span>五个核心根</h2>
+
+  <figure class="diagram">
+<pre><code>HIVE_HOME (~/.hive)                     ← 全局状态根，不是 cwd
+├── queens/&lt;q&gt;/                        ← queen home
+│   ├── profile.yaml / skills/ / tools.json
+│   └── sessions/&lt;sid&gt;/                ← queen session dir
+│       ├── conversations/ / data/ / logs/
+│       ├── meta.json / tasks.json / events.jsonl
+│       └── （Queen 聊天的 session_cwd）
+├── memories/agents/queens/&lt;q&gt;/        ← queen memory
+└── colonies/&lt;name&gt;/                   ← colony dir（共享根，也是 cwd 根）
+    ├── tracker/tracker.db
+    ├── workers/&lt;id&gt;/                  ← worker dir
+    │   ├── conversations/parts/
+    │   └── meta.json / tasks.json / result.json
+    ├── queens/&lt;q&gt;/sessions/&lt;sid&gt;/     ← colony queen session dir
+    ├── playbooks/ / runs/ / skills/ / data/
+    └── triggers.json / metadata.json / worker.json</code></pre>
+    <figcaption>另有 serve cwd：启动 <code>hive serve</code> / <code>hive</code> 的进程目录，是多个兜底路径的锚点。</figcaption>
+  </figure>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:16%">根</th><th style="width:30%">实际路径</th><th style="width:16%">是不是 cwd</th><th style="width:38%">谁在用</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>HIVE_HOME</b></td>
+          <td><code>~/.hive</code>（<code>HIVE_HOME</code> 可覆盖）</td>
+          <td><span class="pill bad">不是</span></td>
+          <td>skills、credentials、memories/global、mcp_registry、agents、queens、colonies、tool-artifacts、logs、cache</td>
+        </tr>
+        <tr>
+          <td><b>serve cwd</b></td>
+          <td>启动 <code>hive serve</code> / <code>hive</code> 的进程目录（<code>os.Getwd()</code>）</td>
+          <td><span class="pill ok">是（进程 cwd）</span></td>
+          <td><code>.env</code>、前端资源、<code>hive skill --project-dir</code> 默认值、Go chat fileops 根、MCP 默认 cwd、playbook 子进程继承目录</td>
+        </tr>
+        <tr>
+          <td><b>session cwd</b></td>
+          <td>Queen 聊天：<code>~/.hive/queens/&lt;q&gt;/sessions/&lt;id&gt;</code><br>Worker：Python 是 <code>&lt;colony&gt;/workers/&lt;id&gt;</code>；Go 是 colony dir（不一致）</td>
+          <td><span class="pill ok">是（按会话注入）</span></td>
+          <td><code>terminal_exec</code> 默认 cwd、<code>attach_file</code> 第二候选、MCP 的 <code>HIVE_STORAGE_PATH</code></td>
+        </tr>
+        <tr>
+          <td><b>queen home</b></td>
+          <td><code>~/.hive/queens/&lt;q&gt;</code></td>
+          <td><span class="pill bad">不是</span></td>
+          <td><code>profile.yaml</code>、<code>skills/</code>、<code>skills_overrides.json</code>、<code>tools.json</code>、<code>write_skill(scope="queen")</code></td>
+        </tr>
+        <tr>
+          <td><b>colony dir</b></td>
+          <td><code>~/.hive/colonies/&lt;name&gt;</code></td>
+          <td><span class="pill warn">是（共享根）</span></td>
+          <td><code>tracker/</code>、<code>workers/</code>、<code>playbooks/</code>、<code>runs/</code>、<code>triggers.json</code>、<code>skills/</code>、<code>conversations/</code>；Go fileops / astgrep / LSP 根</td>
+        </tr>
+        <tr>
+          <td><b>worker dir</b></td>
+          <td><code>&lt;colony&gt;/workers/&lt;id&gt;</code></td>
+          <td><span class="pill warn">Python 是；Go 存储是</span></td>
+          <td><code>conversations/parts</code>、<code>meta/tasks/result</code>；Python 的 <code>session_cwd</code> / 终端默认 cwd</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout info">
+    <b>别把“home”当“cwd”。</b>
+    <code>HIVE_HOME</code>、queen home、queen memory 是身份/存储作用域；
+    只有 serve cwd 和 session cwd 是真正的“当前目录”，
+    colony dir / worker dir 则同时承担存储和 cwd 根。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="derived">
+  <h2><span class="num">02</span>派生根与外部适配器</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:30%">派生根</th><th style="width:34%">路径</th><th style="width:36%">用途</th></tr></thead>
+      <tbody>
+        <tr><td><b>queen memory</b></td><td><code>~/.hive/memories/agents/queens/&lt;q&gt;</code></td><td>memory notes、recall 索引、reflection、soul、timeline</td></tr>
+        <tr><td><b>queen session dir</b></td><td><code>~/.hive/queens/&lt;q&gt;/sessions/&lt;id&gt;</code></td><td>conversations、spillover <code>data/</code>、logs、meta/tasks/events；终端默认 cwd、MCP 存储</td></tr>
+        <tr><td><b>colony queen session dir</b></td><td><code>~/.hive/colonies/&lt;name&gt;/queens/&lt;q&gt;/sessions/&lt;id&gt;</code></td><td>colony 绑定的 queen 会话</td></tr>
+        <tr><td><b>colony data / conversations / seed</b></td><td><code>&lt;colony&gt;/data</code>、<code>conversations/</code>、<code>seed_conversation/</code></td><td>工具产物、overseer 会话、fork 种子</td></tr>
+        <tr><td><b>worker 子目录</b></td><td><code>&lt;worker&gt;/conversations/parts</code>、<code>_misc/&lt;id&gt;/tasks.json</code></td><td>对话分段、worker 私有 task list</td></tr>
+        <tr><td><b>全局子目录</b></td><td><code>&lt;HIVE_HOME&gt;/skills</code>、<code>credentials</code>、<code>memories/global</code>、<code>mcp_registry</code>、<code>agents</code>、<code>tool-artifacts</code>、<code>logs</code>、<code>cache</code></td><td>全局作用域</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>外部适配器自己的 cwd</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:32%">适配器</th><th style="width:38%">cwd</th><th style="width:30%">说明</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Code queen</td><td><code>HIVE_HOME/claude_code/&lt;id&gt;/workspace</code></td><td>配置里的 <code>cwd</code>；与 Hive queen 的 session cwd 无关</td></tr>
+        <tr><td>MCP server</td><td>每个 server 配置里的 <code>cwd</code></td><td>缺省回退 <code>cwd/tools</code> 或进程 cwd</td></tr>
+        <tr><td>Playbook 子进程</td><td>继承 serve cwd</td><td>Go 的 Python 子进程没有设置 <code>cmd.Dir</code>；Python 是进程内 exec</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="storage-path">
+  <h2><span class="num">03</span>HIVE_STORAGE_PATH 是什么</h2>
+
+  <div class="grid g2">
+    <div class="card info">
+      <div class="k">定义</div>
+      <div class="v">会话存储根</div>
+      <div class="d">值 = <code>session_cwd</code>；框架注入给 MCP 子进程，工具用它落盘。</div>
+    </div>
+    <div class="card">
+      <div class="k">不是什么</div>
+      <div class="v">不是配置/沙盒</div>
+      <div class="d">不在 <code>configuration.json</code> 里；不限制路径；不是 <code>HIVE_HOME</code>，不是进程 cwd。</div>
+    </div>
+  </div>
+
+  <h3>3.1 谁写它</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:16%">侧</th><th style="width:44%">位置</th><th style="width:40%">行为</th></tr></thead>
+      <tbody>
+        <tr><td>Python</td><td><code>core/framework/loader/tool_registry.py:1151-1152</code></td><td>把 <code>base_context["session_cwd"]</code> 合并进 MCP server 的 <code>env</code>，覆盖已有值</td></tr>
+        <tr><td>Python</td><td><code>core/framework/loader/agent_loader.py:1248</code></td><td>给每个 agent 的 MCP 子进程设 <code>HIVE_STORAGE_PATH = storage_path</code></td></tr>
+        <tr><td>Go</td><td><code>internal/tools/mcp_registry.go:717-718</code></td><td>同样从 <code>baseContext["session_cwd"]</code> 注入到 MCP 配置的 <code>env</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <b>注入是有条件的。</b>
+    Go 只在工具 schema 声明了 <code>env</code> 时才合并
+    （<code>if _, declaresEnv := toolParams["env"]; declaresEnv</code>）。
+    没声明 <code>env</code> 的工具不会收到这个变量。
+  </div>
+
+  <h3>3.2 谁读它</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:34%">消费者</th><th style="width:66%">用法</th></tr></thead>
+      <tbody>
+        <tr><td><code>attach_file</code></td><td>候选根：绝对 → <code>session_cwd</code> → <code>$HIVE_STORAGE_PATH</code> → 进程 cwd（<code>attach_file.go:104-125</code>）</td></tr>
+        <tr><td><code>image_gen</code></td><td><code>&lt;HIVE_STORAGE_PATH&gt;/data</code> 作为产物目录（<code>image_gen_tool.py:92</code>）</td></tr>
+        <tr><td><code>web_scrape</code></td><td><code>&lt;HIVE_STORAGE_PATH&gt;/data</code>（<code>web_scrape_tool.py:49</code>）</td></tr>
+        <tr><td>浏览器 artifacts</td><td><code>&lt;HIVE_STORAGE_PATH&gt;/data</code> 优先，其次 <code>HIVE_HOME/tool-artifacts</code>，再次 <code>~/.hive/tool-artifacts</code>（<code>gcu/browser/tools/inspection.py:45</code>；Go <code>browser_cli_artifacts.go:35</code>）</td></tr>
+        <tr><td>Go batch3 工具</td><td>同上三级顺序（<code>batch3_shared.go:50-60</code>）</td></tr>
+        <tr><td>外部 MCP server</td><td>只有它自己读取 <code>env</code> 时才有效</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>典型落盘约定：</p>
+  <pre><code>&lt;HIVE_STORAGE_PATH&gt;/data/attachments/X.pdf
+&lt;HIVE_STORAGE_PATH&gt;/data/browser_html_*.html
+&lt;HIVE_STORAGE_PATH&gt;/data/scrape_*.txt
+&lt;HIVE_STORAGE_PATH&gt;/data/image_*.png</code></pre>
+
+  <p class="small">契约登记：<code>go_hive/contracts/env-vars.json</code> 中 <code>HIVE_STORAGE_PATH</code> 的
+    <code>audit_membership = common</code>，<code>status = parse_differs</code>
+    （Python 直接读 string；Go 经 helper/string）。这是解析方式差异，不是行为差异。</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="effective">
+  <h2><span class="num">04</span>谁读谁生效</h2>
+
+  <div class="callout bad">
+    <b>环境变量本身不会产生任何效果。</b>
+    设置它只是往进程环境里放一个字符串；必须有程序主动读取，才有意义。
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:26%">生效方式</th><th style="width:44%">说明</th><th style="width:30%">例子</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>程序自己读 env</b></td>
+          <td>工具代码里 <code>os.Getenv</code> / <code>os.environ.get</code></td>
+          <td><code>attach_file</code>、<code>image_gen</code>、<code>web_scrape</code>、浏览器 artifacts</td>
+        </tr>
+        <tr>
+          <td><b>Hive 注入给 MCP 子进程</b></td>
+          <td>框架把 <code>session_cwd</code> 写进 MCP server 的 <code>env</code>；MCP 进程及其子进程才看得到</td>
+          <td><code>mcp_registry.go:700-720</code>；<code>tool_registry.py:1140-1155</code></td>
+        </tr>
+        <tr>
+          <td><b>进程继承</b></td>
+          <td>子进程继承父进程环境；父进程没有，子进程就没有</td>
+          <td>终端命令默认继承 hive 进程的 env</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.1 进程内工具不一定靠 env</h3>
+  <p>
+    很多 Go 工具直接接收 <code>storage_path</code> / <code>session_cwd</code> 上下文参数，
+    环境变量只是 fallback。例如 <code>attach_file</code> 的入参里有 <code>storage_path</code>，
+    只有它为空时才去读 <code>HIVE_STORAGE_PATH</code>（<code>attach_file.go:104-125</code>）。
+  </p>
+
+  <h3>4.2 终端命令不会自动拿到每会话值</h3>
+  <div class="callout warn">
+    <code>terminal_exec</code> 只把 <code>session_cwd</code> 当作 <b>cwd</b>，
+    env 是 <code>os.Environ()</code> + 调用方覆盖（<code>terminal_guard.go:126</code>、<code>exec.go:292</code>），
+    <b>没有</b>注入 <code>HIVE_STORAGE_PATH</code>。
+    Python <code>terminal_tools</code> 同理（<code>exec.py:156,188,195</code>）。
+    所以在终端里 <code>echo $HIVE_STORAGE_PATH</code> 通常是空的。
+  </div>
+
+  <h3>4.3 用户自己 export 呢</h3>
+  <ul>
+    <li>对 <b>MCP 子进程</b>：Hive 会按会话覆盖；用户全局值只在 <code>session_cwd</code> 缺失时兜底。</li>
+    <li>对 <b>终端子进程</b>：继承你 export 的值，但没有每会话区分。</li>
+    <li>对 <b>不读 env 的外部程序</b>：完全无效。</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="order">
+  <h2><span class="num">05</span>解析优先级</h2>
+
+  <h3>5.1 附件/文件解析</h3>
+  <pre><code>绝对路径
+→ session_cwd / 调用方工作目录
+→ $HIVE_STORAGE_PATH（或注入的 storage_path）
+→ 进程 cwd</code></pre>
+
+  <h3>5.2 产物目录（image/scrape/browser/batch3）</h3>
+  <pre><code>&lt;HIVE_STORAGE_PATH&gt;/data      per-agent session data dir
+→ &lt;HIVE_HOME&gt;/tool-artifacts   shared install dir
+→ ~/.hive/tool-artifacts       OSS default</code></pre>
+
+  <p class="small">
+    前两级都做 <code>~</code> 展开；框架注入的是绝对路径，手工运行时也允许 <code>~/…</code>。
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<section id="gaps">
+  <h2><span class="num">06</span>已知不一致与风险</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:5%">#</th><th style="width:34%">不一致</th><th style="width:61%">表现 / 影响</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><b>Go worker 的 session_cwd 是 colony dir</b></td>
+          <td>Python worker 是 <code>&lt;colony&gt;/workers/&lt;id&gt;</code>；Go 的 catalogue root 是 colony dir。两侧终端默认 cwd 不同。</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><b>Python fileops 内部锚点不一致</b></td>
+          <td><code>read_file/edit_file</code> 用 <code>session_cwd</code>；<code>write_file/search_files</code> 用注册时的 policy（serve cwd）。同一轮读写可能落到不同根。</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><b>Go 聊天 fileops 根 ≠ 代码搜索根</b></td>
+          <td>fileops root = serve cwd；<code>ast_grep</code>/LSP root = sessionDir。两者都不是用户项目目录。</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><b>session_cwd 与 HIVE_STORAGE_PATH 绑定</b></td>
+          <td>把 <code>session_cwd</code> 改成 workspace，会同时把附件/截图/抓取产物/MCP 落盘搬进项目目录。</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><b>Go Toolbox root 构造时固定</b></td>
+          <td><code>builtin.New(root)</code> 之后没有生产路径修改 root；会话中途切 workspace 需要新机制。</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><b>Playbook 相对路径根是 serve cwd</b></td>
+          <td>Go 的 Python 子进程未设置 <code>cmd.Dir</code>；脚本直接读写会落在启动目录。</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><b>write_safe_root 两侧“有接口、未配置”</b></td>
+          <td>生产没有额外写入上限；不要把它当成已启用的沙盒。</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><b>终端没有路径沙盒</b></td>
+          <td>绝对路径任意；命令守卫只拦浏览器/运行时进程的 kill 与 launch。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout info">
+    <b>沙盒矩阵一句话：</b>
+    只有 Go 的 in-process fileops 有 root 约束（拒绝逃逸 root 的绝对路径与 symlink）；
+    Python fileops 只有 deny list；终端两侧都没有路径沙盒；OS 级沙盒为 0。
+    这些根是<b>逻辑作用域</b>，不是安全边界。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="workspace">
+  <h2><span class="num">07</span>如果要做 workspace / project 绑定</h2>
+
+  <div class="callout bad">
+    <b>不要改 <code>session_cwd</code> 来实现 workspace。</b>
+    <code>session_cwd</code> 同时是 <code>HIVE_STORAGE_PATH</code>；改它会把附件、截图、抓取产物、MCP 落盘一起搬走。
+  </div>
+
+  <p>推荐原则：</p>
+  <ol>
+    <li>新增独立的 <code>workspace_root</code>；<b>workdir</b>（工作目录）与 <b>storage_path</b>（状态/附件）分离。</li>
+    <li>绑定是“默认目录与作用域”，不是安全边界；要限制路径需另加 allowed-roots 策略。</li>
+    <li>终端：新增 <code>workdir</code> CONTEXT_PARAM，优先于 <code>session_cwd</code>；绝对路径仍按现状放行。</li>
+    <li>Go fileops：<code>builtin.New(workspaceRoot)</code> 或 multi-root（workspace + colony storage）。</li>
+    <li>Python fileops：<code>register_file_tools(mcp, home=workspaceRoot, write_safe_root=workspaceRoot)</code>，同时修掉 read/edit 与 write/search 的锚点不一致。</li>
+    <li><code>ast_grep</code>/LSP：catalogue root 改为 workspaceRoot；LSP 的 <code>rootDir</code> 仍可覆盖。</li>
+    <li><code>attach_file</code>：项目文件从 workspace 找；附件继续从 <code>HIVE_STORAGE_PATH</code> 找，只在前面插入 workspace。</li>
+    <li>MCP：<code>HIVE_STORAGE_PATH</code> 保持 session/colony 存储；不要把 workspace 注入成 storage。</li>
+    <li>Playbook：需要读 repo 时，Go 子进程设置 <code>cmd.Dir=workspaceRoot</code>；Python 进程内执行不要用 <code>os.chdir</code>（全局副作用）。</li>
+    <li>可移植性：绝对路径不要写进可 fork/clone 的 <code>metadata.json</code>；用 <code>project_id</code> + 本机 <code>~/.hive/projects.json</code> 映射。</li>
+  </ol>
+
+  <div class="callout ok">
+    Colony 绑定外部 workspace 合理；Queen 绑定项目作为身份不建议（queen 应保持跨项目身份）；
+    把 workspace 当存储根是坏设计；把绑定当沙盒不成立。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="evidence">
+  <h2><span class="num">08</span>证据索引与检索</h2>
+
+  <h3>8.1 注入与消费</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:46%">位置</th><th style="width:54%">说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>go_hive/internal/tools/mcp_registry.go:700-720</code></td><td>Go：声明 <code>env</code> 时把 <code>session_cwd</code> 注入 <code>HIVE_STORAGE_PATH</code></td></tr>
+        <tr><td><code>core/framework/loader/tool_registry.py:1140-1155</code></td><td>Python：MCP 配置 env 合并</td></tr>
+        <tr><td><code>core/framework/loader/agent_loader.py:1248</code></td><td>Python：agent MCP 子进程的 extra env</td></tr>
+        <tr><td><code>go_hive/internal/tools/integrations/attach_file.go:104-125</code></td><td>附件解析顺序 / env fallback</td></tr>
+        <tr><td><code>go_hive/internal/tools/integrations/batch3_shared.go:50-60</code></td><td>产物目录三级顺序</td></tr>
+        <tr><td><code>go_hive/internal/cli/browser_cli_artifacts.go:35</code></td><td>浏览器 artifacts 目录</td></tr>
+        <tr><td><code>tools/src/aden_tools/tools/image_gen_tool/image_gen_tool.py:92</code></td><td>图片产物</td></tr>
+        <tr><td><code>tools/src/aden_tools/tools/web_scrape_tool/web_scrape_tool.py:49</code></td><td>抓取产物</td></tr>
+        <tr><td><code>tools/src/gcu/browser/tools/inspection.py:45</code></td><td>浏览器截图/HTML 产物</td></tr>
+        <tr><td><code>go_hive/internal/tools/builtin/terminal_guard.go:126</code></td><td>终端 env = os.Environ + 调用方覆盖；无每会话注入</td></tr>
+        <tr><td><code>tools/src/terminal_tools/exec.py:156,188,195</code></td><td>Python 终端 env / cwd</td></tr>
+        <tr><td><code>go_hive/contracts/env-vars.json</code></td><td><code>HIVE_STORAGE_PATH</code>：common / parse_differs</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>8.2 检索命令</h3>
+  <pre><code># 所有 HIVE_STORAGE_PATH 引用
+rg -n "HIVE_STORAGE_PATH" core tools go_hive/go-hive/internal
+
+# 所有 session_cwd 引用
+rg -n "session_cwd|SessionCwd" core tools go_hive/go-hive/internal
+
+# 进程 cwd 引用
+rg -n "Path\.cwd\(\)|os\.getcwd\(\)|os\.Getwd\(\)|workDir\(\)" core tools go_hive/go-hive/internal
+
+# Queen / Colony / Worker 根
+rg -n "queen_dir|QueenDir|queen_memory_dir" core go_hive/go-hive/internal
+rg -n "colonyPath|COLONIES_DIR|ColonyDir" core go_hive/go-hive/internal
+rg -n "workerStorage|workers/&lt;id&gt;|StoragePath" go_hive/go-hive/internal/colony</code></pre>
+
+  <div class="callout">
+    <b>相关页面：</b>
+    <a href="cwd-root-inventory.html">cwd-root-inventory.html</a>（2026-11-25 的逐项路径/沙盒清单）、
+    <a href="internal-server-cli-package-split-review.md">子包化评估</a>、
+    <a href="plugins-and-mcp.md">MCP</a>。
+  </div>
+</section>
+
+<footer>
+  <div>本页是“路径根 + HIVE_STORAGE_PATH”的复用参考，不是契约冻结页；路径/沙盒语义变更时请同步更新。</div>
+  <div style="margin-top:8px">单文件静态文档，无外部依赖；代码行号以 2026-11-27 的仓库状态为准。</div>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive Webhook 与 set_trigger 设计综述（Python / Go 双实现）</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:1000px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:21px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:860px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header>
+<div class="eyebrow">Design Reference · 2026-11-25</div>
+<h1>Hive Webhook 与 <span>set_trigger</span> 设计综述</h1>
+<p class="lede">从<b>定义归属、工具契约、HTTP 接收、EventBus 分发、queen 注入、持久化恢复</b>六个层面，梳理 Hive（Python 上游）与 go_hive（Go 移植）的 webhook 触发器设计。所有结论均以代码为准，附文件与行号。</p>
+<div class="meta">
+<span>状态：<b>手写设计页 v1</b></span>
+<span>范围：<code>core/</code> + <code>go_hive/go-hive/</code></span>
+<span>配套：<a href="triggers-webhook.html">triggers-webhook.html</a>（字段级契约） · <a href="webhook-guide.html">webhook-guide.html</a>（使用手册） · <a href="timer-trigger-capabilities.html">timer-trigger-capabilities.html</a>（timer 能力与边界） · <a href="queen-worker-tools.html">queen-worker-tools.html</a>（worker 操作工具） · <a href="queen-lifecycle-tools.md">queen-lifecycle-tools.md</a></span>
+</div>
+<div class="toc">
+<a href="#s1">01 分层与归属</a><a href="#s2">02 数据模型</a><a href="#s3">03 set_trigger 契约</a><a href="#s4">04 webhook 运行时</a><a href="#s5">05 注入与消息</a><a href="#s6">06 生命周期</a><a href="#s7">07 实现映射</a><a href="#s8">08 差异与坑</a><a href="#s9">09 entry-point webhook</a><a href="#s10">10 验证清单</a>
+</div>
+</header>
+
+<section id="s1">
+<h2><span class="num">01</span>分层与归属：定义在 colony，运行时在会话</h2>
+<div class="callout info">
+<b>一句话设计：</b>trigger 定义落盘在 colony 的 <code>triggers.json</code>；HTTP server、timer、EventBus 订阅属于<b>会话进程</b>；两者靠 <code>enabled</code> 标志与会话加载时的 autostart 连接。<b>定义可跨会话复用，运行时不可共享。</b>
+</div>
+<pre>┌────────────────────────── colony（durable） ──────────────────────────┐
+│  &lt;colony&gt;/triggers.json                                                │
+│    [{ id, trigger_type, trigger_config, description, task,             │
+│       enabled, last_fired_at, next_due_at }]                           │
+└───────────────────────────────┬───────────────────────────────────────┘
+                                │ load / save / persist active
+┌────────────────────────── session（运行时） ──────────────────────────┐
+│  set_trigger (queen 工具)        REST /api/sessions/{sid}/triggers     │
+│            │                            │                              │
+│            └──────────┬─────────────────┘                              │
+│                       ▼                                                │
+│   TimerTask（asyncio task / goroutine）    WebhookServer（127.0.0.1）  │
+│                       │                            │                   │
+│                       │                    WEBHOOK_RECEIVED 事件        │
+│                       │                            │                   │
+│                       └──────────► TriggerEvent ◄──┘                   │
+│                                       │                                │
+│                                       ▼                                │
+│                         queen 会话队列（批量 drain 成一条 user 消息）    │
+│                                       │                                │
+│                                       ▼                                │
+│                            TRIGGER_FIRED 事件（UI 倒计时 / 徽标）        │
+└────────────────────────────────────────────────────────────────────────┘</pre>
+
+<h3>职责边界</h3>
+<div class="tablewrap"><table><tr><th>层</th><th>负责</th><th>不负责</th></tr>
+<tr><td>定义（triggers.json）</td><td>id、类型、配置、task、enabled、last/next 时间戳</td><td>不记录订阅 ID、端口、运行状态</td></tr>
+<tr><td>会话运行期</td><td>server 生命周期、路由表、timer、EventBus 订阅、fire 统计</td><td>不拥有定义；会话关闭即消失</td></tr>
+<tr><td>HTTP server</td><td>路由匹配、body 解析/限流、HMAC（可选）、回 202/4xx</td><td>不认识 queen，也不做任务调度</td></tr>
+<tr><td>EventBus</td><td>把 HTTP 请求转成 <code>webhook_received</code> 事件，按 <code>stream_id=trigger_id</code> 过滤</td><td>不做重试、去重、持久化</td></tr>
+<tr><td>queen 注入</td><td>colony/queen 门控、构造 <code>TriggerEvent</code>、队列与批量渲染</td><td>不决定触发时间</td></tr></table></div>
+<p class="sub">关键语义：webhook 事件到达时若 <code>session.colony_id</code> 为空（Python）/ <code>Session.ColonyID == ""</code>（Go），或 queen 节点不存在，事件<b>静默丢弃</b>——HTTP 仍回 202。202 只表示“事件已发布”，不表示任务成功。</p>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>数据模型与归属</h2>
+<div class="tablewrap"><table><tr><th>字段</th><th>JSON / Go / Python</th><th>必填</th><th>默认</th><th>含义</th></tr>
+<tr><td><code>id</code></td><td>string / string / str</td><td>是</td><td>—</td><td>trigger_id；同一 colony 内唯一，重写即更新</td></tr>
+<tr><td><code>trigger_type</code></td><td>string / string / str</td><td>是</td><td>—</td><td><code>timer</code> | <code>webhook</code></td></tr>
+<tr><td><code>trigger_config</code></td><td>object / map[string]any / dict</td><td>是</td><td>—</td><td>按类型校验；未知键保留但被忽略</td></tr>
+<tr><td><code>description</code></td><td>string / string / str</td><td>否</td><td><code>id</code></td><td>展示名；写入时 <code>name = description or id</code></td></tr>
+<tr><td><code>task</code></td><td>string / string / str</td><td>否*</td><td><code>""</code></td><td>注入消息的 Task 行；*<code>set_trigger</code> 激活前强制非空</td></tr>
+<tr><td><code>enabled</code></td><td>bool / bool / bool</td><td>否</td><td><code>false</code></td><td>是否自动启动；加载时与 active 集合对齐</td></tr>
+<tr><td><code>last_fired_at</code></td><td>string|null / *string / str|None</td><td>输出</td><td><code>null</code></td><td>最近触发（ISO8601 UTC），用于 missed 数学</td></tr>
+<tr><td><code>next_due_at</code></td><td>string|null / *string / str|None</td><td>输出</td><td><code>null</code></td><td>下一次到期；<b>webhook 恒为 null</b></td></tr></table></div>
+<p class="sub">代码：Python <code>core/framework/host/triggers.py:31</code>；Go <code>go_hive/go-hive/internal/triggers/triggers.go:12</code>。存储：<code>&lt;colony&gt;/triggers.json</code>，按 id upsert（Python <code>queen_lifecycle_tools.py:567</code>；Go <code>triggers/triggers_store.go:68</code>）。</p>
+
+<h3>两种 trigger_config</h3>
+<div class="tablewrap"><table><tr><th>类型</th><th>字段</th><th>规则</th></tr>
+<tr><td>timer</td><td><code>cron</code> / <code>interval_minutes</code></td><td>二选一。cron 走 croniter 6.0.0 语法；interval &gt; 0，可为小数，首触发延迟 = 值×60s</td></tr>
+<tr><td>webhook</td><td><code>path</code> / <code>methods</code> / <code>port</code></td><td><code>path</code> 必填且以 <code>/</code> 开头；<code>methods</code> 默认 <code>["POST"]</code>，白名单 7 种；<code>port</code> 默认 8090，host 固定 127.0.0.1</td></tr></table></div>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>set_trigger 的工具契约</h2>
+<p>定义位置：Python <code>core/framework/tools/queen_lifecycle_tools.py:3732</code>（工具 schema <code>:3851</code>）；Go <code>go_hive/go-hive/internal/server/queen_lifecycle_triggers.go:37</code>（schema <code>queen_lifecycle_tools.go:280</code>）。</p>
+<div class="tablewrap"><table><tr><th>参数</th><th>必填</th><th>语义</th></tr>
+<tr><td><code>trigger_id</code></td><td>是</td><td>已有定义则激活/更新；不存在则需配合 type+config 新建</td></tr>
+<tr><td><code>trigger_type</code></td><td>否</td><td>新建时必填；已有定义时省略则沿用。支持 <code>timer</code> / <code>webhook</code></td></tr>
+<tr><td><code>trigger_config</code></td><td>否</td><td>新建时必填；已有定义时提供则<b>整体覆盖</b>并重新校验</td></tr>
+<tr><td><code>task</code></td><td>否</td><td>激活前必须非空（定义里已有也算）；提供则覆盖定义</td></tr></table></div>
+<div class="callout">
+<b>set_trigger 不是单纯“激活”，而是 upsert：</b>激活已有定义 / 新建并激活 / 更新已有定义（type 或 config 覆盖）三种语义合一。
+</div>
+
+<h3>执行序列（两侧一致）</h3>
+<ol>
+<li>已在 active 集合 → <code>Trigger '&lt;id&gt;' is already active.</code></li>
+<li>查定义；不存在且同时给了 <code>trigger_type</code> + <code>trigger_config</code> → 内存新建；否则报未找到。</li>
+<li>应用 <code>task</code> 覆盖；最终 task 为空 → <code>has no task configured</code>。</li>
+<li>按类型校验：webhook 校验 path/methods/port；timer 校验 cron 或 interval。</li>
+<li><b>先启动运行期，成功后才改状态</b>：webhook → 订阅事件 + 注册路由 + 启动 server；timer → 起循环任务。</li>
+<li>置 <code>enabled=true</code>、加入 active。</li>
+<li>写 <code>triggers.json</code>，同步 active 标志。</li>
+<li>发布 <code>TRIGGER_ACTIVATED</code>（trigger_config 内合并 <code>next_fire_in/next_fire_at</code>，若有 entry_node 一并带）。</li>
+<li>返回 <code>{status:"activated", trigger_id, trigger_type, trigger_config}</code>；webhook 另带 <code>webhook_url = http://127.0.0.1:&lt;port&gt;&lt;path&gt;</code>。</li>
+</ol>
+
+<h3>错误文案（逐条对齐）</h3>
+<pre>already active        Trigger '&lt;id&gt;' is already active.
+not found             Trigger '&lt;id&gt;' not found. Provide trigger_type and trigger_config to create a custom trigger.
+no task               Trigger '&lt;id&gt;' has no task configured. Set a task describing what the worker should do when this trigger fires.
+bad path              Webhook trigger requires 'path' starting with '/' in trigger_config (e.g. '/hooks/github').
+bad methods           Invalid HTTP methods: [...]. Valid: [DELETE GET HEAD OPTIONS PATCH POST PUT]
+unsupported type      Unsupported trigger type: &lt;type&gt;
+bad cron              Invalid cron expression: &lt;expr&gt;
+bad interval          interval_minutes must be &gt; 0, got &lt;value&gt;
+missing schedule      Timer trigger needs 'cron' or 'interval_minutes' in trigger_config.
+start failure         Failed to start webhook trigger: &lt;err&gt; / Failed to start trigger timer: &lt;err&gt;</pre>
+<p class="sub">注意：工具描述里写的是 <code>Type of trigger ('timer')</code>，但实现同时支持 <code>webhook</code>——这是 schema 文案滞后，不是能力缺失。REST 创建接口只允许 timer（<code>Only 'timer' schedules can be created here.</code>），所以 <b>webhook 触发器只能由 queen 调 set_trigger 创建，或预先写进 triggers.json</b>。</p>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>webhook 运行时链路</h2>
+
+<h3>4.1 HTTP 层：不认识 queen</h3>
+<p>Python <code>core/framework/host/webhook_server.py:39</code>；Go <code>go_hive/go-hive/internal/server/webhook_server.go:55</code>。</p>
+<ul>
+<li>每个会话一个<b>惰性单例</b> server：首次激活 webhook 触发器时创建，host 固定 <code>127.0.0.1</code>，port 默认 8090。</li>
+<li>路由表以 <b>path 为键</b>：<code>routes[path] = (source_id, methods, secret)</code>。同一 path 重复注册 = 后者覆盖。</li>
+<li>请求处理只做三件事：查路由 → 读 body（1 MiB 上限）→ 发 <code>webhook_received</code> 事件；然后回 202。</li>
+</ul>
+<div class="tablewrap"><table><tr><th>情况</th><th>状态</th><th>body（逐字节）</th></tr>
+<tr><td>成功（事件已发布）</td><td><code>202</code></td><td><code>{"status": "accepted"}</code></td></tr>
+<tr><td>path 未注册</td><td><code>404</code></td><td><code>{"error": "Not found"}</code></td></tr>
+<tr><td>method 不在 methods</td><td><code>405</code></td><td><code>405: Method Not Allowed</code>（text/plain，带 <code>Allow</code> 头）</td></tr>
+<tr><td>body 读取失败或 ≥ 1 MiB</td><td><code>400</code></td><td><code>{"error": "Failed to read request body"}</code></td></tr>
+<tr><td>HMAC 校验失败（仅 secret 路径）</td><td><code>401</code></td><td><code>{"error": "Invalid signature"}</code></td></tr></table></div>
+<p class="sub">body 解析镜像 Python <code>json.loads(body) if body else {}</code>：空 body → <code>{}</code>；合法 JSON 原样保留（含非 object）；非法 JSON → <code>{"raw_body": string}</code>；非法 UTF-8 用 U+FFFD 替换；整数/浮点按 Python 的 parse_int/parse_float 分型（Go 用 json.Number + big.Int）。超限是 400，<b>没有 413 路径</b>（镜像 aiohttp <code>client_max_size</code>）。</p>
+<p class="sub">HMAC：<code>X-Hub-Signature-256: sha256=&lt;hex&gt;</code>，HMAC-SHA256(secret, body)，常量时间比较。服务层支持，但 <b>trigger 创建流程从不设置 secret</b>，所以 trigger webhook 实际无鉴权。</p>
+
+<h3>4.2 EventBus：HTTP 与业务解耦</h3>
+<p>Python <code>core/framework/host/event_bus.py:1918</code>；Go <code>go_hive/go-hive/internal/eventbus/emit.go:539</code>。</p>
+<div class="tablewrap"><table><tr><th>字段</th><th>值</th></tr>
+<tr><td><code>type</code></td><td><code>webhook_received</code></td></tr>
+<tr><td><code>stream_id</code></td><td><b>= source_id = trigger_id</b>（不在 data 内重复）</td></tr>
+<tr><td><code>data.path / method</code></td><td>请求路径 / 已大写方法</td></tr>
+<tr><td><code>data.headers / query_params</code></td><td>同名头/参数取<b>首值</b>；空则 <code>{}</code>；headers 额外补 <code>Host</code></td></tr>
+<tr><td><code>data.payload</code></td><td>解析后的 body（空 body 为 <code>{}</code>）</td></tr></table></div>
+
+<h3>4.3 每 trigger 一条订阅 → 注入 queen</h3>
+<p>Python <code>queen_lifecycle_tools.py:923</code>；Go <code>trigger_runtime.go:643</code>（分发在 <code>:685</code>）。</p>
+<pre>bus.subscribe(WebhookReceived, handler, filter_stream = trigger_id)
+  → handler 二次校验 path 与 method（冗余防御）
+  → 门控：colony 已绑定 && queen 节点存在，否则丢弃
+  → 构造 TriggerEvent {
+        trigger_type: "webhook",
+        source_id:    trigger_id,
+        payload: { task, path, method, headers, payload, query_params }
+    }
+  → queen.inject_trigger(event)
+  → EmitTriggerFired(trigger_id, "webhook")</pre>
+<p class="sub"><code>TRIGGER_FIRED</code> 携带 <code>trigger_id / trigger_type / name / task / last_fired_at / fire_count</code>；timer 另有 <code>next_fire_in / next_fire_at</code>。UI 的 banner、倒计时、fire 徽标都来自它和列表接口的 <code>build_trigger_view</code>（Python <code>triggers.py:220</code> / Go <code>triggers.go:248</code>）。</p>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>注入 queen：批量 drain 成一条 user 消息</h2>
+<p>事件不直接打断模型，而是入队，下一轮 loop 时 drain：</p>
+<ul>
+<li>Python：<code>agent_loop.py:3618</code> 放入 <code>_trigger_queue</code>；<code>agent_loop/internals/cursor_persistence.py:291</code> 一次 drain 全部并合并。</li>
+<li>Go：<code>chat_runtime_delivery.go:129</code> 入 turn 队列；<code>chat_runtime.go:928</code> 用 <code>formatTriggerBatch</code> 渲染。</li>
+</ul>
+<pre>[2026-11-23 09:12 CST]
+[TRIGGER: webhook/ci-fix]
+Task: CI 失败时读取 payload.run_id...
+{"task":"...","path":"/hooks/ci","method":"POST","headers":{...},"payload":{...},"query_params":{}}
+
+[TRIGGER: timer/daily]
+Task: 汇总今日工作
+{"task":"汇总今日工作","trigger_config":{"cron":"0 18 * * *"}}</pre>
+<p class="sub">模板：<code>[stamp]</code> + 每个事件块 <code>[TRIGGER: &lt;type&gt;/&lt;id&gt;]</code>（有 task 加 <code>\nTask: ...</code>）+ JSON payload，块间空行。消息带 <code>is_trigger=true</code>，UI 渲染 banner，LLM 看到逐字文本。多个待触发合并成一条，让模型原子地看到全部；上游与 Go 已对齐。</p>
+<p class="sub">Go 的 <code>ChatRuntime.InjectTrigger</code> 还有一层路由：若存在 live overseer，trigger 只给 overseer；否则给 queen，并再转发一份给常驻 overseer（避免 colony 的第二负责人没有输入源）。</p>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>生命周期：持久化、恢复、missed、卸载</h2>
+<div class="tablewrap"><table><tr><th>阶段</th><th>行为</th><th>代码</th></tr>
+<tr><td>保存定义</td><td>按 id 覆盖写 <code>triggers.json</code>（id/name/type/config/task/enabled/last/next）</td><td>Python <code>:567</code>；Go <code>triggers_store.go:68</code></td></tr>
+<tr><td>同步 active</td><td>把运行中的 active 集合写回每条 <code>enabled</code>，并同步 task 覆盖</td><td>Python <code>:602</code>；Go <code>trigger_runtime.go:178</code></td></tr>
+<tr><td>会话加载</td><td>用 <code>triggers.json</code> <b>整体替换</b>当前目录（不 merge）；<code>enabled</code> 缺失默认 true；enabled 的重新启动 timer/webhook</td><td>Python <code>session_manager.py:1015+</code>；Go <code>RestoreSessionTriggers</code> <code>trigger_runtime.go:288</code></td></tr>
+<tr><td>错过 tick</td><td><b>不补跑</b>：把 <code>last_fired_at</code> 戳成 now；同时 <code>compute_missed</code> 只报告不自动执行</td><td>Python <code>triggers.py:155</code>；Go <code>triggers.go:162</code></td></tr>
+<tr><td>resolve_missed</td><td><code>fire_latest</code>（注入一次 catch_up）/ <code>skip</code> / <code>reschedule</code>；均先戳 now</td><td>Python <code>:747</code>；Go <code>trigger_runtime.go:446</code></td></tr>
+<tr><td>remove_trigger</td><td>停 timer、退订事件、清 active、从 triggers.json 删除、发 <code>TRIGGER_DEACTIVATED</code>；会话目录里仍可重新激活</td><td>Python <code>:3894</code>；Go <code>queen_lifecycle_triggers.go:192</code></td></tr>
+<tr><td>卸载 / 停止</td><td>Python unload_colony 只退订，<b>server 保活</b>；SessionManager.stop 才停 server。Go <code>StopAllTriggers</code> 卸载即停 server</td><td>Python <code>session_manager.py:1275 / 1416</code>；Go <code>session.go:387</code></td></tr></table></div>
+<div class="callout">
+<b>为什么加载时把 missed 戳掉而不是补跑：</b>进程宕机/会话关闭期间错过的 tick，不能让 colony 在重新打开时自动开工。真人通过 UI 的 missed-trigger 弹窗选择 <code>fire_latest</code> 才注入一次带 <code>catch_up=true</code> 的触发器；其余决策只校准时间戳。
+</div>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>实现映射</h2>
+<div class="tablewrap"><table><tr><th>面</th><th>Python（上游参考）</th><th>Go（go_hive）</th></tr>
+<tr><td>定义 / 模型</td><td><code>framework/host/triggers.py:31</code></td><td><code>internal/triggers/triggers.go:12</code></td></tr>
+<tr><td>set_trigger</td><td><code>framework/tools/queen_lifecycle_tools.py:3732</code></td><td><code>internal/server/queen_lifecycle_triggers.go:37</code></td></tr>
+<tr><td>timer 运行时</td><td><code>queen_lifecycle_tools.py:810</code></td><td><code>internal/server/trigger_runtime.go:512</code></td></tr>
+<tr><td>webhook 运行时</td><td><code>queen_lifecycle_tools.py:923</code></td><td><code>internal/server/trigger_runtime.go:643</code></td></tr>
+<tr><td>HTTP server</td><td><code>framework/host/webhook_server.py:39</code></td><td><code>internal/server/webhook_server.go:55</code></td></tr>
+<tr><td>事件发布</td><td><code>framework/host/event_bus.py:1918</code></td><td><code>internal/eventbus/emit.go:539</code></td></tr>
+<tr><td>持久化</td><td><code>queen_lifecycle_tools.py:567</code></td><td><code>internal/triggers/triggers_store.go:68</code></td></tr>
+<tr><td>恢复 / missed</td><td><code>session_manager.py:1015</code>；<code>triggers.py:155</code></td><td><code>trigger_runtime.go:288</code>；<code>triggers.go:162</code></td></tr>
+<tr><td>注入文本</td><td><code>agent_loop/internals/cursor_persistence.py:291</code></td><td><code>internal/server/trigger_runtime.go:409</code>；<code>chat_runtime.go:928</code></td></tr>
+<tr><td>REST 路由</td><td><code>framework/server/routes_sessions.py:1231+</code></td><td><code>internal/server/routes_sessions.go:111</code>；<code>routes_session_triggers.go</code></td></tr></table></div>
+<p class="sub">REST 端点（两侧同名）：<code>GET /api/sessions/{sid}/triggers</code>、<code>POST .../triggers</code>（仅 timer）、<code>PATCH .../triggers/{id}</code>、<code>POST .../triggers/{id}/run</code>、<code>.../activate</code>、<code>.../deactivate</code>、<code>POST /api/sessions/{sid}/colony/resolve_missed</code>。</p>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>两侧差异与设计上的坑</h2>
+<div class="tablewrap"><table><tr><th>#</th><th>项</th><th>行为 / 影响</th></tr>
+<tr><td>1</td><td><b>port 只在 server 首次创建时生效</b></td><td>后续 webhook trigger 传不同 port 会被忽略，但返回的 <code>webhook_url</code> 用的是该次配置的 port → 实际监听端口与返回 URL 可能不一致。（Python <code>:973</code>；Go <code>trigger_runtime.go:664</code> / 返回 <code>queen_lifecycle_triggers.go:139</code>）</td></tr>
+<tr><td>2</td><td>port 校验</td><td>Go 显式规范化为 1–65535 int（数字字符串、下划线、float 截断均可；<code>triggerPortValue</code> <code>:334</code>），非法值直接报错并写回 config；Python 仅 <code>int(...)</code>，失败落到通用 “Failed to start webhook trigger”</td></tr>
+<tr><td>3</td><td>methods 形状</td><td>Python 直接 <code>[m.upper() for m in methods]</code>：裸字符串按字符迭代、非字符串元素抛异常。Go <code>triggerMethodList</code>（<code>:283</code>）刻意镜像该语义（裸字符串展开为字符、非字符串逐条报告），但不 panic</td></tr>
+<tr><td>4</td><td>同 path 覆盖</td><td>路由表只按 path 建键 → 后注册者覆盖前者的 source_id/methods；但两条 EventBus 订阅都还在。被覆盖的 trigger 从此收不到事件。当前设计的已知边界</td></tr>
+<tr><td>5</td><td>失败路径半安装</td><td>两侧都是“先订阅、再启动 server”。bind 失败时订阅已建立且记录在 <code>active_webhook_subs</code>，<code>set_trigger</code> 不回滚。Go 的 PATCH 更新路径会清理（<code>routes_session_triggers.go:325</code>），set_trigger 本身不清理</td></tr>
+<tr><td>6</td><td><code>list_triggers.enabled</code> 口径</td><td>Python 读 <code>tdef.enabled</code>；Go 读 <code>IsTriggerActive</code>（active 集合才是权威，定义跨 deactivate 存活）。正常路径一致</td></tr>
+<tr><td>7</td><td>卸载语义</td><td>Python unload_colony 保活 server；Go <code>StopAllTriggers</code> 一并停 server，下次激活重建</td></tr>
+<tr><td>8</td><td>安全 / 可靠性</td><td>trigger webhook 无鉴权（secret 未接线）、只监听 127.0.0.1、无去重/重试/落盘重放；多会话同 port 会 bind 冲突</td></tr>
+<tr><td>9</td><td>cron 语义</td><td>Go 已按 croniter 6.0.0 全语法对齐；差异仅 croniter 自身三个运行时缺陷（不存在的日期、不可能交集、50 年搜索上限），详见 <a href="triggers-webhook.html">triggers-webhook.html</a> §09</td></tr>
+<tr><td>10</td><td>消息编码 / JSON 微差</td><td>上游 <code>json.dumps</code> 默认 ensure_ascii，Go 输出原始 UTF-8（语义等价）；Python 接受 <code>NaN/Infinity</code>（非标准 JSON），Go 走 raw_body；header 名上游保留 wire 拼写，Go 被 net/http canonical 化</td></tr></table></div>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>另一个 webhook 面：entry-point routes（仅 Python）</h2>
+<p><code>WebhookServer</code> 不只服务 queen trigger。Python 的 <code>AgentHost</code> / <code>ColonyRuntime</code> 在 agent export 配置了 <code>webhook_routes</code> 时会另起一个 server（默认 <code>127.0.0.1:8080</code>），用于 agent entry point 触发，并且这条路径会传 <code>secret</code> 做 HMAC 校验：</p>
+<ul>
+<li><code>core/framework/host/agent_host.py:52-55, 378-400</code></li>
+<li><code>core/framework/host/colony_runtime.py:242-244, 1292-1312</code></li>
+</ul>
+<p>Go 目前只移植了 queen trigger 这一套 server（<code>internal/server/webhook_server.go</code>），没有 entry-point webhook 路由。因此本仓库里“webhook”实际是两类：</p>
+<div class="tablewrap"><table><tr><th>类型</th><th>用途</th><th>默认端口</th><th>鉴权</th><th>创建入口</th></tr>
+<tr><td>trigger webhook</td><td>唤醒 queen（本页主体）</td><td>8090</td><td>无（secret 未接线）</td><td>queen 工具 <code>set_trigger</code> / 预写 triggers.json</td></tr>
+<tr><td>entry-point webhook</td><td>宿主层 agent 入口</td><td>8080</td><td>可选 HMAC</td><td>agent export 的 <code>webhook_routes</code> 配置（仅 Python）</td></tr></table></div>
+</section>
+
+<section id="s10">
+<h2><span class="num">10</span>验证与排障清单</h2>
+<h3>快速端到端</h3>
+<pre># 1) 让 queen 调 set_trigger（webhook 只能用工具创建）
+请调用 set_trigger 创建 webhook 触发器：
+- trigger_id: ci-fix
+- trigger_type: webhook
+- trigger_config: {"path": "/hooks/ci", "methods": ["POST"]}
+- task: "CI 失败时读取 payload.run_id 与 payload.repo，定位并修复，最后汇报。"
+
+# 2) 确认激活与持久化
+curl -s http://127.0.0.1:8788/api/sessions/&lt;sid&gt;/triggers
+cat &lt;colony&gt;/triggers.json
+
+# 3) 打一条真实请求
+curl -i -X POST http://127.0.0.1:8090/hooks/ci \
+  -H 'Content-Type: application/json' \
+  -d '{"run_id":123,"repo":"myapp","status":"failed"}'
+# 期望 202 {"status": "accepted"}
+
+# 4) 观察：会话出现 [TRIGGER: webhook/ci-fix] 消息；列表 last_fired_at 更新、fire_count +1</pre>
+
+<h3>常见现象 → 原因</h3>
+<div class="tablewrap"><table><tr><th>现象</th><th>优先检查</th></tr>
+<tr><td>connect refused</td><td>该会话没有活跃 webhook trigger（server 惰性启动）；或 server 绑在另一个端口</td></tr>
+<tr><td>404 Not found</td><td>path 大小写/前缀不符；或同 path 被另一个 trigger 覆盖</td></tr>
+<tr><td>405 Method Not Allowed</td><td>请求方法不在 <code>methods</code>；看响应 <code>Allow</code> 头</td></tr>
+<tr><td>202 但 queen 无反应</td><td>会话未加载 colony / queen 节点未就绪 → 事件被静默丢弃；或消息在队列里等本轮 loop</td></tr>
+<tr><td>激活报 start failure</td><td>端口被占用（多会话默认 8090 竞争）；或 port 非法</td></tr>
+<tr><td>重启后触发器没跑</td><td>triggers.json 的 <code>enabled</code> 为 false；或该会话没加载对应 colony</td></tr></table></div>
+</section>
+
+<footer>
+手写设计页 v1 · 2026-11-25 · 事实源：<code>core/framework/host/{triggers,webhook_server,event_bus}.py</code>、<code>core/framework/tools/queen_lifecycle_tools.py</code>、<code>core/framework/server/{session_manager,routes_sessions}.py</code>、<code>core/framework/agent_loop/{agent_loop.py,internals/cursor_persistence.py}</code>；Go <code>go_hive/go-hive/internal/{server,triggers,eventbus,agentloop}/*.go</code>。<br>
+字段级契约请以 <a href="triggers-webhook.html">triggers-webhook.html</a> 为准；使用步骤见 <a href="webhook-guide.html">webhook-guide.html</a>。语义/字段变更时请同步本页。
+</footer>
+
+</div>
+</body></html>
