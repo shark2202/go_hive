@@ -1,7 +1,7 @@
 # go_hive ↔ Hive 对齐状态报告（2026-11-29）
 
 > 快照：HEAD `115a52186` · 日期：2026-11-29
-> **2026-11-30 09:48 合并后追记**：事件/工具/存储/env/prompt/integration/playbook/conversation-judge/callchain-audit/c12-account-preflight/c12-humanize 车道已合并。当前 **full CI wave-109 @ `d363620c5` RC=0**（7,048 tests、parity refs 7,980/0、staticcheck 369 new0、deadcode 440 new0、gosec 774 new0、compat 13/13、C12 244/19/10/0（29 条残余已分类：graph_era 15 / surface_reexport 7 / dead 4 / call_chain 0 / reference_no_op 3 / true_gap 0）、arch 314 edges、consistency 322/34/0）。事件 `emitter_missing_product=0`（11 条全部归类）；工具 13 个 Python-only 已归类（`csv_sql` out_of_scope，true model-visible gap 0）；env parse_differs 5、config 4/1/1 已登记；storage F1–F8 已收口（fixed 6 / intentional 1 / reference-no-op 2）；INV-PROMPT-02 aligned；integration 866/866 锚点。当前 HEAD 的后续 slot/CI 记录为 docs-only；本页旧快照保留。
+> **2026-11-30 13:35 合并后追记**：G2 死代码清理与 C12 收口已合并并通过 full CI。当前 **full CI wave-110 @ `15a97f68e` RC=0**（7,046 tests、parity refs 7,979/0、staticcheck 369 new0、deadcode 433 new0、gosec 774 new0、compat 13/13、C12 242/21/10/0（31 条残余：graph_era 15 / surface_reexport 7 / dead 6 / call_chain 0 / reference_no_op 3 / true_gap 0）、arch 314 edges、consistency 322/34/0）。G2 Go dead code 已删除，Python 参考按 scope 保留；当前 HEAD 是 docs-only。
 > 口径：以生成物（`consistency-matrix.json`、`contracts/*.json`）为准；本次复算了证据链、coverage registry、一致性矩阵与 full `make ci`，**未重跑** e2e / 真实网络。工作区仍有与本报告无关的未提交文件；full CI 的代码点是 `115a52186`。
 > 性质：状态报告，不是等价证明。生成物与本文冲突时，以生成物为准。
 >
@@ -151,25 +151,27 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 
 ### 3.7 C12 模块账本
 
-273 个上游单元 = **244 ported / 19 partial / 10 out_of_scope / 0 unported**（`contracts/module-inventory.json`，C12 `--check` PASS）。
+273 个上游单元 = **242 ported / 21 partial / 10 out_of_scope / 0 unported**（`contracts/module-inventory.json`，C12 `--check` PASS）。
 
-**29 条残余已全部给出唯一处置**（每条账本 entry 带 `residual{kind,python_anchor,go_anchor,reason}`；逐条锚点见 `go_hive/docs/reports/c12-residual-disposition-20261130.md`）：
+**31 条残余已全部给出唯一处置**（每条账本 entry 带 `residual{kind,python_anchor,go_anchor,reason}`；逐条锚点见 `go_hive/docs/reports/c12-residual-disposition-20261130.md`）：
 
-- 29 条残余全部有唯一 verdict：`call_chain` 0、`surface_reexport` 7、`dead` 4、`graph_era` 15、`reference_no_op` 3、`true_gap` 0。
+- 31 条残余全部有唯一 verdict：`call_chain` 0、`surface_reexport` 7、`dead` 6、`graph_era` 15、`reference_no_op` 3、`true_gap` 0。
 
 | verdict | 数量 | 含义 | 动作 |
 |---|---:|---|---|
 | `graph_era` | 15 | 只服务 Python 图执行宿主（Go 不实现） | 关闭；10 条 out_of_scope + 5 条 partial 的图侧残余 |
 | `surface_reexport` | 7 | 仅包 `__init__`/re-export 面 | 关闭，无排期缺口 |
-| `dead` | 4 | 死代码/重复定义/无独立行为 plumbing | 关闭；可另行清理 |
+| `dead` | 6 | 死代码/重复定义/无独立行为 plumbing | 关闭；可另行清理 |
 | `call_chain` | 0 | Go 有对应物，剩余分支/协议未接线或有界差异 | 无 |
 | `reference_no_op` | 3 | 参考侧本身 no-op/逐字重复/schema-only | 关闭，Go 无工作可做 |
 | `true_gap` | 0 | 无 | 无 |
 
-**19 个 partial 逐条 verdict**：
+**21 个 partial 逐条 verdict**：
 
 | 模块 | verdict | 一句话依据 |
 |---|---|---|
+| `tasks/scoping.py` | `dead` | G2 删除唯一非测试 caller 后，scoping helpers 仅测试可达；无 live 行为缺失，但不能声称 ported |
+| `tasks/tools/colony_tools.py` | `dead` | 未注册 Go colony_template_* 死代码已删除；Python 参考按 scope 保留，C12 为 dead residual |
 | `agents/queen/config.py` | `dead` | 模型回退已移植；RuntimeConfig/AgentMetadata 无运行时调用方 |
 | `cloud_sync_hooks.py` | `reference_no_op` | 本检出无 `framework.cloud_sync`，import 异常吞掉即 return；Go nil seam 同为空转 |
 | `credentials/setup.py` | `graph_era` | `load_agent_nodes` 已接 check-agent；交互式 session 仅 graph loader 可达，`run_credential_setup_cli` 无 caller |
@@ -192,7 +194,7 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 
 **10 个 out_of_scope 全部为 `graph_era`**：`agent_host.py`、`shared_state.py`、`preload_validation.py`、`checkpoint_config.py`、`context.py`、`edge.py`、`node_worker.py`、`orchestrator.py`、`safe_eval.py`、`validator.py`；Go 锚点统一为 `go_hive/go-hive/internal/agents/agent_spec.go:9`（loader 自述停在构造 AgentLoader/GraphSpec 之前）。
 
-- 证据：`contracts/module-inventory.json`（29/29 条 residual）；`go_hive/docs/reports/c12-residual-disposition-20261130.md`；`scripts/check_c12_residuals.py`。
+- 证据：`contracts/module-inventory.json`（31/31 条 residual）；`go_hive/docs/reports/c12-residual-disposition-20261130.md`；`scripts/check_c12_residuals.py`。
 
 ### 3.8 Prompt / Skill 扫描面
 
@@ -216,7 +218,7 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 | configuration（6） | 4 个 `mcp.*` 是 Go-only 扩展；`channels.<name>.enabled` 是 go_partial；`created_at` unread | **已逐项固定**：mcp 4 键 = `go_only`/`go_extension`（保留，不删除）；channels = `go_partial`/`partial`；created_at = `unread`，不计为读取成功；`check_env_config_contract.py --check` 拒绝分类漂移 |
 | tools（13+7） | 13 个 Python-only 含生命周期/动作分组；7 个工具未进 live 捕获 | 已按模型可见面 1:1 归类：13 ported + `csv_sql` out_of_scope，true gap 0；Go-only 集成目录单独登记（`docs/tool-p0-classification.md`、§20） |
 | storage F1–F8 | F1–F8 已逐条判定：fixed ×6、intentional ×1（F3 启动引导文件）、reference-no-op ×2（F4 helper、runs.jsonl）；P0-G2-1 已按决策 A 关闭 | 已收口；逐条锚点见 `go_hive/docs/reports/storage-lifecycle-closure-20261130.md`；不宣称整棵 `HIVE_HOME` 逐字节等价 |
-| C12（19+10） | 29 条残余全部逐条分类：`graph_era` 15（含 10 条 out_of_scope）、`surface_reexport` 7、`dead` 4、`call_chain` 0、`reference_no_op` 3、`true_gap` 0；无未分类 `partial` | 账本每条带 `residual{kind,python_anchor,go_anchor,reason}`；`check_module_inventory.py --check` PASS（residual=29）；逐条锚点与命令见 `docs/reports/c12-residual-disposition-20261130.md` |
+| C12（21+10） | 31 条残余全部逐条分类：`graph_era` 15（含 10 条 out_of_scope）、`surface_reexport` 7、`dead` 6、`call_chain` 0、`reference_no_op` 3、`true_gap` 0；无未分类 `partial` | 账本每条带 `residual{kind,python_anchor,go_anchor,reason}`；`check_module_inventory.py --check` PASS（residual=31）；逐条锚点与命令见 `docs/reports/c12-residual-disposition-20261130.md` |
 | prompt / skill | worker 动态装配已收口（INV-PROMPT-02 aligned）；skill 扫描规则已按 `contracts/skill-discovery.json` 冻结 | worker 装配 + 每轮刷新有真实 LLM 消息测试，queen static 路径 golden 不变；skill 扫描新增 scope 必须同改契约与两侧测试 |
 | integration（866） | 866 个 MCP tool 已按源码枚举（866/866 个 `file:line` 锚点；865 provider tools + 1 manifest sentinel） | surface 已计算：`docs/integration-surface.json`、`gen_integration_surface.py --check`；逐 provider Python↔Go 行为等价仍未建立，不列入 ported/unported |
 | API（5 extra） | 5 条 Go 额外路由已登记，1 条 DELETE 由 alias 服务 | 保留支持口径，不按缺失处理 |
@@ -280,7 +282,7 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 
 ```bash
 make -C go_hive/go-hive consistency-matrix-check
-# consistency-matrix: OK (25 packages / C12 {'out_of_scope': 10, 'partial': 19, 'ported': 244})
+# consistency-matrix: OK (25 packages / C12 {'out_of_scope': 10, 'partial': 21, 'ported': 242})
 # consistency-evidence: OK — 322 entries ({'ok': 322}), 34 rows, 0 dangling refs
 
 uv run --no-project python3 go_hive/scripts/verify_consistency_evidence.py --check

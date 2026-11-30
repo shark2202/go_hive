@@ -1,7 +1,5 @@
 package tasks
 
-import "sort"
-
 type Tool struct {
 	Name            string
 	Description     string
@@ -25,13 +23,4 @@ func (r *Registry) Register(tool Tool) {
 func (r *Registry) Get(name string) (Tool, bool) {
 	tool, ok := r.tools[name]
 	return tool, ok
-}
-
-func (r *Registry) Names() []string {
-	names := make([]string, 0, len(r.tools))
-	for name := range r.tools {
-		names = append(names, name)
-	}
-	sort.Strings(names)
-	return names
 }

@@ -14,8 +14,8 @@
       {
         "id": "artifact:package-parity",
         "path": "go_hive/docs/package-parity.json",
-        "sha256": "c375d7a878b813968ba09d2c1f5e8cac7955cc19be27353dddd6da27ac17c879",
-        "bytes": 59039
+        "sha256": "34243c3add26f82e7d6e9f7462b9f3798e9a658d03140b79bad5e7e4a5d396e7",
+        "bytes": 59036
       },
       {
         "id": "artifact:function-parity",
@@ -26,8 +26,8 @@
       {
         "id": "artifact:c12-module-inventory",
         "path": "contracts/module-inventory.json",
-        "sha256": "ca5945629d03739d77f7d3d73c831f0874b475b997fed648c0bee3d3ce05fa55",
-        "bytes": 240408
+        "sha256": "a14556c75fcd3f325951d0edf65d5e24079537b3f0648c7651c4256bcb8eccec",
+        "bytes": 241742
       },
       {
         "id": "artifact:api-routes",
@@ -103,7 +103,7 @@
     "python_files": 351,
     "python_loc": 123363,
     "go_files": 1073,
-    "go_loc": 295818,
+    "go_loc": 295542,
     "python_functions": 3501,
     "go_functions": 11032,
     "python_ast_matched": 2033,
@@ -113,8 +113,8 @@
     "c12_total": 273,
     "c12_by_status": {
       "out_of_scope": 10,
-      "partial": 19,
-      "ported": 244
+      "partial": 21,
+      "ported": 242
     },
     "package_verdicts": {
       "aligned": 1,
@@ -3641,8 +3641,8 @@
           "package": "internal/tasks",
           "files": 14,
           "importers": 16,
-          "loc": 3654,
-          "parity_refs": 136
+          "loc": 3378,
+          "parity_refs": 135
         }
       ],
       "verdict": "partial_phase",
@@ -3694,10 +3694,10 @@
         },
         {
           "python_path": "core/framework/tasks/scoping.py",
-          "status": "ported",
+          "status": "partial",
           "go_counterpart": "go_hive/go-hive/internal/tasks/scoping.go",
-          "basis": "go_hive/go-hive/internal/tasks/scoping.go:3 // Parity: framework/tasks/scoping.py; caller go_hive/go-hive/internal/tasks/colony_tools.go:226",
-          "evidence": "go_hive/go-hive/internal/tasks/scoping_test.go"
+          "basis": "go_hive/go-hive/internal/tasks/scoping.go:10 func SessionTaskListID; after removing the unregistered colony_template_* caller, no non-test production file references this symbol; it remains test-only and must not be claimed as a live port",
+          "evidence": "go_hive/go-hive/internal/tasks/scoping_test.go; go_hive/docs/reports/c12-residual-disposition-20261130.md"
         },
         {
           "python_path": "core/framework/tasks/store.py",
@@ -3715,10 +3715,10 @@
         },
         {
           "python_path": "core/framework/tasks/tools/colony_tools.py",
-          "status": "ported",
+          "status": "partial",
           "go_counterpart": "go_hive/go-hive/internal/tasks/colony_tools.go",
-          "basis": "go_hive/go-hive/internal/tasks/colony_tools.go:3 // Parity: framework/tasks/tools/colony_tools.py; caller go_hive/go-hive/internal/cli/colony_pivot_lean.go:49",
-          "evidence": "go_hive/go-hive/internal/tasks/bench_test.go"
+          "basis": "go_hive/go-hive/internal/tasks/colony_tools.go:1 package tasks; the unregistered legacy colony_template_* implementation was removed on 2026-11-30; only a comment-only C12 anchor remains, with no production symbol or caller",
+          "evidence": "go_hive/docs/reports/c12-residual-disposition-20261130.md; go_hive/docs/delivery-backlog.json"
         },
         {
           "python_path": "core/framework/tasks/tools/names.py",
@@ -3747,9 +3747,9 @@
         "python_loc": 3102,
         "python_test_files": 7,
         "go_files": 14,
-        "go_loc": 3654,
-        "go_parity_refs": 136,
-        "go_test_funcs": 138,
+        "go_loc": 3378,
+        "go_parity_refs": 135,
+        "go_test_funcs": 136,
         "python_functions": 113,
         "go_functions": 168,
         "python_ast_matched": 80,
@@ -3761,8 +3761,8 @@
       "contract": {
         "c12": {
           "out_of_scope": 0,
-          "partial": 1,
-          "ported": 10,
+          "partial": 3,
+          "ported": 8,
           "unported": 0
         },
         "dimensions": [
@@ -3780,12 +3780,12 @@
       "behavior": {
         "c12": {
           "out_of_scope": 0,
-          "partial": 1,
-          "ported": 10,
+          "partial": 3,
+          "ported": 8,
           "unported": 0
         },
-        "go_test_funcs": 138,
-        "go_parity_refs": 136,
+        "go_test_funcs": 136,
+        "go_parity_refs": 135,
         "registry_rows": 3,
         "registry_bad_rows": 0
       }
@@ -4515,7 +4515,7 @@
       "reference": 273,
       "target": 273,
       "status": "partial",
-      "detail": "out_of_scope 10 · partial 19 · ported 244",
+      "detail": "out_of_scope 10 · partial 21 · ported 242",
       "source": "contracts/module-inventory.json",
       "trace_id": "contract:c12",
       "evidence_refs": [
@@ -4533,8 +4533,8 @@
     ],
     "c12_by_status": {
       "out_of_scope": 10,
-      "partial": 19,
-      "ported": 244
+      "partial": 21,
+      "ported": 242
     },
     "events": {
       "emitter_gap_categories": {
@@ -5014,8 +5014,8 @@
       "id": "artifact:package-parity",
       "kind": "artifact",
       "path": "go_hive/docs/package-parity.json",
-      "sha256": "c375d7a878b813968ba09d2c1f5e8cac7955cc19be27353dddd6da27ac17c879",
-      "bytes": 59039
+      "sha256": "34243c3add26f82e7d6e9f7462b9f3798e9a658d03140b79bad5e7e4a5d396e7",
+      "bytes": 59036
     },
     {
       "id": "artifact:function-parity",
@@ -5028,8 +5028,8 @@
       "id": "artifact:c12-module-inventory",
       "kind": "artifact",
       "path": "contracts/module-inventory.json",
-      "sha256": "ca5945629d03739d77f7d3d73c831f0874b475b997fed648c0bee3d3ce05fa55",
-      "bytes": 240408
+      "sha256": "a14556c75fcd3f325951d0edf65d5e24079537b3f0648c7651c4256bcb8eccec",
+      "bytes": 241742
     },
     {
       "id": "artifact:api-routes",
@@ -7161,7 +7161,7 @@
       "kind": "c12-module",
       "source": "artifact:c12-module-inventory",
       "selector": "files[python_path=core/framework/tasks/scoping.py]",
-      "status": "ported",
+      "status": "partial",
       "go_counterpart": "go_hive/go-hive/internal/tasks/scoping.go"
     },
     {
@@ -7185,7 +7185,7 @@
       "kind": "c12-module",
       "source": "artifact:c12-module-inventory",
       "selector": "files[python_path=core/framework/tasks/tools/colony_tools.py]",
-      "status": "ported",
+      "status": "partial",
       "go_counterpart": "go_hive/go-hive/internal/tasks/colony_tools.go"
     },
     {

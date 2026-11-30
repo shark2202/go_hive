@@ -854,25 +854,3 @@ func TestWriteDocRefusesInvalidStatus(t *testing.T) {
 		t.Fatal("writeDoc accepted an invalid status")
 	}
 }
-
-// Parity: core/framework/tasks/tools/colony_tools.py::_make_update_executor
-// (the template updater constructs TaskStatus the same way).
-func TestColonyTemplateUpdateRejectsInvalidStatus(t *testing.T) {
-	store := NewTaskStore(t.TempDir())
-	listID := "colony:test"
-	added := makeColonyAddExecutor(store, listID)(map[string]any{"subject": "x"})
-	if success, _ := added["success"].(bool); !success {
-		t.Fatalf("add failed: %#v", added)
-	}
-
-	updated := makeColonyUpdateExecutor(store, listID)(map[string]any{"id": 1, "status": "bogus"})
-	if success, _ := updated["success"].(bool); success {
-		t.Fatalf("invalid status accepted: %#v", updated)
-	}
-	if got, _ := updated["error"].(string); !strings.Contains(got, "'bogus' is not a valid TaskStatus") {
-		t.Fatalf("error = %q", got)
-	}
-	if rec := store.GetTask(listID, 1); rec == nil || rec.Status != TaskStatusPending {
-		t.Fatalf("record = %#v, want pending", rec)
-	}
-}

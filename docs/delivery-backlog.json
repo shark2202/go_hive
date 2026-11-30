@@ -42,7 +42,8 @@
         "id": "remove-colony-template-tools",
         "label": "删除未接线的 colony_template_*（Python + Go + 测试 + scoping docstring）；2026-11-26 已标记 deprecated",
         "hours": 1,
-        "done": false
+        "done": false,
+        "note": "2026-11-30：Go 侧未注册的 colony_template_* 死代码、弃用守卫测试及对应单元测试已删除；RegisterTaskTools 与会话任务工具行为不变。Python 参考实现按用户范围要求未改动，故不标记 done。C12 module-inventory 未改；删除后 scoping.py（caller 锚点 colony_tools.go:226 越界）与 colony_tools.py 两条 ported 记录失效，需 C12 维护方复核。"
       }
     ],
     "G3": [

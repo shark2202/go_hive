@@ -1,8 +1,8 @@
-# C12 残余处置：29 = 19 partial + 10 out_of_scope
+# C12 残余处置：31 = 21 partial + 10 out_of_scope
 
 - 日期：2026-11-30
 - 车道：`lane/c12-residuals`（worktree `/Users/mac/hive/.wt/lane-c12-residuals`，base `0c5dcfa39`）
-- 范围：`contracts/module-inventory.json` 当前账本 273 = **244 ported / 19 partial / 10 out_of_scope / 0 unported**
+- 范围：`contracts/module-inventory.json` 当前账本 273 = **242 ported / 21 partial / 10 out_of_scope / 0 unported**
 - 2026-11-30 追记：`conversation_judge` Level 2b 已由 `lane/conversation-judge` 实现，`conversation_judge.py` 从 partial/true_gap 转为 ported，true_gap 归零。
 - 目标：每条 partial/out_of_scope 只留一个处置 verdict，并带 Python + Go 双锚点；不再有未说明的泛化 `partial`
 
@@ -17,10 +17,10 @@
 | `call_chain` | Go 有对应物，但剩余分支/协议未接线或存在有界差异 | 决定：接受差异并登记，或立 bounded 实现项 |
 | `true_gap` | 有明确 Python 生产行为、Go 无等价实现 | 立实现项（本 lane 不实现） |
 
-## 1. 结论（29/29 已分类）
+## 1. 结论（31/31 已分类）
 
-- 29 条残余全部有唯一 verdict：`call_chain` 0、`surface_reexport` 7、`dead` 4、`graph_era` 15、`reference_no_op` 3、`true_gap` 0。
-- `partial` 19 = graph_era 5 + surface_reexport 7 + dead 4 + call_chain 0 + reference_no_op 3。
+- 31 条残余全部有唯一 verdict：`call_chain` 0、`surface_reexport` 7、`dead` 6、`graph_era` 15、`reference_no_op` 3、`true_gap` 0。
+- `partial` 21 = graph_era 5 + surface_reexport 7 + dead 6 + call_chain 0 + reference_no_op 3。
 - `out_of_scope` 10 = graph_era 10。
 - `true_gap` 已归零：`core/framework/orchestrator/conversation_judge.py` 的 Level 2b 协议已由 `internal/agentloop/conversation_judge.go` 实现（commit `3f6c05597`）。
 - 本 lane 只做分类/登记/报告；未实现任何产品功能，未改 Makefile、依赖或门禁基线。
@@ -43,12 +43,14 @@
 | `core/framework/llm/__init__.py` | partial | `core/framework/llm/__init__.py:3` | `go_hive/go-hive/internal/llm/provider.go:40` | provider/stream 事件 re-export；Go 以 internal/llm 的 Provider/stream_events/anthropic/mock 导出顶替。 |
 | `core/framework/orchestrator/__init__.py` | partial | `core/framework/orchestrator/__init__.py:7` | `go_hive/go-hive/internal/schemas/goal.go:171` | 仅 __getattr__ re-export 图类型与 Goal；图类型属 graph_era，Goal 由 schemas/goal.go 承载。 |
 
-### dead（死代码/重复定义/无独立行为 plumbing） — 4
+### dead（死代码/重复定义/无独立行为 plumbing） — 6
 
 | 模块 | status | Python anchor | Go anchor | 理由 / 处置 |
 |---|---|---|---|---|
 | `core/framework/agents/__init__.py` | partial | `core/framework/agents/__init__.py:8` | `go_hive/go-hive/internal/queen/static_prompt.go:99` | list_framework_agents 全库无调用方；Go 不扫目录枚举，框架 agent 面由 queen/static_prompt 与 colony worker 定义承载。 |
 | `core/framework/agents/queen/config.py` | partial | `core/framework/agents/queen/config.py:25` | `go_hive/go-hive/internal/pipeline/stage_llm_provider.go:15` | 有效行为（模型回退）已在 stage_llm_provider.go 移植；RuntimeConfig/AgentMetadata 仅包内 re-export，无运行时调用方。 |
+| `core/framework/tasks/scoping.py` | partial | `core/framework/tasks/scoping.py:6` | `go_hive/go-hive/internal/tasks/scoping.go:10` | G2 清理删除唯一非测试 caller 后，scoping helpers 仅测试可达；无 live 行为缺失，但不能声称 ported。 |
+| `core/framework/tasks/tools/colony_tools.py` | partial | `core/framework/tasks/tools/colony_tools.py:1` | `go_hive/go-hive/internal/tasks/colony_tools.go:1` | 未注册的 Go colony_template_* 死代码已删除；Python 参考按 scope 保留，C12 为 dead residual。 |
 | `core/framework/tasks/tools/register.py` | partial | `core/framework/tasks/tools/register.py:37` | `go_hive/go-hive/internal/tasks/register.go:10` | Go RegisterTaskTools helper 无生产调用方；同一注册行为由 toolcatalog/tasktools.go、colony/worker_task_tools.go、colony/overseer_tools.go 三处 bindings 承担。 |
 | `core/framework/tools/queen_lifecycle/context.py` | partial | `core/framework/tools/queen_lifecycle/context.py:18` | `go_hive/go-hive/internal/server/queen_lifecycle_tools.go:68` | Python 工具共享 dataclass 无独立行为；Go 用 QueenLifecycleBinding 方法接收者直取会话状态与 meta。 |
 
@@ -99,21 +101,21 @@
 
 ## 4. 数据与校验
 
-- `contracts/module-inventory.json`：29 条 partial/out_of_scope 各带 `residual{kind,python_anchor,go_anchor,reason}`；顶层新增 `residual_vocabulary` / `residual_rules`。
+- `contracts/module-inventory.json`：31 条 partial/out_of_scope 各带 `residual{kind,python_anchor,go_anchor,reason}`；顶层新增 `residual_vocabulary` / `residual_rules`。
 - `scripts/check_module_inventory.py`：`--check` 现在拒绝缺 residual、非法 kind、锚点越界/指向注释、reason 过短；`--self-test` 新增“删除 residual 必须 FAIL”探针。
-- `scripts/gen_module_inventory.py`：新增 `RESIDUAL` 表，重建账本时携带 29 条处置（与 `CURATED` 同一模式）。
-- `scripts/check_c12_residuals.py`：从账本复算 29 条 verdict/锚点，与生成器 `RESIDUAL` 表逐条比对，并与本报告机器标记、逐条清单对账。
+- `scripts/gen_module_inventory.py`：新增 `RESIDUAL` 表，重建账本时携带 31 条处置（与 `CURATED` 同一模式）。
+- `scripts/check_c12_residuals.py`：从账本复算 31 条 verdict/锚点，与生成器 `RESIDUAL` 表逐条比对，并与本报告机器标记、逐条清单对账。
 
 ## 5. 命令与原始结果
 
 ```text
 == check_module_inventory --check ==
-module-inventory: total=273 registered=273 unregistered=0 ported=244 partial=19 out_of_scope=10 unported=0 residual=29 (call_chain=0,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=0)
+module-inventory: total=273 registered=273 unregistered=0 ported=242 partial=21 out_of_scope=10 unported=0 residual=31 (call_chain=0,surface_reexport=7,dead=6,graph_era=15,reference_no_op=3,true_gap=0)
 verdict=PASS
 rc=0
 
 == check_module_inventory --self-test ==
-[self-test] baseline registry: PASS (module-inventory: total=273 registered=273 unregistered=0 ported=244 partial=19 out_of_scope=10 unported=0 residual=29 (call_chain=0,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=0))
+[self-test] baseline registry: PASS (module-inventory: total=273 registered=273 unregistered=0 ported=242 partial=21 out_of_scope=10 unported=0 residual=31 (call_chain=0,surface_reexport=7,dead=6,graph_era=15,reference_no_op=3,true_gap=0))
 [self-test] injected unregistered core/framework/utils/zz_module_inventory_probe.py: PASS -- rejected
 [self-test] probe cleanup: PASS -- clean tree again
 [self-test] deleted registry entry core/framework/orchestrator/goal.py: PASS -- reported unregistered
@@ -126,12 +128,12 @@ self-test: PASS (8 probes, tree restored)
 rc=0
 
 == check_c12_residuals ==
-c12-residuals: total=273 partial=19 out_of_scope=10 residual=29 (call_chain=0,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=0)
+c12-residuals: total=273 partial=21 out_of_scope=10 residual=31 (call_chain=0,surface_reexport=7,dead=6,graph_era=15,reference_no_op=3,true_gap=0)
 verdict=PASS
 rc=0
 
 == gen_consistency_matrix --check ==
-consistency-matrix: OK (25 packages / C12 {'out_of_scope': 10, 'partial': 19, 'ported': 244})
+consistency-matrix: OK (25 packages / C12 {'out_of_scope': 10, 'partial': 21, 'ported': 242})
 rc=0
 
 == verify_consistency_evidence --check ==
@@ -144,7 +146,7 @@ consistency-evidence: OK — 322 entries ({'ok': 322}), 34 rows, 0 dangling refs
 rc=0
 
 == make -C go_hive/go-hive module-inventory-check ==
-module-inventory: total=273 registered=273 unregistered=0 ported=244 partial=19 out_of_scope=10 unported=0 residual=29 (call_chain=0,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=0)
+module-inventory: total=273 registered=273 unregistered=0 ported=242 partial=21 out_of_scope=10 unported=0 residual=31 (call_chain=0,surface_reexport=7,dead=6,graph_era=15,reference_no_op=3,true_gap=0)
 verdict=PASS
 rc=0
 ```
@@ -153,7 +155,7 @@ rc=0
 
 - 按任务约束未跑 full `make ci`；只跑 C12 门禁、自检与 targeted consistency checks。
 - `go_hive/scripts/gen_package_parity.py --check` 在 C12 lane 起始时曾因 `integration-surface` 快照漂移失败；合并 integration lane 后已重生成并在主树复跑 **OK**（866/866 anchors），不是当前阻塞。
-- `scripts/gen_module_inventory.py` 全量重建已在 `lane/inventory-rebuild` 修复：走查可达性优先于 SDK facade 声明，重建得到 273 = 244/19/10/0、residual 29，与 curated 账本逐文件一致；`python3 scripts/test_gen_module_inventory.py` 6 tests OK。
+- `scripts/gen_module_inventory.py` 全量重建已在 `lane/inventory-rebuild` 修复：走查可达性优先于 SDK facade 声明，重建得到 273 = 242/21/10/0、residual 31，与 curated 账本逐文件一致；`python3 scripts/test_gen_module_inventory.py` 6 tests OK。
 - `true_gap` 已归零：`orchestrator/conversation_judge.py` 由 `lane/conversation-judge` 实现（commit `3f6c05597`），状态改为 ported。
 
 ```text
@@ -175,4 +177,4 @@ files=273 ported=226 partial=37 out_of_scope=10 unported=0
 rc=0
 ```
 
-<!-- c12-residuals: {"call_chain": 0, "surface_reexport": 7, "dead": 4, "graph_era": 15, "reference_no_op": 3, "true_gap": 0} -->
+<!-- c12-residuals: {"call_chain": 0, "surface_reexport": 7, "dead": 6, "graph_era": 15, "reference_no_op": 3, "true_gap": 0} -->
