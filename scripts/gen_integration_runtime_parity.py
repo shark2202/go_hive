@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate and check the bounded integration runtime-parity report.
 
-Five provider actions are dual-run against one loopback fixture server per side:
+Seven provider actions are dual-run against one loopback fixture server per side:
 the Python reference tool and the Go implementation. The report records
 observable method/path/query/body/headers plus result/error/status per case.
 
@@ -14,7 +14,7 @@ Usage:
   uv run --no-project python3 go_hive/scripts/gen_integration_runtime_parity.py --check
   uv run --no-project python3 go_hive/scripts/gen_integration_runtime_parity.py --summary
 
-``--check`` rebuilds the Go probe, reruns all five cases and exits non-zero on
+``--check`` rebuilds the Go probe, reruns all seven cases and exits non-zero on
 drift, a stale artifact, an unclassified/duplicate case, a blocked case, or a
 case that has no runtime evidence. No real credential or external network is
 used.

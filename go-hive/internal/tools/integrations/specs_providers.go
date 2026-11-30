@@ -119,6 +119,35 @@ func airtableListQuery(input map[string]any) map[string]any {
 	return params
 }
 
+// airtableDeleteQuery mirrors airtable_delete_records: record_ids is a
+// comma-separated list whose trimmed, non-empty entries are sent as repeated
+// records[] parameters, never as one joined value.
+func airtableDeleteQuery(input map[string]any) map[string]any {
+	raw := stringArg(input, "record_ids")
+	ids := make([]string, 0, strings.Count(raw, ",")+1)
+	for _, id := range strings.Split(raw, ",") {
+		if trimmed := strings.TrimSpace(id); trimmed != "" {
+			ids = append(ids, trimmed)
+		}
+	}
+	return map[string]any{"records[]": ids}
+}
+
+// airtableSearchQuery mirrors airtable_search_records: the FIND(LOWER(...))
+// formula escapes embedded double quotes and maxRecords is always a string.
+func airtableSearchQuery(input map[string]any) map[string]any {
+	field := stringArg(input, "field_name")
+	value := stringArg(input, "search_value")
+	if field == "" || value == "" {
+		return nil
+	}
+	escaped := strings.ReplaceAll(value, `"`, `\"`)
+	return map[string]any{
+		"filterByFormula": `FIND(LOWER("` + escaped + `"), LOWER({` + field + `}))`,
+		"maxRecords":      strconv.Itoa(intArg(input, "max_records", 100)),
+	}
+}
+
 func airtableSpecs() map[string]RestSpec {
 	return map[string]RestSpec{
 		// Airtable returns at most 100 records per call and reports a
@@ -140,22 +169,14 @@ func airtableSpecs() map[string]RestSpec {
 		"airtable_list_bases":      {Method: http.MethodGet, Path: "/meta/bases"},
 		"airtable_get_base_schema": {Method: http.MethodGet, Path: "/meta/bases/{base_id}/tables"},
 		"airtable_delete_records": {
-			Method: http.MethodDelete, Path: "/{base_id}/{table_name}",
-			Rename: map[string]string{"record_ids": "records[]"},
+			Method:      http.MethodDelete,
+			Path:        "/{base_id}/{table_name}",
+			QueryFields: airtableDeleteQuery,
 		},
 		"airtable_search_records": {
-			Method: http.MethodGet, Path: "/{base_id}/{table_name}",
-			Rename: map[string]string{"max_records": "maxRecords"},
-			Build: func(input map[string]any) map[string]any {
-				field := stringArg(input, "field_name")
-				value := stringArg(input, "search_value")
-				if field == "" || value == "" {
-					return nil
-				}
-				return map[string]any{
-					"filterByFormula": "{`" + field + "`}='" + value + "'",
-				}
-			},
+			Method:      http.MethodGet,
+			Path:        "/{base_id}/{table_name}",
+			QueryFields: airtableSearchQuery,
 		},
 		"airtable_list_collaborators": {Method: http.MethodGet, Path: "/meta/bases/{base_id}/collaborators"},
 	}

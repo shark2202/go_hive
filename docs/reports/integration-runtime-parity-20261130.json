@@ -1108,6 +1108,512 @@
    "status": "aligned"
   },
   {
+   "action": "airtable_search_records",
+   "blocked_reason": "",
+   "comparisons": {
+    "outcome": {
+     "checks": {
+      "error": {
+       "go": null,
+       "match": true,
+       "python": null
+      },
+      "http_status": {
+       "go": 200,
+       "match": true,
+       "python": 200
+      },
+      "result": {
+       "go": {
+        "count": 1,
+        "records": [
+         {
+          "created_time": "2026-01-01T00:00:00.000Z",
+          "fields": {
+           "Name": "Project \"Alpha\"",
+           "Status": "Active"
+          },
+          "id": "rec1"
+         }
+        ]
+       },
+       "match": true,
+       "python": {
+        "count": 1,
+        "records": [
+         {
+          "created_time": "2026-01-01T00:00:00.000Z",
+          "fields": {
+           "Name": "Project \"Alpha\"",
+           "Status": "Active"
+          },
+          "id": "rec1"
+         }
+        ]
+       }
+      }
+     },
+     "diffs": [],
+     "status": "aligned"
+    },
+    "request": {
+     "checks": {
+      "request[0].body": {
+       "go": null,
+       "match": true,
+       "python": null
+      },
+      "request[0].headers": {
+       "go": {
+        "authorization": "Bearer pat_runtime_parity",
+        "content-type": "application/json"
+       },
+       "match": true,
+       "python": {
+        "authorization": "Bearer pat_runtime_parity",
+        "content-type": "application/json"
+       }
+      },
+      "request[0].method": {
+       "go": "GET",
+       "match": true,
+       "python": "GET"
+      },
+      "request[0].path": {
+       "go": "/v0/appParity/Tasks",
+       "match": true,
+       "python": "/v0/appParity/Tasks"
+      },
+      "request[0].query": {
+       "go": {
+        "filterByFormula": [
+         "FIND(LOWER(\"Project \\\"Alpha\\\"\"), LOWER({Name}))"
+        ],
+        "maxRecords": [
+         "2"
+        ]
+       },
+       "match": true,
+       "python": {
+        "filterByFormula": [
+         "FIND(LOWER(\"Project \\\"Alpha\\\"\"), LOWER({Name}))"
+        ],
+        "maxRecords": [
+         "2"
+        ]
+       }
+      },
+      "request_count": {
+       "go": 1,
+       "match": true,
+       "python": 1
+      }
+     },
+     "diffs": [],
+     "go": [
+      {
+       "body": null,
+       "headers": {
+        "authorization": "Bearer pat_runtime_parity",
+        "content-type": "application/json"
+       },
+       "method": "GET",
+       "path": "/v0/appParity/Tasks",
+       "query": {
+        "filterByFormula": [
+         "FIND(LOWER(\"Project \\\"Alpha\\\"\"), LOWER({Name}))"
+        ],
+        "maxRecords": [
+         "2"
+        ]
+       }
+      }
+     ],
+     "python": [
+      {
+       "body": null,
+       "headers": {
+        "authorization": "Bearer pat_runtime_parity",
+        "content-type": "application/json"
+       },
+       "method": "GET",
+       "path": "/v0/appParity/Tasks",
+       "query": {
+        "filterByFormula": [
+         "FIND(LOWER(\"Project \\\"Alpha\\\"\"), LOWER({Name}))"
+        ],
+        "maxRecords": [
+         "2"
+        ]
+       }
+      }
+     ],
+     "status": "aligned"
+    }
+   },
+   "contract_row": {
+    "module": "airtable_tool",
+    "name": "airtable_search_records",
+    "runtime_behavior": "not_computed",
+    "status": "contract_aligned"
+   },
+   "diff_notes": [],
+   "diffs": [],
+   "expected": {
+    "method": "GET",
+    "path": "/v0/appParity/Tasks"
+   },
+   "fixture": {
+    "json": {
+     "records": [
+      {
+       "createdTime": "2026-01-01T00:00:00.000Z",
+       "fields": {
+        "Name": "Project \"Alpha\"",
+        "Status": "Active"
+       },
+       "id": "rec1"
+      }
+     ]
+    },
+    "status": 200
+   },
+   "fixture_transport": {
+    "host": "127.0.0.1",
+    "network": "loopback",
+    "port": "ephemeral",
+    "scheme": "http",
+    "shared": true
+   },
+   "go": {
+    "go_error": "",
+    "http_status": 200,
+    "requests": [
+     {
+      "body": null,
+      "headers": {
+       "authorization": "Bearer pat_runtime_parity",
+       "content-type": "application/json"
+      },
+      "method": "GET",
+      "path": "/v0/appParity/Tasks",
+      "query": {
+       "filterByFormula": [
+        "FIND(LOWER(\"Project \\\"Alpha\\\"\"), LOWER({Name}))"
+       ],
+       "maxRecords": [
+        "2"
+       ]
+      }
+     }
+    ],
+    "result": {
+     "count": 1,
+     "records": [
+      {
+       "created_time": "2026-01-01T00:00:00.000Z",
+       "fields": {
+        "Name": "Project \"Alpha\"",
+        "Status": "Active"
+       },
+       "id": "rec1"
+      }
+     ]
+    }
+   },
+   "go_binding": "airtable_tool:airtable_search_records",
+   "headers_compared": [
+    "authorization",
+    "content-type"
+   ],
+   "id": "airtable-search-records",
+   "input": {
+    "base_id": "appParity",
+    "field_name": "Name",
+    "max_records": 2,
+    "search_value": "Project \"Alpha\"",
+    "table_name": "Tasks"
+   },
+   "notes": [
+    "Search query: both sides send FIND(LOWER(\"...\"), LOWER({Name})) with embedded double quotes escaped, and maxRecords as a string, in the GET query string."
+   ],
+   "provider": "airtable_tool",
+   "python": {
+    "exception": null,
+    "requests": [
+     {
+      "body": null,
+      "headers": {
+       "authorization": "Bearer pat_runtime_parity",
+       "content-type": "application/json"
+      },
+      "method": "GET",
+      "path": "/v0/appParity/Tasks",
+      "query": {
+       "filterByFormula": [
+        "FIND(LOWER(\"Project \\\"Alpha\\\"\"), LOWER({Name}))"
+       ],
+       "maxRecords": [
+        "2"
+       ]
+      }
+     }
+    ],
+    "result": {
+     "count": 1,
+     "records": [
+      {
+       "created_time": "2026-01-01T00:00:00.000Z",
+       "fields": {
+        "Name": "Project \"Alpha\"",
+        "Status": "Active"
+       },
+       "id": "rec1"
+      }
+     ]
+    }
+   },
+   "python_reference": "aden_tools.tools.airtable_tool.airtable_tool:airtable_search_records",
+   "runtime_behavior": "computed_bounded_slice",
+   "status": "aligned"
+  },
+  {
+   "action": "airtable_delete_records",
+   "blocked_reason": "",
+   "comparisons": {
+    "outcome": {
+     "checks": {
+      "error": {
+       "go": null,
+       "match": true,
+       "python": null
+      },
+      "http_status": {
+       "go": 200,
+       "match": true,
+       "python": 200
+      },
+      "result": {
+       "go": {
+        "count": 2,
+        "deleted_ids": [
+         "rec1",
+         "rec2"
+        ],
+        "result": "deleted"
+       },
+       "match": true,
+       "python": {
+        "count": 2,
+        "deleted_ids": [
+         "rec1",
+         "rec2"
+        ],
+        "result": "deleted"
+       }
+      }
+     },
+     "diffs": [],
+     "status": "aligned"
+    },
+    "request": {
+     "checks": {
+      "request[0].body": {
+       "go": null,
+       "match": true,
+       "python": null
+      },
+      "request[0].headers": {
+       "go": {
+        "authorization": "Bearer pat_runtime_parity",
+        "content-type": "application/json"
+       },
+       "match": true,
+       "python": {
+        "authorization": "Bearer pat_runtime_parity",
+        "content-type": "application/json"
+       }
+      },
+      "request[0].method": {
+       "go": "DELETE",
+       "match": true,
+       "python": "DELETE"
+      },
+      "request[0].path": {
+       "go": "/v0/appParity/Tasks",
+       "match": true,
+       "python": "/v0/appParity/Tasks"
+      },
+      "request[0].query": {
+       "go": {
+        "records[]": [
+         "rec1",
+         "rec2"
+        ]
+       },
+       "match": true,
+       "python": {
+        "records[]": [
+         "rec1",
+         "rec2"
+        ]
+       }
+      },
+      "request_count": {
+       "go": 1,
+       "match": true,
+       "python": 1
+      }
+     },
+     "diffs": [],
+     "go": [
+      {
+       "body": null,
+       "headers": {
+        "authorization": "Bearer pat_runtime_parity",
+        "content-type": "application/json"
+       },
+       "method": "DELETE",
+       "path": "/v0/appParity/Tasks",
+       "query": {
+        "records[]": [
+         "rec1",
+         "rec2"
+        ]
+       }
+      }
+     ],
+     "python": [
+      {
+       "body": null,
+       "headers": {
+        "authorization": "Bearer pat_runtime_parity",
+        "content-type": "application/json"
+       },
+       "method": "DELETE",
+       "path": "/v0/appParity/Tasks",
+       "query": {
+        "records[]": [
+         "rec1",
+         "rec2"
+        ]
+       }
+      }
+     ],
+     "status": "aligned"
+    }
+   },
+   "contract_row": {
+    "module": "airtable_tool",
+    "name": "airtable_delete_records",
+    "runtime_behavior": "not_computed",
+    "status": "contract_aligned"
+   },
+   "diff_notes": [],
+   "diffs": [],
+   "expected": {
+    "method": "DELETE",
+    "path": "/v0/appParity/Tasks"
+   },
+   "fixture": {
+    "json": {
+     "records": [
+      {
+       "deleted": true,
+       "id": "rec1"
+      },
+      {
+       "deleted": true,
+       "id": "rec2"
+      }
+     ]
+    },
+    "status": 200
+   },
+   "fixture_transport": {
+    "host": "127.0.0.1",
+    "network": "loopback",
+    "port": "ephemeral",
+    "scheme": "http",
+    "shared": true
+   },
+   "go": {
+    "go_error": "",
+    "http_status": 200,
+    "requests": [
+     {
+      "body": null,
+      "headers": {
+       "authorization": "Bearer pat_runtime_parity",
+       "content-type": "application/json"
+      },
+      "method": "DELETE",
+      "path": "/v0/appParity/Tasks",
+      "query": {
+       "records[]": [
+        "rec1",
+        "rec2"
+       ]
+      }
+     }
+    ],
+    "result": {
+     "count": 2,
+     "deleted_ids": [
+      "rec1",
+      "rec2"
+     ],
+     "result": "deleted"
+    }
+   },
+   "go_binding": "airtable_tool:airtable_delete_records",
+   "headers_compared": [
+    "authorization",
+    "content-type"
+   ],
+   "id": "airtable-delete-records",
+   "input": {
+    "base_id": "appParity",
+    "record_ids": " rec1, rec2 ",
+    "table_name": "Tasks"
+   },
+   "notes": [
+    "record_ids is comma-split and each id is trimmed; both sides send repeated records[] query parameters, never one comma-joined value."
+   ],
+   "provider": "airtable_tool",
+   "python": {
+    "exception": null,
+    "requests": [
+     {
+      "body": null,
+      "headers": {
+       "authorization": "Bearer pat_runtime_parity",
+       "content-type": "application/json"
+      },
+      "method": "DELETE",
+      "path": "/v0/appParity/Tasks",
+      "query": {
+       "records[]": [
+        "rec1",
+        "rec2"
+       ]
+      }
+     }
+    ],
+    "result": {
+     "count": 2,
+     "deleted_ids": [
+      "rec1",
+      "rec2"
+     ],
+     "result": "deleted"
+    }
+   },
+   "python_reference": "aden_tools.tools.airtable_tool.airtable_tool:airtable_delete_records",
+   "runtime_behavior": "computed_bounded_slice",
+   "status": "aligned"
+  },
+  {
    "action": "maps_geocode",
    "blocked_reason": "",
    "comparisons": {
@@ -1468,16 +1974,16 @@
  "checks": {
   "blocked_cases": [],
   "computed_plus_not_computed": 865,
-  "expected_cases": 5,
+  "expected_cases": 7,
   "not_attempted_cases": [],
   "unclassified_cases": [],
-  "unique_case_ids": 5,
-  "unique_provider_actions": 5
+  "unique_case_ids": 7,
+  "unique_provider_actions": 7
  },
  "counts": {
-  "aligned": 5,
+  "aligned": 7,
   "blocked": 0,
-  "cases": 5,
+  "cases": 7,
   "diff": 0,
   "diff_fields": {},
   "not_attempted": 0
@@ -1488,14 +1994,16 @@
   "basis": "go_hive/docs/integration-contract-parity.json",
   "basis_sha256": "ae40301f7b6f9b74cc1439259fa8c256a52fcf917e85fcd26a5c882dd9d1c651",
   "computed_actions": [
+   "airtable_tool:airtable_delete_records",
    "airtable_tool:airtable_list_records",
+   "airtable_tool:airtable_search_records",
    "github_tool:github_get_repo",
    "google_maps_tool:maps_geocode",
    "notion_tool:notion_search",
    "slack_tool:slack_send_message"
   ],
-  "computed_provider_tools": 5,
-  "not_computed_provider_tools": 860,
+  "computed_provider_tools": 7,
+  "not_computed_provider_tools": 858,
   "note": "Every provider tool not named in cases[].action keeps runtime_behavior=not_computed; this report makes no runtime claim for it.",
   "provider_tools_total": 865,
   "runtime_behavior": "not_computed"
@@ -1503,11 +2011,13 @@
  "provider_coverage": [
   {
    "computed_actions": [
-    "airtable_list_records"
+    "airtable_delete_records",
+    "airtable_list_records",
+    "airtable_search_records"
    ],
-   "computed_count": 1,
+   "computed_count": 3,
    "module": "airtable_tool",
-   "not_computed_count": 8,
+   "not_computed_count": 6,
    "not_computed_runtime_behavior": "not_computed",
    "provider_tools": 9
   },
@@ -1555,7 +2065,7 @@
  "runtime_behavior": "computed_bounded_slice",
  "schema_version": 1,
  "scope": {
-  "case_count": 5,
+  "case_count": 7,
   "credentials": "synthetic test values only",
   "excluded": [
    "MCP/JSON-schema validation",

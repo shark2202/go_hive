@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bounded integration runtime-parity harness.
 
-This module proves runtime behaviour for exactly five provider actions by
+This module proves runtime behaviour for exactly seven provider actions by
 executing both sides against the same local fixture server:
 
   * the Python reference tool function, with its module-level API base
@@ -13,7 +13,7 @@ executing both sides against the same local fixture server:
 No real credential and no external network are used. The fixture server binds
 ``127.0.0.1`` on an ephemeral port and returns a fixed JSON document.
 
-Scope boundary: the five selected actions carry
+Scope boundary: the seven selected actions carry
 ``runtime_behavior=computed_bounded_slice``. Every other provider tool in
 ``go_hive/docs/integration-contract-parity.json`` stays
 ``runtime_behavior=not_computed``; ``outside_slice`` records that explicitly.
@@ -52,7 +52,7 @@ MATRIX_KIND = "bounded_runtime_parity"
 SLICE_RUNTIME_BEHAVIOR = "computed_bounded_slice"
 OUTSIDE_RUNTIME_BEHAVIOR = "not_computed"
 CASE_STATUSES = ("aligned", "diff", "blocked", "not_attempted")
-EXPECTED_CASE_COUNT = 5
+EXPECTED_CASE_COUNT = 7
 EXPECTED_PROVIDER_TOOLS = 865
 
 # Transport-generated headers are not provider contracts. Auth/version/content
@@ -248,6 +248,79 @@ CASES: tuple[Case, ...] = (
         expected_method="GET",
         expected_path="/v0/appParity/Tasks",
         notes=("No offset in the fixture: the Go pagination walk is a documented extension and is not exercised here.",),
+    ),
+    Case(
+        case_id="airtable-search-records",
+        provider="airtable_tool",
+        action="airtable_search_records",
+        python_module="aden_tools.tools.airtable_tool.airtable_tool",
+        python_tool="airtable_search_records",
+        python_base_attr="BASE_URL",
+        python_base_template="{root}/v0",
+        python_env=(("AIRTABLE_PAT", "pat_runtime_parity"),),
+        go_registry="root",
+        go_tool="airtable",
+        go_module="airtable_tool",
+        go_base_template="{root}/v0",
+        credential="pat_runtime_parity",
+        input={
+            "base_id": "appParity",
+            "table_name": "Tasks",
+            "field_name": "Name",
+            "search_value": 'Project "Alpha"',
+            "max_records": 2,
+        },
+        fixture_status=200,
+        fixture_json=_fixture(
+            records=[
+                {
+                    "id": "rec1",
+                    "fields": {"Name": 'Project "Alpha"', "Status": "Active"},
+                    "createdTime": "2026-01-01T00:00:00.000Z",
+                },
+            ]
+        ),
+        header_allowlist=("authorization", "content-type"),
+        expected_method="GET",
+        expected_path="/v0/appParity/Tasks",
+        notes=(
+            "Search query: both sides send FIND(LOWER(\"...\"), LOWER({Name})) with embedded double quotes escaped, "
+            "and maxRecords as a string, in the GET query string.",
+        ),
+    ),
+    Case(
+        case_id="airtable-delete-records",
+        provider="airtable_tool",
+        action="airtable_delete_records",
+        python_module="aden_tools.tools.airtable_tool.airtable_tool",
+        python_tool="airtable_delete_records",
+        python_base_attr="BASE_URL",
+        python_base_template="{root}/v0",
+        python_env=(("AIRTABLE_PAT", "pat_runtime_parity"),),
+        go_registry="root",
+        go_tool="airtable",
+        go_module="airtable_tool",
+        go_base_template="{root}/v0",
+        credential="pat_runtime_parity",
+        input={
+            "base_id": "appParity",
+            "table_name": "Tasks",
+            "record_ids": " rec1, rec2 ",
+        },
+        fixture_status=200,
+        fixture_json=_fixture(
+            records=[
+                {"id": "rec1", "deleted": True},
+                {"id": "rec2", "deleted": True},
+            ]
+        ),
+        header_allowlist=("authorization", "content-type"),
+        expected_method="DELETE",
+        expected_path="/v0/appParity/Tasks",
+        notes=(
+            "record_ids is comma-split and each id is trimmed; both sides send repeated records[] "
+            "query parameters, never one comma-joined value.",
+        ),
     ),
     Case(
         case_id="maps-geocode",
@@ -1073,7 +1146,7 @@ def render_report(payload: dict[str, Any]) -> str:
     counts = payload["counts"]
     outside = payload["outside_slice"]
     lines: list[str] = []
-    lines.append("# Integration runtime parity — bounded 5-action slice (2026-11-30)")
+    lines.append(f"# Integration runtime parity — bounded {counts['cases']}-action slice (2026-11-30)")
     lines.append("")
     lines.append(f"- Result: **{counts['aligned']} aligned / {counts['diff']} diff / "
                  f"{counts['blocked']} blocked** across {counts['cases']} dual-run cases")
@@ -1086,7 +1159,7 @@ def render_report(payload: dict[str, Any]) -> str:
     lines.append("## Scope boundary")
     lines.append("")
     lines.append(
-        "Only the five actions below have runtime evidence. Every other provider tool keeps "
+        f"Only the {counts['cases']} actions below have runtime evidence. Every other provider tool keeps "
         "`runtime_behavior=not_computed`; a contract-aligned row or a shared provider does not imply "
         "runtime equivalence for the actions outside this slice."
     )
@@ -1209,7 +1282,7 @@ def render_report(payload: dict[str, Any]) -> str:
     lines.append("")
     diff_cases = [case for case in payload["cases"] if case["status"] == "diff"]
     if not diff_cases:
-        lines.append("None in the five-action slice.")
+        lines.append(f"None in the {counts['cases']}-action slice.")
     else:
         for case in diff_cases:
             for diff in case["diffs"]:
@@ -1229,8 +1302,9 @@ def render_report(payload: dict[str, Any]) -> str:
     lines.append("")
     lines.append(
         "The harness is idempotent: fixed fixtures, sorted JSON keys, no timestamps, and a fresh "
-        "ephemeral loopback port per side per case. `--check` rebuilds the probe, reruns all five "
-        "cases and fails on drift, an unclassified/duplicate case, a blocked case, or a stale artifact."
+        "ephemeral loopback port per side per case. `--check` rebuilds the probe, reruns all "
+        f"{counts['cases']} cases and fails on drift, an unclassified/duplicate case, a blocked case, "
+        "or a stale artifact."
     )
     lines.append("")
     return "\n".join(lines)

@@ -13,11 +13,12 @@ import (
 
 // recordedRequest is one request captured by the fake provider.
 type recordedRequest struct {
-	method string
-	path   string
-	query  map[string]string
-	header http.Header
-	body   []byte
+	method   string
+	path     string
+	query    map[string]string
+	queryAll map[string][]string
+	header   http.Header
+	body     []byte
 }
 
 type fakeProvider struct {
@@ -33,18 +34,21 @@ func newFakeProvider(t *testing.T, response func(r *http.Request) (int, string))
 	provider.server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		body, _ := io.ReadAll(r.Body)
 		query := map[string]string{}
+		queryAll := map[string][]string{}
 		for key, values := range r.URL.Query() {
+			queryAll[key] = append([]string(nil), values...)
 			if len(values) > 0 {
 				query[key] = values[0]
 			}
 		}
 		provider.mu.Lock()
 		provider.requests = append(provider.requests, recordedRequest{
-			method: r.Method,
-			path:   r.URL.Path,
-			query:  query,
-			header: r.Header.Clone(),
-			body:   body,
+			method:   r.Method,
+			path:     r.URL.Path,
+			query:    query,
+			queryAll: queryAll,
+			header:   r.Header.Clone(),
+			body:     body,
 		})
 		provider.mu.Unlock()
 		status, payload := 200, `{}`
@@ -404,6 +408,107 @@ func TestAirtableRequestShape(t *testing.T) {
 	}
 	if _, present := withFields.query["fields[]"]; present {
 		t.Fatalf("fields[] also sent: %v", withFields.query)
+	}
+}
+
+// Parity: tools/src/aden_tools/tools/airtable_tool/airtable_tool.py::airtable_search_records builds
+// FIND(LOWER("<escaped>"), LOWER({field})) and always sends maxRecords as a
+// string. The Go spec must put both in the GET query string.
+func TestAirtableSearchQueryShape(t *testing.T) {
+	provider := newFakeProvider(t, func(r *http.Request) (int, string) {
+		return 200, `{"records":[]}`
+	})
+	registry := New(
+		WithBaseURL("airtable_tool", provider.server.URL),
+		WithCredential("airtable_tool", "pat_fake"),
+		WithHTTPClient(provider.server.Client()),
+	)
+	result, err := registry.Execute(context.Background(), "airtable", map[string]any{
+		"action": "airtable_search_records", "base_id": "app1", "table_name": "Tasks",
+		"field_name": "Name", "search_value": `Project "Alpha"`, "max_records": 5,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	request := provider.snapshot()[0]
+	if request.method != http.MethodGet || request.path != "/app1/Tasks" {
+		t.Fatalf("request = %s %s", request.method, request.path)
+	}
+	wantFormula := `FIND(LOWER("Project \"Alpha\""), LOWER({Name}))`
+	if request.query["filterByFormula"] != wantFormula {
+		t.Fatalf("filterByFormula = %q, want %q", request.query["filterByFormula"], wantFormula)
+	}
+	if request.query["maxRecords"] != "5" {
+		t.Fatalf("maxRecords = %q", request.query["maxRecords"])
+	}
+	if _, present := request.query["field_name"]; present {
+		t.Fatalf("field_name leaked into the query: %v", request.query)
+	}
+	if _, present := request.query["search_value"]; present {
+		t.Fatalf("search_value leaked into the query: %v", request.query)
+	}
+
+	// Upstream defaults max_records to 100.
+	if _, err := registry.Execute(context.Background(), "airtable", map[string]any{
+		"action": "airtable_search_records", "base_id": "app1", "table_name": "Tasks",
+		"field_name": "Name", "search_value": "Alpha",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	defaults := provider.snapshot()[1]
+	if defaults.query["maxRecords"] != "100" {
+		t.Fatalf("default maxRecords = %q", defaults.query["maxRecords"])
+	}
+	if defaults.query["filterByFormula"] != `FIND(LOWER("Alpha"), LOWER({Name}))` {
+		t.Fatalf("default filterByFormula = %q", defaults.query["filterByFormula"])
+	}
+
+	// The upstream projection is preserved: {count, records}.
+	projected := result.(map[string]any)
+	if projected["count"] != 0 {
+		t.Fatalf("result = %v", projected)
+	}
+}
+
+// Parity: tools/src/aden_tools/tools/airtable_tool/airtable_tool.py::airtable_delete_records splits record_ids on
+// commas, trims each id, drops empties and sends one repeated records[]
+// parameter per id. It never sends a single comma-joined value.
+func TestAirtableDeleteRepeatedRecordIDs(t *testing.T) {
+	provider := newFakeProvider(t, func(r *http.Request) (int, string) {
+		return 200, `{"records":[{"id":"rec1","deleted":true},{"id":"rec2","deleted":true}]}`
+	})
+	registry := New(
+		WithBaseURL("airtable_tool", provider.server.URL),
+		WithCredential("airtable_tool", "pat_fake"),
+		WithHTTPClient(provider.server.Client()),
+	)
+	result, err := registry.Execute(context.Background(), "airtable", map[string]any{
+		"action": "airtable_delete_records", "base_id": "app1", "table_name": "Tasks",
+		"record_ids": " rec1, rec2 ,,rec3 ",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	request := provider.snapshot()[0]
+	if request.method != http.MethodDelete || request.path != "/app1/Tasks" {
+		t.Fatalf("request = %s %s", request.method, request.path)
+	}
+	values := request.queryAll["records[]"]
+	want := []string{"rec1", "rec2", "rec3"}
+	if len(values) != len(want) {
+		t.Fatalf("records[] = %v, want %v", values, want)
+	}
+	for index := range want {
+		if values[index] != want[index] {
+			t.Fatalf("records[] = %v, want %v", values, want)
+		}
+	}
+	if _, present := request.queryAll["record_ids"]; present {
+		t.Fatalf("record_ids leaked into the query: %v", request.query)
+	}
+	projected := result.(map[string]any)
+	if projected["result"] != "deleted" || projected["count"] != 2 {
+		t.Fatalf("result = %v", projected)
 	}
 }
 

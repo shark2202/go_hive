@@ -2,7 +2,7 @@
 """Guard tests for the bounded integration runtime-parity harness.
 
 The tests pin the properties that make the report evidence rather than a
-description: exactly five unique cases, both sides executed against loopback
+description: exactly seven unique cases, both sides executed against loopback
 fixtures, observable request/outcome fields compared, explicit
 ``runtime_behavior=not_computed`` outside the slice, and rejection of
 unclassified/duplicate/blocked rows.
@@ -28,15 +28,15 @@ class RuntimeParityTests(unittest.TestCase):
         cls.payload = lib.build_artifact()
         cls.cases = cls.payload["cases"]
 
-    def test_registry_has_exactly_five_unique_cases(self) -> None:
+    def test_registry_has_exactly_seven_unique_cases(self) -> None:
         self.assertEqual(lib.validate_cases(), [])
-        self.assertEqual(len(self.cases), 5)
+        self.assertEqual(len(self.cases), 7)
         ids = [case["id"] for case in self.cases]
         keys = [(case["provider"], case["action"]) for case in self.cases]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(len(keys), len(set(keys)))
-        self.assertEqual(self.payload["checks"]["unique_case_ids"], 5)
-        self.assertEqual(self.payload["checks"]["unique_provider_actions"], 5)
+        self.assertEqual(self.payload["checks"]["unique_case_ids"], 7)
+        self.assertEqual(self.payload["checks"]["unique_provider_actions"], 7)
 
     def test_every_case_is_classified_and_has_runtime_evidence(self) -> None:
         for case in self.cases:
@@ -116,9 +116,9 @@ class RuntimeParityTests(unittest.TestCase):
         outside = self.payload["outside_slice"]
         self.assertEqual(outside["runtime_behavior"], lib.OUTSIDE_RUNTIME_BEHAVIOR)
         self.assertEqual(outside["provider_tools_total"], 865)
-        self.assertEqual(outside["computed_provider_tools"], 5)
-        self.assertEqual(outside["not_computed_provider_tools"], 860)
-        self.assertEqual(len(outside["computed_actions"]), 5)
+        self.assertEqual(outside["computed_provider_tools"], 7)
+        self.assertEqual(outside["not_computed_provider_tools"], 858)
+        self.assertEqual(len(outside["computed_actions"]), 7)
         for row in self.payload["provider_coverage"]:
             self.assertEqual(row["not_computed_runtime_behavior"], lib.OUTSIDE_RUNTIME_BEHAVIOR)
             self.assertEqual(row["computed_count"], len(row["computed_actions"]))
@@ -211,8 +211,8 @@ class RuntimeParityTests(unittest.TestCase):
             text=True,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("cases=5", result.stdout)
-        self.assertIn("aligned=5", result.stdout)
+        self.assertIn("cases=7", result.stdout)
+        self.assertIn("aligned=7", result.stdout)
         self.assertIn("diff=0", result.stdout)
         self.assertIn("outside=not_computed", result.stdout)
 

@@ -1,20 +1,20 @@
-# Integration runtime parity — bounded 5-action slice (2026-11-30)
+# Integration runtime parity — bounded 7-action slice (2026-11-30)
 
-- Result: **5 aligned / 0 diff / 0 blocked** across 5 dual-run cases
-- Outside the slice: `runtime_behavior=not_computed` for 860 of 865 provider tools
+- Result: **7 aligned / 0 diff / 0 blocked** across 7 dual-run cases
+- Outside the slice: `runtime_behavior=not_computed` for 858 of 865 provider tools
 - Transport: loopback `http.server` fixture only; no real credentials, no external network
 - Credentials: synthetic `*_runtime_parity` values only; no live token is read or sent
 - Basis: `go_hive/docs/integration-contract-parity.json` (sha256 `ae40301f7b6f9b74cc1439259fa8c256a52fcf917e85fcd26a5c882dd9d1c651`)
 
 ## Scope boundary
 
-Only the five actions below have runtime evidence. Every other provider tool keeps `runtime_behavior=not_computed`; a contract-aligned row or a shared provider does not imply runtime equivalence for the actions outside this slice.
+Only the 7 actions below have runtime evidence. Every other provider tool keeps `runtime_behavior=not_computed`; a contract-aligned row or a shared provider does not imply runtime equivalence for the actions outside this slice.
 
 Invocation layer: tool implementation; transport: shared loopback fixture server per case; credentials: synthetic test values only. Excluded: MCP/JSON-schema validation; model-facing tool wrapping and serialization; real provider side effects and pagination beyond the fixture; credential refresh, OAuth and account-alias resolution.
 
 | Provider | Provider tools | Computed action(s) | Not computed |
 | --- | ---: | --- | ---: |
-| `airtable_tool` | 9 | `airtable_list_records` | 8 |
+| `airtable_tool` | 9 | `airtable_delete_records`, `airtable_list_records`, `airtable_search_records` | 6 |
 | `github_tool` | 19 | `github_get_repo` | 18 |
 | `google_maps_tool` | 6 | `maps_geocode` | 5 |
 | `notion_tool` | 13 | `notion_search` | 12 |
@@ -28,6 +28,8 @@ Invocation layer: tool implementation; transport: shared loopback fixture server
 | `slack-send-message` | `slack_tool:slack_send_message` | **aligned** | `POST /chat.postMessage` | 0 |
 | `notion-search` | `notion_tool:notion_search` | **aligned** | `POST /v1/search` | 0 |
 | `airtable-list-records` | `airtable_tool:airtable_list_records` | **aligned** | `GET /v0/appParity/Tasks` | 0 |
+| `airtable-search-records` | `airtable_tool:airtable_search_records` | **aligned** | `GET /v0/appParity/Tasks` | 0 |
+| `airtable-delete-records` | `airtable_tool:airtable_delete_records` | **aligned** | `DELETE /v0/appParity/Tasks` | 0 |
 | `maps-geocode` | `google_maps_tool:maps_geocode` | **aligned** | `GET /geocode/json` | 0 |
 
 ## Per-case evidence
@@ -496,6 +498,222 @@ Outcome comparison: `aligned`
 
 Note: No offset in the fixture: the Go pagination walk is a documented extension and is not exercised here.
 
+### `airtable-search-records` — aligned
+
+- Python reference: `aden_tools.tools.airtable_tool.airtable_tool:airtable_search_records`
+- Go binding: `airtable_tool:airtable_search_records`
+- Contract basis: `airtable_tool:airtable_search_records` status `contract_aligned`, `runtime_behavior=not_computed` before this slice
+- Input: `{"base_id": "appParity", "field_name": "Name", "max_records": 2, "search_value": "Project \"Alpha\"", "table_name": "Tasks"}`
+- Fixture: HTTP 200 `{"records": [{"createdTime": "2026-01-01T00:00:00.000Z", "fields": {"Name": "Project \"Alpha\"", "Status": "Active"}, "id": "rec1"}]}`
+- Headers compared: `authorization`, `content-type`
+- Fixture transport: `http://127.0.0.1:ephemeral` (loopback only, shared by both sides)
+
+Python request:
+
+```json
+[
+ {
+  "body": null,
+  "headers": {
+   "authorization": "Bearer pat_runtime_parity",
+   "content-type": "application/json"
+  },
+  "method": "GET",
+  "path": "/v0/appParity/Tasks",
+  "query": {
+   "filterByFormula": [
+    "FIND(LOWER(\"Project \\\"Alpha\\\"\"), LOWER({Name}))"
+   ],
+   "maxRecords": [
+    "2"
+   ]
+  }
+ }
+]
+```
+
+Go request:
+
+```json
+[
+ {
+  "body": null,
+  "headers": {
+   "authorization": "Bearer pat_runtime_parity",
+   "content-type": "application/json"
+  },
+  "method": "GET",
+  "path": "/v0/appParity/Tasks",
+  "query": {
+   "filterByFormula": [
+    "FIND(LOWER(\"Project \\\"Alpha\\\"\"), LOWER({Name}))"
+   ],
+   "maxRecords": [
+    "2"
+   ]
+  }
+ }
+]
+```
+
+Python result:
+
+```json
+{
+ "count": 1,
+ "records": [
+  {
+   "created_time": "2026-01-01T00:00:00.000Z",
+   "fields": {
+    "Name": "Project \"Alpha\"",
+    "Status": "Active"
+   },
+   "id": "rec1"
+  }
+ ]
+}
+```
+
+Go result:
+
+```json
+{
+ "count": 1,
+ "records": [
+  {
+   "created_time": "2026-01-01T00:00:00.000Z",
+   "fields": {
+    "Name": "Project \"Alpha\"",
+    "Status": "Active"
+   },
+   "id": "rec1"
+  }
+ ]
+}
+```
+
+Request comparison: `aligned`
+
+| Check | Match | Python | Go |
+| --- | --- | --- | --- |
+| `request_count` | yes | `1` | `1` |
+| `request[0].method` | yes | `"GET"` | `"GET"` |
+| `request[0].path` | yes | `"/v0/appParity/Tasks"` | `"/v0/appParity/Tasks"` |
+| `request[0].query` | yes | `{"filterByFormula": ["FIND(LOWER(\"Project \\\"Alpha\\\"\"), LOWER({Name}))"], "maxRecords": ["2"]}` | `{"filterByFormula": ["FIND(LOWER(\"Project \\\"Alpha\\\"\"), LOWER({Name}))"], "maxRecords": ["2"]}` |
+| `request[0].headers` | yes | `{"authorization": "Bearer pat_runtime_parity", "content-type": "application/json"}` | `{"authorization": "Bearer pat_runtime_parity", "content-type": "application/json"}` |
+| `request[0].body` | yes | `null` | `null` |
+
+Outcome comparison: `aligned`
+
+| Check | Match | Python | Go |
+| --- | --- | --- | --- |
+| `http_status` | yes | `200` | `200` |
+| `result` | yes | `{"count": 1, "records": [{"created_time": "2026-01-01T00:00:00.000Z", "fields": {"Name": "Project \"Alpha\"", "Status": "Active"}, "id": "rec1"}]}` | `{"count": 1, "records": [{"created_time": "2026-01-01T00:00:00.000Z", "fields": {"Name": "Project \"Alpha\"", "Status": "Active"}, "id": "rec1"}]}` |
+| `error` | yes | `null` | `null` |
+
+Note: Search query: both sides send FIND(LOWER("..."), LOWER({Name})) with embedded double quotes escaped, and maxRecords as a string, in the GET query string.
+
+### `airtable-delete-records` — aligned
+
+- Python reference: `aden_tools.tools.airtable_tool.airtable_tool:airtable_delete_records`
+- Go binding: `airtable_tool:airtable_delete_records`
+- Contract basis: `airtable_tool:airtable_delete_records` status `contract_aligned`, `runtime_behavior=not_computed` before this slice
+- Input: `{"base_id": "appParity", "record_ids": " rec1, rec2 ", "table_name": "Tasks"}`
+- Fixture: HTTP 200 `{"records": [{"deleted": true, "id": "rec1"}, {"deleted": true, "id": "rec2"}]}`
+- Headers compared: `authorization`, `content-type`
+- Fixture transport: `http://127.0.0.1:ephemeral` (loopback only, shared by both sides)
+
+Python request:
+
+```json
+[
+ {
+  "body": null,
+  "headers": {
+   "authorization": "Bearer pat_runtime_parity",
+   "content-type": "application/json"
+  },
+  "method": "DELETE",
+  "path": "/v0/appParity/Tasks",
+  "query": {
+   "records[]": [
+    "rec1",
+    "rec2"
+   ]
+  }
+ }
+]
+```
+
+Go request:
+
+```json
+[
+ {
+  "body": null,
+  "headers": {
+   "authorization": "Bearer pat_runtime_parity",
+   "content-type": "application/json"
+  },
+  "method": "DELETE",
+  "path": "/v0/appParity/Tasks",
+  "query": {
+   "records[]": [
+    "rec1",
+    "rec2"
+   ]
+  }
+ }
+]
+```
+
+Python result:
+
+```json
+{
+ "count": 2,
+ "deleted_ids": [
+  "rec1",
+  "rec2"
+ ],
+ "result": "deleted"
+}
+```
+
+Go result:
+
+```json
+{
+ "count": 2,
+ "deleted_ids": [
+  "rec1",
+  "rec2"
+ ],
+ "result": "deleted"
+}
+```
+
+Request comparison: `aligned`
+
+| Check | Match | Python | Go |
+| --- | --- | --- | --- |
+| `request_count` | yes | `1` | `1` |
+| `request[0].method` | yes | `"DELETE"` | `"DELETE"` |
+| `request[0].path` | yes | `"/v0/appParity/Tasks"` | `"/v0/appParity/Tasks"` |
+| `request[0].query` | yes | `{"records[]": ["rec1", "rec2"]}` | `{"records[]": ["rec1", "rec2"]}` |
+| `request[0].headers` | yes | `{"authorization": "Bearer pat_runtime_parity", "content-type": "application/json"}` | `{"authorization": "Bearer pat_runtime_parity", "content-type": "application/json"}` |
+| `request[0].body` | yes | `null` | `null` |
+
+Outcome comparison: `aligned`
+
+| Check | Match | Python | Go |
+| --- | --- | --- | --- |
+| `http_status` | yes | `200` | `200` |
+| `result` | yes | `{"count": 2, "deleted_ids": ["rec1", "rec2"], "result": "deleted"}` | `{"count": 2, "deleted_ids": ["rec1", "rec2"], "result": "deleted"}` |
+| `error` | yes | `null` | `null` |
+
+Note: record_ids is comma-split and each id is trimmed; both sides send repeated records[] query parameters, never one comma-joined value.
+
 ### `maps-geocode` — aligned
 
 - Python reference: `aden_tools.tools.google_maps_tool.google_maps_tool:maps_geocode`
@@ -647,7 +865,7 @@ Note: Google Maps authenticates with the query key, so auth headers are expected
 
 ## Residual differences
 
-None in the five-action slice.
+None in the 7-action slice.
 
 ## Reproduce
 
@@ -657,4 +875,4 @@ uv run --no-project python3 go_hive/scripts/gen_integration_runtime_parity.py --
 uv run --no-project python3 go_hive/scripts/test_gen_integration_runtime_parity.py
 ```
 
-The harness is idempotent: fixed fixtures, sorted JSON keys, no timestamps, and a fresh ephemeral loopback port per side per case. `--check` rebuilds the probe, reruns all five cases and fails on drift, an unclassified/duplicate case, a blocked case, or a stale artifact.
+The harness is idempotent: fixed fixtures, sorted JSON keys, no timestamps, and a fresh ephemeral loopback port per side per case. `--check` rebuilds the probe, reruns all 7 cases and fails on drift, an unclassified/duplicate case, a blocked case, or a stale artifact.
