@@ -1,6 +1,6 @@
 # 接口与契约（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `d7be3d320ba8`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `594d56b5b7a5`
 > 契约是模块之间「靠什么约束交互」的清单：谁提供、谁消费、定义在哪、保证什么、失败怎么表现、变更属于加法还是破坏、由什么机制强制。
 > `providers` / `consumers` 里的 `ext:` 前缀表示外部消费面（前端、运维、MCP server、外部调用方），不是仓库内的包。
 
@@ -438,7 +438,7 @@
 
 | 方法 | 路径 | handler | 来源 |
 | --- | --- | --- | --- |
-| GET | `/` | `app.handleSPA` | `internal/server/app.go:220` |
+| GET | `/` | `app.handleSPA` | `internal/server/app.go:221` |
 | DELETE | `/api/agents` | `handleDeleteAgent` | `internal/server/routesagents/routes_agents.go:63` |
 | PATCH | `/api/agents/metadata` | `handleUpdateAgentMetadata` | `internal/server/routesagents/routes_agents.go:66` |
 | GET | `/api/browser/contexts` | `handleBrowserPanelContexts` | `internal/server/routesbrowser/routes_browser_panel.go:91` |
@@ -531,7 +531,7 @@
 | GET | `/api/global/data/tables/{table}/rows` | `handleGlobalTableRows` | `internal/server/routes_colony_workers_global.go:733` |
 | PATCH | `/api/global/data/tables/{table}/rows` | `handleGlobalUpdateRowRoute` | `internal/server/routes_colony_workers_global.go:745` |
 | POST | `/api/global/data/tables/{table}/rows` | `handleGlobalInsertRow` | `internal/server/routes_colony_workers_global.go:742` |
-| GET | `/api/health` | `app.handleHealth` | `internal/server/app.go:236` |
+| GET | `/api/health` | `app.handleHealth` | `internal/server/app.go:237` |
 | GET | `/api/health/resources` | `handleHealthResources` | `internal/server/routesapp/routes_app_extra.go:149` |
 | GET | `/api/maintenance/janitor/report` | `handleJanitorReport` | `internal/server/routes_maintenance.go:80` |
 | POST | `/api/maintenance/janitor/run` | `handleJanitorRun` | `internal/server/routes_maintenance.go:77` |
@@ -584,14 +584,14 @@
 | POST | `/api/queen/{queen_id}/session` | `handleQueenSession` | `internal/server/routes_queens.go:1074` |
 | POST | `/api/queen/{queen_id}/session/new` | `handleQueenNewSession` | `internal/server/routes_queens.go:1080` |
 | POST | `/api/queen/{queen_id}/session/select` | `handleQueenSelectSession` | `internal/server/routes_queens.go:1077` |
-| GET | `/api/queen/{queen_id}/skills` | `deps.handleListQueenSkills` | `internal/server/routes_skills.go:62` |
-| POST | `/api/queen/{queen_id}/skills` | `deps.handleCreateQueenSkill` | `internal/server/routes_skills.go:63` |
-| POST | `/api/queen/{queen_id}/skills/reload` | `deps.handleReloadQueenSkills` | `internal/server/routes_skills.go:69` |
-| DELETE | `/api/queen/{queen_id}/skills/{skill_name}` | `deps.handleDeleteQueenSkill` | `internal/server/routes_skills.go:68` |
-| PATCH | `/api/queen/{queen_id}/skills/{skill_name}` | `deps.handlePatchQueenSkill` | `internal/server/routes_skills.go:64` |
-| GET | `/api/queen/{queen_id}/skills/{skill_name}/body` | `deps.handleGetQueenSkillBody` | `internal/server/routes_skills.go:65` |
-| PUT | `/api/queen/{queen_id}/skills/{skill_name}/body` | `deps.handlePutQueenSkillBody` | `internal/server/routes_skills.go:66` |
-| POST | `/api/queen/{queen_id}/skills/{skill_name}/rename` | `deps.handleRenameQueenSkill` | `internal/server/routes_skills.go:67` |
+| GET | `/api/queen/{queen_id}/skills` | `deps.handleListQueenSkills` | `internal/server/routesskills/routes_skills.go:82` |
+| POST | `/api/queen/{queen_id}/skills` | `deps.handleCreateQueenSkill` | `internal/server/routesskills/routes_skills.go:83` |
+| POST | `/api/queen/{queen_id}/skills/reload` | `deps.handleReloadQueenSkills` | `internal/server/routesskills/routes_skills.go:89` |
+| DELETE | `/api/queen/{queen_id}/skills/{skill_name}` | `deps.handleDeleteQueenSkill` | `internal/server/routesskills/routes_skills.go:88` |
+| PATCH | `/api/queen/{queen_id}/skills/{skill_name}` | `deps.handlePatchQueenSkill` | `internal/server/routesskills/routes_skills.go:84` |
+| GET | `/api/queen/{queen_id}/skills/{skill_name}/body` | `deps.handleGetQueenSkillBody` | `internal/server/routesskills/routes_skills.go:85` |
+| PUT | `/api/queen/{queen_id}/skills/{skill_name}/body` | `deps.handlePutQueenSkillBody` | `internal/server/routesskills/routes_skills.go:86` |
+| POST | `/api/queen/{queen_id}/skills/{skill_name}/rename` | `deps.handleRenameQueenSkill` | `internal/server/routesskills/routes_skills.go:87` |
 | GET | `/api/queen/{queen_id}/soul` | `routes.handleGetSoul` | `internal/server/routes_credentials_soul.go:42` |
 | PUT | `/api/queen/{queen_id}/soul` | `routes.handlePutSoul` | `internal/server/routes_credentials_soul.go:43` |
 | POST | `/api/queen/{queen_id}/soul/proposals/{proposal_id}/decide` | `routes.handleDecideSoulProposal` | `internal/server/routes_credentials_soul.go:44` |
@@ -636,8 +636,8 @@
 | GET | `/api/sessions/{session_id}/reminders` | `handleGetSessionReminders` | `internal/server/routes_reminders.go:358` |
 | POST | `/api/sessions/{session_id}/report-bundle` | `handleReportSessionBundle` | `internal/server/routes_sessions.go:150` |
 | POST | `/api/sessions/{session_id}/reveal` | `handleRevealSession` | `internal/server/routes_sessions.go:147` |
-| GET | `/api/sessions/{session_id}/skill-installs` | `deps.handleListSkillInstalls` | `internal/server/routes_skills.go:71` |
-| POST | `/api/sessions/{session_id}/skill-installs/{request_id}` | `deps.handleDecideSkillInstall` | `internal/server/routes_skills.go:72` |
+| GET | `/api/sessions/{session_id}/skill-installs` | `deps.handleListSkillInstalls` | `internal/server/routesskills/routes_skills.go:91` |
+| POST | `/api/sessions/{session_id}/skill-installs/{request_id}` | `deps.handleDecideSkillInstall` | `internal/server/routesskills/routes_skills.go:92` |
 | GET | `/api/sessions/{session_id}/snapshot` | `handleGetSessionSnapshot` | `internal/server/routes_sessions.go:102` |
 | GET | `/api/sessions/{session_id}/stats` | `handleSessionStats` | `internal/server/routes_sessions.go:99` |
 | GET | `/api/sessions/{session_id}/tasks` | `handleGetTaskList` | `internal/server/routes_tasks.go:39` |
@@ -658,12 +658,12 @@
 | GET | `/api/sessions/{session_id}/workers/{worker_id}/conversation` | `handleGetColonyWorkerConversation` | `internal/server/routes_colony_workers.go:657` |
 | GET | `/api/sessions/{session_id}/workers/{worker_id}/reap-timeline` | `handleWorkerReapTimeline` | `internal/server/routes_workers.go:100` |
 | POST | `/api/sessions/{session_id}/workers/{worker_id}/stop` | `handleStopLiveWorker` | `internal/server/routes_workers.go:97` |
-| GET | `/api/skills` | `deps.handleListAllSkills` | `internal/server/routes_skills.go:74` |
-| POST | `/api/skills/reload` | `deps.handleReloadLibrarySkills` | `internal/server/routes_skills.go:76` |
-| GET | `/api/skills/scopes` | `deps.handleListScopes` | `internal/server/routes_skills.go:75` |
-| POST | `/api/skills/upload` | `deps.handleUploadSkill` | `internal/server/routes_skills.go:77` |
-| GET | `/api/skills/{skill_name}` | `deps.handleGetSkillDetail` | `internal/server/routes_skills.go:78` |
-| GET | `/api/startup-status` | `app.handleStartupStatus` | `internal/server/app.go:237` |
+| GET | `/api/skills` | `deps.handleListAllSkills` | `internal/server/routesskills/routes_skills.go:94` |
+| POST | `/api/skills/reload` | `deps.handleReloadLibrarySkills` | `internal/server/routesskills/routes_skills.go:96` |
+| GET | `/api/skills/scopes` | `deps.handleListScopes` | `internal/server/routesskills/routes_skills.go:95` |
+| POST | `/api/skills/upload` | `deps.handleUploadSkill` | `internal/server/routesskills/routes_skills.go:97` |
+| GET | `/api/skills/{skill_name}` | `deps.handleGetSkillDetail` | `internal/server/routesskills/routes_skills.go:98` |
+| GET | `/api/startup-status` | `app.handleStartupStatus` | `internal/server/app.go:238` |
 
 > 覆盖说明：未被路由表覆盖的 HandleFunc 注册（无方法前缀或跨行写法）：mux.HandleFunc("/", s.handleRequest)
 

@@ -266,7 +266,7 @@ LoadAgentSpec → Goal{{ID:"&lt;colony&gt;-goal", Status:"draft", criteria:[sc-0
 <li><b>没有 <code>/goal</code> / <code>goal</code> tool</b>：<code>hive</code> 现有 {len(CLI_SUBCOMMANDS)} 个子命令（{'、'.join(CLI_SUBCOMMANDS)}），不含 goal；工具注册表也没有名为 goal 的工具。</li>
 <li><b>Task goal 是另一条线</b>：<code>task_create(goal=...)</code> 写 <code>tasks.json</code>；<code>run_worker(goal=...)</code> 只是 worker 展示标题，两者都不进 colony Goal 评估。</li>
 </ul>
-<p class="sub">代码锚点：<code>internal/server/routes_colonies.go::ensureMinimalColony</code>（默认 goal）、<code>internal/cli/colony_worker_definition.go::writeColonyFromSession</code>（fork goal）、<code>internal/agents/agent_spec.go::LoadAgentSpec</code>（构造 Goal）、<code>internal/cli/loader_colony_host.go::newColonyHost</code>（注入 runtime）、<code>internal/agentloop/goal_eval.go::EvaluateGoal</code>（评估）、<code>internal/colony/goal_outcome.go::evaluateWorkerGoal</code>（结果/事件）。</p>
+<p class="sub">代码锚点：<code>internal/server/routes_colonies.go::ensureMinimalColony</code>（默认 goal）、<code>internal/cli/colonyfork/worker_definition.go::writeColonyFromSession</code>（fork goal）、<code>internal/agents/agent_spec.go::LoadAgentSpec</code>（构造 Goal）、<code>internal/cli/loader_colony_host.go::newColonyHost</code>（注入 runtime）、<code>internal/agentloop/goal_eval.go::EvaluateGoal</code>（评估）、<code>internal/colony/goal_outcome.go::evaluateWorkerGoal</code>（结果/事件）。</p>
 
 <h3>6.6 Hive 上游（Python）的实际流转</h3>
 <p>Hive 源码里有两条 Goal 路径，<code>schemas.Goal</code> 是 colony 路径；graph / exported agent 走另一份 <code>orchestrator.goal.Goal</code>。</p>

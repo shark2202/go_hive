@@ -105,6 +105,10 @@ packages:
     layer: assembly
     responsibility: "CLI 工具目录投影：task/search 工具、flat surface、Tool Library 与 lifecycle 行；不依赖 internal/cli 的运行时装配。"
     stability: evolving
+  - package: internal/cli/colonyfork
+    layer: assembly
+    responsibility: "Colony fork 命令族：DM fork 的会话复制/compaction/seed_conversation 与 colony-phase lean handoff 的 sibling colony 创建；通过 Deps 注入生命周期锁、runtime/session 工厂与布局助手，不依赖 internal/cli。"
+    stability: evolving
 
   # ---------------- transport ----------------
   - package: internal/server
@@ -126,6 +130,10 @@ packages:
   - package: internal/server/routesagents
     layer: transport
     responsibility: "Agent 路由子包：discover、delete、metadata 更新与 check-agent；通过回调注入 session 与凭据校验，不依赖父 server 包。"
+    stability: stable
+  - package: internal/server/routesskills
+    layer: transport
+    responsibility: "Skills 路由子包：per-queen 技能 CRUD/body/rename/reload、聚合技能库、上传与安装审批；通过 Deps 回调注入 live session，不依赖父 server 包。"
     stability: stable
   - package: internal/server/uiembed
     layer: transport

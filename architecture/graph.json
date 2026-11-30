@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "d7be3d320ba8",
+  "generated_at_commit": "594d56b5b7a5",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
-    "packages": 108,
-    "package_edges": 320,
+    "packages": 110,
+    "package_edges": 340,
     "capabilities": 12,
     "capability_edges": 88,
     "layers": 9,
@@ -62,9 +62,10 @@
         "internal/cli/browsersupervisor",
         "internal/cli/cliargs",
         "internal/cli/cliguard",
+        "internal/cli/colonyfork",
         "internal/cli/toolcatalog"
       ],
-      "package_count": 6
+      "package_count": 7
     },
     {
       "id": "transport",
@@ -77,10 +78,11 @@
         "internal/server/routesagents",
         "internal/server/routesapp",
         "internal/server/routesbrowser",
+        "internal/server/routesskills",
         "internal/server/routeutil",
         "internal/server/uiembed"
       ],
-      "package_count": 7
+      "package_count": 8
     },
     {
       "id": "orchestration",
@@ -431,7 +433,7 @@
       "stability": "evolving",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 41,
+      "direct_dependencies": 42,
       "dependents": 4
     },
     {
@@ -483,6 +485,18 @@
       "dependents": 1
     },
     {
+      "id": "pkg:internal/cli/colonyfork",
+      "kind": "technical",
+      "package": "internal/cli/colonyfork",
+      "layer": "assembly",
+      "responsibility": "Colony fork 命令族：DM fork 的会话复制/compaction/seed_conversation 与 colony-phase lean handoff 的 sibling colony 创建；通过 Deps 注入生命周期锁、runtime/session 工厂与布局助手，不依赖 internal/cli。",
+      "stability": "evolving",
+      "entrypoint": false,
+      "note": "",
+      "direct_dependencies": 14,
+      "dependents": 1
+    },
+    {
       "id": "pkg:internal/cli/toolcatalog",
       "kind": "technical",
       "package": "internal/cli/toolcatalog",
@@ -515,8 +529,8 @@
       "stability": "evolving",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 43,
-      "dependents": 5
+      "direct_dependencies": 44,
+      "dependents": 6
     },
     {
       "id": "pkg:internal/server/routesagents",
@@ -555,6 +569,18 @@
       "dependents": 1
     },
     {
+      "id": "pkg:internal/server/routesskills",
+      "kind": "technical",
+      "package": "internal/server/routesskills",
+      "layer": "transport",
+      "responsibility": "Skills 路由子包：per-queen 技能 CRUD/body/rename/reload、聚合技能库、上传与安装审批；通过 Deps 回调注入 live session，不依赖父 server 包。",
+      "stability": "stable",
+      "entrypoint": false,
+      "note": "",
+      "direct_dependencies": 4,
+      "dependents": 1
+    },
+    {
       "id": "pkg:internal/server/routeutil",
       "kind": "technical",
       "package": "internal/server/routeutil",
@@ -564,7 +590,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 4
+      "dependents": 5
     },
     {
       "id": "pkg:internal/server/uiembed",
@@ -612,7 +638,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 16,
-      "dependents": 6
+      "dependents": 7
     },
     {
       "id": "pkg:internal/host",
@@ -624,7 +650,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 7,
-      "dependents": 2
+      "dependents": 3
     },
     {
       "id": "pkg:internal/longmemeval",
@@ -696,7 +722,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 3,
-      "dependents": 5
+      "dependents": 6
     },
     {
       "id": "pkg:internal/sessionreport",
@@ -720,7 +746,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 4,
-      "dependents": 5
+      "dependents": 6
     },
     {
       "id": "pkg:internal/tracker",
@@ -732,7 +758,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 3,
-      "dependents": 6
+      "dependents": 7
     },
     {
       "id": "pkg:internal/triggers",
@@ -756,7 +782,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 12,
-      "dependents": 10
+      "dependents": 11
     },
     {
       "id": "pkg:internal/llmjudge",
@@ -852,7 +878,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 3,
-      "dependents": 20
+      "dependents": 21
     },
     {
       "id": "pkg:internal/maintenance",
@@ -948,7 +974,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 4,
-      "dependents": 8
+      "dependents": 10
     },
     {
       "id": "pkg:internal/soul",
@@ -972,7 +998,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 3,
-      "dependents": 14
+      "dependents": 15
     },
     {
       "id": "pkg:internal/tools/builtin",
@@ -984,7 +1010,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 7,
-      "dependents": 2
+      "dependents": 3
     },
     {
       "id": "pkg:internal/tools/integrationkit",
@@ -1260,7 +1286,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 18
+      "dependents": 19
     },
     {
       "id": "pkg:internal/envcontract",
@@ -1284,7 +1310,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 7
+      "dependents": 9
     },
     {
       "id": "pkg:internal/hiveclock",
@@ -1308,7 +1334,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 26
+      "dependents": 28
     },
     {
       "id": "pkg:internal/logging",
@@ -2317,6 +2343,11 @@
     },
     {
       "from": "pkg:internal/cli",
+      "to": "pkg:internal/cli/colonyfork",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/cli",
       "to": "pkg:internal/cli/toolcatalog",
       "kind": "depends"
     },
@@ -2507,6 +2538,76 @@
     },
     {
       "from": "pkg:internal/cli/cliguard",
+      "to": "pkg:internal/tracker",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/cli/colonyfork",
+      "to": "pkg:internal/agentloop",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/cli/colonyfork",
+      "to": "pkg:internal/atomicfs",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/cli/colonyfork",
+      "to": "pkg:internal/colony",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/cli/colonyfork",
+      "to": "pkg:internal/eventbus",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/cli/colonyfork",
+      "to": "pkg:internal/hivehome",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/cli/colonyfork",
+      "to": "pkg:internal/host",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/cli/colonyfork",
+      "to": "pkg:internal/llm",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/cli/colonyfork",
+      "to": "pkg:internal/server",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/cli/colonyfork",
+      "to": "pkg:internal/session",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/cli/colonyfork",
+      "to": "pkg:internal/skills",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/cli/colonyfork",
+      "to": "pkg:internal/tasks",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/cli/colonyfork",
+      "to": "pkg:internal/tools",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/cli/colonyfork",
+      "to": "pkg:internal/tools/builtin",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/cli/colonyfork",
       "to": "pkg:internal/tracker",
       "kind": "depends"
     },
@@ -3087,6 +3188,11 @@
     },
     {
       "from": "pkg:internal/server",
+      "to": "pkg:internal/server/routesskills",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server",
       "to": "pkg:internal/server/routeutil",
       "kind": "depends"
     },
@@ -3178,6 +3284,26 @@
     {
       "from": "pkg:internal/server/routesbrowser",
       "to": "pkg:internal/server/routeutil",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesskills",
+      "to": "pkg:internal/eventbus",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesskills",
+      "to": "pkg:internal/hivehome",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesskills",
+      "to": "pkg:internal/server/routeutil",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesskills",
+      "to": "pkg:internal/skills",
       "kind": "depends"
     },
     {

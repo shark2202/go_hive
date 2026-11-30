@@ -8,7 +8,6 @@ package server
 
 import (
 	"errors"
-	"net/http"
 	"strings"
 	"sync"
 	"testing"
@@ -224,79 +223,5 @@ func TestLiveSkillsReloadReportsFailuresWithoutBlocking(t *testing.T) {
 	}
 	if len(report.Errors) != 1 || !strings.Contains(report.Errors[0], "disk gone") {
 		t.Fatalf("errors = %v", report.Errors)
-	}
-}
-
-// Parity-exempt: no upstream route reports live fan-out counts; the Go route
-// echoes them so the UI can say how many catalogs a reload reached.
-func TestReloadQueenSkillsRouteReportsLiveFanOut(t *testing.T) {
-	deps := skillsTestDeps(t)
-	skillsTestSeedQueen(t, deps, "ops")
-
-	liveSkills := &countingReloadManager{prompt: "ops-catalog"}
-	session := liveTestSession("sess_ops", "ops", "")
-	session.LiveSkills = liveSkills
-	deps.Manager.AddSession(session)
-
-	otherSkills := &countingReloadManager{prompt: "ivy-catalog"}
-	other := liveTestSession("sess_ivy", "ivy", "")
-	other.LiveSkills = otherSkills
-	deps.Manager.AddSession(other)
-
-	recorder, body := skillsTestDo(t, skillsTestMux(deps), http.MethodPost, "/api/queen/ops/skills/reload", "")
-	if recorder.Code != http.StatusOK {
-		t.Fatalf("status = %d, body = %s", recorder.Code, recorder.Body.String())
-	}
-	if body["ok"] != true || body["kind"] != "queen" || body["target"] != "ops" {
-		t.Fatalf("body = %v", body)
-	}
-	live, ok := body["live"].(map[string]any)
-	if !ok {
-		t.Fatalf("live = %#v", body["live"])
-	}
-	if live["runtimes"] != float64(1) || live["reloaded"] != float64(1) || live["failed"] != float64(0) {
-		t.Fatalf("live = %v, want the ops session counted", live)
-	}
-	if liveSkills.count() != 1 || otherSkills.count() != 0 {
-		t.Fatalf("reloads = (%d, %d), want (1, 0)", liveSkills.count(), otherSkills.count())
-	}
-}
-
-// Parity-exempt: the global reload endpoint is Go-only (upstream reloads the
-// shared library implicitly through the queen routes); it must report real
-// counts and keep a per-runtime failure out of the HTTP status.
-func TestReloadLibrarySkillsRouteReportsLiveFanOut(t *testing.T) {
-	deps := skillsTestDeps(t)
-
-	broken := &countingReloadManager{prompt: "broken", reloadErr: errors.New("disk gone")}
-	brokenSession := liveTestSession("sess_broken", "ops", "")
-	brokenSession.LiveSkills = broken
-	deps.Manager.AddSession(brokenSession)
-
-	healthy := &countingReloadManager{prompt: "healthy"}
-	healthySession := liveTestSession("sess_healthy", "ivy", "")
-	healthySession.LiveSkills = healthy
-	deps.Manager.AddSession(healthySession)
-
-	recorder, body := skillsTestDo(t, skillsTestMux(deps), http.MethodPost, "/api/skills/reload", "")
-	if recorder.Code != http.StatusOK {
-		t.Fatalf("status = %d, body = %s", recorder.Code, recorder.Body.String())
-	}
-	if body["ok"] != true || body["kind"] != "library" {
-		t.Fatalf("body = %v", body)
-	}
-	live, ok := body["live"].(map[string]any)
-	if !ok {
-		t.Fatalf("live = %#v", body["live"])
-	}
-	if live["runtimes"] != float64(2) || live["reloaded"] != float64(1) || live["failed"] != float64(1) {
-		t.Fatalf("live = %v, want 2 runtimes / 1 failed", live)
-	}
-	errorsOut, _ := live["errors"].([]any)
-	if len(errorsOut) != 1 || !strings.Contains(errorsOut[0].(string), "disk gone") {
-		t.Fatalf("errors = %v", live["errors"])
-	}
-	if healthy.count() != 1 || broken.count() != 1 {
-		t.Fatalf("reloads = (%d, %d), want both attempted", healthy.count(), broken.count())
 	}
 }

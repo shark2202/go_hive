@@ -1,4 +1,4 @@
-package cli
+package colonyfork
 
 // Colony fork worker definition: the on-disk worker.json a forked colony
 // resumes from, and the tool surface its workers run with. Kept out of
@@ -27,7 +27,7 @@ import (
 // worker.json declares, verbatim upstream.
 const colonyForkWorkerName = "worker"
 
-// writeColonyFromSession writes the colony directory the fork resumes from:
+// WriteColonyFromSession writes the colony directory the fork resumes from:
 // metadata.json plus a worker.json carrying the live queen surface the source
 // session had at fork time (tools, skills/protocols prompts, skill dirs, loop
 // config, queen phase/id) and the user's handoff goal when the dialog supplied
@@ -36,7 +36,7 @@ const colonyForkWorkerName = "worker"
 //
 // Parity: framework/server/routes_execution.py::fork_session_into_colony
 // Parity: framework/agents/queen/worker_definition.py::build_meta
-func writeColonyFromSession(
+func WriteColonyFromSession(
 	colonyPath, colonyID, queenName string,
 	source *hiveserver.Session,
 	params hiveserver.CreateColonyFromSourceParams,
@@ -136,9 +136,9 @@ func colonyForkQueenPrompts(source *hiveserver.Session) (skillsCatalog, protocol
 	if source == nil || source.LiveSkills == nil {
 		return "", "", nil
 	}
-	if catalog, ok := source.LiveSkills.(*queenSkillsCatalog); ok {
+	if catalog, ok := source.LiveSkills.(QueenSkills); ok {
 		skillsCatalog = catalog.CatalogForPhase(colonyForkQueenPhase(source))
-		if manager := catalog.managerInstance(); manager != nil {
+		if manager := catalog.ManagerInstance(); manager != nil {
 			protocols = manager.ProtocolsPrompt()
 			dirs = manager.AllowlistedDirs()
 		}
@@ -195,13 +195,13 @@ func colonyForkWorkerTask(task string) string {
 // the next boot.
 //
 // Parity: framework/server/routes_execution.py::fork_session_into_colony
-func recordColonyQueenSessionID(colonyPath, sessionID, queenName string) {
+func recordColonyQueenSessionID(deps Deps, colonyPath, sessionID, queenName string) {
 	sessionID = strings.TrimSpace(sessionID)
 	if sessionID == "" {
 		return
 	}
 	path := filepath.Join(colonyPath, "metadata.json")
-	meta, ok := readJSONObject(path)
+	meta, ok := deps.ReadJSONObject(path)
 	if !ok || meta == nil {
 		meta = map[string]any{}
 	}
@@ -215,30 +215,28 @@ func recordColonyQueenSessionID(colonyPath, sessionID, queenName string) {
 	_ = atomicfs.WriteJSON(path, meta, 0o644)
 }
 
-// colonyWorkerSurface is the assembled colony-worker tool wiring: the
-// builtin base surface every worker keeps, the declared-tool pool a
-// worker.json "tools" list selects from (the session integration catalogue),
-// the executor that runs both under the colony workspace root, and the
-// factory that rebuilds the same wiring under a worker's own storage
-// directory. The executor carries the catalogue's content blocks, so a
-// worker's attach_file reaches its model as image/PDF parts exactly like the
-// queen's.
+// WorkerSurface is the assembled colony-worker tool wiring: the builtin base
+// surface every worker keeps, the declared-tool pool a worker.json "tools"
+// list selects from (the session integration catalogue), the executor that
+// runs both under the colony workspace root, and the factory that rebuilds the
+// same wiring under a worker's own storage directory. The executor carries the
+// catalogue's content blocks, so a worker's attach_file reaches its model as
+// image/PDF parts exactly like the queen's.
 //
 // Parity: framework/host/colony_runtime.py::ColonyRuntime (spawn_tools +
 // _apply_tool_allowlist resolution for a colony worker)
-type colonyWorkerSurface struct {
-	catalogue     *sessionToolCatalogue
-	baseTools     []llm.ToolDef
-	declaredTools []llm.ToolDef
-	liveness      *tools.RegistryExecutor
+type WorkerSurface struct {
+	Catalogue     Catalogue
+	BaseTools     []llm.ToolDef
+	DeclaredTools []llm.ToolDef
+	Liveness      *tools.RegistryExecutor
 }
 
-// newColonyWorkerSurface builds the worker tool surface for a colony
-// workspace root. The catalogue is built once; per-worker executors are
-// derived from it with WithRoot, so definitions and installed integrations
-// stay shared.
-func newColonyWorkerSurface(colonyPath string, toolbox *builtin.Toolbox, home hivehome.Home) *colonyWorkerSurface {
-	catalogue := newSessionToolCatalogue(colonyPath, toolbox, home)
+// NewWorkerSurface builds the worker tool surface for a colony workspace root.
+// The catalogue is built once by the composition root; per-worker executors are
+// derived from it with WithRoot, so definitions and installed integrations stay
+// shared.
+func NewWorkerSurface(colonyPath string, toolbox *builtin.Toolbox, catalogue Catalogue) *WorkerSurface {
 	// The agent package this worker runs is the colony directory, so its base
 	// name is the agent name upstream gives every MCP subprocess of the agent
 	// (agent_loader uses agent_path.name). Injected into the worker catalogue's
@@ -246,27 +244,27 @@ func newColonyWorkerSurface(colonyPath string, toolbox *builtin.Toolbox, home hi
 	if name := filepath.Base(filepath.Clean(colonyPath)); name != "" && name != "." && name != string(filepath.Separator) {
 		catalogue.SetAgentName(name)
 	}
-	return &colonyWorkerSurface{
-		catalogue:     catalogue,
-		baseTools:     toolbox.Defs(),
-		declaredTools: catalogue.Defs(),
-		liveness:      catalogue.Registry().GetExecutor(),
+	return &WorkerSurface{
+		Catalogue:     catalogue,
+		BaseTools:     toolbox.Defs(),
+		DeclaredTools: catalogue.Defs(),
+		Liveness:      catalogue.RegistryExecutor(),
 	}
 }
 
-// execute runs one worker tool call under the colony workspace root. It is
-// the executor the colony runtime holds for the overseer and for any worker
-// without its own storage root.
-func (s *colonyWorkerSurface) execute(request agentloop.ToolCallRequest) (agentloop.ToolResult, error) {
-	return s.executorAt(s.catalogue)(request)
+// Execute runs one worker tool call under the colony workspace root. It is the
+// executor the colony runtime holds for the overseer and for any worker without
+// its own storage root.
+func (s *WorkerSurface) Execute(request agentloop.ToolCallRequest) (agentloop.ToolResult, error) {
+	return s.executorAt(s.Catalogue)(request)
 }
 
-// executorForRoot returns the executor a single worker's own tool calls run
+// ExecutorForRoot returns the executor a single worker's own tool calls run
 // through: the same definitions and integrations, with the builtin file-tool
-// sandbox and the injected session_cwd moved to the worker's storage
-// directory (<colony>/workers/<id>). Upstream scopes a Worker's execution
-// context to its storage path, so a worker's relative file paths and its
-// terminal's default cwd are the worker directory, not the colony's.
+// sandbox and the injected session_cwd moved to the worker's storage directory
+// (<colony>/workers/<id>). Upstream scopes a Worker's execution context to its
+// storage path, so a worker's relative file paths and its terminal's default
+// cwd are the worker directory, not the colony's.
 //
 // Only the builtin surface is re-rooted: every other tool (integrations, MCP,
 // a trigger pipeline's registry) delegates to base, which is the executor the
@@ -275,14 +273,14 @@ func (s *colonyWorkerSurface) execute(request agentloop.ToolCallRequest) (agentl
 // follows the worker's storage.
 //
 // Parity: framework/host/worker.py::Worker.run (session_cwd=str(storage_path))
-func (s *colonyWorkerSurface) executorForRoot(root string, base agentloop.ToolExecutor) agentloop.ToolExecutor {
+func (s *WorkerSurface) ExecutorForRoot(root string, base agentloop.ToolExecutor) agentloop.ToolExecutor {
 	root = strings.TrimSpace(root)
-	if root == "" || s.catalogue == nil {
+	if root == "" || s.Catalogue == nil {
 		return base
 	}
-	rooted := s.executorAt(s.catalogue.WithRoot(root))
+	rooted := s.executorAt(s.Catalogue.WithRoot(root))
 	return func(request agentloop.ToolCallRequest) (agentloop.ToolResult, error) {
-		if _, builtin := s.catalogue.builtinNames[request.Name]; builtin {
+		if s.Catalogue.IsBuiltinName(request.Name) {
 			return rooted(request)
 		}
 		if base != nil {
@@ -294,7 +292,7 @@ func (s *colonyWorkerSurface) executorForRoot(root string, base agentloop.ToolEx
 
 // executorAt wraps one catalogue's ExecuteBlocks in the agent-loop executor
 // signature.
-func (s *colonyWorkerSurface) executorAt(catalogue *sessionToolCatalogue) func(agentloop.ToolCallRequest) (agentloop.ToolResult, error) {
+func (s *WorkerSurface) executorAt(catalogue Catalogue) func(agentloop.ToolCallRequest) (agentloop.ToolResult, error) {
 	return func(request agentloop.ToolCallRequest) (agentloop.ToolResult, error) {
 		content, isError, imageContent, execErr := catalogue.ExecuteBlocks(context.Background(), request.Name, request.Input)
 		if execErr != nil {
@@ -304,22 +302,20 @@ func (s *colonyWorkerSurface) executorAt(catalogue *sessionToolCatalogue) func(a
 	}
 }
 
-// colonyWorkerToolSurface assembles the colony worker's tool wiring rooted at
-// the colony workspace.
-func colonyWorkerToolSurface(colonyPath string, toolbox *builtin.Toolbox, home hivehome.Home) ([]llm.ToolDef, []llm.ToolDef, func(agentloop.ToolCallRequest) (agentloop.ToolResult, error)) {
-	surface := newColonyWorkerSurface(colonyPath, toolbox, home)
-	return surface.baseTools, surface.declaredTools, surface.execute
+// WorkerToolSurface assembles the colony worker's tool wiring rooted at the
+// colony workspace.
+func WorkerToolSurface(surface *WorkerSurface) ([]llm.ToolDef, []llm.ToolDef, func(agentloop.ToolCallRequest) (agentloop.ToolResult, error)) {
+	return surface.BaseTools, surface.DeclaredTools, surface.Execute
 }
 
-// colonyWorkerToolSurfaceWithLiveness is colonyWorkerToolSurface plus the
-// catalogue's registry executor. The tool-timeout recovery needs a
-// probe_for_tool / kill_for_tool pair on the loop, and the executor closure
-// above cannot carry methods, so the registry executor travels separately and
-// the colony runtime hands it to every worker/overseer loop.
+// WorkerToolSurfaceWithLiveness is WorkerToolSurface plus the catalogue's
+// registry executor. The tool-timeout recovery needs a probe_for_tool /
+// kill_for_tool pair on the loop, and the executor closure above cannot carry
+// methods, so the registry executor travels separately and the colony runtime
+// hands it to every worker/overseer loop.
 //
 // Parity: framework/loader/tool_registry.py (executor.probe_for_tool /
 // executor.kill_for_tool)
-func colonyWorkerToolSurfaceWithLiveness(colonyPath string, toolbox *builtin.Toolbox, home hivehome.Home) ([]llm.ToolDef, []llm.ToolDef, func(agentloop.ToolCallRequest) (agentloop.ToolResult, error), *tools.RegistryExecutor) {
-	surface := newColonyWorkerSurface(colonyPath, toolbox, home)
-	return surface.baseTools, surface.declaredTools, surface.execute, surface.liveness
+func WorkerToolSurfaceWithLiveness(surface *WorkerSurface) ([]llm.ToolDef, []llm.ToolDef, func(agentloop.ToolCallRequest) (agentloop.ToolResult, error), *tools.RegistryExecutor) {
+	return surface.BaseTools, surface.DeclaredTools, surface.Execute, surface.Liveness
 }

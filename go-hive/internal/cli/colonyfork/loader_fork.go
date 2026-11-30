@@ -1,32 +1,38 @@
-package cli
+package colonyfork
 
 // Parity: framework/server/routes_sessions.py::_create_colony_from_source
 //
 // The Create Colony popup's DM fork path lives here so loader.go stays inside
-// its frozen size budget; the colony lifecycle type is shared across files in
-// this package.
+// its frozen size budget; the lifecycle lock, host factory and session manager
+// arrive through Deps.
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"os"
+	"path/filepath"
+	"regexp"
 	"strings"
+	"time"
 
+	"github.com/shark2202/go_hive/go-hive/internal/atomicfs"
+	"github.com/shark2202/go_hive/go-hive/internal/eventbus"
 	colonyhost "github.com/shark2202/go_hive/go-hive/internal/host"
 	hiveserver "github.com/shark2202/go_hive/go-hive/internal/server"
 	"github.com/shark2202/go_hive/go-hive/internal/tracker"
 )
 
+var colonySlugPattern = regexp.MustCompile(`^[a-z0-9_]+$`)
+
 // CreateColonyFromSource backs the "Create Colony" popup: fork the source
 // queen session into a new colony directory, lock the source so it cannot fork
-// again, then resume the colony as a live session.
+// again, then resume the colony as a live session. The caller holds the
+// lifecycle lock around the whole call.
 //
 // Parity: framework/server/routes_sessions.py::_create_colony_from_source
-func (l *colonyLifecycle) CreateColonyFromSource(params hiveserver.CreateColonyFromSourceParams) (*hiveserver.Session, error) {
-	l.mu.Lock()
-	defer l.mu.Unlock()
-
+func CreateColonyFromSource(deps Deps, params hiveserver.CreateColonyFromSourceParams) (*hiveserver.Session, error) {
 	colonyID := strings.TrimSpace(params.ColonyID)
 	if !colonySlugPattern.MatchString(colonyID) {
 		return nil, &hiveserver.ColonyForkError{
@@ -34,7 +40,7 @@ func (l *colonyLifecycle) CreateColonyFromSource(params hiveserver.CreateColonyF
 			Status:  http.StatusBadRequest,
 		}
 	}
-	source := l.manager.GetSession(params.SourceSessionID)
+	source := deps.GetSession(params.SourceSessionID)
 	if source == nil {
 		return nil, &hiveserver.ColonyForkError{
 			Message: fmt.Sprintf("source_session_id '%s' is not a live session", params.SourceSessionID),
@@ -46,7 +52,7 @@ func (l *colonyLifecycle) CreateColonyFromSource(params hiveserver.CreateColonyF
 	// not the DM transcript fork. Its accept path spawns a sibling colony
 	// seeded from the stashed goal/handoff/tasks — no compaction, no
 	// transcript copy, no spawn lock on the source — and returns the new
-	// colony session. The bulk of it lives in colony_pivot_lean.go.
+	// colony session. The bulk of it lives in pivot_lean.go.
 	var pivot map[string]any
 	phase := hiveserver.SessionPhaseLabel(source)
 	if phase == hiveserver.QueenPhaseColony {
@@ -58,7 +64,7 @@ func (l *colonyLifecycle) CreateColonyFromSource(params hiveserver.CreateColonyF
 			}
 		}
 		pivot, _ = pending.(map[string]any)
-		return l.createSiblingColonyFromColony(source, params, pivot)
+		return createSiblingColonyFromColony(deps, source, params, pivot)
 	}
 	if phase != hiveserver.QueenPhaseIndependent {
 		return nil, &hiveserver.ColonyForkError{
@@ -79,7 +85,7 @@ func (l *colonyLifecycle) CreateColonyFromSource(params hiveserver.CreateColonyF
 	if err := colonyForkRequireLiveQueen(source); err != nil {
 		return nil, err
 	}
-	colonyPath := l.home.ColonyDir(colonyID)
+	colonyPath := deps.Home.ColonyDir(colonyID)
 	if _, statErr := os.Stat(colonyPath); statErr == nil {
 		return nil, &hiveserver.ColonyForkError{
 			Message: fmt.Sprintf("colony '%s' already exists", colonyID),
@@ -95,33 +101,33 @@ func (l *colonyLifecycle) CreateColonyFromSource(params hiveserver.CreateColonyF
 	// dir exists (upstream derives queen_name from it). worker.json,
 	// metadata.json, the copied tree and the resumed session must all name the
 	// same queen, or the copy sits under a queen nothing resumes.
-	sourceQueenDir := colonyForkSourceQueenDir(l.home, source)
+	sourceQueenDir := colonyForkSourceQueenDir(deps.Home, source)
 	if derived := colonyForkSourceQueenName(sourceQueenDir); derived != "" {
 		queenName = derived
 	}
-	queenScope := chatSessionQueenScope(queenName)
-	model := l.modelFor(params.Model)
+	queenScope := deps.QueenScope(queenName)
+	model := deps.ModelFor(params.Model)
 
 	// 1. The colony exists on disk before any runtime does: a failed start
 	//    removes the directory again, so a 503 never leaves a half-colony.
-	binding, err := writeColonyFromSession(colonyPath, colonyID, queenName, source, params)
+	binding, err := WriteColonyFromSession(colonyPath, colonyID, queenName, source, params)
 	if err != nil {
 		return nil, &hiveserver.ColonyForkError{Message: "failed to create colony: " + err.Error(), Status: http.StatusInternalServerError}
 	}
 	// 1a. Copy the source queen session into the colony's canonical session
 	//     dir and mint the id the colony resumes. The inherited transcript is
 	//     compacted once the copy exists, before the session opens (step 2).
-	forkSeed, seedErr := prepareColonyForkSeed(l.home, colonyID, queenScope, sourceQueenDir, source.ID)
+	forkSeed, seedErr := prepareColonyForkSeed(deps, colonyID, queenScope, sourceQueenDir, source.ID)
 	if seedErr != nil {
 		_ = os.RemoveAll(colonyPath)
 		return nil, &hiveserver.ColonyForkError{Message: "failed to copy source queen session: " + seedErr.Error(), Status: http.StatusInternalServerError}
 	}
-	built, buildErr := l.build(colonyPath, colonyID, model)
+	built, buildErr := deps.Build(colonyPath, colonyID, model)
 	if buildErr != nil {
 		_ = os.RemoveAll(colonyPath)
 		return nil, &hiveserver.ColonyForkError{Message: "colony runtime unavailable: " + buildErr.Error(), Status: http.StatusServiceUnavailable}
 	}
-	if startErr := startColonyHost(context.Background(), built, colonyID); startErr != nil {
+	if startErr := deps.StartHost(context.Background(), built, colonyID); startErr != nil {
 		_ = os.RemoveAll(colonyPath)
 		return nil, &hiveserver.ColonyForkError{Message: startErr.Error(), Status: http.StatusServiceUnavailable}
 	}
@@ -139,17 +145,18 @@ func (l *colonyLifecycle) CreateColonyFromSource(params hiveserver.CreateColonyF
 	if forkSeed.Copied {
 		hiveserver.MarkInProgress(forkSeed.QueenDir)
 		compactionStatus = "in_progress"
-		l.scheduleColonyForkFinalize(
+		scheduleColonyForkFinalize(
+			deps,
 			forkSeed,
 			colonyID,
 			source.ID,
 			colonyForkCompleter(source),
-			hiveserver.QueenMaxContextTokens(l.home, queenScope, colonyForkContextTokens),
+			hiveserver.QueenMaxContextTokens(deps.Home, queenScope, colonyForkContextTokens),
 		)
 		// 2a. Bounded wait for the compactor to settle (180s cap, 0.5s poll).
 		//     A timeout or failed marker falls through to the raw transcript,
 		//     fail-soft, exactly like upstream's await_completion.
-		l.awaitColonyForkCompaction(forkSeed.QueenDir)
+		awaitColonyForkCompaction(deps, forkSeed.QueenDir)
 	}
 
 	// 3. Resume the colony live on the runtime already armed above, under the
@@ -171,14 +178,14 @@ func (l *colonyLifecycle) CreateColonyFromSource(params hiveserver.CreateColonyF
 	if forkSeed.Copied {
 		createParams.QueenResumeFrom = &forkSeed.SessionID
 	}
-	session, createErr := l.createSession(createParams, built, colonyPath)
+	session, createErr := deps.CreateSession(createParams, built, colonyPath)
 	if createErr == nil && session == nil {
 		createErr = fmt.Errorf("session factory returned no session")
 	}
 	if createErr == nil && session.ID != forkSeed.SessionID {
 		// The factory opened some other id: the copied transcript would be
 		// orphaned under an id nothing resumes.
-		l.manager.StopSession(session.ID)
+		deps.StopSession(session.ID)
 		createErr = fmt.Errorf("session factory opened '%s', expected '%s'", session.ID, forkSeed.SessionID)
 	}
 	if createErr != nil {
@@ -194,16 +201,16 @@ func (l *colonyLifecycle) CreateColonyFromSource(params hiveserver.CreateColonyF
 	// transcript; without it a restart mints a fresh session and strands the
 	// fork's history. Best-effort: a failed write only costs a fresh id on the
 	// next boot.
-	recordColonyQueenSessionID(colonyPath, session.ID, queenName)
+	recordColonyQueenSessionID(deps, colonyPath, session.ID, queenName)
 
 	// 4. Lock the source session and link it back to the colony (steps 4/4a).
-	if lockErr := l.colonyForkLockSource(source, session, built, colonyPath, colonyID, binding); lockErr != nil {
+	if lockErr := colonyForkLockSource(deps, source, session, built, colonyPath, colonyID, binding); lockErr != nil {
 		return nil, lockErr
 	}
 
 	// 5. Wake the source queen and publish COLONY_CREATED (upstream's steps
 	//    5/6) so the source UI renders the system-message link.
-	l.colonyForkAnnounceSource(source, colonyID, colonyPath, session.ID, compactionStatus)
+	colonyForkAnnounceSource(deps, source, colonyID, colonyPath, session.ID, compactionStatus)
 	return session, nil
 }
 
@@ -212,14 +219,15 @@ func (l *colonyLifecycle) CreateColonyFromSource(params hiveserver.CreateColonyF
 // source cannot fork again, then stamp meta.json and the live record with the
 // new colony. A failed persist tears the fork back down, as upstream does; the
 // source transcript is untouched.
-func (l *colonyLifecycle) colonyForkLockSource(
+func colonyForkLockSource(
+	deps Deps,
 	source, session *hiveserver.Session,
 	built *colonyhost.Host,
 	colonyPath, colonyID string,
 	binding *tracker.Binding,
 ) error {
 	if lockErr := persistSessionColonySpawn(source, colonyID); lockErr != nil {
-		l.manager.StopSession(session.ID)
+		deps.StopSession(session.ID)
 		built.Stop()
 		_ = os.RemoveAll(colonyPath)
 		return &hiveserver.ColonyForkError{Message: "failed to persist colony spawn lock: " + lockErr.Error(), Status: http.StatusInternalServerError}
@@ -227,7 +235,7 @@ func (l *colonyLifecycle) colonyForkLockSource(
 	// meta.json gets agent_path/agent_name for cold discovery, and the live
 	// record carries the colony binding so subsequent tracker calls target the
 	// new DB.
-	l.persistAgentMeta(source, colonyID, colonyPath)
+	deps.PersistAgentMeta(source, colonyID, colonyPath)
 	source.ColonyID = colonyID
 	if binding != nil {
 		source.Binding = binding
@@ -243,12 +251,12 @@ func (l *colonyLifecycle) colonyForkLockSource(
 //
 // Parity: framework/server/routes_sessions.py::_inject_colony_confirmation
 // Parity: framework/server/routes_sessions.py::_create_colony_from_source
-func (l *colonyLifecycle) colonyForkAnnounceSource(source *hiveserver.Session, colonyID, colonyPath, colonySessionID, compactionStatus string) {
+func colonyForkAnnounceSource(deps Deps, source *hiveserver.Session, colonyID, colonyPath, colonySessionID, compactionStatus string) {
 	if queen := source.QueenExecutor.QueenNode(); queen != nil {
 		confirmation := "[Colony '" + colonyID + "' created — this session is now locked. " +
 			"The new colony queen takes over from here.]"
 		if injectErr := queen.InjectEvent(confirmation, true); injectErr != nil {
-			fmt.Fprintf(l.out, "Warning: failed to inject colony confirmation into %s: %v\n", source.ID, injectErr)
+			fmt.Fprintf(deps.Out, "Warning: failed to inject colony confirmation into %s: %v\n", source.ID, injectErr)
 		}
 	}
 	publishColonyCreated(source, colonyID, colonyPath, colonySessionID, compactionStatus, "")
@@ -291,4 +299,59 @@ func colonyForkSourceID(source *hiveserver.Session) string {
 		return ""
 	}
 	return source.ID
+}
+
+// publishColonyCreated publishes the COLONY_CREATED frame a fork leaves on the
+// source session's bus. Best-effort: a missing bus only costs the source
+// conversation its system-message link. sourcePhase is the colony-phase
+// pivot's extra marker; the DM fork passes "" and omits the field, as upstream.
+func publishColonyCreated(source *hiveserver.Session, colonyID, colonyPath, queenSessionID, compactionStatus, sourcePhase string) {
+	if source == nil || source.EventBus == nil {
+		return
+	}
+	event := eventbus.NewAgentEvent(eventbus.EventColonyCreated, "queen")
+	event.Data = map[string]any{
+		"colony_id":         colonyID,
+		"colony_path":       colonyPath,
+		"queen_session_id":  queenSessionID,
+		"is_new":            true,
+		"compaction_status": compactionStatus,
+	}
+	if sourcePhase != "" {
+		event.Data["source_phase"] = sourcePhase
+	}
+	source.EventBus.Publish(event)
+}
+
+// persistSessionColonySpawn marks the source session as having spawned a
+// colony and, when the session root is known, persists the lock to meta.json
+// so a restart keeps refusing a second fork.
+//
+// Parity: framework/server/routes_execution.py::persist_colony_spawn_lock
+func persistSessionColonySpawn(session *hiveserver.Session, colonyID string) error {
+	if session.QueenDir == "" {
+		session.ColonySpawned = true
+		session.SpawnedColonyID = colonyID
+		return nil
+	}
+	metaPath := filepath.Join(session.QueenDir, "meta.json")
+	meta := map[string]any{}
+	if data, err := os.ReadFile(metaPath); err == nil {
+		decoded := map[string]any{}
+		if json.Unmarshal(data, &decoded) == nil {
+			meta = decoded
+		}
+	}
+	meta["colony_spawned"] = true
+	meta["spawned_colony_id"] = colonyID
+	meta["spawned_colony_at"] = time.Now().UTC().Format("2006-01-02T15:04:05.000000+00:00")
+	if err := os.MkdirAll(filepath.Dir(metaPath), 0o755); err != nil {
+		return err
+	}
+	if err := atomicfs.WriteJSON(metaPath, meta, 0o644); err != nil {
+		return err
+	}
+	session.ColonySpawned = true
+	session.SpawnedColonyID = colonyID
+	return nil
 }

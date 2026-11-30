@@ -1,6 +1,6 @@
 # 业务能力 ↔ 技术模块对照（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 生成。commit: `d7be3d320ba8`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 生成。commit: `594d56b5b7a5`
 > 这是业务视图与技术视图的接缝：左边是人关心的结果，右边是代码里真实存在的包、入口与落盘文件。
 
 ## 成熟度与审批口径
@@ -82,7 +82,7 @@
 
 ## 未被业务能力直接引用的模块
 
-共 62 个。基础层与入口层通常不需要挂到业务能力上；如果能力层出现这里的包，说明画图时漏了映射，应该补 `model.yaml` 的 `capabilities[].modules`。
+共 64 个。基础层与入口层通常不需要挂到业务能力上；如果能力层出现这里的包，说明画图时漏了映射，应该补 `model.yaml` 的 `capabilities[].modules`。
 
 | 模块 | 层 | 说明 |
 | --- | --- | --- |
@@ -91,6 +91,7 @@
 | `internal/cli/browsersupervisor` | assembly | 装配/传输面，通常只体现在能力的入口列 |
 | `internal/cli/cliargs` | assembly | 装配/传输面，通常只体现在能力的入口列 |
 | `internal/cli/cliguard` | assembly | 装配/传输面，通常只体现在能力的入口列 |
+| `internal/cli/colonyfork` | assembly | 装配/传输面，通常只体现在能力的入口列 |
 | `internal/cli/toolcatalog` | assembly | 装配/传输面，通常只体现在能力的入口列 |
 | `internal/pipeline` | capability | 能力层未映射，建议补充 modules |
 | `internal/tools/integrations/ai` | capability | 能力层未映射，建议补充 modules |
@@ -142,6 +143,7 @@
 | `internal/server/routesagents` | transport | 装配/传输面，通常只体现在能力的入口列 |
 | `internal/server/routesapp` | transport | 装配/传输面，通常只体现在能力的入口列 |
 | `internal/server/routesbrowser` | transport | 装配/传输面，通常只体现在能力的入口列 |
+| `internal/server/routesskills` | transport | 装配/传输面，通常只体现在能力的入口列 |
 | `internal/server/routeutil` | transport | 装配/传输面，通常只体现在能力的入口列 |
 | `internal/astgrep` | unmapped | 编排/运行时组件，可按需挂到能力 |
 | `internal/channels` | unmapped | 编排/运行时组件，可按需挂到能力 |

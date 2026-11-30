@@ -136,7 +136,7 @@
       "frontend_gap_product": false,
       "frontend_gap_rationale": "",
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:103 (const); go_hive/go-hive/internal/cli/loader.go:840 (emitter); go_hive/go-hive/frontend/src/api/types.ts:292 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:103 (const); go_hive/go-hive/internal/cli/colonyfork/loader_fork.go:312 (emitter); go_hive/go-hive/frontend/src/api/types.ts:292 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:colony_created",
@@ -997,7 +997,7 @@
       "frontend_gap_product": false,
       "frontend_gap_rationale": "",
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:58 (const); go_hive/go-hive/internal/server/routes_skills.go:1311 (emitter); go_hive/go-hive/frontend/src/api/types.ts:278 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:58 (const); go_hive/go-hive/internal/server/routesskills/routes_skills_installs.go:128 (emitter); go_hive/go-hive/frontend/src/api/types.ts:278 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:skill_install_decided",
@@ -1645,7 +1645,7 @@
     },
     {
       "commit": "96e64c62",
-      "go_anchor": "go_hive/go-hive/internal/cli/colony_pivot_lean.go:49",
+      "go_anchor": "go_hive/go-hive/internal/cli/colonyfork/pivot_lean.go",
       "id": "gap:colony_pivot_lean_handoff",
       "lane": "",
       "notes": "Accepting a colony-phase pivot creates a sibling colony from goal/handoff/tasks: fresh queen session seeded with the handoff brief only, plan seeded before the session opens, no transcript copy, no compaction, source colony stays live and unlocked. The HTTP test asserts 201, handoff-only transcript, seeded plan, COLONY_CREATED skipped/colony and pivot cleared.",
@@ -1657,7 +1657,7 @@
     },
     {
       "commit": "2f73bbfd",
-      "go_anchor": "go_hive/go-hive/internal/cli/colony_fork_seed.go:76",
+      "go_anchor": "go_hive/go-hive/internal/cli/colonyfork/fork_seed.go:76",
       "id": "gap:dm_fork_seed_compaction",
       "lane": "",
       "notes": "The DM fork copytree-merges the queen session into a fresh colony session dir, rewrites meta.json, schedules a bounded background compaction into the colony's seed conversation and awaits the marker before opening the session; every stage is fail-soft to the raw copied transcript. Memories are not copied on either side (queen-scope memories stay shared).",
@@ -1669,7 +1669,7 @@
     },
     {
       "commit": "de827224",
-      "go_anchor": "go_hive/go-hive/internal/cli/colony_worker_definition.go:39",
+      "go_anchor": "go_hive/go-hive/internal/cli/colonyfork/worker_definition.go",
       "id": "gap:dm_fork_worker_surface",
       "lane": "",
       "notes": "fork_session_into_colony now refuses a source without a queen executor or registered queen node with a 503 before the colony directory is created. writeColonyFromSession snapshots the live queen surface into worker.json: tool snapshot, rendered skills catalog filtered for her phase, protocols prompt, allowlisted skill dirs, loop config, queen phase/id, tracker binding in input_data, and the handoff goal. The fork also persists source provenance (agent_path/agent_name, spawn lock, colony binding on the source record) and metadata.json source_session_id/worker spawned_at.",
@@ -1741,7 +1741,7 @@
     },
     {
       "commit": "abd646b7 (merge bb1bf6b1)",
-      "go_anchor": "go_hive/contracts/config-support-ledger.json:695",
+      "go_anchor": "go_hive/contracts/config-support-ledger.json:715",
       "id": "gap:env_ledger_anchor",
       "lane": "wave83-fix",
       "notes": "The hand-maintained config-support-ledger anchor now points at writeCompactionReport(agentCtx, ratioBefore, ratioAfter, preInventory).",
@@ -1767,7 +1767,7 @@
       "events": "30a7ef9f8b59cec03bd5a3d8b3afe9d3c0c5f5556b2f042293cabad46caf3e26",
       "phase": "8b3b20225a9b2818dd02f03f6bcb384b7e4b57c657ad5984756591ada1ac879b",
       "synthetic": "e5295c5906ffb92f4391da2250be3bdd24457d3e3a83109cdffb33a1ac7e2537",
-      "tests": "a888013ba7aa434a0ebe6cf9a75367f7d21e3c11d3f03ed08067b5f3f06bb768"
+      "tests": "02ac0c0c904278d15906019d0ce875007bb435a5c2e9e17a605f29aedbe659b7"
     },
     "note": "No wall-clock timestamp is emitted; reruns are byte-identical for identical inputs.",
     "upstream": [
@@ -2190,11 +2190,11 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7047,
+      "go_tests": 7060,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7673,
+      "parity_refs": 7685,
       "python_tests": 6218
     }
   },
@@ -2459,11 +2459,11 @@
       "go_packages": [
         "internal/server"
       ],
-      "go_tests": 1167,
+      "go_tests": 1150,
       "id": "tests:core/framework/server/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 1278,
+      "parity_refs": 1282,
       "path": "core/framework/server/tests",
       "python_tests": 293,
       "status": "mapped",
@@ -2489,7 +2489,7 @@
       "go_packages": [
         "internal"
       ],
-      "go_tests": 7016,
+      "go_tests": 7029,
       "id": "tests:core/tests",
       "notes": "cross-cutting aggregate; overlaps package rows",
       "owner": "qa",
@@ -2669,7 +2669,7 @@
       "go_packages": [
         "internal/tools/integrations"
       ],
-      "go_tests": 308,
+      "go_tests": 312,
       "id": "tests:tools/tests/integrations",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",

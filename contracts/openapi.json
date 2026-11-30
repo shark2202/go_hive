@@ -7614,7 +7614,7 @@
   "paths": {
     "/": {
       "get": {
-        "description": "Target route from api-routes.json (spa_fallback); handler app.handleSPA at go_hive/go-hive/internal/server/app.go:220.",
+        "description": "Target route from api-routes.json (spa_fallback); handler app.handleSPA at go_hive/go-hive/internal/server/app.go:221.",
         "operationId": "getSpaFallback",
         "responses": {
           "default": {
@@ -7629,7 +7629,7 @@
         "x-contract-status": "partial",
         "x-handler": "app.handleSPA",
         "x-route-kind": "spa_fallback",
-        "x-source": "go_hive/go-hive/internal/server/app.go:220"
+        "x-source": "go_hive/go-hive/internal/server/app.go:221"
       }
     },
     "/api/agents": {
@@ -14226,7 +14226,7 @@
     },
     "/api/health": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler app.handleHealth at go_hive/go-hive/internal/server/app.go:236.",
+        "description": "Target route from api-routes.json (api); handler app.handleHealth at go_hive/go-hive/internal/server/app.go:237.",
         "operationId": "getApiHealth",
         "responses": {
           "200": {
@@ -14268,7 +14268,7 @@
         "x-snapshot-endpoints": [
           "health"
         ],
-        "x-source": "go_hive/go-hive/internal/server/app.go:236"
+        "x-source": "go_hive/go-hive/internal/server/app.go:237"
       }
     },
     "/api/health/resources": {
@@ -16673,7 +16673,7 @@
     },
     "/api/queen/{queen_id}/skills": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler deps.handleListQueenSkills at go_hive/go-hive/internal/server/routes_skills.go:62.",
+        "description": "Target route from api-routes.json (api); handler deps.handleListQueenSkills at go_hive/go-hive/internal/server/routesskills/routes_skills.go:82.",
         "operationId": "getApiQueenByQueenIdSkills",
         "parameters": [
           {
@@ -20046,10 +20046,10 @@
         "x-snapshot-endpoints": [
           "queen_skills"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_skills.go:62"
+        "x-source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:82"
       },
       "post": {
-        "description": "Target route from api-routes.json (api); handler deps.handleCreateQueenSkill at go_hive/go-hive/internal/server/routes_skills.go:63.",
+        "description": "Target route from api-routes.json (api); handler deps.handleCreateQueenSkill at go_hive/go-hive/internal/server/routesskills/routes_skills.go:83.",
         "operationId": "postApiQueenByQueenIdSkills",
         "parameters": [
           {
@@ -20075,12 +20075,12 @@
         "x-contract-status": "partial",
         "x-handler": "deps.handleCreateQueenSkill",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_skills.go:63"
+        "x-source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:83"
       }
     },
     "/api/queen/{queen_id}/skills/reload": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler deps.handleReloadQueenSkills at go_hive/go-hive/internal/server/routes_skills.go:69.",
+        "description": "Target route from api-routes.json (api); handler deps.handleReloadQueenSkills at go_hive/go-hive/internal/server/routesskills/routes_skills.go:89.",
         "operationId": "postApiQueenByQueenIdSkillsReload",
         "parameters": [
           {
@@ -20106,12 +20106,12 @@
         "x-contract-status": "partial",
         "x-handler": "deps.handleReloadQueenSkills",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_skills.go:69"
+        "x-source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:89"
       }
     },
     "/api/queen/{queen_id}/skills/{skill_name}": {
       "delete": {
-        "description": "Target route from api-routes.json (api); handler deps.handleDeleteQueenSkill at go_hive/go-hive/internal/server/routes_skills.go:68.",
+        "description": "Target route from api-routes.json (api); handler deps.handleDeleteQueenSkill at go_hive/go-hive/internal/server/routesskills/routes_skills.go:88.",
         "operationId": "deleteApiQueenByQueenIdSkillsBySkillName",
         "parameters": [
           {
@@ -20146,10 +20146,10 @@
         "x-contract-status": "partial",
         "x-handler": "deps.handleDeleteQueenSkill",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_skills.go:68"
+        "x-source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:88"
       },
       "patch": {
-        "description": "Target route from api-routes.json (api); handler deps.handlePatchQueenSkill at go_hive/go-hive/internal/server/routes_skills.go:64.",
+        "description": "Target route from api-routes.json (api); handler deps.handlePatchQueenSkill at go_hive/go-hive/internal/server/routesskills/routes_skills.go:84.",
         "operationId": "patchApiQueenByQueenIdSkillsBySkillName",
         "parameters": [
           {
@@ -20184,12 +20184,12 @@
         "x-contract-status": "partial",
         "x-handler": "deps.handlePatchQueenSkill",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_skills.go:64"
+        "x-source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:84"
       }
     },
     "/api/queen/{queen_id}/skills/{skill_name}/body": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler deps.handleGetQueenSkillBody at go_hive/go-hive/internal/server/routes_skills.go:65.",
+        "description": "Target route from api-routes.json (api); handler deps.handleGetQueenSkillBody at go_hive/go-hive/internal/server/routesskills/routes_skills.go:85.",
         "operationId": "getApiQueenByQueenIdSkillsBySkillNameBody",
         "parameters": [
           {
@@ -20248,10 +20248,10 @@
         "x-snapshot-endpoints": [
           "queen_skill_body"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_skills.go:65"
+        "x-source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:85"
       },
       "put": {
-        "description": "Target route from api-routes.json (api); handler deps.handlePutQueenSkillBody at go_hive/go-hive/internal/server/routes_skills.go:66.",
+        "description": "Target route from api-routes.json (api); handler deps.handlePutQueenSkillBody at go_hive/go-hive/internal/server/routesskills/routes_skills.go:86.",
         "operationId": "putApiQueenByQueenIdSkillsBySkillNameBody",
         "parameters": [
           {
@@ -20286,12 +20286,12 @@
         "x-contract-status": "partial",
         "x-handler": "deps.handlePutQueenSkillBody",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_skills.go:66"
+        "x-source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:86"
       }
     },
     "/api/queen/{queen_id}/skills/{skill_name}/rename": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler deps.handleRenameQueenSkill at go_hive/go-hive/internal/server/routes_skills.go:67.",
+        "description": "Target route from api-routes.json (api); handler deps.handleRenameQueenSkill at go_hive/go-hive/internal/server/routesskills/routes_skills.go:87.",
         "operationId": "postApiQueenByQueenIdSkillsBySkillNameRename",
         "parameters": [
           {
@@ -20326,7 +20326,7 @@
         "x-contract-status": "partial",
         "x-handler": "deps.handleRenameQueenSkill",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_skills.go:67"
+        "x-source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:87"
       }
     },
     "/api/queen/{queen_id}/soul": {
@@ -24976,7 +24976,7 @@
     },
     "/api/sessions/{session_id}/skill-installs": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler deps.handleListSkillInstalls at go_hive/go-hive/internal/server/routes_skills.go:71.",
+        "description": "Target route from api-routes.json (api); handler deps.handleListSkillInstalls at go_hive/go-hive/internal/server/routesskills/routes_skills.go:91.",
         "operationId": "getApiSessionsBySessionIdSkillInstalls",
         "parameters": [
           {
@@ -25038,12 +25038,12 @@
           "session_skill_installs",
           "skill_installs_missing"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_skills.go:71"
+        "x-source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:91"
       }
     },
     "/api/sessions/{session_id}/skill-installs/{request_id}": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler deps.handleDecideSkillInstall at go_hive/go-hive/internal/server/routes_skills.go:72.",
+        "description": "Target route from api-routes.json (api); handler deps.handleDecideSkillInstall at go_hive/go-hive/internal/server/routesskills/routes_skills.go:92.",
         "operationId": "postApiSessionsBySessionIdSkillInstallsByRequestId",
         "parameters": [
           {
@@ -25078,7 +25078,7 @@
         "x-contract-status": "partial",
         "x-handler": "deps.handleDecideSkillInstall",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_skills.go:72"
+        "x-source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:92"
       }
     },
     "/api/sessions/{session_id}/snapshot": {
@@ -26094,7 +26094,7 @@
     },
     "/api/skills": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler deps.handleListAllSkills at go_hive/go-hive/internal/server/routes_skills.go:74.",
+        "description": "Target route from api-routes.json (api); handler deps.handleListAllSkills at go_hive/go-hive/internal/server/routesskills/routes_skills.go:94.",
         "operationId": "getApiSkills",
         "responses": {
           "200": {
@@ -29640,12 +29640,12 @@
         "x-snapshot-endpoints": [
           "skills"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_skills.go:74"
+        "x-source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:94"
       }
     },
     "/api/skills/reload": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler deps.handleReloadLibrarySkills at go_hive/go-hive/internal/server/routes_skills.go:76.",
+        "description": "Target route from api-routes.json (api); handler deps.handleReloadLibrarySkills at go_hive/go-hive/internal/server/routesskills/routes_skills.go:96.",
         "operationId": "postApiSkillsReload",
         "responses": {
           "default": {
@@ -29662,12 +29662,12 @@
         "x-extension": true,
         "x-handler": "deps.handleReloadLibrarySkills",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_skills.go:76"
+        "x-source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:96"
       }
     },
     "/api/skills/scopes": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler deps.handleListScopes at go_hive/go-hive/internal/server/routes_skills.go:75.",
+        "description": "Target route from api-routes.json (api); handler deps.handleListScopes at go_hive/go-hive/internal/server/routesskills/routes_skills.go:95.",
         "operationId": "getApiSkillsScopes",
         "responses": {
           "200": {
@@ -29705,12 +29705,12 @@
         "x-snapshot-endpoints": [
           "skills_scopes"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_skills.go:75"
+        "x-source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:95"
       }
     },
     "/api/skills/upload": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler deps.handleUploadSkill at go_hive/go-hive/internal/server/routes_skills.go:77.",
+        "description": "Target route from api-routes.json (api); handler deps.handleUploadSkill at go_hive/go-hive/internal/server/routesskills/routes_skills.go:97.",
         "operationId": "postApiSkillsUpload",
         "responses": {
           "default": {
@@ -29725,12 +29725,12 @@
         "x-contract-status": "partial",
         "x-handler": "deps.handleUploadSkill",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_skills.go:77"
+        "x-source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:97"
       }
     },
     "/api/skills/{skill_name}": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler deps.handleGetSkillDetail at go_hive/go-hive/internal/server/routes_skills.go:78.",
+        "description": "Target route from api-routes.json (api); handler deps.handleGetSkillDetail at go_hive/go-hive/internal/server/routesskills/routes_skills.go:98.",
         "operationId": "getApiSkillsBySkillName",
         "parameters": [
           {
@@ -29798,12 +29798,12 @@
           "skill_detail",
           "skill_detail_missing"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_skills.go:78"
+        "x-source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:98"
       }
     },
     "/api/startup-status": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler app.handleStartupStatus at go_hive/go-hive/internal/server/app.go:237.",
+        "description": "Target route from api-routes.json (api); handler app.handleStartupStatus at go_hive/go-hive/internal/server/app.go:238.",
         "operationId": "getApiStartupStatus",
         "responses": {
           "default": {
@@ -29820,7 +29820,7 @@
         "x-route-kind": "api",
         "x-skip-class": "runtime-internal",
         "x-skip-reason": "Boot-stage history and wall-clock timestamps are per-process samples (Python reports its own boot stages, Go its own); not an HTTP contract value.",
-        "x-source": "go_hive/go-hive/internal/server/app.go:237"
+        "x-source": "go_hive/go-hive/internal/server/app.go:238"
       }
     }
   },
@@ -29992,7 +29992,7 @@
     "sources": [
       {
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "27e4aa75c888e786829c61aed7bc30a278ff4dfcd1cbacfb3af532e9d477c521"
+        "sha256": "0b47230bd3e667e9e2fc834a7d04e71125328a114febc30e593e510894d508f5"
       },
       {
         "path": "go_hive/contracts/api-responses/index.json",

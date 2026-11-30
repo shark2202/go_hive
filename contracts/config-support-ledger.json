@@ -825,7 +825,7 @@
           "contains": "c.registry.SetMCPExtraEnv(map[string]string{\"HIVE_AGENT_NAME\": c.agentName})"
         },
         {
-          "file": "go_hive/go-hive/internal/cli/colony_worker_definition.go",
+          "file": "go_hive/go-hive/internal/cli/colonyfork/worker_definition.go",
           "contains": "catalogue.SetAgentName(name)"
         }
       ],

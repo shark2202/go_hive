@@ -26,6 +26,7 @@ import (
 	"github.com/shark2202/go_hive/go-hive/internal/server/routesagents"
 	"github.com/shark2202/go_hive/go-hive/internal/server/routesapp"
 	"github.com/shark2202/go_hive/go-hive/internal/server/routesbrowser"
+	"github.com/shark2202/go_hive/go-hive/internal/server/routesskills"
 	"github.com/shark2202/go_hive/go-hive/internal/server/uiembed"
 	"github.com/shark2202/go_hive/go-hive/internal/skills"
 	soulstore "github.com/shark2202/go_hive/go-hive/internal/soul"
@@ -407,9 +408,39 @@ func registerLiveRouteTables(mux *http.ServeMux, deps AppDeps) {
 	})
 	// Skills library + per-queen skill editing; the shared Skills page and
 	// queen profile call these routes directly.
-	RegisterSkillsRoutes(mux, SkillsRouteDeps{
-		Home:    deps.Home,
-		Manager: deps.Manager,
+	routesskills.RegisterRoutes(mux, routesskills.Deps{
+		Home: deps.Home,
+		GetSession: func(id string) *routesskills.SessionRef {
+			if deps.Manager == nil {
+				return nil
+			}
+			session := deps.Manager.GetSession(id)
+			if session == nil {
+				return nil
+			}
+			return &routesskills.SessionRef{
+				ID:       session.ID,
+				QueenDir: session.QueenDir,
+				EventBus: session.EventBus,
+				TellQueen: func(message string) bool {
+					if session.QueenExecutor == nil {
+						return false
+					}
+					node := session.QueenExecutor.QueenNode()
+					if node == nil {
+						return false
+					}
+					return node.InjectEvent(message, true) == nil
+				},
+			}
+		},
+		LiveSkills: func() skills.LiveSessionManager {
+			if deps.Manager == nil {
+				return nil
+			}
+			return deps.Manager.LiveSkills()
+		},
+		FindSessionDir: FindQueenSessionDir,
 	})
 	// Queen mail runs on the ported queenmail backend: tokens, inboxes, queue and
 	// delivery through the same session-create hook as the queen routes. With

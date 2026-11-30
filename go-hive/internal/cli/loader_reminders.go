@@ -105,6 +105,12 @@ func (c *queenSkillsCatalog) managerInstance() *skills.SkillsManager {
 	return c.manager
 }
 
+// ManagerInstance exposes the live skills manager to the colonyfork seam,
+// which snapshots the protocols prompt and skill dirs of a forked queen.
+func (c *queenSkillsCatalog) ManagerInstance() *skills.SkillsManager {
+	return c.managerInstance()
+}
+
 // SkillsCatalogPrompt is the session's current skills catalog prompt (the
 // ReloadableSkillsManager contract). Reading after a Reload returns the
 // rebuilt catalog.

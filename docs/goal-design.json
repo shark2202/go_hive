@@ -1,6 +1,6 @@
 {
   "schema": "goal-design/v1",
-  "generated_at": "2026-11-23T19:11:06",
+  "generated_at": "2026-11-30T22:07:41",
   "goal_status_members": [
     "DRAFT",
     "READY",
@@ -191,7 +191,7 @@
         "Constraint",
         "Goal"
       ],
-      "lines": 293
+      "lines": 324
     },
     "评估": {
       "funcs": [
@@ -216,14 +216,16 @@
     "结果持久化": {
       "funcs": [
         "workerSystemPrompt",
+        "workerPromptOverrides",
+        "workerGoalContext",
+        "workerSeedUserMessage",
         "goalOutputText",
         "evaluateWorkerGoal",
-        "judgeEventWriter",
         "criterionStatusMap",
         "mergeReportData"
       ],
       "types": [],
-      "lines": 150
+      "lines": 187
     }
   },
   "c12": {

@@ -203,7 +203,7 @@
    "upstream_anchor": "core/framework/server/queen_orchestrator.py:929"
   },
   {
-   "go_anchor": "go_hive/go-hive/internal/cli/colony_pivot_lean.go:49",
+   "go_anchor": "go_hive/go-hive/internal/cli/colonyfork/pivot_lean.go",
    "id": "gap:colony_pivot_lean_handoff",
    "notes": "Accepting a colony-phase pivot creates a sibling colony from goal/handoff/tasks: fresh queen session seeded with the handoff brief only, plan seeded before the session opens, no transcript copy, no compaction, source colony stays live and unlocked. The HTTP test asserts 201, handoff-only transcript, seeded plan, COLONY_CREATED skipped/colony and pivot cleared.",
    "owner": "server",
@@ -213,7 +213,7 @@
    "upstream_anchor": "core/framework/server/routes_sessions.py:494"
   },
   {
-   "go_anchor": "go_hive/go-hive/internal/cli/colony_fork_seed.go:76",
+   "go_anchor": "go_hive/go-hive/internal/cli/colonyfork/fork_seed.go:76",
    "id": "gap:dm_fork_seed_compaction",
    "notes": "The DM fork copytree-merges the queen session into a fresh colony session dir, rewrites meta.json, schedules a bounded background compaction into the colony's seed conversation and awaits the marker before opening the session; every stage is fail-soft to the raw copied transcript. Memories are not copied on either side (queen-scope memories stay shared).",
    "owner": "server",
@@ -223,7 +223,7 @@
    "upstream_anchor": "core/framework/server/routes_execution.py:2105"
   },
   {
-   "go_anchor": "go_hive/go-hive/internal/cli/colony_worker_definition.go:39",
+   "go_anchor": "go_hive/go-hive/internal/cli/colonyfork/worker_definition.go",
    "id": "gap:dm_fork_worker_surface",
    "notes": "fork_session_into_colony now refuses a source without a queen executor or registered queen node with a 503 before the colony directory is created. writeColonyFromSession snapshots the live queen surface into worker.json: tool snapshot, rendered skills catalog filtered for her phase, protocols prompt, allowlisted skill dirs, loop config, queen phase/id, tracker binding in input_data, and the handoff goal. The fork also persists source provenance (agent_path/agent_name, spawn lock, colony binding on the source record) and metadata.json source_session_id/worker spawned_at.",
    "owner": "server",
@@ -283,7 +283,7 @@
    "upstream_anchor": "core/framework/server/routes_memories.py:42"
   },
   {
-   "go_anchor": "go_hive/contracts/config-support-ledger.json:605",
+   "go_anchor": "go_hive/contracts/config-support-ledger.json:715",
    "id": "gap:env_ledger_anchor",
    "notes": "The hand-maintained config-support-ledger anchor now points at writeCompactionReport(agentCtx, ratioBefore, ratioAfter, preInventory).",
    "owner": "governance",
@@ -406,10 +406,10 @@
   }
  ],
  "inputs": {
-  "c12_module_inventory": "8a008539f2d770e3",
-  "coverage_registry": "3e93b9c0e19bbb90",
+  "c12_module_inventory": "0c177f20dc11afa9",
+  "coverage_registry": "59e736421bbfae06",
   "dimension_statuses": "f167a650572660d8",
-  "integration_scope": "ec0913c2f163a07e",
+  "integration_scope": "7703f5af7983a4d9",
   "python_package_graph": "cc325e8d96e3e704"
  },
  "integration_scope": {
@@ -429,9 +429,9 @@
    "go_frontend_src_files": 255,
    "go_integrations_evidence_actions": 864,
    "go_integrations_evidence_modules": 104,
-   "go_integrations_prod_files": 275,
-   "go_integrations_prod_loc": 65671,
-   "go_integrations_test_files": 109,
+   "go_integrations_prod_files": 279,
+   "go_integrations_prod_loc": 65947,
+   "go_integrations_test_files": 113,
    "tools_src_python_files": 400
   },
   "covered_paths": [
@@ -478,9 +478,9 @@
     "evidence_actions": 864,
     "evidence_modules": 104,
     "go_counterpart": "go_hive/go-hive/internal/tools/integrations",
-    "go_prod_files": 275,
-    "go_prod_loc": 65671,
-    "go_test_files": 109,
+    "go_prod_files": 279,
+    "go_prod_loc": 65947,
+    "go_test_files": 113,
     "mcp_anchors_ok": 866,
     "mcp_duplicate_names": 0,
     "mcp_missing_anchors": 0,
@@ -620,14 +620,14 @@
    ],
    "go": [
     {
-     "files": 82,
+     "files": 86,
      "importers": 4,
-     "loc": 18911,
+     "loc": 19181,
      "name": "cli",
      "package": "internal/cli",
-     "parity_refs": 291,
-     "test_files": 99,
-     "test_funcs": 434
+     "parity_refs": 292,
+     "test_files": 101,
+     "test_funcs": 435
     },
     {
      "files": 3,
@@ -671,13 +671,13 @@
     }
    ],
    "go_totals": {
-    "files": 89,
-    "loc": 21126,
-    "parity_refs": 330,
-    "test_funcs": 489
+    "files": 93,
+    "loc": 21396,
+    "parity_refs": 331,
+    "test_funcs": 490
    },
    "importers_min": 4,
-   "loc_ratio": 10.01,
+   "loc_ratio": 10.14,
    "note": "根模块按文件拆分映射，不是一个 Go 包",
    "open_gaps": [],
    "py": "(root)",
@@ -717,7 +717,7 @@
    "go": [
     {
      "files": 70,
-     "importers": 65,
+     "importers": 66,
      "loc": 17651,
      "name": "agentloop",
      "package": "internal/agentloop",
@@ -917,24 +917,24 @@
    ],
    "go": [
     {
-     "files": 82,
+     "files": 86,
      "importers": 4,
-     "loc": 18911,
+     "loc": 19181,
      "name": "cli",
      "package": "internal/cli",
-     "parity_refs": 291,
-     "test_files": 99,
-     "test_funcs": 434
+     "parity_refs": 292,
+     "test_files": 101,
+     "test_funcs": 435
     }
    ],
    "go_totals": {
-    "files": 82,
-    "loc": 18911,
-    "parity_refs": 291,
-    "test_funcs": 434
+    "files": 86,
+    "loc": 19181,
+    "parity_refs": 292,
+    "test_funcs": 435
    },
    "importers_min": 4,
-   "loc_ratio": 192.97,
+   "loc_ratio": 195.72,
    "note": "Go 不单独建包，落在 cli 内",
    "open_gaps": [],
    "py": "debugger",
@@ -1029,7 +1029,7 @@
    "go": [
     {
      "files": 3,
-     "importers": 4,
+     "importers": 5,
      "loc": 567,
      "name": "host",
      "package": "internal/host",
@@ -1043,13 +1043,13 @@
      "loc": 12276,
      "name": "colony",
      "package": "internal/colony",
-     "parity_refs": 238,
-     "test_files": 61,
-     "test_funcs": 282
+     "parity_refs": 239,
+     "test_files": 62,
+     "test_funcs": 283
     },
     {
      "files": 9,
-     "importers": 58,
+     "importers": 60,
      "loc": 2302,
      "name": "eventbus",
      "package": "internal/eventbus",
@@ -1089,7 +1089,7 @@
     },
     {
      "files": 7,
-     "importers": 19,
+     "importers": 20,
      "loc": 3166,
      "name": "tracker",
      "package": "internal/tracker",
@@ -1118,21 +1118,21 @@
      "test_funcs": 15
     },
     {
-     "files": 150,
-     "importers": 35,
-     "loc": 48010,
+     "files": 154,
+     "importers": 37,
+     "loc": 48093,
      "name": "server",
      "package": "internal/server",
-     "parity_refs": 837,
-     "test_files": 189,
-     "test_funcs": 1200
+     "parity_refs": 838,
+     "test_files": 190,
+     "test_funcs": 1201
     }
    ],
    "go_totals": {
-    "files": 239,
-    "loc": 72177,
-    "parity_refs": 1370,
-    "test_funcs": 1825
+    "files": 243,
+    "loc": 72260,
+    "parity_refs": 1372,
+    "test_funcs": 1827
    },
    "importers_min": 2,
    "loc_ratio": 5.44,
@@ -1190,7 +1190,7 @@
    "go": [
     {
      "files": 27,
-     "importers": 129,
+     "importers": 131,
      "loc": 9917,
      "name": "llm",
      "package": "internal/llm",
@@ -1263,14 +1263,14 @@
      "test_funcs": 226
     },
     {
-     "files": 344,
-     "importers": 45,
-     "loc": 86658,
+     "files": 348,
+     "importers": 47,
+     "loc": 86953,
      "name": "tools",
      "package": "internal/tools",
-     "parity_refs": 1275,
-     "test_files": 152,
-     "test_funcs": 1738
+     "parity_refs": 1280,
+     "test_files": 156,
+     "test_funcs": 1749
     },
     {
      "files": 7,
@@ -1284,13 +1284,13 @@
     }
    ],
    "go_totals": {
-    "files": 373,
-    "loc": 96708,
-    "parity_refs": 1471,
-    "test_funcs": 2024
+    "files": 377,
+    "loc": 97003,
+    "parity_refs": 1476,
+    "test_funcs": 2035
    },
    "importers_min": 5,
-   "loc_ratio": 10.89,
+   "loc_ratio": 10.93,
    "note": "Go 没有 loader 包，按职责拆到 3 个包；preload_validation.py 是图编排预检，Go 无等价实现（与 orchestrator 未接线同源）",
    "open_gaps": [],
    "py": "loader",
@@ -1712,14 +1712,14 @@
    ],
    "go": [
     {
-     "files": 150,
-     "importers": 35,
-     "loc": 48010,
+     "files": 154,
+     "importers": 37,
+     "loc": 48093,
      "name": "server",
      "package": "internal/server",
-     "parity_refs": 837,
-     "test_files": 189,
-     "test_funcs": 1200
+     "parity_refs": 838,
+     "test_files": 190,
+     "test_funcs": 1201
     },
     {
      "files": 3,
@@ -1783,13 +1783,13 @@
     }
    ],
    "go_totals": {
-    "files": 181,
-    "loc": 55945,
-    "parity_refs": 924,
-    "test_funcs": 1348
+    "files": 185,
+    "loc": 56028,
+    "parity_refs": 925,
+    "test_funcs": 1349
    },
    "importers_min": 1,
-   "loc_ratio": 2.07,
+   "loc_ratio": 2.08,
    "note": "3 个 open gap 中 2 个锚定本行（colony pivot 501、DM fork 不压缩）",
    "open_gaps": [],
    "py": "server",
@@ -1827,7 +1827,7 @@
    "go": [
     {
      "files": 21,
-     "importers": 24,
+     "importers": 28,
      "loc": 5304,
      "name": "skills",
      "package": "internal/skills",
@@ -1842,7 +1842,7 @@
     "parity_refs": 205,
     "test_funcs": 260
    },
-   "importers_min": 24,
+   "importers_min": 28,
    "loc_ratio": 1.06,
    "note": "builtin-skills 清单 195/195 已实测；安装事件仍在 server 侧",
    "open_gaps": [],
@@ -1891,7 +1891,7 @@
     },
     {
      "files": 1,
-     "importers": 153,
+     "importers": 155,
      "loc": 199,
      "name": "hivehome",
      "package": "internal/hivehome",
@@ -2062,14 +2062,14 @@
    ],
    "go": [
     {
-     "files": 344,
-     "importers": 45,
-     "loc": 86658,
+     "files": 348,
+     "importers": 47,
+     "loc": 86953,
      "name": "tools",
      "package": "internal/tools",
-     "parity_refs": 1275,
-     "test_files": 152,
-     "test_funcs": 1738
+     "parity_refs": 1280,
+     "test_files": 156,
+     "test_funcs": 1749
     },
     {
      "files": 5,
@@ -2113,13 +2113,13 @@
     }
    ],
    "go_totals": {
-    "files": 378,
-    "loc": 95917,
-    "parity_refs": 1364,
-    "test_funcs": 1934
+    "files": 382,
+    "loc": 96212,
+    "parity_refs": 1369,
+    "test_funcs": 1945
    },
    "importers_min": 1,
-   "loc_ratio": 13.3,
+   "loc_ratio": 13.34,
    "note": "Python 工具实现主体在 tools/src/aden_tools（规模与覆盖见 §05）；Go 侧在 internal/tools/integrations；集成面 parity 未计算",
    "open_gaps": [],
    "py": "tools",
@@ -2152,7 +2152,7 @@
    "go": [
     {
      "files": 7,
-     "importers": 19,
+     "importers": 20,
      "loc": 3166,
      "name": "tracker",
      "package": "internal/tracker",
@@ -2211,7 +2211,7 @@
    "go": [
     {
      "files": 7,
-     "importers": 19,
+     "importers": 20,
      "loc": 3166,
      "name": "tracker",
      "package": "internal/tracker",
@@ -2226,7 +2226,7 @@
     "parity_refs": 66,
     "test_funcs": 73
    },
-   "importers_min": 19,
+   "importers_min": 20,
    "loc_ratio": 20.97,
    "note": "Python 只有 2 个文件 / 151 行，Go 不单独建包",
    "open_gaps": [],
@@ -2260,7 +2260,7 @@
    "go": [
     {
      "files": 1,
-     "importers": 46,
+     "importers": 47,
      "loc": 116,
      "name": "atomicfs",
      "package": "internal/atomicfs",
@@ -2350,11 +2350,11 @@
   "core_tests_files": 182,
   "dims": 24,
   "fixed_gaps": 11,
-  "go_files": 1073,
-  "go_loc": 295542,
+  "go_files": 1085,
+  "go_loc": 296190,
   "go_only": 10,
   "go_packages": 60,
-  "go_test_funcs": 7015,
+  "go_test_funcs": 7029,
   "integration_coverage": "surface_enumerated",
   "integration_mcp_anchors_ok": 866,
   "integration_mcp_duplicate_names": 0,

@@ -1,4 +1,4 @@
-package cli
+package colonyfork
 
 // Colony fork seed: the queen session an independent DM forks into its new
 // colony. The source session tree is copied into the colony's canonical
@@ -73,7 +73,7 @@ type colonyForkSeed struct {
 //
 // A failed copy is returned as an error — the caller tears the half-colony down
 // and reports 500, as upstream lets the copytree exception fail the fork.
-func prepareColonyForkSeed(home hivehome.Home, colonyID, queenScope, sourceQueenDir, sourceSessionID string) (colonyForkSeed, error) {
+func prepareColonyForkSeed(deps Deps, colonyID, queenScope, sourceQueenDir, sourceSessionID string) (colonyForkSeed, error) {
 	sessionID, err := hivesession.NewStore("").GenerateID(time.Now())
 	if err != nil {
 		return colonyForkSeed{}, err
@@ -82,11 +82,11 @@ func prepareColonyForkSeed(home hivehome.Home, colonyID, queenScope, sourceQueen
 	if strings.TrimSpace(sourceQueenDir) == "" || !isSessionDir(sourceQueenDir) {
 		return seed, nil
 	}
-	destQueenDir := home.ColonyQueenSessionDir(colonyID, queenScope, sessionID)
-	if err := copyTreeMerge(sourceQueenDir, destQueenDir); err != nil {
+	destQueenDir := deps.Home.ColonyQueenSessionDir(colonyID, queenScope, sessionID)
+	if err := CopyTreeMerge(sourceQueenDir, destQueenDir); err != nil {
 		return colonyForkSeed{}, err
 	}
-	if err := rewriteColonyForkMeta(destQueenDir, home.ColonyDir(colonyID), colonyID, queenScope, sourceSessionID); err != nil {
+	if err := rewriteColonyForkMeta(deps, destQueenDir, deps.Home.ColonyDir(colonyID), colonyID, queenScope, sourceSessionID); err != nil {
 		return colonyForkSeed{}, err
 	}
 	seed.QueenDir = destQueenDir
@@ -134,10 +134,10 @@ func colonyForkSourceQueenName(queenDir string) string {
 	return name
 }
 
-// copyTreeMerge mirrors shutil.copytree(src, dst, dirs_exist_ok=True): every
+// CopyTreeMerge mirrors shutil.copytree(src, dst, dirs_exist_ok=True): every
 // source directory merges into dst and every source file is written over the
 // destination, while destination-only files are left in place.
-func copyTreeMerge(src, dst string) error {
+func CopyTreeMerge(src, dst string) error {
 	return filepath.WalkDir(src, func(path string, entry os.DirEntry, walkErr error) error {
 		if walkErr != nil {
 			return walkErr
@@ -167,14 +167,14 @@ func copyTreeMerge(src, dst string) error {
 // to the PARENT session, never to this freshly-forked one.
 //
 // Parity: framework/server/routes_execution.py::fork_session_into_colony (dest_meta)
-func rewriteColonyForkMeta(destQueenDir, colonyPath, colonyID, queenName, sourceSessionID string) error {
+func rewriteColonyForkMeta(deps Deps, destQueenDir, colonyPath, colonyID, queenName, sourceSessionID string) error {
 	metaPath := filepath.Join(destQueenDir, "meta.json")
-	meta, _ := readJSONObject(metaPath)
+	meta, _ := deps.ReadJSONObject(metaPath)
 	if meta == nil {
 		meta = map[string]any{}
 	}
 	meta["agent_path"] = colonyPath
-	meta["agent_name"] = humanizeColonyName(colonyID)
+	meta["agent_name"] = deps.HumanizeName(colonyID)
 	meta["queen_id"] = queenName
 	meta["forked_from"] = sourceSessionID
 	meta["colony_fork"] = true
@@ -200,22 +200,22 @@ type colonyForkFinalize struct {
 // scheduleColonyForkFinalize starts the background finalizer. It runs on its
 // own goroutine; the fork only ever waits on its compaction_status marker,
 // through awaitColonyForkCompaction's bounded poll.
-func (l *colonyLifecycle) scheduleColonyForkFinalize(seed colonyForkSeed, colonyID, sourceSessionID string, completer llm.Completer, maxContextTokens int) {
+func scheduleColonyForkFinalize(deps Deps, seed colonyForkSeed, colonyID, sourceSessionID string, completer llm.Completer, maxContextTokens int) {
 	if seed.QueenDir == "" {
 		return
 	}
 	job := colonyForkFinalize{
 		queenDir:         seed.QueenDir,
-		seedConversation: l.home.ColonySeedConversationDir(colonyID),
+		seedConversation: deps.Home.ColonySeedConversationDir(colonyID),
 		sourceSessionID:  sourceSessionID,
 		completer:        completer,
 		maxContextTokens: maxContextTokens,
-		timeout:          l.forkCompactionTimeout,
+		timeout:          deps.ForkCompactionTimeout,
 	}
-	l.forkBackground.Add(1)
+	deps.ForkBackground.Add(1)
 	go func() {
-		defer l.forkBackground.Done()
-		job.run(l.out)
+		defer deps.ForkBackground.Done()
+		job.run(deps.Out)
 	}()
 }
 
@@ -228,19 +228,19 @@ func (l *colonyLifecycle) scheduleColonyForkFinalize(seed colonyForkSeed, colony
 // with the raw copied transcript, exactly like upstream.
 //
 // Parity: framework/server/session_manager.py::_create_session_for_existing_colony (await_completion)
-func (l *colonyLifecycle) awaitColonyForkCompaction(queenDir string) {
+func awaitColonyForkCompaction(deps Deps, queenDir string) {
 	if strings.TrimSpace(queenDir) == "" {
 		return
 	}
-	await := l.awaitForkCompaction
+	await := deps.AwaitForkCompaction
 	if await == nil {
 		await = hiveserver.AwaitCompletion
 	}
-	timeout := l.forkAwaitTimeout
+	timeout := deps.ForkAwaitTimeout
 	if timeout <= 0 {
 		timeout = colonyForkAwaitTimeout
 	}
-	poll := l.forkAwaitPoll
+	poll := deps.ForkAwaitPoll
 	if poll <= 0 {
 		poll = colonyForkAwaitPoll
 	}
@@ -331,7 +331,7 @@ func (j colonyForkFinalize) copySeedConversation() error {
 	if !isSessionDir(sourceConversations) {
 		return nil
 	}
-	return copyTreeMerge(sourceConversations, j.seedConversation)
+	return CopyTreeMerge(sourceConversations, j.seedConversation)
 }
 
 // compactColonyInheritedConversation is _compact_inherited_conversation: keep a

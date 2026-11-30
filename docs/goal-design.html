@@ -32,7 +32,7 @@ figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
 </head><body>
 <div class="wrap">
 <h1>Goal 模型与「目标驱动」设计 <span class="pill ok">可复用资料</span></h1>
-<p class="sub">生成：2026-11-23 19:11  · 数据现场重算自源码（AST + 注册表）·
+<p class="sub">生成：2026-11-30 22:07  · 数据现场重算自源码（AST + 注册表）·
 生成器 <code>go_hive/scripts/gen_goal_doc.py</code>（可复跑；数字不手抄）</p>
 
 <h2>§1 结论速览</h2>
@@ -92,7 +92,7 @@ trigger（timer / playbook）
 
 <h2>§4 go_hive 对应实现</h2>
 <table><tr><th>面</th><th>Go 文件</th><th>关键符号（前 12）</th><th>行数</th></tr>
-<tr><td>结构</td><td><code>go_hive/go-hive/internal/schemas/goal.go</code></td><td><code>valid, EffectiveWeight, SetWeight, Validate, MarshalJSON, UnmarshalJSON, MarshalJSON, UnmarshalJSON, IsSuccess, ToPromptContext, Validate, MarshalJSON</code></td><td>293</td></tr><tr><td>评估</td><td><code>go_hive/go-hive/internal/agentloop/goal_eval.go</code></td><td><code>Map, UnmetCriterionIDs, criterionMaps, EvaluateGoal, weightedMetFraction, evaluateGoalCriterion, normalizedGoalMetric, goalTargetText, goalTargetList, goalCriterionPrompt, GoalContextPrompt</code></td><td>347</td></tr><tr><td>结果持久化</td><td><code>go_hive/go-hive/internal/colony/goal_outcome.go</code></td><td><code>workerSystemPrompt, goalOutputText, evaluateWorkerGoal, judgeEventWriter, criterionStatusMap, mergeReportData</code></td><td>150</td></tr>
+<tr><td>结构</td><td><code>go_hive/go-hive/internal/schemas/goal.go</code></td><td><code>valid, EffectiveWeight, SetWeight, Validate, MarshalJSON, UnmarshalJSON, MarshalJSON, UnmarshalJSON, IsSuccess, ToPromptContext, Validate, MarshalJSON</code></td><td>324</td></tr><tr><td>评估</td><td><code>go_hive/go-hive/internal/agentloop/goal_eval.go</code></td><td><code>Map, UnmetCriterionIDs, criterionMaps, EvaluateGoal, weightedMetFraction, evaluateGoalCriterion, normalizedGoalMetric, goalTargetText, goalTargetList, goalCriterionPrompt, GoalContextPrompt</code></td><td>347</td></tr><tr><td>结果持久化</td><td><code>go_hive/go-hive/internal/colony/goal_outcome.go</code></td><td><code>workerSystemPrompt, workerPromptOverrides, workerGoalContext, workerSeedUserMessage, goalOutputText, evaluateWorkerGoal, criterionStatusMap, mergeReportData</code></td><td>187</td></tr>
 </table>
 <p class="sub">类型导出：结构: GoalStatus, SuccessCriterion, Constraint, Goal; 评估: GoalCriterionResult, GoalEvaluation; 结果持久化: —</p>
 
@@ -158,7 +158,7 @@ LoadAgentSpec → Goal{ID:"&lt;colony&gt;-goal", Status:"draft", criteria:[sc-0,
 <li><b>没有 <code>/goal</code> / <code>goal</code> tool</b>：<code>hive</code> 现有 10 个子命令（serve、open、queen、colony、session、chat、skill、debugger、mcp、janitor），不含 goal；工具注册表也没有名为 goal 的工具。</li>
 <li><b>Task goal 是另一条线</b>：<code>task_create(goal=...)</code> 写 <code>tasks.json</code>；<code>run_worker(goal=...)</code> 只是 worker 展示标题，两者都不进 colony Goal 评估。</li>
 </ul>
-<p class="sub">代码锚点：<code>internal/server/routes_colonies.go::ensureMinimalColony</code>（默认 goal）、<code>internal/cli/colony_worker_definition.go::writeColonyFromSession</code>（fork goal）、<code>internal/agents/agent_spec.go::LoadAgentSpec</code>（构造 Goal）、<code>internal/cli/loader_colony_host.go::newColonyHost</code>（注入 runtime）、<code>internal/agentloop/goal_eval.go::EvaluateGoal</code>（评估）、<code>internal/colony/goal_outcome.go::evaluateWorkerGoal</code>（结果/事件）。</p>
+<p class="sub">代码锚点：<code>internal/server/routes_colonies.go::ensureMinimalColony</code>（默认 goal）、<code>internal/cli/colonyfork/worker_definition.go::writeColonyFromSession</code>（fork goal）、<code>internal/agents/agent_spec.go::LoadAgentSpec</code>（构造 Goal）、<code>internal/cli/loader_colony_host.go::newColonyHost</code>（注入 runtime）、<code>internal/agentloop/goal_eval.go::EvaluateGoal</code>（评估）、<code>internal/colony/goal_outcome.go::evaluateWorkerGoal</code>（结果/事件）。</p>
 
 <h3>6.6 Hive 上游（Python）的实际流转</h3>
 <p>Hive 源码里有两条 Goal 路径，<code>schemas.Goal</code> 是 colony 路径；graph / exported agent 走另一份 <code>orchestrator.goal.Goal</code>。</p>

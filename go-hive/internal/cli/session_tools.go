@@ -415,6 +415,13 @@ func browserToolsEnabled(home hivehome.Home) bool {
 // Defs returns the tool definitions advertised to the model.
 func (c *sessionToolCatalogue) Defs() []llm.ToolDef { return c.defs }
 
+// IsBuiltinName reports whether name is a builtin tool this catalogue owns.
+// The colony worker surface splits per-worker executor roots on that boundary.
+func (c *sessionToolCatalogue) IsBuiltinName(name string) bool {
+	_, ok := c.builtinNames[name]
+	return ok
+}
+
 // WithRoot returns a copy of the catalogue whose execution root is root: the
 // builtin sandbox, the injected session_cwd (terminal and attach_file context
 // params) and the session task list all follow it. The integration registry,

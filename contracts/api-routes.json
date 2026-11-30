@@ -1,26 +1,26 @@
 {
   "schema": "hive-api-routes/1",
   "description": "Frozen HTTP route tables. The contract reference is the Python hive checkout (reference=python@<commit>); go_hive is the target being aligned (target=go_hive@<commit>). Static extraction; path parameters are compared by shape, original spelling preserved.",
-  "reference_id": "python@74aac6dbc894579ed82c70d9c4fde86508578d55",
-  "target_id": "go_hive@74aac6dbc894579ed82c70d9c4fde86508578d55",
+  "reference_id": "python@594d56b5b7a536107a57f2ec494b942bb0d15bca",
+  "target_id": "go_hive@594d56b5b7a536107a57f2ec494b942bb0d15bca",
   "reference": {
     "implementation": "python",
     "version": "1.0.15",
-    "commit": "74aac6dbc894579ed82c70d9c4fde86508578d55",
-    "last_core_commit": "cb1a2c67a7c42e0a847e6b1da614dd18125a03ae",
+    "commit": "594d56b5b7a536107a57f2ec494b942bb0d15bca",
+    "last_core_commit": "1b6a54350ebf2215648eefb0279669e85b5f2069",
     "last_tools_commit": "72eb6d7bb9f833ac221ed17ad6c334f5944d89bb",
     "source_root": "core/framework/server"
   },
   "target": {
     "implementation": "go_hive",
     "version": "1.0.27-go.1",
-    "commit": "74aac6dbc894579ed82c70d9c4fde86508578d55",
+    "commit": "594d56b5b7a536107a57f2ec494b942bb0d15bca",
     "source_root": "go_hive/go-hive/internal/server"
   },
-  "generated_at": "2026-11-29T16:48:42+08:00",
+  "generated_at": "2026-11-30T21:59:29+08:00",
   "python": {
     "version": "1.0.15",
-    "commit": "74aac6dbc894579ed82c70d9c4fde86508578d55",
+    "commit": "594d56b5b7a536107a57f2ec494b942bb0d15bca",
     "source_root": "core/framework/server",
     "route_count": 222,
     "routes": [
@@ -1807,7 +1807,7 @@
   },
   "go": {
     "version": "1.0.27-go.1",
-    "commit": "74aac6dbc894579ed82c70d9c4fde86508578d55",
+    "commit": "594d56b5b7a536107a57f2ec494b942bb0d15bca",
     "source_root": "go_hive/go-hive/internal/server",
     "route_count": 226,
     "routes": [
@@ -1816,7 +1816,7 @@
         "path": "/",
         "path_shape": "<spa>",
         "handler": "app.handleSPA",
-        "source": "go_hive/go-hive/internal/server/app.go:220",
+        "source": "go_hive/go-hive/internal/server/app.go:221",
         "kind": "spa_fallback"
       },
       {
@@ -2560,7 +2560,7 @@
         "path": "/api/health",
         "path_shape": "/api/health",
         "handler": "app.handleHealth",
-        "source": "go_hive/go-hive/internal/server/app.go:236",
+        "source": "go_hive/go-hive/internal/server/app.go:237",
         "kind": "api"
       },
       {
@@ -2986,7 +2986,7 @@
         "path": "/api/queen/{queen_id}/skills",
         "path_shape": "/api/queen/{}/skills",
         "handler": "deps.handleListQueenSkills",
-        "source": "go_hive/go-hive/internal/server/routes_skills.go:62",
+        "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:82",
         "kind": "api"
       },
       {
@@ -2994,7 +2994,7 @@
         "path": "/api/queen/{queen_id}/skills",
         "path_shape": "/api/queen/{}/skills",
         "handler": "deps.handleCreateQueenSkill",
-        "source": "go_hive/go-hive/internal/server/routes_skills.go:63",
+        "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:83",
         "kind": "api"
       },
       {
@@ -3002,7 +3002,7 @@
         "path": "/api/queen/{queen_id}/skills/reload",
         "path_shape": "/api/queen/{}/skills/reload",
         "handler": "deps.handleReloadQueenSkills",
-        "source": "go_hive/go-hive/internal/server/routes_skills.go:69",
+        "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:89",
         "kind": "api"
       },
       {
@@ -3010,7 +3010,7 @@
         "path": "/api/queen/{queen_id}/skills/{skill_name}",
         "path_shape": "/api/queen/{}/skills/{}",
         "handler": "deps.handleDeleteQueenSkill",
-        "source": "go_hive/go-hive/internal/server/routes_skills.go:68",
+        "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:88",
         "kind": "api"
       },
       {
@@ -3018,7 +3018,7 @@
         "path": "/api/queen/{queen_id}/skills/{skill_name}",
         "path_shape": "/api/queen/{}/skills/{}",
         "handler": "deps.handlePatchQueenSkill",
-        "source": "go_hive/go-hive/internal/server/routes_skills.go:64",
+        "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:84",
         "kind": "api"
       },
       {
@@ -3026,7 +3026,7 @@
         "path": "/api/queen/{queen_id}/skills/{skill_name}/body",
         "path_shape": "/api/queen/{}/skills/{}/body",
         "handler": "deps.handleGetQueenSkillBody",
-        "source": "go_hive/go-hive/internal/server/routes_skills.go:65",
+        "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:85",
         "kind": "api"
       },
       {
@@ -3034,7 +3034,7 @@
         "path": "/api/queen/{queen_id}/skills/{skill_name}/body",
         "path_shape": "/api/queen/{}/skills/{}/body",
         "handler": "deps.handlePutQueenSkillBody",
-        "source": "go_hive/go-hive/internal/server/routes_skills.go:66",
+        "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:86",
         "kind": "api"
       },
       {
@@ -3042,7 +3042,7 @@
         "path": "/api/queen/{queen_id}/skills/{skill_name}/rename",
         "path_shape": "/api/queen/{}/skills/{}/rename",
         "handler": "deps.handleRenameQueenSkill",
-        "source": "go_hive/go-hive/internal/server/routes_skills.go:67",
+        "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:87",
         "kind": "api"
       },
       {
@@ -3408,7 +3408,7 @@
         "path": "/api/sessions/{session_id}/skill-installs",
         "path_shape": "/api/sessions/{}/skill-installs",
         "handler": "deps.handleListSkillInstalls",
-        "source": "go_hive/go-hive/internal/server/routes_skills.go:71",
+        "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:91",
         "kind": "api"
       },
       {
@@ -3416,7 +3416,7 @@
         "path": "/api/sessions/{session_id}/skill-installs/{request_id}",
         "path_shape": "/api/sessions/{}/skill-installs/{}",
         "handler": "deps.handleDecideSkillInstall",
-        "source": "go_hive/go-hive/internal/server/routes_skills.go:72",
+        "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:92",
         "kind": "api"
       },
       {
@@ -3584,7 +3584,7 @@
         "path": "/api/skills",
         "path_shape": "/api/skills",
         "handler": "deps.handleListAllSkills",
-        "source": "go_hive/go-hive/internal/server/routes_skills.go:74",
+        "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:94",
         "kind": "api"
       },
       {
@@ -3592,7 +3592,7 @@
         "path": "/api/skills/reload",
         "path_shape": "/api/skills/reload",
         "handler": "deps.handleReloadLibrarySkills",
-        "source": "go_hive/go-hive/internal/server/routes_skills.go:76",
+        "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:96",
         "kind": "api",
         "extension": true,
         "annotation": "Go extension: library-wide skill reload; Python exposes per-queen reload only"
@@ -3602,7 +3602,7 @@
         "path": "/api/skills/scopes",
         "path_shape": "/api/skills/scopes",
         "handler": "deps.handleListScopes",
-        "source": "go_hive/go-hive/internal/server/routes_skills.go:75",
+        "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:95",
         "kind": "api"
       },
       {
@@ -3610,7 +3610,7 @@
         "path": "/api/skills/upload",
         "path_shape": "/api/skills/upload",
         "handler": "deps.handleUploadSkill",
-        "source": "go_hive/go-hive/internal/server/routes_skills.go:77",
+        "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:97",
         "kind": "api"
       },
       {
@@ -3618,7 +3618,7 @@
         "path": "/api/skills/{skill_name}",
         "path_shape": "/api/skills/{}",
         "handler": "deps.handleGetSkillDetail",
-        "source": "go_hive/go-hive/internal/server/routes_skills.go:78",
+        "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:98",
         "kind": "api"
       },
       {
@@ -3626,7 +3626,7 @@
         "path": "/api/startup-status",
         "path_shape": "/api/startup-status",
         "handler": "app.handleStartupStatus",
-        "source": "go_hive/go-hive/internal/server/app.go:237",
+        "source": "go_hive/go-hive/internal/server/app.go:238",
         "kind": "api"
       }
     ],
@@ -3721,7 +3721,7 @@
       "path": "/api/skills/reload",
       "path_shape": "/api/skills/reload",
       "handler": "deps.handleReloadLibrarySkills",
-      "source": "go_hive/go-hive/internal/server/routes_skills.go:76",
+      "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:96",
       "kind": "api",
       "extension": true,
       "annotation": "Go extension: library-wide skill reload; Python exposes per-queen reload only"
@@ -3785,7 +3785,7 @@
       "path": "/api/skills/reload",
       "path_shape": "/api/skills/reload",
       "handler": "deps.handleReloadLibrarySkills",
-      "source": "go_hive/go-hive/internal/server/routes_skills.go:76",
+      "source": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:96",
       "kind": "api",
       "extension": true,
       "annotation": "Go extension: library-wide skill reload; Python exposes per-queen reload only"

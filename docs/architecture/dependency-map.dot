@@ -1,5 +1,5 @@
 // go_hive 分层依赖图（生成物，勿手改）
-// 源：architecture/model.yaml + go list -json ./... · commit d7be3d320ba8
+// 源：architecture/model.yaml + go list -json ./... · commit 594d56b5b7a5
 // 箭头 A -> B 读作 A imports B。
 digraph go_hive {
   graph [rankdir=LR, fontname="Helvetica", nodesep=0.28, ranksep=0.9, splines=true];
@@ -39,6 +39,7 @@ digraph go_hive {
     "internal/cli/browsersupervisor" [fillcolor="white", color="#0369a1"];
     "internal/cli/cliargs" [fillcolor="white", color="#0369a1"];
     "internal/cli/cliguard" [fillcolor="white", color="#0369a1"];
+    "internal/cli/colonyfork" [fillcolor="white", color="#0369a1"];
     "internal/cli/toolcatalog" [fillcolor="white", color="#0369a1"];
   }
   subgraph cluster_transport {
@@ -49,6 +50,7 @@ digraph go_hive {
     "internal/server/routesagents" [fillcolor="white", color="#15803d"];
     "internal/server/routesapp" [fillcolor="white", color="#15803d"];
     "internal/server/routesbrowser" [fillcolor="white", color="#15803d"];
+    "internal/server/routesskills" [fillcolor="white", color="#15803d"];
     "internal/server/routeutil" [fillcolor="white", color="#15803d"];
     "internal/server/uiembed" [fillcolor="white", color="#15803d"];
   }
@@ -223,6 +225,7 @@ digraph go_hive {
   "internal/cli" -> "internal/cli/browsersupervisor";
   "internal/cli" -> "internal/cli/cliargs";
   "internal/cli" -> "internal/cli/cliguard";
+  "internal/cli" -> "internal/cli/colonyfork";
   "internal/cli" -> "internal/cli/toolcatalog";
   "internal/cli" -> "internal/colony";
   "internal/cli" -> "internal/credentials";
@@ -262,6 +265,20 @@ digraph go_hive {
   "internal/cli/browsersupervisor" -> "internal/server";
   "internal/cli/cliargs" -> "internal/arghelp";
   "internal/cli/cliguard" -> "internal/tracker";
+  "internal/cli/colonyfork" -> "internal/agentloop";
+  "internal/cli/colonyfork" -> "internal/atomicfs";
+  "internal/cli/colonyfork" -> "internal/colony";
+  "internal/cli/colonyfork" -> "internal/eventbus";
+  "internal/cli/colonyfork" -> "internal/hivehome";
+  "internal/cli/colonyfork" -> "internal/host";
+  "internal/cli/colonyfork" -> "internal/llm";
+  "internal/cli/colonyfork" -> "internal/server";
+  "internal/cli/colonyfork" -> "internal/session";
+  "internal/cli/colonyfork" -> "internal/skills";
+  "internal/cli/colonyfork" -> "internal/tasks";
+  "internal/cli/colonyfork" -> "internal/tools";
+  "internal/cli/colonyfork" -> "internal/tools/builtin";
+  "internal/cli/colonyfork" -> "internal/tracker";
   "internal/cli/toolcatalog" -> "internal/colony";
   "internal/cli/toolcatalog" -> "internal/hivehome";
   "internal/cli/toolcatalog" -> "internal/llm";
@@ -377,6 +394,7 @@ digraph go_hive {
   "internal/server" -> "internal/server/routesagents";
   "internal/server" -> "internal/server/routesapp";
   "internal/server" -> "internal/server/routesbrowser";
+  "internal/server" -> "internal/server/routesskills";
   "internal/server" -> "internal/server/routeutil";
   "internal/server" -> "internal/server/uiembed";
   "internal/server" -> "internal/session";
@@ -396,6 +414,10 @@ digraph go_hive {
   "internal/server/routesapp" -> "internal/resources";
   "internal/server/routesapp" -> "internal/server/routeutil";
   "internal/server/routesbrowser" -> "internal/server/routeutil";
+  "internal/server/routesskills" -> "internal/eventbus";
+  "internal/server/routesskills" -> "internal/hivehome";
+  "internal/server/routesskills" -> "internal/server/routeutil";
+  "internal/server/routesskills" -> "internal/skills";
   "internal/session" -> "internal/atomicfs";
   "internal/session" -> "internal/memory";
   "internal/session" -> "internal/storage";

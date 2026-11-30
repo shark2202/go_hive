@@ -65,7 +65,7 @@ func (r *Runner) newColonyHost(colonyPath, colonyID string, home hivehome.Home, 
 	fields := spec.HostFields()
 	toolbox := builtin.New(colonyPath)
 	surface := newColonyWorkerSurface(colonyPath, toolbox, home)
-	baseTools := withMCPWorkerTools(surface.baseTools, surface.declaredTools)
+	baseTools := withMCPWorkerTools(surface.BaseTools, surface.DeclaredTools)
 	built, err := colonyhost.New(colonyhost.Config{
 		ColonyID:    colonyID,
 		AgentSpec:   fields.AgentSpec,
@@ -81,16 +81,16 @@ func (r *Runner) newColonyHost(colonyPath, colonyID string, home hivehome.Home, 
 		Tools:         baseTools,
 		// worker.json's "tools" list selects from this pool at worker start,
 		// so a colony that declares an integration tool actually gets it.
-		DeclaredTools: surface.declaredTools,
-		ToolExecutor:  surface.execute,
+		DeclaredTools: surface.DeclaredTools,
+		ToolExecutor:  surface.Execute,
 		// A worker tool that times out probes and, when provably dead,
 		// force-disconnects its shared MCP transport: the closure above
 		// cannot carry methods, so the registry executor rides alongside.
 		//
 		// Parity: framework/loader/tool_registry.py (executor.probe_for_tool /
 		// executor.kill_for_tool)
-		ToolProber: surface.liveness,
-		ToolKiller: surface.liveness,
+		ToolProber: surface.Liveness,
+		ToolKiller: surface.Liveness,
 		// The colony's workers see the owning queen's skill scope ahead of
 		// the colony's own (colony overrides queen on collisions) — upstream
 		// wires queen_ui into the colony runtime from the session's queen
@@ -118,7 +118,7 @@ func (r *Runner) newColonyHost(colonyPath, colonyID string, home hivehome.Home, 
 	//
 	// Parity: framework/host/worker.py::Worker.run
 	if runtime := built.Runtime(); runtime != nil {
-		runtime.SetWorkerToolExecutorFactory(surface.executorForRoot)
+		runtime.SetWorkerToolExecutorFactory(surface.ExecutorForRoot)
 	}
 	return built, nil
 }

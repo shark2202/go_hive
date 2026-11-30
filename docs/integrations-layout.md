@@ -664,7 +664,7 @@ make consistency-matrix-check
 ```
 
 P3 收口 lane 实测：`go test ./internal/tools/integrations/... -count=1` 19/19 包 ok；
-`make parity` 7047/7047 注解；`make parity-targets` 7979 refs / 0 missing；
+`make parity` 7060/7060 注解；`make parity-targets` 7987 refs / 0 missing；
 `make wiring-check` 23 文件 / 66 项；`make refactor-freeze` OK（allowlisted）；
 `make arch-check` OK；`make module-inventory-check` PASS（273/273）；
 `make consistency-matrix-check` OK（C12 273：ported 242 / partial 21 / out_of_scope 10）。

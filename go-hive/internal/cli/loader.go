@@ -15,7 +15,6 @@ import (
 	"os/exec"
 	"os/signal"
 	"path/filepath"
-	"regexp"
 	"runtime"
 	"strconv"
 	"strings"
@@ -691,14 +690,13 @@ type colonyLifecycle struct {
 	forkBackground sync.WaitGroup
 
 	// forkCompactionTimeout overrides the 180s wall cap on the background
-	// compaction's LLM call. Zero means colonyForkCompactionTimeout.
+	// compaction's LLM call. Zero means the colonyfork default.
 	forkCompactionTimeout time.Duration
 
 	// forkAwaitTimeout/forkAwaitPoll bound the fork's wait on that compactor
 	// before the colony session opens, matching upstream
 	// _create_session_for_existing_colony's await_completion(timeout=180s,
-	// poll=0.5s). Zero values mean colonyForkAwaitTimeout /
-	// colonyForkAwaitPoll; tests shorten them.
+	// poll=0.5s). Zero values mean the colonyfork defaults; tests shorten them.
 	forkAwaitTimeout time.Duration
 	forkAwaitPoll    time.Duration
 
@@ -707,8 +705,6 @@ type colonyLifecycle struct {
 	// implementation.
 	awaitForkCompaction func(ctx context.Context, queenDir string, timeout, poll time.Duration) map[string]any
 }
-
-var colonySlugPattern = regexp.MustCompile(`^[a-z0-9_]+$`)
 
 func (r *Runner) newColonyLifecycle(manager *hiveserver.SessionManager, liveMu *sync.Mutex, live *[]*hiveserver.Session, home hivehome.Home, model string) *colonyLifecycle {
 	out := r.Stdout
@@ -829,28 +825,6 @@ func (l *colonyLifecycle) attach(session *hiveserver.Session, colonyID, model st
 	return nil
 }
 
-// publishColonyCreated publishes the COLONY_CREATED frame a fork leaves on the
-// source session's bus. Best-effort: a missing bus only costs the source
-// conversation its system-message link. sourcePhase is the colony-phase
-// pivot's extra marker; the DM fork passes "" and omits the field, as upstream.
-func publishColonyCreated(source *hiveserver.Session, colonyID, colonyPath, queenSessionID, compactionStatus, sourcePhase string) {
-	if source == nil || source.EventBus == nil {
-		return
-	}
-	event := eventbus.NewAgentEvent(eventbus.EventColonyCreated, "queen")
-	event.Data = map[string]any{
-		"colony_id":         colonyID,
-		"colony_path":       colonyPath,
-		"queen_session_id":  queenSessionID,
-		"is_new":            true,
-		"compaction_status": compactionStatus,
-	}
-	if sourcePhase != "" {
-		event.Data["source_phase"] = sourcePhase
-	}
-	source.EventBus.Publish(event)
-}
-
 func stopColonyRuntime(runtime hiveserver.ColonyRuntime) {
 	hiveserver.StopColonyRuntime(runtime)
 }
@@ -880,39 +854,6 @@ func (l *colonyLifecycle) persistAgentMeta(session *hiveserver.Session, colonyID
 	if err := atomicfs.WriteJSON(metaPath, meta, 0o644); err != nil {
 		fmt.Fprintf(l.out, "Warning: colony session meta unavailable for %s: %v\n", session.ID, err)
 	}
-}
-
-// persistSessionColonySpawn marks the source session as having spawned a
-// colony and, when the session root is known, persists the lock to meta.json
-// so a restart keeps refusing a second fork.
-//
-// Parity: framework/server/routes_execution.py::persist_colony_spawn_lock
-func persistSessionColonySpawn(session *hiveserver.Session, colonyID string) error {
-	if session.QueenDir == "" {
-		session.ColonySpawned = true
-		session.SpawnedColonyID = colonyID
-		return nil
-	}
-	metaPath := filepath.Join(session.QueenDir, "meta.json")
-	meta := map[string]any{}
-	if data, err := os.ReadFile(metaPath); err == nil {
-		decoded := map[string]any{}
-		if json.Unmarshal(data, &decoded) == nil {
-			meta = decoded
-		}
-	}
-	meta["colony_spawned"] = true
-	meta["spawned_colony_id"] = colonyID
-	meta["spawned_colony_at"] = time.Now().UTC().Format("2006-01-02T15:04:05.000000+00:00")
-	if err := os.MkdirAll(filepath.Dir(metaPath), 0o755); err != nil {
-		return err
-	}
-	if err := atomicfs.WriteJSON(metaPath, meta, 0o644); err != nil {
-		return err
-	}
-	session.ColonySpawned = true
-	session.SpawnedColonyID = colonyID
-	return nil
 }
 
 // colonyQueenName reads the queen bound to a colony from its metadata, falling
@@ -954,13 +895,6 @@ func humanizeColonyName(slug string) string {
 		previousIsLetter = false
 	}
 	return string(runes)
-}
-
-func stringPtrIfNotEmpty(value string) *string {
-	if value == "" {
-		return nil
-	}
-	return &value
 }
 
 // chatSessionQueenScope is the queen a chat session belongs to, on disk and in

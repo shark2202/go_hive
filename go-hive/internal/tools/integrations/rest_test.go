@@ -374,7 +374,7 @@ func TestAirtableRequestShape(t *testing.T) {
 	if request.query["sort[0][field]"] != "Name" {
 		t.Fatalf("sort = %v", request.query)
 	}
-	// Parity: airtable_tool.py `_get_headers` sends Content-Type on the
+	// Parity: tools/src/aden_tools/tools/airtable_tool/airtable_tool.py `_get_headers` sends Content-Type on the
 	// bodyless GET, and only appends `fields` when the argument is truthy.
 	if got := request.header.Get("Content-Type"); got != "application/json" {
 		t.Fatalf("content type = %q", got)

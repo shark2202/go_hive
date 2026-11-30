@@ -366,11 +366,11 @@ integrations 任何包）；`internal/colony` 的 playbook 迁移用例单跑 0.
 ```
 CGO_ENABLED=0 GOPROXY=off GOSUMDB=off GOFLAGS=-mod=mod go test ./internal/tools/integrations/... -count=1
   -> 19/19 ok
-make parity            -> OK, 7047/7047 tests annotated
-make parity-targets    -> OK, 7979 refs, 0 missing
+make parity            -> OK, 7060/7060 tests annotated
+make parity-targets    -> OK, 7987 refs, 0 missing
 make wiring-check      -> OK, 23 files / 66 items
 make refactor-freeze   -> OK, frozen surface unchanged (allowlisted)
-make arch-check        -> OK, 107 packages / 316 edges
+make arch-check        -> OK, 108 packages / 320 edges
 make module-inventory-check -> PASS, 273/273 registered
 make consistency-matrix-check -> OK, C12 273 (ported 242 / partial 21 / out_of_scope 10)
 ```

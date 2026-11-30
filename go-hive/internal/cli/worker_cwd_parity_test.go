@@ -120,7 +120,7 @@ func TestColonyWorkerToolRootDelegatesNonBuiltinTools(t *testing.T) {
 		baseCalls = append(baseCalls, request.Name)
 		return agentloop.ToolResult{Content: "base:" + request.Name}, nil
 	}
-	executor := surface.executorForRoot(workerRoot, base)
+	executor := surface.ExecutorForRoot(workerRoot, base)
 
 	// A builtin reads from the worker root.
 	result, err := executor(agentloop.ToolCallRequest{Name: "read_file", Input: map[string]any{"path": "probe.txt"}})
@@ -187,15 +187,15 @@ func TestColonyWorkerToolRootIsWorkerStorage(t *testing.T) {
 		AgentSpec:     agentloop.AgentSpec{ID: "probe_worker", Name: "Probe Worker", AgentType: "event_loop", ToolAccessPolicy: "all"},
 		StoragePath:   colonyPath,
 		LLM:           probe,
-		Tools:         surface.baseTools,
-		DeclaredTools: surface.declaredTools,
-		ToolExecutor:  surface.execute,
+		Tools:         surface.BaseTools,
+		DeclaredTools: surface.DeclaredTools,
+		ToolExecutor:  surface.Execute,
 		// Turn the tool-tier split off so every builtin tool is directly
 		// available: this test is about the execution root, not discovery.
 		WorkerKeepSet: func() map[string]struct{} { return map[string]struct{}{} },
 		StreamID:      "cwd_parity",
 	})
-	runtime.SetWorkerToolExecutorFactory(surface.executorForRoot)
+	runtime.SetWorkerToolExecutorFactory(surface.ExecutorForRoot)
 	if err := runtime.Start(context.Background()); err != nil {
 		t.Fatalf("start colony runtime: %v", err)
 	}

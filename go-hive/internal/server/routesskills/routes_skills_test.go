@@ -1,9 +1,10 @@
-package server
+package routesskills
 
 import (
 	"archive/zip"
 	"bytes"
 	"encoding/json"
+	"errors"
 	"mime/multipart"
 	"net/http"
 	"net/http/httptest"
@@ -22,7 +23,37 @@ import (
 // Fixtures
 // ---------------------------------------------------------------------------
 
-func skillsTestDeps(t *testing.T) SkillsRouteDeps {
+// skillsTestSessionStore is the live-session seam the Deps callbacks read. The
+// production wiring projects *server.Session here; the tests register the same
+// fields the install-decision route reads.
+type skillsTestSessionStore struct {
+	mu       sync.Mutex
+	sessions map[string]*SessionRef
+}
+
+func newSkillsTestSessionStore() *skillsTestSessionStore {
+	return &skillsTestSessionStore{sessions: map[string]*SessionRef{}}
+}
+
+func (s *skillsTestSessionStore) get(id string) *SessionRef {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.sessions[id]
+}
+
+func (s *skillsTestSessionStore) add(session *SessionRef) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.sessions[session.ID] = session
+}
+
+func skillsTestDeps(t *testing.T) Deps {
+	t.Helper()
+	deps, _ := skillsTestDepsWithStore(t)
+	return deps
+}
+
+func skillsTestDepsWithStore(t *testing.T) (Deps, *skillsTestSessionStore) {
 	t.Helper()
 	home := hivehome.Home{Root: t.TempDir()}
 	if err := os.MkdirAll(home.QueensDir(), 0o755); err != nil {
@@ -31,16 +62,24 @@ func skillsTestDeps(t *testing.T) SkillsRouteDeps {
 	if err := os.MkdirAll(home.ColoniesDir(), 0o755); err != nil {
 		t.Fatalf("mkdir colonies: %v", err)
 	}
-	return SkillsRouteDeps{Home: home, Manager: NewSessionManager(), UserHome: t.TempDir()}
+	store := newSkillsTestSessionStore()
+	return Deps{
+		Home:       home,
+		UserHome:   t.TempDir(),
+		GetSession: store.get,
+		FindSessionDir: func(home hivehome.Home, sessionID string) (string, error) {
+			return home.QueenSessionDir("queen_ava", sessionID), nil
+		},
+	}, store
 }
 
-func skillsTestMux(deps SkillsRouteDeps) *http.ServeMux {
+func skillsTestMux(deps Deps) *http.ServeMux {
 	mux := http.NewServeMux()
-	RegisterSkillsRoutes(mux, deps)
+	RegisterRoutes(mux, deps)
 	return mux
 }
 
-func skillsTestSeedQueen(t *testing.T, deps SkillsRouteDeps, queenID string) string {
+func skillsTestSeedQueen(t *testing.T, deps Deps, queenID string) string {
 	t.Helper()
 	dir := deps.Home.QueenDir(queenID)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
@@ -52,7 +91,7 @@ func skillsTestSeedQueen(t *testing.T, deps SkillsRouteDeps, queenID string) str
 	return dir
 }
 
-func skillsTestSeedColony(t *testing.T, deps SkillsRouteDeps, colonyName, queenName string) string {
+func skillsTestSeedColony(t *testing.T, deps Deps, colonyName, queenName string) string {
 	t.Helper()
 	dir := filepath.Join(deps.Home.ColoniesDir(), colonyName)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
@@ -169,7 +208,7 @@ func (n *skillsTestQueenNode) Messages() []string {
 	return out
 }
 
-func skillsTestSeedInstall(t *testing.T, deps SkillsRouteDeps, sessionID, name string) (string, *skills.InstallRequest) {
+func skillsTestSeedInstall(t *testing.T, deps Deps, sessionID, name string) (string, *skills.InstallRequest) {
 	t.Helper()
 	sessionDir := deps.Home.QueenSessionDir("queen_ava", sessionID)
 	if err := os.MkdirAll(sessionDir, 0o755); err != nil {
@@ -901,7 +940,7 @@ func TestSkillsRouteListSkillInstalls(t *testing.T) {
 
 // Parity: core/tests/test_routes_skills.py::test_approving_installs_the_stored_skill_and_tells_the_queen
 func TestSkillsRouteApproveSkillInstall(t *testing.T) {
-	deps := skillsTestDeps(t)
+	deps, store := skillsTestDepsWithStore(t)
 	sessionDir, request := skillsTestSeedInstall(t, deps, "session_ava_1", "house-style")
 	node := &skillsTestQueenNode{}
 	bus := eventbus.NewEventBus()
@@ -909,11 +948,13 @@ func TestSkillsRouteApproveSkillInstall(t *testing.T) {
 	bus.Subscribe([]eventbus.EventType{eventbus.EventSkillInstallDecided}, func(event *eventbus.AgentEvent) {
 		decided = append(decided, event.Data)
 	})
-	deps.Manager.AddSession(&Session{
-		ID:            filepath.Base(sessionDir),
-		QueenDir:      sessionDir,
-		QueenExecutor: &QueenExecutor{NodeRegistry: map[string]QueenNode{"queen": node}},
-		EventBus:      bus,
+	store.add(&SessionRef{
+		ID:       filepath.Base(sessionDir),
+		QueenDir: sessionDir,
+		EventBus: bus,
+		TellQueen: func(message string) bool {
+			return node.InjectEvent(message, true) == nil
+		},
 	})
 	mux := skillsTestMux(deps)
 
@@ -1002,4 +1043,146 @@ func resolveSkillsTestPath(t *testing.T, path string) string {
 		return resolved
 	}
 	return path
+}
+
+// skillsTestLiveCatalog is one live session's reloadable catalog: the reload
+// counter and the mutation lock are separate so a fan-out can hold the lock
+// while Reload runs (the ReloadableSkillsManager contract).
+type skillsTestLiveCatalog struct {
+	mu      sync.Mutex
+	reloads int
+	err     error
+	prompt  string
+	lock    sync.Mutex
+}
+
+func (c *skillsTestLiveCatalog) Reload() error {
+	c.mu.Lock()
+	c.reloads++
+	c.mu.Unlock()
+	return c.err
+}
+
+func (c *skillsTestLiveCatalog) SkillsCatalogPrompt() string { return c.prompt }
+
+func (c *skillsTestLiveCatalog) MutationLock() *sync.Mutex { return &c.lock }
+
+func (c *skillsTestLiveCatalog) count() int {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.reloads
+}
+
+// skillsTestLiveSession is one live session as the skills package addresses
+// it: a queen name for the filtered fan-out and a reloadable catalog.
+type skillsTestLiveSession struct {
+	queenName string
+	catalog   skills.ReloadableSkillsManager
+}
+
+func (s skillsTestLiveSession) PhaseSkillsManager() skills.ReloadableSkillsManager {
+	return s.catalog
+}
+
+// skillsTestLiveSessions is the Deps.LiveSkills seam over a fixed set of live
+// sessions.
+type skillsTestLiveSessions struct {
+	sessions []skillsTestLiveSession
+}
+
+func (m *skillsTestLiveSessions) ListSessions() []skills.LiveQueenSession {
+	out := make([]skills.LiveQueenSession, 0, len(m.sessions))
+	for _, session := range m.sessions {
+		out = append(out, session)
+	}
+	return out
+}
+
+func (m *skillsTestLiveSessions) IterQueenSessions(queenID *string) []skills.LiveQueenSession {
+	out := []skills.LiveQueenSession{}
+	if queenID == nil {
+		return out
+	}
+	for _, session := range m.sessions {
+		if session.queenName == *queenID {
+			out = append(out, session)
+		}
+	}
+	return out
+}
+
+func (m *skillsTestLiveSessions) IterColonyRuntimes(*string) []skills.SkillReloader {
+	return nil
+}
+
+// Parity-exempt: no upstream route reports live fan-out counts; the Go route
+// echoes them so the UI can say how many catalogs a reload reached.
+func TestReloadQueenSkillsRouteReportsLiveFanOut(t *testing.T) {
+	deps := skillsTestDeps(t)
+	skillsTestSeedQueen(t, deps, "ops")
+
+	liveSkills := &skillsTestLiveCatalog{prompt: "ops-catalog"}
+	otherSkills := &skillsTestLiveCatalog{prompt: "ivy-catalog"}
+	deps.LiveSkills = func() skills.LiveSessionManager {
+		return &skillsTestLiveSessions{sessions: []skillsTestLiveSession{
+			{queenName: "ops", catalog: liveSkills},
+			{queenName: "ivy", catalog: otherSkills},
+		}}
+	}
+
+	recorder, body := skillsTestDo(t, skillsTestMux(deps), http.MethodPost, "/api/queen/ops/skills/reload", "")
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("status = %d, body = %s", recorder.Code, recorder.Body.String())
+	}
+	if body["ok"] != true || body["kind"] != "queen" || body["target"] != "ops" {
+		t.Fatalf("body = %v", body)
+	}
+	live, ok := body["live"].(map[string]any)
+	if !ok {
+		t.Fatalf("live = %#v", body["live"])
+	}
+	if live["runtimes"] != float64(1) || live["reloaded"] != float64(1) || live["failed"] != float64(0) {
+		t.Fatalf("live = %v, want the ops session counted", live)
+	}
+	if liveSkills.count() != 1 || otherSkills.count() != 0 {
+		t.Fatalf("reloads = (%d, %d), want (1, 0)", liveSkills.count(), otherSkills.count())
+	}
+}
+
+// Parity-exempt: the global reload endpoint is Go-only (upstream reloads the
+// shared library implicitly through the queen routes); it must report real
+// counts and keep a per-runtime failure out of the HTTP status.
+func TestReloadLibrarySkillsRouteReportsLiveFanOut(t *testing.T) {
+	deps := skillsTestDeps(t)
+
+	broken := &skillsTestLiveCatalog{prompt: "broken", err: errors.New("disk gone")}
+	healthy := &skillsTestLiveCatalog{prompt: "healthy"}
+	deps.LiveSkills = func() skills.LiveSessionManager {
+		return &skillsTestLiveSessions{sessions: []skillsTestLiveSession{
+			{queenName: "ops", catalog: broken},
+			{queenName: "ivy", catalog: healthy},
+		}}
+	}
+
+	recorder, body := skillsTestDo(t, skillsTestMux(deps), http.MethodPost, "/api/skills/reload", "")
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("status = %d, body = %s", recorder.Code, recorder.Body.String())
+	}
+	if body["ok"] != true || body["kind"] != "library" {
+		t.Fatalf("body = %v", body)
+	}
+	live, ok := body["live"].(map[string]any)
+	if !ok {
+		t.Fatalf("live = %#v", body["live"])
+	}
+	if live["runtimes"] != float64(2) || live["reloaded"] != float64(1) || live["failed"] != float64(1) {
+		t.Fatalf("live = %v, want 2 runtimes / 1 failed", live)
+	}
+	errorsOut, _ := live["errors"].([]any)
+	if len(errorsOut) != 1 || !strings.Contains(errorsOut[0].(string), "disk gone") {
+		t.Fatalf("errors = %v", live["errors"])
+	}
+	if healthy.count() != 1 || broken.count() != 1 {
+		t.Fatalf("reloads = (%d, %d), want both attempted", healthy.count(), broken.count())
+	}
 }

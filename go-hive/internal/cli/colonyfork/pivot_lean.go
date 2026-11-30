@@ -1,4 +1,4 @@
-package cli
+package colonyfork
 
 // Colony→colony lean handoff: the accept path behind a colony-phase queen's
 // task_create(new_colony=true) popup.
@@ -46,7 +46,8 @@ const colonySiblingWorkerName = "worker"
 // validated the slug and the live source session.
 //
 // Parity: framework/server/routes_sessions.py::_create_sibling_colony_from_colony
-func (l *colonyLifecycle) createSiblingColonyFromColony(
+func createSiblingColonyFromColony(
+	deps Deps,
 	source *hiveserver.Session,
 	params hiveserver.CreateColonyFromSourceParams,
 	pivot map[string]any,
@@ -66,9 +67,9 @@ func (l *colonyLifecycle) createSiblingColonyFromColony(
 	}
 
 	colonyID := strings.TrimSpace(params.ColonyID)
-	queenName := siblingColonyQueenName(source, pivot)
+	queenName := siblingColonyQueenName(deps, source, pivot)
 
-	colonyPath, err := reserveSiblingColonyDir(l.home, colonyID)
+	colonyPath, err := reserveSiblingColonyDir(deps.Home, colonyID)
 	if err != nil {
 		return nil, err
 	}
@@ -92,20 +93,20 @@ func (l *colonyLifecycle) createSiblingColonyFromColony(
 	workerPath := filepath.Join(colonyPath, "worker.json")
 
 	// 2. worker.json inherits the source queen's live surface.
-	if err := writeSiblingWorkerDefinition(workerPath, source, binding); err != nil {
+	if err := WriteSiblingWorkerDefinition(workerPath, source, binding); err != nil {
 		return nil, err
 	}
 
 	// 3. A fresh queen session dir — no copytree — seeded with the handoff
 	//    brief alone.
-	colonySessionID, err := seedSiblingColonySession(l.home, source, queenName, colonyID, colonyPath, handoff)
+	colonySessionID, err := seedSiblingColonySession(deps, source, queenName, colonyID, colonyPath, handoff)
 	if err != nil {
 		return nil, err
 	}
 
 	// 4. Seed the plan into the new queen's list before the session is live:
 	//    the records are written straight to tasks.json, so no events fire yet.
-	records, err := seedSiblingTaskPlan(l.home, colonySessionID, taskSpecs, goal)
+	records, err := seedSiblingTaskPlan(deps.Home, colonySessionID, taskSpecs, goal)
 	if err != nil {
 		return nil, err
 	}
@@ -118,11 +119,11 @@ func (l *colonyLifecycle) createSiblingColonyFromColony(
 
 	// 6. Inherit the source queen's MCP allowlist, best-effort: an allow-all
 	//    source (None) leaves the new colony on the default.
-	colonySiblingInheritMCPAllowlist(l.home, source, colonyID, l.out)
+	colonySiblingInheritMCPAllowlist(deps.Home, source, colonyID, deps.Out)
 
 	// 7. Bring the new colony live on an already-armed runtime, so a start
 	//    failure is a clean 503 with no half-created session.
-	created, err := l.startSiblingColonySession(colonyPath, colonyID, queenName, colonySessionID, params)
+	created, err := startSiblingColonySession(deps, colonyPath, colonyID, queenName, colonySessionID, params)
 	if err != nil {
 		return nil, err
 	}
@@ -148,7 +149,7 @@ func (l *colonyLifecycle) createSiblingColonyFromColony(
 	//     the turn on user input, and the synthetic client-input message is
 	//     what unblocks it. The message is informational — she end-turns and
 	//     stays idle on this colony's existing plan.
-	wakeSiblingSourceQueen(l.out, source, colonyID, len(records), colonySessionID)
+	wakeSiblingSourceQueen(deps.Out, source, colonyID, len(records), colonySessionID)
 
 	// 11. Clear the pivot stash so a later new_colony request opens a fresh
 	//     popup instead of reading the now-stale payload. The source colony is
@@ -195,7 +196,7 @@ func parseSiblingPivot(pivot map[string]any) (goal, handoff string, taskSpecs []
 // (resolveCreateIdentity). Resolve the scope here, once, and use it for the
 // seeded tree, the create call and the metadata: a restart resolves the colony
 // session from metadata's queen_name, so the two must name the same tree.
-func siblingColonyQueenName(source *hiveserver.Session, pivot map[string]any) string {
+func siblingColonyQueenName(deps Deps, source *hiveserver.Session, pivot map[string]any) string {
 	queenName := strings.TrimSpace(colonySiblingString(pivot["queen_name"]))
 	if queenName == "" {
 		queenName = strings.TrimSpace(source.QueenName)
@@ -203,7 +204,7 @@ func siblingColonyQueenName(source *hiveserver.Session, pivot map[string]any) st
 	if queenName == "" {
 		queenName = "default"
 	}
-	queenName = chatSessionQueenScope(queenName)
+	queenName = deps.QueenScope(queenName)
 	if queenName == "default" {
 		queenName = hiveserver.DefaultQueenID()
 	}
@@ -226,12 +227,12 @@ func reserveSiblingColonyDir(home hivehome.Home, colonyID string) (string, error
 	return colonyPath, nil
 }
 
-// writeSiblingWorkerDefinition writes worker.json from the source queen's live
+// WriteSiblingWorkerDefinition writes worker.json from the source queen's live
 // surface: her tool names (queen-only lifecycle tools stripped), skills
 // catalog, protocols, skill dirs and loop config, plus the colony binding the
 // worker writes tracker rows through. A source queen with no built loop
 // contributes nothing, which is upstream's queen_ctx None path.
-func writeSiblingWorkerDefinition(workerPath string, source *hiveserver.Session, binding *tracker.Binding) error {
+func WriteSiblingWorkerDefinition(workerPath string, source *hiveserver.Session, binding *tracker.Binding) error {
 	surface := source.Chat.ForkSurfaceSnapshot()
 	toolNames := colonySiblingInheritedToolNames(surface.ToolNames)
 	var loopConfig *hivecolony.QueenLoopConfig
@@ -275,7 +276,7 @@ func writeSiblingWorkerDefinition(workerPath string, source *hiveserver.Session,
 // meta.json. The goal and plan go to the task list separately, so the new
 // queen resumes onto an existing plan instead of creating one.
 func seedSiblingColonySession(
-	home hivehome.Home,
+	deps Deps,
 	source *hiveserver.Session,
 	queenName, colonyID, colonyPath, handoff string,
 ) (string, error) {
@@ -284,7 +285,7 @@ func seedSiblingColonySession(
 		return "", colonySiblingForkError(http.StatusInternalServerError,
 			"failed to generate colony session id: "+idErr.Error())
 	}
-	queenDir := chatSessionDir(home, queenName, colonySessionID)
+	queenDir := deps.SessionDir(deps.Home, queenName, colonySessionID)
 	if err := os.MkdirAll(filepath.Dir(queenDir), 0o755); err != nil {
 		return "", colonySiblingForkError(http.StatusInternalServerError,
 			"failed to create colony session dir: "+err.Error())
@@ -300,7 +301,7 @@ func seedSiblingColonySession(
 	}
 	destMeta := map[string]any{
 		"agent_path":  colonyPath,
-		"agent_name":  humanizeColonyName(colonyID),
+		"agent_name":  deps.HumanizeName(colonyID),
 		"queen_id":    queenName,
 		"forked_from": source.ID,
 		"colony_fork": true,
@@ -358,15 +359,16 @@ func writeSiblingColonyMetadata(colonyPath, colonyID, queenName, colonySessionID
 
 // startSiblingColonySession brings the new colony live on an already-armed
 // runtime, so a start failure is a clean 503 with no half-created session.
-func (l *colonyLifecycle) startSiblingColonySession(
+func startSiblingColonySession(
+	deps Deps,
 	colonyPath, colonyID, queenName, colonySessionID string,
 	params hiveserver.CreateColonyFromSourceParams,
 ) (*hiveserver.Session, error) {
-	built, buildErr := l.build(colonyPath, colonyID, l.modelFor(params.Model))
+	built, buildErr := deps.Build(colonyPath, colonyID, deps.ModelFor(params.Model))
 	if buildErr != nil {
 		return nil, colonySiblingForkError(http.StatusServiceUnavailable, "colony runtime unavailable: "+buildErr.Error())
 	}
-	if startErr := startColonyHost(context.Background(), built, colonyID); startErr != nil {
+	if startErr := deps.StartHost(context.Background(), built, colonyID); startErr != nil {
 		built.Stop()
 		return nil, colonySiblingForkError(http.StatusServiceUnavailable, startErr.Error())
 	}
@@ -374,7 +376,7 @@ func (l *colonyLifecycle) startSiblingColonySession(
 	if params.InitialPhase != nil && strings.TrimSpace(*params.InitialPhase) != "" {
 		initialPhase = strings.TrimSpace(*params.InitialPhase)
 	}
-	created, createErr := l.createSession(hiveserver.CreateSessionParams{
+	created, createErr := deps.CreateSession(hiveserver.CreateSessionParams{
 		ColonyID:        &colonyID,
 		SessionID:       &colonySessionID,
 		Model:           params.Model,
@@ -393,7 +395,7 @@ func (l *colonyLifecycle) startSiblingColonySession(
 			"failed to start colony session: session factory returned no session")
 	}
 	if created.ID != "" && created.ID != colonySessionID {
-		l.manager.StopSession(created.ID)
+		deps.StopSession(created.ID)
 		built.Stop()
 		return nil, colonySiblingForkError(http.StatusInternalServerError,
 			"failed to start colony session: session factory opened '"+created.ID+
@@ -480,9 +482,9 @@ func colonySiblingQueenPrompts(source *hiveserver.Session) (skillsCatalog, proto
 	if source == nil || source.LiveSkills == nil {
 		return "", "", nil
 	}
-	if catalog, ok := source.LiveSkills.(*queenSkillsCatalog); ok {
+	if catalog, ok := source.LiveSkills.(QueenSkills); ok {
 		skillsCatalog = catalog.CatalogForPhase(hiveserver.QueenPhaseColony)
-		if manager := catalog.managerInstance(); manager != nil {
+		if manager := catalog.ManagerInstance(); manager != nil {
 			protocols = manager.ProtocolsPrompt()
 			dirs = manager.AllowlistedDirs()
 		}
