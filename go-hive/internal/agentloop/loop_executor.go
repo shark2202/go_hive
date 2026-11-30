@@ -9,10 +9,12 @@ package agentloop
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strings"
 	"time"
 
+	"github.com/shark2202/go_hive/go-hive/internal/credentials"
 	"github.com/shark2202/go_hive/go-hive/internal/tools"
 )
 
@@ -58,7 +60,7 @@ func (l *AgentLoop) callExecutorWithTimeout(ctx context.Context, req ToolCallReq
 	if timeout <= 0 {
 		result, err := l.ToolExecutor(req)
 		if err != nil {
-			return ToolResult{Content: err.Error(), IsError: true}
+			return c12ToolErrorResult(err)
 		}
 		return result
 	}
@@ -77,7 +79,7 @@ func (l *AgentLoop) callExecutorWithTimeout(ctx context.Context, req ToolCallReq
 	select {
 	case out := <-done:
 		if out.err != nil {
-			return ToolResult{Content: out.err.Error(), IsError: true}
+			return c12ToolErrorResult(out.err)
 		}
 		return out.result
 	case <-ctx.Done():
@@ -95,6 +97,38 @@ func (l *AgentLoop) callExecutorWithTimeout(ctx context.Context, req ToolCallReq
 			IsError: true,
 		}
 	}
+}
+
+// c12ToolErrorResult converts one executor error into the model-visible tool
+// result. A *credentials.CredentialExpiredError becomes the structured
+// credential_expired payload (the agent's behavior block prompts the user to
+// reauthorize); every other error keeps the existing raw-message shape. The
+// account_selection_required case is answered by the executor seam before the
+// tool runs (C12-A1), so it never reaches this converter.
+//
+// Parity: framework/agent_loop/agent_loop.py::_build_tool_error_result
+func c12ToolErrorResult(err error) ToolResult {
+	var expired *credentials.CredentialExpiredError
+	if !errors.As(err, &expired) || expired == nil {
+		return ToolResult{Content: err.Error(), IsError: true}
+	}
+	payload := map[string]any{
+		"error":         "credential_expired",
+		"credential_id": expired.CredentialID,
+		"provider":      expired.Provider,
+		"message":       expired.Error(),
+	}
+	if expired.Alias != "" {
+		payload["alias"] = expired.Alias
+	}
+	if expired.HelpURL != "" {
+		payload["reauth_url"] = expired.HelpURL
+	}
+	encoded, marshalErr := json.Marshal(payload)
+	if marshalErr != nil {
+		return ToolResult{Content: err.Error(), IsError: true}
+	}
+	return ToolResult{Content: string(encoded), IsError: true}
 }
 
 // Parity: AgentLoop._wait_for_job. The wait ends early when a message arrives.

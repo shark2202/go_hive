@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "e2635ea1a162",
+  "generated_at_commit": "14b903c93363",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
     "packages": 106,
-    "package_edges": 313,
+    "package_edges": 314,
     "capabilities": 12,
     "capability_edges": 88,
     "layers": 9,
@@ -741,7 +741,7 @@
       "stability": "evolving",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 11,
+      "direct_dependencies": 12,
       "dependents": 10
     },
     {
@@ -802,7 +802,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 2,
-      "dependents": 8
+      "dependents": 9
     },
     {
       "id": "pkg:internal/globaldb",
@@ -2122,6 +2122,11 @@
     {
       "from": "pkg:hive",
       "to": "pkg:internal/version",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/agentloop",
+      "to": "pkg:internal/credentials",
       "kind": "depends"
     },
     {

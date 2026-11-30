@@ -1,6 +1,6 @@
 # 模块清单（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `e2635ea1a162`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `14b903c93363`
 > 修改分层或职责请改 `architecture/model.yaml`，不要编辑本文件。
 
 ## 分层统计
@@ -17,7 +17,7 @@
 | 基础层（`foundation`） | 17 | 无业务语义的底座：事件总线、文件存储、schema、原子写、目录布局、限速、质量门禁。 |
 | 未映射层（`unmapped`） | 5 | 生成器为 model.yaml 尚未登记的包临时创建的层；补齐后应消失。 |
 
-共 106 个包、313 条包间 import 边。
+共 106 个包、314 条包间 import 边。
 
 ## 模块表
 
@@ -67,12 +67,12 @@
 | `internal/tasks` | orchestration | 任务计划存储：tasks.json 的增删改查、归档与提醒状态。 | 4 | 5 |  |
 | `internal/tracker` | orchestration | 共享结果账本：SQLite(WAL) tracker.db 的表注册、行写入与查询。 | 3 | 6 |  |
 | `internal/triggers` | orchestration | 触发器定义、cron 解析与 triggers.json 持久化。 | 1 | 2 |  |
-| `internal/agentloop` | runtime | 唯一执行原语：一轮内的 LLM 调用、工具批处理与并发、压缩、预算/宽限、judge、提醒注入与停泊原因。 | 11 | 10 |  |
+| `internal/agentloop` | runtime | 唯一执行原语：一轮内的 LLM 调用、工具批处理与并发、压缩、预算/宽限、judge、提醒注入与停泊原因。 | 12 | 10 |  |
 | `internal/llmjudge` | runtime | 基于 LLM 的判定器适配：把成功标准与升级判定包装成可注入的 Judge。 | 1 | 2 |  |
 | `internal/astanalyze` | capability | 只读仓库 AST 分析核心（ast_analyze）：逐文件事实、unit/import 图、wave、风险与有界报告；属 post-1.0 Go-only 扩展。 | 1 | 1 |  |
 | `internal/attachments` | capability | 会话附件存取（上传、下载、类型与大小校验）。 | 0 | 2 |  |
 | `internal/charts` | capability | chart_render 的纯 Go 渲染实现（SVG 生成 + 可选 PNG 栅格化）。 | 2 | 1 |  |
-| `internal/credentials` | capability | 凭证规格与加密存储、OAuth 状态与表单校验。 | 2 | 8 |  |
+| `internal/credentials` | capability | 凭证规格与加密存储、OAuth 状态与表单校验。 | 2 | 9 |  |
 | `internal/globaldb` | capability | 全局数据表（CRM / global data）的 SQLite 访问。 | 0 | 3 |  |
 | `internal/hiveconf` | capability | 全局 configuration.json 的类型严格读取（与 Python 参考同规则），供装配与编排层取配置。 | 2 | 5 |  |
 | `internal/llm` | capability | LLM 传输：provider 选择、Anthropic/OpenAI 协议、流式事件、模型目录与出站限速门。 | 3 | 20 |  |

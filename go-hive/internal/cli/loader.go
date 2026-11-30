@@ -22,6 +22,7 @@ import (
 	"sync"
 	"syscall"
 	"time"
+	"unicode"
 
 	"github.com/shark2202/go_hive/go-hive/internal/atomicfs"
 	"github.com/shark2202/go_hive/go-hive/internal/eventbus"
@@ -931,16 +932,28 @@ func colonyQueenName(home hivehome.Home, colonyID string) string {
 
 // humanizeColonyName turns a colony slug into the display name the fork writes
 // into worker.json (framework/utils/text.py::humanize_slug for the ASCII slugs
-// colony names are validated to).
+// colony names are validated to, [a-z0-9_]+). It mirrors
+// internal/server/routes_colonies.go humanizeSlug: Python str.title() starts a
+// new word at every non-letter rune, not only at spaces and underscores, so the
+// letter after a digit is titled ("2fa_rollout" -> "2Fa Rollout"). Keep the two
+// implementations in sync.
 func humanizeColonyName(slug string) string {
-	words := strings.Split(strings.ReplaceAll(slug, "_", " "), " ")
-	for index, word := range words {
-		if word == "" {
+	lowered := strings.ReplaceAll(slug, "_", " ")
+	runes := []rune(lowered)
+	previousIsLetter := false
+	for index, ch := range runes {
+		if unicode.IsLetter(ch) {
+			if previousIsLetter {
+				runes[index] = unicode.ToLower(ch)
+			} else {
+				runes[index] = unicode.ToUpper(ch)
+			}
+			previousIsLetter = true
 			continue
 		}
-		words[index] = strings.ToUpper(word[:1]) + strings.ToLower(word[1:])
+		previousIsLetter = false
 	}
-	return strings.Join(words, " ")
+	return string(runes)
 }
 
 func stringPtrIfNotEmpty(value string) *string {

@@ -218,6 +218,15 @@ func (r *Runner) attachPreloadedChatRuntime(record *hiveserver.Session, manager 
 		MCPToolNamesAll: tools.CatalogueMCPToolNamesAll(),
 		Execute:         tools.Execute,
 		ExecuteBlocks:   tools.ExecuteBlocks,
+		// Queen strict-account mode: a credential-bound tool that omits
+		// account=<alias> while more than one account is authorized for
+		// its provider returns the account_selection_required payload
+		// instead of silently picking one. The view is the same session
+		// credential store the account-aware actions resolve against.
+		//
+		// Parity: tools/src/aden_tools/credentials/store_adapter.py::queen_strict_account_mode
+		StrictAccount: true,
+		AccountSource: tools.Registry().AccountSource(),
 		// A tool that times out probes its shared MCP transport before the
 		// loop reclaims it; the closures above cannot carry the methods, so
 		// the catalogue's registry executor rides alongside.

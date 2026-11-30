@@ -68,6 +68,19 @@ type ChatRuntimeDeps struct {
 	// tool returned, so attach_file attachments reach the model as real
 	// multimodal parts instead of text.
 	ExecuteBlocks func(ctx context.Context, name string, input map[string]any) (content string, isError bool, imageContent []map[string]any, err error)
+	// StrictAccount arms the queen strict-account preflight: a
+	// credential-bound tool called without account=<alias> while more than
+	// one account is authorized for its provider returns the structured
+	// account_selection_required payload instead of letting the tool
+	// silently pick one. Single-account, explicit-alias and strict-off
+	// calls keep their existing behavior.
+	//
+	// Parity: tools/src/aden_tools/credentials/store_adapter.py::queen_strict_account_mode
+	StrictAccount bool
+	// AccountSource is the session's read-only credential view (Aden store
+	// plus collected local accounts). The strict-account preflight counts a
+	// provider's accounts through it; nil disables the preflight.
+	AccountSource tools.AccountSource
 	// ToolProber and ToolKiller are the tool executor's liveness handles for
 	// the shared MCP connection pool. Execute/ExecuteBlocks are plain
 	// closures and cannot carry methods, so the loader passes the registry
@@ -1347,6 +1360,14 @@ func (r *ChatRuntime) executeTool(req agentloop.ToolCallRequest) (agentloop.Tool
 	}
 	if r.mcpToolBlocked(req.Name) {
 		return mcpToolRefusal(req.Name), nil
+	}
+	// Queen strict-account preflight: block an ambiguous credential-bound
+	// call before the implementation runs, so the model can ask which
+	// account to use and re-call with account=<alias>.
+	//
+	// Parity: framework/agent_loop/agent_loop.py::_queen_account_preflight
+	if result, handled := c12StrictAccountPreflight(r.deps.StrictAccount, r.deps.AccountSource, req.Name, req.Input); handled {
+		return result, nil
 	}
 	if r.deps.Execute == nil && r.deps.ExecuteBlocks == nil {
 		return agentloop.ToolResult{

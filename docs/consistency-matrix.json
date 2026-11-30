@@ -14,8 +14,8 @@
       {
         "id": "artifact:package-parity",
         "path": "go_hive/docs/package-parity.json",
-        "sha256": "37b92d8bff1cad7f9bdb0f6d3ebec93c39eff1d69320a673849cbaf1b165fa76",
-        "bytes": 59038
+        "sha256": "c375d7a878b813968ba09d2c1f5e8cac7955cc19be27353dddd6da27ac17c879",
+        "bytes": 59039
       },
       {
         "id": "artifact:function-parity",
@@ -26,8 +26,8 @@
       {
         "id": "artifact:c12-module-inventory",
         "path": "contracts/module-inventory.json",
-        "sha256": "843949c9ec3d297e8be12279f4e729163a242d8b1d0c7dfc6c3f3bb00136f2ac",
-        "bytes": 242379
+        "sha256": "ca5945629d03739d77f7d3d73c831f0874b475b997fed648c0bee3d3ce05fa55",
+        "bytes": 240408
       },
       {
         "id": "artifact:api-routes",
@@ -102,8 +102,8 @@
     "go_packages": 60,
     "python_files": 351,
     "python_loc": 123363,
-    "go_files": 1072,
-    "go_loc": 295579,
+    "go_files": 1073,
+    "go_loc": 295818,
     "python_functions": 3501,
     "go_functions": 11032,
     "python_ast_matched": 2033,
@@ -113,8 +113,8 @@
     "c12_total": 273,
     "c12_by_status": {
       "out_of_scope": 10,
-      "partial": 23,
-      "ported": 240
+      "partial": 19,
+      "ported": 244
     },
     "package_verdicts": {
       "aligned": 1,
@@ -201,7 +201,7 @@
           "package": "internal/cli",
           "files": 82,
           "importers": 4,
-          "loc": 18873,
+          "loc": 18911,
           "parity_refs": 291
         },
         {
@@ -299,9 +299,9 @@
         "python_loc": 2110,
         "python_test_files": 0,
         "go_files": 89,
-        "go_loc": 21088,
+        "go_loc": 21126,
         "go_parity_refs": 330,
-        "go_test_funcs": 488,
+        "go_test_funcs": 489,
         "python_functions": 85,
         "go_functions": 86,
         "python_ast_matched": 12,
@@ -344,7 +344,7 @@
           "ported": 4,
           "unported": 0
         },
-        "go_test_funcs": 488,
+        "go_test_funcs": 489,
         "go_parity_refs": 330,
         "registry_rows": 4,
         "registry_bad_rows": 0
@@ -357,9 +357,9 @@
           "name": "agentloop",
           "package": "internal/agentloop",
           "files": 70,
-          "importers": 64,
-          "loc": 17617,
-          "parity_refs": 550
+          "importers": 65,
+          "loc": 17651,
+          "parity_refs": 551
         },
         {
           "name": "attachments",
@@ -423,10 +423,10 @@
         },
         {
           "python_path": "core/framework/agent_loop/agent_loop.py",
-          "status": "partial",
+          "status": "ported",
           "go_counterpart": "go_hive/go-hive/internal/agentloop/loop.go",
-          "basis": "go_hive/go-hive/internal/agentloop/loop.go:74 // Parity: framework/agent_loop/agent_loop.py AgentLoop (the subset covering ...) —— Go 自述只覆盖子集; 150 处 Parity 注解分散在 internal/agentloop/ 多文件",
-          "evidence": "go_hive/go-hive/internal/agentloop/loop_midturn_test.go"
+          "basis": "go_hive/go-hive/internal/agentloop/loop.go:74 AgentLoop subset; strict-account preflight in internal/server/chat_strict_account.go; structured credential_expired payload in internal/agentloop/loop_executor.go; reminder hub and cursor persistence production-wired",
+          "evidence": "go_hive/go-hive/internal/server/chat_strict_account_test.go; go_hive/go-hive/internal/agentloop/loop_credential_error_test.go; go_hive/docs/reports/c12-callchain-audit-20261130.md"
         },
         {
           "python_path": "core/framework/agent_loop/colony_parallel_nudge.py",
@@ -486,10 +486,10 @@
         },
         {
           "python_path": "core/framework/agent_loop/internals/judge_pipeline.py",
-          "status": "partial",
+          "status": "ported",
           "go_counterpart": "go_hive/go-hive/internal/agentloop/judge.go",
-          "basis": "go_hive/go-hive/internal/agentloop/judge.go:218 func implicitOutputKeyVerdict（Level 2 隐式 output-key gate 已移植：tool-results 静默 RETRY、missing keys RETRY、all-nullable set_output 提示）；残余 Level 2b conversation-aware judge 见 core/framework/orchestrator/conversation_judge.py:33",
-          "evidence": "go_hive/go-hive/internal/agentloop/judge_test.go"
+          "basis": "go_hive/go-hive/internal/agentloop/judge.go:241 Level 2 implicit output-key gate; Level 2b EvaluatePhaseCompletion in conversation_judge.go; all four production-reachable branches ported; Level 1 and mark_complete are unreachable on both sides",
+          "evidence": "go_hive/go-hive/internal/agentloop/judge_test.go; go_hive/docs/reports/c12-callchain-audit-20261130.md"
         },
         {
           "python_path": "core/framework/agent_loop/internals/sentinel_tool.py",
@@ -616,9 +616,9 @@
         "python_loc": 17616,
         "python_test_files": 2,
         "go_files": 71,
-        "go_loc": 17776,
-        "go_parity_refs": 550,
-        "go_test_funcs": 616,
+        "go_loc": 17810,
+        "go_parity_refs": 551,
+        "go_test_funcs": 618,
         "python_functions": 395,
         "go_functions": 718,
         "python_ast_matched": 251,
@@ -630,8 +630,8 @@
       "contract": {
         "c12": {
           "out_of_scope": 0,
-          "partial": 3,
-          "ported": 26,
+          "partial": 1,
+          "ported": 28,
           "unported": 0
         },
         "dimensions": [
@@ -649,12 +649,12 @@
       "behavior": {
         "c12": {
           "out_of_scope": 0,
-          "partial": 3,
-          "ported": 26,
+          "partial": 1,
+          "ported": 28,
           "unported": 0
         },
-        "go_test_funcs": 616,
-        "go_parity_refs": 550,
+        "go_test_funcs": 618,
+        "go_parity_refs": 551,
         "registry_rows": 13,
         "registry_bad_rows": 0
       }
@@ -745,10 +745,10 @@
         },
         {
           "python_path": "core/framework/agents/queen/agent.py",
-          "status": "partial",
+          "status": "ported",
           "go_counterpart": "go_hive/go-hive/internal/agentloop/loop_config.go",
-          "basis": "python: core/framework/agents/queen/agent.py:11 queen_goal / :20 queen_loop_config / :31 queen_colony_loop_config（colony 相位 budget 50 ×10=500）; python: core/framework/server/queen_orchestrator.py:1509 effective_phase 选择两套 / :1674 goal_context=queen_goal.to_prompt_context(); Go: go_hive/go-hive/internal/agentloop/loop_config.go:285 QueenLoopConfig / :304 ColonyQueenLoopConfig 已承接两套 loop 配置（caller go_hive/go-hive/internal/colony/overseer_loop_config.go:19）; queen_goal 的 Goal/GoalContext 在 Go DM queen 无对应对象",
-          "evidence": "go_hive/go-hive/internal/agentloop/loop_context_limits_test.go"
+          "basis": "go_hive/go-hive/internal/agentloop/loop_config.go:285 QueenLoopConfig / :304 ColonyQueenLoopConfig; both loop profiles (30/150/180k and 50/500) match; queen_goal.to_prompt_context() is empty string, so no model-visible Goal/GoalContext injection",
+          "evidence": "go_hive/go-hive/internal/agentloop/loop_context_limits_test.go; go_hive/docs/reports/c12-callchain-audit-20261130.md"
         },
         {
           "python_path": "core/framework/agents/queen/config.py",
@@ -875,8 +875,8 @@
       "contract": {
         "c12": {
           "out_of_scope": 0,
-          "partial": 4,
-          "ported": 15,
+          "partial": 3,
+          "ported": 16,
           "unported": 0
         },
         "dimensions": [
@@ -898,8 +898,8 @@
       "behavior": {
         "c12": {
           "out_of_scope": 0,
-          "partial": 4,
-          "ported": 15,
+          "partial": 3,
+          "ported": 16,
           "unported": 0
         },
         "go_test_funcs": 267,
@@ -915,7 +915,7 @@
           "name": "credentials",
           "package": "internal/credentials",
           "files": 34,
-          "importers": 23,
+          "importers": 25,
           "loc": 12620,
           "parity_refs": 147
         }
@@ -1156,7 +1156,7 @@
           "package": "internal/cli",
           "files": 82,
           "importers": 4,
-          "loc": 18873,
+          "loc": 18911,
           "parity_refs": 291
         }
       ],
@@ -1182,9 +1182,9 @@
         "python_loc": 98,
         "python_test_files": 0,
         "go_files": 82,
-        "go_loc": 18873,
+        "go_loc": 18911,
         "go_parity_refs": 291,
-        "go_test_funcs": 433,
+        "go_test_funcs": 434,
         "python_functions": 2,
         "go_functions": 679,
         "python_ast_matched": 2,
@@ -1219,7 +1219,7 @@
           "ported": 1,
           "unported": 0
         },
-        "go_test_funcs": 433,
+        "go_test_funcs": 434,
         "go_parity_refs": 291,
         "registry_rows": 0,
         "registry_bad_rows": 0
@@ -1399,10 +1399,10 @@
         {
           "name": "server",
           "package": "internal/server",
-          "files": 149,
+          "files": 150,
           "importers": 35,
-          "loc": 47843,
-          "parity_refs": 834
+          "loc": 48010,
+          "parity_refs": 837
         }
       ],
       "verdict": "partial_registry",
@@ -1602,10 +1602,10 @@
         "python_files": 24,
         "python_loc": 13272,
         "python_test_files": 0,
-        "go_files": 238,
-        "go_loc": 72010,
-        "go_parity_refs": 1367,
-        "go_test_funcs": 1823,
+        "go_files": 239,
+        "go_loc": 72177,
+        "go_parity_refs": 1370,
+        "go_test_funcs": 1825,
         "python_functions": 424,
         "go_functions": 722,
         "python_ast_matched": 167,
@@ -1661,8 +1661,8 @@
           "ported": 18,
           "unported": 0
         },
-        "go_test_funcs": 1823,
-        "go_parity_refs": 1367,
+        "go_test_funcs": 1825,
+        "go_parity_refs": 1370,
         "registry_rows": 83,
         "registry_bad_rows": 12
       }
@@ -1859,7 +1859,7 @@
           "name": "tools",
           "package": "internal/tools",
           "files": 344,
-          "importers": 44,
+          "importers": 45,
           "loc": 86658,
           "parity_refs": 1275
         },
@@ -2820,10 +2820,10 @@
         {
           "name": "server",
           "package": "internal/server",
-          "files": 149,
+          "files": 150,
           "importers": 35,
-          "loc": 47843,
-          "parity_refs": 834
+          "loc": 48010,
+          "parity_refs": 837
         },
         {
           "name": "session",
@@ -3215,10 +3215,10 @@
         "python_files": 42,
         "python_loc": 26985,
         "python_test_files": 32,
-        "go_files": 180,
-        "go_loc": 55778,
-        "go_parity_refs": 921,
-        "go_test_funcs": 1346,
+        "go_files": 181,
+        "go_loc": 55945,
+        "go_parity_refs": 924,
+        "go_test_funcs": 1348,
         "python_functions": 702,
         "go_functions": 2023,
         "python_ast_matched": 496,
@@ -3273,8 +3273,8 @@
           "ported": 41,
           "unported": 0
         },
-        "go_test_funcs": 1346,
-        "go_parity_refs": 921,
+        "go_test_funcs": 1348,
+        "go_parity_refs": 924,
         "registry_rows": 6,
         "registry_bad_rows": 0
       }
@@ -3938,7 +3938,7 @@
           "name": "tools",
           "package": "internal/tools",
           "files": 344,
-          "importers": 44,
+          "importers": 45,
           "loc": 86658,
           "parity_refs": 1275
         },
@@ -4367,10 +4367,10 @@
         },
         {
           "python_path": "core/framework/utils/text.py",
-          "status": "partial",
-          "go_counterpart": "go_hive/go-hive/internal/server/routes_colonies.go",
-          "basis": "go_hive/go-hive/internal/server/routes_colonies.go:479 humanizeSlug（注记 mirrors framework/utils/text.py::humanize_slug，含 str.title() 词边界对齐）; python: core/framework/utils/text.py:6 def humanize_slug; 仅同文件 :460 使用——C12 跨文件调用规则不命中，登记 partial 而非 ported",
-          "evidence": "go_hive/go-hive/internal/server/routes_colonies.go"
+          "status": "ported",
+          "go_counterpart": "go_hive/go-hive/internal/cli/loader.go",
+          "basis": "go_hive/go-hive/internal/cli/loader.go:935 humanizeColonyName now uses the same rune walk as humanizeSlug; table test covers 09_hubspot_parteners, 2fa_rollout, team_2alpha, abc1def, forked; production cross-file call sites exist",
+          "evidence": "go_hive/go-hive/internal/cli/loader_humanize_colony_name_test.go; go_hive/docs/reports/c12-callchain-audit-20261130.md"
         }
       ],
       "static": {
@@ -4392,8 +4392,8 @@
       "contract": {
         "c12": {
           "out_of_scope": 0,
-          "partial": 1,
-          "ported": 3,
+          "partial": 0,
+          "ported": 4,
           "unported": 0
         },
         "dimensions": [],
@@ -4406,8 +4406,8 @@
       "behavior": {
         "c12": {
           "out_of_scope": 0,
-          "partial": 1,
-          "ported": 3,
+          "partial": 0,
+          "ported": 4,
           "unported": 0
         },
         "go_test_funcs": 17,
@@ -4515,7 +4515,7 @@
       "reference": 273,
       "target": 273,
       "status": "partial",
-      "detail": "out_of_scope 10 · partial 23 · ported 240",
+      "detail": "out_of_scope 10 · partial 19 · ported 244",
       "source": "contracts/module-inventory.json",
       "trace_id": "contract:c12",
       "evidence_refs": [
@@ -4533,8 +4533,8 @@
     ],
     "c12_by_status": {
       "out_of_scope": 10,
-      "partial": 23,
-      "ported": 240
+      "partial": 19,
+      "ported": 244
     },
     "events": {
       "emitter_gap_categories": {
@@ -5014,8 +5014,8 @@
       "id": "artifact:package-parity",
       "kind": "artifact",
       "path": "go_hive/docs/package-parity.json",
-      "sha256": "37b92d8bff1cad7f9bdb0f6d3ebec93c39eff1d69320a673849cbaf1b165fa76",
-      "bytes": 59038
+      "sha256": "c375d7a878b813968ba09d2c1f5e8cac7955cc19be27353dddd6da27ac17c879",
+      "bytes": 59039
     },
     {
       "id": "artifact:function-parity",
@@ -5028,8 +5028,8 @@
       "id": "artifact:c12-module-inventory",
       "kind": "artifact",
       "path": "contracts/module-inventory.json",
-      "sha256": "843949c9ec3d297e8be12279f4e729163a242d8b1d0c7dfc6c3f3bb00136f2ac",
-      "bytes": 242379
+      "sha256": "ca5945629d03739d77f7d3d73c831f0874b475b997fed648c0bee3d3ce05fa55",
+      "bytes": 240408
     },
     {
       "id": "artifact:api-routes",
@@ -5281,7 +5281,7 @@
       "kind": "c12-module",
       "source": "artifact:c12-module-inventory",
       "selector": "files[python_path=core/framework/agent_loop/agent_loop.py]",
-      "status": "partial",
+      "status": "ported",
       "go_counterpart": "go_hive/go-hive/internal/agentloop/loop.go"
     },
     {
@@ -5353,7 +5353,7 @@
       "kind": "c12-module",
       "source": "artifact:c12-module-inventory",
       "selector": "files[python_path=core/framework/agent_loop/internals/judge_pipeline.py]",
-      "status": "partial",
+      "status": "ported",
       "go_counterpart": "go_hive/go-hive/internal/agentloop/judge.go"
     },
     {
@@ -5521,7 +5521,7 @@
       "kind": "c12-module",
       "source": "artifact:c12-module-inventory",
       "selector": "files[python_path=core/framework/agents/queen/agent.py]",
-      "status": "partial",
+      "status": "ported",
       "go_counterpart": "go_hive/go-hive/internal/agentloop/loop_config.go"
     },
     {
@@ -7425,8 +7425,8 @@
       "kind": "c12-module",
       "source": "artifact:c12-module-inventory",
       "selector": "files[python_path=core/framework/utils/text.py]",
-      "status": "partial",
-      "go_counterpart": "go_hive/go-hive/internal/server/routes_colonies.go"
+      "status": "ported",
+      "go_counterpart": "go_hive/go-hive/internal/cli/loader.go"
     },
     {
       "id": "contract:api",

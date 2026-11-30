@@ -119,13 +119,20 @@ func (r *LMERunner) Ask(ctx context.Context, req longmemeval.AskRequest) (longme
 		DeferredTools:     deferredTools,
 		Execute:           tools.Execute,
 		ExecuteBlocks:     tools.ExecuteBlocks,
-		Root:              sessionDir,
-		Bus:               record.EventBus,
-		SessionID:         sessionID,
-		QueenName:         queenScope,
-		HomeRoot:          home.Root,
-		SkillsCatalog:     queenSkillsCatalogProvider(home, queenScope),
-		OnTurnStart:       onTurnStart,
+		// Queen strict-account mode, same rule the live session runtimes
+		// carry: an ambiguous credential-bound call without account=<alias>
+		// returns the account_selection_required payload.
+		//
+		// Parity: tools/src/aden_tools/credentials/store_adapter.py::queen_strict_account_mode
+		StrictAccount: true,
+		AccountSource: tools.Registry().AccountSource(),
+		Root:          sessionDir,
+		Bus:           record.EventBus,
+		SessionID:     sessionID,
+		QueenName:     queenScope,
+		HomeRoot:      home.Root,
+		SkillsCatalog: queenSkillsCatalogProvider(home, queenScope),
+		OnTurnStart:   onTurnStart,
 	})
 	if err != nil {
 		return longmemeval.Answer{}, fmt.Errorf("queen runtime for %s: %w", sessionID, err)

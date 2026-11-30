@@ -1,5 +1,5 @@
 %% go_hive 分层依赖图（生成物，勿手改）
-%% 源：architecture/model.yaml + go list -json ./... · commit e2635ea1a162
+%% 源：architecture/model.yaml + go list -json ./... · commit 14b903c93363
 %% 只画包级 import 边；箭头 A --> B 读作 A imports B（A 依赖 B）。
 flowchart TB
   subgraph layer_entry["入口层（entry）"]
@@ -176,6 +176,7 @@ flowchart TB
   n_hive --> n_internal_tools
   n_hive --> n_internal_tracker
   n_hive --> n_internal_version
+  n_internal_agentloop --> n_internal_credentials
   n_internal_agentloop --> n_internal_hiveclock
   n_internal_agentloop --> n_internal_hivehome
   n_internal_agentloop --> n_internal_llm

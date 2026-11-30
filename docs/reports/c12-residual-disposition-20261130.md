@@ -1,8 +1,8 @@
-# C12 残余处置：33 = 23 partial + 10 out_of_scope
+# C12 残余处置：29 = 19 partial + 10 out_of_scope
 
 - 日期：2026-11-30
 - 车道：`lane/c12-residuals`（worktree `/Users/mac/hive/.wt/lane-c12-residuals`，base `0c5dcfa39`）
-- 范围：`contracts/module-inventory.json` 当前账本 273 = **240 ported / 23 partial / 10 out_of_scope / 0 unported**
+- 范围：`contracts/module-inventory.json` 当前账本 273 = **244 ported / 19 partial / 10 out_of_scope / 0 unported**
 - 2026-11-30 追记：`conversation_judge` Level 2b 已由 `lane/conversation-judge` 实现，`conversation_judge.py` 从 partial/true_gap 转为 ported，true_gap 归零。
 - 目标：每条 partial/out_of_scope 只留一个处置 verdict，并带 Python + Go 双锚点；不再有未说明的泛化 `partial`
 
@@ -17,24 +17,19 @@
 | `call_chain` | Go 有对应物，但剩余分支/协议未接线或存在有界差异 | 决定：接受差异并登记，或立 bounded 实现项 |
 | `true_gap` | 有明确 Python 生产行为、Go 无等价实现 | 立实现项（本 lane 不实现） |
 
-## 1. 结论（33/33 已分类）
+## 1. 结论（29/29 已分类）
 
-- 33 条残余全部有唯一 verdict：`call_chain` 4、`surface_reexport` 7、`dead` 4、`graph_era` 15、`reference_no_op` 3、`true_gap` 0。
-- `partial` 23 = graph_era 5 + surface_reexport 7 + dead 4 + call_chain 4 + reference_no_op 3。
+- 29 条残余全部有唯一 verdict：`call_chain` 0、`surface_reexport` 7、`dead` 4、`graph_era` 15、`reference_no_op` 3、`true_gap` 0。
+- `partial` 19 = graph_era 5 + surface_reexport 7 + dead 4 + call_chain 0 + reference_no_op 3。
 - `out_of_scope` 10 = graph_era 10。
 - `true_gap` 已归零：`core/framework/orchestrator/conversation_judge.py` 的 Level 2b 协议已由 `internal/agentloop/conversation_judge.go` 实现（commit `3f6c05597`）。
 - 本 lane 只做分类/登记/报告；未实现任何产品功能，未改 Makefile、依赖或门禁基线。
 
 ## 2. 逐条处置
 
-### call_chain（有对应物，剩余分支/协议未接线或有界差异） — 4
+### call_chain（有对应物，剩余分支/协议未接线或有界差异） — 0
 
-| 模块 | status | Python anchor | Go anchor | 理由 / 处置 |
-|---|---|---|---|---|
-| `core/framework/agent_loop/agent_loop.py` | partial | `core/framework/agent_loop/agent_loop.py:722` | `go_hive/go-hive/internal/agentloop/loop.go:84` | Go loop.go 自述只覆盖 AgentLoop 的 subset（非后台、非 preflight 的 _execute_tool 路径）；preflight/reminder/持久化分支仍在 Python 侧。 |
-| `core/framework/agent_loop/internals/judge_pipeline.py` | partial | `core/framework/agent_loop/internals/judge_pipeline.py:104` | `go_hive/go-hive/internal/agentloop/judge.go:218` | Level 2 implicit output-key gate 已移植到 judge.go implicitOutputKeyVerdict；Level 2b 已由 `internal/agentloop/conversation_judge.go` 实现（2026-11-30），剩余仅是 Level 2 implicit gate 的其余分支。 |
-| `core/framework/agents/queen/agent.py` | partial | `core/framework/agents/queen/agent.py:31` | `go_hive/go-hive/internal/agentloop/loop_config.go:304` | colony 相位 loop 配置已移植为 ColonyQueenLoopConfig；残余是 queen_goal 的 Goal/GoalContext 面在 Go DM queen 无对应对象与 goal_context 注入。 |
-| `core/framework/utils/text.py` | partial | `core/framework/utils/text.py:6` | `go_hive/go-hive/internal/server/routes_colonies.go:498` | humanize_slug 行为已移植为 humanizeSlug；仅因 C12 跨文件调用规则不命中（唯一引用在定义文件内）保留 partial，无行为缺口。 |
+无剩余项；C12-A1/A2/T1 已由 `lane/c12-account-preflight` 和 `lane/c12-humanize` 实现。
 
 ### surface_reexport（仅包 re-export/__init__ 面） — 7
 
@@ -104,21 +99,21 @@
 
 ## 4. 数据与校验
 
-- `contracts/module-inventory.json`：33 条 partial/out_of_scope 各带 `residual{kind,python_anchor,go_anchor,reason}`；顶层新增 `residual_vocabulary` / `residual_rules`。
+- `contracts/module-inventory.json`：29 条 partial/out_of_scope 各带 `residual{kind,python_anchor,go_anchor,reason}`；顶层新增 `residual_vocabulary` / `residual_rules`。
 - `scripts/check_module_inventory.py`：`--check` 现在拒绝缺 residual、非法 kind、锚点越界/指向注释、reason 过短；`--self-test` 新增“删除 residual 必须 FAIL”探针。
-- `scripts/gen_module_inventory.py`：新增 `RESIDUAL` 表，重建账本时携带 33 条处置（与 `CURATED` 同一模式）。
-- `scripts/check_c12_residuals.py`：从账本复算 33 条 verdict/锚点，与生成器 `RESIDUAL` 表逐条比对，并与本报告机器标记、逐条清单对账。
+- `scripts/gen_module_inventory.py`：新增 `RESIDUAL` 表，重建账本时携带 29 条处置（与 `CURATED` 同一模式）。
+- `scripts/check_c12_residuals.py`：从账本复算 29 条 verdict/锚点，与生成器 `RESIDUAL` 表逐条比对，并与本报告机器标记、逐条清单对账。
 
 ## 5. 命令与原始结果
 
 ```text
 == check_module_inventory --check ==
-module-inventory: total=273 registered=273 unregistered=0 ported=240 partial=23 out_of_scope=10 unported=0 residual=33 (call_chain=4,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=0)
+module-inventory: total=273 registered=273 unregistered=0 ported=244 partial=19 out_of_scope=10 unported=0 residual=29 (call_chain=0,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=0)
 verdict=PASS
 rc=0
 
 == check_module_inventory --self-test ==
-[self-test] baseline registry: PASS (module-inventory: total=273 registered=273 unregistered=0 ported=240 partial=23 out_of_scope=10 unported=0 residual=33 (call_chain=4,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=0))
+[self-test] baseline registry: PASS (module-inventory: total=273 registered=273 unregistered=0 ported=244 partial=19 out_of_scope=10 unported=0 residual=29 (call_chain=0,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=0))
 [self-test] injected unregistered core/framework/utils/zz_module_inventory_probe.py: PASS -- rejected
 [self-test] probe cleanup: PASS -- clean tree again
 [self-test] deleted registry entry core/framework/orchestrator/goal.py: PASS -- reported unregistered
@@ -131,12 +126,12 @@ self-test: PASS (8 probes, tree restored)
 rc=0
 
 == check_c12_residuals ==
-c12-residuals: total=273 partial=23 out_of_scope=10 residual=33 (call_chain=4,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=0)
+c12-residuals: total=273 partial=19 out_of_scope=10 residual=29 (call_chain=0,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=0)
 verdict=PASS
 rc=0
 
 == gen_consistency_matrix --check ==
-consistency-matrix: OK (25 packages / C12 {'out_of_scope': 10, 'partial': 23, 'ported': 240})
+consistency-matrix: OK (25 packages / C12 {'out_of_scope': 10, 'partial': 19, 'ported': 244})
 rc=0
 
 == verify_consistency_evidence --check ==
@@ -149,7 +144,7 @@ consistency-evidence: OK — 322 entries ({'ok': 322}), 34 rows, 0 dangling refs
 rc=0
 
 == make -C go_hive/go-hive module-inventory-check ==
-module-inventory: total=273 registered=273 unregistered=0 ported=240 partial=23 out_of_scope=10 unported=0 residual=33 (call_chain=4,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=0)
+module-inventory: total=273 registered=273 unregistered=0 ported=244 partial=19 out_of_scope=10 unported=0 residual=29 (call_chain=0,surface_reexport=7,dead=4,graph_era=15,reference_no_op=3,true_gap=0)
 verdict=PASS
 rc=0
 ```
@@ -158,7 +153,7 @@ rc=0
 
 - 按任务约束未跑 full `make ci`；只跑 C12 门禁、自检与 targeted consistency checks。
 - `go_hive/scripts/gen_package_parity.py --check` 在 C12 lane 起始时曾因 `integration-surface` 快照漂移失败；合并 integration lane 后已重生成并在主树复跑 **OK**（866/866 anchors），不是当前阻塞。
-- `scripts/gen_module_inventory.py` 全量重建当前不幂等（试跑得到 226 ported / 37 partial，而账本是 240/23），原因是 `go_hive/go-hive/hive/` 导出门面的同名文件被跨包 basename 启发式抢占；本 lane 未改这条启发式，账本继续按 `CURATED`/`RESIDUAL` 人工维护，重建修复另立 lane。
+- `scripts/gen_module_inventory.py` 全量重建已在 `lane/inventory-rebuild` 修复：走查可达性优先于 SDK facade 声明，重建得到 273 = 244/19/10/0、residual 29，与 curated 账本逐文件一致；`python3 scripts/test_gen_module_inventory.py` 6 tests OK。
 - `true_gap` 已归零：`orchestrator/conversation_judge.py` 由 `lane/conversation-judge` 实现（commit `3f6c05597`），状态改为 ported。
 
 ```text
@@ -180,4 +175,4 @@ files=273 ported=226 partial=37 out_of_scope=10 unported=0
 rc=0
 ```
 
-<!-- c12-residuals: {"call_chain": 4, "surface_reexport": 7, "dead": 4, "graph_era": 15, "reference_no_op": 3, "true_gap": 0} -->
+<!-- c12-residuals: {"call_chain": 0, "surface_reexport": 7, "dead": 4, "graph_era": 15, "reference_no_op": 3, "true_gap": 0} -->

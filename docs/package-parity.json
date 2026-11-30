@@ -10,14 +10,14 @@
    },
    "agent_loop": {
     "out_of_scope": 0,
-    "partial": 3,
-    "ported": 26,
+    "partial": 1,
+    "ported": 28,
     "unported": 0
    },
    "agents": {
     "out_of_scope": 0,
-    "partial": 4,
-    "ported": 15,
+    "partial": 3,
+    "ported": 16,
     "unported": 0
    },
    "credentials": {
@@ -142,15 +142,15 @@
    },
    "utils": {
     "out_of_scope": 0,
-    "partial": 1,
-    "ported": 3,
+    "partial": 0,
+    "ported": 4,
     "unported": 0
    }
   },
   "totals": {
    "out_of_scope": 10,
-   "partial": 23,
-   "ported": 240,
+   "partial": 19,
+   "ported": 244,
    "unported": 0
   },
   "unported": []
@@ -406,7 +406,7 @@
   }
  ],
  "inputs": {
-  "c12_module_inventory": "275f6522578f8a90",
+  "c12_module_inventory": "6f7b2482a253f67f",
   "coverage_registry": "3e93b9c0e19bbb90",
   "dimension_statuses": "f167a650572660d8",
   "integration_scope": "ec0913c2f163a07e",
@@ -622,12 +622,12 @@
     {
      "files": 82,
      "importers": 4,
-     "loc": 18873,
+     "loc": 18911,
      "name": "cli",
      "package": "internal/cli",
      "parity_refs": 291,
-     "test_files": 98,
-     "test_funcs": 433
+     "test_files": 99,
+     "test_funcs": 434
     },
     {
      "files": 3,
@@ -672,12 +672,12 @@
    ],
    "go_totals": {
     "files": 89,
-    "loc": 21088,
+    "loc": 21126,
     "parity_refs": 330,
-    "test_funcs": 488
+    "test_funcs": 489
    },
    "importers_min": 4,
-   "loc_ratio": 9.99,
+   "loc_ratio": 10.01,
    "note": "根模块按文件拆分映射，不是一个 Go 包",
    "open_gaps": [],
    "py": "(root)",
@@ -704,8 +704,8 @@
    "basis": "AgentLoop → agentloop；附件合成工具 → attachments/tools",
    "c12": {
     "out_of_scope": 0,
-    "partial": 3,
-    "ported": 26,
+    "partial": 1,
+    "ported": 28,
     "unported": 0
    },
    "dims": [
@@ -717,13 +717,13 @@
    "go": [
     {
      "files": 70,
-     "importers": 64,
-     "loc": 17617,
+     "importers": 65,
+     "loc": 17651,
      "name": "agentloop",
      "package": "internal/agentloop",
-     "parity_refs": 550,
-     "test_files": 79,
-     "test_funcs": 611
+     "parity_refs": 551,
+     "test_files": 80,
+     "test_funcs": 613
     },
     {
      "files": 1,
@@ -738,9 +738,9 @@
    ],
    "go_totals": {
     "files": 71,
-    "loc": 17776,
-    "parity_refs": 550,
-    "test_funcs": 616
+    "loc": 17810,
+    "parity_refs": 551,
+    "test_funcs": 618
    },
    "importers_min": 3,
    "loc_ratio": 1.01,
@@ -768,8 +768,8 @@
    "basis": "agents/discovery→agents；agents/queen/*→queen + soul + memory",
    "c12": {
     "out_of_scope": 0,
-    "partial": 4,
-    "ported": 15,
+    "partial": 3,
+    "ported": 16,
     "unported": 0
    },
    "dims": [
@@ -864,7 +864,7 @@
    "go": [
     {
      "files": 34,
-     "importers": 23,
+     "importers": 25,
      "loc": 12620,
      "name": "credentials",
      "package": "internal/credentials",
@@ -879,7 +879,7 @@
     "parity_refs": 147,
     "test_funcs": 193
    },
-   "importers_min": 23,
+   "importers_min": 25,
    "loc_ratio": 1.59,
    "note": "C12 19 ported / 3 partial / 0 unported：OAuth2 provider family、AdenSyncProvider/AdenCachedStorage、ValidateAccount 已实现；真实 Aden OAuth 未跑（无凭据）",
    "open_gaps": [],
@@ -919,22 +919,22 @@
     {
      "files": 82,
      "importers": 4,
-     "loc": 18873,
+     "loc": 18911,
      "name": "cli",
      "package": "internal/cli",
      "parity_refs": 291,
-     "test_files": 98,
-     "test_funcs": 433
+     "test_files": 99,
+     "test_funcs": 434
     }
    ],
    "go_totals": {
     "files": 82,
-    "loc": 18873,
+    "loc": 18911,
     "parity_refs": 291,
-    "test_funcs": 433
+    "test_funcs": 434
    },
    "importers_min": 4,
-   "loc_ratio": 192.58,
+   "loc_ratio": 192.97,
    "note": "Go 不单独建包，落在 cli 内",
    "open_gaps": [],
    "py": "debugger",
@@ -1118,24 +1118,24 @@
      "test_funcs": 15
     },
     {
-     "files": 149,
+     "files": 150,
      "importers": 35,
-     "loc": 47843,
+     "loc": 48010,
      "name": "server",
      "package": "internal/server",
-     "parity_refs": 834,
-     "test_files": 188,
-     "test_funcs": 1198
+     "parity_refs": 837,
+     "test_files": 189,
+     "test_funcs": 1200
     }
    ],
    "go_totals": {
-    "files": 238,
-    "loc": 72010,
-    "parity_refs": 1367,
-    "test_funcs": 1823
+    "files": 239,
+    "loc": 72177,
+    "parity_refs": 1370,
+    "test_funcs": 1825
    },
    "importers_min": 2,
-   "loc_ratio": 5.43,
+   "loc_ratio": 5.44,
    "note": "1:N 拆分最重的一行（10 个 Go 包）",
    "open_gaps": [],
    "py": "host",
@@ -1264,7 +1264,7 @@
     },
     {
      "files": 344,
-     "importers": 44,
+     "importers": 45,
      "loc": 86658,
      "name": "tools",
      "package": "internal/tools",
@@ -1712,14 +1712,14 @@
    ],
    "go": [
     {
-     "files": 149,
+     "files": 150,
      "importers": 35,
-     "loc": 47843,
+     "loc": 48010,
      "name": "server",
      "package": "internal/server",
-     "parity_refs": 834,
-     "test_files": 188,
-     "test_funcs": 1198
+     "parity_refs": 837,
+     "test_files": 189,
+     "test_funcs": 1200
     },
     {
      "files": 3,
@@ -1783,10 +1783,10 @@
     }
    ],
    "go_totals": {
-    "files": 180,
-    "loc": 55778,
-    "parity_refs": 921,
-    "test_funcs": 1346
+    "files": 181,
+    "loc": 55945,
+    "parity_refs": 924,
+    "test_funcs": 1348
    },
    "importers_min": 1,
    "loc_ratio": 2.07,
@@ -2063,7 +2063,7 @@
    "go": [
     {
      "files": 344,
-     "importers": 44,
+     "importers": 45,
      "loc": 86658,
      "name": "tools",
      "package": "internal/tools",
@@ -2252,8 +2252,8 @@
    "basis": "io→atomicfs；text humanize_slug→server/cli；python_env/task_registry 为 C12 unported",
    "c12": {
     "out_of_scope": 0,
-    "partial": 1,
-    "ported": 3,
+    "partial": 0,
+    "ported": 4,
     "unported": 0
    },
    "dims": [],
@@ -2343,18 +2343,18 @@
   "c12_baseline": "00eeecc8",
   "c12_totals": {
    "out_of_scope": 10,
-   "partial": 23,
-   "ported": 240,
+   "partial": 19,
+   "ported": 244,
    "unported": 0
   },
   "core_tests_files": 182,
   "dims": 24,
   "fixed_gaps": 11,
-  "go_files": 1072,
-  "go_loc": 295579,
+  "go_files": 1073,
+  "go_loc": 295818,
   "go_only": 10,
   "go_packages": 60,
-  "go_test_funcs": 7012,
+  "go_test_funcs": 7017,
   "integration_coverage": "surface_enumerated",
   "integration_mcp_anchors_ok": 866,
   "integration_mcp_duplicate_names": 0,
