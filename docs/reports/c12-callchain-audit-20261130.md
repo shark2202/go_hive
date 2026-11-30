@@ -1,6 +1,6 @@
 # C12 call-chain residual audit — 2026-11-30
 
-> **2026-11-30 update**: C12-A1/A2 were implemented by `lane/c12-account-preflight` (HEAD `ad7c3ca86`) and C12-T1 by `lane/c12-humanize` (HEAD `ce829b381`), then merged. C12 is now 273 = 244 ported / 19 partial / 10 out_of_scope, residual 29, call_chain 0, true_gap 0. The original audit evidence and commands below are retained as the audit snapshot.
+> **2026-11-30 update**: C12-A1/A2 were implemented by `lane/c12-account-preflight` (HEAD `ad7c3ca86`) and C12-T1 by `lane/c12-humanize` (HEAD `ce829b381`), then merged. G2 cleanup later removed the remaining unregistered Go colony template dead code, so C12 is now 273 = 242 ported / 21 partial / 10 out_of_scope, residual 31, call_chain 0, true_gap 0. The original audit evidence and commands below are retained as the audit snapshot.
 
 - Lane: `lane/c12-callchain-audit`, worktree `/Users/mac/hive/.wt/lane-c12-callchain-audit`
 - Code HEAD examined: `25afff2de0fd1399e7ef38b195831e0dc6c6872b` (same commit as the lane base; no code drift during the audit)

@@ -50,7 +50,7 @@
 | `core/framework/agents/__init__.py` | partial | `core/framework/agents/__init__.py:8` | `go_hive/go-hive/internal/queen/static_prompt.go:99` | list_framework_agents 全库无调用方；Go 不扫目录枚举，框架 agent 面由 queen/static_prompt 与 colony worker 定义承载。 |
 | `core/framework/agents/queen/config.py` | partial | `core/framework/agents/queen/config.py:25` | `go_hive/go-hive/internal/pipeline/stage_llm_provider.go:15` | 有效行为（模型回退）已在 stage_llm_provider.go 移植；RuntimeConfig/AgentMetadata 仅包内 re-export，无运行时调用方。 |
 | `core/framework/tasks/scoping.py` | partial | `core/framework/tasks/scoping.py:6` | `go_hive/go-hive/internal/tasks/scoping.go:10` | G2 清理删除唯一非测试 caller 后，scoping helpers 仅测试可达；无 live 行为缺失，但不能声称 ported。 |
-| `core/framework/tasks/tools/colony_tools.py` | partial | `core/framework/tasks/tools/colony_tools.py:1` | `go_hive/go-hive/internal/tasks/colony_tools.go:1` | 未注册的 Go colony_template_* 死代码已删除；Python 参考按 scope 保留，C12 为 dead residual。 |
+| `core/framework/tasks/tools/colony_tools.py` | partial | `core/framework/tasks/tools/colony_tools.py:199` | `go_hive/go-hive/internal/tasks/colony_tools.go:1` | 未注册的 Go colony_template_* 死代码已删除；Python 参考按 scope 保留，C12 为 dead residual。 |
 | `core/framework/tasks/tools/register.py` | partial | `core/framework/tasks/tools/register.py:37` | `go_hive/go-hive/internal/tasks/register.go:10` | Go RegisterTaskTools helper 无生产调用方；同一注册行为由 toolcatalog/tasktools.go、colony/worker_task_tools.go、colony/overseer_tools.go 三处 bindings 承担。 |
 | `core/framework/tools/queen_lifecycle/context.py` | partial | `core/framework/tools/queen_lifecycle/context.py:18` | `go_hive/go-hive/internal/server/queen_lifecycle_tools.go:68` | Python 工具共享 dataclass 无独立行为；Go 用 QueenLifecycleBinding 方法接收者直取会话状态与 meta。 |
 

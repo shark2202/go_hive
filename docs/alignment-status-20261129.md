@@ -52,7 +52,7 @@
 | env | Python 90 / Go 127；common 84；Python-only 6；Go-only 43；parse 差异 6 | **partial** |
 | configuration.json | 137 键 / 22 sections；aligned 131、go_only 4、go_partial 1、unread 1 | **partial** |
 | 存储 / 生命周期 | storage-verbatim v1 20/20、v2 59/59、colony-fork 32/32、probes 14/14（2026-11-30 lane 树复跑）；G2 v1-rich 50/50、v2-rich 99/99；F1–F8 已收口 | **partial**（SC-02..07 残余） |
-| C12 模块账本 | 273 = 244 ported / 19 partial / 10 out_of_scope | **partial** |
+| C12 模块账本 | 273 = 242 ported / 21 partial / 10 out_of_scope | **partial** |
 | Prompt / Skill 扫描面 | worker 动态装配 not_frozen；skill 扫描规则已由 `contracts/skill-discovery.json` 冻结 | **partial** |
 | MCP | 默认裸名、握手、tools/list/call、schema 透传已双跑；第三方 server 未全面验证 | **partial** |
 
