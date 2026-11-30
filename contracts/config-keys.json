@@ -50,7 +50,7 @@
             },
             {
               "file": "go_hive/go-hive/internal/cli/loader.go",
-              "line": 339,
+              "line": 338,
               "snippet": "channelHost := newServeChannelHost(home, manager, createSession)"
             },
             {
@@ -1044,8 +1044,8 @@
           ],
           "go": [
             {
-              "file": "go_hive/go-hive/internal/server/routes_queens.go",
-              "line": 527,
+              "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+              "line": 539,
               "snippet": "if sections, ok := config[\"queen_llm\"].(map[string]any); ok {"
             },
             {
@@ -1076,9 +1076,9 @@
           ],
           "go": [
             {
-              "file": "go_hive/go-hive/internal/server/routes_queens.go",
-              "line": 565,
-              "snippet": "if strings.TrimSpace(queenStr(object[\"provider\"])) == \"\" || strings.TrimSpace(queenStr(object[\"model\"])) == \"\" {"
+              "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+              "line": 577,
+              "snippet": "if strings.TrimSpace(Str(object[\"provider\"])) == \"\" || strings.TrimSpace(Str(object[\"model\"])) == \"\" {"
             },
             {
               "file": "go_hive/go-hive/internal/server/config_slots.go",
@@ -1108,9 +1108,9 @@
           ],
           "go": [
             {
-              "file": "go_hive/go-hive/internal/server/routes_queens.go",
-              "line": 570,
-              "snippet": "apiKey := queenStr(object[\"api_key\"])"
+              "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+              "line": 582,
+              "snippet": "apiKey := Str(object[\"api_key\"])"
             },
             {
               "file": "go_hive/go-hive/internal/server/config_slots.go",
@@ -1140,9 +1140,9 @@
           ],
           "go": [
             {
-              "file": "go_hive/go-hive/internal/server/routes_queens.go",
-              "line": 576,
-              "snippet": "apiBase := strings.TrimSpace(queenStr(object[\"api_base\"]))"
+              "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+              "line": 588,
+              "snippet": "apiBase := strings.TrimSpace(Str(object[\"api_base\"]))"
             },
             {
               "file": "go_hive/go-hive/internal/server/config_slots.go",
@@ -1172,9 +1172,9 @@
           ],
           "go": [
             {
-              "file": "go_hive/go-hive/internal/server/routes_queens.go",
-              "line": 572,
-              "snippet": "if envName := queenStr(object[\"api_key_env_var\"]); envName != \"\" {"
+              "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+              "line": 584,
+              "snippet": "if envName := Str(object[\"api_key_env_var\"]); envName != \"\" {"
             },
             {
               "file": "go_hive/go-hive/internal/server/config_slots.go",
@@ -1204,8 +1204,8 @@
           ],
           "go": [
             {
-              "file": "go_hive/go-hive/internal/server/routes_queens.go",
-              "line": 527,
+              "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+              "line": 539,
               "snippet": "if sections, ok := config[\"queen_llm\"].(map[string]any); ok {"
             },
             {
@@ -1236,8 +1236,8 @@
           ],
           "go": [
             {
-              "file": "go_hive/go-hive/internal/server/routes_queens.go",
-              "line": 527,
+              "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+              "line": 539,
               "snippet": "if sections, ok := config[\"queen_llm\"].(map[string]any); ok {"
             },
             {
@@ -1268,8 +1268,8 @@
           ],
           "go": [
             {
-              "file": "go_hive/go-hive/internal/server/routes_queens.go",
-              "line": 527,
+              "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+              "line": 539,
               "snippet": "if sections, ok := config[\"queen_llm\"].(map[string]any); ok {"
             },
             {

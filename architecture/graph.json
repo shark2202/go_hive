@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "594d56b5b7a5",
+  "generated_at_commit": "b69c2959b543",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
-    "packages": 110,
-    "package_edges": 340,
+    "packages": 111,
+    "package_edges": 346,
     "capabilities": 12,
     "capability_edges": 88,
     "layers": 9,
@@ -78,11 +78,12 @@
         "internal/server/routesagents",
         "internal/server/routesapp",
         "internal/server/routesbrowser",
+        "internal/server/routesqueens",
         "internal/server/routesskills",
         "internal/server/routeutil",
         "internal/server/uiembed"
       ],
-      "package_count": 8
+      "package_count": 9
     },
     {
       "id": "orchestration",
@@ -529,7 +530,7 @@
       "stability": "evolving",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 44,
+      "direct_dependencies": 45,
       "dependents": 6
     },
     {
@@ -569,6 +570,18 @@
       "dependents": 1
     },
     {
+      "id": "pkg:internal/server/routesqueens",
+      "kind": "technical",
+      "package": "internal/server/routesqueens",
+      "layer": "transport",
+      "responsibility": "Queen 档案路由子包：profiles/create/remove/restore、profile/persona/llm/overview 与 initialize-preferences；通过 Deps 回调注入 live session、配置写入与身份刷新，不依赖父 server 包。",
+      "stability": "stable",
+      "entrypoint": false,
+      "note": "",
+      "direct_dependencies": 5,
+      "dependents": 1
+    },
+    {
       "id": "pkg:internal/server/routesskills",
       "kind": "technical",
       "package": "internal/server/routesskills",
@@ -590,7 +603,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 5
+      "dependents": 6
     },
     {
       "id": "pkg:internal/server/uiembed",
@@ -686,7 +699,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 1,
-      "dependents": 5
+      "dependents": 6
     },
     {
       "id": "pkg:internal/queenmail",
@@ -866,7 +879,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 2,
-      "dependents": 5
+      "dependents": 6
     },
     {
       "id": "pkg:internal/llm",
@@ -926,7 +939,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 4,
-      "dependents": 6
+      "dependents": 7
     },
     {
       "id": "pkg:internal/nativehttp",
@@ -1334,7 +1347,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 28
+      "dependents": 29
     },
     {
       "id": "pkg:internal/logging",
@@ -3188,6 +3201,11 @@
     },
     {
       "from": "pkg:internal/server",
+      "to": "pkg:internal/server/routesqueens",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server",
       "to": "pkg:internal/server/routesskills",
       "kind": "depends"
     },
@@ -3283,6 +3301,31 @@
     },
     {
       "from": "pkg:internal/server/routesbrowser",
+      "to": "pkg:internal/server/routeutil",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesqueens",
+      "to": "pkg:internal/hiveconf",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesqueens",
+      "to": "pkg:internal/hivehome",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesqueens",
+      "to": "pkg:internal/memory",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesqueens",
+      "to": "pkg:internal/queen",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesqueens",
       "to": "pkg:internal/server/routeutil",
       "kind": "depends"
     },
@@ -4823,7 +4866,7 @@
       "consumers": [
         "ext:frontend"
       ],
-      "definition": "internal/server/routes_queens.go:RegisterQueenRoutes + routes_queens_tools.go + routes_queens_claude_code.go + routes_queens_mail.go",
+      "definition": "internal/server/routes_queens_registration.go:RegisterQueenRoutes + internal/server/routesqueens/routes_queens.go:RegisterRoutes + routes_queens_tools.go + routes_queens_claude_code.go + routes_queens_mail.go",
       "guarantee": "queen 档案、人格、头像、工具 allowlist、会话绑定与 queen 间信件；列表响应带 profiles/queens 键，单对象按 profile/overview 返回。",
       "failure_behavior": "未知 queen 404；非法 profile 400；删除/恢复是软删除标记，重复操作幂等。",
       "compatibility": "additive",

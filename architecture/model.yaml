@@ -135,6 +135,10 @@ packages:
     layer: transport
     responsibility: "Skills 路由子包：per-queen 技能 CRUD/body/rename/reload、聚合技能库、上传与安装审批；通过 Deps 回调注入 live session，不依赖父 server 包。"
     stability: stable
+  - package: internal/server/routesqueens
+    layer: transport
+    responsibility: "Queen 档案路由子包：profiles/create/remove/restore、profile/persona/llm/overview 与 initialize-preferences；通过 Deps 回调注入 live session、配置写入与身份刷新，不依赖父 server 包。"
+    stability: stable
   - package: internal/server/uiembed
     layer: transport
     responsibility: "embed_ui 构建标签下的前端静态资源；未带标签时返回空，让服务端回退到磁盘目录。"
@@ -769,7 +773,7 @@ contracts:
     kind: "http"
     providers: ["internal/server"]
     consumers: ["ext:frontend"]
-    definition: "internal/server/routes_queens.go:RegisterQueenRoutes + routes_queens_tools.go + routes_queens_claude_code.go + routes_queens_mail.go"
+    definition: "internal/server/routes_queens_registration.go:RegisterQueenRoutes + internal/server/routesqueens/routes_queens.go:RegisterRoutes + routes_queens_tools.go + routes_queens_claude_code.go + routes_queens_mail.go"
     guarantee: "queen 档案、人格、头像、工具 allowlist、会话绑定与 queen 间信件；列表响应带 profiles/queens 键，单对象按 profile/overview 返回。"
     failure_behavior: "未知 queen 404；非法 profile 400；删除/恢复是软删除标记，重复操作幂等。"
     compatibility: "additive"

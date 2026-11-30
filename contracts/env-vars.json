@@ -1972,7 +1972,7 @@
           },
           {
             "file": "go_hive/go-hive/internal/cli/loader.go",
-            "line": 1035,
+            "line": 969,
             "symbol": "runtimeOwnerPID",
             "parse": "string",
             "snippet": "owner := os.Getenv(\"HIVE_DESKTOP_PARENT_PID\")",
@@ -1984,7 +1984,7 @@
         "writes": [
           {
             "file": "go_hive/go-hive/internal/cli/loader.go",
-            "line": 1038,
+            "line": 972,
             "scope": "runtime"
           }
         ],
@@ -2057,7 +2057,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/cli/loader.go",
-            "line": 281,
+            "line": 280,
             "symbol": "defaultServe",
             "parse": "string",
             "snippet": "if requiresDesktopToken(host) && strings.TrimSpace(os.Getenv(\"HIVE_DESKTOP_TOKEN\")) == \"\" {",
@@ -2065,7 +2065,7 @@
           },
           {
             "file": "go_hive/go-hive/internal/server/app.go",
-            "line": 39,
+            "line": 40,
             "symbol": null,
             "parse": "string",
             "snippet": "var desktopTokenFromEnv = os.Getenv(\"HIVE_DESKTOP_TOKEN\")",
@@ -4508,7 +4508,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/app.go",
-            "line": 620,
+            "line": 651,
             "symbol": "requestExecutorMax",
             "parse": "string",
             "snippet": "if value := os.Getenv(\"HIVE_REQUEST_EXECUTOR_MAX\"); value != \"\" {",
@@ -4967,7 +4967,7 @@
         "writes": [
           {
             "file": "go_hive/go-hive/internal/cli/loader.go",
-            "line": 286,
+            "line": 285,
             "scope": "runtime"
           }
         ],

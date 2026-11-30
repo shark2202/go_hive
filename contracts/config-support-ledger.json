@@ -25,7 +25,7 @@
           "contains": "provider, err := queenAwareChatProvider(home, model, queenID)"
         },
         {
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "file": "go_hive/go-hive/internal/server/routes_queens_registration.go",
           "contains": "func applyQueenModelSection("
         },
         {

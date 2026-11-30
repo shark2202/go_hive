@@ -15731,7 +15731,7 @@
     },
     "/api/queen/create": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1068.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1029.",
         "operationId": "postApiQueenCreate",
         "responses": {
           "default": {
@@ -15746,12 +15746,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1068"
+        "x-source": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1029"
       }
     },
     "/api/queen/initialize-preferences": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1071.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1032.",
         "operationId": "postApiQueenInitializePreferences",
         "responses": {
           "default": {
@@ -15766,12 +15766,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1071"
+        "x-source": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1032"
       }
     },
     "/api/queen/profiles": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1062.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1023.",
         "operationId": "getApiQueenProfiles",
         "responses": {
           "200": {
@@ -16001,12 +16001,12 @@
         "x-snapshot-endpoints": [
           "queen_profiles"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1062"
+        "x-source": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1023"
       }
     },
     "/api/queen/removed": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1065.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1026.",
         "operationId": "getApiQueenRemoved",
         "responses": {
           "200": {
@@ -16038,12 +16038,12 @@
         "x-snapshot-endpoints": [
           "queen_removed"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1065"
+        "x-source": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1026"
       }
     },
     "/api/queen/{queen_id}/avatar": {
       "delete": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1118.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens_registration.go:207.",
         "operationId": "deleteApiQueenByQueenIdAvatar",
         "parameters": [
           {
@@ -16069,10 +16069,10 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1118"
+        "x-source": "go_hive/go-hive/internal/server/routes_queens_registration.go:207"
       },
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1115.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens_registration.go:204.",
         "operationId": "getApiQueenByQueenIdAvatar",
         "parameters": [
           {
@@ -16115,10 +16115,10 @@
         "x-snapshot-endpoints": [
           "queen_avatar_missing"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1115"
+        "x-source": "go_hive/go-hive/internal/server/routes_queens_registration.go:204"
       },
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1112.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens_registration.go:201.",
         "operationId": "postApiQueenByQueenIdAvatar",
         "parameters": [
           {
@@ -16144,12 +16144,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1112"
+        "x-source": "go_hive/go-hive/internal/server/routes_queens_registration.go:201"
       }
     },
     "/api/queen/{queen_id}/llm": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1097.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1049.",
         "operationId": "getApiQueenByQueenIdLlm",
         "parameters": [
           {
@@ -16194,10 +16194,10 @@
         "x-snapshot-endpoints": [
           "queen_llm"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1097"
+        "x-source": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1049"
       },
       "put": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1100.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1052.",
         "operationId": "putApiQueenByQueenIdLlm",
         "parameters": [
           {
@@ -16223,12 +16223,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1100"
+        "x-source": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1052"
       }
     },
     "/api/queen/{queen_id}/overview": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1109.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1061.",
         "operationId": "getApiQueenByQueenIdOverview",
         "parameters": [
           {
@@ -16300,12 +16300,12 @@
           "queen_overview",
           "queen_overview_missing"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1109"
+        "x-source": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1061"
       }
     },
     "/api/queen/{queen_id}/persona": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1103.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1055.",
         "operationId": "getApiQueenByQueenIdPersona",
         "parameters": [
           {
@@ -16381,10 +16381,10 @@
         "x-snapshot-endpoints": [
           "queen_persona"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1103"
+        "x-source": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1055"
       },
       "put": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1106.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1058.",
         "operationId": "putApiQueenByQueenIdPersona",
         "parameters": [
           {
@@ -16410,12 +16410,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1106"
+        "x-source": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1058"
       }
     },
     "/api/queen/{queen_id}/profile": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1091.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1043.",
         "operationId": "getApiQueenByQueenIdProfile",
         "parameters": [
           {
@@ -16484,10 +16484,10 @@
         "x-snapshot-endpoints": [
           "queen_profile"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1091"
+        "x-source": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1043"
       },
       "patch": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1094.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1046.",
         "operationId": "patchApiQueenByQueenIdProfile",
         "parameters": [
           {
@@ -16513,12 +16513,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1094"
+        "x-source": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1046"
       }
     },
     "/api/queen/{queen_id}/remove": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1083.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1035.",
         "operationId": "postApiQueenByQueenIdRemove",
         "parameters": [
           {
@@ -16544,12 +16544,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1083"
+        "x-source": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1035"
       }
     },
     "/api/queen/{queen_id}/restore": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1087.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1039.",
         "operationId": "postApiQueenByQueenIdRestore",
         "parameters": [
           {
@@ -16575,12 +16575,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1087"
+        "x-source": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:1039"
       }
     },
     "/api/queen/{queen_id}/session": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1074.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens_registration.go:192.",
         "operationId": "postApiQueenByQueenIdSession",
         "parameters": [
           {
@@ -16606,12 +16606,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1074"
+        "x-source": "go_hive/go-hive/internal/server/routes_queens_registration.go:192"
       }
     },
     "/api/queen/{queen_id}/session/new": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1080.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens_registration.go:198.",
         "operationId": "postApiQueenByQueenIdSessionNew",
         "parameters": [
           {
@@ -16637,12 +16637,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1080"
+        "x-source": "go_hive/go-hive/internal/server/routes_queens_registration.go:198"
       }
     },
     "/api/queen/{queen_id}/session/select": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens.go:1077.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens_registration.go:195.",
         "operationId": "postApiQueenByQueenIdSessionSelect",
         "parameters": [
           {
@@ -16668,7 +16668,7 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_queens.go:1077"
+        "x-source": "go_hive/go-hive/internal/server/routes_queens_registration.go:195"
       }
     },
     "/api/queen/{queen_id}/skills": {
@@ -29992,7 +29992,7 @@
     "sources": [
       {
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "0b47230bd3e667e9e2fc834a7d04e71125328a114febc30e593e510894d508f5"
+        "sha256": "21aaacb2394f73a134ebb45b5c9c9db3c2e880a77a3e90db4c057ec41bf7836b"
       },
       {
         "path": "go_hive/contracts/api-responses/index.json",

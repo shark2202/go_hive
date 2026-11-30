@@ -26,14 +26,14 @@
       {
         "id": "artifact:c12-module-inventory",
         "path": "contracts/module-inventory.json",
-        "sha256": "1affe44c9ae699ce8ec1a64fa0d45066d2878bd030d6e83e2d47ed0e098e22d8",
-        "bytes": 241948
+        "sha256": "83785a234c4b9c32745bfb8ce1bdf3ccabb59cac6702737cb90366a5f0a9519b",
+        "bytes": 242104
       },
       {
         "id": "artifact:api-routes",
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "0b47230bd3e667e9e2fc834a7d04e71125328a114febc30e593e510894d508f5",
-        "bytes": 135152
+        "sha256": "21aaacb2394f73a134ebb45b5c9c9db3c2e880a77a3e90db4c057ec41bf7836b",
+        "bytes": 135393
       },
       {
         "id": "artifact:cli-surface",
@@ -44,14 +44,14 @@
       {
         "id": "artifact:env-vars",
         "path": "go_hive/contracts/env-vars.json",
-        "sha256": "2e26b39fdec372065ea41cc5e8754584478fda00670d6a07f47df4328c3e5200",
-        "bytes": 193110
+        "sha256": "116146252a09e5d925350e6007403e19443555c615db6584a1a96bb4b658259c",
+        "bytes": 193108
       },
       {
         "id": "artifact:config-keys",
         "path": "go_hive/contracts/config-keys.json",
-        "sha256": "31a490de84e0f2bc53292080b07130759eff7163e6b376b0bcee90e6a3388e5d",
-        "bytes": 148807
+        "sha256": "9ef6e976339946046a60616102861b836d6e5ace1ca539cdb7212d02c79fc1c6",
+        "bytes": 148886
       },
       {
         "id": "artifact:tool-definitions",
@@ -283,8 +283,8 @@
         {
           "python_path": "core/framework/cloud_sync_hooks.py",
           "status": "partial",
-          "go_counterpart": "go_hive/go-hive/internal/server/routes_queens.go",
-          "basis": "go_hive/go-hive/internal/server/routes_queens.go:52 SchedulePush 注记（mirrors framework.cloud_sync_hooks.schedule_push）/ :83 带 nil 检查的调用点; python: core/framework/cloud_sync_hooks.py:20 def schedule_push; platform_diff（w174 复核）: schedule_push 先 from framework.cloud_sync import _cloud_config，本检出无 core/framework/cloud_sync.py，ImportError 被 except Exception 吞掉即 return——上游每个调用点在本检出都是空转；Go 生产装配留 nil 钩子与之同形（本地写完成、无推送、无报错）",
+          "go_counterpart": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "basis": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:52 SchedulePush 注记（mirrors framework.cloud_sync_hooks.schedule_push）/ :83 带 nil 检查的调用点; python: core/framework/cloud_sync_hooks.py:20 def schedule_push; platform_diff（w174 复核）: schedule_push 先 from framework.cloud_sync import _cloud_config，本检出无 core/framework/cloud_sync.py，ImportError 被 except Exception 吞掉即 return——上游每个调用点在本检出都是空转；Go 生产装配留 nil 钩子与之同形（本地写完成、无推送、无报错）",
           "evidence": "go_hive/go-hive/internal/server/routes_queens_test.go; go_hive/go-hive/internal/server/routes_memories_sync_test.go::TestMemoryPushProductionWiringMatchesUpstreamNoOp"
         },
         {
@@ -789,8 +789,8 @@
         {
           "python_path": "core/framework/agents/queen/queen_profiles.py",
           "status": "ported",
-          "go_counterpart": "go_hive/go-hive/internal/server/routes_queens.go",
-          "basis": "go_hive/go-hive/internal/server/routes_queens.go:4 // Parity: framework/agents/queen/queen_profiles.py; caller go_hive/go-hive/internal/server/app.go:318",
+          "go_counterpart": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "basis": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:4 // Parity: framework/agents/queen/queen_profiles.py; caller go_hive/go-hive/internal/server/app.go:318",
           "evidence": "go_hive/go-hive/internal/server/routes_queens_test.go"
         },
         {
@@ -3123,8 +3123,8 @@
         {
           "python_path": "core/framework/server/routes_queens.py",
           "status": "ported",
-          "go_counterpart": "go_hive/go-hive/internal/server/routes_queens.go",
-          "basis": "go_hive/go-hive/internal/server/routes_queens.go:3 // Parity: framework/server/routes_queens.py::register_routes; caller go_hive/go-hive/internal/server/app.go:318",
+          "go_counterpart": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "basis": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:3 // Parity: framework/server/routes_queens.py::register_routes; caller go_hive/go-hive/internal/server/app.go:318",
           "evidence": "go_hive/go-hive/internal/server/routes_queens_test.go"
         },
         {
@@ -5044,15 +5044,15 @@
       "id": "artifact:c12-module-inventory",
       "kind": "artifact",
       "path": "contracts/module-inventory.json",
-      "sha256": "1affe44c9ae699ce8ec1a64fa0d45066d2878bd030d6e83e2d47ed0e098e22d8",
-      "bytes": 241948
+      "sha256": "83785a234c4b9c32745bfb8ce1bdf3ccabb59cac6702737cb90366a5f0a9519b",
+      "bytes": 242104
     },
     {
       "id": "artifact:api-routes",
       "kind": "artifact",
       "path": "go_hive/contracts/api-routes.json",
-      "sha256": "0b47230bd3e667e9e2fc834a7d04e71125328a114febc30e593e510894d508f5",
-      "bytes": 135152
+      "sha256": "21aaacb2394f73a134ebb45b5c9c9db3c2e880a77a3e90db4c057ec41bf7836b",
+      "bytes": 135393
     },
     {
       "id": "artifact:cli-surface",
@@ -5065,15 +5065,15 @@
       "id": "artifact:env-vars",
       "kind": "artifact",
       "path": "go_hive/contracts/env-vars.json",
-      "sha256": "2e26b39fdec372065ea41cc5e8754584478fda00670d6a07f47df4328c3e5200",
-      "bytes": 193110
+      "sha256": "116146252a09e5d925350e6007403e19443555c615db6584a1a96bb4b658259c",
+      "bytes": 193108
     },
     {
       "id": "artifact:config-keys",
       "kind": "artifact",
       "path": "go_hive/contracts/config-keys.json",
-      "sha256": "31a490de84e0f2bc53292080b07130759eff7163e6b376b0bcee90e6a3388e5d",
-      "bytes": 148807
+      "sha256": "9ef6e976339946046a60616102861b836d6e5ace1ca539cdb7212d02c79fc1c6",
+      "bytes": 148886
     },
     {
       "id": "artifact:tool-definitions",
@@ -5578,7 +5578,7 @@
       "source": "artifact:c12-module-inventory",
       "selector": "files[python_path=core/framework/agents/queen/queen_profiles.py]",
       "status": "ported",
-      "go_counterpart": "go_hive/go-hive/internal/server/routes_queens.go"
+      "go_counterpart": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go"
     },
     {
       "id": "c12:core/framework/agents/queen/queen_tools_config.py",
@@ -5674,7 +5674,7 @@
       "source": "artifact:c12-module-inventory",
       "selector": "files[python_path=core/framework/cloud_sync_hooks.py]",
       "status": "partial",
-      "go_counterpart": "go_hive/go-hive/internal/server/routes_queens.go"
+      "go_counterpart": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go"
     },
     {
       "id": "c12:core/framework/config.py",
@@ -6826,7 +6826,7 @@
       "source": "artifact:c12-module-inventory",
       "selector": "files[python_path=core/framework/server/routes_queens.py]",
       "status": "ported",
-      "go_counterpart": "go_hive/go-hive/internal/server/routes_queens.go"
+      "go_counterpart": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go"
     },
     {
       "id": "c12:core/framework/server/routes_sentinel.py",

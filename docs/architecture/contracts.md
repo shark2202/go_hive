@@ -1,6 +1,6 @@
 # 接口与契约（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `594d56b5b7a5`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `b69c2959b543`
 > 契约是模块之间「靠什么约束交互」的清单：谁提供、谁消费、定义在哪、保证什么、失败怎么表现、变更属于加法还是破坏、由什么机制强制。
 > `providers` / `consumers` 里的 `ext:` 前缀表示外部消费面（前端、运维、MCP server、外部调用方），不是仓库内的包。
 
@@ -191,7 +191,7 @@
 
 #### `http.queens`
 
-- **定义**：`internal/server/routes_queens.go:RegisterQueenRoutes + routes_queens_tools.go + routes_queens_claude_code.go + routes_queens_mail.go`
+- **定义**：`internal/server/routes_queens_registration.go:RegisterQueenRoutes + internal/server/routesqueens/routes_queens.go:RegisterRoutes + routes_queens_tools.go + routes_queens_claude_code.go + routes_queens_mail.go`
 - **提供方**：`internal/server`
 - **消费方**：`ext:frontend`
 - **保证**：queen 档案、人格、头像、工具 allowlist、会话绑定与 queen 间信件；列表响应带 profiles/queens 键，单对象按 profile/overview 返回。
@@ -565,25 +565,25 @@
 | PATCH | `/api/prompts/{prompt_id}` | `handleUpdatePrompt` | `internal/server/routes_prompts_extra.go:56` |
 | POST | `/api/queen-mail/letters` | `handleQueenMailLetter` | `internal/server/routes_queens_mail.go:100` |
 | GET | `/api/queen-mail/queens` | `handleQueenMailQueens` | `internal/server/routes_queens_mail.go:97` |
-| POST | `/api/queen/create` | `handleQueenCreate` | `internal/server/routes_queens.go:1068` |
-| POST | `/api/queen/initialize-preferences` | `handleQueenInitializePreferences` | `internal/server/routes_queens.go:1071` |
-| GET | `/api/queen/profiles` | `handleQueenListProfiles` | `internal/server/routes_queens.go:1062` |
-| GET | `/api/queen/removed` | `handleQueenListRemoved` | `internal/server/routes_queens.go:1065` |
-| DELETE | `/api/queen/{queen_id}/avatar` | `handleQueenDeleteAvatar` | `internal/server/routes_queens.go:1118` |
-| GET | `/api/queen/{queen_id}/avatar` | `handleQueenGetAvatar` | `internal/server/routes_queens.go:1115` |
-| POST | `/api/queen/{queen_id}/avatar` | `handleQueenUploadAvatar` | `internal/server/routes_queens.go:1112` |
-| GET | `/api/queen/{queen_id}/llm` | `handleQueenGetLLM` | `internal/server/routes_queens.go:1097` |
-| PUT | `/api/queen/{queen_id}/llm` | `handleQueenPutLLM` | `internal/server/routes_queens.go:1100` |
-| GET | `/api/queen/{queen_id}/overview` | `handleQueenOverview` | `internal/server/routes_queens.go:1109` |
-| GET | `/api/queen/{queen_id}/persona` | `handleQueenGetPersona` | `internal/server/routes_queens.go:1103` |
-| PUT | `/api/queen/{queen_id}/persona` | `handleQueenPutPersona` | `internal/server/routes_queens.go:1106` |
-| GET | `/api/queen/{queen_id}/profile` | `handleQueenGetProfile` | `internal/server/routes_queens.go:1091` |
-| PATCH | `/api/queen/{queen_id}/profile` | `handleQueenUpdateProfile` | `internal/server/routes_queens.go:1094` |
-| POST | `/api/queen/{queen_id}/remove` | `handleQueenGetProfile` | `internal/server/routes_queens.go:1083` |
-| POST | `/api/queen/{queen_id}/restore` | `handleQueenGetProfile` | `internal/server/routes_queens.go:1087` |
-| POST | `/api/queen/{queen_id}/session` | `handleQueenSession` | `internal/server/routes_queens.go:1074` |
-| POST | `/api/queen/{queen_id}/session/new` | `handleQueenNewSession` | `internal/server/routes_queens.go:1080` |
-| POST | `/api/queen/{queen_id}/session/select` | `handleQueenSelectSession` | `internal/server/routes_queens.go:1077` |
+| POST | `/api/queen/create` | `handleQueenCreate` | `internal/server/routesqueens/routes_queens.go:1029` |
+| POST | `/api/queen/initialize-preferences` | `handleQueenInitializePreferences` | `internal/server/routesqueens/routes_queens.go:1032` |
+| GET | `/api/queen/profiles` | `handleQueenListProfiles` | `internal/server/routesqueens/routes_queens.go:1023` |
+| GET | `/api/queen/removed` | `handleQueenListRemoved` | `internal/server/routesqueens/routes_queens.go:1026` |
+| DELETE | `/api/queen/{queen_id}/avatar` | `handleQueenDeleteAvatar` | `internal/server/routes_queens_registration.go:207` |
+| GET | `/api/queen/{queen_id}/avatar` | `handleQueenGetAvatar` | `internal/server/routes_queens_registration.go:204` |
+| POST | `/api/queen/{queen_id}/avatar` | `handleQueenUploadAvatar` | `internal/server/routes_queens_registration.go:201` |
+| GET | `/api/queen/{queen_id}/llm` | `handleQueenGetLLM` | `internal/server/routesqueens/routes_queens.go:1049` |
+| PUT | `/api/queen/{queen_id}/llm` | `handleQueenPutLLM` | `internal/server/routesqueens/routes_queens.go:1052` |
+| GET | `/api/queen/{queen_id}/overview` | `handleQueenOverview` | `internal/server/routesqueens/routes_queens.go:1061` |
+| GET | `/api/queen/{queen_id}/persona` | `handleQueenGetPersona` | `internal/server/routesqueens/routes_queens.go:1055` |
+| PUT | `/api/queen/{queen_id}/persona` | `handleQueenPutPersona` | `internal/server/routesqueens/routes_queens.go:1058` |
+| GET | `/api/queen/{queen_id}/profile` | `handleQueenGetProfile` | `internal/server/routesqueens/routes_queens.go:1043` |
+| PATCH | `/api/queen/{queen_id}/profile` | `handleQueenUpdateProfile` | `internal/server/routesqueens/routes_queens.go:1046` |
+| POST | `/api/queen/{queen_id}/remove` | `handleQueenGetProfile` | `internal/server/routesqueens/routes_queens.go:1035` |
+| POST | `/api/queen/{queen_id}/restore` | `handleQueenGetProfile` | `internal/server/routesqueens/routes_queens.go:1039` |
+| POST | `/api/queen/{queen_id}/session` | `handleQueenSession` | `internal/server/routes_queens_registration.go:192` |
+| POST | `/api/queen/{queen_id}/session/new` | `handleQueenNewSession` | `internal/server/routes_queens_registration.go:198` |
+| POST | `/api/queen/{queen_id}/session/select` | `handleQueenSelectSession` | `internal/server/routes_queens_registration.go:195` |
 | GET | `/api/queen/{queen_id}/skills` | `deps.handleListQueenSkills` | `internal/server/routesskills/routes_skills.go:82` |
 | POST | `/api/queen/{queen_id}/skills` | `deps.handleCreateQueenSkill` | `internal/server/routesskills/routes_skills.go:83` |
 | POST | `/api/queen/{queen_id}/skills/reload` | `deps.handleReloadQueenSkills` | `internal/server/routesskills/routes_skills.go:89` |

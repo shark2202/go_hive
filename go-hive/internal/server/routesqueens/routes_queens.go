@@ -1,4 +1,7 @@
-package server
+// Package routesqueens serves the queen profile, persona, model and overview
+// routes. It depends on routeutil and the Deps callback seams, never on the
+// parent server package.
+package routesqueens
 
 // Parity: framework/server/routes_queens.py::register_routes
 // Parity: framework/agents/queen/queen_profiles.py
@@ -18,47 +21,43 @@ import (
 	"strings"
 	"time"
 
+	"github.com/shark2202/go_hive/go-hive/internal/hiveconf"
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
-	"github.com/shark2202/go_hive/go-hive/internal/llm"
 	"github.com/shark2202/go_hive/go-hive/internal/memory"
 	"github.com/shark2202/go_hive/go-hive/internal/queen"
+	"github.com/shark2202/go_hive/go-hive/internal/server/routeutil"
 	"gopkg.in/yaml.v3"
 )
 
-// QueenSessionCreateParams is the keyword set routes_queens forwards to
-// SessionManager.create_session. Nil pointers mirror Python's None; the
-// fields are `any` because the Python handlers pass request-body values
-// through without coercing them.
-type QueenSessionCreateParams struct {
-	ColonyID        *string
-	QueenResumeFrom *string
-	InitialPrompt   any
-	QueenName       *string
-	InitialPhase    any
-	CRMSetup        bool
+// SessionRef is the live-session projection the model route reads. Handle
+// carries the composition root's session value so its ApplyQueenModel callback
+// can act on the real session without this package importing the server type.
+type SessionRef struct {
+	ID        string
+	QueenName string
+	Handle    any
 }
 
-// QueenRouteDeps wires the queen identity/session routes to the runtime.
-// Everything that would start a queen, swap a provider or refresh a system
-// prompt lives behind a hook: the route owns body validation and the
-// status/JSON contract, the hook owns orchestration — the same split the
-// session routes use.
-type QueenRouteDeps struct {
-	Home    hivehome.Home
-	Manager *SessionManager
+// Deps carries the seams the queen profile routes need. Home drives the
+// on-disk layout; the callbacks project live sessions, configuration writes
+// and identity refreshes so this package never imports the server assembly
+// package. A nil callback leaves the corresponding path at its non-live
+// fallback.
+type Deps struct {
+	Home hivehome.Home
 
-	CreateSession func(QueenSessionCreateParams) (*Session, error)
-	StopSession   func(sessionID string) error
+	// ListSessions returns the live sessions as narrow projections; nil means
+	// no live session store is wired.
+	ListSessions func() []SessionRef
+	// ApplyQueenModel mirrors queen_models.apply for one live session. A nil
+	// callback leaves matching sessions unswitched.
+	ApplyQueenModel func(session SessionRef, queenID string, defaultModel string) bool
 
 	// SchedulePush mirrors framework.cloud_sync_hooks.schedule_push(kind, key).
 	SchedulePush func(kind, key string)
 	// ValidateProviderKey mirrors routes_config._validate_provider_key and
 	// returns (valid, message).
 	ValidateProviderKey func(provider, apiKey, apiBase, model string) (bool, string)
-	// ApplyQueenModel mirrors queen_models.apply: reconfigure a live
-	// session's provider for the queen's queen_llm section (or back to the
-	// main model). Reports whether the session was switched.
-	ApplyQueenModel func(session *Session, queenID string, defaultModel string) bool
 	// RefreshQueenIdentity re-materializes the identity prompt of every live
 	// session of the queen after a profile edit.
 	RefreshQueenIdentity func(queenID string, profile map[string]any)
@@ -68,58 +67,69 @@ type QueenRouteDeps struct {
 	DefaultModel func() string
 	// Now overrides the clock (snapshot names, overview timestamps).
 	Now func() time.Time
+	// WriteConfig persists configuration.json through the composition root's
+	// locked writer. Nil makes a model save fail closed with 500.
+	WriteConfig func(home hivehome.Home, config map[string]any) error
 }
 
-func (deps QueenRouteDeps) queensDir() string {
+func (deps Deps) queensDir() string {
 	return deps.Home.QueensDir()
 }
 
-func (deps QueenRouteDeps) now() time.Time {
+func (deps Deps) now() time.Time {
 	if deps.Now != nil {
 		return deps.Now()
 	}
 	return time.Now()
 }
 
-func (deps QueenRouteDeps) schedulePush(kind, key string) {
+func (deps Deps) schedulePush(kind, key string) {
 	if deps.SchedulePush != nil {
 		deps.SchedulePush(kind, key)
 	}
 }
 
-func (deps QueenRouteDeps) memoryDir(queenID string) string {
+func (deps Deps) memoryDir(queenID string) string {
 	if deps.MemoryDir != nil {
 		return deps.MemoryDir(queenID)
 	}
 	return memory.QueenMemoryDir(deps.Home.Root, queenID)
 }
 
-func (deps QueenRouteDeps) defaultModel() string {
+func (deps Deps) defaultModel() string {
 	if deps.DefaultModel != nil {
 		return deps.DefaultModel()
 	}
 	return ""
 }
 
-// queenProfileError maps the profile loader's failure modes onto the route
+func (deps Deps) writeConfig(config map[string]any) error {
+	if deps.WriteConfig == nil {
+		return errors.New("configuration writer is not wired")
+	}
+	return deps.WriteConfig(deps.Home, config)
+}
+
+// ProfileError maps the profile loader's failure modes onto the route
 // contract: a missing profile is a 404, every other read failure a 500.
-func queenProfileError(w http.ResponseWriter, err error) {
+func ProfileError(w http.ResponseWriter, err error) {
 	var notFound *queen.ProfileNotFoundError
 	if errors.As(err, &notFound) {
-		writeJSON(w, http.StatusNotFound, map[string]any{"error": "Queen '" + notFound.ID + "' not found"})
+		routeutil.WriteJSON(w, http.StatusNotFound, map[string]any{"error": "Queen '" + notFound.ID + "' not found"})
 		return
 	}
-	writeJSON(w, http.StatusInternalServerError, map[string]any{"error": internalServerError})
+	routeutil.WriteJSON(w, http.StatusInternalServerError, map[string]any{"error": routeutil.InternalServerError})
 }
 
-func queenNotFound(w http.ResponseWriter, queenID string) {
-	writeJSON(w, http.StatusNotFound, map[string]any{"error": "Queen '" + queenID + "' not found"})
+// NotFound writes the route contract's unknown-queen 404 envelope.
+func NotFound(w http.ResponseWriter, queenID string) {
+	routeutil.WriteJSON(w, http.StatusNotFound, map[string]any{"error": "Queen '" + queenID + "' not found"})
 }
 
-// queenLoadProfile is the routes' load_queen_profile: the default profile is
+// LoadProfile is the routes' load_queen_profile: the default profile is
 // materialized lazily, so only an unknown id is a 404.
-func queenLoadProfile(deps QueenRouteDeps, queenID string) (map[string]any, error) {
-	profile, err := queen.LoadQueenProfile(deps.queensDir(), queenID)
+func LoadProfile(queensDir, queenID string) (map[string]any, error) {
+	profile, err := queen.LoadQueenProfile(queensDir, queenID)
 	if err != nil {
 		return nil, err
 	}
@@ -127,32 +137,32 @@ func queenLoadProfile(deps QueenRouteDeps, queenID string) (map[string]any, erro
 }
 
 // Parity: framework/server/routes_queens.py::handle_list_profiles
-func handleQueenListProfiles(w http.ResponseWriter, deps QueenRouteDeps) {
+func handleQueenListProfiles(w http.ResponseWriter, deps Deps) {
 	queen.EnsureDefaultQueens()
 	queens := queen.ListQueens(deps.queensDir())
 	if queens == nil {
 		queens = []map[string]any{}
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"queens": queens})
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{"queens": queens})
 }
 
 // Parity: framework/server/routes_queens.py::handle_list_removed
-func handleQueenListRemoved(w http.ResponseWriter, deps QueenRouteDeps) {
+func handleQueenListRemoved(w http.ResponseWriter, deps Deps) {
 	queens := queen.ListRemovedQueens(deps.queensDir())
 	if queens == nil {
 		queens = []map[string]any{}
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"queens": queens})
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{"queens": queens})
 }
 
 // Parity: framework/server/routes_queens.py::_set_removed
-func queenSetRemoved(deps QueenRouteDeps, queenID string, removed bool) (int, map[string]any) {
+func queenSetRemoved(deps Deps, queenID string, removed bool) (int, map[string]any) {
 	if err := setQueenRemoved(deps.queensDir(), queenID, removed); err != nil {
 		var notFound *queen.ProfileNotFoundError
 		if errors.As(err, &notFound) {
 			return http.StatusNotFound, map[string]any{"error": "Queen '" + queenID + "' not found"}
 		}
-		return http.StatusInternalServerError, map[string]any{"error": internalServerError}
+		return http.StatusInternalServerError, map[string]any{"error": routeutil.InternalServerError}
 	}
 	return http.StatusOK, map[string]any{"queen_id": queenID, "removed": removed}
 }
@@ -195,12 +205,12 @@ func setQueenRemoved(queensDir, queenID string, removed bool) error {
 		return err
 	}
 	encoded = append(encoded, '\n')
-	return queenAtomicWrite(catalogPath, string(encoded))
+	return AtomicWrite(catalogPath, string(encoded))
 }
 
-// queenAtomicWrite mirrors queen_profiles._atomic_write_text: tempfile in the
+// AtomicWrite mirrors queen_profiles._atomic_write_text: tempfile in the
 // same directory plus os.replace, so readers never see a half-written file.
-func queenAtomicWrite(path, data string) error {
+func AtomicWrite(path, data string) error {
 	dir := filepath.Dir(path)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
@@ -226,27 +236,27 @@ func queenAtomicWrite(path, data string) error {
 }
 
 // Parity: framework/server/routes_queens.py::handle_create_queen
-func handleQueenCreate(w http.ResponseWriter, r *http.Request, deps QueenRouteDeps) {
+func handleQueenCreate(w http.ResponseWriter, r *http.Request, deps Deps) {
 	var body map[string]any
-	if !queenDecodeObject(w, r, "Invalid JSON body", "Body must be an object", &body) {
+	if !DecodeObject(w, r, "Invalid JSON body", "Body must be an object", &body) {
 		return
 	}
 	entry, status, message := createQueenProfile(deps.queensDir(),
-		queenStr(body["name"]),
-		queenStr(body["title"]),
-		queenStr(body["persona"]),
-		queenStr(body["queen_id"]),
+		Str(body["name"]),
+		Str(body["title"]),
+		Str(body["persona"]),
+		Str(body["queen_id"]),
 	)
 	if status != http.StatusCreated {
 		if status == http.StatusConflict {
-			writeJSON(w, status, map[string]any{"error": "queen id already exists: " + message})
+			routeutil.WriteJSON(w, status, map[string]any{"error": "queen id already exists: " + message})
 			return
 		}
-		writeJSON(w, status, map[string]any{"error": message})
+		routeutil.WriteJSON(w, status, map[string]any{"error": message})
 		return
 	}
 	deps.schedulePush("queen_profile", entry["id"].(string))
-	writeJSON(w, http.StatusCreated, map[string]any{"queen": entry})
+	routeutil.WriteJSON(w, http.StatusCreated, map[string]any{"queen": entry})
 }
 
 // Parity: framework/agents/queen/queen_profiles.py::create_queen_profile
@@ -274,10 +284,10 @@ func createQueenProfile(queensDir, name, title, persona, queenID string) (map[st
 	}
 	encoded, err := marshalQueenYAML(profile)
 	if err != nil {
-		return nil, http.StatusInternalServerError, internalServerError
+		return nil, http.StatusInternalServerError, routeutil.InternalServerError
 	}
-	if err := queenAtomicWrite(filepath.Join(queensDir, qid, "profile.yaml"), string(encoded)); err != nil {
-		return nil, http.StatusInternalServerError, internalServerError
+	if err := AtomicWrite(filepath.Join(queensDir, qid, "profile.yaml"), string(encoded)); err != nil {
+		return nil, http.StatusInternalServerError, routeutil.InternalServerError
 	}
 	return map[string]any{
 		"id":         qid,
@@ -356,7 +366,7 @@ func transformQueenProfileForAPI(profile map[string]any) map[string]any {
 			result["experience"] = []any{map[string]any{"role": role, "details": details}}
 		}
 	}
-	if skills, ok := profile["skills"]; ok && pyTruthy(skills) {
+	if skills, ok := profile["skills"]; ok && routeutil.PyTruthy(skills) {
 		result["skills"] = skills
 	}
 	if world, ok := profile["world_lore"].(map[string]any); ok {
@@ -364,7 +374,7 @@ func transformQueenProfileForAPI(profile map[string]any) map[string]any {
 			result["signature_achievement"] = strings.TrimSpace(habitat + ". " + mapString(world, "lexicon"))
 		}
 	}
-	if portrait, ok := profile["portrait"]; ok && pyTruthy(portrait) {
+	if portrait, ok := profile["portrait"]; ok && routeutil.PyTruthy(portrait) {
 		result["portrait"] = portrait
 	}
 	return result
@@ -400,35 +410,35 @@ func reverseTransformQueenProfile(body map[string]any) map[string]any {
 }
 
 // Parity: framework/server/routes_queens.py::handle_get_profile
-func handleQueenGetProfile(w http.ResponseWriter, r *http.Request, deps QueenRouteDeps) {
+func handleQueenGetProfile(w http.ResponseWriter, r *http.Request, deps Deps) {
 	queenID := r.PathValue("queen_id")
 	queen.EnsureDefaultQueens()
-	profile, err := queenLoadProfile(deps, queenID)
+	profile, err := LoadProfile(deps.queensDir(), queenID)
 	if err != nil {
-		queenProfileError(w, err)
+		ProfileError(w, err)
 		return
 	}
 	body := transformQueenProfileForAPI(profile)
 	body["id"] = queenID
 	body["has_avatar"] = queen.QueenHasAvatar(deps.queensDir(), queenID)
-	writeJSON(w, http.StatusOK, body)
+	routeutil.WriteJSON(w, http.StatusOK, body)
 }
 
 // Parity: framework/server/routes_queens.py::handle_update_profile
-func handleQueenUpdateProfile(w http.ResponseWriter, r *http.Request, deps QueenRouteDeps) {
+func handleQueenUpdateProfile(w http.ResponseWriter, r *http.Request, deps Deps) {
 	queenID := r.PathValue("queen_id")
 	var body map[string]any
-	if !queenDecodeObject(w, r, "Invalid JSON body", "Body must be a JSON object", &body) {
+	if !DecodeObject(w, r, "Invalid JSON body", "Body must be a JSON object", &body) {
 		return
 	}
 	updates := reverseTransformQueenProfile(body)
 	if len(updates) == 0 {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "No valid fields to update"})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "No valid fields to update"})
 		return
 	}
 	updated, err := updateQueenProfile(deps.queensDir(), queenID, updates)
 	if err != nil {
-		queenProfileError(w, err)
+		ProfileError(w, err)
 		return
 	}
 	deps.schedulePush("queen_profile", queenID)
@@ -438,7 +448,7 @@ func handleQueenUpdateProfile(w http.ResponseWriter, r *http.Request, deps Queen
 	result := transformQueenProfileForAPI(updated)
 	result["id"] = queenID
 	result["has_avatar"] = queen.QueenHasAvatar(deps.queensDir(), queenID)
-	writeJSON(w, http.StatusOK, result)
+	routeutil.WriteJSON(w, http.StatusOK, result)
 }
 
 // Parity: framework/agents/queen/queen_profiles.py::update_queen_profile
@@ -458,18 +468,20 @@ func updateQueenProfile(queensDir, queenID string, updates map[string]any) (map[
 		}
 		profile[key] = value
 	}
-	if err := writeQueenProfileYAML(filepath.Join(queensDir, queenID, "profile.yaml"), profile); err != nil {
+	if err := WriteProfileYAML(filepath.Join(queensDir, queenID, "profile.yaml"), profile); err != nil {
 		return nil, err
 	}
 	return profile, nil
 }
 
-func writeQueenProfileYAML(path string, profile map[string]any) error {
+// WriteProfileYAML renders a tidied queen profile with yaml.safe_dump's
+// two-space indentation and writes it atomically.
+func WriteProfileYAML(path string, profile map[string]any) error {
 	encoded, err := marshalQueenYAML(tidyProfileValue(profile))
 	if err != nil {
 		return err
 	}
-	return queenAtomicWrite(path, string(encoded))
+	return AtomicWrite(path, string(encoded))
 }
 
 // marshalQueenYAML renders a profile with two-space indentation, matching
@@ -516,13 +528,13 @@ func tidyProfileValue(value any) any {
 }
 
 // Parity: framework/server/routes_queens.py::handle_get_queen_llm
-func handleQueenGetLLM(w http.ResponseWriter, r *http.Request, deps QueenRouteDeps) {
+func handleQueenGetLLM(w http.ResponseWriter, r *http.Request, deps Deps) {
 	queenID := r.PathValue("queen_id")
-	if _, err := queenLoadProfile(deps, queenID); err != nil {
-		queenProfileError(w, err)
+	if _, err := LoadProfile(deps.queensDir(), queenID); err != nil {
+		ProfileError(w, err)
 		return
 	}
-	config := HiveConfig(deps.Home)
+	config := hiveconf.Load(deps.Home)
 	var section any
 	if sections, ok := config["queen_llm"].(map[string]any); ok {
 		if value, ok := sections[queenID]; ok {
@@ -531,7 +543,7 @@ func handleQueenGetLLM(w http.ResponseWriter, r *http.Request, deps QueenRouteDe
 			}
 		}
 	}
-	writeJSON(w, http.StatusOK, map[string]any{
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{
 		"queen_id":      queenID,
 		"section":       section,
 		"default_model": deps.defaultModel(),
@@ -539,15 +551,15 @@ func handleQueenGetLLM(w http.ResponseWriter, r *http.Request, deps QueenRouteDe
 }
 
 // Parity: framework/server/routes_queens.py::handle_put_queen_llm
-func handleQueenPutLLM(w http.ResponseWriter, r *http.Request, deps QueenRouteDeps) {
+func handleQueenPutLLM(w http.ResponseWriter, r *http.Request, deps Deps) {
 	queenID := r.PathValue("queen_id")
-	if _, err := queenLoadProfile(deps, queenID); err != nil {
-		queenProfileError(w, err)
+	if _, err := LoadProfile(deps.queensDir(), queenID); err != nil {
+		ProfileError(w, err)
 		return
 	}
-	decoded, err := decodeJSONValue(r)
+	decoded, err := routeutil.DecodeJSONValue(r)
 	if err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Invalid JSON body"})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Invalid JSON body"})
 		return
 	}
 	body, isObject := decoded.(map[string]any)
@@ -559,32 +571,32 @@ func handleQueenPutLLM(w http.ResponseWriter, r *http.Request, deps QueenRouteDe
 	if hasSection && raw != nil {
 		object, ok := raw.(map[string]any)
 		if !ok {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "'section' must be a JSON object or null"})
+			routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "'section' must be a JSON object or null"})
 			return
 		}
-		if strings.TrimSpace(queenStr(object["provider"])) == "" || strings.TrimSpace(queenStr(object["model"])) == "" {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "'provider' and 'model' are required"})
+		if strings.TrimSpace(Str(object["provider"])) == "" || strings.TrimSpace(Str(object["model"])) == "" {
+			routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "'provider' and 'model' are required"})
 			return
 		}
 		section = object
-		apiKey := queenStr(object["api_key"])
+		apiKey := Str(object["api_key"])
 		if apiKey == "" {
-			if envName := queenStr(object["api_key_env_var"]); envName != "" {
+			if envName := Str(object["api_key_env_var"]); envName != "" {
 				apiKey = os.Getenv(envName)
 			}
 		}
-		apiBase := strings.TrimSpace(queenStr(object["api_base"]))
+		apiBase := strings.TrimSpace(Str(object["api_base"]))
 		validate := true
 		if value, ok := body["validate"]; ok {
-			validate = pyTruthy(value)
+			validate = routeutil.PyTruthy(value)
 		}
 		if validate && apiKey != "" && apiBase != "" && deps.ValidateProviderKey != nil {
-			valid, message := deps.ValidateProviderKey(queenStr(object["provider"]), apiKey, apiBase, queenStr(object["model"]))
+			valid, message := deps.ValidateProviderKey(Str(object["provider"]), apiKey, apiBase, Str(object["model"]))
 			if !valid {
 				if message == "" {
 					message = "unknown error"
 				}
-				writeJSON(w, http.StatusBadRequest, map[string]any{
+				routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{
 					"error": fmt.Sprintf("Key check failed against %s: %s", apiBase, message),
 				})
 				return
@@ -592,7 +604,7 @@ func handleQueenPutLLM(w http.ResponseWriter, r *http.Request, deps QueenRouteDe
 		}
 	}
 
-	config := HiveConfig(deps.Home)
+	config := hiveconf.Load(deps.Home)
 	sections, _ := config["queen_llm"].(map[string]any)
 	if sections == nil {
 		sections = map[string]any{}
@@ -607,71 +619,33 @@ func handleQueenPutLLM(w http.ResponseWriter, r *http.Request, deps QueenRouteDe
 	} else {
 		delete(config, "queen_llm")
 	}
-	if err := WriteHiveConfig(deps.Home, config); err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": internalServerError})
+	if err := deps.writeConfig(config); err != nil {
+		routeutil.WriteJSON(w, http.StatusInternalServerError, map[string]any{"error": routeutil.InternalServerError})
 		return
 	}
 
-	if deps.Manager != nil {
+	if deps.ListSessions != nil {
 		switched := 0
-		for _, session := range deps.Manager.ListSessions() {
+		for _, session := range deps.ListSessions() {
 			if session.QueenName != queenID {
 				continue
 			}
-			if deps.ApplyQueenModel != nil {
-				if deps.ApplyQueenModel(session, queenID, deps.defaultModel()) {
-					switched++
-				}
-				continue
-			}
-			if applyQueenModelSection(deps.Home, session) {
+			if deps.ApplyQueenModel != nil && deps.ApplyQueenModel(session, queenID, deps.defaultModel()) {
 				switched++
 			}
 		}
-		writeJSON(w, http.StatusOK, map[string]any{
+		routeutil.WriteJSON(w, http.StatusOK, map[string]any{
 			"queen_id":          queenID,
 			"section":           section,
 			"sessions_switched": switched,
 		})
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{
 		"queen_id":          queenID,
 		"section":           section,
 		"sessions_switched": 0,
 	})
-}
-
-// applyQueenModelSection mirrors queen_models.apply for one live session: her
-// own queen_llm section when she has one (the body was just written to
-// configuration.json), otherwise the main llm section she returns to. The
-// session's provider is rebuilt in place; the running turn keeps its pinned
-// provider and the next turn resolves the new one.
-//
-// Parity: framework/server/queen_models.py::apply
-func applyQueenModelSection(home hivehome.Home, session *Session) bool {
-	if session == nil || session.LLM == nil {
-		return false
-	}
-	section := QueenLLMSection(home, session.QueenName)
-	if section == nil {
-		main, _ := HiveConfig(home)["llm"].(map[string]any)
-		if main == nil {
-			return false
-		}
-		section = main
-	}
-	switched := ReconfigureSection(session.LLM, home, section)
-	// A colony-bound session executes through its colony's overseer, whose
-	// transport is separate in Go. Upstream shares the session's provider
-	// object with the colony when no worker_llm is set, so her new model must
-	// reach the colony too or the running session keeps the old one.
-	if holder, ok := session.Colony.(interface{ LLM() any }); ok {
-		if ReconfigureSection(holder.LLM(), home, section) {
-			switched = true
-		}
-	}
-	return switched
 }
 
 var queenPersonaTextFieldSet = map[string]bool{
@@ -750,22 +724,22 @@ func queenPersonaProblem(fields map[string]any) string {
 }
 
 // Parity: framework/server/routes_queens.py::handle_get_persona
-func handleQueenGetPersona(w http.ResponseWriter, r *http.Request, deps QueenRouteDeps) {
+func handleQueenGetPersona(w http.ResponseWriter, r *http.Request, deps Deps) {
 	queenID := r.PathValue("queen_id")
-	profile, err := queenLoadProfile(deps, queenID)
+	profile, err := LoadProfile(deps.queensDir(), queenID)
 	if err != nil {
-		queenProfileError(w, err)
+		ProfileError(w, err)
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"queen_id": queenID, "persona": queenPersonaView(profile)})
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{"queen_id": queenID, "persona": queenPersonaView(profile)})
 }
 
 // Parity: framework/server/routes_queens.py::handle_put_persona
-func handleQueenPutPersona(w http.ResponseWriter, r *http.Request, deps QueenRouteDeps) {
+func handleQueenPutPersona(w http.ResponseWriter, r *http.Request, deps Deps) {
 	queenID := r.PathValue("queen_id")
-	decoded, err := decodeJSONValue(r)
+	decoded, err := routeutil.DecodeJSONValue(r)
 	if err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Invalid JSON body"})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Invalid JSON body"})
 		return
 	}
 	var fields map[string]any
@@ -773,36 +747,36 @@ func handleQueenPutPersona(w http.ResponseWriter, r *http.Request, deps QueenRou
 		fields, _ = body["persona"].(map[string]any)
 	}
 	if len(fields) == 0 {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Body must be {'persona': {field: value}}"})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Body must be {'persona': {field: value}}"})
 		return
 	}
 	if problem := queenPersonaProblem(fields); problem != "" {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": problem})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": problem})
 		return
 	}
 	updated, err := replaceQueenPersona(deps, queenID, fields)
 	if err != nil {
-		queenProfileError(w, err)
+		ProfileError(w, err)
 		return
 	}
 	deps.schedulePush("queen_profile", queenID)
 	if deps.RefreshQueenIdentity != nil {
 		deps.RefreshQueenIdentity(queenID, updated)
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"queen_id": queenID, "persona": queenPersonaView(updated)})
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{"queen_id": queenID, "persona": queenPersonaView(updated)})
 }
 
 const queenDashboardSnapshots = 30
 
 // Parity: framework/agents/queen/queen_profiles.py::replace_queen_persona
-func replaceQueenPersona(deps QueenRouteDeps, queenID string, fields map[string]any) (map[string]any, error) {
+func replaceQueenPersona(deps Deps, queenID string, fields map[string]any) (map[string]any, error) {
 	profilePath := filepath.Join(deps.queensDir(), queenID, "profile.yaml")
 	if _, err := os.Stat(profilePath); err != nil {
 		profile, err := queen.LoadQueenProfile(deps.queensDir(), queenID)
 		if err != nil {
 			return nil, err
 		}
-		if err := writeQueenProfileYAML(profilePath, profile); err != nil {
+		if err := WriteProfileYAML(profilePath, profile); err != nil {
 			return nil, err
 		}
 	}
@@ -837,7 +811,7 @@ func replaceQueenPersona(deps QueenRouteDeps, queenID string, fields map[string]
 		return nil, err
 	}
 	pruneQueenSnapshots(snapshots)
-	if err := writeQueenProfileYAML(profilePath, data); err != nil {
+	if err := WriteProfileYAML(profilePath, data); err != nil {
 		return nil, err
 	}
 	return queen.LoadQueenProfile(deps.queensDir(), queenID)
@@ -873,10 +847,10 @@ func parseQueenYAML(data []byte) (map[string]any, error) {
 }
 
 // Parity: framework/server/routes_queens.py::handle_get_overview
-func handleQueenOverview(w http.ResponseWriter, r *http.Request, deps QueenRouteDeps) {
+func handleQueenOverview(w http.ResponseWriter, r *http.Request, deps Deps) {
 	queenID := r.PathValue("queen_id")
-	if _, err := queenLoadProfile(deps, queenID); err != nil {
-		queenProfileError(w, err)
+	if _, err := LoadProfile(deps.queensDir(), queenID); err != nil {
+		ProfileError(w, err)
 		return
 	}
 	memories := memory.ScanMemoryFiles(deps.memoryDir(queenID))
@@ -923,7 +897,7 @@ func handleQueenOverview(w http.ResponseWriter, r *http.Request, deps QueenRoute
 	if hasActive {
 		lastActiveISO = queenLocalISOMinutes(lastActive)
 	}
-	writeJSON(w, http.StatusOK, map[string]any{
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{
 		"queen_id": queenID,
 		"memory": map[string]any{
 			"count":   len(memories),
@@ -947,14 +921,14 @@ func queenLocalISOMinutes(epoch float64) string {
 }
 
 // Parity: framework/server/routes_queens.py::handle_initialize_preferences
-func handleQueenInitializePreferences(w http.ResponseWriter, r *http.Request, deps QueenRouteDeps) {
+func handleQueenInitializePreferences(w http.ResponseWriter, r *http.Request, deps Deps) {
 	var body map[string]any
-	if !queenDecodeObject(w, r, "Invalid JSON body", "Body must be a JSON object", &body) {
+	if !DecodeObject(w, r, "Invalid JSON body", "Body must be a JSON object", &body) {
 		return
 	}
 	rawQueens, ok := body["queens"].(map[string]any)
 	if !ok {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Body must include 'queens' map"})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Body must include 'queens' map"})
 		return
 	}
 	initialized := []string{}
@@ -1002,35 +976,37 @@ func handleQueenInitializePreferences(w http.ResponseWriter, r *http.Request, de
 		}
 		initialized = append(initialized, queenID)
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"initialized": initialized, "skipped": skipped})
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{"initialized": initialized, "skipped": skipped})
 }
 
-func queenDecodeObject(w http.ResponseWriter, r *http.Request, invalidMessage, notObjectMessage string, target *map[string]any) bool {
-	decoded, err := decodeJSONValue(r)
+// DecodeObject decodes a JSON object body, writing the caller's 400 message for
+// unparseable JSON or a non-object value.
+func DecodeObject(w http.ResponseWriter, r *http.Request, invalidMessage, notObjectMessage string, target *map[string]any) bool {
+	decoded, err := routeutil.DecodeJSONValue(r)
 	if err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": invalidMessage})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": invalidMessage})
 		return false
 	}
 	object, ok := decoded.(map[string]any)
 	if !ok {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": notObjectMessage})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": notObjectMessage})
 		return false
 	}
 	*target = object
 	return true
 }
 
-// queenStr is Python's `str(value or "")` for the JSON shapes these routes
+// Str is Python's `str(value or "")` for the JSON shapes these routes
 // accept: strings pass through, numbers keep their spelling, everything else
 // stringifies like Python before the empty-string fallback.
-func queenStr(value any) string {
+func Str(value any) string {
 	if value == nil {
 		return ""
 	}
 	if text, ok := value.(string); ok {
 		return text
 	}
-	return pyStr(value)
+	return routeutil.PyStr(value)
 }
 
 func mapString(object map[string]any, key string) string {
@@ -1038,27 +1014,12 @@ func mapString(object map[string]any, key string) string {
 	return text
 }
 
-// queenValidateProviderKey adapts llm.ValidateProviderKey's
-// {"valid", "message"} map onto QueenRouteDeps' (valid, message) pair. The
-// upstream route fails the save only when the check says valid is False; an
-// absent/nil verdict (the check itself raised) passes, so a validation
-// transport failure never blocks storing a key.
-//
-// Parity: framework/server/routes_config.py::_validate_provider_key
-func queenValidateProviderKey(provider, apiKey, apiBase, model string) (bool, string) {
-	base, modelID := apiBase, model
-	result := llm.ValidateProviderKey(provider, apiKey, &base, &modelID)
-	message, _ := result["message"].(string)
-	if valid, ok := result["valid"].(bool); ok {
-		return valid, message
-	}
-	return true, message
-}
-
-// RegisterQueenRoutes mounts the queen identity, avatar and session routes.
+// RegisterRoutes mounts the queen profile, persona, model and overview routes.
+// The session and avatar routes stay at the composition root, which owns their
+// live Session/SessionManager seams.
 //
 // Parity: framework/server/routes_queens.py::register_routes
-func RegisterQueenRoutes(mux *http.ServeMux, deps QueenRouteDeps) {
+func RegisterRoutes(mux *http.ServeMux, deps Deps) {
 	mux.HandleFunc("GET /api/queen/profiles", func(w http.ResponseWriter, r *http.Request) {
 		handleQueenListProfiles(w, deps)
 	})
@@ -1071,22 +1032,13 @@ func RegisterQueenRoutes(mux *http.ServeMux, deps QueenRouteDeps) {
 	mux.HandleFunc("POST /api/queen/initialize-preferences", func(w http.ResponseWriter, r *http.Request) {
 		handleQueenInitializePreferences(w, r, deps)
 	})
-	mux.HandleFunc("POST /api/queen/{queen_id}/session", func(w http.ResponseWriter, r *http.Request) {
-		handleQueenSession(w, r, deps)
-	})
-	mux.HandleFunc("POST /api/queen/{queen_id}/session/select", func(w http.ResponseWriter, r *http.Request) {
-		handleQueenSelectSession(w, r, deps)
-	})
-	mux.HandleFunc("POST /api/queen/{queen_id}/session/new", func(w http.ResponseWriter, r *http.Request) {
-		handleQueenNewSession(w, r, deps)
-	})
 	mux.HandleFunc("POST /api/queen/{queen_id}/remove", func(w http.ResponseWriter, r *http.Request) {
 		status, body := queenSetRemoved(deps, r.PathValue("queen_id"), true)
-		writeJSON(w, status, body)
+		routeutil.WriteJSON(w, status, body)
 	})
 	mux.HandleFunc("POST /api/queen/{queen_id}/restore", func(w http.ResponseWriter, r *http.Request) {
 		status, body := queenSetRemoved(deps, r.PathValue("queen_id"), false)
-		writeJSON(w, status, body)
+		routeutil.WriteJSON(w, status, body)
 	})
 	mux.HandleFunc("GET /api/queen/{queen_id}/profile", func(w http.ResponseWriter, r *http.Request) {
 		handleQueenGetProfile(w, r, deps)
@@ -1108,14 +1060,5 @@ func RegisterQueenRoutes(mux *http.ServeMux, deps QueenRouteDeps) {
 	})
 	mux.HandleFunc("GET /api/queen/{queen_id}/overview", func(w http.ResponseWriter, r *http.Request) {
 		handleQueenOverview(w, r, deps)
-	})
-	mux.HandleFunc("POST /api/queen/{queen_id}/avatar", func(w http.ResponseWriter, r *http.Request) {
-		handleQueenUploadAvatar(w, r, deps)
-	})
-	mux.HandleFunc("GET /api/queen/{queen_id}/avatar", func(w http.ResponseWriter, r *http.Request) {
-		handleQueenGetAvatar(w, r, deps)
-	})
-	mux.HandleFunc("DELETE /api/queen/{queen_id}/avatar", func(w http.ResponseWriter, r *http.Request) {
-		handleQueenDeleteAvatar(w, r, deps)
 	})
 }

@@ -1,5 +1,5 @@
 // go_hive 分层依赖图（生成物，勿手改）
-// 源：architecture/model.yaml + go list -json ./... · commit 594d56b5b7a5
+// 源：architecture/model.yaml + go list -json ./... · commit b69c2959b543
 // 箭头 A -> B 读作 A imports B。
 digraph go_hive {
   graph [rankdir=LR, fontname="Helvetica", nodesep=0.28, ranksep=0.9, splines=true];
@@ -50,6 +50,7 @@ digraph go_hive {
     "internal/server/routesagents" [fillcolor="white", color="#15803d"];
     "internal/server/routesapp" [fillcolor="white", color="#15803d"];
     "internal/server/routesbrowser" [fillcolor="white", color="#15803d"];
+    "internal/server/routesqueens" [fillcolor="white", color="#15803d"];
     "internal/server/routesskills" [fillcolor="white", color="#15803d"];
     "internal/server/routeutil" [fillcolor="white", color="#15803d"];
     "internal/server/uiembed" [fillcolor="white", color="#15803d"];
@@ -394,6 +395,7 @@ digraph go_hive {
   "internal/server" -> "internal/server/routesagents";
   "internal/server" -> "internal/server/routesapp";
   "internal/server" -> "internal/server/routesbrowser";
+  "internal/server" -> "internal/server/routesqueens";
   "internal/server" -> "internal/server/routesskills";
   "internal/server" -> "internal/server/routeutil";
   "internal/server" -> "internal/server/uiembed";
@@ -414,6 +416,11 @@ digraph go_hive {
   "internal/server/routesapp" -> "internal/resources";
   "internal/server/routesapp" -> "internal/server/routeutil";
   "internal/server/routesbrowser" -> "internal/server/routeutil";
+  "internal/server/routesqueens" -> "internal/hiveconf";
+  "internal/server/routesqueens" -> "internal/hivehome";
+  "internal/server/routesqueens" -> "internal/memory";
+  "internal/server/routesqueens" -> "internal/queen";
+  "internal/server/routesqueens" -> "internal/server/routeutil";
   "internal/server/routesskills" -> "internal/eventbus";
   "internal/server/routesskills" -> "internal/hivehome";
   "internal/server/routesskills" -> "internal/server/routeutil";
