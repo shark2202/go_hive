@@ -18,9 +18,3 @@ func InstallAIPlatform(target *tools.ToolRegistry) int {
 	}
 	return ai.NewRegistry().Install(target)
 }
-
-// newAIPlatformRegistry builds a registry containing only these tools,
-// sharing the Runtime surface used by the rest of the port.
-func newAIPlatformRegistry(opts ...Option) *Registry {
-	return ai.NewRegistry(opts...)
-}

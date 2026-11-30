@@ -7,6 +7,55 @@ import (
 	"testing"
 )
 
+// Parity-exempt: schema publication is a Go-side contract; the upstream
+// Python Literal metadata is compared by
+// go_hive/scripts/gen_integration_contract_parity.py.
+func TestBatch5Lane3GmailSchemaPublishesLiteralEnums(t *testing.T) {
+	tool, ok := NewRegistry().Lookup("gmail")
+	if !ok {
+		t.Fatal("gmail tool missing")
+	}
+	properties, ok := tool.Schema()["properties"].(map[string]any)
+	if !ok {
+		t.Fatalf("properties = %T", tool.Schema()["properties"])
+	}
+	cases := []struct {
+		param string
+		want  []string
+		def   any
+	}{
+		{"format", []string{"full", "metadata", "minimal"}, "metadata"},
+		{"label_list_visibility", []string{"labelShow", "labelShowIfUnread", "labelHide"}, "labelShow"},
+		{"message_list_visibility", []string{"show", "hide"}, "show"},
+	}
+	for _, tc := range cases {
+		schema, ok := properties[tc.param].(map[string]any)
+		if !ok {
+			t.Fatalf("%s schema = %T", tc.param, properties[tc.param])
+		}
+		enum, ok := schema["enum"].([]string)
+		if !ok || strings.Join(enum, ",") != strings.Join(tc.want, ",") {
+			t.Fatalf("%s enum = %v, want %v", tc.param, schema["enum"], tc.want)
+		}
+		if schema["default"] != tc.def {
+			t.Fatalf("%s default = %v, want %v", tc.param, schema["default"], tc.def)
+		}
+	}
+	for _, name := range []string{"gmail_get_message", "gmail_batch_get_messages"} {
+		action, ok := tool.Action(name)
+		if !ok {
+			t.Fatalf("%s action missing", name)
+		}
+		schema, ok := action.Params["format"].(map[string]any)
+		if !ok {
+			t.Fatalf("%s format schema = %T", name, action.Params["format"])
+		}
+		if enum, _ := schema["enum"].([]string); strings.Join(enum, ",") != "full,metadata,minimal" {
+			t.Fatalf("%s format enum = %v", name, schema["enum"])
+		}
+	}
+}
+
 // Parity: tools/tests/tools/test_gmail_tool.py::TestListMessages::test_list_success
 func TestBatch5Lane3GmailListMessages(t *testing.T) {
 	registry, recorder := batch5Lane3TestRegistry(t, func(w http.ResponseWriter, r *http.Request, _ map[string]any) {

@@ -6,6 +6,7 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 import unittest
@@ -167,6 +168,148 @@ class CoverageRegistryTests(unittest.TestCase):
         markdown = REGISTRY.render_markdown(REGISTRY.generate())
         self.assertIn("product emitter gap", markdown)
         for category in REGISTRY.EVENT_GAP_CATEGORIES:
+            self.assertIn(category, markdown)
+
+    def test_every_frontend_missing_event_has_one_category_and_evidence(self):
+        data = REGISTRY.generate()
+        missing = [row for row in data["events"] if row["go_const"] and not row["frontend_handler"]]
+        expected = {"execution_resurrected", "tool_call_replay_detected"}
+        self.assertEqual({row["name"] for row in missing}, expected)
+
+        classified_events = [entry["event"] for entry in REGISTRY.EVENT_FRONTEND_GAP_CLASSIFICATIONS]
+        self.assertEqual(
+            len(classified_events),
+            len(set(classified_events)),
+            "frontend classification table must not list an event twice",
+        )
+        self.assertEqual(set(classified_events), expected)
+
+        for row in missing:
+            self.assertIn(row["frontend_gap_category"], REGISTRY.EVENT_FRONTEND_GAP_CATEGORIES)
+            self.assertTrue(row["frontend_gap_evidence"].strip(), row["name"])
+            self.assertTrue(row["frontend_gap_rationale"].strip(), row["name"])
+            self.assertEqual(
+                row["frontend_gap_product"],
+                row["frontend_gap_category"] == "true_gap",
+                row["name"],
+            )
+            self.assertFalse(row["sse_default_feed"], row["name"])
+
+        summary = data["summary"]["events"]
+        self.assertEqual(
+            summary["frontend_gap_categories"],
+            {"frontend_noop": 1, "out_of_scope": 1, "true_gap": 0},
+        )
+        self.assertEqual(sum(summary["frontend_gap_categories"].values()), summary["frontend_missing"])
+        self.assertEqual(summary["frontend_missing"], 2)
+        self.assertEqual(summary["frontend_missing_classified"], 2)
+        self.assertEqual(summary["frontend_missing_product"], 0)
+        self.assertEqual(summary["frontend_missing_product_events"], [])
+
+    def test_default_sse_feed_excludes_frontend_noops(self):
+        """A frontend no-op is only honest for an event the default feed drops."""
+        python_text = (ROOT / "core/framework/server/routes_events.py").read_text(encoding="utf-8")
+        block = re.search(r"DEFAULT_EVENT_TYPES = \[(.*?)\n\]", python_text, re.S)
+        assert block is not None
+        constants = re.findall(r"EventType\.([A-Z0-9_]+)", block.group(1))
+        bus_text = (ROOT / "core/framework/host/event_bus.py").read_text(encoding="utf-8")
+        enum_block = re.search(r"class EventType\(StrEnum\):(.*?)\n\nclass ", bus_text, re.S)
+        assert enum_block is not None
+        values = dict(re.findall(r'^    ([A-Z0-9_]+) = "([^"]+)"', enum_block.group(1), re.M))
+        python_types = {values[name] for name in constants}
+
+        go_types = REGISTRY.parse_go_default_sse_types()
+        self.assertEqual(python_types, go_types, "Go default SSE feed drifted from routes_events.py")
+        self.assertEqual(len(go_types), 49)
+        self.assertNotIn("tool_call_replay_detected", go_types)
+        self.assertNotIn("execution_resurrected", go_types)
+
+    def test_frontend_noop_inside_default_feed_is_rejected(self):
+        row = {
+            "name": "session_snapshot",
+            "go_const": True,
+            "go_emitter": True,
+            "frontend_handler": False,
+        }
+        index = {
+            "session_snapshot": {
+                "category": "frontend_noop",
+                "evidence": "test anchor",
+                "rationale": "test rationale",
+            }
+        }
+        errors = REGISTRY.validate_frontend_gap_classifications(
+            index, [row], {"session_snapshot"}
+        )
+        self.assertTrue(
+            any("default session SSE feed" in error for error in errors), errors
+        )
+
+        with_emitter = {
+            "name": "execution_resurrected",
+            "go_const": True,
+            "go_emitter": True,
+            "frontend_handler": False,
+        }
+        out_of_scope_index = {
+            "execution_resurrected": {
+                "category": "out_of_scope",
+                "evidence": "test anchor",
+                "rationale": "test rationale",
+            }
+        }
+        errors = REGISTRY.validate_frontend_gap_classifications(
+            out_of_scope_index, [with_emitter], set()
+        )
+        self.assertTrue(any("out_of_scope" in error for error in errors), errors)
+
+    def test_frontend_classification_rejects_duplicates_and_stale_entries(self):
+        duplicate = list(REGISTRY.EVENT_FRONTEND_GAP_CLASSIFICATIONS)
+        duplicate.append(dict(REGISTRY.EVENT_FRONTEND_GAP_CLASSIFICATIONS[0]))
+        with self.assertRaises(SystemExit):
+            REGISTRY.frontend_gap_classification_index(duplicate)
+
+        index = {
+            "tool_call_replay_detected": {
+                "category": "frontend_noop",
+                "evidence": "test anchor",
+                "rationale": "test rationale",
+            }
+        }
+        stale_rows = [
+            {
+                "name": "tool_call_replay_detected",
+                "go_const": True,
+                "go_emitter": True,
+                "frontend_handler": True,
+            }
+        ]
+        errors = REGISTRY.validate_frontend_gap_classifications(index, stale_rows, set())
+        self.assertTrue(any("stale classification" in error for error in errors))
+
+    def test_true_frontend_gap_fails_and_noop_is_not_a_product_gap(self):
+        true_gap = {
+            "name": "future_unclassified_event",
+            "go_const": True,
+            "frontend_handler": False,
+            "frontend_gap_category": "true_gap",
+            "frontend_gap_evidence": "synthetic self-test",
+        }
+        self.assertEqual(len(REGISTRY.frontend_gap_gate([true_gap])), 1)
+        self.assertEqual(REGISTRY.frontend_gap_summary([true_gap])["frontend_missing_product"], 1)
+
+        classified = {**true_gap, "frontend_gap_category": "frontend_noop"}
+        self.assertEqual(REGISTRY.frontend_gap_gate([classified]), [])
+        summary = REGISTRY.frontend_gap_summary([classified])
+        self.assertEqual(summary["frontend_missing"], 1)
+        self.assertEqual(summary["frontend_missing_classified"], 1)
+        self.assertEqual(summary["frontend_missing_product"], 0)
+
+    def test_markdown_reports_classified_frontend_gaps(self):
+        markdown = REGISTRY.render_markdown(REGISTRY.generate())
+        self.assertIn("product frontend gap", markdown)
+        self.assertIn("Frontend gap classification", markdown)
+        for category in REGISTRY.EVENT_FRONTEND_GAP_CATEGORIES:
             self.assertIn(category, markdown)
 
     def test_known_gaps_cover_the_registered_findings(self):

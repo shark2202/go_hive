@@ -1,8 +1,8 @@
 # Consistency evidence report
 
-- generated: `2026-11-30T05:29:05.474667+00:00`
-- commit: `290b877935a08a1b42a04b9caf81dd709753c34d`
-- matrix: `go_hive/docs/consistency-matrix.json` (`4997d308f21645c94866ea3fb863122e4f760f1ab92dc059196007ea62aeb4a0`)
+- generated: `2026-11-30T10:20:39.037411+00:00`
+- commit: `82376285a184c476ca151eea583d0ef4b7fefdf9`
+- matrix: `go_hive/docs/consistency-matrix.json` (`9f544b545c65667b9f57f74f044a799a0fc917f9b3916aeb6f3d51acd3df351e`)
 - status: **OK**
 
 ## Totals
@@ -24,26 +24,6 @@
 | c12-module | 273 | 0 |
 | contract | 8 | 0 |
 | package | 25 | 0 |
-
-## CodeGraph anchors
-
-Index: 4031 files / 91561 nodes / 277153 edges · state `complete`
-
-| symbol | expectation | Python | Go | status |
-| --- | --- | --- | --- | --- |
-| `AgentLoop` | both | core/framework/agent_loop/agent_loop.py:722 | go_hive/go-hive/internal/agentloop/loop.go:85 | ok |
-| `ToolRegistry` | both | core/framework/loader/tool_registry.py:127 | go_hive/go-hive/internal/tools/registry.go:104 | ok |
-| `CredentialStore` | both | core/framework/credentials/store.py:35 | go_hive/go-hive/internal/credentials/store.go:19 | ok |
-| `SessionManager` | both | core/framework/server/session_manager.py:412 | go_hive/go-hive/internal/server/session.go:476 | ok |
-| `ColonyRuntime` | both | core/framework/host/colony_runtime.py:301 | go_hive/go-hive/internal/colony/runtime.go:123 | ok |
-| `SkillsManager` | both | core/framework/skills/manager.py:80 | go_hive/go-hive/internal/skills/manager.go:30 | ok |
-| `EventBus` | both | core/framework/host/event_bus.py:388 | go_hive/go-hive/internal/eventbus/bus.go:72 | ok |
-| `ReminderHub` | both | core/framework/agent_loop/reminders.py:356 | go_hive/go-hive/internal/agentloop/reminder_hub.go:48 | ok |
-| `MCPClient` | both | core/framework/loader/mcp_client.py:142 | go_hive/go-hive/internal/tools/mcp.go:33 | ok |
-| `PlaybookRun` | both | core/framework/host/playbook/runner.py:111 | go_hive/go-hive/internal/playbook/runner.go:167 | ok |
-| `TriggerDefinition` | both | core/framework/host/triggers.py:32 | go_hive/go-hive/internal/triggers/triggers.go:12 | ok |
-| `MemoryFile` | both | core/framework/agents/queen/queen_memory_v2.py:104 | go_hive/go-hive/internal/memory/memory.go:77 | ok |
-| `Orchestrator` | python | core/framework/orchestrator/orchestrator.py:115 | — | ok |
 
 ## Reproduce
 

@@ -36,7 +36,7 @@ from collections import OrderedDict, defaultdict
 from pathlib import Path
 from typing import Any, Iterable
 
-GENERATOR_VERSION = 2
+GENERATOR_VERSION = 3
 ROOT = Path(__file__).resolve().parents[2]
 GO = ROOT / "go_hive" / "go-hive"
 GO_INTERNAL = GO / "internal"
@@ -439,6 +439,35 @@ def parse_go_events() -> tuple[list[dict[str, Any]], dict[str, str]]:
     return events, constants
 
 
+def parse_go_default_sse_types() -> set[str]:
+    """Event names in the default session SSE feed (routes_events.py mirror).
+
+    ``handleSessionEventsStream`` falls back to this curated set when a client
+    passes no ``?types=`` filter, and filters live events through the same
+    map, so a name absent here never reaches a default chat subscriber.
+    """
+    lines = lines_for(GO_CHAT_ROUTES)
+    start = None
+    for index, line in enumerate(lines):
+        if line.startswith("var defaultSessionEventTypes = map[string]struct{}{"):
+            start = index
+            break
+    if start is None:
+        raise SystemExit("defaultSessionEventTypes map not found in chat_routes.go")
+    names: set[str] = set()
+    for line in lines[start + 1 :]:
+        if line.startswith("}"):
+            break
+        match = re.match(r'\s*"([a-z0-9_]+)":\s*\{\}', line)
+        if match:
+            names.add(match.group(1))
+    if len(names) < 40:
+        raise SystemExit(
+            f"defaultSessionEventTypes parse found only {len(names)} entries; parser is stale"
+        )
+    return names
+
+
 def go_function_spans(lines: list[str]) -> list[tuple[int, int, str, str]]:
     starts = [index for index, line in enumerate(lines) if line.startswith("func ")]
     spans = []
@@ -637,6 +666,68 @@ EVENT_EMITTER_GAP_CLASSIFICATIONS: tuple[dict[str, Any], ...] = (
     },
 )
 
+# Allowed machine-readable categories for an event that has a Go constant but
+# no frontend reference.  ``true_gap`` is the default: an absence is only
+# excused when a reviewed entry below says why it is not a product defect.
+EVENT_FRONTEND_GAP_CATEGORIES = (
+    "frontend_noop",
+    "out_of_scope",
+    "true_gap",
+)
+
+# Human-reviewed classification of every event with a Go constant and no
+# frontend reference.  ``frontend_noop`` is only valid when the default
+# session SSE feed never delivers the event: a delivered event without a
+# consumer silently drops a live signal, so that stays a product gap.
+# ``out_of_scope`` additionally requires that Go has no emitter.  The
+# generator fails on a duplicate, on a stale entry (the event gained a
+# frontend reference or an emitter), and when an evidence anchor disappears.
+EVENT_FRONTEND_GAP_CLASSIFICATIONS: tuple[dict[str, Any], ...] = (
+    {
+        "event": "tool_call_replay_detected",
+        "category": "frontend_noop",
+        "rationale": (
+            "the reference frontend has no consumer and the event is not in the default session "
+            "SSE feed, so no chat surface receives it; the loop's product behaviour (warn, then "
+            "still execute) travels in the tool result carried by the existing tool_call_completed "
+            "path, so a dedicated toast/pill would be an invention"
+        ),
+        "anchors": (
+            (
+                GO_INTERNAL / "agentloop" / "replay.go",
+                "const replaySteerPrefix",
+                "steer prefix on the tool result",
+            ),
+            (
+                ROOT / "core" / "frontend" / "src" / "lib" / "chat-helpers.ts",
+                'case "tool_call_completed":',
+                "reference consumer path for the tool result",
+            ),
+            (
+                GO_CHAT_ROUTES,
+                "var defaultSessionEventTypes = map[string]struct{}{",
+                "default session SSE feed (excludes it)",
+            ),
+        ),
+    },
+    {
+        "event": "execution_resurrected",
+        "category": "out_of_scope",
+        "rationale": (
+            "graph-era event: its only producer is the Python graph execution host, Go has no "
+            "graph host and no emitter, and it is not in the default session SSE feed"
+        ),
+        "anchors": (
+            (PY_EXECUTION_MANAGER, "type=EventType.EXECUTION_RESURRECTED", "graph-host publish"),
+            (
+                GO_CHAT_ROUTES,
+                "var defaultSessionEventTypes = map[string]struct{}{",
+                "default session SSE feed (excludes it)",
+            ),
+        ),
+    },
+)
+
 _EVENT_GAP_INDEX: dict[str, dict[str, Any]] | None = None
 
 
@@ -744,6 +835,145 @@ def emitter_gap_summary(rows: Iterable[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+_FRONTEND_GAP_INDEX: dict[str, dict[str, Any]] | None = None
+
+
+def _build_frontend_gap_index(entries: Iterable[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    index: dict[str, dict[str, Any]] = {}
+    for entry in entries:
+        name = entry["event"]
+        if name in index:
+            raise SystemExit(f"coverage-registry: duplicate frontend-gap classification for {name!r}")
+        category = entry["category"]
+        if category not in EVENT_FRONTEND_GAP_CATEGORIES:
+            raise SystemExit(f"coverage-registry: unknown frontend-gap category {category!r} for {name!r}")
+        anchors = [anchor(path, find_line(path, needle), label) for path, needle, label in entry["anchors"]]
+        if not anchors:
+            raise SystemExit(f"coverage-registry: frontend-gap classification for {name!r} has no evidence anchor")
+        index[name] = {
+            "category": category,
+            "evidence": "; ".join(anchors),
+            "rationale": entry["rationale"],
+        }
+    return index
+
+
+def frontend_gap_classification_index(
+    entries: Iterable[dict[str, Any]] | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Return event -> reviewed frontend-gap classification with resolved anchors."""
+    if entries is not None:
+        return _build_frontend_gap_index(entries)
+    global _FRONTEND_GAP_INDEX
+    if _FRONTEND_GAP_INDEX is None:
+        _FRONTEND_GAP_INDEX = _build_frontend_gap_index(EVENT_FRONTEND_GAP_CLASSIFICATIONS)
+    return _FRONTEND_GAP_INDEX
+
+
+def event_frontend_gap(
+    name: str,
+    *,
+    go_const: bool,
+    frontend_handler: bool,
+    fallback_evidence: str = "",
+) -> dict[str, Any]:
+    """Classify a missing frontend consumer without hiding an unreviewed gap."""
+    if not (go_const and not frontend_handler):
+        return {"category": None, "evidence": "", "rationale": "", "product_gap": False}
+    reviewed = frontend_gap_classification_index().get(name)
+    if reviewed is not None:
+        return {
+            "category": reviewed["category"],
+            "evidence": reviewed["evidence"],
+            "rationale": reviewed["rationale"],
+            "product_gap": reviewed["category"] == "true_gap",
+        }
+    return {
+        "category": "true_gap",
+        "evidence": fallback_evidence or "(no reviewed classification; detected gap)",
+        "rationale": "unclassified frontend gap; counted as a product gap",
+        "product_gap": True,
+    }
+
+
+def is_product_frontend_gap(row: dict[str, Any]) -> bool:
+    """Only an unclassified/true gap counts as a product frontend gap."""
+    return bool(
+        row.get("go_const")
+        and not row.get("frontend_handler")
+        and (row.get("frontend_gap_category") or "true_gap") == "true_gap"
+    )
+
+
+def frontend_gap_gate(rows: Iterable[dict[str, Any]]) -> list[str]:
+    """Return product frontend gaps; an empty list means the gate passes."""
+    failures: list[str] = []
+    for row in rows:
+        if not is_product_frontend_gap(row):
+            continue
+        name = row.get("name", row.get("id", "?"))
+        evidence = row.get("frontend_gap_evidence") or "no evidence anchor"
+        failures.append(f"{name}: true_gap ({evidence})")
+    return failures
+
+
+def frontend_gap_summary(rows: Iterable[dict[str, Any]]) -> dict[str, Any]:
+    """Count detected frontend absences by category and product-gap status."""
+    categories = {category: 0 for category in EVENT_FRONTEND_GAP_CATEGORIES}
+    detected = 0
+    product_events: list[str] = []
+    for row in rows:
+        if not (row.get("go_const") and not row.get("frontend_handler")):
+            continue
+        detected += 1
+        category = row.get("frontend_gap_category") or "true_gap"
+        categories[category] = categories.get(category, 0) + 1
+        if category == "true_gap":
+            product_events.append(row.get("name", row.get("id", "?")))
+    return {
+        "frontend_missing": detected,
+        "frontend_missing_classified": detected - len(product_events),
+        "frontend_missing_product": len(product_events),
+        "frontend_missing_product_events": sorted(product_events),
+        "frontend_gap_categories": categories,
+    }
+
+
+def validate_frontend_gap_classifications(
+    index: dict[str, dict[str, Any]],
+    event_rows: Iterable[dict[str, Any]],
+    default_sse_types: set[str],
+) -> list[str]:
+    """Reject stale, duplicate-shaped, evidence-free, or deliverable no-ops."""
+    errors: list[str] = []
+    rows_by_name = {row["name"]: row for row in event_rows}
+    for name, entry in index.items():
+        row = rows_by_name.get(name)
+        if row is None:
+            errors.append(f"{name}: classified but no event row exists")
+            continue
+        if not row["go_const"]:
+            errors.append(f"{name}: classified but Go const is missing")
+        elif row["frontend_handler"]:
+            errors.append(f"{name}: stale classification; a frontend reference is now detected")
+        if entry["category"] == "frontend_noop" and name in default_sse_types:
+            errors.append(
+                f"{name}: frontend_noop but the event is in the default session SSE feed"
+            )
+        if entry["category"] == "out_of_scope" and row["go_emitter"]:
+            errors.append(f"{name}: out_of_scope but a Go emitter is now detected")
+        if not entry["evidence"]:
+            errors.append(f"{name}: classification has no evidence anchor")
+    for row in event_rows:
+        if row["go_const"] and not row["frontend_handler"]:
+            category = row.get("frontend_gap_category") or "true_gap"
+            if category not in EVENT_FRONTEND_GAP_CATEGORIES:
+                errors.append(f"{row['name']}: unknown frontend-gap category {category!r}")
+            if not row.get("frontend_gap_evidence"):
+                errors.append(f"{row['name']}: missing frontend-gap evidence anchor")
+    return errors
+
+
 def validate_event_gap_classifications(
     index: dict[str, dict[str, Any]],
     event_rows: Iterable[dict[str, Any]],
@@ -808,8 +1038,19 @@ def self_test() -> int:
     # and there must be no product emitter gap hiding in the tree.
     py_events = parse_python_events()
     go_events, _ = parse_go_events()
-    event_rows, event_summary = build_event_rows(py_events, go_events, emitter_index, {}, {})
+    default_sse_types = parse_go_default_sse_types()
+    frontend_index = build_frontend_event_index(
+        {item["value"] for item in py_events} | {item["value"] for item in go_events}
+    )
+    event_rows, event_summary = build_event_rows(
+        py_events, go_events, emitter_index, {}, frontend_index, default_sse_types
+    )
     failures.extend(validate_event_gap_classifications(event_gap_classification_index(), event_rows))
+    failures.extend(
+        validate_frontend_gap_classifications(
+            frontend_gap_classification_index(), event_rows, default_sse_types
+        )
+    )
 
     expected_missing = {
         "credentials_required",
@@ -859,6 +1100,65 @@ def self_test() -> int:
     if emitter_gap_summary([true_gap_row])["emitter_missing_product"] != 1:
         failures.append("true-gap case was not counted in the product emitter-gap total")
 
+    # Same guard for frontend consumers: every detected absence is reviewed,
+    # no product frontend gap hides in the tree, and a no-op is only accepted
+    # for an event the default SSE feed never delivers.
+    expected_frontend_missing = {"execution_resurrected", "tool_call_replay_detected"}
+    frontend_missing_names = {
+        row["name"] for row in event_rows if row["go_const"] and not row["frontend_handler"]
+    }
+    if frontend_missing_names != expected_frontend_missing:
+        failures.append(
+            "frontend-missing event set changed: "
+            f"expected {sorted(expected_frontend_missing)}, got {sorted(frontend_missing_names)}"
+        )
+    frontend_product_gaps = frontend_gap_gate(event_rows)
+    if frontend_product_gaps:
+        failures.append("product frontend gap(s) remain: " + "; ".join(frontend_product_gaps))
+
+    frontend_true_gap = {
+        "name": "synthetic_frontend_true_gap_probe",
+        "go_const": True,
+        "go_emitter": True,
+        "frontend_handler": False,
+        "frontend_gap_category": "true_gap",
+        "frontend_gap_evidence": "self-test probe",
+    }
+    if not frontend_gap_gate([frontend_true_gap]):
+        failures.append("true-gap case did not fail the product frontend-gap gate")
+    frontend_noop_row = {
+        **frontend_true_gap,
+        "name": "tool_call_replay_detected",
+        "frontend_gap_category": "frontend_noop",
+    }
+    if frontend_gap_gate([frontend_noop_row]):
+        failures.append("classified frontend no-op was counted as a product frontend gap")
+    if frontend_gap_summary([frontend_noop_row])["frontend_missing_product"] != 0:
+        failures.append("frontend no-op was counted in the product frontend-gap total")
+    if frontend_gap_summary([frontend_true_gap])["frontend_missing_product"] != 1:
+        failures.append("frontend true-gap case was not counted in the product total")
+
+    delivered_noop = {**frontend_noop_row, "name": "session_snapshot"}
+    probe_index = {
+        "session_snapshot": {
+            "category": "frontend_noop",
+            "evidence": "probe",
+            "rationale": "probe",
+        }
+    }
+    if not validate_frontend_gap_classifications(probe_index, [delivered_noop], default_sse_types):
+        failures.append("frontend_noop for an event in the default SSE feed was not rejected")
+    stale_probe = {**frontend_noop_row, "frontend_handler": True}
+    stale_index = {
+        "tool_call_replay_detected": {
+            "category": "frontend_noop",
+            "evidence": "probe",
+            "rationale": "probe",
+        }
+    }
+    if not validate_frontend_gap_classifications(stale_index, [stale_probe], default_sse_types):
+        failures.append("stale frontend classification was not rejected")
+
     if failures:
         print("coverage-registry: self-test FAILED", file=sys.stderr)
         for failure in failures:
@@ -869,7 +1169,9 @@ def self_test() -> int:
         "coverage-registry: self-test OK "
         f"({len(cases)} matcher cases, {len(expected_constants)} production emitters, "
         f"{event_summary['emitter_missing']} classified emitter gaps, "
-        f"{event_summary['emitter_missing_product']} product emitter gaps)"
+        f"{event_summary['emitter_missing_product']} product emitter gaps, "
+        f"{event_summary['frontend_missing_classified']} classified frontend gaps, "
+        f"{event_summary['frontend_missing_product']} product frontend gaps)"
     )
     return 0
 
@@ -902,7 +1204,10 @@ def build_event_rows(
     emitter_index: dict[str, list[tuple[str, int]]],
     usage_index: dict[str, list[tuple[str, int]]],
     frontend_index: dict[str, list[tuple[str, int]]],
+    default_sse_types: set[str] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if default_sse_types is None:
+        default_sse_types = parse_go_default_sse_types()
     go_by_value = {item["value"]: item for item in go_events}
     py_values = {item["value"] for item in py_events}
     rows: list[dict[str, Any]] = []
@@ -957,6 +1262,12 @@ def build_event_rows(
             go_emitter=has_emitter,
             fallback_evidence=anchor(event["path"], event["line"], event["constant"]),
         )
+        frontend_gap = event_frontend_gap(
+            value,
+            go_const=has_const,
+            frontend_handler=has_frontend,
+            fallback_evidence=anchor(event["path"], event["line"], event["constant"]),
+        )
 
         rows.append(
             {
@@ -970,10 +1281,15 @@ def build_event_rows(
                 "go_const": has_const,
                 "go_emitter": has_emitter,
                 "frontend_handler": has_frontend,
+                "sse_default_feed": value in default_sse_types,
                 "emitter_gap_category": gap["category"],
                 "emitter_gap_evidence": gap["evidence"],
                 "emitter_gap_rationale": gap["rationale"],
                 "emitter_gap_product": gap["product_gap"],
+                "frontend_gap_category": frontend_gap["category"],
+                "frontend_gap_evidence": frontend_gap["evidence"],
+                "frontend_gap_rationale": frontend_gap["rationale"],
+                "frontend_gap_product": frontend_gap["product_gap"],
             }
         )
 
@@ -986,6 +1302,12 @@ def build_event_rows(
             value,
             go_const=True,
             go_emitter=bool(emit_sites),
+            fallback_evidence=anchor(GO_EVENT_TYPE, event["line"], "const"),
+        )
+        frontend_gap = event_frontend_gap(
+            value,
+            go_const=True,
+            frontend_handler=bool(front_sites),
             fallback_evidence=anchor(GO_EVENT_TYPE, event["line"], "const"),
         )
         rows.append(
@@ -1002,10 +1324,15 @@ def build_event_rows(
                 "go_const": True,
                 "go_emitter": bool(emit_sites),
                 "frontend_handler": bool(front_sites),
+                "sse_default_feed": value in default_sse_types,
                 "emitter_gap_category": gap["category"],
                 "emitter_gap_evidence": gap["evidence"],
                 "emitter_gap_rationale": gap["rationale"],
                 "emitter_gap_product": gap["product_gap"],
+                "frontend_gap_category": frontend_gap["category"],
+                "frontend_gap_evidence": frontend_gap["evidence"],
+                "frontend_gap_rationale": frontend_gap["rationale"],
+                "frontend_gap_product": frontend_gap["product_gap"],
             }
         )
 
@@ -1017,8 +1344,8 @@ def build_event_rows(
         "go_const_only": sum(1 for row in rows if row["status"] == "go_const_only"),
         "missing_go_const": sum(1 for row in rows if row["status"] == "missing"),
         "go_only": len(go_only),
-        "frontend_missing": sum(1 for row in rows if row["go_const"] and not row["frontend_handler"]),
         **emitter_gap_summary(rows),
+        **frontend_gap_summary(rows),
     }
     return rows, summary
 
@@ -1656,13 +1983,19 @@ def generate() -> dict[str, Any]:
     frontend_index = build_frontend_event_index(
         {item["value"] for item in py_events} | {item["value"] for item in go_events}
     )
-    event_rows, event_summary = build_event_rows(py_events, go_events, emitter_index, usage_index, frontend_index)
+    default_sse_types = parse_go_default_sse_types()
+    event_rows, event_summary = build_event_rows(
+        py_events, go_events, emitter_index, usage_index, frontend_index, default_sse_types
+    )
     classification_errors = validate_event_gap_classifications(
         event_gap_classification_index(), event_rows
     )
+    classification_errors += validate_frontend_gap_classifications(
+        frontend_gap_classification_index(), event_rows, default_sse_types
+    )
     if classification_errors:
         raise SystemExit(
-            "coverage-registry: invalid emitter-gap classification:\n  - "
+            "coverage-registry: invalid event classification:\n  - "
             + "\n  - ".join(classification_errors)
         )
 
@@ -1763,7 +2096,9 @@ def render_markdown(data: dict[str, Any]) -> str:
         f"no Go bus emitter detected on {ev['emitter_missing']} ({category_counts}); "
         f"**{ev['emitter_missing_product']} product emitter gap(s)**, "
         f"{ev['emitter_missing_classified']} classified non-gap(s); "
-        f"frontend handler missing on {ev['frontend_missing']}."
+        f"frontend handler missing on {ev['frontend_missing']} "
+        f"(**{ev['frontend_missing_product']} product frontend gap(s)**, "
+        f"{ev['frontend_missing_classified']} classified non-gap(s))."
     )
     ph = summary["phase_gates"]
     out.append(
@@ -1812,7 +2147,17 @@ def render_markdown(data: dict[str, Any]) -> str:
 
     table(
         "Events (Python ↔ Go ↔ frontend)",
-        ["ID", "Upstream anchor", "Go anchor", "Status", "Const", "Emitter", "Frontend", "Emitter gap"],
+        [
+            "ID",
+            "Upstream anchor",
+            "Go anchor",
+            "Status",
+            "Const",
+            "Emitter",
+            "Frontend",
+            "SSE default",
+            "Emitter gap",
+        ],
         [
             [
                 row["id"],
@@ -1822,6 +2167,7 @@ def render_markdown(data: dict[str, Any]) -> str:
                 "yes" if row["go_const"] else "no",
                 "yes" if row["go_emitter"] else "no",
                 "yes" if row["frontend_handler"] else "no",
+                "yes" if row["sse_default_feed"] else "no",
                 row["emitter_gap_category"] or "—",
             ]
             for row in data["events"]
@@ -1843,6 +2189,24 @@ def render_markdown(data: dict[str, Any]) -> str:
         "Emitter gap classification (Go const without a detected bus emitter)",
         ["Event", "Category", "Product gap", "Evidence anchor", "Rationale"],
         gap_rows,
+    )
+
+    frontend_gap_rows = [
+        [
+            row["name"],
+            row["frontend_gap_category"],
+            "yes" if row["frontend_gap_product"] else "no",
+            "yes" if row["sse_default_feed"] else "no",
+            row["frontend_gap_evidence"],
+            row["frontend_gap_rationale"],
+        ]
+        for row in data["events"]
+        if row["frontend_gap_category"]
+    ]
+    table(
+        "Frontend gap classification (Go const without a frontend reference)",
+        ["Event", "Category", "Product gap", "Default SSE feed", "Evidence anchor", "Rationale"],
+        frontend_gap_rows,
     )
 
     table(
@@ -1906,7 +2270,11 @@ def render_markdown(data: dict[str, Any]) -> str:
         "means at least one of const / emitter / frontend handler is absent. Every "
         "event with a Go constant but no detected Go bus emitter carries an "
         "`emitter_gap_category`; only `true_gap` counts as a product emitter gap, "
-        "and an unclassified emitter gap defaults to `true_gap`."
+        "and an unclassified emitter gap defaults to `true_gap`. The same rule "
+        "applies to `frontend_gap_category`: `frontend_noop` is only accepted for "
+        "an event the default session SSE feed never delivers, `out_of_scope` "
+        "requires that Go has no emitter, and anything else counts as a product "
+        "frontend gap."
     )
     out.append("")
     return "\n".join(out)

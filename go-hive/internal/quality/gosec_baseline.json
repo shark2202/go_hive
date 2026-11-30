@@ -2,8 +2,8 @@
   "schema": 1,
   "tool": "gosec",
   "version": "dev",
-  "issue_count": 774,
-  "unique_findings": 440,
+  "issue_count": 773,
+  "unique_findings": 439,
   "policy": "frozen legacy findings; new findings fail the gate. Keyed by rule|module-relative file so line movement is ignored. Taint rules G703, G706 are excluded because gosec's taint analysis is nondeterministic; see `make gosec-report`. Use --update only when intentionally accepting the current state.",
   "issues": {
     "G101|internal/agentloop/park_reason.go": 1,
@@ -60,7 +60,6 @@
     "G104|internal/tools/integrations/gworkspace/google_workspace.go": 2,
     "G104|internal/tools/integrations/local_composite.go": 1,
     "G104|internal/tools/integrations/scrape/scrape.go": 2,
-    "G104|internal/tools/integrations/web_search.go": 1,
     "G104|internal/tracker/errors.go": 2,
     "G104|internal/tracker/tools.go": 6,
     "G110|internal/tools/integrations/excel/xlsx_write.go": 1,

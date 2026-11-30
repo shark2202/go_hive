@@ -1,4 +1,4 @@
-package integrations
+package schedchat
 
 import (
 	"encoding/json"
@@ -10,7 +10,6 @@ import (
 	"time"
 
 	"github.com/shark2202/go_hive/go-hive/internal/tools"
-	"github.com/shark2202/go_hive/go-hive/internal/tools/integrations/schedchat"
 )
 
 // batch7Lane8TestRegistry builds a lane-8 registry pointed at one fake
@@ -26,15 +25,15 @@ func batch7Lane8TestRegistry(t *testing.T, module string, env map[string]string,
 		WithGetenv(func(name string) string { return env[name] }),
 		WithCredential(module, "test-token"),
 	}
-	return newBatch7Lane8Registry(append(options, opts...)...), recorder
+	return NewRegistry(append(options, opts...)...), recorder
 }
 
 // batch7Lane8NoSleep removes the 429 backoff so retry tests stay fast.
 func batch7Lane8NoSleep(t *testing.T) {
 	t.Helper()
-	previous := schedchat.RetrySleep
-	schedchat.RetrySleep = func(time.Duration) {}
-	t.Cleanup(func() { schedchat.RetrySleep = previous })
+	previous := RetrySleep
+	RetrySleep = func(time.Duration) {}
+	t.Cleanup(func() { RetrySleep = previous })
 }
 
 // batch7Lane8JSONText renders a decoded JSON value for body assertions.
@@ -50,7 +49,7 @@ func batch7Lane8JSONText(t *testing.T, value any) string {
 // Parity-exempt: catalog/install invariants are Go-side contracts; upstream
 // tests exercise MCP tool functions, not this registry surface.
 func TestBatch7Lane8Catalog(t *testing.T) {
-	registry := newBatch7Lane8Registry()
+	registry := NewRegistry()
 	names := registry.Names()
 	wantNames := []string{"brevo", "calcom", "calendly", "discord", "mattermost"}
 	if len(names) != len(wantNames) {
@@ -88,7 +87,7 @@ func TestBatch7Lane8Catalog(t *testing.T) {
 // Parity-exempt: installation into the shared registry is a Go-side contract.
 func TestBatch7Lane8Install(t *testing.T) {
 	shared := tools.NewToolRegistry()
-	if installed := InstallBatch7Lane8(shared); installed != 5 {
+	if installed := NewRegistry().Install(shared); installed != 5 {
 		t.Fatalf("installed = %d, want 5", installed)
 	}
 	for _, name := range []string{"brevo", "calcom", "calendly", "discord", "mattermost"} {
@@ -111,14 +110,14 @@ func TestBatch7Lane8Install(t *testing.T) {
 	if items, ok := action["enum"].([]string); !ok || len(items) != 9 {
 		t.Fatalf("action enum = %v", action["enum"])
 	}
-	if installed := InstallBatch7Lane8(nil); installed != 0 {
+	if installed := NewRegistry().Install(nil); installed != 0 {
 		t.Fatalf("nil install = %d, want 0", installed)
 	}
 }
 
 // Parity: tools/tests/tools/test_brevo_tool.py::TestBrevoCredentials::test_no_credentials_returns_error
 func TestBatch7Lane8BrevoMissingCredentials(t *testing.T) {
-	registry := newBatch7Lane8Registry(WithGetenv(func(string) string { return "" }))
+	registry := NewRegistry(WithGetenv(func(string) string { return "" }))
 	result := batch4Execute(t, registry, "brevo", map[string]any{
 		"action": "brevo_send_email", "to_email": "user@example.com", "to_name": "Test User",
 		"subject": "Test", "html_content": "<p>Test</p>", "from_email": "sender@example.com",
@@ -134,7 +133,7 @@ func TestBatch7Lane8BrevoMissingCredentials(t *testing.T) {
 
 // Parity: tools/tests/tools/test_calcom_tool.py::TestCredentialHandling::test_no_credentials_returns_error
 func TestBatch7Lane8CalcomMissingCredentials(t *testing.T) {
-	registry := newBatch7Lane8Registry(WithGetenv(func(string) string { return "" }))
+	registry := NewRegistry(WithGetenv(func(string) string { return "" }))
 	result := batch4Execute(t, registry, "calcom", map[string]any{"action": "calcom_list_bookings"})
 	if got := batch4ErrorText(t, result); !strings.Contains(got, "Cal.com API key not configured") {
 		t.Fatalf("error = %q", got)
@@ -143,7 +142,7 @@ func TestBatch7Lane8CalcomMissingCredentials(t *testing.T) {
 
 // Parity: tools/tests/tools/test_calendly_tool.py::TestCalendlyGetCurrentUser::test_missing_credentials
 func TestBatch7Lane8CalendlyMissingCredentials(t *testing.T) {
-	registry := newBatch7Lane8Registry(WithGetenv(func(string) string { return "" }))
+	registry := NewRegistry(WithGetenv(func(string) string { return "" }))
 	result := batch4Execute(t, registry, "calendly", map[string]any{"action": "calendly_get_current_user"})
 	if got := batch4ErrorText(t, result); !strings.Contains(got, "CALENDLY_PAT") {
 		t.Fatalf("error = %q", got)
@@ -152,7 +151,7 @@ func TestBatch7Lane8CalendlyMissingCredentials(t *testing.T) {
 
 // Parity: tools/tests/tools/test_discord_tool.py::test_missing_credentials_fail_loudly
 func TestBatch7Lane8DiscordMissingCredentials(t *testing.T) {
-	registry := newBatch7Lane8Registry(WithGetenv(func(string) string { return "" }))
+	registry := NewRegistry(WithGetenv(func(string) string { return "" }))
 	result := batch4Execute(t, registry, "discord", map[string]any{"action": "discord_list_guilds"})
 	if got := batch4ErrorText(t, result); !strings.Contains(got, "not configured") {
 		t.Fatalf("error = %q", got)
@@ -161,7 +160,7 @@ func TestBatch7Lane8DiscordMissingCredentials(t *testing.T) {
 
 // Parity: tools/tests/tools/test_mattermost_tool.py::test_missing_token_fails_loudly
 func TestBatch7Lane8MattermostMissingToken(t *testing.T) {
-	registry := newBatch7Lane8Registry(WithGetenv(func(string) string { return "" }))
+	registry := NewRegistry(WithGetenv(func(string) string { return "" }))
 	result := batch4Execute(t, registry, "mattermost", map[string]any{"action": "mattermost_list_teams"})
 	if got := batch4ErrorText(t, result); !strings.Contains(got, "not configured") {
 		t.Fatalf("error = %q", got)
@@ -170,7 +169,7 @@ func TestBatch7Lane8MattermostMissingToken(t *testing.T) {
 
 // Parity: tools/tests/tools/test_mattermost_tool.py::test_missing_url_fails_loudly
 func TestBatch7Lane8MattermostMissingURL(t *testing.T) {
-	registry := newBatch7Lane8Registry(WithGetenv(func(name string) string {
+	registry := NewRegistry(WithGetenv(func(name string) string {
 		if name == "MATTERMOST_ACCESS_TOKEN" {
 			return "test-token"
 		}
@@ -964,10 +963,10 @@ func TestBatch7Lane8DiscordSendMessageLength(t *testing.T) {
 		})
 	result := batch4Execute(t, registry, "discord", map[string]any{
 		"action": "discord_send_message", "channel_id": "c1",
-		"content": strings.Repeat("x", schedchat.DiscordMaxMessage+1),
+		"content": strings.Repeat("x", DiscordMaxMessage+1),
 	})
 	batch4ErrorText(t, result)
-	if result["max_length"] != schedchat.DiscordMaxMessage {
+	if result["max_length"] != DiscordMaxMessage {
 		t.Fatalf("result = %v", result)
 	}
 	if recorder.count() != 0 {
@@ -1090,8 +1089,8 @@ func TestBatch7Lane8DiscordRateLimit(t *testing.T) {
 	if result["retry_after"] != float64(5) {
 		t.Fatalf("retry_after = %v", result["retry_after"])
 	}
-	if recorder.count() != schedchat.MaxRetries+1 {
-		t.Fatalf("requests = %d, want %d", recorder.count(), schedchat.MaxRetries+1)
+	if recorder.count() != MaxRetries+1 {
+		t.Fatalf("requests = %d, want %d", recorder.count(), MaxRetries+1)
 	}
 }
 
@@ -1208,10 +1207,10 @@ func TestBatch7Lane8MattermostSendMessageLength(t *testing.T) {
 		})
 	result := batch4Execute(t, registry, "mattermost", map[string]any{
 		"action": "mattermost_send_message", "channel_id": "c1",
-		"message": strings.Repeat("x", schedchat.MattermostMaxText+1),
+		"message": strings.Repeat("x", MattermostMaxText+1),
 	})
 	batch4ErrorText(t, result)
-	if result["max_length"] != schedchat.MattermostMaxText {
+	if result["max_length"] != MattermostMaxText {
 		t.Fatalf("result = %v", result)
 	}
 	if recorder.count() != 0 {
@@ -1320,8 +1319,8 @@ func TestBatch7Lane8MattermostRateLimit(t *testing.T) {
 	if result["retry_after"] != float64(5) {
 		t.Fatalf("retry_after = %v", result["retry_after"])
 	}
-	if recorder.count() != schedchat.MaxRetries+1 {
-		t.Fatalf("requests = %d, want %d", recorder.count(), schedchat.MaxRetries+1)
+	if recorder.count() != MaxRetries+1 {
+		t.Fatalf("requests = %d, want %d", recorder.count(), MaxRetries+1)
 	}
 }
 

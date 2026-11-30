@@ -1,6 +1,7 @@
-package integrations
+package search
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -11,18 +12,47 @@ import (
 	"time"
 )
 
-// batch3SearchEnv builds a fake environment map.
-func batch3SearchEnv(values map[string]string) map[string]string { return values }
+// searchEnv builds a fake environment map.
+func searchEnv(values map[string]string) map[string]string { return values }
+
+// newTestRegistry points the search tool at one fake upstream, injects the
+// HTTP client, credentials, clock and a no-op retry backoff.
+func newTestRegistry(t *testing.T, server *httptest.Server, env map[string]string, opts ...Option) *Registry {
+	t.Helper()
+	base := []Option{
+		WithHTTPClient(server.Client()),
+		WithBaseURL(server.URL),
+		WithGetenv(func(name string) string { return env[name] }),
+		WithClock(func() time.Time { return time.UnixMilli(1700000000000) }),
+		WithSleep(func(context.Context, time.Duration) error { return nil }),
+	}
+	return NewRegistry(append(base, opts...)...)
+}
+
+// runAction executes the web_search action and asserts it returned a map
+// without a Go error.
+func runAction(t *testing.T, registry *Registry, input map[string]any) map[string]any {
+	t.Helper()
+	result, err := registry.Execute(context.Background(), "web_search", input)
+	if err != nil {
+		t.Fatalf("web_search: %v", err)
+	}
+	object, ok := result.(map[string]any)
+	if !ok {
+		t.Fatalf("web_search returned %T, want map", result)
+	}
+	return object
+}
 
 // Parity: tools/tests/tools/test_web_search_tool.py::test_no_credentials_returns_error
-func TestBatch3WebSearchNoCredentials(t *testing.T) {
+func TestWebSearchNoCredentials(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		t.Errorf("no provider should be called without credentials")
 	}))
 	defer server.Close()
-	registry := batch3MediaTestRegistry(t, server, batch3SearchEnv(nil))
+	registry := newTestRegistry(t, server, searchEnv(nil))
 
-	result := batch3Run(t, registry, "web_search", map[string]any{"query": "test query"})
+	result := runAction(t, registry, map[string]any{"query": "test query"})
 	if message, _ := result["error"].(string); message != "No search credentials configured" {
 		t.Fatalf("error = %v", result["error"])
 	}
@@ -32,11 +62,11 @@ func TestBatch3WebSearchNoCredentials(t *testing.T) {
 }
 
 // Parity: tools/tests/tools/test_web_search_tool.py::test_empty_query_returns_error, tools/tests/tools/test_web_search_tool.py::test_long_query_returns_error
-func TestBatch3WebSearchQueryValidation(t *testing.T) {
-	registry := newBatch3MediaRegistry()
+func TestWebSearchQueryValidation(t *testing.T) {
+	registry := NewRegistry()
 	cases := []string{"", strings.Repeat("x", 501)}
 	for _, query := range cases {
-		result := batch3Run(t, registry, "web_search", map[string]any{"query": query})
+		result := runAction(t, registry, map[string]any{"query": query})
 		message, _ := result["error"].(string)
 		if !strings.Contains(message, "1-500") {
 			t.Fatalf("error = %q", message)
@@ -45,19 +75,19 @@ func TestBatch3WebSearchQueryValidation(t *testing.T) {
 }
 
 // Parity: tools/tests/tools/test_web_search_tool.py::test_brave_missing_api_key
-func TestBatch3WebSearchBraveMissingKey(t *testing.T) {
-	registry := newBatch3MediaRegistry()
-	result := batch3Run(t, registry, "web_search", map[string]any{"query": "test", "provider": "brave"})
+func TestWebSearchBraveMissingKey(t *testing.T) {
+	registry := NewRegistry()
+	result := runAction(t, registry, map[string]any{"query": "test", "provider": "brave"})
 	if message, _ := result["error"].(string); message != "Brave credentials not configured" {
 		t.Fatalf("error = %v", result["error"])
 	}
 }
 
 // Parity: tools/tests/tools/test_web_search_tool.py::test_google_missing_api_key, tools/tests/tools/test_web_search_tool.py::test_google_missing_cse_id
-func TestBatch3WebSearchGoogleMissingCredentials(t *testing.T) {
+func TestWebSearchGoogleMissingCredentials(t *testing.T) {
 	for _, env := range []map[string]string{{}, {"GOOGLE_API_KEY": "test-key"}} {
-		withEnv := newBatch3MediaRegistry(withBatch3Getenv(func(name string) string { return env[name] }))
-		result := batch3Run(t, withEnv, "web_search", map[string]any{"query": "test", "provider": "google"})
+		withEnv := NewRegistry(WithGetenv(func(name string) string { return env[name] }))
+		result := runAction(t, withEnv, map[string]any{"query": "test", "provider": "google"})
 		if message, _ := result["error"].(string); message != "Google credentials not configured" {
 			t.Fatalf("env = %v error = %v", env, result["error"])
 		}
@@ -65,7 +95,7 @@ func TestBatch3WebSearchGoogleMissingCredentials(t *testing.T) {
 }
 
 // Parity: tools/tests/tools/test_web_search_tool.py::test_brave_explicit_provider
-func TestBatch3WebSearchBrave(t *testing.T) {
+func TestWebSearchBrave(t *testing.T) {
 	var seenPath, seenToken, seenAccept string
 	var seenQuery url.Values
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -84,11 +114,11 @@ func TestBatch3WebSearchBrave(t *testing.T) {
 		})
 	}))
 	defer server.Close()
-	registry := batch3MediaTestRegistry(t, server, batch3SearchEnv(map[string]string{
+	registry := newTestRegistry(t, server, searchEnv(map[string]string{
 		"BRAVE_SEARCH_API_KEY": "test-key",
 	}))
 
-	result := batch3Run(t, registry, "web_search", map[string]any{
+	result := runAction(t, registry, map[string]any{
 		"query": "bees", "provider": "brave", "num_results": 1, "country": "uk",
 	})
 	if result["provider"] != "brave" || result["total"] != 1 {
@@ -110,7 +140,7 @@ func TestBatch3WebSearchBrave(t *testing.T) {
 }
 
 // Parity: tools/tests/tools/test_web_search_tool.py::test_google_explicit_provider
-func TestBatch3WebSearchGoogle(t *testing.T) {
+func TestWebSearchGoogle(t *testing.T) {
 	var seenPath string
 	var seenQuery url.Values
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -124,12 +154,12 @@ func TestBatch3WebSearchGoogle(t *testing.T) {
 		})
 	}))
 	defer server.Close()
-	registry := batch3MediaTestRegistry(t, server, batch3SearchEnv(map[string]string{
+	registry := newTestRegistry(t, server, searchEnv(map[string]string{
 		"GOOGLE_API_KEY": "test-key",
 		"GOOGLE_CSE_ID":  "test-cse-id",
 	}))
 
-	result := batch3Run(t, registry, "web_search", map[string]any{
+	result := runAction(t, registry, map[string]any{
 		"query": "bees", "provider": "google", "language": "id", "country": "id",
 	})
 	if result["provider"] != "google" || result["total"] != 1 {
@@ -153,7 +183,7 @@ func TestBatch3WebSearchGoogle(t *testing.T) {
 }
 
 // Parity: tools/tests/tools/test_web_search_tool.py::test_auto_prefers_brave_for_backward_compatibility
-func TestBatch3WebSearchAutoPrefersBrave(t *testing.T) {
+func TestWebSearchAutoPrefersBrave(t *testing.T) {
 	var braveCalls, googleCalls atomic.Int32
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -166,13 +196,13 @@ func TestBatch3WebSearchAutoPrefersBrave(t *testing.T) {
 		_, _ = w.Write([]byte(`{"items":[{"title":"Google","link":"https://example.com/g","snippet":"g"}]}`))
 	}))
 	defer server.Close()
-	registry := batch3MediaTestRegistry(t, server, batch3SearchEnv(map[string]string{
+	registry := newTestRegistry(t, server, searchEnv(map[string]string{
 		"BRAVE_SEARCH_API_KEY": "test-key",
 		"GOOGLE_API_KEY":       "test-google-key",
 		"GOOGLE_CSE_ID":        "test-cse-id",
 	}))
 
-	result := batch3Run(t, registry, "web_search", map[string]any{"query": "test"})
+	result := runAction(t, registry, map[string]any{"query": "test"})
 	if result["provider"] != "brave" {
 		t.Fatalf("provider = %v", result["provider"])
 	}
@@ -182,7 +212,7 @@ func TestBatch3WebSearchAutoPrefersBrave(t *testing.T) {
 }
 
 // Parity: tools/tests/tools/test_web_search_tool.py::test_auto_falls_back_to_google
-func TestBatch3WebSearchAutoFallsBackToGoogle(t *testing.T) {
+func TestWebSearchAutoFallsBackToGoogle(t *testing.T) {
 	var braveCalls, googleCalls atomic.Int32
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -195,12 +225,12 @@ func TestBatch3WebSearchAutoFallsBackToGoogle(t *testing.T) {
 		_, _ = w.Write([]byte(`{"items":[{"title":"Google","link":"https://example.com/g","snippet":"g"}]}`))
 	}))
 	defer server.Close()
-	registry := batch3MediaTestRegistry(t, server, batch3SearchEnv(map[string]string{
+	registry := newTestRegistry(t, server, searchEnv(map[string]string{
 		"GOOGLE_API_KEY": "test-google-key",
 		"GOOGLE_CSE_ID":  "test-cse-id",
 	}))
 
-	result := batch3Run(t, registry, "web_search", map[string]any{"query": "test", "provider": "auto"})
+	result := runAction(t, registry, map[string]any{"query": "test", "provider": "auto"})
 	if result["provider"] != "google" {
 		t.Fatalf("provider = %v", result["provider"])
 	}
@@ -210,23 +240,23 @@ func TestBatch3WebSearchAutoFallsBackToGoogle(t *testing.T) {
 }
 
 // Parity: tools/tests/tools/test_web_search_tool.py::test_default_provider_is_auto
-func TestBatch3WebSearchDefaultProviderIsAuto(t *testing.T) {
+func TestWebSearchDefaultProviderIsAuto(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		_, _ = w.Write([]byte(`{"web":{"results":[]}}`))
 	}))
 	defer server.Close()
-	registry := batch3MediaTestRegistry(t, server, batch3SearchEnv(map[string]string{
+	registry := newTestRegistry(t, server, searchEnv(map[string]string{
 		"BRAVE_SEARCH_API_KEY": "test-key",
 	}))
-	result := batch3Run(t, registry, "web_search", map[string]any{"query": "test"})
+	result := runAction(t, registry, map[string]any{"query": "test"})
 	if result["provider"] != "brave" {
 		t.Fatalf("provider = %v", result["provider"])
 	}
 }
 
 // Parity: tools/tests/tools/test_web_search_tool.py::test_custom_language_and_country
-func TestBatch3WebSearchCustomParams(t *testing.T) {
+func TestWebSearchCustomParams(t *testing.T) {
 	var seenQuery url.Values
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		seenQuery = r.URL.Query()
@@ -234,11 +264,11 @@ func TestBatch3WebSearchCustomParams(t *testing.T) {
 		_, _ = w.Write([]byte(`{"items":[]}`))
 	}))
 	defer server.Close()
-	registry := batch3MediaTestRegistry(t, server, batch3SearchEnv(map[string]string{
+	registry := newTestRegistry(t, server, searchEnv(map[string]string{
 		"GOOGLE_API_KEY": "test-key",
 		"GOOGLE_CSE_ID":  "test-cse-id",
 	}))
-	batch3Run(t, registry, "web_search", map[string]any{
+	runAction(t, registry, map[string]any{
 		"query": "test", "provider": "google", "language": "id", "country": "id",
 	})
 	if seenQuery.Get("lr") != "lang_id" || seenQuery.Get("gl") != "id" {
@@ -247,7 +277,7 @@ func TestBatch3WebSearchCustomParams(t *testing.T) {
 }
 
 // Parity: tools/tests/tools/test_web_search_tool.py::test_num_results_parameter
-func TestBatch3WebSearchNumResults(t *testing.T) {
+func TestWebSearchNumResults(t *testing.T) {
 	var seenQuery url.Values
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		seenQuery = r.URL.Query()
@@ -255,10 +285,10 @@ func TestBatch3WebSearchNumResults(t *testing.T) {
 		_, _ = w.Write([]byte(`{"web":{"results":[]}}`))
 	}))
 	defer server.Close()
-	registry := batch3MediaTestRegistry(t, server, batch3SearchEnv(map[string]string{
+	registry := newTestRegistry(t, server, searchEnv(map[string]string{
 		"BRAVE_SEARCH_API_KEY": "test-key",
 	}))
-	result := batch3Run(t, registry, "web_search", map[string]any{"query": "test", "num_results": 5})
+	result := runAction(t, registry, map[string]any{"query": "test", "num_results": 5})
 	if seenQuery.Get("count") != "5" {
 		t.Fatalf("count = %q", seenQuery.Get("count"))
 	}
@@ -269,7 +299,7 @@ func TestBatch3WebSearchNumResults(t *testing.T) {
 
 // Parity-exempt: upstream tests never stub provider HTTP, so retry and error
 // branches have no Python test to point at; behavior mirrors the Python loop.
-func TestBatch3WebSearchRateLimitRetries(t *testing.T) {
+func TestWebSearchRateLimitRetries(t *testing.T) {
 	var calls atomic.Int32
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if calls.Add(1) == 1 {
@@ -281,11 +311,11 @@ func TestBatch3WebSearchRateLimitRetries(t *testing.T) {
 		_, _ = w.Write([]byte(`{"web":{"results":[{"title":"Bee","url":"https://example.com/bee","description":"b"}]}}`))
 	}))
 	defer server.Close()
-	registry := batch3MediaTestRegistry(t, server, batch3SearchEnv(map[string]string{
+	registry := newTestRegistry(t, server, searchEnv(map[string]string{
 		"BRAVE_SEARCH_API_KEY": "test-key",
 	}))
 
-	result := batch3Run(t, registry, "web_search", map[string]any{"query": "test"})
+	result := runAction(t, registry, map[string]any{"query": "test"})
 	if result["provider"] != "brave" || result["total"] != 1 {
 		t.Fatalf("result = %v", result)
 	}
@@ -295,7 +325,7 @@ func TestBatch3WebSearchRateLimitRetries(t *testing.T) {
 }
 
 // Parity-exempt: see above.
-func TestBatch3WebSearchRateLimitExhausted(t *testing.T) {
+func TestWebSearchRateLimitExhausted(t *testing.T) {
 	var calls atomic.Int32
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		calls.Add(1)
@@ -303,12 +333,12 @@ func TestBatch3WebSearchRateLimitExhausted(t *testing.T) {
 		_, _ = w.Write([]byte(`{"error":"slow down"}`))
 	}))
 	defer server.Close()
-	registry := batch3MediaTestRegistry(t, server, batch3SearchEnv(map[string]string{
+	registry := newTestRegistry(t, server, searchEnv(map[string]string{
 		"GOOGLE_API_KEY": "test-key",
 		"GOOGLE_CSE_ID":  "test-cse-id",
 	}))
 
-	result := batch3Run(t, registry, "web_search", map[string]any{"query": "test", "provider": "google"})
+	result := runAction(t, registry, map[string]any{"query": "test", "provider": "google"})
 	if message, _ := result["error"].(string); message != "Google rate limit exceeded. Try again later." {
 		t.Fatalf("error = %v", result["error"])
 	}
@@ -318,7 +348,7 @@ func TestBatch3WebSearchRateLimitExhausted(t *testing.T) {
 }
 
 // Parity-exempt: see above.
-func TestBatch3WebSearchProviderErrors(t *testing.T) {
+func TestWebSearchProviderErrors(t *testing.T) {
 	cases := []struct {
 		name     string
 		provider string
@@ -338,8 +368,8 @@ func TestBatch3WebSearchProviderErrors(t *testing.T) {
 				_, _ = w.Write([]byte(`{"error":"boom"}`))
 			}))
 			defer server.Close()
-			registry := batch3MediaTestRegistry(t, server, testCase.env)
-			result := batch3Run(t, registry, "web_search", map[string]any{
+			registry := newTestRegistry(t, server, testCase.env)
+			result := runAction(t, registry, map[string]any{
 				"query": "test", "provider": testCase.provider,
 			})
 			message, _ := result["error"].(string)
@@ -352,7 +382,7 @@ func TestBatch3WebSearchProviderErrors(t *testing.T) {
 
 // Parity-exempt: upstream tests never stub HTTP, so the timeout branch has no
 // Python counterpart; it mirrors the handler's TimeoutException mapping.
-func TestBatch3WebSearchTimeout(t *testing.T) {
+func TestWebSearchTimeout(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		time.Sleep(100 * time.Millisecond)
 		w.Header().Set("Content-Type", "application/json")
@@ -361,10 +391,10 @@ func TestBatch3WebSearchTimeout(t *testing.T) {
 	defer server.Close()
 	fast := server.Client()
 	fast.Timeout = 10 * time.Millisecond
-	registry := batch3MediaTestRegistry(t, server, batch3SearchEnv(map[string]string{
+	registry := newTestRegistry(t, server, searchEnv(map[string]string{
 		"BRAVE_SEARCH_API_KEY": "test-key",
-	}), withBatch3HTTPClient(fast))
-	result := batch3Run(t, registry, "web_search", map[string]any{"query": "test"})
+	}), WithHTTPClient(fast))
+	result := runAction(t, registry, map[string]any{"query": "test"})
 	if message, _ := result["error"].(string); message != "Search request timed out" {
 		t.Fatalf("error = %v", result["error"])
 	}

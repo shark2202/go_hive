@@ -13,7 +13,7 @@
   "provider_tools": 865,
   "sentinels": 1,
   "source_files": 324,
-  "tool_dirs": 105
+  "tool_dirs": 104
  },
  "digest": "c913b4ae3d84b92b38d593038aa05f51c33af290dbdf8469e35b4c229b516af8",
  "generator": "go_hive/scripts/gen_integration_surface.py",

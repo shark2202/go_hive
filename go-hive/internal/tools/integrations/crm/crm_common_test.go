@@ -12,6 +12,29 @@ import (
 	"testing"
 )
 
+// Parity-exempt: schema publication is a Go-side contract; the upstream
+// required-key set is compared by
+// go_hive/scripts/gen_integration_contract_parity.py.
+func TestBatch6SalesforceSOQLSchemaRequiresQuery(t *testing.T) {
+	action, ok := salesforceTool.Action("salesforce_soql_query")
+	if !ok {
+		t.Fatal("salesforce_soql_query action missing")
+	}
+	if got := strings.Join(action.Required, ","); got != "query" {
+		t.Fatalf("required = %q, want query", got)
+	}
+	query, ok := action.Params["query"].(map[string]any)
+	if !ok {
+		t.Fatalf("query schema = %T", action.Params["query"])
+	}
+	if query["type"] != "string" {
+		t.Fatalf("query type = %v", query["type"])
+	}
+	if _, present := query["default"]; present {
+		t.Fatalf("query must not publish a default: %v", query)
+	}
+}
+
 // --------------------------------------------------------------- test kit ---
 
 type batch6LoggedRequest struct {

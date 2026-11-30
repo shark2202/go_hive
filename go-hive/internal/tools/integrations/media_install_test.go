@@ -1,9 +1,10 @@
 package integrations
 
-// Cross-tool helpers and assembly-level tests for the batch-3 media pair.
-// The image_generate implementation and its behavior tests live in the image
-// subpackage; these helpers stay here because web_search_test.go and the
-// cross-tool artifact test also use them.
+// Assembly-level tests for the batch-3 media installer: the root facade must
+// keep publishing image_generate and web_search (and only those), and the
+// image preview must still reach the shared tool result through the install
+// path. The image_generate behavior tests live in the image subpackage; the
+// web_search tests live in the search subpackage.
 
 import (
 	"bytes"
@@ -16,75 +17,20 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"reflect"
 	"strings"
 	"testing"
-	"time"
 
 	"github.com/shark2202/go_hive/go-hive/internal/tools"
 )
 
-// Smallest valid 1x1 PNG (8-bit grayscale), reused as generated output and as
-// a reference-image fixture.
-const batch3TinyPNGBase64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
-
-// batch3MediaPublicResolver is the DNS stub for tests that serve reference
-// images from loopback: the SSRF policy sees a public address, the transport
-// still reaches the fake server.
-func batch3MediaPublicResolver(context.Context, string) ([]string, error) {
-	return []string{"93.184.216.34"}, nil
-}
-
-// batch3MediaTestRegistry points both batch-3 tools at one fake upstream, injects
-// the HTTP client, credentials and clock, and keeps retry backoff at zero.
-func batch3MediaTestRegistry(t *testing.T, server *httptest.Server, env map[string]string, opts ...batch3MediaOption) *Registry {
-	t.Helper()
-	base := []batch3MediaOption{
-		withBatch3HTTPClient(server.Client()),
-		withBatch3BaseURL(server.URL),
-		withBatch3Getenv(func(name string) string { return env[name] }),
-		withBatch3Clock(func() time.Time { return time.UnixMilli(1700000000000) }),
-		withBatch3Sleep(func(context.Context, time.Duration) error { return nil }),
-		withBatch3MediaResolver(batch3MediaPublicResolver),
-	}
-	return newBatch3MediaRegistry(append(base, opts...)...)
-}
-
-// batch3Run executes one action and asserts it returned a map without a Go
-// error.
-func batch3Run(t *testing.T, registry *Registry, tool string, input map[string]any) map[string]any {
-	t.Helper()
-	result, err := registry.Execute(context.Background(), tool, input)
-	if err != nil {
-		t.Fatalf("%s: %v", tool, err)
-	}
-	object, ok := result.(map[string]any)
-	if !ok {
-		t.Fatalf("%s returned %T, want map", tool, result)
-	}
-	return object
-}
-
-// batch3ImageSummary decodes image_generate's `_text` payload: a successful
-// generation returns {_text: <summary JSON>, _images: [preview]} so the shared
-// registry can split it into TextContent + ImageContent, exactly like the
-// Python tool's content list.
-func batch3ImageSummary(t *testing.T, result map[string]any) map[string]any {
-	t.Helper()
-	text, _ := result["_text"].(string)
-	if text == "" {
-		t.Fatalf("image_generate returned no _text summary: %v", result)
-	}
-	var summary map[string]any
-	if err := json.Unmarshal([]byte(text), &summary); err != nil {
-		t.Fatalf("_text is not a JSON summary: %v (%q)", err, text)
-	}
-	return summary
-}
-
 // Parity-exempt: catalog/install invariants are Go-side contracts; upstream
 // tests exercise the MCP tool functions, not a registry surface.
-func TestBatch3CatalogAndInstall(t *testing.T) {
-	registry := newBatch3MediaRegistry()
+func TestMediaCatalogAndInstall(t *testing.T) {
+	registry := newMediaRegistry()
+	if got := registry.Names(); !reflect.DeepEqual(got, []string{"image_generate", "web_search"}) {
+		t.Fatalf("media registry tools = %v, want image_generate then web_search", got)
+	}
 	if got := len(registry.Names()); got != 2 {
 		t.Fatalf("tools = %d, want 2", got)
 	}
@@ -116,9 +62,9 @@ func TestBatch3CatalogAndInstall(t *testing.T) {
 	if _, present := searchProps["provider"]; !present {
 		t.Fatalf("web_search missing provider: %v", searchProps)
 	}
-	// The batch-3 registry must not leak batch-1 or batch-2 tools.
+	// The media registry must not leak batch-1 or batch-2 tools.
 	if _, err := registry.Execute(context.Background(), "arxiv", nil); err == nil {
-		t.Fatal("batch-3 registry exposed arxiv")
+		t.Fatal("media registry exposed arxiv")
 	}
 }
 
@@ -142,7 +88,7 @@ func batch3PNGFixture(t *testing.T, r, g, b uint8) []byte {
 // Parity: tools/tests/tools/test_image_gen_tool.py::test_generation_success_saves_and_previews
 // (upstream returns [TextContent(summary), ImageContent(first image)]; the Go
 // tool must hand the same pair to the shared registry through _text/_images).
-func TestBatch3ImagePreviewReachesToolResult(t *testing.T) {
+func TestMediaImagePreviewReachesToolResult(t *testing.T) {
 	first := base64.StdEncoding.EncodeToString(batch3PNGFixture(t, 0xff, 0, 0))
 	second := base64.StdEncoding.EncodeToString(batch3PNGFixture(t, 0, 0, 0xff))
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -225,7 +171,7 @@ func TestBatch3ImagePreviewReachesToolResult(t *testing.T) {
 // accident if the key is dropped.
 // Parity-exempt: negative control for the Go _images wiring; the upstream MCP
 // client always carries the ImageContent block, so it has no equivalent test.
-func TestBatch3ImagePreviewWiringIsRequired(t *testing.T) {
+func TestMediaImagePreviewWiringIsRequired(t *testing.T) {
 	preview := attachFileImageBlock("image/png", batch3PNGFixture(t, 1, 2, 3))
 	summary := map[string]any{
 		"images": []map[string]any{{"path": "/tmp/image_gen_1_0.png"}},

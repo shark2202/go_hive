@@ -1,4 +1,4 @@
-package integrations
+package infra
 
 import (
 	"encoding/json"
@@ -44,7 +44,7 @@ func batch7Lane3TestRegistry(t *testing.T, module string, env map[string]string,
 		WithHTTPClient(server.Client()),
 		WithGetenv(func(name string) string { return env[name] }),
 	}
-	return newBatch7Lane3Registry(append(options, opts...)...), recorder
+	return NewRegistry(append(options, opts...)...), recorder
 }
 
 // batch7Lane3StatusRegistry answers every request with one status code, for
@@ -86,7 +86,7 @@ var (
 // Parity-exempt: registry/catalog invariants are Go-side contracts; upstream
 // tests exercise MCP tool functions, not this registry surface.
 func TestBatch7Lane3Catalog(t *testing.T) {
-	registry := newBatch7Lane3Registry()
+	registry := NewRegistry()
 	names := registry.Names()
 	wantNames := []string{"terraform", "pagerduty", "prometheus", "kafka", "n8n", "tines"}
 	if len(names) != len(wantNames) {
@@ -116,7 +116,7 @@ func TestBatch7Lane3Catalog(t *testing.T) {
 
 // Parity: tools/tests/tools/test_terraform_tool.py::TestTerraformListWorkspaces::test_missing_credentials
 func TestBatch7Lane3TerraformMissingCredentials(t *testing.T) {
-	registry := newBatch7Lane3Registry(WithGetenv(func(string) string { return "" }))
+	registry := NewRegistry(WithGetenv(func(string) string { return "" }))
 	result := batch4Execute(t, registry, "terraform", map[string]any{
 		"action": "terraform_list_workspaces", "organization": "my-org",
 	})
@@ -409,7 +409,7 @@ func TestBatch7Lane3TerraformStatusMatrix(t *testing.T) {
 
 // Parity: tools/tests/tools/test_pagerduty_tool.py::TestPagerdutyListIncidents::test_missing_credentials
 func TestBatch7Lane3PagerDutyMissingCredentials(t *testing.T) {
-	registry := newBatch7Lane3Registry(WithGetenv(func(string) string { return "" }))
+	registry := NewRegistry(WithGetenv(func(string) string { return "" }))
 	result := batch4Execute(t, registry, "pagerduty", map[string]any{"action": "pagerduty_list_incidents"})
 	if got := batch4ErrorText(t, result); !strings.Contains(got, "PAGERDUTY_API_KEY is required") {
 		t.Fatalf("error = %q", got)
@@ -771,7 +771,7 @@ func TestBatch7Lane3PrometheusQuery(t *testing.T) {
 
 // Parity: tools/tests/tools/test_prometheus_tool.py::test_missing_base_url
 func TestBatch7Lane3PrometheusMissingBaseURL(t *testing.T) {
-	registry := newBatch7Lane3Registry(WithGetenv(func(string) string { return "" }))
+	registry := NewRegistry(WithGetenv(func(string) string { return "" }))
 	result := batch4Execute(t, registry, "prometheus", map[string]any{"action": "prometheus_query", "query": "up"})
 	if result["success"] != false {
 		t.Fatalf("result = %v", result)
@@ -845,7 +845,7 @@ func TestBatch7Lane3PrometheusTimeout(t *testing.T) {
 func TestBatch7Lane3PrometheusConnectionError(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {}))
 	server.Close()
-	registry := newBatch7Lane3Registry(
+	registry := NewRegistry(
 		WithBaseURL("prometheus_tool", server.URL),
 		WithHTTPClient(server.Client()),
 		WithGetenv(func(string) string { return "" }),
@@ -873,7 +873,7 @@ func TestBatch7Lane3PrometheusStatusMatrix(t *testing.T) {
 
 // Parity: tools/tests/tools/test_kafka_tool.py::TestKafkaListTopics::test_missing_credentials
 func TestBatch7Lane3KafkaMissingCredentials(t *testing.T) {
-	registry := newBatch7Lane3Registry(WithGetenv(func(string) string { return "" }))
+	registry := NewRegistry(WithGetenv(func(string) string { return "" }))
 	result := batch4Execute(t, registry, "kafka", map[string]any{"action": "kafka_list_topics"})
 	if got := batch4ErrorText(t, result); !strings.Contains(got, "KAFKA_REST_URL is required") {
 		t.Fatalf("error = %q", got)
@@ -1083,7 +1083,7 @@ func TestBatch7Lane3KafkaStatusMatrix(t *testing.T) {
 
 // Parity: tools/tests/tools/test_n8n_tool.py::TestN8nListWorkflows::test_missing_credentials
 func TestBatch7Lane3N8nMissingCredentials(t *testing.T) {
-	registry := newBatch7Lane3Registry(WithGetenv(func(string) string { return "" }))
+	registry := NewRegistry(WithGetenv(func(string) string { return "" }))
 	result := batch4Execute(t, registry, "n8n", map[string]any{"action": "n8n_list_workflows"})
 	if got := batch4ErrorText(t, result); !strings.Contains(got, "n8n credentials not configured") {
 		t.Fatalf("error = %q", got)
@@ -1322,7 +1322,7 @@ func TestBatch7Lane3N8nStatusMatrix(t *testing.T) {
 
 // Parity: tools/tests/tools/test_tines_tool.py::TestTinesListStories::test_missing_credentials
 func TestBatch7Lane3TinesMissingCredentials(t *testing.T) {
-	registry := newBatch7Lane3Registry(WithGetenv(func(string) string { return "" }))
+	registry := NewRegistry(WithGetenv(func(string) string { return "" }))
 	result := batch4Execute(t, registry, "tines", map[string]any{"action": "tines_list_stories"})
 	if got := batch4ErrorText(t, result); !strings.Contains(got, "TINES_DOMAIN and TINES_API_KEY are required") {
 		t.Fatalf("error = %q", got)

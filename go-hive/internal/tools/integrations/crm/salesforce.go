@@ -90,11 +90,12 @@ var salesforceTool = &Tool{
 			},
 		},
 		{
-			Name:    "salesforce_soql_query",
-			Summary: "Execute a SOQL query against Salesforce.",
-			Source:  "salesforce_tool/salesforce_tool.py",
+			Name:     "salesforce_soql_query",
+			Summary:  "Execute a SOQL query against Salesforce.",
+			Source:   "salesforce_tool/salesforce_tool.py",
+			Required: []string{"query"},
 			Params: map[string]any{
-				"query":            paramDefault("string", ""),
+				"query":            param("string"),
 				"next_records_url": paramDefault("string", ""),
 			},
 		},

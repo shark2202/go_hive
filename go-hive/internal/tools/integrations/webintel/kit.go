@@ -53,6 +53,10 @@ func paramDefault(typ string, value any) map[string]any {
 	return integrationkit.ParamDefault(typ, value)
 }
 
+func paramEnumDefault(typ string, value any, values []string) map[string]any {
+	return integrationkit.ParamEnumDefault(typ, value, values)
+}
+
 func stringArg(input map[string]any, name string) string {
 	return integrationkit.StringArg(input, name)
 }

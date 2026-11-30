@@ -44,13 +44,13 @@
       {
         "id": "artifact:env-vars",
         "path": "go_hive/contracts/env-vars.json",
-        "sha256": "733082a22b39fef3cf07ee83ed94342b9fd6722c3e44d0f8749cea672eb27c88",
-        "bytes": 190005
+        "sha256": "2e26b39fdec372065ea41cc5e8754584478fda00670d6a07f47df4328c3e5200",
+        "bytes": 193110
       },
       {
         "id": "artifact:config-keys",
         "path": "go_hive/contracts/config-keys.json",
-        "sha256": "dac8dd15265b2e2c8ab3c3cf21c7fb8bcd132989dfa4097e0617d3ffc7b184db",
+        "sha256": "31a490de84e0f2bc53292080b07130759eff7163e6b376b0bcee90e6a3388e5d",
         "bytes": 148807
       },
       {
@@ -68,8 +68,8 @@
       {
         "id": "artifact:coverage-registry",
         "path": "go_hive/docs/coverage-registry.json",
-        "sha256": "e1474ef2b1c979de1a6f08214cc584023408033a9cde442a8df263d75ef6aefd",
-        "bytes": 106718
+        "sha256": "edbf2662cc13ead306162597047fba71f3c58d649adea98a82e183f8ac2e7caa",
+        "bytes": 121518
       },
       {
         "id": "artifact:integration-coverage",
@@ -80,7 +80,7 @@
       {
         "id": "artifact:integration-surface",
         "path": "go_hive/docs/integration-surface.json",
-        "sha256": "77c62f928a083ba737c08de5831b0ce8a581b0d867d20808917911e85373e6a5",
+        "sha256": "01e728595e123be721036950b9c6a281cf0ae5b5e670a185062a3871a4fe5ebd",
         "bytes": 148236
       }
     ],
@@ -150,7 +150,15 @@
         "emitter_missing_classified": 11,
         "emitter_missing_product": 0,
         "emitter_missing_product_events": [],
+        "frontend_gap_categories": {
+          "frontend_noop": 1,
+          "out_of_scope": 1,
+          "true_gap": 0
+        },
         "frontend_missing": 2,
+        "frontend_missing_classified": 2,
+        "frontend_missing_product": 0,
+        "frontend_missing_product_events": [],
         "go": 77,
         "go_const_only": 1,
         "go_only": 0,
@@ -183,12 +191,12 @@
       },
       "test_mapping": {
         "directories": 22,
-        "go_tests": 7027,
+        "go_tests": 7047,
         "go_tests_no_parity_ref": 11,
         "mapped": 11,
         "missing": 0,
-        "parity_refs": 7630,
-        "python_tests": 6217
+        "parity_refs": 7673,
+        "python_tests": 6218
       }
     }
   },
@@ -4548,7 +4556,15 @@
       "emitter_missing_classified": 11,
       "emitter_missing_product": 0,
       "emitter_missing_product_events": [],
+      "frontend_gap_categories": {
+        "frontend_noop": 1,
+        "out_of_scope": 1,
+        "true_gap": 0
+      },
       "frontend_missing": 2,
+      "frontend_missing_classified": 2,
+      "frontend_missing_product": 0,
+      "frontend_missing_product_events": [],
       "go": 77,
       "go_const_only": 1,
       "go_only": 0,
@@ -4581,12 +4597,12 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7027,
+      "go_tests": 7047,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7630,
-      "python_tests": 6217
+      "parity_refs": 7673,
+      "python_tests": 6218
     },
     "coverage_registry_known_gaps": [
       {
@@ -4711,7 +4727,7 @@
       },
       {
         "commit": "abd646b7 (merge bb1bf6b1)",
-        "go_anchor": "go_hive/contracts/config-support-ledger.json:605",
+        "go_anchor": "go_hive/contracts/config-support-ledger.json:695",
         "id": "gap:env_ledger_anchor",
         "lane": "wave83-fix",
         "notes": "The hand-maintained config-support-ledger anchor now points at writeCompactionReport(agentCtx, ratioBefore, ratioAfter, preInventory).",
@@ -4996,7 +5012,7 @@
       },
       {
         "commit": "abd646b7 (merge bb1bf6b1)",
-        "go_anchor": "go_hive/contracts/config-support-ledger.json:605",
+        "go_anchor": "go_hive/contracts/config-support-ledger.json:695",
         "id": "gap:env_ledger_anchor",
         "lane": "wave83-fix",
         "notes": "The hand-maintained config-support-ledger anchor now points at writeCompactionReport(agentCtx, ratioBefore, ratioAfter, preInventory).",
@@ -5049,14 +5065,14 @@
       "id": "artifact:env-vars",
       "kind": "artifact",
       "path": "go_hive/contracts/env-vars.json",
-      "sha256": "733082a22b39fef3cf07ee83ed94342b9fd6722c3e44d0f8749cea672eb27c88",
-      "bytes": 190005
+      "sha256": "2e26b39fdec372065ea41cc5e8754584478fda00670d6a07f47df4328c3e5200",
+      "bytes": 193110
     },
     {
       "id": "artifact:config-keys",
       "kind": "artifact",
       "path": "go_hive/contracts/config-keys.json",
-      "sha256": "dac8dd15265b2e2c8ab3c3cf21c7fb8bcd132989dfa4097e0617d3ffc7b184db",
+      "sha256": "31a490de84e0f2bc53292080b07130759eff7163e6b376b0bcee90e6a3388e5d",
       "bytes": 148807
     },
     {
@@ -5077,8 +5093,8 @@
       "id": "artifact:coverage-registry",
       "kind": "artifact",
       "path": "go_hive/docs/coverage-registry.json",
-      "sha256": "e1474ef2b1c979de1a6f08214cc584023408033a9cde442a8df263d75ef6aefd",
-      "bytes": 106718
+      "sha256": "edbf2662cc13ead306162597047fba71f3c58d649adea98a82e183f8ac2e7caa",
+      "bytes": 121518
     },
     {
       "id": "artifact:integration-coverage",
@@ -5091,7 +5107,7 @@
       "id": "artifact:integration-surface",
       "kind": "artifact",
       "path": "go_hive/docs/integration-surface.json",
-      "sha256": "77c62f928a083ba737c08de5831b0ce8a581b0d867d20808917911e85373e6a5",
+      "sha256": "01e728595e123be721036950b9c6a281cf0ae5b5e670a185062a3871a4fe5ebd",
       "bytes": 148236
     },
     {

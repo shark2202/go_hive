@@ -30,10 +30,6 @@ func withBatch3Renderer(renderer batch3Renderer) batch3Option {
 	return scrape.WithRenderer(renderer)
 }
 
-func withBatch3ScrapeHomeDir(fn func() (string, error)) batch3Option {
-	return scrape.WithHomeDir(fn)
-}
-
 // InstallBatch3Doc publishes the batch-3 document tools (pdf_read and
 // web_scrape) into a shared registry and returns the number of tools
 // registered.

@@ -55,11 +55,11 @@ var batch7Lane9GraphTool = &Tool{
 			Name:     "outlook_send_mail",
 			Summary:  "Send an email via Outlook.",
 			Source:   "microsoft_graph_tool/microsoft_graph_tool.py",
-			Required: []string{"to", "subject"},
+			Required: []string{"to", "subject", "body"},
 			Params: map[string]any{
 				"to":           param("string"),
 				"subject":      param("string"),
-				"body":         paramDefault("string", ""),
+				"body":         param("string"),
 				"body_type":    paramDefault("string", "Text"),
 				"cc":           paramDefault("string", ""),
 				"save_to_sent": paramDefault("boolean", true),

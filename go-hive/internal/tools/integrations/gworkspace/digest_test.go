@@ -16,7 +16,11 @@ import (
 
 // catalogDigestBaseline is the sha256 of the JSON array of
 // {name, description, schema} for the four Google Workspace tools at 00d51e22.
-const catalogDigestBaseline = "5bb8117a8289ea20dfe94cbf890bee1ff19f6cb83b14396afee1b754b09b68cc"
+// Re-frozen 2026-11-30 (lane/integration-contract-diffs): gmail now publishes
+// the upstream Python Literal enums for `format`, `label_list_visibility` and
+// `message_list_visibility`. That is an intentional public-schema correction,
+// not a structural drift; refactors must still keep the digest stable.
+const catalogDigestBaseline = "38d79335460ee6631c9fdcdde15458159c668849fd9e7492a1543627ccf83ad1"
 
 // Parity-exempt: structural-move guard; upstream has no equivalent hash, the
 // Python tool surface is covered by the tool contract freeze.

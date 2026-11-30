@@ -149,3 +149,6 @@
 - slot-20261130-08.md — 2026-11-30 08:28  · 1.0.27-go.1 · HEAD 25afff2de · compat=ok
 - slot-20261130-10.md — 2026-11-30 11:11  · 1.0.27-go.1 · HEAD 8acee0d06 · compat=ok
 - slot-20261130-12.md — 2026-11-30 12:00  · 1.0.27-go.1 · HEAD 5a3c736d3 · compat=ok
+- slot-20261130-14.md — 2026-11-30 14:01  · 1.0.27-go.1 · HEAD e464aac5b · compat=ok
+- slot-20261130-16.md — 2026-11-30 16:00  · 1.0.27-go.1 · HEAD 345358739 · compat=ok
+- slot-20261130-18.md — 2026-11-30 18:01  · 1.0.27-go.1 · HEAD a6ea53a5a · compat=ok

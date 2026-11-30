@@ -21,3 +21,13 @@ type (
 )
 
 func newHTTPClient(client *http.Client) *httpClient { return integrationkit.NewHTTPClient(client) }
+
+func WithHTTPClient(client *http.Client) Option { return integrationkit.WithHTTPClient(client) }
+
+func WithBaseURL(moduleID, baseURL string) Option {
+	return integrationkit.WithBaseURL(moduleID, baseURL)
+}
+
+func WithGetenv(fn func(string) string) Option { return integrationkit.WithGetenv(fn) }
+
+func WithRoots(roots ...string) Option { return integrationkit.WithRoots(roots...) }

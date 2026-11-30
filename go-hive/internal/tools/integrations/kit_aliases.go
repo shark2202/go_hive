@@ -76,6 +76,12 @@ func paramItems(typ, itemType string) map[string]any {
 	return integrationkit.ParamItems(typ, itemType)
 }
 
+// paramEnum builds an enum property with the upstream Literal member order
+// (Python Literal[...]) and no default.
+func paramEnum(typ string, values []string) map[string]any {
+	return integrationkit.ParamEnum(typ, values)
+}
+
 // paramEnumDefault builds an enum property with an upstream default and the
 // upstream Literal member order (Python Literal[...]).
 func paramEnumDefault(typ string, value any, values []string) map[string]any {

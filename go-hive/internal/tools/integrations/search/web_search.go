@@ -1,9 +1,9 @@
-// Batch 3 web search: one web_search tool over two providers. Brave is tried
-// first in "auto" mode for backward compatibility; Google Custom Search is the
-// fallback. Both requests run on the runtime's injectable http.Client so tests
-// can stand in a fake upstream for either provider.
+package search
 
-package integrations
+// web_search: one tool over two providers. Brave is tried first in "auto" mode
+// for backward compatibility; Google Custom Search is the fallback. Both
+// requests run on the runtime's injectable http.Client so tests can stand in a
+// fake upstream for either provider.
 
 import (
 	"context"
@@ -19,44 +19,18 @@ import (
 )
 
 const (
-	batch3BraveSearchPath  = "/res/v1/web/search"
-	batch3GoogleSearchPath = "/customsearch/v1"
+	braveSearchPath  = "/res/v1/web/search"
+	googleSearchPath = "/customsearch/v1"
 
-	batch3SearchTimeout    = 30 * time.Second
-	batch3SearchMaxRetries = 3
-	batch3SearchMaxQuery   = 500
+	searchTimeout    = 30 * time.Second
+	searchMaxRetries = 3
+	searchMaxQuery   = 500
 )
 
-// batch3WebSearchTool declares web_search, one action with the upstream
-// parameter list and defaults.
-func batch3WebSearchTool() *Tool {
-	return &Tool{
-		ID:          "web_search_tool",
-		Name:        "web_search",
-		DisplayName: "Web Search",
-		Summary:     "Search the web with Brave Search or Google Custom Search.",
-		Actions: []Action{
-			{
-				Name:     "web_search",
-				Summary:  "Search the web for information. \"auto\" prefers Brave, then falls back to Google Custom Search.",
-				Source:   "web_search_tool/web_search_tool.py",
-				Required: []string{"query"},
-				Params: map[string]any{
-					"query":       param("string"),
-					"num_results": paramDefault("integer", 10),
-					"country":     paramDefault("string", "us"),
-					"language":    paramDefault("string", "en"),
-					"provider":    paramEnumDefault("string", "auto", []string{"auto", "google", "brave"}),
-				},
-			},
-		},
-	}
-}
-
 // webSearch dispatches one query to the selected provider.
-func webSearch(ctx context.Context, rt *Runtime, input map[string]any, deps batch3MediaDeps) (any, error) {
+func webSearch(ctx context.Context, rt *Runtime, input map[string]any, deps Deps) (any, error) {
 	query := stringArg(input, "query")
-	if query == "" || utf8.RuneCountInString(query) > batch3SearchMaxQuery {
+	if query == "" || utf8.RuneCountInString(query) > searchMaxQuery {
 		return map[string]any{"error": "Query must be 1-500 characters"}, nil
 	}
 	numResults := intArg(input, "num_results", 10)
@@ -73,9 +47,9 @@ func webSearch(ctx context.Context, rt *Runtime, input map[string]any, deps batc
 		provider = "auto"
 	}
 
-	braveKey := strings.TrimSpace(batch3Env(rt, "BRAVE_SEARCH_API_KEY"))
-	googleKey := strings.TrimSpace(batch3Env(rt, "GOOGLE_API_KEY"))
-	googleCSE := strings.TrimSpace(batch3Env(rt, "GOOGLE_CSE_ID"))
+	braveKey := strings.TrimSpace(envValue(rt, "BRAVE_SEARCH_API_KEY"))
+	googleKey := strings.TrimSpace(envValue(rt, "GOOGLE_API_KEY"))
+	googleCSE := strings.TrimSpace(envValue(rt, "GOOGLE_CSE_ID"))
 	braveAvailable := braveKey != ""
 	googleAvailable := googleKey != "" && googleCSE != ""
 
@@ -87,7 +61,7 @@ func webSearch(ctx context.Context, rt *Runtime, input map[string]any, deps batc
 				"help":  "Set GOOGLE_API_KEY and GOOGLE_CSE_ID environment variables",
 			}, nil
 		}
-		return batch3SearchGoogle(ctx, rt, deps, query, numResults, country, language, googleKey, googleCSE)
+		return searchGoogle(ctx, rt, deps, query, numResults, country, language, googleKey, googleCSE)
 	case "brave":
 		if !braveAvailable {
 			return map[string]any{
@@ -95,13 +69,13 @@ func webSearch(ctx context.Context, rt *Runtime, input map[string]any, deps batc
 				"help":  "Set BRAVE_SEARCH_API_KEY environment variable",
 			}, nil
 		}
-		return batch3SearchBrave(ctx, rt, deps, query, numResults, country, braveKey)
+		return searchBrave(ctx, rt, deps, query, numResults, country, braveKey)
 	default: // auto - Brave first for backward compatibility
 		if braveAvailable {
-			return batch3SearchBrave(ctx, rt, deps, query, numResults, country, braveKey)
+			return searchBrave(ctx, rt, deps, query, numResults, country, braveKey)
 		}
 		if googleAvailable {
-			return batch3SearchGoogle(ctx, rt, deps, query, numResults, country, language, googleKey, googleCSE)
+			return searchGoogle(ctx, rt, deps, query, numResults, country, language, googleKey, googleCSE)
 		}
 		return map[string]any{
 			"error": "No search credentials configured",
@@ -110,8 +84,8 @@ func webSearch(ctx context.Context, rt *Runtime, input map[string]any, deps batc
 	}
 }
 
-// batch3SearchBrave runs one Brave Search API query.
-func batch3SearchBrave(ctx context.Context, rt *Runtime, deps batch3MediaDeps, query string, numResults int, country, apiKey string) (any, error) {
+// searchBrave runs one Brave Search API query.
+func searchBrave(ctx context.Context, rt *Runtime, deps Deps, query string, numResults int, country, apiKey string) (any, error) {
 	params := url.Values{}
 	params.Set("q", query)
 	count := numResults
@@ -120,10 +94,10 @@ func batch3SearchBrave(ctx context.Context, rt *Runtime, deps batch3MediaDeps, q
 	}
 	params.Set("count", strconv.Itoa(count))
 	params.Set("country", country)
-	base := batch3ModuleBaseURL(rt, "brave_search", "https://api.search.brave.com")
-	target := base + batch3BraveSearchPath + "?" + params.Encode()
+	base := moduleBaseURL(rt, braveSearchModuleID, "https://api.search.brave.com")
+	target := base + braveSearchPath + "?" + params.Encode()
 
-	data, status, err := batch3SearchGet(ctx, rt, deps, target, map[string]string{
+	data, status, err := searchGet(ctx, rt, deps, target, map[string]string{
 		"X-Subscription-Token": apiKey,
 		"Accept":               "application/json",
 	})
@@ -131,7 +105,7 @@ func batch3SearchBrave(ctx context.Context, rt *Runtime, deps batch3MediaDeps, q
 		if ctx != nil && ctx.Err() != nil {
 			return nil, ctx.Err()
 		}
-		return batch3SearchRequestError(err), nil
+		return searchRequestError(err), nil
 	}
 	switch status {
 	case http.StatusOK:
@@ -162,9 +136,9 @@ func batch3SearchBrave(ctx context.Context, rt *Runtime, deps batch3MediaDeps, q
 			continue
 		}
 		results = append(results, map[string]any{
-			"title":   batch3Text(item["title"]),
-			"url":     batch3Text(item["url"]),
-			"snippet": batch3Text(item["description"]),
+			"title":   searchText(item["title"]),
+			"url":     searchText(item["url"]),
+			"snippet": searchText(item["description"]),
 		})
 	}
 	return map[string]any{
@@ -175,8 +149,8 @@ func batch3SearchBrave(ctx context.Context, rt *Runtime, deps batch3MediaDeps, q
 	}, nil
 }
 
-// batch3SearchGoogle runs one Google Custom Search JSON API query.
-func batch3SearchGoogle(ctx context.Context, rt *Runtime, deps batch3MediaDeps, query string, numResults int, country, language, apiKey, cseID string) (any, error) {
+// searchGoogle runs one Google Custom Search JSON API query.
+func searchGoogle(ctx context.Context, rt *Runtime, deps Deps, query string, numResults int, country, language, apiKey, cseID string) (any, error) {
 	params := url.Values{}
 	params.Set("key", apiKey)
 	params.Set("cx", cseID)
@@ -188,15 +162,15 @@ func batch3SearchGoogle(ctx context.Context, rt *Runtime, deps batch3MediaDeps, 
 	params.Set("num", strconv.Itoa(num))
 	params.Set("lr", "lang_"+language)
 	params.Set("gl", country)
-	base := batch3ModuleBaseURL(rt, "google_cse", "https://www.googleapis.com")
-	target := base + batch3GoogleSearchPath + "?" + params.Encode()
+	base := moduleBaseURL(rt, googleCSEModuleID, "https://www.googleapis.com")
+	target := base + googleSearchPath + "?" + params.Encode()
 
-	data, status, err := batch3SearchGet(ctx, rt, deps, target, nil)
+	data, status, err := searchGet(ctx, rt, deps, target, nil)
 	if err != nil {
 		if ctx != nil && ctx.Err() != nil {
 			return nil, ctx.Err()
 		}
-		return batch3SearchRequestError(err), nil
+		return searchRequestError(err), nil
 	}
 	switch status {
 	case http.StatusOK:
@@ -224,9 +198,9 @@ func batch3SearchGoogle(ctx context.Context, rt *Runtime, deps batch3MediaDeps, 
 			continue
 		}
 		results = append(results, map[string]any{
-			"title":   batch3Text(item["title"]),
-			"url":     batch3Text(item["link"]),
-			"snippet": batch3Text(item["snippet"]),
+			"title":   searchText(item["title"]),
+			"url":     searchText(item["link"]),
+			"snippet": searchText(item["snippet"]),
 		})
 	}
 	return map[string]any{
@@ -237,11 +211,11 @@ func batch3SearchGoogle(ctx context.Context, rt *Runtime, deps batch3MediaDeps, 
 	}, nil
 }
 
-// batch3SearchGet performs one GET with the upstream 429 retry ladder
-// (1s, 2s, 4s) and returns the parsed body plus the HTTP status.
-func batch3SearchGet(ctx context.Context, rt *Runtime, deps batch3MediaDeps, target string, headers map[string]string) (map[string]any, int, error) {
-	client := batch3HTTPClient(rt, batch3SearchTimeout)
-	requestCtx, cancel := context.WithTimeout(ctx, batch3SearchTimeout)
+// searchGet performs one GET with the upstream 429 retry ladder (1s, 2s, 4s)
+// and returns the parsed body plus the HTTP status.
+func searchGet(ctx context.Context, rt *Runtime, deps Deps, target string, headers map[string]string) (map[string]any, int, error) {
+	client := httpClient(rt, searchTimeout)
+	requestCtx, cancel := context.WithTimeout(ctx, searchTimeout)
 	defer cancel()
 	for attempt := 0; ; attempt++ {
 		req, err := http.NewRequestWithContext(requestCtx, http.MethodGet, target, nil)
@@ -256,15 +230,20 @@ func batch3SearchGet(ctx context.Context, rt *Runtime, deps batch3MediaDeps, tar
 			return nil, 0, err
 		}
 		raw, readErr := io.ReadAll(io.LimitReader(resp.Body, 8<<20))
-		resp.Body.Close()
+		closeErr := resp.Body.Close()
 		if readErr != nil {
 			return nil, resp.StatusCode, readErr
 		}
-		if resp.StatusCode == http.StatusTooManyRequests && attempt < batch3SearchMaxRetries {
-			if err := deps.sleep(requestCtx, time.Duration(1<<uint(attempt))*time.Second); err != nil {
+		if resp.StatusCode == http.StatusTooManyRequests && attempt < searchMaxRetries {
+			if err := deps.Sleep(requestCtx, time.Duration(1<<uint(attempt))*time.Second); err != nil {
 				return nil, resp.StatusCode, err
 			}
 			continue
+		}
+		// Retries stay keyed on the HTTP status; a close failure only surfaces
+		// on the terminal response, after a successful read.
+		if closeErr != nil {
+			return nil, resp.StatusCode, fmt.Errorf("close search response body: %w", closeErr)
 		}
 		var parsed map[string]any
 		if len(raw) > 0 {
@@ -274,16 +253,16 @@ func batch3SearchGet(ctx context.Context, rt *Runtime, deps batch3MediaDeps, tar
 	}
 }
 
-// batch3SearchRequestError maps transport errors onto the upstream messages.
-func batch3SearchRequestError(err error) map[string]any {
-	if batch3IsTimeout(err) {
+// searchRequestError maps transport errors onto the upstream messages.
+func searchRequestError(err error) map[string]any {
+	if isTimeout(err) {
 		return map[string]any{"error": "Search request timed out"}
 	}
 	return map[string]any{"error": "Network error: " + err.Error()}
 }
 
-// batch3Text renders a provider field as text.
-func batch3Text(value any) string {
+// searchText renders a provider field as text.
+func searchText(value any) string {
 	if value == nil {
 		return ""
 	}

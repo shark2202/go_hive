@@ -20,6 +20,12 @@ func ParamItems(typ, itemType string) map[string]any {
 	return map[string]any{"type": typ, "items": Param(itemType)}
 }
 
+// ParamEnum builds an enum property with the upstream Literal member order
+// (Python Literal[...]) and no default, for required enum arguments.
+func ParamEnum(typ string, values []string) map[string]any {
+	return map[string]any{"type": typ, "enum": values}
+}
+
 // ParamEnumDefault builds an enum property with an upstream default and the
 // upstream Literal member order (Python Literal[...]).
 func ParamEnumDefault(typ string, value any, values []string) map[string]any {

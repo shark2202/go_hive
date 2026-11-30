@@ -16,12 +16,15 @@ import (
 	"testing"
 )
 
-// Lane baselines at 00d51e22.
+// Lane baselines at 00d51e22. Re-frozen 2026-11-30
+// (lane/integration-contract-diffs): salesforce_soql_query now publishes
+// `query` as required with no default, matching the upstream Python signature.
+// That is an intentional public-schema correction, not a structural drift.
 const (
-	crmDigestBaseline     = "9e97e7ae954d5d47887c2f63dac7f1999a10e2d6c16ca2afc536addcca538572"
+	crmDigestBaseline     = "f1faf4350e2613c7f395414fd009bc62401b38fc23a27150a143881f6bbd23a2"
 	supportDigestBaseline = "8d90a93d41e2f3a54aaeb01f22ff133516370845028a69298b335c185ebf0e4f"
 	hubObsDigestBaseline  = "64a178d0e9f0600b08561981c53f64c32abad00ca08e0954ecac560613e00921"
-	familyDigestBaseline  = "fff012ee4064141a861c30f5c8d0d8f3a44b09af9992a5bf89dfe93ee07cef94"
+	familyDigestBaseline  = "3982ddadf0b6199eff1984b09080d64a075658cb816251b06236b84c4823601c"
 )
 
 func digestOf(t *testing.T, registry *Registry) string {

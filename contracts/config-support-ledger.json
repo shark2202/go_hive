@@ -551,13 +551,19 @@
         {
           "file": "go_hive/go-hive/internal/server/queen_lifecycle_workers.go",
           "contains": "var queenBrowserBridgeStatusAddrs = func() []string {"
+        },
+        {
+          "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
+          "contains": "func defaultBaseURL() string {"
         }
       ],
       "tests": [
         "TestBrowserStatusProbeTargetsBridgePort",
-        "TestDefaultBrowserPanelBaseHonoursEnvironment"
+        "TestDefaultBrowserPanelBaseHonoursEnvironment",
+        "TestQueenBrowserBridgeStatusAddrsHonoursBridgePort",
+        "TestConnectedBrowserProfileLabelsHonoursBridgePort"
       ],
-      "reason": "Registered per-site port + reliability difference: Python mixes 9229 (server app probe, i.e. legacy 9230) with 14829 (worker, queen lifecycle, GCU bridge) and raises at the probe call site on garbage; Go probes HIVE_BRIDGE_PORT+1 (default 14830, the bridge it ships) with the legacy 9230 fallback, and every site ignores malformed/non-positive/out-of-range values (valid base 1..65534). See env-vars.json:p0_residuals."
+      "reason": "Registered per-site port + reliability difference: Python has three identical app.py probes (base 9229, i.e. legacy 9230) and four base-14829 readers (worker, queen lifecycle, GCU bridge_host, GCU server) and raises at the probe call site on garbage; Go has four readers, all probing HIVE_BRIDGE_PORT+1 (default 14830, the bridge it ships) with the legacy 9230 fallback where applicable, and every site ignores malformed/non-positive/out-of-range values (valid base 1..65534). See env-vars.json:p0_residuals."
     },
     {
       "names": [
@@ -588,12 +594,26 @@
         {
           "file": "go_hive/go-hive/internal/tools/integrations/image/artifacts.go",
           "contains": "func expandHome(path string, env storageEnv) string {"
+        },
+        {
+          "file": "go_hive/go-hive/internal/tools/integrations/scrape/shared.go",
+          "contains": "func (env storageEnv) value(name string) string {"
+        },
+        {
+          "file": "go_hive/go-hive/internal/cli/browsercli/browser_cli_artifacts.go",
+          "contains": "func browserCLIArtifactDir(env func(string) string) string {"
+        },
+        {
+          "file": "go_hive/go-hive/internal/tools/integrations/attach_file.go",
+          "contains": "storagePath = os.Getenv(\"HIVE_STORAGE_PATH\")"
         }
       ],
       "tests": [
-        "TestResolveArtifactDir"
+        "TestResolveArtifactDir",
+        "TestArtifactDirNormalisesStoragePath",
+        "TestBrowserCLIArtifactDirTrimsStoragePath"
       ],
-      "reason": "Registered path-resolution difference, not a parser difference: Python keeps a whitespace-only value as a relative directory and expands ~ only in HIVE_HOME; Go trims and expands HIVE_STORAGE_PATH so a hand-run process cannot create literal ~ / blank directories. Framework-injected values are absolute on both sides. See env-vars.json:p0_residuals."
+      "reason": "Registered path-resolution difference, not a parser difference: every Python reader keeps the raw value and never expands ~ in HIVE_STORAGE_PATH; Go's image and web_scrape artifact resolvers trim whitespace and expand a leading ~, the CLI browser resolver trims only, and attach_file keeps the raw value like Python. Framework-injected values are absolute on both sides. See env-vars.json:p0_residuals."
     },
     {
       "names": [

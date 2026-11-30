@@ -221,6 +221,10 @@ packages:
     layer: capability
     responsibility: "图像生成领域子包：image_generate 目录、artifact/SSRF/reference 处理与 action 实现；只依赖 integrationkit 与 stdlib。"
     stability: evolving
+  - package: internal/tools/integrations/search
+    layer: capability
+    responsibility: "Web-search 领域子包：web_search 工具目录、Brave / Google CSE 双 provider、429 重试与 action 实现；只依赖 integrationkit 与 stdlib。"
+    stability: evolving
   - package: internal/tools/integrations/excel
     layer: capability
     responsibility: "Excel 领域子包（结构试点）：工具目录、OOXML 读写与 6 个 action 实现；只 import integrationkit。"

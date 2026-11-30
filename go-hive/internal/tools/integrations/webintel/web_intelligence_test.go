@@ -1246,6 +1246,63 @@ func TestGoogleMapsCredentials(t *testing.T) {
 	}
 }
 
+// Parity-exempt: schema publication is a Go-side contract; the upstream
+// Python Literal metadata and required-key set are compared by
+// go_hive/scripts/gen_integration_contract_parity.py.
+func TestGoogleMapsSchemaPublishesUpstreamContract(t *testing.T) {
+	properties, ok := googleMapsTool.Schema()["properties"].(map[string]any)
+	if !ok {
+		t.Fatalf("properties = %T", googleMapsTool.Schema()["properties"])
+	}
+	enumCases := []struct {
+		param string
+		want  []string
+		def   any
+	}{
+		{"mode", []string{"driving", "walking", "bicycling", "transit"}, "driving"},
+		{"units", []string{"metric", "imperial"}, "metric"},
+		{"reviews_sort", []string{"most_relevant", "newest"}, "most_relevant"},
+	}
+	for _, tc := range enumCases {
+		schema, ok := properties[tc.param].(map[string]any)
+		if !ok {
+			t.Fatalf("%s schema = %T", tc.param, properties[tc.param])
+		}
+		enum, ok := schema["enum"].([]string)
+		if !ok || strings.Join(enum, ",") != strings.Join(tc.want, ",") {
+			t.Fatalf("%s enum = %v, want %v", tc.param, schema["enum"], tc.want)
+		}
+		if schema["default"] != tc.def {
+			t.Fatalf("%s default = %v, want %v", tc.param, schema["default"], tc.def)
+		}
+	}
+	requiredCases := map[string][]string{
+		"maps_geocode":         {"address"},
+		"maps_place_search":    {"query"},
+		"maps_directions":      {"origin", "destination"},
+		"maps_distance_matrix": {"origins", "destinations"},
+		"maps_place_details":   {"place_id"},
+	}
+	for name, want := range requiredCases {
+		action, ok := googleMapsTool.Action(name)
+		if !ok {
+			t.Fatalf("%s action missing", name)
+		}
+		if got := strings.Join(action.Required, ","); got != strings.Join(want, ",") {
+			t.Fatalf("%s required = %q, want %q", name, got, strings.Join(want, ","))
+		}
+	}
+	for _, param := range []string{"address", "query"} {
+		schema, ok := properties[param].(map[string]any)
+		if !ok {
+			t.Fatalf("%s schema = %T", param, properties[param])
+		}
+		if _, present := schema["default"]; present {
+			t.Fatalf("%s must not publish a default", param)
+		}
+	}
+}
+
 // Parity: tools/tests/tools/test_google_maps_tool.py::test_timeout_error
 func TestGoogleMapsTimeout(t *testing.T) {
 	registry := testRegistry(t,

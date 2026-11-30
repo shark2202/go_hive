@@ -1,5 +1,5 @@
 // go_hive 分层依赖图（生成物，勿手改）
-// 源：architecture/model.yaml + go list -json ./... · commit 14b903c93363
+// 源：architecture/model.yaml + go list -json ./... · commit 13cfdf322797
 // 箭头 A -> B 读作 A imports B。
 digraph go_hive {
   graph [rankdir=LR, fontname="Helvetica", nodesep=0.28, ranksep=0.9, splines=true];
@@ -113,6 +113,7 @@ digraph go_hive {
     "internal/tools/integrations/pdf" [fillcolor="white", color="#7e22ce"];
     "internal/tools/integrations/schedchat" [fillcolor="white", color="#7e22ce"];
     "internal/tools/integrations/scrape" [fillcolor="white", color="#7e22ce"];
+    "internal/tools/integrations/search" [fillcolor="white", color="#7e22ce"];
     "internal/tools/integrations/social" [fillcolor="white", color="#7e22ce"];
     "internal/tools/integrations/webintel" [fillcolor="white", color="#7e22ce"];
     "internal/visionfallback" [fillcolor="white", color="#7e22ce"];
@@ -437,6 +438,7 @@ digraph go_hive {
   "internal/tools/integrations" -> "internal/tools/integrations/pdf";
   "internal/tools/integrations" -> "internal/tools/integrations/schedchat";
   "internal/tools/integrations" -> "internal/tools/integrations/scrape";
+  "internal/tools/integrations" -> "internal/tools/integrations/search";
   "internal/tools/integrations" -> "internal/tools/integrations/social";
   "internal/tools/integrations" -> "internal/tools/integrations/webintel";
   "internal/tools/integrations/ai" -> "internal/tools/integrationkit";
@@ -454,6 +456,7 @@ digraph go_hive {
   "internal/tools/integrations/pdf" -> "internal/tools/integrationkit";
   "internal/tools/integrations/schedchat" -> "internal/tools/integrationkit";
   "internal/tools/integrations/scrape" -> "internal/tools/integrationkit";
+  "internal/tools/integrations/search" -> "internal/tools/integrationkit";
   "internal/tools/integrations/social" -> "internal/tools/integrationkit";
   "internal/tools/integrations/webintel" -> "internal/tools/integrationkit";
   "internal/tracker" -> "internal/globaldb";

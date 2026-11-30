@@ -19,9 +19,23 @@
   "surface_sentinels": 1,
   "unexpected_names": []
  },
+ "contract_evidence": {
+  "artifact": "go_hive/docs/integration-contract-parity.json",
+  "compared_fields": [
+   "tool_name",
+   "action_set",
+   "required_keys",
+   "optional_keys",
+   "enums"
+  ],
+  "generator": "go_hive/scripts/gen_integration_contract_parity.py",
+  "note": "separate contract-only matrix; it does not change this matrix's static_presence_only scope or claim runtime equivalence",
+  "report": "go_hive/docs/integration-contract-parity.md",
+  "runtime_behavior": "not_computed"
+ },
  "counts": {
   "anchor_files": 109,
-  "anchor_packages": 19,
+  "anchor_packages": 20,
   "anchors_total": 1804,
   "go_missing": 0,
   "go_present": 863,
@@ -34,7 +48,7 @@
   "sentinels_excluded": 1,
   "total_rows": 865
  },
- "digest": "3d4ac735e9cfb4ece6dc9dcf8bf90e4e780bb9dca46c54806f104cc89b18b462",
+ "digest": "03fd5e1b2005249cfc23ba9670a0a1d7a4b457c2d69735be8e252f7816afd6c0",
  "generator": "go_hive/scripts/gen_integration_provider_matrix.py",
  "go_only": {
   "reason": "row set is the Python provider surface; Go-only registry names are outside this matrix",
@@ -21636,8 +21650,8 @@
    "evidence": [],
    "go_anchors": [
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:122",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:118",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:124",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:120",
      "origin": "integration_code",
      "package": "webintel",
      "package_dir": "go_hive/go-hive/internal/tools/integrations/webintel",
@@ -21645,7 +21659,7 @@
      "symbol_kind": "func"
     },
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:53",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:54",
      "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:21",
      "origin": "integration_code",
      "package": "webintel",
@@ -21686,8 +21700,8 @@
    "evidence": [],
    "go_anchors": [
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:123",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:118",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:125",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:120",
      "origin": "integration_code",
      "package": "webintel",
      "package_dir": "go_hive/go-hive/internal/tools/integrations/webintel",
@@ -21695,7 +21709,7 @@
      "symbol_kind": "func"
     },
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:70",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:71",
      "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:21",
      "origin": "integration_code",
      "package": "webintel",
@@ -21736,8 +21750,8 @@
    "evidence": [],
    "go_anchors": [
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:120",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:118",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:122",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:120",
      "origin": "integration_code",
      "package": "webintel",
      "package_dir": "go_hive/go-hive/internal/tools/integrations/webintel",
@@ -21786,8 +21800,8 @@
    "evidence": [],
    "go_anchors": [
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:124",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:118",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:126",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:120",
      "origin": "integration_code",
      "package": "webintel",
      "package_dir": "go_hive/go-hive/internal/tools/integrations/webintel",
@@ -21795,7 +21809,7 @@
      "symbol_kind": "func"
     },
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:85",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:86",
      "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:21",
      "origin": "integration_code",
      "package": "webintel",
@@ -21836,8 +21850,8 @@
    "evidence": [],
    "go_anchors": [
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:125",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:118",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:127",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:120",
      "origin": "integration_code",
      "package": "webintel",
      "package_dir": "go_hive/go-hive/internal/tools/integrations/webintel",
@@ -21845,7 +21859,7 @@
      "symbol_kind": "func"
     },
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:98",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:99",
      "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:21",
      "origin": "integration_code",
      "package": "webintel",
@@ -21886,8 +21900,8 @@
    "evidence": [],
    "go_anchors": [
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:121",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:118",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:123",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:120",
      "origin": "integration_code",
      "package": "webintel",
      "package_dir": "go_hive/go-hive/internal/tools/integrations/webintel",
@@ -21895,7 +21909,7 @@
      "symbol_kind": "func"
     },
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:40",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:41",
      "decl_anchor": "go_hive/go-hive/internal/tools/integrations/webintel/google_maps.go:21",
      "origin": "integration_code",
      "package": "webintel",
@@ -30709,8 +30723,8 @@
    "evidence": [],
    "go_anchors": [
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:118",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:116",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:119",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:117",
      "origin": "integration_code",
      "package": "crm",
      "package_dir": "go_hive/go-hive/internal/tools/integrations/crm",
@@ -30768,8 +30782,8 @@
    "evidence": [],
    "go_anchors": [
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:119",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:116",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:120",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:117",
      "origin": "integration_code",
      "package": "crm",
      "package_dir": "go_hive/go-hive/internal/tools/integrations/crm",
@@ -30827,8 +30841,8 @@
    "evidence": [],
    "go_anchors": [
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:120",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:116",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:121",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:117",
      "origin": "integration_code",
      "package": "crm",
      "package_dir": "go_hive/go-hive/internal/tools/integrations/crm",
@@ -30886,8 +30900,8 @@
    "evidence": [],
    "go_anchors": [
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:121",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:116",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:122",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:117",
      "origin": "integration_code",
      "package": "crm",
      "package_dir": "go_hive/go-hive/internal/tools/integrations/crm",
@@ -30945,8 +30959,8 @@
    "evidence": [],
    "go_anchors": [
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:122",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:116",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:123",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:117",
      "origin": "integration_code",
      "package": "crm",
      "package_dir": "go_hive/go-hive/internal/tools/integrations/crm",
@@ -31004,8 +31018,8 @@
    "evidence": [],
    "go_anchors": [
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:123",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:116",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:124",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:117",
      "origin": "integration_code",
      "package": "crm",
      "package_dir": "go_hive/go-hive/internal/tools/integrations/crm",
@@ -31063,8 +31077,8 @@
    "evidence": [],
    "go_anchors": [
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:124",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:116",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:125",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:117",
      "origin": "integration_code",
      "package": "crm",
      "package_dir": "go_hive/go-hive/internal/tools/integrations/crm",
@@ -31122,8 +31136,8 @@
    "evidence": [],
    "go_anchors": [
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:125",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:116",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:126",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:117",
      "origin": "integration_code",
      "package": "crm",
      "package_dir": "go_hive/go-hive/internal/tools/integrations/crm",
@@ -31181,8 +31195,8 @@
    "evidence": [],
    "go_anchors": [
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:126",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:116",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:127",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:117",
      "origin": "integration_code",
      "package": "crm",
      "package_dir": "go_hive/go-hive/internal/tools/integrations/crm",
@@ -31190,7 +31204,7 @@
      "symbol_kind": "func"
     },
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:102",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:103",
      "decl_anchor": "go_hive/go-hive/internal/tools/integrations/crm/salesforce.go:22",
      "origin": "integration_code",
      "package": "crm",
@@ -45136,30 +45150,30 @@
    "evidence": [],
    "go_anchors": [
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/image_install.go:77",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/image_install.go:43",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/search/catalog.go:11",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/search/catalog.go:8",
      "origin": "integration_code",
-     "package": "integrations",
-     "package_dir": "go_hive/go-hive/internal/tools/integrations",
-     "symbol": "newBatch3MediaRegistry",
+     "package": "search",
+     "package_dir": "go_hive/go-hive/internal/tools/integrations/search",
+     "symbol": "webSearchTool",
      "symbol_kind": "func"
     },
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/web_search.go:35",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/web_search.go:32",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/search/catalog.go:16",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/search/catalog.go:8",
      "origin": "integration_code",
-     "package": "integrations",
-     "package_dir": "go_hive/go-hive/internal/tools/integrations",
-     "symbol": "batch3WebSearchTool",
+     "package": "search",
+     "package_dir": "go_hive/go-hive/internal/tools/integrations/search",
+     "symbol": "webSearchTool",
      "symbol_kind": "func"
     },
     {
-     "anchor": "go_hive/go-hive/internal/tools/integrations/web_search.go:40",
-     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/web_search.go:32",
+     "anchor": "go_hive/go-hive/internal/tools/integrations/search/register.go:49",
+     "decl_anchor": "go_hive/go-hive/internal/tools/integrations/search/register.go:46",
      "origin": "integration_code",
-     "package": "integrations",
-     "package_dir": "go_hive/go-hive/internal/tools/integrations",
-     "symbol": "batch3WebSearchTool",
+     "package": "search",
+     "package_dir": "go_hive/go-hive/internal/tools/integrations/search",
+     "symbol": "Register",
      "symbol_kind": "func"
     }
    ],

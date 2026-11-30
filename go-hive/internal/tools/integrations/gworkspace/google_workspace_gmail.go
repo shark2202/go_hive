@@ -27,7 +27,7 @@ var gmailTool = &Tool{
 			Required: []string{"message_id"},
 			Params: map[string]any{
 				"message_id": param("string"),
-				"format":     paramDefault("string", "metadata"),
+				"format":     paramEnumDefault("string", "metadata", []string{"full", "metadata", "minimal"}),
 				"account":    paramDefault("string", ""),
 			},
 		},
@@ -72,7 +72,7 @@ var gmailTool = &Tool{
 			Required: []string{"message_ids"},
 			Params: map[string]any{
 				"message_ids": param("array"),
-				"format":      paramDefault("string", "metadata"),
+				"format":      paramEnumDefault("string", "metadata", []string{"full", "metadata", "minimal"}),
 				"account":     paramDefault("string", ""),
 			},
 		},
@@ -114,8 +114,8 @@ var gmailTool = &Tool{
 			Required: []string{"name"},
 			Params: map[string]any{
 				"name":                    param("string"),
-				"label_list_visibility":   paramDefault("string", "labelShow"),
-				"message_list_visibility": paramDefault("string", "show"),
+				"label_list_visibility":   paramEnumDefault("string", "labelShow", []string{"labelShow", "labelShowIfUnread", "labelHide"}),
+				"message_list_visibility": paramEnumDefault("string", "show", []string{"show", "hide"}),
 				"account":                 paramDefault("string", ""),
 			},
 		},

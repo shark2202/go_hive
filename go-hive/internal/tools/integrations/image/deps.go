@@ -67,6 +67,12 @@ func WithResolver(resolver Resolver) Option {
 	return func(cfg *config) { cfg.resolver = resolver }
 }
 
+// WithUserHomeDir overrides the home directory used to expand a leading "~"
+// in artifact paths.
+func WithUserHomeDir(fn func() (string, error)) Option {
+	return func(cfg *config) { cfg.userHomeDir = fn }
+}
+
 // WithBaseURL points the image module at a fake upstream.
 func WithBaseURL(base string) Option {
 	return func(cfg *config) { cfg.baseURL = strings.TrimRight(base, "/") }

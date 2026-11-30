@@ -1,6 +1,8 @@
 # integrations 包目录与 integrationkit 边界
 
-> 状态：P1（纯改名）、P2（共享层试点）与领域子包试点（excel、devops、social）已落地。
+> 状态：P1（纯改名）、P2（共享层试点）、P2 八领域子包、P3 五族与 P3 收口（含 web-search）已落地。
+> 根包 **97 文件 / 26,087 行**（65 生产 + 32 测试），P3 目标（<100 文件 / <40k 行）已达成；
+> 全子树 19 包 / 391 个 .go / 109,978 行。
 > 行为、错误文案、对外符号与测试断言不变。
 > 适用模块：`go_hive/go-hive`，包 `internal/tools/integrations` 与 `internal/tools/integrationkit`。
 
@@ -21,7 +23,8 @@
 
 ## 2. 命名规则
 
-目录保持扁平（`internal/tools/integrations`）。文件名表达职责，不表达移植批次。
+根包只保留装配入口、catalog 生成物、跨族 helper 与别名层；领域实现放
+`internal/tools/integrations/<domain>/` 子包。文件名表达职责，不表达移植批次。
 
 | 文件类型 | 规则 | 示例 |
 | --- | --- | --- |
@@ -156,17 +159,17 @@ provider，不会形成循环依赖。
    ✅ `social_media.go` 已拆入 `social/` 子包（2,443 行 → 8 个生产文件，见 §5.3）。
    ✅ `enrichment_search.go` 已拆入 `enrichment/` 子包（2,677 行 → 9 个文件，见 §5.4）；
    ✅ `cloudflare.go` 已拆入 `cloudflare/` 子包（1,901 行 → 21 个生产文件，见 §5.5）。
-   ✅ `enrichment_search.go` 已拆入 `enrichment/` 子包（2,677 行 → 9 个文件，见 §5.4）。
-   digest 测试，见 §5.7）。
+   ✅ `infra_automation.go` 已拆入 `infra/` 子包（见 §5.6）。
+   ✅ `web_intelligence.go` 已拆入 `webintel/` 子包（见 §5.7）。
    ✅ `scheduling_chat.go` 已拆入 `schedchat/` 子包（2,219 行 → 9 个生产文件 + digest 测试，见 §5.8）。
-   其余仍待拆：`cloudflare.go`（1,973 → zones / dns / security / workers）、
-   `web_intelligence.go`、`infra_automation.go`。
-2. 拆 `pdf.go`（解析器/文本抽取/表单）、`excel.go`（OOXML 读写/样式/工作表）、
-   `scrape.go`（抓取/HTML 解析/SSRF 校验）。目标是移除 `size_test.go` 的 10 条
-   waiver，而不是提高上限。
-3. 领域子包化（可选）：`integrations/<domain>` 各自注册，`integrations` 只保留
-   `New` 门面与 catalog 汇总。前置条件是 P3 完成；否则 Registry 仍在父包。
-   （excel、devops 已按此模式落地。）
+   ✅ `pdf.go` 已拆入 `pdf/` 子包（见 §5.9）；✅ `web_search.go` 已拆入 `search/` 子包（见 §5.10）。
+   当前 P4 剩余：根级 research 族、marketing/productivity 族、browser 定义层、
+   local/composite 与别名层（清单见 §5.11）。
+2. ✅ `pdf.go`（解析器/文本抽取/表单）、`excel.go`（OOXML 读写/样式/工作表）、
+   `scrape.go`（抓取/HTML 解析/SSRF 校验）均已拆入各自子包；`size_test.go` 的
+   `integrationSizeWaivers` 已清空，子包文件全部 ≤800 行。
+3. ✅ 领域子包化已按 §5.1–§5.10 落地：`integrations` 只保留 `New` 门面、catalog 汇总
+   与 `Install*` 装配入口。
 4. 给 kit 补独立测试：`fillPath`、`encodeForm`、`providerError`、`ResolvedToken`
    的边界用例，以及一个 `CallREST` 的 httptest 用例，降低对 integrations 测试
    套件的隐式覆盖依赖。
@@ -592,18 +595,80 @@ provider，不会形成循环依赖。
   `refactor_freeze.sh compare wave15-base`、`gen_arch.py`（重生成 82 包 /
   214 边，再 `--check`）全部通过。
 
+### 5.10 search 子包落地（P3 收口 lane `lane/integrations-p3-close`）
+
+基线 `38d6e791a`。`web_search.go`（294 行）与 `web_search_test.go`（371 行）下沉为
+`internal/tools/integrations/search/`，根包只保留 `media_install.go` 装配入口。
+
+| 新文件 | 内容 | 行数 |
+| --- | --- | ---: |
+| `search/doc.go` | 包注释：双 provider 契约、刻意限制与迁移说明 | 29 |
+| `search/kit.go` | `Tool`/`Action`/`Runtime`/`Registry` 等 kit 别名与 schema/参数原语 | 37 |
+| `search/deps.go` | `Deps`/`Option`（HTTP、Getenv、Clock、Sleep、BaseURL）与超时/错误 helper | 125 |
+| `search/register.go` | `NewRegistry`/`Register`、`Brave`/`Google CSE` 模块端点 | 76 |
+| `search/catalog.go` | `web_search` 目录（1 action，5 参数，默认值不变） | 30 |
+| `search/web_search.go` | 双 provider 分派、429 重试、响应整形 | 268 |
+| `search/web_search_test.go` | 原测试随实现移动（断言不变，helper 改语义名） | 401 |
+| `search/digest_test.go` | `{names, actions, entries}` digest 冻结（531 bytes） | 73 |
+| `integrations/media_install.go` | 根包薄入口：`InstallBatch3Media` + `newMediaRegistry`（image+search 组合） | 151 |
+
+行为与工具面：
+
+- 1 个工具 / 1 个 action 的 name/description/input_schema 逐字节不变：迁移前后
+  `{names, actions, entries}` JSON 探针均为 531 字节，sha256 均为
+  `00493540eb20fa49f3b878d111b0800f60146088fee0716f3b47a33a988f6fa5`；
+  子包 `digest_test.go` 冻结该值。
+- 根包 `InstallBatch3Media` 签名不变，仍返回 2 个工具（image_generate + web_search）；
+  `newMediaRegistry` 用一个 Runtime（`image_gen_tool`/`brave_search`/`google_cse`）依次
+  `image.Register` + `search.Register`，tool 顺序与旧构造器一致。
+- 依赖方向：`integrations → search → integrationkit`；子包不 import 根包或
+  `internal/tools`。`batch3Search*`/`batch3WebSearch*` 标识符全部改领域名
+  （`webSearchTool`/`searchBrave`/`searchGoogle`/`searchGet`/`searchText` …）。
+- `batch3_media_test.go` 收敛为根 `media_install_test.go`（安装面 + image preview
+  wiring）；image/scrape 共享 artifact 目录测试迁入
+  `scrape/shared_artifacts_test.go`，image 为此新增 `WithUserHomeDir` 注入点。
+
+### 5.11 P3 收口：六个根测试下沉与剩余 P4
+
+同一 lane 把六个根域测试文件迁到实现所在子包，断言不变：
+
+| 原文件 | 新位置 | 仅改为 |
+| --- | --- | --- |
+| `ai_platform_test.go` | `ai/ai_platform_test.go` | package/自引用 import、`NewRegistry`、`VisionMaxBytes` |
+| `scheduling_chat_test.go` | `schedchat/scheduling_chat_test.go` | 同上 + `RetrySleep`/上限常量本地化 |
+| `enrichment_search_test.go` | `enrichment/enrichment_search_test.go` | 同上 + `RetrySleep` |
+| `devops_hosting_test.go` | `devops/devops_hosting_test.go` | 同上 |
+| `infra_automation_test.go` | `infra/infra_automation_test.go` | 同上 + 本地 `testkit_test.go` |
+| `cloudflare_test.go` | `cloudflare/cloudflare_test.go` | 同上 + `ModuleID`/`ErrUnknownAction` |
+
+- 五个子包补齐 `WithHTTPClient`/`WithBaseURL`/`WithCredential`/`WithGetenv` 等 option
+  转发；schedchat/infra 增加 `testkit_test.go`（batch4* recorder 与 JSON helper）。
+- 跨族 account-alias / OAuth-refresh 套件仍留根包；其 `batch7Lane8TestRegistry`
+  helper 保留在根 `test_helpers_test.go`。
+- 收口实测：根包 **107 → 97 文件 / 37,407 → 26,087 行**；全子树 384 → 391 个 .go
+  （+7 个 search 文件）、18 → 19 包；lane 前缀标识符 207 → 139。
+- 剩余 P4：根级 research 族（24 tools）、marketing/productivity 族（45 actions）、
+  browser 定义层（22 个 `browser_*`）、local/composite（catalog_gen 工具的本地实现）、
+  extras 与别名层；根包 32 个 `*_test.go` 可继续随领域下沉。
+
 ## 6. 验证
 
 ```bash
 cd go_hive/go-hive
-go test ./...        # 全绿
-go vet ./...         # 0
-gofmt -l .           # 空
-make ci              # fmt-check vet test cross parity parity-targets wiring-check compat-check arch-check
+CGO_ENABLED=0 GOPROXY=off GOSUMDB=off GOFLAGS=-mod=mod go test ./internal/tools/integrations/... -count=1
+make parity && make parity-targets && make wiring-check
+make refactor-freeze          # 重构 lane 必跑（不进 ci）
+make arch-check               # 107 包 / 316 边
+make module-inventory-check
+make consistency-matrix-check
 ```
 
-九门禁（`make ci`）：`fmt-check`、`vet`、`test`、`cross`、`parity`、
-`parity-targets`、`wiring-check`，全部退出码 0。
+P3 收口 lane 实测：`go test ./internal/tools/integrations/... -count=1` 19/19 包 ok；
+`make parity` 7047/7047 注解；`make parity-targets` 7979 refs / 0 missing；
+`make wiring-check` 23 文件 / 66 项；`make refactor-freeze` OK（allowlisted）；
+`make arch-check` OK；`make module-inventory-check` PASS（273/273）；
+`make consistency-matrix-check` OK（C12 273：ported 242 / partial 21 / out_of_scope 10）。
+完整 `make ci` 由 coordinator 统一跑，不在本 lane 范围。
 
 行为不变量：
 

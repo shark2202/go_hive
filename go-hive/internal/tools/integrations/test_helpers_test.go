@@ -397,3 +397,22 @@ func batch5Lane3RequireBearer(t *testing.T, recorder *batch4Recorder) {
 		t.Fatalf("Authorization = %q", got)
 	}
 }
+
+// batch7Lane8TestRegistry builds a scheduling/chat registry pointed at one
+// fake upstream (via the root facade over the schedchat subpackage), with a
+// credential supplied for the module under test. The account-alias suite stays
+// in the root package because it asserts across families, so the helper it
+// shares with the moved scheduling/chat tests is kept here.
+func batch7Lane8TestRegistry(t *testing.T, module string, env map[string]string, handler func(http.ResponseWriter, *http.Request, map[string]any), opts ...Option) (*Registry, *batch4Recorder) {
+	t.Helper()
+	recorder := &batch4Recorder{}
+	server := httptest.NewServer(recorder.wrap(handler))
+	t.Cleanup(server.Close)
+	options := []Option{
+		WithBaseURL(module, server.URL),
+		WithHTTPClient(server.Client()),
+		WithGetenv(func(name string) string { return env[name] }),
+		WithCredential(module, "test-token"),
+	}
+	return newBatch7Lane8Registry(append(options, opts...)...), recorder
+}

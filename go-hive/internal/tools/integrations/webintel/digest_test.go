@@ -16,8 +16,12 @@ import (
 
 // surfaceDigestBaseline is the sha256 of the JSON object
 // {"names": [...], "actions": {...}, "entries": [...]} for the three
-// web-intelligence tools at 63d64352.
-const surfaceDigestBaseline = "59b37c4c9b11c503510cfce9748f62f4729eb754cc2d458afdd375c1461dc132"
+// web-intelligence tools at 63d64352. Re-frozen 2026-11-30
+// (lane/integration-contract-diffs): Google Maps now publishes `mode`, `units`
+// and `reviews_sort` as upstream Python Literal enums and requires `address`
+// / `query` like the Python signature. That is an intentional public-schema
+// correction, not a structural drift.
+const surfaceDigestBaseline = "d810fe6b36ce2381c0c3f8d67b2578203835c32c02518dbc253fdf6add49fb05"
 
 // Parity-exempt: structural-move guard; upstream has no equivalent hash,
 // the Python tool surface is covered by the tool contract freeze.

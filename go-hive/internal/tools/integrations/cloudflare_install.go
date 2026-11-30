@@ -14,9 +14,3 @@ import (
 func InstallBatch7Lane2(target *tools.ToolRegistry) int {
 	return cloudflare.NewRegistry().Install(target)
 }
-
-// newCloudflareRegistry builds a registry containing only the Cloudflare tool,
-// sharing the Runtime surface used by the rest of the port.
-func newCloudflareRegistry(opts ...Option) *Registry {
-	return cloudflare.NewRegistry(opts...)
-}

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "14b903c93363",
+  "generated_at_commit": "13cfdf322797",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
-    "packages": 106,
-    "package_edges": 314,
+    "packages": 107,
+    "package_edges": 316,
     "capabilities": 12,
     "capability_edges": 88,
     "layers": 9,
@@ -156,11 +156,12 @@
         "internal/tools/integrations/pdf",
         "internal/tools/integrations/schedchat",
         "internal/tools/integrations/scrape",
+        "internal/tools/integrations/search",
         "internal/tools/integrations/social",
         "internal/tools/integrations/webintel",
         "internal/visionfallback"
       ],
-      "package_count": 38
+      "package_count": 39
     },
     {
       "id": "foundation",
@@ -982,7 +983,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 1,
-      "dependents": 18
+      "dependents": 19
     },
     {
       "id": "pkg:internal/tools/integrations",
@@ -993,7 +994,7 @@
       "stability": "evolving",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 21,
+      "direct_dependencies": 22,
       "dependents": 2
     },
     {
@@ -1170,6 +1171,18 @@
       "package": "internal/tools/integrations/scrape",
       "layer": "capability",
       "responsibility": "Web-scrape 领域子包（第十六个领域子包）：web_scrape 工具目录、单 action 实现、无依赖 HTML 词法/抽取栈与 go-rod 浏览器池；只 import integrationkit。",
+      "stability": "evolving",
+      "entrypoint": false,
+      "note": "",
+      "direct_dependencies": 1,
+      "dependents": 1
+    },
+    {
+      "id": "pkg:internal/tools/integrations/search",
+      "kind": "technical",
+      "package": "internal/tools/integrations/search",
+      "layer": "capability",
+      "responsibility": "Web-search 领域子包：web_search 工具目录、Brave / Google CSE 双 provider、429 重试与 action 实现；只依赖 integrationkit 与 stdlib。",
       "stability": "evolving",
       "entrypoint": false,
       "note": "",
@@ -3371,6 +3384,11 @@
     },
     {
       "from": "pkg:internal/tools/integrations",
+      "to": "pkg:internal/tools/integrations/search",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/tools/integrations",
       "to": "pkg:internal/tools/integrations/social",
       "kind": "depends"
     },
@@ -3451,6 +3469,11 @@
     },
     {
       "from": "pkg:internal/tools/integrations/scrape",
+      "to": "pkg:internal/tools/integrationkit",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/tools/integrations/search",
       "to": "pkg:internal/tools/integrationkit",
       "kind": "depends"
     },

@@ -256,6 +256,12 @@ GO_HELPER = re.compile(
     r"(?P<fn>(?:[A-Za-z_]\w*)?[Ee]nv\w*|lookupEnv|lookupEnvFunc|getenv|[a-zA-Z_]\w*[Gg]etenv\w*)"
     r"\(\s*\"(?P<name>HIVE_[A-Z0-9_]+)\"\s*(?:,\s*(?P<default>[^)]*))?\)"
 )
+# pyenv.* is the shared Python-semantics helper package. Its readers take the
+# variable name as a literal, which the generic env-name regex above cannot see.
+GO_PYENV_HELPER = re.compile(
+    r"pyenv\.(?P<fn>DigitsInt|ParseInt|Int|Float|Is1OrTrue|DenyListBool|NonEmpty)"
+    r"\(\s*\"(?P<name>HIVE_[A-Z0-9_]+)\""
+)
 
 
 def classify_go_stmt(stmt: str) -> dict:
@@ -342,22 +348,39 @@ def scan_go(root: Path) -> list[dict]:
                             rule = classify_go_stmt(stmt)
                             rule["default"] = ""
                         else:
-                            m = GO_HELPER.search(line)
+                            m = GO_PYENV_HELPER.search(line)
                             if m and m.group("name") == name:
                                 kind = "read"
                                 rule = {
                                     "parse": "helper",
-                                    "helper": m.group("fn"),
-                                    "default": m.group("default").strip() if m.group("default") else None,
+                                    "helper": "pyenv." + m.group("fn"),
+                                    "default": None,
                                     "snippet": line.strip()[:240],
                                 }
-                                lower = (m.group("fn") or "").lower()
-                                if "bool" in lower:
-                                    rule["parse"] = "bool"
-                                elif "int" in lower:
+                                lower = m.group("fn").lower()
+                                if lower in ("int", "parseint", "digitsint"):
                                     rule["parse"] = "int"
-                                elif "float" in lower or "duration" in lower:
+                                elif lower == "float":
                                     rule["parse"] = "float"
+                                elif lower in ("is1ortrue", "denylistbool", "nonempty"):
+                                    rule["parse"] = "bool"
+                            else:
+                                m = GO_HELPER.search(line)
+                                if m and m.group("name") == name:
+                                    kind = "read"
+                                    rule = {
+                                        "parse": "helper",
+                                        "helper": m.group("fn"),
+                                        "default": m.group("default").strip() if m.group("default") else None,
+                                        "snippet": line.strip()[:240],
+                                    }
+                                    lower = (m.group("fn") or "").lower()
+                                    if "bool" in lower:
+                                        rule["parse"] = "bool"
+                                    elif "int" in lower:
+                                        rule["parse"] = "int"
+                                    elif "float" in lower or "duration" in lower:
+                                        rule["parse"] = "float"
                     else:
                         kind = "mention"
                     occ.append(
@@ -653,9 +676,10 @@ def _env_side(agg: dict, name: str) -> dict:
 
 ENV_STATUS_NOTES = {
     "HIVE_HOME": "py: Path(expanduser), fallback ~/.hive; go: abs path, fallback ~/.hive. Go's abs conversion is the only behavioral delta.",
-    "HIVE_MAX_ITER": "py: int(raw) only when raw.isdigit(), else 999_999; go: envPositiveInt trims and requires > 0, else the configured loop default. Zero/negative/padded values differ.",
-    "HIVE_SPLIT_WORKER_EVENTS": "both default off; only 1/true/yes (case-insensitive) enable the split; go trims surrounding whitespace, py does not.",
-    "HIVE_DESKTOP_MODE": "py bool() treats \"0\" as true; go compares the raw string with \"1\" where it gates. Parse parity gap.",
+    "HIVE_MAX_ITER": "py: int(raw) only when raw.isdigit(), else 999_999; go: pyenv.DigitsInt requires a non-empty ASCII-digit string with no trim/sign, then the loop configs require > 0. Zero and non-ASCII digit strings remain registered residuals.",
+    "HIVE_SPLIT_WORKER_EVENTS": "both default off; only 1/true/yes (case-insensitive) enable the split; neither trims, so \" true \" stays off.",
+    "HIVE_DESKTOP_MODE": "py bool() treats \"0\" as true but the module constant has no consumer; the live key_storage gate is == \"1\", which Go matches exactly.",
+    "HIVE_STORAGE_PATH": "path resolution, not parsing: Python readers keep the raw value; Go's image/web_scrape resolvers trim and expand ~, the CLI resolver trims only, and attach_file keeps the raw value.",
     "HIVE_RETENTION_*": "bool fields: (0,false,no,'') false; int fields: invalid ignored (Go) / warned+ignored (py). Empty bool env = false on both.",
     "HIVE_ADAPTIVE_TOOL_BUDGET": "env > configuration.json > true; empty env falls through to file.",
     "HIVE_EMAIL_SENDERS": "env > configuration.json > false; the resolved value is written back to the process env on both sides.",
@@ -701,9 +725,9 @@ ENV_REVIEWED = {
     # ---- P0 residual dispositions (see env-vars.json:p0_residuals) ----
     "HIVE_SPLIT_WORKER_EVENTS": ("aligned", "both lower-case the raw value and enable only 1/true/yes; neither trims, so \" true \" stays off (the Go-only TrimSpace was removed)."),
     "HIVE_MAX_ITER": ("parse_differs", "digits-only, no trim/sign on both sides; zero remains a registered residual because Go's LoopConfig treats <=0 as unset and keeps 999_999 while Python's isdigit gate configures a zero-iteration loop."),
-    "HIVE_BRIDGE_PORT": ("parse_differs", "registered: Python itself mixes 9229 (app.py) and 14829 (worker/queen-lifecycle/GCU) defaults and raises on garbage; Go probes HIVE_BRIDGE_PORT+1 (default 14830) with the legacy 9230 fallback, and every site ignores malformed/non-positive/out-of-range values (valid base 1..65534)."),
+    "HIVE_BRIDGE_PORT": ("parse_differs", "registered: Python itself mixes 9229 (three app.py probes) and 14829 (worker/queen-lifecycle/GCU) defaults and raises on garbage; Go has four readers, all probing HIVE_BRIDGE_PORT+1 (default 14830, the bridge it ships) and every reader ignores malformed/non-positive/out-of-range values (valid base 1..65534)."),
     "HIVE_DESKTOP_MODE": ("parse_differs", "registered: Python's config.DESKTOP_MODE bool() (\"0\" true) has no consumer; the live gate is key_storage's == \"1\", which Go matches exactly."),
-    "HIVE_STORAGE_PATH": ("parse_differs", "registered path resolution: Python keeps whitespace-only values and does not expand ~; Go trims and expands so hand-run processes cannot create literal ~ / blank directories. Framework-injected values are absolute on both sides."),
+    "HIVE_STORAGE_PATH": ("parse_differs", "registered path resolution: every Python reader keeps the raw value and never expands ~; Go's image/web_scrape resolvers trim and expand ~, the CLI browser resolver trims only, and attach_file keeps the raw value. Framework-injected values are absolute on both sides."),
     "HIVE_PAST_RECALL_TIMEOUT": ("parse_differs", "registered reliability difference: both default 3s, but Python float() raises at import on garbage while Go falls back; the agentloop reader also treats non-positive values as unset."),
 }
 

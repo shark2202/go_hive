@@ -5,8 +5,32 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 )
+
+// Parity-exempt: schema publication is a Go-side contract; the upstream
+// required-key set is compared by
+// go_hive/scripts/gen_integration_contract_parity.py.
+func TestBatch7Lane9OutlookSendMailSchemaRequiresBody(t *testing.T) {
+	action, ok := batch7Lane9GraphTool.Action("outlook_send_mail")
+	if !ok {
+		t.Fatal("outlook_send_mail action missing")
+	}
+	if got := strings.Join(action.Required, ","); got != "to,subject,body" {
+		t.Fatalf("required = %q, want %q", got, "to,subject,body")
+	}
+	body, ok := action.Params["body"].(map[string]any)
+	if !ok {
+		t.Fatalf("body schema = %T", action.Params["body"])
+	}
+	if body["type"] != "string" {
+		t.Fatalf("body type = %v", body["type"])
+	}
+	if _, present := body["default"]; present {
+		t.Fatalf("body must not publish a default: %v", body)
+	}
+}
 
 // batch7Lane9GraphRawFake serves the Graph module and hands the raw request
 // body to the handler (OneDrive upload sends text, not JSON).

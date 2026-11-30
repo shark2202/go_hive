@@ -46,7 +46,7 @@ var batch7Lane9EmailTool = &Tool{
 				"to":         param("string"),
 				"subject":    param("string"),
 				"html":       param("string"),
-				"provider":   param("string"),
+				"provider":   paramEnum("string", []string{"resend", "gmail"}),
 				"from_email": paramDefault("string", ""),
 				"cc":         paramDefault("string", ""),
 				"bcc":        paramDefault("string", ""),

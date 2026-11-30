@@ -166,6 +166,11 @@ class ProviderMatrixTests(unittest.TestCase):
         self.assertEqual(self.payload["go_only"]["status"], "not_computed")
         self.assertEqual(set(self.payload["status_definitions"]), set(MATRIX.STATUSES))
         self.assertIn("not evidence of behavioral", " ".join(MATRIX.render_report(self.payload).split()))
+        evidence = self.payload["contract_evidence"]
+        self.assertEqual(evidence["artifact"], MATRIX.CONTRACT_ARTIFACT_REL.as_posix())
+        self.assertEqual(evidence["report"], MATRIX.CONTRACT_REPORT_REL.as_posix())
+        self.assertEqual(evidence["runtime_behavior"], "not_computed")
+        self.assertIn("contract-only", evidence["note"])
 
     def test_artifacts_and_report_are_current(self):
         _, problems = MATRIX.artifact_problems(ROOT)
@@ -175,6 +180,8 @@ class ProviderMatrixTests(unittest.TestCase):
         self.assertIn("| provider tools | 865 |", report)
         self.assertIn("`csv_sql`", report)
         self.assertIn("`excel_sql`", report)
+        self.assertIn(MATRIX.CONTRACT_REPORT_REL.as_posix(), report)
+        self.assertIn("runtime_behavior=not_computed", report)
 
     def test_check_cli_succeeds_and_reports_the_count(self):
         result = subprocess.run(

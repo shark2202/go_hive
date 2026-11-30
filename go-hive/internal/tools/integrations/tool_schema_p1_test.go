@@ -21,8 +21,8 @@ func TestSingleActionSchemaCarriesRequired(t *testing.T) {
 	}{
 		{"attach_file", newBatch8FinalRegistry(), []string{"paths"}},
 		{"web_scrape", newBatch3Registry(), []string{"url"}},
-		{"image_generate", newBatch3MediaRegistry(), []string{"prompt"}},
-		{"web_search", newBatch3MediaRegistry(), []string{"query"}},
+		{"image_generate", newMediaRegistry(), []string{"prompt"}},
+		{"web_search", newMediaRegistry(), []string{"query"}},
 		{"search_wikipedia", newBatch2Registry(), []string{"query"}},
 	}
 	for _, tc := range cases {

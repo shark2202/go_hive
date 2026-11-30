@@ -24,6 +24,18 @@ type (
 
 func newHTTPClient(client *http.Client) *httpClient { return integrationkit.NewHTTPClient(client) }
 
+func WithHTTPClient(client *http.Client) Option { return integrationkit.WithHTTPClient(client) }
+
+func WithBaseURL(moduleID, baseURL string) Option {
+	return integrationkit.WithBaseURL(moduleID, baseURL)
+}
+
+func WithCredential(moduleID, value string) Option {
+	return integrationkit.WithCredential(moduleID, value)
+}
+
+func WithGetenv(fn func(string) string) Option { return integrationkit.WithGetenv(fn) }
+
 func param(typ string) map[string]any { return integrationkit.Param(typ) }
 
 func paramDefault(typ string, value any) map[string]any {

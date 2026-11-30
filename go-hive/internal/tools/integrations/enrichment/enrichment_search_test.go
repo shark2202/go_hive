@@ -1,4 +1,4 @@
-package integrations
+package enrichment
 
 import (
 	"context"
@@ -14,7 +14,6 @@ import (
 	"time"
 
 	"github.com/shark2202/go_hive/go-hive/internal/tools"
-	"github.com/shark2202/go_hive/go-hive/internal/tools/integrations/enrichment"
 )
 
 // --------------------------------------------------------------- test kit ---
@@ -94,7 +93,7 @@ func batch7Lane5TestRegistry(
 	recorder := &batch7Lane5Recorder{}
 	server := httptest.NewServer(recorder.wrap(handler))
 	t.Cleanup(server.Close)
-	return batch7Lane5NewRegistry(
+	return NewRegistry(
 		WithBaseURL(module, server.URL),
 		WithHTTPClient(server.Client()),
 		WithCredential(module, "test-token"),
@@ -110,7 +109,7 @@ func batch7Lane5TestRegistryNoAuth(t *testing.T, module string) *Registry {
 		w.WriteHeader(http.StatusInternalServerError)
 	}))
 	t.Cleanup(server.Close)
-	return batch7Lane5NewRegistry(
+	return NewRegistry(
 		WithBaseURL(module, server.URL),
 		WithHTTPClient(server.Client()),
 		WithGetenv(func(string) string { return "" }),
@@ -1628,9 +1627,9 @@ func TestBatch7Lane5ExaGetContentsValidation(t *testing.T) {
 // Parity-exempt: upstream test_exa_search_tool.py mocks httpx and does not
 // assert the ported status mapping (including the 429 retry budget).
 func TestBatch7Lane5ExaErrorStatuses(t *testing.T) {
-	originalSleep := enrichment.RetrySleep
-	enrichment.RetrySleep = func(time.Duration) {}
-	t.Cleanup(func() { enrichment.RetrySleep = originalSleep })
+	originalSleep := RetrySleep
+	RetrySleep = func(time.Duration) {}
+	t.Cleanup(func() { RetrySleep = originalSleep })
 
 	cases := []map[string]any{
 		{"action": "exa_search", "query": "q"},
@@ -1669,7 +1668,7 @@ func TestBatch7Lane5ExaErrorStatuses(t *testing.T) {
 
 // Parity-exempt: catalog/install invariants are Go-side contracts.
 func TestBatch7Lane5CatalogIntegrity(t *testing.T) {
-	registry := batch7Lane5NewRegistry()
+	registry := NewRegistry()
 	if got := len(registry.Names()); got != 5 {
 		t.Fatalf("tools = %d, want 5 (%v)", got, registry.Names())
 	}
@@ -1711,7 +1710,7 @@ func TestBatch7Lane5CatalogIntegrity(t *testing.T) {
 // Parity-exempt: installation into the shared registry is a Go-side contract.
 func TestBatch7Lane5Install(t *testing.T) {
 	shared := tools.NewToolRegistry()
-	if installed := Batch7Lane5Install(shared); installed != 5 {
+	if installed := NewRegistry().Install(shared); installed != 5 {
 		t.Fatalf("installed = %d, want 5", installed)
 	}
 	for _, name := range []string{"apify", "apollo", "lusha", "serpapi", "exa_search"} {
@@ -1742,7 +1741,7 @@ func TestBatch7Lane5Install(t *testing.T) {
 
 // Parity-exempt: schema shape is a Go-side contract with tools.ToolRegistry.
 func TestBatch7Lane5SchemaShape(t *testing.T) {
-	registry := batch7Lane5NewRegistry()
+	registry := NewRegistry()
 	for _, tool := range registry.Tools() {
 		schema := tool.Schema()
 		if schema["type"] != "object" {
@@ -1768,7 +1767,7 @@ func TestBatch7Lane5SchemaShape(t *testing.T) {
 
 // Parity-exempt: unknown-action dispatch is a Go-side registry contract.
 func TestBatch7Lane5UnknownAction(t *testing.T) {
-	registry := batch7Lane5NewRegistry()
+	registry := NewRegistry()
 	if _, err := registry.Execute(context.Background(), "apify", map[string]any{"action": "nope"}); err == nil {
 		t.Fatal("expected unknown action error")
 	}

@@ -14,9 +14,3 @@ import (
 func InstallBatch7Lane1(target *tools.ToolRegistry) int {
 	return devops.NewRegistry().Install(target)
 }
-
-// newBatch7Lane1Registry builds a registry containing only the lane-1 tools,
-// sharing the Runtime surface used by the rest of the port.
-func newBatch7Lane1Registry(opts ...Option) *Registry {
-	return devops.NewRegistry(opts...)
-}

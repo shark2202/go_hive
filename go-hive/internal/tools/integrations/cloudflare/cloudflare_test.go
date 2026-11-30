@@ -1,4 +1,4 @@
-package integrations
+package cloudflare
 
 import (
 	"context"
@@ -15,7 +15,7 @@ import (
 	"testing"
 
 	"github.com/shark2202/go_hive/go-hive/internal/tools"
-	"github.com/shark2202/go_hive/go-hive/internal/tools/integrations/cloudflare"
+	"github.com/shark2202/go_hive/go-hive/internal/tools/integrationkit"
 )
 
 const (
@@ -101,10 +101,10 @@ func batch7Lane2TestRegistry(
 	recorder := &batch7Lane2Recorder{}
 	server := httptest.NewServer(recorder.wrap(handler))
 	t.Cleanup(server.Close)
-	registry := newCloudflareRegistry(
-		WithBaseURL(cloudflare.ModuleID, server.URL),
+	registry := NewRegistry(
+		WithBaseURL(ModuleID, server.URL),
 		WithHTTPClient(server.Client()),
-		WithCredential(cloudflare.ModuleID, "test-token"),
+		WithCredential(ModuleID, "test-token"),
 	)
 	return registry, recorder
 }
@@ -358,7 +358,7 @@ func batch7Lane2ProbeInput(t *testing.T, action Action) map[string]any {
 
 // Parity: tools/tests/tools/test_cloudflare.py::TestCloudflareIntegration::test_spec_tools_registered
 func TestBatch7Lane2Catalog(t *testing.T) {
-	registry := newCloudflareRegistry()
+	registry := NewRegistry()
 	if names := registry.Names(); len(names) != 1 || names[0] != "cloudflare" {
 		t.Fatalf("names = %v", names)
 	}
@@ -372,7 +372,7 @@ func TestBatch7Lane2Catalog(t *testing.T) {
 	if !ok {
 		t.Fatal("cloudflare tool missing")
 	}
-	if tool.ID != cloudflare.ModuleID || tool.DisplayName == "" || tool.Summary == "" {
+	if tool.ID != ModuleID || tool.DisplayName == "" || tool.Summary == "" {
 		t.Fatalf("tool identity = %+v", tool)
 	}
 	if len(tool.Actions) != len(batch7Lane2ExpectedRoutes) {
@@ -1017,7 +1017,7 @@ func TestBatch7Lane2WrappedProviderErrors(t *testing.T) {
 
 // Parity: tools/tests/tools/test_cloudflare.py::TestCloudflareEdgeCases::test_missing_or_invalid_token
 func TestBatch7Lane2MissingToken(t *testing.T) {
-	registry := newCloudflareRegistry(WithGetenv(func(string) string { return "" }))
+	registry := NewRegistry(WithGetenv(func(string) string { return "" }))
 	result := batch7Lane2Execute(t, registry, map[string]any{"action": "cloudflare_list_zones"})
 	if got := batch7Lane2ErrorText(t, result); got != "CLOUDFLARE_API_TOKEN is required" {
 		t.Fatalf("error = %q", got)
@@ -1218,7 +1218,7 @@ func TestBatch7Lane2SetSSLMode(t *testing.T) {
 // Parity-exempt: installation into the shared registry is a Go-side contract.
 func TestInstallBatch7Lane2(t *testing.T) {
 	shared := tools.NewToolRegistry()
-	if installed := InstallBatch7Lane2(shared); installed != 1 {
+	if installed := NewRegistry().Install(shared); installed != 1 {
 		t.Fatalf("installed = %d, want 1", installed)
 	}
 	if !shared.HasTool("cloudflare") {
@@ -1247,16 +1247,16 @@ func TestInstallBatch7Lane2(t *testing.T) {
 
 // Parity-exempt: unknown-action dispatch is a Go-side registry contract.
 func TestBatch7Lane2UnknownAction(t *testing.T) {
-	registry := newCloudflareRegistry()
+	registry := NewRegistry()
 	_, err := registry.Execute(context.Background(), "cloudflare", map[string]any{"action": "nope"})
-	if !errors.Is(err, ErrUnknownAction) {
-		t.Fatalf("err = %v, want ErrUnknownAction", err)
+	if !errors.Is(err, integrationkit.ErrUnknownAction) {
+		t.Fatalf("err = %v, want integrationkit.ErrUnknownAction", err)
 	}
 }
 
 // Parity-exempt: schema shape is a Go-side contract with tools.ToolRegistry.
 func TestBatch7Lane2SchemaShape(t *testing.T) {
-	registry := newCloudflareRegistry()
+	registry := NewRegistry()
 	tool, _ := registry.Lookup("cloudflare")
 	schema := tool.Schema()
 	if schema["type"] != "object" {
@@ -1280,6 +1280,51 @@ func TestBatch7Lane2SchemaShape(t *testing.T) {
 	required, _ := schema["required"].([]string)
 	if len(required) != 1 || required[0] != "action" {
 		t.Fatalf("required = %v", required)
+	}
+}
+
+// Parity-exempt: schema publication is a Go-side contract; the structural
+// `action`/`rule_action` collision is reported by
+// go_hive/scripts/gen_integration_contract_parity.py.
+func TestBatch7Lane2FirewallRuleActionNameCollision(t *testing.T) {
+	action, ok := newTool().Action("cloudflare_create_firewall_rule")
+	if !ok {
+		t.Fatal("cloudflare_create_firewall_rule action missing")
+	}
+	if got := strings.Join(action.Required, ","); got != "zone_id,rule_action,expression" {
+		t.Fatalf("required = %q", got)
+	}
+	if _, present := action.Params["action"]; present {
+		t.Fatal("provider action parameter must not shadow the action selector")
+	}
+	properties, ok := newTool().Schema()["properties"].(map[string]any)
+	if !ok {
+		t.Fatalf("properties = %T", newTool().Schema()["properties"])
+	}
+	selector, ok := properties["action"].(map[string]any)
+	if !ok {
+		t.Fatalf("action selector = %T", properties["action"])
+	}
+	enum, ok := selector["enum"].([]string)
+	if !ok {
+		t.Fatalf("action enum = %T", selector["enum"])
+	}
+	found := false
+	for _, name := range enum {
+		if name == "cloudflare_create_firewall_rule" {
+			found = true
+			break
+		}
+	}
+	if !found {
+		t.Fatalf("action enum missing cloudflare_create_firewall_rule")
+	}
+	ruleAction, ok := properties["rule_action"].(map[string]any)
+	if !ok {
+		t.Fatalf("rule_action schema = %T", properties["rule_action"])
+	}
+	if ruleAction["type"] != "string" {
+		t.Fatalf("rule_action type = %v", ruleAction["type"])
 	}
 }
 

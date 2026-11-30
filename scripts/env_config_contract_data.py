@@ -1243,24 +1243,35 @@ ENV_RESIDUALS: list[dict] = [
             {"file": "core/framework/server/app.py", "contains": "bridge_port = int(os.environ.get(\"HIVE_BRIDGE_PORT\", \"9229\"))"},
             {"file": "core/framework/host/worker.py", "contains": "bridge_port = int(os.environ.get(\"HIVE_BRIDGE_PORT\", \"14829\"))"},
             {"file": "core/framework/tools/queen_lifecycle_tools.py", "contains": "bridge_port = int(os.environ.get(\"HIVE_BRIDGE_PORT\", \"14829\"))"},
+            {"file": "tools/src/gcu/bridge_host.py", "contains": "port = int(os.getenv(\"HIVE_BRIDGE_PORT\", str(BRIDGE_PORT)))"},
+            {"file": "tools/src/gcu/server.py", "contains": "bridge_port = int(os.getenv(\"HIVE_BRIDGE_PORT\", str(BRIDGE_PORT)))"},
         ],
         "go": [
             {"file": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go", "contains": "func defaultBridgeStatusAddrs() []string {"},
             {"file": "go_hive/go-hive/internal/colony/browser_profile.go", "contains": "func connectedBrowserProfileLabels() ([]string, error) {"},
             {"file": "go_hive/go-hive/internal/server/queen_lifecycle_workers.go", "contains": "var queenBrowserBridgeStatusAddrs = func() []string {"},
+            {"file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go", "contains": "func defaultBaseURL() string {"},
         ],
         "reason": (
-            "The reference is internally inconsistent: app.py probes 9229+1=9230 while worker / "
-            "queen-lifecycle / GCU bridge use 14829+1=14830. Go resolves the bridge it ships: the status "
-            "probe list is HIVE_BRIDGE_PORT+1 (default 14830) with the legacy 9230 fallback, and the "
-            "profile probe uses 14829+1 then 9230. A malformed value raises at the probe call site, "
-            "breaking that probe; Go instead ignores malformed, non-positive and out-of-range values "
-            "(valid base 1..65534) at every site and keeps the per-site default. Registered as a per-site "
-            "port-move + reliability difference rather than silently normalised to one Python default. "
-            "Pinned by TestBrowserStatusProbeTargetsBridgePort / "
-            "TestDefaultBrowserPanelBaseHonoursEnvironment."
+            "The reference is internally inconsistent: app.py has three identical probes that default to "
+            "9229+1=9230, while worker, queen-lifecycle, the GCU bridge_host and the GCU server default to "
+            "14829+1=14830. Go resolves the bridge it ships at every reader: the status probe list is "
+            "HIVE_BRIDGE_PORT+1 (default 14830) with the legacy 9230 fallback, the profile probe and "
+            "queen list_browser_profiles use 14829+1 then 9230, and the browser panel uses 14830 with no "
+            "legacy fallback. A malformed value raises at the Python probe call site, breaking that probe; "
+            "Go instead ignores malformed, non-positive and out-of-range values (valid base 1..65534) at "
+            "every site and keeps the per-site default. Registered as a per-site port-move + reliability "
+            "difference rather than silently normalised to one Python default. Pinned by "
+            "TestBrowserStatusProbeTargetsBridgePort / TestDefaultBrowserPanelBaseHonoursEnvironment / "
+            "TestQueenBrowserBridgeStatusAddrsHonoursBridgePort / "
+            "TestConnectedBrowserProfileLabelsHonoursBridgePort."
         ),
-        "tests": ["TestBrowserStatusProbeTargetsBridgePort", "TestDefaultBrowserPanelBaseHonoursEnvironment"],
+        "tests": [
+            "TestBrowserStatusProbeTargetsBridgePort",
+            "TestDefaultBrowserPanelBaseHonoursEnvironment",
+            "TestQueenBrowserBridgeStatusAddrsHonoursBridgePort",
+            "TestConnectedBrowserProfileLabelsHonoursBridgePort",
+        ],
     },
     {
         "name": "HIVE_DESKTOP_MODE",
@@ -1289,20 +1300,33 @@ ENV_RESIDUALS: list[dict] = [
         "py": [
             {"file": "tools/src/aden_tools/tools/image_gen_tool/image_gen_tool.py", "contains": "storage = os.environ.get(\"HIVE_STORAGE_PATH\")"},
             {"file": "tools/src/aden_tools/tools/image_gen_tool/image_gen_tool.py", "contains": "return Path(storage) / \"data\""},
+            {"file": "tools/src/aden_tools/tools/web_scrape_tool/web_scrape_tool.py", "contains": "storage = os.environ.get(\"HIVE_STORAGE_PATH\")"},
+            {"file": "tools/src/gcu/browser/tools/inspection.py", "contains": "storage = os.environ.get(\"HIVE_STORAGE_PATH\")"},
+            {"file": "tools/src/aden_tools/tools/attach_file_tool/attach_file_tool.py", "contains": "storage = os.environ.get(\"HIVE_STORAGE_PATH\")"},
         ],
         "go": [
             {"file": "go_hive/go-hive/internal/tools/integrations/image/artifacts.go", "contains": "func (env storageEnv) value(name string) string {"},
             {"file": "go_hive/go-hive/internal/tools/integrations/image/artifacts.go", "contains": "func expandHome(path string, env storageEnv) string {"},
+            {"file": "go_hive/go-hive/internal/tools/integrations/scrape/shared.go", "contains": "func (env storageEnv) value(name string) string {"},
+            {"file": "go_hive/go-hive/internal/cli/browsercli/browser_cli_artifacts.go", "contains": "func browserCLIArtifactDir(env func(string) string) string {"},
+            {"file": "go_hive/go-hive/internal/tools/integrations/attach_file.go", "contains": "storagePath = os.Getenv(\"HIVE_STORAGE_PATH\")"},
         ],
         "reason": (
-            "Path resolution, not parsing: both take the raw env string as a directory root, but Go "
-            "trims whitespace and expands a leading ~ for HIVE_STORAGE_PATH (Python expands only "
-            "HIVE_HOME, and a whitespace-only value survives as a relative directory). The framework "
-            "injects absolute per-agent paths in production, so the normal path is identical; Go's "
-            "normalisation prevents literal ~ / blank directories in hand-run processes. Registered as "
-            "a deliberate normalisation, pinned by TestResolveArtifactDir (tilde and blank cases)."
+            "Path resolution, not parsing: every Python reader takes the raw env string as a directory "
+            "root and does not expand ~ in HIVE_STORAGE_PATH. Go's image and web_scrape artifact "
+            "resolvers trim whitespace and expand a leading ~; the CLI browser resolver trims but does "
+            "not expand ~; attach_file keeps the raw string like Python. The framework injects absolute "
+            "per-agent paths in production, so the normal path is identical; the artifact-dir "
+            "normalisation prevents literal ~ / blank directories in hand-run processes. Registered as a "
+            "deliberate normalisation, pinned by TestResolveArtifactDir (scrape), "
+            "TestArtifactDirNormalisesStoragePath (image) and "
+            "TestBrowserCLIArtifactDirTrimsStoragePath (CLI)."
         ),
-        "tests": ["TestResolveArtifactDir"],
+        "tests": [
+            "TestResolveArtifactDir",
+            "TestArtifactDirNormalisesStoragePath",
+            "TestBrowserCLIArtifactDirTrimsStoragePath",
+        ],
     },
     {
         "name": "HIVE_PAST_RECALL_TIMEOUT",

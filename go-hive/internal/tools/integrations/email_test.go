@@ -8,7 +8,39 @@ import (
 	"testing"
 )
 
-// batch7Lane9EmailFake serves one email provider module.
+// Parity-exempt: schema publication is a Go-side contract; the upstream
+// Python provider Literal is compared by
+// go_hive/scripts/gen_integration_contract_parity.py.
+func TestBatch7Lane9SendEmailSchemaPublishesProviderEnum(t *testing.T) {
+	action, ok := batch7Lane9EmailTool.Action("send_email")
+	if !ok {
+		t.Fatal("send_email action missing")
+	}
+	provider, ok := action.Params["provider"].(map[string]any)
+	if !ok {
+		t.Fatalf("provider schema = %T", action.Params["provider"])
+	}
+	enum, ok := provider["enum"].([]string)
+	if !ok || strings.Join(enum, ",") != "resend,gmail" {
+		t.Fatalf("provider enum = %v, want [resend gmail]", provider["enum"])
+	}
+	if _, present := provider["default"]; present {
+		t.Fatalf("provider must not publish a default: %v", provider)
+	}
+	properties, ok := batch7Lane9EmailTool.Schema()["properties"].(map[string]any)
+	if !ok {
+		t.Fatalf("properties = %T", batch7Lane9EmailTool.Schema()["properties"])
+	}
+	published, ok := properties["provider"].(map[string]any)
+	if !ok {
+		t.Fatalf("published provider schema = %T", properties["provider"])
+	}
+	publishedEnum, ok := published["enum"].([]string)
+	if !ok || strings.Join(publishedEnum, ",") != "resend,gmail" {
+		t.Fatalf("published provider enum = %v", published["enum"])
+	}
+}
+
 func batch7Lane9EmailFake(t *testing.T, module string, env map[string]string, handler func(http.ResponseWriter, *http.Request, map[string]any)) (*Registry, *batch4Recorder) {
 	t.Helper()
 	return batch7Lane9Fake(t, module, env, handler)

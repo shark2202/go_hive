@@ -2,6 +2,7 @@
 
 > 快照：HEAD `115a52186` · 日期：2026-11-29
 > **2026-11-30 13:35 合并后追记**：G2 死代码清理与 C12 收口已合并并通过 full CI。当前 **full CI wave-110 @ `15a97f68e` RC=0**（7,046 tests、parity refs 7,979/0、staticcheck 369 new0、deadcode 433 new0、gosec 774 new0、compat 13/13、C12 242/21/10/0（31 条残余：graph_era 15 / surface_reexport 7 / dead 6 / call_chain 0 / reference_no_op 3 / true_gap 0）、arch 314 edges、consistency 322/34/0）。G2 Go dead code 已删除，Python 参考按 scope 保留；当前 HEAD 是 docs-only。
+> **2026-11-30 lane/events-frontend-consumers 追记**：两个无前端 handler 的事件已按产物分类 —— `tool_call_replay_detected` = `frontend_noop`、`execution_resurrected` = `out_of_scope`，product 前端缺口 0；分类由 `gen_coverage_registry.py` 机器校验（noop 必须不在默认 SSE 面，out_of_scope 必须无 Go emitter）。事件口径不变：77 个事件、65 ported / 11 partial / 1 const_only、emitter missing 11（product 0）。
 > 口径：以生成物（`consistency-matrix.json`、`contracts/*.json`）为准；本次复算了证据链、coverage registry、一致性矩阵与 full `make ci`，**未重跑** e2e / 真实网络。工作区仍有与本报告无关的未提交文件；full CI 的代码点是 `115a52186`。
 > 性质：状态报告，不是等价证明。生成物与本文冲突时，以生成物为准。
 >
@@ -47,7 +48,7 @@
 | HTTP API | Python 222 / Go 226；有效缺失 **0**；method mismatch **0**；1 条由 alias 服务；Go 扩展 5 条 | 基本对齐（带登记扩展） |
 | CLI | 74/74 路径；probe drift 0；text diff 0 | **aligned** |
 | 内置 Skill | 25 文件逐字节一致（229,354 B） | **aligned** |
-| SSE / WS 事件 | 事件名 77/77；ported 65、partial 11；emitter missing 11；frontend missing 2 | **partial** |
+| SSE / WS 事件 | 事件名 77/77；ported 65、partial 11；emitter missing 11（全部有分类，product 0）；frontend missing 2（frontend_noop 1 / out_of_scope 1，product 0） | **partial** |
 | 工具定义 | Python 59 / Go 149；shared 46；Python-only 13；Go-only 103 | **partial** |
 | env | Python 90 / Go 127；common 84；Python-only 6；Go-only 43；parse 差异 6 | **partial** |
 | configuration.json | 137 键 / 22 sections；aligned 131、go_only 4、go_partial 1、unread 1 | **partial** |
@@ -79,7 +80,10 @@
 
   `credentials_required`、`execution_resurrected`、`goal_achieved`、`missed_triggers`、`session_snapshot`、`state_conflict`、`stream_started`、`stream_stopped`、`task_list_reattach_mismatch`、`task_list_reset`、`trigger_available`
 
-- **2 个事件无前端 handler**：`execution_resurrected`、`tool_call_replay_detected`。
+- **2 个事件无前端 handler，已逐个分类，product 前端缺口 0**：
+  - `tool_call_replay_detected` = **frontend_noop**。参考前端 `core/frontend` 同样没有消费方；该事件不在 Python `DEFAULT_EVENT_TYPES` 也不在 Go `defaultSessionEventTypes`（两侧各 49 条、集合一致），默认 `/sessions/{id}/events` 订阅既不在 live 过滤里放行、也不在 `sessionEventsReplayTypes` 里回放。loop 的产品行为（warn 后仍然执行）通过既有 `tool_call_completed` 链路随工具结果到达前端（`terminal_*` / `chart_*` pill 还会展示结果文本）；为它单独加 toast/pill 没有上游依据，属于产品发明，因此登记为 noop 而不是硬造 UI。
+  - `execution_resurrected` = **out_of_scope**。graph-era 事件，唯一生产点是 Python graph 执行器（`execution_manager.py`），Go 没有 graph host、也没有 emitter，同样不在默认 SSE 面；不伪造 emitter。
+  - 分类由 `gen_coverage_registry.py` 机器校验：`frontend_noop` 必须不在默认 SSE 面，`out_of_scope` 必须没有 Go emitter；任一条不成立（例如事件后来进了默认面）即 generation 失败，需重新复核。
 - **逐个分类结果**：
   - **synthetic SSE（2）**：`session_snapshot`、`trigger_available`。Go 在 `chat_routes.go` 直接构造并投递帧，不是 bus `Publish`；应修 coverage 检测口径，不应算产品缺口。
   - **graph-era / out_of_scope（3）**：`execution_resurrected`、`stream_started`、`stream_stopped`。Python 生产点只在 `execution_manager.py` 的图执行器；Go 没有 graph host，登记为范围外。
@@ -87,7 +91,7 @@
   - **参考侧不可达（1）**：`credentials_required`。Python 只有 `run_worker` 的 `_preflight_credentials` 外层 `except CredentialError` 会发布，但该 helper 内部 catch 所有异常并只处理 TimeoutError，生产不可达；Go 也没有 `run_worker` preflight。不能为它硬造 emitter。
   - **已修复（2）**：`tools_config_changed`、`worker_colony_loaded`。已各增加生产发布与测试，coverage 已转为 `ported`。
 - `phase_gates.port_ungated = 24`：24 个 phase 工具未经过闸门；`phase_gates.missing = 1`。
-- 不能按“事件常量存在”算对齐；必须同时有 emitter 与消费方。
+- 不能按“事件常量存在”算对齐；必须同时有 emitter 与消费方。消费方缺口同样按 `frontend_noop` / `out_of_scope` / `true_gap` 分类，只有 `true_gap` 计产品缺口；`frontend_noop` 仅限默认 SSE 面不投递、且参考前端也无消费方的事件。
 - 证据：`go_hive/docs/coverage-registry.json`、`go_hive/docs/sse-payload-parity.md`。
 
 ### 3.3 工具定义

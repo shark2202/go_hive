@@ -1,4 +1,4 @@
-package integrations
+package devops
 
 import (
 	"context"
@@ -95,7 +95,7 @@ func batch7Lane1TestRegistry(
 		WithCredential(module, "test-token"),
 		WithGetenv(func(name string) string { return env[name] }),
 	}
-	return newBatch7Lane1Registry(opts...), recorder
+	return NewRegistry(opts...), recorder
 }
 
 func batch7Lane1Execute(
@@ -611,7 +611,7 @@ func TestBatch7Lane1GitLabCreateMergeRequestNote(t *testing.T) {
 
 // Parity: tools/tests/tools/test_gitlab_tool.py::TestGitlabListProjects::test_missing_credentials
 func TestBatch7Lane1GitLabMissingCredentials(t *testing.T) {
-	registry := newBatch7Lane1Registry(WithGetenv(func(string) string { return "" }))
+	registry := NewRegistry(WithGetenv(func(string) string { return "" }))
 	result := batch7Lane1Execute(t, registry, "gitlab", map[string]any{
 		"action": "gitlab_list_projects",
 	})
@@ -934,7 +934,7 @@ func TestBatch7Lane1S3GeneratePresignedURL(t *testing.T) {
 
 // Parity: tools/tests/tools/test_aws_s3_tool.py::TestS3ListBuckets::test_missing_credentials
 func TestBatch7Lane1S3MissingCredentials(t *testing.T) {
-	registry := newBatch7Lane1Registry(WithGetenv(func(string) string { return "" }))
+	registry := NewRegistry(WithGetenv(func(string) string { return "" }))
 	result := batch7Lane1Execute(t, registry, "aws_s3", map[string]any{"action": "s3_list_buckets"})
 	want := "AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY are required"
 	if got := batch7Lane1ErrorText(t, result); got != want {
@@ -1219,7 +1219,7 @@ func TestBatch7Lane1VercelCreateEnvVar(t *testing.T) {
 
 // Parity: tools/tests/tools/test_vercel_tool.py::TestVercelListDeployments::test_missing_token
 func TestBatch7Lane1VercelMissingToken(t *testing.T) {
-	registry := newBatch7Lane1Registry(WithGetenv(func(string) string { return "" }))
+	registry := NewRegistry(WithGetenv(func(string) string { return "" }))
 	result := batch7Lane1Execute(t, registry, "vercel", map[string]any{"action": "vercel_list_projects"})
 	if got := batch7Lane1ErrorText(t, result); got != "VERCEL_TOKEN not set" {
 		t.Fatalf("error = %q", got)
@@ -1503,7 +1503,7 @@ func TestBatch7Lane1DockerHubListWebhooks(t *testing.T) {
 
 // Parity: tools/tests/tools/test_docker_hub_tool.py::TestDockerHubSearch::test_missing_token
 func TestBatch7Lane1DockerHubMissingToken(t *testing.T) {
-	registry := newBatch7Lane1Registry(WithGetenv(func(string) string { return "" }))
+	registry := NewRegistry(WithGetenv(func(string) string { return "" }))
 	result := batch7Lane1Execute(t, registry, "docker_hub", map[string]any{
 		"action": "docker_hub_search",
 		"query":  "nginx",
@@ -1543,7 +1543,7 @@ func TestBatch7Lane1DockerHubStatusErrors(t *testing.T) {
 // Parity-exempt: catalog/install invariants are Go-side contracts; upstream
 // tests exercise MCP tool functions, not the registry surface.
 func TestBatch7Lane1CatalogIntegrity(t *testing.T) {
-	registry := newBatch7Lane1Registry()
+	registry := NewRegistry()
 	if got := len(registry.Names()); got != 4 {
 		t.Fatalf("tools = %d, want 4 (%v)", got, registry.Names())
 	}
@@ -1584,7 +1584,7 @@ func TestBatch7Lane1CatalogIntegrity(t *testing.T) {
 // Parity-exempt: installation into the shared registry is a Go-side contract.
 func TestInstallBatch7Lane1(t *testing.T) {
 	shared := tools.NewToolRegistry()
-	if installed := InstallBatch7Lane1(shared); installed != 4 {
+	if installed := NewRegistry().Install(shared); installed != 4 {
 		t.Fatalf("installed = %d, want 4", installed)
 	}
 	for _, name := range []string{"gitlab", "aws_s3", "vercel", "docker_hub"} {

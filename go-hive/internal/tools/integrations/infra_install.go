@@ -15,9 +15,3 @@ import (
 func InstallBatch7Lane3(target *tools.ToolRegistry) int {
 	return infra.NewRegistry().Install(target)
 }
-
-// newBatch7Lane3Registry builds a registry containing only the lane-3 tools,
-// sharing the Runtime surface used by the rest of the port.
-func newBatch7Lane3Registry(opts ...Option) *Registry {
-	return infra.NewRegistry(opts...)
-}
