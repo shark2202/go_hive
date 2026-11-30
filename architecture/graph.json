@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "13cfdf322797",
+  "generated_at_commit": "d7be3d320ba8",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
-    "packages": 107,
-    "package_edges": 316,
+    "packages": 108,
+    "package_edges": 320,
     "capabilities": 12,
     "capability_edges": 88,
     "layers": 9,
@@ -35,6 +35,7 @@
       "depth": 0,
       "description": "不随发布物交付的测试装置：e2e 确定性假上游、契约对照工具与发布脚本测试；只被测试与内部评测入口引用。",
       "packages": [
+        "e2e/cmd/integration-runtime-parity-probe",
         "e2e/cmd/memgw",
         "e2e/cmd/recordproxy",
         "e2e/cmd/runtimelogs",
@@ -48,7 +49,7 @@
         "internal/release",
         "internal/toolgolden"
       ],
-      "package_count": 12
+      "package_count": 13
     },
     {
       "id": "assembly",
@@ -251,6 +252,18 @@
       "entrypoint": true,
       "note": "",
       "direct_dependencies": 3,
+      "dependents": 0
+    },
+    {
+      "id": "pkg:e2e/cmd/integration-runtime-parity-probe",
+      "kind": "technical",
+      "package": "e2e/cmd/integration-runtime-parity-probe",
+      "layer": "harness",
+      "responsibility": "集成 provider 运行时双跑探针：loopback mock 请求/响应证据，不使用外部凭据。",
+      "stability": "stable",
+      "entrypoint": false,
+      "note": "",
+      "direct_dependencies": 4,
       "dependents": 0
     },
     {
@@ -983,7 +996,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 1,
-      "dependents": 19
+      "dependents": 20
     },
     {
       "id": "pkg:internal/tools/integrations",
@@ -995,7 +1008,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 22,
-      "dependents": 2
+      "dependents": 3
     },
     {
       "id": "pkg:internal/tools/integrations/ai",
@@ -1031,7 +1044,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 1,
-      "dependents": 1
+      "dependents": 2
     },
     {
       "id": "pkg:internal/tools/integrations/commerce",
@@ -1211,7 +1224,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 1,
-      "dependents": 1
+      "dependents": 2
     },
     {
       "id": "pkg:internal/visionfallback",
@@ -1960,6 +1973,26 @@
     {
       "from": "pkg:cmd/hive-longmemeval",
       "to": "pkg:internal/longmemeval",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:e2e/cmd/integration-runtime-parity-probe",
+      "to": "pkg:internal/tools/integrationkit",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:e2e/cmd/integration-runtime-parity-probe",
+      "to": "pkg:internal/tools/integrations",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:e2e/cmd/integration-runtime-parity-probe",
+      "to": "pkg:internal/tools/integrations/collab",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:e2e/cmd/integration-runtime-parity-probe",
+      "to": "pkg:internal/tools/integrations/webintel",
       "kind": "depends"
     },
     {

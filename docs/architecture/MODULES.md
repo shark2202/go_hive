@@ -1,6 +1,6 @@
 # 模块清单（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `13cfdf322797`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `d7be3d320ba8`
 > 修改分层或职责请改 `architecture/model.yaml`，不要编辑本文件。
 
 ## 分层统计
@@ -8,7 +8,7 @@
 | 层 | 包数 | 说明 |
 | --- | ---: | --- |
 | 入口层（`entry`） | 5 | 进程入口，只做 argv 解析与退出码转换，不含业务逻辑。 |
-| 测试与评测装置（`harness`） | 12 | 不随发布物交付的测试装置：e2e 确定性假上游、契约对照工具与发布脚本测试；只被测试与内部评测入口引用。 |
+| 测试与评测装置（`harness`） | 13 | 不随发布物交付的测试装置：e2e 确定性假上游、契约对照工具与发布脚本测试；只被测试与内部评测入口引用。 |
 | 装配层（`assembly`） | 6 | 组合根：读配置、构造 home / 工具注册表 / MCP runtime / 会话与 colony 运行时，再把命令路由到下游。 |
 | 传输层（`transport`） | 7 | HTTP + SSE 边界：路由、会话查找、请求校验、事件镜像；不含 agent 决策。 |
 | 编排层（`orchestration`） | 14 | Queen / Colony / Worker 的生命周期与协调：派发、报告、计划、账本、触发器、看护。 |
@@ -17,7 +17,7 @@
 | 基础层（`foundation`） | 17 | 无业务语义的底座：事件总线、文件存储、schema、原子写、目录布局、限速、质量门禁。 |
 | 未映射层（`unmapped`） | 5 | 生成器为 model.yaml 尚未登记的包临时创建的层；补齐后应消失。 |
 
-共 107 个包、316 条包间 import 边。
+共 108 个包、320 条包间 import 边。
 
 ## 模块表
 
@@ -27,6 +27,7 @@
 | `cmd/hive-browser` | entry | 浏览器 CLI 客户端（hive-browser）：解析动词与 flag，转发给独立的 Browser Bridge 服务端。 | 1 | 0 | 是 |
 | `cmd/hive-cred` | entry | 凭证 CLI 入口（hive-cred）：复用 internal/cli 的凭证子命令。 | 1 | 0 | 是 |
 | `cmd/hive-longmemeval` | entry | LongMemEval 评测入口（内部工具）：用真实 queen 会话跑基准，并按基准自带判分提示评分。 | 3 | 0 | 是 |
+| `e2e/cmd/integration-runtime-parity-probe` | harness | 集成 provider 运行时双跑探针：loopback mock 请求/响应证据，不使用外部凭据。 | 4 | 0 |  |
 | `e2e/cmd/memgw` | harness | 确定性 OpenAI 兼容假上游的启动命令（memory e2e）。 | 1 | 0 |  |
 | `e2e/cmd/recordproxy` | harness | 录制转发代理命令：把真实上游流量录成 e2e 夹具。 | 1 | 0 |  |
 | `e2e/cmd/runtimelogs` | harness | 三级运行日志双跑的启动命令（e2e）。 | 1 | 0 |  |
@@ -87,11 +88,11 @@
 | `internal/soul` | capability | Queen 的 soul：分区、字符上限、版本历史、提案与回滚。 | 1 | 3 |  |
 | `internal/tools` | capability | 工具注册表：eager/searchable 分层、MCP 服务器加载与代理执行、结果规范化与溢出落盘。 | 3 | 14 |  |
 | `internal/tools/builtin` | capability | 内置工具实现：read_file / write_file / terminal_exec 等，刻意不依赖 server 与 agentloop。 | 7 | 2 |  |
-| `internal/tools/integrationkit` | capability | 集成工具的共享原语：传输、凭据与参数 schema 复用件，供 internal/tools/integrations 各模块使用。 | 1 | 19 |  |
-| `internal/tools/integrations` | capability | 集成工具集（装配根）：生成目录、领域实现与 InstallBatch* 入口；领域实现按 internal/tools/integrations/<domain> 子包迁出，子包只依赖 integrationkit。 | 22 | 2 |  |
+| `internal/tools/integrationkit` | capability | 集成工具的共享原语：传输、凭据与参数 schema 复用件，供 internal/tools/integrations 各模块使用。 | 1 | 20 |  |
+| `internal/tools/integrations` | capability | 集成工具集（装配根）：生成目录、领域实现与 InstallBatch* 入口；领域实现按 internal/tools/integrations/<domain> 子包迁出，子包只依赖 integrationkit。 | 22 | 3 |  |
 | `internal/tools/integrations/ai` | capability | AI 平台领域子包：Pinecone / Weights & Biases / Langfuse / Hugging Face / Google Cloud Vision 的目录、39 个 action 实现与共享 helper；只 import integrationkit。 | 1 | 1 |  |
 | `internal/tools/integrations/cloudflare` | capability | Cloudflare 领域子包（第六个领域子包）：zones / DNS / analytics / security / cache / Workers·R2·Pages / 账户管理的目录、54 个 action 实现与共享 helper；只 import integrationkit。 | 1 | 1 |  |
-| `internal/tools/integrations/collab` | capability | 协作/知识库领域子包（P3 第十三个领域子包）：Jira / Confluence / Asana / Notion / Linear 的目录、60 个 action 实现、账号别名 helper 与 Linear GraphQL 传输；只 import integrationkit。 | 1 | 1 |  |
+| `internal/tools/integrations/collab` | capability | 协作/知识库领域子包（P3 第十三个领域子包）：Jira / Confluence / Asana / Notion / Linear 的目录、60 个 action 实现、账号别名 helper 与 Linear GraphQL 传输；只 import integrationkit。 | 1 | 2 |  |
 | `internal/tools/integrations/commerce` | capability | 电商/财务领域子包（P3 第十五个领域子包）：Shopify / QuickBooks / Plaid / Razorpay 的目录、29 个 action 实现与共享 helper；只 import integrationkit。 | 1 | 1 |  |
 | `internal/tools/integrations/crm` | capability | CRM/客户支持领域子包（P3 第十四个领域子包）：Salesforce / Pipedrive / Zoho CRM / Attio、Intercom / Zendesk / Freshdesk / Greenhouse 与 HubSpot / Obsidian 的目录、109 个 action 实现、OAuth2 刷新与账号 helper；只 import integrationkit。 | 1 | 1 |  |
 | `internal/tools/integrations/data` | capability | 数据库/数据平台领域子包（P3 第十二个领域子包）：Postgres / Redis / MongoDB / Supabase（含 pgwire/RESP 线协议）与 Snowflake / BigQuery / Databricks / Redshift / Azure SQL / Power BI / SAP 的目录、65 个 action 实现与共享 helper；只 import integrationkit。 | 1 | 1 |  |
@@ -106,7 +107,7 @@
 | `internal/tools/integrations/scrape` | capability | Web-scrape 领域子包（第十六个领域子包）：web_scrape 工具目录、单 action 实现、无依赖 HTML 词法/抽取栈与 go-rod 浏览器池；只 import integrationkit。 | 1 | 1 |  |
 | `internal/tools/integrations/search` | capability | Web-search 领域子包：web_search 工具目录、Brave / Google CSE 双 provider、429 重试与 action 实现；只依赖 integrationkit 与 stdlib。 | 1 | 1 |  |
 | `internal/tools/integrations/social` | capability | 社交媒体领域子包（第四个领域子包）：YouTube / Reddit / Twitter-X / Twilio / Pushover 的目录、36 个 action 实现与共享 helper；只 import integrationkit。 | 1 | 1 |  |
-| `internal/tools/integrations/webintel` | capability | Web-intelligence 领域子包（第八个领域子包）：SimilarWeb / News / Google Maps 的目录、42 个 action 实现与共享 helper；只 import integrationkit。 | 1 | 1 |  |
+| `internal/tools/integrations/webintel` | capability | Web-intelligence 领域子包（第八个领域子包）：SimilarWeb / News / Google Maps 的目录、42 个 action 实现与共享 helper；只 import integrationkit。 | 1 | 2 |  |
 | `internal/visionfallback` | capability | 文本主模型下的图像转述回退：为工具结果里的图片生成 caption。 | 1 | 2 |  |
 | `internal/arghelp` | foundation | argparse HelpFormatter 的 Go 移植：usage 折行、选项列宽、choices 与 section 渲染，供 CLI/MCP 帮助共用。 | 0 | 2 |  |
 | `internal/atomicfs` | foundation | 原子文件写入与目录替换，避免半写状态。 | 0 | 18 |  |
@@ -149,4 +150,4 @@
 
 ---
 
-共 107 个包；层的定义与业务能力对照见 `docs/architecture/README.md` 与 `docs/architecture/capability-tech-crosswalk.md`。
+共 108 个包；层的定义与业务能力对照见 `docs/architecture/README.md` 与 `docs/architecture/capability-tech-crosswalk.md`。

@@ -1,5 +1,5 @@
 %% go_hive 分层依赖图（生成物，勿手改）
-%% 源：architecture/model.yaml + go list -json ./... · commit 13cfdf322797
+%% 源：architecture/model.yaml + go list -json ./... · commit d7be3d320ba8
 %% 只画包级 import 边；箭头 A --> B 读作 A imports B（A 依赖 B）。
 flowchart TB
   subgraph layer_entry["入口层（entry）"]
@@ -12,6 +12,7 @@ flowchart TB
   end
   subgraph layer_harness["测试与评测装置（harness）"]
     direction TB
+    n_e2e_cmd_integration_runtime_parity_probe["e2e/cmd/integration-runtime-parity-probe"]
     n_e2e_cmd_memgw["e2e/cmd/memgw"]
     n_e2e_cmd_recordproxy["e2e/cmd/recordproxy"]
     n_e2e_cmd_runtimelogs["e2e/cmd/runtimelogs"]
@@ -142,6 +143,10 @@ flowchart TB
   n_cmd_hive_longmemeval --> n_internal_cli
   n_cmd_hive_longmemeval --> n_internal_llm
   n_cmd_hive_longmemeval --> n_internal_longmemeval
+  n_e2e_cmd_integration_runtime_parity_probe --> n_internal_tools_integrationkit
+  n_e2e_cmd_integration_runtime_parity_probe --> n_internal_tools_integrations
+  n_e2e_cmd_integration_runtime_parity_probe --> n_internal_tools_integrations_collab
+  n_e2e_cmd_integration_runtime_parity_probe --> n_internal_tools_integrations_webintel
   n_e2e_cmd_memgw --> n_e2e_memgw
   n_e2e_cmd_recordproxy --> n_e2e_recordproxy
   n_e2e_cmd_runtimelogs --> n_internal_runtimelogs
@@ -456,7 +461,7 @@ flowchart TB
   classDef style_entry fill:#eef2ff,stroke:#4338ca,color:#0f172a;
   class n_cmd_hive,n_cmd_hive_browser,n_cmd_hive_cred,n_cmd_hive_longmemeval,n_hive style_entry;
   classDef style_harness fill:#ffe4e6,stroke:#be123c,color:#0f172a;
-  class n_e2e_cmd_memgw,n_e2e_cmd_recordproxy,n_e2e_cmd_runtimelogs,n_e2e_cmd_stallgw,n_e2e_cmd_storagecompat,n_e2e_escalationgw,n_e2e_memgw,n_e2e_recordproxy,n_e2e_soulgw,n_e2e_stallgw,n_internal_release,n_internal_toolgolden style_harness;
+  class n_e2e_cmd_integration_runtime_parity_probe,n_e2e_cmd_memgw,n_e2e_cmd_recordproxy,n_e2e_cmd_runtimelogs,n_e2e_cmd_stallgw,n_e2e_cmd_storagecompat,n_e2e_escalationgw,n_e2e_memgw,n_e2e_recordproxy,n_e2e_soulgw,n_e2e_stallgw,n_internal_release,n_internal_toolgolden style_harness;
   classDef style_assembly fill:#e0f2fe,stroke:#0369a1,color:#0f172a;
   class n_internal_cli,n_internal_cli_browsercli,n_internal_cli_browsersupervisor,n_internal_cli_cliargs,n_internal_cli_cliguard,n_internal_cli_toolcatalog style_assembly;
   classDef style_transport fill:#dcfce7,stroke:#15803d,color:#0f172a;

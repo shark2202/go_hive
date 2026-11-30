@@ -1,5 +1,5 @@
 // go_hive 分层依赖图（生成物，勿手改）
-// 源：architecture/model.yaml + go list -json ./... · commit 13cfdf322797
+// 源：architecture/model.yaml + go list -json ./... · commit d7be3d320ba8
 // 箭头 A -> B 读作 A imports B。
 digraph go_hive {
   graph [rankdir=LR, fontname="Helvetica", nodesep=0.28, ranksep=0.9, splines=true];
@@ -17,6 +17,7 @@ digraph go_hive {
   subgraph cluster_harness {
     label="测试与评测装置（harness）";
     style="rounded,filled"; fillcolor="#ffe4e6"; color="#be123c"; fontsize=11;
+    "e2e/cmd/integration-runtime-parity-probe" [fillcolor="white", color="#be123c"];
     "e2e/cmd/memgw" [fillcolor="white", color="#be123c"];
     "e2e/cmd/recordproxy" [fillcolor="white", color="#be123c"];
     "e2e/cmd/runtimelogs" [fillcolor="white", color="#be123c"];
@@ -154,6 +155,10 @@ digraph go_hive {
   "cmd/hive-longmemeval" -> "internal/cli";
   "cmd/hive-longmemeval" -> "internal/llm";
   "cmd/hive-longmemeval" -> "internal/longmemeval";
+  "e2e/cmd/integration-runtime-parity-probe" -> "internal/tools/integrationkit";
+  "e2e/cmd/integration-runtime-parity-probe" -> "internal/tools/integrations";
+  "e2e/cmd/integration-runtime-parity-probe" -> "internal/tools/integrations/collab";
+  "e2e/cmd/integration-runtime-parity-probe" -> "internal/tools/integrations/webintel";
   "e2e/cmd/memgw" -> "e2e/memgw";
   "e2e/cmd/recordproxy" -> "e2e/recordproxy";
   "e2e/cmd/runtimelogs" -> "internal/runtimelogs";

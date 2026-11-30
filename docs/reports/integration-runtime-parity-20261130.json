@@ -1,0 +1,1623 @@
+{
+ "cases": [
+  {
+   "action": "github_get_repo",
+   "blocked_reason": "",
+   "comparisons": {
+    "outcome": {
+     "checks": {
+      "error": {
+       "go": "Resource not found",
+       "match": true,
+       "python": "Resource not found"
+      },
+      "http_status": {
+       "go": 404,
+       "match": true,
+       "python": 404
+      },
+      "result": {
+       "go": {
+        "error": "Resource not found"
+       },
+       "match": true,
+       "python": {
+        "error": "Resource not found"
+       }
+      }
+     },
+     "diffs": [],
+     "status": "aligned"
+    },
+    "request": {
+     "checks": {
+      "request[0].body": {
+       "go": null,
+       "match": true,
+       "python": null
+      },
+      "request[0].headers": {
+       "go": {
+        "accept": "application/vnd.github+json",
+        "authorization": "Bearer ghp_runtime_parity",
+        "content-type": null,
+        "x-github-api-version": "2022-11-28"
+       },
+       "match": true,
+       "python": {
+        "accept": "application/vnd.github+json",
+        "authorization": "Bearer ghp_runtime_parity",
+        "content-type": null,
+        "x-github-api-version": "2022-11-28"
+       }
+      },
+      "request[0].method": {
+       "go": "GET",
+       "match": true,
+       "python": "GET"
+      },
+      "request[0].path": {
+       "go": "/repos/acme/widgets",
+       "match": true,
+       "python": "/repos/acme/widgets"
+      },
+      "request[0].query": {
+       "go": {},
+       "match": true,
+       "python": {}
+      },
+      "request_count": {
+       "go": 1,
+       "match": true,
+       "python": 1
+      }
+     },
+     "diffs": [],
+     "go": [
+      {
+       "body": null,
+       "headers": {
+        "accept": "application/vnd.github+json",
+        "authorization": "Bearer ghp_runtime_parity",
+        "content-type": null,
+        "x-github-api-version": "2022-11-28"
+       },
+       "method": "GET",
+       "path": "/repos/acme/widgets",
+       "query": {}
+      }
+     ],
+     "python": [
+      {
+       "body": null,
+       "headers": {
+        "accept": "application/vnd.github+json",
+        "authorization": "Bearer ghp_runtime_parity",
+        "content-type": null,
+        "x-github-api-version": "2022-11-28"
+       },
+       "method": "GET",
+       "path": "/repos/acme/widgets",
+       "query": {}
+      }
+     ],
+     "status": "aligned"
+    }
+   },
+   "contract_row": {
+    "module": "github_tool",
+    "name": "github_get_repo",
+    "runtime_behavior": "not_computed",
+    "status": "contract_aligned"
+   },
+   "diff_notes": [],
+   "diffs": [],
+   "expected": {
+    "method": "GET",
+    "path": "/repos/acme/widgets"
+   },
+   "fixture": {
+    "json": {
+     "documentation_url": "https://docs.github.com/rest/repos/repos#get-a-repository",
+     "message": "Not Found"
+    },
+    "status": 404
+   },
+   "fixture_transport": {
+    "host": "127.0.0.1",
+    "network": "loopback",
+    "port": "ephemeral",
+    "scheme": "http",
+    "shared": true
+   },
+   "go": {
+    "go_error": "",
+    "http_status": 404,
+    "requests": [
+     {
+      "body": null,
+      "headers": {
+       "accept": "application/vnd.github+json",
+       "authorization": "Bearer ghp_runtime_parity",
+       "content-type": null,
+       "x-github-api-version": "2022-11-28"
+      },
+      "method": "GET",
+      "path": "/repos/acme/widgets",
+      "query": {}
+     }
+    ],
+    "result": {
+     "error": "Resource not found"
+    }
+   },
+   "go_binding": "github_tool:github_get_repo",
+   "headers_compared": [
+    "authorization",
+    "accept",
+    "x-github-api-version",
+    "content-type"
+   ],
+   "id": "github-get-repo",
+   "input": {
+    "owner": "acme",
+    "repo": "widgets"
+   },
+   "notes": [
+    "GitHub error path: both sides map HTTP 404 to {\"error\": \"Resource not found\"}."
+   ],
+   "provider": "github_tool",
+   "python": {
+    "exception": null,
+    "requests": [
+     {
+      "body": null,
+      "headers": {
+       "accept": "application/vnd.github+json",
+       "authorization": "Bearer ghp_runtime_parity",
+       "content-type": null,
+       "x-github-api-version": "2022-11-28"
+      },
+      "method": "GET",
+      "path": "/repos/acme/widgets",
+      "query": {}
+     }
+    ],
+    "result": {
+     "error": "Resource not found"
+    }
+   },
+   "python_reference": "aden_tools.tools.github_tool.github_tool:github_get_repo",
+   "runtime_behavior": "computed_bounded_slice",
+   "status": "aligned"
+  },
+  {
+   "action": "slack_send_message",
+   "blocked_reason": "",
+   "comparisons": {
+    "outcome": {
+     "checks": {
+      "error": {
+       "go": null,
+       "match": true,
+       "python": null
+      },
+      "http_status": {
+       "go": 200,
+       "match": true,
+       "python": 200
+      },
+      "result": {
+       "go": {
+        "channel": "C123",
+        "message": {
+         "bot_id": "B1",
+         "text": "Hello from parity",
+         "user": "U123"
+        },
+        "success": true,
+        "ts": "1234567890.123456"
+       },
+       "match": true,
+       "python": {
+        "channel": "C123",
+        "message": {
+         "bot_id": "B1",
+         "text": "Hello from parity",
+         "user": "U123"
+        },
+        "success": true,
+        "ts": "1234567890.123456"
+       }
+      }
+     },
+     "diffs": [],
+     "status": "aligned"
+    },
+    "request": {
+     "checks": {
+      "request[0].body": {
+       "go": {
+        "channel": "C123",
+        "text": "Hello from parity"
+       },
+       "match": true,
+       "python": {
+        "channel": "C123",
+        "text": "Hello from parity"
+       }
+      },
+      "request[0].headers": {
+       "go": {
+        "authorization": "Bearer xoxb-runtime-parity",
+        "content-type": "application/json"
+       },
+       "match": false,
+       "python": {
+        "authorization": "Bearer xoxb-runtime-parity",
+        "content-type": "application/json; charset=utf-8"
+       }
+      },
+      "request[0].method": {
+       "go": "POST",
+       "match": true,
+       "python": "POST"
+      },
+      "request[0].path": {
+       "go": "/chat.postMessage",
+       "match": true,
+       "python": "/chat.postMessage"
+      },
+      "request[0].query": {
+       "go": {},
+       "match": true,
+       "python": {}
+      },
+      "request_count": {
+       "go": 1,
+       "match": true,
+       "python": 1
+      }
+     },
+     "diffs": [
+      {
+       "field": "request[0].headers.content-type",
+       "go": "application/json",
+       "python": "application/json; charset=utf-8"
+      }
+     ],
+     "go": [
+      {
+       "body": {
+        "channel": "C123",
+        "text": "Hello from parity"
+       },
+       "headers": {
+        "authorization": "Bearer xoxb-runtime-parity",
+        "content-type": "application/json"
+       },
+       "method": "POST",
+       "path": "/chat.postMessage",
+       "query": {}
+      }
+     ],
+     "python": [
+      {
+       "body": {
+        "channel": "C123",
+        "text": "Hello from parity"
+       },
+       "headers": {
+        "authorization": "Bearer xoxb-runtime-parity",
+        "content-type": "application/json; charset=utf-8"
+       },
+       "method": "POST",
+       "path": "/chat.postMessage",
+       "query": {}
+      }
+     ],
+     "status": "diff"
+    }
+   },
+   "contract_row": {
+    "module": "slack_tool",
+    "name": "slack_send_message",
+    "runtime_behavior": "not_computed",
+    "status": "contract_aligned"
+   },
+   "diff_notes": [
+    "Python httpx sends `application/json; charset=utf-8`; Go sends `application/json`. The JSON body and the projected result are identical, so this is a media-type parameter difference, not a different request payload."
+   ],
+   "diffs": [
+    {
+     "field": "request[0].headers.content-type",
+     "go": "application/json",
+     "python": "application/json; charset=utf-8"
+    }
+   ],
+   "expected": {
+    "method": "POST",
+    "path": "/chat.postMessage"
+   },
+   "fixture": {
+    "json": {
+     "channel": "C123",
+     "message": {
+      "bot_id": "B1",
+      "text": "Hello from parity",
+      "user": "U123"
+     },
+     "ok": true,
+     "ts": "1234567890.123456"
+    },
+    "status": 200
+   },
+   "fixture_transport": {
+    "host": "127.0.0.1",
+    "network": "loopback",
+    "port": "ephemeral",
+    "scheme": "http",
+    "shared": true
+   },
+   "go": {
+    "go_error": "",
+    "http_status": 200,
+    "requests": [
+     {
+      "body": {
+       "channel": "C123",
+       "text": "Hello from parity"
+      },
+      "headers": {
+       "authorization": "Bearer xoxb-runtime-parity",
+       "content-type": "application/json"
+      },
+      "method": "POST",
+      "path": "/chat.postMessage",
+      "query": {}
+     }
+    ],
+    "result": {
+     "channel": "C123",
+     "message": {
+      "bot_id": "B1",
+      "text": "Hello from parity",
+      "user": "U123"
+     },
+     "success": true,
+     "ts": "1234567890.123456"
+    }
+   },
+   "go_binding": "slack_tool:slack_send_message",
+   "headers_compared": [
+    "authorization",
+    "content-type"
+   ],
+   "id": "slack-send-message",
+   "input": {
+    "channel": "C123",
+    "text": "Hello from parity"
+   },
+   "notes": [
+    "Slack projection: both sides return {success, channel, ts, message}, not the raw envelope."
+   ],
+   "provider": "slack_tool",
+   "python": {
+    "exception": null,
+    "requests": [
+     {
+      "body": {
+       "channel": "C123",
+       "text": "Hello from parity"
+      },
+      "headers": {
+       "authorization": "Bearer xoxb-runtime-parity",
+       "content-type": "application/json; charset=utf-8"
+      },
+      "method": "POST",
+      "path": "/chat.postMessage",
+      "query": {}
+     }
+    ],
+    "result": {
+     "channel": "C123",
+     "message": {
+      "bot_id": "B1",
+      "text": "Hello from parity",
+      "user": "U123"
+     },
+     "success": true,
+     "ts": "1234567890.123456"
+    }
+   },
+   "python_reference": "aden_tools.tools.slack_tool.slack_tool:slack_send_message",
+   "runtime_behavior": "computed_bounded_slice",
+   "status": "diff"
+  },
+  {
+   "action": "notion_search",
+   "blocked_reason": "",
+   "comparisons": {
+    "outcome": {
+     "checks": {
+      "error": {
+       "go": null,
+       "match": true,
+       "python": null
+      },
+      "http_status": {
+       "go": 200,
+       "match": true,
+       "python": 200
+      },
+      "result": {
+       "go": {
+        "count": 2,
+        "has_more": false,
+        "results": [
+         {
+          "created_time": "2026-01-01T00:00:00.000Z",
+          "id": "page-1",
+          "last_edited_time": "2026-01-02T00:00:00.000Z",
+          "object": "page",
+          "title": "Roadmap",
+          "url": "https://www.notion.so/page-1"
+         },
+         {
+          "created_time": "2026-01-03T00:00:00.000Z",
+          "id": "db-1",
+          "last_edited_time": "2026-01-04T00:00:00.000Z",
+          "object": "database",
+          "title": "Projects",
+          "url": "https://www.notion.so/db-1"
+         }
+        ]
+       },
+       "match": true,
+       "python": {
+        "count": 2,
+        "has_more": false,
+        "results": [
+         {
+          "created_time": "2026-01-01T00:00:00.000Z",
+          "id": "page-1",
+          "last_edited_time": "2026-01-02T00:00:00.000Z",
+          "object": "page",
+          "title": "Roadmap",
+          "url": "https://www.notion.so/page-1"
+         },
+         {
+          "created_time": "2026-01-03T00:00:00.000Z",
+          "id": "db-1",
+          "last_edited_time": "2026-01-04T00:00:00.000Z",
+          "object": "database",
+          "title": "Projects",
+          "url": "https://www.notion.so/db-1"
+         }
+        ]
+       }
+      }
+     },
+     "diffs": [],
+     "status": "aligned"
+    },
+    "request": {
+     "checks": {
+      "request[0].body": {
+       "go": {
+        "filter": {
+         "property": "object",
+         "value": "page"
+        },
+        "page_size": 25,
+        "query": "Roadmap"
+       },
+       "match": true,
+       "python": {
+        "filter": {
+         "property": "object",
+         "value": "page"
+        },
+        "page_size": 25,
+        "query": "Roadmap"
+       }
+      },
+      "request[0].headers": {
+       "go": {
+        "authorization": "Bearer secret_runtime_parity",
+        "content-type": "application/json",
+        "notion-version": "2022-06-28"
+       },
+       "match": true,
+       "python": {
+        "authorization": "Bearer secret_runtime_parity",
+        "content-type": "application/json",
+        "notion-version": "2022-06-28"
+       }
+      },
+      "request[0].method": {
+       "go": "POST",
+       "match": true,
+       "python": "POST"
+      },
+      "request[0].path": {
+       "go": "/v1/search",
+       "match": true,
+       "python": "/v1/search"
+      },
+      "request[0].query": {
+       "go": {},
+       "match": true,
+       "python": {}
+      },
+      "request_count": {
+       "go": 1,
+       "match": true,
+       "python": 1
+      }
+     },
+     "diffs": [],
+     "go": [
+      {
+       "body": {
+        "filter": {
+         "property": "object",
+         "value": "page"
+        },
+        "page_size": 25,
+        "query": "Roadmap"
+       },
+       "headers": {
+        "authorization": "Bearer secret_runtime_parity",
+        "content-type": "application/json",
+        "notion-version": "2022-06-28"
+       },
+       "method": "POST",
+       "path": "/v1/search",
+       "query": {}
+      }
+     ],
+     "python": [
+      {
+       "body": {
+        "filter": {
+         "property": "object",
+         "value": "page"
+        },
+        "page_size": 25,
+        "query": "Roadmap"
+       },
+       "headers": {
+        "authorization": "Bearer secret_runtime_parity",
+        "content-type": "application/json",
+        "notion-version": "2022-06-28"
+       },
+       "method": "POST",
+       "path": "/v1/search",
+       "query": {}
+      }
+     ],
+     "status": "aligned"
+    }
+   },
+   "contract_row": {
+    "module": "notion_tool",
+    "name": "notion_search",
+    "runtime_behavior": "not_computed",
+    "status": "contract_aligned"
+   },
+   "diff_notes": [],
+   "diffs": [],
+   "expected": {
+    "method": "POST",
+    "path": "/v1/search"
+   },
+   "fixture": {
+    "json": {
+     "has_more": false,
+     "object": "list",
+     "results": [
+      {
+       "created_time": "2026-01-01T00:00:00.000Z",
+       "id": "page-1",
+       "last_edited_time": "2026-01-02T00:00:00.000Z",
+       "object": "page",
+       "properties": {
+        "Name": {
+         "title": [
+          {
+           "text": {
+            "content": "Roadmap"
+           },
+           "type": "text"
+          }
+         ],
+         "type": "title"
+        }
+       },
+       "url": "https://www.notion.so/page-1"
+      },
+      {
+       "created_time": "2026-01-03T00:00:00.000Z",
+       "id": "db-1",
+       "last_edited_time": "2026-01-04T00:00:00.000Z",
+       "object": "database",
+       "title": [
+        {
+         "text": {
+          "content": "Projects"
+         },
+         "type": "text"
+        }
+       ],
+       "url": "https://www.notion.so/db-1"
+      }
+     ]
+    },
+    "status": 200
+   },
+   "fixture_transport": {
+    "host": "127.0.0.1",
+    "network": "loopback",
+    "port": "ephemeral",
+    "scheme": "http",
+    "shared": true
+   },
+   "go": {
+    "go_error": "",
+    "http_status": 200,
+    "requests": [
+     {
+      "body": {
+       "filter": {
+        "property": "object",
+        "value": "page"
+       },
+       "page_size": 25,
+       "query": "Roadmap"
+      },
+      "headers": {
+       "authorization": "Bearer secret_runtime_parity",
+       "content-type": "application/json",
+       "notion-version": "2022-06-28"
+      },
+      "method": "POST",
+      "path": "/v1/search",
+      "query": {}
+     }
+    ],
+    "result": {
+     "count": 2,
+     "has_more": false,
+     "results": [
+      {
+       "created_time": "2026-01-01T00:00:00.000Z",
+       "id": "page-1",
+       "last_edited_time": "2026-01-02T00:00:00.000Z",
+       "object": "page",
+       "title": "Roadmap",
+       "url": "https://www.notion.so/page-1"
+      },
+      {
+       "created_time": "2026-01-03T00:00:00.000Z",
+       "id": "db-1",
+       "last_edited_time": "2026-01-04T00:00:00.000Z",
+       "object": "database",
+       "title": "Projects",
+       "url": "https://www.notion.so/db-1"
+      }
+     ]
+    }
+   },
+   "go_binding": "notion_tool:notion_search",
+   "headers_compared": [
+    "authorization",
+    "notion-version",
+    "content-type"
+   ],
+   "id": "notion-search",
+   "input": {
+    "filter_type": "page",
+    "page_size": 25,
+    "query": "Roadmap"
+   },
+   "notes": [
+    "Notion projects page and database titles differently; the fixture covers both branches."
+   ],
+   "provider": "notion_tool",
+   "python": {
+    "exception": null,
+    "requests": [
+     {
+      "body": {
+       "filter": {
+        "property": "object",
+        "value": "page"
+       },
+       "page_size": 25,
+       "query": "Roadmap"
+      },
+      "headers": {
+       "authorization": "Bearer secret_runtime_parity",
+       "content-type": "application/json",
+       "notion-version": "2022-06-28"
+      },
+      "method": "POST",
+      "path": "/v1/search",
+      "query": {}
+     }
+    ],
+    "result": {
+     "count": 2,
+     "has_more": false,
+     "results": [
+      {
+       "created_time": "2026-01-01T00:00:00.000Z",
+       "id": "page-1",
+       "last_edited_time": "2026-01-02T00:00:00.000Z",
+       "object": "page",
+       "title": "Roadmap",
+       "url": "https://www.notion.so/page-1"
+      },
+      {
+       "created_time": "2026-01-03T00:00:00.000Z",
+       "id": "db-1",
+       "last_edited_time": "2026-01-04T00:00:00.000Z",
+       "object": "database",
+       "title": "Projects",
+       "url": "https://www.notion.so/db-1"
+      }
+     ]
+    }
+   },
+   "python_reference": "aden_tools.tools.notion_tool.notion_tool:notion_search",
+   "runtime_behavior": "computed_bounded_slice",
+   "status": "aligned"
+  },
+  {
+   "action": "airtable_list_records",
+   "blocked_reason": "",
+   "comparisons": {
+    "outcome": {
+     "checks": {
+      "error": {
+       "go": null,
+       "match": true,
+       "python": null
+      },
+      "http_status": {
+       "go": 200,
+       "match": true,
+       "python": 200
+      },
+      "result": {
+       "go": {
+        "count": 2,
+        "records": [
+         {
+          "created_time": "2026-01-01T00:00:00.000Z",
+          "fields": {
+           "Name": "Project Alpha",
+           "Status": "Active"
+          },
+          "id": "rec1"
+         },
+         {
+          "created_time": "2026-01-02T00:00:00.000Z",
+          "fields": {
+           "Name": "Project Beta",
+           "Status": "Active"
+          },
+          "id": "rec2"
+         }
+        ]
+       },
+       "match": true,
+       "python": {
+        "count": 2,
+        "records": [
+         {
+          "created_time": "2026-01-01T00:00:00.000Z",
+          "fields": {
+           "Name": "Project Alpha",
+           "Status": "Active"
+          },
+          "id": "rec1"
+         },
+         {
+          "created_time": "2026-01-02T00:00:00.000Z",
+          "fields": {
+           "Name": "Project Beta",
+           "Status": "Active"
+          },
+          "id": "rec2"
+         }
+        ]
+       }
+      }
+     },
+     "diffs": [],
+     "status": "aligned"
+    },
+    "request": {
+     "checks": {
+      "request[0].body": {
+       "go": null,
+       "match": true,
+       "python": null
+      },
+      "request[0].headers": {
+       "go": {
+        "authorization": "Bearer pat_runtime_parity",
+        "content-type": null
+       },
+       "match": false,
+       "python": {
+        "authorization": "Bearer pat_runtime_parity",
+        "content-type": "application/json"
+       }
+      },
+      "request[0].method": {
+       "go": "GET",
+       "match": true,
+       "python": "GET"
+      },
+      "request[0].path": {
+       "go": "/v0/appParity/Tasks",
+       "match": true,
+       "python": "/v0/appParity/Tasks"
+      },
+      "request[0].query": {
+       "go": {
+        "fields[]": [
+         ""
+        ],
+        "filterByFormula": [
+         "{Status}='Active'"
+        ],
+        "maxRecords": [
+         "2"
+        ],
+        "sort[0][direction]": [
+         "asc"
+        ],
+        "sort[0][field]": [
+         "Name"
+        ]
+       },
+       "match": false,
+       "python": {
+        "filterByFormula": [
+         "{Status}='Active'"
+        ],
+        "maxRecords": [
+         "2"
+        ],
+        "sort[0][direction]": [
+         "asc"
+        ],
+        "sort[0][field]": [
+         "Name"
+        ]
+       }
+      },
+      "request_count": {
+       "go": 1,
+       "match": true,
+       "python": 1
+      }
+     },
+     "diffs": [
+      {
+       "field": "request[0].query.fields[]",
+       "go": [
+        ""
+       ],
+       "python": "<missing>"
+      },
+      {
+       "field": "request[0].headers.content-type",
+       "go": null,
+       "python": "application/json"
+      }
+     ],
+     "go": [
+      {
+       "body": null,
+       "headers": {
+        "authorization": "Bearer pat_runtime_parity",
+        "content-type": null
+       },
+       "method": "GET",
+       "path": "/v0/appParity/Tasks",
+       "query": {
+        "fields[]": [
+         ""
+        ],
+        "filterByFormula": [
+         "{Status}='Active'"
+        ],
+        "maxRecords": [
+         "2"
+        ],
+        "sort[0][direction]": [
+         "asc"
+        ],
+        "sort[0][field]": [
+         "Name"
+        ]
+       }
+      }
+     ],
+     "python": [
+      {
+       "body": null,
+       "headers": {
+        "authorization": "Bearer pat_runtime_parity",
+        "content-type": "application/json"
+       },
+       "method": "GET",
+       "path": "/v0/appParity/Tasks",
+       "query": {
+        "filterByFormula": [
+         "{Status}='Active'"
+        ],
+        "maxRecords": [
+         "2"
+        ],
+        "sort[0][direction]": [
+         "asc"
+        ],
+        "sort[0][field]": [
+         "Name"
+        ]
+       }
+      }
+     ],
+     "status": "diff"
+    }
+   },
+   "contract_row": {
+    "module": "airtable_tool",
+    "name": "airtable_list_records",
+    "runtime_behavior": "not_computed",
+    "status": "contract_aligned"
+   },
+   "diff_notes": [
+    "Go emits an empty `fields[]=` query parameter even when `fields` is absent; Python omits the parameter. The two-record response projection and the other query parameters are identical; this is a Go-side request over-send.",
+    "Python's Airtable helper sends `Content-Type: application/json` even on the bodyless GET; Go sends no Content-Type. The method, path, query and response are unaffected, so this is a header-only difference."
+   ],
+   "diffs": [
+    {
+     "field": "request[0].query.fields[]",
+     "go": [
+      ""
+     ],
+     "python": "<missing>"
+    },
+    {
+     "field": "request[0].headers.content-type",
+     "go": null,
+     "python": "application/json"
+    }
+   ],
+   "expected": {
+    "method": "GET",
+    "path": "/v0/appParity/Tasks"
+   },
+   "fixture": {
+    "json": {
+     "records": [
+      {
+       "createdTime": "2026-01-01T00:00:00.000Z",
+       "fields": {
+        "Name": "Project Alpha",
+        "Status": "Active"
+       },
+       "id": "rec1"
+      },
+      {
+       "createdTime": "2026-01-02T00:00:00.000Z",
+       "fields": {
+        "Name": "Project Beta",
+        "Status": "Active"
+       },
+       "id": "rec2"
+      }
+     ]
+    },
+    "status": 200
+   },
+   "fixture_transport": {
+    "host": "127.0.0.1",
+    "network": "loopback",
+    "port": "ephemeral",
+    "scheme": "http",
+    "shared": true
+   },
+   "go": {
+    "go_error": "",
+    "http_status": 200,
+    "requests": [
+     {
+      "body": null,
+      "headers": {
+       "authorization": "Bearer pat_runtime_parity",
+       "content-type": null
+      },
+      "method": "GET",
+      "path": "/v0/appParity/Tasks",
+      "query": {
+       "fields[]": [
+        ""
+       ],
+       "filterByFormula": [
+        "{Status}='Active'"
+       ],
+       "maxRecords": [
+        "2"
+       ],
+       "sort[0][direction]": [
+        "asc"
+       ],
+       "sort[0][field]": [
+        "Name"
+       ]
+      }
+     }
+    ],
+    "result": {
+     "count": 2,
+     "records": [
+      {
+       "created_time": "2026-01-01T00:00:00.000Z",
+       "fields": {
+        "Name": "Project Alpha",
+        "Status": "Active"
+       },
+       "id": "rec1"
+      },
+      {
+       "created_time": "2026-01-02T00:00:00.000Z",
+       "fields": {
+        "Name": "Project Beta",
+        "Status": "Active"
+       },
+       "id": "rec2"
+      }
+     ]
+    }
+   },
+   "go_binding": "airtable_tool:airtable_list_records",
+   "headers_compared": [
+    "authorization",
+    "content-type"
+   ],
+   "id": "airtable-list-records",
+   "input": {
+    "base_id": "appParity",
+    "filter_formula": "{Status}='Active'",
+    "max_records": 2,
+    "sort_direction": "asc",
+    "sort_field": "Name",
+    "table_name": "Tasks"
+   },
+   "notes": [
+    "No offset in the fixture: the Go pagination walk is a documented extension and is not exercised here."
+   ],
+   "provider": "airtable_tool",
+   "python": {
+    "exception": null,
+    "requests": [
+     {
+      "body": null,
+      "headers": {
+       "authorization": "Bearer pat_runtime_parity",
+       "content-type": "application/json"
+      },
+      "method": "GET",
+      "path": "/v0/appParity/Tasks",
+      "query": {
+       "filterByFormula": [
+        "{Status}='Active'"
+       ],
+       "maxRecords": [
+        "2"
+       ],
+       "sort[0][direction]": [
+        "asc"
+       ],
+       "sort[0][field]": [
+        "Name"
+       ]
+      }
+     }
+    ],
+    "result": {
+     "count": 2,
+     "records": [
+      {
+       "created_time": "2026-01-01T00:00:00.000Z",
+       "fields": {
+        "Name": "Project Alpha",
+        "Status": "Active"
+       },
+       "id": "rec1"
+      },
+      {
+       "created_time": "2026-01-02T00:00:00.000Z",
+       "fields": {
+        "Name": "Project Beta",
+        "Status": "Active"
+       },
+       "id": "rec2"
+      }
+     ]
+    }
+   },
+   "python_reference": "aden_tools.tools.airtable_tool.airtable_tool:airtable_list_records",
+   "runtime_behavior": "computed_bounded_slice",
+   "status": "diff"
+  },
+  {
+   "action": "maps_geocode",
+   "blocked_reason": "",
+   "comparisons": {
+    "outcome": {
+     "checks": {
+      "error": {
+       "go": null,
+       "match": true,
+       "python": null
+      },
+      "http_status": {
+       "go": 200,
+       "match": true,
+       "python": 200
+      },
+      "result": {
+       "go": {
+        "query": "1600 Amphitheatre Parkway, Mountain View, CA",
+        "results": [
+         {
+          "address_components": [
+           {
+            "long_name": "1600",
+            "short_name": "1600",
+            "types": [
+             "street_number"
+            ]
+           }
+          ],
+          "formatted_address": "1600 Amphitheatre Pkwy, Mountain View, CA 94043, USA",
+          "location": {
+           "lat": 37.422,
+           "lng": -122.0841
+          },
+          "location_type": "ROOFTOP",
+          "place_id": "ChIJ2eUgeAK6j4ARbn5u_wAGqWA",
+          "types": [
+           "street_address"
+          ]
+         }
+        ],
+        "total": 1
+       },
+       "match": true,
+       "python": {
+        "query": "1600 Amphitheatre Parkway, Mountain View, CA",
+        "results": [
+         {
+          "address_components": [
+           {
+            "long_name": "1600",
+            "short_name": "1600",
+            "types": [
+             "street_number"
+            ]
+           }
+          ],
+          "formatted_address": "1600 Amphitheatre Pkwy, Mountain View, CA 94043, USA",
+          "location": {
+           "lat": 37.422,
+           "lng": -122.0841
+          },
+          "location_type": "ROOFTOP",
+          "place_id": "ChIJ2eUgeAK6j4ARbn5u_wAGqWA",
+          "types": [
+           "street_address"
+          ]
+         }
+        ],
+        "total": 1
+       }
+      }
+     },
+     "diffs": [],
+     "status": "aligned"
+    },
+    "request": {
+     "checks": {
+      "request[0].body": {
+       "go": null,
+       "match": true,
+       "python": null
+      },
+      "request[0].headers": {
+       "go": {
+        "authorization": null,
+        "content-type": null
+       },
+       "match": true,
+       "python": {
+        "authorization": null,
+        "content-type": null
+       }
+      },
+      "request[0].method": {
+       "go": "GET",
+       "match": true,
+       "python": "GET"
+      },
+      "request[0].path": {
+       "go": "/geocode/json",
+       "match": true,
+       "python": "/geocode/json"
+      },
+      "request[0].query": {
+       "go": {
+        "address": [
+         "1600 Amphitheatre Parkway, Mountain View, CA"
+        ],
+        "key": [
+         "maps_runtime_parity"
+        ],
+        "language": [
+         "en"
+        ]
+       },
+       "match": true,
+       "python": {
+        "address": [
+         "1600 Amphitheatre Parkway, Mountain View, CA"
+        ],
+        "key": [
+         "maps_runtime_parity"
+        ],
+        "language": [
+         "en"
+        ]
+       }
+      },
+      "request_count": {
+       "go": 1,
+       "match": true,
+       "python": 1
+      }
+     },
+     "diffs": [],
+     "go": [
+      {
+       "body": null,
+       "headers": {
+        "authorization": null,
+        "content-type": null
+       },
+       "method": "GET",
+       "path": "/geocode/json",
+       "query": {
+        "address": [
+         "1600 Amphitheatre Parkway, Mountain View, CA"
+        ],
+        "key": [
+         "maps_runtime_parity"
+        ],
+        "language": [
+         "en"
+        ]
+       }
+      }
+     ],
+     "python": [
+      {
+       "body": null,
+       "headers": {
+        "authorization": null,
+        "content-type": null
+       },
+       "method": "GET",
+       "path": "/geocode/json",
+       "query": {
+        "address": [
+         "1600 Amphitheatre Parkway, Mountain View, CA"
+        ],
+        "key": [
+         "maps_runtime_parity"
+        ],
+        "language": [
+         "en"
+        ]
+       }
+      }
+     ],
+     "status": "aligned"
+    }
+   },
+   "contract_row": {
+    "module": "google_maps_tool",
+    "name": "maps_geocode",
+    "runtime_behavior": "not_computed",
+    "status": "contract_aligned"
+   },
+   "diff_notes": [],
+   "diffs": [],
+   "expected": {
+    "method": "GET",
+    "path": "/geocode/json"
+   },
+   "fixture": {
+    "json": {
+     "results": [
+      {
+       "address_components": [
+        {
+         "long_name": "1600",
+         "short_name": "1600",
+         "types": [
+          "street_number"
+         ]
+        }
+       ],
+       "formatted_address": "1600 Amphitheatre Pkwy, Mountain View, CA 94043, USA",
+       "geometry": {
+        "location": {
+         "lat": 37.422,
+         "lng": -122.0841
+        },
+        "location_type": "ROOFTOP"
+       },
+       "place_id": "ChIJ2eUgeAK6j4ARbn5u_wAGqWA",
+       "types": [
+        "street_address"
+       ]
+      }
+     ],
+     "status": "OK"
+    },
+    "status": 200
+   },
+   "fixture_transport": {
+    "host": "127.0.0.1",
+    "network": "loopback",
+    "port": "ephemeral",
+    "scheme": "http",
+    "shared": true
+   },
+   "go": {
+    "go_error": "",
+    "http_status": 200,
+    "requests": [
+     {
+      "body": null,
+      "headers": {
+       "authorization": null,
+       "content-type": null
+      },
+      "method": "GET",
+      "path": "/geocode/json",
+      "query": {
+       "address": [
+        "1600 Amphitheatre Parkway, Mountain View, CA"
+       ],
+       "key": [
+        "maps_runtime_parity"
+       ],
+       "language": [
+        "en"
+       ]
+      }
+     }
+    ],
+    "result": {
+     "query": "1600 Amphitheatre Parkway, Mountain View, CA",
+     "results": [
+      {
+       "address_components": [
+        {
+         "long_name": "1600",
+         "short_name": "1600",
+         "types": [
+          "street_number"
+         ]
+        }
+       ],
+       "formatted_address": "1600 Amphitheatre Pkwy, Mountain View, CA 94043, USA",
+       "location": {
+        "lat": 37.422,
+        "lng": -122.0841
+       },
+       "location_type": "ROOFTOP",
+       "place_id": "ChIJ2eUgeAK6j4ARbn5u_wAGqWA",
+       "types": [
+        "street_address"
+       ]
+      }
+     ],
+     "total": 1
+    }
+   },
+   "go_binding": "google_maps_tool:maps_geocode",
+   "headers_compared": [
+    "authorization",
+    "content-type"
+   ],
+   "id": "maps-geocode",
+   "input": {
+    "address": "1600 Amphitheatre Parkway, Mountain View, CA",
+    "language": "en"
+   },
+   "notes": [
+    "Google Maps authenticates with the query key, so auth headers are expected to be absent on both sides."
+   ],
+   "provider": "google_maps_tool",
+   "python": {
+    "exception": null,
+    "requests": [
+     {
+      "body": null,
+      "headers": {
+       "authorization": null,
+       "content-type": null
+      },
+      "method": "GET",
+      "path": "/geocode/json",
+      "query": {
+       "address": [
+        "1600 Amphitheatre Parkway, Mountain View, CA"
+       ],
+       "key": [
+        "maps_runtime_parity"
+       ],
+       "language": [
+        "en"
+       ]
+      }
+     }
+    ],
+    "result": {
+     "query": "1600 Amphitheatre Parkway, Mountain View, CA",
+     "results": [
+      {
+       "address_components": [
+        {
+         "long_name": "1600",
+         "short_name": "1600",
+         "types": [
+          "street_number"
+         ]
+        }
+       ],
+       "formatted_address": "1600 Amphitheatre Pkwy, Mountain View, CA 94043, USA",
+       "location": {
+        "lat": 37.422,
+        "lng": -122.0841
+       },
+       "location_type": "ROOFTOP",
+       "place_id": "ChIJ2eUgeAK6j4ARbn5u_wAGqWA",
+       "types": [
+        "street_address"
+       ]
+      }
+     ],
+     "total": 1
+    }
+   },
+   "python_reference": "aden_tools.tools.google_maps_tool.google_maps_tool:maps_geocode",
+   "runtime_behavior": "computed_bounded_slice",
+   "status": "aligned"
+  }
+ ],
+ "checks": {
+  "blocked_cases": [],
+  "computed_plus_not_computed": 865,
+  "expected_cases": 5,
+  "not_attempted_cases": [],
+  "unclassified_cases": [],
+  "unique_case_ids": 5,
+  "unique_provider_actions": 5
+ },
+ "counts": {
+  "aligned": 3,
+  "blocked": 0,
+  "cases": 5,
+  "diff": 2,
+  "diff_fields": {
+   "request": 3
+  },
+  "not_attempted": 0
+ },
+ "generator": "go_hive/scripts/gen_integration_runtime_parity.py",
+ "matrix_kind": "bounded_runtime_parity",
+ "outside_slice": {
+  "basis": "go_hive/docs/integration-contract-parity.json",
+  "basis_sha256": "ae40301f7b6f9b74cc1439259fa8c256a52fcf917e85fcd26a5c882dd9d1c651",
+  "computed_actions": [
+   "airtable_tool:airtable_list_records",
+   "github_tool:github_get_repo",
+   "google_maps_tool:maps_geocode",
+   "notion_tool:notion_search",
+   "slack_tool:slack_send_message"
+  ],
+  "computed_provider_tools": 5,
+  "not_computed_provider_tools": 860,
+  "note": "Every provider tool not named in cases[].action keeps runtime_behavior=not_computed; this report makes no runtime claim for it.",
+  "provider_tools_total": 865,
+  "runtime_behavior": "not_computed"
+ },
+ "provider_coverage": [
+  {
+   "computed_actions": [
+    "airtable_list_records"
+   ],
+   "computed_count": 1,
+   "module": "airtable_tool",
+   "not_computed_count": 8,
+   "not_computed_runtime_behavior": "not_computed",
+   "provider_tools": 9
+  },
+  {
+   "computed_actions": [
+    "github_get_repo"
+   ],
+   "computed_count": 1,
+   "module": "github_tool",
+   "not_computed_count": 18,
+   "not_computed_runtime_behavior": "not_computed",
+   "provider_tools": 19
+  },
+  {
+   "computed_actions": [
+    "maps_geocode"
+   ],
+   "computed_count": 1,
+   "module": "google_maps_tool",
+   "not_computed_count": 5,
+   "not_computed_runtime_behavior": "not_computed",
+   "provider_tools": 6
+  },
+  {
+   "computed_actions": [
+    "notion_search"
+   ],
+   "computed_count": 1,
+   "module": "notion_tool",
+   "not_computed_count": 12,
+   "not_computed_runtime_behavior": "not_computed",
+   "provider_tools": 13
+  },
+  {
+   "computed_actions": [
+    "slack_send_message"
+   ],
+   "computed_count": 1,
+   "module": "slack_tool",
+   "not_computed_count": 50,
+   "not_computed_runtime_behavior": "not_computed",
+   "provider_tools": 51
+  }
+ ],
+ "runtime_behavior": "computed_bounded_slice",
+ "schema_version": 1,
+ "scope": {
+  "case_count": 5,
+  "credentials": "synthetic test values only",
+  "excluded": [
+   "MCP/JSON-schema validation",
+   "model-facing tool wrapping and serialization",
+   "real provider side effects and pagination beyond the fixture",
+   "credential refresh, OAuth and account-alias resolution"
+  ],
+  "layer": "tool implementation",
+  "transport": "shared loopback fixture server per case"
+ }
+}

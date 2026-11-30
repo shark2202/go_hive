@@ -457,6 +457,11 @@ packages:
     responsibility: "HIVE_HOME 存储兼容 / G2 无损迁移夹具的 Go 侧命令。"
     stability: stable
     expected_orphan: true
+  - package: e2e/cmd/integration-runtime-parity-probe
+    layer: harness
+    responsibility: "集成 provider 运行时双跑探针：loopback mock 请求/响应证据，不使用外部凭据。"
+    stability: stable
+    expected_orphan: true
   - package: e2e/escalationgw
     layer: harness
     responsibility: "worker 升级 e2e 的确定性假上游网关。"
