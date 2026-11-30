@@ -246,6 +246,11 @@ func TestSlackRequestShape(t *testing.T) {
 	if got := request.header.Get("Authorization"); got != "Bearer xoxb-fake" {
 		t.Fatalf("auth = %q", got)
 	}
+	// Parity: slack_tool.py `_SlackClient._headers` sends the charset
+	// parameter on every Slack call, so the wire header must carry it too.
+	if got := request.header.Get("Content-Type"); got != "application/json; charset=utf-8" {
+		t.Fatalf("content type = %q", got)
+	}
 }
 
 // Parity: tools/tests/tools/test_github_tool.py::TestGitHubClient::test_headers, tools/tests/tools/test_github_tool.py::TestGitHubIssues::test_get_issue_success
@@ -272,6 +277,11 @@ func TestGitHubRequestShape(t *testing.T) {
 	}
 	if request.header.Get("X-GitHub-Api-Version") != "2022-11-28" {
 		t.Fatalf("version = %q", request.header.Get("X-GitHub-Api-Version"))
+	}
+	// A bodyless GET keeps no Content-Type: the header is module-scoped, not
+	// a new default for every provider.
+	if got := request.header.Get("Content-Type"); got != "" {
+		t.Fatalf("content type = %q", got)
 	}
 }
 
@@ -359,6 +369,41 @@ func TestAirtableRequestShape(t *testing.T) {
 	}
 	if request.query["sort[0][field]"] != "Name" {
 		t.Fatalf("sort = %v", request.query)
+	}
+	// Parity: airtable_tool.py `_get_headers` sends Content-Type on the
+	// bodyless GET, and only appends `fields` when the argument is truthy.
+	if got := request.header.Get("Content-Type"); got != "application/json" {
+		t.Fatalf("content type = %q", got)
+	}
+	if _, present := request.query["fields[]"]; present {
+		t.Fatalf("fields[] sent without a fields value: %v", request.query)
+	}
+
+	// With no optional parameter set, upstream sends maxRecords alone.
+	if _, err := registry.Execute(context.Background(), "airtable", map[string]any{
+		"action": "airtable_list_records", "base_id": "app1", "table_name": "Tasks",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	defaults := provider.snapshot()[1]
+	if len(defaults.query) != 1 || defaults.query["maxRecords"] != "100" {
+		t.Fatalf("default query = %v, want maxRecords=100 only", defaults.query)
+	}
+
+	// `fields` is a comma-separated string upstream: one indexed parameter
+	// per entry (fields[0], fields[1]), never a single fields[].
+	if _, err := registry.Execute(context.Background(), "airtable", map[string]any{
+		"action": "airtable_list_records", "base_id": "app1", "table_name": "Tasks",
+		"fields": "Name, Status",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	withFields := provider.snapshot()[2]
+	if withFields.query["fields[0]"] != "Name" || withFields.query["fields[1]"] != "Status" {
+		t.Fatalf("fields query = %v", withFields.query)
+	}
+	if _, present := withFields.query["fields[]"]; present {
+		t.Fatalf("fields[] also sent: %v", withFields.query)
 	}
 }
 

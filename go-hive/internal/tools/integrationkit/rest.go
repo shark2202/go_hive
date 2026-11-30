@@ -281,6 +281,14 @@ func (rt *Runtime) callRESTOnce(ctx context.Context, tool *Tool, spec RestSpec, 
 			body[wire] = value
 		}
 	}
+	if spec.QueryFields != nil {
+		query = url.Values{}
+		for name, value := range spec.QueryFields(input) {
+			for _, v := range queryValues(value) {
+				query.Add(name, v)
+			}
+		}
+	}
 	for name, value := range spec.Constants {
 		if spec.Method == http.MethodGet || spec.Method == http.MethodDelete {
 			query.Set(name, fmt.Sprint(value))

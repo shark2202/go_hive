@@ -212,8 +212,8 @@ class RuntimeParityTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("cases=5", result.stdout)
-        self.assertIn("aligned=3", result.stdout)
-        self.assertIn("diff=2", result.stdout)
+        self.assertIn("aligned=5", result.stdout)
+        self.assertIn("diff=0", result.stdout)
         self.assertIn("outside=not_computed", result.stdout)
 
     def test_generator_is_idempotent(self) -> None:

@@ -1,6 +1,6 @@
 # Integration runtime parity — bounded 5-action slice (2026-11-30)
 
-- Result: **3 aligned / 2 diff / 0 blocked** across 5 dual-run cases
+- Result: **5 aligned / 0 diff / 0 blocked** across 5 dual-run cases
 - Outside the slice: `runtime_behavior=not_computed` for 860 of 865 provider tools
 - Transport: loopback `http.server` fixture only; no real credentials, no external network
 - Credentials: synthetic `*_runtime_parity` values only; no live token is read or sent
@@ -25,9 +25,9 @@ Invocation layer: tool implementation; transport: shared loopback fixture server
 | Case | Provider action | Status | Request | Differences |
 | --- | --- | --- | --- | ---: |
 | `github-get-repo` | `github_tool:github_get_repo` | **aligned** | `GET /repos/acme/widgets` | 0 |
-| `slack-send-message` | `slack_tool:slack_send_message` | **diff** | `POST /chat.postMessage` | 1 |
+| `slack-send-message` | `slack_tool:slack_send_message` | **aligned** | `POST /chat.postMessage` | 0 |
 | `notion-search` | `notion_tool:notion_search` | **aligned** | `POST /v1/search` | 0 |
-| `airtable-list-records` | `airtable_tool:airtable_list_records` | **diff** | `GET /v0/appParity/Tasks` | 2 |
+| `airtable-list-records` | `airtable_tool:airtable_list_records` | **aligned** | `GET /v0/appParity/Tasks` | 0 |
 | `maps-geocode` | `google_maps_tool:maps_geocode` | **aligned** | `GET /geocode/json` | 0 |
 
 ## Per-case evidence
@@ -117,7 +117,7 @@ Outcome comparison: `aligned`
 
 Note: GitHub error path: both sides map HTTP 404 to {"error": "Resource not found"}.
 
-### `slack-send-message` — diff
+### `slack-send-message` — aligned
 
 - Python reference: `aden_tools.tools.slack_tool.slack_tool:slack_send_message`
 - Go binding: `slack_tool:slack_send_message`
@@ -158,7 +158,7 @@ Go request:
   },
   "headers": {
    "authorization": "Bearer xoxb-runtime-parity",
-   "content-type": "application/json"
+   "content-type": "application/json; charset=utf-8"
   },
   "method": "POST",
   "path": "/chat.postMessage",
@@ -197,7 +197,7 @@ Go result:
 }
 ```
 
-Request comparison: `diff`
+Request comparison: `aligned`
 
 | Check | Match | Python | Go |
 | --- | --- | --- | --- |
@@ -205,7 +205,7 @@ Request comparison: `diff`
 | `request[0].method` | yes | `"POST"` | `"POST"` |
 | `request[0].path` | yes | `"/chat.postMessage"` | `"/chat.postMessage"` |
 | `request[0].query` | yes | `{}` | `{}` |
-| `request[0].headers` | no | `{"authorization": "Bearer xoxb-runtime-parity", "content-type": "application/json; charset=utf-8"}` | `{"authorization": "Bearer xoxb-runtime-parity", "content-type": "application/json"}` |
+| `request[0].headers` | yes | `{"authorization": "Bearer xoxb-runtime-parity", "content-type": "application/json; charset=utf-8"}` | `{"authorization": "Bearer xoxb-runtime-parity", "content-type": "application/json; charset=utf-8"}` |
 | `request[0].body` | yes | `{"channel": "C123", "text": "Hello from parity"}` | `{"channel": "C123", "text": "Hello from parity"}` |
 
 Outcome comparison: `aligned`
@@ -215,14 +215,6 @@ Outcome comparison: `aligned`
 | `http_status` | yes | `200` | `200` |
 | `result` | yes | `{"channel": "C123", "message": {"bot_id": "B1", "text": "Hello from parity", "user": "U123"}, "success": true, "ts": "1234567890.123456"}` | `{"channel": "C123", "message": {"bot_id": "B1", "text": "Hello from parity", "user": "U123"}, "success": true, "ts": "1234567890.123456"}` |
 | `error` | yes | `null` | `null` |
-
-Differences:
-
-| Field | Python | Go |
-| --- | --- | --- |
-| `request[0].headers.content-type` | `"application/json; charset=utf-8"` | `"application/json"` |
-
-Assessment: Python httpx sends `application/json; charset=utf-8`; Go sends `application/json`. The JSON body and the projected result are identical, so this is a media-type parameter difference, not a different request payload.
 
 Note: Slack projection: both sides return {success, channel, ts, message}, not the raw envelope.
 
@@ -361,7 +353,7 @@ Outcome comparison: `aligned`
 
 Note: Notion projects page and database titles differently; the fixture covers both branches.
 
-### `airtable-list-records` — diff
+### `airtable-list-records` — aligned
 
 - Python reference: `aden_tools.tools.airtable_tool.airtable_tool:airtable_list_records`
 - Go binding: `airtable_tool:airtable_list_records`
@@ -409,14 +401,11 @@ Go request:
   "body": null,
   "headers": {
    "authorization": "Bearer pat_runtime_parity",
-   "content-type": null
+   "content-type": "application/json"
   },
   "method": "GET",
   "path": "/v0/appParity/Tasks",
   "query": {
-   "fields[]": [
-    ""
-   ],
    "filterByFormula": [
     "{Status}='Active'"
    ],
@@ -486,15 +475,15 @@ Go result:
 }
 ```
 
-Request comparison: `diff`
+Request comparison: `aligned`
 
 | Check | Match | Python | Go |
 | --- | --- | --- | --- |
 | `request_count` | yes | `1` | `1` |
 | `request[0].method` | yes | `"GET"` | `"GET"` |
 | `request[0].path` | yes | `"/v0/appParity/Tasks"` | `"/v0/appParity/Tasks"` |
-| `request[0].query` | no | `{"filterByFormula": ["{Status}='Active'"], "maxRecords": ["2"], "sort[0][direction]": ["asc"], "sort[0][field]": ["Name"]}` | `{"fields[]": [""], "filterByFormula": ["{Status}='Active'"], "maxRecords": ["2"], "sort[0][direction]": ["asc"], "sort[0][field]": ["Name"]}` |
-| `request[0].headers` | no | `{"authorization": "Bearer pat_runtime_parity", "content-type": "application/json"}` | `{"authorization": "Bearer pat_runtime_parity", "content-type": null}` |
+| `request[0].query` | yes | `{"filterByFormula": ["{Status}='Active'"], "maxRecords": ["2"], "sort[0][direction]": ["asc"], "sort[0][field]": ["Name"]}` | `{"filterByFormula": ["{Status}='Active'"], "maxRecords": ["2"], "sort[0][direction]": ["asc"], "sort[0][field]": ["Name"]}` |
+| `request[0].headers` | yes | `{"authorization": "Bearer pat_runtime_parity", "content-type": "application/json"}` | `{"authorization": "Bearer pat_runtime_parity", "content-type": "application/json"}` |
 | `request[0].body` | yes | `null` | `null` |
 
 Outcome comparison: `aligned`
@@ -504,17 +493,6 @@ Outcome comparison: `aligned`
 | `http_status` | yes | `200` | `200` |
 | `result` | yes | `{"count": 2, "records": [{"created_time": "2026-01-01T00:00:00.000Z", "fields": {"Name": "Project Alpha", "Status": "Active"}, "id": "rec1"}, {"created_time": "2026-01-02T00:00:00.000Z", "fields": {"Name": "Project Beta", "Status": "Active"}, "id": "rec2"}]}` | `{"count": 2, "records": [{"created_time": "2026-01-01T00:00:00.000Z", "fields": {"Name": "Project Alpha", "Status": "Active"}, "id": "rec1"}, {"created_time": "2026-01-02T00:00:00.000Z", "fields": {"Name": "Project Beta", "Status": "Active"}, "id": "rec2"}]}` |
 | `error` | yes | `null` | `null` |
-
-Differences:
-
-| Field | Python | Go |
-| --- | --- | --- |
-| `request[0].query.fields[]` | `"<missing>"` | `[""]` |
-| `request[0].headers.content-type` | `"application/json"` | `null` |
-
-Assessment: Go emits an empty `fields[]=` query parameter even when `fields` is absent; Python omits the parameter. The two-record response projection and the other query parameters are identical; this is a Go-side request over-send.
-
-Assessment: Python's Airtable helper sends `Content-Type: application/json` even on the bodyless GET; Go sends no Content-Type. The method, path, query and response are unaffected, so this is a header-only difference.
 
 Note: No offset in the fixture: the Go pagination walk is a documented extension and is not exercised here.
 
@@ -669,9 +647,7 @@ Note: Google Maps authenticates with the query key, so auth headers are expected
 
 ## Residual differences
 
-- `slack-send-message` `request[0].headers.content-type`: Python `"application/json; charset=utf-8"` vs Go `"application/json"`.
-- `airtable-list-records` `request[0].query.fields[]`: Python `"<missing>"` vs Go `[""]`.
-- `airtable-list-records` `request[0].headers.content-type`: Python `"application/json"` vs Go `null`.
+None in the five-action slice.
 
 ## Reproduce
 

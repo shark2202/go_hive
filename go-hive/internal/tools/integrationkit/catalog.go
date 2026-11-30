@@ -141,6 +141,11 @@ type RestSpec struct {
 	JoinLists []string
 	// Build optionally overrides the derived body/query payload.
 	Build func(input map[string]any) map[string]any
+	// QueryFields optionally replaces the input-derived query payload for
+	// actions whose upstream helper adds parameters conditionally (Airtable
+	// sends fields/filter/sort only when they carry a value). The returned
+	// names are provider wire names; nil keeps the declared input mapping.
+	QueryFields func(input map[string]any) map[string]any
 	// Pagination follows the provider's cursor across pages and merges the
 	// result lists. Nil means the action returns exactly one page.
 	Pagination *PaginationSpec

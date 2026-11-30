@@ -250,9 +250,9 @@
       "request[0].headers": {
        "go": {
         "authorization": "Bearer xoxb-runtime-parity",
-        "content-type": "application/json"
+        "content-type": "application/json; charset=utf-8"
        },
-       "match": false,
+       "match": true,
        "python": {
         "authorization": "Bearer xoxb-runtime-parity",
         "content-type": "application/json; charset=utf-8"
@@ -279,13 +279,7 @@
        "python": 1
       }
      },
-     "diffs": [
-      {
-       "field": "request[0].headers.content-type",
-       "go": "application/json",
-       "python": "application/json; charset=utf-8"
-      }
-     ],
+     "diffs": [],
      "go": [
       {
        "body": {
@@ -294,7 +288,7 @@
        },
        "headers": {
         "authorization": "Bearer xoxb-runtime-parity",
-        "content-type": "application/json"
+        "content-type": "application/json; charset=utf-8"
        },
        "method": "POST",
        "path": "/chat.postMessage",
@@ -316,7 +310,7 @@
        "query": {}
       }
      ],
-     "status": "diff"
+     "status": "aligned"
     }
    },
    "contract_row": {
@@ -325,16 +319,8 @@
     "runtime_behavior": "not_computed",
     "status": "contract_aligned"
    },
-   "diff_notes": [
-    "Python httpx sends `application/json; charset=utf-8`; Go sends `application/json`. The JSON body and the projected result are identical, so this is a media-type parameter difference, not a different request payload."
-   ],
-   "diffs": [
-    {
-     "field": "request[0].headers.content-type",
-     "go": "application/json",
-     "python": "application/json; charset=utf-8"
-    }
-   ],
+   "diff_notes": [],
+   "diffs": [],
    "expected": {
     "method": "POST",
     "path": "/chat.postMessage"
@@ -370,7 +356,7 @@
       },
       "headers": {
        "authorization": "Bearer xoxb-runtime-parity",
-       "content-type": "application/json"
+       "content-type": "application/json; charset=utf-8"
       },
       "method": "POST",
       "path": "/chat.postMessage",
@@ -432,7 +418,7 @@
    },
    "python_reference": "aden_tools.tools.slack_tool.slack_tool:slack_send_message",
    "runtime_behavior": "computed_bounded_slice",
-   "status": "diff"
+   "status": "aligned"
   },
   {
    "action": "notion_search",
@@ -849,9 +835,9 @@
       "request[0].headers": {
        "go": {
         "authorization": "Bearer pat_runtime_parity",
-        "content-type": null
+        "content-type": "application/json"
        },
-       "match": false,
+       "match": true,
        "python": {
         "authorization": "Bearer pat_runtime_parity",
         "content-type": "application/json"
@@ -869,9 +855,6 @@
       },
       "request[0].query": {
        "go": {
-        "fields[]": [
-         ""
-        ],
         "filterByFormula": [
          "{Status}='Active'"
         ],
@@ -885,7 +868,7 @@
          "Name"
         ]
        },
-       "match": false,
+       "match": true,
        "python": {
         "filterByFormula": [
          "{Status}='Active'"
@@ -907,33 +890,17 @@
        "python": 1
       }
      },
-     "diffs": [
-      {
-       "field": "request[0].query.fields[]",
-       "go": [
-        ""
-       ],
-       "python": "<missing>"
-      },
-      {
-       "field": "request[0].headers.content-type",
-       "go": null,
-       "python": "application/json"
-      }
-     ],
+     "diffs": [],
      "go": [
       {
        "body": null,
        "headers": {
         "authorization": "Bearer pat_runtime_parity",
-        "content-type": null
+        "content-type": "application/json"
        },
        "method": "GET",
        "path": "/v0/appParity/Tasks",
        "query": {
-        "fields[]": [
-         ""
-        ],
         "filterByFormula": [
          "{Status}='Active'"
         ],
@@ -974,7 +941,7 @@
        }
       }
      ],
-     "status": "diff"
+     "status": "aligned"
     }
    },
    "contract_row": {
@@ -983,24 +950,8 @@
     "runtime_behavior": "not_computed",
     "status": "contract_aligned"
    },
-   "diff_notes": [
-    "Go emits an empty `fields[]=` query parameter even when `fields` is absent; Python omits the parameter. The two-record response projection and the other query parameters are identical; this is a Go-side request over-send.",
-    "Python's Airtable helper sends `Content-Type: application/json` even on the bodyless GET; Go sends no Content-Type. The method, path, query and response are unaffected, so this is a header-only difference."
-   ],
-   "diffs": [
-    {
-     "field": "request[0].query.fields[]",
-     "go": [
-      ""
-     ],
-     "python": "<missing>"
-    },
-    {
-     "field": "request[0].headers.content-type",
-     "go": null,
-     "python": "application/json"
-    }
-   ],
+   "diff_notes": [],
+   "diffs": [],
    "expected": {
     "method": "GET",
     "path": "/v0/appParity/Tasks"
@@ -1043,14 +994,11 @@
       "body": null,
       "headers": {
        "authorization": "Bearer pat_runtime_parity",
-       "content-type": null
+       "content-type": "application/json"
       },
       "method": "GET",
       "path": "/v0/appParity/Tasks",
       "query": {
-       "fields[]": [
-        ""
-       ],
        "filterByFormula": [
         "{Status}='Active'"
        ],
@@ -1157,7 +1105,7 @@
    },
    "python_reference": "aden_tools.tools.airtable_tool.airtable_tool:airtable_list_records",
    "runtime_behavior": "computed_bounded_slice",
-   "status": "diff"
+   "status": "aligned"
   },
   {
    "action": "maps_geocode",
@@ -1527,13 +1475,11 @@
   "unique_provider_actions": 5
  },
  "counts": {
-  "aligned": 3,
+  "aligned": 5,
   "blocked": 0,
   "cases": 5,
-  "diff": 2,
-  "diff_fields": {
-   "request": 3
-  },
+  "diff": 0,
+  "diff_fields": {},
   "not_attempted": 0
  },
  "generator": "go_hive/scripts/gen_integration_runtime_parity.py",

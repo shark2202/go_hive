@@ -9,6 +9,16 @@ func moduleConfigs() map[string]*ModuleConfig {
 	bearer := func(token string) map[string]string {
 		return map[string]string{"Authorization": "Bearer " + token}
 	}
+	// jsonBearer mirrors an upstream helper whose _headers() carries both the
+	// bearer token and a fixed JSON media type on every call.
+	jsonBearer := func(contentType string) func(token string) map[string]string {
+		return func(token string) map[string]string {
+			return map[string]string{
+				"Authorization": "Bearer " + token,
+				"Content-Type":  contentType,
+			}
+		}
+	}
 	return map[string]*ModuleConfig{
 		"stripe_tool": {
 			ID: "stripe_tool", BaseURL: "https://api.stripe.com", EnvVars: []string{"STRIPE_API_KEY"},
@@ -16,7 +26,7 @@ func moduleConfigs() map[string]*ModuleConfig {
 		},
 		"slack_tool": {
 			ID: "slack_tool", BaseURL: "https://slack.com/api", EnvVars: []string{"SLACK_BOT_TOKEN"},
-			Headers: bearer,
+			Headers: jsonBearer("application/json; charset=utf-8"),
 		},
 		"github_tool": {
 			ID: "github_tool", BaseURL: "https://api.github.com", EnvVars: []string{"GITHUB_TOKEN"},
@@ -58,7 +68,9 @@ func moduleConfigs() map[string]*ModuleConfig {
 		},
 		"airtable_tool": {
 			ID: "airtable_tool", BaseURL: "https://api.airtable.com/v0", EnvVars: []string{"AIRTABLE_PAT"},
-			Headers: bearer,
+			// airtable_tool.py's _get_headers adds this media type on every
+			// call, including the bodyless GET paths.
+			Headers: jsonBearer("application/json"),
 		},
 	}
 }

@@ -1,6 +1,10 @@
 package integrations
 
-import "net/http"
+import (
+	"net/http"
+	"strconv"
+	"strings"
+)
 
 func githubSpecs() map[string]RestSpec {
 	// GitHub list endpoints advertise the follow-up page as a Link header
@@ -89,6 +93,32 @@ func trelloSpecs() map[string]RestSpec {
 	}
 }
 
+// airtableListQuery mirrors airtable_list_records' conditional parameter
+// construction: maxRecords is always sent, while filterByFormula, the sort
+// pair, and the fields indexes are added only when the caller supplied a
+// value, exactly like the upstream Python helper.
+func airtableListQuery(input map[string]any) map[string]any {
+	params := map[string]any{"maxRecords": strconv.Itoa(intArg(input, "max_records", 100))}
+	if value := stringArg(input, "filter_formula"); value != "" {
+		params["filterByFormula"] = value
+	}
+	if value := stringArg(input, "sort_field"); value != "" {
+		params["sort[0][field]"] = value
+		params["sort[0][direction]"] = stringArg(input, "sort_direction")
+	}
+	if value := stringArg(input, "fields"); value != "" {
+		for index, field := range strings.Split(value, ",") {
+			params["fields["+strconv.Itoa(index)+"]"] = strings.TrimSpace(field)
+		}
+	}
+	if offset := stringArg(input, "offset"); offset != "" {
+		// The cursor is a Go-side pagination extension, not part of the
+		// upstream one-page helper.
+		params["offset"] = offset
+	}
+	return params
+}
+
 func airtableSpecs() map[string]RestSpec {
 	return map[string]RestSpec{
 		// Airtable returns at most 100 records per call and reports a
@@ -97,13 +127,7 @@ func airtableSpecs() map[string]RestSpec {
 		// following offset is a documented Go-side extension.
 		"airtable_list_records": {
 			Method: http.MethodGet, Path: "/{base_id}/{table_name}",
-			Rename: map[string]string{
-				"filter_formula": "filterByFormula",
-				"sort_field":     "sort[0][field]",
-				"sort_direction": "sort[0][direction]",
-				"max_records":    "maxRecords",
-				"fields":         "fields[]",
-			},
+			QueryFields: airtableListQuery,
 			Pagination: &PaginationSpec{
 				ItemsPath:      "records",
 				NextCursorPath: "offset",
