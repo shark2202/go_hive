@@ -1,9 +1,9 @@
 {
- "wave": 142,
- "at": "2026-12-01 15:04",
- "head": "404764220",
+ "wave": 146,
+ "at": "2026-12-01 16:51",
+ "head": "e6bb44565",
  "ci": 0,
  "qc": -1,
  "publish": -1,
- "note": "full make ci RC=0 on exclusive rerun after wave-141 load-sensitive flaky failures; 7061/7061 tests; parity refs 8031/0; staticcheck 365 new0; deadcode 427 new0; gosec 772 new0; compat 13/13; C12 242/21/10/0 residual31; consistency 322/34/0; arch-check PASS; gofumpt SKIP; e2e not run; QC/publish pending"
+ "note": "full make ci RC=0 after exclusive deadcode rerun; 7061/7061 tests; parity refs 8032/0; staticcheck 365 new0; deadcode 427 new0; gosec 772 new0; compat 13/13 incl C11 PASS; C12 242/21/10/0 residual31; consistency 322/34/0; arch-check PASS; gofumpt SKIP; e2e not run; QC/publish pending"
 }
