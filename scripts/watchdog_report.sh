@@ -6,7 +6,7 @@
 #
 # 可注入开关（默认值 = 生产口径，故障注入/测试用）：
 #   WATCHDOG_REPO / WATCHDOG_REPORT / WATCHDOG_STATE   换成夹具仓库与隔离状态文件
-#   WATCHDOG_PORT（默认 8788） / WATCHDOG_SERVE_PATTERN（默认 hive-embed serve）
+#   WATCHDOG_PORT（默认 8788） / WATCHDOG_SERVE_PATTERN（默认 hive.* serve）
 #   WATCHDOG_ONCE=1   跑完一轮就退出（测试用）
 set -u
 
