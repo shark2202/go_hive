@@ -28,7 +28,14 @@ while true; do
     if [ "$b" != "$last" ]; then
       echo "[gov $(date '+%F %T')] recheck $b (last=$last)" >>"$LOG"
       python3 "$REPO/go_hive/scripts/governance_recheck.py" >>"$LOG" 2>&1
-      echo "[gov $(date '+%F %T')] rc=$?" >>"$LOG"
+      rc=$?
+      if [ "$rc" = 0 ]; then
+        # 重算产物（台账/目标/hmtl）必须随报告一起入库，否则 watchdog 会把
+        # 每 6 小时一次的合法写入当成脏树告警。
+        git -C "$REPO" add go_hive/GOVERNANCE_LEDGER.csv go_hive/docs/delivery-targets.json go_hive/docs/delivery-governance.html 2>/dev/null || true
+        git -C "$REPO" commit -q -m "docs(governance): 6h recheck at $(date '+%F %H:%M')" >>"$LOG" 2>&1 || true
+      fi
+      echo "[gov $(date '+%F %T')] rc=$rc" >>"$LOG"
     fi
   fi
   sleep 15
