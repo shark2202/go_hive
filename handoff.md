@@ -99,15 +99,16 @@ bash /Users/mac/hive/go_hive/scripts/publish_go_hive.sh
 cd /Users/mac/.publish-go-hive/repo && git ls-remote origin main   # 校验远端 ref
 
 # 6) 看门狗 / 时间台账 / 晨报（由 launchd 托管，重启后自动恢复）
-#    LaunchAgent：~/Library/LaunchAgents/com.hive.{serve-keepalive,release-cadence,governance-recheck,watchdog,timegov}.plist
+#    LaunchAgent：~/Library/LaunchAgents/com.hive.{cadence,governance,watchdog,timegov,publish}.plist
 launchctl list | grep com.hive                      # 五个守护应均为运行态
 launchctl kickstart -k gui/$(id -u)/com.hive.watchdog          # 需要时单独重启
-launchctl kickstart -k gui/$(id -u)/com.hive.release-cadence
-launchctl kickstart -k gui/$(id -u)/com.hive.governance-recheck
+launchctl kickstart -k gui/$(id -u)/com.hive.cadence
+launchctl kickstart -k gui/$(id -u)/com.hive.governance
 launchctl kickstart -k gui/$(id -u)/com.hive.timegov
-launchctl kickstart -k gui/$(id -u)/com.hive.serve-keepalive   # 8788 health 连续失败自动拉起 serve
-# 注意：launchd 的 PATH 必须含 ~/.vfox/sdks/golang/bin（go）与 ~/.local/bin（uv），
-# 已在 plist 的 EnvironmentVariables 里固定；否则 slot 构建 rc=127。
+launchctl kickstart -k gui/$(id -u)/com.hive.publish
+# serve 8787 目前由常驻进程托管（非 launchd），由 watchdog 监控 health；没有 serve-keepalive。
+# 注意：launchd 的 PATH 已在 plist 固定为 vfox go + /usr/local/bin + 系统路径；
+# 当前五个守护不需要 uv。若新增需要 uv 的任务，再把 ~/.local/bin 加入 plist。
 bash go_hive/scripts/morning_report.sh
 ```
 
