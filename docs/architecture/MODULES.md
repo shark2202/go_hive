@@ -1,6 +1,6 @@
 # 模块清单（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `ca9e7b1d5cbe`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `291ba5c83975`
 > 修改分层或职责请改 `architecture/model.yaml`，不要编辑本文件。
 
 ## 分层统计
@@ -17,7 +17,7 @@
 | 基础层（`foundation`） | 17 | 无业务语义的底座：事件总线、文件存储、schema、原子写、目录布局、限速、质量门禁。 |
 | 未映射层（`unmapped`） | 5 | 生成器为 model.yaml 尚未登记的包临时创建的层；补齐后应消失。 |
 
-共 115 个包、364 条包间 import 边。
+共 115 个包、367 条包间 import 边。
 
 ## 模块表
 
@@ -56,7 +56,7 @@
 | `internal/server/routescolonies` | transport | Colony 生命周期路由子包：scaffold、软删除/彻底删除、reveal、rename（含 Go 侧引用重指向）与 colony metadata 助手；通过 Deps 注入 home、live session 投影与 reveal 回调，不依赖父 server 包。 | 5 | 1 |  |
 | `internal/server/routescoloniesimport` | transport | Colony 导入路由子包：一次性 multipart 上传、分片上传生命周期（init/chunk/status/finalize/cancel）与 tar 安全解包（单根/多根布局）；通过 Deps 注入 home、staging/限额/时钟，不依赖父 server 包。 | 2 | 3 |  |
 | `internal/server/routescolonytools` | transport | Colony Tool Library 路由子包：colonies/tools-index 索引、per-colony 工具目录读取与 enabled_mcp_tools PATCH（tools.json sidecar 写入与 legacy metadata 字段迁移）；通过 Deps 注入 home、live session 投影与事件广播回调，不依赖父 server 包。 | 3 | 1 |  |
-| `internal/server/routescredentials` | transport | Credential 路由子包：/api/credentials CRUD、specs、oauth-status、resync、validate-key 与 session credential-form 提交；通过 Deps 注入 credential store、specs/accounts 投影与 live session 回调，不依赖父 server 包。 | 4 | 1 |  |
+| `internal/server/routescredentials` | transport | Credential 与 Queen Soul 路由子包：/api/credentials CRUD、specs、oauth-status、resync、validate-key、session credential-form 提交，以及 /api/queen/{queen_id}/soul 的读取、编辑、提案决定、回滚与反思；通过 Deps 注入 credential store、specs/accounts 投影、live session 与 soul 反思回调，不依赖父 server 包。 | 7 | 1 |  |
 | `internal/server/routesqueens` | transport | Queen 档案路由子包：profiles/create/remove/restore、profile/persona/llm/overview 与 initialize-preferences；通过 Deps 回调注入 live session、配置写入与身份刷新，不依赖父 server 包。 | 5 | 1 |  |
 | `internal/server/routesskills` | transport | Skills 路由子包：per-queen 技能 CRUD/body/rename/reload、聚合技能库、上传与安装审批；通过 Deps 回调注入 live session，不依赖父 server 包。 | 4 | 1 |  |
 | `internal/server/routeutil` | transport | HTTP/JSON 路由共享原语：JSON 写入、请求体解码、Python truthy/int 兼容与内部错误响应。 | 0 | 10 |  |
@@ -67,7 +67,7 @@
 | `internal/host` | orchestration | Host 组合根：把 colony 运行时、事件总线与 run 注册表装成可 Start/Spawn 的宿主，供传输层调用。 | 7 | 3 |  |
 | `internal/longmemeval` | orchestration | LongMemEval 基准运行器：数据集读取、题目选择、会话播种、判分与结果汇总（内部评测工具）。 | 4 | 2 |  |
 | `internal/playbook` | orchestration | Playbook 定义与带并发上限的 lane 执行器。 | 2 | 3 |  |
-| `internal/queen` | orchestration | Queen 档案与身份定义（queen_profiles 的 Go 移植）。 | 1 | 6 |  |
+| `internal/queen` | orchestration | Queen 档案与身份定义（queen_profiles 的 Go 移植）。 | 1 | 7 |  |
 | `internal/queenmail` | orchestration | Queen 之间的信件引擎：信件存储、待投递队列、queens/mail.jsonl 审计日志与 hive MCP stdio 面。 | 3 | 3 |  |
 | `internal/sentinel` | orchestration | Queen 停泊期的自治监督：nudge / escalate 判定、升级投递、入站回复路由与恢复。 | 6 | 2 |  |
 | `internal/session` | orchestration | 会话记录与磁盘布局：状态、transcript、游标、fork 与冷恢复。 | 3 | 7 |  |
@@ -82,7 +82,7 @@
 | `internal/charts` | capability | chart_render 的纯 Go 渲染实现（SVG 生成 + 可选 PNG 栅格化）。 | 2 | 1 |  |
 | `internal/credentials` | capability | 凭证规格与加密存储、OAuth 状态与表单校验。 | 2 | 10 |  |
 | `internal/globaldb` | capability | 全局数据表（CRM / global data）的 SQLite 访问。 | 0 | 3 |  |
-| `internal/hiveconf` | capability | 全局 configuration.json 的类型严格读取（与 Python 参考同规则），供装配与编排层取配置。 | 2 | 6 |  |
+| `internal/hiveconf` | capability | 全局 configuration.json 的类型严格读取（与 Python 参考同规则），供装配与编排层取配置。 | 2 | 7 |  |
 | `internal/llm` | capability | LLM 传输：provider 选择、Anthropic/OpenAI 协议、流式事件、模型目录与出站限速门。 | 3 | 22 |  |
 | `internal/maintenance` | capability | Janitor：孤儿会话、缓存、工件与事件日志的清理规则与报告。 | 3 | 2 |  |
 | `internal/mcpregistry` | capability | MCP 服务器注册表 CLI 后端：索引、安装/启用、健康检查与清单渲染。 | 6 | 3 |  |
@@ -92,7 +92,7 @@
 | `internal/pipeline` | capability | 配置驱动的 trigger 中间件：Stage 接口、按 order 执行/reject 短路/transform 的 Runner、stage 注册表与 7 个内置 stage（llm_provider/credential_resolver/mcp_registry/skill_registry/input_validation/rate_limit/cost_guard）。 | 7 | 2 |  |
 | `internal/senders` | capability | 出站消息发送：正文渲染、抑制列表、每发件人锁与发送日志。 | 2 | 2 |  |
 | `internal/skills` | capability | 技能发现/安装/校验，以及 agent 侧的技能读取工具。 | 4 | 10 |  |
-| `internal/soul` | capability | Queen 的 soul：分区、字符上限、版本历史、提案与回滚。 | 1 | 3 |  |
+| `internal/soul` | capability | Queen 的 soul：分区、字符上限、版本历史、提案与回滚。 | 1 | 4 |  |
 | `internal/tools` | capability | 工具注册表：eager/searchable 分层、MCP 服务器加载与代理执行、结果规范化与溢出落盘。 | 3 | 15 |  |
 | `internal/tools/builtin` | capability | 内置工具实现：read_file / write_file / terminal_exec 等，刻意不依赖 server 与 agentloop。 | 7 | 3 |  |
 | `internal/tools/integrationkit` | capability | 集成工具的共享原语：传输、凭据与参数 schema 复用件，供 internal/tools/integrations 各模块使用。 | 1 | 20 |  |

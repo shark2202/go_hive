@@ -8,11 +8,11 @@
   },
   "totals": {
     "python_functions": 3501,
-    "go_functions": 11127,
+    "go_functions": 11128,
     "python_matched": 2034,
     "go_matched": 2090,
     "python_only": 1467,
-    "go_only": 9037,
+    "go_only": 9038,
     "python_coverage_pct": 58.1,
     "go_coverage_pct": 18.8,
     "python_parse_errors": 0
@@ -1120,7 +1120,7 @@
         }
       ],
       "python_functions": 702,
-      "go_functions": 2061,
+      "go_functions": 2062,
       "python_matched": 497,
       "go_matched": 549,
       "python_annotation_matches": 307,
@@ -1128,7 +1128,7 @@
       "go_annotation_matches": 359,
       "go_name_matches": 203,
       "python_only": 205,
-      "go_only": 1512,
+      "go_only": 1513,
       "python_coverage_pct": 70.8,
       "go_coverage_pct": 26.6,
       "python_only_sample": [
@@ -124324,247 +124324,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
       "qualname": "RegisterSoulRoutes",
-      "line": 35,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
-      "qualname": "SoulRoutes.queenDirectory",
-      "line": 49,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
-      "qualname": "SoulRoutes.queenConfig",
-      "line": 53,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
-      "qualname": "SoulRoutes.soulView",
-      "line": 73,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
-      "qualname": "soulProposalJSON",
-      "line": 142,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
-      "qualname": "loadSoulState",
-      "line": 186,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
-      "qualname": "SoulRoutes.isReflecting",
-      "line": 203,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
-      "qualname": "SoulRoutes.beginReflecting",
-      "line": 212,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
-      "qualname": "SoulRoutes.endReflecting",
-      "line": 222,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
-      "qualname": "SoulRoutes.handleGetSoul",
-      "line": 229,
-      "kind": "method",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_soul.py",
-          "qualname": "handle_get_soul",
-          "line": 82
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_soul.py",
-          "symbol": "handle_get_soul"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
-      "qualname": "SoulRoutes.handlePutSoul",
-      "line": 249,
-      "kind": "method",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_soul.py",
-          "qualname": "handle_put_soul",
-          "line": 94
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_soul.py",
-          "symbol": "handle_put_soul"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
-      "qualname": "SoulRoutes.handleDecideSoulProposal",
-      "line": 330,
-      "kind": "method",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_soul.py",
-          "qualname": "handle_decide",
-          "line": 128
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_soul.py",
-          "symbol": "handle_decide"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
-      "qualname": "SoulRoutes.handleRollbackSoul",
-      "line": 380,
-      "kind": "method",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_soul.py",
-          "qualname": "handle_rollback",
-          "line": 148
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_soul.py",
-          "symbol": "handle_rollback"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
-      "qualname": "SoulRoutes.handleReflectSoul",
-      "line": 408,
-      "kind": "method",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_soul.py",
-          "qualname": "handle_reflect",
-          "line": 163
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_soul.py",
-          "symbol": "handle_reflect"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
-      "qualname": "soulJSONBody",
-      "line": 450,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
-      "qualname": "pythonInteger",
-      "line": 459,
+      "line": 25,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -133932,6 +133692,258 @@
       "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_form.go",
       "qualname": "errorsIsReadOnlyCredentialStore",
       "line": 224,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
+      "qualname": "RegisterSoulRoutes",
+      "line": 43,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
+      "qualname": "SoulRoutes.queenDirectory",
+      "line": 57,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
+      "qualname": "SoulRoutes.queenConfig",
+      "line": 61,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
+      "qualname": "SoulRoutes.soulView",
+      "line": 81,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
+      "qualname": "soulProposalJSON",
+      "line": 150,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
+      "qualname": "loadSoulState",
+      "line": 194,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
+      "qualname": "SoulRoutes.isReflecting",
+      "line": 211,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
+      "qualname": "SoulRoutes.beginReflecting",
+      "line": 220,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
+      "qualname": "SoulRoutes.endReflecting",
+      "line": 230,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
+      "qualname": "SoulRoutes.handleGetSoul",
+      "line": 237,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_soul.py",
+          "qualname": "handle_get_soul",
+          "line": 82
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_soul.py",
+          "symbol": "handle_get_soul"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
+      "qualname": "SoulRoutes.handlePutSoul",
+      "line": 257,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_soul.py",
+          "qualname": "handle_put_soul",
+          "line": 94
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_soul.py",
+          "symbol": "handle_put_soul"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
+      "qualname": "SoulRoutes.handleDecideSoulProposal",
+      "line": 338,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_soul.py",
+          "qualname": "handle_decide",
+          "line": 128
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_soul.py",
+          "symbol": "handle_decide"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
+      "qualname": "SoulRoutes.handleRollbackSoul",
+      "line": 388,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_soul.py",
+          "qualname": "handle_rollback",
+          "line": 148
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_soul.py",
+          "symbol": "handle_rollback"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
+      "qualname": "SoulRoutes.handleReflectSoul",
+      "line": 416,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_soul.py",
+          "qualname": "handle_reflect",
+          "line": 163
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_soul.py",
+          "symbol": "handle_reflect"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
+      "qualname": "soulJSONBody",
+      "line": 458,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
+      "qualname": "pythonInteger",
+      "line": 467,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -151618,10 +151630,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
           "qualname": "SoulRoutes.handleGetSoul",
-          "line": 229
+          "line": 237
         }
       ]
     },
@@ -151636,10 +151648,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
           "qualname": "SoulRoutes.handlePutSoul",
-          "line": 249
+          "line": 257
         }
       ]
     },
@@ -151654,10 +151666,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
           "qualname": "SoulRoutes.handleDecideSoulProposal",
-          "line": 330
+          "line": 338
         }
       ]
     },
@@ -151672,10 +151684,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
           "qualname": "SoulRoutes.handleRollbackSoul",
-          "line": 380
+          "line": 388
         }
       ]
     },
@@ -151690,10 +151702,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials_soul.go",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go",
           "qualname": "SoulRoutes.handleReflectSoul",
-          "line": 408
+          "line": 416
         }
       ]
     },

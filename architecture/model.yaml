@@ -149,7 +149,7 @@ packages:
     stability: stable
   - package: internal/server/routescredentials
     layer: transport
-    responsibility: "Credential 路由子包：/api/credentials CRUD、specs、oauth-status、resync、validate-key 与 session credential-form 提交；通过 Deps 注入 credential store、specs/accounts 投影与 live session 回调，不依赖父 server 包。"
+    responsibility: "Credential 与 Queen Soul 路由子包：/api/credentials CRUD、specs、oauth-status、resync、validate-key、session credential-form 提交，以及 /api/queen/{queen_id}/soul 的读取、编辑、提案决定、回滚与反思；通过 Deps 注入 credential store、specs/accounts 投影、live session 与 soul 反思回调，不依赖父 server 包。"
     stability: stable
   - package: internal/server/routesqueens
     layer: transport

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "ca9e7b1d5cbe",
+  "generated_at_commit": "291ba5c83975",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
     "packages": 115,
-    "package_edges": 364,
+    "package_edges": 367,
     "capabilities": 12,
     "capability_edges": 88,
     "layers": 9,
@@ -614,11 +614,11 @@
       "kind": "technical",
       "package": "internal/server/routescredentials",
       "layer": "transport",
-      "responsibility": "Credential 路由子包：/api/credentials CRUD、specs、oauth-status、resync、validate-key 与 session credential-form 提交；通过 Deps 注入 credential store、specs/accounts 投影与 live session 回调，不依赖父 server 包。",
+      "responsibility": "Credential 与 Queen Soul 路由子包：/api/credentials CRUD、specs、oauth-status、resync、validate-key、session credential-form 提交，以及 /api/queen/{queen_id}/soul 的读取、编辑、提案决定、回滚与反思；通过 Deps 注入 credential store、specs/accounts 投影、live session 与 soul 反思回调，不依赖父 server 包。",
       "stability": "stable",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 4,
+      "direct_dependencies": 7,
       "dependents": 1
     },
     {
@@ -751,7 +751,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 1,
-      "dependents": 6
+      "dependents": 7
     },
     {
       "id": "pkg:internal/queenmail",
@@ -931,7 +931,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 2,
-      "dependents": 6
+      "dependents": 7
     },
     {
       "id": "pkg:internal/llm",
@@ -1051,7 +1051,7 @@
       "entrypoint": false,
       "note": "反思的身份读取通过 soul 侧接口 QueenProfileSource（LoadQueenProfile / FormatQueenIdentityPrompt）由装配层 internal/cli 注入 queen 实现；soul 不再 import internal/queen，反向依赖已清零。",
       "direct_dependencies": 1,
-      "dependents": 3
+      "dependents": 4
     },
     {
       "id": "pkg:internal/tools",
@@ -3433,6 +3433,11 @@
     },
     {
       "from": "pkg:internal/server/routescredentials",
+      "to": "pkg:internal/hiveconf",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescredentials",
       "to": "pkg:internal/hivehome",
       "kind": "depends"
     },
@@ -3443,7 +3448,17 @@
     },
     {
       "from": "pkg:internal/server/routescredentials",
+      "to": "pkg:internal/queen",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescredentials",
       "to": "pkg:internal/server/routeutil",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescredentials",
+      "to": "pkg:internal/soul",
       "kind": "depends"
     },
     {

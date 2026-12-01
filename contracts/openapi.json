@@ -20331,7 +20331,7 @@
     },
     "/api/queen/{queen_id}/soul": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler routes.handleGetSoul at go_hive/go-hive/internal/server/routes_credentials_soul.go:42.",
+        "description": "Target route from api-routes.json (api); handler routes.handleGetSoul at go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go:50.",
         "operationId": "getApiQueenByQueenIdSoul",
         "parameters": [
           {
@@ -20375,10 +20375,10 @@
         "x-snapshot-endpoints": [
           "queen_soul"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials_soul.go:42"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go:50"
       },
       "put": {
-        "description": "Target route from api-routes.json (api); handler routes.handlePutSoul at go_hive/go-hive/internal/server/routes_credentials_soul.go:43.",
+        "description": "Target route from api-routes.json (api); handler routes.handlePutSoul at go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go:51.",
         "operationId": "putApiQueenByQueenIdSoul",
         "parameters": [
           {
@@ -20404,12 +20404,12 @@
         "x-contract-status": "partial",
         "x-handler": "routes.handlePutSoul",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials_soul.go:43"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go:51"
       }
     },
     "/api/queen/{queen_id}/soul/proposals/{proposal_id}/decide": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler routes.handleDecideSoulProposal at go_hive/go-hive/internal/server/routes_credentials_soul.go:44.",
+        "description": "Target route from api-routes.json (api); handler routes.handleDecideSoulProposal at go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go:52.",
         "operationId": "postApiQueenByQueenIdSoulProposalsByProposalIdDecide",
         "parameters": [
           {
@@ -20444,7 +20444,7 @@
         "x-contract-status": "partial",
         "x-handler": "routes.handleDecideSoulProposal",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials_soul.go:44"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go:52"
       }
     },
     "/api/queen/{queen_id}/soul/proposals/{proposal_id}/probe": {
@@ -20489,7 +20489,7 @@
     },
     "/api/queen/{queen_id}/soul/reflect": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler routes.handleReflectSoul at go_hive/go-hive/internal/server/routes_credentials_soul.go:46.",
+        "description": "Target route from api-routes.json (api); handler routes.handleReflectSoul at go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go:54.",
         "operationId": "postApiQueenByQueenIdSoulReflect",
         "parameters": [
           {
@@ -20515,12 +20515,12 @@
         "x-contract-status": "partial",
         "x-handler": "routes.handleReflectSoul",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials_soul.go:46"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go:54"
       }
     },
     "/api/queen/{queen_id}/soul/rollback": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler routes.handleRollbackSoul at go_hive/go-hive/internal/server/routes_credentials_soul.go:45.",
+        "description": "Target route from api-routes.json (api); handler routes.handleRollbackSoul at go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go:53.",
         "operationId": "postApiQueenByQueenIdSoulRollback",
         "parameters": [
           {
@@ -20546,7 +20546,7 @@
         "x-contract-status": "partial",
         "x-handler": "routes.handleRollbackSoul",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials_soul.go:45"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_soul.go:53"
       }
     },
     "/api/queen/{queen_id}/tools": {
@@ -29992,7 +29992,7 @@
     "sources": [
       {
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "67dae3e6fa0813b1595cde3d16ca462da130895192df7d3ea444353d9ba191ea"
+        "sha256": "4c0d7848731357c2593031f863a66c3f98ceae45d62d74ecbdf8ad6637b1c177"
       },
       {
         "path": "go_hive/contracts/api-responses/index.json",

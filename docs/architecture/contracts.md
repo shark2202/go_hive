@@ -1,6 +1,6 @@
 # 接口与契约（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `ca9e7b1d5cbe`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `291ba5c83975`
 > 契约是模块之间「靠什么约束交互」的清单：谁提供、谁消费、定义在哪、保证什么、失败怎么表现、变更属于加法还是破坏、由什么机制强制。
 > `providers` / `consumers` 里的 `ext:` 前缀表示外部消费面（前端、运维、MCP server、外部调用方），不是仓库内的包。
 
@@ -592,12 +592,12 @@
 | GET | `/api/queen/{queen_id}/skills/{skill_name}/body` | `deps.handleGetQueenSkillBody` | `internal/server/routesskills/routes_skills.go:85` |
 | PUT | `/api/queen/{queen_id}/skills/{skill_name}/body` | `deps.handlePutQueenSkillBody` | `internal/server/routesskills/routes_skills.go:86` |
 | POST | `/api/queen/{queen_id}/skills/{skill_name}/rename` | `deps.handleRenameQueenSkill` | `internal/server/routesskills/routes_skills.go:87` |
-| GET | `/api/queen/{queen_id}/soul` | `routes.handleGetSoul` | `internal/server/routes_credentials_soul.go:42` |
-| PUT | `/api/queen/{queen_id}/soul` | `routes.handlePutSoul` | `internal/server/routes_credentials_soul.go:43` |
-| POST | `/api/queen/{queen_id}/soul/proposals/{proposal_id}/decide` | `routes.handleDecideSoulProposal` | `internal/server/routes_credentials_soul.go:44` |
+| GET | `/api/queen/{queen_id}/soul` | `routes.handleGetSoul` | `internal/server/routescredentials/routes_credentials_soul.go:50` |
+| PUT | `/api/queen/{queen_id}/soul` | `routes.handlePutSoul` | `internal/server/routescredentials/routes_credentials_soul.go:51` |
+| POST | `/api/queen/{queen_id}/soul/proposals/{proposal_id}/decide` | `routes.handleDecideSoulProposal` | `internal/server/routescredentials/routes_credentials_soul.go:52` |
 | POST | `/api/queen/{queen_id}/soul/proposals/{proposal_id}/probe` | `routes.handleProbeSoulProposal` | `internal/server/routes_soul_probe.go:43` |
-| POST | `/api/queen/{queen_id}/soul/reflect` | `routes.handleReflectSoul` | `internal/server/routes_credentials_soul.go:46` |
-| POST | `/api/queen/{queen_id}/soul/rollback` | `routes.handleRollbackSoul` | `internal/server/routes_credentials_soul.go:45` |
+| POST | `/api/queen/{queen_id}/soul/reflect` | `routes.handleReflectSoul` | `internal/server/routescredentials/routes_credentials_soul.go:54` |
+| POST | `/api/queen/{queen_id}/soul/rollback` | `routes.handleRollbackSoul` | `internal/server/routescredentials/routes_credentials_soul.go:53` |
 | DELETE | `/api/queen/{queen_id}/tools` | `handleQueenDeleteTools` | `internal/server/routes_queens_tools.go:735` |
 | GET | `/api/queen/{queen_id}/tools` | `handleQueenGetTools` | `internal/server/routes_queens_tools.go:729` |
 | PATCH | `/api/queen/{queen_id}/tools` | `handleQueenPatchTools` | `internal/server/routes_queens_tools.go:732` |
