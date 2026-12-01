@@ -98,7 +98,7 @@ cd /Users/mac/hive/go_hive && SKIP_FRONTEND_BUILD=1 bash scripts/embed_ui.sh
 bash /Users/mac/hive/go_hive/scripts/publish_go_hive.sh
 cd /Users/mac/.publish-go-hive/repo && git ls-remote origin main   # 校验远端 ref
 
-# 6) 看门狗 / 时间台账 / 晨报（由 launchd 托管，重启后自动恢复）
+# 6) 看门狗 / 时间台账 / slot 节奏 / 治理 / mirror 发布（launchd 托管，重启后自动恢复）
 #    LaunchAgent：~/Library/LaunchAgents/com.hive.{cadence,governance,watchdog,timegov,publish}.plist
 launchctl list | grep com.hive                      # 五个守护应均为运行态
 launchctl kickstart -k gui/$(id -u)/com.hive.watchdog          # 需要时单独重启
@@ -111,7 +111,7 @@ launchctl kickstart -k gui/$(id -u)/com.hive.publish
 # 当前五个守护不需要 uv。若新增需要 uv 的任务，再把 ~/.local/bin 加入 plist。
 # slot 构建还必须有 GOPATH=/Users/mac/.vfox/sdks/golang/packages 与
 # GOMODCACHE=.../pkg/mod（已在 com.hive.cadence plist 固定）；缺失会报 module lookup disabled。
-bash go_hive/scripts/morning_report.sh
+bash go_hive/scripts/morning_report.sh   # 晨报为手动命令，不在 launchd
 ```
 
 ## 5. 磁盘占用与清理候选
