@@ -7674,7 +7674,7 @@
     },
     "/api/browser/contexts": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go:91.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go:90.",
         "operationId": "getApiBrowserContexts",
         "responses": {
           "200": {
@@ -7708,12 +7708,12 @@
         "x-snapshot-endpoints": [
           "browser_contexts"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go:91"
+        "x-source": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go:90"
       }
     },
     "/api/browser/contexts/close": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go:97.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go:96.",
         "operationId": "postApiBrowserContextsClose",
         "responses": {
           "default": {
@@ -7728,12 +7728,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go:97"
+        "x-source": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go:96"
       }
     },
     "/api/browser/status": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:152.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:153.",
         "operationId": "getApiBrowserStatus",
         "responses": {
           "200": {
@@ -7768,12 +7768,12 @@
         "x-snapshot-endpoints": [
           "browser_status"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:152"
+        "x-source": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:153"
       }
     },
     "/api/browser/status/stream": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:155.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:156.",
         "operationId": "getApiBrowserStatusStream",
         "responses": {
           "default": {
@@ -7790,12 +7790,12 @@
         "x-route-kind": "api",
         "x-skip-class": "sse-stream",
         "x-skip-reason": "Long-lived SSE status feed; /api/browser/status already freezes the snapshot contract.",
-        "x-source": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:155"
+        "x-source": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:156"
       }
     },
     "/api/browser/tab/reveal": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:158.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:159.",
         "operationId": "postApiBrowserTabReveal",
         "responses": {
           "default": {
@@ -7810,12 +7810,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:158"
+        "x-source": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:159"
       }
     },
     "/api/browser/tabs": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go:94.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go:93.",
         "operationId": "getApiBrowserTabs",
         "responses": {
           "200": {
@@ -7849,7 +7849,7 @@
         "x-snapshot-endpoints": [
           "browser_tabs"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go:94"
+        "x-source": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go:93"
       }
     },
     "/api/channels": {
@@ -14273,7 +14273,7 @@
     },
     "/api/health/resources": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:149.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:150.",
         "operationId": "getApiHealthResources",
         "responses": {
           "default": {
@@ -14290,7 +14290,7 @@
         "x-route-kind": "api",
         "x-skip-class": "documented-functional-gap",
         "x-skip-reason": "Python serves its renderer-sampler shape ({available,history,thresholds,verdict}); Go serves the resource-monitor rollup ({available,chrome,components,context,...}). Different feature surfaces, recorded in docs/api-ws-golden.md §8; /api/health already freezes the contract fields.",
-        "x-source": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:149"
+        "x-source": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:150"
       }
     },
     "/api/maintenance/janitor/report": {
@@ -29992,7 +29992,7 @@
     "sources": [
       {
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "3348c65b65f9050ad4fe8afecc555c61d51f42de86a60f7295a9d99c09c45eb3"
+        "sha256": "9c79d04f19a30d7f8ba84a337fc542e0a4648a7428908c0422122a0eae2666e9"
       },
       {
         "path": "go_hive/contracts/api-responses/index.json",

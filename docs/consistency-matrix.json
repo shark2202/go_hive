@@ -44,8 +44,8 @@
       {
         "id": "artifact:env-vars",
         "path": "go_hive/contracts/env-vars.json",
-        "sha256": "277734820c445935c855de31886d877d60e329a4807e1a122be1c65d4386b51c",
-        "bytes": 193125
+        "sha256": "33134c262ac23ed122fee22e46aa1d3a3faf7275910d995f898fc64bc2020afa",
+        "bytes": 193341
       },
       {
         "id": "artifact:config-keys",
@@ -4458,7 +4458,7 @@
       "reference": 90,
       "target": 127,
       "status": "partial",
-      "detail": "common 84 · py-only 6 · go-only 43 · status {'aligned': 69, 'go_only': 10, 'literal_only': 43, 'parse_differs': 5, 'python_only': 6}",
+      "detail": "common 84 · py-only 6 · go-only 43 · status {'aligned': 70, 'go_only': 10, 'literal_only': 43, 'parse_differs': 4, 'python_only': 6}",
       "source": "go_hive/contracts/env-vars.json",
       "trace_id": "contract:env",
       "evidence_refs": [
@@ -5065,8 +5065,8 @@
       "id": "artifact:env-vars",
       "kind": "artifact",
       "path": "go_hive/contracts/env-vars.json",
-      "sha256": "277734820c445935c855de31886d877d60e329a4807e1a122be1c65d4386b51c",
-      "bytes": 193125
+      "sha256": "33134c262ac23ed122fee22e46aa1d3a3faf7275910d995f898fc64bc2020afa",
+      "bytes": 193341
     },
     {
       "id": "artifact:config-keys",

@@ -2,8 +2,8 @@
   "schema": 1,
   "tool": "gosec",
   "version": "dev",
-  "issue_count": 772,
-  "unique_findings": 443,
+  "issue_count": 771,
+  "unique_findings": 442,
   "policy": "frozen legacy findings; new findings fail the gate. Keyed by rule|module-relative file so line movement is ignored. Taint rules G703, G706 are excluded because gosec's taint analysis is nondeterministic; see `make gosec-report`. Use --update only when intentionally accepting the current state.",
   "issues": {
     "G101|internal/agentloop/park_reason.go": 1,
@@ -447,7 +447,6 @@
     "G701|internal/server/routes_colony_workers_data.go": 4,
     "G702|internal/testframework/approval_cli.go": 1,
     "G704|e2e/recordproxy/recordproxy.go": 2,
-    "G704|internal/colony/browser_profile.go": 1,
     "G704|internal/server/routes_sentinel.go": 2
   }
 }

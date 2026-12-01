@@ -138,7 +138,14 @@ func TestShellDesktopModeStillReadableAtShellLayer(t *testing.T) {
 	if got := readFromShellConfig("ADEN_API_KEY"); got != "x" {
 		t.Fatalf("shell read = %q", got)
 	}
-	for _, value := range []string{"1", "01", "true"} {
+	if err := os.Unsetenv("HIVE_DESKTOP_MODE"); err != nil {
+		t.Fatalf("unset HIVE_DESKTOP_MODE: %v", err)
+	}
+	if got := readFromShellConfig("ADEN_API_KEY"); got != "x" {
+		t.Fatalf("unset HIVE_DESKTOP_MODE read shell config = %q, want the shell value", got)
+	}
+	t.Setenv("HIVE_DESKTOP_MODE", "")
+	for _, value := range []string{"", "0", "01", "true"} {
 		t.Setenv("HIVE_DESKTOP_MODE", value)
 		got := readFromShellConfig("ADEN_API_KEY")
 		if value == "1" && got != "" {
@@ -147,5 +154,9 @@ func TestShellDesktopModeStillReadableAtShellLayer(t *testing.T) {
 		if value != "1" && got != "x" {
 			t.Fatalf("HIVE_DESKTOP_MODE=%q read shell config = %q, want the shell value", value, got)
 		}
+	}
+	t.Setenv("HIVE_DESKTOP_MODE", "1")
+	if got := readFromShellConfig("ADEN_API_KEY"); got != "" {
+		t.Fatalf("HIVE_DESKTOP_MODE=1 read shell config: %q", got)
 	}
 }

@@ -1253,15 +1253,14 @@ ENV_RESIDUALS: list[dict] = [
             {"file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go", "contains": "func defaultBaseURL() string {"},
         ],
         "reason": (
-            "The reference is internally inconsistent: app.py has three identical probes that default to "
-            "9229+1=9230, while worker, queen-lifecycle, the GCU bridge_host and the GCU server default to "
-            "14829+1=14830. Go resolves the bridge it ships at every reader: the status probe list is "
-            "HIVE_BRIDGE_PORT+1 (default 14830) with the legacy 9230 fallback, the profile probe and "
-            "queen list_browser_profiles use 14829+1 then 9230, and the browser panel uses 14830 with no "
-            "legacy fallback. A malformed value raises at the Python probe call site, breaking that probe; "
-            "Go instead ignores malformed, non-positive and out-of-range values (valid base 1..65534) at "
-            "every site and keeps the per-site default. Registered as a per-site port-move + reliability "
-            "difference rather than silently normalised to one Python default. Pinned by "
+            "Parser grammar aligned: all four Go readers now use pyenv.Int, which mirrors Python's "
+            "int() accept rule for a present value (surrounding whitespace, a sign, underscores), "
+            "then keep the per-site range guard (base 1..65534). Registered residuals: the reference "
+            "is internally inconsistent (three app.py probes default to 9229+1=9230, while worker, "
+            "queen-lifecycle and the GCU bridge default to 14829+1=14830), so Go resolves the bridge "
+            "it ships (14830) with the legacy 9230 fallback where applicable; and a malformed, "
+            "non-positive or out-of-range value raises at the Python probe call site while Go ignores "
+            "it and keeps the per-site default. Pinned by "
             "TestBrowserStatusProbeTargetsBridgePort / TestDefaultBrowserPanelBaseHonoursEnvironment / "
             "TestQueenBrowserBridgeStatusAddrsHonoursBridgePort / "
             "TestConnectedBrowserProfileLabelsHonoursBridgePort."
@@ -1295,8 +1294,8 @@ ENV_RESIDUALS: list[dict] = [
     },
     {
         "name": "HIVE_STORAGE_PATH",
-        "disposition": "registered",
-        "manifest_status": "parse_differs",
+        "disposition": "aligned",
+        "manifest_status": "aligned",
         "py": [
             {"file": "tools/src/aden_tools/tools/image_gen_tool/image_gen_tool.py", "contains": "storage = os.environ.get(\"HIVE_STORAGE_PATH\")"},
             {"file": "tools/src/aden_tools/tools/image_gen_tool/image_gen_tool.py", "contains": "return Path(storage) / \"data\""},
@@ -1305,27 +1304,28 @@ ENV_RESIDUALS: list[dict] = [
             {"file": "tools/src/aden_tools/tools/attach_file_tool/attach_file_tool.py", "contains": "storage = os.environ.get(\"HIVE_STORAGE_PATH\")"},
         ],
         "go": [
-            {"file": "go_hive/go-hive/internal/tools/integrations/image/artifacts.go", "contains": "func (env storageEnv) value(name string) string {"},
-            {"file": "go_hive/go-hive/internal/tools/integrations/image/artifacts.go", "contains": "func expandHome(path string, env storageEnv) string {"},
-            {"file": "go_hive/go-hive/internal/tools/integrations/scrape/shared.go", "contains": "func (env storageEnv) value(name string) string {"},
-            {"file": "go_hive/go-hive/internal/cli/browsercli/browser_cli_artifacts.go", "contains": "func browserCLIArtifactDir(env func(string) string) string {"},
+            {"file": "go_hive/go-hive/internal/tools/integrations/image/artifacts.go", "contains": "func (env storageEnv) raw(name string) string {"},
+            {"file": "go_hive/go-hive/internal/tools/integrations/image/artifacts.go", "contains": "if storage := env.raw(\"HIVE_STORAGE_PATH\"); storage != \"\" {"},
+            {"file": "go_hive/go-hive/internal/tools/integrations/scrape/shared.go", "contains": "func (env storageEnv) raw(name string) string {"},
+            {"file": "go_hive/go-hive/internal/tools/integrations/scrape/shared.go", "contains": "if storage := env.raw(\"HIVE_STORAGE_PATH\"); storage != \"\" {"},
+            {"file": "go_hive/go-hive/internal/cli/browsercli/browser_cli_artifacts.go", "contains": "if storage := env(\"HIVE_STORAGE_PATH\"); storage != \"\" {"},
             {"file": "go_hive/go-hive/internal/tools/integrations/attach_file.go", "contains": "storagePath = os.Getenv(\"HIVE_STORAGE_PATH\")"},
         ],
         "reason": (
-            "Path resolution, not parsing: every Python reader takes the raw env string as a directory "
-            "root and does not expand ~ in HIVE_STORAGE_PATH. Go's image and web_scrape artifact "
-            "resolvers trim whitespace and expand a leading ~; the CLI browser resolver trims but does "
-            "not expand ~; attach_file keeps the raw string like Python. The framework injects absolute "
-            "per-agent paths in production, so the normal path is identical; the artifact-dir "
-            "normalisation prevents literal ~ / blank directories in hand-run processes. Registered as a "
-            "deliberate normalisation, pinned by TestResolveArtifactDir (scrape), "
-            "TestArtifactDirNormalisesStoragePath (image) and "
-            "TestBrowserCLIArtifactDirTrimsStoragePath (CLI)."
+            "HIVE_STORAGE_PATH is read verbatim at every Go reader: image, web_scrape, the CLI "
+            "browser resolver and attach_file all join the raw os.environ value with \"data\" and "
+            "never trim or expand \"~\"; a whitespace-only value is truthy on both sides. HIVE_HOME "
+            "remains the expanduser() target, like Python. Pinned by "
+            "TestArtifactDirPreservesStoragePathVerbatim / TestArtifactDirBlankStoragePathIsNotAFallback / "
+            "TestResolveArtifactDir / TestBrowserCLIArtifactDirPreservesStoragePath / "
+            "TestBatch8AttachFileStoragePathRelative."
         ),
         "tests": [
+            "TestArtifactDirPreservesStoragePathVerbatim",
+            "TestArtifactDirBlankStoragePathIsNotAFallback",
             "TestResolveArtifactDir",
-            "TestArtifactDirNormalisesStoragePath",
-            "TestBrowserCLIArtifactDirTrimsStoragePath",
+            "TestBrowserCLIArtifactDirPreservesStoragePath",
+            "TestBatch8AttachFileStoragePathRelative",
         ],
     },
     {
@@ -1337,14 +1337,16 @@ ENV_RESIDUALS: list[dict] = [
         ],
         "go": [
             {"file": "go_hive/go-hive/internal/agentloop/past_conversations_reminder.go", "contains": "func pastConversationsRecallTimeoutFromEnv() time.Duration {"},
+            {"file": "go_hive/go-hive/internal/agentloop/past_conversations_reminder.go", "contains": "seconds := pyenv.Float(\"HIVE_PAST_RECALL_TIMEOUT\", 3)"},
             {"file": "go_hive/go-hive/internal/memory/past_conversations.go", "contains": "var PastRecallTimeout = time.Duration(envFloat(\"HIVE_PAST_RECALL_TIMEOUT\", 3) * float64(time.Second))"},
         ],
         "reason": (
-            "Both default to 3s and accept a decimal seconds value. Registered reliability difference: "
-            "Python evaluates float() at import, so a malformed value raises and aborts serve; Go keeps "
-            "3s in the agentloop reader and memory's envFloat keeps the parsed value. The agentloop "
-            "reader also treats non-positive values as unset while Python passes them to "
-            "asyncio.wait_for. Pinned by TestPastConversationsRecallTimeoutDefaultAndOverride."
+            "Valid-value parsing and defaults are aligned: pyenv.Float mirrors Python's float() "
+            "grammar (surrounding whitespace, sign, exponent, underscores) and keeps zero/negative "
+            "values, exactly as Python passes them to asyncio.wait_for; unset is 3s on both sides. "
+            "Registered reliability difference: empty or malformed input falls back to 3s in Go while "
+            "Python's import-time float() raises ValueError and aborts the process. Pinned by "
+            "TestPastConversationsRecallTimeoutDefaultAndOverride."
         ),
         "tests": ["TestPastConversationsRecallTimeoutDefaultAndOverride"],
     },

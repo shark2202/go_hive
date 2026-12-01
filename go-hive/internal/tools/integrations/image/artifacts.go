@@ -7,11 +7,10 @@ package image
 //	<HIVE_HOME>/tool-artifacts     shared install dir
 //	~/.hive/tool-artifacts         OSS default
 //
-// A leading "~" is expanded in either variable: the framework injects absolute
-// paths, but a hand-run process may export "~/…" and must not create a literal
-// "~" directory. Python expands HIVE_HOME only; expanding HIVE_STORAGE_PATH
-// too is the stricter of the two and is what this port already did for
-// generated images.
+// HIVE_STORAGE_PATH is used verbatim: upstream's `_resolve_image_artifact_dir`
+// takes the raw os.environ value, tests it for truthiness and joins "data",
+// without trimming whitespace and without expanduser(). HIVE_HOME, by
+// contrast, is upstream's expanduser() target and keeps the Go expansion.
 //
 // This file deliberately mirrors the root batch3_shared.go resolver that
 // web_scrape still uses. The two converge when the resolver moves to
@@ -37,6 +36,15 @@ func (env storageEnv) value(name string) string {
 	return strings.TrimSpace(env.getenv(name))
 }
 
+// raw reads a variable without trimming, mirroring os.environ.get. It is used
+// for HIVE_STORAGE_PATH, whose Python readers preserve whitespace and "~".
+func (env storageEnv) raw(name string) string {
+	if env.getenv == nil {
+		return os.Getenv(name)
+	}
+	return env.getenv(name)
+}
+
 func (env storageEnv) home() (string, error) {
 	if env.userHomeDir != nil {
 		return env.userHomeDir()
@@ -46,8 +54,8 @@ func (env storageEnv) home() (string, error) {
 
 // artifactDir is the single artifact-directory resolver for the image tool.
 func artifactDir(env storageEnv) (string, error) {
-	if storage := env.value("HIVE_STORAGE_PATH"); storage != "" {
-		return filepath.Join(expandHome(storage, env), "data"), nil
+	if storage := env.raw("HIVE_STORAGE_PATH"); storage != "" {
+		return filepath.Join(storage, "data"), nil
 	}
 	if home := env.value("HIVE_HOME"); home != "" {
 		return filepath.Join(expandHome(home, env), "tool-artifacts"), nil

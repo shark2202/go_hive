@@ -19,7 +19,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"net"
-	"os"
 	"sort"
 	"strconv"
 	"strings"
@@ -27,6 +26,7 @@ import (
 
 	"github.com/shark2202/go_hive/go-hive/internal/colony"
 	"github.com/shark2202/go_hive/go-hive/internal/playbook"
+	"github.com/shark2202/go_hive/go-hive/internal/pyenv"
 )
 
 // InjectMessage sends one message into the colony's live worker conversations.
@@ -383,11 +383,9 @@ func (b *QueenLifecycleBinding) listBrowserProfiles(_ context.Context) string {
 //
 // Parity: framework/tools/queen_lifecycle_tools.py::list_browser_profiles
 var queenBrowserBridgeStatusAddrs = func() []string {
-	port := 14829
-	if raw := strings.TrimSpace(os.Getenv("HIVE_BRIDGE_PORT")); raw != "" {
-		if parsed, err := strconv.Atoi(raw); err == nil && parsed > 0 && parsed < 65535 {
-			port = parsed
-		}
+	port := pyenv.Int("HIVE_BRIDGE_PORT", 14829)
+	if port <= 0 || port >= 65535 {
+		port = 14829
 	}
 	return []string{
 		net.JoinHostPort("127.0.0.1", strconv.Itoa(port+1)),

@@ -28,6 +28,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/shark2202/go_hive/go-hive/internal/pyenv"
 	"github.com/shark2202/go_hive/go-hive/internal/resources"
 	"github.com/shark2202/go_hive/go-hive/internal/server/routeutil"
 )
@@ -502,11 +503,9 @@ func defaultBridgeStatusAddrs() []string {
 		primary = bridgeStatusHostPort(raw)
 	}
 	if primary == "" {
-		port := defaultBridgeWSBasePort
-		if raw := strings.TrimSpace(os.Getenv("HIVE_BRIDGE_PORT")); raw != "" {
-			if parsed, err := strconv.Atoi(raw); err == nil && parsed > 0 && parsed < 65535 {
-				port = parsed
-			}
+		port := pyenv.Int("HIVE_BRIDGE_PORT", defaultBridgeWSBasePort)
+		if port <= 0 || port >= 65535 {
+			port = defaultBridgeWSBasePort
 		}
 		primary = net.JoinHostPort("127.0.0.1", strconv.Itoa(port+1))
 	}

@@ -8,14 +8,10 @@ import (
 )
 
 // TestResolveArtifactDir pins the artifact resolution order, including "~"
-// expansion in either variable, whitespace trimming and the process-home
-// fallback. Two behaviours here are deliberate Go normalisations registered as
-// residuals in contracts/env-vars.json (p0_residuals): Python's resolvers keep
-// a whitespace-only HIVE_STORAGE_PATH as a literal relative directory and do
-// not expand "~" in it, while the Go port trims and expands so a hand-run
-// process cannot create a literal "~" or blank directory. The framework
-// injects absolute per-agent paths on both sides, so the production path is
-// the same.
+// expansion in HIVE_HOME, the raw HIVE_STORAGE_PATH value and the process-home
+// fallback. HIVE_STORAGE_PATH follows upstream's `_resolve_scrape_artifact_dir`:
+// os.environ.get semantics (no trim, no "~" expansion, whitespace-only values
+// are truthy), while HIVE_HOME is the expanduser() target.
 // Parity-exempt: the upstream fixtures only export HIVE_STORAGE_PATH; no test
 // pins the resolution order both Python resolvers document.
 func TestResolveArtifactDir(t *testing.T) {
@@ -38,9 +34,19 @@ func TestResolveArtifactDir(t *testing.T) {
 			want:   filepath.Join(home, "srv", "storage", "data"),
 		},
 		{
-			name:   "storage expands tilde",
+			name:   "unset storage falls back to dot hive",
+			values: map[string]string{"HIVE_STORAGE_PATH": ""},
+			want:   filepath.Join(home, ".hive", "tool-artifacts"),
+		},
+		{
+			name:   "storage tilde is not expanded",
 			values: map[string]string{"HIVE_STORAGE_PATH": "~/sessions"},
-			want:   filepath.Join(home, "sessions", "data"),
+			want:   filepath.Join("~/sessions", "data"),
+		},
+		{
+			name:   "padded storage is not trimmed",
+			values: map[string]string{"HIVE_STORAGE_PATH": "  /srv/store  "},
+			want:   filepath.Join("  /srv/store  ", "data"),
 		},
 		{
 			name:   "hive home absolute",
@@ -63,9 +69,9 @@ func TestResolveArtifactDir(t *testing.T) {
 			want:   filepath.Join(home, ".hive", "tool-artifacts"),
 		},
 		{
-			name:   "blank values are ignored",
-			values: map[string]string{"HIVE_STORAGE_PATH": "   ", "HIVE_HOME": ""},
-			want:   filepath.Join(home, ".hive", "tool-artifacts"),
+			name:   "whitespace-only storage is truthy",
+			values: map[string]string{"HIVE_STORAGE_PATH": "   ", "HIVE_HOME": "/should/not/win"},
+			want:   filepath.Join("   ", "data"),
 		},
 	}
 	for _, testCase := range cases {

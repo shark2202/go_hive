@@ -679,7 +679,7 @@ ENV_STATUS_NOTES = {
     "HIVE_MAX_ITER": "py: int(raw) only when raw.isdigit(), else 999_999; go: pyenv.DigitsInt requires a non-empty ASCII-digit string with no trim/sign, then the loop configs require > 0. Zero and non-ASCII digit strings remain registered residuals.",
     "HIVE_SPLIT_WORKER_EVENTS": "both default off; only 1/true/yes (case-insensitive) enable the split; neither trims, so \" true \" stays off.",
     "HIVE_DESKTOP_MODE": "py bool() treats \"0\" as true but the module constant has no consumer; the live key_storage gate is == \"1\", which Go matches exactly.",
-    "HIVE_STORAGE_PATH": "path resolution, not parsing: Python readers keep the raw value; Go's image/web_scrape resolvers trim and expand ~, the CLI resolver trims only, and attach_file keeps the raw value.",
+    "HIVE_STORAGE_PATH": "raw os.environ value at every Go reader: no trim, no ~ expansion, whitespace-only is truthy; HIVE_HOME still takes expanduser().",
     "HIVE_RETENTION_*": "bool fields: (0,false,no,'') false; int fields: invalid ignored (Go) / warned+ignored (py). Empty bool env = false on both.",
     "HIVE_ADAPTIVE_TOOL_BUDGET": "env > configuration.json > true; empty env falls through to file.",
     "HIVE_EMAIL_SENDERS": "env > configuration.json > false; the resolved value is written back to the process env on both sides.",
@@ -688,7 +688,7 @@ ENV_STATUS_NOTES = {
     "HIVE_MEMORY_RECALL": "mode name, strip+lower; unknown/empty falls through to configuration.json memory_recall.mode, then index. Read at each message.",
     "HIVE_MCP_CALL_RESULT_TIMEOUT": "seconds; <=0/garbage -> 240s on both sides. configuration.json mcp.timeout_seconds (Go-only key) wins over this env var.",
     "HIVE_DEBUG_EVENTS": "true for 1/true/full and any non-empty except 0/false.",
-    "HIVE_BRIDGE_PORT": "per-site defaults mirror upstream (14829 main bridge, 9229 legacy status). py int() raises on garbage; go ignores the bad value per site.",
+    "HIVE_BRIDGE_PORT": "py: int() on the raw value, per-site defaults 9229 (app) or 14829 (worker/queen/GCU), garbage raises; go: pyenv.Int (same grammar), per-site base+1 defaults 9230/14830 with range guard, garbage/out-of-range falls back.",
     "HIVE_DESKTOP_PARENT_PID": "presence used to detect a desktop-spawned runtime.",
     "HIVE_TASK_LIST_ID": "non-empty override wins over the session-derived task list id.",
     # ---- env-verbatim-port lane: read points and parse semantics both sides ----
@@ -725,10 +725,10 @@ ENV_REVIEWED = {
     # ---- P0 residual dispositions (see env-vars.json:p0_residuals) ----
     "HIVE_SPLIT_WORKER_EVENTS": ("aligned", "both lower-case the raw value and enable only 1/true/yes; neither trims, so \" true \" stays off (the Go-only TrimSpace was removed)."),
     "HIVE_MAX_ITER": ("parse_differs", "digits-only, no trim/sign on both sides; zero remains a registered residual because Go's LoopConfig treats <=0 as unset and keeps 999_999 while Python's isdigit gate configures a zero-iteration loop."),
-    "HIVE_BRIDGE_PORT": ("parse_differs", "registered: Python itself mixes 9229 (three app.py probes) and 14829 (worker/queen-lifecycle/GCU) defaults and raises on garbage; Go has four readers, all probing HIVE_BRIDGE_PORT+1 (default 14830, the bridge it ships) and every reader ignores malformed/non-positive/out-of-range values (valid base 1..65534)."),
+    "HIVE_BRIDGE_PORT": ("parse_differs", "registered: all four Go readers use pyenv.Int (Python int() grammar) with the per-site range guard; Python itself mixes 9229 (three app.py probes) and 14829 (worker/queen-lifecycle/GCU) defaults and raises on garbage, while Go probes the bridge it ships (base+1, default 14830) with the legacy 9230 fallback and ignores malformed/non-positive/out-of-range values."),
     "HIVE_DESKTOP_MODE": ("parse_differs", "registered: Python's config.DESKTOP_MODE bool() (\"0\" true) has no consumer; the live gate is key_storage's == \"1\", which Go matches exactly."),
-    "HIVE_STORAGE_PATH": ("parse_differs", "registered path resolution: every Python reader keeps the raw value and never expands ~; Go's image/web_scrape resolvers trim and expand ~, the CLI browser resolver trims only, and attach_file keeps the raw value. Framework-injected values are absolute on both sides."),
-    "HIVE_PAST_RECALL_TIMEOUT": ("parse_differs", "registered reliability difference: both default 3s, but Python float() raises at import on garbage while Go falls back; the agentloop reader also treats non-positive values as unset."),
+    "HIVE_STORAGE_PATH": ("aligned", "raw os.environ value at every Go reader: no trim, no ~ expansion, whitespace-only is truthy; HIVE_HOME still takes expanduser(), matching Python. Pinned by the storage-path table tests."),
+    "HIVE_PAST_RECALL_TIMEOUT": ("parse_differs", "registered reliability difference: valid values use pyenv.Float with Python's float() grammar and keep zero/negative; unset defaults to 3s on both sides, while empty/malformed falls back to 3s in Go but raises ValueError at import in Python."),
 }
 
 
@@ -1045,11 +1045,11 @@ def build_doc(env: dict, cfg: dict) -> str:
         "`HIVE_PLAYBOOK_FAST_GRACE`、`HIVE_AGENT_NAME`（注入）与 6 个 `HIVE_RESOURCE_*` 接进 Go 运行时；"
         "剩余 Python 独有仅 GCU memtrace / GCU 截图并发（6 个名字），是显式平台差异，"
         "逐项理由与替代证据见 `contracts/config-support-ledger.json`。",
-        "- P0 env 六项残余的处置：`HIVE_SPLIT_WORKER_EVENTS` 已对齐（Go 去掉 trim）；其余五项为书面登记"
-        "（`HIVE_MAX_ITER` 的零值/非 ASCII 数字，`HIVE_BRIDGE_PORT` 的逐站点默认与非法值，"
-        "`HIVE_DESKTOP_MODE` 的死常量，`HIVE_STORAGE_PATH` 的路径归一化，"
-        "`HIVE_PAST_RECALL_TIMEOUT` 的非法值回退）。双方锚点与理由见 §1.3 与 "
-        "`env-vars.json.p0_residuals`。",
+        "- P0 env 六项残余的处置：`HIVE_SPLIT_WORKER_EVENTS`（Go 去掉 trim）与 "
+        "`HIVE_STORAGE_PATH`（四个 Go reader 全部保留原值，不 trim、不 expand `~`）已对齐；"
+        "其余四项为书面登记（`HIVE_MAX_ITER` 的零值/非 ASCII 数字，`HIVE_BRIDGE_PORT` 的逐站点默认与非法值，"
+        "`HIVE_DESKTOP_MODE` 的死常量，`HIVE_PAST_RECALL_TIMEOUT` 的非法值回退）。双方锚点与理由见 §1.3 与 "
+        "`env-vars.json.p0_residuals`；逐输入差分见 `docs/env-parse-differential-20261202.md`。",
         "",
         "## 1. 环境变量核对（采用既有审计清单，独立复算）",
         "",

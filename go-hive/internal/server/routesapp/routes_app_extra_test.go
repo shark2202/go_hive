@@ -472,6 +472,12 @@ func TestBrowserStatusProbeTargetsBridgePort(t *testing.T) {
 	if got := defaultBridgeStatusAddrs(); got[0] != "127.0.0.1:17830" {
 		t.Fatalf("HIVE_BRIDGE_PORT primary = %v", got)
 	}
+	for _, value := range []string{" 17829 ", "+17829", "1_7829"} {
+		t.Setenv("HIVE_BRIDGE_PORT", value)
+		if got := defaultBridgeStatusAddrs(); got[0] != "127.0.0.1:17830" {
+			t.Fatalf("HIVE_BRIDGE_PORT=%q primary = %v, want Python-int grammar to settle", value, got)
+		}
+	}
 
 	t.Setenv("HIVE_BRIDGE_PORT", "9229")
 	if got := defaultBridgeStatusAddrs(); len(got) != 1 || got[0] != "127.0.0.1:9230" {

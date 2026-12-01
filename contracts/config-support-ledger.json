@@ -563,7 +563,7 @@
         "TestQueenBrowserBridgeStatusAddrsHonoursBridgePort",
         "TestConnectedBrowserProfileLabelsHonoursBridgePort"
       ],
-      "reason": "Registered per-site port + reliability difference: Python has three identical app.py probes (base 9229, i.e. legacy 9230) and four base-14829 readers (worker, queen lifecycle, GCU bridge_host, GCU server) and raises at the probe call site on garbage; Go has four readers, all probing HIVE_BRIDGE_PORT+1 (default 14830, the bridge it ships) with the legacy 9230 fallback where applicable, and every site ignores malformed/non-positive/out-of-range values (valid base 1..65534). See env-vars.json:p0_residuals."
+      "reason": "Registered per-site default + reliability difference: all four Go readers use pyenv.Int (Python int() grammar: whitespace/sign/underscores) with the per-site base range guard. Python has three identical app.py probes (base 9229, i.e. legacy 9230) and four base-14829 readers (worker, queen lifecycle, GCU bridge_host, GCU server) and raises at the probe call site on garbage; Go probes the bridge it ships (HIVE_BRIDGE_PORT+1, default 14830) with the legacy 9230 fallback where applicable, and ignores malformed/non-positive/out-of-range values. See env-vars.json:p0_residuals."
     },
     {
       "names": [
@@ -585,23 +585,27 @@
       "names": [
         "HIVE_STORAGE_PATH"
       ],
-      "status": "partial",
+      "status": "wired",
       "anchors": [
         {
           "file": "go_hive/go-hive/internal/tools/integrations/image/artifacts.go",
-          "contains": "func (env storageEnv) value(name string) string {"
+          "contains": "func (env storageEnv) raw(name string) string {"
         },
         {
           "file": "go_hive/go-hive/internal/tools/integrations/image/artifacts.go",
-          "contains": "func expandHome(path string, env storageEnv) string {"
+          "contains": "if storage := env.raw(\"HIVE_STORAGE_PATH\"); storage != \"\" {"
         },
         {
           "file": "go_hive/go-hive/internal/tools/integrations/scrape/shared.go",
-          "contains": "func (env storageEnv) value(name string) string {"
+          "contains": "func (env storageEnv) raw(name string) string {"
+        },
+        {
+          "file": "go_hive/go-hive/internal/tools/integrations/scrape/shared.go",
+          "contains": "if storage := env.raw(\"HIVE_STORAGE_PATH\"); storage != \"\" {"
         },
         {
           "file": "go_hive/go-hive/internal/cli/browsercli/browser_cli_artifacts.go",
-          "contains": "func browserCLIArtifactDir(env func(string) string) string {"
+          "contains": "if storage := env(\"HIVE_STORAGE_PATH\"); storage != \"\" {"
         },
         {
           "file": "go_hive/go-hive/internal/tools/integrations/attach_file.go",
@@ -609,11 +613,13 @@
         }
       ],
       "tests": [
+        "TestArtifactDirPreservesStoragePathVerbatim",
+        "TestArtifactDirBlankStoragePathIsNotAFallback",
         "TestResolveArtifactDir",
-        "TestArtifactDirNormalisesStoragePath",
-        "TestBrowserCLIArtifactDirTrimsStoragePath"
+        "TestBrowserCLIArtifactDirPreservesStoragePath",
+        "TestBatch8AttachFileStoragePathRelative"
       ],
-      "reason": "Registered path-resolution difference, not a parser difference: every Python reader keeps the raw value and never expands ~ in HIVE_STORAGE_PATH; Go's image and web_scrape artifact resolvers trim whitespace and expand a leading ~, the CLI browser resolver trims only, and attach_file keeps the raw value like Python. Framework-injected values are absolute on both sides. See env-vars.json:p0_residuals."
+      "reason": "Aligned: every Go reader keeps the raw HIVE_STORAGE_PATH value (no trim, no ~ expansion) and treats whitespace-only as truthy, matching os.environ.get; HIVE_HOME remains the expanduser() target. See env-vars.json:p0_residuals."
     },
     {
       "names": [
@@ -633,7 +639,7 @@
       "tests": [
         "TestPastConversationsRecallTimeoutDefaultAndOverride"
       ],
-      "reason": "Registered reliability difference: both default to 3s and accept decimal seconds, but Python's float() runs at import and aborts serve on garbage; the agentloop reader keeps 3s for malformed/non-positive values and memory's envFloat keeps the parsed value. See env-vars.json:p0_residuals."
+      "reason": "Registered reliability difference: valid values use pyenv.Float with Python's float() grammar (whitespace/sign/exponent/underscores) and keep zero/negative, matching asyncio.wait_for; unset defaults to 3s on both sides. Empty or malformed input falls back to 3s in Go while Python's import-time float() raises ValueError. See env-vars.json:p0_residuals."
     },
     {
       "names": [

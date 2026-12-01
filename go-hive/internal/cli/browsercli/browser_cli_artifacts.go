@@ -30,9 +30,10 @@ const browserScreenshotScaleHint = "Coordinates for click / hover / press are " 
 
 // browserCLIArtifactDir mirrors the Python resolver used by the CLI process:
 // HIVE_STORAGE_PATH/data wins, then HIVE_HOME/tool-artifacts, then
-// ~/.hive/tool-artifacts.
+// ~/.hive/tool-artifacts. HIVE_STORAGE_PATH is used verbatim, like upstream's
+// os.environ.get: whitespace is significant and a leading "~" is not expanded.
 func browserCLIArtifactDir(env func(string) string) string {
-	if storage := strings.TrimSpace(env("HIVE_STORAGE_PATH")); storage != "" {
+	if storage := env("HIVE_STORAGE_PATH"); storage != "" {
 		return filepath.Join(storage, "data")
 	}
 	if home := strings.TrimSpace(env("HIVE_HOME")); home != "" {

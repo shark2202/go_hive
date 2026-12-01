@@ -129,13 +129,14 @@
       "observable": ["env", "config", "client"],
       "rule": "上游读取的 env 名、默认值、空值/布尔/数值解析、与 configuration.json 的覆盖优先级必须一致。",
       "status": "partial",
-      "current": "Python 90 / Go 127；common 84；py-only 6（均为 HIVE_GCU_MEMTRACE*）；go-only 43；parse differs 5；default+parse differ 1；aligned 68。",
+      "current": "Python 90 / Go 127；common 84；py-only 6（均为 HIVE_GCU_MEMTRACE*）；go-only 43；parse differs 4（均已登记）；default+parse differ 0；aligned 70；HIVE_STORAGE_PATH 与 HIVE_SPLIT_WORKER_EVENTS 已对齐。",
       "evidence": [
         {"path": "go_hive/contracts/env-vars.json", "kind": "contract", "selector": "summary"},
+        {"path": "go_hive/docs/env-parse-differential-20261202.md", "kind": "report"},
         {"path": "go_hive/docs/environment-variables.html", "kind": "doc"},
         {"path": "go_hive/docs/env-config-contract-diff.md", "kind": "report"}
       ],
-      "exceptions": ["HIVE_GCU_MEMTRACE* 6 个为 GCU 平台差异；go-only 43 个扩展和 parse 差异须逐项登记，不能整体算对齐。"],
+      "exceptions": ["HIVE_GCU_MEMTRACE* 6 个为 GCU 平台差异；go-only 43 个扩展；剩余 4 个 parse 差异（MAX_ITER 零值/非 ASCII、BRIDGE_PORT 默认与非法值、DESKTOP_MODE 死常量、PAST_RECALL_TIMEOUT 非法值回退）已逐项登记，不能整体算对齐。"],
       "check": "make -C go_hive/go-hive compat-check (C1/C2)"
     },
     {

@@ -1,6 +1,7 @@
 package agentloop
 
 import (
+	"os"
 	"strings"
 	"testing"
 	"time"
@@ -32,34 +33,47 @@ func TestPastConversationsReminderPassesTheUserMessageToTheProvider(t *testing.T
 	}
 }
 
-// TestPastConversationsRecallTimeoutDefaultAndOverride pins the Go fallback
-// table: unset, malformed, non-positive and padded values all keep 3s.
-// Upstream runs `float(os.environ.get("HIVE_PAST_RECALL_TIMEOUT", "3"))` at
-// import time, so a malformed value raises and aborts the reference runtime;
-// the Go port deliberately falls back instead. That reliability difference is
-// registered in contracts/env-vars.json (p0_residuals) and
-// contracts/config-support-ledger.json.
+// TestPastConversationsRecallTimeoutDefaultAndOverride pins the table against
+// upstream's `float(os.environ.get("HIVE_PAST_RECALL_TIMEOUT", "3"))`:
+// whitespace, a sign, an exponent, underscores and zero/negative values all
+// settle to the same number Python's float() returns. Unset keeps 3s and
+// empty/malformed values keep 3s as the registered Go fallback; upstream
+// raises ValueError at import for those two inputs.
 //
 // Parity: core/framework/agent_loop/past_conversations_reminder.py::RECALL_TIMEOUT_S
 // (ported from core/tests/test_memory_timeline_recall.py::test_reminder_skips_short_messages_non_queens_and_slow_providers).
 func TestPastConversationsRecallTimeoutDefaultAndOverride(t *testing.T) {
-	t.Setenv("HIVE_PAST_RECALL_TIMEOUT", "")
-	if got := pastConversationsRecallTimeoutFromEnv(); got != 3*time.Second {
-		t.Fatalf("default recall timeout = %s, want 3s", got)
+	cases := []struct {
+		name  string
+		set   bool
+		value string
+		want  time.Duration
+	}{
+		{name: "unset", set: false, want: 3 * time.Second},
+		{name: "empty fallback", set: true, value: "", want: 3 * time.Second},
+		{name: "decimal", set: true, value: "2.5", want: 2500 * time.Millisecond},
+		{name: "padded", set: true, value: " 2.5 ", want: 2500 * time.Millisecond},
+		{name: "exponent", set: true, value: "2.5e0", want: 2500 * time.Millisecond},
+		{name: "underscore", set: true, value: "1_0", want: 10 * time.Second},
+		{name: "zero", set: true, value: "0", want: 0},
+		{name: "negative", set: true, value: "-1", want: -time.Second},
+		{name: "tiny exponent", set: true, value: "1e-3", want: time.Millisecond},
+		{name: "malformed fallback", set: true, value: "abc", want: 3 * time.Second},
 	}
-	t.Setenv("HIVE_PAST_RECALL_TIMEOUT", "0.5")
-	if got := pastConversationsRecallTimeoutFromEnv(); got != 500*time.Millisecond {
-		t.Fatalf("overridden recall timeout = %s, want 500ms", got)
-	}
-	t.Setenv("HIVE_PAST_RECALL_TIMEOUT", " 0.5 ")
-	if got := pastConversationsRecallTimeoutFromEnv(); got != 500*time.Millisecond {
-		t.Fatalf("padded override = %s, want 500ms (both float() parsers trim)", got)
-	}
-	for _, value := range []string{"abc", "0", "-1"} {
-		t.Setenv("HIVE_PAST_RECALL_TIMEOUT", value)
-		if got := pastConversationsRecallTimeoutFromEnv(); got != 3*time.Second {
-			t.Fatalf("HIVE_PAST_RECALL_TIMEOUT=%q gave %s, want the 3s fallback", value, got)
-		}
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
+			if testCase.set {
+				t.Setenv("HIVE_PAST_RECALL_TIMEOUT", testCase.value)
+			} else {
+				t.Setenv("HIVE_PAST_RECALL_TIMEOUT", "3")
+				if err := os.Unsetenv("HIVE_PAST_RECALL_TIMEOUT"); err != nil {
+					t.Fatalf("unset: %v", err)
+				}
+			}
+			if got := pastConversationsRecallTimeoutFromEnv(); got != testCase.want {
+				t.Fatalf("HIVE_PAST_RECALL_TIMEOUT=%q gave %s, want %s", testCase.value, got, testCase.want)
+			}
+		})
 	}
 }
 

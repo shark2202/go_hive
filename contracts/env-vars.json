@@ -97,10 +97,10 @@
     "python_only": 6,
     "go_only": 43,
     "status_counts": {
-      "aligned": 69,
+      "aligned": 70,
       "go_only": 10,
       "literal_only": 43,
-      "parse_differs": 5,
+      "parse_differs": 4,
       "python_only": 6
     },
     "python_read_sites": 139,
@@ -892,42 +892,42 @@
             "file": "go_hive/go-hive/internal/colony/browser_profile.go",
             "line": 41,
             "symbol": "connectedBrowserProfileLabels",
-            "parse": "string",
-            "snippet": "if raw := strings.TrimSpace(os.Getenv(\"HIVE_BRIDGE_PORT\")); raw != \"\" {",
-            "default": ""
+            "parse": "int",
+            "helper": "pyenv.Int",
+            "snippet": "port := pyenv.Int(\"HIVE_BRIDGE_PORT\", defaultBrowserBridgePort)"
           },
           {
             "file": "go_hive/go-hive/internal/server/queen_lifecycle_workers.go",
-            "line": 387,
+            "line": 386,
             "symbol": "listBrowserProfiles",
-            "parse": "string",
-            "snippet": "if raw := strings.TrimSpace(os.Getenv(\"HIVE_BRIDGE_PORT\")); raw != \"\" {",
-            "default": ""
+            "parse": "int",
+            "helper": "pyenv.Int",
+            "snippet": "port := pyenv.Int(\"HIVE_BRIDGE_PORT\", 14829)"
           },
           {
             "file": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go",
             "line": 506,
             "symbol": "defaultBridgeStatusAddrs",
-            "parse": "string",
-            "snippet": "if raw := strings.TrimSpace(os.Getenv(\"HIVE_BRIDGE_PORT\")); raw != \"\" {",
-            "default": ""
+            "parse": "int",
+            "helper": "pyenv.Int",
+            "snippet": "port := pyenv.Int(\"HIVE_BRIDGE_PORT\", defaultBridgeWSBasePort)"
           },
           {
             "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
             "line": 82,
             "symbol": "defaultBaseURL",
-            "parse": "string",
-            "snippet": "if raw := strings.TrimSpace(os.Getenv(\"HIVE_BRIDGE_PORT\")); raw != \"\" {",
-            "default": ""
+            "parse": "int",
+            "helper": "pyenv.Int",
+            "snippet": "port := pyenv.Int(\"HIVE_BRIDGE_PORT\", browserPanelBridgePort)"
           }
         ],
         "dev_reads": [],
-        "test_reads": 11,
+        "test_reads": 13,
         "writes": [],
-        "mentions": 16,
+        "mentions": 17,
         "comments": 12
       },
-      "notes": "registered: Python itself mixes 9229 (three app.py probes) and 14829 (worker/queen-lifecycle/GCU) defaults and raises on garbage; Go has four readers, all probing HIVE_BRIDGE_PORT+1 (default 14830, the bridge it ships) and every reader ignores malformed/non-positive/out-of-range values (valid base 1..65534)."
+      "notes": "registered: all four Go readers use pyenv.Int (Python int() grammar) with the per-site range guard; Python itself mixes 9229 (three app.py probes) and 14829 (worker/queen-lifecycle/GCU) defaults and raises on garbage, while Go probes the bridge it ships (base+1, default 14830) with the legacy 9230 fallback and ignores malformed/non-positive/out-of-range values."
     },
     {
       "name": "HIVE_BROWSERBRIDGE_ARGS",
@@ -1012,7 +1012,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go",
-            "line": 501,
+            "line": 502,
             "symbol": "defaultBridgeStatusAddrs",
             "parse": "string",
             "snippet": "if raw := strings.TrimSpace(os.Getenv(\"HIVE_BROWSERBRIDGE_HTTP\")); raw != \"\" {",
@@ -1020,7 +1020,7 @@
           },
           {
             "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
-            "line": 78,
+            "line": 79,
             "symbol": "defaultBaseURL",
             "parse": "string",
             "snippet": "if raw := strings.TrimSpace(os.Getenv(\"HIVE_BROWSERBRIDGE_HTTP\")); raw != \"\" {",
@@ -1862,9 +1862,9 @@
           }
         ],
         "dev_reads": [],
-        "test_reads": 10,
+        "test_reads": 13,
         "writes": [],
-        "mentions": 9,
+        "mentions": 12,
         "comments": 2
       },
       "notes": "registered: Python's config.DESKTOP_MODE bool() (\"0\" true) has no consumer; the live gate is key_storage's == \"1\", which Go matches exactly."
@@ -2569,7 +2569,7 @@
           },
           {
             "file": "go_hive/go-hive/internal/cli/browsercli/browser_cli_artifacts.go",
-            "line": 38,
+            "line": 39,
             "symbol": "browserCLIArtifactDir",
             "parse": "helper",
             "helper": "env",
@@ -2646,8 +2646,8 @@
             "scope": "test"
           }
         ],
-        "mentions": 399,
-        "comments": 174
+        "mentions": 410,
+        "comments": 178
       },
       "notes": "fallback ~/.hive on both; Go converts to an absolute path."
     },
@@ -4164,11 +4164,11 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/agentloop/past_conversations_reminder.go",
-            "line": 34,
+            "line": 39,
             "symbol": "pastConversationsRecallTimeoutFromEnv",
-            "parse": "string",
-            "snippet": "raw := strings.TrimSpace(os.Getenv(\"HIVE_PAST_RECALL_TIMEOUT\"))",
-            "default": ""
+            "parse": "float",
+            "helper": "pyenv.Float",
+            "snippet": "seconds := pyenv.Float(\"HIVE_PAST_RECALL_TIMEOUT\", 3)"
           },
           {
             "file": "go_hive/go-hive/internal/memory/past_conversations.go",
@@ -4181,12 +4181,12 @@
           }
         ],
         "dev_reads": [],
-        "test_reads": 4,
+        "test_reads": 3,
         "writes": [],
-        "mentions": 12,
+        "mentions": 13,
         "comments": 2
       },
-      "notes": "registered reliability difference: both default 3s, but Python float() raises at import on garbage while Go falls back; the agentloop reader also treats non-positive values as unset."
+      "notes": "registered reliability difference: valid values use pyenv.Float with Python's float() grammar and keep zero/negative; unset defaults to 3s on both sides, while empty/malformed falls back to 3s in Go but raises ValueError at import in Python."
     },
     {
       "name": "HIVE_PLAYBOOK_FAST_GRACE",
@@ -5122,7 +5122,7 @@
     {
       "name": "HIVE_STORAGE_PATH",
       "audit_membership": "common",
-      "status": "parse_differs",
+      "status": "aligned",
       "status_basis": "reviewed",
       "python": {
         "prod_reads": [
@@ -5165,11 +5165,11 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/cli/browsercli/browser_cli_artifacts.go",
-            "line": 35,
+            "line": 36,
             "symbol": "browserCLIArtifactDir",
             "parse": "helper",
             "helper": "env",
-            "snippet": "if storage := strings.TrimSpace(env(\"HIVE_STORAGE_PATH\")); storage != \"\" {"
+            "snippet": "if storage := env(\"HIVE_STORAGE_PATH\"); storage != \"\" {"
           },
           {
             "file": "go_hive/go-hive/internal/tools/integrations/attach_file.go",
@@ -5183,10 +5183,10 @@
         "dev_reads": [],
         "test_reads": 6,
         "writes": [],
-        "mentions": 33,
-        "comments": 13
+        "mentions": 45,
+        "comments": 17
       },
-      "notes": "registered path resolution: every Python reader keeps the raw value and never expands ~; Go's image/web_scrape resolvers trim and expand ~, the CLI browser resolver trims only, and attach_file keeps the raw value. Framework-injected values are absolute on both sides."
+      "notes": "raw os.environ value at every Go reader: no trim, no ~ expansion, whitespace-only is truthy; HIVE_HOME still takes expanduser(), matching Python. Pinned by the storage-path table tests."
     },
     {
       "name": "HIVE_TASK_COMPLETED_CLEANUP",
@@ -6085,12 +6085,12 @@
       "go": [
         {
           "file": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go",
-          "line": 499,
+          "line": 500,
           "snippet": "func defaultBridgeStatusAddrs() []string {"
         },
         {
           "file": "go_hive/go-hive/internal/colony/browser_profile.go",
-          "line": 39,
+          "line": 40,
           "snippet": "func connectedBrowserProfileLabels() ([]string, error) {"
         },
         {
@@ -6100,11 +6100,11 @@
         },
         {
           "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
-          "line": 77,
+          "line": 78,
           "snippet": "func defaultBaseURL() string {"
         }
       ],
-      "reason": "The reference is internally inconsistent: app.py has three identical probes that default to 9229+1=9230, while worker, queen-lifecycle, the GCU bridge_host and the GCU server default to 14829+1=14830. Go resolves the bridge it ships at every reader: the status probe list is HIVE_BRIDGE_PORT+1 (default 14830) with the legacy 9230 fallback, the profile probe and queen list_browser_profiles use 14829+1 then 9230, and the browser panel uses 14830 with no legacy fallback. A malformed value raises at the Python probe call site, breaking that probe; Go instead ignores malformed, non-positive and out-of-range values (valid base 1..65534) at every site and keeps the per-site default. Registered as a per-site port-move + reliability difference rather than silently normalised to one Python default. Pinned by TestBrowserStatusProbeTargetsBridgePort / TestDefaultBrowserPanelBaseHonoursEnvironment / TestQueenBrowserBridgeStatusAddrsHonoursBridgePort / TestConnectedBrowserProfileLabelsHonoursBridgePort.",
+      "reason": "Parser grammar aligned: all four Go readers now use pyenv.Int, which mirrors Python's int() accept rule for a present value (surrounding whitespace, a sign, underscores), then keep the per-site range guard (base 1..65534). Registered residuals: the reference is internally inconsistent (three app.py probes default to 9229+1=9230, while worker, queen-lifecycle and the GCU bridge default to 14829+1=14830), so Go resolves the bridge it ships (14830) with the legacy 9230 fallback where applicable; and a malformed, non-positive or out-of-range value raises at the Python probe call site while Go ignores it and keeps the per-site default. Pinned by TestBrowserStatusProbeTargetsBridgePort / TestDefaultBrowserPanelBaseHonoursEnvironment / TestQueenBrowserBridgeStatusAddrsHonoursBridgePort / TestConnectedBrowserProfileLabelsHonoursBridgePort.",
       "tests": [
         "TestBrowserStatusProbeTargetsBridgePort",
         "TestDefaultBrowserPanelBaseHonoursEnvironment",
@@ -6142,8 +6142,8 @@
     },
     {
       "name": "HIVE_STORAGE_PATH",
-      "disposition": "registered",
-      "manifest_status": "parse_differs",
+      "disposition": "aligned",
+      "manifest_status": "aligned",
       "python": [
         {
           "file": "tools/src/aden_tools/tools/image_gen_tool/image_gen_tool.py",
@@ -6174,23 +6174,28 @@
       "go": [
         {
           "file": "go_hive/go-hive/internal/tools/integrations/image/artifacts.go",
-          "line": 33,
-          "snippet": "func (env storageEnv) value(name string) string {"
+          "line": 41,
+          "snippet": "func (env storageEnv) raw(name string) string {"
         },
         {
           "file": "go_hive/go-hive/internal/tools/integrations/image/artifacts.go",
-          "line": 63,
-          "snippet": "func expandHome(path string, env storageEnv) string {"
+          "line": 57,
+          "snippet": "if storage := env.raw(\"HIVE_STORAGE_PATH\"); storage != \"\" {"
         },
         {
           "file": "go_hive/go-hive/internal/tools/integrations/scrape/shared.go",
-          "line": 32,
-          "snippet": "func (env storageEnv) value(name string) string {"
+          "line": 41,
+          "snippet": "func (env storageEnv) raw(name string) string {"
+        },
+        {
+          "file": "go_hive/go-hive/internal/tools/integrations/scrape/shared.go",
+          "line": 67,
+          "snippet": "if storage := env.raw(\"HIVE_STORAGE_PATH\"); storage != \"\" {"
         },
         {
           "file": "go_hive/go-hive/internal/cli/browsercli/browser_cli_artifacts.go",
-          "line": 34,
-          "snippet": "func browserCLIArtifactDir(env func(string) string) string {"
+          "line": 36,
+          "snippet": "if storage := env(\"HIVE_STORAGE_PATH\"); storage != \"\" {"
         },
         {
           "file": "go_hive/go-hive/internal/tools/integrations/attach_file.go",
@@ -6198,11 +6203,13 @@
           "snippet": "storagePath = os.Getenv(\"HIVE_STORAGE_PATH\")"
         }
       ],
-      "reason": "Path resolution, not parsing: every Python reader takes the raw env string as a directory root and does not expand ~ in HIVE_STORAGE_PATH. Go's image and web_scrape artifact resolvers trim whitespace and expand a leading ~; the CLI browser resolver trims but does not expand ~; attach_file keeps the raw string like Python. The framework injects absolute per-agent paths in production, so the normal path is identical; the artifact-dir normalisation prevents literal ~ / blank directories in hand-run processes. Registered as a deliberate normalisation, pinned by TestResolveArtifactDir (scrape), TestArtifactDirNormalisesStoragePath (image) and TestBrowserCLIArtifactDirTrimsStoragePath (CLI).",
+      "reason": "HIVE_STORAGE_PATH is read verbatim at every Go reader: image, web_scrape, the CLI browser resolver and attach_file all join the raw os.environ value with \"data\" and never trim or expand \"~\"; a whitespace-only value is truthy on both sides. HIVE_HOME remains the expanduser() target, like Python. Pinned by TestArtifactDirPreservesStoragePathVerbatim / TestArtifactDirBlankStoragePathIsNotAFallback / TestResolveArtifactDir / TestBrowserCLIArtifactDirPreservesStoragePath / TestBatch8AttachFileStoragePathRelative.",
       "tests": [
+        "TestArtifactDirPreservesStoragePathVerbatim",
+        "TestArtifactDirBlankStoragePathIsNotAFallback",
         "TestResolveArtifactDir",
-        "TestArtifactDirNormalisesStoragePath",
-        "TestBrowserCLIArtifactDirTrimsStoragePath"
+        "TestBrowserCLIArtifactDirPreservesStoragePath",
+        "TestBatch8AttachFileStoragePathRelative"
       ]
     },
     {
@@ -6219,8 +6226,13 @@
       "go": [
         {
           "file": "go_hive/go-hive/internal/agentloop/past_conversations_reminder.go",
-          "line": 33,
+          "line": 38,
           "snippet": "func pastConversationsRecallTimeoutFromEnv() time.Duration {"
+        },
+        {
+          "file": "go_hive/go-hive/internal/agentloop/past_conversations_reminder.go",
+          "line": 39,
+          "snippet": "seconds := pyenv.Float(\"HIVE_PAST_RECALL_TIMEOUT\", 3)"
         },
         {
           "file": "go_hive/go-hive/internal/memory/past_conversations.go",
@@ -6228,7 +6240,7 @@
           "snippet": "var PastRecallTimeout = time.Duration(envFloat(\"HIVE_PAST_RECALL_TIMEOUT\", 3) * float64(time.Second))"
         }
       ],
-      "reason": "Both default to 3s and accept a decimal seconds value. Registered reliability difference: Python evaluates float() at import, so a malformed value raises and aborts serve; Go keeps 3s in the agentloop reader and memory's envFloat keeps the parsed value. The agentloop reader also treats non-positive values as unset while Python passes them to asyncio.wait_for. Pinned by TestPastConversationsRecallTimeoutDefaultAndOverride.",
+      "reason": "Valid-value parsing and defaults are aligned: pyenv.Float mirrors Python's float() grammar (surrounding whitespace, sign, exponent, underscores) and keeps zero/negative values, exactly as Python passes them to asyncio.wait_for; unset is 3s on both sides. Registered reliability difference: empty or malformed input falls back to 3s in Go while Python's import-time float() raises ValueError and aborts the process. Pinned by TestPastConversationsRecallTimeoutDefaultAndOverride.",
       "tests": [
         "TestPastConversationsRecallTimeoutDefaultAndOverride"
       ]

@@ -1,8 +1,8 @@
 {
   "schema": "hive-invariants-generated/1",
   "source": "go_hive/contracts/invariants.json",
-  "source_sha256": "a317574e56e3959cc04e095beac42ceafe444b8f1f5ae557eebfe636ca4af48e",
-  "source_bytes": 18017,
+  "source_sha256": "e6ff3fe82b7459c47e220ae8b4536385197df585c92e3e8e5b816309e35b8ab5",
+  "source_bytes": 18320,
   "summary": {
     "total": 12,
     "by_level": {
@@ -86,8 +86,8 @@
           "path": "go_hive/contracts/api-routes.json",
           "kind": "contract",
           "selector": "summary",
-          "sha256": "27e4aa75c888e786829c61aed7bc30a278ff4dfcd1cbacfb3af532e9d477c521",
-          "bytes": 134931
+          "sha256": "3348c65b65f9050ad4fe8afecc555c61d51f42de86a60f7295a9d99c09c45eb3",
+          "bytes": 136298
         },
         {
           "path": "go_hive/docs/api-contract-diff.md",
@@ -129,8 +129,8 @@
           "path": "go_hive/docs/coverage-registry.json",
           "kind": "contract",
           "selector": "summary.events",
-          "sha256": "e1474ef2b1c979de1a6f08214cc584023408033a9cde442a8df263d75ef6aefd",
-          "bytes": 106718
+          "sha256": "ecdee1292433b8ac7e43b10e666f8e493e5b3f8e932140ce3dedbdc8d6e82ec8",
+          "bytes": 121561
         },
         {
           "path": "go_hive/docs/sse-payload-parity.md",
@@ -267,22 +267,22 @@
           "path": "go_hive/contracts/config-keys.json",
           "kind": "contract",
           "selector": "summary",
-          "sha256": "dac8dd15265b2e2c8ab3c3cf21c7fb8bcd132989dfa4097e0617d3ffc7b184db",
-          "bytes": 148807
+          "sha256": "eeec1c83e8aa2cab4968c16e295a41d9653710d524925d117e3a1f00b746461f",
+          "bytes": 148929
         },
         {
           "path": "go_hive/docs/env-config-contract-diff.md",
           "kind": "report",
           "selector": null,
-          "sha256": "ad3e78a407fad4dc54efbbcc2aefd7b14d75f25485d94b368de2eb662ed64ce0",
-          "bytes": 79624
+          "sha256": "8cba0419fed3bee0efeb5efb09b596dde3a5d80854a3dee8fff0070981e8c0cf",
+          "bytes": 80095
         },
         {
           "path": "go_hive/docs/configuration.html",
           "kind": "doc",
           "selector": null,
-          "sha256": "6d42864f1094f46c58244f5b0fa679581b36fed97f30a2a7ce50c72e192aa69e",
-          "bytes": 104748
+          "sha256": "539af012fe89b6cd857c627137e4f4a2af220727dad784277e267ff25ddc68b4",
+          "bytes": 104852
         }
       ],
       "exceptions": [
@@ -303,14 +303,21 @@
       ],
       "rule": "上游读取的 env 名、默认值、空值/布尔/数值解析、与 configuration.json 的覆盖优先级必须一致。",
       "status": "partial",
-      "current": "Python 90 / Go 127；common 84；py-only 6（均为 HIVE_GCU_MEMTRACE*）；go-only 43；parse differs 5；default+parse differ 1；aligned 68。",
+      "current": "Python 90 / Go 127；common 84；py-only 6（均为 HIVE_GCU_MEMTRACE*）；go-only 43；parse differs 4（均已登记）；default+parse differ 0；aligned 70；HIVE_STORAGE_PATH 与 HIVE_SPLIT_WORKER_EVENTS 已对齐。",
       "evidence": [
         {
           "path": "go_hive/contracts/env-vars.json",
           "kind": "contract",
           "selector": "summary",
-          "sha256": "733082a22b39fef3cf07ee83ed94342b9fd6722c3e44d0f8749cea672eb27c88",
-          "bytes": 190005
+          "sha256": "33134c262ac23ed122fee22e46aa1d3a3faf7275910d995f898fc64bc2020afa",
+          "bytes": 193341
+        },
+        {
+          "path": "go_hive/docs/env-parse-differential-20261202.md",
+          "kind": "report",
+          "selector": null,
+          "sha256": "0013b65c67645ce6c09caf761060a00f673ba92f17538828f49dc8edcd1fd9c7",
+          "bytes": 8084
         },
         {
           "path": "go_hive/docs/environment-variables.html",
@@ -323,12 +330,12 @@
           "path": "go_hive/docs/env-config-contract-diff.md",
           "kind": "report",
           "selector": null,
-          "sha256": "ad3e78a407fad4dc54efbbcc2aefd7b14d75f25485d94b368de2eb662ed64ce0",
-          "bytes": 79624
+          "sha256": "8cba0419fed3bee0efeb5efb09b596dde3a5d80854a3dee8fff0070981e8c0cf",
+          "bytes": 80095
         }
       ],
       "exceptions": [
-        "HIVE_GCU_MEMTRACE* 6 个为 GCU 平台差异；go-only 43 个扩展和 parse 差异须逐项登记，不能整体算对齐。"
+        "HIVE_GCU_MEMTRACE* 6 个为 GCU 平台差异；go-only 43 个扩展；剩余 4 个 parse 差异（MAX_ITER 零值/非 ASCII、BRIDGE_PORT 默认与非法值、DESKTOP_MODE 死常量、PAST_RECALL_TIMEOUT 非法值回退）已逐项登记，不能整体算对齐。"
       ],
       "check": "make -C go_hive/go-hive compat-check (C1/C2)",
       "trace_id": "inv:INV-ENV-01"
@@ -594,8 +601,8 @@
     {
       "id": "artifact:go_hive/contracts/api-routes.json",
       "path": "go_hive/contracts/api-routes.json",
-      "sha256": "27e4aa75c888e786829c61aed7bc30a278ff4dfcd1cbacfb3af532e9d477c521",
-      "bytes": 134931
+      "sha256": "3348c65b65f9050ad4fe8afecc555c61d51f42de86a60f7295a9d99c09c45eb3",
+      "bytes": 136298
     },
     {
       "id": "artifact:go_hive/contracts/cli-surface.json",
@@ -606,14 +613,14 @@
     {
       "id": "artifact:go_hive/contracts/config-keys.json",
       "path": "go_hive/contracts/config-keys.json",
-      "sha256": "dac8dd15265b2e2c8ab3c3cf21c7fb8bcd132989dfa4097e0617d3ffc7b184db",
-      "bytes": 148807
+      "sha256": "eeec1c83e8aa2cab4968c16e295a41d9653710d524925d117e3a1f00b746461f",
+      "bytes": 148929
     },
     {
       "id": "artifact:go_hive/contracts/env-vars.json",
       "path": "go_hive/contracts/env-vars.json",
-      "sha256": "733082a22b39fef3cf07ee83ed94342b9fd6722c3e44d0f8749cea672eb27c88",
-      "bytes": 190005
+      "sha256": "33134c262ac23ed122fee22e46aa1d3a3faf7275910d995f898fc64bc2020afa",
+      "bytes": 193341
     },
     {
       "id": "artifact:go_hive/contracts/tool-definitions.json",
@@ -636,20 +643,26 @@
     {
       "id": "artifact:go_hive/docs/configuration.html",
       "path": "go_hive/docs/configuration.html",
-      "sha256": "6d42864f1094f46c58244f5b0fa679581b36fed97f30a2a7ce50c72e192aa69e",
-      "bytes": 104748
+      "sha256": "539af012fe89b6cd857c627137e4f4a2af220727dad784277e267ff25ddc68b4",
+      "bytes": 104852
     },
     {
       "id": "artifact:go_hive/docs/coverage-registry.json",
       "path": "go_hive/docs/coverage-registry.json",
-      "sha256": "e1474ef2b1c979de1a6f08214cc584023408033a9cde442a8df263d75ef6aefd",
-      "bytes": 106718
+      "sha256": "ecdee1292433b8ac7e43b10e666f8e493e5b3f8e932140ce3dedbdc8d6e82ec8",
+      "bytes": 121561
     },
     {
       "id": "artifact:go_hive/docs/env-config-contract-diff.md",
       "path": "go_hive/docs/env-config-contract-diff.md",
-      "sha256": "ad3e78a407fad4dc54efbbcc2aefd7b14d75f25485d94b368de2eb662ed64ce0",
-      "bytes": 79624
+      "sha256": "8cba0419fed3bee0efeb5efb09b596dde3a5d80854a3dee8fff0070981e8c0cf",
+      "bytes": 80095
+    },
+    {
+      "id": "artifact:go_hive/docs/env-parse-differential-20261202.md",
+      "path": "go_hive/docs/env-parse-differential-20261202.md",
+      "sha256": "0013b65c67645ce6c09caf761060a00f673ba92f17538828f49dc8edcd1fd9c7",
+      "bytes": 8084
     },
     {
       "id": "artifact:go_hive/docs/environment-variables.html",

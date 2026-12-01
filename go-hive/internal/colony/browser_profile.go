@@ -21,11 +21,12 @@ import (
 	"fmt"
 	"io"
 	"net"
-	"os"
 	"sort"
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/shark2202/go_hive/go-hive/internal/pyenv"
 )
 
 const (
@@ -37,11 +38,9 @@ const (
 )
 
 func connectedBrowserProfileLabels() ([]string, error) {
-	port := defaultBrowserBridgePort
-	if raw := strings.TrimSpace(os.Getenv("HIVE_BRIDGE_PORT")); raw != "" {
-		if parsed, err := strconv.Atoi(raw); err == nil && parsed > 0 && parsed < 65535 {
-			port = parsed
-		}
+	port := pyenv.Int("HIVE_BRIDGE_PORT", defaultBrowserBridgePort)
+	if port <= 0 || port >= 65535 {
+		port = defaultBrowserBridgePort
 	}
 	ports := []int{port + 1, legacyBrowserStatusPort}
 	var lastErr error

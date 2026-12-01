@@ -1,6 +1,6 @@
 # go_hive ↔ Hive 未对齐项登记（2026-12-02）
 
-> 代码点：`caee2b6a5`（2026-12-02 01:15；stats + SSE lane 已合并，CI wave-151 rc=0）
+> 代码点：`8f5887f5b`（2026-12-02 01:59；stats + SSE + env 已合并，CI wave-152 复跑中）
 > 性质：未对齐项登记，不是等价证明。数字以生成物为准：`contracts/invariants.json`、`contracts/module-inventory.json`、`docs/coverage-registry.json`、`contracts/{api-routes,tool-definitions,env-vars,config-keys}.json`、`docs/consistency-matrix.json`。
 > 结论：**不是完全对齐**。数据迁移在 G2 验收矩阵内通过；CLI/API 主路径基本对齐；静态结构、行为等价、CFG/DFG 未成立或未证明。G1/G2 于 2026-11-23 验收，G3 两项外部未完成。
 
@@ -13,7 +13,7 @@
 | P1-EVENTTAX | Go-only 生命周期事件：`execution_started`、`execution_completed`、`node_loop_started`、`node_loop_completed` | 合并后 `api_parity` flow 仍 FAIL：stats 的 `event_bus.events_by_type` 与 SSE 序列多出这些类型；Python 会话 bus 不产生它们。需决定“对齐 Python 事件集”还是“登记为 Go 扩展” | lane/event-taxonomy-1202 | 事件集一致或逐条登记；api parity flow 通过或差异白名单 |
 | P1-CHANNELS | `channels.<name>.enabled` 为 `go_partial` | Go 需显式 `command`/`entry_point`；Python 自动绑定同名已安装 `hive.channels` entry point；仅写 section 名时 Go 报 failed | 待派 | 自动发现语义对齐或登记为永久差异 |
 | P1-PHASE | `phase_gates.port_ungated = 24`，`missing = 1` | `docs/coverage-registry.json`；工具按阶段可见性/门控语义不完全一致 | 待派 | 24 条逐条门控或登记；missing 1 补证 |
-| P1-ENV | 5 个 env `parse_differs` + 1 个 default+parse；6 个 Python-only | `HIVE_MAX_ITER`、`HIVE_BRIDGE_PORT`、`HIVE_DESKTOP_MODE`、`HIVE_STORAGE_PATH`、`HIVE_PAST_RECALL_TIMEOUT`；Python-only 全为 `HIVE_GCU_MEMTRACE*` | lane/env-parse | 每变量双侧差分用例 diff 0 或登记 |
+| P1-ENV | 5 个 env `parse_differs` + 1 个 default+parse；6 个 Python-only | **部分修** `a8586cce8`：`HIVE_STORAGE_PATH` 改为 Python 的 raw `os.environ` 语义（去 trim、去 `~` 展开），`HIVE_SPLIT_WORKER_EVENTS` 复核 aligned；contract `parse_differs` 5→4、`aligned` 69→70。剩余 4 个均已登记：`HIVE_MAX_ITER`、`HIVE_BRIDGE_PORT`、`HIVE_DESKTOP_MODE`、`HIVE_PAST_RECALL_TIMEOUT`（各有 reason/测试）。Python-only 6 个全为 `HIVE_GCU_MEMTRACE*`，无 Go 行为 | 已合并 `8f5887f5b` | 每变量双侧差分用例 diff 0 或登记；`docs/env-parse-differential-20261202.md` |
 | P1-CONFIG | 4 个 Go-only MCP 键、1 个 unread、1 个 go_partial | `mcp.enabled`、`mcp.namespace`、`mcp.timeout_seconds`、`mcp.servers`；`created_at` write-only；`channels.<name>.enabled` partial | 待派 | 保留/移植/登记逐项决定；契约同步 |
 | P1-API | Go 多 5 条路由 + 1 条 alias | `POST /api/mcp/reload`、`GET/DELETE /api/sessions/{id}/reminders`、`POST /api/skills/reload`、`DELETE /api/sessions/{first}/{second}`；alias 服务 `DELETE /api/sessions/history/{id}` | 已登记 | 有效缺失 0；扩展保持登记 |
 

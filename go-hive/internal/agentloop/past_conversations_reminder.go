@@ -7,10 +7,10 @@ package agentloop
 // Parity: framework/agent_loop/past_conversations_reminder.py
 
 import (
-	"os"
-	"strconv"
 	"strings"
 	"time"
+
+	"github.com/shark2202/go_hive/go-hive/internal/pyenv"
 )
 
 // Messages shorter than this ("ok", "thanks!") carry no topic to recall by.
@@ -26,19 +26,17 @@ const pastConversationsMinMessageChars = 8
 // Parity: framework/agent_loop/past_conversations_reminder.py::RECALL_TIMEOUT_S
 var pastConversationsRecallTimeout = pastConversationsRecallTimeoutFromEnv()
 
-// pastConversationsRecallTimeoutFromEnv reads HIVE_PAST_RECALL_TIMEOUT, with
-// upstream's 3s default; an unset or malformed value keeps the default.
+// pastConversationsRecallTimeoutFromEnv reads HIVE_PAST_RECALL_TIMEOUT with
+// upstream's `float(os.environ.get(name, "3"))` semantics for every value that
+// parses: surrounding whitespace, a sign, a decimal point, an exponent,
+// underscores and zero/negative values all settle exactly as Python's float()
+// does. Unset, empty and malformed values keep the 3s default; upstream raises
+// ValueError at import for empty/malformed input instead, which is the
+// registered reliability difference (contracts/env-vars.json p0_residuals).
 //
-// Parity: framework/agent_loop/past_conversations_reminder.py::RECALL_TIMEOUT_S
+// Parity: core/framework/agent_loop/past_conversations_reminder.py::RECALL_TIMEOUT_S
 func pastConversationsRecallTimeoutFromEnv() time.Duration {
-	raw := strings.TrimSpace(os.Getenv("HIVE_PAST_RECALL_TIMEOUT"))
-	if raw == "" {
-		return 3 * time.Second
-	}
-	seconds, err := strconv.ParseFloat(raw, 64)
-	if err != nil || seconds <= 0 {
-		return 3 * time.Second
-	}
+	seconds := pyenv.Float("HIVE_PAST_RECALL_TIMEOUT", 3)
 	return time.Duration(seconds * float64(time.Second))
 }
 

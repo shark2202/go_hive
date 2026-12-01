@@ -23,9 +23,13 @@ func TestQueenBrowserBridgeStatusAddrsHonoursBridgePort(t *testing.T) {
 	}{
 		{"default", "", []string{"127.0.0.1:14830", "127.0.0.1:9230"}},
 		{"override", "17829", []string{"127.0.0.1:17830", "127.0.0.1:9230"}},
+		{"padded override", " 17829 ", []string{"127.0.0.1:17830", "127.0.0.1:9230"}},
+		{"signed override", "+17829", []string{"127.0.0.1:17830", "127.0.0.1:9230"}},
+		{"underscored override", "1_7829", []string{"127.0.0.1:17830", "127.0.0.1:9230"}},
 		{"max valid base", "65534", []string{"127.0.0.1:65535", "127.0.0.1:9230"}},
 		{"malformed", "abc", []string{"127.0.0.1:14830", "127.0.0.1:9230"}},
 		{"zero", "0", []string{"127.0.0.1:14830", "127.0.0.1:9230"}},
+		{"negative", "-1", []string{"127.0.0.1:14830", "127.0.0.1:9230"}},
 		{"out of range", "65535", []string{"127.0.0.1:14830", "127.0.0.1:9230"}},
 	}
 	for _, testCase := range cases {

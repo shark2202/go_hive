@@ -5,34 +5,56 @@ import (
 	"testing"
 )
 
-// TestBrowserCLIArtifactDirTrimsStoragePath pins the CLI-side resolver: it
-// trims surrounding whitespace but deliberately does not expand a leading "~"
-// (the image/web_scrape resolvers do). Python's browser inspection tool takes
-// the raw HIVE_STORAGE_PATH and expands only HIVE_HOME; the registered
-// path-resolution residual records this variant in contracts/env-vars.json.
+// TestBrowserCLIArtifactDirPreservesStoragePath pins the CLI-side resolver to
+// upstream's `_resolve_browser_artifact_dir`: HIVE_STORAGE_PATH is read with
+// os.environ semantics (raw value, truthiness test, no trim, no "~"
+// expansion). Only HIVE_HOME is expanduser()'d upstream; this resolver keeps
+// its existing HIVE_HOME handling.
 //
 // Parity: tools/src/gcu/browser/tools/inspection.py::_resolve_browser_artifact_dir
-func TestBrowserCLIArtifactDirTrimsStoragePath(t *testing.T) {
-	env := func(name string) string {
-		switch name {
-		case "HIVE_STORAGE_PATH":
-			return "  /tmp/hive-store  "
-		case "HIVE_HOME":
-			return "/tmp/hive-home"
-		}
-		return ""
+func TestBrowserCLIArtifactDirPreservesStoragePath(t *testing.T) {
+	cases := []struct {
+		name   string
+		values map[string]string
+		want   string
+	}{
+		{
+			name:   "unset falls back to hive home",
+			values: map[string]string{"HIVE_HOME": "/tmp/hive-home"},
+			want:   filepath.Join("/tmp/hive-home", "tool-artifacts"),
+		},
+		{
+			name:   "empty falls back",
+			values: map[string]string{"HIVE_STORAGE_PATH": "", "HIVE_HOME": "/tmp/hive-home"},
+			want:   filepath.Join("/tmp/hive-home", "tool-artifacts"),
+		},
+		{
+			name:   "absolute storage wins",
+			values: map[string]string{"HIVE_STORAGE_PATH": "/tmp/hive-store", "HIVE_HOME": "/tmp/hive-home"},
+			want:   filepath.Join("/tmp/hive-store", "data"),
+		},
+		{
+			name:   "padded storage is not trimmed",
+			values: map[string]string{"HIVE_STORAGE_PATH": "  /tmp/hive-store  ", "HIVE_HOME": "/tmp/hive-home"},
+			want:   filepath.Join("  /tmp/hive-store  ", "data"),
+		},
+		{
+			name:   "whitespace-only storage is truthy",
+			values: map[string]string{"HIVE_STORAGE_PATH": "   ", "HIVE_HOME": "/tmp/hive-home"},
+			want:   filepath.Join("   ", "data"),
+		},
+		{
+			name:   "tilde storage is not expanded",
+			values: map[string]string{"HIVE_STORAGE_PATH": "~/sessions"},
+			want:   filepath.Join("~/sessions", "data"),
+		},
 	}
-	if got, want := browserCLIArtifactDir(env), filepath.Join("/tmp/hive-store", "data"); got != want {
-		t.Fatalf("browserCLIArtifactDir = %q, want %q", got, want)
-	}
-
-	tilde := func(name string) string {
-		if name == "HIVE_STORAGE_PATH" {
-			return "~/sessions"
-		}
-		return ""
-	}
-	if got, want := browserCLIArtifactDir(tilde), filepath.Join("~/sessions", "data"); got != want {
-		t.Fatalf("browserCLIArtifactDir tilde = %q, want %q (no expansion at this site)", got, want)
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
+			env := func(name string) string { return testCase.values[name] }
+			if got := browserCLIArtifactDir(env); got != testCase.want {
+				t.Fatalf("browserCLIArtifactDir = %q, want %q", got, testCase.want)
+			}
+		})
 	}
 }
