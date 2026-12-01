@@ -7,6 +7,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import re
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -41,6 +42,34 @@ def build_gates() -> list[tuple[str, datetime, str]]:
         day = datetime.strptime(dates[name], "%Y-%m-%d").replace(hour=23, minute=59)
         out.append((name, day, desc))
     return out
+
+
+def latest_built() -> tuple[datetime, str] | None:
+    path = ROOT / "dist" / "slots" / "cadence.json"
+    try:
+        slot = json.loads(path.read_text()).get("last_slot", "")
+        if not slot:
+            return None
+        return datetime.strptime(slot, "%Y%m%d-%H"), slot
+    except Exception:
+        return None
+
+
+def current_version() -> str:
+    path = ROOT / "go-hive" / "internal" / "version" / "version.go"
+    try:
+        m = re.search(r'const Version = "([^"]+)"', path.read_text())
+        return m.group(1) if m else "1.0.27-go.1"
+    except Exception:
+        return "1.0.27-go.1"
+
+
+def built_size_mb(slot: str) -> str:
+    path = ROOT / "dist" / "slots" / slot / "manifest.json"
+    try:
+        return f"{int(json.loads(path.read_text()).get('bytes', 0)) / 1e6:.1f}"
+    except Exception:
+        return "?"
 
 
 GATES = build_gates()
@@ -84,6 +113,11 @@ def slots_between(start: datetime, end: datetime) -> list[datetime]:
 def build() -> str:
     all_slots = slots_between(START, GATES[-1][1])
     gate_slots = {name: slots_between(START, when) for name, when, _ in GATES}
+    last = latest_built()
+    next_slot = (last[0] + timedelta(hours=2)) if last else START
+    last_slot = last[1] if last else "—"
+    version = current_version()
+    size = built_size_mb(last_slot) if last else "?"
 
     total = len(all_slots)
     rows = []
@@ -124,9 +158,9 @@ def build() -> str:
   <h1>每 2 小时一个版：<span>倒排排期</span></h1>
   <p class="lede">从 {START:%Y-%m-%d %H:%M} 起，每天 00/02/04/06/08/10/12/14/16/18/20/22 共 12 个 slot，每个 slot 产出一个可运行的主机版（四二进制 + manifest + sha256），产物保留最近 6 个；六个平台完整归档仍由门槛控制。节奏由 <code>release_cadence_loop.sh</code> 自动触发（launchd <code>com.hive.cadence</code> 托管，进程死亡自动拉起），<code>watchdog_report.sh</code> 在最近 slot 超过 2h20m 未更新时主动告警；每个成功 slot 由 <code>slot_publish_loop.sh</code>（<code>com.hive.publish</code>）自动发布 mirror；每次出 slot 后自动对上一 slot 跑升级兼容检查，失败即告警。</p>
   <div class="meta">
-    <span>下一 slot：<b>2026-12-02 00:00</b></span>
+    <span>下一 slot：<b>{next_slot:%Y-%m-%d %H:%M}</b></span>
     <span>到 G3 总 slots：<b>{total}</b></span>
-    <span>已产出：<b>20261201-22</b>（<code>1.0.27-go.1+build.2026120122</code>，71.1MB）</span>
+    <span>已产出：<b>{last_slot}</b>（<code>{version}+build.{last_slot.replace('-', '') if last else '—'}</code>，{size}MB）</span>
     <span>台账：<code>go_hive/dist/slots/cadence.json</code></span>
   </div>
 </header>
