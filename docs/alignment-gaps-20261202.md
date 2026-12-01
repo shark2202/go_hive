@@ -1,0 +1,43 @@
+# go_hive ↔ Hive 未对齐项登记（2026-12-02）
+
+> 代码点：`3c5f6cd57`（2026-12-02 00:38）
+> 性质：未对齐项登记，不是等价证明。数字以生成物为准：`contracts/invariants.json`、`contracts/module-inventory.json`、`docs/coverage-registry.json`、`contracts/{api-routes,tool-definitions,env-vars,config-keys}.json`、`docs/consistency-matrix.json`。
+> 结论：**不是完全对齐**。数据迁移在 G2 验收矩阵内通过；CLI/API 主路径基本对齐；静态结构、行为等价、CFG/DFG 未成立或未证明。G1/G2 于 2026-11-23 验收，G3 两项外部未完成。
+
+## P1 — 真实可观察差异（需要修/查）
+
+| ID | 差异 | 当前证据 | owner | 验收 |
+|---|---|---|---|---|
+| P1-STATS | `GET /api/sessions/{id}/stats`：Python 非空 stats，Go `{}` | `api_parity.py` 17/18；Python keys `active_workers/adaptive_tool_budget/colony_id/event_bus/running/total_workers`，Go `[]`。两侧 handler 在无 colony 时都返回 `{}`：Python `routes_sessions.py:1195`，Go `routes_session_detail.go handleSessionStats`。差异指向会话/colony 附着不对称，不是 stats handler 单点 | lane/stats-colony | 同会话流程下 Go stats 非空且字段/语义与 Python 一致；回归测试 |
+| P1-SSE | SSE 事件集合不同：Python 有 `client_reasoning`/`llm_reasoning_delta`，Go 未观测到；Go 有 `execution_started`/`execution_completed`/`node_loop_completed` | `api_parity.py` flow FAIL；Go **已有** emitter：`internal/eventbus/emit.go:187/284`、`internal/llm/stream_openai.go:549-556`。不是“无 emitter”，是 provider/流式路径/时序未触发 | lane/sse-reasoning | mock reasoning_content 流下两侧事件均达 SSE；真实 provider 差异有登记 |
+| P1-CHANNELS | `channels.<name>.enabled` 为 `go_partial` | Go 需显式 `command`/`entry_point`；Python 自动绑定同名已安装 `hive.channels` entry point；仅写 section 名时 Go 报 failed | 待派 | 自动发现语义对齐或登记为永久差异 |
+| P1-PHASE | `phase_gates.port_ungated = 24`，`missing = 1` | `docs/coverage-registry.json`；工具按阶段可见性/门控语义不完全一致 | 待派 | 24 条逐条门控或登记；missing 1 补证 |
+| P1-ENV | 5 个 env `parse_differs` + 1 个 default+parse；6 个 Python-only | `HIVE_MAX_ITER`、`HIVE_BRIDGE_PORT`、`HIVE_DESKTOP_MODE`、`HIVE_STORAGE_PATH`、`HIVE_PAST_RECALL_TIMEOUT`；Python-only 全为 `HIVE_GCU_MEMTRACE*` | 待派 | 每变量双侧差分用例 diff 0 或登记 |
+| P1-CONFIG | 4 个 Go-only MCP 键、1 个 unread、1 个 go_partial | `mcp.enabled`、`mcp.namespace`、`mcp.timeout_seconds`、`mcp.servers`；`created_at` write-only；`channels.<name>.enabled` partial | 待派 | 保留/移植/登记逐项决定；契约同步 |
+| P1-API | Go 多 5 条路由 + 1 条 alias | `POST /api/mcp/reload`、`GET/DELETE /api/sessions/{id}/reminders`、`POST /api/skills/reload`、`DELETE /api/sessions/{first}/{second}`；alias 服务 `DELETE /api/sessions/history/{id}` | 已登记 | 有效缺失 0；扩展保持登记 |
+
+## P2 — 结构性/账本残余（已登记，但不是 ported）
+
+| ID | 残余 | 数量/分类 |
+|---|---|---|
+| P2-C12 | C12 模块 partial / residual | 273 = 242 ported / 21 partial / 10 out_of_scope；residual 31 = graph_era 15 / surface_reexport 7 / dead 6 / reference_no_op 3；**true_gap 0** |
+| P2-EVT | 事件 emitter 缺失 | 11 条，**product 0**：`credentials_required`(reference_unreachable)、`execution_resurrected`、`goal_achieved`、`missed_triggers`、`session_snapshot`、`state_conflict`、`stream_started`、`stream_stopped`、`task_list_reattach_mismatch`、`task_list_reset`、`trigger_available` |
+| P2-FE | 前端 handler 缺失 | 2 条，**product 0**：`execution_resurrected`(out_of_scope)、`tool_call_replay_detected`(frontend_noop) |
+| P2-STORE | 存储格式/权限/未跑残余 | SC-02 JSON 排版、SC-03 时间戳渲染、SC-04 权限宽严（Go 更严）、SC-05 `provider_id` null vs `""`、SC-06 部分 sidecar 未 API 级双跑、SC-07 Go scaffold 附加目录 |
+| P2-STRUCT | 包级结构 | 25 个 Python 包仅 `llm` 判 aligned；`orchestrator` missing；6 struct_only；16 partial 类；package-parity `--check` 当前 rc=1（integration-surface digest/count stale） |
+
+## P3 — 未验证面（不能据此宣称一致）
+
+| ID | 未验证面 | 说明 |
+|---|---|---|
+| P3-CFG | CFG/DFG | `contracts/` 无图产物、无判定标准；架构图仅 Go 单侧。 |
+| P3-BEHAV | 行为等价 | `api_parity` 仅 18/222 端点；SSE 帧级 golden 未跑；P0 34 条差分用例多未执行 unit/e2e；一致性矩阵 behavior 轴不重放执行。 |
+| P3-INTEG | 集成面 | 91 个第三方集成无凭据；真实第三方 MCP server 未全面验证。 |
+| P3-MIGRATE | 迁移范围 | G2 代码点 `42f2b932`（11-23）；11-30 lane 树复跑 v1/v2/rollback；当前 HEAD 未正式 G2 再验收；fake fixture 凭据；Windows 未实机。 |
+| P3-G3 | G3 外部 | `windows-real`、`actions-release` 未完成（截止 2026-12-18，只提前不延后）。 |
+
+## 判定口径
+
+- 「已登记」不等于「已对齐」；它只表示差异被看见并有 owner/验收条件。
+- 「门禁绿」不等于「行为等价」；`make ci` / parity / C12 PASS 只证明账本与契约门禁自洽。
+- 「G1/G2 验收」不等于「所有用户无条件无损迁移」；验收有代码点、fixture 与外部依赖边界。
