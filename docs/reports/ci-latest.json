@@ -1,9 +1,9 @@
 {
- "wave": 149,
- "at": "2026-12-01 22:23",
- "head": "5c5ab8844",
+ "wave": 150,
+ "at": "2026-12-01 23:31",
+ "head": "65588c363",
  "ci": 0,
  "qc": -1,
- "publish": -1,
- "note": "full make ci RC=0 after routesexecution extraction and anchor refresh; 7061/7061 tests; parity refs 8043/0; staticcheck 365 new0; deadcode 427 new0; gosec 772 new0; compat 13/13 incl C11 PASS; C12 242/21/10/0 residual31; consistency 322/34/0; arch-check PASS; gofumpt SKIP; e2e not run; QC/publish pending"
+ "publish": 0,
+ "note": "full make ci RC=0 at code point 00cd619a2 (HEAD 65588c363 adds docs/scripts only); 7061 tests; parity refs 8043/0; staticcheck 365 new0; deadcode 427 new0; gosec 772 new0; compat 13/13 incl C11 PASS; C12 242/21/10/0 residual31; consistency 322/34/0; C13 PASS; arch-check PASS; gofumpt SKIP; e2e not run; QC pending"
 }
