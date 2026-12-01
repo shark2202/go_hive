@@ -36,8 +36,8 @@
 
 - park 时挂 `pending_colony_pivot`：`internal/server/chat_colony_dispatch.go:35-42`
 - accept 路由查 `HasPendingColonyPivot()`：`internal/server/routes_session_colony.go:218`
-- colony 相位无 pending pivot → 409：`internal/cli/loader_colony_fork.go:53-63`
-- 源 queen executor 不在 / 正在初始化 → 503：`internal/cli/colony_pivot_lean.go:161` `validateSiblingSourceQueen`
+- colony 相位无 pending pivot → 409：`internal/cli/colonyfork/loader_fork.go:53-63`
+- 源 queen executor 不在 / 正在初始化 → 503：`internal/cli/colonyfork/pivot_lean.go:161` `validateSiblingSourceQueen`
 - 新建成功置 `ForkKickoffPending = true`：`colony_pivot_lean.go:134`
 
 ## 3. 为什么这么设计（代码注释给出的理由）
@@ -59,7 +59,7 @@ Go 对应实现 `internal/server/chat_colony_dispatch.go:20-31` `sinkColonyPivot
 但字段本身在 Go 是存在的，且被完整地设置与清除，只是**从未被读作否决条件**：
 
 - 定义：`internal/server/session.go:82-87`
-- 置 true：`internal/cli/colony_pivot_lean.go:134`、`internal/server/session_fork_handoff.go:209`
+- 置 true：`internal/cli/colonyfork/pivot_lean.go:134`、`internal/server/session_fork_handoff.go:209`
 - 置 false：`internal/server/chat_routes.go:98-99`、`internal/server/adapters_channels.go:143`
 - 读作门禁：**无**
 

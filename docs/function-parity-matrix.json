@@ -8,11 +8,11 @@
   },
   "totals": {
     "python_functions": 3501,
-    "go_functions": 11095,
+    "go_functions": 11105,
     "python_matched": 2034,
-    "go_matched": 2084,
+    "go_matched": 2086,
     "python_only": 1467,
-    "go_only": 9011,
+    "go_only": 9019,
     "python_coverage_pct": 58.1,
     "go_coverage_pct": 18.8,
     "python_parse_errors": 0
@@ -1120,17 +1120,17 @@
         }
       ],
       "python_functions": 702,
-      "go_functions": 2029,
+      "go_functions": 2039,
       "python_matched": 497,
-      "go_matched": 543,
+      "go_matched": 545,
       "python_annotation_matches": 306,
       "python_name_matches": 191,
-      "go_annotation_matches": 356,
-      "go_name_matches": 197,
+      "go_annotation_matches": 357,
+      "go_name_matches": 199,
       "python_only": 205,
-      "go_only": 1486,
+      "go_only": 1494,
       "python_coverage_pct": 70.8,
-      "go_coverage_pct": 26.8,
+      "go_coverage_pct": 26.7,
       "python_only_sample": [
         "ChannelHost._on_session_live",
         "ClaudeCodeQueens._pool",
@@ -128661,794 +128661,6 @@
       "side": "go",
       "package": "server",
       "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "QueenRouteDeps.queensDir",
-      "line": 73,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "_queens_dir",
-          "line": 91
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "QueenRouteDeps.now",
-      "line": 77,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/queen_mail.py",
-          "qualname": "_now",
-          "line": 448
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "QueenRouteDeps.schedulePush",
-      "line": 84,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "QueenRouteDeps.memoryDir",
-      "line": 90,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "QueenRouteDeps.defaultModel",
-      "line": 97,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "queenProfileError",
-      "line": 106,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "queenNotFound",
-      "line": 115,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "queenLoadProfile",
-      "line": 121,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "handleQueenListProfiles",
-      "line": 130,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "handle_list_profiles",
-          "line": 122
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "handle_list_profiles"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "handleQueenListRemoved",
-      "line": 140,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "handle_list_removed",
-          "line": 129
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "handle_list_removed"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "queenSetRemoved",
-      "line": 149,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "_set_removed",
-          "line": 144
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "_set_removed"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "setQueenRemoved",
-      "line": 161,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": [
-        {
-          "file": "core/framework/agents/queen/queen_profiles.py",
-          "symbol": "set_queen_removed"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "queenAtomicWrite",
-      "line": 203,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "handleQueenCreate",
-      "line": 229,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "handle_create_queen",
-          "line": 152
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "handle_create_queen"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "createQueenProfile",
-      "line": 253,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": [
-        {
-          "file": "core/framework/agents/queen/queen_profiles.py",
-          "symbol": "create_queen_profile"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "slugifyQueenID",
-      "line": 298,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": [
-        {
-          "file": "core/framework/agents/queen/queen_profiles.py",
-          "symbol": "_slugify_queen_id"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "fnv32",
-      "line": 312,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "transformQueenProfileForAPI",
-      "line": 322,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "_transform_profile_for_api",
-          "line": 181
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "_transform_profile_for_api"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "reverseTransformQueenProfile",
-      "line": 374,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "_reverse_transform_for_yaml",
-          "line": 330
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "_reverse_transform_for_yaml"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "handleQueenGetProfile",
-      "line": 403,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "handle_get_profile",
-          "line": 231
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "handle_get_profile"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "handleQueenUpdateProfile",
-      "line": 418,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "handle_update_profile",
-          "line": 389
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "handle_update_profile"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "updateQueenProfile",
-      "line": 445,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": [
-        {
-          "file": "core/framework/agents/queen/queen_profiles.py",
-          "symbol": "update_queen_profile"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "writeQueenProfileYAML",
-      "line": 467,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "marshalQueenYAML",
-      "line": 477,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "tidyProfileValue",
-      "line": 491,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": [
-        {
-          "file": "core/framework/agents/queen/queen_profiles.py",
-          "symbol": "_tidy"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "handleQueenGetLLM",
-      "line": 519,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "handle_get_queen_llm",
-          "line": 244
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "handle_get_queen_llm"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "handleQueenPutLLM",
-      "line": 542,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "handle_put_queen_llm",
-          "line": 265
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "handle_put_queen_llm"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "applyQueenModelSection",
-      "line": 652,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/queen_models.py",
-          "qualname": "apply",
-          "line": 55
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/queen_models.py",
-          "symbol": "apply"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "queenPersonaView",
-      "line": 690,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "_persona_view",
-          "line": 414
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "_persona_view"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "queenPersonaProblem",
-      "line": 701,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "_persona_problem",
-          "line": 420
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "_persona_problem"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "handleQueenGetPersona",
-      "line": 753,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "handle_get_persona",
-          "line": 445
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "handle_get_persona"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "handleQueenPutPersona",
-      "line": 764,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "handle_put_persona",
-          "line": 455
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "handle_put_persona"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "replaceQueenPersona",
-      "line": 798,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": [
-        {
-          "file": "core/framework/agents/queen/queen_profiles.py",
-          "symbol": "replace_queen_persona"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "pruneQueenSnapshots",
-      "line": 846,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "parseQueenYAML",
-      "line": 860,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "handleQueenOverview",
-      "line": 876,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "handle_get_overview",
-          "line": 485
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "handle_get_overview"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "queenLocalISOMinutes",
-      "line": 943,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "handleQueenInitializePreferences",
-      "line": 950,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "handle_initialize_preferences",
-          "line": 522
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "handle_initialize_preferences"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "queenDecodeObject",
-      "line": 1008,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "queenStr",
-      "line": 1026,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "mapString",
-      "line": 1036,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "queenValidateProviderKey",
-      "line": 1048,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_config.py",
-          "qualname": "_validate_provider_key",
-          "line": 342
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_config.py",
-          "symbol": "_validate_provider_key"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_queens.go",
-      "qualname": "RegisterQueenRoutes",
-      "line": 1061,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queens.py",
-          "qualname": "register_routes",
-          "line": 1038
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_queens.py",
-          "symbol": "register_routes"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_queens_avatar.go",
       "qualname": "queenAvatarExt",
       "line": 26,
@@ -129731,6 +128943,181 @@
       "parity_targets": [
         {
           "file": "core/framework/server/queen_mail.py",
+          "symbol": "register_routes"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routes_queens_registration.go",
+      "qualname": "QueenRouteDeps.queensDir",
+      "line": 60,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_queens_dir",
+          "line": 91
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routes_queens_registration.go",
+      "qualname": "QueenRouteDeps.schedulePush",
+      "line": 64,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routes_queens_registration.go",
+      "qualname": "queenProfileError",
+      "line": 73,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routes_queens_registration.go",
+      "qualname": "queenNotFound",
+      "line": 77,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routes_queens_registration.go",
+      "qualname": "queenLoadProfile",
+      "line": 81,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routes_queens_registration.go",
+      "qualname": "queenAtomicWrite",
+      "line": 85,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routes_queens_registration.go",
+      "qualname": "writeQueenProfileYAML",
+      "line": 89,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routes_queens_registration.go",
+      "qualname": "queenStr",
+      "line": 95,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routes_queens_registration.go",
+      "qualname": "applyQueenModelSection",
+      "line": 106,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/queen_models.py",
+          "qualname": "apply",
+          "line": 55
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/queen_models.py",
+          "symbol": "apply"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routes_queens_registration.go",
+      "qualname": "queenValidateProviderKey",
+      "line": 138,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_config.py",
+          "qualname": "_validate_provider_key",
+          "line": 342
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_config.py",
+          "symbol": "_validate_provider_key"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routes_queens_registration.go",
+      "qualname": "RegisterQueenRoutes",
+      "line": 153,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "register_routes",
+          "line": 1038
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
           "symbol": "register_routes"
         }
       ]
@@ -134049,6 +133436,848 @@
       "match": null,
       "matches": [],
       "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "Deps.queensDir",
+      "line": 75,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_queens_dir",
+          "line": 91
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "Deps.now",
+      "line": 79,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/queen_mail.py",
+          "qualname": "_now",
+          "line": 448
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "Deps.schedulePush",
+      "line": 86,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "Deps.memoryDir",
+      "line": 92,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "Deps.defaultModel",
+      "line": 99,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "Deps.writeConfig",
+      "line": 106,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "ProfileError",
+      "line": 115,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "NotFound",
+      "line": 125,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "LoadProfile",
+      "line": 131,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "handleQueenListProfiles",
+      "line": 140,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "handle_list_profiles",
+          "line": 122
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "handle_list_profiles"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "handleQueenListRemoved",
+      "line": 150,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "handle_list_removed",
+          "line": 129
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "handle_list_removed"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "queenSetRemoved",
+      "line": 159,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "_set_removed",
+          "line": 144
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "_set_removed"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "setQueenRemoved",
+      "line": 171,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": [
+        {
+          "file": "core/framework/agents/queen/queen_profiles.py",
+          "symbol": "set_queen_removed"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "AtomicWrite",
+      "line": 213,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "handleQueenCreate",
+      "line": 239,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "handle_create_queen",
+          "line": 152
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "handle_create_queen"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "createQueenProfile",
+      "line": 263,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": [
+        {
+          "file": "core/framework/agents/queen/queen_profiles.py",
+          "symbol": "create_queen_profile"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "slugifyQueenID",
+      "line": 308,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": [
+        {
+          "file": "core/framework/agents/queen/queen_profiles.py",
+          "symbol": "_slugify_queen_id"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "fnv32",
+      "line": 322,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "transformQueenProfileForAPI",
+      "line": 332,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "_transform_profile_for_api",
+          "line": 181
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "_transform_profile_for_api"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "reverseTransformQueenProfile",
+      "line": 384,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "_reverse_transform_for_yaml",
+          "line": 330
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "_reverse_transform_for_yaml"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "handleQueenGetProfile",
+      "line": 413,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "handle_get_profile",
+          "line": 231
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "handle_get_profile"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "handleQueenUpdateProfile",
+      "line": 428,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "handle_update_profile",
+          "line": 389
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "handle_update_profile"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "updateQueenProfile",
+      "line": 455,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": [
+        {
+          "file": "core/framework/agents/queen/queen_profiles.py",
+          "symbol": "update_queen_profile"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "WriteProfileYAML",
+      "line": 479,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "marshalQueenYAML",
+      "line": 489,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "tidyProfileValue",
+      "line": 503,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": [
+        {
+          "file": "core/framework/agents/queen/queen_profiles.py",
+          "symbol": "_tidy"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "handleQueenGetLLM",
+      "line": 531,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "handle_get_queen_llm",
+          "line": 244
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "handle_get_queen_llm"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "handleQueenPutLLM",
+      "line": 554,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "handle_put_queen_llm",
+          "line": 265
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "handle_put_queen_llm"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "queenPersonaView",
+      "line": 664,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "_persona_view",
+          "line": 414
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "_persona_view"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "queenPersonaProblem",
+      "line": 675,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "_persona_problem",
+          "line": 420
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "_persona_problem"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "handleQueenGetPersona",
+      "line": 727,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "handle_get_persona",
+          "line": 445
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "handle_get_persona"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "handleQueenPutPersona",
+      "line": 738,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "handle_put_persona",
+          "line": 455
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "handle_put_persona"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "replaceQueenPersona",
+      "line": 772,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": [
+        {
+          "file": "core/framework/agents/queen/queen_profiles.py",
+          "symbol": "replace_queen_persona"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "pruneQueenSnapshots",
+      "line": 820,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "parseQueenYAML",
+      "line": 834,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "handleQueenOverview",
+      "line": 850,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "handle_get_overview",
+          "line": 485
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "handle_get_overview"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "queenLocalISOMinutes",
+      "line": 917,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "handleQueenInitializePreferences",
+      "line": 924,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "handle_initialize_preferences",
+          "line": 522
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "handle_initialize_preferences"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "DecodeObject",
+      "line": 984,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "Str",
+      "line": 1002,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "mapString",
+      "line": 1012,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesqueens",
+      "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+      "qualname": "RegisterRoutes",
+      "line": 1022,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queens.py",
+          "qualname": "register_routes",
+          "line": 1038
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "register_routes",
+          "line": 1559
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colony_tools.py",
+          "qualname": "register_routes",
+          "line": 361
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_config.py",
+          "qualname": "register_routes",
+          "line": 1477
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_events.py",
+          "qualname": "register_routes",
+          "line": 601
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "register_routes",
+          "line": 2335
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_logs.py",
+          "qualname": "register_routes",
+          "line": 31
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_maintenance.py",
+          "qualname": "register_routes",
+          "line": 100
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "register_routes",
+          "line": 301
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_memories.py",
+          "qualname": "register_routes",
+          "line": 327
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_messages.py",
+          "qualname": "register_routes",
+          "line": 86
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "register_routes",
+          "line": 421
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_prompts.py",
+          "qualname": "register_routes",
+          "line": 166
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_sentinel.py",
+          "qualname": "register_routes",
+          "line": 242
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_soul.py",
+          "qualname": "register_routes",
+          "line": 207
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_workers.py",
+          "qualname": "register_routes",
+          "line": 418
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_queens.py",
+          "symbol": "register_routes"
+        }
+      ]
     },
     {
       "side": "go",
@@ -142831,16 +143060,16 @@
         {
           "package": "server",
           "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
-          "qualname": "QueenRouteDeps.now",
-          "line": 77
-        },
-        {
-          "package": "server",
-          "go_package": "server",
           "file": "go_hive/go-hive/internal/server/routes_workers.go",
           "qualname": "WorkerRouteDeps.now",
           "line": 76
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "Deps.now",
+          "line": 79
         }
       ]
     },
@@ -143057,9 +143286,9 @@
         {
           "package": "server",
           "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "file": "go_hive/go-hive/internal/server/routes_queens_registration.go",
           "qualname": "applyQueenModelSection",
-          "line": 652
+          "line": 106
         }
       ]
     },
@@ -143344,9 +143573,9 @@
         {
           "package": "server",
           "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "file": "go_hive/go-hive/internal/server/routes_queens_registration.go",
           "qualname": "QueenRouteDeps.queensDir",
-          "line": 73
+          "line": 60
         },
         {
           "package": "server",
@@ -143361,6 +143590,13 @@
           "file": "go_hive/go-hive/internal/server/routes_soul_probe.go",
           "qualname": "SoulProbeRoutes.queensDir",
           "line": 46
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "Deps.queensDir",
+          "line": 75
         }
       ]
     },
@@ -143968,6 +144204,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "RegisterRoutes",
+          "line": 1022
+        },
+        {
+          "package": "server",
           "go_package": "server/routesskills",
           "file": "go_hive/go-hive/internal/server/routesskills/routes_skills.go",
           "qualname": "RegisterRoutes",
@@ -144092,6 +144335,13 @@
           "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
           "qualname": "RegisterRoutes",
           "line": 90
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "RegisterRoutes",
+          "line": 1022
         },
         {
           "package": "server",
@@ -145223,9 +145473,9 @@
         {
           "package": "server",
           "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "file": "go_hive/go-hive/internal/server/routes_queens_registration.go",
           "qualname": "queenValidateProviderKey",
-          "line": 1048
+          "line": 138
         }
       ]
     },
@@ -145908,6 +146158,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "RegisterRoutes",
+          "line": 1022
+        },
+        {
+          "package": "server",
           "go_package": "server/routesskills",
           "file": "go_hive/go-hive/internal/server/routesskills/routes_skills.go",
           "qualname": "RegisterRoutes",
@@ -146433,6 +146690,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "RegisterRoutes",
+          "line": 1022
+        },
+        {
+          "package": "server",
           "go_package": "server/routesskills",
           "file": "go_hive/go-hive/internal/server/routesskills/routes_skills.go",
           "qualname": "RegisterRoutes",
@@ -146839,6 +147103,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "RegisterRoutes",
+          "line": 1022
+        },
+        {
+          "package": "server",
           "go_package": "server/routesskills",
           "file": "go_hive/go-hive/internal/server/routesskills/routes_skills.go",
           "qualname": "RegisterRoutes",
@@ -146893,6 +147164,13 @@
           "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
           "qualname": "RegisterRoutes",
           "line": 90
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "RegisterRoutes",
+          "line": 1022
         },
         {
           "package": "server",
@@ -146968,6 +147246,13 @@
           "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
           "qualname": "RegisterRoutes",
           "line": 90
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "RegisterRoutes",
+          "line": 1022
         },
         {
           "package": "server",
@@ -147210,6 +147495,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "RegisterRoutes",
+          "line": 1022
+        },
+        {
+          "package": "server",
           "go_package": "server/routesskills",
           "file": "go_hive/go-hive/internal/server/routesskills/routes_skills.go",
           "qualname": "RegisterRoutes",
@@ -147449,6 +147741,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "RegisterRoutes",
+          "line": 1022
+        },
+        {
+          "package": "server",
           "go_package": "server/routesskills",
           "file": "go_hive/go-hive/internal/server/routesskills/routes_skills.go",
           "qualname": "RegisterRoutes",
@@ -147521,6 +147820,13 @@
           "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
           "qualname": "RegisterRoutes",
           "line": 90
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "RegisterRoutes",
+          "line": 1022
         },
         {
           "package": "server",
@@ -147807,6 +148113,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "RegisterRoutes",
+          "line": 1022
+        },
+        {
+          "package": "server",
           "go_package": "server/routesskills",
           "file": "go_hive/go-hive/internal/server/routesskills/routes_skills.go",
           "qualname": "RegisterRoutes",
@@ -147953,6 +148266,13 @@
           "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
           "qualname": "RegisterRoutes",
           "line": 90
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "RegisterRoutes",
+          "line": 1022
         },
         {
           "package": "server",
@@ -148235,10 +148555,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "handleQueenListProfiles",
-          "line": 130
+          "line": 140
         }
       ]
     },
@@ -148253,10 +148573,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "handleQueenListRemoved",
-          "line": 140
+          "line": 150
         }
       ]
     },
@@ -148291,10 +148611,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "queenSetRemoved",
-          "line": 149
+          "line": 159
         }
       ]
     },
@@ -148309,10 +148629,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "handleQueenCreate",
-          "line": 229
+          "line": 239
         }
       ]
     },
@@ -148327,10 +148647,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "transformQueenProfileForAPI",
-          "line": 322
+          "line": 332
         }
       ]
     },
@@ -148345,10 +148665,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "handleQueenGetProfile",
-          "line": 403
+          "line": 413
         }
       ]
     },
@@ -148363,10 +148683,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "handleQueenGetLLM",
-          "line": 519
+          "line": 531
         }
       ]
     },
@@ -148381,10 +148701,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "handleQueenPutLLM",
-          "line": 542
+          "line": 554
         }
       ]
     },
@@ -148409,10 +148729,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "reverseTransformQueenProfile",
-          "line": 374
+          "line": 384
         }
       ]
     },
@@ -148452,10 +148772,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "handleQueenUpdateProfile",
-          "line": 418
+          "line": 428
         }
       ]
     },
@@ -148470,10 +148790,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "queenPersonaView",
-          "line": 690
+          "line": 664
         }
       ]
     },
@@ -148488,10 +148808,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "queenPersonaProblem",
-          "line": 701
+          "line": 675
         }
       ]
     },
@@ -148506,10 +148826,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "handleQueenGetPersona",
-          "line": 753
+          "line": 727
         }
       ]
     },
@@ -148524,10 +148844,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "handleQueenPutPersona",
-          "line": 764
+          "line": 738
         }
       ]
     },
@@ -148542,10 +148862,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "handleQueenOverview",
-          "line": 876
+          "line": 850
         }
       ]
     },
@@ -148560,10 +148880,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "handleQueenInitializePreferences",
-          "line": 950
+          "line": 924
         }
       ]
     },
@@ -148694,9 +149014,16 @@
         {
           "package": "server",
           "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_queens.go",
+          "file": "go_hive/go-hive/internal/server/routes_queens_registration.go",
           "qualname": "RegisterQueenRoutes",
-          "line": 1061
+          "line": 153
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "RegisterRoutes",
+          "line": 1022
         }
       ]
     },
@@ -148901,6 +149228,13 @@
           "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
           "qualname": "RegisterRoutes",
           "line": 90
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "RegisterRoutes",
+          "line": 1022
         },
         {
           "package": "server",
@@ -150502,6 +150836,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "RegisterRoutes",
+          "line": 1022
+        },
+        {
+          "package": "server",
           "go_package": "server/routesskills",
           "file": "go_hive/go-hive/internal/server/routesskills/routes_skills.go",
           "qualname": "RegisterRoutes",
@@ -150758,6 +151099,13 @@
           "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
           "qualname": "RegisterRoutes",
           "line": 90
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesqueens",
+          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+          "qualname": "RegisterRoutes",
+          "line": 1022
         },
         {
           "package": "server",

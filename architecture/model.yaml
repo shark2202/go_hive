@@ -135,6 +135,10 @@ packages:
     layer: transport
     responsibility: "Skills 路由子包：per-queen 技能 CRUD/body/rename/reload、聚合技能库、上传与安装审批；通过 Deps 回调注入 live session，不依赖父 server 包。"
     stability: stable
+  - package: internal/server/routescoloniesimport
+    layer: transport
+    responsibility: "Colony 导入路由子包：一次性 multipart 上传、分片上传生命周期（init/chunk/status/finalize/cancel）与 tar 安全解包（单根/多根布局）；通过 Deps 注入 home、staging/限额/时钟，不依赖父 server 包。"
+    stability: stable
   - package: internal/server/routesqueens
     layer: transport
     responsibility: "Queen 档案路由子包：profiles/create/remove/restore、profile/persona/llm/overview 与 initialize-preferences；通过 Deps 回调注入 live session、配置写入与身份刷新，不依赖父 server 包。"

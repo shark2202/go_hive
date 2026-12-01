@@ -89,7 +89,7 @@ worker.json / profiles  →   Worker 状态对象               →  QUEUED → 
 
 <h3>谁写、谁读</h3>
 <div class="tablewrap"><table><tr><th></th><th>Python</th><th>Go</th></tr>
-<tr><td>写入</td><td><code>build_meta</code>（<code>agents/queen/worker_definition.py:292</code>）由 <code>fork_session_into_colony</code>（<code>server/routes_execution.py:1971</code>）调用；profile 在 <code>:1989</code> 物化</td><td><code>BuildMeta</code>（<code>internal/colony/worker_definition.go</code>）由 <code>writeColonyFromSession</code>（<code>internal/cli/colony_worker_definition.go:56</code>）调用</td></tr>
+<tr><td>写入</td><td><code>build_meta</code>（<code>agents/queen/worker_definition.py:292</code>）由 <code>fork_session_into_colony</code>（<code>server/routes_execution.py:1971</code>）调用；profile 在 <code>:1989</code> 物化</td><td><code>BuildMeta</code>（<code>internal/colony/worker_definition.go</code>）由 <code>writeColonyFromSession</code>（<code>internal/cli/colonyfork/worker_definition.go:56</code>）调用</td></tr>
 <tr><td>读取（运行期）</td><td><b>serve 路径不读</b>：<code>SessionManager._load_worker_core</code> 只绑定 colony / worker_path / triggers；<code>AgentLoader.load</code> 在 serve 中 0 调用点（source-audited），留给 SDK / 单 agent runner</td><td>colony host 启动时 <code>agents.LoadAgentSpec</code>（<code>internal/cli/loader_colony_host.go:61</code>）读取 <code>worker.json</code> → AgentSpec / Goal / 声明工具</td></tr></table></div>
 <p class="sub">Python serve 的 ColonyRuntime 由 <code>session_manager.py:1732-1784</code> 以合成 <code>colony_spec</code>（空 system prompt、工具=queen 工具）构造；worker 继承该运行期 spec。<code>worker.json</code> 仍是 colony 的持久定义，供独立 loader 与审计使用。Go 则把 <code>worker.json</code> 作为运行期 spec 的来源。</p>
 <div class="callout info">
@@ -211,7 +211,7 @@ worker.json / profiles  →   Worker 状态对象               →  QUEUED → 
 <h2><span class="num">07</span>代码地图</h2>
 <div class="tablewrap"><table><tr><th>环节</th><th>Python</th><th>Go</th></tr>
 <tr><td>worker.json 模板</td><td><code>agents/queen/worker_definition.py:292</code>（build_meta）</td><td><code>internal/colony/worker_definition.go</code>（BuildMeta）</td></tr>
-<tr><td>colony fork</td><td><code>server/routes_execution.py:1804+</code></td><td><code>internal/cli/colony_worker_definition.go:56</code></td></tr>
+<tr><td>colony fork</td><td><code>server/routes_execution.py:1804+</code></td><td><code>internal/cli/colonyfork/worker_definition.go:56</code></td></tr>
 <tr><td>运行期 spec</td><td><code>server/session_manager.py:1732-1784</code>（colony_spec）</td><td><code>internal/agents/agent_spec.go:123</code>（LoadAgentSpec）</td></tr>
 <tr><td>spawn / 构造</td><td><code>host/colony_runtime.py:2019</code>、<code>:1390</code></td><td><code>internal/colony/runtime.go:774</code>、<code>:452</code></td></tr>
 <tr><td>AgentContext</td><td><code>colony_runtime.py:1568</code></td><td><code>internal/colony/runtime.go:490</code></td></tr>

@@ -46,6 +46,12 @@ func pythonIntValue(value any) (int, bool) {
 	return routeutil.PyIntValue(value)
 }
 
+// pythonIntLoose is the lenient int() the execution and colony-import routes
+// read out of decoded JSON; routeutil owns the implementation.
+func pythonIntLoose(value any) (int64, bool) {
+	return routeutil.PyIntLoose(value)
+}
+
 func pyStr(value any) string {
 	return routeutil.PyStr(value)
 }

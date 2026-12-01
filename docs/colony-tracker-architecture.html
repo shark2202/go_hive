@@ -514,7 +514,7 @@ Worker ──upsert──► 业务行（done/undone，唯一事实源）       
         <tr><td><code>internal/colony/runtime.go:1098-1120</code></td><td><code>specForWorker</code> / <code>reportSchemaFor</code></td></tr>
         <tr><td><code>internal/colony/playbook_tools.go:796-814</code></td><td>playbook <code>schema</code> 进入 spawn spec</td></tr>
         <tr><td><code>internal/playbook/runner.go:321-365</code></td><td>receipt = report 的 <code>data</code></td></tr>
-        <tr><td><code>internal/cli/colony_pivot_lean.go:82</code></td><td>sibling colony 新建空 tracker</td></tr>
+        <tr><td><code>internal/cli/colonyfork/pivot_lean.go:82</code></td><td>sibling colony 新建空 tracker</td></tr>
         <tr><td><code>internal/server/routes_colonies.go:272-320</code></td><td>软删除 / purge 对 colony 目录（含 tracker）的处理</td></tr>
         <tr><td><code>internal/server/routes_colony_workers_data.go:89-170</code></td><td>UI 读取的 tracker 快照</td></tr>
         <tr><td><code>docs/key_concepts/coordination.md</code></td><td>tracker = 共享账本的概念说明</td></tr>

@@ -143,6 +143,41 @@ func PyIntValue(value any) (int, bool) {
 	return 0, false
 }
 
+// PyIntLoose mirrors the lenient int() calls the routes apply to decoded JSON
+// values: numeric strings (underscores stripped), floats (truncated) and
+// booleans are all accepted. PyIntValue keeps the strict isinstance(int)
+// semantics; this helper is for the fields upstream coerces with int(value).
+func PyIntLoose(value any) (int64, bool) {
+	switch typed := value.(type) {
+	case nil:
+		return 0, false
+	case bool:
+		if typed {
+			return 1, true
+		}
+		return 0, true
+	case json.Number:
+		text := typed.String()
+		if parsed, err := strconv.ParseInt(text, 10, 64); err == nil {
+			return parsed, true
+		}
+		if parsedFloat, err := strconv.ParseFloat(text, 64); err == nil {
+			return int64(parsedFloat), true
+		}
+		return 0, false
+	case float64:
+		return int64(typed), true
+	case string:
+		text := strings.TrimSpace(typed)
+		text = strings.ReplaceAll(text, "_", "")
+		if parsed, err := strconv.ParseInt(text, 10, 64); err == nil {
+			return parsed, true
+		}
+		return 0, false
+	}
+	return 0, false
+}
+
 // PyStr mirrors Python's str() over a JSON-decoded value: nil is "", bools are
 // True/False, floats keep a Python-style repr (an integral float gains ".0"),
 // and anything else falls back to %v.

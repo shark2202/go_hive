@@ -53,7 +53,7 @@
 
 `serve --colony` 的重启 resume 依赖 colony `metadata.json` 的 `queen_session_id`。Python 的 `fork_session_into_colony` 本来就写这个字段；Go 的 `writeColonyFromSession` 原先只写 `name/created_at/source_session_id/queen_name`，导致 fork 出来的殖民地在重启时**新铸 session**、旧 transcript 变成孤儿（Python 会沿用记录 id）。
 
-修复：`internal/cli/loader.go::CreateColonyFromSource` 在 session 创建成功后调用 `recordColonyQueenSessionID`（`internal/cli/colony_worker_definition.go`），把 `queen_session_id`（及缺失的 `queen_name`）写回 metadata；已有非空值不覆盖。单测 `TestCreateColonyFromSourceMarksSourceAndStartsOverseer` 增加断言。真实模型双跑验证：fork → 重启 `serve --colony` → 同一 session id live、chat 继续、worker 目录与 tracker 完好；两侧 `metadata_records_session / session_live_after_restart / resumed_reply` 全 true。
+修复：`internal/cli/loader.go::CreateColonyFromSource` 在 session 创建成功后调用 `recordColonyQueenSessionID`（`internal/cli/colonyfork/worker_definition.go`），把 `queen_session_id`（及缺失的 `queen_name`）写回 metadata；已有非空值不覆盖。单测 `TestCreateColonyFromSourceMarksSourceAndStartsOverseer` 增加断言。真实模型双跑验证：fork → 重启 `serve --colony` → 同一 session id live、chat 继续、worker 目录与 tracker 完好；两侧 `metadata_records_session / session_live_after_restart / resumed_reply` 全 true。
 
 ## 6. 其余实测差异（观察项）
 

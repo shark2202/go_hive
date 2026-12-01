@@ -78,7 +78,7 @@ ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{mar
 
 <h3>谁写、谁读</h3>
 <div class="tablewrap"><table><tr><th></th><th>Python</th><th>Go</th></tr>
-<tr><td>写入</td><td><code>build_meta</code>（<code>agents/queen/worker_definition.py:292</code>）← <code>fork_session_into_colony</code>（<code>server/routes_execution.py:1971</code>）；最小 colony bootstrap 写占位版本（<code>session_manager.py:342</code>）</td><td><code>BuildMeta</code>（<code>internal/colony/worker_definition.go</code>）← <code>writeColonyFromSession</code>（<code>internal/cli/colony_worker_definition.go:56</code>）；最小 bootstrap 同形（<code>routes_colonies.go::ensureMinimalColony</code>）</td></tr>
+<tr><td>写入</td><td><code>build_meta</code>（<code>agents/queen/worker_definition.py:292</code>）← <code>fork_session_into_colony</code>（<code>server/routes_execution.py:1971</code>）；最小 colony bootstrap 写占位版本（<code>session_manager.py:342</code>）</td><td><code>BuildMeta</code>（<code>internal/colony/worker_definition.go</code>）← <code>writeColonyFromSession</code>（<code>internal/cli/colonyfork/worker_definition.go:56</code>）；最小 bootstrap 同形（<code>routes_colonies.go::ensureMinimalColony</code>）</td></tr>
 <tr><td>读取</td><td><code>AgentLoader.load</code>（<code>loader/agent_loader.py:1290-1400</code>）：扫描目录下第一个 <code>*.json</code>（排除 agent/flowchart/triggers/configuration/metadata），读 name/system_prompt/tools/goal/loop_config/identity_prompt。serve 不调用它</td><td><code>agents.LoadAgentSpec</code>（<code>internal/agents/agent_spec.go:123</code>）：colony host 启动时读，JSON / YAML 均可</td></tr>
 <tr><td>运行期</td><td>serve 的 ColonyRuntime 用合成 <code>colony_spec</code>（<code>server/session_manager.py:1732-1784</code>），<b>不重读</b> worker.json</td><td>colony host 用 <code>worker.json</code> 的 AgentSpec / Goal / declared tools 作为运行期 spec</td></tr></table></div>
 
@@ -302,7 +302,7 @@ jq '.worker_profiles' ~/.hive/colonies/acme/metadata.json
 <h2><span class="num">12</span>代码地图</h2>
 <div class="tablewrap"><table><tr><th>环节</th><th>Python</th><th>Go</th></tr>
 <tr><td>worker.json 写入</td><td><code>agents/queen/worker_definition.py:292</code>（build_meta）</td><td><code>internal/colony/worker_definition.go</code>（BuildMeta）</td></tr>
-<tr><td>colony fork</td><td><code>server/routes_execution.py:1804+,1971,1989-2030,2239</code></td><td><code>internal/cli/colony_worker_definition.go:56</code></td></tr>
+<tr><td>colony fork</td><td><code>server/routes_execution.py:1804+,1971,1989-2030,2239</code></td><td><code>internal/cli/colonyfork/worker_definition.go:56</code></td></tr>
 <tr><td>worker.json 读取</td><td><code>loader/agent_loader.py:1290-1400</code></td><td><code>internal/agents/agent_spec.go:123</code>；host <code>loader_colony_host.go:61</code></td></tr>
 <tr><td>profile 模型 / 存储</td><td><code>host/worker_profiles.py:44,103,121,157,183,194</code></td><td><code>server/routes_colonies_profiles.go:25,122,154,183,198</code></td></tr>
 <tr><td>REST handlers</td><td><code>server/routes_colonies.py:1206,1221,1264</code></td><td><code>routes_colonies_profiles.go:253,266,305</code></td></tr>

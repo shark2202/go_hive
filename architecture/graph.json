@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "b69c2959b543",
+  "generated_at_commit": "4aa7fd89edd6",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
-    "packages": 111,
-    "package_edges": 346,
+    "packages": 112,
+    "package_edges": 349,
     "capabilities": 12,
     "capability_edges": 88,
     "layers": 9,
@@ -78,12 +78,13 @@
         "internal/server/routesagents",
         "internal/server/routesapp",
         "internal/server/routesbrowser",
+        "internal/server/routescoloniesimport",
         "internal/server/routesqueens",
         "internal/server/routesskills",
         "internal/server/routeutil",
         "internal/server/uiembed"
       ],
-      "package_count": 9
+      "package_count": 10
     },
     {
       "id": "orchestration",
@@ -530,7 +531,7 @@
       "stability": "evolving",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 45,
+      "direct_dependencies": 46,
       "dependents": 6
     },
     {
@@ -570,6 +571,18 @@
       "dependents": 1
     },
     {
+      "id": "pkg:internal/server/routescoloniesimport",
+      "kind": "technical",
+      "package": "internal/server/routescoloniesimport",
+      "layer": "transport",
+      "responsibility": "Colony 导入路由子包：一次性 multipart 上传、分片上传生命周期（init/chunk/status/finalize/cancel）与 tar 安全解包（单根/多根布局）；通过 Deps 注入 home、staging/限额/时钟，不依赖父 server 包。",
+      "stability": "stable",
+      "entrypoint": false,
+      "note": "",
+      "direct_dependencies": 2,
+      "dependents": 1
+    },
+    {
       "id": "pkg:internal/server/routesqueens",
       "kind": "technical",
       "package": "internal/server/routesqueens",
@@ -603,7 +616,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 6
+      "dependents": 7
     },
     {
       "id": "pkg:internal/server/uiembed",
@@ -1347,7 +1360,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 29
+      "dependents": 30
     },
     {
       "id": "pkg:internal/logging",
@@ -3201,6 +3214,11 @@
     },
     {
       "from": "pkg:internal/server",
+      "to": "pkg:internal/server/routescoloniesimport",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server",
       "to": "pkg:internal/server/routesqueens",
       "kind": "depends"
     },
@@ -3301,6 +3319,16 @@
     },
     {
       "from": "pkg:internal/server/routesbrowser",
+      "to": "pkg:internal/server/routeutil",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescoloniesimport",
+      "to": "pkg:internal/hivehome",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescoloniesimport",
       "to": "pkg:internal/server/routeutil",
       "kind": "depends"
     },

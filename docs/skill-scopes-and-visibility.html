@@ -87,7 +87,7 @@
     本页给出作用域、目录、覆盖顺序、写入方式与 UI/API 边界。
   </p>
   <div class="meta">
-    <span>依据：<b>internal/skills · internal/server/routes_skills.go · internal/colony</b> 与 <b>07-memory-and-skills.md</b></span>
+    <span>依据：<b>internal/skills · internal/server/routesskills/routes_skills.go · internal/colony</b> 与 <b>07-memory-and-skills.md</b></span>
     <span>撰写：<b>2026-11-27</b></span>
     <span>性质：<b>Skill 作用域参考（未改代码）</b></span>
   </div>
@@ -409,8 +409,8 @@
         <tr><td><code>internal/skills/write_skill_contract.go:18,44</code></td><td>global/queen/colony 的模型可见说明</td></tr>
         <tr><td><code>internal/skills/discovery.go:336-385</code></td><td>发现顺序：framework → preset → user → extra scopes</td></tr>
         <tr><td><code>internal/skills/installer.go:45</code></td><td><code>UserSkillsDir() = $HIVE_HOME/skills</code></td></tr>
-        <tr><td><code>internal/server/routes_skills.go:1272</code></td><td>批准后写入 <code>$HIVE_HOME/skills</code></td></tr>
-        <tr><td><code>internal/server/routes_skills.go:216-239,772-829</code></td><td>聚合视图加入 colony 的 <code>skills/</code> 与 <code>.hive/skills/</code></td></tr>
+        <tr><td><code>internal/server/routesskills/routes_skills.go:1272</code></td><td>批准后写入 <code>$HIVE_HOME/skills</code></td></tr>
+        <tr><td><code>internal/server/routesskills/routes_skills.go:216-239,772-829</code></td><td>聚合视图加入 colony 的 <code>skills/</code> 与 <code>.hive/skills/</code></td></tr>
         <tr><td><code>internal/colony/skills_surface.go:150-195</code></td><td>worker 技能层级：framework → preset → user → queen → colony；phase 过滤</td></tr>
         <tr><td><code>internal/cli/session_tools_search.go</code></td><td>search_messages 的 scope 推导（另一个话题）</td></tr>
         <tr><td><code>frontend/src/api/skills.ts:3</code></td><td>前端配置上下文只声明 <code>"queen" | "user"</code></td></tr>

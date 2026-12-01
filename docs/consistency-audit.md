@@ -64,7 +64,7 @@
 | `core/framework/agents/queen/memory_log.py` | `internal/memory/memory_log.go` |
 | `core/framework/agents/queen/nodes/__init__.py` | `internal/server/queen_lifecycle_tools.go` |
 | `core/framework/agents/queen/queen_memory_v2.py` | `internal/memory/memory.go` |
-| `core/framework/agents/queen/queen_profiles.py` | `internal/server/routes_queens.go` |
+| `core/framework/agents/queen/queen_profiles.py` | `internal/server/routesqueens/routes_queens.go` |
 | `core/framework/agents/queen/queen_tools_config.py` | `internal/server/routes_queens_tools.go` |
 | `core/framework/agents/queen/queen_tools_defaults.py` | `internal/tools/category_additions.go` |
 | `core/framework/agents/queen/recall_selector.py` | `internal/memory/recall.go` |
@@ -190,10 +190,10 @@
 | `core/framework/server/routes_models.py` | `internal/server/routes_models.go` |
 | `core/framework/server/routes_prompts.py` | `internal/server/routes_prompts_extra.go` |
 | `core/framework/server/routes_queen_tools.py` | `internal/server/routes_queens_tools.go` |
-| `core/framework/server/routes_queens.py` | `internal/server/routes_queens.go` |
+| `core/framework/server/routes_queens.py` | `internal/server/routesqueens/routes_queens.go` |
 | `core/framework/server/routes_sentinel.py` | `internal/server/routes_sentinel.go` |
 | `core/framework/server/routes_sessions.py` | `internal/server/routes_sessions.go` |
-| `core/framework/server/routes_skills.py` | `internal/server/routes_skills.go` |
+| `core/framework/server/routes_skills.py` | `internal/server/routesskills/routes_skills.go` |
 | `core/framework/server/routes_soul.py` | `internal/server/routes_credentials_soul.go` |
 | `core/framework/server/routes_tasks.py` | `internal/server/routes_tasks.go` |
 | `core/framework/server/routes_workers.py` | `internal/server/routes_workers.go` |
@@ -268,7 +268,7 @@
 | `core/framework/agents/queen/__init__.py` | `—` |
 | `core/framework/agents/queen/agent.py` | `internal/agentloop/loop_config.go` |
 | `core/framework/agents/queen/config.py` | `—` |
-| `core/framework/cloud_sync_hooks.py` | `internal/server/routes_queens.go` |
+| `core/framework/cloud_sync_hooks.py` | `internal/server/routesqueens/routes_queens.go` |
 | `core/framework/credentials/__init__.py` | `—` |
 | `core/framework/credentials/setup.py` | `internal/credentials/agent_nodes.go` |
 | `core/framework/credentials/validation.py` | `internal/credentials/agent_validation.go` |

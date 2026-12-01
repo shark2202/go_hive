@@ -59,14 +59,14 @@ GET http://127.0.0.1:8787/api/sessions/session_20261124_173727_ad14a20f/live_too
 
 ### 3. 相位清单（真正的准入名单）
 
-`internal/cli/colony_pivot_lean.go:548` —— DM 相位 9 名：
+`internal/cli/colonyfork/pivot_lean.go:548` —— DM 相位 9 名：
 
 ```
 suggest_colony, task_create, task_update, task_list, task_get,
 search_tools, write_skill, list_queens, message_queen
 ```
 
-`internal/cli/colony_pivot_lean.go:563` —— colony 相位 23 名：
+`internal/cli/colonyfork/pivot_lean.go:563` —— colony 相位 23 名：
 
 ```
 get_worker_status, inject_message,

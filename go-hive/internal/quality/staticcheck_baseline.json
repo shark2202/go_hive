@@ -23,7 +23,7 @@
     "S1034|internal/pipeline/values.go|assigning the result of this type assertion to a variable (switch value := value.(type)) could eliminate type assertions in switch cases": 1,
     "SA1012|internal/colony/worker_state.go|do not pass a nil Context, even if a function permits it; pass context.TODO if you are unsure about which Context to use": 1,
     "SA1019|internal/cli/install_references_test.go|go/parser.ParseDir has been deprecated since Go 1.25 and an alternative has been available since Go 1.11: ParseDir does not consider build tags when associating files with packages. For precise information about the relationship between packages and files, use golang.org/x/tools/go/packages, which can also optionally parse and type-check the files too. ": 1,
-    "SA1019|internal/server/routes_colonies_import.go|archive/tar.TypeRegA has been deprecated since Go 1.11 and an alternative has been available since Go 1.1: Use TypeReg instead. ": 1,
+    "SA1019|internal/server/routescoloniesimport/archive.go|archive/tar.TypeRegA has been deprecated since Go 1.11 and an alternative has been available since Go 1.1: Use TypeReg instead. ": 1,
     "SA4000|internal/sentinel/token_test.go|identical expressions on the left and right side of the '!=' operator": 1,
     "SA4006|internal/agentloop/prompting.go|this value of toolNames is never used": 1,
     "SA4006|internal/cli/loader.go|this value of queenName is never used": 1,

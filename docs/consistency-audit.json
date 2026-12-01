@@ -248,7 +248,7 @@
         "path": "core/framework/agent_loop/prompting.py",
         "status": "ported",
         "go": "go_hive/go-hive/internal/agentloop/prompting.go",
-        "basis": "go_hive/go-hive/internal/agentloop/prompting.go:11 // Parity: framework/agent_loop/prompting.py; caller go_hive/go-hive/internal/cli/colony_worker_definition.go:58"
+        "basis": "go_hive/go-hive/internal/agentloop/prompting.go:11 // Parity: framework/agent_loop/prompting.py; caller go_hive/go-hive/internal/cli/colonyfork/worker_definition.go:58"
       },
       {
         "path": "core/framework/agent_loop/reminders.py",
@@ -343,8 +343,8 @@
       {
         "path": "core/framework/agents/queen/queen_profiles.py",
         "status": "ported",
-        "go": "go_hive/go-hive/internal/server/routes_queens.go",
-        "basis": "go_hive/go-hive/internal/server/routes_queens.go:4 // Parity: framework/agents/queen/queen_profiles.py; caller go_hive/go-hive/internal/server/app.go:282"
+        "go": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+        "basis": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:4 // Parity: framework/agents/queen/queen_profiles.py; caller go_hive/go-hive/internal/server/app.go:282"
       },
       {
         "path": "core/framework/agents/queen/queen_tools_config.py",
@@ -404,7 +404,7 @@
         "path": "core/framework/agents/queen/worker_definition.py",
         "status": "ported",
         "go": "go_hive/go-hive/internal/colony/worker_definition.go",
-        "basis": "go_hive/go-hive/internal/colony/worker_definition.go:117 (共享符号 buildinputdata); caller go_hive/go-hive/internal/cli/colony_worker_definition.go:58"
+        "basis": "go_hive/go-hive/internal/colony/worker_definition.go:117 (共享符号 buildinputdata); caller go_hive/go-hive/internal/cli/colonyfork/worker_definition.go:58"
       },
       {
         "path": "core/framework/cli.py",
@@ -415,8 +415,8 @@
       {
         "path": "core/framework/cloud_sync_hooks.py",
         "status": "partial",
-        "go": "go_hive/go-hive/internal/server/routes_queens.go",
-        "basis": "go_hive/go-hive/internal/server/routes_queens.go:52 SchedulePush 注记（mirrors framework.cloud_sync_hooks.schedule_push）/ :83 带 nil 检查的调用点; python: core/framework/cloud_sync_hooks.py:20 def schedule_push; 全库无生产代码给 SchedulePush 赋值——cloud sync reconciler 未移植，调用点齐、执行器缺位"
+        "go": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+        "basis": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:52 SchedulePush 注记（mirrors framework.cloud_sync_hooks.schedule_push）/ :83 带 nil 检查的调用点; python: core/framework/cloud_sync_hooks.py:20 def schedule_push; 全库无生产代码给 SchedulePush 赋值——cloud sync reconciler 未移植，调用点齐、执行器缺位"
       },
       {
         "path": "core/framework/config.py",
@@ -1279,8 +1279,8 @@
       {
         "path": "core/framework/server/routes_queens.py",
         "status": "ported",
-        "go": "go_hive/go-hive/internal/server/routes_queens.go",
-        "basis": "go_hive/go-hive/internal/server/routes_queens.go:3 // Parity: framework/server/routes_queens.py::register_routes; caller go_hive/go-hive/internal/server/app.go:282"
+        "go": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
+        "basis": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go:3 // Parity: framework/server/routes_queens.py::register_routes; caller go_hive/go-hive/internal/server/app.go:282"
       },
       {
         "path": "core/framework/server/routes_sentinel.py",
@@ -1297,8 +1297,8 @@
       {
         "path": "core/framework/server/routes_skills.py",
         "status": "ported",
-        "go": "go_hive/go-hive/internal/server/routes_skills.go",
-        "basis": "go_hive/go-hive/internal/server/routes_skills.go:3 // Parity: framework/server/routes_skills.py::register_routes; caller go_hive/go-hive/internal/server/app.go:303"
+        "go": "go_hive/go-hive/internal/server/routesskills/routes_skills.go",
+        "basis": "go_hive/go-hive/internal/server/routesskills/routes_skills.go:3 // Parity: framework/server/routes_skills.py::register_routes; caller go_hive/go-hive/internal/server/app.go:303"
       },
       {
         "path": "core/framework/server/routes_soul.py",
@@ -1424,7 +1424,7 @@
         "path": "core/framework/skills/overrides.py",
         "status": "ported",
         "go": "go_hive/go-hive/internal/skills/overrides.go",
-        "basis": "go_hive/go-hive/internal/skills/overrides.go:1 (同域同名对应); caller go_hive/go-hive/internal/server/routes_skills.go:692"
+        "basis": "go_hive/go-hive/internal/skills/overrides.go:1 (同域同名对应); caller go_hive/go-hive/internal/server/routesskills/routes_skills.go:692"
       },
       {
         "path": "core/framework/skills/parser.py",
@@ -1448,7 +1448,7 @@
         "path": "core/framework/skills/skill_writer.py",
         "status": "ported",
         "go": "go_hive/go-hive/internal/skills/skill_writer.go",
-        "basis": "go_hive/go-hive/internal/skills/skill_writer.go:1 (同域同名对应); caller go_hive/go-hive/internal/server/routes_skills.go:420"
+        "basis": "go_hive/go-hive/internal/skills/skill_writer.go:1 (同域同名对应); caller go_hive/go-hive/internal/server/routesskills/routes_skills.go:420"
       },
       {
         "path": "core/framework/skills/tool_gating.py",

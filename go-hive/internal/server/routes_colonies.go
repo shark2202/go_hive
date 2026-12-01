@@ -19,9 +19,8 @@ import (
 
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 	"github.com/shark2202/go_hive/go-hive/internal/platform"
+	"github.com/shark2202/go_hive/go-hive/internal/server/routescoloniesimport"
 )
-
-const colonyNamePattern = "colony name must match [a-z0-9_]+"
 
 // ColonyRouteDeps carries the filesystem home plus the two seams the colony
 // lifecycle routes need: the live session registry (to stop sessions before a
@@ -39,23 +38,17 @@ type ColonyRouteDeps struct {
 }
 
 func RegisterColonyRoutes(mux *http.ServeMux, deps ColonyRouteDeps) {
-	mux.HandleFunc("POST /api/colonies/import", func(w http.ResponseWriter, r *http.Request) {
-		handleImportColony(w, r, deps)
-	})
-	mux.HandleFunc("POST /api/colonies/import/init", func(w http.ResponseWriter, r *http.Request) {
-		handleInitUpload(w, r, deps)
-	})
-	mux.HandleFunc("PUT /api/colonies/import/chunk/{upload_id}", func(w http.ResponseWriter, r *http.Request) {
-		handleChunkUpload(w, r, deps)
-	})
-	mux.HandleFunc("GET /api/colonies/import/status/{upload_id}", func(w http.ResponseWriter, r *http.Request) {
-		handleUploadStatus(w, r, deps)
-	})
-	mux.HandleFunc("POST /api/colonies/import/finalize/{upload_id}", func(w http.ResponseWriter, r *http.Request) {
-		handleFinalizeUpload(w, r, deps)
-	})
-	mux.HandleFunc("DELETE /api/colonies/import/{upload_id}", func(w http.ResponseWriter, r *http.Request) {
-		handleCancelUpload(w, r, deps)
+	// The import family lives in routescoloniesimport; this wrapper projects
+	// the upload seams so callers keep one registration entry point and the
+	// defaults stay identical.
+	routescoloniesimport.RegisterRoutes(mux, routescoloniesimport.Deps{
+		Home:       deps.Home,
+		StagingDir: deps.StagingDir,
+		MaxUpload:  deps.MaxUpload,
+		MaxUploads: deps.MaxUploads,
+		UploadTTL:  deps.UploadTTL,
+		Clock:      deps.Clock,
+		RandID:     deps.RandID,
 	})
 	mux.HandleFunc("POST /api/colonies/{colony_id}/scaffold", func(w http.ResponseWriter, r *http.Request) {
 		handleScaffoldColony(w, r, deps)
@@ -80,57 +73,19 @@ func RegisterColonyRoutes(mux *http.ServeMux, deps ColonyRouteDeps) {
 	})
 }
 
-func (d ColonyRouteDeps) now() time.Time {
-	if d.Clock != nil {
-		return d.Clock()
-	}
-	return time.Now()
-}
-
 func (d ColonyRouteDeps) agentsDir() string {
 	return filepath.Join(d.Home.Root, "agents")
 }
 
+// validateColonyName keeps the package-local helper name for the colony
+// lifecycle callers that stayed in this package; routescoloniesimport owns the
+// single implementation shared with the import routes.
 func validateColonyName(name string) string {
-	if name == "" {
-		return "colony name is required"
-	}
-	if len(name) > 64 {
-		return "colony name too long (max 64 chars)"
-	}
-	if !validColonyNameSegment(name) {
-		return colonyNamePattern
-	}
-	return ""
+	return routescoloniesimport.ValidateColonyName(name)
 }
 
 func validColonyNameSegment(name string) bool {
-	if name == "" {
-		return false
-	}
-	for _, ch := range name {
-		if (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '_' {
-			continue
-		}
-		return false
-	}
-	return true
-}
-
-func validateColonySessionSegment(segment, label string) string {
-	if segment == "" {
-		return label + " is required"
-	}
-	if len(segment) > 128 {
-		return label + " too long (max 128 chars)"
-	}
-	for _, ch := range segment {
-		if (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '_' {
-			continue
-		}
-		return label + " must match [a-zA-Z0-9_-]+"
-	}
-	return ""
+	return routescoloniesimport.ValidColonyNameSegment(name)
 }
 
 func colonyMetadataPath(home hivehome.Home, colonyID string) string {
@@ -259,14 +214,7 @@ func resolveExistingPath(path string) string {
 }
 
 func colonyPathWithin(path, root string) bool {
-	if path == root {
-		return true
-	}
-	relative, err := filepath.Rel(root, path)
-	if err != nil {
-		return false
-	}
-	return relative != ".." && !strings.HasPrefix(relative, ".."+string(os.PathSeparator))
+	return routescoloniesimport.PathWithin(path, root)
 }
 
 func handleDeleteColony(w http.ResponseWriter, r *http.Request, deps ColonyRouteDeps) {

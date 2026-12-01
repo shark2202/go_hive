@@ -49,7 +49,7 @@ The YAML **file** has no runtime validator (it ships with the binary), but the A
 - `behavior_triggers` must be `list[{trigger: str, reaction: str}]` or `null`;
 - any other key ⇒ `Unknown persona field '<key>'`.
 
-Error strings are byte-identical between Python (`framework/server/routes_queens.py::_persona_problem`) and Go (`internal/server/routes_queens.go::queenPersonaProblem`). `portrait` is edited through the profile body, not the persona body; `examples` and the capability keys are not editable through this route.
+Error strings are byte-identical between Python (`framework/server/routes_queens.py::_persona_problem`) and Go (`internal/server/routesqueens/routes_queens.go::queenPersonaProblem`). `portrait` is edited through the profile body, not the persona body; `examples` and the capability keys are not editable through this route.
 
 ## Lifecycle
 

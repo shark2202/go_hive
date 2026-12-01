@@ -158,3 +158,9 @@
 - slot-20261130-20.md — 2026-11-30 20:23  · 1.0.27-go.1 · HEAD fa95af601 · compat=ok
 - slot-20261130-20.md — 2026-11-30 20:58  · 1.0.27-go.1 · HEAD e67b50afe · compat=ok
 - slot-20261130-22.md — 2026-11-30 22:23  · 1.0.27-go.1 · HEAD 259e6f15f · compat=ok
+- slot-20261201-00.md — 2026-11-30 23:39  · 1.0.27-go.1 · HEAD 6806593a9 · compat=ok
+- slot-20261201-02.md — 2026-12-01 02:01  · 1.0.27-go.1 · HEAD 887f7bcb8 · compat=ok
+- slot-20261201-04.md — 2026-12-01 04:01  · 1.0.27-go.1 · HEAD fae1bd482 · compat=ok
+- slot-20261201-06.md — 2026-12-01 06:01  · 1.0.27-go.1 · HEAD e68ad7d6a · compat=ok
+- slot-20261201-08.md — 2026-12-01 08:00  · 1.0.27-go.1 · HEAD 6e700ca70 · compat=ok
+- slot-20261201-10.md — 2026-12-01 10:01  · 1.0.27-go.1 · HEAD bd9151fc3 · compat=ok

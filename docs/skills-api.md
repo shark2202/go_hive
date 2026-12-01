@@ -1,7 +1,7 @@
 # 技能管理 HTTP API（Go 版）
 
 上游事实源：`core/framework/server/routes_skills.py`。前端契约：`go_hive/go-hive/frontend/src/api/skills.ts`。
-本表由 `internal/server/routes_skills.go` 实现，只通过下面的入口注册，不在 `app.go` 内接线：
+本表由 `internal/server/routesskills/routes_skills.go` 实现，只通过下面的入口注册，不在 `app.go` 内接线：
 
 ```go
 mux := http.NewServeMux()

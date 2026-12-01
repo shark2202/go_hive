@@ -111,7 +111,7 @@ ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{mar
 <tr><td>Python Worker</td><td><code>&lt;colony&gt;/workers/&lt;id&gt;</code></td><td><code>core/framework/host/worker.py:399</code>；<code>colony_runtime.py:1230</code></td></tr>
 <tr><td>Python orchestrator 节点</td><td><code>_storage_path</code></td><td><code>core/framework/orchestrator/orchestrator.py:666</code></td></tr>
 <tr><td>Go Chat/Queen</td><td>catalogue 根 = sessionDir</td><td><code>internal/cli/session_tools.go:563-570</code>（<code>injectContextParams</code> 使用 <code>c.root</code>）</td></tr>
-<tr><td>Go Colony / Worker</td><td>catalogue 根 = <b>colonyPath</b></td><td><code>internal/cli/colony_worker_definition.go:241</code>；<code>loader_colony_host.go:66</code></td></tr>
+<tr><td>Go Colony / Worker</td><td>catalogue 根 = <b>colonyPath</b></td><td><code>internal/cli/colonyfork/worker_definition.go:241</code>；<code>loader_colony_host.go:66</code></td></tr>
 <tr><td>Go LongMemEval</td><td>sessionDir</td><td><code>internal/cli/longmemeval.go:109-110</code></td></tr>
 </table></div>
 

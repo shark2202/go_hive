@@ -1,4 +1,4 @@
-package server
+package routescoloniesimport
 
 import (
 	"archive/tar"
@@ -19,6 +19,49 @@ import (
 
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 )
+
+func importTestDeps(t *testing.T) (Deps, hivehome.Home) {
+	t.Helper()
+	home, err := hivehome.ResolveAt(t.TempDir())
+	if err != nil {
+		t.Fatalf("resolve home: %v", err)
+	}
+	return Deps{Home: home, StagingDir: filepath.Join(home.Root, "uploads")}, home
+}
+
+func importMux(deps Deps) *http.ServeMux {
+	mux := http.NewServeMux()
+	RegisterRoutes(mux, deps)
+	return mux
+}
+
+func jsonBody(t *testing.T, value any) *bytes.Reader {
+	t.Helper()
+	data, err := json.Marshal(value)
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+	return bytes.NewReader(data)
+}
+
+func colonyRequest(t *testing.T, method, target string, body any) *http.Request {
+	t.Helper()
+	var reader *bytes.Reader
+	if body == nil {
+		reader = bytes.NewReader(nil)
+	} else {
+		reader = jsonBody(t, body)
+	}
+	return httptest.NewRequest(method, target, reader)
+}
+
+func serveColonyRequest(mux *http.ServeMux, request *http.Request) (*httptest.ResponseRecorder, map[string]any) {
+	recorder := httptest.NewRecorder()
+	mux.ServeHTTP(recorder, request)
+	decoded := map[string]any{}
+	_ = json.Unmarshal(recorder.Body.Bytes(), &decoded)
+	return recorder, decoded
+}
 
 type colonyTarEntry struct {
 	Name    string
@@ -76,41 +119,6 @@ func buildColonyTar(t *testing.T, entries []colonyTarEntry, gzipMode bool) []byt
 	return buffer.Bytes()
 }
 
-func colonyTestDeps(t *testing.T) (ColonyRouteDeps, hivehome.Home) {
-	t.Helper()
-	home, err := hivehome.ResolveAt(t.TempDir())
-	if err != nil {
-		t.Fatalf("resolve home: %v", err)
-	}
-	return ColonyRouteDeps{Home: home, StagingDir: filepath.Join(home.Root, "uploads")}, home
-}
-
-func colonyMux(deps ColonyRouteDeps) *http.ServeMux {
-	mux := http.NewServeMux()
-	RegisterColonyRoutes(mux, deps)
-	return mux
-}
-
-func jsonBody(t *testing.T, value any) *bytes.Reader {
-	t.Helper()
-	data, err := json.Marshal(value)
-	if err != nil {
-		t.Fatalf("marshal: %v", err)
-	}
-	return bytes.NewReader(data)
-}
-
-func colonyRequest(t *testing.T, method, target string, body any) *http.Request {
-	t.Helper()
-	var reader *bytes.Reader
-	if body == nil {
-		reader = bytes.NewReader(nil)
-	} else {
-		reader = jsonBody(t, body)
-	}
-	return httptest.NewRequest(method, target, reader)
-}
-
 func multipartImportRequest(t *testing.T, target, filename string, data []byte, fields map[string]string) *http.Request {
 	t.Helper()
 	buffer := &bytes.Buffer{}
@@ -141,14 +149,6 @@ func multipartImportRequest(t *testing.T, target, filename string, data []byte, 
 	return request
 }
 
-func serveColonyRequest(mux *http.ServeMux, request *http.Request) (*httptest.ResponseRecorder, map[string]any) {
-	recorder := httptest.NewRecorder()
-	mux.ServeHTTP(recorder, request)
-	decoded := map[string]any{}
-	_ = json.Unmarshal(recorder.Body.Bytes(), &decoded)
-	return recorder, decoded
-}
-
 func postColonyTar(t *testing.T, mux *http.ServeMux, archive []byte, filename string, fields map[string]string) (*httptest.ResponseRecorder, map[string]any) {
 	t.Helper()
 	return serveColonyRequest(mux, multipartImportRequest(t, "/api/colonies/import", filename, archive, fields))
@@ -172,14 +172,15 @@ func nestedFiles(t *testing.T, body map[string]any, root string) int {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_happy_path_imports_colony
+
 func TestHappyPathImportsColony(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "x_daily/", Dir: true},
 		{Name: "x_daily/metadata.json", Body: []byte(`{"colony_id":"x_daily"}`)},
 		{Name: "x_daily/scripts/run.sh", Body: []byte("#!/bin/sh\necho hi\n")},
 	}, true)
-	recorder, body := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, body := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusCreated {
 		t.Fatalf("status = %d, body %s", recorder.Code, recorder.Body.String())
 	}
@@ -196,13 +197,14 @@ func TestHappyPathImportsColony(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_name_override
+
 func TestNameOverride(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "x_daily/", Dir: true},
 		{Name: "x_daily/file.txt", Body: []byte("hi")},
 	}, true)
-	recorder, body := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", map[string]string{"name": "other_name"})
+	recorder, body := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", map[string]string{"name": "other_name"})
 	if recorder.Code != http.StatusCreated || body["name"] != "other_name" {
 		t.Fatalf("status = %d body = %v", recorder.Code, body)
 	}
@@ -215,8 +217,9 @@ func TestNameOverride(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_rejects_existing_without_replace_flag
+
 func TestRejectsExistingWithoutReplaceFlag(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	existing := filepath.Join(home.ColoniesDir(), "x_daily")
 	if err := os.MkdirAll(existing, 0o755); err != nil {
 		t.Fatal(err)
@@ -228,7 +231,7 @@ func TestRejectsExistingWithoutReplaceFlag(t *testing.T) {
 		{Name: "x_daily/", Dir: true},
 		{Name: "x_daily/new.txt", Body: []byte("new")},
 	}, true)
-	recorder, _ := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, _ := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusConflict {
 		t.Fatalf("status = %d, want 409", recorder.Code)
 	}
@@ -238,8 +241,9 @@ func TestRejectsExistingWithoutReplaceFlag(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_replace_existing_overwrites
+
 func TestReplaceExistingOverwrites(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	existing := filepath.Join(home.ColoniesDir(), "x_daily")
 	if err := os.MkdirAll(existing, 0o755); err != nil {
 		t.Fatal(err)
@@ -251,7 +255,7 @@ func TestReplaceExistingOverwrites(t *testing.T) {
 		{Name: "x_daily/", Dir: true},
 		{Name: "x_daily/new.txt", Body: []byte("new")},
 	}, true)
-	recorder, _ := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", map[string]string{"replace_existing": "true"})
+	recorder, _ := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", map[string]string{"replace_existing": "true"})
 	if recorder.Code != http.StatusCreated {
 		t.Fatalf("status = %d, body %s", recorder.Code, recorder.Body.String())
 	}
@@ -264,13 +268,14 @@ func TestReplaceExistingOverwrites(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_rejects_path_traversal
+
 func TestRejectsPathTraversal(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "x_daily/", Dir: true},
 		{Name: "x_daily/../escape.txt", Body: []byte("oops")},
 	}, true)
-	recorder, body := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, body := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", recorder.Code)
 	}
@@ -287,26 +292,28 @@ func TestRejectsPathTraversal(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_rejects_absolute_member
+
 func TestRejectsAbsoluteMember(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
+	deps, _ := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "x_daily/", Dir: true},
 		{Name: "/etc/passwd", Body: []byte("oops")},
 	}, true)
-	recorder, _ := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, _ := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", recorder.Code)
 	}
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_rejects_symlinks
+
 func TestRejectsSymlinks(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
+	deps, _ := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "x_daily", Dir: true},
 		{Name: "x_daily/evil", Symlink: "/etc/passwd"},
 	}, true)
-	recorder, body := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, body := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", recorder.Code)
 	}
@@ -316,15 +323,16 @@ func TestRejectsSymlinks(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_rejects_multiple_top_level_dirs
+
 func TestRejectsMultipleTopLevelDirs(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
+	deps, _ := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "a/", Dir: true},
 		{Name: "a/x.txt", Body: []byte("a")},
 		{Name: "b/", Dir: true},
 		{Name: "b/y.txt", Body: []byte("b")},
 	}, true)
-	recorder, body := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, body := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", recorder.Code)
 	}
@@ -334,55 +342,60 @@ func TestRejectsMultipleTopLevelDirs(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_rejects_invalid_colony_id
+
 func TestRejectsInvalidColonyID(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
+	deps, _ := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "Bad-Name/", Dir: true},
 		{Name: "Bad-Name/x.txt", Body: []byte("x")},
 	}, true)
-	recorder, _ := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, _ := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", recorder.Code)
 	}
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_rejects_non_multipart
+
 func TestRejectsNonMultipart(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
+	deps, _ := importTestDeps(t)
 	request := httptest.NewRequest(http.MethodPost, "/api/colonies/import", strings.NewReader("not multipart"))
 	request.Header.Set("Content-Type", "application/octet-stream")
-	recorder, _ := serveColonyRequest(colonyMux(deps), request)
+	recorder, _ := serveColonyRequest(importMux(deps), request)
 	if recorder.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", recorder.Code)
 	}
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_rejects_corrupt_tar
+
 func TestRejectsCorruptTar(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
-	recorder, _ := postColonyTar(t, colonyMux(deps), []byte("not a real tar"), "colony.tar.gz", nil)
+	deps, _ := importTestDeps(t)
+	recorder, _ := postColonyTar(t, importMux(deps), []byte("not a real tar"), "colony.tar.gz", nil)
 	if recorder.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", recorder.Code)
 	}
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_rejects_missing_file_part
+
 func TestRejectsMissingFilePart(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
-	recorder, _ := postColonyTar(t, colonyMux(deps), nil, "", map[string]string{"name": "anything"})
+	deps, _ := importTestDeps(t)
+	recorder, _ := postColonyTar(t, importMux(deps), nil, "", map[string]string{"name": "anything"})
 	if recorder.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", recorder.Code)
 	}
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_accepts_uncompressed_tar
+
 func TestAcceptsUncompressedTar(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "x_daily/", Dir: true},
 		{Name: "x_daily/file.txt", Body: []byte("plain")},
 	}, false)
-	recorder, _ := postColonyTar(t, colonyMux(deps), archive, "colony.tar", nil)
+	recorder, _ := postColonyTar(t, importMux(deps), archive, "colony.tar", nil)
 	if recorder.Code != http.StatusCreated {
 		t.Fatalf("status = %d, body %s", recorder.Code, recorder.Body.String())
 	}
@@ -393,14 +406,15 @@ func TestAcceptsUncompressedTar(t *testing.T) {
 
 // Parity-exempt: 上游用 150 MiB 载荷证明流式上传突破了旧的 100 MiB 上限；
 // Go 侧把载荷缩到 3 MiB 并把上限压到 2 MiB，走同一条流式路径，避免测试耗时。
+
 func TestUploadAboveConfiguredCapStreams(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	payload := bytes.Repeat([]byte{0}, 3*1024*1024)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "big_colony", Dir: true},
 		{Name: "big_colony/big.bin", Body: payload},
 	}, false)
-	recorder, _ := postColonyTar(t, colonyMux(deps), archive, "big_colony.tar", nil)
+	recorder, _ := postColonyTar(t, importMux(deps), archive, "big_colony.tar", nil)
 	if recorder.Code != http.StatusCreated {
 		t.Fatalf("status = %d, body %s", recorder.Code, recorder.Body.String())
 	}
@@ -411,15 +425,16 @@ func TestUploadAboveConfiguredCapStreams(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_upload_over_cap_returns_413
+
 func TestUploadOverCapReturns413(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	deps.MaxUpload = 1024 * 1024
 	payload := bytes.Repeat([]byte{0}, 2*1024*1024)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "big_colony", Dir: true},
 		{Name: "big_colony/big.bin", Body: payload},
 	}, false)
-	recorder, body := postColonyTar(t, colonyMux(deps), archive, "big_colony.tar", nil)
+	recorder, body := postColonyTar(t, importMux(deps), archive, "big_colony.tar", nil)
 	if recorder.Code != http.StatusRequestEntityTooLarge {
 		t.Fatalf("status = %d, want 413", recorder.Code)
 	}
@@ -432,8 +447,9 @@ func TestUploadOverCapReturns413(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_multi_root_unpacks_three_subtrees
+
 func TestMultiRootUnpacksThreeSubtrees(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "colonies/x_daily/", Dir: true},
 		{Name: "colonies/x_daily/metadata.json", Body: []byte(`{"queen_session_id":"session_x"}`)},
@@ -445,7 +461,7 @@ func TestMultiRootUnpacksThreeSubtrees(t *testing.T) {
 		{Name: "agents/queens/queen_alpha/sessions/session_x/", Dir: true},
 		{Name: "agents/queens/queen_alpha/sessions/session_x/queen.json", Body: []byte(`{"id":"x"}`)},
 	}, true)
-	recorder, body := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, body := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusCreated {
 		t.Fatalf("status = %d, body %s", recorder.Code, recorder.Body.String())
 	}
@@ -467,13 +483,14 @@ func TestMultiRootUnpacksThreeSubtrees(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_multi_root_colonies_only_succeeds
+
 func TestMultiRootColoniesOnlySucceeds(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "colonies/x_daily/", Dir: true},
 		{Name: "colonies/x_daily/metadata.json", Body: []byte("{}")},
 	}, true)
-	recorder, body := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, body := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusCreated || body["files_imported"] != float64(1) {
 		t.Fatalf("status = %d body = %v", recorder.Code, body)
 	}
@@ -483,13 +500,14 @@ func TestMultiRootColoniesOnlySucceeds(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_multi_root_rejects_missing_colonies_root
+
 func TestMultiRootRejectsMissingColoniesRoot(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
+	deps, _ := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "agents/x_daily/worker/", Dir: true},
 		{Name: "agents/x_daily/worker/log.json", Body: []byte("{}")},
 	}, true)
-	recorder, body := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, body := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", recorder.Code)
 	}
@@ -499,8 +517,9 @@ func TestMultiRootRejectsMissingColoniesRoot(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_multi_root_replace_existing_colony
+
 func TestMultiRootReplaceExistingColony(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	existing := filepath.Join(home.ColoniesDir(), "x_daily")
 	if err := os.MkdirAll(existing, 0o755); err != nil {
 		t.Fatal(err)
@@ -512,11 +531,11 @@ func TestMultiRootReplaceExistingColony(t *testing.T) {
 		{Name: "colonies/x_daily/", Dir: true},
 		{Name: "colonies/x_daily/new.txt", Body: []byte("new")},
 	}, true)
-	recorder, _ := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, _ := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusConflict {
 		t.Fatalf("status = %d, want 409", recorder.Code)
 	}
-	recorder, _ = postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", map[string]string{"replace_existing": "true"})
+	recorder, _ = postColonyTar(t, importMux(deps), archive, "colony.tar.gz", map[string]string{"replace_existing": "true"})
 	if recorder.Code != http.StatusCreated {
 		t.Fatalf("status = %d, body %s", recorder.Code, recorder.Body.String())
 	}
@@ -530,8 +549,9 @@ func TestMultiRootReplaceExistingColony(t *testing.T) {
 
 // Parity-exempt: 上游测试未覆盖「目标目录内的符号链接指向外部」；此用例钉住
 // extraction 的符号链接逃逸拒绝（Python 的 resolve()+relative_to 同样拒绝）。
+
 func TestMultiRootRejectsSymlinkedEscapeInsideDestination(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	workerDir := filepath.Join(home.Root, "agents", "x_daily", "worker")
 	if err := os.MkdirAll(workerDir, 0o755); err != nil {
 		t.Fatal(err)
@@ -545,7 +565,7 @@ func TestMultiRootRejectsSymlinkedEscapeInsideDestination(t *testing.T) {
 		{Name: "colonies/x_daily/m.json", Body: []byte("{}")},
 		{Name: "agents/x_daily/worker/link/evil.txt", Body: []byte("oops")},
 	}, true)
-	recorder, _ := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, _ := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", recorder.Code)
 	}
@@ -555,15 +575,16 @@ func TestMultiRootRejectsSymlinkedEscapeInsideDestination(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_multi_root_rejects_traversal_in_worker_subtree
+
 func TestMultiRootRejectsTraversalInWorkerSubtree(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "colonies/x_daily/", Dir: true},
 		{Name: "colonies/x_daily/m.json", Body: []byte("{}")},
 		{Name: "agents/x_daily/worker/", Dir: true},
 		{Name: "agents/x_daily/worker/../escape.txt", Body: []byte("oops")},
 	}, true)
-	recorder, _ := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, _ := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", recorder.Code)
 	}
@@ -573,14 +594,15 @@ func TestMultiRootRejectsTraversalInWorkerSubtree(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_multi_root_rejects_unknown_prefix
+
 func TestMultiRootRejectsUnknownPrefix(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "colonies/x_daily/", Dir: true},
 		{Name: "colonies/x_daily/m.json", Body: []byte("{}")},
 		{Name: "etc/passwd", Body: []byte("oops")},
 	}, true)
-	recorder, _ := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, _ := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusCreated {
 		t.Fatalf("status = %d, body %s", recorder.Code, recorder.Body.String())
 	}
@@ -590,23 +612,25 @@ func TestMultiRootRejectsUnknownPrefix(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_multi_root_rejects_invalid_segment
+
 func TestMultiRootRejectsInvalidSegment(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
+	deps, _ := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "colonies/x_daily/", Dir: true},
 		{Name: "colonies/x_daily/m.json", Body: []byte("{}")},
 		{Name: "agents/queens/Bad-Queen/sessions/sess_1/", Dir: true},
 		{Name: "agents/queens/Bad-Queen/sessions/sess_1/x.json", Body: []byte("{}")},
 	}, true)
-	recorder, _ := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, _ := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", recorder.Code)
 	}
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_multi_root_overwrites_agents_subtree_in_place
+
 func TestMultiRootOverwritesAgentsSubtreeInPlace(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	workerDir := filepath.Join(home.Root, "agents", "x_daily", "worker", "conversations")
 	if err := os.MkdirAll(workerDir, 0o755); err != nil {
 		t.Fatal(err)
@@ -621,7 +645,7 @@ func TestMultiRootOverwritesAgentsSubtreeInPlace(t *testing.T) {
 		{Name: "agents/x_daily/worker/conversations/", Dir: true},
 		{Name: "agents/x_daily/worker/conversations/0001_new.json", Body: []byte("new")},
 	}, true)
-	recorder, _ := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", map[string]string{"replace_existing": "true"})
+	recorder, _ := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", map[string]string{"replace_existing": "true"})
 	if recorder.Code != http.StatusCreated {
 		t.Fatalf("status = %d, body %s", recorder.Code, recorder.Body.String())
 	}
@@ -634,8 +658,9 @@ func TestMultiRootOverwritesAgentsSubtreeInPlace(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_multi_root_unpacks_queens_and_memories
+
 func TestMultiRootUnpacksQueensAndMemories(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "colonies/x_daily/", Dir: true},
 		{Name: "colonies/x_daily/metadata.json", Body: []byte("{}")},
@@ -646,7 +671,7 @@ func TestMultiRootUnpacksQueensAndMemories(t *testing.T) {
 		{Name: "memories/global/note.md", Body: []byte("---\nname: note\n---\nbody\n")},
 		{Name: "memories/colonies/x_daily/fact.md", Body: []byte("fact")},
 	}, true)
-	recorder, body := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, body := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusCreated {
 		t.Fatalf("status = %d, body %s", recorder.Code, recorder.Body.String())
 	}
@@ -662,8 +687,9 @@ func TestMultiRootUnpacksQueensAndMemories(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_multi_root_queens_sessions_are_skipped
+
 func TestMultiRootQueensSessionsAreSkipped(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	sessionDir := filepath.Join(home.Root, "queens", "queen_alpha", "sessions", "session_vm")
 	if err := os.MkdirAll(sessionDir, 0o755); err != nil {
 		t.Fatal(err)
@@ -678,7 +704,7 @@ func TestMultiRootQueensSessionsAreSkipped(t *testing.T) {
 		{Name: "queens/queen_alpha/sessions/session_vm/events.jsonl", Body: []byte("pushed")},
 		{Name: "queens/queen_alpha/sessions/session_other/events.jsonl", Body: []byte("pushed")},
 	}, true)
-	recorder, body := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, body := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusCreated {
 		t.Fatalf("status = %d, body %s", recorder.Code, recorder.Body.String())
 	}
@@ -694,8 +720,9 @@ func TestMultiRootQueensSessionsAreSkipped(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_multi_root_queens_overwrite_in_place
+
 func TestMultiRootQueensOverwriteInPlace(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	queenDir := filepath.Join(home.Root, "queens", "queen_alpha")
 	if err := os.MkdirAll(queenDir, 0o755); err != nil {
 		t.Fatal(err)
@@ -711,7 +738,7 @@ func TestMultiRootQueensOverwriteInPlace(t *testing.T) {
 		{Name: "colonies/x_daily/m.json", Body: []byte("{}")},
 		{Name: "queens/queen_alpha/profile.yaml", Body: []byte("name: New\n")},
 	}, true)
-	recorder, _ := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, _ := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusCreated {
 		t.Fatalf("status = %d, body %s", recorder.Code, recorder.Body.String())
 	}
@@ -724,8 +751,9 @@ func TestMultiRootQueensOverwriteInPlace(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_multi_root_avatar_replaces_stale_extension
+
 func TestMultiRootAvatarReplacesStaleExtension(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	queenDir := filepath.Join(home.Root, "queens", "queen_alpha")
 	if err := os.MkdirAll(queenDir, 0o755); err != nil {
 		t.Fatal(err)
@@ -738,7 +766,7 @@ func TestMultiRootAvatarReplacesStaleExtension(t *testing.T) {
 		{Name: "colonies/x_daily/m.json", Body: []byte("{}")},
 		{Name: "queens/queen_alpha/avatar.jpg", Body: []byte("new-jpg")},
 	}, true)
-	recorder, _ := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, _ := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusCreated {
 		t.Fatalf("status = %d, body %s", recorder.Code, recorder.Body.String())
 	}
@@ -751,28 +779,30 @@ func TestMultiRootAvatarReplacesStaleExtension(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_multi_root_rejects_invalid_queen_id
+
 func TestMultiRootRejectsInvalidQueenID(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
+	deps, _ := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "colonies/x_daily/", Dir: true},
 		{Name: "colonies/x_daily/m.json", Body: []byte("{}")},
 		{Name: "queens/Bad-Queen/profile.yaml", Body: []byte("name: x\n")},
 	}, true)
-	recorder, _ := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, _ := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", recorder.Code)
 	}
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_multi_root_rejects_traversal_in_memories
+
 func TestMultiRootRejectsTraversalInMemories(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "colonies/x_daily/", Dir: true},
 		{Name: "colonies/x_daily/m.json", Body: []byte("{}")},
 		{Name: "memories/../escape.md", Body: []byte("oops")},
 	}, true)
-	recorder, _ := postColonyTar(t, colonyMux(deps), archive, "colony.tar.gz", nil)
+	recorder, _ := postColonyTar(t, importMux(deps), archive, "colony.tar.gz", nil)
 	if recorder.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", recorder.Code)
 	}
@@ -797,15 +827,16 @@ func putColonyChunk(t *testing.T, mux *http.ServeMux, uploadID string, offset in
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_chunked_upload_happy_path
+
 func TestChunkedUploadHappyPath(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "x_daily/", Dir: true},
 		{Name: "x_daily/metadata.json", Body: []byte(`{"colony_id":"x_daily"}`)},
 		{Name: "x_daily/file.txt", Body: []byte("chunked")},
 	}, true)
 	digest := sha256.Sum256(archive)
-	mux := colonyMux(deps)
+	mux := importMux(deps)
 	recorder, body := initColonyUpload(t, mux, map[string]any{
 		"filename":         "x_daily.tar.gz",
 		"total_bytes":      len(archive),
@@ -850,13 +881,14 @@ func TestChunkedUploadHappyPath(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_chunked_upload_sha256_mismatch_400
+
 func TestChunkedUploadSHA256Mismatch400(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
+	deps, _ := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "x_daily/", Dir: true},
 		{Name: "x_daily/x.txt", Body: []byte("real")},
 	}, true)
-	mux := colonyMux(deps)
+	mux := importMux(deps)
 	_, body := initColonyUpload(t, mux, map[string]any{
 		"filename":         "x.tar.gz",
 		"total_bytes":      len(archive),
@@ -874,14 +906,15 @@ func TestChunkedUploadSHA256Mismatch400(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_chunked_upload_offset_mismatch_409_then_resync
+
 func TestChunkedUploadOffsetMismatch409ThenResync(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "x_daily/", Dir: true},
 		{Name: "x_daily/x.txt", Body: []byte("resync")},
 	}, true)
 	digest := sha256.Sum256(archive)
-	mux := colonyMux(deps)
+	mux := importMux(deps)
 	_, body := initColonyUpload(t, mux, map[string]any{
 		"total_bytes":      len(archive),
 		"sha256":           hex.EncodeToString(digest[:]),
@@ -916,9 +949,10 @@ func TestChunkedUploadOffsetMismatch409ThenResync(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_chunked_upload_overflow_413
+
 func TestChunkedUploadOverflow413(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
-	mux := colonyMux(deps)
+	deps, _ := importTestDeps(t)
+	mux := importMux(deps)
 	_, body := initColonyUpload(t, mux, map[string]any{
 		"total_bytes": 10,
 		"sha256":      strings.Repeat("a", 64),
@@ -935,9 +969,10 @@ func TestChunkedUploadOverflow413(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_chunked_upload_finalize_incomplete_409
+
 func TestChunkedUploadFinalizeIncomplete409(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
-	mux := colonyMux(deps)
+	deps, _ := importTestDeps(t)
+	mux := importMux(deps)
 	_, body := initColonyUpload(t, mux, map[string]any{
 		"total_bytes": 100,
 		"sha256":      strings.Repeat("a", 64),
@@ -953,9 +988,10 @@ func TestChunkedUploadFinalizeIncomplete409(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_chunked_upload_delete_is_idempotent
+
 func TestChunkedUploadDeleteIsIdempotent(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
-	mux := colonyMux(deps)
+	deps, _ := importTestDeps(t)
+	mux := importMux(deps)
 	_, body := initColonyUpload(t, mux, map[string]any{
 		"total_bytes": 10,
 		"sha256":      strings.Repeat("b", 64),
@@ -971,9 +1007,10 @@ func TestChunkedUploadDeleteIsIdempotent(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_chunked_upload_unknown_id_404
+
 func TestChunkedUploadUnknownID404(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
-	mux := colonyMux(deps)
+	deps, _ := importTestDeps(t)
+	mux := importMux(deps)
 	unknown := "0123456789abcdef"
 	statusRecorder, _ := serveColonyRequest(mux, httptest.NewRequest(http.MethodGet, "/api/colonies/import/status/"+unknown, nil))
 	if statusRecorder.Code != http.StatusNotFound {
@@ -989,10 +1026,11 @@ func TestChunkedUploadUnknownID404(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_chunked_upload_init_rejects_oversize_413
+
 func TestChunkedUploadInitRejectsOversize413(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
+	deps, _ := importTestDeps(t)
 	deps.MaxUpload = 1024 * 1024
-	recorder, _ := initColonyUpload(t, colonyMux(deps), map[string]any{
+	recorder, _ := initColonyUpload(t, importMux(deps), map[string]any{
 		"total_bytes": 2 * 1024 * 1024,
 		"sha256":      strings.Repeat("c", 64),
 	})
@@ -1002,9 +1040,10 @@ func TestChunkedUploadInitRejectsOversize413(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_chunked_upload_invalid_id_400
+
 func TestChunkedUploadInvalidID400(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
-	mux := colonyMux(deps)
+	deps, _ := importTestDeps(t)
+	mux := importMux(deps)
 	statusRecorder, _ := serveColonyRequest(mux, httptest.NewRequest(http.MethodGet, "/api/colonies/import/status/not-an-id", nil))
 	if statusRecorder.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", statusRecorder.Code)
@@ -1017,8 +1056,9 @@ func TestChunkedUploadInvalidID400(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_gc_of_stale_uploads
+
 func TestGCOfStaleUploads(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
+	deps, _ := importTestDeps(t)
 	deps.UploadTTL = time.Second
 	if err := os.MkdirAll(deps.StagingDir, 0o755); err != nil {
 		t.Fatal(err)
@@ -1032,7 +1072,7 @@ func TestGCOfStaleUploads(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(deps.StagingDir, staleID+".meta.json"), metaData, 0o644); err != nil {
 		t.Fatal(err)
 	}
-	recorder, _ := initColonyUpload(t, colonyMux(deps), map[string]any{
+	recorder, _ := initColonyUpload(t, importMux(deps), map[string]any{
 		"total_bytes":      8,
 		"sha256":           strings.Repeat("e", 64),
 		"replace_existing": false,
@@ -1049,8 +1089,9 @@ func TestGCOfStaleUploads(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_gc_sweeps_orphan_data_file
+
 func TestGCSweepsOrphanDataFile(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
+	deps, _ := importTestDeps(t)
 	if err := os.MkdirAll(deps.StagingDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -1058,7 +1099,7 @@ func TestGCSweepsOrphanDataFile(t *testing.T) {
 	if err := os.WriteFile(orphan, []byte("junk"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	recorder, _ := initColonyUpload(t, colonyMux(deps), map[string]any{
+	recorder, _ := initColonyUpload(t, importMux(deps), map[string]any{
 		"total_bytes":      8,
 		"sha256":           strings.Repeat("f", 64),
 		"replace_existing": false,
@@ -1072,14 +1113,15 @@ func TestGCSweepsOrphanDataFile(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_chunked_upload_truncates_torn_file_before_append
+
 func TestChunkedUploadTruncatesTornFileBeforeAppend(t *testing.T) {
-	deps, home := colonyTestDeps(t)
+	deps, home := importTestDeps(t)
 	archive := buildColonyTar(t, []colonyTarEntry{
 		{Name: "x_daily/", Dir: true},
 		{Name: "x_daily/x.txt", Body: []byte("realign")},
 	}, true)
 	digest := sha256.Sum256(archive)
-	mux := colonyMux(deps)
+	mux := importMux(deps)
 	_, body := initColonyUpload(t, mux, map[string]any{
 		"total_bytes":      len(archive),
 		"sha256":           hex.EncodeToString(digest[:]),
@@ -1118,9 +1160,10 @@ func TestChunkedUploadTruncatesTornFileBeforeAppend(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_chunked_upload_shorter_file_returns_410
+
 func TestChunkedUploadShorterFileReturns410(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
-	mux := colonyMux(deps)
+	deps, _ := importTestDeps(t)
+	mux := importMux(deps)
 	_, body := initColonyUpload(t, mux, map[string]any{
 		"total_bytes": 100,
 		"sha256":      strings.Repeat("a", 64),
@@ -1139,10 +1182,11 @@ func TestChunkedUploadShorterFileReturns410(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_concurrent_upload_cap_returns_429
+
 func TestConcurrentUploadCapReturns429(t *testing.T) {
-	deps, _ := colonyTestDeps(t)
+	deps, _ := importTestDeps(t)
 	deps.MaxUploads = 2
-	mux := colonyMux(deps)
+	mux := importMux(deps)
 	firstRecorder, firstBody := initColonyUpload(t, mux, map[string]any{"total_bytes": 10, "sha256": strings.Repeat("1", 64)})
 	secondRecorder, _ := initColonyUpload(t, mux, map[string]any{"total_bytes": 10, "sha256": strings.Repeat("2", 64)})
 	thirdRecorder, _ := initColonyUpload(t, mux, map[string]any{"total_bytes": 10, "sha256": strings.Repeat("3", 64)})
@@ -1162,12 +1206,13 @@ func TestConcurrentUploadCapReturns429(t *testing.T) {
 }
 
 // Parity: framework/server/tests/test_colonies_import.py::test_staging_dir_is_on_a_real_disk
+
 func TestStagingDirIsOnARealDisk(t *testing.T) {
 	home, err := hivehome.ResolveAt(t.TempDir())
 	if err != nil {
 		t.Fatal(err)
 	}
-	deps := ColonyRouteDeps{Home: home}
+	deps := Deps{Home: home}
 	var expected string
 	if info, statErr := os.Stat("/var/tmp"); statErr == nil && info.IsDir() {
 		expected = filepath.Join("/var/tmp", "hive-colony-uploads")

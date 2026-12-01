@@ -358,8 +358,8 @@ SOP（实际怎么干）
         <tr><td><code>internal/queen/prompt_sections.go:67-115</code></td><td><code>queenRoleColony</code> / <code>queenToolsColony</code> / <code>queenBehaviorColony</code> / <code>queenBehaviorAlways</code></td></tr>
         <tr><td><code>internal/queen/static_prompt.go:37-68</code></td><td>Independent / Colony 的拼接顺序</td></tr>
         <tr><td><code>internal/colony/worker_definition.go:39-114</code></td><td><code>WorkerSystemPrompt</code> / <code>BuildSystemPrompt</code> / 默认 loop 预算</td></tr>
-        <tr><td><code>internal/cli/colony_worker_definition.go</code></td><td>fork 时写 <code>worker.json</code>（system_prompt、tools、skills、loop_config）</td></tr>
-        <tr><td><code>internal/cli/colony_pivot_lean.go</code></td><td>sibling colony 的 worker 定义与 tracker 新建</td></tr>
+        <tr><td><code>internal/cli/colonyfork/worker_definition.go</code></td><td>fork 时写 <code>worker.json</code>（system_prompt、tools、skills、loop_config）</td></tr>
+        <tr><td><code>internal/cli/colonyfork/pivot_lean.go</code></td><td>sibling colony 的 worker 定义与 tracker 新建</td></tr>
         <tr><td><code>internal/colony/playbook_tools.go</code></td><td><code>run_playbook</code> 的 colony 绑定、schema、异步完成</td></tr>
         <tr><td><code>internal/playbook/runner.go</code></td><td>converge / retry / deadletter / resume 语义</td></tr>
         <tr><td><code>internal/skills/*</code></td><td>SKILL.md 发现、catalog、<code>write_skill</code> 作用域</td></tr>

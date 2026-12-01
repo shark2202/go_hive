@@ -142,7 +142,7 @@ ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{mar
 <li><code>list_removed_queens()</code> 专门返回被移除的 queen，供“Removed positions”恢复。</li>
 <li>恢复只是把 id 从 <code>removed</code> 数组移除。</li>
 </ul>
-<p class="sub">Python：<code>queen_profiles.py:207-240</code>（catalog.json / removed_queen_ids / set_queen_removed）、<code>routes_queens.py:129-149</code>。Go：<code>internal/queen/profiles.go:223-240</code>、<code>internal/server/routes_queens.go:161-192</code>。</p>
+<p class="sub">Python：<code>queen_profiles.py:207-240</code>（catalog.json / removed_queen_ids / set_queen_removed）、<code>routes_queens.py:129-149</code>。Go：<code>internal/queen/profiles.go:223-240</code>、<code>internal/server/routesqueens/routes_queens.go:161-192</code>。</p>
 </section>
 
 <section id="s6">
@@ -161,7 +161,7 @@ ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{mar
 <tr><td><code>POST/GET/DELETE</code></td><td><code>/api/queen/{id}/avatar</code></td><td>上传/读取/删除头像</td><td>写 <code>queens/&lt;id&gt;/avatar.*</code></td></tr>
 <tr><td><code>GET</code></td><td><code>/api/queen/{id}/overview</code></td><td>概览统计</td><td>读</td></tr>
 <tr><td><code>GET/PUT</code></td><td><code>/api/queen/{id}/llm</code></td><td>queen 专属模型配置</td><td><code>configuration.json</code></td></tr></table></div>
-<p class="sub">前端 API 封装：<code>core/frontend/src/api/queens.ts:205-246</code>（list/create/remove/restore/listRemoved）、<code>:297</code>（updateProfile）。Go 路由注册：<code>internal/server/routes_queens.go:1062-1118</code>。</p>
+<p class="sub">前端 API 封装：<code>core/frontend/src/api/queens.ts:205-246</code>（list/create/remove/restore/listRemoved）、<code>:297</code>（updateProfile）。Go 路由注册：<code>internal/server/routesqueens/routes_queens.go:1062-1118</code>。</p>
 </section>
 
 <section id="s7">
@@ -209,7 +209,7 @@ ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{mar
 <tr><td>PositionCatalog</td><td><code>core/frontend/src/components/PositionCatalog.tsx:247</code>（positions）、<code>:153-170</code>（New position）、<code>:270</code>（remove）</td></tr>
 <tr><td>本地偏好</td><td><code>core/frontend/src/lib/me.ts:52</code>（<code>hive.queenPrefs</code>）、<code>:308-355</code>（position set/reset）</td></tr>
 <tr><td>title / removed 模型</td><td>Python <code>core/framework/agents/queen/queen_profiles.py:188-263,207-240,293-333,392-427,347-360</code>；Go <code>internal/queen/profiles.go:29-31,159-240</code></td></tr>
-<tr><td>API 路由</td><td>Python <code>core/framework/server/routes_queens.py:1039-1058</code>；Go <code>internal/server/routes_queens.go:1062-1118</code></td></tr>
+<tr><td>API 路由</td><td>Python <code>core/framework/server/routes_queens.py:1039-1058</code>；Go <code>internal/server/routesqueens/routes_queens.go:1062-1118</code></td></tr>
 <tr><td>前端 API 封装</td><td><code>core/frontend/src/api/queens.ts:205-246,297</code></td></tr>
 <tr><td>默认 queen title</td><td><code>internal/queen/queen_defaults/*.yaml</code>（中文参考：<a href="queen_defaults_zh/README.md">queen_defaults_zh</a>）</td></tr></table></div>
 </section>
