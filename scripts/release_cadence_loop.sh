@@ -35,7 +35,8 @@ while true; do
     if [ "$slot" != "$last" ] && [ "$minute" -ge 2 ]; then
       echo "[cadence $(date '+%F %T')] trigger $slot (last=$last)" >>"$LOG"
       bash "$REPO/go_hive/scripts/release_slot.sh" "$slot" >>"$LOG" 2>&1
-      echo "[cadence $(date '+%F %T')] rc=$? slot=$slot" >>"$LOG"
+      rc=$?
+      echo "[cadence $(date '+%F %T')] rc=$rc slot=$slot" >>"$LOG"
     fi
   fi
   # 15s 粒度，最多睡 30s；休眠唤醒后尽快补采
