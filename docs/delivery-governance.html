@@ -42,7 +42,7 @@ ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{mar
 <div class="grid g3">
   <div class="card"><div class="k">G1 · 字段级逐字一致</div><div class="v">已验收 · 11-23（账本截止 11-22 逾期）</div><div class="d">在 <code>42f2b932</code> 重跑独立验收：8/8 条件 PASS，例外已登记；契约 <code>--check</code> + 双跑 golden + smoke 13/13。当前报告 <a href="g1-acceptance-20261123.md">g1-acceptance-20261123.md</a>，旧报告 <a href="g1-closure-report.md">g1-closure-report.md</a>。截止不后移。</div></div>
   <div class="card"><div class="k">G2 · 老用户无损替换 RC</div><div class="v" style="color:var(--ok)">已验收 · 11-23（账本截止 11-22 逾期）</div><div class="d">在 <code>42f2b932</code> 重跑：v1-rich 50/50、v2-rich 99/99、回滚 0 删除/0 覆盖、升级实测通过；P0-G2-1 已按 D2=A 关闭（保持 <code>$HIVE_HOME/exports</code>，登记 CWD 差异）。报告 <a href="g2-acceptance-20261123.md">g2-acceptance-20261123.md</a>。截止不后移。</div></div>
-  <div class="card"><div class="k">G3 · 商业外发布</div><div class="v">目标 11-22</div><div class="d">内控 RC 12-04 · 外部复验 12-10；安全项已落地（go1.26.11、govulncheck 0 OSV）；Windows 实机、GitHub Actions release 仍是外部未验证项。G3 外限 12-18，只能提前。</div></div>
+  <div class="card"><div class="k">G3 · 商业外发布</div><div class="v">目标 12-18</div><div class="d">内控 RC 12-04 · 外部复验 12-10；安全项已落地（go1.26.11、govulncheck 0 OSV）；Windows 实机、GitHub Actions release 仍是外部未验证项。G3 外限 12-18，只能提前。</div></div>
 </div>
 <div class="callout info"><b>倒排复核（2026-11-23 23:03）：</b>G1/G2 已于 <code>42f2b932</code> 完成当前 HEAD 验收；账本截止仍为 11-22（只记录逾期，不后移）。G3 功能闭环估算约 100 lane-hours（含 1.5 缓冲约 12 个工作日），内控目标 12-04 冻结、12-10 完成外部复验，G3 外限仍为 12-18。详见 <a href="reports/reverse-schedule-20261123-1844.md">倒排排期</a>。</div>
 <div class="callout info"><b>口径：</b>“字段级”= 名称/类型/默认值/可空/enum/required/读取行为一致；值级差异必须 canonicalize 后比较；字节级、时序、运行期值列为例外，不冒充一致。</div>

@@ -139,13 +139,20 @@ def update_governance_html(dates: dict[str, str]) -> None:
     if not GOV_HTML.exists():
         return
     html = GOV_HTML.read_text()
-    new_vals = iter([f"目标 {dates['G1'][5:]}", f"目标 {dates['G2'][5:]}", f"目标 {dates['G3'][5:]}"])
-    def repl(m: re.Match) -> str:
-        try:
-            return f'<div class="v">{next(new_vals)}</div>'
-        except StopIteration:
-            return m.group(0)
-    html = re.sub(r'<div class="v">目标 [0-9]{2}-[0-9]{2}</div>', repl, html, count=3)
+    # 只更新仍是“目标 MM-DD”形式的门槛卡；G1/G2 卡已改为“已验收…”，
+    # 不能再用顺序匹配（否则会把 G1 的日期写到 G3 卡上，2026-12-01 实测踩中）。
+    labels = {"G1": "字段级逐字一致", "G2": "老用户无损替换 RC", "G3": "商业外发布"}
+    for gate, label in labels.items():
+        pat = (
+            rf'(<div class="k">{gate} · {re.escape(label)}</div>'
+            rf'<div class="v"[^>]*>)目标 [0-9]{{2}}-[0-9]{{2}}(</div>)'
+        )
+        html = re.sub(
+            pat,
+            lambda m, g=gate: f"{m.group(1)}目标 {dates[g][5:]}{m.group(2)}",
+            html,
+            count=1,
+        )
     GOV_HTML.write_text(html)
 
 

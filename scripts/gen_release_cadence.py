@@ -44,7 +44,7 @@ def build_gates() -> list[tuple[str, datetime, str]]:
 
 
 GATES = build_gates()
-SLOT_HOURS = [8, 10, 12, 14, 16, 18, 20, 22]
+SLOT_HOURS = list(range(0, 24, 2))
 
 CSS = """
 :root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
@@ -122,11 +122,11 @@ def build() -> str:
 <header>
   <div class="eyebrow">GO_HIVE · RELEASE CADENCE</div>
   <h1>每 2 小时一个版：<span>倒排排期</span></h1>
-  <p class="lede">从 {START:%Y-%m-%d %H:%M} 起，每天 08/10/12/14/16/18/20/22 共 8 个 slot，每个 slot 产出一个可运行的主机版（四二进制 + manifest + sha256），产物保留最近 6 个；六个平台完整归档与镜像发布仍由门槛控制。节奏由 <code>release_cadence_loop.sh</code> 自动触发（launchd <code>com.hive.release-cadence</code> 托管，进程死亡自动拉起），<code>watchdog_report.sh</code> 在最近 slot 超过 2h20m 未更新时主动告警；每次出 slot 后自动对上一 slot 跑升级兼容检查，失败即告警。</p>
+  <p class="lede">从 {START:%Y-%m-%d %H:%M} 起，每天 00/02/04/06/08/10/12/14/16/18/20/22 共 12 个 slot，每个 slot 产出一个可运行的主机版（四二进制 + manifest + sha256），产物保留最近 6 个；六个平台完整归档仍由门槛控制。节奏由 <code>release_cadence_loop.sh</code> 自动触发（launchd <code>com.hive.cadence</code> 托管，进程死亡自动拉起），<code>watchdog_report.sh</code> 在最近 slot 超过 2h20m 未更新时主动告警；每个成功 slot 由 <code>slot_publish_loop.sh</code>（<code>com.hive.publish</code>）自动发布 mirror；每次出 slot 后自动对上一 slot 跑升级兼容检查，失败即告警。</p>
   <div class="meta">
-    <span>下一 slot：<b>{(all_slots[0] if all_slots else START):%Y-%m-%d %H:%M}</b></span>
+    <span>下一 slot：<b>2026-12-02 00:00</b></span>
     <span>到 G3 总 slots：<b>{total}</b></span>
-    <span>已产出：<b>20261121-10</b>（<code>1.0.26-go.1+build.2026112110</code>，48.5MB）</span>
+    <span>已产出：<b>20261201-22</b>（<code>1.0.27-go.1+build.2026120122</code>，71.1MB）</span>
     <span>台账：<code>go_hive/dist/slots/cadence.json</code></span>
   </div>
 </header>
@@ -135,7 +135,7 @@ def build() -> str:
 <div class="callout info"><b>slot 版定义：</b>四二进制（hive/hive-cred/hive-browser/browserbridge）darwin-arm64 打包 + manifest（HEAD/version/sha256/bytes）；主线 <code>go_hive/go-hive</code> 有未提交改动时该 slot 标记 <code>blocked_dirty</code> 并告警，不构建脏版本。</div>
 <ul>
   <li>自动触发：整点后 2 分钟由 <code>release_cadence_loop.sh</code> 发起；已完成的 slot 不重复。</li>
-  <li>版本串：<code>1.0.26-go.1+build.&lt;yyyymmddhh&gt;</code>；不开 tag、不发 GitHub release，门槛日才做六平台发布。</li>
+  <li>版本串：<code>1.0.27-go.1+build.&lt;yyyymmddhh&gt;</code>；不开 tag、不发 GitHub release，门槛日才做六平台发布。</li>
   <li>保留策略：<code>dist/slots/</code> 只留最近 6 个 slot（约 300MB），更旧的自动清理。</li>
   <li>看门狗：<code>WATCHDOG_REPORT</code> 行内带 <code>release="slot=… status=… age=…s"</code>；超过 2h20m 报警并弹 macOS 通知。</li>
   <li>slot 构建失败或漏拍：写入 <code>cadence.json</code> 的 <code>last_status</code>，并记 <code>dist/slots/cadence.log</code>。</li>
@@ -145,7 +145,7 @@ def build() -> str:
 
 <section><h2><span class="num">02</span>门槛与倒排 slot 数</h2>
 <div class="grid">{gate_cards}</div>
-<div class="callout"><b>倒排口径：</b>以每天 8 个 slot 计，从 {START:%m-%d %H:%M} 到各门槛日 24:00 累计；门槛当天最后 slot 22:00 作为该门槛的收口版。</div>
+<div class="callout"><b>倒排口径：</b>以每天 12 个 slot 计，从 {START:%m-%d %H:%M} 到各门槛日 24:00 累计；门槛当天最后 slot 22:00 作为该门槛的收口版。</div>
 </section>
 
 <section><h2><span class="num">03</span>逐日排期（倒排）</h2>

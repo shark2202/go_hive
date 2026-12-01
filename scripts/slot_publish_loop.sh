@@ -10,7 +10,7 @@ CADENCE="$GO_ROOT/dist/slots/cadence.json"
 STATE="$GO_ROOT/dist/slots/publish.json"
 LOG="$GO_ROOT/dist/slots/publish.log"
 mkdir -p "$(dirname "$STATE")"
-[ -f "$STATE" ] || printf '{"published_slot":"20261201-22"}\n' > "$STATE"
+[ -f "$STATE" ] || printf '{"published_slot":""}\n' > "$STATE"
 
 notify() {
   command -v osascript >/dev/null 2>&1 || return 0
