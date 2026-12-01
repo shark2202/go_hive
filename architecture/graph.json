@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "67bb7d3b212a",
+  "generated_at_commit": "0e113e8fe0d0",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
     "packages": 119,
-    "package_edges": 390,
+    "package_edges": 392,
     "capabilities": 12,
     "capability_edges": 88,
     "layers": 9,
@@ -562,7 +562,7 @@
       "stability": "stable",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 2,
+      "direct_dependencies": 3,
       "dependents": 1
     },
     {
@@ -574,7 +574,7 @@
       "stability": "stable",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 1,
+      "direct_dependencies": 2,
       "dependents": 1
     },
     {
@@ -1499,7 +1499,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 10
+      "dependents": 12
     },
     {
       "id": "pkg:internal/quality",
@@ -3430,12 +3430,22 @@
     },
     {
       "from": "pkg:internal/server/routesapp",
+      "to": "pkg:internal/pyenv",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesapp",
       "to": "pkg:internal/resources",
       "kind": "depends"
     },
     {
       "from": "pkg:internal/server/routesapp",
       "to": "pkg:internal/server/routeutil",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesbrowser",
+      "to": "pkg:internal/pyenv",
       "kind": "depends"
     },
     {

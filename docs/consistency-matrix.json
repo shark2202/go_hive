@@ -32,7 +32,7 @@
       {
         "id": "artifact:api-routes",
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "3348c65b65f9050ad4fe8afecc555c61d51f42de86a60f7295a9d99c09c45eb3",
+        "sha256": "9c79d04f19a30d7f8ba84a337fc542e0a4648a7428908c0422122a0eae2666e9",
         "bytes": 136298
       },
       {
@@ -5051,7 +5051,7 @@
       "id": "artifact:api-routes",
       "kind": "artifact",
       "path": "go_hive/contracts/api-routes.json",
-      "sha256": "3348c65b65f9050ad4fe8afecc555c61d51f42de86a60f7295a9d99c09c45eb3",
+      "sha256": "9c79d04f19a30d7f8ba84a337fc542e0a4648a7428908c0422122a0eae2666e9",
       "bytes": 136298
     },
     {

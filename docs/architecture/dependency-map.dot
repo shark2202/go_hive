@@ -1,5 +1,5 @@
 // go_hive 分层依赖图（生成物，勿手改）
-// 源：architecture/model.yaml + go list -json ./... · commit 67bb7d3b212a
+// 源：architecture/model.yaml + go list -json ./... · commit 0e113e8fe0d0
 // 箭头 A -> B 读作 A imports B。
 digraph go_hive {
   graph [rankdir=LR, fontname="Helvetica", nodesep=0.28, ranksep=0.9, splines=true];
@@ -428,8 +428,10 @@ digraph go_hive {
   "internal/server/routesagents" -> "internal/agents";
   "internal/server/routesagents" -> "internal/hivehome";
   "internal/server/routesagents" -> "internal/server/routeutil";
+  "internal/server/routesapp" -> "internal/pyenv";
   "internal/server/routesapp" -> "internal/resources";
   "internal/server/routesapp" -> "internal/server/routeutil";
+  "internal/server/routesbrowser" -> "internal/pyenv";
   "internal/server/routesbrowser" -> "internal/server/routeutil";
   "internal/server/routescolonies" -> "internal/hivehome";
   "internal/server/routescolonies" -> "internal/platform";

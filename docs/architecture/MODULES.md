@@ -1,6 +1,6 @@
 # 模块清单（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `67bb7d3b212a`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `0e113e8fe0d0`
 > 修改分层或职责请改 `architecture/model.yaml`，不要编辑本文件。
 
 ## 分层统计
@@ -17,7 +17,7 @@
 | 基础层（`foundation`） | 17 | 无业务语义的底座：事件总线、文件存储、schema、原子写、目录布局、限速、质量门禁。 |
 | 未映射层（`unmapped`） | 5 | 生成器为 model.yaml 尚未登记的包临时创建的层；补齐后应消失。 |
 
-共 119 个包、390 条包间 import 边。
+共 119 个包、392 条包间 import 边。
 
 ## 模块表
 
@@ -51,8 +51,8 @@
 | `internal/runtimehealth` | transport | 进程与宿主机资源健康快照，供 /api/health/resources 使用。 | 0 | 1 |  |
 | `internal/server` | transport | HTTP/SSE 传输层：路由注册、会话管理、ChatRuntime 的 turn 队列、colony/tracker/sentinel 适配器与事件桥。 | 52 | 6 |  |
 | `internal/server/routesagents` | transport | Agent 路由子包：discover、delete、metadata 更新与 check-agent；通过回调注入 session 与凭据校验，不依赖父 server 包。 | 3 | 1 |  |
-| `internal/server/routesapp` | transport | App-extra HTTP 路由子包：资源健康、browser status/stream 与 tab reveal；通过 Deps 注入资源快照，不依赖父 server 包。 | 2 | 1 |  |
-| `internal/server/routesbrowser` | transport | Browser panel HTTP 路由子包：contexts/tabs/close 三端点；通过 Deps 注入 bridge URL 与 client，不依赖父 server 包。 | 1 | 1 |  |
+| `internal/server/routesapp` | transport | App-extra HTTP 路由子包：资源健康、browser status/stream 与 tab reveal；通过 Deps 注入资源快照，不依赖父 server 包。 | 3 | 1 |  |
+| `internal/server/routesbrowser` | transport | Browser panel HTTP 路由子包：contexts/tabs/close 三端点；通过 Deps 注入 bridge URL 与 client，不依赖父 server 包。 | 2 | 1 |  |
 | `internal/server/routescolonies` | transport | Colony 生命周期路由子包：scaffold、软删除/彻底删除、reveal、rename（含 Go 侧引用重指向）与 colony metadata 助手；通过 Deps 注入 home、live session 投影与 reveal 回调，不依赖父 server 包。 | 5 | 1 |  |
 | `internal/server/routescoloniesimport` | transport | Colony 导入路由子包：一次性 multipart 上传、分片上传生命周期（init/chunk/status/finalize/cancel）与 tar 安全解包（单根/多根布局）；通过 Deps 注入 home、staging/限额/时钟，不依赖父 server 包。 | 2 | 3 |  |
 | `internal/server/routescolonytools` | transport | Colony Tool Library 路由子包：colonies/tools-index 索引、per-colony 工具目录读取与 enabled_mcp_tools PATCH（tools.json sidecar 写入与 legacy metadata 字段迁移）；通过 Deps 注入 home、live session 投影与事件广播回调，不依赖父 server 包。 | 3 | 1 |  |
@@ -129,7 +129,7 @@
 | `internal/logging` | foundation | serve 路径共享的进程日志 sink（时间戳前缀、目标选择）。 | 1 | 2 |  |
 | `internal/netguard` | foundation | 出站 URL/IP 安全策略：拒绝回环、私网、链路本地、CGNAT、ULA 与 metadata 地址，并在拨号时校验解析 IP。 | 0 | 1 |  |
 | `internal/platform` | foundation | 平台差异：路径、进程与 shell 选择。 | 0 | 2 |  |
-| `internal/pyenv` | foundation | 以 Python 语义解析环境变量覆盖，保证 Go 读取方与参考实现得到同一个值。 | 0 | 10 |  |
+| `internal/pyenv` | foundation | 以 Python 语义解析环境变量覆盖，保证 Go 读取方与参考实现得到同一个值。 | 0 | 12 |  |
 | `internal/quality` | foundation | 仓库静态质量门禁：分层 import 检查与文件大小检查，以 go test 形式运行。 | 0 | 0 |  |
 | `internal/ratelimit` | foundation | 调用限速：LLM 请求与工具调用的桶式限流器（rate_limits 配置）。 | 1 | 3 |  |
 | `internal/resources` | foundation | 进程与宿主内存资源读取（darwin/linux 分离实现）。 | 1 | 2 |  |

@@ -1,9 +1,9 @@
 {
- "wave": 151,
- "at": "2026-12-02 01:17",
- "head": "caee2b6a5",
+ "wave": 152,
+ "at": "2026-12-02 01:48",
+ "head": "8b2093424",
  "ci": 0,
  "qc": -1,
  "publish": 0,
- "note": "full make ci RC=0 on merged stats+SSE tree (main caee2b6a5; integration 0f2939952 + parity annotations caee2b6a5); 7064 tests all parity-annotated; parity refs 8056/0 missing; staticcheck 365 new0; deadcode 427 new0; gosec 772 new0; compat 13/13 incl C11 PASS; C12 242/21/10 residual31 true_gap0; consistency 322/34/0; C13 PASS; arch-check PASS; gofumpt SKIP; e2e not run; QC pending"
+ "note": "full make ci RC=0 on main 8b2093424 after env parse lane a8586cce8; 7064 tests all parity-annotated; parity refs 8056/0 missing; staticcheck 365 new0; deadcode 427 new0; gosec 771 new0 retired1; compat 13/13; C12 242/21/10 residual31 true_gap0; consistency 322/34/0; C13 PASS; arch-check PASS; gofumpt SKIP; e2e not run; QC pending; env parse_differs 5->4 aligned 69->70"
 }

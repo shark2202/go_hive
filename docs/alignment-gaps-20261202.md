@@ -1,6 +1,6 @@
 # go_hive ↔ Hive 未对齐项登记（2026-12-02）
 
-> 代码点：`8f5887f5b`（2026-12-02 01:59；stats + SSE + env 已合并，CI wave-152 复跑中）
+> 代码点：`8b2093424`（2026-12-02 01:58；stats + SSE + env 已合并，CI wave-152 rc=0）
 > 性质：未对齐项登记，不是等价证明。数字以生成物为准：`contracts/invariants.json`、`contracts/module-inventory.json`、`docs/coverage-registry.json`、`contracts/{api-routes,tool-definitions,env-vars,config-keys}.json`、`docs/consistency-matrix.json`。
 > 结论：**不是完全对齐**。数据迁移在 G2 验收矩阵内通过；CLI/API 主路径基本对齐；静态结构、行为等价、CFG/DFG 未成立或未证明。G1/G2 于 2026-11-23 验收，G3 两项外部未完成。
 
