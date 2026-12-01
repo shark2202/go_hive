@@ -107,8 +107,8 @@ launchctl kickstart -k gui/$(id -u)/com.hive.governance
 launchctl kickstart -k gui/$(id -u)/com.hive.timegov
 launchctl kickstart -k gui/$(id -u)/com.hive.publish
 # serve 8787 目前由常驻进程托管（非 launchd），由 watchdog 监控 health；没有 serve-keepalive。
-# 注意：launchd 的 PATH 已在 plist 固定为 vfox go + /usr/local/bin + 系统路径；
-# 当前五个守护不需要 uv。若新增需要 uv 的任务，再把 ~/.local/bin 加入 plist。
+# 注意：launchd 的 PATH 已在 plist 固定为 vfox go + /usr/local/bin + 系统路径 + ~/.local/bin（uv）；
+# cadence 的 upgrade_compat_check 需要 uv；缺失会报 "need python3 with SQLite URI support, or uv"。
 # slot 构建还必须有 GOPATH=/Users/mac/.vfox/sdks/golang/packages 与
 # GOMODCACHE=.../pkg/mod（已在 com.hive.cadence plist 固定）；缺失会报 module lookup disabled。
 bash go_hive/scripts/morning_report.sh   # 晨报为手动命令，不在 launchd
