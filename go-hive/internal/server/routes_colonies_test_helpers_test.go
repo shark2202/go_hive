@@ -1,8 +1,8 @@
 package server
 
-// Colony route fixtures shared by the lifecycle, repoint, tool and
-// execution route tests that stayed in this package; the import route
-// tests moved with routescoloniesimport and keep their own copies.
+// Colony route fixtures shared by the worker-profile, tool and execution
+// route tests that stayed in this package; the lifecycle and repoint route
+// tests moved with routescolonies and keep their own copies.
 
 import (
 	"bytes"

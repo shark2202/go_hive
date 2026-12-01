@@ -38,6 +38,25 @@ func decodeJSONBytes(data []byte) (any, error) {
 	return routeutil.DecodeJSONBytes(data)
 }
 
+// readJSONObject is the historical name for routeutil.ReadJSONObject; the
+// session-create route and the server tests kept it after the colony tool
+// library routes moved out.
+func readJSONObject(path string) (map[string]any, error) {
+	return routeutil.ReadJSONObject(path)
+}
+
+// writeJSONObjectAtomic is the historical name for
+// routeutil.WriteJSONObjectAtomic, still used by the tools sidecar migration.
+func writeJSONObjectAtomic(path string, data map[string]any, prefix string) error {
+	return routeutil.WriteJSONObjectAtomic(path, data, prefix)
+}
+
+// appVersionFromEnv is the historical name for routeutil.AppVersionFromEnv,
+// still read by the tools sidecar migration.
+func appVersionFromEnv() string {
+	return routeutil.AppVersionFromEnv()
+}
+
 func pyTruthy(value any) bool {
 	return routeutil.PyTruthy(value)
 }

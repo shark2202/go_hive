@@ -139,6 +139,18 @@ packages:
     layer: transport
     responsibility: "Colony 导入路由子包：一次性 multipart 上传、分片上传生命周期（init/chunk/status/finalize/cancel）与 tar 安全解包（单根/多根布局）；通过 Deps 注入 home、staging/限额/时钟，不依赖父 server 包。"
     stability: stable
+  - package: internal/server/routescolonies
+    layer: transport
+    responsibility: "Colony 生命周期路由子包：scaffold、软删除/彻底删除、reveal、rename（含 Go 侧引用重指向）与 colony metadata 助手；通过 Deps 注入 home、live session 投影与 reveal 回调，不依赖父 server 包。"
+    stability: stable
+  - package: internal/server/routescolonytools
+    layer: transport
+    responsibility: "Colony Tool Library 路由子包：colonies/tools-index 索引、per-colony 工具目录读取与 enabled_mcp_tools PATCH（tools.json sidecar 写入与 legacy metadata 字段迁移）；通过 Deps 注入 home、live session 投影与事件广播回调，不依赖父 server 包。"
+    stability: stable
+  - package: internal/server/routescredentials
+    layer: transport
+    responsibility: "Credential 路由子包：/api/credentials CRUD、specs、oauth-status、resync、validate-key 与 session credential-form 提交；通过 Deps 注入 credential store、specs/accounts 投影与 live session 回调，不依赖父 server 包。"
+    stability: stable
   - package: internal/server/routesqueens
     layer: transport
     responsibility: "Queen 档案路由子包：profiles/create/remove/restore、profile/persona/llm/overview 与 initialize-preferences；通过 Deps 回调注入 live session、配置写入与身份刷新，不依赖父 server 包。"

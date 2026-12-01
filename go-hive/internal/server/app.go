@@ -605,44 +605,6 @@ func (a *App) processStartTS() *float64 {
 	return &started
 }
 
-// credentialSpecsFromCatalog derives the settings credential rows from the
-// embedded model catalog: one row per provider that ships an API-key env var.
-// The catalogue is the same source /api/models/overview reads, so a provider
-// listed there always has a matching credential row.
-func credentialSpecsFromCatalog() []CredentialSpecView {
-	catalog, err := llm.LoadModelCatalog()
-	if err != nil {
-		return nil
-	}
-	envByProvider := map[string]string{}
-	for _, presetID := range catalog.PresetOrder {
-		preset := catalog.Presets[presetID]
-		if preset == nil || preset.Provider == "" || !preset.HasAPIKeyEnvVar || preset.APIKeyEnvVar == "" {
-			continue
-		}
-		if _, present := envByProvider[preset.Provider]; !present {
-			envByProvider[preset.Provider] = preset.APIKeyEnvVar
-		}
-	}
-	specs := make([]CredentialSpecView, 0, len(envByProvider))
-	for _, provider := range catalog.ProviderOrder {
-		envVar := envByProvider[provider]
-		if envVar == "" {
-			continue
-		}
-		specs = append(specs, CredentialSpecView{
-			Name:                  provider,
-			CredentialID:          provider,
-			EnvVar:                envVar,
-			Description:           "API key for " + provider,
-			DirectAPIKeySupported: true,
-			CredentialKey:         "api_key",
-			AdenProviderName:      provider,
-		})
-	}
-	return specs
-}
-
 func (a *App) requestExecutorMax() int {
 	a.executorMu.Lock()
 	defer a.executorMu.Unlock()

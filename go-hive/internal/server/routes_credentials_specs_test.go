@@ -6,6 +6,7 @@ import (
 
 	"github.com/shark2202/go_hive/go-hive/internal/credentials"
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
+	"github.com/shark2202/go_hive/go-hive/internal/server/routescredentials"
 )
 
 // credentialSpecRouteRows fetches /api/credentials/specs and returns the rows
@@ -233,7 +234,7 @@ func TestCredentialSpecsRouteDefaultAccountsIncludeEnvOnly(t *testing.T) {
 //
 // Parity: framework/server/routes_credentials.py::handle_list_specs
 func TestCredentialSpecsRouteExcludesModelCatalogAndUnmergedModules(t *testing.T) {
-	catalogSpecs := credentialSpecsFromCatalog()
+	catalogSpecs := routescredentials.CredentialSpecsFromCatalog()
 	if len(catalogSpecs) == 0 {
 		t.Fatal("model catalog returned no credential specs")
 	}

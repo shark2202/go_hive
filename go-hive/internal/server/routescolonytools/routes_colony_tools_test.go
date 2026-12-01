@@ -1,7 +1,6 @@
-package server
+package routescolonytools
 
 import (
-	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -9,47 +8,7 @@ import (
 	"testing"
 
 	"github.com/shark2202/go_hive/go-hive/internal/eventbus"
-	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 )
-
-func colonyToolsDeps(t *testing.T) (ColonyToolsDeps, hivehome.Home) {
-	t.Helper()
-	home, err := hivehome.ResolveAt(t.TempDir())
-	if err != nil {
-		t.Fatalf("resolve home: %v", err)
-	}
-	return ColonyToolsDeps{Home: home}, home
-}
-
-func seedToolColony(t *testing.T, home hivehome.Home, name string, metadata map[string]any) {
-	t.Helper()
-	dir := filepath.Join(home.ColoniesDir(), name)
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		t.Fatalf("mkdir colony: %v", err)
-	}
-	data, _ := json.Marshal(metadata)
-	if err := os.WriteFile(filepath.Join(dir, "metadata.json"), data, 0o644); err != nil {
-		t.Fatalf("write metadata: %v", err)
-	}
-}
-
-func catalogWith(names ...string) map[string][]map[string]any {
-	entries := make([]map[string]any, 0, len(names))
-	for _, name := range names {
-		entries = append(entries, map[string]any{
-			"name":         name,
-			"description":  "desc of " + name,
-			"input_schema": map[string]any{"type": "object"},
-		})
-	}
-	return map[string][]map[string]any{"files-tools": entries}
-}
-
-func colonyToolsMux(deps ColonyToolsDeps) *http.ServeMux {
-	mux := http.NewServeMux()
-	RegisterColonyToolRoutes(mux, deps)
-	return mux
-}
 
 // Parity-exempt: Go-only path guard; colony tools paths must stay under
 // HIVE_HOME/colonies even when metadata exists outside it.
@@ -170,9 +129,9 @@ func TestPatchRefreshesLiveRuntime(t *testing.T) {
 	seedToolColony(t, home, "my_colony", map[string]any{"colony_id": "my_colony"})
 	deps.MCPCatalog = func() map[string][]map[string]any { return catalogWith("read_file", "write_file") }
 	runtime := &fakeAllowlistColony{}
-	manager := NewSessionManager()
-	manager.AddSession(&Session{ID: "sess-1", ColonyID: "my_colony", Colony: runtime})
-	deps.Manager = manager
+	deps.Sessions = func() []SessionRef {
+		return []SessionRef{{ColonyID: "my_colony", Colony: runtime}}
+	}
 	recorder, body := serveColonyRequest(colonyToolsMux(deps), colonyRequest(t, http.MethodPatch, "/api/colony/my_colony/tools", map[string]any{"enabled_mcp_tools": []string{"read_file"}}))
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("status = %d", recorder.Code)
@@ -231,10 +190,10 @@ func TestQueenAllowlistInheritsIntoNewColony(t *testing.T) {
 		t.Fatal(err)
 	}
 	queenAllowlist := []string{"read_file", "web_scrape", "csv_read"}
-	if err := updateColonyToolsConfig(home, colonyID, queenAllowlist); err != nil {
+	if err := UpdateColonyToolsConfig(home, colonyID, queenAllowlist); err != nil {
 		t.Fatalf("update: %v", err)
 	}
-	loaded := loadColonyToolsConfig(home, colonyID)
+	loaded := LoadColonyToolsConfig(home, colonyID)
 	if len(loaded) != len(queenAllowlist) {
 		t.Fatalf("loaded = %v", loaded)
 	}
@@ -253,7 +212,7 @@ func TestLegacyMetadataFieldMigratesToSidecar(t *testing.T) {
 		"queen_name":        "queen_technology",
 		"enabled_mcp_tools": []string{"read_file"},
 	})
-	loaded := loadColonyToolsConfig(home, "my_colony")
+	loaded := LoadColonyToolsConfig(home, "my_colony")
 	if len(loaded) != 1 || loaded[0] != "read_file" {
 		t.Fatalf("loaded = %v", loaded)
 	}
@@ -271,7 +230,7 @@ func TestLegacyMetadataFieldMigratesToSidecar(t *testing.T) {
 	if metadata["queen_name"] != "queen_technology" {
 		t.Fatalf("provenance lost: %v", metadata)
 	}
-	again := loadColonyToolsConfig(home, "my_colony")
+	again := LoadColonyToolsConfig(home, "my_colony")
 	if len(again) != 1 || again[0] != "read_file" {
 		t.Fatalf("second load = %v", again)
 	}
@@ -320,7 +279,7 @@ func TestToolsIndexReportsEmptyAllowlistAndSkipsNonColonies(t *testing.T) {
 		t.Fatal(err)
 	}
 	seedToolColony(t, home, "explicit_none", map[string]any{"colony_id": "explicit_none"})
-	if err := updateColonyToolsConfig(home, "explicit_none", []string{}); err != nil {
+	if err := UpdateColonyToolsConfig(home, "explicit_none", []string{}); err != nil {
 		t.Fatal(err)
 	}
 	_, body := serveColonyRequest(colonyToolsMux(deps), httptest.NewRequest(http.MethodGet, "/api/colonies/tools-index", nil))

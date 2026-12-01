@@ -1,5 +1,5 @@
 // go_hive 分层依赖图（生成物，勿手改）
-// 源：architecture/model.yaml + go list -json ./... · commit 4aa7fd89edd6
+// 源：architecture/model.yaml + go list -json ./... · commit ca9e7b1d5cbe
 // 箭头 A -> B 读作 A imports B。
 digraph go_hive {
   graph [rankdir=LR, fontname="Helvetica", nodesep=0.28, ranksep=0.9, splines=true];
@@ -50,7 +50,10 @@ digraph go_hive {
     "internal/server/routesagents" [fillcolor="white", color="#15803d"];
     "internal/server/routesapp" [fillcolor="white", color="#15803d"];
     "internal/server/routesbrowser" [fillcolor="white", color="#15803d"];
+    "internal/server/routescolonies" [fillcolor="white", color="#15803d"];
     "internal/server/routescoloniesimport" [fillcolor="white", color="#15803d"];
+    "internal/server/routescolonytools" [fillcolor="white", color="#15803d"];
+    "internal/server/routescredentials" [fillcolor="white", color="#15803d"];
     "internal/server/routesqueens" [fillcolor="white", color="#15803d"];
     "internal/server/routesskills" [fillcolor="white", color="#15803d"];
     "internal/server/routeutil" [fillcolor="white", color="#15803d"];
@@ -396,7 +399,10 @@ digraph go_hive {
   "internal/server" -> "internal/server/routesagents";
   "internal/server" -> "internal/server/routesapp";
   "internal/server" -> "internal/server/routesbrowser";
+  "internal/server" -> "internal/server/routescolonies";
   "internal/server" -> "internal/server/routescoloniesimport";
+  "internal/server" -> "internal/server/routescolonytools";
+  "internal/server" -> "internal/server/routescredentials";
   "internal/server" -> "internal/server/routesqueens";
   "internal/server" -> "internal/server/routesskills";
   "internal/server" -> "internal/server/routeutil";
@@ -418,8 +424,20 @@ digraph go_hive {
   "internal/server/routesapp" -> "internal/resources";
   "internal/server/routesapp" -> "internal/server/routeutil";
   "internal/server/routesbrowser" -> "internal/server/routeutil";
+  "internal/server/routescolonies" -> "internal/hivehome";
+  "internal/server/routescolonies" -> "internal/platform";
+  "internal/server/routescolonies" -> "internal/server/routescoloniesimport";
+  "internal/server/routescolonies" -> "internal/server/routeutil";
+  "internal/server/routescolonies" -> "internal/session";
   "internal/server/routescoloniesimport" -> "internal/hivehome";
   "internal/server/routescoloniesimport" -> "internal/server/routeutil";
+  "internal/server/routescolonytools" -> "internal/hivehome";
+  "internal/server/routescolonytools" -> "internal/server/routescoloniesimport";
+  "internal/server/routescolonytools" -> "internal/server/routeutil";
+  "internal/server/routescredentials" -> "internal/credentials";
+  "internal/server/routescredentials" -> "internal/hivehome";
+  "internal/server/routescredentials" -> "internal/llm";
+  "internal/server/routescredentials" -> "internal/server/routeutil";
   "internal/server/routesqueens" -> "internal/hiveconf";
   "internal/server/routesqueens" -> "internal/hivehome";
   "internal/server/routesqueens" -> "internal/memory";

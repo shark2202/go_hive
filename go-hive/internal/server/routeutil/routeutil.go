@@ -16,6 +16,8 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
@@ -79,6 +81,67 @@ func DecodeJSONBytes(data []byte) (any, error) {
 		return nil, errors.New("trailing data after JSON value")
 	}
 	return decoded, nil
+}
+
+// ReadJSONObject reads one JSON object from path, mirroring the server
+// package's historical helper: a non-object document is an error, not an
+// empty map.
+func ReadJSONObject(path string) (map[string]any, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	decoded, err := DecodeJSONBytes(data)
+	if err != nil {
+		return nil, err
+	}
+	object, ok := decoded.(map[string]any)
+	if !ok {
+		return nil, errors.New("not a JSON object")
+	}
+	return object, nil
+}
+
+// AppVersionFromEnv resolves the app version stamped into the JSON sidecars
+// the routes rewrite: explicit HIVE_APP_VERSION wins, otherwise "0.0.0".
+func AppVersionFromEnv() string {
+	if value := os.Getenv("HIVE_APP_VERSION"); value != "" {
+		return value
+	}
+	return "0.0.0"
+}
+
+// WriteJSONObjectAtomic renders data as indented JSON and renames it into
+// place, so a reader never observes a partially written document. The temp
+// file is created beside the target with prefix so concurrent writers in the
+// same directory cannot collide.
+func WriteJSONObjectAtomic(path string, data map[string]any, prefix string) error {
+	rendered, err := json.MarshalIndent(data, "", "  ")
+	if err != nil {
+		return err
+	}
+	dir := filepath.Dir(path)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+	tmp, err := os.CreateTemp(dir, prefix+"*.json.tmp")
+	if err != nil {
+		return err
+	}
+	tmpName := tmp.Name()
+	defer os.Remove(tmpName)
+	if _, err := tmp.Write(rendered); err != nil {
+		tmp.Close()
+		return err
+	}
+	if err := tmp.Sync(); err != nil {
+		tmp.Close()
+		return err
+	}
+	if err := tmp.Close(); err != nil {
+		return err
+	}
+	return os.Rename(tmpName, path)
 }
 
 // PyTruthy mirrors Python truthiness over decoded JSON values: nil, false,
@@ -176,6 +239,38 @@ func PyIntLoose(value any) (int64, bool) {
 		return 0, false
 	}
 	return 0, false
+}
+
+// ProviderEnvVars is the provider → API-key env var table the LLM config
+// routes and the credential delete cleanup share. Upstream imports
+// PROVIDER_ENV_VARS from framework.server.routes_config.
+var ProviderEnvVars = []struct{ Provider, EnvVar string }{
+	{"anthropic", "ANTHROPIC_API_KEY"},
+	{"openai", "OPENAI_API_KEY"},
+	{"gemini", "GEMINI_API_KEY"},
+	{"google", "GOOGLE_API_KEY"},
+	{"minimax", "MINIMAX_API_KEY"},
+	{"groq", "GROQ_API_KEY"},
+	{"cerebras", "CEREBRAS_API_KEY"},
+	{"openrouter", "OPENROUTER_API_KEY"},
+	{"mistral", "MISTRAL_API_KEY"},
+	{"together", "TOGETHER_API_KEY"},
+	{"together_ai", "TOGETHER_API_KEY"},
+	{"deepseek", "DEEPSEEK_API_KEY"},
+	{"kimi", "KIMI_API_KEY"},
+	{"hive", "HIVE_API_KEY"},
+}
+
+// ProviderEnvVarFor resolves a provider id (case-insensitive) to the env var
+// that carries its API key.
+func ProviderEnvVarFor(provider string) (string, bool) {
+	lower := strings.ToLower(provider)
+	for _, entry := range ProviderEnvVars {
+		if entry.Provider == lower {
+			return entry.EnvVar, true
+		}
+	}
+	return "", false
 }
 
 // PyStr mirrors Python's str() over a JSON-decoded value: nil is "", bools are

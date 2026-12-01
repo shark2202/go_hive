@@ -1,6 +1,6 @@
 # 接口与契约（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `4aa7fd89edd6`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `ca9e7b1d5cbe`
 > 契约是模块之间「靠什么约束交互」的清单：谁提供、谁消费、定义在哪、保证什么、失败怎么表现、变更属于加法还是破坏、由什么机制强制。
 > `providers` / `consumers` 里的 `ext:` 前缀表示外部消费面（前端、运维、MCP server、外部调用方），不是仓库内的包。
 
@@ -456,25 +456,25 @@
 | POST | `/api/colonies/import/init` | `handleInitUpload` | `internal/server/routescoloniesimport/routes_colonies_import.go:73` |
 | GET | `/api/colonies/import/status/{upload_id}` | `handleUploadStatus` | `internal/server/routescoloniesimport/routes_colonies_import.go:79` |
 | DELETE | `/api/colonies/import/{upload_id}` | `handleCancelUpload` | `internal/server/routescoloniesimport/routes_colonies_import.go:85` |
-| GET | `/api/colonies/tools-index` | `handleListColoniesToolsIndex` | `internal/server/routes_colony_tools.go:49` |
-| DELETE | `/api/colonies/{colony_id}` | `handleDeleteColony` | `internal/server/routes_colonies.go:56` |
+| GET | `/api/colonies/tools-index` | `handleListColoniesToolsIndex` | `internal/server/routescolonytools/routes_colony_tools.go:76` |
+| DELETE | `/api/colonies/{colony_id}` | `handleDeleteColony` | `internal/server/routescolonies/routes_colonies.go:64` |
 | GET | `/api/colonies/{colony_id}/active-session` | `handleActiveColonySession` | `internal/server/routes_sessions.go:156` |
 | GET | `/api/colonies/{colony_id}/data/changes` | `handleColonyTableChanges` | `internal/server/routes_colony_workers_data.go:915` |
 | GET | `/api/colonies/{colony_id}/data/tables` | `handleColonyListTables` | `internal/server/routes_colony_workers_data.go:912` |
 | GET | `/api/colonies/{colony_id}/data/tables/{table}/rows` | `handleColonyTableRows` | `internal/server/routes_colony_workers_data.go:918` |
 | PATCH | `/api/colonies/{colony_id}/data/tables/{table}/rows` | `handleColonyUpdateRow` | `internal/server/routes_colony_workers_data.go:921` |
-| POST | `/api/colonies/{colony_id}/rename` | `handleRenameColony` | `internal/server/routes_colonies.go:62` |
-| POST | `/api/colonies/{colony_id}/reveal` | `handleRevealColonyFolder` | `internal/server/routes_colonies.go:59` |
-| POST | `/api/colonies/{colony_id}/scaffold` | `handleScaffoldColony` | `internal/server/routes_colonies.go:53` |
+| POST | `/api/colonies/{colony_id}/rename` | `handleRenameColony` | `internal/server/routescolonies/routes_colonies.go:70` |
+| POST | `/api/colonies/{colony_id}/reveal` | `handleRevealColonyFolder` | `internal/server/routescolonies/routes_colonies.go:67` |
+| POST | `/api/colonies/{colony_id}/scaffold` | `handleScaffoldColony` | `internal/server/routescolonies/routes_colonies.go:61` |
 | GET | `/api/colonies/{colony_id}/sessions` | `handleListColonySessions` | `internal/server/routes_sessions.go:153` |
-| GET | `/api/colonies/{colony_id}/worker_profiles` | `handleListWorkerProfiles` | `internal/server/routes_colonies.go:65` |
-| POST | `/api/colonies/{colony_id}/worker_profiles` | `handleUpsertWorkerProfile` | `internal/server/routes_colonies.go:68` |
-| DELETE | `/api/colonies/{colony_id}/worker_profiles/{profile_name}` | `handleDeleteWorkerProfile` | `internal/server/routes_colonies.go:71` |
+| GET | `/api/colonies/{colony_id}/worker_profiles` | `handleListWorkerProfiles` | `internal/server/routes_colonies.go:76` |
+| POST | `/api/colonies/{colony_id}/worker_profiles` | `handleUpsertWorkerProfile` | `internal/server/routes_colonies.go:79` |
+| DELETE | `/api/colonies/{colony_id}/worker_profiles/{profile_name}` | `handleDeleteWorkerProfile` | `internal/server/routes_colonies.go:82` |
 | GET | `/api/colony/{colony_id}/notifications` | `handleGetNotifications` | `internal/server/routes_sentinel.go:117` |
 | PUT | `/api/colony/{colony_id}/notifications` | `handlePutNotifications` | `internal/server/routes_sentinel.go:120` |
 | POST | `/api/colony/{colony_id}/notifications/test` | `handleTestNotification` | `internal/server/routes_sentinel.go:123` |
-| GET | `/api/colony/{colony_id}/tools` | `handleGetColonyTools` | `internal/server/routes_colony_tools.go:52` |
-| PATCH | `/api/colony/{colony_id}/tools` | `handlePatchColonyTools` | `internal/server/routes_colony_tools.go:55` |
+| GET | `/api/colony/{colony_id}/tools` | `handleGetColonyTools` | `internal/server/routescolonytools/routes_colony_tools.go:79` |
+| PATCH | `/api/colony/{colony_id}/tools` | `handlePatchColonyTools` | `internal/server/routescolonytools/routes_colony_tools.go:82` |
 | GET | `/api/config/external-skills` | `handleGetExternalSkills` | `internal/server/routes_config.go:290` |
 | PUT | `/api/config/external-skills` | `handlePutExternalSkills` | `internal/server/routes_config.go:291` |
 | GET | `/api/config/features` | `handleGetFeatures` | `internal/server/routes_config.go:273` |
@@ -497,17 +497,17 @@
 | PUT | `/api/config/rate-limits` | `handleUpdateRateLimits` | `internal/server/routes_config.go:285` |
 | GET | `/api/config/sentinel` | `handleGetSentinel` | `internal/server/routes_config.go:271` |
 | PUT | `/api/config/sentinel` | `handleUpdateSentinel` | `internal/server/routes_config.go:272` |
-| GET | `/api/credentials` | `routes.handleListCredentials` | `internal/server/routes_credentials.go:91` |
-| POST | `/api/credentials` | `routes.handleSaveCredential` | `internal/server/routes_credentials.go:92` |
+| GET | `/api/credentials` | `routes.handleListCredentials` | `internal/server/routescredentials/routes_credentials.go:113` |
+| POST | `/api/credentials` | `routes.handleSaveCredential` | `internal/server/routescredentials/routes_credentials.go:114` |
 | POST | `/api/credentials/check-agent` | `handleCheckAgent` | `internal/server/routesagents/routes_agents.go:69` |
 | POST | `/api/credentials/local` | `routes.handleSaveLocalCredential` | `internal/server/routes_credentials_local.go:59` |
 | DELETE | `/api/credentials/local/{credential_id}/{alias}` | `routes.handleDeleteLocalCredential` | `internal/server/routes_credentials_local.go:60` |
-| GET | `/api/credentials/oauth-status` | `routes.handleOAuthStatus` | `internal/server/routes_credentials.go:88` |
-| POST | `/api/credentials/resync` | `routes.handleResync` | `internal/server/routes_credentials.go:89` |
-| GET | `/api/credentials/specs` | `routes.handleListSpecs` | `internal/server/routes_credentials.go:87` |
-| POST | `/api/credentials/validate-key` | `routes.handleValidateKey` | `internal/server/routes_credentials.go:90` |
-| DELETE | `/api/credentials/{credential_id}` | `routes.handleDeleteCredential` | `internal/server/routes_credentials.go:98` |
-| GET | `/api/credentials/{credential_id}` | `routes.handleGetCredential` | `internal/server/routes_credentials.go:97` |
+| GET | `/api/credentials/oauth-status` | `routes.handleOAuthStatus` | `internal/server/routescredentials/routes_credentials.go:110` |
+| POST | `/api/credentials/resync` | `routes.handleResync` | `internal/server/routescredentials/routes_credentials.go:111` |
+| GET | `/api/credentials/specs` | `routes.handleListSpecs` | `internal/server/routescredentials/routes_credentials.go:109` |
+| POST | `/api/credentials/validate-key` | `routes.handleValidateKey` | `internal/server/routescredentials/routes_credentials.go:112` |
+| DELETE | `/api/credentials/{credential_id}` | `routes.handleDeleteCredential` | `internal/server/routescredentials/routes_credentials.go:120` |
+| GET | `/api/credentials/{credential_id}` | `routes.handleGetCredential` | `internal/server/routescredentials/routes_credentials.go:119` |
 | POST | `/api/crm/changed` | `handleCRMChanged` | `internal/server/routes_events.go:74` |
 | POST | `/api/crm/claim` | `handleCRMProxy` | `internal/server/routes_colony_workers_global.go:786` |
 | GET | `/api/crm/grid/schema` | `handleCRMProxy` | `internal/server/routes_colony_workers_global.go:751` |
@@ -622,7 +622,7 @@
 | GET | `/api/sessions/{session_id}/colony/skills` | `handleListColonySkills` | `internal/server/routes_colony_workers.go:660` |
 | GET | `/api/sessions/{session_id}/colony/tools` | `handleListColonyTools` | `internal/server/routes_colony_workers.go:663` |
 | POST | `/api/sessions/{session_id}/compact-and-fork` | `handleCompactAndFork` | `internal/server/routes_execution.go:64` |
-| POST | `/api/sessions/{session_id}/credential-form` | `routes.handleCredentialForm` | `internal/server/routes_credentials.go:96` |
+| POST | `/api/sessions/{session_id}/credential-form` | `routes.handleCredentialForm` | `internal/server/routescredentials/routes_credentials.go:118` |
 | POST | `/api/sessions/{session_id}/dismiss-colony-pivot` | `handleDismissColonyPivot` | `internal/server/routes_sessions.go:132` |
 | GET | `/api/sessions/{session_id}/events` | `handleSessionEventsStream` | `internal/server/chat_routes.go:70` |
 | GET | `/api/sessions/{session_id}/events/history` | `handleSessionEventsHistory` | `internal/server/routes_sessions.go:138` |

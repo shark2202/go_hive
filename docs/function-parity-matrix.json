@@ -8,11 +8,11 @@
   },
   "totals": {
     "python_functions": 3501,
-    "go_functions": 11105,
+    "go_functions": 11127,
     "python_matched": 2034,
-    "go_matched": 2086,
+    "go_matched": 2090,
     "python_only": 1467,
-    "go_only": 9019,
+    "go_only": 9037,
     "python_coverage_pct": 58.1,
     "go_coverage_pct": 18.8,
     "python_parse_errors": 0
@@ -1120,17 +1120,17 @@
         }
       ],
       "python_functions": 702,
-      "go_functions": 2039,
+      "go_functions": 2061,
       "python_matched": 497,
-      "go_matched": 545,
-      "python_annotation_matches": 306,
-      "python_name_matches": 191,
-      "go_annotation_matches": 357,
-      "go_name_matches": 199,
+      "go_matched": 549,
+      "python_annotation_matches": 307,
+      "python_name_matches": 190,
+      "go_annotation_matches": 359,
+      "go_name_matches": 203,
       "python_only": 205,
-      "go_only": 1494,
+      "go_only": 1512,
       "python_coverage_pct": 70.8,
-      "go_coverage_pct": 26.7,
+      "go_coverage_pct": 26.6,
       "python_only_sample": [
         "ChannelHost._on_session_live",
         "ClaudeCodeQueens._pool",
@@ -112504,20 +112504,8 @@
       "package": "server",
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
-      "qualname": "credentialSpecsFromCatalog",
-      "line": 612,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.requestExecutorMax",
-      "line": 646,
+      "line": 608,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112529,7 +112517,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.accessLog",
-      "line": 661,
+      "line": 623,
       "kind": "method",
       "match": "annotation",
       "matches": [
@@ -112553,7 +112541,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "sensitiveQueryKey",
-      "line": 685,
+      "line": 647,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112565,7 +112553,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "redactedRequestURI",
-      "line": 699,
+      "line": 661,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112577,7 +112565,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.desktopAuth",
-      "line": 723,
+      "line": 685,
       "kind": "method",
       "match": "annotation",
       "matches": [
@@ -112601,7 +112589,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.noCacheAPI",
-      "line": 742,
+      "line": 704,
       "kind": "method",
       "match": "annotation",
       "matches": [
@@ -112625,7 +112613,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.errorRecovery",
-      "line": 753,
+      "line": 715,
       "kind": "method",
       "match": "annotation",
       "matches": [
@@ -112649,7 +112637,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "statusRecorder.WriteHeader",
-      "line": 770,
+      "line": 732,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112661,7 +112649,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "statusRecorder.Write",
-      "line": 777,
+      "line": 739,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112673,7 +112661,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "statusRecorder.Flush",
-      "line": 784,
+      "line": 746,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112685,7 +112673,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "statusRecorder.Status",
-      "line": 790,
+      "line": 752,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112697,7 +112685,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "noCacheWriter.WriteHeader",
-      "line": 801,
+      "line": 763,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112709,7 +112697,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "noCacheWriter.Write",
-      "line": 806,
+      "line": 768,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112721,7 +112709,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "noCacheWriter.Flush",
-      "line": 811,
+      "line": 773,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112733,7 +112721,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "FrontendDistDir",
-      "line": 818,
+      "line": 780,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -112757,7 +112745,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "frontendDistCandidates",
-      "line": 837,
+      "line": 799,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112769,7 +112757,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "packageSourceDir",
-      "line": 849,
+      "line": 811,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112781,7 +112769,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.handleSPA",
-      "line": 870,
+      "line": 832,
       "kind": "method",
       "match": "annotation",
       "matches": [
@@ -112805,7 +112793,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.handleEmbeddedSPA",
-      "line": 890,
+      "line": 852,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112817,7 +112805,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "pathWithin",
-      "line": 906,
+      "line": 868,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112829,7 +112817,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "resolveDistDir",
-      "line": 914,
+      "line": 876,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -116892,102 +116880,6 @@
       "side": "go",
       "package": "server",
       "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/colony_rename_repoint.go",
-      "qualname": "repointColonyPath",
-      "line": 45,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/colony_rename_repoint.go",
-      "qualname": "readColonyRenameJSON",
-      "line": 64,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/colony_rename_repoint.go",
-      "qualname": "colonySessionRepoints",
-      "line": 87,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/colony_rename_repoint.go",
-      "qualname": "colonyRunRepoints",
-      "line": 137,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/colony_rename_repoint.go",
-      "qualname": "colonyWorkerRepoints",
-      "line": 166,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/colony_rename_repoint.go",
-      "qualname": "sourceSessionRepoints",
-      "line": 204,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/colony_rename_repoint.go",
-      "qualname": "preflightColonyRenameRepoints",
-      "line": 248,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/colony_rename_repoint.go",
-      "qualname": "applyColonyRenameRepoints",
-      "line": 302,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
       "file": "go_hive/go-hive/internal/server/compaction_in_place.go",
       "qualname": "CompactQueenConversationInPlace",
       "line": 33,
@@ -118365,7 +118257,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/e2e_compat_exports.go",
       "qualname": "EnsureMinimalColony",
-      "line": 22,
+      "line": 23,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -118377,7 +118269,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/e2e_compat_exports.go",
       "qualname": "LoadColonyToolsConfig",
-      "line": 28,
+      "line": 29,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -118389,7 +118281,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/e2e_compat_exports.go",
       "qualname": "UpdateColonyToolsConfig",
-      "line": 34,
+      "line": 35,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -118977,7 +118869,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "providerEnvVarFor",
-      "line": 41,
+      "line": 27,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -118989,7 +118881,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "subscriptionDefinition",
-      "line": 93,
+      "line": 73,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119001,7 +118893,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "BuildSubscriptions",
-      "line": 113,
+      "line": 93,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -119025,7 +118917,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "LLMRouteDeps.withDefaults",
-      "line": 144,
+      "line": 124,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -119037,7 +118929,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "readCredentialKey",
-      "line": 165,
+      "line": 145,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119049,7 +118941,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "LLMRouteDeps.subscriptionToken",
-      "line": 177,
+      "line": 157,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -119061,7 +118953,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "LLMRouteDeps.detectSubscriptions",
-      "line": 185,
+      "line": 165,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -119073,7 +118965,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "defaultSubscriptionToken",
-      "line": 192,
+      "line": 172,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119085,7 +118977,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "defaultDetectSubscriptions",
-      "line": 218,
+      "line": 198,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -119109,7 +119001,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "claudeCodeToken",
-      "line": 253,
+      "line": 233,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119121,7 +119013,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "codexToken",
-      "line": 255,
+      "line": 235,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119133,7 +119025,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "kimiCodeToken",
-      "line": 257,
+      "line": 237,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119145,7 +119037,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "antigravityToken",
-      "line": 259,
+      "line": 239,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119157,7 +119049,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "homeDir",
-      "line": 261,
+      "line": 241,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119169,7 +119061,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "LLMConfigResponse",
-      "line": 270,
+      "line": 250,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -119193,7 +119085,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "LLMRouteDeps.configuredAPIKeyPresent",
-      "line": 349,
+      "line": 329,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -119210,7 +119102,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "LLMRouteDeps.resolveAPIKey",
-      "line": 409,
+      "line": 389,
       "kind": "method",
       "match": "annotation",
       "matches": [
@@ -119234,7 +119126,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "UpdateLLMConfig",
-      "line": 429,
+      "line": 409,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -119258,7 +119150,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "updateLLMCustom",
-      "line": 442,
+      "line": 422,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -119282,7 +119174,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "updateLLMSubscription",
-      "line": 534,
+      "line": 514,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -119306,7 +119198,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "updateLLMAPIKey",
-      "line": 607,
+      "line": 587,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -119330,7 +119222,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "findSubscription",
-      "line": 696,
+      "line": 676,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119342,7 +119234,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "findModelInfo",
-      "line": 713,
+      "line": 693,
       "kind": "function",
       "match": "name",
       "matches": [
@@ -119361,7 +119253,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "llmSectionOf",
-      "line": 730,
+      "line": 710,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119373,7 +119265,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "llmSectionForWrite",
-      "line": 742,
+      "line": 722,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119385,7 +119277,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "firstTruthyValue",
-      "line": 753,
+      "line": 733,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119397,7 +119289,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "validationMessage",
-      "line": 762,
+      "line": 742,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119409,7 +119301,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "optionalString",
-      "line": 770,
+      "line": 750,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119421,7 +119313,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "stringPointer",
-      "line": 777,
+      "line": 757,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119433,7 +119325,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "strOrNil",
-      "line": 796,
+      "line": 776,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119445,7 +119337,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "errorBody",
-      "line": 803,
+      "line": 783,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -121935,7 +121827,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_colonies.go",
       "qualname": "RegisterColonyRoutes",
-      "line": 41,
+      "line": 38,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -121945,47 +121837,9 @@
       "side": "go",
       "package": "server",
       "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
-      "qualname": "ColonyRouteDeps.now",
-      "line": 83,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/queen_mail.py",
-          "qualname": "_now",
-          "line": 448
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
-      "qualname": "ColonyRouteDeps.agentsDir",
-      "line": 90,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "_agents_dir",
-          "line": 84
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
+      "file": "go_hive/go-hive/internal/server/routes_colonies_compat.go",
       "qualname": "validateColonyName",
-      "line": 94,
+      "line": 20,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -121995,9 +121849,9 @@
       "side": "go",
       "package": "server",
       "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
+      "file": "go_hive/go-hive/internal/server/routes_colonies_compat.go",
       "qualname": "validColonyNameSegment",
-      "line": 107,
+      "line": 24,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -122007,21 +121861,9 @@
       "side": "go",
       "package": "server",
       "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
-      "qualname": "validateColonySessionSegment",
-      "line": 120,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
+      "file": "go_hive/go-hive/internal/server/routes_colonies_compat.go",
       "qualname": "colonyMetadataPath",
-      "line": 136,
+      "line": 28,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -122031,77 +121873,21 @@
       "side": "go",
       "package": "server",
       "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
+      "file": "go_hive/go-hive/internal/server/routes_colonies_compat.go",
       "qualname": "loadColonyMetadata",
-      "line": 141,
+      "line": 32,
       "kind": "function",
       "match": null,
       "matches": [],
-      "parity_targets": [
-        {
-          "file": "core/framework/host/colony_metadata.py",
-          "symbol": "load_colony_metadata"
-        }
-      ]
+      "parity_targets": []
     },
     {
       "side": "go",
       "package": "server",
       "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
+      "file": "go_hive/go-hive/internal/server/routes_colonies_compat.go",
       "qualname": "updateColonyMetadata",
-      "line": 159,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": [
-        {
-          "file": "core/framework/host/colony_metadata.py",
-          "symbol": "update_colony_metadata"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
-      "qualname": "isColonySoftDeleted",
-      "line": 178,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": [
-        {
-          "file": "core/framework/host/colony_metadata.py",
-          "symbol": "is_colony_soft_deleted"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
-      "qualname": "vacateSoftDeletedColony",
-      "line": 183,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": [
-        {
-          "file": "core/framework/host/colony_metadata.py",
-          "symbol": "vacate_soft_deleted_colony"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
-      "qualname": "stopSessionsUnderPaths",
-      "line": 211,
+      "line": 36,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -122111,133 +121897,9 @@
       "side": "go",
       "package": "server",
       "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
-      "qualname": "resolveExistingPath",
-      "line": 236,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
-      "qualname": "colonyPathWithin",
-      "line": 261,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
-      "qualname": "handleDeleteColony",
-      "line": 272,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "handle_delete_colony",
-          "line": 1436
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
-      "qualname": "handleRenameColony",
-      "line": 322,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "handle_rename_colony",
-          "line": 1300
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
-      "qualname": "handleRevealColonyFolder",
-      "line": 405,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "handle_reveal_colony_folder",
-          "line": 1407
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
-      "qualname": "handleScaffoldColony",
-      "line": 427,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "handle_scaffold_colony",
-          "line": 1521
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
+      "file": "go_hive/go-hive/internal/server/routes_colonies_compat.go",
       "qualname": "ensureMinimalColony",
-      "line": 458,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/session_manager.py",
-          "qualname": "_ensure_minimal_colony",
-          "line": 342
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/session_manager.py",
-          "symbol": "_ensure_minimal_colony"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
-      "qualname": "humanizeSlug",
-      "line": 498,
+      "line": 40,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -122247,675 +121909,12 @@
       "side": "go",
       "package": "server",
       "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies.go",
+      "file": "go_hive/go-hive/internal/server/routes_colonies_compat.go",
       "qualname": "pythonString",
-      "line": 517,
+      "line": 48,
       "kind": "function",
       "match": null,
       "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "uploadMeta.toMap",
-      "line": 51,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "uploadMetaFromMap",
-      "line": 67,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "pythonFloat",
-      "line": 83,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "pythonIntLoose",
-      "line": 102,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "ColonyRouteDeps.maxUploadBytes",
-      "line": 133,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "ColonyRouteDeps.maxConcurrentUploads",
-      "line": 140,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "ColonyRouteDeps.uploadTTL",
-      "line": 147,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "ColonyRouteDeps.stagingDir",
-      "line": 154,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "ColonyRouteDeps.uploadPaths",
-      "line": 166,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "_upload_paths",
-          "line": 560
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "validUploadID",
-      "line": 171,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "ColonyRouteDeps.loadUploadMeta",
-      "line": 184,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "_load_upload_meta",
-          "line": 568
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "ColonyRouteDeps.writeUploadMeta",
-      "line": 201,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "_write_upload_meta",
-          "line": 577
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "ColonyRouteDeps.liveUploadCount",
-      "line": 230,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "_live_upload_count",
-          "line": 587
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "ColonyRouteDeps.gcStaleUploads",
-      "line": 244,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "_gc_stale_uploads",
-          "line": 594
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "ColonyRouteDeps.newUploadID",
-      "line": 281,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "handleInitUpload",
-      "line": 292,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "handle_init_upload",
-          "line": 640
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "isHexDigest",
-      "line": 383,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "handleChunkUpload",
-      "line": 396,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "handle_chunk_upload",
-          "line": 711
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "handleUploadStatus",
-      "line": 524,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "handle_upload_status",
-          "line": 833
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "handleFinalizeUpload",
-      "line": 543,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "handle_finalize_upload",
-          "line": 851
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "handleCancelUpload",
-      "line": 590,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "handle_cancel_upload",
-          "line": 908
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "sha256OfFile",
-      "line": 602,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "_sha256_of_file",
-          "line": 919
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "readMultipartUpload",
-      "line": 622,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "handleImportColony",
-      "line": 705,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "handle_import_colony",
-          "line": 927
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "archiveStream.Close",
-      "line": 725,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/channels.py",
-          "qualname": "ChannelHost.close",
-          "line": 239
-        },
-        {
-          "package": "server",
-          "file": "core/framework/server/channels.py",
-          "qualname": "_Subscription.close",
-          "line": 376
-        },
-        {
-          "package": "server",
-          "file": "core/framework/server/queen_mail.py",
-          "qualname": "QueenMail.close",
-          "line": 89
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "openColonyArchive",
-      "line": 732,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "forEachArchiveMember",
-      "line": 762,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "normaliseMemberName",
-      "line": 782,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "_normalise_member_name",
-          "line": 159
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "memberPathParts",
-      "line": 786,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "containsDotDot",
-      "line": 797,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "hasMultiRootPrefix",
-      "line": 806,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "_has_multi_root_prefix",
-          "line": 144
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "archiveTopLevel",
-      "line": 820,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "_archive_top_level",
-          "line": 123
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "classifyMultiRootMember",
-      "line": 867,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "_classify_multi_root_member",
-          "line": 259
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "planMultiRoot",
-      "line": 899,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "_plan_multi_root",
-          "line": 293
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "secureTarget",
-      "line": 1000,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "safeExtractArchive",
-      "line": 1039,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "archiveHasMemberPrefix",
-      "line": 1175,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "removeMatchingGlob",
-      "line": 1187,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "ColonyRouteDeps.extractUploadedArchive",
-      "line": 1197,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "_extract_uploaded_archive",
-          "line": 962
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "archiveLooksValid",
-      "line": 1209,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "ColonyRouteDeps.importLegacySingleRoot",
-      "line": 1222,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "_import_legacy_single_root",
-          "line": 997
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-      "qualname": "ColonyRouteDeps.importMultiRoot",
-      "line": 1266,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "_import_multi_root",
-          "line": 1054
-        }
-      ],
       "parity_targets": []
     },
     {
@@ -123096,298 +122095,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
       "qualname": "RegisterColonyToolRoutes",
-      "line": 48,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "ColonyToolsDeps.colonyMetadataPath",
-      "line": 60,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "ColonyToolsDeps.colonyExists",
-      "line": 64,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "ColonyToolsDeps.appVersion",
-      "line": 75,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "ColonyToolsDeps.now",
-      "line": 85,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/queen_mail.py",
-          "qualname": "_now",
-          "line": 448
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "ColonyToolsDeps.connectedProviders",
-      "line": 92,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queen_tools.py",
-          "qualname": "_connected_providers",
-          "line": 413
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "ColonyToolsDeps.syntheticEntries",
-      "line": 112,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colony_tools.py",
-          "qualname": "_synthetic_entries",
-          "line": 45
-        },
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_queen_tools.py",
-          "qualname": "_synthetic_entries",
-          "line": 152
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "ColonyToolsDeps.catalog",
-      "line": 120,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "ColonyToolsDeps.toolProviders",
-      "line": 165,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "ColonyToolsDeps.lifecycle",
-      "line": 178,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "renderColonyToolServers",
-      "line": 205,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "ColonyToolsDeps.toolsConfigPath",
-      "line": 255,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "readJSONObject",
-      "line": 259,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "stringList",
-      "line": 275,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "loadColonyToolsConfig",
-      "line": 297,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "migrateColonyToolsConfig",
-      "line": 317,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "writeColonyToolsSidecar",
-      "line": 339,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "appVersionFromEnv",
-      "line": 348,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "writeJSONObjectAtomic",
-      "line": 355,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "updateColonyToolsConfig",
-      "line": 384,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "handleListColoniesToolsIndex",
-      "line": 392,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "handleGetColonyTools",
-      "line": 426,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-      "qualname": "handlePatchColonyTools",
-      "line": 461,
+      "line": 40,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -125270,55 +123978,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_credentials.go",
       "qualname": "RegisterCredentialRoutes",
-      "line": 72,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.credentialStore",
-      "line": 101,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.specViews",
-      "line": 118,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialEnvBindings",
-      "line": 127,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "allCredentialEnvBindings",
-      "line": 152,
+      "line": 57,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -125330,204 +123990,10 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_credentials.go",
       "qualname": "SyncCredentialEnv",
-      "line": 160,
+      "line": 76,
       "kind": "function",
       "match": null,
       "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.syncEnv",
-      "line": 174,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.resyncCredentials",
-      "line": 194,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.resyncAdenCredentials",
-      "line": 206,
-      "kind": "method",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_credentials.py",
-          "qualname": "handle_resync_credentials",
-          "line": 457
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_credentials.py",
-          "symbol": "handle_resync_credentials"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.resyncLocalCredentials",
-      "line": 230,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.adenKeyPresent",
-      "line": 242,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.specsStore",
-      "line": 247,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.accountsByProvider",
-      "line": 279,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "groupAccountsByProvider",
-      "line": 303,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "accountField",
-      "line": 333,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "credentialMetadata",
-      "line": 341,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "credentialTime",
-      "line": 363,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "isAvailableForSpecs",
-      "line": 367,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_credentials.py",
-          "qualname": "_is_available_for_specs",
-          "line": 142
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.publishCredential",
-      "line": 378,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.providerForCredential",
-      "line": 385,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_credentials.py",
-          "qualname": "_provider_for_credential",
-          "line": 36
-        }
-      ],
       "parity_targets": []
     },
     {
@@ -125536,203 +124002,11 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_credentials.go",
       "qualname": "specProvider",
-      "line": 389,
+      "line": 83,
       "kind": "function",
       "match": null,
       "matches": [],
       "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.handleListCredentials",
-      "line": 403,
-      "kind": "method",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_credentials.py",
-          "qualname": "handle_list_credentials",
-          "line": 155
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_credentials.py",
-          "symbol": "handle_list_credentials"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.handleGetCredential",
-      "line": 438,
-      "kind": "method",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_credentials.py",
-          "qualname": "handle_get_credential",
-          "line": 173
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_credentials.py",
-          "symbol": "handle_get_credential"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.handleSaveCredential",
-      "line": 467,
-      "kind": "method",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_credentials.py",
-          "qualname": "handle_save_credential",
-          "line": 193
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_credentials.py",
-          "symbol": "handle_save_credential"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.handleDeleteCredential",
-      "line": 532,
-      "kind": "method",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_credentials.py",
-          "qualname": "handle_delete_credential",
-          "line": 295
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_credentials.py",
-          "symbol": "handle_delete_credential"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.handleListSpecs",
-      "line": 571,
-      "kind": "method",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_credentials.py",
-          "qualname": "handle_list_specs",
-          "line": 542
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_credentials.py",
-          "symbol": "handle_list_specs"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.handleOAuthStatus",
-      "line": 646,
-      "kind": "method",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_credentials.py",
-          "qualname": "handle_oauth_status",
-          "line": 514
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_credentials.py",
-          "symbol": "handle_oauth_status"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.handleResync",
-      "line": 655,
-      "kind": "method",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_credentials.py",
-          "qualname": "handle_resync_credentials",
-          "line": 457
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_credentials.py",
-          "symbol": "handle_resync_credentials"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-      "qualname": "CredentialRoutes.handleValidateKey",
-      "line": 680,
-      "kind": "method",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_credentials.py",
-          "qualname": "handle_validate_key",
-          "line": 660
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_credentials.py",
-          "symbol": "handle_validate_key"
-        }
-      ]
     },
     {
       "side": "go",
@@ -125869,63 +124143,8 @@
       "package": "server",
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_credentials_form.go",
-      "qualname": "CredentialRoutes.handleCredentialForm",
-      "line": 36,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_credentials.py",
-          "qualname": "handle_credential_form",
-          "line": 775
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_form.go",
-      "qualname": "credentialFormKeys",
-      "line": 159,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_form.go",
-      "qualname": "credentialPrimaryValue",
-      "line": 179,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_form.go",
-      "qualname": "sortedCredentialKeyNames",
-      "line": 192,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_form.go",
-      "qualname": "errorsIsReadOnlyCredentialStore",
-      "line": 203,
+      "qualname": "credentialFormSession",
+      "line": 18,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -132394,12 +130613,6 @@
         },
         {
           "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "register_routes",
-          "line": 1559
-        },
-        {
-          "package": "server",
           "file": "core/framework/server/routes_colony_tools.py",
           "qualname": "register_routes",
           "line": 361
@@ -132761,12 +130974,6 @@
       "kind": "function",
       "match": "name",
       "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "register_routes",
-          "line": 1559
-        },
         {
           "package": "server",
           "file": "core/framework/server/routes_colony_tools.py",
@@ -133238,12 +131445,6 @@
       "matches": [
         {
           "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "register_routes",
-          "line": 1559
-        },
-        {
-          "package": "server",
           "file": "core/framework/server/routes_colony_tools.py",
           "qualname": "register_routes",
           "line": 361
@@ -133432,6 +131633,2305 @@
       "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
       "qualname": "writeBrowserPanelUnavailable",
       "line": 336,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_lifecycle.go",
+      "qualname": "handleDeleteColony",
+      "line": 20,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "handle_delete_colony",
+          "line": 1436
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_lifecycle.go",
+      "qualname": "handleRenameColony",
+      "line": 70,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "handle_rename_colony",
+          "line": 1300
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_lifecycle.go",
+      "qualname": "handleRevealColonyFolder",
+      "line": 153,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "handle_reveal_colony_folder",
+          "line": 1407
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_lifecycle.go",
+      "qualname": "handleScaffoldColony",
+      "line": 175,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "handle_scaffold_colony",
+          "line": 1521
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_metadata.go",
+      "qualname": "ColonyMetadataPath",
+      "line": 24,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_metadata.go",
+      "qualname": "LoadColonyMetadata",
+      "line": 32,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": [
+        {
+          "file": "core/framework/host/colony_metadata.py",
+          "symbol": "load_colony_metadata"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_metadata.go",
+      "qualname": "UpdateColonyMetadata",
+      "line": 53,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": [
+        {
+          "file": "core/framework/host/colony_metadata.py",
+          "symbol": "update_colony_metadata"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_metadata.go",
+      "qualname": "isColonySoftDeleted",
+      "line": 74,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": [
+        {
+          "file": "core/framework/host/colony_metadata.py",
+          "symbol": "is_colony_soft_deleted"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_metadata.go",
+      "qualname": "vacateSoftDeletedColony",
+      "line": 83,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": [
+        {
+          "file": "core/framework/host/colony_metadata.py",
+          "symbol": "vacate_soft_deleted_colony"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_metadata.go",
+      "qualname": "colonyAgentsDir",
+      "line": 112,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_paths.go",
+      "qualname": "stopSessionsUnderPaths",
+      "line": 15,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_paths.go",
+      "qualname": "resolveExistingPath",
+      "line": 42,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_paths.go",
+      "qualname": "colonyPathWithin",
+      "line": 67,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_rename_repoint.go",
+      "qualname": "repointColonyPath",
+      "line": 46,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_rename_repoint.go",
+      "qualname": "readColonyRenameJSON",
+      "line": 65,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_rename_repoint.go",
+      "qualname": "colonySessionRepoints",
+      "line": 88,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_rename_repoint.go",
+      "qualname": "colonyRunRepoints",
+      "line": 138,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_rename_repoint.go",
+      "qualname": "colonyWorkerRepoints",
+      "line": 167,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_rename_repoint.go",
+      "qualname": "sourceSessionRepoints",
+      "line": 205,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_rename_repoint.go",
+      "qualname": "preflightColonyRenameRepoints",
+      "line": 249,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_rename_repoint.go",
+      "qualname": "applyColonyRenameRepoints",
+      "line": 303,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_scaffold.go",
+      "qualname": "EnsureMinimalColony",
+      "line": 24,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_scaffold.go",
+      "qualname": "ensureMinimalColony",
+      "line": 29,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/session_manager.py",
+          "qualname": "_ensure_minimal_colony",
+          "line": 342
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/session_manager.py",
+          "symbol": "_ensure_minimal_colony"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/colony_scaffold.go",
+      "qualname": "humanizeSlug",
+      "line": 69,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+      "qualname": "RegisterRoutes",
+      "line": 60,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "register_routes",
+          "line": 1559
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colony_tools.py",
+          "qualname": "register_routes",
+          "line": 361
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_config.py",
+          "qualname": "register_routes",
+          "line": 1477
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_events.py",
+          "qualname": "register_routes",
+          "line": 601
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "register_routes",
+          "line": 2335
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_logs.py",
+          "qualname": "register_routes",
+          "line": 31
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_maintenance.py",
+          "qualname": "register_routes",
+          "line": 100
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "register_routes",
+          "line": 301
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_memories.py",
+          "qualname": "register_routes",
+          "line": 327
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_messages.py",
+          "qualname": "register_routes",
+          "line": 86
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "register_routes",
+          "line": 421
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_prompts.py",
+          "qualname": "register_routes",
+          "line": 166
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_sentinel.py",
+          "qualname": "register_routes",
+          "line": 242
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_soul.py",
+          "qualname": "register_routes",
+          "line": 207
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_workers.py",
+          "qualname": "register_routes",
+          "line": 418
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_colonies.py",
+          "symbol": "register_routes"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonies",
+      "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+      "qualname": "Deps.agentsDir",
+      "line": 75,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_agents_dir",
+          "line": 84
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "archiveStream.Close",
+      "line": 35,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/channels.py",
+          "qualname": "ChannelHost.close",
+          "line": 239
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/channels.py",
+          "qualname": "_Subscription.close",
+          "line": 376
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/queen_mail.py",
+          "qualname": "QueenMail.close",
+          "line": 89
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "openColonyArchive",
+      "line": 42,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "forEachArchiveMember",
+      "line": 72,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "normaliseMemberName",
+      "line": 92,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_normalise_member_name",
+          "line": 159
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "memberPathParts",
+      "line": 96,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "containsDotDot",
+      "line": 107,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "hasMultiRootPrefix",
+      "line": 116,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_has_multi_root_prefix",
+          "line": 144
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "archiveTopLevel",
+      "line": 130,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_archive_top_level",
+          "line": 123
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "classifyMultiRootMember",
+      "line": 177,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_classify_multi_root_member",
+          "line": 259
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "planMultiRoot",
+      "line": 209,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_plan_multi_root",
+          "line": 293
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "secureTarget",
+      "line": 310,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "safeExtractArchive",
+      "line": 349,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "archiveHasMemberPrefix",
+      "line": 485,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "removeMatchingGlob",
+      "line": 497,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "archiveLooksValid",
+      "line": 507,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "Deps.importLegacySingleRoot",
+      "line": 520,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_import_legacy_single_root",
+          "line": 997
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+      "qualname": "Deps.importMultiRoot",
+      "line": 564,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_import_multi_root",
+          "line": 1054
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/colony_names.go",
+      "qualname": "ValidateColonyName",
+      "line": 18,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/colony_names.go",
+      "qualname": "ValidColonyNameSegment",
+      "line": 32,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/colony_names.go",
+      "qualname": "validateColonySessionSegment",
+      "line": 47,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/colony_names.go",
+      "qualname": "PathWithin",
+      "line": 64,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "RegisterRoutes",
+      "line": 69,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "register_routes",
+          "line": 1559
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colony_tools.py",
+          "qualname": "register_routes",
+          "line": 361
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_config.py",
+          "qualname": "register_routes",
+          "line": 1477
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_events.py",
+          "qualname": "register_routes",
+          "line": 601
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "register_routes",
+          "line": 2335
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_logs.py",
+          "qualname": "register_routes",
+          "line": 31
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_maintenance.py",
+          "qualname": "register_routes",
+          "line": 100
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "register_routes",
+          "line": 301
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_memories.py",
+          "qualname": "register_routes",
+          "line": 327
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_messages.py",
+          "qualname": "register_routes",
+          "line": 86
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "register_routes",
+          "line": 421
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_prompts.py",
+          "qualname": "register_routes",
+          "line": 166
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_sentinel.py",
+          "qualname": "register_routes",
+          "line": 242
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_soul.py",
+          "qualname": "register_routes",
+          "line": 207
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_workers.py",
+          "qualname": "register_routes",
+          "line": 418
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_colonies.py",
+          "symbol": "register_routes"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "uploadMeta.toMap",
+      "line": 100,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "uploadMetaFromMap",
+      "line": 116,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "pythonFloat",
+      "line": 134,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "Deps.maxUploadBytes",
+      "line": 151,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "Deps.maxConcurrentUploads",
+      "line": 158,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "Deps.uploadTTL",
+      "line": 165,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "Deps.now",
+      "line": 172,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/queen_mail.py",
+          "qualname": "_now",
+          "line": 448
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "Deps.stagingDir",
+      "line": 179,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "Deps.uploadPaths",
+      "line": 191,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_upload_paths",
+          "line": 560
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "validUploadID",
+      "line": 196,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "Deps.loadUploadMeta",
+      "line": 209,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_load_upload_meta",
+          "line": 568
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "Deps.writeUploadMeta",
+      "line": 226,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_write_upload_meta",
+          "line": 577
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "Deps.liveUploadCount",
+      "line": 255,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_live_upload_count",
+          "line": 587
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "Deps.gcStaleUploads",
+      "line": 269,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_gc_stale_uploads",
+          "line": 594
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "Deps.newUploadID",
+      "line": 306,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "handleInitUpload",
+      "line": 317,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "handle_init_upload",
+          "line": 640
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "isHexDigest",
+      "line": 408,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "handleChunkUpload",
+      "line": 421,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "handle_chunk_upload",
+          "line": 711
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "handleUploadStatus",
+      "line": 549,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "handle_upload_status",
+          "line": 833
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "handleFinalizeUpload",
+      "line": 568,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "handle_finalize_upload",
+          "line": 851
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "handleCancelUpload",
+      "line": 615,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "handle_cancel_upload",
+          "line": 908
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "sha256OfFile",
+      "line": 627,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_sha256_of_file",
+          "line": 919
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "readMultipartUpload",
+      "line": 647,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "handleImportColony",
+      "line": 730,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "handle_import_colony",
+          "line": 927
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescoloniesimport",
+      "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+      "qualname": "Deps.extractUploadedArchive",
+      "line": 747,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colonies.py",
+          "qualname": "_extract_uploaded_archive",
+          "line": 962
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "RegisterRoutes",
+      "line": 75,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colony_tools.py",
+          "qualname": "register_routes",
+          "line": 361
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_config.py",
+          "qualname": "register_routes",
+          "line": 1477
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_events.py",
+          "qualname": "register_routes",
+          "line": 601
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "register_routes",
+          "line": 2335
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_logs.py",
+          "qualname": "register_routes",
+          "line": 31
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_maintenance.py",
+          "qualname": "register_routes",
+          "line": 100
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "register_routes",
+          "line": 301
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_memories.py",
+          "qualname": "register_routes",
+          "line": 327
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_messages.py",
+          "qualname": "register_routes",
+          "line": 86
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "register_routes",
+          "line": 421
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_prompts.py",
+          "qualname": "register_routes",
+          "line": 166
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_sentinel.py",
+          "qualname": "register_routes",
+          "line": 242
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_soul.py",
+          "qualname": "register_routes",
+          "line": 207
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_workers.py",
+          "qualname": "register_routes",
+          "line": 418
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "Deps.colonyMetadataPath",
+      "line": 87,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "Deps.colonyExists",
+      "line": 91,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "Deps.appVersion",
+      "line": 102,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "Deps.now",
+      "line": 109,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/queen_mail.py",
+          "qualname": "_now",
+          "line": 448
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "Deps.connectedProviders",
+      "line": 116,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queen_tools.py",
+          "qualname": "_connected_providers",
+          "line": 413
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "Deps.syntheticEntries",
+      "line": 136,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colony_tools.py",
+          "qualname": "_synthetic_entries",
+          "line": 45
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_queen_tools.py",
+          "qualname": "_synthetic_entries",
+          "line": 152
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "Deps.catalog",
+      "line": 144,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "Deps.toolProviders",
+      "line": 189,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "Deps.lifecycle",
+      "line": 202,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "renderColonyToolServers",
+      "line": 229,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "Deps.toolsConfigPath",
+      "line": 279,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "stringList",
+      "line": 283,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "LoadColonyToolsConfig",
+      "line": 305,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "migrateColonyToolsConfig",
+      "line": 325,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "writeColonyToolsSidecar",
+      "line": 347,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "UpdateColonyToolsConfig",
+      "line": 358,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "handleListColoniesToolsIndex",
+      "line": 366,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "handleGetColonyTools",
+      "line": 400,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescolonytools",
+      "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+      "qualname": "handlePatchColonyTools",
+      "line": 435,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "RegisterRoutes",
+      "line": 94,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colony_tools.py",
+          "qualname": "register_routes",
+          "line": 361
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_config.py",
+          "qualname": "register_routes",
+          "line": 1477
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_events.py",
+          "qualname": "register_routes",
+          "line": 601
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "register_routes",
+          "line": 2335
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_logs.py",
+          "qualname": "register_routes",
+          "line": 31
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_maintenance.py",
+          "qualname": "register_routes",
+          "line": 100
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "register_routes",
+          "line": 301
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_memories.py",
+          "qualname": "register_routes",
+          "line": 327
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_messages.py",
+          "qualname": "register_routes",
+          "line": 86
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "register_routes",
+          "line": 421
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_prompts.py",
+          "qualname": "register_routes",
+          "line": 166
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_sentinel.py",
+          "qualname": "register_routes",
+          "line": 242
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_soul.py",
+          "qualname": "register_routes",
+          "line": 207
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_workers.py",
+          "qualname": "register_routes",
+          "line": 418
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.credentialStore",
+      "line": 123,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.specViews",
+      "line": 140,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "CredentialEnvBindings",
+      "line": 149,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "allCredentialEnvBindings",
+      "line": 174,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "SyncCredentialEnv",
+      "line": 182,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "CredentialSpecsFromCatalog",
+      "line": 196,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.syncEnv",
+      "line": 234,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.resyncCredentials",
+      "line": 254,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.resyncAdenCredentials",
+      "line": 266,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_credentials.py",
+          "qualname": "handle_resync_credentials",
+          "line": 457
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_credentials.py",
+          "symbol": "handle_resync_credentials"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.resyncLocalCredentials",
+      "line": 290,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.adenKeyPresent",
+      "line": 302,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.specsStore",
+      "line": 307,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.accountsByProvider",
+      "line": 339,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "groupAccountsByProvider",
+      "line": 363,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "accountField",
+      "line": 393,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "credentialMetadata",
+      "line": 401,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "credentialTime",
+      "line": 423,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "isAvailableForSpecs",
+      "line": 427,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_credentials.py",
+          "qualname": "_is_available_for_specs",
+          "line": 142
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.publishCredential",
+      "line": 438,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.providerForCredential",
+      "line": 445,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_credentials.py",
+          "qualname": "_provider_for_credential",
+          "line": 36
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "SpecProvider",
+      "line": 452,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.handleListCredentials",
+      "line": 466,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_credentials.py",
+          "qualname": "handle_list_credentials",
+          "line": 155
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_credentials.py",
+          "symbol": "handle_list_credentials"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.handleGetCredential",
+      "line": 501,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_credentials.py",
+          "qualname": "handle_get_credential",
+          "line": 173
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_credentials.py",
+          "symbol": "handle_get_credential"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.handleSaveCredential",
+      "line": 530,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_credentials.py",
+          "qualname": "handle_save_credential",
+          "line": 193
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_credentials.py",
+          "symbol": "handle_save_credential"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.handleDeleteCredential",
+      "line": 595,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_credentials.py",
+          "qualname": "handle_delete_credential",
+          "line": 295
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_credentials.py",
+          "symbol": "handle_delete_credential"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.handleListSpecs",
+      "line": 634,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_credentials.py",
+          "qualname": "handle_list_specs",
+          "line": 542
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_credentials.py",
+          "symbol": "handle_list_specs"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.handleOAuthStatus",
+      "line": 709,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_credentials.py",
+          "qualname": "handle_oauth_status",
+          "line": 514
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_credentials.py",
+          "symbol": "handle_oauth_status"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.handleResync",
+      "line": 718,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_credentials.py",
+          "qualname": "handle_resync_credentials",
+          "line": 457
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_credentials.py",
+          "symbol": "handle_resync_credentials"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+      "qualname": "Routes.handleValidateKey",
+      "line": 743,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_credentials.py",
+          "qualname": "handle_validate_key",
+          "line": 660
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_credentials.py",
+          "symbol": "handle_validate_key"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_form.go",
+      "qualname": "Routes.handleCredentialForm",
+      "line": 46,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_credentials.py",
+          "qualname": "handle_credential_form",
+          "line": 775
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_form.go",
+      "qualname": "stringValue",
+      "line": 170,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_form.go",
+      "qualname": "credentialFormKeys",
+      "line": 180,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_form.go",
+      "qualname": "credentialPrimaryValue",
+      "line": 200,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_form.go",
+      "qualname": "sortedCredentialKeyNames",
+      "line": 213,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_form.go",
+      "qualname": "errorsIsReadOnlyCredentialStore",
+      "line": 224,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -134183,12 +134683,6 @@
         },
         {
           "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "register_routes",
-          "line": 1559
-        },
-        {
-          "package": "server",
           "file": "core/framework/server/routes_colony_tools.py",
           "qualname": "register_routes",
           "line": 361
@@ -134294,12 +134788,6 @@
           "file": "core/framework/server/routes_skills.py",
           "qualname": "register_routes",
           "line": 1187
-        },
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_colonies.py",
-          "qualname": "register_routes",
-          "line": 1559
         },
         {
           "package": "server",
@@ -135243,7 +135731,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "WriteJSON",
-      "line": 41,
+      "line": 43,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135255,7 +135743,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "WriteBodyFailure",
-      "line": 52,
+      "line": 54,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135267,7 +135755,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "DecodeJSONValue",
-      "line": 62,
+      "line": 64,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135279,7 +135767,43 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "DecodeJSONBytes",
-      "line": 71,
+      "line": 73,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeutil",
+      "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
+      "qualname": "ReadJSONObject",
+      "line": 89,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeutil",
+      "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
+      "qualname": "AppVersionFromEnv",
+      "line": 107,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeutil",
+      "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
+      "qualname": "WriteJSONObjectAtomic",
+      "line": 118,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135291,7 +135815,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "PyTruthy",
-      "line": 87,
+      "line": 150,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135303,7 +135827,31 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "PyIntValue",
-      "line": 116,
+      "line": 179,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeutil",
+      "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
+      "qualname": "PyIntLoose",
+      "line": 213,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeutil",
+      "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
+      "qualname": "ProviderEnvVarFor",
+      "line": 266,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135315,7 +135863,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "PyStr",
-      "line": 149,
+      "line": 279,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135327,7 +135875,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "PyFloat",
-      "line": 181,
+      "line": 311,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135339,7 +135887,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "WriteNamedSSEEvent",
-      "line": 214,
+      "line": 344,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135351,7 +135899,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "BridgeHTTPRequest",
-      "line": 229,
+      "line": 359,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135363,7 +135911,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "BridgeResponseBody",
-      "line": 244,
+      "line": 374,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135375,7 +135923,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "readLimitedBody",
-      "line": 255,
+      "line": 385,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135434,8 +135982,44 @@
       "package": "server",
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
+      "qualname": "readJSONObject",
+      "line": 44,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
+      "qualname": "writeJSONObjectAtomic",
+      "line": 50,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
+      "qualname": "appVersionFromEnv",
+      "line": 56,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
       "qualname": "pyTruthy",
-      "line": 41,
+      "line": 60,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135447,7 +136031,19 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
       "qualname": "pythonIntValue",
-      "line": 45,
+      "line": 64,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
+      "qualname": "pythonIntLoose",
+      "line": 70,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135459,7 +136055,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
       "qualname": "pyStr",
-      "line": 49,
+      "line": 74,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135471,7 +136067,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
       "qualname": "toFloat",
-      "line": 53,
+      "line": 78,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135483,7 +136079,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
       "qualname": "writeNamedSSEEvent",
-      "line": 57,
+      "line": 82,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135495,7 +136091,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
       "qualname": "bridgeHTTPRequest",
-      "line": 61,
+      "line": 86,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135507,7 +136103,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
       "qualname": "bridgeResponseBody",
-      "line": 65,
+      "line": 90,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -140606,7 +141202,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/app.go",
           "qualname": "App.noCacheAPI",
-          "line": 742
+          "line": 704
         }
       ]
     },
@@ -140624,7 +141220,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/app.go",
           "qualname": "App.desktopAuth",
-          "line": 723
+          "line": 685
         }
       ]
     },
@@ -140642,7 +141238,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/app.go",
           "qualname": "App.errorRecovery",
-          "line": 753
+          "line": 715
         }
       ]
     },
@@ -140660,7 +141256,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/app.go",
           "qualname": "App.accessLog",
-          "line": 661
+          "line": 623
         }
       ]
     },
@@ -140996,7 +141592,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/app.go",
           "qualname": "FrontendDistDir",
-          "line": 818
+          "line": 780
         }
       ]
     },
@@ -141014,7 +141610,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/app.go",
           "qualname": "App.handleSPA",
-          "line": 870
+          "line": 832
         }
       ]
     },
@@ -141353,13 +141949,6 @@
         {
           "package": "server",
           "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-          "qualname": "archiveStream.Close",
-          "line": 725
-        },
-        {
-          "package": "server",
-          "go_package": "server",
           "file": "go_hive/go-hive/internal/server/session_titles.go",
           "qualname": "TitleTrigger.Close",
           "line": 164
@@ -141370,6 +141959,13 @@
           "file": "go_hive/go-hive/internal/server/stall_check.go",
           "qualname": "StallCheckSubscription.Close",
           "line": 71
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+          "qualname": "archiveStream.Close",
+          "line": 35
         }
       ]
     },
@@ -141577,13 +142173,6 @@
         {
           "package": "server",
           "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-          "qualname": "archiveStream.Close",
-          "line": 725
-        },
-        {
-          "package": "server",
-          "go_package": "server",
           "file": "go_hive/go-hive/internal/server/session_titles.go",
           "qualname": "TitleTrigger.Close",
           "line": 164
@@ -141594,6 +142183,13 @@
           "file": "go_hive/go-hive/internal/server/stall_check.go",
           "qualname": "StallCheckSubscription.Close",
           "line": 71
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+          "qualname": "archiveStream.Close",
+          "line": 35
         }
       ]
     },
@@ -142637,13 +143233,6 @@
         {
           "package": "server",
           "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-          "qualname": "archiveStream.Close",
-          "line": 725
-        },
-        {
-          "package": "server",
-          "go_package": "server",
           "file": "go_hive/go-hive/internal/server/session_titles.go",
           "qualname": "TitleTrigger.Close",
           "line": 164
@@ -142654,6 +143243,13 @@
           "file": "go_hive/go-hive/internal/server/stall_check.go",
           "qualname": "StallCheckSubscription.Close",
           "line": 71
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+          "qualname": "archiveStream.Close",
+          "line": 35
         }
       ]
     },
@@ -143046,23 +143642,23 @@
         {
           "package": "server",
           "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies.go",
-          "qualname": "ColonyRouteDeps.now",
-          "line": 83
-        },
-        {
-          "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-          "qualname": "ColonyToolsDeps.now",
-          "line": 85
-        },
-        {
-          "package": "server",
-          "go_package": "server",
           "file": "go_hive/go-hive/internal/server/routes_workers.go",
           "qualname": "WorkerRouteDeps.now",
           "line": 76
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "Deps.now",
+          "line": 172
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "Deps.now",
+          "line": 109
         },
         {
           "package": "server",
@@ -143554,10 +144150,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies.go",
-          "qualname": "ColonyRouteDeps.agentsDir",
-          "line": 90
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+          "qualname": "Deps.agentsDir",
+          "line": 75
         }
       ]
     },
@@ -143649,10 +144245,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
           "qualname": "archiveTopLevel",
-          "line": 820
+          "line": 130
         }
       ]
     },
@@ -143667,10 +144263,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
           "qualname": "hasMultiRootPrefix",
-          "line": 806
+          "line": 116
         }
       ]
     },
@@ -143685,10 +144281,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
           "qualname": "normaliseMemberName",
-          "line": 782
+          "line": 92
         }
       ]
     },
@@ -143713,10 +144309,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
           "qualname": "classifyMultiRootMember",
-          "line": 867
+          "line": 177
         }
       ]
     },
@@ -143731,10 +144327,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
           "qualname": "planMultiRoot",
-          "line": 899
+          "line": 209
         }
       ]
     },
@@ -143769,10 +144365,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-          "qualname": "ColonyRouteDeps.uploadPaths",
-          "line": 166
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "Deps.uploadPaths",
+          "line": 191
         }
       ]
     },
@@ -143787,10 +144383,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-          "qualname": "ColonyRouteDeps.loadUploadMeta",
-          "line": 184
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "Deps.loadUploadMeta",
+          "line": 209
         }
       ]
     },
@@ -143805,10 +144401,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-          "qualname": "ColonyRouteDeps.writeUploadMeta",
-          "line": 201
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "Deps.writeUploadMeta",
+          "line": 226
         }
       ]
     },
@@ -143823,10 +144419,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-          "qualname": "ColonyRouteDeps.liveUploadCount",
-          "line": 230
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "Deps.liveUploadCount",
+          "line": 255
         }
       ]
     },
@@ -143841,10 +144437,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-          "qualname": "ColonyRouteDeps.gcStaleUploads",
-          "line": 244
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "Deps.gcStaleUploads",
+          "line": 269
         }
       ]
     },
@@ -143859,10 +144455,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
           "qualname": "handleInitUpload",
-          "line": 292
+          "line": 317
         }
       ]
     },
@@ -143877,10 +144473,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
           "qualname": "handleChunkUpload",
-          "line": 396
+          "line": 421
         }
       ]
     },
@@ -143895,10 +144491,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
           "qualname": "handleUploadStatus",
-          "line": 524
+          "line": 549
         }
       ]
     },
@@ -143913,10 +144509,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
           "qualname": "handleFinalizeUpload",
-          "line": 543
+          "line": 568
         }
       ]
     },
@@ -143931,10 +144527,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
           "qualname": "handleCancelUpload",
-          "line": 590
+          "line": 615
         }
       ]
     },
@@ -143949,10 +144545,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
           "qualname": "sha256OfFile",
-          "line": 602
+          "line": 627
         }
       ]
     },
@@ -143967,10 +144563,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
           "qualname": "handleImportColony",
-          "line": 705
+          "line": 730
         }
       ]
     },
@@ -143985,10 +144581,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-          "qualname": "ColonyRouteDeps.extractUploadedArchive",
-          "line": 1197
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "Deps.extractUploadedArchive",
+          "line": 747
         }
       ]
     },
@@ -144003,10 +144599,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-          "qualname": "ColonyRouteDeps.importLegacySingleRoot",
-          "line": 1222
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+          "qualname": "Deps.importLegacySingleRoot",
+          "line": 520
         }
       ]
     },
@@ -144021,10 +144617,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies_import.go",
-          "qualname": "ColonyRouteDeps.importMultiRoot",
-          "line": 1266
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/archive.go",
+          "qualname": "Deps.importMultiRoot",
+          "line": 564
         }
       ]
     },
@@ -144111,10 +144707,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies.go",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/colony_lifecycle.go",
           "qualname": "handleRenameColony",
-          "line": 322
+          "line": 70
         }
       ]
     },
@@ -144129,10 +144725,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies.go",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/colony_lifecycle.go",
           "qualname": "handleRevealColonyFolder",
-          "line": 405
+          "line": 153
         }
       ]
     },
@@ -144147,10 +144743,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies.go",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/colony_lifecycle.go",
           "qualname": "handleDeleteColony",
-          "line": 272
+          "line": 20
         }
       ]
     },
@@ -144165,10 +144761,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies.go",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/colony_lifecycle.go",
           "qualname": "handleScaffoldColony",
-          "line": 427
+          "line": 175
         }
       ]
     },
@@ -144179,42 +144775,21 @@
       "qualname": "register_routes",
       "line": 1559,
       "kind": "function",
-      "match": "name",
+      "match": "annotation",
       "matches": [
         {
           "package": "server",
-          "go_package": "server/routesagents",
-          "file": "go_hive/go-hive/internal/server/routesagents/routes_agents.go",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
           "qualname": "RegisterRoutes",
-          "line": 59
+          "line": 60
         },
         {
           "package": "server",
-          "go_package": "server/routesapp",
-          "file": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
           "qualname": "RegisterRoutes",
-          "line": 148
-        },
-        {
-          "package": "server",
-          "go_package": "server/routesbrowser",
-          "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
-          "qualname": "RegisterRoutes",
-          "line": 90
-        },
-        {
-          "package": "server",
-          "go_package": "server/routesqueens",
-          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
-          "qualname": "RegisterRoutes",
-          "line": 1022
-        },
-        {
-          "package": "server",
-          "go_package": "server/routesskills",
-          "file": "go_hive/go-hive/internal/server/routesskills/routes_skills.go",
-          "qualname": "RegisterRoutes",
-          "line": 81
+          "line": 69
         }
       ]
     },
@@ -144229,10 +144804,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-          "qualname": "ColonyToolsDeps.syntheticEntries",
-          "line": 112
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "Deps.syntheticEntries",
+          "line": 136
         }
       ]
     },
@@ -144335,6 +144910,34 @@
           "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
           "qualname": "RegisterRoutes",
           "line": 90
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+          "qualname": "RegisterRoutes",
+          "line": 60
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "RegisterRoutes",
+          "line": 69
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "RegisterRoutes",
+          "line": 75
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "RegisterRoutes",
+          "line": 94
         },
         {
           "package": "server",
@@ -145345,7 +145948,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "BuildSubscriptions",
-          "line": 113
+          "line": 93
         }
       ]
     },
@@ -145373,7 +145976,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "findModelInfo",
-          "line": 713
+          "line": 693
         }
       ]
     },
@@ -145401,7 +146004,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "LLMRouteDeps.resolveAPIKey",
-          "line": 409
+          "line": 389
         }
       ]
     },
@@ -145419,7 +146022,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "defaultDetectSubscriptions",
-          "line": 218
+          "line": 198
         }
       ]
     },
@@ -145493,7 +146096,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "LLMConfigResponse",
-          "line": 270
+          "line": 250
         },
         {
           "package": "server",
@@ -145518,28 +146121,28 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "UpdateLLMConfig",
-          "line": 429
+          "line": 409
         },
         {
           "package": "server",
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "updateLLMCustom",
-          "line": 442
+          "line": 422
         },
         {
           "package": "server",
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "updateLLMSubscription",
-          "line": 534
+          "line": 514
         },
         {
           "package": "server",
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "updateLLMAPIKey",
-          "line": 607
+          "line": 587
         },
         {
           "package": "server",
@@ -146158,6 +146761,34 @@
         },
         {
           "package": "server",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+          "qualname": "RegisterRoutes",
+          "line": 60
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "RegisterRoutes",
+          "line": 69
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "RegisterRoutes",
+          "line": 75
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "RegisterRoutes",
+          "line": 94
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -146203,10 +146834,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-          "qualname": "CredentialRoutes.providerForCredential",
-          "line": 385
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "Routes.providerForCredential",
+          "line": 445
         }
       ]
     },
@@ -146251,10 +146882,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials.go",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
           "qualname": "isAvailableForSpecs",
-          "line": 367
+          "line": 427
         }
       ]
     },
@@ -146269,10 +146900,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-          "qualname": "CredentialRoutes.handleListCredentials",
-          "line": 403
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "Routes.handleListCredentials",
+          "line": 466
         }
       ]
     },
@@ -146287,10 +146918,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-          "qualname": "CredentialRoutes.handleGetCredential",
-          "line": 438
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "Routes.handleGetCredential",
+          "line": 501
         }
       ]
     },
@@ -146305,10 +146936,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-          "qualname": "CredentialRoutes.handleSaveCredential",
-          "line": 467
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "Routes.handleSaveCredential",
+          "line": 530
         }
       ]
     },
@@ -146323,10 +146954,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-          "qualname": "CredentialRoutes.handleDeleteCredential",
-          "line": 532
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "Routes.handleDeleteCredential",
+          "line": 595
         }
       ]
     },
@@ -146386,17 +147017,17 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-          "qualname": "CredentialRoutes.resyncAdenCredentials",
-          "line": 206
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "Routes.resyncAdenCredentials",
+          "line": 266
         },
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-          "qualname": "CredentialRoutes.handleResync",
-          "line": 655
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "Routes.handleResync",
+          "line": 718
         }
       ]
     },
@@ -146411,10 +147042,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-          "qualname": "CredentialRoutes.handleOAuthStatus",
-          "line": 646
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "Routes.handleOAuthStatus",
+          "line": 709
         }
       ]
     },
@@ -146429,10 +147060,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-          "qualname": "CredentialRoutes.handleListSpecs",
-          "line": 571
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "Routes.handleListSpecs",
+          "line": 634
         }
       ]
     },
@@ -146447,10 +147078,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials.go",
-          "qualname": "CredentialRoutes.handleValidateKey",
-          "line": 680
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "Routes.handleValidateKey",
+          "line": 743
         }
       ]
     },
@@ -146485,10 +147116,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials_form.go",
-          "qualname": "CredentialRoutes.handleCredentialForm",
-          "line": 36
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_form.go",
+          "qualname": "Routes.handleCredentialForm",
+          "line": 46
         }
       ]
     },
@@ -146687,6 +147318,34 @@
           "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
           "qualname": "RegisterRoutes",
           "line": 90
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+          "qualname": "RegisterRoutes",
+          "line": 60
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "RegisterRoutes",
+          "line": 69
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "RegisterRoutes",
+          "line": 75
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "RegisterRoutes",
+          "line": 94
         },
         {
           "package": "server",
@@ -147103,6 +147762,34 @@
         },
         {
           "package": "server",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+          "qualname": "RegisterRoutes",
+          "line": 60
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "RegisterRoutes",
+          "line": 69
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "RegisterRoutes",
+          "line": 75
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "RegisterRoutes",
+          "line": 94
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -147164,6 +147851,34 @@
           "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
           "qualname": "RegisterRoutes",
           "line": 90
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+          "qualname": "RegisterRoutes",
+          "line": 60
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "RegisterRoutes",
+          "line": 69
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "RegisterRoutes",
+          "line": 75
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "RegisterRoutes",
+          "line": 94
         },
         {
           "package": "server",
@@ -147246,6 +147961,34 @@
           "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
           "qualname": "RegisterRoutes",
           "line": 90
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+          "qualname": "RegisterRoutes",
+          "line": 60
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "RegisterRoutes",
+          "line": 69
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "RegisterRoutes",
+          "line": 75
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "RegisterRoutes",
+          "line": 94
         },
         {
           "package": "server",
@@ -147495,6 +148238,34 @@
         },
         {
           "package": "server",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+          "qualname": "RegisterRoutes",
+          "line": 60
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "RegisterRoutes",
+          "line": 69
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "RegisterRoutes",
+          "line": 75
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "RegisterRoutes",
+          "line": 94
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -147741,6 +148512,34 @@
         },
         {
           "package": "server",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+          "qualname": "RegisterRoutes",
+          "line": 60
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "RegisterRoutes",
+          "line": 69
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "RegisterRoutes",
+          "line": 75
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "RegisterRoutes",
+          "line": 94
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -147820,6 +148619,34 @@
           "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
           "qualname": "RegisterRoutes",
           "line": 90
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+          "qualname": "RegisterRoutes",
+          "line": 60
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "RegisterRoutes",
+          "line": 69
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "RegisterRoutes",
+          "line": 75
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "RegisterRoutes",
+          "line": 94
         },
         {
           "package": "server",
@@ -148113,6 +148940,34 @@
         },
         {
           "package": "server",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+          "qualname": "RegisterRoutes",
+          "line": 60
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "RegisterRoutes",
+          "line": 69
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "RegisterRoutes",
+          "line": 75
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "RegisterRoutes",
+          "line": 94
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -148269,6 +149124,34 @@
         },
         {
           "package": "server",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+          "qualname": "RegisterRoutes",
+          "line": 60
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "RegisterRoutes",
+          "line": 69
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "RegisterRoutes",
+          "line": 75
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "RegisterRoutes",
+          "line": 94
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -148324,10 +149207,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-          "qualname": "ColonyToolsDeps.syntheticEntries",
-          "line": 112
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "Deps.syntheticEntries",
+          "line": 136
         }
       ]
     },
@@ -148411,16 +149294,16 @@
         {
           "package": "server",
           "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-          "qualname": "ColonyToolsDeps.connectedProviders",
-          "line": 92
-        },
-        {
-          "package": "server",
-          "go_package": "server",
           "file": "go_hive/go-hive/internal/server/routes_queens_tools.go",
           "qualname": "QueenToolRouteDeps.connectedProviders",
           "line": 63
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "Deps.connectedProviders",
+          "line": 116
         }
       ]
     },
@@ -149228,6 +150111,34 @@
           "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
           "qualname": "RegisterRoutes",
           "line": 90
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+          "qualname": "RegisterRoutes",
+          "line": 60
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "RegisterRoutes",
+          "line": 69
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "RegisterRoutes",
+          "line": 75
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "RegisterRoutes",
+          "line": 94
         },
         {
           "package": "server",
@@ -150836,6 +151747,34 @@
         },
         {
           "package": "server",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+          "qualname": "RegisterRoutes",
+          "line": 60
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "RegisterRoutes",
+          "line": 69
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "RegisterRoutes",
+          "line": 75
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "RegisterRoutes",
+          "line": 94
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -151099,6 +152038,34 @@
           "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
           "qualname": "RegisterRoutes",
           "line": 90
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+          "qualname": "RegisterRoutes",
+          "line": 60
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescoloniesimport",
+          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
+          "qualname": "RegisterRoutes",
+          "line": 69
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescolonytools",
+          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
+          "qualname": "RegisterRoutes",
+          "line": 75
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
+          "qualname": "RegisterRoutes",
+          "line": 94
         },
         {
           "package": "server",
@@ -151366,10 +152333,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_colonies.go",
+          "go_package": "server/routescolonies",
+          "file": "go_hive/go-hive/internal/server/routescolonies/colony_scaffold.go",
           "qualname": "ensureMinimalColony",
-          "line": 458
+          "line": 29
         }
       ]
     },

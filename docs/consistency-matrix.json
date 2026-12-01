@@ -20,20 +20,20 @@
       {
         "id": "artifact:function-parity",
         "path": "go_hive/docs/function-parity-matrix.json",
-        "sha256": "714ed78d9665c1a2f1364a999316669f2142e0dd43e972398425f796c10b70ca",
-        "bytes": 5970613
+        "sha256": "b7037cd0cc5ce456a7517f751f6996724fe53049a61af5231246b03ee2864c97",
+        "bytes": 6006332
       },
       {
         "id": "artifact:c12-module-inventory",
         "path": "contracts/module-inventory.json",
-        "sha256": "616088e5629284798608555cdaa6c557610c2740e6fa41b9f9a4393719060916",
-        "bytes": 242146
+        "sha256": "3079e75a88ce689035157bbc3723fd4d26b77aab356aa65eb781fdcad4b683e9",
+        "bytes": 242260
       },
       {
         "id": "artifact:api-routes",
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "34930fa546ba40bd54d233837eef854679a484c8a53b96c339bc540da47a24b7",
-        "bytes": 135561
+        "sha256": "67dae3e6fa0813b1595cde3d16ca462da130895192df7d3ea444353d9ba191ea",
+        "bytes": 135846
       },
       {
         "id": "artifact:cli-surface",
@@ -87,11 +87,11 @@
     "package_parity_baseline": "00eeecc8",
     "function_matrix_totals": {
       "python_functions": 3501,
-      "go_functions": 11105,
+      "go_functions": 11127,
       "python_matched": 2034,
-      "go_matched": 2086,
+      "go_matched": 2090,
       "python_only": 1467,
-      "go_only": 9019,
+      "go_only": 9037,
       "python_coverage_pct": 58.1,
       "go_coverage_pct": 18.8,
       "python_parse_errors": 0
@@ -105,9 +105,9 @@
     "go_files": 1085,
     "go_loc": 296190,
     "python_functions": 3501,
-    "go_functions": 11105,
+    "go_functions": 11127,
     "python_ast_matched": 2034,
-    "go_ast_matched": 2086,
+    "go_ast_matched": 2090,
     "python_ast_coverage_pct": 58.1,
     "go_ast_coverage_pct": 18.8,
     "c12_total": 273,
@@ -1004,7 +1004,7 @@
           "python_path": "core/framework/credentials/key_storage.py",
           "status": "ported",
           "go_counterpart": "go_hive/go-hive/internal/credentials/keys.go",
-          "basis": "go_hive/go-hive/internal/credentials/keys.go:27 LoadCredentialKey / :62 persistKeyIfMissingOrStale / :105 GenerateAndSaveCredentialKey / :116 LoadAdenAPIKey; caller go_hive/go-hive/internal/server/routes_credentials.go:98",
+          "basis": "go_hive/go-hive/internal/credentials/keys.go:27 LoadCredentialKey / :62 persistKeyIfMissingOrStale / :105 GenerateAndSaveCredentialKey / :116 LoadAdenAPIKey; caller go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:113",
           "evidence": "go_hive/go-hive/internal/credentials/bootstrap_test.go"
         },
         {
@@ -1475,8 +1475,8 @@
         {
           "python_path": "core/framework/host/colony_metadata.py",
           "status": "ported",
-          "go_counterpart": "go_hive/go-hive/internal/server/routes_colonies.go",
-          "basis": "go_hive/go-hive/internal/server/routes_colonies.go:140 // Parity: framework/host/colony_metadata.py::load_colony_metadata; caller go_hive/go-hive/internal/server/app.go:309",
+          "go_counterpart": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
+          "basis": "go_hive/go-hive/internal/server/routescolonies/colony_metadata.go:31 // Parity: framework/host/colony_metadata.py::load_colony_metadata; caller go_hive/go-hive/internal/server/app.go:309",
           "evidence": "go_hive/go-hive/internal/server/routes_colonies_test.go"
         },
         {
@@ -1754,7 +1754,7 @@
           "python_path": "core/framework/llm/key_check.py",
           "status": "ported",
           "go_counterpart": "go_hive/go-hive/internal/llm/keycheck.go",
-          "basis": "go_hive/go-hive/internal/llm/keycheck.go:491 CheckKey / :292 checkAnthropic / :339 checkOpenRouter / :467 checkGemini（含 openrouter 名称序列相似度建议）; caller go_hive/go-hive/internal/server/routes_credentials.go:628",
+          "basis": "go_hive/go-hive/internal/llm/keycheck.go:491 CheckKey / :292 checkAnthropic / :339 checkOpenRouter / :467 checkGemini（含 openrouter 名称序列相似度建议）; caller go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:693",
           "evidence": "go_hive/go-hive/internal/llm/keycheck_test.go"
         },
         {
@@ -3027,7 +3027,7 @@
           "status": "ported",
           "go_counterpart": "go_hive/go-hive/internal/server/routes_colony_tools.go",
           "basis": "go_hive/go-hive/internal/server/routes_colony_tools.go:3 // Parity: framework/server/routes_colony_tools.py::handle_get_tools; caller go_hive/go-hive/internal/server/app.go:314",
-          "evidence": "go_hive/go-hive/internal/server/routes_colony_tools_test.go"
+          "evidence": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools_test.go"
         },
         {
           "python_path": "core/framework/server/routes_colony_workers.py",
@@ -3228,12 +3228,12 @@
         "go_parity_refs": 925,
         "go_test_funcs": 1349,
         "python_functions": 702,
-        "go_functions": 2039,
+        "go_functions": 2061,
         "python_ast_matched": 497,
         "python_ast_coverage_pct": 70.8,
-        "go_ast_coverage_pct": 26.7,
-        "python_annotation_matches": 306,
-        "python_name_matches": 191
+        "go_ast_coverage_pct": 26.6,
+        "python_annotation_matches": 307,
+        "python_name_matches": 190
       },
       "contract": {
         "c12": {
@@ -5037,22 +5037,22 @@
       "id": "artifact:function-parity",
       "kind": "artifact",
       "path": "go_hive/docs/function-parity-matrix.json",
-      "sha256": "714ed78d9665c1a2f1364a999316669f2142e0dd43e972398425f796c10b70ca",
-      "bytes": 5970613
+      "sha256": "b7037cd0cc5ce456a7517f751f6996724fe53049a61af5231246b03ee2864c97",
+      "bytes": 6006332
     },
     {
       "id": "artifact:c12-module-inventory",
       "kind": "artifact",
       "path": "contracts/module-inventory.json",
-      "sha256": "616088e5629284798608555cdaa6c557610c2740e6fa41b9f9a4393719060916",
-      "bytes": 242146
+      "sha256": "3079e75a88ce689035157bbc3723fd4d26b77aab356aa65eb781fdcad4b683e9",
+      "bytes": 242260
     },
     {
       "id": "artifact:api-routes",
       "kind": "artifact",
       "path": "go_hive/contracts/api-routes.json",
-      "sha256": "34930fa546ba40bd54d233837eef854679a484c8a53b96c339bc540da47a24b7",
-      "bytes": 135561
+      "sha256": "67dae3e6fa0813b1595cde3d16ca462da130895192df7d3ea444353d9ba191ea",
+      "bytes": 135846
     },
     {
       "id": "artifact:cli-surface",
@@ -5938,7 +5938,7 @@
       "source": "artifact:c12-module-inventory",
       "selector": "files[python_path=core/framework/host/colony_metadata.py]",
       "status": "ported",
-      "go_counterpart": "go_hive/go-hive/internal/server/routes_colonies.go"
+      "go_counterpart": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go"
     },
     {
       "id": "c12:core/framework/host/colony_runtime.py",

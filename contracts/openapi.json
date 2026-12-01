@@ -8166,7 +8166,7 @@
     },
     "/api/colonies/tools-index": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_tools.go:49.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go:76.",
         "operationId": "getApiColoniesToolsIndex",
         "responses": {
           "200": {
@@ -8198,12 +8198,12 @@
         "x-snapshot-endpoints": [
           "colonies_tools_index"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_colony_tools.go:49"
+        "x-source": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go:76"
       }
     },
     "/api/colonies/{colony_id}": {
       "delete": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colonies.go:56.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:64.",
         "operationId": "deleteApiColoniesByColonyId",
         "parameters": [
           {
@@ -8229,7 +8229,7 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_colonies.go:56"
+        "x-source": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:64"
       }
     },
     "/api/colonies/{colony_id}/active-session": {
@@ -8486,7 +8486,7 @@
     },
     "/api/colonies/{colony_id}/rename": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colonies.go:62.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:70.",
         "operationId": "postApiColoniesByColonyIdRename",
         "parameters": [
           {
@@ -8512,12 +8512,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_colonies.go:62"
+        "x-source": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:70"
       }
     },
     "/api/colonies/{colony_id}/reveal": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colonies.go:59.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:67.",
         "operationId": "postApiColoniesByColonyIdReveal",
         "parameters": [
           {
@@ -8543,12 +8543,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_colonies.go:59"
+        "x-source": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:67"
       }
     },
     "/api/colonies/{colony_id}/scaffold": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colonies.go:53.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:61.",
         "operationId": "postApiColoniesByColonyIdScaffold",
         "parameters": [
           {
@@ -8574,7 +8574,7 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_colonies.go:53"
+        "x-source": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:61"
       }
     },
     "/api/colonies/{colony_id}/sessions": {
@@ -8627,7 +8627,7 @@
     },
     "/api/colonies/{colony_id}/worker_profiles": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colonies.go:65.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colonies.go:76.",
         "operationId": "getApiColoniesByColonyIdWorkerProfiles",
         "parameters": [
           {
@@ -8670,10 +8670,10 @@
         "x-snapshot-endpoints": [
           "colonies_worker_profiles_missing"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_colonies.go:65"
+        "x-source": "go_hive/go-hive/internal/server/routes_colonies.go:76"
       },
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colonies.go:68.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colonies.go:79.",
         "operationId": "postApiColoniesByColonyIdWorkerProfiles",
         "parameters": [
           {
@@ -8699,12 +8699,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_colonies.go:68"
+        "x-source": "go_hive/go-hive/internal/server/routes_colonies.go:79"
       }
     },
     "/api/colonies/{colony_id}/worker_profiles/{profile_name}": {
       "delete": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colonies.go:71.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colonies.go:82.",
         "operationId": "deleteApiColoniesByColonyIdWorkerProfilesByProfileName",
         "parameters": [
           {
@@ -8739,7 +8739,7 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_colonies.go:71"
+        "x-source": "go_hive/go-hive/internal/server/routes_colonies.go:82"
       }
     },
     "/api/colony/{colony_id}/notifications": {
@@ -8852,7 +8852,7 @@
     },
     "/api/colony/{colony_id}/tools": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_tools.go:52.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go:79.",
         "operationId": "getApiColonyByColonyIdTools",
         "parameters": [
           {
@@ -8895,10 +8895,10 @@
         "x-snapshot-endpoints": [
           "colony_tools_missing"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_colony_tools.go:52"
+        "x-source": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go:79"
       },
       "patch": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_tools.go:55.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go:82.",
         "operationId": "patchApiColonyByColonyIdTools",
         "parameters": [
           {
@@ -8924,7 +8924,7 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_colony_tools.go:55"
+        "x-source": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go:82"
       }
     },
     "/api/config/external-skills": {
@@ -10170,7 +10170,7 @@
     },
     "/api/credentials": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler routes.handleListCredentials at go_hive/go-hive/internal/server/routes_credentials.go:91.",
+        "description": "Target route from api-routes.json (api); handler routes.handleListCredentials at go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:113.",
         "operationId": "getApiCredentials",
         "responses": {
           "200": {
@@ -10213,10 +10213,10 @@
         "x-snapshot-endpoints": [
           "credentials_list"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials.go:91"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:113"
       },
       "post": {
-        "description": "Target route from api-routes.json (api); handler routes.handleSaveCredential at go_hive/go-hive/internal/server/routes_credentials.go:92.",
+        "description": "Target route from api-routes.json (api); handler routes.handleSaveCredential at go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:114.",
         "operationId": "postApiCredentials",
         "responses": {
           "201": {
@@ -10267,7 +10267,7 @@
           "credentials_save",
           "credentials_save_invalid"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials.go:92"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:114"
       }
     },
     "/api/credentials/check-agent": {
@@ -10352,7 +10352,7 @@
     },
     "/api/credentials/oauth-status": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler routes.handleOAuthStatus at go_hive/go-hive/internal/server/routes_credentials.go:88.",
+        "description": "Target route from api-routes.json (api); handler routes.handleOAuthStatus at go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:110.",
         "operationId": "getApiCredentialsOauthStatus",
         "responses": {
           "200": {
@@ -10386,12 +10386,12 @@
         "x-snapshot-endpoints": [
           "credentials_oauth_status"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials.go:88"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:110"
       }
     },
     "/api/credentials/resync": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler routes.handleResync at go_hive/go-hive/internal/server/routes_credentials.go:89.",
+        "description": "Target route from api-routes.json (api); handler routes.handleResync at go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:111.",
         "operationId": "postApiCredentialsResync",
         "responses": {
           "default": {
@@ -10406,12 +10406,12 @@
         "x-contract-status": "partial",
         "x-handler": "routes.handleResync",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials.go:89"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:111"
       }
     },
     "/api/credentials/specs": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler routes.handleListSpecs at go_hive/go-hive/internal/server/routes_credentials.go:87.",
+        "description": "Target route from api-routes.json (api); handler routes.handleListSpecs at go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:109.",
         "operationId": "getApiCredentialsSpecs",
         "responses": {
           "200": {
@@ -13327,12 +13327,12 @@
         "x-snapshot-endpoints": [
           "credentials_specs"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials.go:87"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:109"
       }
     },
     "/api/credentials/validate-key": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler routes.handleValidateKey at go_hive/go-hive/internal/server/routes_credentials.go:90.",
+        "description": "Target route from api-routes.json (api); handler routes.handleValidateKey at go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:112.",
         "operationId": "postApiCredentialsValidateKey",
         "responses": {
           "default": {
@@ -13347,12 +13347,12 @@
         "x-contract-status": "partial",
         "x-handler": "routes.handleValidateKey",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials.go:90"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:112"
       }
     },
     "/api/credentials/{credential_id}": {
       "delete": {
-        "description": "Target route from api-routes.json (api); handler routes.handleDeleteCredential at go_hive/go-hive/internal/server/routes_credentials.go:98.",
+        "description": "Target route from api-routes.json (api); handler routes.handleDeleteCredential at go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:120.",
         "operationId": "deleteApiCredentialsByCredentialId",
         "parameters": [
           {
@@ -13378,10 +13378,10 @@
         "x-contract-status": "partial",
         "x-handler": "routes.handleDeleteCredential",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials.go:98"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:120"
       },
       "get": {
-        "description": "Target route from api-routes.json (api); handler routes.handleGetCredential at go_hive/go-hive/internal/server/routes_credentials.go:97.",
+        "description": "Target route from api-routes.json (api); handler routes.handleGetCredential at go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:119.",
         "operationId": "getApiCredentialsByCredentialId",
         "parameters": [
           {
@@ -13449,7 +13449,7 @@
           "credentials_detail",
           "credentials_detail_missing"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials.go:97"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:119"
       }
     },
     "/api/crm/changed": {
@@ -23089,7 +23089,7 @@
     },
     "/api/sessions/{session_id}/credential-form": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler routes.handleCredentialForm at go_hive/go-hive/internal/server/routes_credentials.go:96.",
+        "description": "Target route from api-routes.json (api); handler routes.handleCredentialForm at go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:118.",
         "operationId": "postApiSessionsBySessionIdCredentialForm",
         "parameters": [
           {
@@ -23115,7 +23115,7 @@
         "x-contract-status": "partial",
         "x-handler": "routes.handleCredentialForm",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials.go:96"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go:118"
       }
     },
     "/api/sessions/{session_id}/dismiss-colony-pivot": {
@@ -29992,7 +29992,7 @@
     "sources": [
       {
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "34930fa546ba40bd54d233837eef854679a484c8a53b96c339bc540da47a24b7"
+        "sha256": "67dae3e6fa0813b1595cde3d16ca462da130895192df7d3ea444353d9ba191ea"
       },
       {
         "path": "go_hive/contracts/api-responses/index.json",

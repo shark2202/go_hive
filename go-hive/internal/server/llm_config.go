@@ -13,6 +13,7 @@ import (
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 	"github.com/shark2202/go_hive/go-hive/internal/llm"
 	"github.com/shark2202/go_hive/go-hive/internal/ratelimit"
+	"github.com/shark2202/go_hive/go-hive/internal/server/routeutil"
 )
 
 var errProviderNotString = errors.New("provider is not a string")
@@ -21,31 +22,10 @@ var errLLMNotObject = errors.New("llm section is not an object")
 
 var errUnhashable = errors.New("unhashable key")
 
-var providerEnvVars = []struct{ Provider, EnvVar string }{
-	{"anthropic", "ANTHROPIC_API_KEY"},
-	{"openai", "OPENAI_API_KEY"},
-	{"gemini", "GEMINI_API_KEY"},
-	{"google", "GOOGLE_API_KEY"},
-	{"minimax", "MINIMAX_API_KEY"},
-	{"groq", "GROQ_API_KEY"},
-	{"cerebras", "CEREBRAS_API_KEY"},
-	{"openrouter", "OPENROUTER_API_KEY"},
-	{"mistral", "MISTRAL_API_KEY"},
-	{"together", "TOGETHER_API_KEY"},
-	{"together_ai", "TOGETHER_API_KEY"},
-	{"deepseek", "DEEPSEEK_API_KEY"},
-	{"kimi", "KIMI_API_KEY"},
-	{"hive", "HIVE_API_KEY"},
-}
+var providerEnvVars = routeutil.ProviderEnvVars
 
 func providerEnvVarFor(provider string) (string, bool) {
-	lower := strings.ToLower(provider)
-	for _, entry := range providerEnvVars {
-		if entry.Provider == lower {
-			return entry.EnvVar, true
-		}
-	}
-	return "", false
+	return routeutil.ProviderEnvVarFor(provider)
 }
 
 var providerCredMap = map[string]string{

@@ -1,4 +1,4 @@
-package server
+package routescolonies
 
 // Colony rename consistency repair.
 //
@@ -31,6 +31,7 @@ import (
 	"strings"
 
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
+	"github.com/shark2202/go_hive/go-hive/internal/server/routeutil"
 	"github.com/shark2202/go_hive/go-hive/internal/session"
 )
 
@@ -69,7 +70,7 @@ func readColonyRenameJSON(path string) (content map[string]any, ok bool, err err
 	if err != nil {
 		return nil, false, fmt.Errorf("read %s: %w", path, err)
 	}
-	decoded, err := decodeJSONBytes(data)
+	decoded, err := routeutil.DecodeJSONBytes(data)
 	if err != nil {
 		return nil, false, fmt.Errorf("parse %s: %w", path, err)
 	}
@@ -118,7 +119,7 @@ func colonySessionRepoints(oldColonyDir, newColonyDir string) ([]colonyRenameRep
 			if !ok {
 				continue
 			}
-			repointed, changed := repointColonyPath(pythonString(meta["agent_path"]), oldColonyDir, newColonyDir)
+			repointed, changed := repointColonyPath(routeutil.PyStr(meta["agent_path"]), oldColonyDir, newColonyDir)
 			if !changed {
 				continue
 			}
@@ -146,7 +147,7 @@ func colonyRunRepoints(oldColonyDir, newColonyDir, oldName, newName string) ([]c
 		if err != nil {
 			return nil, err
 		}
-		if !ok || pythonString(run["colony_id"]) != oldName {
+		if !ok || routeutil.PyStr(run["colony_id"]) != oldName {
 			continue
 		}
 		run["colony_id"] = newName
@@ -184,7 +185,7 @@ func colonyWorkerRepoints(oldColonyDir, newColonyDir, oldName, newName string) (
 			if err != nil {
 				return nil, err
 			}
-			if !ok || pythonString(content["colony_id"]) != oldName {
+			if !ok || routeutil.PyStr(content["colony_id"]) != oldName {
 				continue
 			}
 			content["colony_id"] = newName
@@ -227,11 +228,11 @@ func sourceSessionRepoints(home hivehome.Home, sourceSessionID, oldColonyDir, ne
 			continue
 		}
 		changed := false
-		if repointed, ok := repointColonyPath(pythonString(meta["agent_path"]), oldColonyDir, newColonyDir); ok {
+		if repointed, ok := repointColonyPath(routeutil.PyStr(meta["agent_path"]), oldColonyDir, newColonyDir); ok {
 			meta["agent_path"] = repointed
 			changed = true
 		}
-		if pythonString(meta["spawned_colony_id"]) == oldName {
+		if routeutil.PyStr(meta["spawned_colony_id"]) == oldName {
 			meta["spawned_colony_id"] = newName
 			changed = true
 		}
@@ -258,8 +259,8 @@ func preflightColonyRenameRepoints(home hivehome.Home, oldName, newName string) 
 	}
 	sourceSessionID := ""
 	if ok {
-		sourceSessionID = strings.TrimSpace(pythonString(metadata["source_session_id"]))
-		if pythonString(metadata["colony_id"]) != newName || pythonString(metadata["name"]) != newName {
+		sourceSessionID = strings.TrimSpace(routeutil.PyStr(metadata["source_session_id"]))
+		if routeutil.PyStr(metadata["colony_id"]) != newName || routeutil.PyStr(metadata["name"]) != newName {
 			metadata["colony_id"] = newName
 			metadata["name"] = newName
 			repoints = append(repoints, colonyRenameRepoint{
@@ -301,7 +302,7 @@ func preflightColonyRenameRepoints(home hivehome.Home, oldName, newName string) 
 // instead of claiming a clean rename.
 func applyColonyRenameRepoints(repoints []colonyRenameRepoint) error {
 	for _, repoint := range repoints {
-		if err := writeJSONObjectAtomic(repoint.path, repoint.content, ".rename."); err != nil {
+		if err := routeutil.WriteJSONObjectAtomic(repoint.path, repoint.content, ".rename."); err != nil {
 			return fmt.Errorf("%s: %w", repoint.path, err)
 		}
 	}

@@ -1,4 +1,4 @@
-package server
+package routescolonies
 
 import (
 	"bytes"
@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/shark2202/go_hive/go-hive/internal/server/routeutil"
 )
 
 // Parity-exempt: upstream handle_rename_colony leaves the pointers stale;
@@ -71,7 +73,7 @@ func TestRenameRepointsWorkerColonyIDs(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if state["colony_id"] != "go_hive_v2" || state["status"] != "running" || pythonString(state["resume_count"]) != "2" {
+	if state["colony_id"] != "go_hive_v2" || state["status"] != "running" || routeutil.PyStr(state["resume_count"]) != "2" {
 		t.Fatalf("worker state = %v", state)
 	}
 

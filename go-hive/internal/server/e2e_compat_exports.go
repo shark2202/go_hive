@@ -14,11 +14,12 @@ package server
 
 import (
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
+	"github.com/shark2202/go_hive/go-hive/internal/server/routescolonytools"
 )
 
 // EnsureMinimalColony materialises metadata.json + worker.json + the colony
 // scaffold for colonyID (mirrors framework/server/session_manager.py::
-// _ensure_minimal_colony; see the unexported ensureMinimalColony).
+// _ensure_minimal_colony; see routescolonies.EnsureMinimalColony).
 func EnsureMinimalColony(home hivehome.Home, colonyID, queenName string) error {
 	return ensureMinimalColony(home, colonyID, queenName)
 }
@@ -26,11 +27,11 @@ func EnsureMinimalColony(home hivehome.Home, colonyID, queenName string) error {
 // LoadColonyToolsConfig reads the colony tools.json allowlist
 // (framework/host/colony_tools_config.py::load_colony_tools_config).
 func LoadColonyToolsConfig(home hivehome.Home, colonyID string) []string {
-	return loadColonyToolsConfig(home, colonyID)
+	return routescolonytools.LoadColonyToolsConfig(home, colonyID)
 }
 
 // UpdateColonyToolsConfig writes the colony tools.json sidecar
 // (framework/host/colony_tools_config.py::update_colony_tools_config).
 func UpdateColonyToolsConfig(home hivehome.Home, colonyID string, enabled []string) error {
-	return updateColonyToolsConfig(home, colonyID, enabled)
+	return routescolonytools.UpdateColonyToolsConfig(home, colonyID, enabled)
 }

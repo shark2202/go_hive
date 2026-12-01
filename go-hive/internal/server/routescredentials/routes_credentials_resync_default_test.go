@@ -1,4 +1,4 @@
-package server
+package routescredentials
 
 // Production wiring for POST /api/credentials/resync: with a caller-supplied
 // Home and no explicit Resync hook, the default is armed so the route no
@@ -20,7 +20,7 @@ func TestCredentialRoutesResyncDefaultHookArmed(t *testing.T) {
 	home, client := newResyncAdenHome(t)
 	t.Setenv(credentials.AdenEnvVar, "aden-key")
 	t.Setenv("GITHUB_TOKEN", "")
-	mux := credentialRouteTestMux(CredentialRouteDeps{
+	mux := credentialRouteTestMux(Deps{
 		Home:       home,
 		AdenClient: client,
 		Accounts:   func() map[string][]map[string]any { return map[string][]map[string]any{} },
@@ -53,7 +53,7 @@ func TestResyncLocalCredentialsReloadsPersistedKey(t *testing.T) {
 		t.Fatalf("write key: %v", err)
 	}
 
-	routes := &CredentialRoutes{deps: CredentialRouteDeps{Home: home}, homeGiven: true}
+	routes := &Routes{deps: Deps{Home: home}, homeGiven: true}
 	if err := routes.resyncLocalCredentials(); err != nil {
 		t.Fatalf("resyncLocalCredentials: %v", err)
 	}

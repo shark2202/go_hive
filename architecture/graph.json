@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "4aa7fd89edd6",
+  "generated_at_commit": "ca9e7b1d5cbe",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
-    "packages": 112,
-    "package_edges": 349,
+    "packages": 115,
+    "package_edges": 364,
     "capabilities": 12,
     "capability_edges": 88,
     "layers": 9,
@@ -78,13 +78,16 @@
         "internal/server/routesagents",
         "internal/server/routesapp",
         "internal/server/routesbrowser",
+        "internal/server/routescolonies",
         "internal/server/routescoloniesimport",
+        "internal/server/routescolonytools",
+        "internal/server/routescredentials",
         "internal/server/routesqueens",
         "internal/server/routesskills",
         "internal/server/routeutil",
         "internal/server/uiembed"
       ],
-      "package_count": 10
+      "package_count": 13
     },
     {
       "id": "orchestration",
@@ -531,7 +534,7 @@
       "stability": "evolving",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 46,
+      "direct_dependencies": 49,
       "dependents": 6
     },
     {
@@ -571,6 +574,18 @@
       "dependents": 1
     },
     {
+      "id": "pkg:internal/server/routescolonies",
+      "kind": "technical",
+      "package": "internal/server/routescolonies",
+      "layer": "transport",
+      "responsibility": "Colony 生命周期路由子包：scaffold、软删除/彻底删除、reveal、rename（含 Go 侧引用重指向）与 colony metadata 助手；通过 Deps 注入 home、live session 投影与 reveal 回调，不依赖父 server 包。",
+      "stability": "stable",
+      "entrypoint": false,
+      "note": "",
+      "direct_dependencies": 5,
+      "dependents": 1
+    },
+    {
       "id": "pkg:internal/server/routescoloniesimport",
       "kind": "technical",
       "package": "internal/server/routescoloniesimport",
@@ -580,6 +595,30 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 2,
+      "dependents": 3
+    },
+    {
+      "id": "pkg:internal/server/routescolonytools",
+      "kind": "technical",
+      "package": "internal/server/routescolonytools",
+      "layer": "transport",
+      "responsibility": "Colony Tool Library 路由子包：colonies/tools-index 索引、per-colony 工具目录读取与 enabled_mcp_tools PATCH（tools.json sidecar 写入与 legacy metadata 字段迁移）；通过 Deps 注入 home、live session 投影与事件广播回调，不依赖父 server 包。",
+      "stability": "stable",
+      "entrypoint": false,
+      "note": "",
+      "direct_dependencies": 3,
+      "dependents": 1
+    },
+    {
+      "id": "pkg:internal/server/routescredentials",
+      "kind": "technical",
+      "package": "internal/server/routescredentials",
+      "layer": "transport",
+      "responsibility": "Credential 路由子包：/api/credentials CRUD、specs、oauth-status、resync、validate-key 与 session credential-form 提交；通过 Deps 注入 credential store、specs/accounts 投影与 live session 回调，不依赖父 server 包。",
+      "stability": "stable",
+      "entrypoint": false,
+      "note": "",
+      "direct_dependencies": 4,
       "dependents": 1
     },
     {
@@ -616,7 +655,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 7
+      "dependents": 10
     },
     {
       "id": "pkg:internal/server/uiembed",
@@ -748,7 +787,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 3,
-      "dependents": 6
+      "dependents": 7
     },
     {
       "id": "pkg:internal/sessionreport",
@@ -868,7 +907,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 2,
-      "dependents": 9
+      "dependents": 10
     },
     {
       "id": "pkg:internal/globaldb",
@@ -904,7 +943,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 3,
-      "dependents": 21
+      "dependents": 22
     },
     {
       "id": "pkg:internal/maintenance",
@@ -1360,7 +1399,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 30
+      "dependents": 33
     },
     {
       "id": "pkg:internal/logging",
@@ -1396,7 +1435,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 1
+      "dependents": 2
     },
     {
       "id": "pkg:internal/pyenv",
@@ -3214,7 +3253,22 @@
     },
     {
       "from": "pkg:internal/server",
+      "to": "pkg:internal/server/routescolonies",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server",
       "to": "pkg:internal/server/routescoloniesimport",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server",
+      "to": "pkg:internal/server/routescolonytools",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server",
+      "to": "pkg:internal/server/routescredentials",
       "kind": "depends"
     },
     {
@@ -3323,12 +3377,72 @@
       "kind": "depends"
     },
     {
+      "from": "pkg:internal/server/routescolonies",
+      "to": "pkg:internal/hivehome",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescolonies",
+      "to": "pkg:internal/platform",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescolonies",
+      "to": "pkg:internal/server/routescoloniesimport",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescolonies",
+      "to": "pkg:internal/server/routeutil",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescolonies",
+      "to": "pkg:internal/session",
+      "kind": "depends"
+    },
+    {
       "from": "pkg:internal/server/routescoloniesimport",
       "to": "pkg:internal/hivehome",
       "kind": "depends"
     },
     {
       "from": "pkg:internal/server/routescoloniesimport",
+      "to": "pkg:internal/server/routeutil",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescolonytools",
+      "to": "pkg:internal/hivehome",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescolonytools",
+      "to": "pkg:internal/server/routescoloniesimport",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescolonytools",
+      "to": "pkg:internal/server/routeutil",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescredentials",
+      "to": "pkg:internal/credentials",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescredentials",
+      "to": "pkg:internal/hivehome",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescredentials",
+      "to": "pkg:internal/llm",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescredentials",
       "to": "pkg:internal/server/routeutil",
       "kind": "depends"
     },

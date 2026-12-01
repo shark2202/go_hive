@@ -1,9 +1,9 @@
 {
- "wave": 135,
- "at": "2026-12-01 10:00",
- "head": "96a72cd78",
+ "wave": 138,
+ "at": "2026-12-01 11:39",
+ "head": "f3bcc8c84",
  "ci": 0,
  "qc": -1,
  "publish": -1,
- "note": "full make ci RC=0 after routescoloniesimport extraction and consistency artifact refresh; 7060/7060 tests; parity refs 7997/0; staticcheck 366 new0; deadcode 427 new0; gosec 773 new0; compat 13/13; C12 242/21/10/0 residual31; consistency matrix OK 25 packages; arch-check PASS; gofumpt SKIP; e2e not run; QC/publish pending"
+ "note": "full make ci RC=0 after routescredentials extraction and anchor refresh; 7061/7061 tests; parity refs 8025/0; staticcheck 365 new0; deadcode 427 new0; gosec 772 new0; compat 13/13; C12 242/21/10/0 residual31; consistency 322/34/0; arch-check PASS; gofumpt SKIP; e2e not run; QC/publish pending"
 }

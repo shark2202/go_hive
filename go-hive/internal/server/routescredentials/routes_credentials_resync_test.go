@@ -1,4 +1,4 @@
-package server
+package routescredentials
 
 // Deterministic Aden fake for the resync route: no network, no real
 // ADEN_API_KEY. The same client is injected into both the force-presync and
@@ -91,7 +91,7 @@ func TestCredentialRoutesResyncForceFetchesAdenWhenConfigured(t *testing.T) {
 	t.Setenv(credentials.AdenEnvVar, "aden-key")
 	t.Setenv("GITHUB_TOKEN", "")
 
-	mux := credentialRouteTestMux(CredentialRouteDeps{
+	mux := credentialRouteTestMux(Deps{
 		Home:       home,
 		AdenClient: client,
 		Accounts: func() map[string][]map[string]any {
@@ -122,8 +122,8 @@ func TestResyncAdenCredentialsConvergesLiveStore(t *testing.T) {
 	home, client := newResyncAdenHome(t)
 	t.Setenv(credentials.AdenEnvVar, "aden-key")
 	store := credentials.NewCredentialStore(credentials.WithStorage(credentials.NewInMemoryStorage(nil)))
-	routes := &CredentialRoutes{
-		deps:      CredentialRouteDeps{Home: home, AdenClient: client, Store: store},
+	routes := &Routes{
+		deps:      Deps{Home: home, AdenClient: client, Store: store},
 		homeGiven: true,
 	}
 	if err := routes.resyncAdenCredentials(); err != nil {
@@ -145,7 +145,7 @@ func TestResyncAdenCredentialsConvergesLiveStore(t *testing.T) {
 func TestResyncCredentialsWithoutKeyDoesNotCallAden(t *testing.T) {
 	home, client := newResyncAdenHome(t)
 	t.Setenv(credentials.AdenEnvVar, "")
-	routes := &CredentialRoutes{deps: CredentialRouteDeps{Home: home, AdenClient: client}, homeGiven: true}
+	routes := &Routes{deps: Deps{Home: home, AdenClient: client}, homeGiven: true}
 	if err := routes.resyncCredentials(); err != nil {
 		t.Fatalf("resyncCredentials: %v", err)
 	}
