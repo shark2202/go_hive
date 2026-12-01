@@ -26,10 +26,11 @@ server and never touches the network.
 
 Documented transforms applied before comparing (and recorded in diff.json):
 
-* Go-only per-turn loop envelope frames (execution_started/completed/failed/
-  paused, node_loop_started/completed) are dropped from the target. The
-  session-start block is kept because it precedes the first client input: the
-  Python queen runs one permanent loop, Go runs one bounded loop per turn.
+* Go-only per-turn loop envelope frames (execution_started/completed/failed,
+  node_loop_started/completed) from the machine-checked registry are dropped
+  from the target. The session-start block is kept because it precedes the
+  first client input: the Python queen runs one permanent loop, Go runs one
+  bounded loop per turn.
 * session_title_updated is asynchronous on both sides; its frames are compared
   as a multiset (type + payload) and its position is explicitly non-contract.
 * The declared value-level exceptions below are masked to a placeholder, with
@@ -56,6 +57,10 @@ GO_HIVE = REPO_ROOT / "go_hive"
 EVIDENCE_DIR = GO_HIVE / "docs" / "e2e-assets" / "sse-payload-parity"
 FRAMES_DIR = GO_HIVE / "contracts" / "sse-frames"
 PROBE = GO_HIVE / "scripts" / "sse_payload_parity.py"
+EXTENSION_REGISTRY = GO_HIVE / "contracts" / "event-taxonomy" / "extensions.json"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from event_taxonomy_extensions import load_registry  # noqa: E402 - path setup must come first
 
 SCHEMA = "hive-sse-frames/1"
 DIFF_SCHEMA = "hive-sse-frames-diff/1"
@@ -63,14 +68,13 @@ STREAMS = ("live", "replay", "history", "stop")
 
 # Implementation detail of the Go port: one bounded agent loop per chat turn
 # emits this envelope, while the Python queen runs one permanent node loop and
-# emits it only once in the session-start block.
-GO_ONLY_ENVELOPE = (
-    "execution_started",
-    "execution_completed",
-    "execution_failed",
-    "execution_paused",
-    "node_loop_started",
-    "node_loop_completed",
+# emits it only once in the session-start block. The names come from the
+# machine-checked extension registry; a stale entry fails compat-check C14.
+_EXTENSION_REGISTRY = load_registry(EXTENSION_REGISTRY, repo_root=REPO_ROOT)
+GO_ONLY_ENVELOPE = tuple(
+    extension.event
+    for extension in _EXTENSION_REGISTRY.extensions
+    if extension.applies_to("sse")
 )
 
 # Async producers on both sides: the title job races the turn tail, so only its

@@ -1,17 +1,17 @@
 # Go hive vs Python hive — API 行为对比报告
 
-- 生成时间：2026-12-02T01:08:08+08:00
-- 仓库：`/Users/mac/hive`（合并树快照；代码点 `caee2b6a5`）
-- 分支 / 提交：`main` / `caee2b6a5`
-- Python hive：`hive 1.0.15`，端口 `64545`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-29364/python-home`
-- Go hive：`hive 1.0.27-go.1`，端口 `64546`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-29364/go-home`
+- 生成时间：2026-12-02T01:34:24+08:00
+- 仓库：`/Users/mac/hive/.wt/lane-event-taxonomy-1202`
+- 分支 / 提交：`lane/event-taxonomy-1202` / `3456f5cd5`
+- Python hive：`hive 1.0.15`，端口 `64352`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-57503/python-home`
+- Go hive：`hive 1.0.27-go.1`，端口 `64353`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-57503/go-home`
 - LLM：provider=`openai` model=`deepseek-flash-1017` api_base=`https://token.tokenbroad.com/v1` key_env=`BROADTOKEN_API_KEY`
-- 启动耗时：Python 15.71s / Go 3.37s
-- 阶段耗时：静态端点 0.16s → 创建会话 8.41s → 对话流程 15.01s → 会话端点 0.02s
+- 启动耗时：Python 14.58s / Go 1.04s
+- 阶段耗时：静态端点 0.16s → 创建会话 7.55s → 对话流程 30.01s → 会话端点 0.02s
 - 进程存活：Python 正常 / Go 正常
 
-**端点对比：17/18 PASS，1 FAIL。**
-**流程对比：FAIL**（4/5 项通过）
+**端点对比：18/18 PASS，0 FAIL。**
+**流程对比：PASS**（5/5 项通过）
 
 > 对比规则：状态码必须相同；JSON 键集合与类型（递归，数组取前 3 个元素）必须相同；
 > 动态值（id、时间戳、端口等）不参与比较。`额外字段` 记入差异但仍判 FAIL，
@@ -19,7 +19,7 @@
 
 ## 结论
 
-- 端点契约 17/18 通过；1 条 FAIL，逐条见下方端点明细。
+- 端点契约 18/18 全部通过：状态码相同，JSON 键集合与类型一致，端点级语义检查全部成立。
 
 ## 汇总
 
@@ -41,7 +41,7 @@
 | 14 | `/api/sessions/{id}/events` | GET | 200/200 | **PASS** | 0 |
 | 15 | `/api/sessions/{id}/events/history` | GET | 200/200 | **PASS** | 0 |
 | 16 | `/api/sessions/{id}/snapshot` | GET | 200/200 | **PASS** | 0 |
-| 17 | `/api/sessions/{id}/stats` | GET | 200/200 | **FAIL** | 3 |
+| 17 | `/api/sessions/{id}/stats` | GET | 200/200 | **PASS** | 0 |
 | 18 | `/api/sessions/{id}/tasks` | GET | 404/404 | **PASS** | 0 |
 
 ## 端点明细
@@ -107,7 +107,7 @@
 
 - 状态码：Python `201` / Go `201`
 - ✓ 两边都创建成功 (201) — python=201 go=201
-- ✓ 响应都带 session_id — python='session_20261202_010745_a32e8db7' go='session_20261202_010753_85ac8552'
+- ✓ 响应都带 session_id — python='session_20261202_013346_65975a97' go='session_20261202_013353_9382b86c'
 - ✓ queen 身份已绑定 (queen_id 非空) — python='queen_growth' go='queen_growth'
 - ✓ queen_phase 相同 — python='independent' go='independent'
 
@@ -119,7 +119,7 @@
 ### 13. GET `/api/sessions/{id}` — PASS
 
 - 状态码：Python `200` / Go `200`
-- ✓ session_id 回显正确 — python='session_20261202_010745_a32e8db7' go='session_20261202_010753_85ac8552'
+- ✓ session_id 回显正确 — python='session_20261202_013346_65975a97' go='session_20261202_013353_9382b86c'
 - ✓ queen_phase 相同 — python='independent' go='independent'
 - ✓ queen_id 相同 — python='queen_growth' go='queen_growth'
 
@@ -141,19 +141,12 @@
 - ✓ activity 相同 — python='awaiting_user' go='awaiting_user'
 - ✓ awaiting_input 相同 — python=True go=True
 
-### 17. GET `/api/sessions/{id}/stats` — FAIL
+### 17. GET `/api/sessions/{id}/stats` — PASS
 
 - 状态码：Python `200` / Go `200`
-- 仅 Go 有的字段（3）：`event_bus.events_by_type.execution_completed (number)`, `event_bus.events_by_type.execution_started (number)`, `event_bus.events_by_type.node_loop_completed (number)`
+- 备注：已登记 Go 扩展事件（计数键不参与形状比较）：execution_completed, execution_started, node_loop_completed，登记表 /Users/mac/hive/.wt/lane-event-taxonomy-1202/go_hive/contracts/event-taxonomy/extensions.json
 - ✓ stats 都非空 — python keys=['active_workers', 'adaptive_tool_budget', 'colony_id', 'event_bus', 'running', 'total_workers'] go keys=['active_workers', 'adaptive_tool_budget', 'colony_id', 'event_bus', 'running', 'total_workers']
-
-<details><summary>响应摘要</summary>
-
-Python：`{"active_workers": 0, "adaptive_tool_budget": {"enabled": true, "nominal": null, "samples": 0}, "colony_id": "session_20261202_010745_a32e8db7", "event_bus": {"events_by_type": {"client_input_committed": 1, "client_input…`
-
-Go：`{"active_workers": 0, "adaptive_tool_budget": {"enabled": true, "nominal": null, "samples": 0}, "colony_id": "session_20261202_010753_85ac8552", "event_bus": {"events_by_type": {"client_input_committed": 1, "client_input…`
-
-</details>
+- ✓ event_bus.events_by_type 的 Go 扩展事件均已登记 — 已登记并从形状对比中扣除=['execution_completed', 'execution_started', 'node_loop_completed']；未登记=[]
 
 ### 18. GET `/api/sessions/{id}/tasks` — PASS
 
@@ -172,23 +165,33 @@ Go：`{"active_workers": 0, "adaptive_tool_budget": {"enabled": true, "nominal":
 - ✓ chat 都返回 200 — python=200 go=200
 - ✓ 两边都落盘了 assistant part — python=True go=True
 - ✓ assistant 回复包含 PARITY_OK — python='PARITY_OK' go='PARITY_OK'
-- ✗ SSE 事件类型集合相同 — python=['client_input_committed', 'client_input_received', 'client_input_requested', 'client_output_delta', 'client_reasoning', 'context_usage_updated', 'llm_reasoning_delta', 'llm_turn_complete', 'loop_state_changed', 'node_loop_iteration', 'node_loop_started', 'session_snapshot'] go=['client_input_committed', 'client_input_received', 'client_input_requested', 'client_output_delta', 'client_reasoning', 'context_usage_updated', 'execution_completed', 'execution_started', 'llm_reasoning_delta', 'llm_turn_complete', 'loop_state_changed', 'node_loop_completed', 'node_loop_iteration', 'node_loop_started', 'session_snapshot', 'session_title_updated']
+- ✓ SSE 事件类型集合相同（Go 扩展均已登记） — python=['client_input_committed', 'client_input_received', 'client_input_requested', 'client_output_delta', 'client_reasoning', 'context_usage_updated', 'llm_reasoning_delta', 'llm_turn_complete', 'loop_state_changed', 'node_loop_iteration', 'node_loop_started', 'session_snapshot', 'session_title_updated'] go=['client_input_committed', 'client_input_received', 'client_input_requested', 'client_output_delta', 'client_reasoning', 'context_usage_updated', 'execution_completed', 'execution_started', 'llm_reasoning_delta', 'llm_turn_complete', 'loop_state_changed', 'node_loop_completed', 'node_loop_iteration', 'node_loop_started', 'session_snapshot', 'session_title_updated']；已登记 Go 扩展=['execution_completed', 'execution_started', 'node_loop_completed']；未登记=[]；Go 缺失=[]；登记但未出现=[]
 - ✓ SSE 帧都带 event: 名称（或都不带） — python event 名称 0 个，go 0 个
+
+> Go 扩展事件登记表：`/Users/mac/hive/.wt/lane-event-taxonomy-1202/go_hive/contracts/event-taxonomy/extensions.json`。SSE 与 `stats.event_bus.events_by_type` 的额外类型只在该表登记后才判 PASS；未登记的多发事件仍是 FAIL。
+
+| 已登记 Go 扩展事件 | 分类 | 每轮必发 | 理由（摘要） |
+|---|---|---|---|
+| `execution_started` | required-go-extension | 是 | Go runs one bounded agent loop per chat turn, so each turn opens an execution envelope. The frontend consumes it to mark the queen ready, light the typing indicator, and advance the replay turn counter used for stable message ids. |
+| `execution_completed` | required-go-extension | 是 | Go's bounded turn must announce its terminal boundary on the session bus. The frontend clears the typing indicator on it, the history bootstrap uses it to decide whether a restored transcript has finished processing, and the overseer transcript recorder folds a turn's deltas into one assistant row at this boundary. |
+| `node_loop_started` | required-go-extension | 是 | The per-turn boundary is the frontend's fallback streaming signal when an auto-park turn never emits execution_started, and it is in the server's critical-event set so backpressure cannot silently drop a turn start. The session-start occurrence is shared with Python; only the per-turn recurrence is Go-specific. |
+| `node_loop_completed` | required-go-extension | 是 | It closes the per-turn loop envelope opened by node_loop_started and carries the iteration count Go's chat tests pin. Colony chat consumes node_loop_completed for a node's log, and the server's SSE contract includes it in the default feed. |
+| `execution_failed` | required-go-extension | 否 | The Go bounded turn uses execution_failed as its terminal failure frame so the dashboard renders the error and the transcript recorder drops the failed turn's partial text. It is registered with expected_in_chat_flow=false because the parity scenario drives a successful turn only. |
 
 > 注：Python 额外落盘的 assistant part 是会话创建时的开场白；`event:` 名称差异属于线格式（Python 只发 `data:`，Go 额外带 `event:` 名），当前前端 `api/client.ts::subscribeSse` 会解析但 `onEvent` 不消费事件名，所以不影响现有 UI。
 
 ### SSE（各订阅 10 秒）
 
-**Python 事件 type 序列（去重保序）：** `session_snapshot → node_loop_started → node_loop_iteration → context_usage_updated → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → llm_turn_complete → client_input_committed → client_input_requested → loop_state_changed`
+**Python 事件 type 序列（去重保序）：** `session_snapshot → node_loop_started → node_loop_iteration → context_usage_updated → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → llm_turn_complete → client_input_committed → client_input_requested → loop_state_changed → session_title_updated`
 
-**Go 事件 type 序列（去重保序）：** `session_snapshot → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → execution_started → node_loop_started → client_input_committed → node_loop_iteration → context_usage_updated → session_title_updated → node_loop_completed → execution_completed`
+**Go 事件 type 序列（去重保序）：** `session_snapshot → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → execution_started → node_loop_started → client_input_committed → node_loop_iteration → context_usage_updated → node_loop_completed → execution_completed → session_title_updated`
 
-- 帧数：Python 107 / Go 86
-- 完整事件 type 序列（按到达顺序，最多 80 帧）：Python `session_snapshot → node_loop_started → node_loop_iteration → context_usage_updated → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → …（共 107 帧）`
-- 完整事件 type 序列（按到达顺序，最多 80 帧）：Go `session_snapshot → client_input_received → llm_reasoning_delta → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → execution_started → loop_state_changed → node_loop_started → client_input_committed → node_loop_iteration → context_usage_updated → session_title_updated → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → …（共 86 帧）`
+- 帧数：Python 62 / Go 43
+- 完整事件 type 序列（按到达顺序，最多 80 帧）：Python `session_snapshot → node_loop_started → node_loop_iteration → context_usage_updated → client_input_received → llm_reasoning_delta → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_committed → node_loop_iteration → context_usage_updated → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → session_title_updated`
+- 完整事件 type 序列（按到达顺序，最多 80 帧）：Go `session_snapshot → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → execution_started → loop_state_changed → node_loop_started → client_input_committed → node_loop_iteration → context_usage_updated → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → node_loop_completed → client_input_requested → loop_state_changed → execution_completed → session_title_updated`
 - SSE `event:` 名称：Python `[]` / Go `[]`
 - 仅 Python 有的事件类型：`[]`
-- 仅 Go 有的事件类型：`['execution_completed', 'execution_started', 'node_loop_completed', 'session_title_updated']`
+- 仅 Go 有的事件类型：`['execution_completed', 'execution_started', 'node_loop_completed']`
 
 ## 磁盘证据
 
@@ -203,7 +206,7 @@ Go：`{"active_workers": 0, "adaptive_tool_budget": {"enabled": true, "nominal":
 
 ## 最重要的 5 个差异
 
-1. GET /api/sessions/{id}/stats Go 多出 3 个字段：event_bus.events_by_type.execution_completed (number), event_bus.events_by_type.execution_started (number), event_bus.events_by_type.node_loop_completed (number)
+无：所有探针完全一致。
 
 ## 复现
 

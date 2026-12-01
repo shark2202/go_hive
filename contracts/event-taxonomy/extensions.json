@@ -1,0 +1,102 @@
+{
+  "schema": "hive-event-taxonomy-extensions/1",
+  "description": "Go chat-loop lifecycle frames that the Python reference publishes under a different cadence. Python's queen keeps one permanent AgentLoop for the whole session; Go runs one bounded AgentLoop per chat turn. The event types are shared (they exist in Python's EventType enum), but the per-turn envelope is a Go extension. Every entry is evidence-anchored: api_parity.py accepts an extra SSE/stats event only when it is registered here, and check_compat_contracts.py C14 re-validates the anchors offline.",
+  "extensions": [
+    {
+      "event": "execution_started",
+      "classification": "required-go-extension",
+      "expected_in_chat_flow": true,
+      "python_equivalence": "Python's persistent queen loop marks the same turn start with loop_state_changed(activity=executing). handle_chat injects a message into the running AgentLoop instead of running ExecutionManager, so Python's chat path does not publish execution_started per turn.",
+      "reason": "Go runs one bounded agent loop per chat turn, so each turn opens an execution envelope. The frontend consumes it to mark the queen ready, light the typing indicator, and advance the replay turn counter used for stable message ids.",
+      "go_emitters": [
+        "go_hive/go-hive/internal/server/chat_turn_emitter.go:executionStarted",
+        "go_hive/go-hive/internal/server/chat_turn_emitter.go:EmitExecutionStarted"
+      ],
+      "go_consumers": [
+        "go_hive/go-hive/frontend/src/pages/queen-dm.tsx:case \"execution_started\"",
+        "go_hive/go-hive/frontend/src/lib/chat-helpers.ts:case \"execution_started\"",
+        "go_hive/go-hive/internal/server/chat_overseer_transcript.go:EventExecutionStarted"
+      ],
+      "parity_surfaces": [
+        "sse",
+        "stats.events_by_type"
+      ]
+    },
+    {
+      "event": "execution_completed",
+      "classification": "required-go-extension",
+      "expected_in_chat_flow": true,
+      "python_equivalence": "Python marks the same turn end with client_input_requested plus loop_state_changed(activity=awaiting_user). Its execution_completed is published by ExecutionManager for worker/graph executions, not by the interactive chat loop.",
+      "reason": "Go's bounded turn must announce its terminal boundary on the session bus. The frontend clears the typing indicator on it, the history bootstrap uses it to decide whether a restored transcript has finished processing, and the overseer transcript recorder folds a turn's deltas into one assistant row at this boundary.",
+      "go_emitters": [
+        "go_hive/go-hive/internal/server/chat_turn_emitter.go:executionCompleted",
+        "go_hive/go-hive/internal/server/chat_turn_emitter.go:EmitExecutionCompleted"
+      ],
+      "go_consumers": [
+        "go_hive/go-hive/frontend/src/pages/queen-dm.tsx:case \"execution_completed\"",
+        "go_hive/go-hive/frontend/src/pages/queen-dm.tsx:e.type === \"execution_completed\"",
+        "go_hive/go-hive/internal/server/chat_overseer_transcript.go:EventExecutionCompleted"
+      ],
+      "parity_surfaces": [
+        "sse",
+        "stats.events_by_type"
+      ]
+    },
+    {
+      "event": "node_loop_started",
+      "classification": "required-go-extension",
+      "expected_in_chat_flow": true,
+      "python_equivalence": "Python publishes node_loop_started once when its permanent queen loop begins, in the session-start block. Go publishes the same frame in that block and again at the start of each bounded chat turn, because every turn is a fresh loop.",
+      "reason": "The per-turn boundary is the frontend's fallback streaming signal when an auto-park turn never emits execution_started, and it is in the server's critical-event set so backpressure cannot silently drop a turn start. The session-start occurrence is shared with Python; only the per-turn recurrence is Go-specific.",
+      "go_emitters": [
+        "go_hive/go-hive/internal/server/chat_turn_emitter.go:EmitNodeLoopStarted",
+        "go_hive/go-hive/internal/server/session_start_events.go:EmitNodeLoopStarted"
+      ],
+      "go_consumers": [
+        "go_hive/go-hive/frontend/src/pages/queen-dm.tsx:case \"node_loop_started\"",
+        "go_hive/go-hive/frontend/src/pages/colony-chat.tsx:case \"node_loop_started\""
+      ],
+      "parity_surfaces": [
+        "sse",
+        "stats.events_by_type"
+      ]
+    },
+    {
+      "event": "node_loop_completed",
+      "classification": "required-go-extension",
+      "expected_in_chat_flow": true,
+      "python_equivalence": "Python publishes node_loop_completed only when the permanent queen loop exits (session stop). Go closes each bounded chat turn with it.",
+      "reason": "It closes the per-turn loop envelope opened by node_loop_started and carries the iteration count Go's chat tests pin. Colony chat consumes node_loop_completed for a node's log, and the server's SSE contract includes it in the default feed.",
+      "go_emitters": [
+        "go_hive/go-hive/internal/server/chat_turn_emitter.go:EmitNodeLoopCompleted"
+      ],
+      "go_consumers": [
+        "go_hive/go-hive/frontend/src/pages/colony-chat.tsx:case \"node_loop_completed\"",
+        "go_hive/go-hive/internal/server/chat_loop_runtime_test.go:EventNodeLoopCompleted"
+      ],
+      "parity_surfaces": [
+        "sse",
+        "stats.events_by_type"
+      ]
+    },
+    {
+      "event": "execution_failed",
+      "classification": "required-go-extension",
+      "expected_in_chat_flow": false,
+      "python_equivalence": "Python's chat loop surfaces a failed turn through llm_turn_complete/loop state and the frontend's system bubble; its execution_failed is an ExecutionManager frame, not a per-turn chat frame.",
+      "reason": "The Go bounded turn uses execution_failed as its terminal failure frame so the dashboard renders the error and the transcript recorder drops the failed turn's partial text. It is registered with expected_in_chat_flow=false because the parity scenario drives a successful turn only.",
+      "go_emitters": [
+        "go_hive/go-hive/internal/server/chat_turn_emitter.go:executionFailed",
+        "go_hive/go-hive/internal/server/chat_turn_emitter.go:EmitExecutionFailed"
+      ],
+      "go_consumers": [
+        "go_hive/go-hive/frontend/src/lib/chat-helpers.ts:case \"execution_failed\"",
+        "go_hive/go-hive/internal/server/chat_overseer_transcript.go:EventExecutionFailed"
+      ],
+      "parity_surfaces": [
+        "sse",
+        "stats.events_by_type"
+      ]
+    }
+  ]
+}

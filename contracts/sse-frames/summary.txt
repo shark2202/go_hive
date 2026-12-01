@@ -1,5 +1,5 @@
 SSE frame golden — Python reference vs Go target
-generated: 2026-11-21T19:59:26+08:00
+generated: 2026-12-02T01:35:42+08:00
 reference: hive 1.0.14    target: hive 1.0.26-go.1
 frames: reference=113 target=148    core: reference=111 target=110    dropped Go envelope=36
 

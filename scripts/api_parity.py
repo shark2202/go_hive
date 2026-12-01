@@ -58,6 +58,17 @@ DEFAULT_GO_DIR = REPO_ROOT / "go_hive" / "go-hive"
 DEFAULT_GO_BINARY = DEFAULT_GO_DIR / "dist" / "hive-embed"
 DEFAULT_REPORT = REPO_ROOT / "go_hive" / "API_PARITY_REPORT.md"
 DEFAULT_ENV_FILE = Path.home() / ".hive-go" / "env"
+DEFAULT_EXTENSION_REGISTRY = REPO_ROOT / "go_hive" / "contracts" / "event-taxonomy" / "extensions.json"
+
+# The registry module lives beside this script.  Importing it explicitly keeps
+# the harness stdlib-only while still sharing the validator with
+# check_compat_contracts.py C14 and the script tests.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from event_taxonomy_extensions import (  # noqa: E402 - path setup must come first
+    ExtensionRegistry,
+    RegistryError,
+    load_registry,
+)
 
 LLM_PROVIDER = "openai"
 LLM_MODEL = "deepseek-flash-1017"
@@ -718,6 +729,7 @@ class Harness:
         self.crashes: list[dict[str, Any]] = []
         self.phases: list[dict[str, Any]] = []
         self.evidence: dict[str, Any] = {}
+        self.extensions: ExtensionRegistry | None = None
         self.py: Side | None = None
         self.go: Side | None = None
         self.env_file = Path(args.env_file).expanduser()
@@ -735,6 +747,11 @@ class Harness:
             build_go_binary(go_dir, binary)
         if not binary.is_file():
             raise ParityError(f"Go binary missing: {binary} (run without --no-build)")
+
+        try:
+            self.extensions = load_registry(Path(self.args.extensions).expanduser(), repo_root=REPO_ROOT)
+        except RegistryError as exc:
+            raise ParityError(f"event taxonomy extension registry is invalid:\n{exc}") from exc
 
         file_env = load_env_file(self.env_file)
         if LLM_KEY_ENV not in os.environ and LLM_KEY_ENV in file_env:
@@ -1122,6 +1139,8 @@ class Harness:
             }
         )
 
+        assert self.extensions is not None
+        sse_diff = self.extensions.classify_sse(py_sse.payload_types, go_sse.payload_types)
         checks = [
             SemanticCheck("chat 都返回 200", py_chat.status == 200 and go_chat.status == 200,
                           f"python={py_chat.status} go={go_chat.status}"),
@@ -1130,9 +1149,17 @@ class Harness:
             SemanticCheck("assistant 回复包含 PARITY_OK", "PARITY_OK" in py_text.upper() and "PARITY_OK" in go_text.upper(),
                           f"python={py_text[:60]!r} go={go_text[:60]!r}"),
             SemanticCheck(
-                "SSE 事件类型集合相同",
-                set(py_sse.payload_types) == set(go_sse.payload_types),
-                f"python={sorted(set(py_sse.payload_types))} go={sorted(set(go_sse.payload_types))}",
+                "SSE 事件类型集合相同（Go 扩展均已登记）",
+                not sse_diff["missing_in_go"]
+                and not sse_diff["unregistered_extras"]
+                and not sse_diff["expected_not_observed"],
+                (
+                    f"python={sorted(set(py_sse.payload_types))} go={sorted(set(go_sse.payload_types))}；"
+                    f"已登记 Go 扩展={sse_diff['registered_extras']}；"
+                    f"未登记={sse_diff['unregistered_extras']}；"
+                    f"Go 缺失={sse_diff['missing_in_go']}；"
+                    f"登记但未出现={sse_diff['expected_not_observed']}"
+                ),
             ),
             SemanticCheck(
                 "SSE 帧都带 event: 名称（或都不带）",
@@ -1141,6 +1168,7 @@ class Harness:
             ),
         ]
         self.flow["checks"] = checks
+        self.flow["sse_diff"] = sse_diff
 
     def probe_session_surface(self) -> None:
         assert self.py and self.go
@@ -1242,13 +1270,31 @@ class Harness:
 
         # stats
         p, g, _ = pair("/api/sessions/{session}/stats")
+        assert self.extensions is not None
+        filtered_go, stripped_events, unregistered_events = self.extensions.strip_stats_extensions(
+            p.payload, g.payload
+        )
+        if filtered_go is not g.payload:
+            g = HttpResult(status=g.status, payload=filtered_go, raw=g.raw)
         checks = [
             SemanticCheck("stats 都非空",
                           isinstance(p.payload, dict) and bool(p.payload) and isinstance(g.payload, dict) and bool(g.payload),
                           f"python keys={sorted(p.payload)[:6] if isinstance(p.payload, dict) else None} go keys={sorted(g.payload)[:6] if isinstance(g.payload, dict) else None}",
                           severity=80),
+            SemanticCheck(
+                "event_bus.events_by_type 的 Go 扩展事件均已登记",
+                not unregistered_events,
+                f"已登记并从形状对比中扣除={stripped_events}；未登记={unregistered_events}",
+                severity=80,
+            ),
         ]
-        self.results.append(evaluate("会话统计", "GET", "/api/sessions/{id}/stats", p, g, checks))
+        notes = []
+        if stripped_events:
+            notes.append(
+                "已登记 Go 扩展事件（计数键不参与形状比较）：" + ", ".join(stripped_events)
+                + f"，登记表 {self.extensions.path}"
+            )
+        self.results.append(evaluate("会话统计", "GET", "/api/sessions/{id}/stats", p, g, checks, notes=notes))
 
         # tasks
         p, g, _ = pair("/api/sessions/{session}/tasks")
@@ -1507,6 +1553,30 @@ class Harness:
                 self.findings.append(
                     (85, "SSE 事件序列：Go 少发 " + ", ".join(missing[:8]) + f" 等 {len(missing)} 种事件类型", "flow:sse")
                 )
+            if self.extensions is not None:
+                sse_diff = self.extensions.classify_sse(py_types, go_types)
+                if sse_diff["unregistered_extras"]:
+                    self.findings.append(
+                        (
+                            85,
+                            "SSE 事件序列：Go 多发未登记的生命周期事件 "
+                            + ", ".join(sse_diff["unregistered_extras"][:8])
+                            + f" 等 {len(sse_diff['unregistered_extras'])} 种；"
+                            "要么对齐 Python，要么在 "
+                            f"{self.extensions.path} 登记并提供 emitter/consumer 证据",
+                            "flow:sse",
+                        )
+                    )
+                if sse_diff["expected_not_observed"]:
+                    self.findings.append(
+                        (
+                            70,
+                            "SSE 事件序列：登记为每轮必发的 Go 扩展未出现 "
+                            + ", ".join(sse_diff["expected_not_observed"])
+                            + "（登记表已过期或 emitter 回归）",
+                            "flow:sse",
+                        )
+                    )
         chat = self.flow.get("chat") if self.flow else None
         if chat and chat["py"].status != chat["go"].status:  # type: ignore[index]
             self.findings.append((95, "POST /chat 状态码不一致", "flow:chat"))
@@ -1708,6 +1778,21 @@ class Harness:
                 detail = f" — {check.detail}" if check.detail else ""
                 lines.append(f"- {mark} {check.label}{detail}")
             lines.append("")
+            if self.extensions is not None:
+                lines.append(
+                    f"> Go 扩展事件登记表：`{self.extensions.path}`。"
+                    "SSE 与 `stats.event_bus.events_by_type` 的额外类型只在该表登记后才判 PASS；"
+                    "未登记的多发事件仍是 FAIL。"
+                )
+                lines.append("")
+                lines.append("| 已登记 Go 扩展事件 | 分类 | 每轮必发 | 理由（摘要） |")
+                lines.append("|---|---|---|---|")
+                for extension in self.extensions.extensions:
+                    expected = "是" if extension.expected_in_chat_flow else "否"
+                    lines.append(
+                        f"| `{extension.event}` | {extension.classification} | {expected} | {extension.reason} |"
+                    )
+                lines.append("")
             lines.append(
                 "> 注：Python 额外落盘的 assistant part 是会话创建时的开场白；"
                 "`event:` 名称差异属于线格式（Python 只发 `data:`，Go 额外带 `event:` 名），"
@@ -1972,6 +2057,11 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--go-binary", default=str(DEFAULT_GO_BINARY), help="Go binary (built if missing)")
     parser.add_argument("--no-build", action="store_true", help="Fail instead of building the Go binary")
     parser.add_argument("--report", default=str(DEFAULT_REPORT), help="Report path")
+    parser.add_argument(
+        "--extensions",
+        default=str(DEFAULT_EXTENSION_REGISTRY),
+        help="Machine-checked Go event-taxonomy extension registry",
+    )
     parser.add_argument("--env-file", default=str(DEFAULT_ENV_FILE), help="Shell env file with the LLM key")
     parser.add_argument("--workdir", default="", help="Directory for temp HIVE_HOMEs (default: TMPDIR)")
     parser.add_argument("--port-python", type=int, default=0, help="Pin the Python port")

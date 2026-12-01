@@ -60,7 +60,7 @@ drift, or unreadable document — is a gate FAIL, and a missing checker is a FAI
 never a SKIP.
 
 ```bash
-make -C go_hive/go-hive compat-check   # C1–C13, verdict=PASS required
+make -C go_hive/go-hive compat-check   # C1–C14, verdict=PASS required
 ```
 
 The legacy `api.proto` is intentionally kept: it remains the field-shape evidence

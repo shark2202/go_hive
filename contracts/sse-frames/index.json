@@ -15,7 +15,7 @@
       "sha256": "64425d08e7382aca465e284c5ea1e2802e884b78e00da2c270758d9fef71af87"
     }
   },
-  "generated_at": "2026-11-21T19:59:26+08:00",
+  "generated_at": "2026-12-02T01:35:42+08:00",
   "reference": {
     "implementation": "python",
     "version": "hive 1.0.14"
@@ -66,10 +66,9 @@
     "go_only_envelope_types": [
       "execution_started",
       "execution_completed",
-      "execution_failed",
-      "execution_paused",
       "node_loop_started",
-      "node_loop_completed"
+      "node_loop_completed",
+      "execution_failed"
     ],
     "rule": "Drop Go-only envelope frames that appear after the first client_input_received (the session-start block precedes it); keep everything else in captured order."
   },

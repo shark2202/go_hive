@@ -46,6 +46,13 @@ lives in the freeze lanes; this gate is the cheap, standing CI check that the
       local ``$ref`` and keep the ``x-contract.sources`` digests current.
       Legacy ``api.proto`` remains the field-shape evidence checked by C7; C13
       is the canonical-document gate.
+  C14 event taxonomy extensions: ``go_hive/scripts/event_taxonomy_extensions.py
+      --check`` (stdlib only, offline) — every Go chat-lifecycle event the API
+      parity harness is allowed to accept as an extension must still be a real
+      Go *and* Python event type, and every ``path:symbol`` emitter/consumer
+      anchor in ``contracts/event-taxonomy/extensions.json`` must still resolve.
+      An unregistered extra event fails api_parity; a stale registry entry fails
+      here, so the allowlist cannot silently rot.
 
 Nothing here touches the network or the project virtualenv. A check that
 cannot run is SKIP with a stated reason — never a silent pass; the summary
@@ -878,6 +885,27 @@ def check_generated_api_contracts(root: Path) -> None:
     record(cid, title, "FAIL", f"exit {rc}: {detail[:300]}")
 
 
+def check_event_taxonomy_extensions(root: Path) -> None:
+    """C14: the machine-checked Go event-taxonomy extension registry."""
+    cid = "C14"
+    title = "event taxonomy extensions: registry schema + evidence anchors"
+    script = root / "go_hive/scripts/event_taxonomy_extensions.py"
+    if not script.exists():
+        record(cid, title, "FAIL", "go_hive/scripts/event_taxonomy_extensions.py 缺失")
+        return
+    rc, out = run_script([str(script), "--check", "--root", str(root)], cwd=root)
+    summary = next((line for line in out.splitlines() if line.startswith("[event-taxonomy]")), "")
+    if rc == 0:
+        if not summary:
+            record(cid, title, "FAIL", "event_taxonomy_extensions.py 未输出 [event-taxonomy] 行（输出格式漂移）")
+            return
+        record(cid, title, "PASS", summary.replace("[event-taxonomy] ", "")[:300])
+        return
+    errors = [line.strip() for line in out.splitlines() if line.strip().startswith("- ")]
+    detail = "；".join(errors[:3]) if errors else (summary or (out.splitlines()[-1] if out else "无输出"))
+    record(cid, title, "FAIL", f"exit {rc}: {detail[:300]}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--root", default=str(REPO))
@@ -902,6 +930,7 @@ def main(argv: list[str] | None = None) -> int:
     check_cli_surface(root)
     check_module_inventory(root)
     check_generated_api_contracts(root)
+    check_event_taxonomy_extensions(root)
 
     for row in results:
         print(f"[{row['status']}] {row['id']} {row['title']} — {row['detail']}")

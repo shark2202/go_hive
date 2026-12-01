@@ -65,6 +65,10 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 GO_DIR = REPO_ROOT / "go_hive" / "go-hive"
 GO_BINARY = GO_DIR / "dist" / "hive-sse-parity"
 EVIDENCE_DIR = REPO_ROOT / "go_hive" / "docs" / "e2e-assets" / "sse-payload-parity"
+EXTENSION_REGISTRY = REPO_ROOT / "go_hive" / "contracts" / "event-taxonomy" / "extensions.json"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from event_taxonomy_extensions import load_registry  # noqa: E402 - path setup must come first
 
 QUEEN_ID = "queen_growth"
 LLM_PROVIDER = "openai"
@@ -1146,14 +1150,11 @@ def compare_captures(reference: dict[str, Any], target: dict[str, Any]) -> dict[
     }
     # The documented intentional difference is Go's per-turn execution /
     # node-loop envelope, which the persistent Python queen loop does not emit
-    # for the same turn. Drop those four types from the target and re-compare,
-    # so every remaining order gap is a real one.
-    go_envelope_types = {
-        "execution_started",
-        "execution_completed",
-        "node_loop_started",
-        "node_loop_completed",
-    }
+    # for the same turn. The machine-checked registry (contracts/event-taxonomy)
+    # is the single source of truth for those names; drop them from the target
+    # and re-compare, so every remaining order gap is a real one.
+    registry = load_registry(EXTENSION_REGISTRY, repo_root=REPO_ROOT)
+    go_envelope_types = set(registry.sse_extension_names)
     target_live_without_envelope = [
         frame for frame in tgt_caps.get("live", {}).get("frames", []) if frame.get("type") not in go_envelope_types
     ]
@@ -1168,7 +1169,7 @@ def compare_captures(reference: dict[str, Any], target: dict[str, Any]) -> dict[
     tgt_replay_types = [frame.get("type") for frame in tgt_caps.get("replay", {}).get("frames", [])][1:]
     # Go additionally replays the per-turn execution envelope it alone emits;
     # beyond that the replayed visible-chat subset must be the same multiset.
-    envelope_replay = {"execution_started", "execution_completed", "execution_failed"}
+    envelope_replay = set(registry.sse_extension_names)
     ref_replay_core = [event_type for event_type in ref_replay_types if event_type not in envelope_replay]
     tgt_replay_core = [event_type for event_type in tgt_replay_types if event_type not in envelope_replay]
     replay = {
