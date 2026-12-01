@@ -121,7 +121,14 @@ PY
     gov_age=$(( $(date +%s) - $(stat -f %m "$gov_state") ))
   fi
 
-  summary="[watchdog $ts] health=$health HEAD=$head dirty_hive=${dirty} total=${dirty_total} worktrees=$worktrees serve=$servers ledger_age=${ledger_age}s release=\"$release_line\" gov_age=${gov_age}s gate=\"$gate_line\""
+  # mirror 发布新鲜度：publish_go_hive.sh 成功后写 marker；超 2h20m 视为发布滞后。
+  pub_age="?"
+  pub_marker="$HOME/.publish-go-hive/last-published"
+  if [ -f "$pub_marker" ]; then
+    pub_age=$(( $(date +%s) - $(stat -f %m "$pub_marker") ))
+  fi
+
+  summary="[watchdog $ts] health=$health HEAD=$head dirty_hive=${dirty} total=${dirty_total} worktrees=$worktrees serve=$servers ledger_age=${ledger_age}s mirror_age=${pub_age}s release=\"$release_line\" gov_age=${gov_age}s gate=\"$gate_line\""
   echo "$summary"
 
   {
@@ -131,6 +138,7 @@ PY
     echo "- dirty(tracked): hive=${dirty} total=${dirty_total}"
     echo "- worktrees: $worktrees"
     echo "- hive serve 进程: $servers"
+    echo "- mirror 发布: age=${pub_age}s"
     echo "- 最近门禁: $gate_line"
     echo
   } >> "$REPORT"
@@ -157,6 +165,11 @@ PY
   case "$release_line" in *status=compat_failed*) alert compat "slot 升级兼容门禁失败（${release_line}）；见 go_hive/dist/slots/<slot>/compat.json" ;; esac
   if [ "$gov_age" != "?" ] && [ "$gov_age" -gt 24000 ] 2>/dev/null; then
     alert governance "治理重算超过 6h40m 未更新（${gov_age}s）；检查 governance_recheck_loop.sh / dist/slots/governance.log"
+  fi
+  if [ "$pub_age" = "?" ]; then
+    alert mirror "mirror 发布 marker 不存在（${pub_marker}）；publish_go_hive.sh 尚未成功运行"
+  elif [ "$sleep_gap" != 1 ] && [ "$pub_age" -gt 8400 ] 2>/dev/null; then
+    alert mirror "mirror 发布超过 $((pub_age / 60)) 分钟未更新；检查 publish_go_hive.sh"
   fi
   # dirty 告警防抖：合并/落盘瞬间的抖动属正常；要求 dirty>=3 持续 2 个采样周期（≈10 分钟），
   # 或一次性 >=10 才立即告警。持久化计数在 state 里。
