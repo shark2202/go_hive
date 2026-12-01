@@ -135,9 +135,9 @@ func RegisterSessionRoutes(mux *http.ServeMux, deps SessionRouteDeps) {
 	mux.HandleFunc("POST /api/sessions/{session_id}/colony/resolve_missed", func(w http.ResponseWriter, r *http.Request) {
 		handleResolveMissedTriggers(w, r, deps)
 	})
-	mux.HandleFunc("GET /api/sessions/{session_id}/events/history", func(w http.ResponseWriter, r *http.Request) {
-		handleSessionEventsHistory(w, r, deps)
-	})
+	// The events-history handler lives in internal/server/routeseventshistory;
+	// this wrapper projects the queen-session lookup and the shared read pool.
+	registerEventsHistoryRoutes(mux, deps)
 	mux.HandleFunc("PATCH /api/sessions/{session_id}/title", func(w http.ResponseWriter, r *http.Request) {
 		handleSetSessionTitle(w, r, deps)
 	})

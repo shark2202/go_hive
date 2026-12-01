@@ -1,4 +1,4 @@
-package server
+package routescredentials
 
 import (
 	"net/http"
@@ -6,7 +6,6 @@ import (
 
 	"github.com/shark2202/go_hive/go-hive/internal/credentials"
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
-	"github.com/shark2202/go_hive/go-hive/internal/server/routescredentials"
 )
 
 // credentialSpecRouteRows fetches /api/credentials/specs and returns the rows
@@ -36,9 +35,9 @@ func credentialSpecRouteRows(t *testing.T, mux *http.ServeMux) map[string]map[st
 // specRouteMux builds the credential routes with the real registry and an
 // optional specs store. Accounts are pinned empty so availability depends only
 // on the store/env seam under test, never on the developer's ~/.hive.
-func specRouteMux(specsStore func() credentialRouteStore) *http.ServeMux {
-	return credentialRouteTestMux(CredentialRouteDeps{
-		Specs:      credentialSpecsFromRegistry,
+func specRouteMux(specsStore func() CredentialStore) *http.ServeMux {
+	return credentialRouteTestMux(Deps{
+		Specs:      CredentialSpecsFromRegistry,
 		SpecsStore: specsStore,
 		Accounts:   func() map[string][]map[string]any { return map[string][]map[string]any{} },
 	})
@@ -52,7 +51,7 @@ func specRouteMux(specsStore func() credentialRouteStore) *http.ServeMux {
 //
 // Parity: framework/server/routes_credentials.py::handle_list_specs
 func TestCredentialSpecsRouteServesFullUpstreamRegistry(t *testing.T) {
-	byID := credentialSpecRouteRows(t, specRouteMux(func() credentialRouteStore {
+	byID := credentialSpecRouteRows(t, specRouteMux(func() CredentialStore {
 		return credentials.ForTesting(nil)
 	}))
 
@@ -143,7 +142,7 @@ func TestCredentialSpecsRouteServesFullUpstreamRegistry(t *testing.T) {
 //
 // Parity: core/framework/server/tests/test_api.py::TestCredentials::test_specs_availability_treats_decryption_error_as_unavailable
 func TestCredentialSpecsRouteAvailabilityReadsStore(t *testing.T) {
-	byID := credentialSpecRouteRows(t, specRouteMux(func() credentialRouteStore {
+	byID := credentialSpecRouteRows(t, specRouteMux(func() CredentialStore {
 		return credentials.ForTesting(map[string]map[string]string{
 			"github": {"access_token": "ghp_test"},
 		})
@@ -199,7 +198,7 @@ func TestCredentialSpecsRouteDefaultAccountsIncludeEnvOnly(t *testing.T) {
 		DirectAPIKeySupported: true,
 		AdenProviderName:      "notion",
 	}}
-	mux := credentialRouteTestMux(CredentialRouteDeps{
+	mux := credentialRouteTestMux(Deps{
 		Home:  home,
 		Specs: func() []CredentialSpecView { return specs },
 	})
@@ -234,12 +233,12 @@ func TestCredentialSpecsRouteDefaultAccountsIncludeEnvOnly(t *testing.T) {
 //
 // Parity: framework/server/routes_credentials.py::handle_list_specs
 func TestCredentialSpecsRouteExcludesModelCatalogAndUnmergedModules(t *testing.T) {
-	catalogSpecs := routescredentials.CredentialSpecsFromCatalog()
+	catalogSpecs := CredentialSpecsFromCatalog()
 	if len(catalogSpecs) == 0 {
 		t.Fatal("model catalog returned no credential specs")
 	}
 
-	byID := credentialSpecRouteRows(t, specRouteMux(func() credentialRouteStore {
+	byID := credentialSpecRouteRows(t, specRouteMux(func() CredentialStore {
 		return credentials.ForTesting(nil)
 	}))
 

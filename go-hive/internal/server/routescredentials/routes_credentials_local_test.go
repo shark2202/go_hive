@@ -1,4 +1,4 @@
-package server
+package routescredentials
 
 // Parity: framework/server/routes_credentials.py::handle_save_local_credential
 // Parity: framework/server/routes_credentials.py::handle_delete_local_credential

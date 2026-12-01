@@ -1,4 +1,4 @@
-package server
+package routeseventshistory
 
 import (
 	"encoding/json"
@@ -118,6 +118,13 @@ func equalInts(a, b []int) bool {
 		}
 	}
 	return true
+}
+
+// eventsHistoryTestFindSessionDir is the narrow stand-in for the parent's
+// FindQueenSessionDir: the fixtures create every session under
+// <home>/queens/q/sessions/<id>, so the route only needs that projection.
+func eventsHistoryTestFindSessionDir(home hivehome.Home, sessionID string) (string, error) {
+	return filepath.Join(home.QueensDir(), "q", "sessions", sessionID), nil
 }
 
 // Parity: tests/test_events_history_page.py::test_small_file_paging
@@ -302,10 +309,10 @@ func TestEventsHistoryMissingOffsetZeroIsEmpty(t *testing.T) {
 	}
 }
 
-func eventsHistoryApp(t *testing.T, sid string, deps SessionRouteDeps) (*httptest.ResponseRecorder, map[string]any) {
+func eventsHistoryApp(t *testing.T, sid string, deps Deps) (*httptest.ResponseRecorder, map[string]any) {
 	t.Helper()
 	mux := http.NewServeMux()
-	RegisterSessionRoutes(mux, deps)
+	RegisterRoutes(mux, deps)
 	recorder := httptest.NewRecorder()
 	request := httptest.NewRequest(http.MethodGet, "/api/sessions/"+sid+"/events/history", nil)
 	mux.ServeHTTP(recorder, request)
@@ -327,7 +334,7 @@ func TestEventsHistoryHandlerSuccess(t *testing.T) {
 	}
 	writeEventsJSONL(t, filepath.Join(queenDir, "events.jsonl"), 3, 0, true)
 
-	recorder, body := eventsHistoryApp(t, sid, SessionRouteDeps{Home: home})
+	recorder, body := eventsHistoryApp(t, sid, Deps{Home: home, FindSessionDir: eventsHistoryTestFindSessionDir})
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("status = %d, want 200", recorder.Code)
 	}
@@ -353,8 +360,9 @@ func TestEventsHistoryTimesOutInsteadOfHanging(t *testing.T) {
 		time.Sleep(200 * time.Millisecond)
 		return nil, 0, 0, nil
 	}
-	recorder, body := eventsHistoryApp(t, sid, SessionRouteDeps{
+	recorder, body := eventsHistoryApp(t, sid, Deps{
 		Home:              home,
+		FindSessionDir:    eventsHistoryTestFindSessionDir,
 		EventsReadPage:    slowRead,
 		EventsReadTimeout: 20 * time.Millisecond,
 	})

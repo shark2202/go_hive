@@ -8,11 +8,11 @@
   },
   "totals": {
     "python_functions": 3501,
-    "go_functions": 11128,
+    "go_functions": 11140,
     "python_matched": 2034,
-    "go_matched": 2090,
+    "go_matched": 2091,
     "python_only": 1467,
-    "go_only": 9038,
+    "go_only": 9049,
     "python_coverage_pct": 58.1,
     "go_coverage_pct": 18.8,
     "python_parse_errors": 0
@@ -1120,17 +1120,17 @@
         }
       ],
       "python_functions": 702,
-      "go_functions": 2062,
+      "go_functions": 2074,
       "python_matched": 497,
-      "go_matched": 549,
+      "go_matched": 550,
       "python_annotation_matches": 307,
       "python_name_matches": 190,
       "go_annotation_matches": 359,
-      "go_name_matches": 203,
+      "go_name_matches": 204,
       "python_only": 205,
-      "go_only": 1513,
+      "go_only": 1524,
       "python_coverage_pct": 70.8,
-      "go_coverage_pct": 26.6,
+      "go_coverage_pct": 26.5,
       "python_only_sample": [
         "ChannelHost._on_session_live",
         "ClaudeCodeQueens._pool",
@@ -118515,8 +118515,20 @@
       "package": "server",
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/history_read_pool.go",
+      "qualname": "historyReadPool.Acquire",
+      "line": 86,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/history_read_pool.go",
       "qualname": "historyReadPool.acquire",
-      "line": 85,
+      "line": 89,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -118528,7 +118540,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/history_read_pool.go",
       "qualname": "withHistoryReadSlot",
-      "line": 94,
+      "line": 98,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -118540,7 +118552,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/history_read_pool.go",
       "qualname": "resetHistoryReadPoolForTest",
-      "line": 107,
+      "line": 111,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -123978,7 +123990,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_credentials.go",
       "qualname": "RegisterCredentialRoutes",
-      "line": 57,
+      "line": 53,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -123990,7 +124002,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_credentials.go",
       "qualname": "SyncCredentialEnv",
-      "line": 76,
+      "line": 72,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -124002,7 +124014,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_credentials.go",
       "qualname": "specProvider",
-      "line": 83,
+      "line": 79,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -124014,35 +124026,11 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_credentials_channels.go",
       "qualname": "RegisterChannelRoutes",
-      "line": 17,
+      "line": 21,
       "kind": "function",
       "match": null,
       "matches": [],
       "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_channels.go",
-      "qualname": "handleListChannels",
-      "line": 24,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/channels.py",
-          "qualname": "handle_list_channels",
-          "line": 536
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/channels.py",
-          "symbol": "handle_list_channels"
-        }
-      ]
     },
     {
       "side": "go",
@@ -124050,93 +124038,11 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_credentials_check.go",
       "qualname": "checkAgentCredentialRequirements",
-      "line": 64,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_credentials.py",
-          "qualname": "handle_check_agent",
-          "line": 337
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_credentials.py",
-          "symbol": "handle_check_agent"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_check.go",
-      "qualname": "credentialStatusRow",
-      "line": 121,
+      "line": 17,
       "kind": "function",
       "match": null,
       "matches": [],
       "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_check.go",
-      "qualname": "checkAgentNodes",
-      "line": 158,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_check.go",
-      "qualname": "checkAgentCredentialStore",
-      "line": 180,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": [
-        {
-          "file": "core/framework/credentials/validation.py",
-          "symbol": "validate_agent_credentials"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_check.go",
-      "qualname": "agentCredentialEnvVars",
-      "line": 198,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_check.go",
-      "qualname": "configuredLLMEnvVar",
-      "line": 226,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": [
-        {
-          "file": "core/framework/config.py",
-          "symbol": "get_hive_config"
-        }
-      ]
     },
     {
       "side": "go",
@@ -124156,163 +124062,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_credentials_local.go",
       "qualname": "RegisterLocalCredentialRoutes",
-      "line": 52,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_local.go",
-      "qualname": "LocalCredentialRoutes.localRegistry",
-      "line": 63,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_local.go",
-      "qualname": "LocalCredentialRoutes.handleSaveLocalCredential",
-      "line": 87,
-      "kind": "method",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_credentials.py",
-          "qualname": "handle_save_local_credential",
-          "line": 846
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_credentials.py",
-          "symbol": "handle_save_local_credential"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_local.go",
-      "qualname": "LocalCredentialRoutes.handleDeleteLocalCredential",
-      "line": 155,
-      "kind": "method",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_credentials.py",
-          "qualname": "handle_delete_local_credential",
-          "line": 897
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_credentials.py",
-          "symbol": "handle_delete_local_credential"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_local.go",
-      "qualname": "saveLocalAccount",
-      "line": 191,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_local.go",
-      "qualname": "LocalCredentialRoutes.publishCredential",
-      "line": 200,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_local.go",
-      "qualname": "localBodyString",
-      "line": 211,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_local.go",
-      "qualname": "localAccountAlias",
-      "line": 219,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_local.go",
-      "qualname": "validLocalCredentialID",
-      "line": 230,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_local.go",
-      "qualname": "validLocalAccountAlias",
-      "line": 237,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_local.go",
-      "qualname": "normalizeLocalKeys",
-      "line": 241,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_local.go",
-      "qualname": "splitLocalKeys",
-      "line": 260,
+      "line": 21,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -124336,19 +124086,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_credentials_specs.go",
       "qualname": "credentialSpecsFromRegistry",
-      "line": 18,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_credentials_specs.go",
-      "qualname": "credentialSpecViewFromRegistry",
-      "line": 43,
+      "line": 16,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -124455,234 +124193,11 @@
       "package": "server",
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_events_history.go",
-      "qualname": "TruncateLargeEvent",
-      "line": 33,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_sessions.py",
-          "qualname": "_truncate_large_event",
-          "line": 1790
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_sessions.py",
-          "symbol": "_truncate_large_event"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_events_history.go",
-      "qualname": "cloneEventMap",
-      "line": 71,
+      "qualname": "registerEventsHistoryRoutes",
+      "line": 21,
       "kind": "function",
       "match": null,
       "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_events_history.go",
-      "qualname": "pythonJSONLen",
-      "line": 79,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_events_history.go",
-      "qualname": "writePythonJSON",
-      "line": 87,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_events_history.go",
-      "qualname": "writePythonNumber",
-      "line": 144,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_events_history.go",
-      "qualname": "writePythonFloat",
-      "line": 160,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_events_history.go",
-      "qualname": "fixedFloat",
-      "line": 193,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_events_history.go",
-      "qualname": "scientificFloat",
-      "line": 204,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_events_history.go",
-      "qualname": "writePythonJSONString",
-      "line": 217,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_events_history.go",
-      "qualname": "countEventsTotal",
-      "line": 255,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_sessions.py",
-          "qualname": "_count_events_total",
-          "line": 1948
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_sessions.py",
-          "symbol": "_count_events_total"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_events_history.go",
-      "qualname": "ReadEventsPage",
-      "line": 288,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_sessions.py",
-          "qualname": "_read_events_page",
-          "line": 1971
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_sessions.py",
-          "symbol": "_read_events_page"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_events_history.go",
-      "qualname": "decodeEventLine",
-      "line": 403,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_events_history.go",
-      "qualname": "queryIntParam",
-      "line": 416,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_events_history.go",
-      "qualname": "parsePythonInt",
-      "line": 424,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_events_history.go",
-      "qualname": "isASCIIDigit",
-      "line": 466,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_events_history.go",
-      "qualname": "handleSessionEventsHistory",
-      "line": 470,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_sessions.py",
-          "qualname": "handle_session_events_history",
-          "line": 2060
-        }
-      ],
       "parity_targets": []
     },
     {
@@ -133622,6 +133137,148 @@
       "side": "go",
       "package": "server",
       "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_channels.go",
+      "qualname": "RegisterChannelRoutes",
+      "line": 18,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_channels.go",
+      "qualname": "handleListChannels",
+      "line": 25,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/channels.py",
+          "qualname": "handle_list_channels",
+          "line": 536
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/channels.py",
+          "symbol": "handle_list_channels"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_check.go",
+      "qualname": "CheckAgentCredentialRequirements",
+      "line": 64,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_credentials.py",
+          "qualname": "handle_check_agent",
+          "line": 337
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_credentials.py",
+          "symbol": "handle_check_agent"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_check.go",
+      "qualname": "credentialStatusRow",
+      "line": 121,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_check.go",
+      "qualname": "checkAgentNodes",
+      "line": 158,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_check.go",
+      "qualname": "checkAgentCredentialStore",
+      "line": 180,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": [
+        {
+          "file": "core/framework/credentials/validation.py",
+          "symbol": "validate_agent_credentials"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_check.go",
+      "qualname": "agentCredentialEnvVars",
+      "line": 198,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_check.go",
+      "qualname": "configuredLLMEnvVar",
+      "line": 226,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": [
+        {
+          "file": "core/framework/config.py",
+          "symbol": "get_hive_config"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_check.go",
+      "qualname": "pathExists",
+      "line": 240,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
       "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_form.go",
       "qualname": "Routes.handleCredentialForm",
       "line": 46,
@@ -133692,6 +133349,210 @@
       "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_form.go",
       "qualname": "errorsIsReadOnlyCredentialStore",
       "line": 224,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
+      "qualname": "RegisterLocalCredentialRoutes",
+      "line": 55,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
+      "qualname": "LocalCredentialRoutes.localRegistry",
+      "line": 66,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
+      "qualname": "LocalCredentialRoutes.handleSaveLocalCredential",
+      "line": 90,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_credentials.py",
+          "qualname": "handle_save_local_credential",
+          "line": 846
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_credentials.py",
+          "symbol": "handle_save_local_credential"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
+      "qualname": "LocalCredentialRoutes.handleDeleteLocalCredential",
+      "line": 158,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_credentials.py",
+          "qualname": "handle_delete_local_credential",
+          "line": 897
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_credentials.py",
+          "symbol": "handle_delete_local_credential"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
+      "qualname": "saveLocalAccount",
+      "line": 194,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
+      "qualname": "LocalCredentialRoutes.publishCredential",
+      "line": 203,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
+      "qualname": "localBodyString",
+      "line": 214,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
+      "qualname": "localAccountAlias",
+      "line": 222,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
+      "qualname": "validLocalCredentialID",
+      "line": 233,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
+      "qualname": "validLocalAccountAlias",
+      "line": 240,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
+      "qualname": "normalizeLocalKeys",
+      "line": 244,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
+      "qualname": "splitLocalKeys",
+      "line": 263,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
+      "qualname": "localPyStrValue",
+      "line": 293,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
+      "qualname": "localPyReprValue",
+      "line": 318,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
+      "qualname": "localPyReprString",
+      "line": 334,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -133947,6 +133808,374 @@
       "kind": "function",
       "match": null,
       "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_specs.go",
+      "qualname": "CredentialSpecsFromRegistry",
+      "line": 18,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routescredentials",
+      "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_specs.go",
+      "qualname": "credentialSpecViewFromRegistry",
+      "line": 43,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "noopReadExecutor.Acquire",
+      "line": 66,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "RegisterRoutes",
+      "line": 70,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colony_tools.py",
+          "qualname": "register_routes",
+          "line": 361
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_config.py",
+          "qualname": "register_routes",
+          "line": 1477
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_events.py",
+          "qualname": "register_routes",
+          "line": 601
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "register_routes",
+          "line": 2335
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_logs.py",
+          "qualname": "register_routes",
+          "line": 31
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_maintenance.py",
+          "qualname": "register_routes",
+          "line": 100
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "register_routes",
+          "line": 301
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_memories.py",
+          "qualname": "register_routes",
+          "line": 327
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_messages.py",
+          "qualname": "register_routes",
+          "line": 86
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "register_routes",
+          "line": 421
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_prompts.py",
+          "qualname": "register_routes",
+          "line": 166
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_sentinel.py",
+          "qualname": "register_routes",
+          "line": 242
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_soul.py",
+          "qualname": "register_routes",
+          "line": 207
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_workers.py",
+          "qualname": "register_routes",
+          "line": 418
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "TruncateLargeEvent",
+      "line": 77,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_sessions.py",
+          "qualname": "_truncate_large_event",
+          "line": 1790
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_sessions.py",
+          "symbol": "_truncate_large_event"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "cloneEventMap",
+      "line": 115,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "pythonJSONLen",
+      "line": 123,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "writePythonJSON",
+      "line": 131,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "writePythonNumber",
+      "line": 188,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "writePythonFloat",
+      "line": 204,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "fixedFloat",
+      "line": 237,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "scientificFloat",
+      "line": 248,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "writePythonJSONString",
+      "line": 261,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "countEventsTotal",
+      "line": 299,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_sessions.py",
+          "qualname": "_count_events_total",
+          "line": 1948
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_sessions.py",
+          "symbol": "_count_events_total"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "ReadEventsPage",
+      "line": 332,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_sessions.py",
+          "qualname": "_read_events_page",
+          "line": 1971
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_sessions.py",
+          "symbol": "_read_events_page"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "decodeEventLine",
+      "line": 447,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "queryIntParam",
+      "line": 460,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "parsePythonInt",
+      "line": 468,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "isASCIIDigit",
+      "line": 510,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeseventshistory",
+      "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+      "qualname": "handleSessionEventsHistory",
+      "line": 514,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_sessions.py",
+          "qualname": "handle_session_events_history",
+          "line": 2060
+        }
+      ],
       "parity_targets": []
     },
     {
@@ -142433,10 +142662,10 @@
         },
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials_channels.go",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_channels.go",
           "qualname": "handleListChannels",
-          "line": 24
+          "line": 25
         }
       ]
     },
@@ -144953,6 +145182,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -146801,6 +147037,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -146984,17 +147227,17 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials_check.go",
-          "qualname": "checkAgentCredentialRequirements",
-          "line": 64
-        },
-        {
-          "package": "server",
           "go_package": "server/routesagents",
           "file": "go_hive/go-hive/internal/server/routesagents/routes_agents.go",
           "qualname": "handleCheckAgent",
           "line": 302
+        },
+        {
+          "package": "server",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_check.go",
+          "qualname": "CheckAgentCredentialRequirements",
+          "line": 64
         }
       ]
     },
@@ -147146,10 +147389,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials_local.go",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
           "qualname": "LocalCredentialRoutes.handleSaveLocalCredential",
-          "line": 87
+          "line": 90
         }
       ]
     },
@@ -147164,10 +147407,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_credentials_local.go",
+          "go_package": "server/routescredentials",
+          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go",
           "qualname": "LocalCredentialRoutes.handleDeleteLocalCredential",
-          "line": 155
+          "line": 158
         }
       ]
     },
@@ -147358,6 +147601,13 @@
           "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
           "qualname": "RegisterRoutes",
           "line": 94
+        },
+        {
+          "package": "server",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
         },
         {
           "package": "server",
@@ -147802,6 +148052,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -147891,6 +148148,13 @@
           "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
           "qualname": "RegisterRoutes",
           "line": 94
+        },
+        {
+          "package": "server",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
         },
         {
           "package": "server",
@@ -148001,6 +148265,13 @@
           "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
           "qualname": "RegisterRoutes",
           "line": 94
+        },
+        {
+          "package": "server",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
         },
         {
           "package": "server",
@@ -148278,6 +148549,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -148552,6 +148830,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -148659,6 +148944,13 @@
           "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
           "qualname": "RegisterRoutes",
           "line": 94
+        },
+        {
+          "package": "server",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
         },
         {
           "package": "server",
@@ -148980,6 +149272,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -149161,6 +149460,13 @@
           "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
           "qualname": "RegisterRoutes",
           "line": 94
+        },
+        {
+          "package": "server",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
         },
         {
           "package": "server",
@@ -150154,6 +150460,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -150639,10 +150952,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_events_history.go",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
           "qualname": "TruncateLargeEvent",
-          "line": 33
+          "line": 77
         }
       ]
     },
@@ -150685,10 +150998,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_events_history.go",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
           "qualname": "countEventsTotal",
-          "line": 255
+          "line": 299
         }
       ]
     },
@@ -150703,10 +151016,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_events_history.go",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
           "qualname": "ReadEventsPage",
-          "line": 288
+          "line": 332
         }
       ]
     },
@@ -150721,10 +151034,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_events_history.go",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
           "qualname": "handleSessionEventsHistory",
-          "line": 470
+          "line": 514
         }
       ]
     },
@@ -151787,6 +152100,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -152078,6 +152398,13 @@
           "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
           "qualname": "RegisterRoutes",
           "line": 94
+        },
+        {
+          "package": "server",
+          "go_package": "server/routeseventshistory",
+          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
         },
         {
           "package": "server",

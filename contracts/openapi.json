@@ -7854,7 +7854,7 @@
     },
     "/api/channels": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_credentials_channels.go:18.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routescredentials/routes_credentials_channels.go:19.",
         "operationId": "getApiChannels",
         "responses": {
           "200": {
@@ -7886,7 +7886,7 @@
         "x-snapshot-endpoints": [
           "channels"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials_channels.go:18"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_channels.go:19"
       }
     },
     "/api/claude-code-queens": {
@@ -10292,7 +10292,7 @@
     },
     "/api/credentials/local": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler routes.handleSaveLocalCredential at go_hive/go-hive/internal/server/routes_credentials_local.go:59.",
+        "description": "Target route from api-routes.json (api); handler routes.handleSaveLocalCredential at go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go:62.",
         "operationId": "postApiCredentialsLocal",
         "responses": {
           "default": {
@@ -10307,12 +10307,12 @@
         "x-contract-status": "partial",
         "x-handler": "routes.handleSaveLocalCredential",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials_local.go:59"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go:62"
       }
     },
     "/api/credentials/local/{credential_id}/{alias}": {
       "delete": {
-        "description": "Target route from api-routes.json (api); handler routes.handleDeleteLocalCredential at go_hive/go-hive/internal/server/routes_credentials_local.go:60.",
+        "description": "Target route from api-routes.json (api); handler routes.handleDeleteLocalCredential at go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go:63.",
         "operationId": "deleteApiCredentialsLocalByCredentialIdByAlias",
         "parameters": [
           {
@@ -10347,7 +10347,7 @@
         "x-contract-status": "partial",
         "x-handler": "routes.handleDeleteLocalCredential",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_credentials_local.go:60"
+        "x-source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go:63"
       }
     },
     "/api/credentials/oauth-status": {
@@ -23198,7 +23198,7 @@
     },
     "/api/sessions/{session_id}/events/history": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_sessions.go:138.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go:71.",
         "operationId": "getApiSessionsBySessionIdEventsHistory",
         "parameters": [
           {
@@ -23404,7 +23404,7 @@
         "x-snapshot-endpoints": [
           "session_events_history"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_sessions.go:138"
+        "x-source": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go:71"
       }
     },
     "/api/sessions/{session_id}/fork": {
@@ -29992,7 +29992,7 @@
     "sources": [
       {
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "4c0d7848731357c2593031f863a66c3f98ceae45d62d74ecbdf8ad6637b1c177"
+        "sha256": "7d5d5350cd2a8d1011ebc6d9492ab0adb5c0ce509bbdb9a5ddef9e4bc0bd6339"
       },
       {
         "path": "go_hive/contracts/api-responses/index.json",

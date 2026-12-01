@@ -1,6 +1,6 @@
 # 业务能力 ↔ 技术模块对照（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 生成。commit: `291ba5c83975`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 生成。commit: `5fa5d9dcff97`
 > 这是业务视图与技术视图的接缝：左边是人关心的结果，右边是代码里真实存在的包、入口与落盘文件。
 
 ## 成熟度与审批口径
@@ -82,7 +82,7 @@
 
 ## 未被业务能力直接引用的模块
 
-共 69 个。基础层与入口层通常不需要挂到业务能力上；如果能力层出现这里的包，说明画图时漏了映射，应该补 `model.yaml` 的 `capabilities[].modules`。
+共 70 个。基础层与入口层通常不需要挂到业务能力上；如果能力层出现这里的包，说明画图时漏了映射，应该补 `model.yaml` 的 `capabilities[].modules`。
 
 | 模块 | 层 | 说明 |
 | --- | --- | --- |
@@ -147,6 +147,7 @@
 | `internal/server/routescoloniesimport` | transport | 装配/传输面，通常只体现在能力的入口列 |
 | `internal/server/routescolonytools` | transport | 装配/传输面，通常只体现在能力的入口列 |
 | `internal/server/routescredentials` | transport | 装配/传输面，通常只体现在能力的入口列 |
+| `internal/server/routeseventshistory` | transport | 装配/传输面，通常只体现在能力的入口列 |
 | `internal/server/routesqueens` | transport | 装配/传输面，通常只体现在能力的入口列 |
 | `internal/server/routesskills` | transport | 装配/传输面，通常只体现在能力的入口列 |
 | `internal/server/routeutil` | transport | 装配/传输面，通常只体现在能力的入口列 |

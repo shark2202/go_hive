@@ -1,6 +1,6 @@
 # 接口与契约（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `291ba5c83975`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `5fa5d9dcff97`
 > 契约是模块之间「靠什么约束交互」的清单：谁提供、谁消费、定义在哪、保证什么、失败怎么表现、变更属于加法还是破坏、由什么机制强制。
 > `providers` / `consumers` 里的 `ext:` 前缀表示外部消费面（前端、运维、MCP server、外部调用方），不是仓库内的包。
 
@@ -447,7 +447,7 @@
 | GET | `/api/browser/status/stream` | `handleBrowserStatusStream` | `internal/server/routesapp/routes_app_extra.go:155` |
 | POST | `/api/browser/tab/reveal` | `handleBrowserTabReveal` | `internal/server/routesapp/routes_app_extra.go:158` |
 | GET | `/api/browser/tabs` | `handleBrowserPanelTabs` | `internal/server/routesbrowser/routes_browser_panel.go:94` |
-| GET | `/api/channels` | `handleListChannels` | `internal/server/routes_credentials_channels.go:18` |
+| GET | `/api/channels` | `handleListChannels` | `internal/server/routescredentials/routes_credentials_channels.go:19` |
 | GET | `/api/claude-code-queens` | `handleClaudeCodeQueenList` | `internal/server/routes_queens_claude_code.go:136` |
 | GET | `/api/claude-code-queens/{queen_id}/conversations/{session_id}` | `handleClaudeCodeQueenTranscript` | `internal/server/routes_queens_claude_code.go:139` |
 | POST | `/api/colonies/import` | `handleImportColony` | `internal/server/routescoloniesimport/routes_colonies_import.go:70` |
@@ -500,8 +500,8 @@
 | GET | `/api/credentials` | `routes.handleListCredentials` | `internal/server/routescredentials/routes_credentials.go:113` |
 | POST | `/api/credentials` | `routes.handleSaveCredential` | `internal/server/routescredentials/routes_credentials.go:114` |
 | POST | `/api/credentials/check-agent` | `handleCheckAgent` | `internal/server/routesagents/routes_agents.go:69` |
-| POST | `/api/credentials/local` | `routes.handleSaveLocalCredential` | `internal/server/routes_credentials_local.go:59` |
-| DELETE | `/api/credentials/local/{credential_id}/{alias}` | `routes.handleDeleteLocalCredential` | `internal/server/routes_credentials_local.go:60` |
+| POST | `/api/credentials/local` | `routes.handleSaveLocalCredential` | `internal/server/routescredentials/routes_credentials_local.go:62` |
+| DELETE | `/api/credentials/local/{credential_id}/{alias}` | `routes.handleDeleteLocalCredential` | `internal/server/routescredentials/routes_credentials_local.go:63` |
 | GET | `/api/credentials/oauth-status` | `routes.handleOAuthStatus` | `internal/server/routescredentials/routes_credentials.go:110` |
 | POST | `/api/credentials/resync` | `routes.handleResync` | `internal/server/routescredentials/routes_credentials.go:111` |
 | GET | `/api/credentials/specs` | `routes.handleListSpecs` | `internal/server/routescredentials/routes_credentials.go:109` |
@@ -625,7 +625,7 @@
 | POST | `/api/sessions/{session_id}/credential-form` | `routes.handleCredentialForm` | `internal/server/routescredentials/routes_credentials.go:118` |
 | POST | `/api/sessions/{session_id}/dismiss-colony-pivot` | `handleDismissColonyPivot` | `internal/server/routes_sessions.go:132` |
 | GET | `/api/sessions/{session_id}/events` | `handleSessionEventsStream` | `internal/server/chat_routes.go:70` |
-| GET | `/api/sessions/{session_id}/events/history` | `handleSessionEventsHistory` | `internal/server/routes_sessions.go:138` |
+| GET | `/api/sessions/{session_id}/events/history` | `handleSessionEventsHistory` | `internal/server/routeseventshistory/routes_events_history.go:71` |
 | POST | `/api/sessions/{session_id}/fork` | `handleForkSession` | `internal/server/routes_sessions.go:144` |
 | GET | `/api/sessions/{session_id}/live_tools` | `handleSessionLiveTools` | `internal/server/routes_sessions.go:96` |
 | POST | `/api/sessions/{session_id}/mark-colony-spawned` | `handleMarkColonySpawned` | `internal/server/routes_execution.go:61` |

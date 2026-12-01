@@ -47,10 +47,6 @@ type CredentialRouteDeps struct {
 // serves; the projection lives in routescredentials.
 type CredentialSpecView = routescredentials.CredentialSpecView
 
-// credentialRouteStore keeps the historical parent-local name for the
-// credential store slice the route tests inject.
-type credentialRouteStore = routescredentials.CredentialStore
-
 // RegisterCredentialRoutes mounts the credential routes through the extracted
 // subpackage, projecting the live SessionManager onto the credential-form
 // session seam.

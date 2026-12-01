@@ -1,12 +1,12 @@
 {
   "schema": "hive-api-routes/1",
   "description": "Frozen HTTP route tables. The contract reference is the Python hive checkout (reference=python@<commit>); go_hive is the target being aligned (target=go_hive@<commit>). Static extraction; path parameters are compared by shape, original spelling preserved.",
-  "reference_id": "python@75e5edb52c5114b9dfad489e915eea4042ff6d4d",
-  "target_id": "go_hive@75e5edb52c5114b9dfad489e915eea4042ff6d4d",
+  "reference_id": "python@76c823a0f19f7a718533da5002378d7c50257c07",
+  "target_id": "go_hive@76c823a0f19f7a718533da5002378d7c50257c07",
   "reference": {
     "implementation": "python",
     "version": "1.0.15",
-    "commit": "75e5edb52c5114b9dfad489e915eea4042ff6d4d",
+    "commit": "76c823a0f19f7a718533da5002378d7c50257c07",
     "last_core_commit": "1b6a54350ebf2215648eefb0279669e85b5f2069",
     "last_tools_commit": "72eb6d7bb9f833ac221ed17ad6c334f5944d89bb",
     "source_root": "core/framework/server"
@@ -14,13 +14,13 @@
   "target": {
     "implementation": "go_hive",
     "version": "1.0.27-go.1",
-    "commit": "75e5edb52c5114b9dfad489e915eea4042ff6d4d",
+    "commit": "76c823a0f19f7a718533da5002378d7c50257c07",
     "source_root": "go_hive/go-hive/internal/server"
   },
-  "generated_at": "2026-12-01T12:03:15+08:00",
+  "generated_at": "2026-12-01T15:24:24+08:00",
   "python": {
     "version": "1.0.15",
-    "commit": "75e5edb52c5114b9dfad489e915eea4042ff6d4d",
+    "commit": "76c823a0f19f7a718533da5002378d7c50257c07",
     "source_root": "core/framework/server",
     "route_count": 222,
     "routes": [
@@ -1807,7 +1807,7 @@
   },
   "go": {
     "version": "1.0.27-go.1",
-    "commit": "75e5edb52c5114b9dfad489e915eea4042ff6d4d",
+    "commit": "76c823a0f19f7a718533da5002378d7c50257c07",
     "source_root": "go_hive/go-hive/internal/server",
     "route_count": 226,
     "routes": [
@@ -1888,7 +1888,7 @@
         "path": "/api/channels",
         "path_shape": "/api/channels",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_credentials_channels.go:18",
+        "source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_channels.go:19",
         "kind": "api"
       },
       {
@@ -2312,7 +2312,7 @@
         "path": "/api/credentials/local",
         "path_shape": "/api/credentials/local",
         "handler": "routes.handleSaveLocalCredential",
-        "source": "go_hive/go-hive/internal/server/routes_credentials_local.go:59",
+        "source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go:62",
         "kind": "api"
       },
       {
@@ -2320,7 +2320,7 @@
         "path": "/api/credentials/local/{credential_id}/{alias}",
         "path_shape": "/api/credentials/local/{}/{}",
         "handler": "routes.handleDeleteLocalCredential",
-        "source": "go_hive/go-hive/internal/server/routes_credentials_local.go:60",
+        "source": "go_hive/go-hive/internal/server/routescredentials/routes_credentials_local.go:63",
         "kind": "api"
       },
       {
@@ -3316,7 +3316,7 @@
         "path": "/api/sessions/{session_id}/events/history",
         "path_shape": "/api/sessions/{}/events/history",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_sessions.go:138",
+        "source": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go:71",
         "kind": "api"
       },
       {

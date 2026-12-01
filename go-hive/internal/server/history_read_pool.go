@@ -81,6 +81,10 @@ func HistoryReadWorkers() (int, error) {
 	return pool.workers, nil
 }
 
+// Acquire leases one pool slot for the extracted events-history route, which
+// cannot import this package and receives the pool through a narrow interface.
+func (p *historyReadPool) Acquire() func() { return p.acquire() }
+
 // acquire blocks until a slot is free. The returned release is idempotent.
 func (p *historyReadPool) acquire() func() {
 	p.slots <- struct{}{}

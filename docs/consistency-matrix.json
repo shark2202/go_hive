@@ -20,20 +20,20 @@
       {
         "id": "artifact:function-parity",
         "path": "go_hive/docs/function-parity-matrix.json",
-        "sha256": "cbbce99530333f1395572e66a013eab742b767e8ce28ae2e104d7a77fb45dd1e",
-        "bytes": 6007407
+        "sha256": "035fe13d7d2223ebafa354f7701e509f3570eeb460184a982b1b1d3b60e94cc2",
+        "bytes": 6019419
       },
       {
         "id": "artifact:c12-module-inventory",
         "path": "contracts/module-inventory.json",
-        "sha256": "e595bc07ca3f05d1b166006843c93089c7661f5a6806c2effd46e72631a23754",
-        "bytes": 242444
+        "sha256": "fa2e94a930fe3a917c92a4e22e34777b9fd9d858a0cd3653e8c71b6cfc40a2a0",
+        "bytes": 242498
       },
       {
         "id": "artifact:api-routes",
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "4c0d7848731357c2593031f863a66c3f98ceae45d62d74ecbdf8ad6637b1c177",
-        "bytes": 135936
+        "sha256": "7d5d5350cd2a8d1011ebc6d9492ab0adb5c0ce509bbdb9a5ddef9e4bc0bd6339",
+        "bytes": 136015
       },
       {
         "id": "artifact:cli-surface",
@@ -87,11 +87,11 @@
     "package_parity_baseline": "00eeecc8",
     "function_matrix_totals": {
       "python_functions": 3501,
-      "go_functions": 11128,
+      "go_functions": 11140,
       "python_matched": 2034,
-      "go_matched": 2090,
+      "go_matched": 2091,
       "python_only": 1467,
-      "go_only": 9038,
+      "go_only": 9049,
       "python_coverage_pct": 58.1,
       "go_coverage_pct": 18.8,
       "python_parse_errors": 0
@@ -105,9 +105,9 @@
     "go_files": 1085,
     "go_loc": 296190,
     "python_functions": 3501,
-    "go_functions": 11128,
+    "go_functions": 11140,
     "python_ast_matched": 2034,
-    "go_ast_matched": 2090,
+    "go_ast_matched": 2091,
     "python_ast_coverage_pct": 58.1,
     "go_ast_coverage_pct": 18.8,
     "c12_total": 273,
@@ -1081,7 +1081,7 @@
           "python_path": "core/framework/credentials/setup.py",
           "status": "partial",
           "go_counterpart": "go_hive/go-hive/internal/credentials/agent_nodes.go",
-          "basis": "python: core/framework/credentials/setup.py:531 def load_agent_nodes -> go_hive/go-hive/internal/credentials/agent_nodes.go:39 LoadAgentNodes（agent.json 严格解析 + agent.py 分支按 Go 无解释器归零）; worker 配置回退（Go 扩展）go_hive/go-hive/internal/server/routes_credentials_check.go:156 checkAgentNodes; caller go_hive/go-hive/internal/server/routesagents/routes_agents.go:264 handleCheckAgent; CredentialSetupSession/MissingCredential/run_credential_setup_cli 无 Go 对应（会话级 credential-form 为 Go 侧独立面）",
+          "basis": "python: core/framework/credentials/setup.py:531 def load_agent_nodes -> go_hive/go-hive/internal/credentials/agent_nodes.go:39 LoadAgentNodes（agent.json 严格解析 + agent.py 分支按 Go 无解释器归零）; worker 配置回退（Go 扩展）go_hive/go-hive/internal/server/routescredentials/routes_credentials_check.go:158 checkAgentNodes; caller go_hive/go-hive/internal/server/routesagents/routes_agents.go:264 handleCheckAgent; CredentialSetupSession/MissingCredential/run_credential_setup_cli 无 Go 对应（会话级 credential-form 为 Go 侧独立面）",
           "evidence": "go_hive/go-hive/internal/credentials/load_agent_nodes_test.go"
         },
         {
@@ -1109,7 +1109,7 @@
           "python_path": "core/framework/credentials/validation.py",
           "status": "partial",
           "go_counterpart": "go_hive/go-hive/internal/credentials/agent_validation.go",
-          "basis": "python: core/framework/credentials/validation.py:16 ensure_credential_key_env -> go_hive/go-hive/internal/credentials/bootstrap.go:25 EnsureCredentialKeyEnv（caller go_hive/go-hive/internal/server/routes_credentials_check.go:62 checkAgentCredentialRequirements，已接线）; python: :343 validate_agent_credentials / :304 compute_unavailable_tools / CredentialStatus -> go_hive/go-hive/internal/credentials/agent_validation.go:129 ValidateAgentCredentials / :515 ComputeUnavailableTools / AgentCredentialStatus; python: :179 _presync_aden_tokens -> go_hive/go-hive/internal/credentials/aden_presync.go:27 presyncAdenTokens（ValidateAgentCredentials 在 ADEN_API_KEY 存在时调用，见 aden/client.py 条目）; check-agent 路由已实装：go_hive/go-hive/internal/server/routesagents/routes_agents.go:264 handleCheckAgent -> server/routes_credentials_check.go（此前 500 占位）; 健康检查 ~42 个 checker -> go_hive/go-hive/internal/credentials/health_check.go:80 CheckCredentialHealth",
+          "basis": "python: core/framework/credentials/validation.py:16 ensure_credential_key_env -> go_hive/go-hive/internal/credentials/bootstrap.go:25 EnsureCredentialKeyEnv（caller go_hive/go-hive/internal/server/routescredentials/routes_credentials_check.go:64 CheckAgentCredentialRequirements，已接线）; python: :343 validate_agent_credentials / :304 compute_unavailable_tools / CredentialStatus -> go_hive/go-hive/internal/credentials/agent_validation.go:129 ValidateAgentCredentials / :515 ComputeUnavailableTools / AgentCredentialStatus; python: :179 _presync_aden_tokens -> go_hive/go-hive/internal/credentials/aden_presync.go:27 presyncAdenTokens（ValidateAgentCredentials 在 ADEN_API_KEY 存在时调用，见 aden/client.py 条目）; check-agent 路由已实装：go_hive/go-hive/internal/server/routesagents/routes_agents.go:264 handleCheckAgent -> server/routescredentials/routes_credentials_check.go（此前 500 占位）; 健康检查 ~42 个 checker -> go_hive/go-hive/internal/credentials/health_check.go:80 CheckCredentialHealth",
           "evidence": "go_hive/go-hive/internal/credentials/validate_agent_credentials_test.go"
         }
       ],
@@ -3228,10 +3228,10 @@
         "go_parity_refs": 925,
         "go_test_funcs": 1349,
         "python_functions": 702,
-        "go_functions": 2062,
+        "go_functions": 2074,
         "python_ast_matched": 497,
         "python_ast_coverage_pct": 70.8,
-        "go_ast_coverage_pct": 26.6,
+        "go_ast_coverage_pct": 26.5,
         "python_annotation_matches": 307,
         "python_name_matches": 190
       },
@@ -5037,22 +5037,22 @@
       "id": "artifact:function-parity",
       "kind": "artifact",
       "path": "go_hive/docs/function-parity-matrix.json",
-      "sha256": "cbbce99530333f1395572e66a013eab742b767e8ce28ae2e104d7a77fb45dd1e",
-      "bytes": 6007407
+      "sha256": "035fe13d7d2223ebafa354f7701e509f3570eeb460184a982b1b1d3b60e94cc2",
+      "bytes": 6019419
     },
     {
       "id": "artifact:c12-module-inventory",
       "kind": "artifact",
       "path": "contracts/module-inventory.json",
-      "sha256": "e595bc07ca3f05d1b166006843c93089c7661f5a6806c2effd46e72631a23754",
-      "bytes": 242444
+      "sha256": "fa2e94a930fe3a917c92a4e22e34777b9fd9d858a0cd3653e8c71b6cfc40a2a0",
+      "bytes": 242498
     },
     {
       "id": "artifact:api-routes",
       "kind": "artifact",
       "path": "go_hive/contracts/api-routes.json",
-      "sha256": "4c0d7848731357c2593031f863a66c3f98ceae45d62d74ecbdf8ad6637b1c177",
-      "bytes": 135936
+      "sha256": "7d5d5350cd2a8d1011ebc6d9492ab0adb5c0ce509bbdb9a5ddef9e4bc0bd6339",
+      "bytes": 136015
     },
     {
       "id": "artifact:cli-surface",

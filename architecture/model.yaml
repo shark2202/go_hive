@@ -151,6 +151,10 @@ packages:
     layer: transport
     responsibility: "Credential 与 Queen Soul 路由子包：/api/credentials CRUD、specs、oauth-status、resync、validate-key、session credential-form 提交，以及 /api/queen/{queen_id}/soul 的读取、编辑、提案决定、回滚与反思；通过 Deps 注入 credential store、specs/accounts 投影、live session 与 soul 反思回调，不依赖父 server 包。"
     stability: stable
+  - package: internal/server/routeseventshistory
+    layer: transport
+    responsibility: "Session events-history 路由子包：GET /api/sessions/{session_id}/events/history 的 JSONL 尾部分页、总行数扫描与大事件截断；通过 Deps 注入 home、queen 会话目录查找与共享历史读池，不依赖父 server 包。"
+    stability: stable
   - package: internal/server/routesqueens
     layer: transport
     responsibility: "Queen 档案路由子包：profiles/create/remove/restore、profile/persona/llm/overview 与 initialize-preferences；通过 Deps 回调注入 live session、配置写入与身份刷新，不依赖父 server 包。"

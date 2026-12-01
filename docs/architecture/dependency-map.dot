@@ -1,5 +1,5 @@
 // go_hive 分层依赖图（生成物，勿手改）
-// 源：architecture/model.yaml + go list -json ./... · commit 291ba5c83975
+// 源：architecture/model.yaml + go list -json ./... · commit 5fa5d9dcff97
 // 箭头 A -> B 读作 A imports B。
 digraph go_hive {
   graph [rankdir=LR, fontname="Helvetica", nodesep=0.28, ranksep=0.9, splines=true];
@@ -54,6 +54,7 @@ digraph go_hive {
     "internal/server/routescoloniesimport" [fillcolor="white", color="#15803d"];
     "internal/server/routescolonytools" [fillcolor="white", color="#15803d"];
     "internal/server/routescredentials" [fillcolor="white", color="#15803d"];
+    "internal/server/routeseventshistory" [fillcolor="white", color="#15803d"];
     "internal/server/routesqueens" [fillcolor="white", color="#15803d"];
     "internal/server/routesskills" [fillcolor="white", color="#15803d"];
     "internal/server/routeutil" [fillcolor="white", color="#15803d"];
@@ -403,6 +404,7 @@ digraph go_hive {
   "internal/server" -> "internal/server/routescoloniesimport";
   "internal/server" -> "internal/server/routescolonytools";
   "internal/server" -> "internal/server/routescredentials";
+  "internal/server" -> "internal/server/routeseventshistory";
   "internal/server" -> "internal/server/routesqueens";
   "internal/server" -> "internal/server/routesskills";
   "internal/server" -> "internal/server/routeutil";
@@ -434,6 +436,7 @@ digraph go_hive {
   "internal/server/routescolonytools" -> "internal/hivehome";
   "internal/server/routescolonytools" -> "internal/server/routescoloniesimport";
   "internal/server/routescolonytools" -> "internal/server/routeutil";
+  "internal/server/routescredentials" -> "internal/agents";
   "internal/server/routescredentials" -> "internal/credentials";
   "internal/server/routescredentials" -> "internal/hiveconf";
   "internal/server/routescredentials" -> "internal/hivehome";
@@ -441,6 +444,8 @@ digraph go_hive {
   "internal/server/routescredentials" -> "internal/queen";
   "internal/server/routescredentials" -> "internal/server/routeutil";
   "internal/server/routescredentials" -> "internal/soul";
+  "internal/server/routeseventshistory" -> "internal/hivehome";
+  "internal/server/routeseventshistory" -> "internal/server/routeutil";
   "internal/server/routesqueens" -> "internal/hiveconf";
   "internal/server/routesqueens" -> "internal/hivehome";
   "internal/server/routesqueens" -> "internal/memory";

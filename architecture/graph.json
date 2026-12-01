@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "291ba5c83975",
+  "generated_at_commit": "5fa5d9dcff97",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
-    "packages": 115,
-    "package_edges": 367,
+    "packages": 116,
+    "package_edges": 371,
     "capabilities": 12,
     "capability_edges": 88,
     "layers": 9,
@@ -82,12 +82,13 @@
         "internal/server/routescoloniesimport",
         "internal/server/routescolonytools",
         "internal/server/routescredentials",
+        "internal/server/routeseventshistory",
         "internal/server/routesqueens",
         "internal/server/routesskills",
         "internal/server/routeutil",
         "internal/server/uiembed"
       ],
-      "package_count": 13
+      "package_count": 14
     },
     {
       "id": "orchestration",
@@ -534,7 +535,7 @@
       "stability": "evolving",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 49,
+      "direct_dependencies": 50,
       "dependents": 6
     },
     {
@@ -618,7 +619,19 @@
       "stability": "stable",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 7,
+      "direct_dependencies": 8,
+      "dependents": 1
+    },
+    {
+      "id": "pkg:internal/server/routeseventshistory",
+      "kind": "technical",
+      "package": "internal/server/routeseventshistory",
+      "layer": "transport",
+      "responsibility": "Session events-history 路由子包：GET /api/sessions/{session_id}/events/history 的 JSONL 尾部分页、总行数扫描与大事件截断；通过 Deps 注入 home、queen 会话目录查找与共享历史读池，不依赖父 server 包。",
+      "stability": "stable",
+      "entrypoint": false,
+      "note": "",
+      "direct_dependencies": 2,
       "dependents": 1
     },
     {
@@ -655,7 +668,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 10
+      "dependents": 11
     },
     {
       "id": "pkg:internal/server/uiembed",
@@ -679,7 +692,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 2,
-      "dependents": 4
+      "dependents": 5
     },
     {
       "id": "pkg:internal/claudecode",
@@ -1399,7 +1412,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 33
+      "dependents": 34
     },
     {
       "id": "pkg:internal/logging",
@@ -3273,6 +3286,11 @@
     },
     {
       "from": "pkg:internal/server",
+      "to": "pkg:internal/server/routeseventshistory",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server",
       "to": "pkg:internal/server/routesqueens",
       "kind": "depends"
     },
@@ -3428,6 +3446,11 @@
     },
     {
       "from": "pkg:internal/server/routescredentials",
+      "to": "pkg:internal/agents",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routescredentials",
       "to": "pkg:internal/credentials",
       "kind": "depends"
     },
@@ -3459,6 +3482,16 @@
     {
       "from": "pkg:internal/server/routescredentials",
       "to": "pkg:internal/soul",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routeseventshistory",
+      "to": "pkg:internal/hivehome",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routeseventshistory",
+      "to": "pkg:internal/server/routeutil",
       "kind": "depends"
     },
     {

@@ -1,4 +1,4 @@
-package server
+package routescredentials
 
 // Parity: framework/server/routes_credentials.py::handle_check_agent — the
 // response shape and per-branch semantics of /api/credentials/check-agent.
@@ -16,6 +16,7 @@ import (
 	"github.com/shark2202/go_hive/go-hive/internal/credentials"
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 	"github.com/shark2202/go_hive/go-hive/internal/server/routesagents"
+	"github.com/shark2202/go_hive/go-hive/internal/server/routeutil"
 )
 
 func checkAgentRoutesMux(home hivehome.Home) *http.ServeMux {
@@ -26,7 +27,7 @@ func checkAgentRoutesMux(home hivehome.Home) *http.ServeMux {
 		Roots: roots,
 		CheckAgentCredentials: func(path string, verify bool) (map[string]any, error) {
 			// Hermetic: never read the developer's real shell config.
-			return checkAgentCredentialRequirements(home, func() {}, path, verify)
+			return CheckAgentCredentialRequirements(home, func() {}, path, verify)
 		},
 	})
 	return mux
@@ -275,7 +276,7 @@ func TestCheckAgentNonStringPath(t *testing.T) {
 	if status != http.StatusInternalServerError {
 		t.Fatalf("status = %d, body = %#v", status, body)
 	}
-	if body["error"] != internalServerError {
+	if body["error"] != routeutil.InternalServerError {
 		t.Fatalf("error = %#v", body["error"])
 	}
 }
