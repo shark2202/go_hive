@@ -9,7 +9,9 @@
       "go_hive/contracts/config-keys.json",
       "go_hive/contracts/invariants.json"
     ],
-    "note": "coverage-registry.json 生成于 2026-11-24，晚于此的实现文件（2026-11-25/26）未回写；事件分类已按当前源码重扫。"
+    "note": "coverage-registry.json 生成于 2026-11-24，晚于此的实现文件（2026-11-25/26）未回写；事件分类已按当前源码重扫。",
+    "revision": "2026-12-02: env parsing re-audited by lane/env-parse (a8586cce8); current per-variable matrix and dispositions live in go_hive/docs/env-parse-differential-20261202.md. This file remains the 2026-11-29 baseline; its env verdicts are not the current status.",
+    "superseded_by": "go_hive/docs/env-parse-differential-20261202.md"
   },
   "execution_levels": {
     "static": "锚点存在性 + grep 可判定，可直接进 CI",
