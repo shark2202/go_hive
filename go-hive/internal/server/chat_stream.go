@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"errors"
+	"strings"
 	"sync"
 	"time"
 
@@ -110,6 +111,33 @@ func (w *streamWatchdog) trip(reason string, limit time.Duration, base time.Time
 	w.cancel()
 }
 
+// chatStreamSinks is the per-turn event surface the streaming adapter writes
+// to. Text and reasoning each have their own publisher: reasoning streams live
+// (throttled, like upstream) while the consolidated client_reasoning block
+// lands once, before the first visible text.
+//
+// Parity: framework/agent_loop/agent_loop.py::_run_turn_loop
+// (_stream_reasoning_delta / _flush_reasoning)
+type chatStreamSinks struct {
+	Text            func(content, snapshot string, iteration int)
+	ReasoningDelta  func(content, snapshot string, iteration int)
+	ClientReasoning func(reasoning string, iteration int)
+}
+
+// reasoningSnapshotTail mirrors upstream's 4000-code-point tail cap on the
+// live reasoning snapshot. The delta itself still carries the full tail since
+// the previous frame; only the accumulated snapshot is capped.
+//
+// Parity: framework/agent_loop/agent_loop.py::_run_turn_loop
+// (snapshot=_reasoning_native[-4000:])
+func reasoningSnapshotTail(value string, limit int) string {
+	runes := []rune(value)
+	if len(runes) <= limit {
+		return value
+	}
+	return string(runes[len(runes)-limit:])
+}
+
 // chatStreamingCompleter bridges a streaming provider to the Completer the
 // agent loop calls. The loop has one LLM seam (AComplete); when the configured
 // provider can stream, this adapter runs the streaming call and forwards each
@@ -130,8 +158,8 @@ type chatStreamingCompleter struct {
 	disabled bool
 	// systemPrompt identifies the conversation call inside a turn.
 	systemPrompt string
-	// sink publishes one delta; nil means the session has no live event bus.
-	sink func(content, snapshot string, iteration int)
+	// sinks publish one frame; nil means the session has no live event bus.
+	sinks chatStreamSinks
 	// iteration is set by LoopObserver.IterationStarted, which the loop calls
 	// immediately before each LLM request.
 	iteration int
@@ -247,14 +275,14 @@ func (c *chatStreamingCompleter) ModelName() string {
 // beginTurn arms streaming for one turn. systemPrompt is the conversation
 // system prompt; only a request carrying it is treated as the model call that
 // belongs to the chat transcript.
-func (c *chatStreamingCompleter) beginTurn(systemPrompt string, sink func(content, snapshot string, iteration int)) {
+func (c *chatStreamingCompleter) beginTurn(systemPrompt string, sinks chatStreamSinks) {
 	if c == nil {
 		return
 	}
 	c.mu.Lock()
 	c.streaming = true
 	c.systemPrompt = systemPrompt
-	c.sink = sink
+	c.sinks = sinks
 	c.iteration = 0
 	c.textIteration = 0
 	c.mu.Unlock()
@@ -266,7 +294,7 @@ func (c *chatStreamingCompleter) endTurn() {
 	}
 	c.mu.Lock()
 	c.streaming = false
-	c.sink = nil
+	c.sinks = chatStreamSinks{}
 	c.iteration = 0
 	// The turn's execution is over. Keep the sink so a post-turn auxiliary
 	// 402 still reaches the session feed, but stop attributing it to the
@@ -310,8 +338,8 @@ func (c *chatStreamingCompleter) AComplete(ctx context.Context, req llm.Completi
 	}
 
 	c.mu.Lock()
-	streamThisCall := !c.disabled && c.streaming && c.sink != nil && req.System == c.systemPrompt
-	sink := c.sink
+	streamThisCall := !c.disabled && c.streaming && c.sinks.Text != nil && req.System == c.systemPrompt
+	sinks := c.sinks
 	ttftBudget := c.ttftBudget
 	interEventBudget := c.interEventBudget
 	c.mu.Unlock()
@@ -329,33 +357,105 @@ func (c *chatStreamingCompleter) AComplete(ctx context.Context, req llm.Completi
 
 	streamed := false
 	var streamError *llm.StreamErrorEvent
+	var reasoning strings.Builder
+	reasoningStreamedLen := 0
+	var reasoningPublishedAt time.Time
+	lastReasoning := ""
+	iteration := 0
+
+	// publishReasoningDelta mirrors upstream's ~1s throttle: the first chunk of
+	// a silent thinking phase goes out immediately, later chunks coalesce until
+	// the next second, and the consolidated client_reasoning carries the rest.
+	//
+	// Parity: core/framework/agent_loop/agent_loop.py::_run_turn_loop
+	// (_stream_reasoning_delta)
+	publishReasoningDelta := func() {
+		if sinks.ReasoningDelta == nil || reasoning.Len() <= reasoningStreamedLen {
+			return
+		}
+		now := time.Now()
+		if !reasoningPublishedAt.IsZero() && now.Sub(reasoningPublishedAt) < time.Second {
+			return
+		}
+		tail := reasoning.String()[reasoningStreamedLen:]
+		reasoningStreamedLen = reasoning.Len()
+		reasoningPublishedAt = now
+		sinks.ReasoningDelta(tail, reasoningSnapshotTail(reasoning.String(), 4000), iteration)
+	}
+
+	// flushReasoning publishes the consolidated block once per inner turn:
+	// upstream flushes before the first visible text and at the terminal frame,
+	// deduped against the reasoning already surfaced.
+	//
+	// Parity: core/framework/agent_loop/agent_loop.py::_run_turn_loop
+	// (_flush_reasoning)
+	flushReasoning := func() {
+		if sinks.ClientReasoning == nil {
+			return
+		}
+		text := reasoning.String()
+		if text == "" || text == lastReasoning {
+			return
+		}
+		lastReasoning = text
+		sinks.ClientReasoning(text, iteration)
+	}
+
 	completion, err := c.streamer.ACompleteStream(streamCtx, req, func(event llm.StreamEvent) {
 		watchdog.event()
-		if failure, ok := event.(llm.StreamErrorEvent); ok {
+		c.mu.Lock()
+		iteration = c.iteration
+		c.mu.Unlock()
+		switch typed := event.(type) {
+		case llm.StreamErrorEvent:
 			// The terminal frame carries error_type/upstream_status; keep it
 			// so the billing gate does not re-parse the returned error. The
 			// callback runs synchronously in the stream, the same assumption
 			// `streamed` makes.
-			captured := failure
+			captured := typed
 			streamError = &captured
 			return
+		case llm.ReasoningDeltaEvent:
+			if typed.Content == "" {
+				return
+			}
+			reasoning.WriteString(typed.Content)
+			publishReasoningDelta()
+		case llm.TextDeltaEvent:
+			if typed.Content == "" {
+				return
+			}
+			// Surface the reasoning accumulated so far just before the first
+			// visible character, so a monitor sees the grounding that precedes
+			// the spoken line.
+			flushReasoning()
+			c.mu.Lock()
+			c.textIteration = iteration
+			c.mu.Unlock()
+			streamed = true
+			sinks.Text(typed.Content, typed.Snapshot, iteration)
+		case llm.FinishEvent:
+			// A reasoning-only or tool-only turn produces no text delta; flush
+			// at the terminal frame so the block still reaches monitors. A
+			// transport that only reported reasoning on the terminal frame
+			// (the non-streaming fallback) seeds the accumulator here.
+			if reasoning.Len() == 0 && typed.ReasoningContent != "" {
+				reasoning.WriteString(typed.ReasoningContent)
+			}
+			flushReasoning()
 		}
-		delta, ok := event.(llm.TextDeltaEvent)
-		if !ok || delta.Content == "" {
-			return
-		}
-		c.mu.Lock()
-		iteration := c.iteration
-		c.textIteration = iteration
-		c.mu.Unlock()
-		streamed = true
-		sink(delta.Content, delta.Snapshot, iteration)
 	})
 	watchdog.finish()
 	if stalled := watchdog.stalledError(); stalled != nil {
 		return llm.Completion{}, stalled
 	}
 	if err == nil {
+		// A transport that closes without a FinishEvent still owes monitors the
+		// reasoning it accumulated; one that only fills Completion gets it here.
+		if reasoning.Len() == 0 && completion.ReasoningContent != "" {
+			reasoning.WriteString(completion.ReasoningContent)
+		}
+		flushReasoning()
 		return completion, nil
 	}
 	if errors.Is(err, llm.ErrStreamingUnsupported) && !streamed {

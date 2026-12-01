@@ -954,7 +954,7 @@ func (r *ChatRuntime) runTurn(request chatTurnRequest) {
 	// call is in flight. Without a live bus there is no consumer, so the
 	// non-streaming path stays in charge.
 	if r.streamLLM != nil && emitter != nil {
-		r.streamLLM.beginTurn(r.conv.SystemPrompt(), emitter.StreamTextDelta)
+		r.streamLLM.beginTurn(r.conv.SystemPrompt(), emitter.streamSinks())
 		// A 402 on this turn's stream publishes payment_required on the
 		// session feed under the turn's execution, so the client can reopen
 		// the upgrade popup instead of parsing execution_failed.
@@ -1221,7 +1221,7 @@ func (r *ChatRuntime) runOpeningTurn(ctx context.Context) {
 		defer func() { r.agentCtx.Observer = nil }()
 	}
 	if r.streamLLM != nil && emitter != nil {
-		r.streamLLM.beginTurn(r.conv.SystemPrompt(), emitter.StreamTextDelta)
+		r.streamLLM.beginTurn(r.conv.SystemPrompt(), emitter.streamSinks())
 		r.streamLLM.setPaymentRequiredSink(r.bus, chatStreamID, executionID)
 		defer r.streamLLM.endTurn()
 	}

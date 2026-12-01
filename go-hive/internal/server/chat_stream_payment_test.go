@@ -77,7 +77,7 @@ func TestChatStreamTurnInstallsPaymentRequiredSink(t *testing.T) {
 		t.Fatal("streaming provider was not wrapped")
 	}
 
-	completer.beginTurn("You are the queen.", func(string, string, int) {})
+	completer.beginTurn("You are the queen.", chatStreamSinks{Text: func(string, string, int) {}})
 	defer completer.endTurn()
 	completer.setPaymentRequiredSink(bus, chatStreamID, "exec-1")
 
@@ -149,7 +149,7 @@ func TestChatStreamPublishesWhenProviderCannotCarrySink(t *testing.T) {
 	if completer == nil {
 		t.Fatal("streaming transport was not wrapped")
 	}
-	completer.beginTurn("You are the queen.", func(string, string, int) {})
+	completer.beginTurn("You are the queen.", chatStreamSinks{Text: func(string, string, int) {}})
 	defer completer.endTurn()
 	completer.setPaymentRequiredSink(bus, chatStreamID, "exec-2")
 
@@ -172,7 +172,7 @@ func TestChatStreamPublishesPaymentRequiredOnNonStreamFallback(t *testing.T) {
 	if completer == nil {
 		t.Fatal("streaming transport was not wrapped")
 	}
-	completer.beginTurn("You are the queen.", func(string, string, int) {})
+	completer.beginTurn("You are the queen.", chatStreamSinks{Text: func(string, string, int) {}})
 	defer completer.endTurn()
 	completer.setPaymentRequiredSink(bus, chatStreamID, "exec-3")
 

@@ -30,10 +30,10 @@ func sessionStatsColonyID(session *Session) string {
 	return session.ID
 }
 
-// sessionStatsBaseline builds the session-side schema that overlays a colony's
-// get_stats payload. It is only used when a colony is attached: upstream
-// answers a colony-less session with {} (framework/server/routes_sessions.py::
-// handle_session_stats), so the baseline is never rendered on its own.
+// sessionStatsBaseline builds the stats payload a session-scoped colony
+// runtime reports. Upstream always has one for a live session — _start_queen
+// assigns session.colony even for a queen-only DM (binding=None) — so a Go
+// session with no colony host renders this baseline instead of {}.
 //
 // Parity: framework/host/colony_runtime.py::ColonyRuntime.get_stats
 func sessionStatsBaseline(session *Session) map[string]any {
@@ -42,8 +42,11 @@ func sessionStatsBaseline(session *Session) map[string]any {
 		"colony_id":      "",
 		"active_workers": 0,
 		"total_workers":  0,
-		"triggers":       0,
-		"event_bus":      sessionStatsEventBus(session),
+		// Upstream reads len(self._triggers), and no production path registers
+		// a TriggerSpec on the session-scoped runtime: available_triggers live
+		// on the Session, not in ColonyRuntime._triggers.
+		"triggers":  0,
+		"event_bus": sessionStatsEventBus(session),
 		"adaptive_tool_budget": map[string]any{
 			// Same env-backed default the colony runtime seeds itself with, so
 			// the two sides cannot drift; nominal stays null until the adaptive
@@ -58,7 +61,6 @@ func sessionStatsBaseline(session *Session) map[string]any {
 	}
 	stats["running"] = session.Chat != nil
 	stats["colony_id"] = sessionStatsColonyID(session)
-	stats["triggers"] = len(session.AvailableTriggers())
 	return stats
 }
 

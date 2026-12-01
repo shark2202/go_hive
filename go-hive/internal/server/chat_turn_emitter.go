@@ -230,6 +230,54 @@ func (e *chatTurnEmitter) StreamTextDelta(content, snapshot string, iteration in
 	e.bus.EmitClientOutputDelta(e.streamID, e.nodeID, content, snapshot, &e.executionID, &iteration, 0)
 }
 
+// LLMReasoningDelta publishes one live reasoning frame while a thinking model
+// is still silent. The snapshot is the accumulated reasoning so far (already
+// tail-capped by the streaming adapter), so the UI renders by replacement
+// instead of concatenating deltas.
+//
+// Parity: framework/agent_loop/agent_loop.py::_run_turn_loop
+// (_stream_reasoning_delta -> EventBus.emit_llm_reasoning_delta, ~1s throttle)
+func (e *chatTurnEmitter) LLMReasoningDelta(content, snapshot string, iteration int) {
+	if e == nil {
+		return
+	}
+	if e.opening {
+		// Upstream counts the queen loop's first iteration as 0; the Go loop
+		// numbers inner turns from 1 (same rebase as StreamTextDelta).
+		iteration--
+	}
+	e.bus.EmitLLMReasoningDelta(e.streamID, e.nodeID, content, &e.executionID, &iteration, 0, &snapshot)
+}
+
+// ClientReasoning publishes the consolidated reasoning block once per inner
+// turn, ahead of the first visible text (or at the turn's terminal frame).
+//
+// Parity: framework/agent_loop/agent_loop.py::_run_turn_loop
+// (_flush_reasoning -> EventBus.emit_client_reasoning)
+func (e *chatTurnEmitter) ClientReasoning(reasoning string, iteration int) {
+	if e == nil {
+		return
+	}
+	if e.opening {
+		iteration--
+	}
+	e.bus.EmitClientReasoning(e.streamID, e.nodeID, reasoning, &e.executionID, &iteration, 0)
+}
+
+// streamSinks bundles the per-turn publishers the streaming adapter writes
+// to: text increments, throttled reasoning increments, and the consolidated
+// reasoning block.
+func (e *chatTurnEmitter) streamSinks() chatStreamSinks {
+	if e == nil {
+		return chatStreamSinks{}
+	}
+	return chatStreamSinks{
+		Text:            e.StreamTextDelta,
+		ReasoningDelta:  e.LLMReasoningDelta,
+		ClientReasoning: e.ClientReasoning,
+	}
+}
+
 // Parity: framework/agent_loop/internals/event_publishing.py::publish_llm_turn_complete
 func (e *chatTurnEmitter) LLMTurnComplete(completion llm.Completion, iteration int) {
 	if e == nil {

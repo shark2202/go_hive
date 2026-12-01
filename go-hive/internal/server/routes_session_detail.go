@@ -205,20 +205,22 @@ func handleSessionStats(w http.ResponseWriter, r *http.Request, deps SessionRout
 		return
 	}
 
-	// Upstream answers colony.get_stats() verbatim, or {} when the session has
-	// no colony (framework/server/routes_sessions.py::handle_session_stats).
-	// A colony-less queen used to get a synthesized baseline here, which put
-	// keys on the wire that the Python server never sends.
-	if session.Colony == nil {
-		writeJSON(w, http.StatusOK, map[string]any{})
-		return
+	// Upstream answers colony.get_stats() verbatim. Its "no colony" branch is
+	// unreachable for a live session: _start_queen always constructs a
+	// session-scoped ColonyRuntime (stream_id = session.id) and assigns
+	// session.colony before the create response is written
+	// (framework/server/session_manager.py::_start_queen). A queen-only Go
+	// session has no colony host, so it must render the same stats from the
+	// session itself instead of answering {}.
+	//
+	// Parity: framework/host/colony_runtime.py::ColonyRuntime.get_stats
+	colonyStats := map[string]any(nil)
+	if session.Colony != nil {
+		if provider, ok := session.Colony.(colonyStatsProvider); ok {
+			colonyStats = provider.GetStats()
+		}
 	}
-	provider, ok := session.Colony.(colonyStatsProvider)
-	if !ok {
-		writeJSON(w, http.StatusOK, map[string]any{})
-		return
-	}
-	writeJSON(w, http.StatusOK, buildSessionStats(session, provider.GetStats()))
+	writeJSON(w, http.StatusOK, buildSessionStats(session, colonyStats))
 }
 
 func handleListTriggers(w http.ResponseWriter, r *http.Request, deps SessionRouteDeps) {

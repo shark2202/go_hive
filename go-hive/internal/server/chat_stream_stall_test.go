@@ -39,7 +39,7 @@ func newWatchdogAdjustedCompleter(t *testing.T, streamer llm.Completer, ttft, in
 		t.Fatal("completer does not implement StreamCompleter")
 	}
 	completer.setStreamWatchdog(ttft, interEvent)
-	completer.beginTurn("sys", func(string, string, int) {})
+	completer.beginTurn("sys", chatStreamSinks{Text: func(string, string, int) {}})
 	t.Cleanup(completer.endTurn)
 	return completer
 }

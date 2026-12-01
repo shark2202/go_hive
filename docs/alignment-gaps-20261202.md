@@ -1,6 +1,6 @@
 # go_hive ↔ Hive 未对齐项登记（2026-12-02）
 
-> 代码点：`3c5f6cd57`（2026-12-02 00:38）
+> 代码点：`caee2b6a5`（2026-12-02 01:15；stats + SSE lane 已合并，CI wave-151 rc=0）
 > 性质：未对齐项登记，不是等价证明。数字以生成物为准：`contracts/invariants.json`、`contracts/module-inventory.json`、`docs/coverage-registry.json`、`contracts/{api-routes,tool-definitions,env-vars,config-keys}.json`、`docs/consistency-matrix.json`。
 > 结论：**不是完全对齐**。数据迁移在 G2 验收矩阵内通过；CLI/API 主路径基本对齐；静态结构、行为等价、CFG/DFG 未成立或未证明。G1/G2 于 2026-11-23 验收，G3 两项外部未完成。
 
@@ -8,8 +8,9 @@
 
 | ID | 差异 | 当前证据 | owner | 验收 |
 |---|---|---|---|---|
-| P1-STATS | `GET /api/sessions/{id}/stats`：Python 非空 stats，Go `{}` | `api_parity.py` 17/18；Python keys `active_workers/adaptive_tool_budget/colony_id/event_bus/running/total_workers`，Go `[]`。两侧 handler 在无 colony 时都返回 `{}`：Python `routes_sessions.py:1195`，Go `routes_session_detail.go handleSessionStats`。差异指向会话/colony 附着不对称，不是 stats handler 单点 | lane/stats-colony | 同会话流程下 Go stats 非空且字段/语义与 Python 一致；回归测试 |
-| P1-SSE | SSE 事件集合不同：Python 有 `client_reasoning`/`llm_reasoning_delta`，Go 未观测到；Go 有 `execution_started`/`execution_completed`/`node_loop_completed` | `api_parity.py` flow FAIL；Go **已有** emitter：`internal/eventbus/emit.go:187/284`、`internal/llm/stream_openai.go:549-556`。不是“无 emitter”，是 provider/流式路径/时序未触发 | lane/sse-reasoning | mock reasoning_content 流下两侧事件均达 SSE；真实 provider 差异有登记 |
+| P1-STATS | `GET /api/sessions/{id}/stats`：Python 非空 stats，Go `{}` | **已修** `cb6012bc8`：colony-less queen session 渲染 ColonyRuntime baseline；api parity 中 `stats 都非空` 已过。剩余差异是 event_bus.events_by_type 多 3 个 Go-only 生命周期事件，归入 P1-EVENTTAX | lane/stats-colony | 已合并；stats 非空回归测试 PASS |
+| P1-SSE | SSE 事件集合不同：Python 有 `client_reasoning`/`llm_reasoning_delta`，Go 未观测到；Go 有 `execution_started`/`execution_completed`/`node_loop_completed` | **已修** `18421e287`：chat 流式适配器转发 reasoning 事件；真实 parity 运行 Python-only SSE 类型 = **0**。剩余是 Go-only 生命周期帧，归入 P1-EVENTTAX | lane/sse-reasoning | 已合并；mock reasoning_content SSE 测试 PASS |
+| P1-EVENTTAX | Go-only 生命周期事件：`execution_started`、`execution_completed`、`node_loop_started`、`node_loop_completed` | 合并后 `api_parity` flow 仍 FAIL：stats 的 `event_bus.events_by_type` 与 SSE 序列多出这些类型；Python 会话 bus 不产生它们。需决定“对齐 Python 事件集”还是“登记为 Go 扩展” | 待派 | 事件集一致或逐条登记；api parity flow 通过或差异白名单 |
 | P1-CHANNELS | `channels.<name>.enabled` 为 `go_partial` | Go 需显式 `command`/`entry_point`；Python 自动绑定同名已安装 `hive.channels` entry point；仅写 section 名时 Go 报 failed | 待派 | 自动发现语义对齐或登记为永久差异 |
 | P1-PHASE | `phase_gates.port_ungated = 24`，`missing = 1` | `docs/coverage-registry.json`；工具按阶段可见性/门控语义不完全一致 | 待派 | 24 条逐条门控或登记；missing 1 补证 |
 | P1-ENV | 5 个 env `parse_differs` + 1 个 default+parse；6 个 Python-only | `HIVE_MAX_ITER`、`HIVE_BRIDGE_PORT`、`HIVE_DESKTOP_MODE`、`HIVE_STORAGE_PATH`、`HIVE_PAST_RECALL_TIMEOUT`；Python-only 全为 `HIVE_GCU_MEMTRACE*` | lane/env-parse | 每变量双侧差分用例 diff 0 或登记 |
