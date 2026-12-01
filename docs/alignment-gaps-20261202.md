@@ -12,7 +12,7 @@
 | P1-SSE | SSE 事件集合不同：Python 有 `client_reasoning`/`llm_reasoning_delta`，Go 未观测到；Go 有 `execution_started`/`execution_completed`/`node_loop_completed` | `api_parity.py` flow FAIL；Go **已有** emitter：`internal/eventbus/emit.go:187/284`、`internal/llm/stream_openai.go:549-556`。不是“无 emitter”，是 provider/流式路径/时序未触发 | lane/sse-reasoning | mock reasoning_content 流下两侧事件均达 SSE；真实 provider 差异有登记 |
 | P1-CHANNELS | `channels.<name>.enabled` 为 `go_partial` | Go 需显式 `command`/`entry_point`；Python 自动绑定同名已安装 `hive.channels` entry point；仅写 section 名时 Go 报 failed | 待派 | 自动发现语义对齐或登记为永久差异 |
 | P1-PHASE | `phase_gates.port_ungated = 24`，`missing = 1` | `docs/coverage-registry.json`；工具按阶段可见性/门控语义不完全一致 | 待派 | 24 条逐条门控或登记；missing 1 补证 |
-| P1-ENV | 5 个 env `parse_differs` + 1 个 default+parse；6 个 Python-only | `HIVE_MAX_ITER`、`HIVE_BRIDGE_PORT`、`HIVE_DESKTOP_MODE`、`HIVE_STORAGE_PATH`、`HIVE_PAST_RECALL_TIMEOUT`；Python-only 全为 `HIVE_GCU_MEMTRACE*` | 待派 | 每变量双侧差分用例 diff 0 或登记 |
+| P1-ENV | 5 个 env `parse_differs` + 1 个 default+parse；6 个 Python-only | `HIVE_MAX_ITER`、`HIVE_BRIDGE_PORT`、`HIVE_DESKTOP_MODE`、`HIVE_STORAGE_PATH`、`HIVE_PAST_RECALL_TIMEOUT`；Python-only 全为 `HIVE_GCU_MEMTRACE*` | lane/env-parse | 每变量双侧差分用例 diff 0 或登记 |
 | P1-CONFIG | 4 个 Go-only MCP 键、1 个 unread、1 个 go_partial | `mcp.enabled`、`mcp.namespace`、`mcp.timeout_seconds`、`mcp.servers`；`created_at` write-only；`channels.<name>.enabled` partial | 待派 | 保留/移植/登记逐项决定；契约同步 |
 | P1-API | Go 多 5 条路由 + 1 条 alias | `POST /api/mcp/reload`、`GET/DELETE /api/sessions/{id}/reminders`、`POST /api/skills/reload`、`DELETE /api/sessions/{first}/{second}`；alias 服务 `DELETE /api/sessions/history/{id}` | 已登记 | 有效缺失 0；扩展保持登记 |
 
