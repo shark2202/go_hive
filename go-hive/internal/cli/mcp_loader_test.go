@@ -348,6 +348,18 @@ func TestReadMCPFileSettings(t *testing.T) {
 	if !bare.Enabled || bare.Namespace != "" || len(bare.Servers) != 0 {
 		t.Fatalf("bare settings = %+v", bare)
 	}
+
+	// "enabled": false is the operator kill switch: the block still parses,
+	// but the runtime must not load registry or file servers.
+	home4 := hivehome.Home{Root: t.TempDir()}
+	writeConfiguration(t, home4, `{"mcp":{"enabled":false}}`)
+	disabled := readMCPFileSettings(home4.ConfigurationFile())
+	if disabled.Enabled {
+		t.Fatalf("enabled:false parsed as enabled: %+v", disabled)
+	}
+	if disabled.Namespace != "" || disabled.Timeout != nil || len(disabled.Servers) != 0 {
+		t.Fatalf("enabled:false leaked other settings: %+v", disabled)
+	}
 }
 
 // TestMCPNamespaceDefaultsToBare pins the D3 final decision: the config default
@@ -455,6 +467,20 @@ func TestMCPRuntimeReloadReachesNewCatalogues(t *testing.T) {
 	}
 	if hasToolDef(after.Defs(), "echo") {
 		t.Fatal("removed server still registered in a new catalogue")
+	}
+
+	// mcp.enabled:false is the operator kill switch: a reload drops every
+	// server, and a catalogue built afterwards attaches none of them.
+	writeConfiguration(t, home, `{"mcp":{"enabled":false,"servers":{"other":{"transport":"http","url":"`+second.server.URL+`"}}}}`)
+	if err := runtime.Reload(); err != nil {
+		t.Fatalf("Reload(disabled): %v", err)
+	}
+	if statuses := runtime.Status(); len(statuses) != 0 {
+		t.Fatalf("disabled runtime still reports servers: %+v", statuses)
+	}
+	disabled := newSessionToolCatalogue(root, builtin.New(root), home)
+	if hasToolDef(disabled.Defs(), "ping") {
+		t.Fatal("mcp.enabled:false still attached a configured server")
 	}
 }
 

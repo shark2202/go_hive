@@ -13,7 +13,7 @@
     "version": "1.0.27-go.1"
   },
   "method": "curated per-key table (go_hive/scripts/env_config_contract_data.py) whose reader anchors are resolved and validated against the checked-out source; line numbers are recomputed, a missing anchor is a hard failure. Types/defaults/invalid-value rules were read from both implementations.",
-  "scope_note": "Covers configuration.json keys read by either runtime. Per-colony notifications.json (sentinel_enabled/channel/target/allowlist/thread) and agent/worker sidecars are separate files and out of scope. The Go-only `mcp` block is included and marked go_only.",
+  "scope_note": "Covers configuration.json keys read by either runtime. Per-colony notifications.json (sentinel_enabled/channel/target/allowlist/thread) and agent/worker sidecars are separate files and out of scope. The Go-only `mcp` block is included and marked go_only; each of its four keys is registered as a go_extension in contracts/config-support-ledger.json with Go reader anchors, the Python counterpart mechanism, and a proving test. `created_at` stays unread: installer-written, read by neither runtime, preserved by every Go configuration write.",
   "summary": {
     "keys": 137,
     "sections": 22,
@@ -751,10 +751,15 @@
               "file": "go_hive/go-hive/internal/cli/mcp_config.go",
               "line": 74,
               "snippet": "Enabled        *bool           `json:\"enabled\"`"
+            },
+            {
+              "file": "go_hive/go-hive/internal/cli/mcp_loader.go",
+              "line": 134,
+              "snippet": "if !settings.Enabled {"
             }
           ],
           "status": "go_only",
-          "notes": "go_only: confirmed no upstream counterpart — Python configures MCP servers through the registry (`hive mcp add`) and .mcp.json, and never reads an `mcp` block from configuration.json. Go reads it as the operator pin: enabled gates the whole subsystem (default true)."
+          "notes": "go_only, kept as a documented Go extension. Python never reads an `mcp` block from configuration.json: it configures MCP through the installed registry (`hive mcp add` -> the Hive home's mcp_registry/installed.json) and per-agent mcp_registry.json / mcp_servers.json (core/framework/loader/mcp_registry.py), so there is no upstream key to align with. Go reads it as the operator pin: missing block = enabled (registry-only behaviour); false skips every registry and file server for this serve process. Registered in contracts/config-support-ledger.json (go_extension) with a Python-counterpart anchor; effect pinned by TestReadMCPFileSettings and TestMCPRuntimeReloadReachesNewCatalogues."
         },
         {
           "path": "mcp.namespace",
@@ -767,10 +772,15 @@
               "file": "go_hive/go-hive/internal/cli/mcp_config.go",
               "line": 75,
               "snippet": "Namespace      string          `json:\"namespace\"`"
+            },
+            {
+              "file": "go_hive/go-hive/internal/cli/mcp_loader.go",
+              "line": 118,
+              "snippet": "ToolNamespace:         namespace,"
             }
           ],
           "status": "go_only",
-          "notes": "go_only: confirmed no upstream counterpart. Empty (the default) registers the server's own bare tool names, matching Python's registry keys (core/framework/loader/tool_registry.py::register_mcp_server); a non-empty value opts into the Go-only prefixed <namespace>__<server>__<tool> form with [^A-Za-z0-9_] folded to _."
+          "notes": "go_only, kept as a documented Go extension: Python's registry registers MCP tools under the bare mcp_tool.name (core/framework/loader/tool_registry.py::register_mcp_server) and has no namespace knob. Empty (the default here) therefore matches Python; a non-empty value opts into the Go-only prefixed <namespace>__<server>__<tool> form with [^A-Za-z0-9_] folded to _. Registered in contracts/config-support-ledger.json (go_extension) with a Python-counterpart anchor; pinned by TestMCPNamespaceDefaultsToBare and TestMCPRuntimePrefixModeWhenConfigured."
         },
         {
           "path": "mcp.timeout_seconds",
@@ -786,12 +796,17 @@
             },
             {
               "file": "go_hive/go-hive/internal/cli/mcp_loader.go",
+              "line": 152,
+              "snippet": "tools.SetMCPCallResultTimeout(*settings.Timeout)"
+            },
+            {
+              "file": "go_hive/go-hive/internal/cli/mcp_loader.go",
               "line": 149,
               "snippet": "// configuration.json is the fallback for HIVE_MCP_CALL_RESULT_TIMEOUT:"
             }
           ],
           "status": "go_only",
-          "notes": "env > file > 240s default, the general rule: internal/tools.MCPCallResultTimeout resolves HIVE_MCP_CALL_RESULT_TIMEOUT first, then the file value. Was file > env until the config-env-align lane; the reversal is fixed and pinned by TestMCPCallResultTimeoutPrecedence."
+          "notes": "go_only, kept as a documented Go extension: Python exposes only the HIVE_MCP_CALL_RESULT_TIMEOUT env var and has no file-level timeout key. Go adds the file fallback with the general env > file > 240s default rule: internal/tools.MCPCallResultTimeout resolves the env var first, then this file value. Was file > env until the config-env-align lane; the reversal is fixed and pinned by TestMCPCallResultTimeoutPrecedence (parsing by TestReadMCPFileSettings). Registered in contracts/config-support-ledger.json (go_extension)."
         },
         {
           "path": "mcp.servers",
@@ -804,10 +819,15 @@
               "file": "go_hive/go-hive/internal/cli/mcp_config.go",
               "line": 77,
               "snippet": "Servers        json.RawMessage `json:\"servers\"`"
+            },
+            {
+              "file": "go_hive/go-hive/internal/cli/mcp_loader.go",
+              "line": 155,
+              "snippet": "specs := configuredMCPServers(m.home, settings)"
             }
           ],
           "status": "go_only",
-          "notes": "go_only: confirmed no upstream counterpart. Accepts both the list and map shapes; a same-named registry entry is replaced by the file entry and `enabled: false` removes it from the load set."
+          "notes": "go_only, kept as a documented Go extension: Python selects servers from the installed registry and per-agent mcp_registry.json / mcp_servers.json (core/framework/loader/mcp_registry.py), never from configuration.json. Go accepts both the list and map shapes; a same-named registry entry is replaced by the file entry and `enabled: false` removes it from the load set. Registered in contracts/config-support-ledger.json (go_extension) with a Python-counterpart anchor; pinned by TestConfiguredMCPServersReadsRegistry and TestReadMCPFileSettings."
         }
       ]
     },
@@ -2800,7 +2820,7 @@
           ],
           "go": [],
           "status": "unread",
-          "notes": "unread: written by the installers (quickstart.sh/quickstart.ps1), read by neither runtime — a write-once install timestamp, not a runtime knob. Go preserves it on every configuration write; TestConfigWritesPreserveChannelsAndCreatedAt pins that."
+          "notes": "unread: written by the installers (quickstart.sh/quickstart.ps1), read by neither runtime — a write-once install timestamp, not a runtime knob, so it is never counted as a successful read. Go preserves it on every configuration write because writes mutate the parsed map (MutateHiveConfig); TestConfigWritesPreserveChannelsAndCreatedAt pins that. Registered as unread with installer-write and Go-preservation anchors in contracts/config-support-ledger.json."
         },
         {
           "path": "external_skills",

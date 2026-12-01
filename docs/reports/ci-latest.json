@@ -1,9 +1,9 @@
 {
- "wave": 153,
- "at": "2026-12-02 02:07",
- "head": "7b4d0e9d8",
+ "wave": 154,
+ "at": "2026-12-02 02:16",
+ "head": "300f61f37",
  "ci": 0,
  "qc": -1,
  "publish": 0,
- "note": "full make ci RC=0 on integration/event-taxonomy 4f83d34e4 (main merge 7b4d0e9d8); 7068 tests all parity-annotated; compat 14/14 incl C14 event taxonomy; C12 242/21/10 residual31 true_gap0; consistency 322/34/0; C13/C14 PASS; arch-check PASS; api_parity 18/18 endpoints flow PASS on merged tree; QC pending; P1-EVENTTAX closed via machine-checked extension registry"
+ "note": "full make ci RC=0 on integration/config-mcp 79d13e0d2 (main merge 300f61f37); 7068 tests all parity-annotated; compat 14/14 incl C14; config support-ledger tests + MCP kill-switch tests PASS; C12 242/21/10 residual31 true_gap0; consistency 322/34/0; C13/C14 PASS; arch-check PASS; QC pending; P1-CONFIG mcp.* registered go_extension, created_at unread"
 }

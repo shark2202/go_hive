@@ -50,8 +50,8 @@
       {
         "id": "artifact:config-keys",
         "path": "go_hive/contracts/config-keys.json",
-        "sha256": "eeec1c83e8aa2cab4968c16e295a41d9653710d524925d117e3a1f00b746461f",
-        "bytes": 148929
+        "sha256": "791dcdd223a3ab33bcb04f3d219240a8fe964be6b49e8a456186de189eba42e2",
+        "bytes": 151450
       },
       {
         "id": "artifact:tool-definitions",
@@ -5072,8 +5072,8 @@
       "id": "artifact:config-keys",
       "kind": "artifact",
       "path": "go_hive/contracts/config-keys.json",
-      "sha256": "eeec1c83e8aa2cab4968c16e295a41d9653710d524925d117e3a1f00b746461f",
-      "bytes": 148929
+      "sha256": "791dcdd223a3ab33bcb04f3d219240a8fe964be6b49e8a456186de189eba42e2",
+      "bytes": 151450
     },
     {
       "id": "artifact:tool-definitions",

@@ -941,7 +941,10 @@ def build_config_manifest(root: Path) -> dict:
         "scope_note": (
             "Covers configuration.json keys read by either runtime. Per-colony notifications.json "
             "(sentinel_enabled/channel/target/allowlist/thread) and agent/worker sidecars are separate files "
-            "and out of scope. The Go-only `mcp` block is included and marked go_only."
+            "and out of scope. The Go-only `mcp` block is included and marked go_only; each of its four keys is "
+            "registered as a go_extension in contracts/config-support-ledger.json with Go reader anchors, the "
+            "Python counterpart mechanism, and a proving test. `created_at` stays unread: installer-written, "
+            "read by neither runtime, preserved by every Go configuration write."
         ),
         "summary": {
             "keys": len(data.CONFIG_KEYS),
@@ -1038,8 +1041,10 @@ def build_doc(env: dict, cfg: dict) -> str:
         "`channels.<name>.enabled` 由 `python_only` 变为 `go_partial`：字段按上游形状读取、写入时保留、GET /api/channels 形状不变；Go 以子进程承载渠道（Go stdio 插件，或经内嵌 bridge 运行的 Python `hive.channels` entry point），进程边界差异见 §2.1。",
         "- configuration 残余逐项分类：`channels.<name>.enabled` 为 `go_partial`（Go 按上游字段形状读取并以子进程承载：Go stdio 插件，或由 `entry_point` 显式命名的 Python `hive.channels` 插件经内嵌 bridge 运行；Python 按 section 名自动发现 entry point 的行为未实现，同时进程边界无法完全复刻 in-process ChannelHost：subscribe/set_title 的拒绝只记录日志、未在 configuration.json 出现的已安装 entry point 不列为 off）；"
         "`mcp.enabled`、`mcp.namespace`、`mcp.timeout_seconds`、`mcp.servers` 4 键为已登记的 `go_only` Go 扩展"
-        "（上游 MCP 来自 registry/`.mcp.json`，从不读 configuration.json 的 `mcp` 块），不删除；"
-        "`created_at` 为 `unread`（安装器写入、两侧运行时都不读，不计为读取成功；Go 在配置写入时保留，见测试）。",
+        "（上游 MCP 来自 installed registry / `mcp_registry.json` / `mcp_servers.json`，从不读 configuration.json 的 `mcp` 块），不删除；"
+        "逐键 Go reader anchor、Python 对应机制 anchor 与生效测试见 `contracts/config-support-ledger.json`，"
+        "并由 `internal/envcontract` 的 disposition/evidence 检查机器校验；",
+        "`created_at` 为 `unread`（安装器写入、两侧运行时都不读，不计为读取成功；Go 在配置写入时保留，见测试与 support ledger）。",
         "- 环境变量侧，env-verbatim-port 车道已把 `HIVE_TRACKER_WORKER_TOOL_CALLS`、`HIVE_HISTORY_READ_WORKERS`、"
         "`HIVE_NO_FILE_LOG`、`HIVE_COMPACTION_DEBUG`、`HIVE_ENABLE_LLM_LOGS`、`HIVE_SENTINEL_LOG`、"
         "`HIVE_PLAYBOOK_FAST_GRACE`、`HIVE_AGENT_NAME`（注入）与 6 个 `HIVE_RESOURCE_*` 接进 Go 运行时；"

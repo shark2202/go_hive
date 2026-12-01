@@ -77,11 +77,12 @@ var ledgerStatuses = map[string]bool{
 }
 
 // requiresReason reports whether a status must explain itself. Everything that
-// stops short of a proven Go reader does, and a platform difference is nothing
-// but an explanation: it is the claim that no reader is coming.
+// stops short of a proven Go reader does, a go_extension must justify why the
+// key is a deliberate extension, and an unread key must say who writes it, so
+// an unimplemented or unexplained item is never silent.
 func requiresReason(status string) bool {
 	switch status {
-	case "partial", "unsupported", "platform_diff":
+	case "partial", "unsupported", "platform_diff", "go_extension", "unread":
 		return true
 	}
 	return false
@@ -89,31 +90,33 @@ func requiresReason(status string) bool {
 
 // TestSupportLedgerCoversEveryGap is the anti-silence check: every key the
 // frozen contract calls go_partial or python_only — the two buckets that mean
-// "the Go side does not fully honour this" — must appear in the ledger, and
-// every recommendation the env audit lists must be covered by name.
+// "the Go side does not fully honour this" — must appear in the ledger, every
+// go_only key must be registered as a go_extension, every unread key must be
+// registered as unread, and every recommendation the env audit lists must be
+// covered by name.
 //
 // Parity-exempt: this is a Go-side governance artifact over generated manifests
 // plus a hand-maintained ledger; the Python reference has no equivalent test and
 // nothing here exercises runtime behaviour.
 func TestSupportLedgerCoversEveryGap(t *testing.T) {
 	ledger, root := readLedger(t)
-	entries := map[string]bool{}
+	entries := map[string]string{}
 	for _, key := range ledger.Keys {
-		entries[key.Path] = true
+		entries[key.Path] = key.Status
 		if key.Status == "" || !ledgerStatuses[key.Status] {
 			t.Errorf("key %s has an unknown status %q", key.Path, key.Status)
 		}
 		if requiresReason(key.Status) && strings.TrimSpace(key.Reason) == "" {
 			t.Errorf("key %s is %s without a reason", key.Path, key.Status)
 		}
-		if key.SameAs != "" && !entries[key.SameAs] {
+		if key.SameAs != "" && entries[key.SameAs] == "" {
 			// same_as may point at an entry declared later in the file, so
 			// this is re-checked after the first pass below.
 			continue
 		}
 	}
 	for _, key := range ledger.Keys {
-		if key.SameAs != "" && !entries[key.SameAs] {
+		if key.SameAs != "" && entries[key.SameAs] == "" {
 			t.Errorf("key %s points at unknown same_as %q", key.Path, key.SameAs)
 		}
 	}
@@ -126,15 +129,44 @@ func TestSupportLedgerCoversEveryGap(t *testing.T) {
 	if err := json.Unmarshal(cfgRaw, &cfg); err != nil {
 		t.Fatalf("parse config-keys.json: %v", err)
 	}
+	contractPaths := map[string]bool{}
+	for _, section := range cfg.Sections {
+		for _, key := range section.Keys {
+			contractPaths[key.Path] = true
+		}
+	}
+	for _, key := range ledger.Keys {
+		if !contractPaths[key.Path] {
+			t.Errorf("ledger key %s is not in the frozen config contract; drop the stale entry or add the key", key.Path)
+		}
+	}
 	gaps := 0
 	for _, section := range cfg.Sections {
 		for _, key := range section.Keys {
-			if key.Status != "go_partial" && key.Status != "python_only" {
-				continue
-			}
-			gaps++
-			if !entries[key.Path] {
-				t.Errorf("%s is %s but has no support-ledger entry", key.Path, key.Status)
+			switch key.Status {
+			case "go_partial", "python_only":
+				gaps++
+				if _, ok := entries[key.Path]; !ok {
+					t.Errorf("%s is %s but has no support-ledger entry", key.Path, key.Status)
+				}
+			case "go_only":
+				status, ok := entries[key.Path]
+				if !ok {
+					t.Errorf("%s is go_only (a Go extension) but has no support-ledger entry", key.Path)
+					continue
+				}
+				if status != "go_extension" {
+					t.Errorf("%s is go_only in the config contract but %s in the ledger, want go_extension", key.Path, status)
+				}
+			case "unread":
+				status, ok := entries[key.Path]
+				if !ok {
+					t.Errorf("%s is unread but has no support-ledger entry", key.Path)
+					continue
+				}
+				if status != "unread" {
+					t.Errorf("%s is unread in the config contract but %s in the ledger, want unread", key.Path, status)
+				}
 			}
 		}
 	}
@@ -173,15 +205,32 @@ func TestSupportLedgerCoversEveryGap(t *testing.T) {
 	}
 }
 
-// TestSupportLedgerWiredEntriesResolve checks the "wired" claims: every anchor
-// file must exist and contain the quoted code, and every named test must exist
-// in the Go tree. An entry that claims consumption must point at the code that
-// does the consuming.
+// TestSupportLedgerWiredEntriesResolve checks the evidence claims: every
+// "wired" entry must resolve its anchors and name an existing Go test; a
+// contract key registered as go_extension must do the same and include at
+// least one Go reader anchor; an unread contract key must point at why the key
+// exists and how writes preserve it. An entry that claims consumption must
+// point at the code that does the consuming.
 //
 // Parity-exempt: Go-side governance artifact; see TestSupportLedgerCoversEveryGap.
 func TestSupportLedgerWiredEntriesResolve(t *testing.T) {
 	ledger, root := readLedger(t)
 	tests := collectTestFuncs(t, filepath.Join(root, "go_hive", "go-hive"))
+
+	contractStatus := map[string]string{}
+	cfgRaw, err := os.ReadFile(filepath.Join(root, "go_hive", "contracts", "config-keys.json"))
+	if err != nil {
+		t.Fatalf("read config-keys.json: %v", err)
+	}
+	var cfg configManifest
+	if err := json.Unmarshal(cfgRaw, &cfg); err != nil {
+		t.Fatalf("parse config-keys.json: %v", err)
+	}
+	for _, section := range cfg.Sections {
+		for _, key := range section.Keys {
+			contractStatus[key.Path] = key.Status
+		}
+	}
 
 	type anchorSet = []struct {
 		File     string `json:"file"`
@@ -212,14 +261,15 @@ func TestSupportLedgerWiredEntriesResolve(t *testing.T) {
 		}
 	}
 
-	check := func(label string, status, reason string, anchors anchorSet, names []string) {
+	check := func(label string, status, reason string, anchors anchorSet, names []string, inContract bool) {
 		t.Helper()
-		if status == "wired" {
+		requireEvidence := status == "wired" || (inContract && (status == "go_extension" || status == "unread"))
+		if requireEvidence {
 			if len(anchors) == 0 {
-				t.Errorf("%s is wired without anchors", label)
+				t.Errorf("%s is %s without anchors", label, status)
 			}
 			if len(names) == 0 {
-				t.Errorf("%s is wired without a proving test", label)
+				t.Errorf("%s is %s without a proving test", label, status)
 			}
 		}
 		if requiresReason(status) && strings.TrimSpace(reason) == "" {
@@ -229,6 +279,18 @@ func TestSupportLedgerWiredEntriesResolve(t *testing.T) {
 			// A platform difference is not a gap left open by accident: it
 			// must point at the mechanism that replaces the missing one.
 			t.Errorf("%s is platform_diff without a substitute anchor", label)
+		}
+		if inContract && status == "go_extension" {
+			goAnchor := false
+			for _, anchor := range anchors {
+				if strings.HasPrefix(anchor.File, "go_hive/go-hive/") {
+					goAnchor = true
+					break
+				}
+			}
+			if !goAnchor {
+				t.Errorf("%s is go_extension without a Go reader anchor", label)
+			}
 		}
 		for _, anchor := range anchors {
 			path := filepath.Join(root, filepath.FromSlash(anchor.File))
@@ -250,10 +312,11 @@ func TestSupportLedgerWiredEntriesResolve(t *testing.T) {
 
 	for i, key := range ledger.Keys {
 		anchors, names := resolve(i, key.Anchors, key.Tests)
-		check("key "+key.Path, key.Status, key.Reason, anchors, names)
+		_, inContract := contractStatus[key.Path]
+		check("key "+key.Path, key.Status, key.Reason, anchors, names, inContract)
 	}
 	for _, entry := range ledger.EnvVars {
-		check("env "+strings.Join(entry.Names, ","), entry.Status, entry.Reason, entry.Anchors, entry.Tests)
+		check("env "+strings.Join(entry.Names, ", "), entry.Status, entry.Reason, entry.Anchors, entry.Tests, false)
 	}
 }
 

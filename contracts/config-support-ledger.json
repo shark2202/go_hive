@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_by": "hand-maintained lane ledgers (config-env-align, config-verbatim, then env-config-p0); verified by internal/envcontract",
+  "generated_by": "hand-maintained lane ledgers (config-env-align, config-verbatim, env-config-p0, config-mcp); verified by internal/envcontract",
   "doc": "go_hive/docs/env-config-contract-diff.md",
-  "note": "Every configuration.json key the frozen contract marks go_partial or python_only — plus the environment variables the alignment lanes touched — appears here with a status. wired = the runtime reads it and a Go test proves the value takes effect; partial = some paths are wired, the reason names what is not; unsupported = no runtime consumer, the reason states why; platform_diff = the Python mechanism has no Go counterpart by design, the reason names the Go-side substitute and the evidence anchors point at it; go_extension/unread = the key is Go-only or read by nobody, so no action is owed. internal/envcontract::TestSupportLedgerCoversEveryGap checks that no non-aligned key is missing here, that wired anchors resolve in the tree, and that every wired entry names a test that exists.",
+  "note": "Every configuration.json key the frozen contract marks go_partial or python_only — plus the environment variables the alignment lanes touched — appears here with a status. wired = the runtime reads it and a Go test proves the value takes effect; partial = some paths are wired, the reason names what is not; unsupported = no runtime consumer, the reason states why; platform_diff = the Python mechanism has no Go counterpart by design, the reason names the Go-side substitute and the evidence anchors point at it; go_extension = a Go-only key kept as an operator extension, with a Go reader anchor, the Python counterpart mechanism, a reason, and a proving test; unread = read by nobody, kept only when an installer writes it, with a preservation anchor and a test. internal/envcontract checks that every go_only/unread contract key has a matching ledger disposition, that go_extension/unread reasons and anchors resolve, and that every named test exists.",
   "keys": [
     {
       "path": "queen_llm.<queen_id>.provider",
@@ -452,41 +452,116 @@
     {
       "path": "mcp.enabled",
       "status": "go_extension",
-      "reason": "Go-only mcp block; no upstream counterpart to align with."
+      "reason": "Go-only operator pin, kept as an extension: Python has no configuration.json mcp-block reader — it configures MCP through the installed registry ($HIVE_HOME/mcp_registry/installed.json) and per-agent mcp_registry.json / mcp_servers.json, so there is no upstream key to align with. Missing block = enabled (registry-only behaviour); false skips every registry and file server for this serve process. The Python counterpart anchor points at the registry file reader.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/cli/mcp_config.go",
+          "contains": "json:\"enabled\""
+        },
+        {
+          "file": "go_hive/go-hive/internal/cli/mcp_loader.go",
+          "contains": "if !settings.Enabled {"
+        },
+        {
+          "file": "core/framework/loader/mcp_registry.py",
+          "contains": "registry_json_path = agent_path / \"mcp_registry.json\""
+        }
+      ],
+      "tests": [
+        "TestReadMCPFileSettings",
+        "TestMCPRuntimeReloadReachesNewCatalogues"
+      ]
     },
     {
       "path": "mcp.namespace",
       "status": "go_extension",
-      "reason": "Go-only mcp block; no upstream counterpart."
+      "reason": "Go-only naming switch, kept as an extension: Python's registry registers MCP tools under the bare mcp_tool.name and has no namespace knob, so the empty default matches Python exactly; a non-empty value opts into the Go-only prefixed <namespace>__<server>__<tool> form. The Python anchor points at the bare-name registration.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/cli/mcp_config.go",
+          "contains": "json:\"namespace\""
+        },
+        {
+          "file": "go_hive/go-hive/internal/cli/mcp_loader.go",
+          "contains": "ToolNamespace:         namespace,"
+        },
+        {
+          "file": "core/framework/loader/tool_registry.py",
+          "contains": "\"name\": mcp_tool.name,"
+        }
+      ],
+      "tests": [
+        "TestMCPNamespaceDefaultsToBare",
+        "TestMCPRuntimePrefixModeWhenConfigured"
+      ]
     },
     {
       "path": "mcp.timeout_seconds",
       "status": "go_extension",
-      "reason": "Go-only key: env > file > 240s default, pinned by TestMCPCallResultTimeoutPrecedence. Python has no mcp block in configuration.json, so there is no upstream side to compare against.",
+      "reason": "Go-only file fallback, kept as an extension: Python exposes only the HIVE_MCP_CALL_RESULT_TIMEOUT env var (read once at import) and has no configuration.json timeout key. Go resolves env > file > 240s default, matching the general configuration rule; the reversal from file > env is fixed and pinned by TestMCPCallResultTimeoutPrecedence. The Python anchor points at the only upstream timeout knob.",
       "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/cli/mcp_config.go",
+          "contains": "json:\"timeout_seconds\""
+        },
+        {
+          "file": "go_hive/go-hive/internal/cli/mcp_loader.go",
+          "contains": "tools.SetMCPCallResultTimeout(*settings.Timeout)"
+        },
         {
           "file": "go_hive/go-hive/internal/tools/mcp_client.go",
           "contains": "func MCPCallResultTimeout() time.Duration {"
+        },
+        {
+          "file": "core/framework/loader/mcp_client.py",
+          "contains": "HIVE_MCP_CALL_RESULT_TIMEOUT"
         }
       ],
       "tests": [
-        "TestMCPCallResultTimeoutPrecedence"
+        "TestMCPCallResultTimeoutPrecedence",
+        "TestReadMCPFileSettings"
       ]
     },
     {
       "path": "mcp.servers",
       "status": "go_extension",
-      "reason": "Go-only mcp block; no upstream counterpart."
-    },
-    {
-      "path": "network_scanners",
-      "status": "go_extension",
-      "reason": "Go-only operator switch for the four network-probing tools."
+      "reason": "Go-only operator-level server pin, kept as an extension: Python selects servers from the installed registry and per-agent mcp_registry.json / mcp_servers.json rather than configuration.json. Go accepts both list and map shapes; a same-named registry entry is replaced and enabled:false removes it from the load set, while the registry remains the default source.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/cli/mcp_config.go",
+          "contains": "json:\"servers\""
+        },
+        {
+          "file": "go_hive/go-hive/internal/cli/mcp_loader.go",
+          "contains": "specs := configuredMCPServers(m.home, settings)"
+        },
+        {
+          "file": "core/framework/loader/mcp_registry.py",
+          "contains": "registry_json_path = agent_path / \"mcp_registry.json\""
+        }
+      ],
+      "tests": [
+        "TestConfiguredMCPServersReadsRegistry",
+        "TestReadMCPFileSettings"
+      ]
     },
     {
       "path": "created_at",
       "status": "unread",
-      "reason": "Written by the installers and read by neither runtime; documented example only."
+      "reason": "Written once by the installers (quickstart.sh/quickstart.ps1) as install metadata; no runtime on either side reads it, so it is never counted as a read. Go preserves it because configuration writes mutate the parsed map instead of rebuilding it, which the named test pins.",
+      "anchors": [
+        {
+          "file": "quickstart.sh",
+          "contains": "config[\"created_at\"] = created_at"
+        },
+        {
+          "file": "go_hive/go-hive/internal/server/config_features.go",
+          "contains": "func MutateHiveConfig(home hivehome.Home, mutate func(map[string]any) bool) error {"
+        }
+      ],
+      "tests": [
+        "TestConfigWritesPreserveChannelsAndCreatedAt"
+      ]
     }
   ],
   "env_vars": [

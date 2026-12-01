@@ -86,7 +86,7 @@
           "path": "go_hive/contracts/api-routes.json",
           "kind": "contract",
           "selector": "summary",
-          "sha256": "3348c65b65f9050ad4fe8afecc555c61d51f42de86a60f7295a9d99c09c45eb3",
+          "sha256": "9c79d04f19a30d7f8ba84a337fc542e0a4648a7428908c0422122a0eae2666e9",
           "bytes": 136298
         },
         {
@@ -267,22 +267,22 @@
           "path": "go_hive/contracts/config-keys.json",
           "kind": "contract",
           "selector": "summary",
-          "sha256": "eeec1c83e8aa2cab4968c16e295a41d9653710d524925d117e3a1f00b746461f",
-          "bytes": 148929
+          "sha256": "791dcdd223a3ab33bcb04f3d219240a8fe964be6b49e8a456186de189eba42e2",
+          "bytes": 151450
         },
         {
           "path": "go_hive/docs/env-config-contract-diff.md",
           "kind": "report",
           "selector": null,
-          "sha256": "8cba0419fed3bee0efeb5efb09b596dde3a5d80854a3dee8fff0070981e8c0cf",
-          "bytes": 80095
+          "sha256": "7467425b6132449d154b7e3fd5abb083cf90be631dc0c9151642df42ed8386cb",
+          "bytes": 83313
         },
         {
           "path": "go_hive/docs/configuration.html",
           "kind": "doc",
           "selector": null,
-          "sha256": "539af012fe89b6cd857c627137e4f4a2af220727dad784277e267ff25ddc68b4",
-          "bytes": 104852
+          "sha256": "9d8c068981ad961ac6434e8283cd70f621f65adcf55f7585e15b9e8fa1b879ca",
+          "bytes": 106428
         }
       ],
       "exceptions": [
@@ -330,8 +330,8 @@
           "path": "go_hive/docs/env-config-contract-diff.md",
           "kind": "report",
           "selector": null,
-          "sha256": "8cba0419fed3bee0efeb5efb09b596dde3a5d80854a3dee8fff0070981e8c0cf",
-          "bytes": 80095
+          "sha256": "7467425b6132449d154b7e3fd5abb083cf90be631dc0c9151642df42ed8386cb",
+          "bytes": 83313
         }
       ],
       "exceptions": [
@@ -601,7 +601,7 @@
     {
       "id": "artifact:go_hive/contracts/api-routes.json",
       "path": "go_hive/contracts/api-routes.json",
-      "sha256": "3348c65b65f9050ad4fe8afecc555c61d51f42de86a60f7295a9d99c09c45eb3",
+      "sha256": "9c79d04f19a30d7f8ba84a337fc542e0a4648a7428908c0422122a0eae2666e9",
       "bytes": 136298
     },
     {
@@ -613,8 +613,8 @@
     {
       "id": "artifact:go_hive/contracts/config-keys.json",
       "path": "go_hive/contracts/config-keys.json",
-      "sha256": "eeec1c83e8aa2cab4968c16e295a41d9653710d524925d117e3a1f00b746461f",
-      "bytes": 148929
+      "sha256": "791dcdd223a3ab33bcb04f3d219240a8fe964be6b49e8a456186de189eba42e2",
+      "bytes": 151450
     },
     {
       "id": "artifact:go_hive/contracts/env-vars.json",
@@ -643,8 +643,8 @@
     {
       "id": "artifact:go_hive/docs/configuration.html",
       "path": "go_hive/docs/configuration.html",
-      "sha256": "539af012fe89b6cd857c627137e4f4a2af220727dad784277e267ff25ddc68b4",
-      "bytes": 104852
+      "sha256": "9d8c068981ad961ac6434e8283cd70f621f65adcf55f7585e15b9e8fa1b879ca",
+      "bytes": 106428
     },
     {
       "id": "artifact:go_hive/docs/coverage-registry.json",
@@ -655,8 +655,8 @@
     {
       "id": "artifact:go_hive/docs/env-config-contract-diff.md",
       "path": "go_hive/docs/env-config-contract-diff.md",
-      "sha256": "8cba0419fed3bee0efeb5efb09b596dde3a5d80854a3dee8fff0070981e8c0cf",
-      "bytes": 80095
+      "sha256": "7467425b6132449d154b7e3fd5abb083cf90be631dc0c9151642df42ed8386cb",
+      "bytes": 83313
     },
     {
       "id": "artifact:go_hive/docs/env-parse-differential-20261202.md",
