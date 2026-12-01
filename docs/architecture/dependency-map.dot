@@ -1,5 +1,5 @@
 // go_hive 分层依赖图（生成物，勿手改）
-// 源：architecture/model.yaml + go list -json ./... · commit 6a5b43985ac8
+// 源：architecture/model.yaml + go list -json ./... · commit 67bb7d3b212a
 // 箭头 A -> B 读作 A imports B。
 digraph go_hive {
   graph [rankdir=LR, fontname="Helvetica", nodesep=0.28, ranksep=0.9, splines=true];
@@ -55,6 +55,7 @@ digraph go_hive {
     "internal/server/routescolonytools" [fillcolor="white", color="#15803d"];
     "internal/server/routescredentials" [fillcolor="white", color="#15803d"];
     "internal/server/routeseventshistory" [fillcolor="white", color="#15803d"];
+    "internal/server/routesexecution" [fillcolor="white", color="#15803d"];
     "internal/server/routesmcp" [fillcolor="white", color="#15803d"];
     "internal/server/routesmodels" [fillcolor="white", color="#15803d"];
     "internal/server/routesqueens" [fillcolor="white", color="#15803d"];
@@ -406,6 +407,7 @@ digraph go_hive {
   "internal/server" -> "internal/server/routescolonytools";
   "internal/server" -> "internal/server/routescredentials";
   "internal/server" -> "internal/server/routeseventshistory";
+  "internal/server" -> "internal/server/routesexecution";
   "internal/server" -> "internal/server/routesmcp";
   "internal/server" -> "internal/server/routesmodels";
   "internal/server" -> "internal/server/routesqueens";
@@ -449,6 +451,12 @@ digraph go_hive {
   "internal/server/routescredentials" -> "internal/soul";
   "internal/server/routeseventshistory" -> "internal/hivehome";
   "internal/server/routeseventshistory" -> "internal/server/routeutil";
+  "internal/server/routesexecution" -> "internal/agentloop";
+  "internal/server/routesexecution" -> "internal/eventbus";
+  "internal/server/routesexecution" -> "internal/hivehome";
+  "internal/server/routesexecution" -> "internal/llm";
+  "internal/server/routesexecution" -> "internal/server/routeutil";
+  "internal/server/routesexecution" -> "internal/session";
   "internal/server/routesmcp" -> "internal/hivehome";
   "internal/server/routesmcp" -> "internal/mcpregistry";
   "internal/server/routesmcp" -> "internal/server/routeutil";

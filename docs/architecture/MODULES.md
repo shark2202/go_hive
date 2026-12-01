@@ -1,6 +1,6 @@
 # 模块清单（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `6a5b43985ac8`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `67bb7d3b212a`
 > 修改分层或职责请改 `architecture/model.yaml`，不要编辑本文件。
 
 ## 分层统计
@@ -10,14 +10,14 @@
 | 入口层（`entry`） | 5 | 进程入口，只做 argv 解析与退出码转换，不含业务逻辑。 |
 | 测试与评测装置（`harness`） | 13 | 不随发布物交付的测试装置：e2e 确定性假上游、契约对照工具与发布脚本测试；只被测试与内部评测入口引用。 |
 | 装配层（`assembly`） | 7 | 组合根：读配置、构造 home / 工具注册表 / MCP runtime / 会话与 colony 运行时，再把命令路由到下游。 |
-| 传输层（`transport`） | 16 | HTTP + SSE 边界：路由、会话查找、请求校验、事件镜像；不含 agent 决策。 |
+| 传输层（`transport`） | 17 | HTTP + SSE 边界：路由、会话查找、请求校验、事件镜像；不含 agent 决策。 |
 | 编排层（`orchestration`） | 14 | Queen / Colony / Worker 的生命周期与协调：派发、报告、计划、账本、触发器、看护。 |
 | 执行原语层（`runtime`） | 2 | 唯一的执行原语 AgentLoop：一次 turn 内的模型调用、工具批处理、压缩、预算与停泊。 |
 | 能力层（`capability`） | 39 | 可被循环调用的能力：工具、集成、LLM 传输、记忆、技能、soul、凭据、出站消息。 |
 | 基础层（`foundation`） | 17 | 无业务语义的底座：事件总线、文件存储、schema、原子写、目录布局、限速、质量门禁。 |
 | 未映射层（`unmapped`） | 5 | 生成器为 model.yaml 尚未登记的包临时创建的层；补齐后应消失。 |
 
-共 118 个包、383 条包间 import 边。
+共 119 个包、390 条包间 import 边。
 
 ## 模块表
 
@@ -49,7 +49,7 @@
 | `internal/cli/colonyfork` | assembly | Colony fork 命令族：DM fork 的会话复制/compaction/seed_conversation 与 colony-phase lean handoff 的 sibling colony 创建；通过 Deps 注入生命周期锁、runtime/session 工厂与布局助手，不依赖 internal/cli。 | 14 | 1 |  |
 | `internal/cli/toolcatalog` | assembly | CLI 工具目录投影：task/search 工具、flat surface、Tool Library 与 lifecycle 行；不依赖 internal/cli 的运行时装配。 | 10 | 1 |  |
 | `internal/runtimehealth` | transport | 进程与宿主机资源健康快照，供 /api/health/resources 使用。 | 0 | 1 |  |
-| `internal/server` | transport | HTTP/SSE 传输层：路由注册、会话管理、ChatRuntime 的 turn 队列、colony/tracker/sentinel 适配器与事件桥。 | 51 | 6 |  |
+| `internal/server` | transport | HTTP/SSE 传输层：路由注册、会话管理、ChatRuntime 的 turn 队列、colony/tracker/sentinel 适配器与事件桥。 | 52 | 6 |  |
 | `internal/server/routesagents` | transport | Agent 路由子包：discover、delete、metadata 更新与 check-agent；通过回调注入 session 与凭据校验，不依赖父 server 包。 | 3 | 1 |  |
 | `internal/server/routesapp` | transport | App-extra HTTP 路由子包：资源健康、browser status/stream 与 tab reveal；通过 Deps 注入资源快照，不依赖父 server 包。 | 2 | 1 |  |
 | `internal/server/routesbrowser` | transport | Browser panel HTTP 路由子包：contexts/tabs/close 三端点；通过 Deps 注入 bridge URL 与 client，不依赖父 server 包。 | 1 | 1 |  |
@@ -58,11 +58,12 @@
 | `internal/server/routescolonytools` | transport | Colony Tool Library 路由子包：colonies/tools-index 索引、per-colony 工具目录读取与 enabled_mcp_tools PATCH（tools.json sidecar 写入与 legacy metadata 字段迁移）；通过 Deps 注入 home、live session 投影与事件广播回调，不依赖父 server 包。 | 3 | 1 |  |
 | `internal/server/routescredentials` | transport | Credential 与 Queen Soul 路由子包：/api/credentials CRUD、specs、oauth-status、resync、validate-key、session credential-form 提交，以及 /api/queen/{queen_id}/soul 的读取、编辑、提案决定、回滚与反思；通过 Deps 注入 credential store、specs/accounts 投影、live session 与 soul 反思回调，不依赖父 server 包。 | 8 | 1 |  |
 | `internal/server/routeseventshistory` | transport | Session events-history 路由子包：GET /api/sessions/{session_id}/events/history 的 JSONL 尾部分页、总行数扫描与大事件截断；通过 Deps 注入 home、queen 会话目录查找与共享历史读池，不依赖父 server 包。 | 2 | 1 |  |
+| `internal/server/routesexecution` | transport | Session execution 路由子包：queen-context、record-message、cancel-queen、presence、mark-colony-spawned 与 compact-and-fork 的对话/事件落盘、colony spawn 锁与 LLM compaction；通过 Deps 注入 home、live session 投影、复活/创建回调与会话目录查找，不依赖父 server 包。 | 6 | 1 |  |
 | `internal/server/routesmcp` | transport | MCP 注册表路由子包：/api/mcp/servers 的 list/add/delete、enable/disable、health、mode 与 reload；通过 Deps 注入 home 与注册表工厂，连接状态从 tools loader 快照合并，不依赖父 server 包。 | 4 | 1 |  |
 | `internal/server/routesmodels` | transport | Models 页路由子包：/api/models/overview、slot 读写删与 model endpoint 注册表（models 列表、add/move/delete）；通过 Deps 注入 live session 投影、配置写入与 section 重建回调，不依赖父 server 包。 | 6 | 1 |  |
 | `internal/server/routesqueens` | transport | Queen 档案路由子包：profiles/create/remove/restore、profile/persona/llm/overview 与 initialize-preferences；通过 Deps 回调注入 live session、配置写入与身份刷新，不依赖父 server 包。 | 5 | 1 |  |
 | `internal/server/routesskills` | transport | Skills 路由子包：per-queen 技能 CRUD/body/rename/reload、聚合技能库、上传与安装审批；通过 Deps 回调注入 live session，不依赖父 server 包。 | 4 | 1 |  |
-| `internal/server/routeutil` | transport | HTTP/JSON 路由共享原语：JSON 写入、请求体解码、Python truthy/int 兼容、provider 凭据/环境变量与订阅表，以及内部错误响应。 | 1 | 13 |  |
+| `internal/server/routeutil` | transport | HTTP/JSON 路由共享原语：JSON 写入、请求体解码、Python truthy/int 兼容、provider 凭据/环境变量与订阅表，以及内部错误响应。 | 1 | 14 |  |
 | `internal/server/uiembed` | transport | embed_ui 构建标签下的前端静态资源；未带标签时返回空，让服务端回退到磁盘目录。 | 0 | 1 |  |
 | `internal/agents` | orchestration | Agent 规格与发现：读取 agents 目录、worker 元数据与能力描述。 | 2 | 5 |  |
 | `internal/claudecode` | orchestration | Claude Code queen 运行时：会话记录与收件箱、claude -p 回合、转录读取与进程树管理。 | 3 | 1 |  |
@@ -73,12 +74,12 @@
 | `internal/queen` | orchestration | Queen 档案与身份定义（queen_profiles 的 Go 移植）。 | 1 | 8 |  |
 | `internal/queenmail` | orchestration | Queen 之间的信件引擎：信件存储、待投递队列、queens/mail.jsonl 审计日志与 hive MCP stdio 面。 | 3 | 3 |  |
 | `internal/sentinel` | orchestration | Queen 停泊期的自治监督：nudge / escalate 判定、升级投递、入站回复路由与恢复。 | 6 | 2 |  |
-| `internal/session` | orchestration | 会话记录与磁盘布局：状态、transcript、游标、fork 与冷恢复。 | 3 | 7 |  |
+| `internal/session` | orchestration | 会话记录与磁盘布局：状态、transcript、游标、fork 与冷恢复。 | 3 | 8 |  |
 | `internal/sessionreport` | orchestration | 会话报告打包（report-bundle）：把会话、worker 与证据汇总成一份可交付摘要。 | 0 | 1 |  |
 | `internal/tasks` | orchestration | 任务计划存储：tasks.json 的增删改查、归档与提醒状态。 | 4 | 6 |  |
 | `internal/tracker` | orchestration | 共享结果账本：SQLite(WAL) tracker.db 的表注册、行写入与查询。 | 3 | 7 |  |
 | `internal/triggers` | orchestration | 触发器定义、cron 解析与 triggers.json 持久化。 | 1 | 2 |  |
-| `internal/agentloop` | runtime | 唯一执行原语：一轮内的 LLM 调用、工具批处理与并发、压缩、预算/宽限、judge、提醒注入与停泊原因。 | 12 | 11 |  |
+| `internal/agentloop` | runtime | 唯一执行原语：一轮内的 LLM 调用、工具批处理与并发、压缩、预算/宽限、judge、提醒注入与停泊原因。 | 12 | 12 |  |
 | `internal/llmjudge` | runtime | 基于 LLM 的判定器适配：把成功标准与升级判定包装成可注入的 Judge。 | 1 | 2 |  |
 | `internal/astanalyze` | capability | 只读仓库 AST 分析核心（ast_analyze）：逐文件事实、unit/import 图、wave、风险与有界报告；属 post-1.0 Go-only 扩展。 | 1 | 1 |  |
 | `internal/attachments` | capability | 会话附件存取（上传、下载、类型与大小校验）。 | 0 | 2 |  |
@@ -86,7 +87,7 @@
 | `internal/credentials` | capability | 凭证规格与加密存储、OAuth 状态与表单校验。 | 2 | 11 |  |
 | `internal/globaldb` | capability | 全局数据表（CRM / global data）的 SQLite 访问。 | 0 | 3 |  |
 | `internal/hiveconf` | capability | 全局 configuration.json 的类型严格读取（与 Python 参考同规则），供装配与编排层取配置。 | 2 | 8 |  |
-| `internal/llm` | capability | LLM 传输：provider 选择、Anthropic/OpenAI 协议、流式事件、模型目录与出站限速门。 | 3 | 24 |  |
+| `internal/llm` | capability | LLM 传输：provider 选择、Anthropic/OpenAI 协议、流式事件、模型目录与出站限速门。 | 3 | 25 |  |
 | `internal/maintenance` | capability | Janitor：孤儿会话、缓存、工件与事件日志的清理规则与报告。 | 3 | 2 |  |
 | `internal/mcpregistry` | capability | MCP 服务器注册表 CLI 后端：索引、安装/启用、健康检查与清单渲染。 | 6 | 3 |  |
 | `internal/mcpregistry/nativecli` | capability | mcp2cli 3.8.0 的 Go 子集实现：MCP 服务器注册表 native CLI 后端。 | 2 | 2 |  |
@@ -122,9 +123,9 @@
 | `internal/arghelp` | foundation | argparse HelpFormatter 的 Go 移植：usage 折行、选项列宽、choices 与 section 渲染，供 CLI/MCP 帮助共用。 | 0 | 2 |  |
 | `internal/atomicfs` | foundation | 原子文件写入与目录替换，避免半写状态。 | 0 | 19 |  |
 | `internal/envcontract` | foundation | 环境变量 / configuration.json 冻结契约的只读守卫（报告模式）。 | 0 | 0 |  |
-| `internal/eventbus` | foundation | 进程内事件总线：AgentEvent、订阅分发、SSE 事件源与事件日志。 | 0 | 9 |  |
+| `internal/eventbus` | foundation | 进程内事件总线：AgentEvent、订阅分发、SSE 事件源与事件日志。 | 0 | 10 |  |
 | `internal/hiveclock` | foundation | 可注入时钟：供基准与测试冻结对外可见时间。 | 0 | 3 |  |
-| `internal/hivehome` | foundation | ~/.hive 目录布局解析与 ensure（queens/colonies/memories/credentials/...）。 | 0 | 36 |  |
+| `internal/hivehome` | foundation | ~/.hive 目录布局解析与 ensure（queens/colonies/memories/credentials/...）。 | 0 | 37 |  |
 | `internal/logging` | foundation | serve 路径共享的进程日志 sink（时间戳前缀、目标选择）。 | 1 | 2 |  |
 | `internal/netguard` | foundation | 出站 URL/IP 安全策略：拒绝回环、私网、链路本地、CGNAT、ULA 与 metadata 地址，并在拨号时校验解析 IP。 | 0 | 1 |  |
 | `internal/platform` | foundation | 平台差异：路径、进程与 shell 选择。 | 0 | 2 |  |
@@ -160,4 +161,4 @@
 
 ---
 
-共 118 个包；层的定义与业务能力对照见 `docs/architecture/README.md` 与 `docs/architecture/capability-tech-crosswalk.md`。
+共 119 个包；层的定义与业务能力对照见 `docs/architecture/README.md` 与 `docs/architecture/capability-tech-crosswalk.md`。

@@ -155,6 +155,10 @@ packages:
     layer: transport
     responsibility: "Session events-history 路由子包：GET /api/sessions/{session_id}/events/history 的 JSONL 尾部分页、总行数扫描与大事件截断；通过 Deps 注入 home、queen 会话目录查找与共享历史读池，不依赖父 server 包。"
     stability: stable
+  - package: internal/server/routesexecution
+    layer: transport
+    responsibility: "Session execution 路由子包：queen-context、record-message、cancel-queen、presence、mark-colony-spawned 与 compact-and-fork 的对话/事件落盘、colony spawn 锁与 LLM compaction；通过 Deps 注入 home、live session 投影、复活/创建回调与会话目录查找，不依赖父 server 包。"
+    stability: stable
   - package: internal/server/routesqueens
     layer: transport
     responsibility: "Queen 档案路由子包：profiles/create/remove/restore、profile/persona/llm/overview 与 initialize-preferences；通过 Deps 回调注入 live session、配置写入与身份刷新，不依赖父 server 包。"

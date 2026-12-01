@@ -20,8 +20,8 @@
       {
         "id": "artifact:function-parity",
         "path": "go_hive/docs/function-parity-matrix.json",
-        "sha256": "c5cc741edb222aae42ec730a7929596574d4fe189a3f6c44a5df1608347b8f56",
-        "bytes": 6036850
+        "sha256": "ca28fb91b7ab78145f89306c2b2a038db426a34b3a6c3d68d73e9edeeaeb7cfe",
+        "bytes": 6048845
       },
       {
         "id": "artifact:c12-module-inventory",
@@ -32,8 +32,8 @@
       {
         "id": "artifact:api-routes",
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "56a50e5dc4b02d135603539a830667f07bc9f36b7269d40ae1c83b619295f7e3",
-        "bytes": 136196
+        "sha256": "3348c65b65f9050ad4fe8afecc555c61d51f42de86a60f7295a9d99c09c45eb3",
+        "bytes": 136298
       },
       {
         "id": "artifact:cli-surface",
@@ -87,11 +87,11 @@
     "package_parity_baseline": "00eeecc8",
     "function_matrix_totals": {
       "python_functions": 3501,
-      "go_functions": 11158,
+      "go_functions": 11175,
       "python_matched": 2034,
-      "go_matched": 2098,
+      "go_matched": 2099,
       "python_only": 1467,
-      "go_only": 9060,
+      "go_only": 9076,
       "python_coverage_pct": 58.1,
       "go_coverage_pct": 18.8,
       "python_parse_errors": 0
@@ -105,9 +105,9 @@
     "go_files": 1085,
     "go_loc": 296190,
     "python_functions": 3501,
-    "go_functions": 11158,
+    "go_functions": 11175,
     "python_ast_matched": 2034,
-    "go_ast_matched": 2098,
+    "go_ast_matched": 2099,
     "python_ast_coverage_pct": 58.1,
     "go_ast_coverage_pct": 18.8,
     "c12_total": 273,
@@ -3228,10 +3228,10 @@
         "go_parity_refs": 925,
         "go_test_funcs": 1349,
         "python_functions": 702,
-        "go_functions": 2092,
+        "go_functions": 2109,
         "python_ast_matched": 497,
         "python_ast_coverage_pct": 70.8,
-        "go_ast_coverage_pct": 26.6,
+        "go_ast_coverage_pct": 26.5,
         "python_annotation_matches": 308,
         "python_name_matches": 189
       },
@@ -5037,8 +5037,8 @@
       "id": "artifact:function-parity",
       "kind": "artifact",
       "path": "go_hive/docs/function-parity-matrix.json",
-      "sha256": "c5cc741edb222aae42ec730a7929596574d4fe189a3f6c44a5df1608347b8f56",
-      "bytes": 6036850
+      "sha256": "ca28fb91b7ab78145f89306c2b2a038db426a34b3a6c3d68d73e9edeeaeb7cfe",
+      "bytes": 6048845
     },
     {
       "id": "artifact:c12-module-inventory",
@@ -5051,8 +5051,8 @@
       "id": "artifact:api-routes",
       "kind": "artifact",
       "path": "go_hive/contracts/api-routes.json",
-      "sha256": "56a50e5dc4b02d135603539a830667f07bc9f36b7269d40ae1c83b619295f7e3",
-      "bytes": 136196
+      "sha256": "3348c65b65f9050ad4fe8afecc555c61d51f42de86a60f7295a9d99c09c45eb3",
+      "bytes": 136298
     },
     {
       "id": "artifact:cli-surface",

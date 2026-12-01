@@ -1,6 +1,6 @@
 # 接口与契约（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `6a5b43985ac8`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `67bb7d3b212a`
 > 契约是模块之间「靠什么约束交互」的清单：谁提供、谁消费、定义在哪、保证什么、失败怎么表现、变更属于加法还是破坏、由什么机制强制。
 > `providers` / `consumers` 里的 `ext:` 前缀表示外部消费面（前端、运维、MCP server、外部调用方），不是仓库内的包。
 
@@ -614,24 +614,24 @@
 | DELETE | `/api/sessions/{session_id}` | `handleStopSession` | `internal/server/routes_sessions.go:93` |
 | GET | `/api/sessions/{session_id}` | `handleGetLiveSession` | `internal/server/routes_sessions.go:90` |
 | GET | `/api/sessions/{session_id}/attachment/{filename}` | `handleSessionAttachment` | `internal/server/routes_sessions.go:105` |
-| POST | `/api/sessions/{session_id}/cancel-queen` | `handleCancelQueen` | `internal/server/routes_execution.go:55` |
+| POST | `/api/sessions/{session_id}/cancel-queen` | `handleCancelQueen` | `internal/server/routesexecution/routes_execution.go:118` |
 | POST | `/api/sessions/{session_id}/chat` | `handleSessionChat` | `internal/server/chat_routes.go:67` |
 | DELETE | `/api/sessions/{session_id}/colony` | `handleDeleteSessionColony` | `internal/server/routes_sessions.go:74` |
 | POST | `/api/sessions/{session_id}/colony` | `handleLoadColony` | `internal/server/routes_sessions.go:129` |
 | POST | `/api/sessions/{session_id}/colony/resolve_missed` | `handleResolveMissedTriggers` | `internal/server/routes_sessions.go:135` |
 | GET | `/api/sessions/{session_id}/colony/skills` | `handleListColonySkills` | `internal/server/routes_colony_workers.go:660` |
 | GET | `/api/sessions/{session_id}/colony/tools` | `handleListColonyTools` | `internal/server/routes_colony_workers.go:663` |
-| POST | `/api/sessions/{session_id}/compact-and-fork` | `handleCompactAndFork` | `internal/server/routes_execution.go:64` |
+| POST | `/api/sessions/{session_id}/compact-and-fork` | `handleCompactAndFork` | `internal/server/routesexecution/routes_execution.go:127` |
 | POST | `/api/sessions/{session_id}/credential-form` | `routes.handleCredentialForm` | `internal/server/routescredentials/routes_credentials.go:118` |
 | POST | `/api/sessions/{session_id}/dismiss-colony-pivot` | `handleDismissColonyPivot` | `internal/server/routes_sessions.go:132` |
 | GET | `/api/sessions/{session_id}/events` | `handleSessionEventsStream` | `internal/server/chat_routes.go:70` |
 | GET | `/api/sessions/{session_id}/events/history` | `handleSessionEventsHistory` | `internal/server/routeseventshistory/routes_events_history.go:71` |
 | POST | `/api/sessions/{session_id}/fork` | `handleForkSession` | `internal/server/routes_sessions.go:144` |
 | GET | `/api/sessions/{session_id}/live_tools` | `handleSessionLiveTools` | `internal/server/routes_sessions.go:96` |
-| POST | `/api/sessions/{session_id}/mark-colony-spawned` | `handleMarkColonySpawned` | `internal/server/routes_execution.go:61` |
-| POST | `/api/sessions/{session_id}/presence` | `handleSessionPresence` | `internal/server/routes_execution.go:58` |
-| POST | `/api/sessions/{session_id}/queen-context` | `handleQueenContext` | `internal/server/routes_execution.go:49` |
-| POST | `/api/sessions/{session_id}/record-message` | `handleRecordUserMessage` | `internal/server/routes_execution.go:52` |
+| POST | `/api/sessions/{session_id}/mark-colony-spawned` | `handleMarkColonySpawned` | `internal/server/routesexecution/routes_execution.go:124` |
+| POST | `/api/sessions/{session_id}/presence` | `handleSessionPresence` | `internal/server/routesexecution/routes_execution.go:121` |
+| POST | `/api/sessions/{session_id}/queen-context` | `handleQueenContext` | `internal/server/routesexecution/routes_execution.go:112` |
+| POST | `/api/sessions/{session_id}/record-message` | `handleRecordUserMessage` | `internal/server/routesexecution/routes_execution.go:115` |
 | DELETE | `/api/sessions/{session_id}/reminders` | `handleDismissSessionReminders` | `internal/server/routes_reminders.go:361` |
 | GET | `/api/sessions/{session_id}/reminders` | `handleGetSessionReminders` | `internal/server/routes_reminders.go:358` |
 | POST | `/api/sessions/{session_id}/report-bundle` | `handleReportSessionBundle` | `internal/server/routes_sessions.go:150` |

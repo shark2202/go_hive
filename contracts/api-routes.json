@@ -1,12 +1,12 @@
 {
   "schema": "hive-api-routes/1",
   "description": "Frozen HTTP route tables. The contract reference is the Python hive checkout (reference=python@<commit>); go_hive is the target being aligned (target=go_hive@<commit>). Static extraction; path parameters are compared by shape, original spelling preserved.",
-  "reference_id": "python@66bb68dd19fa8cbff41fbefb0582eb5f158bcbc7",
-  "target_id": "go_hive@66bb68dd19fa8cbff41fbefb0582eb5f158bcbc7",
+  "reference_id": "python@d90c4f9dd7192857775db63f8f063ef87feaf984",
+  "target_id": "go_hive@d90c4f9dd7192857775db63f8f063ef87feaf984",
   "reference": {
     "implementation": "python",
     "version": "1.0.15",
-    "commit": "66bb68dd19fa8cbff41fbefb0582eb5f158bcbc7",
+    "commit": "d90c4f9dd7192857775db63f8f063ef87feaf984",
     "last_core_commit": "1b6a54350ebf2215648eefb0279669e85b5f2069",
     "last_tools_commit": "72eb6d7bb9f833ac221ed17ad6c334f5944d89bb",
     "source_root": "core/framework/server"
@@ -14,13 +14,13 @@
   "target": {
     "implementation": "go_hive",
     "version": "1.0.27-go.1",
-    "commit": "66bb68dd19fa8cbff41fbefb0582eb5f158bcbc7",
+    "commit": "d90c4f9dd7192857775db63f8f063ef87feaf984",
     "source_root": "go_hive/go-hive/internal/server"
   },
-  "generated_at": "2026-12-01T19:06:43+08:00",
+  "generated_at": "2026-12-01T22:18:10+08:00",
   "python": {
     "version": "1.0.15",
-    "commit": "66bb68dd19fa8cbff41fbefb0582eb5f158bcbc7",
+    "commit": "d90c4f9dd7192857775db63f8f063ef87feaf984",
     "source_root": "core/framework/server",
     "route_count": 222,
     "routes": [
@@ -1807,7 +1807,7 @@
   },
   "go": {
     "version": "1.0.27-go.1",
-    "commit": "66bb68dd19fa8cbff41fbefb0582eb5f158bcbc7",
+    "commit": "d90c4f9dd7192857775db63f8f063ef87feaf984",
     "source_root": "go_hive/go-hive/internal/server",
     "route_count": 226,
     "routes": [
@@ -3228,7 +3228,7 @@
         "path": "/api/sessions/{session_id}/cancel-queen",
         "path_shape": "/api/sessions/{}/cancel-queen",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_execution.go:55",
+        "source": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go:118",
         "kind": "api"
       },
       {
@@ -3284,7 +3284,7 @@
         "path": "/api/sessions/{session_id}/compact-and-fork",
         "path_shape": "/api/sessions/{}/compact-and-fork",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_execution.go:64",
+        "source": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go:127",
         "kind": "api"
       },
       {
@@ -3340,7 +3340,7 @@
         "path": "/api/sessions/{session_id}/mark-colony-spawned",
         "path_shape": "/api/sessions/{}/mark-colony-spawned",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_execution.go:61",
+        "source": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go:124",
         "kind": "api"
       },
       {
@@ -3348,7 +3348,7 @@
         "path": "/api/sessions/{session_id}/presence",
         "path_shape": "/api/sessions/{}/presence",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_execution.go:58",
+        "source": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go:121",
         "kind": "api"
       },
       {
@@ -3356,7 +3356,7 @@
         "path": "/api/sessions/{session_id}/queen-context",
         "path_shape": "/api/sessions/{}/queen-context",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_execution.go:49",
+        "source": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go:112",
         "kind": "api"
       },
       {
@@ -3364,7 +3364,7 @@
         "path": "/api/sessions/{session_id}/record-message",
         "path_shape": "/api/sessions/{}/record-message",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_execution.go:52",
+        "source": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go:115",
         "kind": "api"
       },
       {

@@ -8,11 +8,11 @@
   },
   "totals": {
     "python_functions": 3501,
-    "go_functions": 11158,
+    "go_functions": 11175,
     "python_matched": 2034,
-    "go_matched": 2098,
+    "go_matched": 2099,
     "python_only": 1467,
-    "go_only": 9060,
+    "go_only": 9076,
     "python_coverage_pct": 58.1,
     "go_coverage_pct": 18.8,
     "python_parse_errors": 0
@@ -1120,17 +1120,17 @@
         }
       ],
       "python_functions": 702,
-      "go_functions": 2092,
+      "go_functions": 2109,
       "python_matched": 497,
-      "go_matched": 557,
+      "go_matched": 558,
       "python_annotation_matches": 308,
       "python_name_matches": 189,
       "go_annotation_matches": 364,
-      "go_name_matches": 207,
+      "go_name_matches": 208,
       "python_only": 205,
-      "go_only": 1535,
+      "go_only": 1551,
       "python_coverage_pct": 70.8,
-      "go_coverage_pct": 26.6,
+      "go_coverage_pct": 26.5,
       "python_only_sample": [
         "ChannelHost._on_session_live",
         "ClaudeCodeQueens._pool",
@@ -124206,7 +124206,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_execution.go",
       "qualname": "RegisterExecutionRoutes",
-      "line": 48,
+      "line": 59,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -124217,8 +124217,8 @@
       "package": "server",
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "resolveExecutionSession",
-      "line": 69,
+      "qualname": "executionSessionLookup",
+      "line": 71,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -124229,28 +124229,9 @@
       "package": "server",
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "handleQueenContext",
+      "qualname": "executionSessionRef",
       "line": 80,
       "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_execution.py",
-          "qualname": "handle_queen_context",
-          "line": 870
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "injectQueenEvent",
-      "line": 124,
-      "kind": "function",
       "match": null,
       "matches": [],
       "parity_targets": []
@@ -124260,151 +124241,8 @@
       "package": "server",
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "handleSessionPresence",
-      "line": 135,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_execution.py",
-          "qualname": "handle_session_presence",
-          "line": 1079
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "handleCancelQueen",
-      "line": 154,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_execution.py",
-          "qualname": "handle_cancel_queen",
-          "line": 1017
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "handleRecordUserMessage",
-      "line": 211,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_execution.py",
-          "qualname": "handle_record_user_message",
-          "line": 917
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "maxEventSequence",
-      "line": 315,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "eventSequenceValue",
-      "line": 344,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "marshalJSONLine",
-      "line": 363,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "persistColonySpawnLock",
-      "line": 373,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_execution.py",
-          "qualname": "persist_colony_spawn_lock",
-          "line": 1094
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "pythonISOFormat",
-      "line": 410,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "handleMarkColonySpawned",
-      "line": 418,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_execution.py",
-          "qualname": "handle_mark_colony_spawned",
-          "line": 1141
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "ForkSessionError.Error",
-      "line": 468,
+      "qualname": "executionQueenExecutor.QueenNode",
+      "line": 108,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -124415,46 +124253,8 @@
       "package": "server",
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "handleCompactAndFork",
-      "line": 470,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_execution.py",
-          "qualname": "handle_compact_and_fork",
-          "line": 1647
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "forkQueenSessionForSplit",
-      "line": 487,
-      "kind": "function",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_execution.py",
-          "qualname": "fork_queen_session_for_split",
-          "line": 1367
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "readCompactionMessages",
-      "line": 640,
+      "qualname": "executionQueenExecutorFor",
+      "line": 116,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -124465,8 +124265,68 @@
       "package": "server",
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_execution.go",
-      "qualname": "compactQueenConversationInto",
-      "line": 663,
+      "qualname": "executionReviveAdapter",
+      "line": 123,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routes_execution.go",
+      "qualname": "refreshExecutionSessionRef",
+      "line": 145,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routes_execution.go",
+      "qualname": "executionCreateSessionAdapter",
+      "line": 156,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routes_execution.go",
+      "qualname": "injectQueenEvent",
+      "line": 182,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routes_execution.go",
+      "qualname": "pythonISOFormat",
+      "line": 191,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server",
+      "file": "go_hive/go-hive/internal/server/routes_execution.go",
+      "qualname": "readCompactionMessages",
+      "line": 200,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -133310,6 +133170,441 @@
     {
       "side": "go",
       "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "Deps.findSessionDir",
+      "line": 102,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "RegisterRoutes",
+      "line": 111,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colony_tools.py",
+          "qualname": "register_routes",
+          "line": 361
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_config.py",
+          "qualname": "register_routes",
+          "line": 1477
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_events.py",
+          "qualname": "register_routes",
+          "line": 601
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "register_routes",
+          "line": 2335
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_logs.py",
+          "qualname": "register_routes",
+          "line": 31
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_maintenance.py",
+          "qualname": "register_routes",
+          "line": 100
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_memories.py",
+          "qualname": "register_routes",
+          "line": 327
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_messages.py",
+          "qualname": "register_routes",
+          "line": 86
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "register_routes",
+          "line": 421
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_prompts.py",
+          "qualname": "register_routes",
+          "line": 166
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_sentinel.py",
+          "qualname": "register_routes",
+          "line": 242
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_soul.py",
+          "qualname": "register_routes",
+          "line": 207
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_workers.py",
+          "qualname": "register_routes",
+          "line": 418
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "resolveExecutionSession",
+      "line": 132,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "handleQueenContext",
+      "line": 143,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "handle_queen_context",
+          "line": 870
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "InjectQueenEvent",
+      "line": 189,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "injectQueenEvent",
+      "line": 196,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "handleSessionPresence",
+      "line": 203,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "handle_session_presence",
+          "line": 1079
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "handleCancelQueen",
+      "line": 222,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "handle_cancel_queen",
+          "line": 1017
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "handleRecordUserMessage",
+      "line": 279,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "handle_record_user_message",
+          "line": 917
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "mutateConversationCursor",
+      "line": 387,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "maxEventSequence",
+      "line": 403,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "eventSequenceValue",
+      "line": 432,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "marshalJSONLine",
+      "line": 451,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "persistColonySpawnLock",
+      "line": 461,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "persist_colony_spawn_lock",
+          "line": 1094
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "markColonySpawned",
+      "line": 496,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "PythonISOFormat",
+      "line": 504,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "handleMarkColonySpawned",
+      "line": 512,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "handle_mark_colony_spawned",
+          "line": 1141
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "ForkSessionError.Error",
+      "line": 562,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "handleCompactAndFork",
+      "line": 564,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "handle_compact_and_fork",
+          "line": 1647
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "forkQueenSessionForSplit",
+      "line": 581,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "fork_queen_session_for_split",
+          "line": 1367
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "ReadCompactionMessages",
+      "line": 735,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "compactQueenConversationInto",
+      "line": 758,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "pythonString",
+      "line": 805,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "entryIsDir",
+      "line": 823,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesexecution",
+      "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+      "qualname": "pathExists",
+      "line": 828,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
       "go_package": "server/routesmcp",
       "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
       "qualname": "RegisterRoutes",
@@ -136663,20 +136958,8 @@
       "package": "server",
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
-      "qualname": "pythonIntLoose",
-      "line": 70,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
       "qualname": "pyStr",
-      "line": 74,
+      "line": 68,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136688,7 +136971,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
       "qualname": "toFloat",
-      "line": 78,
+      "line": 72,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136700,7 +136983,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
       "qualname": "writeNamedSSEEvent",
-      "line": 82,
+      "line": 76,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136712,7 +136995,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
       "qualname": "bridgeHTTPRequest",
-      "line": 86,
+      "line": 80,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136724,7 +137007,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routeutil_compat.go",
       "qualname": "bridgeResponseBody",
-      "line": 90,
+      "line": 84,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -145569,6 +145852,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+          "qualname": "RegisterRoutes",
+          "line": 111
+        },
+        {
+          "package": "server",
           "go_package": "server/routesmcp",
           "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "RegisterRoutes",
@@ -147473,6 +147763,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+          "qualname": "RegisterRoutes",
+          "line": 111
+        },
+        {
+          "package": "server",
           "go_package": "server/routesmcp",
           "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "RegisterRoutes",
@@ -148054,6 +148351,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+          "qualname": "RegisterRoutes",
+          "line": 111
+        },
+        {
+          "package": "server",
           "go_package": "server/routesmcp",
           "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "RegisterRoutes",
@@ -148212,10 +148516,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_execution.go",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
           "qualname": "handleQueenContext",
-          "line": 80
+          "line": 143
         }
       ]
     },
@@ -148230,10 +148534,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_execution.go",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
           "qualname": "handleRecordUserMessage",
-          "line": 211
+          "line": 279
         }
       ]
     },
@@ -148248,10 +148552,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_execution.go",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
           "qualname": "handleCancelQueen",
-          "line": 154
+          "line": 222
         }
       ]
     },
@@ -148266,10 +148570,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_execution.go",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
           "qualname": "handleSessionPresence",
-          "line": 135
+          "line": 203
         }
       ]
     },
@@ -148284,10 +148588,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_execution.go",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
           "qualname": "persistColonySpawnLock",
-          "line": 373
+          "line": 461
         }
       ]
     },
@@ -148302,10 +148606,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_execution.go",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
           "qualname": "handleMarkColonySpawned",
-          "line": 418
+          "line": 512
         }
       ]
     },
@@ -148384,10 +148688,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_execution.go",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
           "qualname": "forkQueenSessionForSplit",
-          "line": 487
+          "line": 581
         }
       ]
     },
@@ -148402,10 +148706,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_execution.go",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
           "qualname": "handleCompactAndFork",
-          "line": 470
+          "line": 564
         }
       ]
     },
@@ -148513,6 +148817,13 @@
           "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
           "qualname": "RegisterRoutes",
           "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+          "qualname": "RegisterRoutes",
+          "line": 111
         },
         {
           "package": "server",
@@ -148626,6 +148937,13 @@
           "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
           "qualname": "RegisterRoutes",
           "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+          "qualname": "RegisterRoutes",
+          "line": 111
         },
         {
           "package": "server",
@@ -148757,6 +149075,13 @@
           "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
           "qualname": "RegisterRoutes",
           "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+          "qualname": "RegisterRoutes",
+          "line": 111
         },
         {
           "package": "server",
@@ -149273,6 +149598,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+          "qualname": "RegisterRoutes",
+          "line": 111
+        },
+        {
+          "package": "server",
           "go_package": "server/routesmcp",
           "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "RegisterRoutes",
@@ -149401,6 +149733,13 @@
           "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
           "qualname": "RegisterRoutes",
           "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+          "qualname": "RegisterRoutes",
+          "line": 111
         },
         {
           "package": "server",
@@ -149743,6 +150082,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+          "qualname": "RegisterRoutes",
+          "line": 111
+        },
+        {
+          "package": "server",
           "go_package": "server/routesmcp",
           "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "RegisterRoutes",
@@ -149945,6 +150291,13 @@
           "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
           "qualname": "RegisterRoutes",
           "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+          "qualname": "RegisterRoutes",
+          "line": 111
         },
         {
           "package": "server",
@@ -150956,6 +151309,13 @@
           "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
           "qualname": "RegisterRoutes",
           "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+          "qualname": "RegisterRoutes",
+          "line": 111
         },
         {
           "package": "server",
@@ -152613,6 +152973,13 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+          "qualname": "RegisterRoutes",
+          "line": 111
+        },
+        {
+          "package": "server",
           "go_package": "server/routesmcp",
           "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "RegisterRoutes",
@@ -152925,6 +153292,13 @@
           "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
           "qualname": "RegisterRoutes",
           "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesexecution",
+          "file": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go",
+          "qualname": "RegisterRoutes",
+          "line": 111
         },
         {
           "package": "server",

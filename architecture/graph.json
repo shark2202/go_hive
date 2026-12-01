@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "6a5b43985ac8",
+  "generated_at_commit": "67bb7d3b212a",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
-    "packages": 118,
-    "package_edges": 383,
+    "packages": 119,
+    "package_edges": 390,
     "capabilities": 12,
     "capability_edges": 88,
     "layers": 9,
@@ -83,6 +83,7 @@
         "internal/server/routescolonytools",
         "internal/server/routescredentials",
         "internal/server/routeseventshistory",
+        "internal/server/routesexecution",
         "internal/server/routesmcp",
         "internal/server/routesmodels",
         "internal/server/routesqueens",
@@ -90,7 +91,7 @@
         "internal/server/routeutil",
         "internal/server/uiembed"
       ],
-      "package_count": 16
+      "package_count": 17
     },
     {
       "id": "orchestration",
@@ -537,7 +538,7 @@
       "stability": "evolving",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 51,
+      "direct_dependencies": 52,
       "dependents": 6
     },
     {
@@ -637,6 +638,18 @@
       "dependents": 1
     },
     {
+      "id": "pkg:internal/server/routesexecution",
+      "kind": "technical",
+      "package": "internal/server/routesexecution",
+      "layer": "transport",
+      "responsibility": "Session execution 路由子包：queen-context、record-message、cancel-queen、presence、mark-colony-spawned 与 compact-and-fork 的对话/事件落盘、colony spawn 锁与 LLM compaction；通过 Deps 注入 home、live session 投影、复活/创建回调与会话目录查找，不依赖父 server 包。",
+      "stability": "stable",
+      "entrypoint": false,
+      "note": "",
+      "direct_dependencies": 6,
+      "dependents": 1
+    },
+    {
       "id": "pkg:internal/server/routesmcp",
       "kind": "technical",
       "package": "internal/server/routesmcp",
@@ -694,7 +707,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 1,
-      "dependents": 13
+      "dependents": 14
     },
     {
       "id": "pkg:internal/server/uiembed",
@@ -826,7 +839,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 3,
-      "dependents": 7
+      "dependents": 8
     },
     {
       "id": "pkg:internal/sessionreport",
@@ -886,7 +899,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 12,
-      "dependents": 11
+      "dependents": 12
     },
     {
       "id": "pkg:internal/llmjudge",
@@ -982,7 +995,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 3,
-      "dependents": 24
+      "dependents": 25
     },
     {
       "id": "pkg:internal/maintenance",
@@ -1414,7 +1427,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 9
+      "dependents": 10
     },
     {
       "id": "pkg:internal/hiveclock",
@@ -1438,7 +1451,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 36
+      "dependents": 37
     },
     {
       "id": "pkg:internal/logging",
@@ -3312,6 +3325,11 @@
     },
     {
       "from": "pkg:internal/server",
+      "to": "pkg:internal/server/routesexecution",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server",
       "to": "pkg:internal/server/routesmcp",
       "kind": "depends"
     },
@@ -3523,6 +3541,36 @@
     {
       "from": "pkg:internal/server/routeseventshistory",
       "to": "pkg:internal/server/routeutil",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesexecution",
+      "to": "pkg:internal/agentloop",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesexecution",
+      "to": "pkg:internal/eventbus",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesexecution",
+      "to": "pkg:internal/hivehome",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesexecution",
+      "to": "pkg:internal/llm",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesexecution",
+      "to": "pkg:internal/server/routeutil",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server/routesexecution",
+      "to": "pkg:internal/session",
       "kind": "depends"
     },
     {

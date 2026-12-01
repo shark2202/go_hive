@@ -22785,7 +22785,7 @@
     },
     "/api/sessions/{session_id}/cancel-queen": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_execution.go:55.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesexecution/routes_execution.go:118.",
         "operationId": "postApiSessionsBySessionIdCancelQueen",
         "parameters": [
           {
@@ -22811,7 +22811,7 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_execution.go:55"
+        "x-source": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go:118"
       }
     },
     "/api/sessions/{session_id}/chat": {
@@ -23058,7 +23058,7 @@
     },
     "/api/sessions/{session_id}/compact-and-fork": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_execution.go:64.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesexecution/routes_execution.go:127.",
         "operationId": "postApiSessionsBySessionIdCompactAndFork",
         "parameters": [
           {
@@ -23084,7 +23084,7 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_execution.go:64"
+        "x-source": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go:127"
       }
     },
     "/api/sessions/{session_id}/credential-form": {
@@ -24726,7 +24726,7 @@
     },
     "/api/sessions/{session_id}/mark-colony-spawned": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_execution.go:61.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesexecution/routes_execution.go:124.",
         "operationId": "postApiSessionsBySessionIdMarkColonySpawned",
         "parameters": [
           {
@@ -24752,12 +24752,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_execution.go:61"
+        "x-source": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go:124"
       }
     },
     "/api/sessions/{session_id}/presence": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_execution.go:58.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesexecution/routes_execution.go:121.",
         "operationId": "postApiSessionsBySessionIdPresence",
         "parameters": [
           {
@@ -24783,12 +24783,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_execution.go:58"
+        "x-source": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go:121"
       }
     },
     "/api/sessions/{session_id}/queen-context": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_execution.go:49.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesexecution/routes_execution.go:112.",
         "operationId": "postApiSessionsBySessionIdQueenContext",
         "parameters": [
           {
@@ -24814,12 +24814,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_execution.go:49"
+        "x-source": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go:112"
       }
     },
     "/api/sessions/{session_id}/record-message": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_execution.go:52.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesexecution/routes_execution.go:115.",
         "operationId": "postApiSessionsBySessionIdRecordMessage",
         "parameters": [
           {
@@ -24845,7 +24845,7 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_execution.go:52"
+        "x-source": "go_hive/go-hive/internal/server/routesexecution/routes_execution.go:115"
       }
     },
     "/api/sessions/{session_id}/reminders": {
@@ -29992,7 +29992,7 @@
     "sources": [
       {
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "56a50e5dc4b02d135603539a830667f07bc9f36b7269d40ae1c83b619295f7e3"
+        "sha256": "3348c65b65f9050ad4fe8afecc555c61d51f42de86a60f7295a9d99c09c45eb3"
       },
       {
         "path": "go_hive/contracts/api-responses/index.json",
