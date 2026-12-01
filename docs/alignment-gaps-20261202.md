@@ -1,6 +1,6 @@
 # go_hive ↔ Hive 未对齐项登记（2026-12-02）
 
-> 代码点：`8b2093424`（2026-12-02 01:58；stats + SSE + env 已合并，CI wave-152 rc=0）
+> 代码点：`7b4d0e9d8`（2026-12-02 02:10；stats + SSE + env + event-taxonomy 已合并，CI wave-153 rc=0）
 > 性质：未对齐项登记，不是等价证明。数字以生成物为准：`contracts/invariants.json`、`contracts/module-inventory.json`、`docs/coverage-registry.json`、`contracts/{api-routes,tool-definitions,env-vars,config-keys}.json`、`docs/consistency-matrix.json`。
 > 结论：**不是完全对齐**。数据迁移在 G2 验收矩阵内通过；CLI/API 主路径基本对齐；静态结构、行为等价、CFG/DFG 未成立或未证明。G1/G2 于 2026-11-23 验收，G3 两项外部未完成。
 
@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | P1-STATS | `GET /api/sessions/{id}/stats`：Python 非空 stats，Go `{}` | **已修** `cb6012bc8`：colony-less queen session 渲染 ColonyRuntime baseline；api parity 中 `stats 都非空` 已过。剩余差异是 event_bus.events_by_type 多 3 个 Go-only 生命周期事件，归入 P1-EVENTTAX | lane/stats-colony | 已合并；stats 非空回归测试 PASS |
 | P1-SSE | SSE 事件集合不同：Python 有 `client_reasoning`/`llm_reasoning_delta`，Go 未观测到；Go 有 `execution_started`/`execution_completed`/`node_loop_completed` | **已修** `18421e287`：chat 流式适配器转发 reasoning 事件；真实 parity 运行 Python-only SSE 类型 = **0**。剩余是 Go-only 生命周期帧，归入 P1-EVENTTAX | lane/sse-reasoning | 已合并；mock reasoning_content SSE 测试 PASS |
-| P1-EVENTTAX | Go-only 生命周期事件：`execution_started`、`execution_completed`、`node_loop_started`、`node_loop_completed` | **已修** `213f3e6c8`：Python 常驻 queen loop 与 Go 每轮有界 loop 的节奏差异，四类均为 `required-go-extension`。逐条证据（Python 等价、Go emitter、前端/服务端 consumer）登记在 `contracts/event-taxonomy/extensions.json`；`api_parity` 只接受已登记额外事件（未登记仍 FAIL，登记为每轮必发但未出现也 FAIL），`compat-check` C14 离线校验事件表与 `path:symbol` 锚点；stats 的 `events_by_type` 同样按登记表扣除。 | lane/event-taxonomy-1202 | `api_parity --skip-restart --sse-seconds 10` → `endpoints 18/18 PASS`、`flow PASS`；registry Go/frontend/pytest 测试 PASS；`sse_frames_canonical --check` PASS |
+| P1-EVENTTAX | Go-only 生命周期事件：`execution_started`、`execution_completed`、`node_loop_started`、`node_loop_completed` | **已修并合并** `213f3e6c8`（main `7b4d0e9d8`）：Python 常驻 queen loop 与 Go 每轮有界 loop 的节奏差异，四类均为 `required-go-extension`。逐条证据（Python 等价、Go emitter、前端/服务端 consumer）登记在 `contracts/event-taxonomy/extensions.json`；`api_parity` 只接受已登记额外事件（未登记仍 FAIL，登记为每轮必发但未出现也 FAIL），`compat-check` C14 离线校验事件表与 `path:symbol` 锚点；stats 的 `events_by_type` 同样按登记表扣除。 | lane/event-taxonomy-1202 | `api_parity --skip-restart --sse-seconds 10` → `endpoints 18/18 PASS`、`flow PASS`；registry Go/frontend/pytest 测试 PASS；`sse_frames_canonical --check` PASS |
 | P1-CHANNELS | `channels.<name>.enabled` 为 `go_partial` | Go 需显式 `command`/`entry_point`；Python 自动绑定同名已安装 `hive.channels` entry point；仅写 section 名时 Go 报 failed | 待派 | 自动发现语义对齐或登记为永久差异 |
 | P1-PHASE | `phase_gates.port_ungated = 24`，`missing = 1` | `docs/coverage-registry.json`；工具按阶段可见性/门控语义不完全一致 | 待派 | 24 条逐条门控或登记；missing 1 补证 |
 | P1-ENV | 5 个 env `parse_differs` + 1 个 default+parse；6 个 Python-only | **部分修** `a8586cce8`：`HIVE_STORAGE_PATH` 改为 Python 的 raw `os.environ` 语义（去 trim、去 `~` 展开），`HIVE_SPLIT_WORKER_EVENTS` 复核 aligned；contract `parse_differs` 5→4、`aligned` 69→70。剩余 4 个均已登记：`HIVE_MAX_ITER`、`HIVE_BRIDGE_PORT`、`HIVE_DESKTOP_MODE`、`HIVE_PAST_RECALL_TIMEOUT`（各有 reason/测试）。Python-only 6 个全为 `HIVE_GCU_MEMTRACE*`，无 Go 行为 | 已合并 `8f5887f5b` | 每变量双侧差分用例 diff 0 或登记；`docs/env-parse-differential-20261202.md` |
