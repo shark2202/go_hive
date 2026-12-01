@@ -1,4 +1,8 @@
-package server
+// Package routesmcp serves the MCP server registry routes: list/add/delete,
+// enable/disable, health, mode switching and reload. It depends on routeutil,
+// the MCP registry and the tools loader seam, never on the parent server
+// package.
+package routesmcp
 
 // Parity: framework/server/routes_mcp.py::register_routes
 
@@ -11,6 +15,7 @@ import (
 
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 	"github.com/shark2202/go_hive/go-hive/internal/mcpregistry"
+	"github.com/shark2202/go_hive/go-hive/internal/server/routeutil"
 	"github.com/shark2202/go_hive/go-hive/internal/tools"
 )
 
@@ -36,9 +41,9 @@ var mcpHarnessGroupOrder = []string{
 	"hive_tools",
 }
 
-// MCPRegistryAPI is the seam onto framework/loader/mcp_registry.py's
-// MCPRegistry. Tests substitute an in-memory fake.
-type MCPRegistryAPI interface {
+// RegistryAPI is the seam onto framework/loader/mcp_registry.py's MCPRegistry.
+// Tests substitute an in-memory fake.
+type RegistryAPI interface {
 	Initialize() error
 	ListInstalled() ([]map[string]any, error)
 	AddLocal(name string, opts mcpregistry.AddLocalOptions) error
@@ -50,17 +55,21 @@ type MCPRegistryAPI interface {
 	HealthCheck(name string) (map[string]any, error)
 }
 
-type MCPRouteDeps struct {
+// Deps carries the seams the MCP routes need: the hive home layout, the
+// registry factory and the built-in harness group descriptions.
+type Deps struct {
 	Home     hivehome.Home
-	Registry func(hivehome.Home) MCPRegistryAPI
+	Registry func(hivehome.Home) RegistryAPI
 	// HarnessGroups overrides the built-in tool group descriptions. Nil uses
 	// tools.HarnessGroups.
 	HarnessGroups map[string]string
 }
 
-func RegisterMCPRoutes(mux *http.ServeMux, deps MCPRouteDeps) {
+// RegisterRoutes installs the eight MCP registry routes on mux.
+// Parity: framework/server/routes_mcp.py::register_routes
+func RegisterRoutes(mux *http.ServeMux, deps Deps) {
 	if deps.Registry == nil {
-		deps.Registry = func(home hivehome.Home) MCPRegistryAPI {
+		deps.Registry = func(home hivehome.Home) RegistryAPI {
 			return mcpregistry.NewAtHome(home)
 		}
 	}
@@ -94,7 +103,7 @@ func RegisterMCPRoutes(mux *http.ServeMux, deps MCPRouteDeps) {
 	})
 }
 
-func mcpRegistryFor(deps MCPRouteDeps) (MCPRegistryAPI, error) {
+func mcpRegistryFor(deps Deps) (RegistryAPI, error) {
 	registry := deps.Registry(deps.Home)
 	if err := registry.Initialize(); err != nil {
 		return nil, err
@@ -144,7 +153,7 @@ func mcpServerToSummary(entry map[string]any) map[string]any {
 
 	description := any("")
 	if manifest != nil {
-		if value, ok := manifest["description"]; ok && pyTruthy(value) {
+		if value, ok := manifest["description"]; ok && routeutil.PyTruthy(value) {
 			description = value
 		}
 	}
@@ -182,7 +191,7 @@ func mcpErrorResponse(w http.ResponseWriter, err error, defaultStatus int) bool 
 	if !errors.As(err, &mcErr) {
 		return false
 	}
-	writeJSON(w, defaultStatus, map[string]any{
+	routeutil.WriteJSON(w, defaultStatus, map[string]any{
 		"error": mcErr.What,
 		"code":  mcErr.Code,
 		"what":  mcErr.What,
@@ -193,11 +202,11 @@ func mcpErrorResponse(w http.ResponseWriter, err error, defaultStatus int) bool 
 }
 
 func mcpInternalError(w http.ResponseWriter, err error) {
-	writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+	routeutil.WriteJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
 }
 
 // Parity: framework/server/routes_mcp.py::handle_list_servers
-func handleListMCPServers(w http.ResponseWriter, r *http.Request, deps MCPRouteDeps) {
+func handleListMCPServers(w http.ResponseWriter, r *http.Request, deps Deps) {
 	registry, err := mcpRegistryFor(deps)
 	if err != nil {
 		mcpInternalError(w, err)
@@ -227,7 +236,7 @@ func handleListMCPServers(w http.ResponseWriter, r *http.Request, deps MCPRouteD
 	}
 	servers = append(servers, registryRows...)
 	servers = mcpApplyRuntimeStatus(servers)
-	writeJSON(w, http.StatusOK, map[string]any{"servers": servers})
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{"servers": servers})
 }
 
 // mcpApplyRuntimeStatus merges the serve loader's connection snapshot into the
@@ -318,10 +327,10 @@ func mcpStringAny(values []string) []any {
 //
 // Parity-exempt: upstream has no manual reload route — its loader reads the MCP
 // config once at process start, so a reload there means a restart.
-func handleReloadMCP(w http.ResponseWriter, r *http.Request, deps MCPRouteDeps) {
+func handleReloadMCP(w http.ResponseWriter, r *http.Request, deps Deps) {
 	attacher := tools.ProcessMCP()
 	if attacher == nil {
-		writeJSON(w, http.StatusOK, map[string]any{
+		routeutil.WriteJSON(w, http.StatusOK, map[string]any{
 			"reloaded": false,
 			"servers":  []any{},
 			"hint":     "MCP is not configured for this server process; add a server under /api/mcp/servers.",
@@ -329,7 +338,7 @@ func handleReloadMCP(w http.ResponseWriter, r *http.Request, deps MCPRouteDeps) 
 		return
 	}
 	if err := attacher.Reload(); err != nil {
-		writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error(), "reloaded": false})
+		routeutil.WriteJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error(), "reloaded": false})
 		return
 	}
 	statuses := attacher.Status()
@@ -347,7 +356,7 @@ func handleReloadMCP(w http.ResponseWriter, r *http.Request, deps MCPRouteDeps) 
 			"description": "",
 		})
 	}
-	writeJSON(w, http.StatusOK, map[string]any{
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{
 		"reloaded": true,
 		"servers":  rows,
 		"hint":     "Running sessions pick the reloaded servers up on their next tool call.",
@@ -359,6 +368,15 @@ func mcpNullableError(message string) any {
 		return nil
 	}
 	return message
+}
+
+// pyStrOrEmpty mirrors the server package's helper: Python truthiness decides
+// whether the value stringifies at all, otherwise an empty string is used.
+func pyStrOrEmpty(value any) string {
+	if !routeutil.PyTruthy(value) {
+		return ""
+	}
+	return routeutil.PyStr(value)
 }
 
 // mcpStringList coerces a JSON array into []string the way the Python route's
@@ -397,26 +415,26 @@ func mcpStringMap(value any) map[string]string {
 }
 
 // Parity: framework/server/routes_mcp.py::handle_add_server
-func handleAddMCPServer(w http.ResponseWriter, r *http.Request, deps MCPRouteDeps) {
-	value, err := decodeJSONValue(r)
+func handleAddMCPServer(w http.ResponseWriter, r *http.Request, deps Deps) {
+	value, err := routeutil.DecodeJSONValue(r)
 	if err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Invalid JSON body"})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Invalid JSON body"})
 		return
 	}
 	body, ok := value.(map[string]any)
 	if !ok {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Body must be a JSON object"})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Body must be a JSON object"})
 		return
 	}
 
 	name, _ := body["name"].(string)
 	if strings.TrimSpace(name) == "" {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "'name' is required"})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "'name' is required"})
 		return
 	}
 	transport, _ := body["transport"].(string)
 	if !mcpValidTransports[transport] {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "'transport' must be one of ['http', 'sse', 'stdio', 'unix']"})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "'transport' must be one of ['http', 'sse', 'stdio', 'unix']"})
 		return
 	}
 	mode := "tools"
@@ -424,7 +442,7 @@ func handleAddMCPServer(w http.ResponseWriter, r *http.Request, deps MCPRouteDep
 		mode = pyStrOrEmpty(raw)
 	}
 	if !mcpValidModes[mode] {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "'mode' must be one of ['cli', 'tools']"})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "'mode' must be one of ['cli', 'tools']"})
 		return
 	}
 
@@ -478,14 +496,14 @@ func handleAddMCPServer(w http.ResponseWriter, r *http.Request, deps MCPRouteDep
 			"enabled":     true,
 		}
 	}
-	writeJSON(w, http.StatusCreated, map[string]any{
+	routeutil.WriteJSON(w, http.StatusCreated, map[string]any{
 		"server": mcpServerToSummary(entry),
 		"hint":   "Start a new queen session to use this server's tools.",
 	})
 }
 
 // Parity: framework/server/routes_mcp.py::handle_remove_server
-func handleRemoveMCPServer(w http.ResponseWriter, r *http.Request, deps MCPRouteDeps) {
+func handleRemoveMCPServer(w http.ResponseWriter, r *http.Request, deps Deps) {
 	name := r.PathValue("name")
 	registry, err := mcpRegistryFor(deps)
 	if err != nil {
@@ -498,11 +516,11 @@ func handleRemoveMCPServer(w http.ResponseWriter, r *http.Request, deps MCPRoute
 		return
 	}
 	if existing == nil {
-		writeJSON(w, http.StatusNotFound, map[string]any{"error": fmt.Sprintf("Server '%s' not installed", name)})
+		routeutil.WriteJSON(w, http.StatusNotFound, map[string]any{"error": fmt.Sprintf("Server '%s' not installed", name)})
 		return
 	}
 	if source, _ := existing["source"].(string); source != "local" {
-		writeJSON(w, http.StatusBadRequest, map[string]any{
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{
 			"error": fmt.Sprintf("Server '%s' is a built-in; it cannot be removed from the UI.", name),
 		})
 		return
@@ -513,11 +531,11 @@ func handleRemoveMCPServer(w http.ResponseWriter, r *http.Request, deps MCPRoute
 		}
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"removed": name})
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{"removed": name})
 }
 
 // Parity: framework/server/routes_mcp.py::handle_set_enabled
-func handleSetMCPEnabled(w http.ResponseWriter, r *http.Request, deps MCPRouteDeps, enabled bool) {
+func handleSetMCPEnabled(w http.ResponseWriter, r *http.Request, deps Deps, enabled bool) {
 	name := r.PathValue("name")
 	registry, err := mcpRegistryFor(deps)
 	if err != nil {
@@ -535,24 +553,24 @@ func handleSetMCPEnabled(w http.ResponseWriter, r *http.Request, deps MCPRouteDe
 		}
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"name": name, "enabled": enabled})
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{"name": name, "enabled": enabled})
 }
 
 // Parity: framework/server/routes_mcp.py::handle_enable, framework/server/routes_mcp.py::handle_disable
-func handleEnableMCPServer(w http.ResponseWriter, r *http.Request, deps MCPRouteDeps) {
+func handleEnableMCPServer(w http.ResponseWriter, r *http.Request, deps Deps) {
 	handleSetMCPEnabled(w, r, deps, true)
 }
 
-func handleDisableMCPServer(w http.ResponseWriter, r *http.Request, deps MCPRouteDeps) {
+func handleDisableMCPServer(w http.ResponseWriter, r *http.Request, deps Deps) {
 	handleSetMCPEnabled(w, r, deps, false)
 }
 
 // Parity: framework/server/routes_mcp.py::handle_set_mode
-func handleSetMCPMode(w http.ResponseWriter, r *http.Request, deps MCPRouteDeps) {
+func handleSetMCPMode(w http.ResponseWriter, r *http.Request, deps Deps) {
 	name := r.PathValue("name")
-	value, err := decodeJSONValue(r)
+	value, err := routeutil.DecodeJSONValue(r)
 	if err != nil {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Invalid JSON body"})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Invalid JSON body"})
 		return
 	}
 	body, _ := value.(map[string]any)
@@ -561,7 +579,7 @@ func handleSetMCPMode(w http.ResponseWriter, r *http.Request, deps MCPRouteDeps)
 		mode = pyStrOrEmpty(body["mode"])
 	}
 	if !mcpValidModes[mode] {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "'mode' must be one of ['cli', 'tools']"})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "'mode' must be one of ['cli', 'tools']"})
 		return
 	}
 	registry, err := mcpRegistryFor(deps)
@@ -575,7 +593,7 @@ func handleSetMCPMode(w http.ResponseWriter, r *http.Request, deps MCPRouteDeps)
 		}
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{
 		"name": name,
 		"mode": mode,
 		"hint": "Start a new queen session to apply it.",
@@ -583,7 +601,7 @@ func handleSetMCPMode(w http.ResponseWriter, r *http.Request, deps MCPRouteDeps)
 }
 
 // Parity: framework/server/routes_mcp.py::handle_health
-func handleMCPHealth(w http.ResponseWriter, r *http.Request, deps MCPRouteDeps) {
+func handleMCPHealth(w http.ResponseWriter, r *http.Request, deps Deps) {
 	name := r.PathValue("name")
 	registry, err := mcpRegistryFor(deps)
 	if err != nil {
@@ -598,5 +616,5 @@ func handleMCPHealth(w http.ResponseWriter, r *http.Request, deps MCPRouteDeps) 
 		}
 		return
 	}
-	writeJSON(w, http.StatusOK, result)
+	routeutil.WriteJSON(w, http.StatusOK, result)
 }

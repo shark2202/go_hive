@@ -1,15 +1,27 @@
-package server
+package routesmcp
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
 
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 	"github.com/shark2202/go_hive/go-hive/internal/mcpregistry"
 )
+
+func doSessionJSON(t *testing.T, mux *http.ServeMux, method, target, body string) (*httptest.ResponseRecorder, map[string]any) {
+	t.Helper()
+	request := httptest.NewRequest(method, target, strings.NewReader(body))
+	recorder := httptest.NewRecorder()
+	mux.ServeHTTP(recorder, request)
+	var decoded map[string]any
+	_ = json.Unmarshal(recorder.Body.Bytes(), &decoded)
+	return recorder, decoded
+}
 
 type fakeMCPRegistry struct {
 	initErr      error
@@ -138,12 +150,12 @@ func (f *fakeMCPRegistry) HealthCheck(name string) (map[string]any, error) {
 	return f.healthResult, nil
 }
 
-func mcpTestMux(t *testing.T, registry MCPRegistryAPI) *http.ServeMux {
+func mcpTestMux(t *testing.T, registry RegistryAPI) *http.ServeMux {
 	t.Helper()
 	mux := http.NewServeMux()
-	RegisterMCPRoutes(mux, MCPRouteDeps{
+	RegisterRoutes(mux, Deps{
 		Home:     hivehome.Home{Root: t.TempDir()},
-		Registry: func(hivehome.Home) MCPRegistryAPI { return registry },
+		Registry: func(hivehome.Home) RegistryAPI { return registry },
 	})
 	return mux
 }
@@ -257,7 +269,7 @@ func TestMCPAddServerRegistersAndSwitchesMode(t *testing.T) {
 func TestMCPRoutesWithRealRegistry(t *testing.T) {
 	home := hivehome.Home{Root: t.TempDir()}
 	mux := http.NewServeMux()
-	RegisterMCPRoutes(mux, MCPRouteDeps{Home: home})
+	RegisterRoutes(mux, Deps{Home: home})
 
 	recorder, added := doSessionJSON(t, mux, http.MethodPost, "/api/mcp/servers",
 		`{"name":"echo","transport":"stdio","command":"echo","args":["hi"],"mode":"cli","description":"Echo"}`)

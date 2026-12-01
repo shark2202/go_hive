@@ -26,6 +26,8 @@ import (
 	"github.com/shark2202/go_hive/go-hive/internal/server/routesagents"
 	"github.com/shark2202/go_hive/go-hive/internal/server/routesapp"
 	"github.com/shark2202/go_hive/go-hive/internal/server/routesbrowser"
+	"github.com/shark2202/go_hive/go-hive/internal/server/routesmcp"
+	"github.com/shark2202/go_hive/go-hive/internal/server/routesmodels"
 	"github.com/shark2202/go_hive/go-hive/internal/server/routesskills"
 	"github.com/shark2202/go_hive/go-hive/internal/server/uiembed"
 	"github.com/shark2202/go_hive/go-hive/internal/skills"
@@ -312,7 +314,7 @@ func registerHomeRouteTables(app *App, mux *http.ServeMux, deps AppDeps) {
 	// either way.
 	RegisterMemoryRoutes(mux, MemoryRouteDeps{Home: deps.Home})
 	RegisterMessageRoutes(mux, MessageRouteDeps{Home: deps.Home, BuildLLM: messageRouteLLM(deps)})
-	RegisterMCPRoutes(mux, MCPRouteDeps{Home: deps.Home})
+	routesmcp.RegisterRoutes(mux, routesmcp.Deps{Home: deps.Home})
 	RegisterMaintenanceRoutes(mux, MaintenanceRouteDeps{
 		Home:           deps.Home,
 		Manager:        deps.Manager,
@@ -321,7 +323,14 @@ func registerHomeRouteTables(app *App, mux *http.ServeMux, deps AppDeps) {
 	RegisterEventRoutes(mux, EventRouteDeps{})
 	routesapp.RegisterRoutes(mux, routesapp.Deps{Resources: deps.ResourceSnapshot})
 	routesbrowser.RegisterRoutes(mux, routesbrowser.Deps{})
-	RegisterModelRoutes(mux, ModelRouteDeps{Home: deps.Home, Manager: deps.Manager})
+	routesmodels.RegisterRoutes(mux, routesmodels.Deps{
+		Home:         deps.Home,
+		ListSessions: modelRouteSessions(deps.Manager),
+		MutateConfig: func(mutate func(map[string]any) bool) error {
+			return MutateHiveConfig(deps.Home, mutate)
+		},
+		Reconfigure: ReconfigureSection,
+	})
 	RegisterTaskRoutes(mux, TaskRouteDeps{Store: tasks.NewTaskStore(deps.Home.Root)})
 	RegisterReminderRoutes(mux, ReminderRouteDeps{Runtime: reminders})
 }

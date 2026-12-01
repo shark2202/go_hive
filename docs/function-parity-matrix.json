@@ -8,11 +8,11 @@
   },
   "totals": {
     "python_functions": 3501,
-    "go_functions": 11140,
+    "go_functions": 11158,
     "python_matched": 2034,
-    "go_matched": 2091,
+    "go_matched": 2098,
     "python_only": 1467,
-    "go_only": 9049,
+    "go_only": 9060,
     "python_coverage_pct": 58.1,
     "go_coverage_pct": 18.8,
     "python_parse_errors": 0
@@ -1120,17 +1120,17 @@
         }
       ],
       "python_functions": 702,
-      "go_functions": 2074,
+      "go_functions": 2092,
       "python_matched": 497,
-      "go_matched": 550,
-      "python_annotation_matches": 307,
-      "python_name_matches": 190,
-      "go_annotation_matches": 359,
-      "go_name_matches": 204,
+      "go_matched": 557,
+      "python_annotation_matches": 308,
+      "python_name_matches": 189,
+      "go_annotation_matches": 364,
+      "go_name_matches": 207,
       "python_only": 205,
-      "go_only": 1524,
+      "go_only": 1535,
       "python_coverage_pct": 70.8,
-      "go_coverage_pct": 26.5,
+      "go_coverage_pct": 26.6,
       "python_only_sample": [
         "ChannelHost._on_session_live",
         "ClaudeCodeQueens._pool",
@@ -112301,7 +112301,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "configRouteDeps",
-      "line": 148,
+      "line": 150,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112313,7 +112313,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "NewApp",
-      "line": 193,
+      "line": 195,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112325,7 +112325,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "registerHomeRouteTables",
-      "line": 236,
+      "line": 238,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112337,7 +112337,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "registerLiveRouteTables",
-      "line": 332,
+      "line": 341,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112349,7 +112349,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.rejectDotSegmentsAPI",
-      "line": 473,
+      "line": 482,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112361,7 +112361,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "containsDotSegment",
-      "line": 489,
+      "line": 498,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112373,7 +112373,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.Handler",
-      "line": 499,
+      "line": 508,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112385,7 +112385,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.ServeHTTP",
-      "line": 503,
+      "line": 512,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112397,7 +112397,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.DistDir",
-      "line": 507,
+      "line": 516,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112409,7 +112409,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.HasFrontend",
-      "line": 513,
+      "line": 522,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112421,7 +112421,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.handleHealth",
-      "line": 518,
+      "line": 527,
       "kind": "method",
       "match": "annotation",
       "matches": [
@@ -112445,7 +112445,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.handleStartupStatus",
-      "line": 547,
+      "line": 556,
       "kind": "method",
       "match": "annotation",
       "matches": [
@@ -112469,7 +112469,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "messageRouteLLM",
-      "line": 560,
+      "line": 569,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112481,7 +112481,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "queenCreateSessionAdapter",
-      "line": 581,
+      "line": 590,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112493,7 +112493,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.processStartTS",
-      "line": 603,
+      "line": 612,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112505,7 +112505,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.requestExecutorMax",
-      "line": 608,
+      "line": 617,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112517,7 +112517,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.accessLog",
-      "line": 623,
+      "line": 632,
       "kind": "method",
       "match": "annotation",
       "matches": [
@@ -112541,7 +112541,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "sensitiveQueryKey",
-      "line": 647,
+      "line": 656,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112553,7 +112553,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "redactedRequestURI",
-      "line": 661,
+      "line": 670,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112565,7 +112565,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.desktopAuth",
-      "line": 685,
+      "line": 694,
       "kind": "method",
       "match": "annotation",
       "matches": [
@@ -112589,7 +112589,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.noCacheAPI",
-      "line": 704,
+      "line": 713,
       "kind": "method",
       "match": "annotation",
       "matches": [
@@ -112613,7 +112613,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.errorRecovery",
-      "line": 715,
+      "line": 724,
       "kind": "method",
       "match": "annotation",
       "matches": [
@@ -112637,7 +112637,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "statusRecorder.WriteHeader",
-      "line": 732,
+      "line": 741,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112649,7 +112649,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "statusRecorder.Write",
-      "line": 739,
+      "line": 748,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112661,7 +112661,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "statusRecorder.Flush",
-      "line": 746,
+      "line": 755,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112673,7 +112673,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "statusRecorder.Status",
-      "line": 752,
+      "line": 761,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112685,7 +112685,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "noCacheWriter.WriteHeader",
-      "line": 763,
+      "line": 772,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112697,7 +112697,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "noCacheWriter.Write",
-      "line": 768,
+      "line": 777,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112709,7 +112709,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "noCacheWriter.Flush",
-      "line": 773,
+      "line": 782,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112721,7 +112721,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "FrontendDistDir",
-      "line": 780,
+      "line": 789,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -112745,7 +112745,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "frontendDistCandidates",
-      "line": 799,
+      "line": 808,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112757,7 +112757,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "packageSourceDir",
-      "line": 811,
+      "line": 820,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112769,7 +112769,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.handleSPA",
-      "line": 832,
+      "line": 841,
       "kind": "method",
       "match": "annotation",
       "matches": [
@@ -112793,7 +112793,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "App.handleEmbeddedSPA",
-      "line": 852,
+      "line": 861,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -112805,7 +112805,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "pathWithin",
-      "line": 868,
+      "line": 877,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -112817,7 +112817,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/app.go",
       "qualname": "resolveDistDir",
-      "line": 876,
+      "line": 885,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -118893,7 +118893,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "subscriptionDefinition",
-      "line": 73,
+      "line": 45,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -118905,7 +118905,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "BuildSubscriptions",
-      "line": 93,
+      "line": 57,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -118929,7 +118929,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "LLMRouteDeps.withDefaults",
-      "line": 124,
+      "line": 69,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -118941,7 +118941,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "readCredentialKey",
-      "line": 145,
+      "line": 90,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -118953,7 +118953,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "LLMRouteDeps.subscriptionToken",
-      "line": 157,
+      "line": 102,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -118965,7 +118965,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "LLMRouteDeps.detectSubscriptions",
-      "line": 165,
+      "line": 110,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -118977,7 +118977,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "defaultSubscriptionToken",
-      "line": 172,
+      "line": 117,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -118989,7 +118989,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "defaultDetectSubscriptions",
-      "line": 198,
+      "line": 143,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -119013,7 +119013,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "claudeCodeToken",
-      "line": 233,
+      "line": 178,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119025,7 +119025,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "codexToken",
-      "line": 235,
+      "line": 180,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119037,7 +119037,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "kimiCodeToken",
-      "line": 237,
+      "line": 182,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119049,7 +119049,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "antigravityToken",
-      "line": 239,
+      "line": 184,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119061,7 +119061,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "homeDir",
-      "line": 241,
+      "line": 186,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119073,7 +119073,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "LLMConfigResponse",
-      "line": 250,
+      "line": 195,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -119097,7 +119097,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "LLMRouteDeps.configuredAPIKeyPresent",
-      "line": 329,
+      "line": 274,
       "kind": "method",
       "match": null,
       "matches": [],
@@ -119114,7 +119114,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "LLMRouteDeps.resolveAPIKey",
-      "line": 389,
+      "line": 334,
       "kind": "method",
       "match": "annotation",
       "matches": [
@@ -119138,7 +119138,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "UpdateLLMConfig",
-      "line": 409,
+      "line": 354,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -119162,7 +119162,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "updateLLMCustom",
-      "line": 422,
+      "line": 367,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -119186,7 +119186,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "updateLLMSubscription",
-      "line": 514,
+      "line": 459,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -119210,7 +119210,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "updateLLMAPIKey",
-      "line": 587,
+      "line": 532,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -119234,7 +119234,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "findSubscription",
-      "line": 676,
+      "line": 621,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119246,7 +119246,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "findModelInfo",
-      "line": 693,
+      "line": 638,
       "kind": "function",
       "match": "name",
       "matches": [
@@ -119265,7 +119265,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "llmSectionOf",
-      "line": 710,
+      "line": 655,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119277,7 +119277,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "llmSectionForWrite",
-      "line": 722,
+      "line": 667,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119289,7 +119289,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "firstTruthyValue",
-      "line": 733,
+      "line": 678,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119301,7 +119301,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "validationMessage",
-      "line": 742,
+      "line": 687,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119313,7 +119313,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "optionalString",
-      "line": 750,
+      "line": 695,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119325,7 +119325,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "stringPointer",
-      "line": 757,
+      "line": 702,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119337,7 +119337,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "strOrNil",
-      "line": 776,
+      "line": 721,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -119349,7 +119349,7 @@
       "go_package": "server",
       "file": "go_hive/go-hive/internal/server/llm_config.go",
       "qualname": "errorBody",
-      "line": 783,
+      "line": 728,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -124601,366 +124601,6 @@
       "side": "go",
       "package": "server",
       "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "RegisterMCPRoutes",
-      "line": 61,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "mcpRegistryFor",
-      "line": 97,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "mcpBuiltinServers",
-      "line": 106,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "_package_builtin_servers",
-          "line": 46
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_mcp.py",
-          "symbol": "_package_builtin_servers"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "mcpServerToSummary",
-      "line": 130,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "_server_to_summary",
-          "line": 76
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_mcp.py",
-          "symbol": "_server_to_summary"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "mcpErrorResponse",
-      "line": 180,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "_mcp_error_response",
-          "line": 102
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_mcp.py",
-          "symbol": "_mcp_error_response"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "mcpInternalError",
-      "line": 195,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "handleListMCPServers",
-      "line": 200,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "handle_list_servers",
-          "line": 115
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_mcp.py",
-          "symbol": "handle_list_servers"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "mcpApplyRuntimeStatus",
-      "line": 240,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "mcpStringAny",
-      "line": 307,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "handleReloadMCP",
-      "line": 321,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "mcpNullableError",
-      "line": 357,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "mcpStringList",
-      "line": 366,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "mcpStringMap",
-      "line": 384,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "handleAddMCPServer",
-      "line": 400,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "handle_add_server",
-          "line": 143
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_mcp.py",
-          "symbol": "handle_add_server"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "handleRemoveMCPServer",
-      "line": 488,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "handle_remove_server",
-          "line": 215
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_mcp.py",
-          "symbol": "handle_remove_server"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "handleSetMCPEnabled",
-      "line": 520,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "handle_set_enabled",
-          "line": 238
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_mcp.py",
-          "symbol": "handle_set_enabled"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "handleEnableMCPServer",
-      "line": 542,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "handle_enable",
-          "line": 251
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_mcp.py",
-          "symbol": "handle_enable"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "handleDisableMCPServer",
-      "line": 546,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "handleSetMCPMode",
-      "line": 551,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "handle_set_mode",
-          "line": 261
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_mcp.py",
-          "symbol": "handle_set_mode"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_mcp.go",
-      "qualname": "handleMCPHealth",
-      "line": 586,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "handle_health",
-          "line": 281
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_mcp.py",
-          "symbol": "handle_health"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
       "file": "go_hive/go-hive/internal/server/routes_memories_extra.go",
       "qualname": "RegisterMemoryRoutes",
       "line": 28,
@@ -125489,33 +125129,9 @@
       "side": "go",
       "package": "server",
       "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "ModelRouteDeps.withDefaults",
-      "line": 72,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "ModelRouteDeps.credentialStore",
-      "line": 112,
-      "kind": "method",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "RegisterModelRoutes",
-      "line": 126,
+      "file": "go_hive/go-hive/internal/server/routes_models_registration.go",
+      "qualname": "modelRouteSessions",
+      "line": 15,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -125525,148 +125141,9 @@
       "side": "go",
       "package": "server",
       "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "handleModelsOverview",
-      "line": 149,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_models.py",
-          "qualname": "handle_overview",
-          "line": 32
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_models.py",
-          "symbol": "handle_overview"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "ModelRouteDeps.queenName",
-      "line": 272,
-      "kind": "method",
-      "match": "name",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_models.py",
-          "qualname": "_queen_name",
-          "line": 311
-        }
-      ],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "handlePutModelSlot",
-      "line": 283,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_models.py",
-          "qualname": "handle_put_slot",
-          "line": 104
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_models.py",
-          "symbol": "handle_put_slot"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "handleDeleteModelSlot",
-      "line": 425,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_models.py",
-          "qualname": "handle_delete_slot",
-          "line": 185
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_models.py",
-          "symbol": "handle_delete_slot"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "writeModelSlot",
-      "line": 441,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_models.py",
-          "qualname": "_write_slot",
-          "line": 355
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_models.py",
-          "symbol": "_write_slot"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "swapMainModel",
-      "line": 493,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_models.py",
-          "qualname": "_swap_main_model",
-          "line": 392
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_models.py",
-          "symbol": "_swap_main_model"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
+      "file": "go_hive/go-hive/internal/server/routes_models_registration.go",
       "qualname": "SwapMainModel",
-      "line": 513,
+      "line": 43,
       "kind": "function",
       "match": "annotation",
       "matches": [
@@ -125683,306 +125160,6 @@
           "symbol": "_hot_swap_sessions"
         }
       ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "applyQueenModel",
-      "line": 547,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "reconfigureModel",
-      "line": 585,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "modelSlotProblem",
-      "line": 595,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_models.py",
-          "qualname": "_slot_problem",
-          "line": 320
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_models.py",
-          "symbol": "_slot_problem"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "modelSectionOf",
-      "line": 613,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_models.py",
-          "qualname": "_section_of",
-          "line": 335
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_models.py",
-          "symbol": "_section_of"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "modelSummary",
-      "line": 627,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_models.py",
-          "qualname": "_summary",
-          "line": 283
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_models.py",
-          "symbol": "_summary"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "catalogueHasProvider",
-      "line": 662,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "modelSlotsUsing",
-      "line": 677,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "handleModelEndpointModels",
-      "line": 697,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_models.py",
-          "qualname": "handle_endpoint_models",
-          "line": 195
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_models.py",
-          "symbol": "handle_endpoint_models"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "handlePutModelEndpoint",
-      "line": 722,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_models.py",
-          "qualname": "handle_put_endpoint",
-          "line": 206
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_models.py",
-          "symbol": "handle_put_endpoint"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "handleDeleteModelEndpoint",
-      "line": 816,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_models.py",
-          "qualname": "handle_delete_endpoint",
-          "line": 257
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_models.py",
-          "symbol": "handle_delete_endpoint"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "storeModelEndpointKey",
-      "line": 857,
-      "kind": "function",
-      "match": "annotation",
-      "matches": [
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_models.py",
-          "qualname": "_store_key",
-          "line": 400
-        }
-      ],
-      "parity_targets": [
-        {
-          "file": "core/framework/server/routes_models.py",
-          "symbol": "_store_key"
-        }
-      ]
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "sectionFullModel",
-      "line": 879,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "sectionAPIKey",
-      "line": 889,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "modelSectionString",
-      "line": 910,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "orderedEndpointNames",
-      "line": 918,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "orderedCatalogueProviders",
-      "line": 935,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "sortedKeys",
-      "line": 956,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
-    },
-    {
-      "side": "go",
-      "package": "server",
-      "go_package": "server",
-      "file": "go_hive/go-hive/internal/server/routes_models.go",
-      "qualname": "modelPyRepr",
-      "line": 967,
-      "kind": "function",
-      "match": null,
-      "matches": [],
-      "parity_targets": []
     },
     {
       "side": "go",
@@ -129924,12 +129101,6 @@
         },
         {
           "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "register_routes",
-          "line": 301
-        },
-        {
-          "package": "server",
           "file": "core/framework/server/routes_memories.py",
           "qualname": "register_routes",
           "line": 327
@@ -130284,12 +129455,6 @@
           "file": "core/framework/server/routes_maintenance.py",
           "qualname": "register_routes",
           "line": 100
-        },
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "register_routes",
-          "line": 301
         },
         {
           "package": "server",
@@ -130753,12 +129918,6 @@
           "file": "core/framework/server/routes_maintenance.py",
           "qualname": "register_routes",
           "line": 100
-        },
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "register_routes",
-          "line": 301
         },
         {
           "package": "server",
@@ -131315,12 +130474,6 @@
         },
         {
           "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "register_routes",
-          "line": 301
-        },
-        {
-          "package": "server",
           "file": "core/framework/server/routes_memories.py",
           "qualname": "register_routes",
           "line": 327
@@ -131759,12 +130912,6 @@
           "file": "core/framework/server/routes_maintenance.py",
           "qualname": "register_routes",
           "line": 100
-        },
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "register_routes",
-          "line": 301
         },
         {
           "package": "server",
@@ -132262,12 +131409,6 @@
         },
         {
           "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "register_routes",
-          "line": 301
-        },
-        {
-          "package": "server",
           "file": "core/framework/server/routes_memories.py",
           "qualname": "register_routes",
           "line": 327
@@ -132611,12 +131752,6 @@
           "file": "core/framework/server/routes_maintenance.py",
           "qualname": "register_routes",
           "line": 100
-        },
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "register_routes",
-          "line": 301
         },
         {
           "package": "server",
@@ -133894,12 +133029,6 @@
         },
         {
           "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "register_routes",
-          "line": 301
-        },
-        {
-          "package": "server",
           "file": "core/framework/server/routes_memories.py",
           "qualname": "register_routes",
           "line": 327
@@ -134176,6 +133305,1245 @@
           "line": 2060
         }
       ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "RegisterRoutes",
+      "line": 70,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "register_routes",
+          "line": 301
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colony_tools.py",
+          "qualname": "register_routes",
+          "line": 361
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_config.py",
+          "qualname": "register_routes",
+          "line": 1477
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_events.py",
+          "qualname": "register_routes",
+          "line": 601
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "register_routes",
+          "line": 2335
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_logs.py",
+          "qualname": "register_routes",
+          "line": 31
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_maintenance.py",
+          "qualname": "register_routes",
+          "line": 100
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_memories.py",
+          "qualname": "register_routes",
+          "line": 327
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_messages.py",
+          "qualname": "register_routes",
+          "line": 86
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "register_routes",
+          "line": 421
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_prompts.py",
+          "qualname": "register_routes",
+          "line": 166
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_sentinel.py",
+          "qualname": "register_routes",
+          "line": 242
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_soul.py",
+          "qualname": "register_routes",
+          "line": 207
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_workers.py",
+          "qualname": "register_routes",
+          "line": 418
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_mcp.py",
+          "symbol": "register_routes"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "mcpRegistryFor",
+      "line": 106,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "mcpBuiltinServers",
+      "line": 115,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "_package_builtin_servers",
+          "line": 46
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_mcp.py",
+          "symbol": "_package_builtin_servers"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "mcpServerToSummary",
+      "line": 139,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "_server_to_summary",
+          "line": 76
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_mcp.py",
+          "symbol": "_server_to_summary"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "mcpErrorResponse",
+      "line": 189,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "_mcp_error_response",
+          "line": 102
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_mcp.py",
+          "symbol": "_mcp_error_response"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "mcpInternalError",
+      "line": 204,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "handleListMCPServers",
+      "line": 209,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "handle_list_servers",
+          "line": 115
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_mcp.py",
+          "symbol": "handle_list_servers"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "mcpApplyRuntimeStatus",
+      "line": 249,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "mcpStringAny",
+      "line": 316,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "handleReloadMCP",
+      "line": 330,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "mcpNullableError",
+      "line": 366,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "pyStrOrEmpty",
+      "line": 375,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "mcpStringList",
+      "line": 384,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "mcpStringMap",
+      "line": 402,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "handleAddMCPServer",
+      "line": 418,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "handle_add_server",
+          "line": 143
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_mcp.py",
+          "symbol": "handle_add_server"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "handleRemoveMCPServer",
+      "line": 506,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "handle_remove_server",
+          "line": 215
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_mcp.py",
+          "symbol": "handle_remove_server"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "handleSetMCPEnabled",
+      "line": 538,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "handle_set_enabled",
+          "line": 238
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_mcp.py",
+          "symbol": "handle_set_enabled"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "handleEnableMCPServer",
+      "line": 560,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "handle_enable",
+          "line": 251
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_mcp.py",
+          "symbol": "handle_enable"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "handleDisableMCPServer",
+      "line": 564,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "handleSetMCPMode",
+      "line": 569,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "handle_set_mode",
+          "line": 261
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_mcp.py",
+          "symbol": "handle_set_mode"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmcp",
+      "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+      "qualname": "handleMCPHealth",
+      "line": 604,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_mcp.py",
+          "qualname": "handle_health",
+          "line": 281
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_mcp.py",
+          "symbol": "handle_health"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "LLMDeps.withDefaults",
+      "line": 72,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "LLMDeps.detectSubscriptions",
+      "line": 87,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "LLMDeps.resolveAPIKey",
+      "line": 95,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_config.py",
+          "qualname": "_resolve_api_key",
+          "line": 174
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_config.py",
+          "symbol": "_resolve_api_key"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "readCredentialKey",
+      "line": 116,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "defaultDetectSubscriptions",
+      "line": 129,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_config.py",
+          "qualname": "_detect_subscriptions",
+          "line": 193
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_config.py",
+          "symbol": "_detect_subscriptions"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "Deps.withDefaults",
+      "line": 204,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "Deps.credentialStore",
+      "line": 248,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "Deps.sessionRefs",
+      "line": 262,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "RegisterRoutes",
+      "line": 270,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_colony_tools.py",
+          "qualname": "register_routes",
+          "line": 361
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_config.py",
+          "qualname": "register_routes",
+          "line": 1477
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_events.py",
+          "qualname": "register_routes",
+          "line": 601
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_execution.py",
+          "qualname": "register_routes",
+          "line": 2335
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_logs.py",
+          "qualname": "register_routes",
+          "line": 31
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_maintenance.py",
+          "qualname": "register_routes",
+          "line": 100
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_memories.py",
+          "qualname": "register_routes",
+          "line": 327
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_messages.py",
+          "qualname": "register_routes",
+          "line": 86
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "register_routes",
+          "line": 421
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_prompts.py",
+          "qualname": "register_routes",
+          "line": 166
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_sentinel.py",
+          "qualname": "register_routes",
+          "line": 242
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_soul.py",
+          "qualname": "register_routes",
+          "line": 207
+        },
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_workers.py",
+          "qualname": "register_routes",
+          "line": 418
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "handleModelsOverview",
+      "line": 293,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "handle_overview",
+          "line": 32
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_models.py",
+          "symbol": "handle_overview"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "Deps.queenName",
+      "line": 416,
+      "kind": "method",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "_queen_name",
+          "line": 311
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "handlePutModelSlot",
+      "line": 427,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "handle_put_slot",
+          "line": 104
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_models.py",
+          "symbol": "handle_put_slot"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "handleDeleteModelSlot",
+      "line": 569,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "handle_delete_slot",
+          "line": 185
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_models.py",
+          "symbol": "handle_delete_slot"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "writeModelSlot",
+      "line": 585,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "_write_slot",
+          "line": 355
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_models.py",
+          "symbol": "_write_slot"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "Deps.swapMainModel",
+      "line": 641,
+      "kind": "method",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "_swap_main_model",
+          "line": 392
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_models.py",
+          "symbol": "_swap_main_model"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "SwapMainModel",
+      "line": 661,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_config.py",
+          "qualname": "_hot_swap_sessions",
+          "line": 290
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_config.py",
+          "symbol": "_hot_swap_sessions"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "Deps.applyQueenModel",
+      "line": 689,
+      "kind": "method",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "reconfigureModel",
+      "line": 727,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "modelSlotProblem",
+      "line": 737,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "_slot_problem",
+          "line": 320
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_models.py",
+          "symbol": "_slot_problem"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "modelSectionOf",
+      "line": 755,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "_section_of",
+          "line": 335
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_models.py",
+          "symbol": "_section_of"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "modelSummary",
+      "line": 769,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "_summary",
+          "line": 283
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_models.py",
+          "symbol": "_summary"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "catalogueHasProvider",
+      "line": 804,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "modelSlotsUsing",
+      "line": 819,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "handleModelEndpointModels",
+      "line": 839,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "handle_endpoint_models",
+          "line": 195
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_models.py",
+          "symbol": "handle_endpoint_models"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "handlePutModelEndpoint",
+      "line": 864,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "handle_put_endpoint",
+          "line": 206
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_models.py",
+          "symbol": "handle_put_endpoint"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "handleDeleteModelEndpoint",
+      "line": 962,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "handle_delete_endpoint",
+          "line": 257
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_models.py",
+          "symbol": "handle_delete_endpoint"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "storeModelEndpointKey",
+      "line": 1007,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_models.py",
+          "qualname": "_store_key",
+          "line": 400
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_models.py",
+          "symbol": "_store_key"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "sectionFullModel",
+      "line": 1029,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "sectionAPIKey",
+      "line": 1039,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "modelSectionString",
+      "line": 1060,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "orderedEndpointNames",
+      "line": 1068,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "orderedCatalogueProviders",
+      "line": 1085,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "sortedKeys",
+      "line": 1106,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "sectionConfigured",
+      "line": 1117,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "findModelInfo",
+      "line": 1131,
+      "kind": "function",
+      "match": "name",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_config.py",
+          "qualname": "_find_model_info",
+          "line": 155
+        }
+      ],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "firstTruthyValue",
+      "line": 1148,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "validationMessage",
+      "line": 1157,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "errorBody",
+      "line": 1165,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "pyStrValue",
+      "line": 1172,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "pyReprValue",
+      "line": 1193,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "pyReprString",
+      "line": 1209,
+      "kind": "function",
+      "match": null,
+      "matches": [],
+      "parity_targets": []
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routesmodels",
+      "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+      "qualname": "modelPyRepr",
+      "line": 1239,
+      "kind": "function",
+      "match": null,
+      "matches": [],
       "parity_targets": []
     },
     {
@@ -134960,12 +135328,6 @@
         },
         {
           "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "register_routes",
-          "line": 301
-        },
-        {
-          "package": "server",
           "file": "core/framework/server/routes_memories.py",
           "qualname": "register_routes",
           "line": 327
@@ -135065,12 +135427,6 @@
           "file": "core/framework/server/routes_maintenance.py",
           "qualname": "register_routes",
           "line": 100
-        },
-        {
-          "package": "server",
-          "file": "core/framework/server/routes_mcp.py",
-          "qualname": "register_routes",
-          "line": 301
         },
         {
           "package": "server",
@@ -135972,7 +136328,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "WriteJSON",
-      "line": 43,
+      "line": 45,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135984,7 +136340,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "WriteBodyFailure",
-      "line": 54,
+      "line": 56,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -135996,7 +136352,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "DecodeJSONValue",
-      "line": 64,
+      "line": 66,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136008,7 +136364,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "DecodeJSONBytes",
-      "line": 73,
+      "line": 75,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136020,7 +136376,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "ReadJSONObject",
-      "line": 89,
+      "line": 91,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136032,7 +136388,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "AppVersionFromEnv",
-      "line": 107,
+      "line": 109,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136044,7 +136400,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "WriteJSONObjectAtomic",
-      "line": 118,
+      "line": 120,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136056,7 +136412,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "PyTruthy",
-      "line": 150,
+      "line": 152,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136068,7 +136424,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "PyIntValue",
-      "line": 179,
+      "line": 181,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136080,7 +136436,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "PyIntLoose",
-      "line": 213,
+      "line": 215,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136092,7 +136448,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "ProviderEnvVarFor",
-      "line": 266,
+      "line": 268,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136103,8 +136459,32 @@
       "package": "server",
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
+      "qualname": "BuildSubscriptions",
+      "line": 335,
+      "kind": "function",
+      "match": "annotation",
+      "matches": [
+        {
+          "package": "server",
+          "file": "core/framework/server/routes_config.py",
+          "qualname": "_build_subscriptions",
+          "line": 107
+        }
+      ],
+      "parity_targets": [
+        {
+          "file": "core/framework/server/routes_config.py",
+          "symbol": "_build_subscriptions"
+        }
+      ]
+    },
+    {
+      "side": "go",
+      "package": "server",
+      "go_package": "server/routeutil",
+      "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "PyStr",
-      "line": 279,
+      "line": 361,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136116,7 +136496,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "PyFloat",
-      "line": 311,
+      "line": 393,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136128,7 +136508,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "WriteNamedSSEEvent",
-      "line": 344,
+      "line": 426,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136140,7 +136520,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "BridgeHTTPRequest",
-      "line": 359,
+      "line": 441,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136152,7 +136532,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "BridgeResponseBody",
-      "line": 374,
+      "line": 456,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -136164,7 +136544,7 @@
       "go_package": "server/routeutil",
       "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
       "qualname": "readLimitedBody",
-      "line": 385,
+      "line": 467,
       "kind": "function",
       "match": null,
       "matches": [],
@@ -141443,7 +141823,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/app.go",
           "qualname": "App.noCacheAPI",
-          "line": 704
+          "line": 713
         }
       ]
     },
@@ -141461,7 +141841,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/app.go",
           "qualname": "App.desktopAuth",
-          "line": 685
+          "line": 694
         }
       ]
     },
@@ -141479,7 +141859,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/app.go",
           "qualname": "App.errorRecovery",
-          "line": 715
+          "line": 724
         }
       ]
     },
@@ -141497,7 +141877,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/app.go",
           "qualname": "App.accessLog",
-          "line": 623
+          "line": 632
         }
       ]
     },
@@ -141625,7 +142005,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/app.go",
           "qualname": "App.handleHealth",
-          "line": 518
+          "line": 527
         }
       ]
     },
@@ -141643,7 +142023,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/app.go",
           "qualname": "App.handleStartupStatus",
-          "line": 547
+          "line": 556
         }
       ]
     },
@@ -141833,7 +142213,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/app.go",
           "qualname": "FrontendDistDir",
-          "line": 780
+          "line": 789
         }
       ]
     },
@@ -141851,7 +142231,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/app.go",
           "qualname": "App.handleSPA",
-          "line": 832
+          "line": 841
         }
       ]
     },
@@ -145189,6 +145569,20 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "RegisterRoutes",
+          "line": 270
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -146196,7 +146590,14 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "BuildSubscriptions",
-          "line": 93
+          "line": 57
+        },
+        {
+          "package": "server",
+          "go_package": "server/routeutil",
+          "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
+          "qualname": "BuildSubscriptions",
+          "line": 335
         }
       ]
     },
@@ -146224,7 +146625,14 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "findModelInfo",
-          "line": 693
+          "line": 638
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "findModelInfo",
+          "line": 1131
         }
       ]
     },
@@ -146252,7 +146660,14 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "LLMRouteDeps.resolveAPIKey",
-          "line": 389
+          "line": 334
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "LLMDeps.resolveAPIKey",
+          "line": 95
         }
       ]
     },
@@ -146270,7 +146685,14 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "defaultDetectSubscriptions",
-          "line": 198
+          "line": 143
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "defaultDetectSubscriptions",
+          "line": 129
         }
       ]
     },
@@ -146306,9 +146728,16 @@
         {
           "package": "server",
           "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_models.go",
+          "file": "go_hive/go-hive/internal/server/routes_models_registration.go",
           "qualname": "SwapMainModel",
-          "line": 513
+          "line": 43
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "SwapMainModel",
+          "line": 661
         }
       ]
     },
@@ -146344,7 +146773,7 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "LLMConfigResponse",
-          "line": 250
+          "line": 195
         },
         {
           "package": "server",
@@ -146369,28 +146798,28 @@
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "UpdateLLMConfig",
-          "line": 409
+          "line": 354
         },
         {
           "package": "server",
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "updateLLMCustom",
-          "line": 422
+          "line": 367
         },
         {
           "package": "server",
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "updateLLMSubscription",
-          "line": 514
+          "line": 459
         },
         {
           "package": "server",
           "go_package": "server",
           "file": "go_hive/go-hive/internal/server/llm_config.go",
           "qualname": "updateLLMAPIKey",
-          "line": 587
+          "line": 532
         },
         {
           "package": "server",
@@ -147044,6 +147473,20 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "RegisterRoutes",
+          "line": 270
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -147611,6 +148054,20 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "RegisterRoutes",
+          "line": 270
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -148059,6 +148516,20 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "RegisterRoutes",
+          "line": 270
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -148155,6 +148626,20 @@
           "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
           "qualname": "RegisterRoutes",
           "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "RegisterRoutes",
+          "line": 270
         },
         {
           "package": "server",
@@ -148275,6 +148760,20 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "RegisterRoutes",
+          "line": 270
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -148310,10 +148809,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_mcp.go",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "mcpBuiltinServers",
-          "line": 106
+          "line": 115
         }
       ]
     },
@@ -148328,10 +148827,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_mcp.go",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "mcpServerToSummary",
-          "line": 130
+          "line": 139
         }
       ]
     },
@@ -148346,10 +148845,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_mcp.go",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "mcpErrorResponse",
-          "line": 180
+          "line": 189
         }
       ]
     },
@@ -148364,10 +148863,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_mcp.go",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "handleListMCPServers",
-          "line": 200
+          "line": 209
         }
       ]
     },
@@ -148382,10 +148881,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_mcp.go",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "handleAddMCPServer",
-          "line": 400
+          "line": 418
         }
       ]
     },
@@ -148400,10 +148899,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_mcp.go",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "handleRemoveMCPServer",
-          "line": 488
+          "line": 506
         }
       ]
     },
@@ -148418,10 +148917,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_mcp.go",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "handleSetMCPEnabled",
-          "line": 520
+          "line": 538
         }
       ]
     },
@@ -148436,10 +148935,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_mcp.go",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "handleEnableMCPServer",
-          "line": 542
+          "line": 560
         }
       ]
     },
@@ -148464,10 +148963,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_mcp.go",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "handleSetMCPMode",
-          "line": 551
+          "line": 569
         }
       ]
     },
@@ -148482,10 +148981,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_mcp.go",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "handleMCPHealth",
-          "line": 586
+          "line": 604
         }
       ]
     },
@@ -148496,77 +148995,14 @@
       "qualname": "register_routes",
       "line": 301,
       "kind": "function",
-      "match": "name",
+      "match": "annotation",
       "matches": [
         {
           "package": "server",
-          "go_package": "server/routesagents",
-          "file": "go_hive/go-hive/internal/server/routesagents/routes_agents.go",
-          "qualname": "RegisterRoutes",
-          "line": 59
-        },
-        {
-          "package": "server",
-          "go_package": "server/routesapp",
-          "file": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go",
-          "qualname": "RegisterRoutes",
-          "line": 148
-        },
-        {
-          "package": "server",
-          "go_package": "server/routesbrowser",
-          "file": "go_hive/go-hive/internal/server/routesbrowser/routes_browser_panel.go",
-          "qualname": "RegisterRoutes",
-          "line": 90
-        },
-        {
-          "package": "server",
-          "go_package": "server/routescolonies",
-          "file": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go",
-          "qualname": "RegisterRoutes",
-          "line": 60
-        },
-        {
-          "package": "server",
-          "go_package": "server/routescoloniesimport",
-          "file": "go_hive/go-hive/internal/server/routescoloniesimport/routes_colonies_import.go",
-          "qualname": "RegisterRoutes",
-          "line": 69
-        },
-        {
-          "package": "server",
-          "go_package": "server/routescolonytools",
-          "file": "go_hive/go-hive/internal/server/routescolonytools/routes_colony_tools.go",
-          "qualname": "RegisterRoutes",
-          "line": 75
-        },
-        {
-          "package": "server",
-          "go_package": "server/routescredentials",
-          "file": "go_hive/go-hive/internal/server/routescredentials/routes_credentials.go",
-          "qualname": "RegisterRoutes",
-          "line": 94
-        },
-        {
-          "package": "server",
-          "go_package": "server/routeseventshistory",
-          "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
           "qualname": "RegisterRoutes",
           "line": 70
-        },
-        {
-          "package": "server",
-          "go_package": "server/routesqueens",
-          "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
-          "qualname": "RegisterRoutes",
-          "line": 1022
-        },
-        {
-          "package": "server",
-          "go_package": "server/routesskills",
-          "file": "go_hive/go-hive/internal/server/routesskills/routes_skills.go",
-          "qualname": "RegisterRoutes",
-          "line": 81
         }
       ]
     },
@@ -148837,6 +149273,20 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "RegisterRoutes",
+          "line": 270
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -148954,6 +149404,20 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "RegisterRoutes",
+          "line": 270
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -148979,10 +149443,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_models.go",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
           "qualname": "handleModelsOverview",
-          "line": 149
+          "line": 293
         }
       ]
     },
@@ -148997,10 +149461,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_models.go",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
           "qualname": "handlePutModelSlot",
-          "line": 283
+          "line": 427
         }
       ]
     },
@@ -149015,10 +149479,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_models.go",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
           "qualname": "handleDeleteModelSlot",
-          "line": 425
+          "line": 569
         }
       ]
     },
@@ -149033,10 +149497,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_models.go",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
           "qualname": "handleModelEndpointModels",
-          "line": 697
+          "line": 839
         }
       ]
     },
@@ -149051,10 +149515,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_models.go",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
           "qualname": "handlePutModelEndpoint",
-          "line": 722
+          "line": 864
         }
       ]
     },
@@ -149069,10 +149533,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_models.go",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
           "qualname": "handleDeleteModelEndpoint",
-          "line": 816
+          "line": 962
         }
       ]
     },
@@ -149087,10 +149551,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_models.go",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
           "qualname": "modelSummary",
-          "line": 627
+          "line": 769
         }
       ]
     },
@@ -149105,10 +149569,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_models.go",
-          "qualname": "ModelRouteDeps.queenName",
-          "line": 272
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "Deps.queenName",
+          "line": 416
         }
       ]
     },
@@ -149123,10 +149587,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_models.go",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
           "qualname": "modelSlotProblem",
-          "line": 595
+          "line": 737
         }
       ]
     },
@@ -149141,10 +149605,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_models.go",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
           "qualname": "modelSectionOf",
-          "line": 613
+          "line": 755
         }
       ]
     },
@@ -149169,10 +149633,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_models.go",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
           "qualname": "writeModelSlot",
-          "line": 441
+          "line": 585
         }
       ]
     },
@@ -149187,10 +149651,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_models.go",
-          "qualname": "swapMainModel",
-          "line": 493
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "Deps.swapMainModel",
+          "line": 641
         }
       ]
     },
@@ -149205,10 +149669,10 @@
       "matches": [
         {
           "package": "server",
-          "go_package": "server",
-          "file": "go_hive/go-hive/internal/server/routes_models.go",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
           "qualname": "storeModelEndpointKey",
-          "line": 857
+          "line": 1007
         }
       ]
     },
@@ -149276,6 +149740,20 @@
           "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
           "qualname": "RegisterRoutes",
           "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "RegisterRoutes",
+          "line": 270
         },
         {
           "package": "server",
@@ -149467,6 +149945,20 @@
           "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
           "qualname": "RegisterRoutes",
           "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "RegisterRoutes",
+          "line": 270
         },
         {
           "package": "server",
@@ -150464,6 +150956,20 @@
           "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
           "qualname": "RegisterRoutes",
           "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "RegisterRoutes",
+          "line": 270
         },
         {
           "package": "server",
@@ -152107,6 +152613,20 @@
         },
         {
           "package": "server",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "RegisterRoutes",
+          "line": 270
+        },
+        {
+          "package": "server",
           "go_package": "server/routesqueens",
           "file": "go_hive/go-hive/internal/server/routesqueens/routes_queens.go",
           "qualname": "RegisterRoutes",
@@ -152405,6 +152925,20 @@
           "file": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go",
           "qualname": "RegisterRoutes",
           "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmcp",
+          "file": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+          "qualname": "RegisterRoutes",
+          "line": 70
+        },
+        {
+          "package": "server",
+          "go_package": "server/routesmodels",
+          "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "qualname": "RegisterRoutes",
+          "line": 270
         },
         {
           "package": "server",

@@ -650,7 +650,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/llm_config.go",
-            "line": 209,
+            "line": 134,
             "symbol": "defaultSubscriptionToken",
             "parse": "string",
             "snippet": "return os.Getenv(\"HIVE_API_KEY\"), true",
@@ -658,7 +658,7 @@
           },
           {
             "file": "go_hive/go-hive/internal/server/llm_config.go",
-            "line": 240,
+            "line": 165,
             "symbol": "defaultDetectSubscriptions",
             "parse": "string",
             "snippet": "if os.Getenv(\"HIVE_API_KEY\") != \"\" {",
@@ -670,6 +670,14 @@
             "symbol": "MainSlotKey",
             "parse": "string",
             "snippet": "return strings.TrimSpace(os.Getenv(\"HIVE_API_KEY\"))",
+            "default": ""
+          },
+          {
+            "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+            "line": 151,
+            "symbol": "defaultDetectSubscriptions",
+            "parse": "string",
+            "snippet": "if os.Getenv(\"HIVE_API_KEY\") != \"\" {",
             "default": ""
           }
         ],
@@ -704,27 +712,19 @@
       "go": {
         "prod_reads": [
           {
-            "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-            "line": 79,
-            "symbol": "appVersion",
-            "parse": "string",
-            "snippet": "if value := os.Getenv(\"HIVE_APP_VERSION\"); value != \"\" {",
-            "default": ""
-          },
-          {
-            "file": "go_hive/go-hive/internal/server/routes_colony_tools.go",
-            "line": 349,
-            "symbol": "appVersionFromEnv",
-            "parse": "string",
-            "snippet": "if value := os.Getenv(\"HIVE_APP_VERSION\"); value != \"\" {",
-            "default": ""
-          },
-          {
             "file": "go_hive/go-hive/internal/server/routes_queens_tools.go",
             "line": 158,
             "symbol": "queenAppVersion",
             "parse": "string",
             "snippet": "if version := os.Getenv(\"HIVE_APP_VERSION\"); version != \"\" {",
+            "default": ""
+          },
+          {
+            "file": "go_hive/go-hive/internal/server/routeutil/routeutil.go",
+            "line": 110,
+            "symbol": "AppVersionFromEnv",
+            "parse": "string",
+            "snippet": "if value := os.Getenv(\"HIVE_APP_VERSION\"); value != \"\" {",
             "default": ""
           }
         ],
@@ -732,7 +732,7 @@
         "test_reads": 5,
         "writes": [],
         "mentions": 1,
-        "comments": 0
+        "comments": 1
       }
     },
     {
@@ -1655,15 +1655,15 @@
           },
           {
             "file": "go_hive/go-hive/internal/server/llm_config.go",
-            "line": 380,
+            "line": 305,
             "symbol": "configuredAPIKeyPresent",
             "parse": "string",
             "snippet": "if os.Getenv(\"HIVE_CREDENTIAL_KEY\") != \"\" {",
             "default": ""
           },
           {
-            "file": "go_hive/go-hive/internal/server/routes_models.go",
-            "line": 116,
+            "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+            "line": 252,
             "symbol": "credentialStore",
             "parse": "string",
             "snippet": "if os.Getenv(\"HIVE_CREDENTIAL_KEY\") == \"\" {",
@@ -2065,7 +2065,7 @@
           },
           {
             "file": "go_hive/go-hive/internal/server/app.go",
-            "line": 40,
+            "line": 42,
             "symbol": null,
             "parse": "string",
             "snippet": "var desktopTokenFromEnv = os.Getenv(\"HIVE_DESKTOP_TOKEN\")",
@@ -4508,7 +4508,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/app.go",
-            "line": 651,
+            "line": 622,
             "symbol": "requestExecutorMax",
             "parse": "string",
             "snippet": "if value := os.Getenv(\"HIVE_REQUEST_EXECUTOR_MAX\"); value != \"\" {",

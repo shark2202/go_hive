@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/shark2202/go_hive/go-hive/internal/server/routesapp"
+	"github.com/shark2202/go_hive/go-hive/internal/server/routesmodels"
 )
 
 // Parity-exempt: no upstream test registers every new module on one mux; this
@@ -20,7 +21,7 @@ func TestNewRouteModulesCoexistOnOneMux(t *testing.T) {
 	RegisterChatRoutes(mux, ChatRouteDeps{})
 	RegisterEventRoutes(mux, EventRouteDeps{})
 	RegisterWorkerRoutes(mux, WorkerRouteDeps{})
-	RegisterModelRoutes(mux, ModelRouteDeps{})
+	routesmodels.RegisterRoutes(mux, routesmodels.Deps{})
 	routesapp.RegisterRoutes(mux, routesapp.Deps{})
 
 	cases := []struct {

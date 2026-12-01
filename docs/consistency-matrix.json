@@ -20,20 +20,20 @@
       {
         "id": "artifact:function-parity",
         "path": "go_hive/docs/function-parity-matrix.json",
-        "sha256": "035fe13d7d2223ebafa354f7701e509f3570eeb460184a982b1b1d3b60e94cc2",
-        "bytes": 6019419
+        "sha256": "c5cc741edb222aae42ec730a7929596574d4fe189a3f6c44a5df1608347b8f56",
+        "bytes": 6036850
       },
       {
         "id": "artifact:c12-module-inventory",
         "path": "contracts/module-inventory.json",
-        "sha256": "fa2e94a930fe3a917c92a4e22e34777b9fd9d858a0cd3653e8c71b6cfc40a2a0",
-        "bytes": 242498
+        "sha256": "c39d70d5c43244d4215c743bedb1ece60e7e5819421a51cb4bb202d76136c184",
+        "bytes": 242603
       },
       {
         "id": "artifact:api-routes",
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "7d5d5350cd2a8d1011ebc6d9492ab0adb5c0ce509bbdb9a5ddef9e4bc0bd6339",
-        "bytes": 136015
+        "sha256": "56a50e5dc4b02d135603539a830667f07bc9f36b7269d40ae1c83b619295f7e3",
+        "bytes": 136196
       },
       {
         "id": "artifact:cli-surface",
@@ -44,14 +44,14 @@
       {
         "id": "artifact:env-vars",
         "path": "go_hive/contracts/env-vars.json",
-        "sha256": "116146252a09e5d925350e6007403e19443555c615db6584a1a96bb4b658259c",
-        "bytes": 193108
+        "sha256": "277734820c445935c855de31886d877d60e329a4807e1a122be1c65d4386b51c",
+        "bytes": 193125
       },
       {
         "id": "artifact:config-keys",
         "path": "go_hive/contracts/config-keys.json",
-        "sha256": "9ef6e976339946046a60616102861b836d6e5ace1ca539cdb7212d02c79fc1c6",
-        "bytes": 148886
+        "sha256": "eeec1c83e8aa2cab4968c16e295a41d9653710d524925d117e3a1f00b746461f",
+        "bytes": 148929
       },
       {
         "id": "artifact:tool-definitions",
@@ -87,11 +87,11 @@
     "package_parity_baseline": "00eeecc8",
     "function_matrix_totals": {
       "python_functions": 3501,
-      "go_functions": 11140,
+      "go_functions": 11158,
       "python_matched": 2034,
-      "go_matched": 2091,
+      "go_matched": 2098,
       "python_only": 1467,
-      "go_only": 9049,
+      "go_only": 9060,
       "python_coverage_pct": 58.1,
       "go_coverage_pct": 18.8,
       "python_parse_errors": 0
@@ -105,9 +105,9 @@
     "go_files": 1085,
     "go_loc": 296190,
     "python_functions": 3501,
-    "go_functions": 11140,
+    "go_functions": 11158,
     "python_ast_matched": 2034,
-    "go_ast_matched": 2091,
+    "go_ast_matched": 2098,
     "python_ast_coverage_pct": 58.1,
     "go_ast_coverage_pct": 18.8,
     "c12_total": 273,
@@ -1944,7 +1944,7 @@
           "python_path": "core/framework/loader/mcp_registry.py",
           "status": "ported",
           "go_counterpart": "go_hive/go-hive/internal/tools/mcp_registry.go",
-          "basis": "go_hive/go-hive/internal/server/routes_mcp.go:39 (MCPRegistryAPI is the seam onto framework/loader/mcp_registry.py's MCPRegistry); 数据面 go_hive/go-hive/internal/tools/mcp_registry.go:17 MCPServerSpec / :39 ServerResolution / :46 RegisterMCPServerOptions; caller go_hive/go-hive/internal/cli/mcp_loader.go:104",
+          "basis": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:60 (Deps is the seam onto framework/loader/mcp_registry.py's MCPRegistry); 数据面 go_hive/go-hive/internal/tools/mcp_registry.go:17 MCPServerSpec / :39 ServerResolution / :46 RegisterMCPServerOptions; caller go_hive/go-hive/internal/cli/mcp_loader.go:104",
           "evidence": "go_hive/go-hive/internal/tools/mcp_registry.go"
         },
         {
@@ -3081,9 +3081,9 @@
         {
           "python_path": "core/framework/server/routes_mcp.py",
           "status": "ported",
-          "go_counterpart": "go_hive/go-hive/internal/server/routes_mcp.go",
-          "basis": "go_hive/go-hive/internal/server/routes_mcp.go:3 // Parity: framework/server/routes_mcp.py::register_routes; caller go_hive/go-hive/internal/server/app.go:256",
-          "evidence": "go_hive/go-hive/internal/server/routes_mcp_test.go"
+          "go_counterpart": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go",
+          "basis": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:7 // Parity: framework/server/routes_mcp.py::register_routes; caller go_hive/go-hive/internal/server/app.go:256",
+          "evidence": "go_hive/go-hive/internal/server/routesmcp/routes_mcp_test.go"
         },
         {
           "python_path": "core/framework/server/routes_memories.py",
@@ -3102,9 +3102,9 @@
         {
           "python_path": "core/framework/server/routes_models.py",
           "status": "ported",
-          "go_counterpart": "go_hive/go-hive/internal/server/routes_models.go",
-          "basis": "go_hive/go-hive/internal/server/routes_models.go:3 // Parity: framework/server/routes_models.py::handle_overview; caller go_hive/go-hive/internal/server/app.go:265",
-          "evidence": "go_hive/go-hive/internal/server/routes_models_test.go"
+          "go_counterpart": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+          "basis": "go_hive/go-hive/internal/server/routesmodels/routes_models.go:8 // Parity: framework/server/routes_models.py::handle_overview; caller go_hive/go-hive/internal/server/app.go:265",
+          "evidence": "go_hive/go-hive/internal/server/routesmodels/routes_models_test.go"
         },
         {
           "python_path": "core/framework/server/routes_prompts.py",
@@ -3228,12 +3228,12 @@
         "go_parity_refs": 925,
         "go_test_funcs": 1349,
         "python_functions": 702,
-        "go_functions": 2074,
+        "go_functions": 2092,
         "python_ast_matched": 497,
         "python_ast_coverage_pct": 70.8,
-        "go_ast_coverage_pct": 26.5,
-        "python_annotation_matches": 307,
-        "python_name_matches": 190
+        "go_ast_coverage_pct": 26.6,
+        "python_annotation_matches": 308,
+        "python_name_matches": 189
       },
       "contract": {
         "c12": {
@@ -5037,22 +5037,22 @@
       "id": "artifact:function-parity",
       "kind": "artifact",
       "path": "go_hive/docs/function-parity-matrix.json",
-      "sha256": "035fe13d7d2223ebafa354f7701e509f3570eeb460184a982b1b1d3b60e94cc2",
-      "bytes": 6019419
+      "sha256": "c5cc741edb222aae42ec730a7929596574d4fe189a3f6c44a5df1608347b8f56",
+      "bytes": 6036850
     },
     {
       "id": "artifact:c12-module-inventory",
       "kind": "artifact",
       "path": "contracts/module-inventory.json",
-      "sha256": "fa2e94a930fe3a917c92a4e22e34777b9fd9d858a0cd3653e8c71b6cfc40a2a0",
-      "bytes": 242498
+      "sha256": "c39d70d5c43244d4215c743bedb1ece60e7e5819421a51cb4bb202d76136c184",
+      "bytes": 242603
     },
     {
       "id": "artifact:api-routes",
       "kind": "artifact",
       "path": "go_hive/contracts/api-routes.json",
-      "sha256": "7d5d5350cd2a8d1011ebc6d9492ab0adb5c0ce509bbdb9a5ddef9e4bc0bd6339",
-      "bytes": 136015
+      "sha256": "56a50e5dc4b02d135603539a830667f07bc9f36b7269d40ae1c83b619295f7e3",
+      "bytes": 136196
     },
     {
       "id": "artifact:cli-surface",
@@ -5065,15 +5065,15 @@
       "id": "artifact:env-vars",
       "kind": "artifact",
       "path": "go_hive/contracts/env-vars.json",
-      "sha256": "116146252a09e5d925350e6007403e19443555c615db6584a1a96bb4b658259c",
-      "bytes": 193108
+      "sha256": "277734820c445935c855de31886d877d60e329a4807e1a122be1c65d4386b51c",
+      "bytes": 193125
     },
     {
       "id": "artifact:config-keys",
       "kind": "artifact",
       "path": "go_hive/contracts/config-keys.json",
-      "sha256": "9ef6e976339946046a60616102861b836d6e5ace1ca539cdb7212d02c79fc1c6",
-      "bytes": 148886
+      "sha256": "eeec1c83e8aa2cab4968c16e295a41d9653710d524925d117e3a1f00b746461f",
+      "bytes": 148929
     },
     {
       "id": "artifact:tool-definitions",
@@ -6778,7 +6778,7 @@
       "source": "artifact:c12-module-inventory",
       "selector": "files[python_path=core/framework/server/routes_mcp.py]",
       "status": "ported",
-      "go_counterpart": "go_hive/go-hive/internal/server/routes_mcp.go"
+      "go_counterpart": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go"
     },
     {
       "id": "c12:core/framework/server/routes_memories.py",
@@ -6802,7 +6802,7 @@
       "source": "artifact:c12-module-inventory",
       "selector": "files[python_path=core/framework/server/routes_models.py]",
       "status": "ported",
-      "go_counterpart": "go_hive/go-hive/internal/server/routes_models.go"
+      "go_counterpart": "go_hive/go-hive/internal/server/routesmodels/routes_models.go"
     },
     {
       "id": "c12:core/framework/server/routes_prompts.py",

@@ -197,7 +197,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/llm_config.go",
-              "line": 278,
+              "line": 203,
               "snippet": "provider, hasProvider := llmSection[\"provider\"]"
             },
             {
@@ -224,7 +224,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/llm_config.go",
-              "line": 282,
+              "line": 207,
               "snippet": "model, hasModel := llmSection[\"model\"]"
             },
             {
@@ -251,7 +251,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/llm_config.go",
-              "line": 369,
+              "line": 294,
               "snippet": "if pyTruthy(llmSection[\"api_key\"]) {"
             },
             {
@@ -283,7 +283,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/llm_config.go",
-              "line": 361,
+              "line": 286,
               "snippet": "if pool, ok := llmSection[\"api_keys\"].([]any); ok && len(pool) > 0 {"
             },
             {
@@ -325,7 +325,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/llm_config.go",
-              "line": 343,
+              "line": 268,
               "snippet": "\"api_base\":               llmSection[\"api_base\"],"
             },
             {
@@ -352,7 +352,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/llm_config.go",
-              "line": 396,
+              "line": 321,
               "snippet": "if envValue := llmSection[\"api_key_env_var\"]; pyTruthy(envValue) {"
             },
             {
@@ -379,7 +379,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/llm_config.go",
-              "line": 337,
+              "line": 262,
               "snippet": "\"max_tokens\":             llmSection[\"max_tokens\"],"
             },
             {
@@ -411,7 +411,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/llm_config.go",
-              "line": 338,
+              "line": 263,
               "snippet": "\"max_context_tokens\":     llmSection[\"max_context_tokens\"],"
             },
             {
@@ -460,7 +460,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/llm_config.go",
-              "line": 355,
+              "line": 280,
               "snippet": "if name, ok := llmSection[\"endpoint\"].(string); ok && name != \"\" {"
             },
             {
@@ -594,9 +594,9 @@
           ],
           "go": [
             {
-              "file": "go_hive/go-hive/internal/server/llm_config.go",
-              "line": 80,
-              "snippet": "{\"kimi_code\", \"Kimi Code Subscription\", \"Use your Kimi Code plan\", \"use_kimi_code_subscription\"},"
+              "file": "go_hive/go-hive/internal/hiveconf/subscription.go",
+              "line": 189,
+              "snippet": "if truthy(section[\"use_kimi_code_subscription\"]) {"
             },
             {
               "file": "go_hive/go-hive/internal/server/main_slot.go",
@@ -627,7 +627,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/llm_config.go",
-              "line": 210,
+              "line": 135,
               "snippet": "case \"antigravity\":"
             },
             {
@@ -3007,8 +3007,8 @@
           ],
           "go": [
             {
-              "file": "go_hive/go-hive/internal/server/routes_models.go",
-              "line": 28,
+              "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+              "line": 36,
               "snippet": "var modelRoleSlots = []string{\"llm\", \"worker_llm\", \"vision_fallback\"}"
             },
             {
@@ -3039,8 +3039,8 @@
           ],
           "go": [
             {
-              "file": "go_hive/go-hive/internal/server/routes_models.go",
-              "line": 28,
+              "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+              "line": 36,
               "snippet": "var modelRoleSlots = []string{\"llm\", \"worker_llm\", \"vision_fallback\"}"
             },
             {
@@ -3071,8 +3071,8 @@
           ],
           "go": [
             {
-              "file": "go_hive/go-hive/internal/server/routes_models.go",
-              "line": 28,
+              "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+              "line": 36,
               "snippet": "var modelRoleSlots = []string{\"llm\", \"worker_llm\", \"vision_fallback\"}"
             },
             {
@@ -3103,8 +3103,8 @@
           ],
           "go": [
             {
-              "file": "go_hive/go-hive/internal/server/routes_models.go",
-              "line": 28,
+              "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+              "line": 36,
               "snippet": "var modelRoleSlots = []string{\"llm\", \"worker_llm\", \"vision_fallback\"}"
             },
             {
@@ -3135,8 +3135,8 @@
           ],
           "go": [
             {
-              "file": "go_hive/go-hive/internal/server/routes_models.go",
-              "line": 28,
+              "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+              "line": 36,
               "snippet": "var modelRoleSlots = []string{\"llm\", \"worker_llm\", \"vision_fallback\"}"
             },
             {
@@ -3167,8 +3167,8 @@
           ],
           "go": [
             {
-              "file": "go_hive/go-hive/internal/server/routes_models.go",
-              "line": 28,
+              "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+              "line": 36,
               "snippet": "var modelRoleSlots = []string{\"llm\", \"worker_llm\", \"vision_fallback\"}"
             },
             {
@@ -3199,8 +3199,8 @@
           ],
           "go": [
             {
-              "file": "go_hive/go-hive/internal/server/routes_models.go",
-              "line": 28,
+              "file": "go_hive/go-hive/internal/server/routesmodels/routes_models.go",
+              "line": 36,
               "snippet": "var modelRoleSlots = []string{\"llm\", \"worker_llm\", \"vision_fallback\"}"
             },
             {
@@ -3735,7 +3735,7 @@
         },
         {
           "file": "go_hive/go-hive/internal/server/llm_config.go",
-          "line": 396,
+          "line": 321,
           "snippet": "if envValue := llmSection[\"api_key_env_var\"]; pyTruthy(envValue) {"
         }
       ],

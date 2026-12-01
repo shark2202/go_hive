@@ -1,5 +1,5 @@
 // go_hive 分层依赖图（生成物，勿手改）
-// 源：architecture/model.yaml + go list -json ./... · commit 5fa5d9dcff97
+// 源：architecture/model.yaml + go list -json ./... · commit 6a5b43985ac8
 // 箭头 A -> B 读作 A imports B。
 digraph go_hive {
   graph [rankdir=LR, fontname="Helvetica", nodesep=0.28, ranksep=0.9, splines=true];
@@ -55,6 +55,8 @@ digraph go_hive {
     "internal/server/routescolonytools" [fillcolor="white", color="#15803d"];
     "internal/server/routescredentials" [fillcolor="white", color="#15803d"];
     "internal/server/routeseventshistory" [fillcolor="white", color="#15803d"];
+    "internal/server/routesmcp" [fillcolor="white", color="#15803d"];
+    "internal/server/routesmodels" [fillcolor="white", color="#15803d"];
     "internal/server/routesqueens" [fillcolor="white", color="#15803d"];
     "internal/server/routesskills" [fillcolor="white", color="#15803d"];
     "internal/server/routeutil" [fillcolor="white", color="#15803d"];
@@ -385,7 +387,6 @@ digraph go_hive {
   "internal/server" -> "internal/hivehome";
   "internal/server" -> "internal/llm";
   "internal/server" -> "internal/maintenance";
-  "internal/server" -> "internal/mcpregistry";
   "internal/server" -> "internal/memory";
   "internal/server" -> "internal/platform";
   "internal/server" -> "internal/playbook";
@@ -405,6 +406,8 @@ digraph go_hive {
   "internal/server" -> "internal/server/routescolonytools";
   "internal/server" -> "internal/server/routescredentials";
   "internal/server" -> "internal/server/routeseventshistory";
+  "internal/server" -> "internal/server/routesmcp";
+  "internal/server" -> "internal/server/routesmodels";
   "internal/server" -> "internal/server/routesqueens";
   "internal/server" -> "internal/server/routesskills";
   "internal/server" -> "internal/server/routeutil";
@@ -446,6 +449,16 @@ digraph go_hive {
   "internal/server/routescredentials" -> "internal/soul";
   "internal/server/routeseventshistory" -> "internal/hivehome";
   "internal/server/routeseventshistory" -> "internal/server/routeutil";
+  "internal/server/routesmcp" -> "internal/hivehome";
+  "internal/server/routesmcp" -> "internal/mcpregistry";
+  "internal/server/routesmcp" -> "internal/server/routeutil";
+  "internal/server/routesmcp" -> "internal/tools";
+  "internal/server/routesmodels" -> "internal/credentials";
+  "internal/server/routesmodels" -> "internal/hiveconf";
+  "internal/server/routesmodels" -> "internal/hivehome";
+  "internal/server/routesmodels" -> "internal/llm";
+  "internal/server/routesmodels" -> "internal/queen";
+  "internal/server/routesmodels" -> "internal/server/routeutil";
   "internal/server/routesqueens" -> "internal/hiveconf";
   "internal/server/routesqueens" -> "internal/hivehome";
   "internal/server/routesqueens" -> "internal/memory";
@@ -455,6 +468,7 @@ digraph go_hive {
   "internal/server/routesskills" -> "internal/hivehome";
   "internal/server/routesskills" -> "internal/server/routeutil";
   "internal/server/routesskills" -> "internal/skills";
+  "internal/server/routeutil" -> "internal/llm";
   "internal/session" -> "internal/atomicfs";
   "internal/session" -> "internal/memory";
   "internal/session" -> "internal/storage";

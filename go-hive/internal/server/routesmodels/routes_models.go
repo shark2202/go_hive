@@ -1,4 +1,9 @@
-package server
+// Package routesmodels serves the Models page: the overview read, the slot
+// read/write/delete family and the model-endpoint registry. It depends on
+// routeutil and the lower-tree config/LLM/credential packages, never on the
+// parent server package; the parent projects the live SessionManager onto the
+// narrow SessionRef seam.
+package routesmodels
 
 // Parity: framework/server/routes_models.py::handle_overview
 // Parity: framework/server/routes_models.py::handle_put_slot
@@ -11,6 +16,7 @@ package server
 // handlers (GET/PUT/DELETE on the slot and endpoint resources).
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -20,18 +26,22 @@ import (
 	"sync"
 
 	"github.com/shark2202/go_hive/go-hive/internal/credentials"
+	"github.com/shark2202/go_hive/go-hive/internal/hiveconf"
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 	"github.com/shark2202/go_hive/go-hive/internal/llm"
 	"github.com/shark2202/go_hive/go-hive/internal/queen"
+	"github.com/shark2202/go_hive/go-hive/internal/server/routeutil"
 )
 
 var modelRoleSlots = []string{"llm", "worker_llm", "vision_fallback"}
 
 const modelQueenPrefix = "queen:"
 
-// ModelCredentialStore is the slice of the credential store the endpoint
-// key writes need.
-type ModelCredentialStore interface {
+var errUnhashable = errors.New("unhashable key")
+
+// CredentialStore is the slice of the credential store the endpoint key
+// writes need.
+type CredentialStore interface {
 	SaveCredential(*credentials.CredentialObject) error
 	DeleteCredential(string) (bool, error)
 }
@@ -42,14 +52,125 @@ type SessionModelReconfigurer interface {
 	Reconfigure(fullModel string, apiKey, apiBase *string, extraBody any)
 }
 
-type ModelRouteDeps struct {
+// SessionRef is the live-session projection the model walks read. LLM is the
+// session's provider and Colony the colony runtime, both untyped so the
+// package keeps its historical interface assertions.
+type SessionRef struct {
+	ID        string
+	QueenName string
+	LLM       any
+	Colony    any
+}
+
+// LLMDeps carries the LLM seams the models routes need.
+type LLMDeps struct {
+	CredentialKey       func(credentialID string) (string, bool)
+	DetectSubscriptions func() []string
+	Validate            func(provider, apiKey string, apiBase, model *string) map[string]any
+}
+
+func (deps LLMDeps) withDefaults(home hivehome.Home) LLMDeps {
+	if deps.CredentialKey == nil {
+		deps.CredentialKey = readCredentialKey
+	}
+	if deps.DetectSubscriptions == nil {
+		deps.DetectSubscriptions = defaultDetectSubscriptions(home)
+	}
+	if deps.Validate == nil {
+		deps.Validate = func(provider, apiKey string, apiBase, model *string) map[string]any {
+			return llm.ValidateProviderKey(provider, apiKey, apiBase, model)
+		}
+	}
+	return deps
+}
+
+func (deps LLMDeps) detectSubscriptions() []string {
+	if deps.DetectSubscriptions == nil {
+		return nil
+	}
+	return deps.DetectSubscriptions()
+}
+
+// Parity: framework/server/routes_config.py::_resolve_api_key
+func (deps LLMDeps) resolveAPIKey(provider any) (*string, error) {
+	name, ok := provider.(string)
+	if !ok {
+		return nil, errProviderNotString
+	}
+	lower := strings.ToLower(name)
+	if credID, found := routeutil.ProviderCredentialIDs[lower]; found {
+		if key, ok := deps.CredentialKey(credID); ok && key != "" {
+			return &key, nil
+		}
+	}
+	if envVar, found := routeutil.ProviderEnvVarFor(lower); found {
+		if value, present := os.LookupEnv(envVar); present {
+			return &value, nil
+		}
+	}
+	return nil, nil
+}
+
+var errProviderNotString = errors.New("provider is not a string")
+
+func readCredentialKey(credentialID string) (string, bool) {
+	store, err := credentials.WithEncryptedStorage("")
+	if err != nil {
+		return "", false
+	}
+	key, err := store.Get(credentialID)
+	if err != nil || key == nil {
+		return "", false
+	}
+	return *key, true
+}
+
+// Parity: framework/server/routes_config.py::_detect_subscriptions
+func defaultDetectSubscriptions(home hivehome.Home) func() []string {
+	return func() []string {
+		out := []string{}
+		if hiveconf.ClaudeCodeToken() != "" {
+			out = append(out, "claude_code")
+		}
+		if os.Getenv("ZAI_API_KEY") != "" {
+			out = append(out, "zai_code")
+		}
+		if hiveconf.CodexToken() != "" {
+			out = append(out, "codex")
+		}
+		if os.Getenv("MINIMAX_API_KEY") != "" {
+			out = append(out, "minimax_code")
+		}
+		kimi := hiveconf.KimiCodeToken()
+		if kimi == "" {
+			kimi = os.Getenv("KIMI_API_KEY")
+		}
+		if kimi != "" {
+			out = append(out, "kimi_code")
+		}
+		if os.Getenv("HIVE_API_KEY") != "" {
+			out = append(out, "hive_llm")
+		}
+		if hiveconf.AntigravityToken(home) != "" {
+			out = append(out, "antigravity")
+		}
+		return out
+	}
+}
+
+// Deps carries the seams the Models routes need. Home drives the hive layout;
+// the callbacks project live sessions and configuration writes so this package
+// never imports the server assembly package.
+type Deps struct {
 	Home hivehome.Home
-	LLM  LLMRouteDeps
+	LLM  LLMDeps
 	// Credentials returns the store endpoint keys are written to. Nil tries
 	// the encrypted store when HIVE_CREDENTIAL_KEY is set, otherwise reports
 	// the store unavailable (upstream's read-only fallback).
-	Credentials func() ModelCredentialStore
-	Manager     *SessionManager
+	Credentials func() CredentialStore
+	// ListSessions returns the live sessions as narrow projections; nil means
+	// no live session store is wired.
+	ListSessions func() []SessionRef
 
 	Endpoints       func() map[string]llm.Endpoint
 	ListModels      func(name string, fresh bool) ([]map[string]any, error)
@@ -58,18 +179,29 @@ type ModelRouteDeps struct {
 	EndpointKey     func(name string) string
 	Forget          func(name string)
 	ModelsCatalogue func() map[string][]llm.ModelEntry
-	Subscriptions   func() ([]Subscription, error)
+	Subscriptions   func() ([]routeutil.Subscription, error)
 	QueenProfile    func(queenID string) (map[string]any, error)
 
+	// Config returns the parsed configuration.json. Nil reads it through
+	// hiveconf.Load.
+	Config func() map[string]any
+	// MutateConfig atomically applies mutate to configuration.json. Nil makes
+	// a write fail closed with 500.
+	MutateConfig func(mutate func(map[string]any) bool) error
+	// Reconfigure rebuilds the provider behind a live session (or colony
+	// worker slot) from a written model section. Nil leaves the switch
+	// uncounted.
+	Reconfigure func(holder any, home hivehome.Home, section map[string]any) bool
+
 	// HotSwap switches running sessions to a main-model section. Nil uses the
-	// default walker over Manager sessions.
+	// default walker over ListSessions.
 	HotSwap func(fullModel string, apiKey, apiBase *string, extraBody any) int
 	// ApplyQueenModel switches one session to a queen's own section. Nil uses
 	// the default section-based reconfigure.
-	ApplyQueenModel func(session *Session, queenID string, section map[string]any) bool
+	ApplyQueenModel func(session SessionRef, queenID string, section map[string]any) bool
 }
 
-func (deps ModelRouteDeps) withDefaults() ModelRouteDeps {
+func (deps Deps) withDefaults() Deps {
 	if deps.Home.Root == "" {
 		if home, err := hivehome.Resolve(); err == nil {
 			deps.Home = home
@@ -98,7 +230,11 @@ func (deps ModelRouteDeps) withDefaults() ModelRouteDeps {
 		deps.ModelsCatalogue = llm.GetModelsCatalogue
 	}
 	if deps.Subscriptions == nil {
-		deps.Subscriptions = BuildSubscriptions
+		deps.Subscriptions = routeutil.BuildSubscriptions
+	}
+	if deps.Config == nil {
+		home := deps.Home
+		deps.Config = func() map[string]any { return hiveconf.Load(home) }
 	}
 	if deps.QueenProfile == nil {
 		queensDir := deps.Home.QueensDir()
@@ -109,7 +245,7 @@ func (deps ModelRouteDeps) withDefaults() ModelRouteDeps {
 	return deps
 }
 
-func (deps ModelRouteDeps) credentialStore() ModelCredentialStore {
+func (deps Deps) credentialStore() CredentialStore {
 	if deps.Credentials != nil {
 		return deps.Credentials()
 	}
@@ -123,7 +259,15 @@ func (deps ModelRouteDeps) credentialStore() ModelCredentialStore {
 	return store
 }
 
-func RegisterModelRoutes(mux *http.ServeMux, deps ModelRouteDeps) {
+func (deps Deps) sessionRefs() []SessionRef {
+	if deps.ListSessions == nil {
+		return nil
+	}
+	return deps.ListSessions()
+}
+
+// RegisterRoutes mounts the six Models route handlers.
+func RegisterRoutes(mux *http.ServeMux, deps Deps) {
 	deps = deps.withDefaults()
 	mux.HandleFunc("GET /api/models/overview", func(w http.ResponseWriter, r *http.Request) {
 		handleModelsOverview(w, r, deps)
@@ -146,8 +290,8 @@ func RegisterModelRoutes(mux *http.ServeMux, deps ModelRouteDeps) {
 }
 
 // Parity: framework/server/routes_models.py::handle_overview
-func handleModelsOverview(w http.ResponseWriter, r *http.Request, deps ModelRouteDeps) {
-	config := HiveConfig(deps.Home)
+func handleModelsOverview(w http.ResponseWriter, r *http.Request, deps Deps) {
+	config := deps.Config()
 	endpoints := deps.Endpoints()
 	names := orderedEndpointNames(endpoints)
 
@@ -238,7 +382,7 @@ func handleModelsOverview(w http.ResponseWriter, r *http.Request, deps ModelRout
 
 	subscriptions, err := deps.Subscriptions()
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, errorBody())
+		routeutil.WriteJSON(w, http.StatusInternalServerError, errorBody())
 		return
 	}
 	subscriptionRows := make([]map[string]any, 0, len(subscriptions))
@@ -250,15 +394,15 @@ func handleModelsOverview(w http.ResponseWriter, r *http.Request, deps ModelRout
 			"description": subscription.Description,
 			"model":       subscription.DefaultModel,
 			"detected":    isDetected,
-			"active":      pyTruthy(llmSection[subscription.Flag]),
+			"active":      routeutil.PyTruthy(llmSection[subscription.Flag]),
 			"own_risk":    true,
 		})
 	}
 
-	writeJSON(w, http.StatusOK, map[string]any{
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{
 		"slots": slots,
 		"judge": map[string]any{
-			"configured": pyTruthy(judgeSection["api_base"]) && pyTruthy(judgeSection["api_key"]),
+			"configured": routeutil.PyTruthy(judgeSection["api_base"]) && routeutil.PyTruthy(judgeSection["api_key"]),
 			"model":      judgeSection["model"],
 			"api_base":   judgeSection["api_base"],
 		},
@@ -269,7 +413,7 @@ func handleModelsOverview(w http.ResponseWriter, r *http.Request, deps ModelRout
 	})
 }
 
-func (deps ModelRouteDeps) queenName(queenID string) string {
+func (deps Deps) queenName(queenID string) string {
 	profile, err := deps.QueenProfile(queenID)
 	if err == nil && profile != nil {
 		if name, ok := profile["name"].(string); ok && name != "" {
@@ -280,30 +424,30 @@ func (deps ModelRouteDeps) queenName(queenID string) string {
 }
 
 // Parity: framework/server/routes_models.py::handle_put_slot
-func handlePutModelSlot(w http.ResponseWriter, r *http.Request, deps ModelRouteDeps) {
+func handlePutModelSlot(w http.ResponseWriter, r *http.Request, deps Deps) {
 	slot := r.PathValue("slot")
 	if problem, status := modelSlotProblem(slot, deps); problem != "" {
-		writeJSON(w, status, map[string]any{"error": problem})
+		routeutil.WriteJSON(w, status, map[string]any{"error": problem})
 		return
 	}
 
-	decoded, err := decodeJSONValue(r)
+	decoded, err := routeutil.DecodeJSONValue(r)
 	if err != nil {
-		writeJSONBodyFailure(w, err, http.StatusBadRequest, "The body isn't JSON")
+		routeutil.WriteBodyFailure(w, err, http.StatusBadRequest, "The body isn't JSON")
 		return
 	}
 	body, ok := decoded.(map[string]any)
 	if !ok {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "The body must be a JSON object"})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "The body must be a JSON object"})
 		return
 	}
 	source, _ := body["source"].(string)
 	model := ""
-	if raw := body["model"]; pyTruthy(raw) {
-		model = strings.TrimSpace(pyStr(raw))
+	if raw := body["model"]; routeutil.PyTruthy(raw) {
+		model = strings.TrimSpace(routeutil.PyStr(raw))
 	}
 	if model == "" {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "'model' is required"})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "'model' is required"})
 		return
 	}
 
@@ -313,7 +457,7 @@ func handlePutModelSlot(w http.ResponseWriter, r *http.Request, deps ModelRouteD
 		provider := strings.TrimSpace(pyStrValue(firstTruthyValue(body["provider"], "")))
 		info, found, err := findModelInfo(provider, model)
 		if err != nil {
-			writeJSON(w, http.StatusInternalServerError, errorBody())
+			routeutil.WriteJSON(w, http.StatusInternalServerError, errorBody())
 			return
 		}
 		if !found {
@@ -321,18 +465,18 @@ func handlePutModelSlot(w http.ResponseWriter, r *http.Request, deps ModelRouteD
 			if providerLabel == "" {
 				providerLabel = "?"
 			}
-			writeJSON(w, http.StatusBadRequest, map[string]any{
+			routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{
 				"error": model + " isn't one of " + providerLabel + "'s models in the catalog",
 			})
 			return
 		}
 		apiKey, err := deps.LLM.resolveAPIKey(provider)
 		if err != nil {
-			writeJSON(w, http.StatusInternalServerError, errorBody())
+			routeutil.WriteJSON(w, http.StatusInternalServerError, errorBody())
 			return
 		}
 		if apiKey == nil || *apiKey == "" {
-			writeJSON(w, http.StatusBadRequest, map[string]any{
+			routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{
 				"error": "There's no API key for " + provider + ": add one on the Models page",
 			})
 			return
@@ -344,7 +488,7 @@ func handlePutModelSlot(w http.ResponseWriter, r *http.Request, deps ModelRouteD
 		}
 		check := deps.LLM.Validate(provider, *apiKey, apiBase, &model)
 		if valid, ok := check["valid"].(bool); ok && !valid {
-			writeJSON(w, http.StatusBadRequest, map[string]any{
+			routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{
 				"error": provider + " refused the key: " + validationMessage(check),
 			})
 			return
@@ -355,7 +499,7 @@ func handlePutModelSlot(w http.ResponseWriter, r *http.Request, deps ModelRouteD
 			"max_tokens":         info.MaxTokens,
 			"max_context_tokens": info.MaxContextTokens,
 		}
-		if envVar, found := providerEnvVarFor(provider); found {
+		if envVar, found := routeutil.ProviderEnvVarFor(provider); found {
 			section["api_key_env_var"] = envVar
 		}
 		if apiBase != nil {
@@ -365,7 +509,7 @@ func handlePutModelSlot(w http.ResponseWriter, r *http.Request, deps ModelRouteD
 		name := pyStrValue(firstTruthyValue(body["endpoint"], ""))
 		endpoint, found := deps.Endpoints()[name]
 		if !found {
-			writeJSON(w, http.StatusBadRequest, map[string]any{
+			routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{
 				"error": "There's no endpoint " + modelPyRepr(name),
 			})
 			return
@@ -374,10 +518,10 @@ func handlePutModelSlot(w http.ResponseWriter, r *http.Request, deps ModelRouteD
 		if err != nil {
 			var endpointErr *llm.EndpointError
 			if errors.As(err, &endpointErr) {
-				writeJSON(w, http.StatusBadRequest, map[string]any{"error": endpointErr.Message})
+				routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": endpointErr.Message})
 				return
 			}
-			writeJSON(w, http.StatusInternalServerError, errorBody())
+			routeutil.WriteJSON(w, http.StatusInternalServerError, errorBody())
 			return
 		}
 		var listed map[string]any
@@ -388,7 +532,7 @@ func handlePutModelSlot(w http.ResponseWriter, r *http.Request, deps ModelRouteD
 			}
 		}
 		if listed == nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{
+			routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{
 				"error": name + " has no model " + modelPyRepr(model),
 			})
 			return
@@ -399,11 +543,11 @@ func handlePutModelSlot(w http.ResponseWriter, r *http.Request, deps ModelRouteD
 			"model":    model,
 			"api_base": endpoint.APIBase,
 		}
-		if pyTruthy(listed["max_context_tokens"]) {
+		if routeutil.PyTruthy(listed["max_context_tokens"]) {
 			section["max_context_tokens"] = listed["max_context_tokens"]
 		}
 	default:
-		writeJSON(w, http.StatusBadRequest, map[string]any{
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{
 			"error": "'source' must be \"catalog\" or \"endpoint\" (a subscription is switched with PUT /api/config/llm)",
 		})
 		return
@@ -411,7 +555,7 @@ func handlePutModelSlot(w http.ResponseWriter, r *http.Request, deps ModelRouteD
 
 	// Within one provider or endpoint, fields only it understands (a reasoning
 	// effort, say) carry over.
-	if previous := modelSectionOf(slot, HiveConfig(deps.Home)); previous != nil && pyTruthy(previous["extra_body"]) {
+	if previous := modelSectionOf(slot, deps.Config()); previous != nil && routeutil.PyTruthy(previous["extra_body"]) {
 		sameProvider := pyStrValue(previous["provider"]) == pyStrValue(section["provider"])
 		sameEndpoint := pyStrValue(previous["endpoint"]) == pyStrValue(section["endpoint"])
 		if sameProvider && sameEndpoint {
@@ -422,14 +566,14 @@ func handlePutModelSlot(w http.ResponseWriter, r *http.Request, deps ModelRouteD
 }
 
 // Parity: framework/server/routes_models.py::handle_delete_slot
-func handleDeleteModelSlot(w http.ResponseWriter, r *http.Request, deps ModelRouteDeps) {
+func handleDeleteModelSlot(w http.ResponseWriter, r *http.Request, deps Deps) {
 	slot := r.PathValue("slot")
 	if problem, status := modelSlotProblem(slot, deps); problem != "" {
-		writeJSON(w, status, map[string]any{"error": problem})
+		routeutil.WriteJSON(w, status, map[string]any{"error": problem})
 		return
 	}
 	if slot == "llm" {
-		writeJSON(w, http.StatusBadRequest, map[string]any{
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{
 			"error": "The main model can be changed, not removed",
 		})
 		return
@@ -438,14 +582,18 @@ func handleDeleteModelSlot(w http.ResponseWriter, r *http.Request, deps ModelRou
 }
 
 // Parity: framework/server/routes_models.py::_write_slot
-func writeModelSlot(w http.ResponseWriter, deps ModelRouteDeps, slot string, section map[string]any) {
+func writeModelSlot(w http.ResponseWriter, deps Deps, slot string, section map[string]any) {
 	queenID := ""
 	isQueen := strings.HasPrefix(slot, modelQueenPrefix)
 	if isQueen {
 		queenID = strings.TrimPrefix(slot, modelQueenPrefix)
 	}
 
-	err := MutateHiveConfig(deps.Home, func(config map[string]any) bool {
+	if deps.MutateConfig == nil {
+		routeutil.WriteJSON(w, http.StatusInternalServerError, errorBody())
+		return
+	}
+	err := deps.MutateConfig(func(config map[string]any) bool {
 		if isQueen {
 			sections, _ := config["queen_llm"].(map[string]any)
 			if sections == nil {
@@ -471,18 +619,18 @@ func writeModelSlot(w http.ResponseWriter, deps ModelRouteDeps, slot string, sec
 		return true
 	})
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, errorBody())
+		routeutil.WriteJSON(w, http.StatusInternalServerError, errorBody())
 		return
 	}
 
 	switched := 0
 	if isQueen {
-		switched = applyQueenModel(deps, queenID, section)
+		switched = deps.applyQueenModel(queenID, section)
 	} else if slot == "llm" && section != nil {
-		switched = swapMainModel(deps, section)
+		switched = deps.swapMainModel(section)
 	}
 
-	writeJSON(w, http.StatusOK, map[string]any{
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{
 		"slot":              slot,
 		"summary":           modelSummary(section, deps),
 		"sessions_switched": switched,
@@ -490,7 +638,7 @@ func writeModelSlot(w http.ResponseWriter, deps ModelRouteDeps, slot string, sec
 }
 
 // Parity: framework/server/routes_models.py::_swap_main_model
-func swapMainModel(deps ModelRouteDeps, section map[string]any) int {
+func (deps Deps) swapMainModel(section map[string]any) int {
 	fullModel := sectionFullModel(section)
 	apiKey := sectionAPIKey(deps, section)
 	var apiBase *string
@@ -501,7 +649,7 @@ func swapMainModel(deps ModelRouteDeps, section map[string]any) int {
 	if deps.HotSwap != nil {
 		return deps.HotSwap(fullModel, apiKey, apiBase, extraBody)
 	}
-	return SwapMainModel(deps.Home, deps.Manager, fullModel, apiKey, apiBase, extraBody)
+	return SwapMainModel(deps.Home, deps.sessionRefs(), fullModel, apiKey, apiBase, extraBody)
 }
 
 // SwapMainModel reconfigures every running session (and its colony worker
@@ -510,23 +658,17 @@ func swapMainModel(deps ModelRouteDeps, section map[string]any) int {
 // PUT /api/config/llm and PUT /api/config/llm-sections.
 //
 // Parity: framework/server/routes_config.py::_hot_swap_sessions
-func SwapMainModel(home hivehome.Home, manager *SessionManager, fullModel string, apiKey, apiBase *string, extraBody any) int {
-	if manager == nil {
-		return 0
-	}
+func SwapMainModel(home hivehome.Home, sessions []SessionRef, fullModel string, apiKey, apiBase *string, extraBody any) int {
 	ownQueens := map[string]struct{}{}
-	if sections, ok := HiveConfig(home)["queen_llm"].(map[string]any); ok {
+	if sections, ok := hiveconf.Load(home)["queen_llm"].(map[string]any); ok {
 		for id, raw := range sections {
-			if section, ok := raw.(map[string]any); ok && SectionConfigured(section) {
+			if section, ok := raw.(map[string]any); ok && sectionConfigured(section) {
 				ownQueens[id] = struct{}{}
 			}
 		}
 	}
 	swapped := 0
-	for _, session := range manager.ListSessions() {
-		if session == nil {
-			continue
-		}
+	for _, session := range sessions {
 		if session.QueenName != "" {
 			if _, hasOwn := ownQueens[session.QueenName]; hasOwn {
 				continue
@@ -544,22 +686,22 @@ func SwapMainModel(home hivehome.Home, manager *SessionManager, fullModel string
 	return swapped
 }
 
-func applyQueenModel(deps ModelRouteDeps, queenID string, section map[string]any) int {
-	if deps.Manager == nil {
+func (deps Deps) applyQueenModel(queenID string, section map[string]any) int {
+	if deps.ListSessions == nil {
 		return 0
 	}
 	// Removing a queen's own section puts her running sessions back on the main
 	// model, exactly as queen_models.apply does with default_model upstream.
 	if section == nil {
-		main, ok := HiveConfig(deps.Home)["llm"].(map[string]any)
+		main, ok := deps.Config()["llm"].(map[string]any)
 		if !ok || main == nil {
 			return 0
 		}
 		section = main
 	}
 	swapped := 0
-	for _, session := range deps.Manager.ListSessions() {
-		if session == nil || session.QueenName != queenID {
+	for _, session := range deps.sessionRefs() {
+		if session.QueenName != queenID {
 			continue
 		}
 		if deps.ApplyQueenModel != nil {
@@ -568,15 +710,15 @@ func applyQueenModel(deps ModelRouteDeps, queenID string, section map[string]any
 			}
 			continue
 		}
-		if ReconfigureSection(session.LLM, deps.Home, section) {
+		if deps.Reconfigure != nil && deps.Reconfigure(session.LLM, deps.Home, section) {
 			swapped++
 		}
 		// The colony's overseer transport is separate in Go; upstream's
 		// colony shares the session provider object when worker_llm is unset,
 		// so her new model has to reach it for a colony-bound session to
 		// switch at all.
-		if holder, ok := session.Colony.(interface{ LLM() any }); ok {
-			ReconfigureSection(holder.LLM(), deps.Home, section)
+		if holder, ok := session.Colony.(interface{ LLM() any }); ok && deps.Reconfigure != nil {
+			deps.Reconfigure(holder.LLM(), deps.Home, section)
 		}
 	}
 	return swapped
@@ -592,7 +734,7 @@ func reconfigureModel(holder any, fullModel string, apiKey, apiBase *string, ext
 }
 
 // Parity: framework/server/routes_models.py::_slot_problem
-func modelSlotProblem(slot string, deps ModelRouteDeps) (string, int) {
+func modelSlotProblem(slot string, deps Deps) (string, int) {
 	for _, role := range modelRoleSlots {
 		if slot == role {
 			return "", 0
@@ -624,15 +766,15 @@ func modelSectionOf(slot string, config map[string]any) map[string]any {
 }
 
 // Parity: framework/server/routes_models.py::_summary
-func modelSummary(section any, deps ModelRouteDeps) map[string]any {
+func modelSummary(section any, deps Deps) map[string]any {
 	block, ok := section.(map[string]any)
-	if !ok || !pyTruthy(block["model"]) {
+	if !ok || !routeutil.PyTruthy(block["model"]) {
 		return nil
 	}
 	subscriptions, _ := deps.Subscriptions()
 	var subscription any
 	for _, candidate := range subscriptions {
-		if pyTruthy(block[candidate.Flag]) {
+		if routeutil.PyTruthy(block[candidate.Flag]) {
 			subscription = candidate.ID
 			break
 		}
@@ -640,11 +782,11 @@ func modelSummary(section any, deps ModelRouteDeps) map[string]any {
 	provider := block["provider"]
 	source := "catalog"
 	switch {
-	case pyTruthy(block["endpoint"]):
+	case routeutil.PyTruthy(block["endpoint"]):
 		source = "endpoint"
 	case subscription != nil:
 		source = "subscription"
-	case pyTruthy(block["api_base"]) && !catalogueHasProvider(deps, provider):
+	case routeutil.PyTruthy(block["api_base"]) && !catalogueHasProvider(deps, provider):
 		source = "custom"
 	}
 	return map[string]any{
@@ -655,11 +797,11 @@ func modelSummary(section any, deps ModelRouteDeps) map[string]any {
 		"subscription":       subscription,
 		"api_base":           block["api_base"],
 		"max_context_tokens": block["max_context_tokens"],
-		"has_extra_body":     pyTruthy(block["extra_body"]),
+		"has_extra_body":     routeutil.PyTruthy(block["extra_body"]),
 	}
 }
 
-func catalogueHasProvider(deps ModelRouteDeps, provider any) bool {
+func catalogueHasProvider(deps Deps, provider any) bool {
 	name, ok := provider.(string)
 	if !ok {
 		return false
@@ -694,10 +836,10 @@ func modelSlotsUsing(config map[string]any, endpointName string) []modelSlotUse 
 }
 
 // Parity: framework/server/routes_models.py::handle_endpoint_models
-func handleModelEndpointModels(w http.ResponseWriter, r *http.Request, deps ModelRouteDeps) {
+func handleModelEndpointModels(w http.ResponseWriter, r *http.Request, deps Deps) {
 	name := r.PathValue("name")
 	if _, found := deps.Endpoints()[name]; !found {
-		writeJSON(w, http.StatusNotFound, map[string]any{
+		routeutil.WriteJSON(w, http.StatusNotFound, map[string]any{
 			"error": "There's no endpoint " + modelPyRepr(name),
 		})
 		return
@@ -706,48 +848,48 @@ func handleModelEndpointModels(w http.ResponseWriter, r *http.Request, deps Mode
 	if err != nil {
 		var endpointErr *llm.EndpointError
 		if errors.As(err, &endpointErr) {
-			writeJSON(w, http.StatusBadGateway, map[string]any{"error": endpointErr.Message})
+			routeutil.WriteJSON(w, http.StatusBadGateway, map[string]any{"error": endpointErr.Message})
 			return
 		}
-		writeJSON(w, http.StatusInternalServerError, errorBody())
+		routeutil.WriteJSON(w, http.StatusInternalServerError, errorBody())
 		return
 	}
 	if models == nil {
 		models = []map[string]any{}
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"models": models})
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{"models": models})
 }
 
 // Parity: framework/server/routes_models.py::handle_put_endpoint
-func handlePutModelEndpoint(w http.ResponseWriter, r *http.Request, deps ModelRouteDeps) {
+func handlePutModelEndpoint(w http.ResponseWriter, r *http.Request, deps Deps) {
 	name := r.PathValue("name")
 	if !llm.ValidName(name) {
-		writeJSON(w, http.StatusBadRequest, map[string]any{
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{
 			"error": "An endpoint's name is lowercase letters, digits, '_' and '-'",
 		})
 		return
 	}
-	decoded, err := decodeJSONValue(r)
+	decoded, err := routeutil.DecodeJSONValue(r)
 	if err != nil {
-		writeJSONBodyFailure(w, err, http.StatusBadRequest, "The body isn't JSON")
+		routeutil.WriteBodyFailure(w, err, http.StatusBadRequest, "The body isn't JSON")
 		return
 	}
 	body, ok := decoded.(map[string]any)
 	if !ok {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "The body must be a JSON object"})
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "The body must be a JSON object"})
 		return
 	}
 
 	existing, hasExisting := deps.Endpoints()[name]
 	apiBase := ""
-	if raw := body["api_base"]; pyTruthy(raw) {
-		apiBase = strings.TrimSpace(pyStr(raw))
+	if raw := body["api_base"]; routeutil.PyTruthy(raw) {
+		apiBase = strings.TrimSpace(routeutil.PyStr(raw))
 	} else if hasExisting {
 		apiBase = existing.APIBase
 	}
 	apiBase = strings.TrimRight(apiBase, "/")
 	if !strings.HasPrefix(apiBase, "http://") && !strings.HasPrefix(apiBase, "https://") {
-		writeJSON(w, http.StatusBadRequest, map[string]any{
+		routeutil.WriteJSON(w, http.StatusBadRequest, map[string]any{
 			"error": "'api_base' must be an http:// or https:// address",
 		})
 		return
@@ -756,17 +898,21 @@ func handlePutModelEndpoint(w http.ResponseWriter, r *http.Request, deps ModelRo
 	if key, present := body["api_key"]; present {
 		problem, err := storeModelEndpointKey(deps, name, key)
 		if err != nil {
-			writeJSON(w, http.StatusInternalServerError, errorBody())
+			routeutil.WriteJSON(w, http.StatusInternalServerError, errorBody())
 			return
 		}
 		if problem != "" {
-			writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": problem})
+			routeutil.WriteJSON(w, http.StatusServiceUnavailable, map[string]any{"error": problem})
 			return
 		}
 	}
 
+	if deps.MutateConfig == nil {
+		routeutil.WriteJSON(w, http.StatusInternalServerError, errorBody())
+		return
+	}
 	movedMain := false
-	err = MutateHiveConfig(deps.Home, func(config map[string]any) bool {
+	err = deps.MutateConfig(func(config map[string]any) bool {
 		entries, _ := config["model_endpoints"].(map[string]any)
 		if entries == nil {
 			entries = map[string]any{}
@@ -792,19 +938,19 @@ func handlePutModelEndpoint(w http.ResponseWriter, r *http.Request, deps ModelRo
 		return true
 	})
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, errorBody())
+		routeutil.WriteJSON(w, http.StatusInternalServerError, errorBody())
 		return
 	}
 	deps.Forget(name)
 
 	if movedMain {
-		if section, ok := HiveConfig(deps.Home)["llm"].(map[string]any); ok && section != nil {
-			swapMainModel(deps, section)
+		if section, ok := deps.Config()["llm"].(map[string]any); ok && section != nil {
+			deps.swapMainModel(section)
 		}
 	}
 
 	_, keyPresent := deps.StoredKey(name)
-	writeJSON(w, http.StatusOK, map[string]any{
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{
 		"name":     name,
 		"api_base": apiBase,
 		"builtin":  name == llm.Magpie,
@@ -813,26 +959,30 @@ func handlePutModelEndpoint(w http.ResponseWriter, r *http.Request, deps ModelRo
 }
 
 // Parity: framework/server/routes_models.py::handle_delete_endpoint
-func handleDeleteModelEndpoint(w http.ResponseWriter, r *http.Request, deps ModelRouteDeps) {
+func handleDeleteModelEndpoint(w http.ResponseWriter, r *http.Request, deps Deps) {
 	name := r.PathValue("name")
 	if _, found := deps.Endpoints()[name]; !found {
-		writeJSON(w, http.StatusNotFound, map[string]any{
+		routeutil.WriteJSON(w, http.StatusNotFound, map[string]any{
 			"error": "There's no endpoint " + modelPyRepr(name),
 		})
 		return
 	}
-	config := HiveConfig(deps.Home)
+	config := deps.Config()
 	users := []string{}
 	for _, use := range modelSlotsUsing(config, name) {
 		users = append(users, use.Slot)
 	}
 	if len(users) > 0 {
-		writeJSON(w, http.StatusConflict, map[string]any{
+		routeutil.WriteJSON(w, http.StatusConflict, map[string]any{
 			"error": name + " serves " + strings.Join(users, ", ") + ": pick another model there first",
 		})
 		return
 	}
-	err := MutateHiveConfig(deps.Home, func(config map[string]any) bool {
+	if deps.MutateConfig == nil {
+		routeutil.WriteJSON(w, http.StatusInternalServerError, errorBody())
+		return
+	}
+	err := deps.MutateConfig(func(config map[string]any) bool {
 		entries, _ := config["model_endpoints"].(map[string]any)
 		if entries != nil {
 			delete(entries, name)
@@ -845,16 +995,16 @@ func handleDeleteModelEndpoint(w http.ResponseWriter, r *http.Request, deps Mode
 		return true
 	})
 	if err != nil {
-		writeJSON(w, http.StatusInternalServerError, errorBody())
+		routeutil.WriteJSON(w, http.StatusInternalServerError, errorBody())
 		return
 	}
 	_, _ = storeModelEndpointKey(deps, name, nil)
 	deps.Forget(name)
-	writeJSON(w, http.StatusOK, map[string]any{"deleted": name})
+	routeutil.WriteJSON(w, http.StatusOK, map[string]any{"deleted": name})
 }
 
 // Parity: framework/server/routes_models.py::_store_key
-func storeModelEndpointKey(deps ModelRouteDeps, name string, key any) (string, error) {
+func storeModelEndpointKey(deps Deps, name string, key any) (string, error) {
 	store := deps.credentialStore()
 	if store == nil {
 		return "The credential store isn't available, so the key can't be kept", nil
@@ -886,7 +1036,7 @@ func sectionFullModel(section map[string]any) string {
 }
 
 // sectionAPIKey resolves the key a section's provider would actually use.
-func sectionAPIKey(deps ModelRouteDeps, section map[string]any) *string {
+func sectionAPIKey(deps Deps, section map[string]any) *string {
 	if name, ok := section["endpoint"].(string); ok && name != "" {
 		key := deps.EndpointKey(name)
 		return &key
@@ -909,10 +1059,10 @@ func sectionAPIKey(deps ModelRouteDeps, section map[string]any) *string {
 
 func modelSectionString(section map[string]any, key string) string {
 	raw, present := section[key]
-	if !present || !pyTruthy(raw) {
+	if !present || !routeutil.PyTruthy(raw) {
 		return ""
 	}
-	return strings.TrimSpace(pyStr(raw))
+	return strings.TrimSpace(routeutil.PyStr(raw))
 }
 
 func orderedEndpointNames(endpoints map[string]llm.Endpoint) []string {
@@ -960,6 +1110,128 @@ func sortedKeys(object map[string]any) []string {
 	}
 	sort.Strings(keys)
 	return keys
+}
+
+// sectionConfigured reports whether a model slot carries a usable
+// provider/model pair; parity with framework/config.py's slot readers.
+func sectionConfigured(section map[string]any) bool {
+	if section == nil {
+		return false
+	}
+	provider, _ := section["provider"].(string)
+	if strings.TrimSpace(provider) == "" {
+		return false
+	}
+	model, _ := section["model"].(string)
+	return strings.TrimSpace(model) != ""
+}
+
+// findModelInfo resolves a catalog entry with the parent package's Python
+// unhashable-key semantics.
+func findModelInfo(provider, model any) (llm.ModelEntry, bool, error) {
+	providerID, ok := provider.(string)
+	if !ok {
+		switch provider.(type) {
+		case []any, map[string]any:
+			return llm.ModelEntry{}, false, errUnhashable
+		}
+		return llm.ModelEntry{}, false, nil
+	}
+	modelID, ok := model.(string)
+	if !ok {
+		return llm.ModelEntry{}, false, nil
+	}
+	entry, found := llm.FindModel(providerID, modelID)
+	return entry, found, nil
+}
+
+func firstTruthyValue(values ...any) any {
+	for _, value := range values {
+		if routeutil.PyTruthy(value) {
+			return value
+		}
+	}
+	return values[len(values)-1]
+}
+
+func validationMessage(check map[string]any) string {
+	message, present := check["message"]
+	if !present {
+		return "unknown error"
+	}
+	return pyStrValue(message)
+}
+
+func errorBody() map[string]any {
+	return map[string]any{"error": routeutil.InternalServerError}
+}
+
+// pyStrValue mirrors the parent package's pyStrValue: Python str() over a
+// decoded JSON value, including list/dict reprs. It lives here because
+// routesmodels must not import the parent server package.
+func pyStrValue(value any) string {
+	switch v := value.(type) {
+	case nil:
+		return "None"
+	case []any:
+		parts := make([]string, 0, len(v))
+		for _, item := range v {
+			parts = append(parts, pyReprValue(item))
+		}
+		return "[" + strings.Join(parts, ", ") + "]"
+	case map[string]any:
+		keys := sortedKeys(v)
+		parts := make([]string, 0, len(keys))
+		for _, key := range keys {
+			parts = append(parts, pyReprString(key)+": "+pyReprValue(v[key]))
+		}
+		return "{" + strings.Join(parts, ", ") + "}"
+	}
+	return routeutil.PyStr(value)
+}
+
+func pyReprValue(value any) string {
+	switch v := value.(type) {
+	case nil:
+		return "None"
+	case string:
+		return pyReprString(v)
+	case bool, float64, float32, int, int64:
+		return routeutil.PyStr(v)
+	case json.Number:
+		return v.String()
+	case []any, map[string]any:
+		return pyStrValue(v)
+	}
+	return fmt.Sprintf("%v", value)
+}
+
+func pyReprString(s string) string {
+	quote := byte('\'')
+	if strings.ContainsRune(s, '\'') && !strings.ContainsRune(s, '"') {
+		quote = '"'
+	}
+	var builder strings.Builder
+	builder.WriteByte(quote)
+	for _, r := range s {
+		switch r {
+		case '\\':
+			builder.WriteString(`\\`)
+		case '\n':
+			builder.WriteString(`\n`)
+		case '\r':
+			builder.WriteString(`\r`)
+		case '\t':
+			builder.WriteString(`\t`)
+		default:
+			if r == rune(quote) {
+				builder.WriteByte('\\')
+			}
+			builder.WriteRune(r)
+		}
+	}
+	builder.WriteByte(quote)
+	return builder.String()
 }
 
 // modelPyRepr mirrors Python repr() for the simple strings these messages

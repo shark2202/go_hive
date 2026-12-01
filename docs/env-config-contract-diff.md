@@ -119,22 +119,22 @@
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
-| `llm.provider` | string | null | — | `core/framework/config.py:283` | `go_hive/go-hive/internal/server/llm_config.go:278` (+1) | aligned |
-| `llm.model` | string | null | — | `core/framework/config.py:285` | `go_hive/go-hive/internal/server/llm_config.go:282` (+1) | aligned |
-| `llm.api_key` | string | null | — | `core/framework/config.py:784` | `go_hive/go-hive/internal/server/llm_config.go:369` (+1) | aligned |
-| `llm.api_keys` | list[string] | null | — | `core/framework/config.py:728` (+1) | `go_hive/go-hive/internal/server/llm_config.go:361` (+4) | aligned |
-| `llm.api_base` | string | null | — | `core/framework/config.py:1409` | `go_hive/go-hive/internal/server/llm_config.go:343` (+1) | aligned |
-| `llm.api_key_env_var` | string | null | name read from the file | `core/framework/config.py:852` | `go_hive/go-hive/internal/server/llm_config.go:396` (+1) | aligned |
-| `llm.max_tokens` | int | 8192 | — | `core/framework/config.py:584` | `go_hive/go-hive/internal/server/llm_config.go:337` (+2) | aligned |
-| `llm.max_context_tokens` | int | 32000 | — | `core/framework/config.py:574` | `go_hive/go-hive/internal/server/llm_config.go:338` (+1) | aligned |
+| `llm.provider` | string | null | — | `core/framework/config.py:283` | `go_hive/go-hive/internal/server/llm_config.go:203` (+1) | aligned |
+| `llm.model` | string | null | — | `core/framework/config.py:285` | `go_hive/go-hive/internal/server/llm_config.go:207` (+1) | aligned |
+| `llm.api_key` | string | null | — | `core/framework/config.py:784` | `go_hive/go-hive/internal/server/llm_config.go:294` (+1) | aligned |
+| `llm.api_keys` | list[string] | null | — | `core/framework/config.py:728` (+1) | `go_hive/go-hive/internal/server/llm_config.go:286` (+4) | aligned |
+| `llm.api_base` | string | null | — | `core/framework/config.py:1409` | `go_hive/go-hive/internal/server/llm_config.go:268` (+1) | aligned |
+| `llm.api_key_env_var` | string | null | name read from the file | `core/framework/config.py:852` | `go_hive/go-hive/internal/server/llm_config.go:321` (+1) | aligned |
+| `llm.max_tokens` | int | 8192 | — | `core/framework/config.py:584` | `go_hive/go-hive/internal/server/llm_config.go:262` (+2) | aligned |
+| `llm.max_context_tokens` | int | 32000 | — | `core/framework/config.py:574` | `go_hive/go-hive/internal/server/llm_config.go:263` (+1) | aligned |
 | `llm.aux_max_tokens` | int | min(8192, max_tokens) | — | `core/framework/config.py:700` | `go_hive/go-hive/internal/server/config_slots.go:472` | aligned |
-| `llm.endpoint` | string (endpoint name) | null | — | `core/framework/config.py:341` | `go_hive/go-hive/internal/server/llm_config.go:355` (+1) | aligned |
+| `llm.endpoint` | string (endpoint name) | null | — | `core/framework/config.py:341` | `go_hive/go-hive/internal/server/llm_config.go:280` (+1) | aligned |
 | `llm.extra_body` | object | null | — | `core/framework/config.py:642` | `go_hive/go-hive/internal/llm/request_shape.go:180` (+1) | aligned |
 | `llm.num_ctx` | int | 16384 | — | `core/framework/config.py:1458` | `go_hive/go-hive/internal/llm/request_shape.go:178` (+1) | aligned |
 | `llm.use_claude_code_subscription` | bool | false | — | `core/framework/config.py:790` | `go_hive/go-hive/internal/llm/request_shape.go:158` (+1) | aligned |
 | `llm.use_codex_subscription` | bool | false | — | `core/framework/config.py:802` | `go_hive/go-hive/internal/llm/request_shape.go:163` (+1) | aligned |
-| `llm.use_kimi_code_subscription` | bool | false | — | `core/framework/config.py:814` | `go_hive/go-hive/internal/server/llm_config.go:80` (+2) | aligned |
-| `llm.use_antigravity_subscription` | bool | false | — | `core/framework/config.py:826` | `go_hive/go-hive/internal/server/llm_config.go:210` (+2) | aligned |
+| `llm.use_kimi_code_subscription` | bool | false | — | `core/framework/config.py:814` | `go_hive/go-hive/internal/hiveconf/subscription.go:189` (+2) | aligned |
+| `llm.use_antigravity_subscription` | bool | false | — | `core/framework/config.py:826` | `go_hive/go-hive/internal/server/llm_config.go:135` (+2) | aligned |
 | `llm.antigravity_client_id` | string | null | ANTIGRAVITY_CLIENT_ID | `core/framework/config.py:911` | `go_hive/go-hive/internal/server/config_slots.go:547` (+2) | aligned |
 | `llm.antigravity_client_secret` | string | null | ANTIGRAVITY_CLIENT_SECRET | `core/framework/config.py:935` | `go_hive/go-hive/internal/server/config_slots.go:554` (+1) | aligned |
 
@@ -447,13 +447,13 @@
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
-| `vision_fallback.provider` | string | inherit llm | — | `core/framework/config.py:324` | `go_hive/go-hive/internal/server/routes_models.go:28` (+2) | aligned |
-| `vision_fallback.model` | string | null | — | `core/framework/config.py:325` | `go_hive/go-hive/internal/server/routes_models.go:28` (+2) | aligned |
-| `vision_fallback.api_key` | string | null | — | `core/framework/config.py:363` | `go_hive/go-hive/internal/server/routes_models.go:28` (+2) | aligned |
-| `vision_fallback.api_base` | string | null | — | `core/framework/config.py:376` | `go_hive/go-hive/internal/server/routes_models.go:28` (+2) | aligned |
-| `vision_fallback.api_key_env_var` | string | null | name read from the file | `core/framework/config.py:365` | `go_hive/go-hive/internal/server/routes_models.go:28` (+2) | aligned |
-| `vision_fallback.max_tokens` | int | aux_max_tokens | — | `core/framework/agent_loop/internals/vision_fallback.py:329` | `go_hive/go-hive/internal/server/routes_models.go:28` (+2) | aligned |
-| `vision_fallback.endpoint` | string | null | — | `core/framework/config.py:360` | `go_hive/go-hive/internal/server/routes_models.go:28` (+2) | aligned |
+| `vision_fallback.provider` | string | inherit llm | — | `core/framework/config.py:324` | `go_hive/go-hive/internal/server/routesmodels/routes_models.go:36` (+2) | aligned |
+| `vision_fallback.model` | string | null | — | `core/framework/config.py:325` | `go_hive/go-hive/internal/server/routesmodels/routes_models.go:36` (+2) | aligned |
+| `vision_fallback.api_key` | string | null | — | `core/framework/config.py:363` | `go_hive/go-hive/internal/server/routesmodels/routes_models.go:36` (+2) | aligned |
+| `vision_fallback.api_base` | string | null | — | `core/framework/config.py:376` | `go_hive/go-hive/internal/server/routesmodels/routes_models.go:36` (+2) | aligned |
+| `vision_fallback.api_key_env_var` | string | null | name read from the file | `core/framework/config.py:365` | `go_hive/go-hive/internal/server/routesmodels/routes_models.go:36` (+2) | aligned |
+| `vision_fallback.max_tokens` | int | aux_max_tokens | — | `core/framework/agent_loop/internals/vision_fallback.py:329` | `go_hive/go-hive/internal/server/routesmodels/routes_models.go:36` (+2) | aligned |
+| `vision_fallback.endpoint` | string | null | — | `core/framework/config.py:360` | `go_hive/go-hive/internal/server/routesmodels/routes_models.go:36` (+2) | aligned |
 
 - `vision_fallback.provider`：wired: visionCaptionerFor builds a resolver-backed captioner and the slot is re-read on every caption, so a PUT reaches the next tool image without a session rebuild (upstream reads the config per caption_tool_image call); key/base/endpoint resolve through SectionAPIKey/SectionAPIBase and max_tokens falls back to the aux budget. For a text-only main model the agent loop splices the caption (viewport coordinates, crop remapped) into the tool result and drops the image blocks.
 - `vision_fallback.model`：wired: visionCaptionerFor builds a resolver-backed captioner and the slot is re-read on every caption, so a PUT reaches the next tool image without a session rebuild (upstream reads the config per caption_tool_image call); key/base/endpoint resolve through SectionAPIKey/SectionAPIBase and max_tokens falls back to the aux budget. For a text-only main model the agent loop splices the caption (viewport coordinates, crop remapped) into the tool result and drops the image blocks.

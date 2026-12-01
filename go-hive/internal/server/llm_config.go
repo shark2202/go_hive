@@ -28,39 +28,11 @@ func providerEnvVarFor(provider string) (string, bool) {
 	return routeutil.ProviderEnvVarFor(provider)
 }
 
-var providerCredMap = map[string]string{
-	"anthropic":   "anthropic",
-	"openai":      "openai",
-	"gemini":      "gemini",
-	"google":      "gemini",
-	"minimax":     "minimax",
-	"groq":        "groq",
-	"cerebras":    "cerebras",
-	"openrouter":  "openrouter",
-	"mistral":     "mistral",
-	"together":    "together",
-	"together_ai": "together",
-	"deepseek":    "deepseek",
-	"kimi":        "kimi",
-	"hive":        "hive",
-}
+var providerCredMap = routeutil.ProviderCredentialIDs
 
-type SubscriptionDefinition struct {
-	ID          string
-	Name        string
-	Description string
-	Flag        string
-}
+type SubscriptionDefinition = routeutil.SubscriptionDefinition
 
-var subscriptionDefinitions = []SubscriptionDefinition{
-	{"claude_code", "Claude Code Subscription", "Use your Claude Max/Pro plan", "use_claude_code_subscription"},
-	{"zai_code", "ZAI Code Subscription", "Use your ZAI Code plan", "use_zai_code_subscription"},
-	{"codex", "OpenAI Codex Subscription", "Use your Codex/ChatGPT Plus plan", "use_codex_subscription"},
-	{"minimax_code", "MiniMax Coding Key", "Use your MiniMax coding key", "use_minimax_code_subscription"},
-	{"kimi_code", "Kimi Code Subscription", "Use your Kimi Code plan", "use_kimi_code_subscription"},
-	{"hive_llm", "Hive LLM", "Use your Hive API key", "use_hive_llm_subscription"},
-	{"antigravity", "Antigravity Subscription", "Use your Google/Gemini plan", "use_antigravity_subscription"},
-}
+var subscriptionDefinitions = routeutil.SubscriptionDefinitions
 
 var allSubscriptionFlags = func() []string {
 	flags := make([]string, 0, len(subscriptionDefinitions))
@@ -79,38 +51,11 @@ func subscriptionDefinition(id string) (SubscriptionDefinition, bool) {
 	return SubscriptionDefinition{}, false
 }
 
-type Subscription struct {
-	ID           string `json:"id"`
-	Name         string `json:"name"`
-	Description  string `json:"description"`
-	Provider     string `json:"provider"`
-	Flag         string `json:"flag"`
-	DefaultModel string `json:"default_model"`
-	APIBase      string `json:"api_base,omitempty"`
-}
+type Subscription = routeutil.Subscription
 
 // Parity: framework/server/routes_config.py::_build_subscriptions
 func BuildSubscriptions() ([]Subscription, error) {
-	out := make([]Subscription, 0, len(subscriptionDefinitions))
-	for _, definition := range subscriptionDefinitions {
-		preset, ok := llm.GetPreset(definition.ID)
-		if !ok {
-			return nil, errors.New("Missing preset for subscription " + definition.ID)
-		}
-		row := Subscription{
-			ID:           definition.ID,
-			Name:         definition.Name,
-			Description:  definition.Description,
-			Provider:     preset.Provider,
-			Flag:         definition.Flag,
-			DefaultModel: preset.Model,
-		}
-		if preset.APIBase != "" {
-			row.APIBase = preset.APIBase
-		}
-		out = append(out, row)
-	}
-	return out, nil
+	return routeutil.BuildSubscriptions()
 }
 
 type LLMRouteDeps struct {

@@ -1,12 +1,12 @@
 {
   "schema": "hive-api-routes/1",
   "description": "Frozen HTTP route tables. The contract reference is the Python hive checkout (reference=python@<commit>); go_hive is the target being aligned (target=go_hive@<commit>). Static extraction; path parameters are compared by shape, original spelling preserved.",
-  "reference_id": "python@76c823a0f19f7a718533da5002378d7c50257c07",
-  "target_id": "go_hive@76c823a0f19f7a718533da5002378d7c50257c07",
+  "reference_id": "python@66bb68dd19fa8cbff41fbefb0582eb5f158bcbc7",
+  "target_id": "go_hive@66bb68dd19fa8cbff41fbefb0582eb5f158bcbc7",
   "reference": {
     "implementation": "python",
     "version": "1.0.15",
-    "commit": "76c823a0f19f7a718533da5002378d7c50257c07",
+    "commit": "66bb68dd19fa8cbff41fbefb0582eb5f158bcbc7",
     "last_core_commit": "1b6a54350ebf2215648eefb0279669e85b5f2069",
     "last_tools_commit": "72eb6d7bb9f833ac221ed17ad6c334f5944d89bb",
     "source_root": "core/framework/server"
@@ -14,13 +14,13 @@
   "target": {
     "implementation": "go_hive",
     "version": "1.0.27-go.1",
-    "commit": "76c823a0f19f7a718533da5002378d7c50257c07",
+    "commit": "66bb68dd19fa8cbff41fbefb0582eb5f158bcbc7",
     "source_root": "go_hive/go-hive/internal/server"
   },
-  "generated_at": "2026-12-01T15:24:24+08:00",
+  "generated_at": "2026-12-01T19:06:43+08:00",
   "python": {
     "version": "1.0.15",
-    "commit": "76c823a0f19f7a718533da5002378d7c50257c07",
+    "commit": "66bb68dd19fa8cbff41fbefb0582eb5f158bcbc7",
     "source_root": "core/framework/server",
     "route_count": 222,
     "routes": [
@@ -1807,7 +1807,7 @@
   },
   "go": {
     "version": "1.0.27-go.1",
-    "commit": "76c823a0f19f7a718533da5002378d7c50257c07",
+    "commit": "66bb68dd19fa8cbff41fbefb0582eb5f158bcbc7",
     "source_root": "go_hive/go-hive/internal/server",
     "route_count": 226,
     "routes": [
@@ -1816,7 +1816,7 @@
         "path": "/",
         "path_shape": "<spa>",
         "handler": "app.handleSPA",
-        "source": "go_hive/go-hive/internal/server/app.go:221",
+        "source": "go_hive/go-hive/internal/server/app.go:223",
         "kind": "spa_fallback"
       },
       {
@@ -2560,7 +2560,7 @@
         "path": "/api/health",
         "path_shape": "/api/health",
         "handler": "app.handleHealth",
-        "source": "go_hive/go-hive/internal/server/app.go:237",
+        "source": "go_hive/go-hive/internal/server/app.go:239",
         "kind": "api"
       },
       {
@@ -2592,7 +2592,7 @@
         "path": "/api/mcp/reload",
         "path_shape": "/api/mcp/reload",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_mcp.go:92",
+        "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:101",
         "kind": "api",
         "extension": true,
         "annotation": "Go extension: MCP registry reload; Python reloads per-server only"
@@ -2602,7 +2602,7 @@
         "path": "/api/mcp/servers",
         "path_shape": "/api/mcp/servers",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_mcp.go:71",
+        "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:80",
         "kind": "api"
       },
       {
@@ -2610,7 +2610,7 @@
         "path": "/api/mcp/servers",
         "path_shape": "/api/mcp/servers",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_mcp.go:74",
+        "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:83",
         "kind": "api"
       },
       {
@@ -2618,7 +2618,7 @@
         "path": "/api/mcp/servers/{name}",
         "path_shape": "/api/mcp/servers/{}",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_mcp.go:77",
+        "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:86",
         "kind": "api"
       },
       {
@@ -2626,7 +2626,7 @@
         "path": "/api/mcp/servers/{name}/disable",
         "path_shape": "/api/mcp/servers/{}/disable",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_mcp.go:83",
+        "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:92",
         "kind": "api"
       },
       {
@@ -2634,7 +2634,7 @@
         "path": "/api/mcp/servers/{name}/enable",
         "path_shape": "/api/mcp/servers/{}/enable",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_mcp.go:80",
+        "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:89",
         "kind": "api"
       },
       {
@@ -2642,7 +2642,7 @@
         "path": "/api/mcp/servers/{name}/health",
         "path_shape": "/api/mcp/servers/{}/health",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_mcp.go:86",
+        "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:95",
         "kind": "api"
       },
       {
@@ -2650,7 +2650,7 @@
         "path": "/api/mcp/servers/{name}/mode",
         "path_shape": "/api/mcp/servers/{}/mode",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_mcp.go:89",
+        "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:98",
         "kind": "api"
       },
       {
@@ -2738,7 +2738,7 @@
         "path": "/api/models/endpoints/{name}",
         "path_shape": "/api/models/endpoints/{}",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_models.go:143",
+        "source": "go_hive/go-hive/internal/server/routesmodels/routes_models.go:287",
         "kind": "api"
       },
       {
@@ -2746,7 +2746,7 @@
         "path": "/api/models/endpoints/{name}",
         "path_shape": "/api/models/endpoints/{}",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_models.go:140",
+        "source": "go_hive/go-hive/internal/server/routesmodels/routes_models.go:284",
         "kind": "api"
       },
       {
@@ -2754,7 +2754,7 @@
         "path": "/api/models/endpoints/{name}/models",
         "path_shape": "/api/models/endpoints/{}/models",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_models.go:137",
+        "source": "go_hive/go-hive/internal/server/routesmodels/routes_models.go:281",
         "kind": "api"
       },
       {
@@ -2762,7 +2762,7 @@
         "path": "/api/models/overview",
         "path_shape": "/api/models/overview",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_models.go:128",
+        "source": "go_hive/go-hive/internal/server/routesmodels/routes_models.go:272",
         "kind": "api"
       },
       {
@@ -2770,7 +2770,7 @@
         "path": "/api/models/slots/{slot}",
         "path_shape": "/api/models/slots/{}",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_models.go:134",
+        "source": "go_hive/go-hive/internal/server/routesmodels/routes_models.go:278",
         "kind": "api"
       },
       {
@@ -2778,7 +2778,7 @@
         "path": "/api/models/slots/{slot}",
         "path_shape": "/api/models/slots/{}",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_models.go:131",
+        "source": "go_hive/go-hive/internal/server/routesmodels/routes_models.go:275",
         "kind": "api"
       },
       {
@@ -3626,7 +3626,7 @@
         "path": "/api/startup-status",
         "path_shape": "/api/startup-status",
         "handler": "app.handleStartupStatus",
-        "source": "go_hive/go-hive/internal/server/app.go:238",
+        "source": "go_hive/go-hive/internal/server/app.go:240",
         "kind": "api"
       }
     ],
@@ -3681,7 +3681,7 @@
       "path": "/api/mcp/reload",
       "path_shape": "/api/mcp/reload",
       "handler": "func(w http.ResponseWriter",
-      "source": "go_hive/go-hive/internal/server/routes_mcp.go:92",
+      "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:101",
       "kind": "api",
       "extension": true,
       "annotation": "Go extension: MCP registry reload; Python reloads per-server only"
@@ -3745,7 +3745,7 @@
       "path": "/api/mcp/reload",
       "path_shape": "/api/mcp/reload",
       "handler": "func(w http.ResponseWriter",
-      "source": "go_hive/go-hive/internal/server/routes_mcp.go:92",
+      "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:101",
       "kind": "api",
       "extension": true,
       "annotation": "Go extension: MCP registry reload; Python reloads per-server only"

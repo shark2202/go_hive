@@ -21,6 +21,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/shark2202/go_hive/go-hive/internal/llm"
 )
 
 // MaxJSONBodyBytes is the JSON body cap shared with the server package.
@@ -271,6 +273,86 @@ func ProviderEnvVarFor(provider string) (string, bool) {
 		}
 	}
 	return "", false
+}
+
+// ProviderCredentialIDs maps a provider id to the credential-store id its key
+// is saved under. The LLM config routes and the models page resolve API keys
+// through the same table, so a saved key is never found by one and missed by
+// the other.
+var ProviderCredentialIDs = map[string]string{
+	"anthropic":   "anthropic",
+	"openai":      "openai",
+	"gemini":      "gemini",
+	"google":      "gemini",
+	"minimax":     "minimax",
+	"groq":        "groq",
+	"cerebras":    "cerebras",
+	"openrouter":  "openrouter",
+	"mistral":     "mistral",
+	"together":    "together",
+	"together_ai": "together",
+	"deepseek":    "deepseek",
+	"kimi":        "kimi",
+	"hive":        "hive",
+}
+
+// SubscriptionDefinition is one subscription row's static description, before
+// its preset is looked up.
+type SubscriptionDefinition struct {
+	ID          string
+	Name        string
+	Description string
+	Flag        string
+}
+
+// SubscriptionDefinitions is the subscription table shared by the LLM config
+// routes and the models overview. Order matches upstream's route module.
+var SubscriptionDefinitions = []SubscriptionDefinition{
+	{"claude_code", "Claude Code Subscription", "Use your Claude Max/Pro plan", "use_claude_code_subscription"},
+	{"zai_code", "ZAI Code Subscription", "Use your ZAI Code plan", "use_zai_code_subscription"},
+	{"codex", "OpenAI Codex Subscription", "Use your Codex/ChatGPT Plus plan", "use_codex_subscription"},
+	{"minimax_code", "MiniMax Coding Key", "Use your MiniMax coding key", "use_minimax_code_subscription"},
+	{"kimi_code", "Kimi Code Subscription", "Use your Kimi Code plan", "use_kimi_code_subscription"},
+	{"hive_llm", "Hive LLM", "Use your Hive API key", "use_hive_llm_subscription"},
+	{"antigravity", "Antigravity Subscription", "Use your Google/Gemini plan", "use_antigravity_subscription"},
+}
+
+// Subscription is the subscription row the LLM config and models routes
+// return.
+type Subscription struct {
+	ID           string `json:"id"`
+	Name         string `json:"name"`
+	Description  string `json:"description"`
+	Provider     string `json:"provider"`
+	Flag         string `json:"flag"`
+	DefaultModel string `json:"default_model"`
+	APIBase      string `json:"api_base,omitempty"`
+}
+
+// BuildSubscriptions renders the subscription rows from their presets.
+//
+// Parity: framework/server/routes_config.py::_build_subscriptions
+func BuildSubscriptions() ([]Subscription, error) {
+	out := make([]Subscription, 0, len(SubscriptionDefinitions))
+	for _, definition := range SubscriptionDefinitions {
+		preset, ok := llm.GetPreset(definition.ID)
+		if !ok {
+			return nil, errors.New("Missing preset for subscription " + definition.ID)
+		}
+		row := Subscription{
+			ID:           definition.ID,
+			Name:         definition.Name,
+			Description:  definition.Description,
+			Provider:     preset.Provider,
+			Flag:         definition.Flag,
+			DefaultModel: preset.Model,
+		}
+		if preset.APIBase != "" {
+			row.APIBase = preset.APIBase
+		}
+		out = append(out, row)
+	}
+	return out, nil
 }
 
 // PyStr mirrors Python's str() over a JSON-decoded value: nil is "", bools are

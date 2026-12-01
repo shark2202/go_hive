@@ -1,6 +1,6 @@
 # 接口与契约（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `5fa5d9dcff97`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `6a5b43985ac8`
 > 契约是模块之间「靠什么约束交互」的清单：谁提供、谁消费、定义在哪、保证什么、失败怎么表现、变更属于加法还是破坏、由什么机制强制。
 > `providers` / `consumers` 里的 `ext:` 前缀表示外部消费面（前端、运维、MCP server、外部调用方），不是仓库内的包。
 
@@ -136,7 +136,7 @@
 
 #### `http.config`
 
-- **定义**：`internal/server/routes_config.go:RegisterConfigRoutes + routes_models.go`
+- **定义**：`internal/server/routes_config.go:RegisterConfigRoutes + internal/server/routesmodels/routes_models.go:RegisterRoutes`
 - **提供方**：`internal/server`
 - **消费方**：`ext:frontend`
 - **保证**：configuration.json 的读写面：features / llm / rate-limits / profile / provider-library / sentinel / external-skills，以及只读 models 目录；写入以 JSON 合并 + 原子替换落盘。
@@ -180,7 +180,7 @@
 
 #### `http.mcp`
 
-- **定义**：`internal/server/routes_mcp.go:RegisterMCPRoutes`
+- **定义**：`internal/server/routesmcp/routes_mcp.go:RegisterRoutes`
 - **提供方**：`internal/server`
 - **消费方**：`ext:frontend`
 - **保证**：MCP 服务器注册表 HTTP 面：list/add/delete/enable/disable/health/mode/reload；返回 server 视图，工具命名空间由 tools 层决定。
@@ -438,7 +438,7 @@
 
 | 方法 | 路径 | handler | 来源 |
 | --- | --- | --- | --- |
-| GET | `/` | `app.handleSPA` | `internal/server/app.go:221` |
+| GET | `/` | `app.handleSPA` | `internal/server/app.go:223` |
 | DELETE | `/api/agents` | `handleDeleteAgent` | `internal/server/routesagents/routes_agents.go:63` |
 | PATCH | `/api/agents/metadata` | `handleUpdateAgentMetadata` | `internal/server/routesagents/routes_agents.go:66` |
 | GET | `/api/browser/contexts` | `handleBrowserPanelContexts` | `internal/server/routesbrowser/routes_browser_panel.go:91` |
@@ -531,18 +531,18 @@
 | GET | `/api/global/data/tables/{table}/rows` | `handleGlobalTableRows` | `internal/server/routes_colony_workers_global.go:733` |
 | PATCH | `/api/global/data/tables/{table}/rows` | `handleGlobalUpdateRowRoute` | `internal/server/routes_colony_workers_global.go:745` |
 | POST | `/api/global/data/tables/{table}/rows` | `handleGlobalInsertRow` | `internal/server/routes_colony_workers_global.go:742` |
-| GET | `/api/health` | `app.handleHealth` | `internal/server/app.go:237` |
+| GET | `/api/health` | `app.handleHealth` | `internal/server/app.go:239` |
 | GET | `/api/health/resources` | `handleHealthResources` | `internal/server/routesapp/routes_app_extra.go:149` |
 | GET | `/api/maintenance/janitor/report` | `handleJanitorReport` | `internal/server/routes_maintenance.go:80` |
 | POST | `/api/maintenance/janitor/run` | `handleJanitorRun` | `internal/server/routes_maintenance.go:77` |
-| POST | `/api/mcp/reload` | `handleReloadMCP` | `internal/server/routes_mcp.go:92` |
-| GET | `/api/mcp/servers` | `handleListMCPServers` | `internal/server/routes_mcp.go:71` |
-| POST | `/api/mcp/servers` | `handleAddMCPServer` | `internal/server/routes_mcp.go:74` |
-| DELETE | `/api/mcp/servers/{name}` | `handleRemoveMCPServer` | `internal/server/routes_mcp.go:77` |
-| POST | `/api/mcp/servers/{name}/disable` | `handleDisableMCPServer` | `internal/server/routes_mcp.go:83` |
-| POST | `/api/mcp/servers/{name}/enable` | `handleEnableMCPServer` | `internal/server/routes_mcp.go:80` |
-| POST | `/api/mcp/servers/{name}/health` | `handleMCPHealth` | `internal/server/routes_mcp.go:86` |
-| POST | `/api/mcp/servers/{name}/mode` | `handleSetMCPMode` | `internal/server/routes_mcp.go:89` |
+| POST | `/api/mcp/reload` | `handleReloadMCP` | `internal/server/routesmcp/routes_mcp.go:101` |
+| GET | `/api/mcp/servers` | `handleListMCPServers` | `internal/server/routesmcp/routes_mcp.go:80` |
+| POST | `/api/mcp/servers` | `handleAddMCPServer` | `internal/server/routesmcp/routes_mcp.go:83` |
+| DELETE | `/api/mcp/servers/{name}` | `handleRemoveMCPServer` | `internal/server/routesmcp/routes_mcp.go:86` |
+| POST | `/api/mcp/servers/{name}/disable` | `handleDisableMCPServer` | `internal/server/routesmcp/routes_mcp.go:92` |
+| POST | `/api/mcp/servers/{name}/enable` | `handleEnableMCPServer` | `internal/server/routesmcp/routes_mcp.go:89` |
+| POST | `/api/mcp/servers/{name}/health` | `handleMCPHealth` | `internal/server/routesmcp/routes_mcp.go:95` |
+| POST | `/api/mcp/servers/{name}/mode` | `handleSetMCPMode` | `internal/server/routesmcp/routes_mcp.go:98` |
 | GET | `/api/memories` | `handleListMemories` | `internal/server/routes_memories_extra.go:29` |
 | DELETE | `/api/memories/file` | `handleDeleteMemory` | `internal/server/routes_memories_extra.go:41` |
 | GET | `/api/memories/file` | `handleGetMemory` | `internal/server/routes_memories_extra.go:32` |
@@ -553,12 +553,12 @@
 | GET | `/api/memories/retired` | `handleRetiredMemories` | `internal/server/routes_memories_extra.go:50` |
 | POST | `/api/messages/classify` | `handleClassifyMessage` | `internal/server/routes_messages_extra.go:66` |
 | POST | `/api/messages/classify-colony` | `handleClassifyColony` | `internal/server/routes_messages_extra.go:69` |
-| DELETE | `/api/models/endpoints/{name}` | `handleDeleteModelEndpoint` | `internal/server/routes_models.go:143` |
-| PUT | `/api/models/endpoints/{name}` | `handlePutModelEndpoint` | `internal/server/routes_models.go:140` |
-| GET | `/api/models/endpoints/{name}/models` | `handleModelEndpointModels` | `internal/server/routes_models.go:137` |
-| GET | `/api/models/overview` | `handleModelsOverview` | `internal/server/routes_models.go:128` |
-| DELETE | `/api/models/slots/{slot}` | `handleDeleteModelSlot` | `internal/server/routes_models.go:134` |
-| PUT | `/api/models/slots/{slot}` | `handlePutModelSlot` | `internal/server/routes_models.go:131` |
+| DELETE | `/api/models/endpoints/{name}` | `handleDeleteModelEndpoint` | `internal/server/routesmodels/routes_models.go:287` |
+| PUT | `/api/models/endpoints/{name}` | `handlePutModelEndpoint` | `internal/server/routesmodels/routes_models.go:284` |
+| GET | `/api/models/endpoints/{name}/models` | `handleModelEndpointModels` | `internal/server/routesmodels/routes_models.go:281` |
+| GET | `/api/models/overview` | `handleModelsOverview` | `internal/server/routesmodels/routes_models.go:272` |
+| DELETE | `/api/models/slots/{slot}` | `handleDeleteModelSlot` | `internal/server/routesmodels/routes_models.go:278` |
+| PUT | `/api/models/slots/{slot}` | `handlePutModelSlot` | `internal/server/routesmodels/routes_models.go:275` |
 | GET | `/api/prompts` | `handleCreatePrompt` | `internal/server/routes_prompts_extra.go:50` |
 | POST | `/api/prompts` | `handleCreatePrompt` | `internal/server/routes_prompts_extra.go:53` |
 | DELETE | `/api/prompts/{prompt_id}` | `handleDeletePrompt` | `internal/server/routes_prompts_extra.go:59` |
@@ -663,7 +663,7 @@
 | GET | `/api/skills/scopes` | `deps.handleListScopes` | `internal/server/routesskills/routes_skills.go:95` |
 | POST | `/api/skills/upload` | `deps.handleUploadSkill` | `internal/server/routesskills/routes_skills.go:97` |
 | GET | `/api/skills/{skill_name}` | `deps.handleGetSkillDetail` | `internal/server/routesskills/routes_skills.go:98` |
-| GET | `/api/startup-status` | `app.handleStartupStatus` | `internal/server/app.go:238` |
+| GET | `/api/startup-status` | `app.handleStartupStatus` | `internal/server/app.go:240` |
 
 > 覆盖说明：未被路由表覆盖的 HandleFunc 注册（无方法前缀或跨行写法）：mux.HandleFunc("/", s.handleRequest)
 

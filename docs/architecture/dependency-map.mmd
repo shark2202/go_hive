@@ -1,5 +1,5 @@
 %% go_hive 分层依赖图（生成物，勿手改）
-%% 源：architecture/model.yaml + go list -json ./... · commit 5fa5d9dcff97
+%% 源：architecture/model.yaml + go list -json ./... · commit 6a5b43985ac8
 %% 只画包级 import 边；箭头 A --> B 读作 A imports B（A 依赖 B）。
 flowchart TB
   subgraph layer_entry["入口层（entry）"]
@@ -48,6 +48,8 @@ flowchart TB
     n_internal_server_routescolonytools["internal/server/routescolonytools"]
     n_internal_server_routescredentials["internal/server/routescredentials"]
     n_internal_server_routeseventshistory["internal/server/routeseventshistory"]
+    n_internal_server_routesmcp["internal/server/routesmcp"]
+    n_internal_server_routesmodels["internal/server/routesmodels"]
     n_internal_server_routesqueens["internal/server/routesqueens"]
     n_internal_server_routesskills["internal/server/routesskills"]
     n_internal_server_routeutil["internal/server/routeutil"]
@@ -373,7 +375,6 @@ flowchart TB
   n_internal_server --> n_internal_hivehome
   n_internal_server --> n_internal_llm
   n_internal_server --> n_internal_maintenance
-  n_internal_server --> n_internal_mcpregistry
   n_internal_server --> n_internal_memory
   n_internal_server --> n_internal_platform
   n_internal_server --> n_internal_playbook
@@ -393,6 +394,8 @@ flowchart TB
   n_internal_server --> n_internal_server_routescolonytools
   n_internal_server --> n_internal_server_routescredentials
   n_internal_server --> n_internal_server_routeseventshistory
+  n_internal_server --> n_internal_server_routesmcp
+  n_internal_server --> n_internal_server_routesmodels
   n_internal_server --> n_internal_server_routesqueens
   n_internal_server --> n_internal_server_routesskills
   n_internal_server --> n_internal_server_routeutil
@@ -434,6 +437,16 @@ flowchart TB
   n_internal_server_routescredentials --> n_internal_soul
   n_internal_server_routeseventshistory --> n_internal_hivehome
   n_internal_server_routeseventshistory --> n_internal_server_routeutil
+  n_internal_server_routesmcp --> n_internal_hivehome
+  n_internal_server_routesmcp --> n_internal_mcpregistry
+  n_internal_server_routesmcp --> n_internal_server_routeutil
+  n_internal_server_routesmcp --> n_internal_tools
+  n_internal_server_routesmodels --> n_internal_credentials
+  n_internal_server_routesmodels --> n_internal_hiveconf
+  n_internal_server_routesmodels --> n_internal_hivehome
+  n_internal_server_routesmodels --> n_internal_llm
+  n_internal_server_routesmodels --> n_internal_queen
+  n_internal_server_routesmodels --> n_internal_server_routeutil
   n_internal_server_routesqueens --> n_internal_hiveconf
   n_internal_server_routesqueens --> n_internal_hivehome
   n_internal_server_routesqueens --> n_internal_memory
@@ -443,6 +456,7 @@ flowchart TB
   n_internal_server_routesskills --> n_internal_hivehome
   n_internal_server_routesskills --> n_internal_server_routeutil
   n_internal_server_routesskills --> n_internal_skills
+  n_internal_server_routeutil --> n_internal_llm
   n_internal_session --> n_internal_atomicfs
   n_internal_session --> n_internal_memory
   n_internal_session --> n_internal_storage
@@ -524,7 +538,7 @@ flowchart TB
   classDef style_assembly fill:#e0f2fe,stroke:#0369a1,color:#0f172a;
   class n_internal_cli,n_internal_cli_browsercli,n_internal_cli_browsersupervisor,n_internal_cli_cliargs,n_internal_cli_cliguard,n_internal_cli_colonyfork,n_internal_cli_toolcatalog style_assembly;
   classDef style_transport fill:#dcfce7,stroke:#15803d,color:#0f172a;
-  class n_internal_runtimehealth,n_internal_server,n_internal_server_routesagents,n_internal_server_routesapp,n_internal_server_routesbrowser,n_internal_server_routescolonies,n_internal_server_routescoloniesimport,n_internal_server_routescolonytools,n_internal_server_routescredentials,n_internal_server_routeseventshistory,n_internal_server_routesqueens,n_internal_server_routesskills,n_internal_server_routeutil,n_internal_server_uiembed style_transport;
+  class n_internal_runtimehealth,n_internal_server,n_internal_server_routesagents,n_internal_server_routesapp,n_internal_server_routesbrowser,n_internal_server_routescolonies,n_internal_server_routescoloniesimport,n_internal_server_routescolonytools,n_internal_server_routescredentials,n_internal_server_routeseventshistory,n_internal_server_routesmcp,n_internal_server_routesmodels,n_internal_server_routesqueens,n_internal_server_routesskills,n_internal_server_routeutil,n_internal_server_uiembed style_transport;
   classDef style_orchestration fill:#fef3c7,stroke:#b45309,color:#0f172a;
   class n_internal_agents,n_internal_claudecode,n_internal_colony,n_internal_host,n_internal_longmemeval,n_internal_playbook,n_internal_queen,n_internal_queenmail,n_internal_sentinel,n_internal_session,n_internal_sessionreport,n_internal_tasks,n_internal_tracker,n_internal_triggers style_orchestration;
   classDef style_runtime fill:#fee2e2,stroke:#b91c1c,color:#0f172a;

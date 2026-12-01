@@ -7614,7 +7614,7 @@
   "paths": {
     "/": {
       "get": {
-        "description": "Target route from api-routes.json (spa_fallback); handler app.handleSPA at go_hive/go-hive/internal/server/app.go:221.",
+        "description": "Target route from api-routes.json (spa_fallback); handler app.handleSPA at go_hive/go-hive/internal/server/app.go:223.",
         "operationId": "getSpaFallback",
         "responses": {
           "default": {
@@ -7629,7 +7629,7 @@
         "x-contract-status": "partial",
         "x-handler": "app.handleSPA",
         "x-route-kind": "spa_fallback",
-        "x-source": "go_hive/go-hive/internal/server/app.go:221"
+        "x-source": "go_hive/go-hive/internal/server/app.go:223"
       }
     },
     "/api/agents": {
@@ -14226,7 +14226,7 @@
     },
     "/api/health": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler app.handleHealth at go_hive/go-hive/internal/server/app.go:237.",
+        "description": "Target route from api-routes.json (api); handler app.handleHealth at go_hive/go-hive/internal/server/app.go:239.",
         "operationId": "getApiHealth",
         "responses": {
           "200": {
@@ -14268,7 +14268,7 @@
         "x-snapshot-endpoints": [
           "health"
         ],
-        "x-source": "go_hive/go-hive/internal/server/app.go:237"
+        "x-source": "go_hive/go-hive/internal/server/app.go:239"
       }
     },
     "/api/health/resources": {
@@ -14352,7 +14352,7 @@
     },
     "/api/mcp/reload": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_mcp.go:92.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:101.",
         "operationId": "postApiMcpReload",
         "responses": {
           "default": {
@@ -14369,12 +14369,12 @@
         "x-extension": true,
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_mcp.go:92"
+        "x-source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:101"
       }
     },
     "/api/mcp/servers": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_mcp.go:71.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:80.",
         "operationId": "getApiMcpServers",
         "responses": {
           "200": {
@@ -14467,10 +14467,10 @@
         "x-snapshot-endpoints": [
           "mcp_servers"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_mcp.go:71"
+        "x-source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:80"
       },
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_mcp.go:74.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:83.",
         "operationId": "postApiMcpServers",
         "responses": {
           "default": {
@@ -14485,12 +14485,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_mcp.go:74"
+        "x-source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:83"
       }
     },
     "/api/mcp/servers/{name}": {
       "delete": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_mcp.go:77.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:86.",
         "operationId": "deleteApiMcpServersByName",
         "parameters": [
           {
@@ -14516,12 +14516,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_mcp.go:77"
+        "x-source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:86"
       }
     },
     "/api/mcp/servers/{name}/disable": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_mcp.go:83.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:92.",
         "operationId": "postApiMcpServersByNameDisable",
         "parameters": [
           {
@@ -14547,12 +14547,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_mcp.go:83"
+        "x-source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:92"
       }
     },
     "/api/mcp/servers/{name}/enable": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_mcp.go:80.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:89.",
         "operationId": "postApiMcpServersByNameEnable",
         "parameters": [
           {
@@ -14578,12 +14578,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_mcp.go:80"
+        "x-source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:89"
       }
     },
     "/api/mcp/servers/{name}/health": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_mcp.go:86.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:95.",
         "operationId": "postApiMcpServersByNameHealth",
         "parameters": [
           {
@@ -14630,12 +14630,12 @@
         "x-snapshot-endpoints": [
           "mcp_health_missing"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_mcp.go:86"
+        "x-source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:95"
       }
     },
     "/api/mcp/servers/{name}/mode": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_mcp.go:89.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:98.",
         "operationId": "postApiMcpServersByNameMode",
         "parameters": [
           {
@@ -14661,7 +14661,7 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_mcp.go:89"
+        "x-source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp.go:98"
       }
     },
     "/api/memories": {
@@ -14906,7 +14906,7 @@
     },
     "/api/models/endpoints/{name}": {
       "delete": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_models.go:143.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesmodels/routes_models.go:287.",
         "operationId": "deleteApiModelsEndpointsByName",
         "parameters": [
           {
@@ -14932,10 +14932,10 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_models.go:143"
+        "x-source": "go_hive/go-hive/internal/server/routesmodels/routes_models.go:287"
       },
       "put": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_models.go:140.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesmodels/routes_models.go:284.",
         "operationId": "putApiModelsEndpointsByName",
         "parameters": [
           {
@@ -14961,12 +14961,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_models.go:140"
+        "x-source": "go_hive/go-hive/internal/server/routesmodels/routes_models.go:284"
       }
     },
     "/api/models/endpoints/{name}/models": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_models.go:137.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesmodels/routes_models.go:281.",
         "operationId": "getApiModelsEndpointsByNameModels",
         "parameters": [
           {
@@ -15009,12 +15009,12 @@
         "x-snapshot-endpoints": [
           "models_endpoint_missing"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_models.go:137"
+        "x-source": "go_hive/go-hive/internal/server/routesmodels/routes_models.go:281"
       }
     },
     "/api/models/overview": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_models.go:128.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesmodels/routes_models.go:272.",
         "operationId": "getApiModelsOverview",
         "responses": {
           "200": {
@@ -15494,12 +15494,12 @@
         "x-snapshot-endpoints": [
           "models_overview"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_models.go:128"
+        "x-source": "go_hive/go-hive/internal/server/routesmodels/routes_models.go:272"
       }
     },
     "/api/models/slots/{slot}": {
       "delete": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_models.go:134.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesmodels/routes_models.go:278.",
         "operationId": "deleteApiModelsSlotsBySlot",
         "parameters": [
           {
@@ -15525,10 +15525,10 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_models.go:134"
+        "x-source": "go_hive/go-hive/internal/server/routesmodels/routes_models.go:278"
       },
       "put": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_models.go:131.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesmodels/routes_models.go:275.",
         "operationId": "putApiModelsSlotsBySlot",
         "parameters": [
           {
@@ -15554,7 +15554,7 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_models.go:131"
+        "x-source": "go_hive/go-hive/internal/server/routesmodels/routes_models.go:275"
       }
     },
     "/api/prompts": {
@@ -29803,7 +29803,7 @@
     },
     "/api/startup-status": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler app.handleStartupStatus at go_hive/go-hive/internal/server/app.go:238.",
+        "description": "Target route from api-routes.json (api); handler app.handleStartupStatus at go_hive/go-hive/internal/server/app.go:240.",
         "operationId": "getApiStartupStatus",
         "responses": {
           "default": {
@@ -29820,7 +29820,7 @@
         "x-route-kind": "api",
         "x-skip-class": "runtime-internal",
         "x-skip-reason": "Boot-stage history and wall-clock timestamps are per-process samples (Python reports its own boot stages, Go its own); not an HTTP contract value.",
-        "x-source": "go_hive/go-hive/internal/server/app.go:238"
+        "x-source": "go_hive/go-hive/internal/server/app.go:240"
       }
     }
   },
@@ -29992,7 +29992,7 @@
     "sources": [
       {
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "7d5d5350cd2a8d1011ebc6d9492ab0adb5c0ce509bbdb9a5ddef9e4bc0bd6339"
+        "sha256": "56a50e5dc4b02d135603539a830667f07bc9f36b7269d40ae1c83b619295f7e3"
       },
       {
         "path": "go_hive/contracts/api-responses/index.json",

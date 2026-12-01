@@ -117,7 +117,7 @@ packages:
     stability: evolving
   - package: internal/server/routeutil
     layer: transport
-    responsibility: "HTTP/JSON 路由共享原语：JSON 写入、请求体解码、Python truthy/int 兼容与内部错误响应。"
+    responsibility: "HTTP/JSON 路由共享原语：JSON 写入、请求体解码、Python truthy/int 兼容、provider 凭据/环境变量与订阅表，以及内部错误响应。"
     stability: stable
   - package: internal/server/routesbrowser
     layer: transport
@@ -158,6 +158,14 @@ packages:
   - package: internal/server/routesqueens
     layer: transport
     responsibility: "Queen 档案路由子包：profiles/create/remove/restore、profile/persona/llm/overview 与 initialize-preferences；通过 Deps 回调注入 live session、配置写入与身份刷新，不依赖父 server 包。"
+    stability: stable
+  - package: internal/server/routesmcp
+    layer: transport
+    responsibility: "MCP 注册表路由子包：/api/mcp/servers 的 list/add/delete、enable/disable、health、mode 与 reload；通过 Deps 注入 home 与注册表工厂，连接状态从 tools loader 快照合并，不依赖父 server 包。"
+    stability: stable
+  - package: internal/server/routesmodels
+    layer: transport
+    responsibility: "Models 页路由子包：/api/models/overview、slot 读写删与 model endpoint 注册表（models 列表、add/move/delete）；通过 Deps 注入 live session 投影、配置写入与 section 重建回调，不依赖父 server 包。"
     stability: stable
   - package: internal/server/uiembed
     layer: transport
@@ -815,7 +823,7 @@ contracts:
     kind: "http"
     providers: ["internal/server"]
     consumers: ["ext:frontend"]
-    definition: "internal/server/routes_config.go:RegisterConfigRoutes + routes_models.go"
+    definition: "internal/server/routes_config.go:RegisterConfigRoutes + internal/server/routesmodels/routes_models.go:RegisterRoutes"
     guarantee: "configuration.json 的读写面：features / llm / rate-limits / profile / provider-library / sentinel / external-skills，以及只读 models 目录；写入以 JSON 合并 + 原子替换落盘。"
     failure_behavior: "非法 JSON 或未知枚举 400；读取失败回退默认配置；写盘失败 500，内存状态不先行生效。"
     compatibility: "additive"
@@ -826,7 +834,7 @@ contracts:
     kind: "http"
     providers: ["internal/server"]
     consumers: ["ext:frontend"]
-    definition: "internal/server/routes_mcp.go:RegisterMCPRoutes"
+    definition: "internal/server/routesmcp/routes_mcp.go:RegisterRoutes"
     guarantee: "MCP 服务器注册表 HTTP 面：list/add/delete/enable/disable/health/mode/reload；返回 server 视图，工具命名空间由 tools 层决定。"
     failure_behavior: "未安装 server 404；健康检查失败在响应体标 ok=false 而非 5xx；reload 部分失败返回 500 且带 reloaded=false。"
     compatibility: "additive"
