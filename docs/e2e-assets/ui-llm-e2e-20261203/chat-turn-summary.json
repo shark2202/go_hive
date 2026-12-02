@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "samples": 9,
+  "elapsed_s": 12.15,
+  "first_growth_at_s": 0.389,
+  "final_len": 310,
+  "message_count": 3,
+  "latest_id": "queen-stream-d2b3525d86bb815544981b57e346ccbd-3-s1",
+  "final_text": "Steve Jobs\nHead of Growth\n0:51\n\nTask #1 is created. The three-step plan:\n\nOpen the dashboard chat and send a test prompt.\nCapture the network stream and confirm tokens arrive incrementally from a real model, not a stub.\nRe-read the captured output against the model response and record pass or fail on task #1.",
+  "screenshots": [
+    "/Users/mac/hive/.wt/lane-ui-llm-e2e/go_hive/docs/e2e-assets/ui-llm-e2e-20261203/screenshots/06-queen-reply-streaming-1440.png",
+    "/Users/mac/hive/.wt/lane-ui-llm-e2e/go_hive/docs/e2e-assets/ui-llm-e2e-20261203/screenshots/07-queen-reply-midstream-1440.png",
+    "/Users/mac/hive/.wt/lane-ui-llm-e2e/go_hive/docs/e2e-assets/ui-llm-e2e-20261203/screenshots/08-queen-reply-complete-1440.png"
+  ],
+  "tasks_seen": [
+    "E2E real-LLM verification task plan",
+    "Please do two things now: (1) call task_create to add a task titled 'E2E real-LLM verification' with description 'Confir",
+    "Re-read the captured output against the model response and record pass or fail on task #1.",
+    "Task #1 is created. The three-step plan:",
+    "The user wants two things: task_create with a specific task, and a reply with a 3-step plan in at most 60 words. Simple.",
+    "task_create"
+  ]
+}

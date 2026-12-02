@@ -1,7 +1,7 @@
 {
   "schema": "hive-acceptance-progress/1",
   "as_of": "2026-12-02",
-  "code_point": "31f05a0cf",
+  "code_point": "5906b9240",
   "source": "go_hive/docs/acceptance-checklists-20261202.md",
   "status_legend": {
     "A": "已对齐",
@@ -56,7 +56,7 @@
           "label": "Memory / notes / recall",
           "status_raw": "P",
           "status": "P",
-          "next": "云同步/长尾未验证；122 端点矩阵未覆盖全部 memory 路由"
+          "next": "云同步/长尾未验证；176 端点矩阵未覆盖全部 memory 路由"
         },
         {
           "id": "F-07",
@@ -133,7 +133,7 @@
           "label": "UI/frontend",
           "status_raw": "P",
           "status": "P",
-          "next": "移动端仍是 desktop-first（240px sidebar）；英文 UI 日期仍中文；`queen-dm` verbose debug logs；无 LLM 凭据，模型回复/任务/worker 执行未 E2E；未做像素级视觉回归"
+          "next": "移动端仍是 desktop-first（240px sidebar）；英文 UI 日期仍中文；`queen-dm` verbose debug logs；task-list 404 轮询噪音；未做像素级视觉回归"
         },
         {
           "id": "F-18",
@@ -323,7 +323,7 @@
           "label": "UI/frontend",
           "status_raw": "P",
           "status": "P",
-          "next": "移动端 desktop-first、英文日期 locale、debug log 噪音；无 LLM 凭据；未做像素级回归"
+          "next": "移动端 desktop-first、英文日期 locale、debug log 噪音、404 轮询；未做像素级回归"
         },
         {
           "id": "S-11",

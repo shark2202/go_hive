@@ -64,6 +64,7 @@ import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -1324,6 +1325,100 @@ def _workers_page_checks(py: object, go: object) -> list[SemanticCheck]:
     return [_empty_list("workers 为空", py, go, "workers")]
 
 
+def _missing_events_history_checks(
+    py_sid: str, go_sid: str, limit: int
+) -> Callable[[object, object], list[SemanticCheck]]:
+    """An absent session's ``events/history`` must be a well-formed empty page."""
+
+    def checks(py: object, go: object) -> list[SemanticCheck]:
+        return [
+            _same_field(f"limit 为 {limit}", py, go, "limit"),
+            _empty_list("events 为空", py, go, "events"),
+            SemanticCheck(
+                "total 为 0",
+                values_at(py, "total") == 0 and values_at(go, "total") == 0,
+                f"python={values_at(py, 'total')!r} go={values_at(go, 'total')!r}",
+            ),
+            SemanticCheck(
+                "returned 为 0",
+                values_at(py, "returned") == 0 and values_at(go, "returned") == 0,
+                f"python={values_at(py, 'returned')!r} go={values_at(go, 'returned')!r}",
+            ),
+            SemanticCheck(
+                "start_offset 为 0",
+                values_at(py, "start_offset") == 0 and values_at(go, "start_offset") == 0,
+                f"python={values_at(py, 'start_offset')!r} go={values_at(go, 'start_offset')!r}",
+            ),
+            SemanticCheck(
+                "has_more_older 为 false",
+                values_at(py, "has_more_older") is False and values_at(go, "has_more_older") is False,
+                f"python={values_at(py, 'has_more_older')!r} go={values_at(go, 'has_more_older')!r}",
+            ),
+            SemanticCheck(
+                "session_id 各自回显",
+                values_at(py, "session_id") == py_sid and values_at(go, "session_id") == go_sid,
+                f"python={values_at(py, 'session_id')!r} go={values_at(go, 'session_id')!r}",
+            ),
+        ]
+
+    return checks
+
+
+def _events_cursor_empty_checks(limit: int) -> Callable[[object, object], list[SemanticCheck]]:
+    """Cursor pages before the first line: empty page, total=-1, start_index=1."""
+
+    def checks(py: object, go: object) -> list[SemanticCheck]:
+        return [
+            _same_field(f"limit 为 {limit}", py, go, "limit"),
+            _same_field("游标页 total 为 -1", py, go, "total"),
+            _same_field("游标页 returned 为 0", py, go, "returned"),
+            _empty_list("游标页 events 为空", py, go, "events"),
+            _same_field("start_index 为 1", py, go, "start_index"),
+            _same_field("start_offset 为 0", py, go, "start_offset"),
+            _same_field("has_more_older 为 false", py, go, "has_more_older"),
+        ]
+
+    return checks
+
+
+def _runtime_logs_full_buffer_checks(py: object, go: object) -> list[SemanticCheck]:
+    """A boot-mismatched cursor falls back to the whole buffer (seq starts at 1)."""
+    p_entries = values_at(py, "entries")
+    g_entries = values_at(go, "entries")
+    p_first = p_entries[0].get("seq") if isinstance(p_entries, list) and p_entries and isinstance(p_entries[0], dict) else None
+    g_first = g_entries[0].get("seq") if isinstance(g_entries, list) and g_entries and isinstance(g_entries[0], dict) else None
+    p_boot, g_boot = values_at(py, "boot"), values_at(go, "boot")
+    return [
+        SemanticCheck(
+            "两侧 boot 都是非空字符串",
+            isinstance(p_boot, str) and bool(p_boot) and isinstance(g_boot, str) and bool(g_boot),
+            f"python={p_boot!r} go={g_boot!r}",
+        ),
+        SemanticCheck(
+            "两侧都有日志条目",
+            isinstance(p_entries, list) and bool(p_entries) and isinstance(g_entries, list) and bool(g_entries),
+            f"python={_len(py, 'entries')} go={_len(go, 'entries')}",
+        ),
+        SemanticCheck(
+            "首个条目 seq 为 1",
+            p_first == 1 and g_first == 1,
+            f"python={p_first!r} go={g_first!r}",
+        ),
+    ]
+
+
+def _browser_status_session_checks(py: object, go: object) -> list[SemanticCheck]:
+    """Browser status with a session filter: bridge fields plus active_tab."""
+    return _browser_status_checks(py, go) + [
+        SemanticCheck(
+            "active_tab 都为 null",
+            values_at(py, "active_tab") is None and values_at(go, "active_tab") is None,
+            f"python={values_at(py, 'active_tab')!r} go={values_at(go, 'active_tab')!r}",
+        )
+    ]
+
+
+
 def _colony_changes_checks(py: object, go: object) -> list[SemanticCheck]:
     return [
         _empty_list("covered 为空", py, go, "covered"),
@@ -1808,6 +1903,9 @@ class Harness:
         go_skills = _ids(values_at(gs.payload, "skills"), "name")
         common_skills = sorted(set(py_skills) & set(go_skills))
         skill = common_skills[0] if common_skills else ""
+        # A second shared skill lets the detail/body probes cover a different
+        # file than the first; both names are derived, never hardcoded.
+        skill2 = common_skills[1] if len(common_skills) > 1 else ""
         if not skill:
             self.unsupported_reads.append(
                 {
@@ -1821,11 +1919,11 @@ class Harness:
             )
 
         return (
-            {"session": py_sid, "queen": str(py_queen), "skill": skill, "colony": str(py_queen)},
-            {"session": go_sid, "queen": str(go_queen), "skill": skill, "colony": str(go_queen)},
+            {"session": py_sid, "queen": str(py_queen), "skill": skill, "skill2": skill2, "colony": str(py_queen)},
+            {"session": go_sid, "queen": str(go_queen), "skill": skill, "skill2": skill2, "colony": str(go_queen)},
         )
 
-    def _read_cases(self, skill: str) -> list[ReadProbe]:
+    def _read_cases(self, skill: str, skill2: str = "") -> list[ReadProbe]:
         """The bounded side-effect-free matrix.
 
         Every GET here is safe on a fresh seeded home: static config/catalog
@@ -2010,6 +2108,174 @@ class Harness:
                 checks=_skill_scopes_queen_checks(getattr(self, "_read_queen", "")),
                 route="/api/skills/scopes",
             ),
+            # Read-only expansion (lane/api-read-full): fixed-input branches on
+            # already-probed routes.  Each case is either a 404/empty-state read
+            # of an absent object or a query branch whose handler is exercised
+            # without writing anything.
+            ReadProbe("会话快照-不存在", f"/api/sessions/{READ_FAILURE_SESSION_ID}/snapshot", expect_status=404, checks=_error_checks(), route="/api/sessions/{}/snapshot"),
+            ReadProbe("会话统计-不存在", f"/api/sessions/{READ_FAILURE_SESSION_ID}/stats", expect_status=404, checks=_error_checks(), route="/api/sessions/{}/stats"),
+            ReadProbe(
+                "会话事件历史-不存在",
+                f"/api/sessions/{READ_FAILURE_SESSION_ID}/events/history",
+                checks=_missing_events_history_checks(READ_FAILURE_SESSION_ID, READ_FAILURE_SESSION_ID, 500),
+                route="/api/sessions/{}/events/history",
+                notes=["不存在的会话返回空页（total=0），不是 404；两侧一致"],
+            ),
+            ReadProbe(
+                "会话事件历史-不存在-limit",
+                f"/api/sessions/{READ_FAILURE_SESSION_ID}/events/history?limit=5",
+                checks=_missing_events_history_checks(READ_FAILURE_SESSION_ID, READ_FAILURE_SESSION_ID, 5),
+                route="/api/sessions/{}/events/history",
+            ),
+            ReadProbe("会话可调用工具-不存在", f"/api/sessions/{READ_FAILURE_SESSION_ID}/live_tools", expect_status=404, checks=_error_checks(), route="/api/sessions/{}/live_tools"),
+            ReadProbe("会话触发器-不存在", f"/api/sessions/{READ_FAILURE_SESSION_ID}/triggers", expect_status=404, checks=_error_checks(), route="/api/sessions/{}/triggers"),
+            ReadProbe("会话 Worker 列表-不存在", f"/api/sessions/{READ_FAILURE_SESSION_ID}/workers", expect_status=404, checks=_error_checks(), route="/api/sessions/{}/workers"),
+            ReadProbe("待批准技能安装-不存在", f"/api/sessions/{READ_FAILURE_SESSION_ID}/skill-installs", expect_status=404, checks=_error_checks(), route="/api/sessions/{}/skill-installs"),
+            ReadProbe("Colony 技能目录-不存在", f"/api/sessions/{READ_FAILURE_SESSION_ID}/colony/skills", expect_status=404, checks=_error_checks(), route="/api/sessions/{}/colony/skills"),
+            ReadProbe("会话 Colony 工具目录-不存在", f"/api/sessions/{READ_FAILURE_SESSION_ID}/colony/tools", expect_status=404, checks=_error_checks(), route="/api/sessions/{}/colony/tools"),
+            ReadProbe("Queen 总览-不存在", "/api/queen/probe-missing/overview", expect_status=404, checks=_error_checks(), route="/api/queen/{}/overview"),
+            ReadProbe("Queen 档案详情-不存在", "/api/queen/probe-missing/profile", expect_status=404, checks=_error_checks(), route="/api/queen/{}/profile"),
+            ReadProbe("Queen 模型槽位-不存在", "/api/queen/probe-missing/llm", expect_status=404, checks=_error_checks(), route="/api/queen/{}/llm"),
+            ReadProbe("Queen 人格-不存在", "/api/queen/probe-missing/persona", expect_status=404, checks=_error_checks(), route="/api/queen/{}/persona"),
+            ReadProbe("Queen Soul-不存在", "/api/queen/probe-missing/soul", expect_status=404, checks=_error_checks(), route="/api/queen/{}/soul"),
+            ReadProbe("Queen 技能目录-不存在", "/api/queen/probe-missing/skills", expect_status=404, checks=_error_checks(), route="/api/queen/{}/skills"),
+            ReadProbe("Queen 工具库-不存在", "/api/queen/probe-missing/tools", expect_status=404, checks=_error_checks(), route="/api/queen/{}/tools"),
+            ReadProbe(
+                "Queen 技能正文-Queen不存在",
+                "/api/queen/probe-missing/skills/probe-skill/body",
+                expect_status=404,
+                checks=_error_checks(),
+                route="/api/queen/{}/skills/{}/body",
+            ),
+            ReadProbe(
+                "浏览器桥状态-session 过滤",
+                "/api/browser/status?session_id={session}",
+                checks=_browser_status_session_checks,
+                route="/api/browser/status",
+                notes=["带 session_id 时额外返回 active_tab；无连接时两侧都为 null"],
+            ),
+            ReadProbe(
+                "浏览器上下文-session 过滤",
+                "/api/browser/contexts?session_id={session}",
+                checks=_browser_contexts_checks,
+                route="/api/browser/contexts",
+            ),
+            ReadProbe(
+                "浏览器标签-session 过滤",
+                "/api/browser/tabs?session_id={session}",
+                checks=_browser_tabs_checks,
+                route="/api/browser/tabs",
+            ),
+            ReadProbe(
+                "运行日志-after 负值",
+                "/api/runtime-logs?after=-1",
+                checks=_runtime_logs_full_buffer_checks,
+                route="/api/runtime-logs",
+                notes=["缺省 boot 与本次启动不一致时 after 重置为 0，两侧都返回完整缓冲区"],
+            ),
+            ReadProbe(
+                "运行日志-boot 空值",
+                "/api/runtime-logs?after=0&boot=",
+                checks=_runtime_logs_full_buffer_checks,
+                route="/api/runtime-logs",
+            ),
+            ReadProbe(
+                "会话历史-limit=1",
+                "/api/sessions/history?limit=1",
+                checks=_history_checks(getattr(self, "_read_py_sid", ""), getattr(self, "_read_go_sid", "")),
+                route="/api/sessions/history",
+                notes=["该处理器不接受分页参数；两侧都忽略 limit 并回显同一批会话"],
+            ),
+            ReadProbe(
+                "会话历史-offset=1",
+                "/api/sessions/history?offset=1",
+                checks=_history_checks(getattr(self, "_read_py_sid", ""), getattr(self, "_read_go_sid", "")),
+                route="/api/sessions/history",
+                notes=["该处理器不接受分页参数；两侧都忽略 offset"],
+            ),
+            ReadProbe(
+                "会话历史-limit 非法",
+                "/api/sessions/history?limit=notanint",
+                checks=_history_checks(getattr(self, "_read_py_sid", ""), getattr(self, "_read_go_sid", "")),
+                route="/api/sessions/history",
+            ),
+            ReadProbe(
+                "事件历史-before_offset=1",
+                "/api/sessions/{session}/events/history?before_offset=1",
+                checks=_events_cursor_empty_checks(500),
+                route="/api/sessions/{}/events/history",
+            ),
+            ReadProbe(
+                "事件历史-before_index 非法",
+                "/api/sessions/{session}/events/history?before_index=notanint",
+                checks=_events_history_checks(500),
+                route="/api/sessions/{}/events/history",
+                ignore_prefixes={"events[]"},
+                notes=["非法 before_index 回落到默认游标，分页 envelope 与尾页一致"],
+            ),
+            ReadProbe(
+                "事件历史-游标起点零值",
+                "/api/sessions/{session}/events/history?before_offset=0&before_index=0",
+                checks=_events_cursor_empty_checks(500),
+                route="/api/sessions/{}/events/history",
+            ),
+            ReadProbe(
+                "技能作用域-Queen不存在",
+                "/api/skills/scopes?queen_id=probe-missing",
+                checks=_skill_scopes_checks(getattr(self, "_read_profile_ids", set())),
+                route="/api/skills/scopes",
+                notes=["未知 queen 过滤不改变作用域列表；两侧都返回全部 queen 作用域"],
+            ),
+            ReadProbe(
+                "技能作用域-Queen 空值",
+                "/api/skills/scopes?queen_id=",
+                checks=_skill_scopes_checks(getattr(self, "_read_profile_ids", set())),
+                route="/api/skills/scopes",
+            ),
+            ReadProbe("记忆历史-空路径", "/api/memories/history?path=", expect_status=400, checks=_error_checks(), route="/api/memories/history"),
+            ReadProbe("记忆文件-空路径", "/api/memories/file?path=", expect_status=400, checks=_error_checks(), route="/api/memories/file"),
+            ReadProbe("记忆历史-父路径", "/api/memories/history?path=..", expect_status=400, checks=_error_checks(), route="/api/memories/history"),
+            ReadProbe("记忆文件-子路径父引用", "/api/memories/file?path=sub/../..", expect_status=400, checks=_error_checks(), route="/api/memories/file"),
+            ReadProbe(
+                "Colony 表行-limit 零值",
+                "/api/colonies/{colony}/data/tables/probe_missing/rows?limit=0",
+                expect_status=404,
+                checks=_error_checks(),
+                route="/api/colonies/{}/data/tables/{}/rows",
+                notes=["limit=0 被夹到 1；无 tracker.db 时仍是 404"],
+            ),
+            ReadProbe(
+                "Colony 表行-limit 非法",
+                "/api/colonies/{colony}/data/tables/probe_missing/rows?limit=abc",
+                expect_status=400,
+                checks=_error_checks(),
+                route="/api/colonies/{}/data/tables/{}/rows",
+            ),
+            ReadProbe(
+                "Colony 数据变更-负游标",
+                "/api/colonies/{colony}/data/changes?since=-1",
+                checks=_colony_changes_checks,
+                route="/api/colonies/{}/data/changes",
+                notes=["since=-1 是初始游标语义：空 covered/tables，cursor=0"],
+            ),
+            ReadProbe(
+                "会话 Worker 列表-limit 零值",
+                "/api/sessions/{session}/workers?limit=0",
+                checks=_workers_page_checks,
+                route="/api/sessions/{}/workers",
+            ),
+            ReadProbe(
+                "会话 Worker 列表-limit 非法",
+                "/api/sessions/{session}/workers?limit=notanint",
+                checks=_workers_page_checks,
+                route="/api/sessions/{}/workers",
+            ),
+            ReadProbe(
+                "会话 Worker 列表-offset 非法",
+                "/api/sessions/{session}/workers?offset=notanint",
+                checks=_workers_page_checks,
+                route="/api/sessions/{}/workers",
+            ),
             # Fixed failure envelopes: status + error text, no fixture writes.
             ReadProbe("记忆历史-缺路径", "/api/memories/history", expect_status=400, checks=_error_checks()),
             ReadProbe("Colony Worker 档案-不存在", "/api/colonies/{colony}/worker_profiles", expect_status=404, checks=_error_checks(), route="/api/colonies/{}/worker_profiles"),
@@ -2055,6 +2321,18 @@ class Harness:
                         "Queen 技能正文",
                         f"/api/queen/{{queen}}/skills/{skill}/body",
                         checks=_queen_skill_body_checks(skill),
+                        route="/api/queen/{}/skills/{}/body",
+                    ),
+                ]
+            )
+        if skill2:
+            cases.extend(
+                [
+                    ReadProbe("技能详情-第二技能", f"/api/skills/{skill2}", checks=_skill_detail_checks(skill2), route="/api/skills/{}"),
+                    ReadProbe(
+                        "Queen 技能正文-第二技能",
+                        f"/api/queen/{{queen}}/skills/{skill2}/body",
+                        checks=_queen_skill_body_checks(skill2),
                         route="/api/queen/{}/skills/{}/body",
                     ),
                 ]
@@ -2138,11 +2416,73 @@ class Harness:
             )
         )
 
+    def _probe_runtime_logs_cursor(self) -> None:
+        """Continue the log from each side's own boot id + last seq.
+
+        ``after`` alone is ignored when ``boot`` is absent (the server resets
+        the cursor), so this probe exercises the real continuation path: the
+        first entry of the continuation page must be the entry whose seq was
+        used as the cursor.  Each side reads its own boot id; the values are
+        never compared across sides.
+        """
+        assert self.py and self.go
+        pairs: list[tuple[int, HttpResult]] = []
+        for side in (self.py, self.go):
+            base = self.get(side, "/api/runtime-logs")
+            boot = values_at(base.payload, "boot")
+            entries = values_at(base.payload, "entries")
+            last = (
+                entries[-1].get("seq")
+                if isinstance(entries, list) and entries and isinstance(entries[-1], dict)
+                else None
+            )
+            if not isinstance(boot, str) or not isinstance(last, int):
+                pairs.append((0, HttpResult(status=0, payload={}, raw="")))
+                continue
+            page = self.get(
+                side,
+                f"/api/runtime-logs?after={last - 1}&boot={urllib.parse.quote(boot, safe='')}",
+            )
+            pairs.append((last, page))
+        (py_last, p), (go_last, g) = pairs
+        p_entries = values_at(p.payload, "entries")
+        g_entries = values_at(g.payload, "entries")
+        p_first = p_entries[0].get("seq") if isinstance(p_entries, list) and p_entries and isinstance(p_entries[0], dict) else None
+        g_first = g_entries[0].get("seq") if isinstance(g_entries, list) and g_entries and isinstance(g_entries[0], dict) else None
+        checks = [
+            SemanticCheck("两侧续读都是 200", p.status == 200 and g.status == 200, f"python={p.status} go={g.status}"),
+            SemanticCheck(
+                "续读至少返回一条",
+                isinstance(p_entries, list) and bool(p_entries) and isinstance(g_entries, list) and bool(g_entries),
+                f"python={_len(p.payload, 'entries')} go={_len(g.payload, 'entries')}",
+            ),
+            SemanticCheck(
+                "续读首条 seq 与游标衔接",
+                isinstance(py_last, int)
+                and isinstance(go_last, int)
+                and p_first == py_last
+                and g_first == go_last,
+                f"python={p_first!r}/{py_last!r} go={g_first!r}/{go_last!r}",
+            ),
+        ]
+        self.results.append(
+            evaluate(
+                "运行日志-游标续读",
+                "GET",
+                "/api/runtime-logs?after=<last-1>&boot=<boot>",
+                p,
+                g,
+                checks,
+                route="/api/runtime-logs",
+                notes=["两侧各用自己的 boot id 与最后 seq；不断言日志文本或条目数"],
+            )
+        )
+
     def probe_extended_reads(self) -> None:
         """Run the extended read matrix, then measure the registered gaps."""
         assert self.py and self.go
         py_ctx, go_ctx = self._read_context()
-        for case in self._read_cases(py_ctx["skill"]):
+        for case in self._read_cases(py_ctx["skill"], py_ctx.get("skill2", "")):
             self._probe_read(case, py_ctx, go_ctx)
         self._probe_stream_read("会话列表事件流", "/api/sessions/live", py_ctx, go_ctx)
         self._probe_stream_read("会话 Worker 事件流", "/api/sessions/{session}/workers/stream", py_ctx, go_ctx)
@@ -2163,8 +2503,19 @@ class Harness:
             "/api/startup-status",
             "/api/queen/{queen}/profile",
             "/api/browser/tabs",
+            "/api/credentials/specs",
+            "/api/queen/removed",
+            "/api/memories",
+            "/api/prompts",
+            "/api/channels",
+            "/api/discover",
+            "/api/colonies/tools-index",
+            "/api/browser/contexts",
+            "/api/maintenance/janitor/report",
+            "/api/runtime-logs",
         ):
             self._probe_head_read(path.format(**py_ctx))
+        self._probe_runtime_logs_cursor()
         self.probe_read_gaps(py_ctx, go_ctx)
         self.probe_unsupported_reads(py_ctx, go_ctx)
 
@@ -3121,11 +3472,12 @@ class Harness:
             )
             lines.append("")
             lines.append(
-                "本轮补齐契约中最后 7 个 GET path shape：浏览器桥状态、健康资源采样、"
-                "Queen 工具库、会话 Colony 技能/工具目录、Worker reap 时间线、SPA fallback。"
-                "原“已一致”的浏览器状态、reap 时间线、Colony 技能目录升级为端点矩阵内的"
-                "值级探针；Queen 工具库与 Colony 工具目录登记同一 csv_sql 根因；"
-                "健康资源改为等待两侧进入采样态后比较（`HIVE_RESOURCE_INTERVAL_S=0.5`）。"
+                "扩展矩阵覆盖契约全部 GET path shape，并对已有路由补充固定输入分支："
+                "不存在的会话/Queen 的 404 与空页、浏览器与运行日志查询、事件历史游标边界、"
+                "记忆路径边界、Colony 表行/变更游标，以及 Worker 分页。"
+                "Queen 工具库与 Colony 工具目录登记同一 csv_sql 根因；"
+                "健康资源等待两侧进入采样态后比较（`HIVE_RESOURCE_INTERVAL_S=0.5`）；"
+                "SPA fallback 与运行日志游标续读按各自的进程状态校验。"
             )
             lines.append("")
             lines.append(
@@ -3527,6 +3879,77 @@ class Harness:
         except (OSError, subprocess.TimeoutExpired):
             return "<unknown>"
 
+    def matrix_payload(self) -> dict[str, Any]:
+        """Machine-readable view of every probe, gap and coverage count.
+
+        Additive output only: the Markdown report and PASS/FAIL logic are
+        unchanged.  ``verdict`` uses the same ``EndpointResult.ok`` property as
+        the summary table, and a registered gap never appears as PASS here.
+        """
+        matrix, gaps, closed = self.route_coverage_sets()
+        shapes = self.contract_get_shapes()
+        covered = matrix | gaps | closed
+        contract_total = 0
+        contract_path = REPO_ROOT / "go_hive" / "contracts" / "api-routes.json"
+        try:
+            data = json.loads(contract_path.read_text(encoding="utf-8"))
+            routes = data.get("python", {}).get("routes", [])
+            contract_total = len(routes) if isinstance(routes, list) else 0
+        except (OSError, json.JSONDecodeError):
+            contract_total = 0
+        passed = sum(1 for r in self.results if r.ok)
+        flow_checks = self.flow.get("checks", [])
+        return {
+            "generated_at": now_iso(),
+            "repo": str(REPO_ROOT),
+            "branch": self.git_branch(),
+            "commit": self.git_commit(),
+            "versions": {
+                "python": self.py.version if self.py else "",
+                "go": self.go.version if self.go else "",
+            },
+            "totals": {
+                "probes": len(self.results),
+                "passed": passed,
+                "failed": len(self.results) - passed,
+                "flow_pass": all(c.ok for c in flow_checks) if flow_checks else None,
+                "contract_routes": contract_total,
+                "contract_get_shapes": len(shapes),
+                "covered_get_shapes": len(covered.intersection(shapes)),
+                "read_gaps": len(self.read_gaps),
+                "closed_read_gaps": len(self.closed_read_gaps),
+                "unsupported_reads": len(self.unsupported_reads),
+                "remaining_get_shapes": sorted(shapes - covered),
+            },
+            "results": [
+                {
+                    "name": r.name,
+                    "method": r.method,
+                    "path": r.path,
+                    "route": self._normalized_route(r.route or r.path),
+                    "py_status": r.py_status,
+                    "go_status": r.go_status,
+                    "verdict": "PASS" if r.ok else "FAIL",
+                    "diff_count": r.diff_count,
+                    "shape_diff": {
+                        "count": r.shape_diff.count,
+                        "missing_in_go": list(r.shape_diff.missing_in_go),
+                        "extra_in_go": list(r.shape_diff.extra_in_go),
+                        "type_mismatch": list(r.shape_diff.type_mismatch),
+                    },
+                    "checks": [
+                        {"label": c.label, "ok": c.ok, "detail": c.detail}
+                        for c in r.semantic
+                    ],
+                    "notes": list(r.notes),
+                }
+                for r in self.results
+            ],
+            "read_gaps": list(self.read_gaps),
+            "closed_read_gaps": list(self.closed_read_gaps),
+            "unsupported_reads": list(self.unsupported_reads),
+        }
+
     # -- lifecycle ---------------------------------------------------------
 
     def run(self) -> int:
@@ -3561,6 +3984,14 @@ class Harness:
             flow_ok = all(c.ok for c in self.flow.get("checks", [])) if self.flow.get("checks") else None
             print("")
             print(f"[parity] report: {report_path}")
+            if self.args.matrix_json:
+                matrix_path = Path(self.args.matrix_json).expanduser()
+                matrix_path.parent.mkdir(parents=True, exist_ok=True)
+                matrix_path.write_text(
+                    json.dumps(self.matrix_payload(), ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8",
+                )
+                print(f"[parity] matrix: {matrix_path}")
             print(f"[parity] endpoints: {passed}/{len(self.results)} PASS")
             if self.read_gaps:
                 print(f"[parity] read gaps: {len(self.read_gaps)} registered (not counted as PASS)")
@@ -3589,6 +4020,11 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--go-binary", default=str(DEFAULT_GO_BINARY), help="Go binary (built if missing)")
     parser.add_argument("--no-build", action="store_true", help="Fail instead of building the Go binary")
     parser.add_argument("--report", default=str(DEFAULT_REPORT), help="Report path")
+    parser.add_argument(
+        "--matrix-json",
+        default="",
+        help="Optional machine-readable matrix path (same probes/verdicts as the report)",
+    )
     parser.add_argument(
         "--extensions",
         default=str(DEFAULT_EXTENSION_REGISTRY),

@@ -24,7 +24,7 @@ footer{color:var(--muted);font-size:11.5px;border-top:1px solid var(--line);padd
 </style></head><body><div class="wrap">
 <header><div class="eyebrow">GO_HIVE · ACCEPTANCE DELIVERY</div><h1>验收清单<span>交付进度</span></h1>
 <p>三张独立矩阵：功能点、业务线、产品面。状态来自验收清单；本页只统计交付进度，不替代证据，不把“已登记”算作 PASS。</p>
-<div class="meta"><span>截至 <b>2026-12-02</b></span><span>产品代码点 <b><code>31f05a0cf</code></b></span><span>来源 <a href="acceptance-checklists-20261202.md"><b>acceptance-checklists-20261202.md</b></a></span></div></header>
+<div class="meta"><span>截至 <b>2026-12-02</b></span><span>产品代码点 <b><code>5906b9240</code></b></span><span>来源 <a href="acceptance-checklists-20261202.md"><b>acceptance-checklists-20261202.md</b></a></span></div></header>
 <div class="grid"><a class="card" href="#function"><div class="k">功能点清单矩阵</div><div class="v">27.8%</div><div class="d">严格对齐 5/18 · 加权 59.7%</div></a><a class="card" href="#business"><div class="k">业务线清单矩阵</div><div class="v">9.1%</div><div class="d">严格对齐 1/11 · 加权 52.3%</div></a><a class="card" href="#surface"><div class="k">产品面清单矩阵</div><div class="v">25.0%</div><div class="d">严格对齐 4/16 · 加权 60.9%</div></a><div class="card total"><div class="k">三张矩阵合计</div><div class="v">22.2%</div><div class="d">A 10 / P 31 / R 3 / U 0 / B 1 · 加权 58.3%</div></div></div>
 <div class="note"><b>口径：</b>严格对齐率 = A / 总数；加权进度 = (A×1.0 + P×0.5 + R×0.25) / 总数，仅供管理排序。R（已登记）、U（未验证）、B（阻塞）都不算完成；门禁绿也不等于行为等价。</div>
 <section id="function"><h2>功能点清单矩阵<span class="sub">严格对齐 5/18 · 加权 59.7%</span></h2><div class="counts"><span class="pill a">A 已对齐 5</span><span class="pill p">P 部分 11</span><span class="pill r">R 已登记 1</span><span class="pill u">U 未验证 0</span><span class="pill b">B 阻塞 1</span></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>条目</th><th>状态</th><th>下一步 / 剩余</th></tr></thead><tbody><tr><td><code>F-01</code></td><td>会话 REST：create/list/detail/stats/history</td><td><span class="chip a">A</span><div class="raw">A（主路径）</div></td><td>无未登记会话端点差异</td></tr>
@@ -32,7 +32,7 @@ footer{color:var(--muted);font-size:11.5px;border-top:1px solid var(--line);padd
 <tr><td><code>F-03</code></td><td>Queen profile/overlay/prompt/soul</td><td><span class="chip a">A</span><div class="raw">A</div></td><td>无冻结文本差异</td></tr>
 <tr><td><code>F-04</code></td><td>Colony/worker 装配与生命周期</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>17 条 phase `go_extension` 是可见性差异；worker 工具目录仍不齐</td></tr>
 <tr><td><code>F-05</code></td><td>Tasks / tracker</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>P2 tracker/storage 残余；未做全量 API 双跑</td></tr>
-<tr><td><code>F-06</code></td><td>Memory / notes / recall</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>云同步/长尾未验证；122 端点矩阵未覆盖全部 memory 路由</td></tr>
+<tr><td><code>F-06</code></td><td>Memory / notes / recall</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>云同步/长尾未验证；176 端点矩阵未覆盖全部 memory 路由</td></tr>
 <tr><td><code>F-07</code></td><td>Playbooks / triggers</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>phase 17 中包含 playbook/trigger 可见性差异</td></tr>
 <tr><td><code>F-08</code></td><td>Skills 扫描/安装/作用域</td><td><span class="chip a">A</span><div class="raw">A</div></td><td>无当前未解释差异</td></tr>
 <tr><td><code>F-09</code></td><td>Tools / MCP</td><td><span class="chip r">R</span><div class="raw">P/R</div></td><td>queen tools 28/28 成员匹配但 `csv_sql` 描述不同；colony tools 52/53；同一个 DuckDB 未移植根因，upstream 仅目录展示</td></tr>
@@ -43,7 +43,7 @@ footer{color:var(--muted);font-size:11.5px;border-top:1px solid var(--line);padd
 <tr><td><code>F-14</code></td><td>Storage / migration</td><td><span class="chip a">A</span><div class="raw">A（数据级，macOS）</div></td><td>SC-02/03/04/05/07；SC-06 已闭环（真实 serve API 双跑 34/34）；Windows/Linux 未实机</td></tr>
 <tr><td><code>F-15</code></td><td>CLI</td><td><span class="chip a">A</span><div class="raw">A</div></td><td>无当前未解释差异</td></tr>
 <tr><td><code>F-16</code></td><td>HTTP API 路由面</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>HTTP invariant 仍 partial（形状/WS/错误长尾）</td></tr>
-<tr><td><code>F-17</code></td><td>UI/frontend</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>移动端仍是 desktop-first（240px sidebar）；英文 UI 日期仍中文；`queen-dm` verbose debug logs；无 LLM 凭据，模型回复/任务/worker 执行未 E2E；未做像素级视觉回归</td></tr>
+<tr><td><code>F-17</code></td><td>UI/frontend</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>移动端仍是 desktop-first（240px sidebar）；英文 UI 日期仍中文；`queen-dm` verbose debug logs；task-list 404 轮询噪音；未做像素级视觉回归</td></tr>
 <tr><td><code>F-18</code></td><td>Release / install / upgrade</td><td><span class="chip b">B</span><div class="raw">P/B</div></td><td>G3 Windows 实机、Actions release 阻塞</td></tr></tbody></table></div></section><section id="business"><h2>业务线清单矩阵<span class="sub">严格对齐 1/11 · 加权 52.3%</span></h2><div class="counts"><span class="pill a">A 已对齐 1</span><span class="pill p">P 部分 9</span><span class="pill r">R 已登记 1</span><span class="pill u">U 未验证 0</span><span class="pill b">B 阻塞 0</span></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>条目</th><th>状态</th><th>下一步 / 剩余</th></tr></thead><tbody><tr><td><code>B-01</code></td><td>DM / Queen 对话</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>Go lifecycle 事件登记；stop 尾 1 条 Python-only `loop_state_changed`；SSE keepalive 文本/相位差异已记录</td></tr>
 <tr><td><code>B-02</code></td><td>Colony 编排</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>17 个 phase go_extension；worker 工具目录不齐</td></tr>
 <tr><td><code>B-03</code></td><td>Worker 执行</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>工具目录/凭据门控差异</td></tr>
@@ -63,7 +63,7 @@ footer{color:var(--muted);font-size:11.5px;border-top:1px solid var(--line);padd
 <tr><td><code>S-07</code></td><td>Config</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>4 go_only MCP、1 unread、1 go_partial</td></tr>
 <tr><td><code>S-08</code></td><td>Env</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>4 parse_differs（machine-checked）、6 Python-only、43 literal/go-only；Unicode Nd 数字解析已对齐</td></tr>
 <tr><td><code>S-09</code></td><td>Storage</td><td><span class="chip p">P</span><div class="raw">P/A</div></td><td>SC-02/03/04/05/07；SC-06 已闭环（真实 serve API 双跑 34/34）；Windows/Linux 未实机</td></tr>
-<tr><td><code>S-10</code></td><td>UI/frontend</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>移动端 desktop-first、英文日期 locale、debug log 噪音；无 LLM 凭据；未做像素级回归</td></tr>
+<tr><td><code>S-10</code></td><td>UI/frontend</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>移动端 desktop-first、英文日期 locale、debug log 噪音、404 轮询；未做像素级回归</td></tr>
 <tr><td><code>S-11</code></td><td>Errors/formats</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>长尾错误文案未全量重放</td></tr>
 <tr><td><code>S-12</code></td><td>Auth/credentials</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>真实 OAuth/provider token 未验证</td></tr>
 <tr><td><code>S-13</code></td><td>Assets/release</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>G3 Windows/Actions 阻塞</td></tr>

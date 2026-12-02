@@ -1,0 +1,948 @@
+{
+  "id": "280ff4b9-e824-45f6-a285-a5f5bd0ff79d",
+  "ok": true,
+  "result": {
+    "entries": [
+      {
+        "level": "log",
+        "text": "[queen-dm:render #1] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] ENTER {queenId: \"queen_growth\", selectedSessionParam: null, newSessionFlag: null, llmReady: true}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] checked readLastSession {stored: null}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] resetViewState + setLoading(true) "
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] starting async block {isBootstrap: false}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] BRANCH no-URL-param {has_bootstrap_sid: false}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] calling getOrCreateSession "
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:writeLastSession] SKIP {queenId: \"queen_growth\", sessionId: null}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #2] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #3] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] getOrCreateSession resolved {cancelled: false, session_id: \"session_20261203_004957_1327865f\", status: \"created\"}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] setSessionId (no-URL-param) {sid: \"session_20261203_004957_1327865f\"}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] about to restoreMessages {sid: \"session_20261203_004957_1327865f\", cancelled: false}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #4] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=true queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:writeLastSession] WRITE {queenId: \"queen_growth\", sessionId: \"session_20261203_004957_1327865f\"}"
+      },
+      {
+        "level": "log",
+        "text": "[SSE] opening: queen-dm session_20261203_004957_1327865f"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #5] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=true queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] restore done or overlay budget elapsed; calling refresh "
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] FINALLY {cancelled: false}"
+      },
+      {
+        "level": "log",
+        "text": "[SSE] connected: queen-dm session_20261203_004957_1327865f"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #6] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #7] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #8] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #9] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #10] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #11] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #12] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #13] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #14] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #15] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #16] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #17] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #18] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #19] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #20] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #21] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #22] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #23] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #24] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #25] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #26] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #27] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #28] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #29] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #30] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #31] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #32] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #33] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #34] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #35] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #36] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #37] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #38] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #39] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #40] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #41] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #42] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #43] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #44] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #45] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #46] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #47] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #48] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #49] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #50] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #51] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #52] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #53] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #54] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #55] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #56] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #57] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #58] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #59] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #60] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #61] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #62] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #63] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #64] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #65] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #66] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #67] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #68] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #69] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #70] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #71] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #72] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #73] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #74] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #75] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #76] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #77] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #78] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #79] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #80] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #81] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #82] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #83] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #84] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #85] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #86] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #87] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #88] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #89] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #90] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #91] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #92] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #93] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #94] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #95] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #96] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #97] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #98] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #99] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #100] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #101] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #102] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #103] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #104] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #105] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #106] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #107] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #108] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #109] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #110] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #111] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #112] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #113] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #114] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #115] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #116] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #117] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #118] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #119] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #120] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #121] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #122] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #123] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #124] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #125] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #126] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #127] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #128] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #129] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #130] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #131] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #132] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #133] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #134] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #135] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #136] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #137] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #138] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #139] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #140] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #141] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #142] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #143] queenId=queen_growth sessionId=session_20261203_004957_1327865f loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] CLEANUP firing → cancelled=true "
+      },
+      {
+        "level": "log",
+        "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-llm-e2e-20261203/home/colonies/ui_llm_e2e session_20261203_005330_17bf79c2"
+      },
+      {
+        "level": "log",
+        "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-llm-e2e-20261203/home/colonies/ui_llm_e2e session_20261203_005330_17bf79c2"
+      },
+      {
+        "level": "log",
+        "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-llm-e2e-20261203/home/colonies/ui_llm_e2e session_20261203_005330_17bf79c2"
+      },
+      {
+        "level": "log",
+        "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-llm-e2e-20261203/home/colonies/ui_llm_e2e session_20261203_005330_17bf79c2"
+      },
+      {
+        "level": "log",
+        "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-llm-e2e-20261203/home/colonies/ui_llm_e2e session_20261203_005330_17bf79c2"
+      },
+      {
+        "level": "log",
+        "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-llm-e2e-20261203/home/colonies/ui_llm_e2e session_20261203_005330_17bf79c2"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #1] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] ENTER {queenId: \"queen_growth\", selectedSessionParam: null, newSessionFlag: null, llmReady: true}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] checked readLastSession {stored: \"session_20261203_004957_1327865f\"}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] REDIRECT to stored session, returning early {stored: \"session_20261203_004957_1327865f\"}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:writeLastSession] SKIP {queenId: \"queen_growth\", sessionId: null}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #2] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #3] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=session_20261203_004957_1327865f newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:deps] changed=selectedSessionParam,setSearchParams"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #2] ENTER {queenId: \"queen_growth\", selectedSessionParam: \"session_20261203_004957_1327865f\", newSessionFlag: null, llmReady: true}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #2] resetViewState + setLoading(true) "
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #2] starting async block {isBootstrap: false}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #2] calling selectSession (preflight) {selectedSessionParam: \"session_20261203_004957_1327865f\"}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #4] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=session_20261203_004957_1327865f newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #5] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=session_20261203_004957_1327865f newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #2] REDIRECT colony session → colony page {sessionId: \"session_20261203_004957_1327865f\", colonyId: \"ui_llm_e2e\"}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #2] FINALLY {cancelled: false}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #6] queenId=queen_growth sessionId=null loading=false queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=session_20261203_004957_1327865f newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #7] queenId=queen_growth sessionId=null loading=false queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=session_20261203_004957_1327865f newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #2] CLEANUP firing → cancelled=true "
+      },
+      {
+        "level": "log",
+        "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-llm-e2e-20261203/home/colonies/ui_llm_e2e session_20261203_005330_17bf79c2"
+      },
+      {
+        "level": "log",
+        "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-llm-e2e-20261203/home/colonies/ui_llm_e2e session_20261203_005330_17bf79c2"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #1] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] ENTER {queenId: \"queen_growth\", selectedSessionParam: null, newSessionFlag: null, llmReady: true}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] checked readLastSession {stored: null}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] resetViewState + setLoading(true) "
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] starting async block {isBootstrap: false}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] BRANCH no-URL-param {has_bootstrap_sid: false}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] calling getOrCreateSession "
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:writeLastSession] SKIP {queenId: \"queen_growth\", sessionId: null}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #2] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #3] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #4] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] getOrCreateSession resolved {cancelled: false, session_id: \"session_20261203_010300_40117fa9\", status: \"created\"}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] setSessionId (no-URL-param) {sid: \"session_20261203_010300_40117fa9\"}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] about to restoreMessages {sid: \"session_20261203_010300_40117fa9\", cancelled: false}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #5] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=true queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:writeLastSession] WRITE {queenId: \"queen_growth\", sessionId: \"session_20261203_010300_40117fa9\"}"
+      },
+      {
+        "level": "log",
+        "text": "[SSE] opening: queen-dm session_20261203_010300_40117fa9"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #6] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=true queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] restore done or overlay budget elapsed; calling refresh "
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:bootstrap #1] FINALLY {cancelled: false}"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #7] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #8] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[SSE] connected: queen-dm session_20261203_010300_40117fa9"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #9] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #10] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #11] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #12] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #13] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #14] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #15] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #16] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #17] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #18] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #19] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #20] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #21] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #22] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #23] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #24] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #25] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #26] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #27] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #28] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[queen-dm:render #29] queenId=queen_growth sessionId=session_20261203_010300_40117fa9 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+      },
+      {
+        "level": "log",
+        "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-llm-e2e-20261203/home/colonies/ui_llm_e2e session_20261203_005330_17bf79c2"
+      },
+      {
+        "level": "log",
+        "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-llm-e2e-20261203/home/colonies/ui_llm_e2e session_20261203_005330_17bf79c2"
+      },
+      {
+        "level": "log",
+        "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-llm-e2e-20261203/home/colonies/ui_llm_e2e session_20261203_005330_17bf79c2"
+      },
+      {
+        "level": "log",
+        "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-llm-e2e-20261203/home/colonies/ui_llm_e2e session_20261203_005330_17bf79c2"
+      }
+    ],
+    "truncated": false
+  },
+  "_meta": {
+    "runtimeId": "f6ab1b05-4581-4a57-84ca-ad0d7353c854"
+  }
+}

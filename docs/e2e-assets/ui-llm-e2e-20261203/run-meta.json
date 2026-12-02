@@ -1,0 +1,58 @@
+{
+  "run": {
+    "name": "real-LLM UI E2E (Go Hive embedded dashboard)",
+    "date": "2026-12-03",
+    "verdict": "PASS",
+    "repository": "/Users/mac/hive",
+    "worktree": "/Users/mac/hive/.wt/lane-ui-llm-e2e",
+    "branch": "lane/ui-llm-e2e",
+    "baseline_commit": "5d5be03888c2dba31fb9e723bfef2d25e6ef2ec7"
+  },
+  "binary": {
+    "path": "go_hive/go-hive/dist/hive-embed",
+    "version": "hive 1.0.27-go.1",
+    "build_tags": "embed_ui",
+    "sha256": "5a254419d64eca1f62578c3ad05419950d2e3b86fed1771ad3d70134a0f175f0",
+    "dashboard": "embedded (go_hive/go-hive/frontend/dist, gitignored build output copied from the matching main checkout)"
+  },
+  "server": {
+    "command": "hive-embed serve --host 127.0.0.1 --port 18810 --model deepseek-flash-1017 --verbose",
+    "health": "200",
+    "hive_home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-llm-e2e-20261203/home",
+    "hive_home_note": "temporary isolated home; configuration.json contains only the llm section and the BROADTOKEN_API_KEY name, never the value"
+  },
+  "model": {
+    "provider": "openai-compatible (openai provider adapter)",
+    "api_base": "https://token.tokenbroad.com/v1",
+    "configured_model": "deepseek-flash-1017",
+    "provider_reported_model": "deepseek-ai/DeepSeek-Flash-1017",
+    "key_present": true,
+    "key_value_recorded": false
+  },
+  "browser": {
+    "tool": "Orca built-in browser",
+    "orca_version": "1.4.285",
+    "viewport": "1223x752 CSS px at DPR 2 during the first pass; 1440x900 CSS px at DPR 1 for the re-captured final states",
+    "page_id": "ba401e56-0734-4c26-a1a7-dca8f4ab98b2"
+  },
+  "sessions": {
+    "queen_dm": "session_20261203_004957_1327865f",
+    "colony": "ui_llm_e2e",
+    "colony_session": "session_20261203_005330_17bf79c2",
+    "worker": "worker_1"
+  },
+  "results": {
+    "chat_streaming": "PASS",
+    "chat_completion": "PASS",
+    "task_created_and_completed": "PASS",
+    "colony_created_from_chat": "PASS",
+    "worker_execution": "PASS",
+    "console_errors": 0,
+    "console_warnings": 0,
+    "console_logs": 234,
+    "network_requests": 1154,
+    "network_5xx": 0,
+    "network_404": 45,
+    "screenshots": 21
+  }
+}

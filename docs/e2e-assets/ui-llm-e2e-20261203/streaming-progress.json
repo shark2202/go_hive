@@ -1,0 +1,50 @@
+{
+  "turn2": [
+    {
+      "t_ms": 56,
+      "len": 1731,
+      "messages": 3,
+      "tail": "you care about is \"does the worker pipeline reach a real model,\" you can stop here, because it does."
+    },
+    {
+      "t_ms": 8915,
+      "len": 160,
+      "messages": 4,
+      "tail": "ining existing users compounds faster than acquisition. Do not call any tools; answer directly.\n0:56"
+    },
+    {
+      "t_ms": 12103,
+      "len": 82,
+      "messages": 5,
+      "tail": "Steve Jobs\nHead of Growth\n0:56\n\nRetention compounds because every user you keep is"
+    },
+    {
+      "t_ms": 12352,
+      "len": 237,
+      "messages": 5,
+      "tail": "pward instead of resetting to zero each month. Acquired users cost you again every period to replace"
+    },
+    {
+      "t_ms": 12502,
+      "len": 568,
+      "messages": 5,
+      "tail": "t for the next wave. Acquisition fills the bucket; retention decides whether the bucket holds water."
+    }
+  ],
+  "turn3": [
+    {
+      "t_ms": 53,
+      "len": 568,
+      "messages": 5,
+      "tail": "o improve the product for the next wave. Acquisition fills the bucket; retention decides whether the bucket holds water."
+    }
+  ],
+  "turn4": [
+    {
+      "t_ms": 53,
+      "len": 2394,
+      "messages": 7,
+      "tail": ", we have a funnel problem wearing a growth costume.\n\nThat is the whole memo. Retention first, acquisition funded after."
+    }
+  ]
+}

@@ -108,7 +108,7 @@ func colonyWorkerInfoView(info colony.WorkerInfo) WorkerInfoView {
 			Status:          result.ReportStatus,
 			Summary:         result.Summary,
 			Error:           result.Error,
-			TokensUsed:      tokensUsedFromData(result.Data),
+			TokensUsed:      workerResultTokensUsed(result),
 			DurationSeconds: result.DurationSeconds,
 			ToolCallsUsed:   result.ToolCallsUsed,
 			BudgetLimited:   result.BudgetLimited,
@@ -117,8 +117,21 @@ func colonyWorkerInfoView(info colony.WorkerInfo) WorkerInfoView {
 	return view
 }
 
-// tokensUsedFromData reads the token count worker reports carry in their data
-// payload; the colony result has no dedicated field for it.
+// workerResultTokensUsed prefers the result's dedicated token total — what
+// upstream's WorkerResult.tokens_used serializes and the terminal report plus
+// result.json carry — and falls back to the report data map for legacy or
+// tombstoned results that only recorded it there.
+//
+// Parity: framework/server/routes_colony_workers.py::_worker_info_to_dict
+func workerResultTokensUsed(result *colony.WorkerResult) int {
+	if result.TokensUsed != 0 {
+		return result.TokensUsed
+	}
+	return tokensUsedFromData(result.Data)
+}
+
+// tokensUsedFromData reads the token count legacy worker results carry in
+// their data payload.
 func tokensUsedFromData(data map[string]any) int {
 	if tokens, ok := numberFromAny(data["tokens_used"]); ok {
 		return int(tokens)

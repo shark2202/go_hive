@@ -68,7 +68,7 @@
       {
         "id": "artifact:coverage-registry",
         "path": "go_hive/docs/coverage-registry.json",
-        "sha256": "ae57baf7c0610cff53fe8e577d88141bc23909605f5bed2450fd04e86c3b83c7",
+        "sha256": "81460d8f099b24d984f6a57f260b27dcc2012a82886e22a4a37e0c9a5bf5520a",
         "bytes": 135690
       },
       {
@@ -197,11 +197,11 @@
       },
       "test_mapping": {
         "directories": 22,
-        "go_tests": 7103,
+        "go_tests": 7104,
         "go_tests_no_parity_ref": 11,
         "mapped": 11,
         "missing": 0,
-        "parity_refs": 7790,
+        "parity_refs": 7792,
         "python_tests": 6218
       }
     }
@@ -4609,11 +4609,11 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7103,
+      "go_tests": 7104,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7790,
+      "parity_refs": 7792,
       "python_tests": 6218
     },
     "coverage_registry_known_gaps": [
@@ -5105,7 +5105,7 @@
       "id": "artifact:coverage-registry",
       "kind": "artifact",
       "path": "go_hive/docs/coverage-registry.json",
-      "sha256": "ae57baf7c0610cff53fe8e577d88141bc23909605f5bed2450fd04e86c3b83c7",
+      "sha256": "81460d8f099b24d984f6a57f260b27dcc2012a82886e22a4a37e0c9a5bf5520a",
       "bytes": 135690
     },
     {

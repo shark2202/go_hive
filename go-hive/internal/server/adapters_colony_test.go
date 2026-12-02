@@ -1,6 +1,7 @@
 package server
 
 import (
+	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
@@ -88,6 +89,75 @@ func TestColonyWorkerViewProjectsWorkerInfo(t *testing.T) {
 		view.Result.TokensUsed != 1234 || view.Result.ToolCallsUsed != 7 ||
 		view.Result.DurationSeconds != 90 {
 		t.Fatalf("result = %#v", view.Result)
+	}
+}
+
+// Parity: framework/server/routes_colony_workers.py::_worker_info_to_dict
+// A completed worker's terminal result carries the loop's token total in
+// WorkerResult.tokens_used; the report data map holds the worker's own data
+// payload, not telemetry. Reading only data["tokens_used"] reported 0 from
+// GET /workers and the worker detail while result.json and the report event
+// carried the real count.
+func TestColonyWorkerViewExposesResultTokensUsed(t *testing.T) {
+	info := colony.WorkerInfo{
+		WorkerID: "worker_1",
+		Task:     "research the leads",
+		Status:   colony.WorkerCompleted,
+		Result: &colony.WorkerResult{
+			WorkerID:     "worker_1",
+			Status:       colony.WorkerCompleted,
+			ReportStatus: "success",
+			Summary:      "done",
+			Data:         map[string]any{"no_explicit_report": true},
+			TokensUsed:   38539,
+		},
+	}
+
+	view := colonyWorkerInfoView(info)
+	if view.Result == nil {
+		t.Fatal("completed worker has no result view")
+	}
+	if view.Result.TokensUsed != 38539 {
+		t.Fatalf("view tokens_used = %d, want 38539", view.Result.TokensUsed)
+	}
+
+	// Both the list rows and the detail worker render this result dict.
+	result := colonyWorkerResult(view)
+	if result == nil || result.TokensUsed != 38539 {
+		t.Fatalf("route result = %#v, want tokens_used 38539", result)
+	}
+	assertResultTokensUsedJSON(t, colonyWorkerDict{WorkerID: view.ID, Result: result}, 38539)
+	assertResultTokensUsedJSON(t, colonyWorkerDetail{WorkerID: view.ID, Result: result}, 38539)
+
+	// Legacy/tombstoned results that only recorded the count in data keep it.
+	legacy := colonyWorkerInfoView(colony.WorkerInfo{
+		WorkerID: "worker_legacy",
+		Status:   colony.WorkerCompleted,
+		Result: &colony.WorkerResult{
+			Data: map[string]any{"tokens_used": float64(1234)},
+		},
+	})
+	if legacy.Result == nil || legacy.Result.TokensUsed != 1234 {
+		t.Fatalf("legacy tokens_used = %#v, want the data-map fallback 1234", legacy.Result)
+	}
+}
+
+func assertResultTokensUsedJSON(t *testing.T, payload any, want int) {
+	t.Helper()
+	raw, err := json.Marshal(payload)
+	if err != nil {
+		t.Fatalf("marshal %#v: %v", payload, err)
+	}
+	var decoded struct {
+		Result struct {
+			TokensUsed int `json:"tokens_used"`
+		} `json:"result"`
+	}
+	if err := json.Unmarshal(raw, &decoded); err != nil {
+		t.Fatalf("decode %s: %v", raw, err)
+	}
+	if decoded.Result.TokensUsed != want {
+		t.Fatalf("result.tokens_used = %d in %s, want %d", decoded.Result.TokensUsed, raw, want)
 	}
 }
 

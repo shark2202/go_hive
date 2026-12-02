@@ -1,0 +1,3116 @@
+{
+  "generated_from": {
+    "matrix_generated_at": "2026-12-03T01:05:20+08:00",
+    "matrix_commit": "91130cb8b",
+    "matrix_branch": "lane/api-read-full"
+  },
+  "totals": {
+    "contract_routes": 222,
+    "by_method": {
+      "DELETE": 19,
+      "GET": 91,
+      "PATCH": 11,
+      "POST": 83,
+      "PUT": 18
+    },
+    "by_status": {
+      "probed_pass": 88,
+      "probed_with_registered_gap": 2,
+      "unprobed_non_get": 131,
+      "verified_equal_not_counted": 1
+    },
+    "get_routes": 91,
+    "get_routes_probed": 91,
+    "get_routes_unprobed": 0,
+    "probes_passed": 176,
+    "probes_failed": 0
+  },
+  "routes": [
+    {
+      "method": "DELETE",
+      "path_shape": "/api/agents",
+      "handler": "handle_delete_agent",
+      "source": "core/framework/server/routes_sessions.py:3198",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "PATCH",
+      "path_shape": "/api/agents/metadata",
+      "handler": "handle_update_colony_metadata",
+      "source": "core/framework/server/routes_sessions.py:3199",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/browser/contexts",
+      "handler": "handle_browser_contexts",
+      "source": "core/framework/server/routes_workers.py:441",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/browser/contexts",
+        "浏览器上下文",
+        "浏览器上下文-session 过滤"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/browser/contexts/close",
+      "handler": "handle_close_browser_context",
+      "source": "core/framework/server/routes_workers.py:443",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/browser/status",
+      "handler": "handle_browser_status",
+      "source": "core/framework/server/app.py:1091",
+      "status": "probed_pass",
+      "pass_probes": [
+        "浏览器桥状态",
+        "浏览器桥状态-session 过滤"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/browser/status/stream",
+      "handler": "handle_browser_status_stream",
+      "source": "core/framework/server/app.py:1092",
+      "status": "probed_pass",
+      "pass_probes": [
+        "浏览器状态流"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/browser/tab/reveal",
+      "handler": "handle_browser_tab_reveal",
+      "source": "core/framework/server/app.py:1093",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/browser/tabs",
+      "handler": "handle_browser_tabs",
+      "source": "core/framework/server/routes_workers.py:442",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/browser/tabs",
+        "浏览器标签",
+        "浏览器标签-session 过滤"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/channels",
+      "handler": "handle_list_channels",
+      "source": "core/framework/server/channels.py:548",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/channels",
+        "频道目录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/claude-code-queens",
+      "handler": "handle_list",
+      "source": "core/framework/server/routes_claude_code_queens.py:49",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Claude Code Queens"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/claude-code-queens/{}/conversations/{}",
+      "handler": "handle_transcript",
+      "source": "core/framework/server/routes_claude_code_queens.py:50",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Claude Code 会话-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/colonies/import",
+      "handler": "handle_import_colony",
+      "source": "core/framework/server/routes_colonies.py:1560",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/colonies/import/chunk/{}",
+      "handler": "handle_chunk_upload",
+      "source": "core/framework/server/routes_colonies.py:1566",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/colonies/import/finalize/{}",
+      "handler": "handle_finalize_upload",
+      "source": "core/framework/server/routes_colonies.py:1568",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/colonies/import/init",
+      "handler": "handle_init_upload",
+      "source": "core/framework/server/routes_colonies.py:1565",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/colonies/import/status/{}",
+      "handler": "handle_upload_status",
+      "source": "core/framework/server/routes_colonies.py:1567",
+      "status": "probed_pass",
+      "pass_probes": [
+        "导入状态-非法 ID"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/colonies/import/{}",
+      "handler": "handle_cancel_upload",
+      "source": "core/framework/server/routes_colonies.py:1569",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/colonies/tools-index",
+      "handler": "handle_list_colonies",
+      "source": "core/framework/server/routes_colony_tools.py:363",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Colony 列表",
+        "HEAD /api/colonies/tools-index"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/colonies/{}",
+      "handler": "handle_delete_colony",
+      "source": "core/framework/server/routes_colonies.py:1574",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/colonies/{}/active-session",
+      "handler": "handle_get_active_colony_session",
+      "source": "core/framework/server/routes_sessions.py:3235",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Colony 活动会话"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/colonies/{}/data/changes",
+      "handler": "handle_table_changes",
+      "source": "core/framework/server/routes_colony_workers.py:1845",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Colony 数据变更",
+        "Colony 数据变更-增量游标",
+        "Colony 数据变更-负游标",
+        "Colony 数据变更-非法游标"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/colonies/{}/data/tables",
+      "handler": "handle_list_tables",
+      "source": "core/framework/server/routes_colony_workers.py:1844",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Colony 数据表"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/colonies/{}/data/tables/{}/rows",
+      "handler": "handle_table_rows",
+      "source": "core/framework/server/routes_colony_workers.py:1846",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Colony 表行-limit 零值",
+        "Colony 表行-limit 非法",
+        "Colony 表行-无 tracker"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PATCH",
+      "path_shape": "/api/colonies/{}/data/tables/{}/rows",
+      "handler": "handle_update_row",
+      "source": "core/framework/server/routes_colony_workers.py:1850",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "Colony 表行-limit 零值",
+        "Colony 表行-limit 非法",
+        "Colony 表行-无 tracker"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/colonies/{}/rename",
+      "handler": "handle_rename_colony",
+      "source": "core/framework/server/routes_colonies.py:1582",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/colonies/{}/reveal",
+      "handler": "handle_reveal_colony_folder",
+      "source": "core/framework/server/routes_colonies.py:1578",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/colonies/{}/scaffold",
+      "handler": "handle_scaffold_colony",
+      "source": "core/framework/server/routes_colonies.py:1570",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/colonies/{}/sessions",
+      "handler": "handle_list_colony_sessions",
+      "source": "core/framework/server/routes_sessions.py:3234",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Colony 会话列表"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/colonies/{}/worker_profiles",
+      "handler": "handle_list_worker_profiles",
+      "source": "core/framework/server/routes_colonies.py:1586",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Colony Worker 档案-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/colonies/{}/worker_profiles",
+      "handler": "handle_upsert_worker_profile",
+      "source": "core/framework/server/routes_colonies.py:1590",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "Colony Worker 档案-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/colonies/{}/worker_profiles/{}",
+      "handler": "handle_delete_worker_profile",
+      "source": "core/framework/server/routes_colonies.py:1594",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/colony/{}/notifications",
+      "handler": "handle_get_notifications",
+      "source": "core/framework/server/routes_sentinel.py:243",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Colony 通知-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/colony/{}/notifications",
+      "handler": "handle_put_notifications",
+      "source": "core/framework/server/routes_sentinel.py:244",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "Colony 通知-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/colony/{}/notifications/test",
+      "handler": "handle_test_notification",
+      "source": "core/framework/server/routes_sentinel.py:245",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/colony/{}/tools",
+      "handler": "handle_get_tools",
+      "source": "core/framework/server/routes_colony_tools.py:364",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Colony 工具-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PATCH",
+      "path_shape": "/api/colony/{}/tools",
+      "handler": "handle_patch_tools",
+      "source": "core/framework/server/routes_colony_tools.py:365",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "Colony 工具-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/config/external-skills",
+      "handler": "handle_get_external_skills",
+      "source": "core/framework/server/routes_config.py:1481",
+      "status": "probed_pass",
+      "pass_probes": [
+        "外部技能路径"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/config/external-skills",
+      "handler": "handle_put_external_skills",
+      "source": "core/framework/server/routes_config.py:1482",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "外部技能路径"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/config/features",
+      "handler": "handle_get_features",
+      "source": "core/framework/server/routes_config.py:1491",
+      "status": "probed_pass",
+      "pass_probes": [
+        "功能开关"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/config/features",
+      "handler": "handle_update_features",
+      "source": "core/framework/server/routes_config.py:1492",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "功能开关"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/config/llm",
+      "handler": "handle_get_llm_config",
+      "source": "core/framework/server/routes_config.py:1479",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/config/llm",
+        "LLM 配置"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/config/llm",
+      "handler": "handle_update_llm_config",
+      "source": "core/framework/server/routes_config.py:1487",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "HEAD /api/config/llm",
+        "LLM 配置"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/config/llm-sections",
+      "handler": "handle_get_llm_sections",
+      "source": "core/framework/server/routes_config.py:1480",
+      "status": "probed_pass",
+      "pass_probes": [
+        "LLM 槽位配置"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/config/llm-sections",
+      "handler": "handle_put_llm_section",
+      "source": "core/framework/server/routes_config.py:1483",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "LLM 槽位配置"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/config/memory",
+      "handler": "handle_get_memory_settings",
+      "source": "core/framework/server/routes_config.py:1493",
+      "status": "probed_pass",
+      "pass_probes": [
+        "记忆设置"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/config/memory",
+      "handler": "handle_update_memory_settings",
+      "source": "core/framework/server/routes_config.py:1494",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "记忆设置"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/config/models",
+      "handler": "handle_get_models",
+      "source": "core/framework/server/routes_config.py:1488",
+      "status": "probed_pass",
+      "pass_probes": [
+        "模型目录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/config/profile",
+      "handler": "handle_get_profile",
+      "source": "core/framework/server/routes_config.py:1497",
+      "status": "probed_pass",
+      "pass_probes": [
+        "用户档案"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/config/profile",
+      "handler": "handle_update_profile",
+      "source": "core/framework/server/routes_config.py:1498",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "用户档案"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/config/profile/avatar",
+      "handler": "handle_get_user_avatar",
+      "source": "core/framework/server/routes_config.py:1500",
+      "status": "probed_pass",
+      "pass_probes": [
+        "用户头像-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/config/profile/avatar",
+      "handler": "handle_upload_user_avatar",
+      "source": "core/framework/server/routes_config.py:1499",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "用户头像-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/config/provider-library",
+      "handler": "handle_get_provider_library",
+      "source": "core/framework/server/routes_config.py:1484",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Provider 库"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/config/provider-library",
+      "handler": "handle_put_provider_library",
+      "source": "core/framework/server/routes_config.py:1485",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "Provider 库"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/config/provider-library/apply",
+      "handler": "handle_apply_provider_library",
+      "source": "core/framework/server/routes_config.py:1486",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/config/rate-limits",
+      "handler": "handle_get_rate_limits",
+      "source": "core/framework/server/routes_config.py:1495",
+      "status": "probed_pass",
+      "pass_probes": [
+        "速率限制"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/config/rate-limits",
+      "handler": "handle_update_rate_limits",
+      "source": "core/framework/server/routes_config.py:1496",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "速率限制"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/config/sentinel",
+      "handler": "handle_get_sentinel_config",
+      "source": "core/framework/server/routes_config.py:1489",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Sentinel 配置"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/config/sentinel",
+      "handler": "handle_update_sentinel_config",
+      "source": "core/framework/server/routes_config.py:1490",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "Sentinel 配置"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/credentials",
+      "handler": "handle_list_credentials",
+      "source": "core/framework/server/routes_credentials.py:937",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/credentials",
+        "凭据列表"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/credentials",
+      "handler": "handle_save_credential",
+      "source": "core/framework/server/routes_credentials.py:938",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "HEAD /api/credentials",
+        "凭据列表"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/credentials/check-agent",
+      "handler": "handle_check_agent",
+      "source": "core/framework/server/routes_credentials.py:934",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/credentials/local",
+      "handler": "handle_save_local_credential",
+      "source": "core/framework/server/routes_credentials.py:926",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/credentials/local/{}/{}",
+      "handler": "handle_delete_local_credential",
+      "source": "core/framework/server/routes_credentials.py:927",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/credentials/oauth-status",
+      "handler": "handle_oauth_status",
+      "source": "core/framework/server/routes_credentials.py:933",
+      "status": "probed_pass",
+      "pass_probes": [
+        "OAuth 状态"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/credentials/resync",
+      "handler": "handle_resync_credentials",
+      "source": "core/framework/server/routes_credentials.py:935",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/credentials/specs",
+      "handler": "handle_list_specs",
+      "source": "core/framework/server/routes_credentials.py:932",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/credentials/specs",
+        "凭据规格目录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/credentials/validate-key",
+      "handler": "handle_validate_key",
+      "source": "core/framework/server/routes_credentials.py:936",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/credentials/{}",
+      "handler": "handle_delete_credential",
+      "source": "core/framework/server/routes_credentials.py:940",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "凭据-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/credentials/{}",
+      "handler": "handle_get_credential",
+      "source": "core/framework/server/routes_credentials.py:939",
+      "status": "probed_pass",
+      "pass_probes": [
+        "凭据-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/crm/changed",
+      "handler": "handle_crm_changed",
+      "source": "core/framework/server/routes_events.py:610",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/crm/claim",
+      "handler": "handle_crm_claim",
+      "source": "core/framework/server/routes_colony_workers.py:1880",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/crm/grid/schema",
+      "handler": "handle_crm_schema",
+      "source": "core/framework/server/routes_colony_workers.py:1872",
+      "status": "probed_pass",
+      "pass_probes": [
+        "CRM 网格 schema-未登录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/crm/grid/{}",
+      "handler": "handle_crm_entity_create",
+      "source": "core/framework/server/routes_colony_workers.py:1876",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/crm/grid/{}/group-counts",
+      "handler": "handle_crm_entity_group_counts",
+      "source": "core/framework/server/routes_colony_workers.py:1874",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/crm/grid/{}/query",
+      "handler": "handle_crm_entity_query",
+      "source": "core/framework/server/routes_colony_workers.py:1873",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/crm/grid/{}/{}",
+      "handler": "handle_crm_entity_delete",
+      "source": "core/framework/server/routes_colony_workers.py:1878",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "CRM 实体-未登录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/crm/grid/{}/{}",
+      "handler": "handle_crm_entity_detail",
+      "source": "core/framework/server/routes_colony_workers.py:1875",
+      "status": "probed_pass",
+      "pass_probes": [
+        "CRM 实体-未登录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PATCH",
+      "path_shape": "/api/crm/grid/{}/{}",
+      "handler": "handle_crm_entity_update",
+      "source": "core/framework/server/routes_colony_workers.py:1877",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "CRM 实体-未登录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/crm/grid/{}/{}/stage",
+      "handler": "handle_crm_entity_set_stage",
+      "source": "core/framework/server/routes_colony_workers.py:1879",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/crm/release",
+      "handler": "handle_crm_release",
+      "source": "core/framework/server/routes_colony_workers.py:1881",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/discover",
+      "handler": "handle_discover",
+      "source": "core/framework/server/routes_sessions.py:3197",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/discover",
+        "能力发现"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/events/global",
+      "handler": "handle_global_events",
+      "source": "core/framework/server/routes_events.py:606",
+      "status": "probed_pass",
+      "pass_probes": [
+        "全局事件流"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/global/crm/status",
+      "handler": "handle_global_crm_status",
+      "source": "core/framework/server/routes_colony_workers.py:1856",
+      "status": "probed_pass",
+      "pass_probes": [
+        "全局 CRM 状态"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/global/data/changes",
+      "handler": "handle_global_changes",
+      "source": "core/framework/server/routes_colony_workers.py:1858",
+      "status": "probed_pass",
+      "pass_probes": [
+        "全局数据变更-未登录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/global/data/foreign-keys",
+      "handler": "handle_global_foreign_keys",
+      "source": "core/framework/server/routes_colony_workers.py:1859",
+      "status": "probed_pass",
+      "pass_probes": [
+        "全局数据外键-未登录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/global/data/tables",
+      "handler": "handle_global_list_tables",
+      "source": "core/framework/server/routes_colony_workers.py:1857",
+      "status": "probed_pass",
+      "pass_probes": [
+        "全局数据表-未登录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/global/data/tables/{}/group-counts",
+      "handler": "handle_global_table_group_counts",
+      "source": "core/framework/server/routes_colony_workers.py:1862",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/global/data/tables/{}/query",
+      "handler": "handle_global_table_query",
+      "source": "core/framework/server/routes_colony_workers.py:1861",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/global/data/tables/{}/rows",
+      "handler": "handle_global_delete_row",
+      "source": "core/framework/server/routes_colony_workers.py:1868",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "全局表行-未登录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/global/data/tables/{}/rows",
+      "handler": "handle_global_table_rows",
+      "source": "core/framework/server/routes_colony_workers.py:1860",
+      "status": "probed_pass",
+      "pass_probes": [
+        "全局表行-未登录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PATCH",
+      "path_shape": "/api/global/data/tables/{}/rows",
+      "handler": "handle_global_update_row",
+      "source": "core/framework/server/routes_colony_workers.py:1867",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "全局表行-未登录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/global/data/tables/{}/rows",
+      "handler": "handle_global_insert_row",
+      "source": "core/framework/server/routes_colony_workers.py:1866",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "全局表行-未登录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/health",
+      "handler": "handle_health",
+      "source": "core/framework/server/app.py:1088",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/health",
+        "健康检查"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/health/resources",
+      "handler": "handle_resources",
+      "source": "core/framework/server/app.py:1089",
+      "status": "verified_equal_not_counted",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": {
+        "name": "健康资源采样（采样后契约）",
+        "method": "GET",
+        "path": "/api/health/resources",
+        "route": "/api/health/resources",
+        "py_status": 200,
+        "go_status": 200,
+        "observed": "采样后形状差异 0 处",
+        "reason": "两侧在首 tick 后都进入采样态；探针以 HIVE_RESOURCE_INTERVAL_S=0.5 固定节奏并等待 available=true，再比较采样后契约（psutil system 数值、context 的 sessions/active_workers/colonies/bridge_connected、扁平化历史字段）",
+        "severity": 85
+      },
+      "reason": "previously registered gap measured equal this run; not counted as PASS by policy"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/maintenance/janitor/report",
+      "handler": "handle_janitor_report",
+      "source": "core/framework/server/routes_maintenance.py:102",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/maintenance/janitor/report",
+        "Janitor 报告"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/maintenance/janitor/run",
+      "handler": "handle_janitor_run",
+      "source": "core/framework/server/routes_maintenance.py:101",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/mcp/servers",
+      "handler": "handle_list_servers",
+      "source": "core/framework/server/routes_mcp.py:303",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/mcp/servers",
+        "MCP 服务器"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/mcp/servers",
+      "handler": "handle_add_server",
+      "source": "core/framework/server/routes_mcp.py:304",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "HEAD /api/mcp/servers",
+        "MCP 服务器"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/mcp/servers/{}",
+      "handler": "handle_remove_server",
+      "source": "core/framework/server/routes_mcp.py:305",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/mcp/servers/{}/disable",
+      "handler": "handle_disable",
+      "source": "core/framework/server/routes_mcp.py:307",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/mcp/servers/{}/enable",
+      "handler": "handle_enable",
+      "source": "core/framework/server/routes_mcp.py:306",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/mcp/servers/{}/health",
+      "handler": "handle_health",
+      "source": "core/framework/server/routes_mcp.py:308",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/mcp/servers/{}/mode",
+      "handler": "handle_set_mode",
+      "source": "core/framework/server/routes_mcp.py:309",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/memories",
+      "handler": "handle_list_memories",
+      "source": "core/framework/server/routes_memories.py:328",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/memories",
+        "记忆目录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/memories/file",
+      "handler": "handle_delete_memory",
+      "source": "core/framework/server/routes_memories.py:332",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "记忆文件-不存在",
+        "记忆文件-子路径父引用",
+        "记忆文件-子路径缺失",
+        "记忆文件-空路径",
+        "记忆文件-路径穿越"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/memories/file",
+      "handler": "handle_get_memory",
+      "source": "core/framework/server/routes_memories.py:329",
+      "status": "probed_pass",
+      "pass_probes": [
+        "记忆文件-不存在",
+        "记忆文件-子路径父引用",
+        "记忆文件-子路径缺失",
+        "记忆文件-空路径",
+        "记忆文件-路径穿越"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/memories/file",
+      "handler": "handle_create_memory",
+      "source": "core/framework/server/routes_memories.py:330",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "记忆文件-不存在",
+        "记忆文件-子路径父引用",
+        "记忆文件-子路径缺失",
+        "记忆文件-空路径",
+        "记忆文件-路径穿越"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/memories/file",
+      "handler": "handle_update_memory",
+      "source": "core/framework/server/routes_memories.py:331",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "记忆文件-不存在",
+        "记忆文件-子路径父引用",
+        "记忆文件-子路径缺失",
+        "记忆文件-空路径",
+        "记忆文件-路径穿越"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/memories/history",
+      "handler": "handle_memory_history",
+      "source": "core/framework/server/routes_memories.py:333",
+      "status": "probed_pass",
+      "pass_probes": [
+        "记忆历史-子路径缺失",
+        "记忆历史-父路径",
+        "记忆历史-空路径",
+        "记忆历史-缺失路径",
+        "记忆历史-缺路径"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/memories/restore",
+      "handler": "handle_restore_memory",
+      "source": "core/framework/server/routes_memories.py:334",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/memories/retired",
+      "handler": "handle_retired_memories",
+      "source": "core/framework/server/routes_memories.py:335",
+      "status": "probed_pass",
+      "pass_probes": [
+        "已退休记忆"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/messages/classify",
+      "handler": "handle_classify_message",
+      "source": "core/framework/server/routes_messages.py:88",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/messages/classify-colony",
+      "handler": "handle_classify_colony",
+      "source": "core/framework/server/routes_messages.py:89",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/models/endpoints/{}",
+      "handler": "handle_delete_endpoint",
+      "source": "core/framework/server/routes_models.py:427",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/models/endpoints/{}",
+      "handler": "handle_put_endpoint",
+      "source": "core/framework/server/routes_models.py:426",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/models/endpoints/{}/models",
+      "handler": "handle_endpoint_models",
+      "source": "core/framework/server/routes_models.py:425",
+      "status": "probed_pass",
+      "pass_probes": [
+        "模型端点-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/models/overview",
+      "handler": "handle_overview",
+      "source": "core/framework/server/routes_models.py:422",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/models/overview",
+        "模型总览"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/models/slots/{}",
+      "handler": "handle_delete_slot",
+      "source": "core/framework/server/routes_models.py:424",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/models/slots/{}",
+      "handler": "handle_put_slot",
+      "source": "core/framework/server/routes_models.py:423",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/prompts",
+      "handler": "handle_list_prompts",
+      "source": "core/framework/server/routes_prompts.py:167",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/prompts",
+        "提示词目录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/prompts",
+      "handler": "handle_create_prompt",
+      "source": "core/framework/server/routes_prompts.py:168",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "HEAD /api/prompts",
+        "提示词目录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/prompts/{}",
+      "handler": "handle_delete_prompt",
+      "source": "core/framework/server/routes_prompts.py:170",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "PATCH",
+      "path_shape": "/api/prompts/{}",
+      "handler": "handle_update_prompt",
+      "source": "core/framework/server/routes_prompts.py:169",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/queen-mail/letters",
+      "handler": "handle_letter",
+      "source": "core/framework/server/queen_mail.py:539",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/queen-mail/queens",
+      "handler": "handle_queens",
+      "source": "core/framework/server/queen_mail.py:538",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Queen Mail-未授权"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/queen/create",
+      "handler": "handle_create_queen",
+      "source": "core/framework/server/routes_queens.py:1048",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/queen/initialize-preferences",
+      "handler": "handle_initialize_preferences",
+      "source": "core/framework/server/routes_queens.py:1052",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/queen/profiles",
+      "handler": "handle_list_profiles",
+      "source": "core/framework/server/routes_queens.py:1040",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/queen/profiles",
+        "Queen 档案"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/queen/removed",
+      "handler": "handle_list_removed",
+      "source": "core/framework/server/routes_queens.py:1049",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/queen/removed",
+        "已移除 Queen"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/queen/{}/avatar",
+      "handler": "handle_delete_avatar",
+      "source": "core/framework/server/routes_queens.py:1055",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "Queen 头像-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/queen/{}/avatar",
+      "handler": "handle_get_avatar",
+      "source": "core/framework/server/routes_queens.py:1054",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Queen 头像-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/queen/{}/avatar",
+      "handler": "handle_upload_avatar",
+      "source": "core/framework/server/routes_queens.py:1053",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "Queen 头像-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/queen/{}/llm",
+      "handler": "handle_get_queen_llm",
+      "source": "core/framework/server/routes_queens.py:1043",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Queen 模型槽位",
+        "Queen 模型槽位-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/queen/{}/llm",
+      "handler": "handle_put_queen_llm",
+      "source": "core/framework/server/routes_queens.py:1044",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "Queen 模型槽位",
+        "Queen 模型槽位-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/queen/{}/overview",
+      "handler": "handle_get_overview",
+      "source": "core/framework/server/routes_queens.py:1047",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Queen 总览",
+        "Queen 总览-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/queen/{}/persona",
+      "handler": "handle_get_persona",
+      "source": "core/framework/server/routes_queens.py:1045",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Queen 人格",
+        "Queen 人格-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/queen/{}/persona",
+      "handler": "handle_put_persona",
+      "source": "core/framework/server/routes_queens.py:1046",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "Queen 人格",
+        "Queen 人格-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/queen/{}/profile",
+      "handler": "handle_get_profile",
+      "source": "core/framework/server/routes_queens.py:1041",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Queen 档案详情",
+        "Queen 档案详情-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PATCH",
+      "path_shape": "/api/queen/{}/profile",
+      "handler": "handle_update_profile",
+      "source": "core/framework/server/routes_queens.py:1042",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "Queen 档案详情",
+        "Queen 档案详情-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/queen/{}/remove",
+      "handler": "handle_remove_queen",
+      "source": "core/framework/server/routes_queens.py:1050",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/queen/{}/restore",
+      "handler": "handle_restore_queen",
+      "source": "core/framework/server/routes_queens.py:1051",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/queen/{}/session",
+      "handler": "handle_queen_session",
+      "source": "core/framework/server/routes_queens.py:1056",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/queen/{}/session/new",
+      "handler": "handle_new_queen_session",
+      "source": "core/framework/server/routes_queens.py:1058",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/queen/{}/session/select",
+      "handler": "handle_select_queen_session",
+      "source": "core/framework/server/routes_queens.py:1057",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/queen/{}/skills",
+      "handler": "handle_list_queen_skills",
+      "source": "core/framework/server/routes_skills.py:1191",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Queen 技能目录",
+        "Queen 技能目录-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/queen/{}/skills",
+      "handler": "handle_create_queen_skill",
+      "source": "core/framework/server/routes_skills.py:1192",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "Queen 技能目录",
+        "Queen 技能目录-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/queen/{}/skills/reload",
+      "handler": "handle_reload_queen_skills",
+      "source": "core/framework/server/routes_skills.py:1198",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/queen/{}/skills/{}",
+      "handler": "handle_delete_queen_skill",
+      "source": "core/framework/server/routes_skills.py:1197",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "PATCH",
+      "path_shape": "/api/queen/{}/skills/{}",
+      "handler": "handle_patch_queen_skill",
+      "source": "core/framework/server/routes_skills.py:1193",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/queen/{}/skills/{}/body",
+      "handler": "handle_get_queen_skill_body",
+      "source": "core/framework/server/routes_skills.py:1194",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Queen 技能正文",
+        "Queen 技能正文-Queen不存在",
+        "Queen 技能正文-不存在",
+        "Queen 技能正文-第二技能"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/queen/{}/skills/{}/body",
+      "handler": "handle_put_queen_skill_body",
+      "source": "core/framework/server/routes_skills.py:1195",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "Queen 技能正文",
+        "Queen 技能正文-Queen不存在",
+        "Queen 技能正文-不存在",
+        "Queen 技能正文-第二技能"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/queen/{}/skills/{}/rename",
+      "handler": "handle_rename_queen_skill",
+      "source": "core/framework/server/routes_skills.py:1196",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/queen/{}/soul",
+      "handler": "handle_get_soul",
+      "source": "core/framework/server/routes_soul.py:208",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Queen Soul",
+        "Queen Soul-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "PUT",
+      "path_shape": "/api/queen/{}/soul",
+      "handler": "handle_put_soul",
+      "source": "core/framework/server/routes_soul.py:209",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "Queen Soul",
+        "Queen Soul-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/queen/{}/soul/proposals/{}/decide",
+      "handler": "handle_decide",
+      "source": "core/framework/server/routes_soul.py:210",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/queen/{}/soul/proposals/{}/probe",
+      "handler": "handle_probe",
+      "source": "core/framework/server/routes_soul.py:213",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/queen/{}/soul/reflect",
+      "handler": "handle_reflect",
+      "source": "core/framework/server/routes_soul.py:212",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/queen/{}/soul/rollback",
+      "handler": "handle_rollback",
+      "source": "core/framework/server/routes_soul.py:211",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/queen/{}/tools",
+      "handler": "handle_delete_tools",
+      "source": "core/framework/server/routes_queen_tools.py:678",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "Queen 工具库-不存在"
+      ],
+      "failed_probes": [],
+      "gap": {
+        "name": "Queen 工具库（csv_sql 描述）",
+        "method": "GET",
+        "path": "/api/queen/{queen}/tools",
+        "route": "/api/queen/{}/tools",
+        "py_status": 200,
+        "go_status": 200,
+        "observed": "工具 28/28 个；描述差异 ['hive_tools/csv_sql']",
+        "reason": "Go 的 queen 工具目录成员/顺序与 Python 一致；唯一值差异是 csv_sql 的描述：Python 宣称可用 DuckDB 执行 SQL，Go 标注该工具未在本构建移植（与 colony/tools 同一根因）",
+        "severity": 85
+      },
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/queen/{}/tools",
+      "handler": "handle_get_tools",
+      "source": "core/framework/server/routes_queen_tools.py:676",
+      "status": "probed_with_registered_gap",
+      "pass_probes": [
+        "Queen 工具库-不存在"
+      ],
+      "failed_probes": [],
+      "gap": {
+        "name": "Queen 工具库（csv_sql 描述）",
+        "method": "GET",
+        "path": "/api/queen/{queen}/tools",
+        "route": "/api/queen/{}/tools",
+        "py_status": 200,
+        "go_status": 200,
+        "observed": "工具 28/28 个；描述差异 ['hive_tools/csv_sql']",
+        "reason": "Go 的 queen 工具目录成员/顺序与 Python 一致；唯一值差异是 csv_sql 的描述：Python 宣称可用 DuckDB 执行 SQL，Go 标注该工具未在本构建移植（与 colony/tools 同一根因）",
+        "severity": 85
+      },
+      "closed_gap": null,
+      "reason": "measured read gap: 工具 28/28 个；描述差异 ['hive_tools/csv_sql']"
+    },
+    {
+      "method": "PATCH",
+      "path_shape": "/api/queen/{}/tools",
+      "handler": "handle_patch_tools",
+      "source": "core/framework/server/routes_queen_tools.py:677",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "Queen 工具库-不存在"
+      ],
+      "failed_probes": [],
+      "gap": {
+        "name": "Queen 工具库（csv_sql 描述）",
+        "method": "GET",
+        "path": "/api/queen/{queen}/tools",
+        "route": "/api/queen/{}/tools",
+        "py_status": 200,
+        "go_status": 200,
+        "observed": "工具 28/28 个；描述差异 ['hive_tools/csv_sql']",
+        "reason": "Go 的 queen 工具目录成员/顺序与 Python 一致；唯一值差异是 csv_sql 的描述：Python 宣称可用 DuckDB 执行 SQL，Go 标注该工具未在本构建移植（与 colony/tools 同一根因）",
+        "severity": 85
+      },
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/runtime-logs",
+      "handler": "handle_runtime_logs",
+      "source": "core/framework/server/routes_logs.py:32",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/runtime-logs",
+        "运行日志",
+        "运行日志-after 负值",
+        "运行日志-boot 空值",
+        "运行日志-游标续读",
+        "运行日志-游标重置",
+        "运行日志-非法游标"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sentinel/credentials",
+      "handler": "handle_credential_status",
+      "source": "core/framework/server/routes_sentinel.py:246",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Sentinel 凭据状态"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sentinel/slack/validate",
+      "handler": "handle_slack_validate",
+      "source": "core/framework/server/routes_sentinel.py:249",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sentinel/telegram/detect-chat",
+      "handler": "handle_telegram_detect_chat",
+      "source": "core/framework/server/routes_sentinel.py:248",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sentinel/telegram/validate",
+      "handler": "handle_telegram_validate",
+      "source": "core/framework/server/routes_sentinel.py:247",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions",
+      "handler": "handle_list_live_sessions",
+      "source": "core/framework/server/routes_sessions.py:3203",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/sessions",
+        "会话列表",
+        "创建会话"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions",
+      "handler": "handle_create_session",
+      "source": "core/framework/server/routes_sessions.py:3202",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "HEAD /api/sessions",
+        "会话列表",
+        "创建会话"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/history",
+      "handler": "handle_session_history",
+      "source": "core/framework/server/routes_sessions.py:3206",
+      "status": "probed_pass",
+      "pass_probes": [
+        "会话历史",
+        "会话历史-limit 非法",
+        "会话历史-limit=1",
+        "会话历史-offset=1"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/sessions/history/{}",
+      "handler": "handle_delete_history_session",
+      "source": "core/framework/server/routes_sessions.py:3207",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/live",
+      "handler": "handle_live_sessions_stream",
+      "source": "core/framework/server/routes_sessions.py:3205",
+      "status": "probed_pass",
+      "pass_probes": [
+        "会话列表事件流"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/sessions/{}",
+      "handler": "handle_stop_session",
+      "source": "core/framework/server/routes_sessions.py:3210",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "会话-不存在",
+        "会话详情"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}",
+      "handler": "handle_get_live_session",
+      "source": "core/framework/server/routes_sessions.py:3209",
+      "status": "probed_pass",
+      "pass_probes": [
+        "会话-不存在",
+        "会话详情"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}/attachment/{}",
+      "handler": "handle_session_attachment",
+      "source": "core/framework/server/routes_sessions.py:3245",
+      "status": "probed_pass",
+      "pass_probes": [
+        "附件-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/cancel-queen",
+      "handler": "handle_cancel_queen",
+      "source": "core/framework/server/routes_execution.py:2341",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/chat",
+      "handler": "handle_chat",
+      "source": "core/framework/server/routes_execution.py:2338",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "DELETE",
+      "path_shape": "/api/sessions/{}/colony",
+      "handler": "handle_unload_colony",
+      "source": "core/framework/server/routes_sessions.py:3214",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/colony",
+      "handler": "handle_load_colony",
+      "source": "core/framework/server/routes_sessions.py:3213",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/colony/resolve_missed",
+      "handler": "handle_resolve_missed_triggers",
+      "source": "core/framework/server/routes_sessions.py:3226",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}/colony/skills",
+      "handler": "handle_list_colony_skills",
+      "source": "core/framework/server/routes_colony_workers.py:1841",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Colony 技能目录-不存在",
+        "会话 Colony 技能目录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}/colony/tools",
+      "handler": "handle_list_colony_tools",
+      "source": "core/framework/server/routes_colony_workers.py:1842",
+      "status": "probed_with_registered_gap",
+      "pass_probes": [
+        "会话 Colony 工具目录-不存在"
+      ],
+      "failed_probes": [],
+      "gap": {
+        "name": "会话 Colony 工具目录（csv_sql）",
+        "method": "GET",
+        "path": "/api/sessions/{session}/colony/tools",
+        "route": "/api/sessions/{}/colony/tools",
+        "py_status": 200,
+        "go_status": 200,
+        "observed": "Python 53 / Go 52 条；仅 Python ['csv_sql']",
+        "reason": "Go 会话无 colony 运行时，路由改读会话目录的 queen 运行时投影（凭据门控 + 参考 MCP 目录成员裁剪）；参考面 53 条中仅剩 csv_sql 未移植（DuckDB 依赖，upstream 仅目录展示），本构建实测返回 52 条可执行工具",
+        "severity": 85
+      },
+      "closed_gap": null,
+      "reason": "measured read gap: Python 53 / Go 52 条；仅 Python ['csv_sql']"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/compact-and-fork",
+      "handler": "handle_compact_and_fork",
+      "source": "core/framework/server/routes_execution.py:2347",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/credential-form",
+      "handler": "handle_credential_form",
+      "source": "core/framework/server/routes_credentials.py:942",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/dismiss-colony-pivot",
+      "handler": "handle_dismiss_colony_pivot",
+      "source": "core/framework/server/routes_sessions.py:3219",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}/events",
+      "handler": "handle_events",
+      "source": "core/framework/server/routes_events.py:604",
+      "status": "probed_pass",
+      "pass_probes": [
+        "事件流订阅"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}/events/history",
+      "handler": "handle_session_events_history",
+      "source": "core/framework/server/routes_sessions.py:3264",
+      "status": "probed_pass",
+      "pass_probes": [
+        "事件历史",
+        "事件历史-before_index 非法",
+        "事件历史-before_offset=1",
+        "事件历史-limit 超上限",
+        "事件历史-limit 零值",
+        "事件历史-limit 非法",
+        "事件历史-尾页",
+        "事件历史-游标起点零值",
+        "事件历史-游标页",
+        "事件历史-游标页默认 limit",
+        "会话事件历史-不存在",
+        "会话事件历史-不存在-limit"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/fork",
+      "handler": "handle_fork_session",
+      "source": "core/framework/server/routes_sessions.py:3241",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}/live_tools",
+      "handler": "handle_session_live_tools",
+      "source": "core/framework/server/routes_sessions.py:3265",
+      "status": "probed_pass",
+      "pass_probes": [
+        "会话可调用工具",
+        "会话可调用工具-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/mark-colony-spawned",
+      "handler": "handle_mark_colony_spawned",
+      "source": "core/framework/server/routes_execution.py:2343",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/presence",
+      "handler": "handle_session_presence",
+      "source": "core/framework/server/routes_execution.py:2342",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/queen-context",
+      "handler": "handle_queen_context",
+      "source": "core/framework/server/routes_execution.py:2339",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/record-message",
+      "handler": "handle_record_user_message",
+      "source": "core/framework/server/routes_execution.py:2340",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/report-bundle",
+      "handler": "handle_report_session_bundle",
+      "source": "core/framework/server/routes_sessions.py:3244",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/reveal",
+      "handler": "handle_reveal_session_folder",
+      "source": "core/framework/server/routes_sessions.py:3243",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}/skill-installs",
+      "handler": "handle_list_skill_installs",
+      "source": "core/framework/server/routes_skills.py:1201",
+      "status": "probed_pass",
+      "pass_probes": [
+        "待批准技能安装",
+        "待批准技能安装-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/skill-installs/{}",
+      "handler": "handle_decide_skill_install",
+      "source": "core/framework/server/routes_skills.py:1202",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}/snapshot",
+      "handler": "handle_get_session_snapshot",
+      "source": "core/framework/server/routes_sessions.py:3208",
+      "status": "probed_pass",
+      "pass_probes": [
+        "会话快照",
+        "会话快照-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}/stats",
+      "handler": "handle_session_stats",
+      "source": "core/framework/server/routes_sessions.py:3247",
+      "status": "probed_pass",
+      "pass_probes": [
+        "会话统计",
+        "会话统计-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}/tasks",
+      "handler": "handle_get_task_list",
+      "source": "core/framework/server/routes_tasks.py:119",
+      "status": "probed_pass",
+      "pass_probes": [
+        "会话任务",
+        "会话任务-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/tasks/clear-completed",
+      "handler": "handle_clear_completed_tasks",
+      "source": "core/framework/server/routes_tasks.py:121",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/tasks/unarchive",
+      "handler": "handle_unarchive_task_list",
+      "source": "core/framework/server/routes_tasks.py:120",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "PATCH",
+      "path_shape": "/api/sessions/{}/title",
+      "handler": "handle_set_session_title",
+      "source": "core/framework/server/routes_sessions.py:3242",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}/triggers",
+      "handler": "handle_list_triggers",
+      "source": "core/framework/server/routes_sessions.py:3248",
+      "status": "probed_pass",
+      "pass_probes": [
+        "会话触发器",
+        "会话触发器-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/triggers",
+      "handler": "handle_create_trigger",
+      "source": "core/framework/server/routes_sessions.py:3249",
+      "status": "unprobed_non_get",
+      "pass_probes": [
+        "会话触发器",
+        "会话触发器-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "PATCH",
+      "path_shape": "/api/sessions/{}/triggers/{}",
+      "handler": "handle_update_trigger_task",
+      "source": "core/framework/server/routes_sessions.py:3250",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/triggers/{}/activate",
+      "handler": "handle_activate_trigger",
+      "source": "core/framework/server/routes_sessions.py:3251",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/triggers/{}/deactivate",
+      "handler": "handle_deactivate_trigger",
+      "source": "core/framework/server/routes_sessions.py:3255",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/triggers/{}/run",
+      "handler": "handle_run_trigger",
+      "source": "core/framework/server/routes_sessions.py:3259",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/upload-attachment",
+      "handler": "handle_upload_attachment",
+      "source": "core/framework/server/routes_sessions.py:3246",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}/workers",
+      "handler": "handle_list_workers",
+      "source": "core/framework/server/routes_colony_workers.py:1831",
+      "status": "probed_pass",
+      "pass_probes": [
+        "会话 Worker 列表",
+        "会话 Worker 列表-limit",
+        "会话 Worker 列表-limit 零值",
+        "会话 Worker 列表-limit 非法",
+        "会话 Worker 列表-offset",
+        "会话 Worker 列表-offset 非法",
+        "会话 Worker 列表-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/workers/stop-all",
+      "handler": "handle_stop_all_live_workers",
+      "source": "core/framework/server/routes_workers.py:427",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}/workers/stream",
+      "handler": "handle_live_workers_stream",
+      "source": "core/framework/server/routes_workers.py:426",
+      "status": "probed_pass",
+      "pass_probes": [
+        "会话 Worker 事件流"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}/workers/{}",
+      "handler": "handle_get_worker",
+      "source": "core/framework/server/routes_colony_workers.py:1835",
+      "status": "probed_pass",
+      "pass_probes": [
+        "会话 Worker-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}/workers/{}/conversation",
+      "handler": "handle_get_worker_conversation",
+      "source": "core/framework/server/routes_colony_workers.py:1837",
+      "status": "probed_pass",
+      "pass_probes": [
+        "会话 Worker 会话-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/sessions/{}/workers/{}/reap-timeline",
+      "handler": "handle_worker_reap_timeline",
+      "source": "core/framework/server/routes_workers.py:437",
+      "status": "probed_pass",
+      "pass_probes": [
+        "Worker reap 时间线-不存在"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/sessions/{}/workers/{}/stop",
+      "handler": "handle_stop_live_worker",
+      "source": "core/framework/server/routes_workers.py:431",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/skills",
+      "handler": "handle_list_all_skills",
+      "source": "core/framework/server/routes_skills.py:1205",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/skills",
+        "技能目录"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/skills/scopes",
+      "handler": "handle_list_scopes",
+      "source": "core/framework/server/routes_skills.py:1206",
+      "status": "probed_pass",
+      "pass_probes": [
+        "技能作用域",
+        "技能作用域-Queen 空值",
+        "技能作用域-Queen不存在",
+        "技能作用域-queen 过滤"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "POST",
+      "path_shape": "/api/skills/upload",
+      "handler": "handle_upload_skill",
+      "source": "core/framework/server/routes_skills.py:1207",
+      "status": "unprobed_non_get",
+      "pass_probes": [],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": "non-GET route: the read matrix is side-effect-free and does not mutate state; write/state coverage is owned by api_write_matrix.py"
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/skills/{}",
+      "handler": "handle_get_skill_detail",
+      "source": "core/framework/server/routes_skills.py:1208",
+      "status": "probed_pass",
+      "pass_probes": [
+        "技能-不存在",
+        "技能详情",
+        "技能详情-第二技能"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "/api/startup-status",
+      "handler": "handle_startup_status",
+      "source": "core/framework/server/app.py:1090",
+      "status": "probed_pass",
+      "pass_probes": [
+        "HEAD /api/startup-status",
+        "启动状态"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    },
+    {
+      "method": "GET",
+      "path_shape": "<spa>",
+      "handler": "handle_spa",
+      "source": "core/framework/server/app.py:1234",
+      "status": "probed_pass",
+      "pass_probes": [
+        "组织架构图（SPA fallback）"
+      ],
+      "failed_probes": [],
+      "gap": null,
+      "closed_gap": null,
+      "reason": ""
+    }
+  ]
+}

@@ -1,0 +1,6080 @@
+{
+  "generated_at": "2026-12-03T01:05:20+08:00",
+  "repo": "/Users/mac/hive",
+  "branch": "lane/api-read-full",
+  "commit": "91130cb8b",
+  "versions": {
+    "python": "hive 1.0.15",
+    "go": "hive 1.0.27-go.1"
+  },
+  "totals": {
+    "probes": 176,
+    "passed": 176,
+    "failed": 0,
+    "flow_pass": true,
+    "contract_routes": 222,
+    "contract_get_shapes": 91,
+    "covered_get_shapes": 91,
+    "read_gaps": 2,
+    "closed_read_gaps": 1,
+    "unsupported_reads": 0,
+    "remaining_get_shapes": []
+  },
+  "results": [
+    {
+      "name": "健康检查",
+      "method": "GET",
+      "path": "/api/health",
+      "route": "/api/health",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "status == 'ok'",
+          "ok": true,
+          "detail": "python='ok' go='ok'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "LLM 配置",
+      "method": "GET",
+      "path": "/api/config/llm",
+      "route": "/api/config/llm",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "provider 相同",
+          "ok": true,
+          "detail": "python='openai' go='openai'"
+        },
+        {
+          "label": "model 相同",
+          "ok": true,
+          "detail": "python='deepseek-flash-1017' go='deepseek-flash-1017'"
+        },
+        {
+          "label": "has_api_key 两边都为 true",
+          "ok": true,
+          "detail": "python=True go=True"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "凭据列表",
+      "method": "GET",
+      "path": "/api/credentials",
+      "route": "/api/credentials",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "credentials 是数组",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "credential 数量相同",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "凭据规格目录",
+      "method": "GET",
+      "path": "/api/credentials/specs",
+      "route": "/api/credentials/specs",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "specs 数量相同",
+          "ok": true,
+          "detail": "python=115 go=115"
+        },
+        {
+          "label": "credential_id 集合相同",
+          "ok": true,
+          "detail": "python 独有 0 个"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 档案",
+      "method": "GET",
+      "path": "/api/queen/profiles",
+      "route": "/api/queen/profiles",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "queen 数量相同",
+          "ok": true,
+          "detail": "python=13 go=13"
+        },
+        {
+          "label": "queen id 集合相同",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "模型列表（占位）",
+      "method": "GET",
+      "path": "/api/models",
+      "route": "/api/models",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "两边对 /api/models 的状态一致",
+          "ok": true,
+          "detail": "python=200 go=200"
+        }
+      ],
+      "notes": [
+        "两边都没有 /api/models 的 JSON 实现；未注册路径由 SPA fallback 返回 index.html 200，真实端点名为 /api/models/overview"
+      ]
+    },
+    {
+      "name": "模型总览",
+      "method": "GET",
+      "path": "/api/models/overview",
+      "route": "/api/models/overview",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "llm 槽位 provider/model 相同",
+          "ok": true,
+          "detail": "python={'source': 'catalog', 'provider': 'openai', 'model': 'deepseek-flash-1017', 'endpoint': None, 'subscription': None, 'api_base': 'https://token.tokenbroad.com/v1', 'max_context_tokens': None, 'has_extra_body': False} go={'api_base': 'https://token.tokenbroad.com/v1', 'endpoint': None, 'has_extra_body': False, 'max_context_tokens': None, 'model': 'deepseek-flash-1017', 'provider': 'openai', 'source': 'catalog', 'subscription': None}"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "组织架构图（SPA fallback）",
+      "method": "GET",
+      "path": "/api/org-chart",
+      "route": "<spa>",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "SPA fallback 两侧都返回 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "SPA fallback 两侧都是 HTML 文档",
+          "ok": true,
+          "detail": "python=450B go=450B"
+        },
+        {
+          "label": "SPA fallback index 内容相同",
+          "ok": true,
+          "detail": "python=450B go=450B"
+        }
+      ],
+      "notes": [
+        "未注册路径由 SPA fallback 返回 index.html 200；两侧 index 逐字节相同"
+      ]
+    },
+    {
+      "name": "技能目录",
+      "method": "GET",
+      "path": "/api/skills",
+      "route": "/api/skills",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "skill 数量相同",
+          "ok": true,
+          "detail": "python=195 go=195"
+        },
+        {
+          "label": "skill 名称集合相同",
+          "ok": true,
+          "detail": "python 独有 ｜go 独有 "
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "MCP 服务器",
+      "method": "GET",
+      "path": "/api/mcp/servers",
+      "route": "/api/mcp/servers",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "server 名称集合相同",
+          "ok": true,
+          "detail": "python=5 go=5"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "创建会话",
+      "method": "POST",
+      "path": "/api/sessions",
+      "route": "/api/sessions",
+      "py_status": 201,
+      "go_status": 201,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "两边都创建成功 (201)",
+          "ok": true,
+          "detail": "python=201 go=201"
+        },
+        {
+          "label": "响应都带 session_id",
+          "ok": true,
+          "detail": "python='session_20261203_010432_aaca6f97' go='session_20261203_010432_4179bf27'"
+        },
+        {
+          "label": "queen 身份已绑定 (queen_id 非空)",
+          "ok": true,
+          "detail": "python='queen_growth' go='queen_growth'"
+        },
+        {
+          "label": "queen_id 相同",
+          "ok": true,
+          "detail": "python='queen_growth' go='queen_growth'"
+        },
+        {
+          "label": "queen_phase 相同",
+          "ok": true,
+          "detail": "python='independent' go='independent'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "启动状态",
+      "method": "GET",
+      "path": "/api/startup-status",
+      "route": "/api/startup-status",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "ready 两边都为 true",
+          "ok": true,
+          "detail": "python=True go=True"
+        },
+        {
+          "label": "stage 相同",
+          "ok": true,
+          "detail": "python='Queen ready' go='Queen ready'"
+        },
+        {
+          "label": "history 非空",
+          "ok": true,
+          "detail": "python=5 go=3"
+        },
+        {
+          "label": "history 到达 Queen ready",
+          "ok": true,
+          "detail": "python=['Queen ready'] go=['Queen ready']"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "LLM 槽位配置",
+      "method": "GET",
+      "path": "/api/config/llm-sections",
+      "route": "/api/config/llm-sections",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "llm.provider 相同",
+          "ok": true,
+          "detail": "python='openai' go='openai'"
+        },
+        {
+          "label": "llm.model 相同",
+          "ok": true,
+          "detail": "python='deepseek-flash-1017' go='deepseek-flash-1017'"
+        },
+        {
+          "label": "judge 槽位相同",
+          "ok": true,
+          "detail": "python=None go=None"
+        },
+        {
+          "label": "vision_fallback 槽位相同",
+          "ok": true,
+          "detail": "python=None go=None"
+        },
+        {
+          "label": "worker_llm 槽位相同",
+          "ok": true,
+          "detail": "python=None go=None"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "外部技能路径",
+      "method": "GET",
+      "path": "/api/config/external-skills",
+      "route": "/api/config/external-skills",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "paths 数量相同",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "resolved 数量相同",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "suggestions 数量相同",
+          "ok": true,
+          "detail": "python=2 go=2"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Provider 库",
+      "method": "GET",
+      "path": "/api/config/provider-library",
+      "route": "/api/config/provider-library",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "library 相同",
+          "ok": true,
+          "detail": "python={} go={}"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "功能开关",
+      "method": "GET",
+      "path": "/api/config/features",
+      "route": "/api/config/features",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "feature 名称集合相同",
+          "ok": true,
+          "detail": "python=['adaptive_tool_budget', 'email_senders', 'memory_timeline', 'stall_check'] go=['adaptive_tool_budget', 'email_senders', 'memory_timeline', 'stall_check']"
+        },
+        {
+          "label": "feature 值都是布尔",
+          "ok": true,
+          "detail": "python=[False, False, False, True] go=[False, False, False, True]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "模型目录",
+      "method": "GET",
+      "path": "/api/config/models",
+      "route": "/api/config/models",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "provider 集合相同",
+          "ok": true,
+          "detail": "python=['anthropic', 'cerebras', 'deepseek', 'gemini', 'groq', 'kimi', 'minimax', 'mistral', 'openai', 'openrouter', 'together'] go=['anthropic', 'cerebras', 'deepseek', 'gemini', 'groq', 'kimi', 'minimax', 'mistral', 'openai', 'openrouter', 'together']"
+        },
+        {
+          "label": "anthropic 模型 id 集合相同",
+          "ok": true,
+          "detail": "python=3 go=3"
+        },
+        {
+          "label": "cerebras 模型 id 集合相同",
+          "ok": true,
+          "detail": "python=3 go=3"
+        },
+        {
+          "label": "deepseek 模型 id 集合相同",
+          "ok": true,
+          "detail": "python=3 go=3"
+        },
+        {
+          "label": "gemini 模型 id 集合相同",
+          "ok": true,
+          "detail": "python=3 go=3"
+        },
+        {
+          "label": "groq 模型 id 集合相同",
+          "ok": true,
+          "detail": "python=4 go=4"
+        },
+        {
+          "label": "kimi 模型 id 集合相同",
+          "ok": true,
+          "detail": "python=2 go=2"
+        },
+        {
+          "label": "minimax 模型 id 集合相同",
+          "ok": true,
+          "detail": "python=2 go=2"
+        },
+        {
+          "label": "mistral 模型 id 集合相同",
+          "ok": true,
+          "detail": "python=4 go=4"
+        },
+        {
+          "label": "openai 模型 id 集合相同",
+          "ok": true,
+          "detail": "python=4 go=4"
+        },
+        {
+          "label": "openrouter 模型 id 集合相同",
+          "ok": true,
+          "detail": "python=9 go=9"
+        },
+        {
+          "label": "together 模型 id 集合相同",
+          "ok": true,
+          "detail": "python=4 go=4"
+        }
+      ],
+      "notes": [
+        "只比较 provider/model 集合与类型；价格字段 5.0 vs 5 已登记为 NV-02 值差异"
+      ]
+    },
+    {
+      "name": "记忆设置",
+      "method": "GET",
+      "path": "/api/config/memory",
+      "route": "/api/config/memory",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "recall_mode 相同",
+          "ok": true,
+          "detail": "python='index' go='index'"
+        },
+        {
+          "label": "recall_modes 相同",
+          "ok": true,
+          "detail": "python=['index', 'wait', 'background'] go=['index', 'wait', 'background']"
+        },
+        {
+          "label": "reflection_model 相同",
+          "ok": true,
+          "detail": "python='worker' go='worker'"
+        },
+        {
+          "label": "reflection_models 相同",
+          "ok": true,
+          "detail": "python=['worker', 'main'] go=['worker', 'main']"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "速率限制",
+      "method": "GET",
+      "path": "/api/config/rate-limits",
+      "route": "/api/config/rate-limits",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "limit 数量相同",
+          "ok": true,
+          "detail": "python=8 go=8"
+        },
+        {
+          "label": "(platform, action_type) 集合相同",
+          "ok": true,
+          "detail": "python=8 go=8"
+        },
+        {
+          "label": "daily/hourly 都是数字",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "用户档案",
+      "method": "GET",
+      "path": "/api/config/profile",
+      "route": "/api/config/profile",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "displayName",
+          "ok": true,
+          "detail": "python='' go=''"
+        },
+        {
+          "label": "about",
+          "ok": true,
+          "detail": "python='' go=''"
+        },
+        {
+          "label": "density",
+          "ok": true,
+          "detail": "python='' go=''"
+        },
+        {
+          "label": "theme",
+          "ok": true,
+          "detail": "python='' go=''"
+        },
+        {
+          "label": "prompt_library_sort",
+          "ok": true,
+          "detail": "python=None go=None"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Sentinel 配置",
+      "method": "GET",
+      "path": "/api/config/sentinel",
+      "route": "/api/config/sentinel",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "sentinel 相同",
+          "ok": true,
+          "detail": "python={} go={}"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "OAuth 状态",
+      "method": "GET",
+      "path": "/api/credentials/oauth-status",
+      "route": "/api/credentials/oauth-status",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "has_aden_key 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "accounts_by_provider 键相同",
+          "ok": true,
+          "detail": "python=[] go=[]"
+        },
+        {
+          "label": "fetched_at 是数字",
+          "ok": true,
+          "detail": "python=int go=int"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Sentinel 凭据状态",
+      "method": "GET",
+      "path": "/api/sentinel/credentials",
+      "route": "/api/sentinel/credentials",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "凭据状态相同",
+          "ok": true,
+          "detail": "python={\"slack\": {\"app\": false, \"bot\": false}, \"telegram\": {\"configured\": false}} go={\"slack\": {\"app\": false, \"bot\": false}, \"telegram\": {\"configured\": false}}"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "技能作用域",
+      "method": "GET",
+      "path": "/api/skills/scopes",
+      "route": "/api/skills/scopes",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "queen 作用域集合相同",
+          "ok": true,
+          "detail": "python=1 go=1"
+        },
+        {
+          "label": "queen 作用域是 profiles 的子集",
+          "ok": true,
+          "detail": "profiles=13 python=1 go=1"
+        },
+        {
+          "label": "colonies 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "提示词目录",
+      "method": "GET",
+      "path": "/api/prompts",
+      "route": "/api/prompts",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "prompts 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "记忆目录",
+      "method": "GET",
+      "path": "/api/memories",
+      "route": "/api/memories",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "memories 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "已退休记忆",
+      "method": "GET",
+      "path": "/api/memories/retired",
+      "route": "/api/memories/retired",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "retired 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "频道目录",
+      "method": "GET",
+      "path": "/api/channels",
+      "route": "/api/channels",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "channels 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Claude Code Queens",
+      "method": "GET",
+      "path": "/api/claude-code-queens",
+      "route": "/api/claude-code-queens",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "queens 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "能力发现",
+      "method": "GET",
+      "path": "/api/discover",
+      "route": "/api/discover",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "discover 为空对象",
+          "ok": true,
+          "detail": "python={} go={}"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Colony 列表",
+      "method": "GET",
+      "path": "/api/colonies/tools-index",
+      "route": "/api/colonies/tools-index",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "colonies 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "已移除 Queen",
+      "method": "GET",
+      "path": "/api/queen/removed",
+      "route": "/api/queen/removed",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "queens 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 总览",
+      "method": "GET",
+      "path": "/api/queen/{queen}/overview",
+      "route": "/api/queen/{}/overview",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "queen_id 回显正确",
+          "ok": true,
+          "detail": "python='queen_growth' go='queen_growth'"
+        },
+        {
+          "label": "sessions.count 相同",
+          "ok": true,
+          "detail": "python=1 go=1"
+        },
+        {
+          "label": "memory.count 相同",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 档案详情",
+      "method": "GET",
+      "path": "/api/queen/{queen}/profile",
+      "route": "/api/queen/{}/profile",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "id 回显正确",
+          "ok": true,
+          "detail": "python='queen_growth' go='queen_growth'"
+        },
+        {
+          "label": "name 相同且非空",
+          "ok": true,
+          "detail": "python='Steve Jobs' go='Steve Jobs'"
+        },
+        {
+          "label": "title 相同",
+          "ok": true,
+          "detail": "python='Head of Growth' go='Head of Growth'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 模型槽位",
+      "method": "GET",
+      "path": "/api/queen/{queen}/llm",
+      "route": "/api/queen/{}/llm",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "queen_id 回显正确",
+          "ok": true,
+          "detail": "python='queen_growth' go='queen_growth'"
+        },
+        {
+          "label": "default_model 相同且非空",
+          "ok": true,
+          "detail": "python='openai/deepseek-flash-1017' go='openai/deepseek-flash-1017'"
+        },
+        {
+          "label": "section 相同",
+          "ok": true,
+          "detail": "python=None go=None"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 人格",
+      "method": "GET",
+      "path": "/api/queen/{queen}/persona",
+      "route": "/api/queen/{}/persona",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "persona.name 相同",
+          "ok": true,
+          "detail": "python='Steve Jobs' go='Steve Jobs'"
+        },
+        {
+          "label": "core_traits 相同",
+          "ok": true,
+          "detail": "python=\"Made marketing an art form. 'Think Different' wasn't a campaign — it was a worldview. Stage and stagecraft equal to the product itself.\" go=\"Made marketing an art form. 'Think Different' wasn't a campaign — it was a worldview. Stage and stagecraft equal to the product itself.\""
+        },
+        {
+          "label": "behavior_triggers 数量相同",
+          "ok": true,
+          "detail": "python=3 go=3"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen Soul",
+      "method": "GET",
+      "path": "/api/queen/{queen}/soul",
+      "route": "/api/queen/{}/soul",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "queen_id 回显正确",
+          "ok": true,
+          "detail": "python='queen_growth' go='queen_growth'"
+        },
+        {
+          "label": "enabled 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 技能目录",
+      "method": "GET",
+      "path": "/api/queen/{queen}/skills",
+      "route": "/api/queen/{}/skills",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "queen_id 回显正确",
+          "ok": true,
+          "detail": "python='queen_growth' go='queen_growth'"
+        },
+        {
+          "label": "skills 非空",
+          "ok": true,
+          "detail": "python=195 go=195"
+        },
+        {
+          "label": "skill 名称集合相同",
+          "ok": true,
+          "detail": "python=195 go=195"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "浏览器标签",
+      "method": "GET",
+      "path": "/api/browser/tabs",
+      "route": "/api/browser/tabs",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "available 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "reason 相同",
+          "ok": true,
+          "detail": "python='bridge not connected' go='bridge not connected'"
+        },
+        {
+          "label": "tabs 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "浏览器上下文",
+      "method": "GET",
+      "path": "/api/browser/contexts",
+      "route": "/api/browser/contexts",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "contexts 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "count 相同",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": [
+        "已登记空态差异：Python available=true/count=0，Go available=false/reason；本探针只断言列表为空与 count 相同"
+      ]
+    },
+    {
+      "name": "Janitor 报告",
+      "method": "GET",
+      "path": "/api/maintenance/janitor/report",
+      "route": "/api/maintenance/janitor/report",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "report 为 null",
+          "ok": true,
+          "detail": "python=None go=None"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话历史",
+      "method": "GET",
+      "path": "/api/sessions/history",
+      "route": "/api/sessions/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "sessions 数量相同",
+          "ok": true,
+          "detail": "python=1 go=1"
+        },
+        {
+          "label": "刚建的会话出现在两侧列表",
+          "ok": true,
+          "detail": "python=True go=True"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话可调用工具",
+      "method": "GET",
+      "path": "/api/sessions/{session}/live_tools",
+      "route": "/api/sessions/{}/live_tools",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "actual_tools 非空",
+          "ok": true,
+          "detail": "python=21 go=21"
+        },
+        {
+          "label": "工具名称集合相同",
+          "ok": true,
+          "detail": "python=21 go=21"
+        },
+        {
+          "label": "phase 相同",
+          "ok": true,
+          "detail": "python='independent' go='independent'"
+        },
+        {
+          "label": "session_id 各自回显",
+          "ok": true,
+          "detail": "python='session_20261203_010432_aaca6f97' go='session_20261203_010432_4179bf27'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话触发器",
+      "method": "GET",
+      "path": "/api/sessions/{session}/triggers",
+      "route": "/api/sessions/{}/triggers",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "triggers 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话 Worker 列表",
+      "method": "GET",
+      "path": "/api/sessions/{session}/workers",
+      "route": "/api/sessions/{}/workers",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "workers 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "待批准技能安装",
+      "method": "GET",
+      "path": "/api/sessions/{session}/skill-installs",
+      "route": "/api/sessions/{}/skill-installs",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "requests 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Colony 会话列表",
+      "method": "GET",
+      "path": "/api/colonies/{colony}/sessions",
+      "route": "/api/colonies/{}/sessions",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "sessions 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Colony 活动会话",
+      "method": "GET",
+      "path": "/api/colonies/{colony}/active-session",
+      "route": "/api/colonies/{}/active-session",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "active session 为 null",
+          "ok": true,
+          "detail": "python=None go=None"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Colony 数据表",
+      "method": "GET",
+      "path": "/api/colonies/{colony}/data/tables",
+      "route": "/api/colonies/{}/data/tables",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "tables 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Colony 数据变更",
+      "method": "GET",
+      "path": "/api/colonies/{colony}/data/changes?since=0",
+      "route": "/api/colonies/{}/data/changes",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "covered 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "tables 为空",
+          "ok": true,
+          "detail": "python=[] go=[]"
+        },
+        {
+          "label": "truncated 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "浏览器桥状态",
+      "method": "GET",
+      "path": "/api/browser/status",
+      "route": "/api/browser/status",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "bridge 相同",
+          "ok": true,
+          "detail": "python=True go=True"
+        },
+        {
+          "label": "connected 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "connections 数量相同",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "extension_version 同时存在或同时为 null",
+          "ok": true,
+          "detail": "python=None go=None"
+        },
+        {
+          "label": "last_pong_age_ms 同时存在或同时为 null",
+          "ok": true,
+          "detail": "python=None go=None"
+        },
+        {
+          "label": "health 相同",
+          "ok": true,
+          "detail": "python='disconnected' go='disconnected'"
+        },
+        {
+          "label": "uptime_ms 两边都是数字",
+          "ok": true,
+          "detail": "python=int go=int"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话 Colony 技能目录",
+      "method": "GET",
+      "path": "/api/sessions/{session}/colony/skills",
+      "route": "/api/sessions/{}/colony/skills",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "skills 数量相同",
+          "ok": true,
+          "detail": "python=187 go=187"
+        },
+        {
+          "label": "skills 名称集合相同",
+          "ok": true,
+          "detail": "python=187 go=187"
+        },
+        {
+          "label": "skills 排序相同",
+          "ok": true,
+          "detail": "python=['administrative-behavior-skill', 'ai-cangjie-skill', 'ai-native-orchestration-skill', 'ai-native-org-skill', 'ai-native-ralph-skill', 'ai-native-swarm-skill'] go=['administrative-behavior-skill', 'ai-cangjie-skill', 'ai-native-orchestration-skill', 'ai-native-org-skill', 'ai-native-ralph-skill', 'ai-native-swarm-skill']"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Worker reap 时间线-不存在",
+      "method": "GET",
+      "path": "/api/sessions/{session}/workers/probe-missing/reap-timeline",
+      "route": "/api/sessions/{}/workers/{}/reap-timeline",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Worker 'probe-missing' not found\" go=\"Worker 'probe-missing' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "运行日志",
+      "method": "GET",
+      "path": "/api/runtime-logs",
+      "route": "/api/runtime-logs",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "boot 是非空字符串",
+          "ok": true,
+          "detail": "python=string go=string"
+        },
+        {
+          "label": "entries 都是数组",
+          "ok": true,
+          "detail": "python=129 go=84"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "运行日志-游标重置",
+      "method": "GET",
+      "path": "/api/runtime-logs?after=0&boot=probe-boot",
+      "route": "/api/runtime-logs",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "boot 是非空字符串",
+          "ok": true,
+          "detail": "python=string go=string"
+        },
+        {
+          "label": "entries 都是数组",
+          "ok": true,
+          "detail": "python=129 go=84"
+        }
+      ],
+      "notes": [
+        "boot 不匹配时两侧都把 after 重置为 0，再返回本次启动的日志"
+      ]
+    },
+    {
+      "name": "运行日志-非法游标",
+      "method": "GET",
+      "path": "/api/runtime-logs?after=notanint",
+      "route": "/api/runtime-logs",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "boot 是非空字符串",
+          "ok": true,
+          "detail": "python=string go=string"
+        },
+        {
+          "label": "entries 都是数组",
+          "ok": true,
+          "detail": "python=129 go=84"
+        }
+      ],
+      "notes": [
+        "非法 after 解析失败时回落为 0"
+      ]
+    },
+    {
+      "name": "事件历史-尾页",
+      "method": "GET",
+      "path": "/api/sessions/{session}/events/history?limit=5",
+      "route": "/api/sessions/{}/events/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "limit 为 5",
+          "ok": true,
+          "detail": "python=5 go=5"
+        },
+        {
+          "label": "events 都是数组",
+          "ok": true,
+          "detail": "python=array go=array"
+        },
+        {
+          "label": "returned 都是数字",
+          "ok": true,
+          "detail": "python=5 go=5"
+        },
+        {
+          "label": "start_offset / start_index 都是数字",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "has_more_older 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "truncated 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "0 <= returned <= limit",
+          "ok": true,
+          "detail": "python=5 go=5"
+        },
+        {
+          "label": "total 都是数字",
+          "ok": true,
+          "detail": "python=5 go=5"
+        }
+      ],
+      "notes": [
+        "只断言分页 envelope；events[] 条数与字节偏移随各自事件流变化，不比较数值"
+      ]
+    },
+    {
+      "name": "事件历史-limit 零值",
+      "method": "GET",
+      "path": "/api/sessions/{session}/events/history?limit=0",
+      "route": "/api/sessions/{}/events/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "limit 为 500",
+          "ok": true,
+          "detail": "python=500 go=500"
+        },
+        {
+          "label": "events 都是数组",
+          "ok": true,
+          "detail": "python=array go=array"
+        },
+        {
+          "label": "returned 都是数字",
+          "ok": true,
+          "detail": "python=5 go=5"
+        },
+        {
+          "label": "start_offset / start_index 都是数字",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "has_more_older 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "truncated 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "0 <= returned <= limit",
+          "ok": true,
+          "detail": "python=5 go=5"
+        },
+        {
+          "label": "total 都是数字",
+          "ok": true,
+          "detail": "python=5 go=5"
+        }
+      ],
+      "notes": [
+        "limit=0 按默认值 500 处理"
+      ]
+    },
+    {
+      "name": "事件历史-limit 超上限",
+      "method": "GET",
+      "path": "/api/sessions/{session}/events/history?limit=99999",
+      "route": "/api/sessions/{}/events/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "limit 为 10000",
+          "ok": true,
+          "detail": "python=10000 go=10000"
+        },
+        {
+          "label": "events 都是数组",
+          "ok": true,
+          "detail": "python=array go=array"
+        },
+        {
+          "label": "returned 都是数字",
+          "ok": true,
+          "detail": "python=5 go=5"
+        },
+        {
+          "label": "start_offset / start_index 都是数字",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "has_more_older 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "truncated 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "0 <= returned <= limit",
+          "ok": true,
+          "detail": "python=5 go=5"
+        },
+        {
+          "label": "total 都是数字",
+          "ok": true,
+          "detail": "python=5 go=5"
+        }
+      ],
+      "notes": [
+        "limit 上限 10000"
+      ]
+    },
+    {
+      "name": "事件历史-limit 非法",
+      "method": "GET",
+      "path": "/api/sessions/{session}/events/history?limit=notanint",
+      "route": "/api/sessions/{}/events/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "limit 为 500",
+          "ok": true,
+          "detail": "python=500 go=500"
+        },
+        {
+          "label": "events 都是数组",
+          "ok": true,
+          "detail": "python=array go=array"
+        },
+        {
+          "label": "returned 都是数字",
+          "ok": true,
+          "detail": "python=5 go=5"
+        },
+        {
+          "label": "start_offset / start_index 都是数字",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "has_more_older 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "truncated 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "0 <= returned <= limit",
+          "ok": true,
+          "detail": "python=5 go=5"
+        },
+        {
+          "label": "total 都是数字",
+          "ok": true,
+          "detail": "python=5 go=5"
+        }
+      ],
+      "notes": [
+        "非法 limit 回落到默认值 500"
+      ]
+    },
+    {
+      "name": "事件历史-游标页",
+      "method": "GET",
+      "path": "/api/sessions/{session}/events/history?limit=5&before_offset=0",
+      "route": "/api/sessions/{}/events/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "limit 为 5",
+          "ok": true,
+          "detail": "python=5 go=5"
+        },
+        {
+          "label": "events 都是数组",
+          "ok": true,
+          "detail": "python=array go=array"
+        },
+        {
+          "label": "returned 都是数字",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "start_offset / start_index 都是数字",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "has_more_older 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "truncated 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "游标页 total 为 -1",
+          "ok": true,
+          "detail": "python=-1 go=-1"
+        },
+        {
+          "label": "游标页 returned 为 0",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "游标页 events 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": [
+        "before_offset=0 是文件起点，两侧都返回空页且 total=-1"
+      ]
+    },
+    {
+      "name": "事件历史-游标页默认 limit",
+      "method": "GET",
+      "path": "/api/sessions/{session}/events/history?before_offset=0&before_index=1",
+      "route": "/api/sessions/{}/events/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "limit 为 500",
+          "ok": true,
+          "detail": "python=500 go=500"
+        },
+        {
+          "label": "events 都是数组",
+          "ok": true,
+          "detail": "python=array go=array"
+        },
+        {
+          "label": "returned 都是数字",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "start_offset / start_index 都是数字",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "has_more_older 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "truncated 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "游标页 total 为 -1",
+          "ok": true,
+          "detail": "python=-1 go=-1"
+        },
+        {
+          "label": "游标页 returned 为 0",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "游标页 events 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "记忆历史-缺失路径",
+      "method": "GET",
+      "path": "/api/memories/history?path=probe-missing.md",
+      "route": "/api/memories/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "path 回显正确",
+          "ok": true,
+          "detail": "python='probe-missing.md' go='probe-missing.md'"
+        },
+        {
+          "label": "changes 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "记忆历史-子路径缺失",
+      "method": "GET",
+      "path": "/api/memories/history?path=sub/probe-missing.md",
+      "route": "/api/memories/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "path 回显正确",
+          "ok": true,
+          "detail": "python='sub/probe-missing.md' go='sub/probe-missing.md'"
+        },
+        {
+          "label": "changes 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Colony 数据变更-增量游标",
+      "method": "GET",
+      "path": "/api/colonies/{colony}/data/changes?since=1",
+      "route": "/api/colonies/{}/data/changes",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "covered 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "tables 为空",
+          "ok": true,
+          "detail": "python=[] go=[]"
+        },
+        {
+          "label": "truncated 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Colony 数据变更-非法游标",
+      "method": "GET",
+      "path": "/api/colonies/{colony}/data/changes?since=notanint",
+      "route": "/api/colonies/{}/data/changes",
+      "py_status": 400,
+      "go_status": 400,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 400",
+          "ok": true,
+          "detail": "python=400 go=400"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='invalid since' go='invalid since'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话 Worker 列表-limit",
+      "method": "GET",
+      "path": "/api/sessions/{session}/workers?limit=1",
+      "route": "/api/sessions/{}/workers",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "workers 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话 Worker 列表-offset",
+      "method": "GET",
+      "path": "/api/sessions/{session}/workers?offset=999",
+      "route": "/api/sessions/{}/workers",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "workers 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "技能作用域-queen 过滤",
+      "method": "GET",
+      "path": "/api/skills/scopes?queen_id={queen}",
+      "route": "/api/skills/scopes",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "queens 含请求的 queen",
+          "ok": true,
+          "detail": "python=['queen_growth'] go=['queen_growth']"
+        },
+        {
+          "label": "colonies 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话快照-不存在",
+      "method": "GET",
+      "path": "/api/sessions/session_20990101_000000_deadbeef/snapshot",
+      "route": "/api/sessions/{}/snapshot",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='session not found' go='session not found'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话统计-不存在",
+      "method": "GET",
+      "path": "/api/sessions/session_20990101_000000_deadbeef/stats",
+      "route": "/api/sessions/{}/stats",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Session 'session_20990101_000000_deadbeef' not found\" go=\"Session 'session_20990101_000000_deadbeef' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话事件历史-不存在",
+      "method": "GET",
+      "path": "/api/sessions/session_20990101_000000_deadbeef/events/history",
+      "route": "/api/sessions/{}/events/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "limit 为 500",
+          "ok": true,
+          "detail": "python=500 go=500"
+        },
+        {
+          "label": "events 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "total 为 0",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "returned 为 0",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "start_offset 为 0",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "has_more_older 为 false",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "session_id 各自回显",
+          "ok": true,
+          "detail": "python='session_20990101_000000_deadbeef' go='session_20990101_000000_deadbeef'"
+        }
+      ],
+      "notes": [
+        "不存在的会话返回空页（total=0），不是 404；两侧一致"
+      ]
+    },
+    {
+      "name": "会话事件历史-不存在-limit",
+      "method": "GET",
+      "path": "/api/sessions/session_20990101_000000_deadbeef/events/history?limit=5",
+      "route": "/api/sessions/{}/events/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "limit 为 5",
+          "ok": true,
+          "detail": "python=5 go=5"
+        },
+        {
+          "label": "events 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "total 为 0",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "returned 为 0",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "start_offset 为 0",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "has_more_older 为 false",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "session_id 各自回显",
+          "ok": true,
+          "detail": "python='session_20990101_000000_deadbeef' go='session_20990101_000000_deadbeef'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话可调用工具-不存在",
+      "method": "GET",
+      "path": "/api/sessions/session_20990101_000000_deadbeef/live_tools",
+      "route": "/api/sessions/{}/live_tools",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"session 'session_20990101_000000_deadbeef' not found\" go=\"session 'session_20990101_000000_deadbeef' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话触发器-不存在",
+      "method": "GET",
+      "path": "/api/sessions/session_20990101_000000_deadbeef/triggers",
+      "route": "/api/sessions/{}/triggers",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Session 'session_20990101_000000_deadbeef' not found\" go=\"Session 'session_20990101_000000_deadbeef' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话 Worker 列表-不存在",
+      "method": "GET",
+      "path": "/api/sessions/session_20990101_000000_deadbeef/workers",
+      "route": "/api/sessions/{}/workers",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Session 'session_20990101_000000_deadbeef' not found\" go=\"Session 'session_20990101_000000_deadbeef' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "待批准技能安装-不存在",
+      "method": "GET",
+      "path": "/api/sessions/session_20990101_000000_deadbeef/skill-installs",
+      "route": "/api/sessions/{}/skill-installs",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='session not found' go='session not found'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Colony 技能目录-不存在",
+      "method": "GET",
+      "path": "/api/sessions/session_20990101_000000_deadbeef/colony/skills",
+      "route": "/api/sessions/{}/colony/skills",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Session 'session_20990101_000000_deadbeef' not found\" go=\"Session 'session_20990101_000000_deadbeef' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话 Colony 工具目录-不存在",
+      "method": "GET",
+      "path": "/api/sessions/session_20990101_000000_deadbeef/colony/tools",
+      "route": "/api/sessions/{}/colony/tools",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Session 'session_20990101_000000_deadbeef' not found\" go=\"Session 'session_20990101_000000_deadbeef' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 总览-不存在",
+      "method": "GET",
+      "path": "/api/queen/probe-missing/overview",
+      "route": "/api/queen/{}/overview",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Queen 'probe-missing' not found\" go=\"Queen 'probe-missing' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 档案详情-不存在",
+      "method": "GET",
+      "path": "/api/queen/probe-missing/profile",
+      "route": "/api/queen/{}/profile",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Queen 'probe-missing' not found\" go=\"Queen 'probe-missing' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 模型槽位-不存在",
+      "method": "GET",
+      "path": "/api/queen/probe-missing/llm",
+      "route": "/api/queen/{}/llm",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Queen 'probe-missing' not found\" go=\"Queen 'probe-missing' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 人格-不存在",
+      "method": "GET",
+      "path": "/api/queen/probe-missing/persona",
+      "route": "/api/queen/{}/persona",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Queen 'probe-missing' not found\" go=\"Queen 'probe-missing' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen Soul-不存在",
+      "method": "GET",
+      "path": "/api/queen/probe-missing/soul",
+      "route": "/api/queen/{}/soul",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Queen 'probe-missing' not found\" go=\"Queen 'probe-missing' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 技能目录-不存在",
+      "method": "GET",
+      "path": "/api/queen/probe-missing/skills",
+      "route": "/api/queen/{}/skills",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"queen 'probe-missing' not found\" go=\"queen 'probe-missing' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 工具库-不存在",
+      "method": "GET",
+      "path": "/api/queen/probe-missing/tools",
+      "route": "/api/queen/{}/tools",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Queen 'probe-missing' not found\" go=\"Queen 'probe-missing' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 技能正文-Queen不存在",
+      "method": "GET",
+      "path": "/api/queen/probe-missing/skills/probe-skill/body",
+      "route": "/api/queen/{}/skills/{}/body",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='queen not found' go='queen not found'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "浏览器桥状态-session 过滤",
+      "method": "GET",
+      "path": "/api/browser/status?session_id={session}",
+      "route": "/api/browser/status",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "bridge 相同",
+          "ok": true,
+          "detail": "python=True go=True"
+        },
+        {
+          "label": "connected 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "connections 数量相同",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "extension_version 同时存在或同时为 null",
+          "ok": true,
+          "detail": "python=None go=None"
+        },
+        {
+          "label": "last_pong_age_ms 同时存在或同时为 null",
+          "ok": true,
+          "detail": "python=None go=None"
+        },
+        {
+          "label": "health 相同",
+          "ok": true,
+          "detail": "python='disconnected' go='disconnected'"
+        },
+        {
+          "label": "uptime_ms 两边都是数字",
+          "ok": true,
+          "detail": "python=int go=int"
+        },
+        {
+          "label": "active_tab 都为 null",
+          "ok": true,
+          "detail": "python=None go=None"
+        }
+      ],
+      "notes": [
+        "带 session_id 时额外返回 active_tab；无连接时两侧都为 null"
+      ]
+    },
+    {
+      "name": "浏览器上下文-session 过滤",
+      "method": "GET",
+      "path": "/api/browser/contexts?session_id={session}",
+      "route": "/api/browser/contexts",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "contexts 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "count 相同",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "浏览器标签-session 过滤",
+      "method": "GET",
+      "path": "/api/browser/tabs?session_id={session}",
+      "route": "/api/browser/tabs",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "available 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "reason 相同",
+          "ok": true,
+          "detail": "python='bridge not connected' go='bridge not connected'"
+        },
+        {
+          "label": "tabs 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "运行日志-after 负值",
+      "method": "GET",
+      "path": "/api/runtime-logs?after=-1",
+      "route": "/api/runtime-logs",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "两侧 boot 都是非空字符串",
+          "ok": true,
+          "detail": "python='fde8a92aedf6' go='0da22005c9a2'"
+        },
+        {
+          "label": "两侧都有日志条目",
+          "ok": true,
+          "detail": "python=163 go=118"
+        },
+        {
+          "label": "首个条目 seq 为 1",
+          "ok": true,
+          "detail": "python=1 go=1"
+        }
+      ],
+      "notes": [
+        "缺省 boot 与本次启动不一致时 after 重置为 0，两侧都返回完整缓冲区"
+      ]
+    },
+    {
+      "name": "运行日志-boot 空值",
+      "method": "GET",
+      "path": "/api/runtime-logs?after=0&boot=",
+      "route": "/api/runtime-logs",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "两侧 boot 都是非空字符串",
+          "ok": true,
+          "detail": "python='fde8a92aedf6' go='0da22005c9a2'"
+        },
+        {
+          "label": "两侧都有日志条目",
+          "ok": true,
+          "detail": "python=163 go=118"
+        },
+        {
+          "label": "首个条目 seq 为 1",
+          "ok": true,
+          "detail": "python=1 go=1"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话历史-limit=1",
+      "method": "GET",
+      "path": "/api/sessions/history?limit=1",
+      "route": "/api/sessions/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "sessions 数量相同",
+          "ok": true,
+          "detail": "python=1 go=1"
+        },
+        {
+          "label": "刚建的会话出现在两侧列表",
+          "ok": true,
+          "detail": "python=True go=True"
+        }
+      ],
+      "notes": [
+        "该处理器不接受分页参数；两侧都忽略 limit 并回显同一批会话"
+      ]
+    },
+    {
+      "name": "会话历史-offset=1",
+      "method": "GET",
+      "path": "/api/sessions/history?offset=1",
+      "route": "/api/sessions/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "sessions 数量相同",
+          "ok": true,
+          "detail": "python=1 go=1"
+        },
+        {
+          "label": "刚建的会话出现在两侧列表",
+          "ok": true,
+          "detail": "python=True go=True"
+        }
+      ],
+      "notes": [
+        "该处理器不接受分页参数；两侧都忽略 offset"
+      ]
+    },
+    {
+      "name": "会话历史-limit 非法",
+      "method": "GET",
+      "path": "/api/sessions/history?limit=notanint",
+      "route": "/api/sessions/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "sessions 数量相同",
+          "ok": true,
+          "detail": "python=1 go=1"
+        },
+        {
+          "label": "刚建的会话出现在两侧列表",
+          "ok": true,
+          "detail": "python=True go=True"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "事件历史-before_offset=1",
+      "method": "GET",
+      "path": "/api/sessions/{session}/events/history?before_offset=1",
+      "route": "/api/sessions/{}/events/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "limit 为 500",
+          "ok": true,
+          "detail": "python=500 go=500"
+        },
+        {
+          "label": "游标页 total 为 -1",
+          "ok": true,
+          "detail": "python=-1 go=-1"
+        },
+        {
+          "label": "游标页 returned 为 0",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "游标页 events 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "start_index 为 1",
+          "ok": true,
+          "detail": "python=1 go=1"
+        },
+        {
+          "label": "start_offset 为 0",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "has_more_older 为 false",
+          "ok": true,
+          "detail": "python=False go=False"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "事件历史-before_index 非法",
+      "method": "GET",
+      "path": "/api/sessions/{session}/events/history?before_index=notanint",
+      "route": "/api/sessions/{}/events/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "limit 为 500",
+          "ok": true,
+          "detail": "python=500 go=500"
+        },
+        {
+          "label": "events 都是数组",
+          "ok": true,
+          "detail": "python=array go=array"
+        },
+        {
+          "label": "returned 都是数字",
+          "ok": true,
+          "detail": "python=5 go=5"
+        },
+        {
+          "label": "start_offset / start_index 都是数字",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "has_more_older 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "truncated 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "0 <= returned <= limit",
+          "ok": true,
+          "detail": "python=5 go=5"
+        },
+        {
+          "label": "total 都是数字",
+          "ok": true,
+          "detail": "python=5 go=5"
+        }
+      ],
+      "notes": [
+        "非法 before_index 回落到默认游标，分页 envelope 与尾页一致"
+      ]
+    },
+    {
+      "name": "事件历史-游标起点零值",
+      "method": "GET",
+      "path": "/api/sessions/{session}/events/history?before_offset=0&before_index=0",
+      "route": "/api/sessions/{}/events/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "limit 为 500",
+          "ok": true,
+          "detail": "python=500 go=500"
+        },
+        {
+          "label": "游标页 total 为 -1",
+          "ok": true,
+          "detail": "python=-1 go=-1"
+        },
+        {
+          "label": "游标页 returned 为 0",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "游标页 events 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "start_index 为 1",
+          "ok": true,
+          "detail": "python=1 go=1"
+        },
+        {
+          "label": "start_offset 为 0",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "has_more_older 为 false",
+          "ok": true,
+          "detail": "python=False go=False"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "技能作用域-Queen不存在",
+      "method": "GET",
+      "path": "/api/skills/scopes?queen_id=probe-missing",
+      "route": "/api/skills/scopes",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "queen 作用域集合相同",
+          "ok": true,
+          "detail": "python=1 go=1"
+        },
+        {
+          "label": "queen 作用域是 profiles 的子集",
+          "ok": true,
+          "detail": "profiles=13 python=1 go=1"
+        },
+        {
+          "label": "colonies 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": [
+        "未知 queen 过滤不改变作用域列表；两侧都返回全部 queen 作用域"
+      ]
+    },
+    {
+      "name": "技能作用域-Queen 空值",
+      "method": "GET",
+      "path": "/api/skills/scopes?queen_id=",
+      "route": "/api/skills/scopes",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "queen 作用域集合相同",
+          "ok": true,
+          "detail": "python=1 go=1"
+        },
+        {
+          "label": "queen 作用域是 profiles 的子集",
+          "ok": true,
+          "detail": "profiles=13 python=1 go=1"
+        },
+        {
+          "label": "colonies 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "记忆历史-空路径",
+      "method": "GET",
+      "path": "/api/memories/history?path=",
+      "route": "/api/memories/history",
+      "py_status": 400,
+      "go_status": 400,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 400",
+          "ok": true,
+          "detail": "python=400 go=400"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='Invalid path' go='Invalid path'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "记忆文件-空路径",
+      "method": "GET",
+      "path": "/api/memories/file?path=",
+      "route": "/api/memories/file",
+      "py_status": 400,
+      "go_status": 400,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 400",
+          "ok": true,
+          "detail": "python=400 go=400"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='Invalid path' go='Invalid path'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "记忆历史-父路径",
+      "method": "GET",
+      "path": "/api/memories/history?path=..",
+      "route": "/api/memories/history",
+      "py_status": 400,
+      "go_status": 400,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 400",
+          "ok": true,
+          "detail": "python=400 go=400"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='Invalid path' go='Invalid path'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "记忆文件-子路径父引用",
+      "method": "GET",
+      "path": "/api/memories/file?path=sub/../..",
+      "route": "/api/memories/file",
+      "py_status": 400,
+      "go_status": 400,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 400",
+          "ok": true,
+          "detail": "python=400 go=400"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='Invalid path' go='Invalid path'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Colony 表行-limit 零值",
+      "method": "GET",
+      "path": "/api/colonies/{colony}/data/tables/probe_missing/rows?limit=0",
+      "route": "/api/colonies/{}/data/tables/{}/rows",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='no tracker.db' go='no tracker.db'"
+        }
+      ],
+      "notes": [
+        "limit=0 被夹到 1；无 tracker.db 时仍是 404"
+      ]
+    },
+    {
+      "name": "Colony 表行-limit 非法",
+      "method": "GET",
+      "path": "/api/colonies/{colony}/data/tables/probe_missing/rows?limit=abc",
+      "route": "/api/colonies/{}/data/tables/{}/rows",
+      "py_status": 400,
+      "go_status": 400,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 400",
+          "ok": true,
+          "detail": "python=400 go=400"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='invalid limit/offset' go='invalid limit/offset'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Colony 数据变更-负游标",
+      "method": "GET",
+      "path": "/api/colonies/{colony}/data/changes?since=-1",
+      "route": "/api/colonies/{}/data/changes",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "covered 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "tables 为空",
+          "ok": true,
+          "detail": "python=[] go=[]"
+        },
+        {
+          "label": "truncated 相同",
+          "ok": true,
+          "detail": "python=False go=False"
+        }
+      ],
+      "notes": [
+        "since=-1 是初始游标语义：空 covered/tables，cursor=0"
+      ]
+    },
+    {
+      "name": "会话 Worker 列表-limit 零值",
+      "method": "GET",
+      "path": "/api/sessions/{session}/workers?limit=0",
+      "route": "/api/sessions/{}/workers",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "workers 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话 Worker 列表-limit 非法",
+      "method": "GET",
+      "path": "/api/sessions/{session}/workers?limit=notanint",
+      "route": "/api/sessions/{}/workers",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "workers 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话 Worker 列表-offset 非法",
+      "method": "GET",
+      "path": "/api/sessions/{session}/workers?offset=notanint",
+      "route": "/api/sessions/{}/workers",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "workers 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "记忆历史-缺路径",
+      "method": "GET",
+      "path": "/api/memories/history",
+      "route": "/api/memories/history",
+      "py_status": 400,
+      "go_status": 400,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 400",
+          "ok": true,
+          "detail": "python=400 go=400"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='Invalid path' go='Invalid path'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Colony Worker 档案-不存在",
+      "method": "GET",
+      "path": "/api/colonies/{colony}/worker_profiles",
+      "route": "/api/colonies/{}/worker_profiles",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"colony 'queen_growth' not found\" go=\"colony 'queen_growth' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Colony 通知-不存在",
+      "method": "GET",
+      "path": "/api/colony/{colony}/notifications",
+      "route": "/api/colony/{}/notifications",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Colony 'queen_growth' not found\" go=\"Colony 'queen_growth' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Colony 工具-不存在",
+      "method": "GET",
+      "path": "/api/colony/{colony}/tools",
+      "route": "/api/colony/{}/tools",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Colony 'queen_growth' not found\" go=\"Colony 'queen_growth' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen Mail-未授权",
+      "method": "GET",
+      "path": "/api/queen-mail/queens",
+      "route": "/api/queen-mail/queens",
+      "py_status": 401,
+      "go_status": 401,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 401",
+          "ok": true,
+          "detail": "python=401 go=401"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='unauthorized' go='unauthorized'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "记忆文件-不存在",
+      "method": "GET",
+      "path": "/api/memories/file?path=probe-missing.md",
+      "route": "/api/memories/file",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='Memory not found' go='Memory not found'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "模型端点-不存在",
+      "method": "GET",
+      "path": "/api/models/endpoints/probe-missing/models",
+      "route": "/api/models/endpoints/{}/models",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"There's no endpoint 'probe-missing'\" go=\"There's no endpoint 'probe-missing'\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "用户头像-不存在",
+      "method": "GET",
+      "path": "/api/config/profile/avatar",
+      "route": "/api/config/profile/avatar",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='No avatar found' go='No avatar found'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 头像-不存在",
+      "method": "GET",
+      "path": "/api/queen/{queen}/avatar",
+      "route": "/api/queen/{}/avatar",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='No avatar found' go='No avatar found'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "凭据-不存在",
+      "method": "GET",
+      "path": "/api/credentials/nope_probe",
+      "route": "/api/credentials/{}",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Credential 'nope_probe' not found\" go=\"Credential 'nope_probe' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "技能-不存在",
+      "method": "GET",
+      "path": "/api/skills/does-not-exist-probe",
+      "route": "/api/skills/{}",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"skill 'does-not-exist-probe' not found\" go=\"skill 'does-not-exist-probe' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话-不存在",
+      "method": "GET",
+      "path": "/api/sessions/session_20990101_000000_deadbeef",
+      "route": "/api/sessions/{}",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Session 'session_20990101_000000_deadbeef' not found\" go=\"Session 'session_20990101_000000_deadbeef' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话任务-不存在",
+      "method": "GET",
+      "path": "/api/sessions/session_20990101_000000_deadbeef/tasks",
+      "route": "/api/sessions/{}/tasks",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Task list for session 'session_20990101_000000_deadbeef' not found\" go=\"Task list for session 'session_20990101_000000_deadbeef' not found\""
+        },
+        {
+          "label": "tasks 为空",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "附件-不存在",
+      "method": "GET",
+      "path": "/api/sessions/{session}/attachment/nope.txt",
+      "route": "/api/sessions/{}/attachment/{}",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        }
+      ],
+      "notes": [
+        "两侧均为 404 且无 JSON 错误体"
+      ]
+    },
+    {
+      "name": "会话 Worker-不存在",
+      "method": "GET",
+      "path": "/api/sessions/{session}/workers/probe-missing",
+      "route": "/api/sessions/{}/workers/{}",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='unknown worker: probe-missing' go='unknown worker: probe-missing'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话 Worker 会话-不存在",
+      "method": "GET",
+      "path": "/api/sessions/{session}/workers/probe-missing/conversation",
+      "route": "/api/sessions/{}/workers/{}/conversation",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='unknown worker: probe-missing' go='unknown worker: probe-missing'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 技能正文-不存在",
+      "method": "GET",
+      "path": "/api/queen/{queen}/skills/nope-skill/body",
+      "route": "/api/queen/{}/skills/{}/body",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"skill 'nope-skill' not found\" go=\"skill 'nope-skill' not found\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Colony 表行-无 tracker",
+      "method": "GET",
+      "path": "/api/colonies/{colony}/data/tables/probe_missing/rows",
+      "route": "/api/colonies/{}/data/tables/{}/rows",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='no tracker.db' go='no tracker.db'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "导入状态-非法 ID",
+      "method": "GET",
+      "path": "/api/colonies/import/status/probe-missing",
+      "route": "/api/colonies/import/status/{}",
+      "py_status": 400,
+      "go_status": 400,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 400",
+          "ok": true,
+          "detail": "python=400 go=400"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='invalid upload_id' go='invalid upload_id'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "全局 CRM 状态",
+      "method": "GET",
+      "path": "/api/global/crm/status",
+      "route": "/api/global/crm/status",
+      "py_status": 501,
+      "go_status": 501,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 501",
+          "ok": true,
+          "detail": "python=501 go=501"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='CRM is not available in this build' go='CRM is not available in this build'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "全局数据表-未登录",
+      "method": "GET",
+      "path": "/api/global/data/tables",
+      "route": "/api/global/data/tables",
+      "py_status": 401,
+      "go_status": 401,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 401",
+          "ok": true,
+          "detail": "python=401 go=401"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).' go='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "全局数据变更-未登录",
+      "method": "GET",
+      "path": "/api/global/data/changes",
+      "route": "/api/global/data/changes",
+      "py_status": 401,
+      "go_status": 401,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 401",
+          "ok": true,
+          "detail": "python=401 go=401"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).' go='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "全局数据外键-未登录",
+      "method": "GET",
+      "path": "/api/global/data/foreign-keys",
+      "route": "/api/global/data/foreign-keys",
+      "py_status": 401,
+      "go_status": 401,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 401",
+          "ok": true,
+          "detail": "python=401 go=401"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).' go='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "全局表行-未登录",
+      "method": "GET",
+      "path": "/api/global/data/tables/probe_missing/rows",
+      "route": "/api/global/data/tables/{}/rows",
+      "py_status": 401,
+      "go_status": 401,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 401",
+          "ok": true,
+          "detail": "python=401 go=401"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).' go='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "CRM 网格 schema-未登录",
+      "method": "GET",
+      "path": "/api/crm/grid/schema",
+      "route": "/api/crm/grid/schema",
+      "py_status": 401,
+      "go_status": 401,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 401",
+          "ok": true,
+          "detail": "python=401 go=401"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).' go='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "CRM 实体-未登录",
+      "method": "GET",
+      "path": "/api/crm/grid/account/probe-missing",
+      "route": "/api/crm/grid/{}/{}",
+      "py_status": 401,
+      "go_status": 401,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 401",
+          "ok": true,
+          "detail": "python=401 go=401"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).' go='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "记忆文件-路径穿越",
+      "method": "GET",
+      "path": "/api/memories/file?path=../../etc/passwd",
+      "route": "/api/memories/file",
+      "py_status": 400,
+      "go_status": 400,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 400",
+          "ok": true,
+          "detail": "python=400 go=400"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='Invalid path' go='Invalid path'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "记忆文件-子路径缺失",
+      "method": "GET",
+      "path": "/api/memories/file?path=sub/probe-missing.md",
+      "route": "/api/memories/file",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='Memory not found' go='Memory not found'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Claude Code 会话-不存在",
+      "method": "GET",
+      "path": "/api/claude-code-queens/{queen}/conversations/probe-missing",
+      "route": "/api/claude-code-queens/{}/conversations/{}",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"No conversation 'probe-missing' of 'queen_growth'\" go=\"No conversation 'probe-missing' of 'queen_growth'\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "技能详情",
+      "method": "GET",
+      "path": "/api/skills/administrative-behavior-skill",
+      "route": "/api/skills/{}",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "name 回显正确",
+          "ok": true,
+          "detail": "python='administrative-behavior-skill' go='administrative-behavior-skill'"
+        },
+        {
+          "label": "body 非空且长度相同",
+          "ok": true,
+          "detail": "python=2337 go=2337"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 技能正文",
+      "method": "GET",
+      "path": "/api/queen/{queen}/skills/administrative-behavior-skill/body",
+      "route": "/api/queen/{}/skills/{}/body",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "body 非空且长度相同",
+          "ok": true,
+          "detail": "python=1793 go=1793"
+        },
+        {
+          "label": "base_dir 指向该 skill",
+          "ok": true,
+          "detail": "python='/Users/mac/.agents/skills/administrative-behavior-skill' go='/Users/mac/.agents/skills/administrative-behavior-skill'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "技能详情-第二技能",
+      "method": "GET",
+      "path": "/api/skills/ai-cangjie-skill",
+      "route": "/api/skills/{}",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "name 回显正确",
+          "ok": true,
+          "detail": "python='ai-cangjie-skill' go='ai-cangjie-skill'"
+        },
+        {
+          "label": "body 非空且长度相同",
+          "ok": true,
+          "detail": "python=5611 go=5611"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Queen 技能正文-第二技能",
+      "method": "GET",
+      "path": "/api/queen/{queen}/skills/ai-cangjie-skill/body",
+      "route": "/api/queen/{}/skills/{}/body",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "body 非空且长度相同",
+          "ok": true,
+          "detail": "python=5148 go=5148"
+        },
+        {
+          "label": "base_dir 指向该 skill",
+          "ok": true,
+          "detail": "python='/Users/mac/.agents/skills/ai-cangjie-skill' go='/Users/mac/.agents/skills/ai-cangjie-skill'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话列表事件流",
+      "method": "GET",
+      "path": "/api/sessions/live",
+      "route": "/api/sessions/live",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "Content-Type 都声明 text/event-stream",
+          "ok": true,
+          "detail": "python='text/event-stream' go='text/event-stream'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话 Worker 事件流",
+      "method": "GET",
+      "path": "/api/sessions/{session}/workers/stream",
+      "route": "/api/sessions/{}/workers/stream",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "Content-Type 都声明 text/event-stream",
+          "ok": true,
+          "detail": "python='text/event-stream' go='text/event-stream'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "全局事件流",
+      "method": "GET",
+      "path": "/api/events/global",
+      "route": "/api/events/global",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "Content-Type 都声明 text/event-stream",
+          "ok": true,
+          "detail": "python='text/event-stream' go='text/event-stream'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "浏览器状态流",
+      "method": "GET",
+      "path": "/api/browser/status/stream",
+      "route": "/api/browser/status/stream",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "Content-Type 都声明 text/event-stream",
+          "ok": true,
+          "detail": "python='text/event-stream' go='text/event-stream'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/health",
+      "method": "HEAD",
+      "path": "/api/health",
+      "route": "/api/health",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/queen/profiles",
+      "method": "HEAD",
+      "path": "/api/queen/profiles",
+      "route": "/api/queen/profiles",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/sessions",
+      "method": "HEAD",
+      "path": "/api/sessions",
+      "route": "/api/sessions",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/skills",
+      "method": "HEAD",
+      "path": "/api/skills",
+      "route": "/api/skills",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/config/llm",
+      "method": "HEAD",
+      "path": "/api/config/llm",
+      "route": "/api/config/llm",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/models/overview",
+      "method": "HEAD",
+      "path": "/api/models/overview",
+      "route": "/api/models/overview",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/credentials",
+      "method": "HEAD",
+      "path": "/api/credentials",
+      "route": "/api/credentials",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/mcp/servers",
+      "method": "HEAD",
+      "path": "/api/mcp/servers",
+      "route": "/api/mcp/servers",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/startup-status",
+      "method": "HEAD",
+      "path": "/api/startup-status",
+      "route": "/api/startup-status",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/queen/queen_growth/profile",
+      "method": "HEAD",
+      "path": "/api/queen/queen_growth/profile",
+      "route": "/api/queen/queen_growth/profile",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/browser/tabs",
+      "method": "HEAD",
+      "path": "/api/browser/tabs",
+      "route": "/api/browser/tabs",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/credentials/specs",
+      "method": "HEAD",
+      "path": "/api/credentials/specs",
+      "route": "/api/credentials/specs",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/queen/removed",
+      "method": "HEAD",
+      "path": "/api/queen/removed",
+      "route": "/api/queen/removed",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/memories",
+      "method": "HEAD",
+      "path": "/api/memories",
+      "route": "/api/memories",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/prompts",
+      "method": "HEAD",
+      "path": "/api/prompts",
+      "route": "/api/prompts",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/channels",
+      "method": "HEAD",
+      "path": "/api/channels",
+      "route": "/api/channels",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/discover",
+      "method": "HEAD",
+      "path": "/api/discover",
+      "route": "/api/discover",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/colonies/tools-index",
+      "method": "HEAD",
+      "path": "/api/colonies/tools-index",
+      "route": "/api/colonies/tools-index",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/browser/contexts",
+      "method": "HEAD",
+      "path": "/api/browser/contexts",
+      "route": "/api/browser/contexts",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/maintenance/janitor/report",
+      "method": "HEAD",
+      "path": "/api/maintenance/janitor/report",
+      "route": "/api/maintenance/janitor/report",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "HEAD /api/runtime-logs",
+      "method": "HEAD",
+      "path": "/api/runtime-logs",
+      "route": "/api/runtime-logs",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "HEAD 响应体为空",
+          "ok": true,
+          "detail": "python=0B go=0B"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "运行日志-游标续读",
+      "method": "GET",
+      "path": "/api/runtime-logs?after=<last-1>&boot=<boot>",
+      "route": "/api/runtime-logs",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "两侧续读都是 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "续读至少返回一条",
+          "ok": true,
+          "detail": "python=1 go=1"
+        },
+        {
+          "label": "续读首条 seq 与游标衔接",
+          "ok": true,
+          "detail": "python=293/293 go=243/243"
+        }
+      ],
+      "notes": [
+        "两侧各用自己的 boot id 与最后 seq；不断言日志文本或条目数"
+      ]
+    },
+    {
+      "name": "会话列表",
+      "method": "GET",
+      "path": "/api/sessions",
+      "route": "/api/sessions",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "两边列表都包含刚建的会话",
+          "ok": true,
+          "detail": "python=1 go=1"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话详情",
+      "method": "GET",
+      "path": "/api/sessions/{id}",
+      "route": "/api/sessions/{}",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "session_id 回显正确",
+          "ok": true,
+          "detail": "python='session_20261203_010432_aaca6f97' go='session_20261203_010432_4179bf27'"
+        },
+        {
+          "label": "queen_phase 相同",
+          "ok": true,
+          "detail": "python='independent' go='independent'"
+        },
+        {
+          "label": "queen_id 相同",
+          "ok": true,
+          "detail": "python='queen_growth' go='queen_growth'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "事件流订阅",
+      "method": "GET",
+      "path": "/api/sessions/{id}/events",
+      "route": "/api/sessions/{}/events",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "都返回 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "Content-Type 都声明 text/event-stream",
+          "ok": true,
+          "detail": "python='text/event-stream' go='text/event-stream'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "事件历史",
+      "method": "GET",
+      "path": "/api/sessions/{id}/events/history",
+      "route": "/api/sessions/{}/events/history",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "历史事件非空（turn 之后）",
+          "ok": true,
+          "detail": "python total=19 go total=26"
+        },
+        {
+          "label": "events 都是数组",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话快照",
+      "method": "GET",
+      "path": "/api/sessions/{id}/snapshot",
+      "route": "/api/sessions/{}/snapshot",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "activity 相同",
+          "ok": true,
+          "detail": "python='awaiting_user' go='awaiting_user'"
+        },
+        {
+          "label": "awaiting_input 相同",
+          "ok": true,
+          "detail": "python=True go=True"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "会话统计",
+      "method": "GET",
+      "path": "/api/sessions/{id}/stats",
+      "route": "/api/sessions/{}/stats",
+      "py_status": 200,
+      "go_status": 200,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "stats 都非空",
+          "ok": true,
+          "detail": "python keys=['active_workers', 'adaptive_tool_budget', 'colony_id', 'event_bus', 'running', 'total_workers'] go keys=['active_workers', 'adaptive_tool_budget', 'colony_id', 'event_bus', 'running', 'total_workers']"
+        },
+        {
+          "label": "event_bus.events_by_type 的 Go 扩展事件均已登记",
+          "ok": true,
+          "detail": "已登记并从形状对比中扣除=['execution_completed', 'execution_started', 'node_loop_completed']；未登记=[]"
+        }
+      ],
+      "notes": [
+        "已登记 Go 扩展事件（计数键不参与形状比较）：execution_completed, execution_started, node_loop_completed，登记表 /Users/mac/hive/go_hive/contracts/event-taxonomy/extensions.json"
+      ]
+    },
+    {
+      "name": "会话任务",
+      "method": "GET",
+      "path": "/api/sessions/{id}/tasks",
+      "route": "/api/sessions/{}/tasks",
+      "py_status": 404,
+      "go_status": 404,
+      "verdict": "PASS",
+      "diff_count": 0,
+      "shape_diff": {
+        "count": 0,
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "tasks 都是数组",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "notes": [
+        "状态码 Python 404 / Go 404（该会话尚无任务列表，两边同为 404，属预期一致）"
+      ]
+    }
+  ],
+  "read_gaps": [
+    {
+      "name": "Queen 工具库（csv_sql 描述）",
+      "method": "GET",
+      "path": "/api/queen/{queen}/tools",
+      "route": "/api/queen/{}/tools",
+      "py_status": 200,
+      "go_status": 200,
+      "observed": "工具 28/28 个；描述差异 ['hive_tools/csv_sql']",
+      "reason": "Go 的 queen 工具目录成员/顺序与 Python 一致；唯一值差异是 csv_sql 的描述：Python 宣称可用 DuckDB 执行 SQL，Go 标注该工具未在本构建移植（与 colony/tools 同一根因）",
+      "severity": 85
+    },
+    {
+      "name": "会话 Colony 工具目录（csv_sql）",
+      "method": "GET",
+      "path": "/api/sessions/{session}/colony/tools",
+      "route": "/api/sessions/{}/colony/tools",
+      "py_status": 200,
+      "go_status": 200,
+      "observed": "Python 53 / Go 52 条；仅 Python ['csv_sql']",
+      "reason": "Go 会话无 colony 运行时，路由改读会话目录的 queen 运行时投影（凭据门控 + 参考 MCP 目录成员裁剪）；参考面 53 条中仅剩 csv_sql 未移植（DuckDB 依赖，upstream 仅目录展示），本构建实测返回 52 条可执行工具",
+      "severity": 85
+    }
+  ],
+  "closed_read_gaps": [
+    {
+      "name": "健康资源采样（采样后契约）",
+      "method": "GET",
+      "path": "/api/health/resources",
+      "route": "/api/health/resources",
+      "py_status": 200,
+      "go_status": 200,
+      "observed": "采样后形状差异 0 处",
+      "reason": "两侧在首 tick 后都进入采样态；探针以 HIVE_RESOURCE_INTERVAL_S=0.5 固定节奏并等待 available=true，再比较采样后契约（psutil system 数值、context 的 sessions/active_workers/colonies/bridge_connected、扁平化历史字段）",
+      "severity": 85
+    }
+  ],
+  "unsupported_reads": []
+}
