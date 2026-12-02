@@ -2,23 +2,27 @@ package channels
 
 // Plugin discovery and configuration. Upstream finds channels through the
 // ``hive.channels`` entry-point group and starts the ones whose
-// ``configuration.json`` section carries a truthy ``enabled``. Go has no
-// in-process Python loader, so a section declares one of two runtimes:
+// ``configuration.json`` section carries a truthy ``enabled``. The entry point
+// is bound by name: a section keyed ``mychat`` runs the installed ``mychat``
+// entry point. Go has no in-process Python loader, so it resolves that name
+// through the embedded bridge and otherwise supports a Go stdio extension:
 //
-//	entry_point  run an installed Python ``hive.channels`` entry point through
-//	             the embedded bridge (opt-in; see python.go and doc.go)
+//	(neither)    bind the installed Python ``hive.channels`` entry point whose
+//	             name equals the section name and run it through the bridge
+//	entry_point  run an explicitly named entry point through the bridge
 //	command      run a Go stdio plugin: argv (array, or the executable as a
 //	             string), optional args, cwd and env
 //
-// The two are mutually exclusive. Python plumbing (interpreter, python_path)
-// is only read when entry_point is set, so a plugin without Python keeps
-// working with no interpreter configured.
+// entry_point and command are mutually exclusive. Python plumbing
+// (interpreter, python_path) is read for both bridge forms, so a section-only
+// channel can still point at the interpreter that has the package installed;
+// a plugin without Python keeps working with no interpreter configured.
 //
-// Parity: framework/server/channels.py::start_channels (the section shape and
-// the enabled gate)
-// Parity-exempt: command/args/cwd/env and the entry_point bridge are the Go
-// extension; an enabled section with neither is reported failed by the host
-// instead of being silently dropped.
+// Parity: framework/server/channels.py::start_channels (the section shape, the
+// enabled gate, and the section-name -> entry-point binding)
+// Parity-exempt: command/args/cwd/env and the embedded bridge are the Go
+// extension. An enabled section whose name has no installed entry point is
+// reported failed by the host instead of being silently dropped.
 
 import (
 	"fmt"
@@ -128,7 +132,7 @@ func Plugins(config map[string]any) []PluginConfig {
 				plugin.ConfigError = "args is only valid with command"
 			}
 		}
-		if plugin.ConfigError == "" && plugin.EntryPoint == "" {
+		if plugin.ConfigError == "" && plugin.EntryPoint == "" && len(plugin.Command) > 0 {
 			switch {
 			case len(plugin.Interpreter) > 0:
 				plugin.ConfigError = "interpreter is only valid with entry_point"

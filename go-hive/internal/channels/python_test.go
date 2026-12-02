@@ -7,6 +7,7 @@ package channels
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -233,7 +234,7 @@ func TestPythonEntryPointDiscovery(t *testing.T) {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
-	entries, err := DiscoverEntryPoints(ctx, []string{interpreter}, []string{site.Root})
+	entries, err := DiscoverEntryPoints(ctx, []string{interpreter}, []string{site.Root}, nil)
 	if err != nil {
 		t.Fatalf("DiscoverEntryPoints: %v", err)
 	}
@@ -254,7 +255,7 @@ func TestPythonEntryPointDiscovery(t *testing.T) {
 	}
 
 	// A missing interpreter is a discovery error, not an empty success.
-	if _, err := DiscoverEntryPoints(ctx, []string{filepath.Join(t.TempDir(), "no-python")}, nil); err == nil {
+	if _, err := DiscoverEntryPoints(ctx, []string{filepath.Join(t.TempDir(), "no-python")}, nil, nil); err == nil {
 		t.Fatal("discovery with a missing interpreter succeeded")
 	}
 }
@@ -505,6 +506,11 @@ func TestPythonBridgeConfigIsOptIn(t *testing.T) {
 		"orphaninter": map[string]any{"enabled": true, "command": "/bin/std", "interpreter": "python3"},
 		"orphanpath":  map[string]any{"enabled": true, "command": "/bin/std", "python_path": []any{"/tmp"}},
 		"args":        map[string]any{"enabled": true, "entry_point": "w158fake", "args": []any{"-x"}},
+		"auto": map[string]any{
+			"enabled":     true,
+			"interpreter": "python3",
+			"python_path": []any{"/tmp/site"},
+		},
 	}})
 	byName := map[string]PluginConfig{}
 	for _, plugin := range plugins {
@@ -522,6 +528,13 @@ func TestPythonBridgeConfigIsOptIn(t *testing.T) {
 	if strings.Join(python.Interpreter, "|") != "python3" || strings.Join(python.PythonPath, "|") != "/tmp/site" {
 		t.Fatalf("python plumbing = %#v", python)
 	}
+	auto := byName["auto"]
+	if auto.EntryPoint != "" || auto.ConfigError != "" || len(auto.Command) != 0 {
+		t.Fatalf("section-only plugin = %#v, want discovery defaults", auto)
+	}
+	if strings.Join(auto.Interpreter, "|") != "python3" || strings.Join(auto.PythonPath, "|") != "/tmp/site" {
+		t.Fatalf("section-only python plumbing = %#v", auto)
+	}
 	for name, want := range map[string]string{
 		"both":        "mutually exclusive",
 		"badtype":     "must be a string",
@@ -534,6 +547,52 @@ func TestPythonBridgeConfigIsOptIn(t *testing.T) {
 			t.Fatalf("%s.ConfigError = %q, want %q", name, plugin.ConfigError, want)
 		}
 	}
+}
+
+// TestPythonBridgeLogsRefusedSynchronousCalls pins the documented
+// process-boundary difference: subscribe/set_title keep upstream's synchronous
+// signatures, so a host refusal becomes a log line instead of an exception at
+// the call site, and the channel still starts.
+//
+// Parity-exempt: upstream raises at the call site; logging a refusal is the Go
+// bridge's documented process-boundary compromise.
+func TestPythonBridgeLogsRefusedSynchronousCalls(t *testing.T) {
+	site := writeFakePythonPackage(t, "w158refuse", "w158refuse", fakePythonChannelSource)
+	record := filepath.Join(t.TempDir(), "refuse.jsonl")
+	backend := newFakeBackend()
+	backend.subscribeErr = errors.New("subscribe refused")
+	backend.setTitleErr = errors.New("title refused")
+
+	var logMu sync.Mutex
+	var logs []string
+	host := startFakeHost(t, map[string]any{"channels": map[string]any{
+		"pychat": pythonSection(t, site, record, nil),
+	}}, backend, func(options *HostOptions) {
+		options.Logf = func(format string, args ...any) {
+			line := fmt.Sprintf(format, args...)
+			logMu.Lock()
+			logs = append(logs, line)
+			logMu.Unlock()
+		}
+	})
+
+	if state := host.States()["pychat"]; state["state"] != "running" {
+		t.Fatalf("state = %#v, want running", state)
+	}
+	waitFor(t, 3*time.Second, "the refused subscribe/set_title log lines", func() bool {
+		logMu.Lock()
+		defer logMu.Unlock()
+		subscribe, title := false, false
+		for _, line := range logs {
+			if strings.Contains(line, "subscribe") && strings.Contains(line, "failed") {
+				subscribe = true
+			}
+			if strings.Contains(line, "set_title") && strings.Contains(line, "failed") {
+				title = true
+			}
+		}
+		return subscribe && title
+	})
 }
 
 // TestStdioAndPythonChannelsRunSideBySide is the regression guard: adding the

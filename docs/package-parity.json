@@ -283,7 +283,7 @@
    "upstream_anchor": "core/framework/server/routes_memories.py:42"
   },
   {
-   "go_anchor": "go_hive/contracts/config-support-ledger.json:715",
+   "go_anchor": "go_hive/contracts/config-support-ledger.json:818",
    "id": "gap:env_ledger_anchor",
    "notes": "The hand-maintained config-support-ledger anchor now points at writeCompactionReport(agentCtx, ratioBefore, ratioAfter, preInventory).",
    "owner": "governance",
@@ -406,10 +406,10 @@
   }
  ],
  "inputs": {
-  "c12_module_inventory": "0c177f20dc11afa9",
-  "coverage_registry": "59e736421bbfae06",
+  "c12_module_inventory": "25b5e53b3f0bc624",
+  "coverage_registry": "1983829d4c17de53",
   "dimension_statuses": "f167a650572660d8",
-  "integration_scope": "7703f5af7983a4d9",
+  "integration_scope": "5e98aa974e80c108",
   "python_package_graph": "cc325e8d96e3e704"
  },
  "integration_scope": {
@@ -423,14 +423,14 @@
    "aden_tools_python_files": 324,
    "aden_tools_python_loc": 71393,
    "aden_tools_python_non_test_files": 316,
-   "aden_tools_tool_dirs": 105,
+   "aden_tools_tool_dirs": 104,
    "core_frontend_source_files": 233,
-   "go_frontend_files": 2132,
-   "go_frontend_src_files": 255,
+   "go_frontend_files": 1133,
+   "go_frontend_src_files": 256,
    "go_integrations_evidence_actions": 864,
    "go_integrations_evidence_modules": 104,
    "go_integrations_prod_files": 279,
-   "go_integrations_prod_loc": 65947,
+   "go_integrations_prod_loc": 65963,
    "go_integrations_test_files": 113,
    "tools_src_python_files": 400
   },
@@ -479,7 +479,7 @@
     "evidence_modules": 104,
     "go_counterpart": "go_hive/go-hive/internal/tools/integrations",
     "go_prod_files": 279,
-    "go_prod_loc": 65947,
+    "go_prod_loc": 65963,
     "go_test_files": 113,
     "mcp_anchors_ok": 866,
     "mcp_duplicate_names": 0,
@@ -494,15 +494,15 @@
     "role": "Python 工具实现与 MCP server（集成、扫描器、文件/媒体工具）",
     "surface_artifact": "go_hive/docs/integration-surface.json",
     "surface_digest": "c913b4ae3d84b92b38d593038aa05f51c33af290dbdf8469e35b4c229b516af8",
-    "tool_dirs": 105,
+    "tool_dirs": 104,
     "tools_src_python_files": 400
    },
    {
     "area": "core/frontend",
     "coverage": "not_computed",
     "go_counterpart": "go_hive/go-hive/frontend",
-    "go_files": 2132,
-    "go_src_files": 255,
+    "go_files": 1133,
+    "go_src_files": 256,
     "note": "前端不在包级账本内，未做逐组件对齐。",
     "role": "React 前端；由 server 同端口提供静态文件",
     "source_files": 233
@@ -622,7 +622,7 @@
     {
      "files": 86,
      "importers": 4,
-     "loc": 19181,
+     "loc": 19182,
      "name": "cli",
      "package": "internal/cli",
      "parity_refs": 292,
@@ -631,7 +631,7 @@
     },
     {
      "files": 3,
-     "importers": 9,
+     "importers": 12,
      "loc": 958,
      "name": "hiveconf",
      "package": "internal/hiveconf",
@@ -641,7 +641,7 @@
     },
     {
      "files": 1,
-     "importers": 13,
+     "importers": 18,
      "loc": 256,
      "name": "pyenv",
      "package": "internal/pyenv",
@@ -672,7 +672,7 @@
    ],
    "go_totals": {
     "files": 93,
-    "loc": 21396,
+    "loc": 21397,
     "parity_refs": 331,
     "test_funcs": 490
    },
@@ -690,15 +690,15 @@
     "builder": 0,
     "missing": 0,
     "partial": 0,
-    "ported": 2,
-    "rows": 4,
-    "ungated": 2
+    "ported": 8,
+    "rows": 10,
+    "ungated": 0
    },
    "unwired": [],
    "unwired_exempt": [
     "envcontract"
    ],
-   "verdict": "partial_phase"
+   "verdict": "partial_dim"
   },
   {
    "basis": "AgentLoop → agentloop；附件合成工具 → attachments/tools",
@@ -717,8 +717,8 @@
    "go": [
     {
      "files": 70,
-     "importers": 66,
-     "loc": 17651,
+     "importers": 67,
+     "loc": 17649,
      "name": "agentloop",
      "package": "internal/agentloop",
      "parity_refs": 551,
@@ -738,7 +738,7 @@
    ],
    "go_totals": {
     "files": 71,
-    "loc": 17810,
+    "loc": 17808,
     "parity_refs": 551,
     "test_funcs": 618
    },
@@ -757,12 +757,12 @@
     "missing": 0,
     "partial": 0,
     "ported": 10,
-    "rows": 13,
-    "ungated": 3
+    "rows": 10,
+    "ungated": 0
    },
    "unwired": [],
    "unwired_exempt": [],
-   "verdict": "partial_phase"
+   "verdict": "partial_dim"
   },
   {
    "basis": "agents/discovery→agents；agents/queen/*→queen + soul + memory",
@@ -864,7 +864,7 @@
    "go": [
     {
      "files": 34,
-     "importers": 25,
+     "importers": 26,
      "loc": 12620,
      "name": "credentials",
      "package": "internal/credentials",
@@ -879,7 +879,7 @@
     "parity_refs": 147,
     "test_funcs": 193
    },
-   "importers_min": 25,
+   "importers_min": 26,
    "loc_ratio": 1.59,
    "note": "C12 19 ported / 3 partial / 0 unported：OAuth2 provider family、AdenSyncProvider/AdenCachedStorage、ValidateAccount 已实现；真实 Aden OAuth 未跑（无凭据）",
    "open_gaps": [],
@@ -919,7 +919,7 @@
     {
      "files": 86,
      "importers": 4,
-     "loc": 19181,
+     "loc": 19182,
      "name": "cli",
      "package": "internal/cli",
      "parity_refs": 292,
@@ -929,12 +929,12 @@
    ],
    "go_totals": {
     "files": 86,
-    "loc": 19181,
+    "loc": 19182,
     "parity_refs": 292,
     "test_funcs": 435
    },
    "importers_min": 4,
-   "loc_ratio": 195.72,
+   "loc_ratio": 195.73,
    "note": "Go 不单独建包，落在 cli 内",
    "open_gaps": [],
    "py": "debugger",
@@ -1040,7 +1040,7 @@
     {
      "files": 52,
      "importers": 25,
-     "loc": 12276,
+     "loc": 12275,
      "name": "colony",
      "package": "internal/colony",
      "parity_refs": 239,
@@ -1118,24 +1118,24 @@
      "test_funcs": 15
     },
     {
-     "files": 154,
+     "files": 174,
      "importers": 37,
-     "loc": 48093,
+     "loc": 50018,
      "name": "server",
      "package": "internal/server",
-     "parity_refs": 838,
-     "test_files": 190,
-     "test_funcs": 1201
+     "parity_refs": 847,
+     "test_files": 206,
+     "test_funcs": 1209
     }
    ],
    "go_totals": {
-    "files": 243,
-    "loc": 72260,
-    "parity_refs": 1372,
-    "test_funcs": 1827
+    "files": 263,
+    "loc": 74184,
+    "parity_refs": 1381,
+    "test_funcs": 1835
    },
    "importers_min": 2,
-   "loc_ratio": 5.44,
+   "loc_ratio": 5.59,
    "note": "1:N 拆分最重的一行（10 个 Go 包）",
    "open_gaps": [],
    "py": "host",
@@ -1162,8 +1162,8 @@
     "missing": 0,
     "partial": 12,
     "ported": 66,
-    "rows": 83,
-    "ungated": 5
+    "rows": 82,
+    "ungated": 0
    },
    "unwired": [],
    "unwired_exempt": [],
@@ -1190,7 +1190,7 @@
    "go": [
     {
      "files": 27,
-     "importers": 131,
+     "importers": 132,
      "loc": 9917,
      "name": "llm",
      "package": "internal/llm",
@@ -1265,10 +1265,10 @@
     {
      "files": 348,
      "importers": 47,
-     "loc": 86953,
+     "loc": 86969,
      "name": "tools",
      "package": "internal/tools",
-     "parity_refs": 1280,
+     "parity_refs": 1281,
      "test_files": 156,
      "test_funcs": 1749
     },
@@ -1285,8 +1285,8 @@
    ],
    "go_totals": {
     "files": 377,
-    "loc": 97003,
-    "parity_refs": 1476,
+    "loc": 97019,
+    "parity_refs": 1477,
     "test_funcs": 2035
    },
    "importers_min": 5,
@@ -1712,14 +1712,14 @@
    ],
    "go": [
     {
-     "files": 154,
+     "files": 174,
      "importers": 37,
-     "loc": 48093,
+     "loc": 50018,
      "name": "server",
      "package": "internal/server",
-     "parity_refs": 838,
-     "test_files": 190,
-     "test_funcs": 1201
+     "parity_refs": 847,
+     "test_files": 206,
+     "test_funcs": 1209
     },
     {
      "files": 3,
@@ -1742,14 +1742,14 @@
      "test_funcs": 10
     },
     {
-     "files": 8,
+     "files": 9,
      "importers": 4,
-     "loc": 2234,
+     "loc": 2365,
      "name": "channels",
      "package": "internal/channels",
-     "parity_refs": 18,
-     "test_files": 4,
-     "test_funcs": 24
+     "parity_refs": 25,
+     "test_files": 5,
+     "test_funcs": 34
     },
     {
      "files": 8,
@@ -1783,13 +1783,13 @@
     }
    ],
    "go_totals": {
-    "files": 185,
-    "loc": 56028,
-    "parity_refs": 925,
-    "test_funcs": 1349
+    "files": 206,
+    "loc": 58084,
+    "parity_refs": 941,
+    "test_funcs": 1367
    },
    "importers_min": 1,
-   "loc_ratio": 2.08,
+   "loc_ratio": 2.15,
    "note": "3 个 open gap 中 2 个锚定本行（colony pivot 501、DM fork 不压缩）",
    "open_gaps": [],
    "py": "server",
@@ -1802,13 +1802,13 @@
     "builder": 0,
     "missing": 0,
     "partial": 0,
-    "ported": 0,
-    "rows": 6,
-    "ungated": 6
+    "ported": 1,
+    "rows": 8,
+    "ungated": 0
    },
    "unwired": [],
    "unwired_exempt": [],
-   "verdict": "partial_phase"
+   "verdict": "partial_dim"
   },
   {
    "basis": "1:1（19 vs 20 文件；LOC 5,004 vs 4,814）",
@@ -1857,12 +1857,12 @@
     "missing": 0,
     "partial": 0,
     "ported": 0,
-    "rows": 1,
-    "ungated": 1
+    "rows": 0,
+    "ungated": 0
    },
    "unwired": [],
    "unwired_exempt": [],
-   "verdict": "partial_phase"
+   "verdict": "aligned"
   },
   {
    "basis": "storage/*→storage；HIVE_HOME 布局/ensure→hivehome",
@@ -1891,7 +1891,7 @@
     },
     {
      "files": 1,
-     "importers": 155,
+     "importers": 167,
      "loc": 199,
      "name": "hivehome",
      "package": "internal/hivehome",
@@ -1975,12 +1975,12 @@
     "missing": 0,
     "partial": 0,
     "ported": 0,
-    "rows": 3,
-    "ungated": 3
+    "rows": 0,
+    "ungated": 0
    },
    "unwired": [],
    "unwired_exempt": [],
-   "verdict": "partial_phase"
+   "verdict": "partial_dim"
   },
   {
    "basis": "testing/llm_judge.py → llmjudge；approval_cli/approval_types/categorizer/debug_tool/test_case/test_result/test_storage → testframework（隐藏 dev 命令 hive test-approval 调用）",
@@ -2064,10 +2064,10 @@
     {
      "files": 348,
      "importers": 47,
-     "loc": 86953,
+     "loc": 86969,
      "name": "tools",
      "package": "internal/tools",
-     "parity_refs": 1280,
+     "parity_refs": 1281,
      "test_files": 156,
      "test_funcs": 1749
     },
@@ -2114,8 +2114,8 @@
    ],
    "go_totals": {
     "files": 382,
-    "loc": 96212,
-    "parity_refs": 1369,
+    "loc": 96228,
+    "parity_refs": 1370,
     "test_funcs": 1945
    },
    "importers_min": 1,
@@ -2193,11 +2193,11 @@
     "partial": 0,
     "ported": 0,
     "rows": 4,
-    "ungated": 4
+    "ungated": 0
    },
    "unwired": [],
    "unwired_exempt": [],
-   "verdict": "partial_phase"
+   "verdict": "struct_only"
   },
   {
    "basis": "errors.py 等共享 plumbing 并入 tracker",
@@ -2290,7 +2290,7 @@
     },
     {
      "files": 1,
-     "importers": 13,
+     "importers": 18,
      "loc": 256,
      "name": "pyenv",
      "package": "internal/pyenv",
@@ -2350,11 +2350,11 @@
   "core_tests_files": 182,
   "dims": 24,
   "fixed_gaps": 11,
-  "go_files": 1085,
-  "go_loc": 296190,
+  "go_files": 1106,
+  "go_loc": 298260,
   "go_only": 10,
   "go_packages": 60,
-  "go_test_funcs": 7029,
+  "go_test_funcs": 7047,
   "integration_coverage": "surface_enumerated",
   "integration_mcp_anchors_ok": 866,
   "integration_mcp_duplicate_names": 0,
@@ -2369,17 +2369,17 @@
   "registry_rows_attributed": 119,
   "registry_rows_total": 141,
   "scope_id": "core-framework-only",
-  "ungated_total": 24,
+  "ungated_total": 0,
   "unwired_packages": [],
   "verdicts": {
-   "aligned": 1,
+   "aligned": 2,
    "dev_tool": 1,
    "missing": 1,
-   "partial_dim": 8,
+   "partial_dim": 12,
    "partial_gap": 0,
-   "partial_phase": 6,
+   "partial_phase": 0,
    "partial_registry": 1,
-   "struct_only": 6,
+   "struct_only": 7,
    "test_only": 1
   }
  }

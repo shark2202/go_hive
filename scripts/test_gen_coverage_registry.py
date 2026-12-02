@@ -312,6 +312,75 @@ class CoverageRegistryTests(unittest.TestCase):
         for category in REGISTRY.EVENT_FRONTEND_GAP_CATEGORIES:
             self.assertIn(category, markdown)
 
+    def test_every_phase_tool_has_a_reviewed_disposition(self):
+        data = REGISTRY.generate()
+        tools = [row for row in data["phase_gates"] if row["id"].startswith("phase_tool:")]
+        self.assertEqual(len(tools), 25)
+        dispositions = [entry["tool"] for entry in REGISTRY.PHASE_GATE_DISPOSITIONS]
+        self.assertEqual(len(dispositions), len(set(dispositions)), "disposition table must not list a tool twice")
+        self.assertEqual({row["name"] for row in tools}, set(dispositions))
+
+        summary = data["summary"]["phase_gates"]
+        self.assertEqual(summary["phase_tools"], len(tools))
+        self.assertEqual(
+            summary["ported"] + summary["go_extension"] + summary["not_applicable"] + summary["product_decision"],
+            len(tools),
+        )
+        self.assertEqual(summary["ported"], 7)
+        self.assertEqual(summary["go_extension"], 17)
+        self.assertEqual(summary["not_applicable"], 1)
+        self.assertEqual(summary["product_decision"], 0)
+        self.assertEqual(summary["port_ungated"], 0)
+        self.assertEqual(summary["missing"], 0)
+        self.assertEqual(summary["unregistered"], 0)
+
+        for row in tools:
+            self.assertIn(row["status"], REGISTRY.PHASE_GATE_CATEGORIES, row["name"])
+            self.assertTrue(row["go_anchor"].strip(), row["name"])
+            self.assertTrue(row["tests"].strip(), row["name"])
+            self.assertTrue(row["notes"].strip(), row["name"])
+
+    def test_phase_gate_gate_blocks_unreviewed_and_open_product_rows(self):
+        rows = [
+            {"id": "phase_tool:future_missing", "status": "missing"},
+            {"id": "phase_tool:future_ungated", "status": "port_ungated"},
+            {"id": "phase_tool:open_decision", "status": "product_decision"},
+            {"id": "phase_tool:done", "status": "ported"},
+        ]
+        self.assertEqual(
+            REGISTRY.phase_gate_gate(rows),
+            ["phase_tool:future_missing", "phase_tool:future_ungated", "phase_tool:open_decision"],
+        )
+
+    def test_phase_gate_disposition_rejects_duplicates_bad_categories_and_broken_evidence(self):
+        entries = list(REGISTRY.PHASE_GATE_DISPOSITIONS)
+        with self.assertRaises(SystemExit):
+            REGISTRY.phase_gate_disposition_index(entries + [dict(entries[0])])
+
+        with self.assertRaises(SystemExit):
+            REGISTRY.phase_gate_disposition_index([dict(entries[0], category="no_such_category")])
+
+        with self.assertRaises(SystemExit):
+            REGISTRY.phase_gate_disposition_index(
+                [
+                    dict(
+                        entries[0],
+                        anchors=((REGISTRY.PY_QUEEN_NODES, "definitely-not-in-the-file", "gone"),),
+                    )
+                ]
+            )
+
+        with self.assertRaises(SystemExit):
+            REGISTRY.phase_gate_disposition_index(
+                [dict(entries[0], tests=("go:TestAProvingTestThatDoesNotExist",))]
+            )
+
+    def test_crm_summary_disposition_matches_the_reference_build(self):
+        self.assertFalse(REGISTRY.crm_in_this_build(), "this tree is expected to ship no framework.crm")
+        row = next(row for row in REGISTRY.generate()["phase_gates"] if row["name"] == "crm_summary")
+        self.assertEqual(row["status"], "not_applicable")
+        self.assertEqual(row["condition"], "CRM_IN_THIS_BUILD")
+
     def test_known_gaps_cover_the_registered_findings(self):
         data = REGISTRY.generate()
         ids = {gap["id"] for gap in data["known_gaps"]}

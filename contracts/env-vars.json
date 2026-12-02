@@ -4269,7 +4269,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/channels/python.go",
-            "line": 139,
+            "line": 142,
             "symbol": "resolveInterpreter",
             "parse": "string",
             "snippet": "if override := strings.TrimSpace(os.Getenv(\"HIVE_PYTHON\")); override != \"\" {",

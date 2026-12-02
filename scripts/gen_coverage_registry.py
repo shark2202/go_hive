@@ -11,9 +11,16 @@ not see:
   4. Python test volume per directory against Go tests / ``// Parity:`` refs.
 
 Every row carries an upstream anchor, a Go anchor (or empty), a status, an
-owner and notes.  A missing Go side is never silently skipped: it is a row
-with status ``missing``.  ``known_gaps`` records gaps found by human review
-with a status (open / in_fix / fixed) and a link to the lane / commit / test.
+owner and notes.  ``known_gaps`` records gaps found by human review with a
+status (open / in_fix / fixed) and a link to the lane / commit / test.
+
+Every tool in the Python queen phase lists must also appear in
+``PHASE_GATE_DISPOSITIONS`` with a reviewed category (ported / go_extension /
+not_applicable), source anchors that must resolve, and a proving test.  A new
+phase-list tool without a disposition, a stale disposition, or a broken
+anchor/test fails generation, so ``--check`` (wired into CI as
+``coverage-registry-check``) turns red instead of silently adding a
+``port_ungated`` row.
 
 Usage:
     python3 go_hive/scripts/gen_coverage_registry.py           # write JSON + Markdown
@@ -1354,6 +1361,581 @@ def build_event_rows(
 # Dimension C: phase-gated behaviours
 # ---------------------------------------------------------------------------
 
+PHASE_GATE_CATEGORIES = ("ported", "go_extension", "not_applicable", "product_decision")
+# Statuses that mean "detected, but not reviewed". A new Python phase-list name
+# produces one of these; generation fails until it gets a reviewed disposition.
+PHASE_GATE_UNREVIEWED = ("port_ungated", "builder_only", "prompt_only", "missing")
+
+_GO_PHASE_SURFACE = GO_INTERNAL / "server" / "phase_tool_surface.go"
+_GO_QUEEN_LIFECYCLE = GO_INTERNAL / "server" / "queen_lifecycle_tools.go"
+_GO_CHAT_TIERS = GO_INTERNAL / "server" / "chat_tool_tiers.go"
+_GO_TOOLCATALOG = GO_INTERNAL / "cli" / "toolcatalog" / "surface.go"
+_GO_PLAYBOOK = GO_INTERNAL / "colony" / "playbook_tools.go"
+_GO_TRACKER = GO_INTERNAL / "tracker" / "tools.go"
+_GO_QUEEN_MAIL = GO_INTERNAL / "cli" / "session_tools_queen_mail.go"
+
+
+def crm_in_this_build() -> bool:
+    """Mirror ``framework.config.CRM_IN_THIS_BUILD``.
+
+    Upstream resolves the flag with ``importlib.util.find_spec("framework.crm")``;
+    checking for the module path avoids importing the framework package (and its
+    runtime dependencies) just to freeze the registry.
+    """
+    crm = ROOT / "core" / "framework" / "crm"
+    return crm.is_dir() or (ROOT / "core" / "framework" / "crm.py").is_file()
+
+
+# Reviewed disposition of every tool in the two queen phase lists. Go does not
+# keep a literal ``_QUEEN_*_TOOLS`` pair; it models the phases as an eager
+# surface (the frozen 24-name first request), a colony-bound surface that makes
+# every non-MCP def eager, and two explicit gates:
+#
+#   * ``filterToolsForPhase``      — suggest_colony is independent-only
+#   * ``colonyBoundQueenTool`` /   — worker lifecycle names stay out of the
+#     ``toolsForTurn``               independent eager surface
+#
+# Everything else in the deferred layer is loadable in the independent phase by
+# design (``docs/tool-flat-surface.md`` §3: the wider Go lazy layer). Those rows
+# are registered as ``go_extension`` rather than pretending they have an
+# upstream-equivalent phase list. Each entry must resolve its source anchors and
+# its proving test; generation fails on an unreviewed phase tool, a stale entry,
+# or a broken anchor/test.
+PHASE_GATE_DISPOSITIONS: tuple[dict[str, Any], ...] = (
+    {
+        "tool": "suggest_colony",
+        "category": "ported",
+        "phases": ["independent"],
+        "rationale": (
+            "Go carries the independent-only synthetic in filterToolsForPhase: the colony-phase "
+            "surface drops it and an independent turn re-adds the builder."
+        ),
+        "anchors": (
+            (_GO_PHASE_SURFACE, "if def.Name == agentloop.SuggestColonyToolName && colonyPhase {", "independent-only gate"),
+            (_GO_PHASE_SURFACE, "if !colonyPhase {", "independent re-add"),
+        ),
+        "tests": ("go:TestToolsForTurnAdvertisesSuggestColonyOnlyInIndependentPhase",),
+    },
+    {
+        "tool": "search_tools",
+        "category": "ported",
+        "phases": ["colony", "independent"],
+        "rationale": "Both phases list it and Go keeps it in the frozen always-on order; the colony-bound surface is eager as well.",
+        "anchors": (
+            (_GO_TOOLCATALOG, '"search_tools",', "always-on order"),
+            (_GO_CHAT_TIERS, "if !lazy || bound {", "colony phase eager"),
+        ),
+        "tests": (
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+            "go:TestChatToolTierColonyBindingRestoresEagerSurface",
+        ),
+    },
+    {
+        "tool": "write_skill",
+        "category": "ported",
+        "phases": ["colony", "independent"],
+        "rationale": "Both phases list it and Go keeps it in the frozen always-on order; the colony-bound surface is eager as well.",
+        "anchors": (
+            (_GO_TOOLCATALOG, '"write_skill",', "always-on order"),
+            (_GO_CHAT_TIERS, "if !lazy || bound {", "colony phase eager"),
+        ),
+        "tests": (
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+            "go:TestChatToolTierColonyBindingRestoresEagerSurface",
+        ),
+    },
+    {
+        "tool": "task_create",
+        "category": "ported",
+        "phases": ["colony", "independent"],
+        "rationale": "Both phases list it and Go keeps it in the frozen always-on order; the colony-bound surface is eager as well.",
+        "anchors": (
+            (_GO_TOOLCATALOG, '"task_create",', "always-on order"),
+            (_GO_CHAT_TIERS, "if !lazy || bound {", "colony phase eager"),
+        ),
+        "tests": (
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+            "go:TestChatToolTierColonyBindingRestoresEagerSurface",
+        ),
+    },
+    {
+        "tool": "task_update",
+        "category": "ported",
+        "phases": ["colony", "independent"],
+        "rationale": "Both phases list it and Go keeps it in the frozen always-on order; the colony-bound surface is eager as well.",
+        "anchors": (
+            (_GO_TOOLCATALOG, '"task_update",', "always-on order"),
+            (_GO_CHAT_TIERS, "if !lazy || bound {", "colony phase eager"),
+        ),
+        "tests": (
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+            "go:TestChatToolTierColonyBindingRestoresEagerSurface",
+        ),
+    },
+    {
+        "tool": "task_list",
+        "category": "ported",
+        "phases": ["colony", "independent"],
+        "rationale": "Both phases list it and Go keeps it in the frozen always-on order; the colony-bound surface is eager as well.",
+        "anchors": (
+            (_GO_TOOLCATALOG, '"task_list",', "always-on order"),
+            (_GO_CHAT_TIERS, "if !lazy || bound {", "colony phase eager"),
+        ),
+        "tests": (
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+            "go:TestChatToolTierColonyBindingRestoresEagerSurface",
+        ),
+    },
+    {
+        "tool": "task_get",
+        "category": "ported",
+        "phases": ["colony", "independent"],
+        "rationale": "Both phases list it and Go keeps it in the frozen always-on order; the colony-bound surface is eager as well.",
+        "anchors": (
+            (_GO_TOOLCATALOG, '"task_get",', "always-on order"),
+            (_GO_CHAT_TIERS, "if !lazy || bound {", "colony phase eager"),
+        ),
+        "tests": (
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+            "go:TestChatToolTierColonyBindingRestoresEagerSurface",
+        ),
+    },
+    {
+        "tool": "run_worker",
+        "category": "go_extension",
+        "phases": ["colony"],
+        "rationale": (
+            "Python omits it from the independent phase. Go keeps it out of the independent eager "
+            "surface (toolsForTurn), then the wider lazy layer leaves it loadable through search_tools "
+            "and the colony binding makes it eager — a documented Go extension, tested both ways."
+        ),
+        "anchors": (
+            (_GO_PHASE_SURFACE, "if def.Name == colony.RunWorkerToolName || colonyBoundQueenTool(def.Name) {", "colony-bound eager filter"),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestChatRuntimeHidesRunWorkerWithoutColony",
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+        ),
+    },
+    {
+        "tool": "get_worker_status",
+        "category": "go_extension",
+        "phases": ["colony"],
+        "rationale": (
+            "Python omits it from the independent phase. Go keeps the worker-lifecycle def out of the "
+            "independent eager surface (colonyBoundQueenTool), while the wider lazy layer leaves it "
+            "loadable through search_tools; the colony binding makes it eager."
+        ),
+        "anchors": (
+            (
+                _GO_QUEEN_LIFECYCLE,
+                "case QueenGetWorkerStatusToolName, QueenInjectMessageToolName, QueenStopWorkerToolName,",
+                "colony-bound eager gate",
+            ),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestChatRuntimeHidesColonyLifecycleToolsWithoutColony",
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+        ),
+    },
+    {
+        "tool": "inject_message",
+        "category": "go_extension",
+        "phases": ["colony"],
+        "rationale": (
+            "Python omits it from the independent phase. Go keeps the worker-lifecycle def out of the "
+            "independent eager surface (colonyBoundQueenTool), while the wider lazy layer leaves it "
+            "loadable through search_tools; the colony binding makes it eager."
+        ),
+        "anchors": (
+            (
+                _GO_QUEEN_LIFECYCLE,
+                "case QueenGetWorkerStatusToolName, QueenInjectMessageToolName, QueenStopWorkerToolName,",
+                "colony-bound eager gate",
+            ),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestChatRuntimeHidesColonyLifecycleToolsWithoutColony",
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+        ),
+    },
+    {
+        "tool": "stop_worker",
+        "category": "go_extension",
+        "phases": ["colony"],
+        "rationale": (
+            "Python omits it from the independent phase. Go keeps the worker-lifecycle def out of the "
+            "independent eager surface (colonyBoundQueenTool), while the wider lazy layer leaves it "
+            "loadable through search_tools; the colony binding makes it eager."
+        ),
+        "anchors": (
+            (
+                _GO_QUEEN_LIFECYCLE,
+                "case QueenGetWorkerStatusToolName, QueenInjectMessageToolName, QueenStopWorkerToolName,",
+                "colony-bound eager gate",
+            ),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestChatRuntimeHidesColonyLifecycleToolsWithoutColony",
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+        ),
+    },
+    {
+        "tool": "run_playbook",
+        "category": "go_extension",
+        "phases": ["colony"],
+        "rationale": (
+            "Python omits it from the independent phase; Go advertises the colony/playbook names only "
+            "on the colony-bound eager surface but keeps them loadable through search_tools (documented "
+            "wider lazy layer). The run path still returns the actionable no-colony error."
+        ),
+        "anchors": (
+            (_GO_PLAYBOOK, "Name:        RunPlaybookToolName,", "tool definition"),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+            "go:TestSearchableManifestFilterKeepsDeferredToolsLoadable",
+        ),
+    },
+    {
+        "tool": "get_playbook_status",
+        "category": "go_extension",
+        "phases": ["colony"],
+        "rationale": (
+            "Python omits it from the independent phase; Go advertises the colony/playbook names only "
+            "on the colony-bound eager surface but keeps them loadable through search_tools (documented "
+            "wider lazy layer)."
+        ),
+        "anchors": (
+            (_GO_PLAYBOOK, "Name: GetPlaybookStatusToolName,", "tool definition"),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+            "go:TestChatToolTierColonyBindingRestoresEagerSurface",
+        ),
+    },
+    {
+        "tool": "stop_playbook",
+        "category": "go_extension",
+        "phases": ["colony"],
+        "rationale": (
+            "Python omits it from the independent phase; Go advertises the colony/playbook names only "
+            "on the colony-bound eager surface but keeps them loadable through search_tools (documented "
+            "wider lazy layer)."
+        ),
+        "anchors": (
+            (_GO_PLAYBOOK, "Name: StopPlaybookToolName,", "tool definition"),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+            "go:TestChatToolTierColonyBindingRestoresEagerSurface",
+        ),
+    },
+    {
+        "tool": "list_playbook_runs",
+        "category": "go_extension",
+        "phases": ["colony"],
+        "rationale": (
+            "Python omits it from the independent phase; Go advertises the colony/playbook names only "
+            "on the colony-bound eager surface but keeps them loadable through search_tools (documented "
+            "wider lazy layer)."
+        ),
+        "anchors": (
+            (_GO_PLAYBOOK, "Name: ListPlaybookRunsToolName,", "tool definition"),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+            "go:TestChatToolTierColonyBindingRestoresEagerSurface",
+        ),
+    },
+    {
+        "tool": "set_trigger",
+        "category": "go_extension",
+        "phases": ["colony"],
+        "rationale": (
+            "Python omits it from the independent phase. Go deliberately keeps trigger control visible "
+            "without a colony (the tool is a session-scoped scheduler, not a worker action); the eager "
+            "surface is still phase-shaped and the colony binding changes nothing for this name."
+        ),
+        "anchors": (
+            (_GO_QUEEN_LIFECYCLE, 'QueenSetTriggerToolName = "set_trigger"', "tool definition"),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestChatRuntimeHidesColonyLifecycleToolsWithoutColony",
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+        ),
+    },
+    {
+        "tool": "remove_trigger",
+        "category": "go_extension",
+        "phases": ["colony"],
+        "rationale": (
+            "Python omits it from the independent phase. Go deliberately keeps trigger control visible "
+            "without a colony (the tool is a session-scoped scheduler, not a worker action); the eager "
+            "surface is still phase-shaped and the colony binding changes nothing for this name."
+        ),
+        "anchors": (
+            (_GO_QUEEN_LIFECYCLE, 'QueenRemoveTriggerToolName = "remove_trigger"', "tool definition"),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestChatRuntimeHidesColonyLifecycleToolsWithoutColony",
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+        ),
+    },
+    {
+        "tool": "list_triggers",
+        "category": "go_extension",
+        "phases": ["colony"],
+        "rationale": (
+            "Python omits it from the independent phase. Go deliberately keeps trigger control visible "
+            "without a colony (the tool is a session-scoped scheduler, not a worker action); the eager "
+            "surface is still phase-shaped and the colony binding changes nothing for this name."
+        ),
+        "anchors": (
+            (_GO_QUEEN_LIFECYCLE, 'QueenListTriggersToolName = "list_triggers"', "tool definition"),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestChatRuntimeHidesColonyLifecycleToolsWithoutColony",
+            "go:TestLazyChatFirstRequestAdvertisesPythonEagerOrder",
+        ),
+    },
+    {
+        "tool": "tracker_sql",
+        "category": "go_extension",
+        "phases": ["colony"],
+        "rationale": (
+            "Python omits it from the independent phase; Go's flat directory layer keeps the tracker "
+            "tools loadable in any phase (the colony binding does not remove them). Execution still "
+            "returns the tracker's no-colony error when no colony is bound."
+        ),
+        "anchors": (
+            (_GO_TRACKER, 'Name:        "tracker_sql",', "tool definition"),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestSearchableManifestFilterKeepsDeferredToolsLoadable",
+            "go:TestChatToolTierColonyBindingRestoresEagerSurface",
+        ),
+    },
+    {
+        "tool": "tracker_register_writable",
+        "category": "go_extension",
+        "phases": ["colony"],
+        "rationale": (
+            "Python omits it from the independent phase; Go's flat directory layer keeps the tracker "
+            "tools loadable in any phase (the colony binding does not remove them). Execution still "
+            "returns the tracker's no-colony error when no colony is bound."
+        ),
+        "anchors": (
+            (_GO_TRACKER, 'Name:        "tracker_register_writable",', "tool definition"),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestSearchableManifestFilterKeepsDeferredToolsLoadable",
+            "go:TestChatToolTierColonyBindingRestoresEagerSurface",
+        ),
+    },
+    {
+        "tool": "tracker_upsert",
+        "category": "go_extension",
+        "phases": ["colony"],
+        "rationale": (
+            "Python omits it from the independent phase; Go's flat directory layer keeps the tracker "
+            "tools loadable in any phase (the colony binding does not remove them). Execution still "
+            "returns the tracker's no-colony error when no colony is bound."
+        ),
+        "anchors": (
+            (_GO_TRACKER, 'Name:        "tracker_upsert",', "tool definition"),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestSearchableManifestFilterKeepsDeferredToolsLoadable",
+            "go:TestChatToolTierColonyBindingRestoresEagerSurface",
+        ),
+    },
+    {
+        "tool": "tracker_query",
+        "category": "go_extension",
+        "phases": ["colony"],
+        "rationale": (
+            "Python omits it from the independent phase; Go's flat directory layer keeps the tracker "
+            "tools loadable in any phase (the colony binding does not remove them). Execution still "
+            "returns the tracker's no-colony error when no colony is bound."
+        ),
+        "anchors": (
+            (_GO_TRACKER, 'Name:        "tracker_query",', "tool definition"),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestSearchableManifestFilterKeepsDeferredToolsLoadable",
+            "go:TestChatToolTierColonyBindingRestoresEagerSurface",
+        ),
+    },
+    {
+        "tool": "list_queens",
+        "category": "go_extension",
+        "phases": ["colony", "independent"],
+        "rationale": (
+            "Both upstream phases list it and Go registers it on the queen's session catalogue only "
+            "(never a worker surface). The one presentation difference is the Go lazy first-request "
+            "projection: outside the frozen always-on 24 it reaches the model through search_tools "
+            "until loaded, then becomes eager like every other loaded lifecycle tool."
+        ),
+        "anchors": (
+            (_GO_QUEEN_MAIL, "enableQueenMail registers list_queens/message_queen on this session's", "session catalogue registration"),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestQueenMailToolsAreTheQueensAlone",
+            "py:core/framework/server/tests/test_queen_mail.py::test_the_tools_are_the_queens_alone_in_every_phase",
+        ),
+    },
+    {
+        "tool": "message_queen",
+        "category": "go_extension",
+        "phases": ["colony", "independent"],
+        "rationale": (
+            "Both upstream phases list it and Go registers it on the queen's session catalogue only "
+            "(never a worker surface). The one presentation difference is the Go lazy first-request "
+            "projection: outside the frozen always-on 24 it reaches the model through search_tools "
+            "until loaded, then becomes eager like every other loaded lifecycle tool."
+        ),
+        "anchors": (
+            (_GO_QUEEN_MAIL, "enableQueenMail registers list_queens/message_queen on this session's", "session catalogue registration"),
+            (_GO_CHAT_TIERS, "The Go deferred layer is wider on purpose — everything the", "wider lazy layer"),
+        ),
+        "tests": (
+            "go:TestQueenMailToolsAreTheQueensAlone",
+            "py:core/framework/server/tests/test_queen_mail.py::test_the_tools_are_the_queens_alone_in_every_phase",
+        ),
+    },
+    {
+        "tool": "crm_summary",
+        "category": "not_applicable",
+        "condition": "CRM_IN_THIS_BUILD",
+        "phases": ["colony", "independent"],
+        "rationale": (
+            "Python appends crm_summary to both phase lists only when framework.crm is importable. "
+            "This tree does not ship it, so the append never executes and the reference queen cannot "
+            "call the tool; Go has no CRM build either. The disposition goes stale (generation fails) "
+            "if core/framework/crm appears."
+        ),
+        "anchors": (
+            (PY_QUEEN_NODES, "if CRM_IN_THIS_BUILD:", "conditional phase append"),
+            (
+                ROOT / "core" / "framework" / "config.py",
+                'CRM_IN_THIS_BUILD: bool = importlib.util.find_spec("framework.crm") is not None',
+                "build flag",
+            ),
+            (ROOT / "go_hive" / "hive_docs" / "11-server-api-frontend.md", "crm_summary", "Go CRM-off build"),
+        ),
+        "tests": (
+            "py:core/tests/test_queen_prompt_crm_gate.py::test_this_build_has_no_crm",
+            "py:core/tests/test_queen_prompt_crm_gate.py::test_queen_prompts_skip_the_crm_without_it",
+        ),
+    },
+)
+
+_PHASE_GATE_INDEX: dict[str, dict[str, Any]] | None = None
+
+
+def _find_go_test(name: str) -> Path:
+    needle = f"func {name}("
+    for path in iter_files(GO, "*_test.go"):
+        if needle in read_text(path):
+            return path
+    raise SystemExit(f"coverage-registry: phase-gate test {name!r} not found in {rel(GO)}")
+
+
+def _resolve_phase_gate_test(spec: str) -> str:
+    """Resolve ``go:TestName`` or ``py:path::test_name`` to an evidence anchor."""
+    if spec.startswith("go:"):
+        name = spec[len("go:") :].strip()
+        path = _find_go_test(name)
+        return anchor(path, find_line(path, f"func {name}("), "test")
+    if spec.startswith("py:"):
+        rel_path, _, name = spec[len("py:") :].partition("::")
+        if not rel_path or not name:
+            raise SystemExit(f"coverage-registry: malformed phase-gate test spec {spec!r}")
+        path = ROOT / rel_path
+        line = find_line(path, f"def {name}(")
+        return anchor(path, line, "test")
+    raise SystemExit(f"coverage-registry: phase-gate test spec {spec!r} must start with go: or py:")
+
+
+def _build_phase_gate_index(entries: Iterable[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    index: dict[str, dict[str, Any]] = {}
+    for entry in entries:
+        tool = entry["tool"]
+        if tool in index:
+            raise SystemExit(f"coverage-registry: duplicate phase-gate disposition for {tool!r}")
+        category = entry["category"]
+        if category not in PHASE_GATE_CATEGORIES:
+            raise SystemExit(f"coverage-registry: unknown phase-gate category {category!r} for {tool!r}")
+        phases = list(entry.get("phases") or [])
+        if not phases:
+            raise SystemExit(f"coverage-registry: phase-gate disposition for {tool!r} has no phases")
+        condition = str(entry.get("condition") or "")
+        if condition not in {"", "CRM_IN_THIS_BUILD"}:
+            raise SystemExit(f"coverage-registry: unknown phase-gate condition {condition!r} for {tool!r}")
+        if category == "not_applicable" and not condition:
+            raise SystemExit(f"coverage-registry: not_applicable disposition for {tool!r} needs a condition")
+        if condition == "CRM_IN_THIS_BUILD" and crm_in_this_build():
+            raise SystemExit(
+                "coverage-registry: stale phase-gate disposition for crm_summary: this build ships "
+                "core/framework/crm, so its both-phase append is live and needs a Go gate review"
+            )
+        anchors = [
+            anchor(path, find_line(path, needle), label)
+            for path, needle, label in entry.get("anchors", ())
+        ]
+        if not anchors:
+            raise SystemExit(f"coverage-registry: phase-gate disposition for {tool!r} has no evidence anchor")
+        tests = [_resolve_phase_gate_test(spec) for spec in entry.get("tests", ())]
+        if not tests:
+            raise SystemExit(f"coverage-registry: phase-gate disposition for {tool!r} has no proving test")
+        index[tool] = {
+            "category": category,
+            "phases": phases,
+            "condition": condition,
+            "evidence": "; ".join(anchors),
+            "tests": "; ".join(tests),
+            "rationale": entry["rationale"],
+        }
+    return index
+
+
+def phase_gate_disposition_index(
+    entries: Iterable[dict[str, Any]] | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Return tool -> reviewed disposition, resolving anchors and tests."""
+    if entries is not None:
+        return _build_phase_gate_index(entries)
+    global _PHASE_GATE_INDEX
+    if _PHASE_GATE_INDEX is None:
+        _PHASE_GATE_INDEX = _build_phase_gate_index(PHASE_GATE_DISPOSITIONS)
+    return _PHASE_GATE_INDEX
+
+
+def phase_gate_gate(rows: Iterable[dict[str, Any]]) -> list[str]:
+    """Rows that still need a closed disposition; an unregistered tool fails CI."""
+    return [
+        row["id"]
+        for row in rows
+        if row.get("status") in PHASE_GATE_UNREVIEWED or row.get("status") == "product_decision"
+    ]
+
 
 def parse_phase_tool_lists() -> tuple[dict[str, list[int]], list[tuple[str, int]]]:
     """Return name -> [line numbers], plus conditional appends as (phase, line)."""
@@ -1385,16 +1967,6 @@ def parse_phase_tool_lists() -> tuple[dict[str, list[int]], list[tuple[str, int]
     return names, appends
 
 
-def phase_status(kinds: set[str]) -> str:
-    if "dispatch" in kinds or "tool_def" in kinds:
-        return "port_ungated"
-    if "builder" in kinds or "registration" in kinds:
-        return "builder_only"
-    if "prompt" in kinds:
-        return "prompt_only"
-    return "missing"
-
-
 def build_phase_rows(
     phase_names: dict[str, list[int]],
     go_files: list[Path],
@@ -1402,9 +1974,17 @@ def build_phase_rows(
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     text_lines = count_lines(read_text(PY_QUEEN_NODES))
+    dispositions = phase_gate_disposition_index()
+    stale = sorted(set(dispositions) - set(phase_names))
+    if stale:
+        raise SystemExit(
+            "coverage-registry: phase-gate disposition(s) with no matching Python phase tool: "
+            + ", ".join(stale)
+        )
     for name, line_numbers in sorted(phase_names.items()):
         # Phase membership is decided by the list section each hit falls in.
         phases: list[str] = []
+        conditional = False
         for line_no in line_numbers:
             # Find the nearest preceding list declaration.
             preceding = text_lines[: line_no - 1]
@@ -1418,6 +1998,7 @@ def build_phase_rows(
             )
             # Conditional appends are outside either block; they belong to both.
             if ".append(" in text_lines[line_no - 1]:
+                conditional = True
                 phases.extend(["independent", "colony"])
                 continue
             if last_independent > last_colony:
@@ -1428,30 +2009,44 @@ def build_phase_rows(
                 phases.extend(["independent", "colony"])
         phases = sorted(set(phases))
 
+        disposition = dispositions.get(name)
+        if disposition is None:
+            raise SystemExit(
+                f"coverage-registry: phase tool {name!r} has no reviewed disposition; add one to "
+                "PHASE_GATE_DISPOSITIONS (ported / go_extension / not_applicable) with source "
+                "anchors and a resolving test"
+            )
+        if sorted(disposition["phases"]) != phases:
+            raise SystemExit(
+                f"coverage-registry: phase-gate disposition for {name!r} says phases "
+                f"{disposition['phases']}, but the Python lists say {phases}"
+            )
+        if disposition["condition"] == "CRM_IN_THIS_BUILD" and not conditional:
+            raise SystemExit(
+                f"coverage-registry: phase-gate disposition for {name!r} conditions on "
+                "CRM_IN_THIS_BUILD, but the Python phase lists append it unconditionally"
+            )
+
         evidence = scan_go_name(name, go_files, constants)
-        kinds = {item["kind"] for item in evidence}
-        status = phase_status(kinds)
         priority = {"dispatch": 0, "tool_def": 1, "builder": 2, "registration": 3, "prompt": 4}
         ordered = sorted(
             evidence,
             key=lambda item: (priority.get(item["kind"], 9), item["path"], item["line"]),
         )
-        go_anchor = "; ".join(anchor(ROOT / item["path"], item["line"], item["kind"]) for item in ordered[:4])
-        notes = f"Python phases: {', '.join(phases) or 'conditional'}"
-        if status == "port_ungated":
-            notes += "; Go tool exists but has no explicit phase-list gate"
-        elif status == "builder_only":
-            notes += "; Go has only a builder/registration surface"
-        elif status == "prompt_only":
-            notes += "; Go prompt only"
+        tool_anchor = "; ".join(anchor(ROOT / item["path"], item["line"], item["kind"]) for item in ordered[:4])
+        notes = f"Python phases: {', '.join(phases) or 'conditional'}; {disposition['rationale']}"
         rows.append(
             {
                 "id": f"phase_tool:{name}",
                 "name": name,
                 "phases": phases,
                 "upstream_anchor": "; ".join(anchor(PY_QUEEN_NODES, line, "phase list") for line in line_numbers),
-                "go_anchor": go_anchor,
-                "status": status,
+                "go_anchor": disposition["evidence"],
+                "tool_anchor": tool_anchor,
+                "status": disposition["category"],
+                "disposition": disposition["category"],
+                "condition": disposition["condition"],
+                "tests": disposition["tests"],
                 "owner": "queen",
                 "notes": notes,
             }
@@ -1534,6 +2129,11 @@ def build_phase_rows(
 
     summary = {
         "phase_tools": len(rows),
+        "ported": sum(1 for row in rows if row["status"] == "ported"),
+        "go_extension": sum(1 for row in rows if row["status"] == "go_extension"),
+        "not_applicable": sum(1 for row in rows if row["status"] == "not_applicable"),
+        "product_decision": sum(1 for row in rows if row["status"] == "product_decision"),
+        "unregistered": sum(1 for row in rows if row["status"] in PHASE_GATE_UNREVIEWED),
         "port_ungated": sum(1 for row in rows if row["status"] == "port_ungated"),
         "builder_only": sum(1 for row in rows if row["status"] == "builder_only"),
         "prompt_only": sum(1 for row in rows if row["status"] == "prompt_only"),
@@ -1541,6 +2141,7 @@ def build_phase_rows(
         "pivot_ported": sum(1 for row in pivot_rows if row["status"] == "ported"),
         "pivot_missing": sum(1 for row in pivot_rows if row["status"] == "missing"),
         "explicit_phase_lists_in_go": False,
+        "gate_model": "eager-tier+colony-binding",
     }
     return rows, pivot_rows + prompt_rows, summary
 
@@ -2001,6 +2602,12 @@ def generate() -> dict[str, Any]:
 
     phase_names, _ = parse_phase_tool_lists()
     phase_rows, phase_extra_rows, phase_summary = build_phase_rows(phase_names, go_tool_files, go_constants)
+    blocked = phase_gate_gate(phase_rows)
+    if blocked:
+        raise SystemExit(
+            "coverage-registry: phase tool(s) without a closed disposition (add one to "
+            "PHASE_GATE_DISPOSITIONS): " + ", ".join(blocked)
+        )
 
     test_rows, test_summary = build_test_rows()
     gaps = build_known_gaps()
@@ -2103,11 +2710,14 @@ def render_markdown(data: dict[str, Any]) -> str:
     ph = summary["phase_gates"]
     out.append(
         f"- Phase gates: **{ph['phase_tools']}** phase tools — "
-        f"{ph['port_ungated']} port_ungated, {ph['builder_only']} builder_only, "
-        f"{ph['prompt_only']} prompt_only, {ph['missing']} missing; pivot rows "
-        f"{ph['pivot_ported']} ported / {ph['pivot_missing']} missing. Go has no "
-        "explicit `_QUEEN_*_TOOLS` equivalent, so phase membership itself is not "
-        "machine-verifiable."
+        f"{ph['ported']} ported, {ph['go_extension']} go_extension, "
+        f"{ph['not_applicable']} not_applicable, {ph['product_decision']} product_decision, "
+        f"{ph['unregistered']} unregistered ({ph['port_ungated']} port_ungated / "
+        f"{ph['missing']} missing); pivot rows {ph['pivot_ported']} ported / "
+        f"{ph['pivot_missing']} missing. Go has no literal `_QUEEN_*_TOOLS` pair; every "
+        "phase tool carries a reviewed disposition (`ported` / `go_extension` / "
+        "`not_applicable`) with source anchors and a resolving test, and generation "
+        "fails when a new Python phase-list tool has none."
     )
     tm = summary["test_mapping"]
     out.append(
@@ -2211,7 +2821,7 @@ def render_markdown(data: dict[str, Any]) -> str:
 
     table(
         "Phase-gated behaviours",
-        ["ID", "Phases", "Upstream anchor", "Go anchor", "Status", "Notes"],
+        ["ID", "Phases", "Upstream anchor", "Go anchor", "Status", "Tests", "Notes"],
         [
             [
                 row["id"],
@@ -2219,6 +2829,7 @@ def render_markdown(data: dict[str, Any]) -> str:
                 row["upstream_anchor"],
                 row["go_anchor"] or "—",
                 row["status"],
+                row.get("tests") or "—",
                 row["notes"],
             ]
             for row in data["phase_gates"]
@@ -2274,7 +2885,11 @@ def render_markdown(data: dict[str, Any]) -> str:
         "applies to `frontend_gap_category`: `frontend_noop` is only accepted for "
         "an event the default session SSE feed never delivers, `out_of_scope` "
         "requires that Go has no emitter, and anything else counts as a product "
-        "frontend gap."
+        "frontend gap. Phase rows are different: every Python phase-list tool must "
+        "carry a reviewed `disposition` (`ported` / `go_extension` / "
+        "`not_applicable`) with resolving source anchors and a proving test; an "
+        "unreviewed tool fails generation instead of being recorded as "
+        "`port_ungated`."
     )
     out.append("")
     return "\n".join(out)

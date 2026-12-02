@@ -44,6 +44,11 @@ type HostOptions struct {
 	MaxFrameBytes int
 	QueueSize     int
 	Logf          func(format string, args ...any)
+	// DiscoverEntryPoints lists installed hive.channels entry points for an
+	// interpreter/python_path/env triple. Nil uses DiscoverEntryPoints (the
+	// embedded bridge); tests inject it so a section-only configuration does
+	// not need a real interpreter.
+	DiscoverEntryPoints func(ctx context.Context, interpreter, pythonPath, env []string) ([]EntryPointInfo, error)
 }
 
 type channelRuntime struct {
@@ -72,6 +77,9 @@ type Host struct {
 	subs    map[string]*subscription
 	nextSub int64
 	wg      sync.WaitGroup
+	// discover resolves a section name to an installed hive.channels entry
+	// point when a section names neither command nor entry_point.
+	discover *entryPointDiscovery
 
 	// bridgeMu guards the embedded Python bridge file, written lazily on the
 	// first entry_point channel and removed by Stop.
@@ -103,11 +111,16 @@ func NewHost(options HostOptions) *Host {
 	if options.Logf == nil {
 		options.Logf = log.Printf
 	}
+	discover := options.DiscoverEntryPoints
+	if discover == nil {
+		discover = DiscoverEntryPoints
+	}
 	return &Host{
-		options: options,
-		running: map[string]*channelRuntime{},
-		states:  map[string]map[string]any{},
-		subs:    map[string]*subscription{},
+		options:  options,
+		running:  map[string]*channelRuntime{},
+		states:   map[string]map[string]any{},
+		subs:     map[string]*subscription{},
+		discover: newEntryPointDiscovery(discover),
 	}
 }
 
@@ -145,15 +158,31 @@ func (h *Host) startOne(ctx context.Context, plugin PluginConfig) {
 		h.failStart(plugin.Name, plugin.ConfigError)
 		return
 	}
+	if plugin.EntryPoint == "" && len(plugin.Command) == 0 {
+		// Upstream binds the entry point by configuration section name. Resolve
+		// that name in the section's interpreter environment before deciding the
+		// channel has no runtime. The scan is lazy and cached, so command-only
+		// configurations never start Python.
+		discoverCtx, cancel := context.WithTimeout(ctx, h.options.HandshakeTimeout)
+		installed, discoverErr := h.discover.installed(discoverCtx, plugin.Interpreter, plugin.PythonPath, plugin.Env)
+		cancel()
+		if discoverErr != nil {
+			h.failStart(plugin.Name, "entry point discovery failed: "+discoverErr.Error()+"; "+missingRuntimeHint(plugin.Name))
+			return
+		}
+		if !installed[plugin.Name] {
+			h.failStart(plugin.Name, missingRuntimeHint(plugin.Name))
+			return
+		}
+		plugin.EntryPoint = plugin.Name
+	}
 	argv, env, launchErr := h.launch(plugin)
 	if launchErr != nil {
 		h.failStart(plugin.Name, launchErr.Error())
 		return
 	}
 	if len(argv) == 0 {
-		h.failStart(plugin.Name, "no command or entry_point configured (set channels."+plugin.Name+
-			".command for a Go stdio plugin, or channels."+plugin.Name+
-			".entry_point for a Python hive.channels plugin)")
+		h.failStart(plugin.Name, missingRuntimeHint(plugin.Name))
 		return
 	}
 	if h.options.BackendFor == nil {
@@ -254,6 +283,17 @@ func (h *Host) abortStart(name string, process *pluginProcess, message string) {
 func (h *Host) failStart(name, message string) {
 	h.setState(name, map[string]any{"state": "failed", "error": message})
 	h.options.Logf("channel %q failed to start: %s", name, message)
+}
+
+// missingRuntimeHint names every way an enabled section can acquire a runtime.
+// It starts with the historical phrase so callers that matched it keep working,
+// and states the discovery miss explicitly instead of implying the section was
+// malformed.
+func missingRuntimeHint(name string) string {
+	return "no command or entry_point configured and no installed hive.channels entry point named \"" +
+		name + "\" (set channels." + name + ".command for a Go stdio plugin, channels." + name +
+		".entry_point for a Python hive.channels plugin, or install a hive.channels package whose entry-point name is \"" +
+		name + "\")"
 }
 
 func (h *Host) setState(name string, state map[string]any) {

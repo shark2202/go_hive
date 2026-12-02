@@ -10,7 +10,7 @@
       "go_hive/contracts/invariants.json"
     ],
     "note": "coverage-registry.json 生成于 2026-11-24，晚于此的实现文件（2026-11-25/26）未回写；事件分类已按当前源码重扫。",
-    "revision": "2026-12-02: env parsing re-audited by lane/env-parse (a8586cce8); current per-variable matrix and dispositions live in go_hive/docs/env-parse-differential-20261202.md. This file remains the 2026-11-29 baseline; its env verdicts are not the current status.",
+    "revision": "2026-12-02: env parsing re-audited by lane/env-parse (a8586cce8); current per-variable matrix and dispositions live in go_hive/docs/env-parse-differential-20261202.md. This file remains the 2026-11-29 baseline; its env verdicts are not the current status. 2026-12-02: CFG-005 auto-discovery is implemented by lane/channels; its row and matrix are updated here, other config verdicts remain the 2026-11-29 baseline, and the current disposition lives in go_hive/contracts/config-support-ledger.json.",
     "superseded_by": "go_hive/docs/env-parse-differential-20261202.md"
   },
   "execution_levels": {
@@ -510,17 +510,18 @@
       "group": "config",
       "subject": "channels.<name>.enabled",
       "classification": "go_partial",
-      "python": {"anchor": "core/framework/server/channels.py:501", "behavior": "按已安装 hive.channels entry point 名称发现；section 只需 enabled=true"},
-      "go": {"anchor": "go_hive/go-hive/internal/channels/config.go:72", "behavior": "只遍历 config 中显式 section；entry_point 必须写字段；无自动发现"},
+      "python": {"anchor": "core/framework/server/channels.py:504", "behavior": "遍历已安装 hive.channels entry point，按 entry-point 名绑定同名的 enabled section"},
+      "go": {"anchor": "go_hive/go-hive/internal/channels/host.go:161", "behavior": "enabled 且无 command/entry_point 时按 section 名惰性发现同名已安装 entry point（bridge --list，按 interpreter/python_path/env 缓存）；显式 entry_point 优先；command 为 Go 扩展"},
       "matrix": [
-        {"input": "enabled=true，装了同名 entry point，无 command/entry_point", "python": "running", "go": "failed：no command or entry_point", "verdict": "差异"},
-        {"input": "enabled=true + entry_point=name", "python": "running（字段被忽略，按 name 发现）", "go": "running（桥接）", "verdict": "可观察结果一致"},
-        {"input": "enabled=true + command", "python": "running（忽略 command）", "go": "running（stdio）", "verdict": "可观察结果可能不同"},
-        {"input": "未安装同名 entry point，enabled=true", "python": "不在列表中（无 off/failed 行）", "go": "failed", "verdict": "差异"}
+        {"input": "enabled=true，装了同名 entry point，无 command/entry_point", "python": "running", "go": "running（bridge 自动绑定）", "verdict": "一致"},
+        {"input": "enabled=true + entry_point=name", "python": "running（忽略字段，按 name 发现）", "go": "running（显式 entry_point 优先）", "verdict": "一致（两者为同一 name 时）"},
+        {"input": "enabled=true + command", "python": "running（忽略 command）", "go": "running（stdio；Go 扩展）", "verdict": "已登记扩展"},
+        {"input": "未安装同名 entry point，enabled=true", "python": "不在列表中（无 off/failed 行）", "go": "failed（loud failure；已登记扩展）", "verdict": "已登记差异"},
+        {"input": "已安装但无配置 section", "python": "off", "go": "不出现（configured-only states；已登记扩展）", "verdict": "已登记差异"}
       ],
-      "check": {"kind": "e2e", "command": "go test ./internal/channels ./internal/server -run Channel", "assert": "四种输入下 /api/channels 行状态"},
-      "acceptance": "实现按 section 名的隐式 entry point 发现，或登记为扩展并证明无用户依赖",
-      "notes": "config-keys.json 的 go_partial 判定仍成立"
+      "check": {"kind": "e2e", "command": "go test ./internal/channels -run 'Test(SectionOnly|ExplicitEntryPoint|Discovery)'", "assert": "同名自动绑定、显式优先、纯 command 不发现、逐通道发现错误不缓存"},
+      "acceptance": "自动发现语义对齐（lane/channels）；进程边界、loud failure 与 configured-only states 作为已登记扩展保留",
+      "notes": "自动发现已实现；config-keys.json 仍标 go_partial，残余为进程边界与 Go 扩展语义，disposition 见 contracts/config-support-ledger.json"
     },
     {
       "id": "CFG-006",

@@ -388,7 +388,7 @@
     {
       "path": "channels.<name>.enabled",
       "status": "partial",
-      "reason": "Go reads the section with upstream's shape and hosts channels as local subprocesses: a Go stdio plugin (command/args) or an installed Python hive.channels entry point named explicitly by entry_point and run through the embedded bridge. Upstream's automatic discovery by configuration section name is not implemented — an enabled section with neither command nor entry_point is reported failed instead of binding the installed same-name entry point. The process boundary also cannot reproduce the in-process ChannelHost object exactly: host calls are JSON round trips, subscribe/set_title refusals are logged instead of raised, discovery runs in the configured interpreter, and installed entry points without a config section are not listed as off; GET /api/channels reports running/off/failed.",
+      "reason": "Go reads the section with upstream's shape and, like upstream, binds an enabled section that names neither command nor entry_point to the installed hive.channels entry point whose name equals the section key: discovery runs lazily through the embedded bridge in the section's interpreter/python_path/env and is cached per that triple, so a command-only configuration never starts Python. A Go stdio command/args plugin and an explicit entry_point override are Go extensions. The process boundary still cannot reproduce the in-process ChannelHost object exactly: host calls are JSON round trips, subscribe/set_title refusals are logged instead of raised, and installed entry points without a configuration section are not listed as off (the state map stays configured-only). GET /api/channels reports running/off/failed.",
       "anchors": [
         {
           "file": "go_hive/go-hive/internal/server/channels_config.go",
@@ -401,6 +401,18 @@
         {
           "file": "go_hive/go-hive/internal/channels/host.go",
           "contains": "func NewHost("
+        },
+        {
+          "file": "go_hive/go-hive/internal/channels/host.go",
+          "contains": "plugin.EntryPoint = plugin.Name"
+        },
+        {
+          "file": "go_hive/go-hive/internal/channels/discovery.go",
+          "contains": "func (d *entryPointDiscovery) installed("
+        },
+        {
+          "file": "go_hive/go-hive/internal/channels/python.go",
+          "contains": "func DiscoverEntryPoints("
         }
       ],
       "tests": [
@@ -408,7 +420,17 @@
         "TestTheChannelsRouteKeepsTheUpstreamEmptyShape",
         "TestConfigWritesPreserveChannelsAndCreatedAt",
         "TestHostStartsAPluginAndReportsRunning",
-        "TestHostReportsEnabledWithoutCommandFailed"
+        "TestHostReportsEnabledWithoutCommandFailed",
+        "TestSectionOnlyChannelStartsTheInstalledEntryPoint",
+        "TestSectionOnlyDiscoveryHonorsSectionEnvironment",
+        "TestExplicitEntryPointSkipsDiscovery",
+        "TestSectionOnlyWithoutInstalledEntryPointFails",
+        "TestSectionOnlyDiscoveryErrorFailsTheChannel",
+        "TestDiscoveryErrorsArePerChannelAndNotCached",
+        "TestDiscoveryUsesTheSectionEnvironment",
+        "TestDiscoveryRunsOnlyWhenASectionNeedsIt",
+        "TestDiscoveryCacheKeyIncludesInterpreterPythonPathAndEnv",
+        "TestPythonBridgeLogsRefusedSynchronousCalls"
       ]
     },
     {

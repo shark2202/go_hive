@@ -208,19 +208,20 @@
 | CFG-002 | `mcp.namespace` | Go 扩展 | 默认空=裸名；非空前缀 | 空值路径与 Python 裸名逐字一致 |
 | CFG-003 | `mcp.timeout_seconds` | Go 扩展 | env > file > 240s | `TestMCPCallResultTimeoutPrecedence` |
 | CFG-004 | `mcp.servers` | Go 扩展 | list 或 map；同名覆盖；`enabled:false` 移除 | 两种形状 + 覆盖 + 移除 |
-| **CFG-005** | `channels.<name>.enabled` | **go_partial** | Python 按已安装 entry point 名自动发现；Go 必须显式 `entry_point` | 4 种输入下 `/api/channels` 行状态一致 |
+| **CFG-005** | `channels.<name>.enabled` | **go_partial（自动发现已实现）** | Python 按已安装 entry point 名自动发现；Go 在无 `command`/`entry_point` 时按 section 名惰性发现同名 entry point（bridge `--list`，按 interpreter/python_path/env 缓存），显式 `entry_point` 优先 | 同名自动绑定、显式优先、纯 command 不发现、发现错误逐通道不缓存 |
 | CFG-006 | `created_at` | 无缺口 | 安装器写、两侧运行时不读；Go 写配置时保留 | 已有 `TestConfigWritesPreserveChannelsAndCreatedAt` |
 
-### CFG-005 是唯一真实 config 缺口
+### CFG-005：自动发现已实现，残余差异已登记
 
 | 输入 | Python | Go |
 |---|---|---|
-| `enabled=true`，装了同名 entry point，无 command/entry_point | running | **failed: no command or entry_point** |
-| `enabled=true` + `entry_point=name` | running（字段被忽略，按 name 发现） | running（桥接） |
-| `enabled=true` + `command` | running（忽略 command） | running（stdio） |
-| 未安装同名 entry point，`enabled=true` | 不出现在列表 | failed |
+| `enabled=true`，装了同名 entry point，无 command/entry_point | running | running（bridge 自动绑定同名 entry point） |
+| `enabled=true` + `entry_point=name` | running（字段被忽略，按 name 发现） | running（显式 `entry_point` 优先） |
+| `enabled=true` + `command` | running（忽略 command） | running（stdio；Go 扩展） |
+| 未安装同名 entry point，`enabled=true` | 不出现在列表 | failed（loud failure；已登记扩展） |
+| 已安装但无配置 section | off | 不出现（configured-only states；已登记扩展） |
 
-决策：Go 增加“按 section 名隐式发现 entry point”，或登记为扩展并证明没有用户依赖。
+决策：已实现“按 section 名隐式发现 entry point”（lane/channels）；进程边界（JSON 往返、`subscribe`/`set_title` 拒绝记日志）、loud failure 与 configured-only states 作为已登记扩展保留，详见 `contracts/config-support-ledger.json`。
 
 ---
 
@@ -267,7 +268,7 @@ no_gap=6, out_of_scope=3, parse_differs=6, port_required=4
 ### 5.4 config 施工顺序
 
 1. CFG-001–004 作为 Go 扩展保留，补“默认值不改裸名路径”的回归。
-2. CFG-005 二选一：隐式 entry point 发现，或登记扩展。
+2. CFG-005 按 section 名隐式发现已实现；剩余进程边界/loud failure/configured-only states 保持登记扩展。
 3. CFG-006 从 `unread` 失败计数中移除，改标 `write_only`。
 
 ---
@@ -279,7 +280,7 @@ no_gap=6, out_of_scope=3, parse_differs=6, port_required=4
 | D1 | `HIVE_BRIDGE_PORT` 以 14829 还是 9229 为参考 | ENV-001 全部用例 |
 | D2 | `HIVE_DESKTOP_MODE` 是否复刻 Python truthiness | ENV-002 |
 | D3 | `HIVE_PAST_RECALL_TIMEOUT` 非法值：fail-fast 还是 fallback | ENV-006 |
-| D4 | `channels.<name>.enabled` 是否实现隐式 entry point 发现 | CFG-005 |
+| D4 | `channels.<name>.enabled` 隐式 entry point 发现 | 已实现（lane/channels）；残余进程边界差异登记为扩展 |
 | D5 | `missed_triggers` 是否算上游漏实现 | EVT-020 |
 
 未拍板前，对应用例保持 `decision`，不得写成 PASS。

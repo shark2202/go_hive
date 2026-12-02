@@ -1,9 +1,9 @@
 {
- "wave": 154,
- "at": "2026-12-02 02:16",
- "head": "300f61f37",
+ "wave": 155,
+ "at": "2026-12-02 09:20",
+ "head": "6230d3389",
  "ci": 0,
  "qc": -1,
  "publish": 0,
- "note": "full make ci RC=0 on integration/config-mcp 79d13e0d2 (main merge 300f61f37); 7068 tests all parity-annotated; compat 14/14 incl C14; config support-ledger tests + MCP kill-switch tests PASS; C12 242/21/10 residual31 true_gap0; consistency 322/34/0; C13/C14 PASS; arch-check PASS; QC pending; P1-CONFIG mcp.* registered go_extension, created_at unread"
+ "note": "full make ci RC=0 on integration/channels-phase 09a8a76f9 (main merge 6230d3389); 7078 tests all parity-annotated; compat 14/14 incl C14; coverage-registry 141 rows/11 known gaps, phase port_ungated=0 missing=0; C12 242/21/10 residual31 true_gap0; consistency 322/34/0; C13/C14 PASS; arch-check PASS; channels entry-point discovery + 17 phase go_extension dispositions; QC pending"
 }

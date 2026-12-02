@@ -14,8 +14,8 @@
       {
         "id": "artifact:package-parity",
         "path": "go_hive/docs/package-parity.json",
-        "sha256": "8ff86695ab615a3cb5dce27861c6585d8b0356074834c924cba86f46394373c6",
-        "bytes": 59045
+        "sha256": "ecb36c7d41a6a408ce710ba5bbbf175b60c9e6150cf2246ee8c53c9e96935143",
+        "bytes": 59031
       },
       {
         "id": "artifact:function-parity",
@@ -44,14 +44,14 @@
       {
         "id": "artifact:env-vars",
         "path": "go_hive/contracts/env-vars.json",
-        "sha256": "33134c262ac23ed122fee22e46aa1d3a3faf7275910d995f898fc64bc2020afa",
+        "sha256": "8657e40f76ffd7609ef01d9b0e75f7ad497282e719e8b6931fdc7ffb72092611",
         "bytes": 193341
       },
       {
         "id": "artifact:config-keys",
         "path": "go_hive/contracts/config-keys.json",
-        "sha256": "791dcdd223a3ab33bcb04f3d219240a8fe964be6b49e8a456186de189eba42e2",
-        "bytes": 151450
+        "sha256": "6d8229522237b5014ef6c9a4c8c05387f3d0f67d0d44d1c4c83ff8452e5a0d2d",
+        "bytes": 151713
       },
       {
         "id": "artifact:tool-definitions",
@@ -68,13 +68,13 @@
       {
         "id": "artifact:coverage-registry",
         "path": "go_hive/docs/coverage-registry.json",
-        "sha256": "ecdee1292433b8ac7e43b10e666f8e493e5b3f8e932140ce3dedbdc8d6e82ec8",
-        "bytes": 121561
+        "sha256": "0e8f37f2d22836d05baa0f93faec34649b541ba8f0ee138648c86ce6087d0d66",
+        "bytes": 135687
       },
       {
         "id": "artifact:integration-coverage",
         "path": "go_hive/docs/integration-coverage.json",
-        "sha256": "be0571f7e33ea47b482e4470a92942148ab6585c7613dc5f07e7ff5a93a843da",
+        "sha256": "8776879d186646427b9c4def9cf8bef72b1e20c0aad8f005e49a63665585a3ee",
         "bytes": 4230
       },
       {
@@ -102,8 +102,8 @@
     "go_packages": 60,
     "python_files": 351,
     "python_loc": 123363,
-    "go_files": 1085,
-    "go_loc": 296190,
+    "go_files": 1106,
+    "go_loc": 298260,
     "python_functions": 3501,
     "go_functions": 11175,
     "python_ast_matched": 2034,
@@ -117,14 +117,14 @@
       "ported": 242
     },
     "package_verdicts": {
-      "aligned": 1,
+      "aligned": 2,
       "dev_tool": 1,
       "missing": 1,
-      "partial_dim": 8,
+      "partial_dim": 12,
       "partial_gap": 0,
-      "partial_phase": 6,
+      "partial_phase": 0,
       "partial_registry": 1,
-      "struct_only": 6,
+      "struct_only": 7,
       "test_only": 1
     },
     "contracts": {
@@ -176,12 +176,18 @@
       "phase_gates": {
         "builder_only": 0,
         "explicit_phase_lists_in_go": false,
-        "missing": 1,
+        "gate_model": "eager-tier+colony-binding",
+        "go_extension": 17,
+        "missing": 0,
+        "not_applicable": 1,
         "phase_tools": 25,
         "pivot_missing": 0,
         "pivot_ported": 2,
-        "port_ungated": 24,
-        "prompt_only": 0
+        "port_ungated": 0,
+        "ported": 7,
+        "product_decision": 0,
+        "prompt_only": 0,
+        "unregistered": 0
       },
       "synthetic_dispatch": {
         "builder_only": 0,
@@ -191,11 +197,11 @@
       },
       "test_mapping": {
         "directories": 22,
-        "go_tests": 7060,
+        "go_tests": 7078,
         "go_tests_no_parity_ref": 11,
         "mapped": 11,
         "missing": 0,
-        "parity_refs": 7685,
+        "parity_refs": 7762,
         "python_tests": 6218
       }
     }
@@ -209,14 +215,14 @@
           "package": "internal/cli",
           "files": 86,
           "importers": 4,
-          "loc": 19181,
+          "loc": 19182,
           "parity_refs": 292
         },
         {
           "name": "hiveconf",
           "package": "internal/hiveconf",
           "files": 3,
-          "importers": 9,
+          "importers": 12,
           "loc": 958,
           "parity_refs": 14
         },
@@ -224,7 +230,7 @@
           "name": "pyenv",
           "package": "internal/pyenv",
           "files": 1,
-          "importers": 13,
+          "importers": 18,
           "loc": 256,
           "parity_refs": 3
         },
@@ -245,7 +251,7 @@
           "parity_refs": 22
         }
       ],
-      "verdict": "partial_phase",
+      "verdict": "partial_dim",
       "basis": "config.py→hiveconf/pyenv/envcontract；cli.py→cli；rate_limiter.py→ratelimit；__init__ 的 ColonyRuntime/AgentLoop 只是再导出",
       "trace_id": "pkg:(root)",
       "evidence_refs": [
@@ -307,7 +313,7 @@
         "python_loc": 2110,
         "python_test_files": 0,
         "go_files": 93,
-        "go_loc": 21396,
+        "go_loc": 21397,
         "go_parity_refs": 331,
         "go_test_funcs": 490,
         "python_functions": 85,
@@ -340,7 +346,7 @@
           }
         ],
         "partial_dimensions": 3,
-        "registry_rows": 4,
+        "registry_rows": 10,
         "registry_bad_rows": 0,
         "registry_bad_ids": [],
         "open_gaps": []
@@ -354,7 +360,7 @@
         },
         "go_test_funcs": 490,
         "go_parity_refs": 331,
-        "registry_rows": 4,
+        "registry_rows": 10,
         "registry_bad_rows": 0
       }
     },
@@ -365,8 +371,8 @@
           "name": "agentloop",
           "package": "internal/agentloop",
           "files": 70,
-          "importers": 66,
-          "loc": 17651,
+          "importers": 67,
+          "loc": 17649,
           "parity_refs": 551
         },
         {
@@ -378,7 +384,7 @@
           "parity_refs": 0
         }
       ],
-      "verdict": "partial_phase",
+      "verdict": "partial_dim",
       "basis": "AgentLoop → agentloop；附件合成工具 → attachments/tools",
       "trace_id": "pkg:agent_loop",
       "evidence_refs": [
@@ -624,7 +630,7 @@
         "python_loc": 17616,
         "python_test_files": 2,
         "go_files": 71,
-        "go_loc": 17810,
+        "go_loc": 17808,
         "go_parity_refs": 551,
         "go_test_funcs": 618,
         "python_functions": 395,
@@ -649,7 +655,7 @@
           }
         ],
         "partial_dimensions": 1,
-        "registry_rows": 13,
+        "registry_rows": 10,
         "registry_bad_rows": 0,
         "registry_bad_ids": [],
         "open_gaps": []
@@ -663,7 +669,7 @@
         },
         "go_test_funcs": 618,
         "go_parity_refs": 551,
-        "registry_rows": 13,
+        "registry_rows": 10,
         "registry_bad_rows": 0
       }
     },
@@ -923,7 +929,7 @@
           "name": "credentials",
           "package": "internal/credentials",
           "files": 34,
-          "importers": 25,
+          "importers": 26,
           "loc": 12620,
           "parity_refs": 147
         }
@@ -1164,7 +1170,7 @@
           "package": "internal/cli",
           "files": 86,
           "importers": 4,
-          "loc": 19181,
+          "loc": 19182,
           "parity_refs": 292
         }
       ],
@@ -1190,7 +1196,7 @@
         "python_loc": 98,
         "python_test_files": 0,
         "go_files": 86,
-        "go_loc": 19181,
+        "go_loc": 19182,
         "go_parity_refs": 292,
         "go_test_funcs": 435,
         "python_functions": 2,
@@ -1345,7 +1351,7 @@
           "package": "internal/colony",
           "files": 52,
           "importers": 25,
-          "loc": 12276,
+          "loc": 12275,
           "parity_refs": 239
         },
         {
@@ -1407,10 +1413,10 @@
         {
           "name": "server",
           "package": "internal/server",
-          "files": 154,
+          "files": 174,
           "importers": 37,
-          "loc": 48093,
-          "parity_refs": 838
+          "loc": 50018,
+          "parity_refs": 847
         }
       ],
       "verdict": "partial_registry",
@@ -1610,10 +1616,10 @@
         "python_files": 24,
         "python_loc": 13272,
         "python_test_files": 0,
-        "go_files": 243,
-        "go_loc": 72260,
-        "go_parity_refs": 1372,
-        "go_test_funcs": 1827,
+        "go_files": 263,
+        "go_loc": 74184,
+        "go_parity_refs": 1381,
+        "go_test_funcs": 1835,
         "python_functions": 424,
         "go_functions": 722,
         "python_ast_matched": 167,
@@ -1644,7 +1650,7 @@
           }
         ],
         "partial_dimensions": 3,
-        "registry_rows": 83,
+        "registry_rows": 82,
         "registry_bad_rows": 12,
         "registry_bad_ids": [
           "event:credentials_required",
@@ -1669,9 +1675,9 @@
           "ported": 18,
           "unported": 0
         },
-        "go_test_funcs": 1827,
-        "go_parity_refs": 1372,
-        "registry_rows": 83,
+        "go_test_funcs": 1835,
+        "go_parity_refs": 1381,
+        "registry_rows": 82,
         "registry_bad_rows": 12
       }
     },
@@ -1682,7 +1688,7 @@
           "name": "llm",
           "package": "internal/llm",
           "files": 27,
-          "importers": 131,
+          "importers": 132,
           "loc": 9917,
           "parity_refs": 252
         },
@@ -1868,8 +1874,8 @@
           "package": "internal/tools",
           "files": 348,
           "importers": 47,
-          "loc": 86953,
-          "parity_refs": 1280
+          "loc": 86969,
+          "parity_refs": 1281
         },
         {
           "name": "agents",
@@ -1974,8 +1980,8 @@
         "python_loc": 8878,
         "python_test_files": 0,
         "go_files": 377,
-        "go_loc": 97003,
-        "go_parity_refs": 1476,
+        "go_loc": 97019,
+        "go_parity_refs": 1477,
         "go_test_funcs": 2035,
         "python_functions": 251,
         "go_functions": 394,
@@ -2012,7 +2018,7 @@
           "unported": 0
         },
         "go_test_funcs": 2035,
-        "go_parity_refs": 1476,
+        "go_parity_refs": 1477,
         "registry_rows": 0,
         "registry_bad_rows": 0
       }
@@ -2828,10 +2834,10 @@
         {
           "name": "server",
           "package": "internal/server",
-          "files": 154,
+          "files": 174,
           "importers": 37,
-          "loc": 48093,
-          "parity_refs": 838
+          "loc": 50018,
+          "parity_refs": 847
         },
         {
           "name": "session",
@@ -2852,10 +2858,10 @@
         {
           "name": "channels",
           "package": "internal/channels",
-          "files": 8,
+          "files": 9,
           "importers": 4,
-          "loc": 2234,
-          "parity_refs": 18
+          "loc": 2365,
+          "parity_refs": 25
         },
         {
           "name": "claudecode",
@@ -2882,7 +2888,7 @@
           "parity_refs": 23
         }
       ],
-      "verdict": "partial_phase",
+      "verdict": "partial_dim",
       "basis": "routes_*/app→server；session_manager→session；_session_report→sessionreport；channels→channels；claude_code_queens→claudecode；queen_mail→queenmail；streamtoken_refresh→streamtoken",
       "trace_id": "pkg:server",
       "evidence_refs": [
@@ -3223,10 +3229,10 @@
         "python_files": 42,
         "python_loc": 26985,
         "python_test_files": 32,
-        "go_files": 185,
-        "go_loc": 56028,
-        "go_parity_refs": 925,
-        "go_test_funcs": 1349,
+        "go_files": 206,
+        "go_loc": 58084,
+        "go_parity_refs": 941,
+        "go_test_funcs": 1367,
         "python_functions": 702,
         "go_functions": 2109,
         "python_ast_matched": 497,
@@ -3269,7 +3275,7 @@
           }
         ],
         "partial_dimensions": 6,
-        "registry_rows": 6,
+        "registry_rows": 8,
         "registry_bad_rows": 0,
         "registry_bad_ids": [],
         "open_gaps": []
@@ -3281,9 +3287,9 @@
           "ported": 41,
           "unported": 0
         },
-        "go_test_funcs": 1349,
-        "go_parity_refs": 925,
-        "registry_rows": 6,
+        "go_test_funcs": 1367,
+        "go_parity_refs": 941,
+        "registry_rows": 8,
         "registry_bad_rows": 0
       }
     },
@@ -3299,7 +3305,7 @@
           "parity_refs": 205
         }
       ],
-      "verdict": "partial_phase",
+      "verdict": "aligned",
       "basis": "1:1（19 vs 20 文件；LOC 5,004 vs 4,814）",
       "trace_id": "pkg:skills",
       "evidence_refs": [
@@ -3482,7 +3488,7 @@
           }
         ],
         "partial_dimensions": 1,
-        "registry_rows": 1,
+        "registry_rows": 0,
         "registry_bad_rows": 0,
         "registry_bad_ids": [],
         "open_gaps": []
@@ -3496,7 +3502,7 @@
         },
         "go_test_funcs": 260,
         "go_parity_refs": 205,
-        "registry_rows": 1,
+        "registry_rows": 0,
         "registry_bad_rows": 0
       }
     },
@@ -3515,7 +3521,7 @@
           "name": "hivehome",
           "package": "internal/hivehome",
           "files": 1,
-          "importers": 155,
+          "importers": 167,
           "loc": 199,
           "parity_refs": 2
         }
@@ -3653,7 +3659,7 @@
           "parity_refs": 135
         }
       ],
-      "verdict": "partial_phase",
+      "verdict": "partial_dim",
       "basis": "1:1（13 vs 13 文件；LOC 3,102 vs 3,311）",
       "trace_id": "pkg:tasks",
       "evidence_refs": [
@@ -3780,7 +3786,7 @@
           }
         ],
         "partial_dimensions": 1,
-        "registry_rows": 3,
+        "registry_rows": 0,
         "registry_bad_rows": 0,
         "registry_bad_ids": [],
         "open_gaps": []
@@ -3794,7 +3800,7 @@
         },
         "go_test_funcs": 136,
         "go_parity_refs": 135,
-        "registry_rows": 3,
+        "registry_rows": 0,
         "registry_bad_rows": 0
       }
     },
@@ -3947,8 +3953,8 @@
           "package": "internal/tools",
           "files": 348,
           "importers": 47,
-          "loc": 86953,
-          "parity_refs": 1280
+          "loc": 86969,
+          "parity_refs": 1281
         },
         {
           "name": "charts",
@@ -4069,8 +4075,8 @@
         "python_loc": 7213,
         "python_test_files": 1,
         "go_files": 382,
-        "go_loc": 96212,
-        "go_parity_refs": 1369,
+        "go_loc": 96228,
+        "go_parity_refs": 1370,
         "go_test_funcs": 1945,
         "python_functions": 121,
         "go_functions": 3810,
@@ -4107,7 +4113,7 @@
           "unported": 0
         },
         "go_test_funcs": 1945,
-        "go_parity_refs": 1369,
+        "go_parity_refs": 1370,
         "registry_rows": 1,
         "registry_bad_rows": 0
       }
@@ -4132,7 +4138,7 @@
           "parity_refs": 37
         }
       ],
-      "verdict": "partial_phase",
+      "verdict": "struct_only",
       "basis": "decision_tracker.py → internal/tracker/decision_tracker.go；stream_runtime.py → internal/tracker/stream_runtime.go；runtime_log_* / llm_debug_logger→runtimelogs（+ agentloop runtime_log）",
       "trace_id": "pkg:tracker",
       "evidence_refs": [
@@ -4327,7 +4333,7 @@
           "name": "pyenv",
           "package": "internal/pyenv",
           "files": 1,
-          "importers": 13,
+          "importers": 18,
           "loc": 256,
           "parity_refs": 3
         },
@@ -4582,12 +4588,18 @@
     "phase_gates": {
       "builder_only": 0,
       "explicit_phase_lists_in_go": false,
-      "missing": 1,
+      "gate_model": "eager-tier+colony-binding",
+      "go_extension": 17,
+      "missing": 0,
+      "not_applicable": 1,
       "phase_tools": 25,
       "pivot_missing": 0,
       "pivot_ported": 2,
-      "port_ungated": 24,
-      "prompt_only": 0
+      "port_ungated": 0,
+      "ported": 7,
+      "product_decision": 0,
+      "prompt_only": 0,
+      "unregistered": 0
     },
     "synthetic_dispatch": {
       "builder_only": 0,
@@ -4597,11 +4609,11 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7060,
+      "go_tests": 7078,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7685,
+      "parity_refs": 7762,
       "python_tests": 6218
     },
     "coverage_registry_known_gaps": [
@@ -4727,7 +4739,7 @@
       },
       {
         "commit": "abd646b7 (merge bb1bf6b1)",
-        "go_anchor": "go_hive/contracts/config-support-ledger.json:715",
+        "go_anchor": "go_hive/contracts/config-support-ledger.json:818",
         "id": "gap:env_ledger_anchor",
         "lane": "wave83-fix",
         "notes": "The hand-maintained config-support-ledger anchor now points at writeCompactionReport(agentCtx, ratioBefore, ratioAfter, preInventory).",
@@ -4750,14 +4762,14 @@
         "aden_tools_python_files": 324,
         "aden_tools_python_loc": 71393,
         "aden_tools_python_non_test_files": 316,
-        "aden_tools_tool_dirs": 105,
+        "aden_tools_tool_dirs": 104,
         "core_frontend_source_files": 233,
-        "go_frontend_files": 2132,
-        "go_frontend_src_files": 255,
+        "go_frontend_files": 1133,
+        "go_frontend_src_files": 256,
         "go_integrations_evidence_actions": 864,
         "go_integrations_evidence_modules": 104,
         "go_integrations_prod_files": 279,
-        "go_integrations_prod_loc": 65947,
+        "go_integrations_prod_loc": 65963,
         "go_integrations_test_files": 113,
         "tools_src_python_files": 400
       },
@@ -4879,7 +4891,7 @@
         "upstream_anchor": "core/framework/server/routes_memories.py:42"
       },
       {
-        "go_anchor": "go_hive/contracts/config-support-ledger.json:715",
+        "go_anchor": "go_hive/contracts/config-support-ledger.json:818",
         "id": "gap:env_ledger_anchor",
         "notes": "The hand-maintained config-support-ledger anchor now points at writeCompactionReport(agentCtx, ratioBefore, ratioAfter, preInventory).",
         "owner": "governance",
@@ -5012,7 +5024,7 @@
       },
       {
         "commit": "abd646b7 (merge bb1bf6b1)",
-        "go_anchor": "go_hive/contracts/config-support-ledger.json:715",
+        "go_anchor": "go_hive/contracts/config-support-ledger.json:818",
         "id": "gap:env_ledger_anchor",
         "lane": "wave83-fix",
         "notes": "The hand-maintained config-support-ledger anchor now points at writeCompactionReport(agentCtx, ratioBefore, ratioAfter, preInventory).",
@@ -5030,8 +5042,8 @@
       "id": "artifact:package-parity",
       "kind": "artifact",
       "path": "go_hive/docs/package-parity.json",
-      "sha256": "8ff86695ab615a3cb5dce27861c6585d8b0356074834c924cba86f46394373c6",
-      "bytes": 59045
+      "sha256": "ecb36c7d41a6a408ce710ba5bbbf175b60c9e6150cf2246ee8c53c9e96935143",
+      "bytes": 59031
     },
     {
       "id": "artifact:function-parity",
@@ -5065,15 +5077,15 @@
       "id": "artifact:env-vars",
       "kind": "artifact",
       "path": "go_hive/contracts/env-vars.json",
-      "sha256": "33134c262ac23ed122fee22e46aa1d3a3faf7275910d995f898fc64bc2020afa",
+      "sha256": "8657e40f76ffd7609ef01d9b0e75f7ad497282e719e8b6931fdc7ffb72092611",
       "bytes": 193341
     },
     {
       "id": "artifact:config-keys",
       "kind": "artifact",
       "path": "go_hive/contracts/config-keys.json",
-      "sha256": "791dcdd223a3ab33bcb04f3d219240a8fe964be6b49e8a456186de189eba42e2",
-      "bytes": 151450
+      "sha256": "6d8229522237b5014ef6c9a4c8c05387f3d0f67d0d44d1c4c83ff8452e5a0d2d",
+      "bytes": 151713
     },
     {
       "id": "artifact:tool-definitions",
@@ -5093,14 +5105,14 @@
       "id": "artifact:coverage-registry",
       "kind": "artifact",
       "path": "go_hive/docs/coverage-registry.json",
-      "sha256": "ecdee1292433b8ac7e43b10e666f8e493e5b3f8e932140ce3dedbdc8d6e82ec8",
-      "bytes": 121561
+      "sha256": "0e8f37f2d22836d05baa0f93faec34649b541ba8f0ee138648c86ce6087d0d66",
+      "bytes": 135687
     },
     {
       "id": "artifact:integration-coverage",
       "kind": "artifact",
       "path": "go_hive/docs/integration-coverage.json",
-      "sha256": "be0571f7e33ea47b482e4470a92942148ab6585c7613dc5f07e7ff5a93a843da",
+      "sha256": "8776879d186646427b9c4def9cf8bef72b1e20c0aad8f005e49a63665585a3ee",
       "bytes": 4230
     },
     {

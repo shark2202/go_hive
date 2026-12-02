@@ -10,11 +10,14 @@ package channels
 // every host call and QueenOutput into the hello/start/stop/output frames the
 // existing host already understands.
 //
-// The bridge is opt-in: only a section with ``entry_point`` takes this path.
-// ``command`` sections keep spawning their own executable and never need
-// Python.
+// The bridge serves both Python forms: a section that names entry_point
+// explicitly, and a section with neither command nor entry_point whose name
+// matches an installed hive.channels entry point (the host discovers that
+// through the bridge first; see discovery.go). ``command`` sections keep
+// spawning their own executable and never need Python.
 //
 //	channels.<name>.entry_point  entry point name in the hive.channels group
+//	                             (default: the section name, when installed)
 //	channels.<name>.interpreter  optional Python argv (default: HIVE_PYTHON,
 //	                             then python3, then python on PATH)
 //	channels.<name>.python_path  optional entries prepended to PYTHONPATH
@@ -200,8 +203,9 @@ func setEnvEntry(env []string, key, value string) []string {
 }
 
 // DiscoverEntryPoints lists the hive.channels entry points installed for one
-// interpreter. It runs the same bridge in --list mode, so discovery observes
-// exactly the interpreter, site-packages and PYTHONPATH a start would.
+// interpreter. It runs the same bridge in --list mode with the section's env
+// and PYTHONPATH, so discovery observes exactly the interpreter, site-packages
+// and PYTHONPATH a start would.
 //
 // Upstream discovers installed entry points even when no section enables them
 // (they appear as "off"). This Go host keeps its documented configured-only
@@ -209,7 +213,7 @@ func setEnvEntry(env []string, key, value string) []string {
 // without starting a channel.
 //
 // Parity: framework/server/channels.py::_installed
-func DiscoverEntryPoints(ctx context.Context, interpreter []string, pythonPath []string) ([]EntryPointInfo, error) {
+func DiscoverEntryPoints(ctx context.Context, interpreter []string, pythonPath, env []string) ([]EntryPointInfo, error) {
 	if ctx == nil {
 		ctx = context.Background()
 	}
@@ -227,7 +231,7 @@ func DiscoverEntryPoints(ctx context.Context, interpreter []string, pythonPath [
 	args = append(args, resolved[1:]...)
 	args = append(args, "-u", script, "--list")
 	command := exec.CommandContext(ctx, resolved[0], args...)
-	command.Env = mergeEnv(os.Environ(), bridgeEnv(nil, pythonPath))
+	command.Env = mergeEnv(os.Environ(), bridgeEnv(env, pythonPath))
 	output, err := command.Output()
 	if err != nil {
 		var exitErr *exec.ExitError

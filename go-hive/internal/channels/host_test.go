@@ -30,11 +30,13 @@ type fakeCall struct {
 }
 
 type fakeBackend struct {
-	mu     sync.Mutex
-	calls  []fakeCall
-	subs   map[string]func(Output)
-	judge  *float64
-	failed *fakeFailure
+	mu           sync.Mutex
+	calls        []fakeCall
+	subs         map[string]func(Output)
+	judge        *float64
+	failed       *fakeFailure
+	subscribeErr error
+	setTitleErr  error
 }
 
 type fakeFailure struct {
@@ -82,6 +84,11 @@ func (b *fakeBackend) Send(_ context.Context, sessionID, text string, images [][
 func (b *fakeBackend) Subscribe(sessionID string, fn func(Output)) (func(), error) {
 	b.mu.Lock()
 	b.calls = append(b.calls, fakeCall{Method: "subscribe", SessionID: sessionID})
+	if b.subscribeErr != nil {
+		err := b.subscribeErr
+		b.mu.Unlock()
+		return nil, err
+	}
 	b.subs[sessionID] = fn
 	b.mu.Unlock()
 	return func() {
@@ -94,8 +101,9 @@ func (b *fakeBackend) Subscribe(sessionID string, fn func(Output)) (func(), erro
 func (b *fakeBackend) SetTitle(_ context.Context, sessionID, title string) error {
 	b.mu.Lock()
 	b.calls = append(b.calls, fakeCall{Method: "set_title", SessionID: sessionID, Title: title})
+	err := b.setTitleErr
 	b.mu.Unlock()
-	return nil
+	return err
 }
 
 func (b *fakeBackend) Judge(_ context.Context, question string, state map[string]any, criteria map[string]string) (*float64, error) {
@@ -419,7 +427,8 @@ func TestHostStartsAPluginAndReportsRunning(t *testing.T) {
 }
 
 // TestHostReportsEnabledWithoutCommandFailed covers the failure instead of
-// silently ignoring an enabled channel.
+// silently ignoring an enabled channel whose section name has no installed
+// hive.channels entry point.
 //
 // Parity: core/framework/server/channels.py::start_channels
 func TestHostReportsEnabledWithoutCommandFailed(t *testing.T) {
@@ -429,7 +438,13 @@ func TestHostReportsEnabledWithoutCommandFailed(t *testing.T) {
 		"badcmd":    map[string]any{"enabled": true, "command": []any{1}},
 		"../evil":   map[string]any{"enabled": true, "command": []any{os.Args[0]}},
 	}}
-	host := startFakeHost(t, config, newFakeBackend(), nil)
+	host := startFakeHost(t, config, newFakeBackend(), func(options *HostOptions) {
+		// The failure path needs no interpreter; an empty installed set is the
+		// deterministic "entry point not installed" case.
+		options.DiscoverEntryPoints = func(context.Context, []string, []string, []string) ([]EntryPointInfo, error) {
+			return nil, nil
+		}
+	})
 
 	states := host.States()
 	nocommand := states["nocommand"]
@@ -438,6 +453,7 @@ func TestHostReportsEnabledWithoutCommandFailed(t *testing.T) {
 	}
 	message, _ := nocommand["error"].(string)
 	if !strings.Contains(message, "no command or entry_point configured") ||
+		!strings.Contains(message, `no installed hive.channels entry point named "nocommand"`) ||
 		!strings.Contains(message, "Python hive.channels plugin") {
 		t.Fatalf("nocommand error = %q", message)
 	}

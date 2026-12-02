@@ -96,9 +96,9 @@
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
-| `channels.<name>.enabled` | bool | false | — | `core/framework/server/channels.py:501` | `go_hive/go-hive/internal/server/channels_config.go:36` (+2) | go_partial |
+| `channels.<name>.enabled` | bool | false | — | `core/framework/server/channels.py:501` | `go_hive/go-hive/internal/server/channels_config.go:36` (+3) | go_partial |
 
-- `channels.<name>.enabled`：partial: Go hosts channels as local subprocesses — a Go stdio plugin (command/args) or an installed Python hive.channels entry point named explicitly by entry_point/interpreter/python_path and run through the embedded bridge. Upstream's automatic discovery by configuration section name is not implemented: a section with enabled=true and neither command nor entry_point is reported failed instead of binding the installed same-name entry point. The process boundary also cannot reproduce upstream's in-process ChannelHost object exactly: host calls are JSON round trips, subscribe/set_title refusals are logged instead of raised at the call site, discovery runs in the configured interpreter, and installed entry points without a configuration section are not listed as "off". GET /api/channels reports running/off/failed in the upstream shape. Recorded in contracts/config-support-ledger.json.
+- `channels.<name>.enabled`：partial: Go hosts channels as local subprocesses. Like upstream, an enabled section with neither command nor entry_point binds the installed hive.channels entry point whose name equals the section key; discovery runs lazily through the embedded bridge in the section's interpreter/python_path/env and caches per that triple, so a command-only configuration never starts Python. A Go stdio plugin (command/args) and an explicit entry_point override are Go extensions. The process boundary cannot reproduce upstream's in-process ChannelHost exactly: host calls are JSON round trips, subscribe/set_title refusals are logged instead of raised, and installed entry points without a configuration section are not listed as "off" (the state map stays configured-only). GET /api/channels reports running/off/failed in the upstream shape. Recorded in contracts/config-support-ledger.json.
 
 ### 2.2 `judge`
 
@@ -527,7 +527,7 @@
 
 ### go_partial（1）
 
-- `channels.<name>.enabled` — partial: Go hosts channels as local subprocesses — a Go stdio plugin (command/args) or an installed Python hive.channels entry point named explicitly by entry_point/interpreter/python_path and run through the embedded bridge. Upstream's automatic discovery by configuration section name is not implemented: a section with enabled=true and neither command nor entry_point is reported failed instead of binding the installed same-name entry point. The process boundary also cannot reproduce upstream's in-process ChannelHost object exactly: host calls are JSON round trips, subscribe/set_title refusals are logged instead of raised at the call site, discovery runs in the configured interpreter, and installed entry points without a configuration section are not listed as "off". GET /api/channels reports running/off/failed in the upstream shape. Recorded in contracts/config-support-ledger.json.
+- `channels.<name>.enabled` — partial: Go hosts channels as local subprocesses. Like upstream, an enabled section with neither command nor entry_point binds the installed hive.channels entry point whose name equals the section key; discovery runs lazily through the embedded bridge in the section's interpreter/python_path/env and caches per that triple, so a command-only configuration never starts Python. A Go stdio plugin (command/args) and an explicit entry_point override are Go extensions. The process boundary cannot reproduce upstream's in-process ChannelHost exactly: host calls are JSON round trips, subscribe/set_title refusals are logged instead of raised, and installed entry points without a configuration section are not listed as "off" (the state map stays configured-only). GET /api/channels reports running/off/failed in the upstream shape. Recorded in contracts/config-support-ledger.json.
 
 ### go_only（4）
 

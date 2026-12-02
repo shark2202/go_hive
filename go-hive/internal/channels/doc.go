@@ -12,7 +12,9 @@
 //	configuration.json
 //	  channels.<name>.enabled      start this plugin when truthy
 //	  channels.<name>.entry_point  Python bridge: name of an installed
-//	                               hive.channels entry point (opt-in)
+//	                               hive.channels entry point (default: the
+//	                               section name when that entry point is
+//	                               installed and no command is given)
 //	  channels.<name>.interpreter  Python argv for the bridge
 //	                               (default: HIVE_PYTHON, python3, python)
 //	  channels.<name>.python_path  entries prepended to PYTHONPATH
@@ -24,17 +26,19 @@
 //	  channels.<name>.env          KEY=value entries appended to the inherited env
 //	  every other key              passed unchanged in the hello frame's config
 //
-// An enabled section with neither command nor entry_point is reported failed,
-// never skipped:
-// "no command or entry_point configured (set channels.<name>.command for a Go
-// stdio plugin, or channels.<name>.entry_point for a Python hive.channels
-// plugin)".
+// An enabled section with neither command nor entry_point binds the installed
+// hive.channels entry point whose name equals the section key, exactly like
+// upstream's start_channels. When no such entry point is installed the channel
+// is reported failed, never skipped:
+// "no command or entry_point configured and no installed hive.channels entry
+// point named \"<name>\" (...)".
 //
 // # Python entry points
 //
-// A section with entry_point opts into the embedded bridge (python.go). The
-// host writes bridge.py, which ships inside the Go binary, into a private temp
-// directory and starts it as:
+// A section with entry_point opts into the embedded bridge (python.go); a
+// section with no runtime keys takes the same path after discovery finds the
+// same-name entry point. The host writes bridge.py, which ships inside the Go
+// binary, into a private temp directory and starts it as:
 //
 //	<interpreter> -u <bridge.py> <entry_point>
 //
@@ -64,7 +68,7 @@
 //   - Python logging goes to stderr and is forwarded as “channel <name>: ...“;
 //   - discovery runs in the configured interpreter, so the channel package
 //     must be installed for that interpreter (or reachable through
-//     python_path);
+//     python_path, or the section's env PYTHONPATH);
 //   - installed entry points with no configuration section are not listed as
 //     “off“: this host's state map covers configured channels (use
 //     DiscoverEntryPoints to inspect the installed set);
@@ -72,8 +76,11 @@
 //     ChannelError/QueenOutput classes when the Hive core is importable in
 //     that interpreter, and compatible stand-ins otherwise.
 //
-// The bridge is attempted only for sections with entry_point, so a command
-// plugin never needs Python.
+// The bridge is attempted for sections with entry_point and for sections
+// whose name discovery resolves to an installed entry point, so a command
+// plugin never needs Python. Discovery is lazy: a serve process with no
+// section-only channel never starts a Python interpreter just to list
+// packages.
 //
 // # Wire protocol
 //

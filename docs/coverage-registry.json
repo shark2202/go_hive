@@ -1741,7 +1741,7 @@
     },
     {
       "commit": "abd646b7 (merge bb1bf6b1)",
-      "go_anchor": "go_hive/contracts/config-support-ledger.json:715",
+      "go_anchor": "go_hive/contracts/config-support-ledger.json:818",
       "id": "gap:env_ledger_anchor",
       "lane": "wave83-fix",
       "notes": "The hand-maintained config-support-ledger anchor now points at writeCompactionReport(agentCtx, ratioBefore, ratioAfter, preInventory).",
@@ -1767,7 +1767,7 @@
       "events": "30a7ef9f8b59cec03bd5a3d8b3afe9d3c0c5f5556b2f042293cabad46caf3e26",
       "phase": "8b3b20225a9b2818dd02f03f6bcb384b7e4b57c657ad5984756591ada1ac879b",
       "synthetic": "e5295c5906ffb92f4391da2250be3bdd24457d3e3a83109cdffb33a1ac7e2537",
-      "tests": "02ac0c0c904278d15906019d0ce875007bb435a5c2e9e17a605f29aedbe659b7"
+      "tests": "1d00c309a00fc10bb26a9ce7ca0bffe144f63ff082ab8ad4445c3992857b8381"
     },
     "note": "No wall-clock timestamp is emitted; reruns are byte-identical for identical inputs.",
     "upstream": [
@@ -1777,312 +1777,412 @@
   },
   "phase_gates": [
     {
-      "go_anchor": "",
+      "condition": "CRM_IN_THIS_BUILD",
+      "disposition": "not_applicable",
+      "go_anchor": "core/framework/agents/queen/nodes/__init__.py:139 (conditional phase append); core/framework/config.py:29 (build flag); go_hive/hive_docs/11-server-api-frontend.md:387 (Go CRM-off build)",
       "id": "phase_tool:crm_summary",
       "name": "crm_summary",
-      "notes": "Python phases: colony, independent",
+      "notes": "Python phases: colony, independent; Python appends crm_summary to both phase lists only when framework.crm is importable. This tree does not ship it, so the append never executes and the reference queen cannot call the tool; Go has no CRM build either. The disposition goes stale (generation fails) if core/framework/crm appears.",
       "owner": "queen",
       "phases": [
         "colony",
         "independent"
       ],
-      "status": "missing",
+      "status": "not_applicable",
+      "tests": "core/tests/test_queen_prompt_crm_gate.py:29 (test); core/tests/test_queen_prompt_crm_gate.py:33 (test)",
+      "tool_anchor": "",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:143 (phase list); core/framework/agents/queen/nodes/__init__.py:144 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:140 (tool_def); go_hive/go-hive/internal/colony/playbook_tools.go:125 (builder)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:140 (tool definition); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:get_playbook_status",
       "name": "get_playbook_status",
-      "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony; Python omits it from the independent phase; Go advertises the colony/playbook names only on the colony-bound eager surface but keeps them loadable through search_tools (documented wider lazy layer).",
       "owner": "queen",
       "phases": [
         "colony"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:235 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:140 (tool_def); go_hive/go-hive/internal/colony/playbook_tools.go:125 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:101 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:121 (dispatch); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:198 (tool_def); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:34 (builder)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:393 (colony-bound eager gate); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:get_worker_status",
       "name": "get_worker_status",
-      "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony; Python omits it from the independent phase. Go keeps the worker-lifecycle def out of the independent eager surface (colonyBoundQueenTool), while the wider lazy layer leaves it loadable through search_tools; the colony binding makes it eager.",
       "owner": "queen",
       "phases": [
         "colony"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/server/queen_lifecycle_actions_test.go:404 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:121 (dispatch); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:198 (tool_def); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:34 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:92 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:123 (dispatch); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:226 (tool_def); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:36 (builder)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:393 (colony-bound eager gate); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:inject_message",
       "name": "inject_message",
-      "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony; Python omits it from the independent phase. Go keeps the worker-lifecycle def out of the independent eager surface (colonyBoundQueenTool), while the wider lazy layer leaves it loadable through search_tools; the colony binding makes it eager.",
       "owner": "queen",
       "phases": [
         "colony"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/server/queen_lifecycle_actions_test.go:404 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:123 (dispatch); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:226 (tool_def); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:36 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:93 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:172 (tool_def); go_hive/go-hive/internal/colony/playbook_tools.go:127 (builder)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:172 (tool definition); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:list_playbook_runs",
       "name": "list_playbook_runs",
-      "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony; Python omits it from the independent phase; Go advertises the colony/playbook names only on the colony-bound eager surface but keeps them loadable through search_tools (documented wider lazy layer).",
       "owner": "queen",
       "phases": [
         "colony"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:235 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:172 (tool_def); go_hive/go-hive/internal/colony/playbook_tools.go:127 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:103 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/cli/session_tools_queen_mail.go:99 (dispatch); go_hive/go-hive/internal/queenmail/mcp_stdio.go:268 (dispatch); go_hive/go-hive/internal/cli/session_tools_queen_mail.go:62 (tool_def); go_hive/go-hive/internal/cli/session_tools_queen_mail.go:22 (builder)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/cli/session_tools_queen_mail.go:36 (session catalogue registration); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:list_queens",
       "name": "list_queens",
-      "notes": "Python phases: colony, independent; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony, independent; Both upstream phases list it and Go registers it on the queen's session catalogue only (never a worker surface). The one presentation difference is the Go lazy first-request projection: outside the frozen always-on 24 it reaches the model through search_tools until loaded, then becomes eager like every other loaded lifecycle tool.",
       "owner": "queen",
       "phases": [
         "colony",
         "independent"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go:126 (test); core/framework/server/tests/test_queen_mail.py:338 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/cli/session_tools_queen_mail.go:99 (dispatch); go_hive/go-hive/internal/queenmail/mcp_stdio.go:268 (dispatch); go_hive/go-hive/internal/cli/session_tools_queen_mail.go:62 (tool_def); go_hive/go-hive/internal/cli/session_tools_queen_mail.go:22 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:73 (phase list); core/framework/agents/queen/nodes/__init__.py:135 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:137 (dispatch); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:328 (tool_def); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:50 (builder)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:50 (tool definition); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:list_triggers",
       "name": "list_triggers",
-      "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony; Python omits it from the independent phase. Go deliberately keeps trigger control visible without a colony (the tool is a session-scoped scheduler, not a worker action); the eager surface is still phase-shaped and the colony binding changes nothing for this name.",
       "owner": "queen",
       "phases": [
         "colony"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/server/queen_lifecycle_actions_test.go:404 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:137 (dispatch); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:328 (tool_def); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:50 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:114 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/cli/session_tools_queen_mail.go:104 (dispatch); go_hive/go-hive/internal/queenmail/mcp_stdio.go:272 (dispatch); go_hive/go-hive/internal/cli/session_tools_queen_mail.go:67 (tool_def); go_hive/go-hive/internal/cli/session_tools_queen_mail.go:24 (builder)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/cli/session_tools_queen_mail.go:36 (session catalogue registration); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:message_queen",
       "name": "message_queen",
-      "notes": "Python phases: colony, independent; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony, independent; Both upstream phases list it and Go registers it on the queen's session catalogue only (never a worker surface). The one presentation difference is the Go lazy first-request projection: outside the frozen always-on 24 it reaches the model through search_tools until loaded, then becomes eager like every other loaded lifecycle tool.",
       "owner": "queen",
       "phases": [
         "colony",
         "independent"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go:126 (test); core/framework/server/tests/test_queen_mail.py:338 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/cli/session_tools_queen_mail.go:104 (dispatch); go_hive/go-hive/internal/queenmail/mcp_stdio.go:272 (dispatch); go_hive/go-hive/internal/cli/session_tools_queen_mail.go:67 (tool_def); go_hive/go-hive/internal/cli/session_tools_queen_mail.go:24 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:74 (phase list); core/framework/agents/queen/nodes/__init__.py:136 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:139 (dispatch); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:314 (tool_def); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:52 (builder)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:52 (tool definition); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:remove_trigger",
       "name": "remove_trigger",
-      "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony; Python omits it from the independent phase. Go deliberately keeps trigger control visible without a colony (the tool is a session-scoped scheduler, not a worker action); the eager surface is still phase-shaped and the colony binding changes nothing for this name.",
       "owner": "queen",
       "phases": [
         "colony"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/server/queen_lifecycle_actions_test.go:404 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:139 (dispatch); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:314 (tool_def); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:52 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:113 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:95 (tool_def); go_hive/go-hive/internal/agentloop/colony_parallel_nudge.go:20 (builder); go_hive/go-hive/internal/colony/playbook_tools.go:59 (builder)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:95 (tool definition); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:run_playbook",
       "name": "run_playbook",
-      "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony; Python omits it from the independent phase; Go advertises the colony/playbook names only on the colony-bound eager surface but keeps them loadable through search_tools (documented wider lazy layer). The run path still returns the actionable no-colony error.",
       "owner": "queen",
       "phases": [
         "colony"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test); go_hive/go-hive/internal/server/chat_manifest_filter_test.go:172 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:95 (tool_def); go_hive/go-hive/internal/agentloop/colony_parallel_nudge.go:20 (builder); go_hive/go-hive/internal/colony/playbook_tools.go:59 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:100 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/colony/overseer_tools.go:147 (dispatch); go_hive/go-hive/internal/colony/queen_tools.go:86 (tool_def); go_hive/go-hive/internal/colony/queen_tools.go:26 (builder)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/server/phase_tool_surface.go:329 (colony-bound eager filter); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:run_worker",
       "name": "run_worker",
-      "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony; Python omits it from the independent phase. Go keeps it out of the independent eager surface (toolsForTurn), then the wider lazy layer leaves it loadable through search_tools and the colony binding makes it eager — a documented Go extension, tested both ways.",
       "owner": "queen",
       "phases": [
         "colony"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/server/chat_runtime_worker_report_test.go:18 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/colony/overseer_tools.go:147 (dispatch); go_hive/go-hive/internal/colony/queen_tools.go:86 (tool_def); go_hive/go-hive/internal/colony/queen_tools.go:26 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:104 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/agentloop/search_tools.go:54 (dispatch); go_hive/go-hive/internal/agentloop/search_tools.go:71 (dispatch); go_hive/go-hive/internal/tools/tiers.go:427 (tool_def); go_hive/go-hive/internal/agentloop/search_tools.go:11 (builder)",
+      "condition": "",
+      "disposition": "ported",
+      "go_anchor": "go_hive/go-hive/internal/cli/toolcatalog/surface.go:151 (always-on order); go_hive/go-hive/internal/server/chat_tool_tiers.go:221 (colony phase eager)",
       "id": "phase_tool:search_tools",
       "name": "search_tools",
-      "notes": "Python phases: colony, independent; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony, independent; Both phases list it and Go keeps it in the frozen always-on order; the colony-bound surface is eager as well.",
       "owner": "queen",
       "phases": [
         "colony",
         "independent"
       ],
-      "status": "port_ungated",
+      "status": "ported",
+      "tests": "go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:235 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/agentloop/search_tools.go:54 (dispatch); go_hive/go-hive/internal/agentloop/search_tools.go:71 (dispatch); go_hive/go-hive/internal/tools/tiers.go:427 (tool_def); go_hive/go-hive/internal/agentloop/search_tools.go:11 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:66 (phase list); core/framework/agents/queen/nodes/__init__.py:133 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:135 (dispatch); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:281 (tool_def); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:48 (builder)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:48 (tool definition); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:set_trigger",
       "name": "set_trigger",
-      "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony; Python omits it from the independent phase. Go deliberately keeps trigger control visible without a colony (the tool is a session-scoped scheduler, not a worker action); the eager surface is still phase-shaped and the colony binding changes nothing for this name.",
       "owner": "queen",
       "phases": [
         "colony"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/server/queen_lifecycle_actions_test.go:404 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:135 (dispatch); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:281 (tool_def); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:48 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:112 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:156 (tool_def); go_hive/go-hive/internal/colony/playbook_tools.go:126 (builder)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:156 (tool definition); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:stop_playbook",
       "name": "stop_playbook",
-      "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony; Python omits it from the independent phase; Go advertises the colony/playbook names only on the colony-bound eager surface but keeps them loadable through search_tools (documented wider lazy layer).",
       "owner": "queen",
       "phases": [
         "colony"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:235 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/colony/playbook_tools.go:156 (tool_def); go_hive/go-hive/internal/colony/playbook_tools.go:126 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:102 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:129 (dispatch); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:162 (tool_def); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:42 (builder)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:393 (colony-bound eager gate); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:stop_worker",
       "name": "stop_worker",
-      "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony; Python omits it from the independent phase. Go keeps the worker-lifecycle def out of the independent eager surface (colonyBoundQueenTool), while the wider lazy layer leaves it loadable through search_tools; the colony binding makes it eager.",
       "owner": "queen",
       "phases": [
         "colony"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/server/queen_lifecycle_actions_test.go:404 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/server/queen_lifecycle_tools.go:129 (dispatch); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:162 (tool_def); go_hive/go-hive/internal/server/queen_lifecycle_tools.go:42 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:105 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/agentloop/colony_dispatch.go:102 (dispatch); go_hive/go-hive/internal/cli/toolcatalog/surface.go:427 (dispatch); go_hive/go-hive/internal/agentloop/colony_dispatch.go:33 (builder); go_hive/go-hive/internal/agentloop/synthetic_tools.go:312 (builder)",
+      "condition": "",
+      "disposition": "ported",
+      "go_anchor": "go_hive/go-hive/internal/server/phase_tool_surface.go:350 (independent-only gate); go_hive/go-hive/internal/server/phase_tool_surface.go:356 (independent re-add)",
       "id": "phase_tool:suggest_colony",
       "name": "suggest_colony",
-      "notes": "Python phases: independent; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: independent; Go carries the independent-only synthetic in filterToolsForPhase: the colony-phase surface drops it and an independent turn re-adds the builder.",
       "owner": "queen",
       "phases": [
         "independent"
       ],
-      "status": "port_ungated",
+      "status": "ported",
+      "tests": "go_hive/go-hive/internal/server/chat_colony_dispatch_test.go:247 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/agentloop/colony_dispatch.go:102 (dispatch); go_hive/go-hive/internal/cli/toolcatalog/surface.go:427 (dispatch); go_hive/go-hive/internal/agentloop/colony_dispatch.go:33 (builder); go_hive/go-hive/internal/agentloop/synthetic_tools.go:312 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:49 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/agentloop/colony_dispatch.go:104 (dispatch); go_hive/go-hive/internal/tasks/session_tools.go:780 (tool_def); go_hive/go-hive/internal/agentloop/colony_dispatch.go:39 (builder); go_hive/go-hive/internal/tasks/names.go:6 (builder)",
+      "condition": "",
+      "disposition": "ported",
+      "go_anchor": "go_hive/go-hive/internal/cli/toolcatalog/surface.go:153 (always-on order); go_hive/go-hive/internal/server/chat_tool_tiers.go:221 (colony phase eager)",
       "id": "phase_tool:task_create",
       "name": "task_create",
-      "notes": "Python phases: colony, independent; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony, independent; Both phases list it and Go keeps it in the frozen always-on order; the colony-bound surface is eager as well.",
       "owner": "queen",
       "phases": [
         "colony",
         "independent"
       ],
-      "status": "port_ungated",
+      "status": "ported",
+      "tests": "go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:235 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/agentloop/colony_dispatch.go:104 (dispatch); go_hive/go-hive/internal/tasks/session_tools.go:780 (tool_def); go_hive/go-hive/internal/agentloop/colony_dispatch.go:39 (builder); go_hive/go-hive/internal/tasks/names.go:6 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:56 (phase list); core/framework/agents/queen/nodes/__init__.py:126 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/tasks/session_tools.go:801 (tool_def); go_hive/go-hive/internal/tasks/names.go:9 (builder)",
+      "condition": "",
+      "disposition": "ported",
+      "go_anchor": "go_hive/go-hive/internal/cli/toolcatalog/surface.go:156 (always-on order); go_hive/go-hive/internal/server/chat_tool_tiers.go:221 (colony phase eager)",
       "id": "phase_tool:task_get",
       "name": "task_get",
-      "notes": "Python phases: colony, independent; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony, independent; Both phases list it and Go keeps it in the frozen always-on order; the colony-bound surface is eager as well.",
       "owner": "queen",
       "phases": [
         "colony",
         "independent"
       ],
-      "status": "port_ungated",
+      "status": "ported",
+      "tests": "go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:235 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/tasks/session_tools.go:801 (tool_def); go_hive/go-hive/internal/tasks/names.go:9 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:59 (phase list); core/framework/agents/queen/nodes/__init__.py:129 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/tasks/session_tools.go:794 (tool_def); go_hive/go-hive/internal/tasks/names.go:8 (builder)",
+      "condition": "",
+      "disposition": "ported",
+      "go_anchor": "go_hive/go-hive/internal/cli/toolcatalog/surface.go:155 (always-on order); go_hive/go-hive/internal/server/chat_tool_tiers.go:221 (colony phase eager)",
       "id": "phase_tool:task_list",
       "name": "task_list",
-      "notes": "Python phases: colony, independent; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony, independent; Both phases list it and Go keeps it in the frozen always-on order; the colony-bound surface is eager as well.",
       "owner": "queen",
       "phases": [
         "colony",
         "independent"
       ],
-      "status": "port_ungated",
+      "status": "ported",
+      "tests": "go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:235 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/tasks/session_tools.go:794 (tool_def); go_hive/go-hive/internal/tasks/names.go:8 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:58 (phase list); core/framework/agents/queen/nodes/__init__.py:128 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/tasks/session_tools.go:787 (tool_def); go_hive/go-hive/internal/tasks/names.go:7 (builder)",
+      "condition": "",
+      "disposition": "ported",
+      "go_anchor": "go_hive/go-hive/internal/cli/toolcatalog/surface.go:154 (always-on order); go_hive/go-hive/internal/server/chat_tool_tiers.go:221 (colony phase eager)",
       "id": "phase_tool:task_update",
       "name": "task_update",
-      "notes": "Python phases: colony, independent; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony, independent; Both phases list it and Go keeps it in the frozen always-on order; the colony-bound surface is eager as well.",
       "owner": "queen",
       "phases": [
         "colony",
         "independent"
       ],
-      "status": "port_ungated",
+      "status": "ported",
+      "tests": "go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:235 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/tasks/session_tools.go:787 (tool_def); go_hive/go-hive/internal/tasks/names.go:7 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:57 (phase list); core/framework/agents/queen/nodes/__init__.py:127 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/tracker/tools.go:1031 (tool_def)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/tracker/tools.go:1031 (tool definition); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:tracker_query",
       "name": "tracker_query",
-      "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony; Python omits it from the independent phase; Go's flat directory layer keeps the tracker tools loadable in any phase (the colony binding does not remove them). Execution still returns the tracker's no-colony error when no colony is bound.",
       "owner": "queen",
       "phases": [
         "colony"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/server/chat_manifest_filter_test.go:172 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:235 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/tracker/tools.go:1031 (tool_def)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:122 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/tracker/tools.go:978 (tool_def)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/tracker/tools.go:978 (tool definition); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:tracker_register_writable",
       "name": "tracker_register_writable",
-      "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony; Python omits it from the independent phase; Go's flat directory layer keeps the tracker tools loadable in any phase (the colony binding does not remove them). Execution still returns the tracker's no-colony error when no colony is bound.",
       "owner": "queen",
       "phases": [
         "colony"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/server/chat_manifest_filter_test.go:172 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:235 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/tracker/tools.go:978 (tool_def)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:120 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/tracker/tools.go:952 (tool_def)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/tracker/tools.go:952 (tool definition); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:tracker_sql",
       "name": "tracker_sql",
-      "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony; Python omits it from the independent phase; Go's flat directory layer keeps the tracker tools loadable in any phase (the colony binding does not remove them). Execution still returns the tracker's no-colony error when no colony is bound.",
       "owner": "queen",
       "phases": [
         "colony"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/server/chat_manifest_filter_test.go:172 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:235 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/tracker/tools.go:952 (tool_def)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:119 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/tracker/tools.go:1011 (tool_def)",
+      "condition": "",
+      "disposition": "go_extension",
+      "go_anchor": "go_hive/go-hive/internal/tracker/tools.go:1011 (tool definition); go_hive/go-hive/internal/server/chat_tool_tiers.go:35 (wider lazy layer)",
       "id": "phase_tool:tracker_upsert",
       "name": "tracker_upsert",
-      "notes": "Python phases: colony; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony; Python omits it from the independent phase; Go's flat directory layer keeps the tracker tools loadable in any phase (the colony binding does not remove them). Execution still returns the tracker's no-colony error when no colony is bound.",
       "owner": "queen",
       "phases": [
         "colony"
       ],
-      "status": "port_ungated",
+      "status": "go_extension",
+      "tests": "go_hive/go-hive/internal/server/chat_manifest_filter_test.go:172 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:235 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/tracker/tools.go:1011 (tool_def)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:121 (phase list)"
     },
     {
-      "go_anchor": "go_hive/go-hive/internal/skills/agent_tools.go:172 (dispatch); go_hive/go-hive/internal/skills/agent_tools.go:75 (tool_def); go_hive/go-hive/internal/skills/agent_tools.go:36 (builder)",
+      "condition": "",
+      "disposition": "ported",
+      "go_anchor": "go_hive/go-hive/internal/cli/toolcatalog/surface.go:152 (always-on order); go_hive/go-hive/internal/server/chat_tool_tiers.go:221 (colony phase eager)",
       "id": "phase_tool:write_skill",
       "name": "write_skill",
-      "notes": "Python phases: colony, independent; Go tool exists but has no explicit phase-list gate",
+      "notes": "Python phases: colony, independent; Both phases list it and Go keeps it in the frozen always-on order; the colony-bound surface is eager as well.",
       "owner": "queen",
       "phases": [
         "colony",
         "independent"
       ],
-      "status": "port_ungated",
+      "status": "ported",
+      "tests": "go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:125 (test); go_hive/go-hive/internal/server/chat_tool_tiers_lazy_test.go:235 (test)",
+      "tool_anchor": "go_hive/go-hive/internal/skills/agent_tools.go:172 (dispatch); go_hive/go-hive/internal/skills/agent_tools.go:75 (tool_def); go_hive/go-hive/internal/skills/agent_tools.go:36 (builder)",
       "upstream_anchor": "core/framework/agents/queen/nodes/__init__.py:70 (phase list); core/framework/agents/queen/nodes/__init__.py:110 (phase list)"
     },
     {
@@ -2174,12 +2274,18 @@
     "phase_gates": {
       "builder_only": 0,
       "explicit_phase_lists_in_go": false,
-      "missing": 1,
+      "gate_model": "eager-tier+colony-binding",
+      "go_extension": 17,
+      "missing": 0,
+      "not_applicable": 1,
       "phase_tools": 25,
       "pivot_missing": 0,
       "pivot_ported": 2,
-      "port_ungated": 24,
-      "prompt_only": 0
+      "port_ungated": 0,
+      "ported": 7,
+      "product_decision": 0,
+      "prompt_only": 0,
+      "unregistered": 0
     },
     "rows_total": 141,
     "synthetic_dispatch": {
@@ -2190,11 +2296,11 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7060,
+      "go_tests": 7078,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7685,
+      "parity_refs": 7762,
       "python_tests": 6218
     }
   },
@@ -2373,7 +2479,7 @@
       "id": "tests:core/framework/agent_loop/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 906,
+      "parity_refs": 916,
       "path": "core/framework/agent_loop/tests",
       "python_tests": 5,
       "status": "mapped",
@@ -2459,11 +2565,11 @@
       "go_packages": [
         "internal/server"
       ],
-      "go_tests": 1150,
+      "go_tests": 940,
       "id": "tests:core/framework/server/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 1282,
+      "parity_refs": 1332,
       "path": "core/framework/server/tests",
       "python_tests": 293,
       "status": "mapped",
@@ -2489,7 +2595,7 @@
       "go_packages": [
         "internal"
       ],
-      "go_tests": 7029,
+      "go_tests": 7047,
       "id": "tests:core/tests",
       "notes": "cross-cutting aggregate; overlaps package rows",
       "owner": "qa",
