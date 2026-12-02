@@ -849,7 +849,7 @@
         }
       ],
       "status": "partial",
-      "status_basis": "双跑 51 项探针：39 对齐 / 12 声明口径 / 0 未解释；资源路径 1106 共有 / Go 独有 10（i18n 增量与测试）/ Python 独有 0；内容差异 62 全部归因（i18n 包裹 13 + i18n 改造 47 + i18n 管道 1 + 版本解析 1）；hash 路由 14/14 与重定向逐字一致、path 深链 7 条 200、title=Hive；i18n 1209 键（Go 增量白名单）、t() 引用 1118 键、缺失翻译 0；上传/下载 10 项 9 一致（Range 206、缺失 404 文案、穿越 400 文案逐字节）。门禁：Go 前端 vitest 39 文件 277 passed、两侧 npm run build PASS、parity 注解 5308/5308。未验证项：真实浏览器（Chrome/Playwright）渲染与语言切换（只核到服务端文档/源码层）；12 条声明口径（Go missing-asset/api 404、Python 坏 multipart 500、ETag/mime 拼写）未写进支持矩阵。",
+      "status_basis": "双跑 51 项探针：39 对齐 / 12 声明口径 / 0 未解释；资源路径 1106 共有 / Go 独有 10（i18n 增量与测试）/ Python 独有 0；内容差异 62 全部归因（i18n 包裹 13 + i18n 改造 47 + i18n 管道 1 + 版本解析 1）；hash 路由 14/14 与重定向逐字一致、path 深链 7 条 200、title=Hive；i18n 1209 键（Go 增量白名单）、t() 引用 1118 键、缺失翻译 0；上传/下载 10 项 9 一致（Range 206、缺失 404 文案、穿越 400 文案逐字节）。门禁：Go 前端 vitest 39 文件 277 passed、两侧 npm run build PASS、parity 注解 5308/5308。真实浏览器渲染与语言切换已由 2026-12-02 Orca UI E2E 验证（1440×900 / 390×844、EN/中文切换、15 screenshots、0 console errors；未做像素级回归，无 LLM 凭据）；12 条声明口径（Go missing-asset/api 404、Python 坏 multipart 500、ETag/mime 拼写）未写进支持矩阵。",
       "contract_state": "frozen_contract",
       "measured_now": "本次读取 frontend-surface-diff.md 与 JSON：39/12/0；资源 1106/10/0、内容差异 62 归因；i18n 1209 键 / 缺失 0；51 项探针明细与逐请求 sha256 在 docs/frontend-surface/probes.json。",
       "lane": "frontend-surface",
