@@ -1,0 +1,159 @@
+[write-matrix] python home: /var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home
+[write-matrix] go home:     /var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home
+[write-matrix] ports: python=18900 go=18901
+[write-matrix] PASS 配置功能开关-基线: python=200 go=200
+[write-matrix] PASS 配置功能开关-写入: python=200 go=200
+[write-matrix] PASS 配置功能开关-读回: python=200 go=200
+[write-matrix] PASS 配置功能开关-恢复: python=200 go=200
+[write-matrix] PASS 配置功能开关-恢复读回: python=200 go=200
+[write-matrix] PASS 记忆设置-基线: python=200 go=200
+[write-matrix] PASS 记忆设置-写入: python=200 go=200
+[write-matrix] PASS 记忆设置-读回: python=200 go=200
+[write-matrix] PASS 记忆设置-恢复: python=200 go=200
+[write-matrix] PASS 记忆设置-恢复读回: python=200 go=200
+[write-matrix] PASS 用户档案-基线: python=200 go=200
+[write-matrix] PASS 用户档案-写入: python=200 go=200
+[write-matrix] PASS 用户档案-读回: python=200 go=200
+[write-matrix] PASS 用户档案-恢复: python=200 go=200
+[write-matrix] PASS 用户档案-恢复读回: python=200 go=200
+[write-matrix] PASS 外部技能源-写入: python=200 go=200
+[write-matrix] PASS 外部技能源-读回: python=200 go=200
+[write-matrix] PASS 外部技能源-重置: python=200 go=200
+[write-matrix] PASS LLM 配置-基线: python=200 go=200
+[write-matrix] PASS LLM 配置-自定义端点写入: python=200 go=200
+[write-matrix] PASS LLM 配置-读回: python=200 go=200
+[write-matrix] PASS LLM 槽位-写入 worker_llm: python=200 go=200
+[write-matrix] PASS LLM 槽位-读回 worker_llm: python=200 go=200
+[write-matrix] PASS LLM 槽位-清空 worker_llm: python=200 go=200
+[write-matrix] PASS 供应商库-写入: python=200 go=200
+[write-matrix] PASS 供应商库-读回: python=200 go=200
+[write-matrix] PASS 供应商库-应用到 judge: python=200 go=200
+[write-matrix] PASS 供应商库-清空 judge: python=200 go=200
+[write-matrix] PASS 供应商库-删除: python=200 go=200
+[write-matrix] PASS 速率限制-基线: python=200 go=200
+[write-matrix] PASS 速率限制-写入: python=200 go=200
+[write-matrix] PASS 速率限制-读回: python=200 go=200
+[write-matrix] PASS 速率限制-恢复: python=200 go=200
+[write-matrix] PASS Sentinel 配置-写入: python=200 go=200
+[write-matrix] PASS Sentinel 配置-读回: python=200 go=200
+[write-matrix] PASS Sentinel 配置-重置: python=200 go=200
+[write-matrix] PASS 用户头像-上传: python=200 go=200
+[write-matrix] PASS 凭据-保存: python=201 go=201
+[write-matrix] PASS 凭据-读回: python=200 go=200
+[write-matrix] PASS 凭据-删除: python=200 go=200
+[write-matrix] PASS 本地凭据-保存: python=201 go=201
+[write-matrix] PASS 本地凭据-删除: python=200 go=200
+[write-matrix] PASS 模型端点-写入: python=200 go=200
+[write-matrix] PASS 模型端点-删除: python=200 go=200
+[write-matrix] PASS 模型槽位-删除 worker_llm: python=200 go=200
+[write-matrix] PASS MCP 服务-添加: python=201 go=201
+[write-matrix] PASS MCP 服务-停用: python=200 go=200
+[write-matrix] PASS MCP 服务-启用: python=200 go=200
+[write-matrix] PASS MCP 服务-切换模式: python=200 go=200
+[write-matrix] PASS MCP 服务-列表包含: python=200 go=200
+[write-matrix] PASS MCP 服务-移除: python=200 go=200
+[write-matrix] PASS MCP 服务-移除后列表: python=200 go=200
+[write-matrix] PASS 浏览器上下文-全部关闭: python=200 go=200
+[write-matrix] PASS Agent-元数据更新: python=200 go=200
+[write-matrix] PASS Agent-软删除: python=200 go=200
+[write-matrix] PASS 提示词-创建: python=201 go=201
+[write-matrix] PASS 提示词-创建后读回: python=200 go=200
+[write-matrix] PASS 提示词-更新: python=200 go=200
+[write-matrix] PASS 提示词-更新后读回: python=200 go=200
+[write-matrix] PASS 提示词-删除: python=200 go=200
+[write-matrix] PASS 提示词-删除后读回: python=200 go=200
+[write-matrix] PASS 提示词-删除后更新为 404: python=404 go=404
+[write-matrix] PASS 记忆文件-创建: python=200 go=200
+[write-matrix] PASS 记忆文件-创建后读回: python=200 go=200
+[write-matrix] PASS 记忆文件-更新: python=200 go=200
+[write-matrix] PASS 记忆文件-更新后读回: python=200 go=200
+[write-matrix] PASS 记忆文件-历史: python=200 go=200
+[write-matrix] PASS 记忆文件-恢复到创建版本: python=200 go=200
+[write-matrix] PASS 记忆文件-删除: python=200 go=200
+[write-matrix] PASS 记忆文件-删除后读回 404: python=404 go=404
+[write-matrix] PASS 会话-创建: python=201 go=201
+[write-matrix] PASS 会话-创建后详情: python=200 go=200
+[write-matrix] PASS 会话-记录消息: python=200 go=200
+[write-matrix] PASS 会话-记录后事件历史: python=200 go=200
+[write-matrix] PASS 会话-presence: python=200 go=200
+[write-matrix] PASS 会话-关闭 colony 弹窗: python=200 go=200
+[write-matrix] PASS 会话-清空已完成任务: python=200 go=200
+[write-matrix] PASS 会话-恢复归档任务: python=200 go=200
+[write-matrix] PASS 会话-标记 colony 已生成: python=200 go=200
+[write-matrix] PASS 会话-上传附件: python=200 go=200
+[write-matrix] PASS 会话-报告包: python=200 go=200
+[write-matrix] PASS 会话-分叉: python=201 go=201
+[write-matrix] PASS 会话-分叉后历史: python=200 go=200
+[write-matrix] PASS 会话-标题更新: python=200 go=200
+[write-matrix] PASS 会话-标题读回: python=200 go=200
+[write-matrix] PASS 触发器-创建: python=200 go=200
+[write-matrix] PASS 触发器-创建后列表: python=200 go=200
+[write-matrix] PASS 触发器-更新: python=200 go=200
+[write-matrix] PASS 触发器-更新后列表: python=200 go=200
+[write-matrix] PASS 触发器-停用: python=200 go=200
+[write-matrix] PASS 触发器-停用后列表: python=200 go=200
+[write-matrix] PASS 触发器-重复停用幂等: python=200 go=200
+[write-matrix] PASS 触发器-启用: python=200 go=200
+[write-matrix] PASS 触发器-启用后列表: python=200 go=200
+[write-matrix] PASS 触发器-重复启用幂等: python=200 go=200
+[write-matrix] PASS 会话-删除: python=200 go=200
+[write-matrix] PASS 会话-删除后 live 列表不再包含: python=200 go=200
+[write-matrix] PASS 会话-删除后详情转 cold: python=200 go=200
+[write-matrix] PASS 会话-重复删除为 404: python=404 go=404
+[write-matrix] PASS 会话-从历史删除: python=200 go=200
+[write-matrix] PASS 会话-历史删除后读回: python=200 go=200
+[write-matrix] PASS 会话-删除 fork 历史: python=200 go=200
+[write-matrix] PASS 会话-fork 历史删除后读回: python=200 go=200
+[write-matrix] PASS 女王-初始化偏好: python=200 go=200
+[write-matrix] PASS 女王-模型写入: python=200 go=200
+[write-matrix] PASS 女王-模型读回: python=200 go=200
+[write-matrix] PASS 女王-模型清空: python=200 go=200
+[write-matrix] PASS 女王-档案更新: python=200 go=200
+[write-matrix] PASS 女王-人格写入: python=200 go=200
+[write-matrix] PASS 女王-人格读回: python=200 go=200
+[write-matrix] PASS 女王-头像上传: python=200 go=200
+[write-matrix] PASS 女王-头像读回: python=200 go=200
+[write-matrix] PASS 女王-头像删除: python=200 go=200
+[write-matrix] PASS 女王-头像删除后读回: python=200 go=200
+[write-matrix] PASS 女王-工具白名单写入: python=200 go=200
+[write-matrix] PASS 女王-工具白名单重置: python=200 go=200
+[write-matrix] FAIL 女王技能-重载: python=200 go=200
+[write-matrix] PASS 女王-灵魂配置读回: python=200 go=200
+[write-matrix] PASS 自定义女王-创建: python=201 go=201
+[write-matrix] PASS 女王技能-创建: python=201 go=201
+[write-matrix] PASS 女王技能-正文读回: python=200 go=200
+[write-matrix] PASS 女王技能-更新开关: python=200 go=200
+[write-matrix] PASS 女王技能-正文更新: python=200 go=200
+[write-matrix] PASS 女王技能-重命名: python=200 go=200
+[write-matrix] PASS 女王技能-删除: python=200 go=200
+[write-matrix] PASS 自定义女王-移除: python=200 go=200
+[write-matrix] PASS 自定义女王-恢复: python=200 go=200
+[write-matrix] PASS Colony 导入-初始化: python=201 go=201
+[write-matrix] PASS Colony 导入-初始化回显: python=201 go=201
+[write-matrix] PASS Colony 导入-分块: python=200 go=200
+[write-matrix] PASS Colony 导入-完成: python=201 go=201
+[write-matrix] PASS Colony 数据表-更新行: python=200 go=200
+[write-matrix] PASS Colony 工作档案-写入: python=201 go=201
+[write-matrix] PASS Colony 工作档案-列表: python=200 go=200
+[write-matrix] PASS Colony 工作档案-删除: python=200 go=200
+[write-matrix] PASS Colony 通知-写入: python=200 go=200
+[write-matrix] PASS Colony 通知-读回: python=200 go=200
+[write-matrix] PASS Colony 工具白名单-写入: python=200 go=200
+[write-matrix] PASS Colony 重命名: python=200 go=200
+[write-matrix] PASS Colony 软删除: python=200 go=200
+[write-matrix] PASS Colony 旧版导入: python=201 go=201
+[write-matrix] PASS Colony 旧版导入-软删除: python=200 go=200
+[write-matrix] PASS Colony 脚手架-创建: python=200 go=200
+[write-matrix] PASS Colony 脚手架-软删除: python=200 go=200
+[write-matrix] PASS Colony 导入-取消初始化: python=201 go=201
+[write-matrix] PASS Colony 导入-取消: python=204 go=204
+[write-matrix] PASS 技能上传-用户作用域: python=201 go=201
+[write-matrix] PASS 技能上传-详情读回: python=200 go=200
+
+[write-matrix] report: /Users/mac/hive/.wt/lane-api-write-full/go_hive/docs/e2e-assets/api-write-full-20261203/REPORT.md
+[write-matrix] json:   /Users/mac/hive/.wt/lane-api-write-full/go_hive/docs/e2e-assets/api-write-full-20261203/matrix.json
+[write-matrix] coverage: /Users/mac/hive/.wt/lane-api-write-full/go_hive/docs/e2e-assets/api-write-full-20261203/route-coverage.json
+[write-matrix] write probes: 147/148 PASS, 1 failed
+[write-matrix] mutating comparisons: 100 calls, 81 unique method+route, 74 shapes
+[write-matrix] non-GET coverage: 81/131 probed, 50 classified
+[write-matrix] registered gap: 女王技能-重载 — Go returns an extra `live` object (`live.reloaded/runtimes/targets/errors/failed`) that the Python reference does not return; the shared fields match. The Go payload exposes useful reload telemetry, so this is registered as a shape gap rather than silently trimmed.

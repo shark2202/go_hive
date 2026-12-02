@@ -1,0 +1,2 @@
+$ git diff cfc8a0999 -- go_hive/scripts/api_parity.py
+(no output: read assertions unchanged)
