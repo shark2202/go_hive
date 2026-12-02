@@ -63,7 +63,7 @@
 |---|---|---|---|---|
 | `HIVE_SPLIT_WORKER_EVENTS` | aligned | aligned | `core/framework/host/colony_runtime.py:1245` | `go_hive/go-hive/internal/colony/runtime.go:711` (+1) |
 | `HIVE_MAX_ITER` | registered | parse_differs | `core/framework/server/queen_orchestrator.py:1618` (+4) | `go_hive/go-hive/internal/server/chat_memory_wiring.go:101` (+1) |
-| `HIVE_BRIDGE_PORT` | registered | parse_differs | `core/framework/server/app.py:646` (+4) | `go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:499` (+3) |
+| `HIVE_BRIDGE_PORT` | registered | parse_differs | `core/framework/server/app.py:646` (+4) | `go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:511` (+3) |
 | `HIVE_DESKTOP_MODE` | registered | parse_differs | `core/framework/config.py:21` (+1) | `go_hive/go-hive/internal/credentials/keys.go:174` |
 | `HIVE_STORAGE_PATH` | aligned | aligned | `tools/src/aden_tools/tools/image_gen_tool/image_gen_tool.py:92` (+4) | `go_hive/go-hive/internal/tools/integrations/image/artifacts.go:41` (+5) |
 | `HIVE_PAST_RECALL_TIMEOUT` | registered | parse_differs | `core/framework/agent_loop/past_conversations_reminder.py:34` | `go_hive/go-hive/internal/agentloop/past_conversations_reminder.go:41` (+3) |
@@ -98,7 +98,7 @@
 |---|---|---|---|---|---|---|
 | `channels.<name>.enabled` | bool | false | — | `core/framework/server/channels.py:501` | `go_hive/go-hive/internal/server/channels_config.go:36` (+3) | go_partial |
 
-- `channels.<name>.enabled`：partial: Go hosts channels as local subprocesses. Like upstream, an enabled section with neither command nor entry_point binds the installed hive.channels entry point whose name equals the section key; discovery runs lazily through the embedded bridge in the section's interpreter/python_path/env and caches per that triple, so a command-only configuration never starts Python. A Go stdio plugin (command/args) and an explicit entry_point override are Go extensions. The process boundary cannot reproduce upstream's in-process ChannelHost exactly: host calls are JSON round trips, subscribe/set_title refusals are logged instead of raised, and installed entry points without a configuration section are not listed as "off" (the state map stays configured-only). GET /api/channels reports running/off/failed in the upstream shape. Recorded in contracts/config-support-ledger.json.
+- `channels.<name>.enabled`：partial: the key itself is read with upstream's field shape and an enabled section starts the same channel. Like upstream, an enabled section that names neither command nor entry_point binds the installed hive.channels entry point whose name equals the section key; discovery runs lazily through the embedded bridge in the section's interpreter/python_path/env and caches per that triple, so a command-only configuration never starts Python. A Go stdio plugin (command/args) and an explicit entry_point override are Go extensions. go_partial covers only three process-boundary differences, each pinned: (1) host calls are JSON-RPC round trips instead of in-process ChannelHost calls (handlePluginRequest); (2) subscribe/set_title keep upstream's synchronous signatures, so a host refusal is logged by bridge.py instead of raised (TestPythonBridgeLogsRefusedSynchronousCalls); (3) installed entry points without a configuration section are not listed as off because the state map is configured-only (TestDiscoveryRunsOnlyWhenASectionNeedsIt). GET /api/channels reports running/off/failed for configured channels in the upstream shape. Recorded in contracts/config-support-ledger.json.
 
 ### 2.2 `judge`
 
@@ -300,7 +300,7 @@
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
-| `queen_tools.always_enabled_categories` | list[string] | null | — | `core/framework/agents/queen/queen_tools_defaults.py:398` | `go_hive/go-hive/internal/server/routes_queens_tools.go:520` | aligned |
+| `queen_tools.always_enabled_categories` | list[string] | null | — | `core/framework/agents/queen/queen_tools_defaults.py:398` | `go_hive/go-hive/internal/server/routes_queens_tools.go:526` | aligned |
 
 - `queen_tools.always_enabled_categories`：list of strings; non-list/entries ignored; applies to the default tool catalogue.
 
@@ -416,7 +416,7 @@
 - `memory_timeline`：same env > file > default(false) chain.
 - `gcu_enabled`：file only. Go additionally lets HIVE_BROWSER_BRIDGE force the bridge on/off (documented operator override, not a parity break).
 - `gcu_viewport_scale`：out-of-range / non-number -> 0.8; Python's isinstance(True, int) quirk (true -> 1.0) is replicated in Go.
-- `created_at`：unread: written by the installers (quickstart.sh/quickstart.ps1), read by neither runtime — a write-once install timestamp, not a runtime knob, so it is never counted as a successful read. Go preserves it on every configuration write because writes mutate the parsed map (MutateHiveConfig); TestConfigWritesPreserveChannelsAndCreatedAt pins that. Registered as unread with installer-write and Go-preservation anchors in contracts/config-support-ledger.json.
+- `created_at`：unread: written by the installers (quickstart.sh/quickstart.ps1), read by neither runtime — a write-once install timestamp, not a runtime knob, so it is never counted as a successful read. Both write paths preserve it: Python rewrites the document it loaded, and every Go writer loads and mutates the parsed document (MutateHiveConfig; the longmemeval benchmark helper merges into the unmarshalled map). Pinned by TestConfigWritesPreserveChannelsAndCreatedAt, TestCreatedAtSurvivesRepresentativeConfigWriters, TestBenchmarkConfigWritePreservesCreatedAt and TestConfigurationWritesGoThroughMutateHiveConfig. Registered as unread with installer-write and both-side preservation anchors in contracts/config-support-ledger.json.
 - `external_skills`：non-string entries ignored; paths may be nonexistent and resolve later.
 - `rate_limits`：file values can raise defaults but never past the hard ceiling; env overrides exist on the Python side (HIVE_RATE_...) and are documented in the rate-limiter module.
 
@@ -527,7 +527,7 @@
 
 ### go_partial（1）
 
-- `channels.<name>.enabled` — partial: Go hosts channels as local subprocesses. Like upstream, an enabled section with neither command nor entry_point binds the installed hive.channels entry point whose name equals the section key; discovery runs lazily through the embedded bridge in the section's interpreter/python_path/env and caches per that triple, so a command-only configuration never starts Python. A Go stdio plugin (command/args) and an explicit entry_point override are Go extensions. The process boundary cannot reproduce upstream's in-process ChannelHost exactly: host calls are JSON round trips, subscribe/set_title refusals are logged instead of raised, and installed entry points without a configuration section are not listed as "off" (the state map stays configured-only). GET /api/channels reports running/off/failed in the upstream shape. Recorded in contracts/config-support-ledger.json.
+- `channels.<name>.enabled` — partial: the key itself is read with upstream's field shape and an enabled section starts the same channel. Like upstream, an enabled section that names neither command nor entry_point binds the installed hive.channels entry point whose name equals the section key; discovery runs lazily through the embedded bridge in the section's interpreter/python_path/env and caches per that triple, so a command-only configuration never starts Python. A Go stdio plugin (command/args) and an explicit entry_point override are Go extensions. go_partial covers only three process-boundary differences, each pinned: (1) host calls are JSON-RPC round trips instead of in-process ChannelHost calls (handlePluginRequest); (2) subscribe/set_title keep upstream's synchronous signatures, so a host refusal is logged by bridge.py instead of raised (TestPythonBridgeLogsRefusedSynchronousCalls); (3) installed entry points without a configuration section are not listed as off because the state map is configured-only (TestDiscoveryRunsOnlyWhenASectionNeedsIt). GET /api/channels reports running/off/failed for configured channels in the upstream shape. Recorded in contracts/config-support-ledger.json.
 
 ### go_only（4）
 
@@ -538,7 +538,7 @@
 
 ### unread（1）
 
-- `created_at` — unread: written by the installers (quickstart.sh/quickstart.ps1), read by neither runtime — a write-once install timestamp, not a runtime knob, so it is never counted as a successful read. Go preserves it on every configuration write because writes mutate the parsed map (MutateHiveConfig); TestConfigWritesPreserveChannelsAndCreatedAt pins that. Registered as unread with installer-write and Go-preservation anchors in contracts/config-support-ledger.json.
+- `created_at` — unread: written by the installers (quickstart.sh/quickstart.ps1), read by neither runtime — a write-once install timestamp, not a runtime knob, so it is never counted as a successful read. Both write paths preserve it: Python rewrites the document it loaded, and every Go writer loads and mutates the parsed document (MutateHiveConfig; the longmemeval benchmark helper merges into the unmarshalled map). Pinned by TestConfigWritesPreserveChannelsAndCreatedAt, TestCreatedAtSurvivesRepresentativeConfigWriters, TestBenchmarkConfigWritePreservesCreatedAt and TestConfigurationWritesGoThroughMutateHiveConfig. Registered as unread with installer-write and both-side preservation anchors in contracts/config-support-ledger.json.
 
 非 `aligned` 键合计 **6** 个，已全部列出（上表）。
 

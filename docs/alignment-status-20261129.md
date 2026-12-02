@@ -147,10 +147,10 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 
 ### 3.6 存储与生命周期
 
-- 已通过（2026-11-30 在 lane 树复跑）：storage-verbatim v1 **20/20**、v2 **59/59**、colony-fork **32/32**、probes **14/14**；G2 v1-rich **50/50**、v2-rich **99/99**；凭据双向互读 PASS；真实 Go `serve` 启动迁移（v1/v2）、二次启动幂等、只读 home 失败注入均 PASS；SC-06 sidecar 28/28 API 检查 PASS。
+- 已通过（2026-11-30 在 lane 树复跑）：storage-verbatim v1 **20/20**、v2 **59/59**、colony-fork **32/32**、probes **14/14**；G2 v1-rich **50/50**、v2-rich **99/99**；凭据双向互读 PASS；真实 Go `serve` 启动迁移（v1/v2）、二次启动幂等、只读 home 失败注入均 PASS；SC-06 进程内 sidecar 28/28 API 检查 PASS；2026-12-02 `lane/storage-sc06` 再以真实 Python/Go `hive serve` 同一临时 home 双跑 **34/34**、0 字段/文件/SQLite 差异，并修复 colony session 目录（`e2e-assets/storage-sc06-api/`）。
 - **F1–F8 已逐条收口（2026-11-30）**：F1/F2/F5/F6（`.play.py` 镜像）/F7/F8 为 **fixed**；F3 启动引导文件集合不同为 **intentional-reliability-difference**；F4（`session.Store.Create` 预建 helper）与 `runs.jsonl`（Python graph 运行时写、Go 只读）为 **reference-no-op**。无 **true-gap**。逐条锚点、命令与原始结果见 `go_hive/docs/reports/storage-lifecycle-closure-20261130.md`。
 - **P0-G2-1**：已按 2026-11-23 决策 A 关闭（保持 Go `$HIVE_HOME/exports` 基准，登记 Python CWD 差异）；本节不重开 G2 验收记录。
-- 残余：SC-02/03/04/05/06/07 仍按 storage-compat 登记（排版/时间戳/权限/空值/未跑面/scaffold 附加目录），不并入 F1–F8。
+- 残余：SC-02/03/04/05/07 仍按 storage-compat 登记（排版/时间戳/权限/空值/scaffold 附加目录）；SC-06 已闭环，不并入 F1–F8。
 - 证据：`go_hive/docs/storage-compat.html`、`go_hive/docs/reports/storage-lifecycle-closure-20261130.md`、`go_hive/docs/g2-lossless-replacement.html`。
 
 ### 3.7 C12 模块账本

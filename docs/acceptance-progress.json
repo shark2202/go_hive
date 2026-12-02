@@ -1,7 +1,7 @@
 {
   "schema": "hive-acceptance-progress/1",
   "as_of": "2026-12-02",
-  "code_point": "9c0f7340d",
+  "code_point": "690f370e4",
   "source": "go_hive/docs/acceptance-checklists-20261202.md",
   "status_legend": {
     "A": "已对齐",
@@ -112,7 +112,7 @@
           "label": "Storage / migration",
           "status_raw": "A（数据级，macOS）",
           "status": "A",
-          "next": "SC-02…SC-07；Windows/Linux 未实机"
+          "next": "SC-02/03/04/05/07；SC-06 已闭环（真实 serve API 双跑 34/34）；Windows/Linux 未实机"
         },
         {
           "id": "F-15",
@@ -316,7 +316,7 @@
           "label": "Storage",
           "status_raw": "P/A",
           "status": "P",
-          "next": "SC-02…SC-07；Windows/Linux 未实机"
+          "next": "SC-02/03/04/05/07；SC-06 已闭环（真实 serve API 双跑 34/34）；Windows/Linux 未实机"
         },
         {
           "id": "S-10",

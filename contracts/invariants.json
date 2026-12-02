@@ -72,14 +72,14 @@
       "observable": ["disk", "client", "migration"],
       "rule": "HIVE_HOME 下的路径语义、JSON 键、SQLite schema/版本、迁移输入输出与凭据互读必须一致；SQLite 页布局、Fernet 随机 IV 不要求逐字节一致。",
       "status": "partial",
-      "current": "storage-verbatim v1 20/20、v2 59/59、colony-fork 32/32、probes 14/14（2026-11-30 lane 树复跑）；G2 v1-rich 50/50、v2-rich 99/99；凭据双向互读 PASS；F1–F8 已逐条收口/登记（见 reports/storage-lifecycle-closure-20261130.md）；P0-G2-1 已按决策 A 关闭。残余 SC-02/03/04/05/06/07 属格式、权限与未跑面。",
+      "current": "storage-verbatim v1 20/20、v2 59/59、colony-fork 32/32、probes 14/14（2026-11-30 lane 树复跑）；G2 v1-rich 50/50、v2-rich 99/99；凭据双向互读 PASS；F1–F8 已逐条收口/登记（见 reports/storage-lifecycle-closure-20261130.md）；P0-G2-1 已按决策 A 关闭；SC-06 真实 Python/Go serve 同临时 home API 双跑 34/34、0 字段/文件/SQLite 差异（2026-12-02，e2e-assets/storage-sc06-api/）。残余 SC-02/03/04/05/07 属格式、权限与未跑面。",
       "evidence": [
         {"path": "go_hive/docs/storage-compat.html", "kind": "report"},
         {"path": "go_hive/docs/reports/storage-lifecycle-closure-20261130.md", "kind": "report"},
         {"path": "go_hive/docs/g2-lossless-replacement.html", "kind": "report"},
         {"path": "go_hive/docs/module-interfaces.html", "kind": "doc", "anchor": "invariants"}
       ],
-      "exceptions": ["SQLite 页布局、Fernet 随机 IV 不逐字节比较；SC-02 JSON 排版、SC-03 时间戳渲染、SC-04 权限宽严、SC-05 provider_id null/空串、SC-06 未做 API 级双跑、SC-07 Go scaffold 附加目录均按 storage-compat 残余登记，不并入 F1–F8。"],
+      "exceptions": ["SQLite 页布局、Fernet 随机 IV 不逐字节比较；SC-02 JSON 排版、SC-03 时间戳渲染、SC-04 权限宽严、SC-05 provider_id null/空串、SC-07 Go scaffold 附加目录均按 storage-compat 残余登记，不并入 F1–F8；SC-06 已闭环（真实 Python/Go serve API 双跑 34/34、0 字段/文件/SQLite 差异，见 docs/storage-contract-diff.md §9.5）。"],
       "check": "make -C go_hive/go-hive compat-check (C4/C5); storage_compat_diff.py; g2-lossless-replacement.html"
     },
     {

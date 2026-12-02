@@ -713,7 +713,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/routes_queens_tools.go",
-            "line": 158,
+            "line": 160,
             "symbol": "queenAppVersion",
             "parse": "string",
             "snippet": "if version := os.Getenv(\"HIVE_APP_VERSION\"); version != \"\" {",
@@ -731,7 +731,7 @@
         "dev_reads": [],
         "test_reads": 5,
         "writes": [],
-        "mentions": 1,
+        "mentions": 4,
         "comments": 1
       }
     },
@@ -906,7 +906,7 @@
           },
           {
             "file": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go",
-            "line": 505,
+            "line": 517,
             "symbol": "defaultBridgeStatusAddrs",
             "parse": "int",
             "helper": "pyenv.Int",
@@ -1012,7 +1012,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go",
-            "line": 501,
+            "line": 513,
             "symbol": "defaultBridgeStatusAddrs",
             "parse": "string",
             "snippet": "if raw := strings.TrimSpace(os.Getenv(\"HIVE_BROWSERBRIDGE_HTTP\")); raw != \"\" {",
@@ -1673,7 +1673,7 @@
         "dev_reads": [],
         "test_reads": 20,
         "writes": [],
-        "mentions": 41,
+        "mentions": 44,
         "comments": 9
       }
     },
@@ -1972,7 +1972,7 @@
           },
           {
             "file": "go_hive/go-hive/internal/cli/loader.go",
-            "line": 969,
+            "line": 989,
             "symbol": "runtimeOwnerPID",
             "parse": "string",
             "snippet": "owner := os.Getenv(\"HIVE_DESKTOP_PARENT_PID\")",
@@ -1984,7 +1984,7 @@
         "writes": [
           {
             "file": "go_hive/go-hive/internal/cli/loader.go",
-            "line": 972,
+            "line": 992,
             "scope": "runtime"
           }
         ],
@@ -2075,7 +2075,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 31,
+        "mentions": 32,
         "comments": 1
       }
     },
@@ -2646,7 +2646,7 @@
             "scope": "test"
           }
         ],
-        "mentions": 419,
+        "mentions": 427,
         "comments": 178
       },
       "notes": "fallback ~/.hive on both; Go converts to an absolute path."
@@ -2881,7 +2881,7 @@
         "dev_reads": [],
         "test_reads": 1,
         "writes": [],
-        "mentions": 8,
+        "mentions": 9,
         "comments": 5
       }
     },
@@ -4687,7 +4687,7 @@
         "dev_reads": [],
         "test_reads": 3,
         "writes": [],
-        "mentions": 2,
+        "mentions": 6,
         "comments": 2
       }
     },
@@ -4971,7 +4971,7 @@
             "scope": "runtime"
           }
         ],
-        "mentions": 5,
+        "mentions": 6,
         "comments": 0
       }
     },
@@ -6100,7 +6100,7 @@
       "go": [
         {
           "file": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go",
-          "line": 499,
+          "line": 511,
           "snippet": "func defaultBridgeStatusAddrs() []string {"
         },
         {

@@ -1,8 +1,8 @@
 {
   "schema": "hive-invariants-generated/1",
   "source": "go_hive/contracts/invariants.json",
-  "source_sha256": "586f3ca6966e84cc9e001c91c31d6a26869ece0195e0c7dbe909f7b4089d64aa",
-  "source_bytes": 18403,
+  "source_sha256": "c5c45d524bbeb48fdffaaea08b3355f2b5b8999505086fab1d8b3b95e59a059f",
+  "source_bytes": 18650,
   "summary": {
     "total": 12,
     "by_level": {
@@ -129,7 +129,7 @@
           "path": "go_hive/docs/coverage-registry.json",
           "kind": "contract",
           "selector": "summary.events",
-          "sha256": "e68fb3cba9bc6cdffa2e056a051d89752d8d9ae8dbc03a0d66eff9b1314075ab",
+          "sha256": "ee79731e99dff82bc8ac564dfadd51adf5311e9ba404a415fcf2a607f47a77b1",
           "bytes": 135690
         },
         {
@@ -165,21 +165,21 @@
       ],
       "rule": "HIVE_HOME 下的路径语义、JSON 键、SQLite schema/版本、迁移输入输出与凭据互读必须一致；SQLite 页布局、Fernet 随机 IV 不要求逐字节一致。",
       "status": "partial",
-      "current": "storage-verbatim v1 20/20、v2 59/59、colony-fork 32/32、probes 14/14（2026-11-30 lane 树复跑）；G2 v1-rich 50/50、v2-rich 99/99；凭据双向互读 PASS；F1–F8 已逐条收口/登记（见 reports/storage-lifecycle-closure-20261130.md）；P0-G2-1 已按决策 A 关闭。残余 SC-02/03/04/05/06/07 属格式、权限与未跑面。",
+      "current": "storage-verbatim v1 20/20、v2 59/59、colony-fork 32/32、probes 14/14（2026-11-30 lane 树复跑）；G2 v1-rich 50/50、v2-rich 99/99；凭据双向互读 PASS；F1–F8 已逐条收口/登记（见 reports/storage-lifecycle-closure-20261130.md）；P0-G2-1 已按决策 A 关闭；SC-06 真实 Python/Go serve 同临时 home API 双跑 34/34、0 字段/文件/SQLite 差异（2026-12-02，e2e-assets/storage-sc06-api/）。残余 SC-02/03/04/05/07 属格式、权限与未跑面。",
       "evidence": [
         {
           "path": "go_hive/docs/storage-compat.html",
           "kind": "report",
           "selector": null,
-          "sha256": "e32152b4331c0a101e3708b2579aac84285f3c4f0a787b2aa76dab43d716c40a",
-          "bytes": 26351
+          "sha256": "8a72cc02bd10bcca3c74dbf04ccb1a7ce93f0f4db0308dbe9947c3d1a8a247ae",
+          "bytes": 26726
         },
         {
           "path": "go_hive/docs/reports/storage-lifecycle-closure-20261130.md",
           "kind": "report",
           "selector": null,
-          "sha256": "300264c50b03f4dac73b898f1e3f485d7e150152373d9da417350b3b4c9b1d56",
-          "bytes": 12648
+          "sha256": "749f9c71f3df939298b8c74c96318e257e3e1de651647cbc4882466645fd5da3",
+          "bytes": 12807
         },
         {
           "path": "go_hive/docs/g2-lossless-replacement.html",
@@ -198,7 +198,7 @@
         }
       ],
       "exceptions": [
-        "SQLite 页布局、Fernet 随机 IV 不逐字节比较；SC-02 JSON 排版、SC-03 时间戳渲染、SC-04 权限宽严、SC-05 provider_id null/空串、SC-06 未做 API 级双跑、SC-07 Go scaffold 附加目录均按 storage-compat 残余登记，不并入 F1–F8。"
+        "SQLite 页布局、Fernet 随机 IV 不逐字节比较；SC-02 JSON 排版、SC-03 时间戳渲染、SC-04 权限宽严、SC-05 provider_id null/空串、SC-07 Go scaffold 附加目录均按 storage-compat 残余登记，不并入 F1–F8；SC-06 已闭环（真实 Python/Go serve API 双跑 34/34、0 字段/文件/SQLite 差异，见 docs/storage-contract-diff.md §9.5）。"
       ],
       "check": "make -C go_hive/go-hive compat-check (C4/C5); storage_compat_diff.py; g2-lossless-replacement.html",
       "trace_id": "inv:INV-STORE-01"
@@ -230,15 +230,15 @@
           "path": "go_hive/docs/storage-compat.html",
           "kind": "report",
           "selector": null,
-          "sha256": "e32152b4331c0a101e3708b2579aac84285f3c4f0a787b2aa76dab43d716c40a",
-          "bytes": 26351
+          "sha256": "8a72cc02bd10bcca3c74dbf04ccb1a7ce93f0f4db0308dbe9947c3d1a8a247ae",
+          "bytes": 26726
         },
         {
           "path": "go_hive/docs/reports/storage-lifecycle-closure-20261130.md",
           "kind": "report",
           "selector": null,
-          "sha256": "300264c50b03f4dac73b898f1e3f485d7e150152373d9da417350b3b4c9b1d56",
-          "bytes": 12648
+          "sha256": "749f9c71f3df939298b8c74c96318e257e3e1de651647cbc4882466645fd5da3",
+          "bytes": 12807
         }
       ],
       "exceptions": [
@@ -267,22 +267,22 @@
           "path": "go_hive/contracts/config-keys.json",
           "kind": "contract",
           "selector": "summary",
-          "sha256": "6d8229522237b5014ef6c9a4c8c05387f3d0f67d0d44d1c4c83ff8452e5a0d2d",
-          "bytes": 151713
+          "sha256": "d98d1ac71a4fca7ba5d81c4db32c09199f7731996125fc920b3cb5867095c02d",
+          "bytes": 152282
         },
         {
           "path": "go_hive/docs/env-config-contract-diff.md",
           "kind": "report",
           "selector": null,
-          "sha256": "8201361861c5bde0980da432494c7b6fa0b069da2f2af7dec2d0393044bf6c82",
-          "bytes": 84309
+          "sha256": "ad77839ee79fcb4b2d39e1125a1cc5a62385eb251c5ae0598877ad7e6e247231",
+          "bytes": 85451
         },
         {
           "path": "go_hive/docs/configuration.html",
           "kind": "doc",
           "selector": null,
-          "sha256": "abda0b176d5e42773f8c07d435453c026793343edd976844d4dac286827bb6ad",
-          "bytes": 106410
+          "sha256": "4c50901ed8af36b137f83d4d5bd9a48dd56f1213fd87f6377ff8001968651505",
+          "bytes": 106971
         }
       ],
       "exceptions": [
@@ -309,7 +309,7 @@
           "path": "go_hive/contracts/env-vars.json",
           "kind": "contract",
           "selector": "summary",
-          "sha256": "a4532d9796bc83740b376308d6de2654c4c00b4bc74b00b92a3da281cc4a51b6",
+          "sha256": "f2aa722b973dfc966e29521662bb357a5d9a6f902378781e80ed993f4c228dc4",
           "bytes": 195008
         },
         {
@@ -330,8 +330,8 @@
           "path": "go_hive/docs/env-config-contract-diff.md",
           "kind": "report",
           "selector": null,
-          "sha256": "8201361861c5bde0980da432494c7b6fa0b069da2f2af7dec2d0393044bf6c82",
-          "bytes": 84309
+          "sha256": "ad77839ee79fcb4b2d39e1125a1cc5a62385eb251c5ae0598877ad7e6e247231",
+          "bytes": 85451
         }
       ],
       "exceptions": [
@@ -613,13 +613,13 @@
     {
       "id": "artifact:go_hive/contracts/config-keys.json",
       "path": "go_hive/contracts/config-keys.json",
-      "sha256": "6d8229522237b5014ef6c9a4c8c05387f3d0f67d0d44d1c4c83ff8452e5a0d2d",
-      "bytes": 151713
+      "sha256": "d98d1ac71a4fca7ba5d81c4db32c09199f7731996125fc920b3cb5867095c02d",
+      "bytes": 152282
     },
     {
       "id": "artifact:go_hive/contracts/env-vars.json",
       "path": "go_hive/contracts/env-vars.json",
-      "sha256": "a4532d9796bc83740b376308d6de2654c4c00b4bc74b00b92a3da281cc4a51b6",
+      "sha256": "f2aa722b973dfc966e29521662bb357a5d9a6f902378781e80ed993f4c228dc4",
       "bytes": 195008
     },
     {
@@ -643,20 +643,20 @@
     {
       "id": "artifact:go_hive/docs/configuration.html",
       "path": "go_hive/docs/configuration.html",
-      "sha256": "abda0b176d5e42773f8c07d435453c026793343edd976844d4dac286827bb6ad",
-      "bytes": 106410
+      "sha256": "4c50901ed8af36b137f83d4d5bd9a48dd56f1213fd87f6377ff8001968651505",
+      "bytes": 106971
     },
     {
       "id": "artifact:go_hive/docs/coverage-registry.json",
       "path": "go_hive/docs/coverage-registry.json",
-      "sha256": "e68fb3cba9bc6cdffa2e056a051d89752d8d9ae8dbc03a0d66eff9b1314075ab",
+      "sha256": "ee79731e99dff82bc8ac564dfadd51adf5311e9ba404a415fcf2a607f47a77b1",
       "bytes": 135690
     },
     {
       "id": "artifact:go_hive/docs/env-config-contract-diff.md",
       "path": "go_hive/docs/env-config-contract-diff.md",
-      "sha256": "8201361861c5bde0980da432494c7b6fa0b069da2f2af7dec2d0393044bf6c82",
-      "bytes": 84309
+      "sha256": "ad77839ee79fcb4b2d39e1125a1cc5a62385eb251c5ae0598877ad7e6e247231",
+      "bytes": 85451
     },
     {
       "id": "artifact:go_hive/docs/env-parse-differential-20261202.md",
@@ -721,8 +721,8 @@
     {
       "id": "artifact:go_hive/docs/reports/storage-lifecycle-closure-20261130.md",
       "path": "go_hive/docs/reports/storage-lifecycle-closure-20261130.md",
-      "sha256": "300264c50b03f4dac73b898f1e3f485d7e150152373d9da417350b3b4c9b1d56",
-      "bytes": 12648
+      "sha256": "749f9c71f3df939298b8c74c96318e257e3e1de651647cbc4882466645fd5da3",
+      "bytes": 12807
     },
     {
       "id": "artifact:go_hive/docs/reports/worker-prompt-parity-closure-20261130.md",
@@ -745,8 +745,8 @@
     {
       "id": "artifact:go_hive/docs/storage-compat.html",
       "path": "go_hive/docs/storage-compat.html",
-      "sha256": "e32152b4331c0a101e3708b2579aac84285f3c4f0a787b2aa76dab43d716c40a",
-      "bytes": 26351
+      "sha256": "8a72cc02bd10bcca3c74dbf04ccb1a7ce93f0f4db0308dbe9947c3d1a8a247ae",
+      "bytes": 26726
     },
     {
       "id": "artifact:go_hive/docs/tool-contract-diff.md",

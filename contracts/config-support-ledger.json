@@ -388,7 +388,7 @@
     {
       "path": "channels.<name>.enabled",
       "status": "partial",
-      "reason": "Go reads the section with upstream's shape and, like upstream, binds an enabled section that names neither command nor entry_point to the installed hive.channels entry point whose name equals the section key: discovery runs lazily through the embedded bridge in the section's interpreter/python_path/env and is cached per that triple, so a command-only configuration never starts Python. A Go stdio command/args plugin and an explicit entry_point override are Go extensions. The process boundary still cannot reproduce the in-process ChannelHost object exactly: host calls are JSON round trips, subscribe/set_title refusals are logged instead of raised, and installed entry points without a configuration section are not listed as off (the state map stays configured-only). GET /api/channels reports running/off/failed.",
+      "reason": "partial: the key itself is read with upstream's shape and an enabled section starts the same channel, so the partial status is only for three process-boundary differences, each pinned by a test. (1) Host calls are JSON-RPC round trips to a child process instead of in-process ChannelHost method calls (host.go handlePluginRequest vs channels.py ChannelHost). (2) subscribe and set_title keep upstream's synchronous signatures, so a host refusal is logged by the embedded bridge instead of raised at the plugin's call site (bridge.py set_title docstring vs channels.py set_title raising ChannelError); TestPythonBridgeLogsRefusedSynchronousCalls pins the log-and-continue behavior. (3) The state map covers configured channels only, so an installed entry point with no configuration section is absent from GET /api/channels instead of reported off (Python start_channels iterates every installed entry point and records states[name] = {\"state\": \"off\"}); TestDiscoveryRunsOnlyWhenASectionNeedsIt pins the lazy, configured-only behavior. A Go stdio command/args plugin and an explicit entry_point override are deliberate Go extensions. GET /api/channels still reports running/off/failed for every configured channel.",
       "anchors": [
         {
           "file": "go_hive/go-hive/internal/server/channels_config.go",
@@ -404,6 +404,10 @@
         },
         {
           "file": "go_hive/go-hive/internal/channels/host.go",
+          "contains": "func (h *Host) handlePluginRequest("
+        },
+        {
+          "file": "go_hive/go-hive/internal/channels/host.go",
           "contains": "plugin.EntryPoint = plugin.Name"
         },
         {
@@ -413,6 +417,26 @@
         {
           "file": "go_hive/go-hive/internal/channels/python.go",
           "contains": "func DiscoverEntryPoints("
+        },
+        {
+          "file": "go_hive/go-hive/internal/channels/bridge.py",
+          "contains": "synchronous and the round trip is scheduled, so a refusal is logged"
+        },
+        {
+          "file": "go_hive/go-hive/internal/channels/doc.go",
+          "contains": "installed entry points with no configuration section are not listed as"
+        },
+        {
+          "file": "core/framework/server/channels.py",
+          "contains": "class ChannelHost"
+        },
+        {
+          "file": "core/framework/server/channels.py",
+          "contains": "raise ChannelError(f\"No session {session_id!r}\")"
+        },
+        {
+          "file": "core/framework/server/channels.py",
+          "contains": "states[name] = {\"state\": \"off\"}"
         }
       ],
       "tests": [
@@ -570,19 +594,46 @@
     {
       "path": "created_at",
       "status": "unread",
-      "reason": "Written once by the installers (quickstart.sh/quickstart.ps1) as install metadata; no runtime on either side reads it, so it is never counted as a read. Go preserves it because configuration writes mutate the parsed map instead of rebuilding it, which the named test pins.",
+      "reason": "Installer metadata, not a runtime knob: quickstart.sh and quickstart.ps1 write it once and neither runtime reads the top-level key, so it is never counted as a read. Both write paths preserve it. Python's features writer loads the whole document, updates the whitelisted flags and rewrites that same document (config = get_hive_config(); config.update(updates); _write_config_atomic(config)). Every Go runtime writer goes through MutateHiveConfig, which loads the whole document with HiveConfig, mutates that map and passes the same map to writeHiveConfigLocked; the only outside writer, the longmemeval benchmark helper, unmarshals the existing document and merges its llm section before atomicfs.WriteJSON. TestConfigWritesPreserveChannelsAndCreatedAt covers PUT /api/config/features, TestCreatedAtSurvivesRepresentativeConfigWriters covers the features/profile/external-skills writers, TestBenchmarkConfigWritePreservesCreatedAt covers the benchmark helper, and TestConfigurationWritesGoThroughMutateHiveConfig rejects a production whole-document writer.",
       "anchors": [
         {
           "file": "quickstart.sh",
           "contains": "config[\"created_at\"] = created_at"
         },
         {
+          "file": "quickstart.ps1",
+          "contains": "created_at = (Get-Date).ToUniversalTime().ToString(\"yyyy-MM-ddTHH:mm:ss+00:00\")"
+        },
+        {
+          "file": "core/framework/server/routes_config.py",
+          "contains": "config.update(updates)"
+        },
+        {
           "file": "go_hive/go-hive/internal/server/config_features.go",
-          "contains": "func MutateHiveConfig(home hivehome.Home, mutate func(map[string]any) bool) error {"
+          "contains": "func MutateHiveConfig("
+        },
+        {
+          "file": "go_hive/go-hive/internal/server/config_features.go",
+          "contains": "config := HiveConfig(home)"
+        },
+        {
+          "file": "go_hive/go-hive/internal/server/config_features.go",
+          "contains": "return writeHiveConfigLocked(home, config)"
+        },
+        {
+          "file": "go_hive/go-hive/internal/cli/longmemeval.go",
+          "contains": "json.Unmarshal(data, &config)"
+        },
+        {
+          "file": "go_hive/go-hive/internal/cli/longmemeval.go",
+          "contains": "atomicfs.WriteJSON(path, config, 0o644)"
         }
       ],
       "tests": [
-        "TestConfigWritesPreserveChannelsAndCreatedAt"
+        "TestConfigWritesPreserveChannelsAndCreatedAt",
+        "TestCreatedAtSurvivesRepresentativeConfigWriters",
+        "TestBenchmarkConfigWritePreservesCreatedAt",
+        "TestConfigurationWritesGoThroughMutateHiveConfig"
       ]
     }
   ],

@@ -219,6 +219,65 @@ func TestCreateChatSessionBootstrapsMissingColony(t *testing.T) {
 	}
 }
 
+// Parity: framework/server/session_manager.py::_queen_session_dir
+//
+// A colony-bound create stores its session under the colony's own tree, not
+// the queen DM tree. Python resolves the directory with
+// colony_queen_session_dir(colony_id, queen_name, session_id) whenever
+// colony_id is set (session_manager.py:59-60). Keeping the fresh-create Go
+// path in queens/<q>/sessions made the session invisible to
+// GET /api/colonies/{id}/sessions and visible in the queen DM history — both
+// wrong for a colony session.
+func TestCreateChatSessionColonySessionLivesInColonyTree(t *testing.T) {
+	fixture := newColonyCreateFixture(t)
+	injectSelectorLLM(t, "ok")
+	const sessionID = "session_colony_tree"
+
+	recorder, body := fixture.serve(t, http.MethodPost, "/api/sessions",
+		`{"colony_id":"night_shift","session_id":"`+sessionID+`","queen_name":"queen_operations","initial_phase":"colony"}`)
+	if recorder.Code != http.StatusCreated {
+		t.Fatalf("status = %d, want 201 (body=%s)", recorder.Code, recorder.Body.String())
+	}
+	if body["session_id"] != sessionID || body["colony_id"] != "night_shift" {
+		t.Fatalf("created session = %#v/%#v, want %q/night_shift", body["session_id"], body["colony_id"], sessionID)
+	}
+
+	colonyMeta := filepath.Join(fixture.home.ColoniesDir(), "night_shift", "queens", "queen_operations", "sessions", sessionID, "meta.json")
+	if _, err := os.Stat(colonyMeta); err != nil {
+		t.Fatalf("colony session meta missing at %s: %v", colonyMeta, err)
+	}
+	queenMeta := filepath.Join(fixture.home.QueensDir(), "queen_operations", "sessions", sessionID, "meta.json")
+	if _, err := os.Stat(queenMeta); !os.IsNotExist(err) {
+		t.Fatalf("colony session was written into the queen DM tree at %s (err=%v)", queenMeta, err)
+	}
+
+	recorder, listed := fixture.serve(t, http.MethodGet, "/api/colonies/night_shift/sessions", "")
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("GET /api/colonies/night_shift/sessions status = %d", recorder.Code)
+	}
+	found := false
+	for _, entry := range listed["sessions"].([]any) {
+		session, _ := entry.(map[string]any)
+		if session["session_id"] == sessionID {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("colony session %q is not in the colony's session list: %#v", sessionID, listed)
+	}
+
+	recorder, history := fixture.serve(t, http.MethodGet, "/api/sessions/history", "")
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("GET /api/sessions/history status = %d", recorder.Code)
+	}
+	for _, entry := range history["sessions"].([]any) {
+		session, _ := entry.(map[string]any)
+		if session["session_id"] == sessionID {
+			t.Fatalf("colony session %q leaked into the queen DM history: %#v", sessionID, session)
+		}
+	}
+}
+
 // Parity: framework/server/session_manager.py::_ensure_minimal_colony
 //
 // queen_name is optional: without it the bootstrap files carry no queen_name

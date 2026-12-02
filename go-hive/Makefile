@@ -385,11 +385,13 @@ upgrade-compat-check:
 		$(if $(NEW_SLOT),--new-dir "$(NEW_SLOT)",) --work "$${WORK:-$$(mktemp -d "$${TMPDIR:-/tmp}/upgrade-compat.XXXXXX")}"
 
 # 存储契约可选 sweep：storage_compat_run.sh（旧 home 夹具 + 期望树 + 迁移双跑
-# + 真实 serve 启动）与 storage_sc04_06_run.sh（SC-04 权限位、SC-06
-# meta/tasks/colony sidecar 写-读-再写循环、SC-08 单侧文件名审计）串成入口。
-# 需要 Python 项目环境与真实 serve 启动，因此不进 ci；STORAGE_SUITE 可选
-# compat|sc04-06|all（默认 all）。产物：docs/storage-compat/、
-# docs/e2e-assets/storage-sc04-06/。
+# + 真实 serve 启动）、storage_sc04_06_run.sh（SC-04 权限位、SC-06
+# meta/tasks/colony sidecar 写-读-再写循环、SC-08 单侧文件名审计）与
+# storage_sc06_api_run.sh（真实 Python/Go serve 同一临时 home 的 API 级
+# sidecar 双跑）串成入口。需要 Python 项目环境与真实 serve 启动，因此不进
+# ci；STORAGE_SUITE 可选 compat|sc04-06|sc06-api|all（默认 all）。
+# 产物：docs/storage-compat/、docs/e2e-assets/storage-sc04-06/、
+# go_hive/docs/e2e-assets/storage-sc06-api/。
 STORAGE_SUITE ?= all
 storage-sweep:
 	@bash ../scripts/storage_sweep.sh --suite "$(STORAGE_SUITE)" \

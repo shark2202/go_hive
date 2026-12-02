@@ -16,7 +16,7 @@
 | SSE | 42/42 帧一致；并发浸泡 50/50、SSE 53/53 无丢帧 |
 | 工具面 | desc 47/47 逐字；schema raw 25/47、归一 33/47（差异已登记） |
 | 记忆系统 | memory v2 + 1.0.15 notes 全族（推送/索引/log.jsonl/恢复）；recall 索引 15k 轮：冷建 388.5ms、warm p50 123.8ms（3s 上限内）、索引 7.05MB |
-| 存储/迁移 | Python home v1/v2/v3 启动迁移 PASS；SC-06 sidecar API 双跑 0 差异；SC-04 权限已对齐（sessions 树 0600） |
+| 存储/迁移 | Python home v1/v2/v3 启动迁移 PASS；SC-06 真实 Python/Go serve API 双跑 34/34、0 字段/文件/SQLite 差异（含 colony session 目录修复）；SC-04 权限已对齐（sessions 树 0600） |
 | 语义评测 | LongMemEval n=60：Go 86.7% vs Py 85.0%（McNemar p=1.000）；n20+n60 并集 77 题 Go 66/77 vs Py 67/77 |
 | 安装 | install.sh 六平台归档可装；Docker linux 真机 20/20 |
 

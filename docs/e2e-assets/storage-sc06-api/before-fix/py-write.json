@@ -1,0 +1,150 @@
+{
+  "captured_at": "2026-12-02T22:20:23+08:00",
+  "files": {
+    "colonies/sc06_colony/metadata.json": {
+      "json": {
+        "created_at": 1796221223.355855,
+        "name": "sc06_colony",
+        "queen_name": "queen_growth",
+        "scaffolded": false
+      },
+      "sha256": "21f9202b2c2a11a7b6c1bf0e8d98f7a1de048c20d2e8920a0d0c76c3b1ec7d46",
+      "size": 117
+    },
+    "colonies/sc06_colony/queens/queen_growth/sessions/session_20261202_222023_7f2983bb/meta.json": {
+      "json": {
+        "agent_name": "Sc06 Colony",
+        "agent_path": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/sc06-api-final-before/home/colonies/sc06_colony",
+        "colony_id": "sc06_colony",
+        "created_at": 1796221223.368293,
+        "phase": "colony",
+        "queen_id": "queen_growth"
+      },
+      "sha256": "738e0baff072576e2ba449ca6cec08369f47adbbbeb323a87bf21a68d805fd00",
+      "size": 252
+    },
+    "colonies/sc06_colony/tools.json": {
+      "json": {
+        "enabled_mcp_tools": [
+          "pdf_read"
+        ],
+        "saved_on_version": "99.0.0",
+        "updated_at": "2026-12-02T14:20:23.359473+00:00"
+      },
+      "sha256": "30a46e7e11b11db57c1063c5228a14069eaa9e9a13099b3df956a6d2cd39063d",
+      "size": 131
+    },
+    "colonies/sc06_colony/triggers.json": {
+      "json": [
+        {
+          "enabled": true,
+          "id": "user-python-probe",
+          "last_fired_at": null,
+          "name": "python probe",
+          "next_due_at": null,
+          "task": "python cycle task",
+          "trigger_config": {
+            "interval_minutes": 60
+          },
+          "trigger_type": "timer"
+        }
+      ],
+      "sha256": "481e4a52bedf290c53761dcbd174b4f49fb6ab467667b2c7e223d6464454ac32",
+      "size": 265
+    },
+    "colonies/sc06_colony/worker.json": {
+      "json": {
+        "description": "Colony sc06_colony",
+        "goal": {
+          "description": "Work on tasks for colony sc06_colony"
+        },
+        "name": "Sc06 Colony",
+        "queen_name": "queen_growth",
+        "tools": []
+      },
+      "sha256": "074e9992c23ab7c63f1d775290caf97eff40d785e3720505d93fa41aff40c69c",
+      "size": 188
+    },
+    "queens/queen_growth/sessions/session_sc06_dm/meta.json": {
+      "json": {
+        "created_at": 1796221222.4011729,
+        "phase": "independent",
+        "queen_id": "queen_growth",
+        "title": "SC06 Python title",
+        "title_source": "user"
+      },
+      "sha256": "fd6db0cd478ddfb5d1b7627aab49cc722fa93674ee70255d7ba5d19a5ae87833",
+      "size": 140
+    },
+    "queens/queen_growth/sessions/session_sc06_dm/tasks.json": {
+      "json": {
+        "highwatermark": 3,
+        "meta": {
+          "created_at": 1796221223.79016,
+          "creator_agent_id": "queen_growth",
+          "goal": null,
+          "role": "session",
+          "schema_version": 1
+        },
+        "tasks": [
+          {
+            "active_form": "drafting plan",
+            "blocked_by": [],
+            "blocks": [],
+            "created_at": 1796221223.7916439,
+            "description": "write the plan",
+            "id": 1,
+            "metadata": {
+              "phase": "draft"
+            },
+            "owner": null,
+            "status": "pending",
+            "subject": "draft plan",
+            "updated_at": 1796221223.7916439
+          },
+          {
+            "active_form": null,
+            "blocked_by": [],
+            "blocks": [],
+            "created_at": 1796221223.7926242,
+            "description": "",
+            "id": 2,
+            "metadata": {},
+            "owner": "queen_growth",
+            "status": "completed",
+            "subject": "review plan",
+            "updated_at": 1796221223.793791
+          },
+          {
+            "active_form": null,
+            "blocked_by": [],
+            "blocks": [],
+            "created_at": 1796221223.793175,
+            "description": "",
+            "id": 3,
+            "metadata": {},
+            "owner": null,
+            "status": "pending",
+            "subject": "ship plan",
+            "updated_at": 1796221223.793175
+          }
+        ]
+      },
+      "sha256": "cb2d7445bc15283c67f96420f33472fae843c36eba56abe1ea3fff1868bf81c8",
+      "size": 1177
+    }
+  },
+  "home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/sc06-api-final-before/home",
+  "label": "py-write",
+  "presence": [
+    "colonies/sc06_colony/metadata.json",
+    "colonies/sc06_colony/queens/queen_growth/sessions/session_20261202_222023_7f2983bb/meta.json",
+    "colonies/sc06_colony/tools.json",
+    "colonies/sc06_colony/triggers.json",
+    "colonies/sc06_colony/worker.json",
+    "queens/queen_growth/sessions/session_sc06_dm/meta.json",
+    "queens/queen_growth/sessions/session_sc06_dm/tasks.json"
+  ],
+  "sqlite": {},
+  "sqlite_presence": []
+}

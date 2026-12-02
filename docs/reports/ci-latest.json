@@ -1,9 +1,9 @@
 {
- "wave": 160,
- "at": "2026-12-02 22:30",
- "head": "9c0f7340d",
+ "wave": 161,
+ "at": "2026-12-02 23:02",
+ "head": "690f370e4",
  "ci": 0,
  "qc": -1,
  "publish": 0,
- "note": "full make ci RC=0 on integration/coney 30a8861c3 (main 9c0f7340d); 7097 tests all parity-annotated; compat 14/14; coney storage WAL-sidecar test and CLI-surface narrative guard merged after cherry-pick/revalidation; C14/C12/C6/C13/consistency/coverage PASS; QC pending"
+ "note": "full make ci RC=0 on integration/config-storage 261c0f65f (main 690f370e4); 7101 tests all parity-annotated; compat 14/14; config created_at/channels ledger evidence, SC-06 real serve API dual-run 34/34 and colony session directory fix merged; C6/C13/C12/consistency/coverage PASS; QC pending"
 }

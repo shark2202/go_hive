@@ -6,16 +6,19 @@
 # `hive serve` starts and several minutes).
 #
 # Usage:
-#   bash go_hive/scripts/storage_sweep.sh [--work <scratch>] [--suite all|compat|sc04-06]
+#   bash go_hive/scripts/storage_sweep.sh [--work <scratch>] [--suite all|compat|sc04-06|sc06-api]
 #        [--out <e2e dir>] [--python-bin <python>]
 #
 #   compat   storage_compat_run.sh (legacy-home fixtures, migration double run,
 #            writer probes, credentials cross-read, real serve startup)
 #   sc04-06  storage_sc04_06_run.sh (SC-04 permissions, SC-06 sidecar cycle,
 #            SC-08 filename audit)
+#   sc06-api storage_sc06_api_run.sh (real Python + Go `hive serve` against one
+#            temporary home, session meta / tasks / colony sidecars via HTTP)
 #
 # Evidence: compat -> docs/storage-compat/, sc04-06 ->
-# docs/e2e-assets/storage-sc04-06/.
+# docs/e2e-assets/storage-sc04-06/, sc06-api ->
+# go_hive/docs/e2e-assets/storage-sc06-api/.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -55,14 +58,24 @@ run_sc04_06() {
   bash "$SCRIPT_DIR/storage_sc04_06_run.sh" "${args[@]}"
 }
 
+run_sc06_api() {
+  log "sc06-api: real Python/Go serve API dual run"
+  local args=(--work "$WORK/sc06-api")
+  if [[ -n "$OUT" ]]; then args+=(--out "$OUT/sc06-api"); fi
+  if [[ ${#PYTHON_ARGS[@]} -gt 0 ]]; then args+=("${PYTHON_ARGS[@]}"); fi
+  bash "$SCRIPT_DIR/storage_sc06_api_run.sh" "${args[@]}"
+}
+
 case "$SUITE" in
   all)
     run_compat
     run_sc04_06
+    run_sc06_api
     ;;
   compat) run_compat ;;
   sc04-06) run_sc04_06 ;;
-  *) echo "unknown suite: $SUITE (want all|compat|sc04-06)" >&2; exit 2 ;;
+  sc06-api) run_sc06_api ;;
+  *) echo "unknown suite: $SUITE (want all|compat|sc04-06|sc06-api)" >&2; exit 2 ;;
 esac
 
 log "done; work dir: $WORK"

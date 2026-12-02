@@ -539,6 +539,20 @@ func (r *Runner) createSessionWithRuntime(
 	sessionDir := chatSessionDir(home, queenScope, sessionID)
 	if identity.ResumedDir != "" {
 		sessionDir = identity.ResumedDir
+	} else if prebuilt == nil && params.ColonyID != nil && strings.TrimSpace(*params.ColonyID) != "" {
+		colonyID := strings.TrimSpace(*params.ColonyID)
+		// A plain colony-bound create (POST /api/sessions with colony_id, no
+		// fork prebuild) lives in the colony's own tree, exactly like Python's
+		// colony_queen_session_dir(colony_id, queen_name, session_id)
+		// (session_manager.py:59-60). Writing it under queens/<q>/sessions
+		// hides it from GET /api/colonies/{id}/sessions and leaks it into the
+		// queen DM history. Fork/pivot creates keep the directory their seed
+		// writer chose; the minimal colony is created here, before the first
+		// meta.json write, and bindSessionColony's second ensure is a no-op.
+		if err := ensureColonyForCreate(home, colonyID, params.QueenName); err != nil {
+			return nil, err
+		}
+		sessionDir = home.ColonyQueenSessionDir(colonyID, queenScope, sessionID)
 	}
 	record.QueenDir = sessionDir
 	// Phase cascade (initial_phase > meta.json["phase"] > bindings >

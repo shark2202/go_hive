@@ -572,6 +572,21 @@
           "note": "双跑编排：夹具生成 → 两侧迁移/写入 → diff（可重放）"
         },
         {
+          "path": "go_hive/scripts/storage_sc06_api_run.sh",
+          "kind": "checker",
+          "note": "SC-06 真实 Python/Go serve 同临时 home 的 API 级双跑编排（可重放）"
+        },
+        {
+          "path": "go_hive/docs/e2e-assets/storage-sc06-api/summary.json",
+          "kind": "measured",
+          "note": "SC-06 API 双跑修复后证据：34/34 checks、0 字段/文件/SQLite 差异"
+        },
+        {
+          "path": "go_hive/docs/e2e-assets/storage-sc06-api/before-fix/summary.json",
+          "kind": "measured",
+          "note": "SC-06 API 双跑修复前证据：31/34 checks，colony session 目录/列表/history 三项失败"
+        },
+        {
           "path": "go_hive/docs/memory-e2e.md",
           "kind": "measured",
           "note": "记忆链路真实双跑：transcript / events.jsonl / snapshot / stats 的 prompt 与 schema 13/13 PASS"
@@ -588,13 +603,13 @@
         }
       ],
       "status": "partial",
-      "status_basis": "存储双跑：v1 20/20、v2 59/59、colony-fork 32/32 文件逐字节相同（非 DB 差异 0）、写入探针 14/14 字段等价；10 个已实测文件类 / 159 个字段路径 presence 全 both、JSON 字段差异 0；凭据 Fernet 同 key 双向互读 PASS（值/expires_at/metadata 保留、index.json 结构一致）；Go serve 启动执行迁移序列（v2→v3→colony_sessions→tracker ensure）真实二进制实测。未验证项 / 残余（SC-01..SC-08，SC-01 已修）：SC-02 JSON 排版与 SC-03 时间戳渲染为文本级差异（两侧解析互认）、SC-04 凭据目录/文件权限宽严不同（Python 可读面更大，建议 Python 侧收紧）、SC-05 provider_id null vs \"\"（显示层）、SC-06 会话 meta / tasks / colony sidecar 未做 API 级双跑（契约仅代码/夹具层）、SC-07 Go scaffold 多建目录、SC-08 文件名单侧清单（共同 27 / Python 独有 12 / Go 独有 12）待逐名核实；*.db / *.enc 按设计不逐字节。",
+      "status_basis": "存储双跑：v1 20/20、v2 59/59、colony-fork 32/32 文件逐字节相同（非 DB 差异 0）、写入探针 14/14 字段等价；10 个已实测文件类 / 159 个字段路径 presence 全 both、JSON 字段差异 0；凭据 Fernet 同 key 双向互读 PASS（值/expires_at/metadata 保留、index.json 结构一致）；Go serve 启动执行迁移序列（v2→v3→colony_sessions→tracker ensure）真实二进制实测；SC-06 已闭环：真实 Python/Go `serve` 在同一临时 home 的 API 双跑 34/34、0 字段/文件/SQLite 差异，并修复 colony-bound create 的 session 目录（证据 `go_hive/docs/e2e-assets/storage-sc06-api/`，见 `docs/storage-contract-diff.md` §9.5）。未验证项 / 残余（SC-01..SC-08，SC-01 已修、SC-06 已闭环）：SC-02 JSON 排版与 SC-03 时间戳渲染为文本级差异（两侧解析互认）、SC-04 凭据目录/文件权限宽严不同（Python 可读面更大，建议 Python 侧收紧）、SC-05 provider_id null 与空串（显示层）、SC-07 Go scaffold 多建目录、SC-08 文件名单侧清单（共同 27 / Python 独有 12 / Go 独有 12）待逐名核实；*.db / *.enc 按设计不逐字节。",
       "contract_state": "frozen_contract",
-      "measured_now": "本次读取 storage-compat 双跑快照：v1 20/20、v2 59/59、colony-fork 32/32、probes 14/14；159 条字段路径差异 0；凭据双向互读 PASS；SC-01（启动迁移）已修并真实 serve 实测。",
+      "measured_now": "本次读取 storage-compat 双跑快照：v1 20/20、v2 59/59、colony-fork 32/32、probes 14/14；159 条字段路径差异 0；凭据双向互读 PASS；SC-01（启动迁移）已修并真实 serve 实测；SC-06 真实 Python/Go serve API 双跑 34/34、0 字段/文件/SQLite 差异（含 colony session 目录修复）。",
       "lane": "disk-contract",
       "lane_state": "suggested",
       "next": [
-        "SC-04 权限宽严、SC-06 会话 meta/tasks/colony sidecar API 级双跑、SC-02/03 文本级差异——逐条收敛或写成支持口径",
+        "SC-04 权限宽严、SC-02/03 文本级差异——逐条收敛或写成支持口径",
         "把 storage_compat_run.sh（夹具 + 期望树）接进可选 sweep",
         "文件名单侧清单（Python 12 / Go 12）逐名核实，收敛为兼容/不兼容结论"
       ],

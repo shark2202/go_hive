@@ -1,0 +1,22 @@
+# Regression witness: the new test observed RED before the loader.go fix.
+
+Command (worktree at baseline + new test, before the product change):
+
+```
+cd go_hive/go-hive
+CGO_ENABLED=0 GOFLAGS=-mod=mod GOPROXY=off GOSUMDB=off \
+  go test ./internal/cli -run TestCreateChatSessionColonySessionLivesInColonyTree -count=1
+```
+
+Observed output (2026-12-02, this lane):
+
+```
+2026/12/02 22:10:42 [access] POST /api/sessions -> 201 (112ms)
+2026/12/02 22:10:42 runtimelogs: runtime logs saved: run_id=session_colony_tree status=success nodes=0
+--- FAIL: TestCreateChatSessionColonySessionLivesInColonyTree (0.12s)
+    loader_session_colony_bootstrap_test.go:247: colony session meta missing at /var/folders/.../hive/colonies/night_shift/queens/queen_operations/sessions/session_colony_tree/meta.json: stat ...: no such file or directory
+FAIL
+FAIL	github.com/shark2202/go_hive/go-hive/internal/cli	0.977s
+```
+
+After the fix the same command is green; the full `go test ./internal/cli` package also passes (15.2s).

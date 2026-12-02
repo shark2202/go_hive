@@ -1,0 +1,65 @@
+{
+  "boots": {
+    "go_write_to_python_boot": {
+      "field_diff_count": 0,
+      "ok": true,
+      "only_left": [],
+      "only_right": [],
+      "sqlite_diff_count": 0,
+      "startup_sqlite_created": [
+        "colonies/sc06_go_colony/tracker/tracker.db"
+      ]
+    },
+    "python_write_to_go_boot": {
+      "field_diff_count": 0,
+      "ok": true,
+      "only_left": [],
+      "only_right": [],
+      "sqlite_diff_count": 0,
+      "startup_sqlite_created": [
+        "colonies/.migrations/tracker/tracker.db",
+        "colonies/sc06_colony/tracker/tracker.db"
+      ]
+    }
+  },
+  "checks_passed": 34,
+  "checks_run": 34,
+  "failures": [],
+  "sessions": {
+    "go_colony": "session_sc06_go",
+    "python_colony": "session_20261202_223402_f0976d60",
+    "python_dm": "session_sc06_dm",
+    "python_read": "session_20261202_223408_b8a4573a"
+  },
+  "suite": "sc06-api",
+  "transitions": {
+    "go_write_to_python_final": {
+      "changed": [
+        "queens/queen_growth/sessions/session_sc06_dm/meta.json",
+        "queens/queen_growth/sessions/session_sc06_dm/tasks.json"
+      ],
+      "created": [
+        "colonies/sc06_colony/queens/queen_growth/sessions/session_20261202_223408_b8a4573a/meta.json"
+      ],
+      "ok": true,
+      "problems": []
+    },
+    "python_write_to_go_write": {
+      "changed": [
+        "colonies/sc06_colony/tools.json",
+        "colonies/sc06_colony/triggers.json",
+        "queens/queen_growth/sessions/session_sc06_dm/meta.json",
+        "queens/queen_growth/sessions/session_sc06_dm/tasks.json"
+      ],
+      "created": [
+        "colonies/sc06_colony/queens/queen_growth/sessions/session_sc06_go/meta.json",
+        "colonies/sc06_go_colony/metadata.json",
+        "colonies/sc06_go_colony/tools.json",
+        "colonies/sc06_go_colony/worker.json"
+      ],
+      "ok": true,
+      "problems": []
+    }
+  },
+  "verdict": "PASS"
+}

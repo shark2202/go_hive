@@ -156,5 +156,5 @@ python3 go_hive/scripts/check_compat_contracts.py --root .
 
 - 未运行 full `make ci`（按任务约束）；本轮只跑上述目标套件与 storage 脚本。
 - 未跑真实第三方 OAuth token 的凭据互读、Windows 实机、真实 TMPDIR 清理竞争。
-- SQLite 页布局、Fernet 随机 IV 按设计不比逐字节；SC-02（JSON 排版）、SC-03（时间戳渲染）、SC-04（权限宽严）、SC-05（`provider_id` null vs `""`）、SC-06（部分 sidecar 未做 API 级双跑）、SC-07（Go scaffold 附加目录）仍是 storage-compat 已登记残余，不并入 F1–F8 的“未登记”口径。
+- SQLite 页布局、Fernet 随机 IV 按设计不比逐字节；SC-02（JSON 排版）、SC-03（时间戳渲染）、SC-04（权限宽严）、SC-05（`provider_id` null vs `""`）、SC-07（Go scaffold 附加目录）仍是 storage-compat 已登记残余，不并入 F1–F8 的“未登记”口径；SC-06（部分 sidecar 未做 API 级双跑）已于 2026-12-02 闭环：真实 Python/Go `serve` 同临时 home API 双跑 34/34、0 字段/文件/SQLite 差异，见 `docs/storage-contract-diff.md` §9.5。
 - G2 验收记录（`go_hive/docs/g2-acceptance-20261123.md`、P0-G2-1 决策 A）未改动；本报告不重开 G2 判定。

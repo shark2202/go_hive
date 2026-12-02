@@ -65,7 +65,7 @@
             }
           ],
           "status": "go_partial",
-          "notes": "partial: Go hosts channels as local subprocesses. Like upstream, an enabled section with neither command nor entry_point binds the installed hive.channels entry point whose name equals the section key; discovery runs lazily through the embedded bridge in the section's interpreter/python_path/env and caches per that triple, so a command-only configuration never starts Python. A Go stdio plugin (command/args) and an explicit entry_point override are Go extensions. The process boundary cannot reproduce upstream's in-process ChannelHost exactly: host calls are JSON round trips, subscribe/set_title refusals are logged instead of raised, and installed entry points without a configuration section are not listed as \"off\" (the state map stays configured-only). GET /api/channels reports running/off/failed in the upstream shape. Recorded in contracts/config-support-ledger.json."
+          "notes": "partial: the key itself is read with upstream's field shape and an enabled section starts the same channel. Like upstream, an enabled section that names neither command nor entry_point binds the installed hive.channels entry point whose name equals the section key; discovery runs lazily through the embedded bridge in the section's interpreter/python_path/env and caches per that triple, so a command-only configuration never starts Python. A Go stdio plugin (command/args) and an explicit entry_point override are Go extensions. go_partial covers only three process-boundary differences, each pinned: (1) host calls are JSON-RPC round trips instead of in-process ChannelHost calls (handlePluginRequest); (2) subscribe/set_title keep upstream's synchronous signatures, so a host refusal is logged by bridge.py instead of raised (TestPythonBridgeLogsRefusedSynchronousCalls); (3) installed entry points without a configuration section are not listed as off because the state map is configured-only (TestDiscoveryRunsOnlyWhenASectionNeedsIt). GET /api/channels reports running/off/failed for configured channels in the upstream shape. Recorded in contracts/config-support-ledger.json."
         }
       ]
     },
@@ -1798,7 +1798,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/server/routes_queens_tools.go",
-              "line": 520,
+              "line": 526,
               "snippet": "if section, ok := HiveConfig(deps.Home)[\"queen_tools\"].(map[string]any); ok {"
             }
           ],
@@ -2825,7 +2825,7 @@
           ],
           "go": [],
           "status": "unread",
-          "notes": "unread: written by the installers (quickstart.sh/quickstart.ps1), read by neither runtime — a write-once install timestamp, not a runtime knob, so it is never counted as a successful read. Go preserves it on every configuration write because writes mutate the parsed map (MutateHiveConfig); TestConfigWritesPreserveChannelsAndCreatedAt pins that. Registered as unread with installer-write and Go-preservation anchors in contracts/config-support-ledger.json."
+          "notes": "unread: written by the installers (quickstart.sh/quickstart.ps1), read by neither runtime — a write-once install timestamp, not a runtime knob, so it is never counted as a successful read. Both write paths preserve it: Python rewrites the document it loaded, and every Go writer loads and mutates the parsed document (MutateHiveConfig; the longmemeval benchmark helper merges into the unmarshalled map). Pinned by TestConfigWritesPreserveChannelsAndCreatedAt, TestCreatedAtSurvivesRepresentativeConfigWriters, TestBenchmarkConfigWritePreservesCreatedAt and TestConfigurationWritesGoThroughMutateHiveConfig. Registered as unread with installer-write and both-side preservation anchors in contracts/config-support-ledger.json."
         },
         {
           "path": "external_skills",

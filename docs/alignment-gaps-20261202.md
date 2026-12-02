@@ -24,7 +24,7 @@
 | P2-C12 | C12 模块 partial / residual | 273 = 242 ported / 21 partial / 10 out_of_scope；residual 31 = graph_era 15 / surface_reexport 7 / dead 6 / reference_no_op 3；**true_gap 0** |
 | P2-EVT | 事件 emitter 缺失 | 11 条，**product 0**：`credentials_required`(reference_unreachable)、`execution_resurrected`、`goal_achieved`、`missed_triggers`、`session_snapshot`、`state_conflict`、`stream_started`、`stream_stopped`、`task_list_reattach_mismatch`、`task_list_reset`、`trigger_available` |
 | P2-FE | 前端 handler 缺失 | 2 条，**product 0**：`execution_resurrected`(out_of_scope)、`tool_call_replay_detected`(frontend_noop) |
-| P2-STORE | 存储格式/权限/未跑残余 | SC-02 JSON 排版、SC-03 时间戳渲染、SC-04 权限宽严（Go 更严）、SC-05 `provider_id` null vs `""`、SC-06 部分 sidecar 未 API 级双跑、SC-07 Go scaffold 附加目录 |
+| P2-STORE | 存储格式/权限/未跑残余 | SC-02 JSON 排版、SC-03 时间戳渲染、SC-04 权限宽严（Go 更严）、SC-05 `provider_id` null vs `""`、SC-07 Go scaffold 附加目录；**SC-06 已闭环**（真实 Python/Go serve API 双跑 34/34；修复 colony-bound session 目录；证据 `e2e-assets/storage-sc06-api/`，见 `docs/storage-contract-diff.md` §9.5） |
 | P2-STRUCT | 包级结构 | 25 个 Python 包仅 `llm` 判 aligned；`orchestrator` missing；6 struct_only；16 partial 类；package-parity `--check` 在 baseline `300f61f37` 为 rc=1（integration-surface digest/count stale），lane/phase-gates 重建生成物后本树 `gen_package_parity.py --check` rc=0（其余结构结论不变） |
 
 ## P3 — 未验证面（不能据此宣称一致）

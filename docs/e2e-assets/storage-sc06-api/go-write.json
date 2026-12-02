@@ -1,0 +1,226 @@
+{
+  "captured_at": "2026-12-02T22:34:05+08:00",
+  "files": {
+    "colonies/sc06_colony/metadata.json": {
+      "json": {
+        "created_at": 1796222042.82799,
+        "name": "sc06_colony",
+        "queen_name": "queen_growth",
+        "scaffolded": false
+      },
+      "sha256": "692706bb2e47173da84ee8599d443facd32ce4b1d50a31e636640c321d49365a",
+      "size": 116
+    },
+    "colonies/sc06_colony/queens/queen_growth/sessions/session_20261202_223402_f0976d60/meta.json": {
+      "json": {
+        "agent_name": "Sc06 Colony",
+        "agent_path": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/sweep-sc06-api/sc06-api/home/colonies/sc06_colony",
+        "colony_id": "sc06_colony",
+        "created_at": 1796222042.832534,
+        "phase": "colony",
+        "queen_id": "queen_growth"
+      },
+      "sha256": "797fc584be1425c07b136429badbf9271ce11c36a640e2cf6ba24abe2c3dd23e",
+      "size": 254
+    },
+    "colonies/sc06_colony/queens/queen_growth/sessions/session_sc06_go/meta.json": {
+      "json": {
+        "created_at": 1796222045.680717,
+        "phase": "colony",
+        "queen_id": "queen_growth"
+      },
+      "sha256": "2219d0aafb74d131cb4e0b65046fb78cbfabac93740548a3e831f355111fbcdc",
+      "size": 89
+    },
+    "colonies/sc06_colony/tools.json": {
+      "json": {
+        "enabled_mcp_tools": [
+          "pdf_read",
+          "excel_read"
+        ],
+        "saved_on_version": "99.0.0",
+        "updated_at": "2026-12-02T14:34:05.668078Z"
+      },
+      "sha256": "75e04e8521e81d7fc4a4bdc9852b414c52f4c23e44b81d4ae3c292acae4f6c24",
+      "size": 144
+    },
+    "colonies/sc06_colony/triggers.json": {
+      "json": [
+        {
+          "enabled": true,
+          "id": "user-python-probe",
+          "last_fired_at": null,
+          "name": "python probe",
+          "next_due_at": null,
+          "task": "python cycle task",
+          "trigger_config": {
+            "interval_minutes": 60
+          },
+          "trigger_type": "timer"
+        },
+        {
+          "enabled": true,
+          "id": "user-go-probe",
+          "last_fired_at": null,
+          "name": "go probe",
+          "next_due_at": null,
+          "task": "go cycle task",
+          "trigger_config": {
+            "interval_minutes": 60
+          },
+          "trigger_type": "timer"
+        }
+      ],
+      "sha256": "48468734a6b8d6b3f126435e4fb6b20d8777e08b5634c1651e08e55d15f29d34",
+      "size": 515
+    },
+    "colonies/sc06_colony/worker.json": {
+      "json": {
+        "description": "Colony sc06_colony",
+        "goal": {
+          "description": "Work on tasks for colony sc06_colony"
+        },
+        "name": "Sc06 Colony",
+        "queen_name": "queen_growth",
+        "tools": []
+      },
+      "sha256": "074e9992c23ab7c63f1d775290caf97eff40d785e3720505d93fa41aff40c69c",
+      "size": 188
+    },
+    "colonies/sc06_go_colony/metadata.json": {
+      "json": {
+        "created_at": 1796222045.768517,
+        "name": "sc06_go_colony",
+        "queen_name": "queen_growth",
+        "scaffolded": true
+      },
+      "sha256": "00e0a293d5fdc52aa150d27d8273bd9bc83f1acd41c30e71bf4ed8fe50bd9c93",
+      "size": 119
+    },
+    "colonies/sc06_go_colony/tools.json": {
+      "json": {
+        "enabled_mcp_tools": [
+          "pdf_read"
+        ],
+        "saved_on_version": "99.0.0",
+        "updated_at": "2026-12-02T14:34:05.781521Z"
+      },
+      "sha256": "2c47977494d4dc98bbd73139dfbced6f79ad99c3b72b8c4999fd0c5ffc9ceb88",
+      "size": 126
+    },
+    "colonies/sc06_go_colony/worker.json": {
+      "json": {
+        "description": "Colony sc06_go_colony",
+        "goal": {
+          "description": "Work on tasks for colony sc06_go_colony"
+        },
+        "name": "Sc06 Go Colony",
+        "queen_name": "queen_growth",
+        "tools": []
+      },
+      "sha256": "3ca06aef682400dc289d122c990381596d01916d2ff17380caa8bdf6755262a0",
+      "size": 197
+    },
+    "queens/queen_growth/sessions/session_sc06_dm/meta.json": {
+      "json": {
+        "created_at": 1796222041.86214,
+        "phase": "independent",
+        "queen_id": "queen_growth",
+        "title": "SC06 Go rewritten",
+        "title_source": "user"
+      },
+      "sha256": "44fa1e167861dde6e0db86ec29951f062b61dbecaea2ee0cf4b4161c17eb1566",
+      "size": 151
+    },
+    "queens/queen_growth/sessions/session_sc06_dm/tasks.json": {
+      "json": {
+        "highwatermark": 3,
+        "meta": {
+          "created_at": 1796222043.09787,
+          "creator_agent_id": "queen_growth",
+          "goal": null,
+          "role": "session",
+          "schema_version": 1
+        },
+        "tasks": [
+          {
+            "active_form": "drafting plan",
+            "blocked_by": [],
+            "blocks": [],
+            "created_at": 1796222043.1004632,
+            "description": "write the plan",
+            "id": 1,
+            "metadata": {
+              "phase": "draft"
+            },
+            "owner": null,
+            "status": "pending",
+            "subject": "draft plan",
+            "updated_at": 1796222043.1004632
+          },
+          {
+            "active_form": null,
+            "blocked_by": [],
+            "blocks": [],
+            "created_at": 1796222043.101334,
+            "description": "",
+            "id": 2,
+            "metadata": {
+              "archived_at": 1796222045.672173,
+              "archived_from": "completed",
+              "archived_goal": null
+            },
+            "owner": "queen_growth",
+            "status": "archived",
+            "subject": "review plan",
+            "updated_at": 1796222045.672173
+          },
+          {
+            "active_form": null,
+            "blocked_by": [],
+            "blocks": [],
+            "created_at": 1796222043.1019158,
+            "description": "",
+            "id": 3,
+            "metadata": {},
+            "owner": null,
+            "status": "pending",
+            "subject": "ship plan",
+            "updated_at": 1796222043.1019158
+          }
+        ]
+      },
+      "sha256": "073ae0c41e05c45ea3fd2dcc815e0d75336f61e37d43225aebbc1693e081e09a",
+      "size": 1294
+    }
+  },
+  "home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/sweep-sc06-api/sc06-api/home",
+  "label": "go-write",
+  "presence": [
+    "colonies/sc06_colony/metadata.json",
+    "colonies/sc06_colony/queens/queen_growth/sessions/session_20261202_223402_f0976d60/meta.json",
+    "colonies/sc06_colony/queens/queen_growth/sessions/session_sc06_go/meta.json",
+    "colonies/sc06_colony/tools.json",
+    "colonies/sc06_colony/triggers.json",
+    "colonies/sc06_colony/worker.json",
+    "colonies/sc06_go_colony/metadata.json",
+    "colonies/sc06_go_colony/tools.json",
+    "colonies/sc06_go_colony/worker.json",
+    "queens/queen_growth/sessions/session_sc06_dm/meta.json",
+    "queens/queen_growth/sessions/session_sc06_dm/tasks.json"
+  ],
+  "sqlite": {
+    "colonies/.migrations/tracker/tracker.db": {
+      "error": "unable to open database file",
+      "sha256": "eb9b1487417a3899a9fef1ea480b330553750592eb9d01ac4e56b8fe8c770b49"
+    },
+    "colonies/sc06_colony/tracker/tracker.db": {
+      "error": "unable to open database file",
+      "sha256": "eb9b1487417a3899a9fef1ea480b330553750592eb9d01ac4e56b8fe8c770b49"
+    }
+  },
+  "sqlite_presence": [
+    "colonies/.migrations/tracker/tracker.db",
+    "colonies/sc06_colony/tracker/tracker.db"
+  ]
+}
