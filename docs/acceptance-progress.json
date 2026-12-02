@@ -200,7 +200,7 @@
           "label": "工具与 MCP",
           "status_raw": "P/R",
           "status": "R",
-          "next": "queen tools schema、colony tools catalog"
+          "next": "queen tools schema 已对齐；colony tools 52/53，仅 `csv_sql`（DuckDB）登记"
         },
         {
           "id": "B-07",

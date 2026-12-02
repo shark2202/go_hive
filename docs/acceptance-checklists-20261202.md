@@ -47,7 +47,7 @@
 | B-03 | Worker 执行 | spawn→工具调用→task/report→回收 | P | C12 worker 模块 ported；G2 worker sidecar 双跑 | 工具目录/凭据门控差异 |
 | B-04 | 知识与记忆 | notes 注入→recall→reflection→历史 | P | memory notes/recall 已移植（历史 lane） | 云同步/长尾未验证 |
 | B-05 | 自动化 | triggers/playbooks/timer→执行 | P | pipeline reachability 登记；triggers phase 测试 | phase 可见性差异；全链 E2E 未全覆盖 |
-| B-06 | 工具与 MCP | 搜索工具→MCP server→调用→结果 | P/R | tool/MCP invariants partial；2 catalog gaps | queen tools schema、colony tools catalog |
+| B-06 | 工具与 MCP | 搜索工具→MCP server→调用→结果 | P/R | tool/MCP invariants partial；1 catalog gap（`csv_sql`） | queen tools schema 已对齐；colony tools 52/53，仅 `csv_sql`（DuckDB）登记 |
 | B-07 | Channels / Mail | 配置 channel→收消息→queen 回复→mail | P | section-name discovery 已实现；channels tests | 子进程边界；真实第三方渠道未验证 |
 | B-08 | Browser / Desktop | 启动 bridge→tab/context→截图/动作 | P | browser 22/22 tool surface sha；bridge 13/13 | 行为层 R01–R20 残差；真实页面回归未全跑 |
 | B-09 | 管理与运维 | 配置/健康/日志/凭据管理 | P | health resources 修复；config/env 契约 | config MCP Go-only；health 长尾 |
