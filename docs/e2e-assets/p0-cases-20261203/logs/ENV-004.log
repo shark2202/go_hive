@@ -1,0 +1,8 @@
+$ go test ./internal/colony -run TestSplitWorkerEventsAllowList|TestSplitWorkerEventsResolver -count=1 -v
+
+=== RUN   TestSplitWorkerEventsResolver
+--- PASS: TestSplitWorkerEventsResolver (0.01s)
+=== RUN   TestSplitWorkerEventsAllowList
+--- PASS: TestSplitWorkerEventsAllowList (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/colony	0.310s

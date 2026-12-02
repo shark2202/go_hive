@@ -44,7 +44,7 @@
       {
         "id": "artifact:env-vars",
         "path": "go_hive/contracts/env-vars.json",
-        "sha256": "6cdbdeba13b5292923607e858a28d514b2829f25f1c6d9832ba8158be832acbd",
+        "sha256": "0cd612c6d2805f4f0287e347fdee2d7629d0f7743c76179b69e6daed3d72ebec",
         "bytes": 196367
       },
       {
@@ -68,7 +68,7 @@
       {
         "id": "artifact:coverage-registry",
         "path": "go_hive/docs/coverage-registry.json",
-        "sha256": "90a795ef3e06d42e61062da734095f861e09e8334e7b3ae92157efe63585b19c",
+        "sha256": "3a4b21b01ffe9e593e233fc84d9b954ffe63981dc975f7f40b16b08f79e043b7",
         "bytes": 135682
       },
       {
@@ -197,11 +197,11 @@
       },
       "test_mapping": {
         "directories": 22,
-        "go_tests": 7111,
+        "go_tests": 7112,
         "go_tests_no_parity_ref": 11,
         "mapped": 11,
         "missing": 0,
-        "parity_refs": 7803,
+        "parity_refs": 7804,
         "python_tests": 6218
       }
     }
@@ -4609,11 +4609,11 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7111,
+      "go_tests": 7112,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7803,
+      "parity_refs": 7804,
       "python_tests": 6218
     },
     "coverage_registry_known_gaps": [
@@ -5077,7 +5077,7 @@
       "id": "artifact:env-vars",
       "kind": "artifact",
       "path": "go_hive/contracts/env-vars.json",
-      "sha256": "6cdbdeba13b5292923607e858a28d514b2829f25f1c6d9832ba8158be832acbd",
+      "sha256": "0cd612c6d2805f4f0287e347fdee2d7629d0f7743c76179b69e6daed3d72ebec",
       "bytes": 196367
     },
     {
@@ -5105,7 +5105,7 @@
       "id": "artifact:coverage-registry",
       "kind": "artifact",
       "path": "go_hive/docs/coverage-registry.json",
-      "sha256": "90a795ef3e06d42e61062da734095f861e09e8334e7b3ae92157efe63585b19c",
+      "sha256": "3a4b21b01ffe9e593e233fc84d9b954ffe63981dc975f7f40b16b08f79e043b7",
       "bytes": 135682
     },
     {

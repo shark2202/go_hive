@@ -1,0 +1,10 @@
+$ go test ./internal/cli ./internal/tools -run TestMCPNamespaceDefaultsToBare|TestMCPNamespacePrefixModeAliasFallbackStillResolves -count=1 -v
+
+=== RUN   TestMCPNamespaceDefaultsToBare
+--- PASS: TestMCPNamespaceDefaultsToBare (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/cli	0.750s
+=== RUN   TestMCPNamespacePrefixModeAliasFallbackStillResolves
+--- PASS: TestMCPNamespacePrefixModeAliasFallbackStillResolves (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/tools	0.305s

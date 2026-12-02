@@ -1,0 +1,17 @@
+$ /Users/mac/hive/.venv/bin/python3 -m unittest go_hive.scripts.tests.test_p0_case_evidence -v
+
+exit=0
+
+test_already_emitted_events_have_go_emitters (go_hive.scripts.tests.test_p0_case_evidence.P0CaseEvidenceTest.test_already_emitted_events_have_go_emitters) ... ok
+test_catalog_has_34_cases_and_plan_covers_all (go_hive.scripts.tests.test_p0_case_evidence.P0CaseEvidenceTest.test_catalog_has_34_cases_and_plan_covers_all) ... ok
+test_credentials_required_reference_unreachable (go_hive.scripts.tests.test_p0_case_evidence.P0CaseEvidenceTest.test_credentials_required_reference_unreachable) ... ok
+test_dead_events_have_no_producer_on_either_side (go_hive.scripts.tests.test_p0_case_evidence.P0CaseEvidenceTest.test_dead_events_have_no_producer_on_either_side) ... ok
+test_frontend_dispositions (go_hive.scripts.tests.test_p0_case_evidence.P0CaseEvidenceTest.test_frontend_dispositions) ... ok
+test_graph_era_events_are_python_only (go_hive.scripts.tests.test_p0_case_evidence.P0CaseEvidenceTest.test_graph_era_events_are_python_only) ... ok
+test_missed_triggers_doc_drift_still_registered (go_hive.scripts.tests.test_p0_case_evidence.P0CaseEvidenceTest.test_missed_triggers_doc_drift_still_registered) ... ok
+test_plan_commands_are_executable_go_tests (go_hive.scripts.tests.test_p0_case_evidence.P0CaseEvidenceTest.test_plan_commands_are_executable_go_tests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.457s
+
+OK

@@ -1,0 +1,10 @@
+$ go test ./internal/server -run TestChatSessionEventsStreamAndHistory -count=1 -v
+
+=== RUN   TestChatSessionEventsStreamAndHistory
+2026/12/03 02:22:30 [access] POST /api/sessions/session_20260101_000000_abcdef11/chat -> 200 (3ms)
+2026/12/03 02:22:30 [access] GET /api/sessions/session_20260101_000000_abcdef11/events?types=client_output_delta,execution_completed -> 200 (93ms)
+2026/12/03 02:22:30 [access] GET /api/sessions/session_20260101_000000_abcdef11/events/history?limit=100 -> 200 (1ms)
+2026/12/03 02:22:30 runtimelogs: runtime logs saved: run_id=session_20260101_000000_abcdef11 status=success nodes=0
+--- PASS: TestChatSessionEventsStreamAndHistory (0.13s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/server	0.508s

@@ -1,0 +1,6 @@
+$ go test ./internal/agentloop -run TestReplaySteerEmitsToolCallReplayDetectedForCrossTurnPrior -count=1 -v
+
+=== RUN   TestReplaySteerEmitsToolCallReplayDetectedForCrossTurnPrior
+--- PASS: TestReplaySteerEmitsToolCallReplayDetectedForCrossTurnPrior (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/agentloop	0.295s

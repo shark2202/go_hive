@@ -2646,7 +2646,7 @@
             "scope": "test"
           }
         ],
-        "mentions": 436,
+        "mentions": 438,
         "comments": 178
       },
       "notes": "fallback ~/.hive on both; Go converts to an absolute path."

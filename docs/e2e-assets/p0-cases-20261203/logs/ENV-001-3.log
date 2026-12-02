@@ -1,0 +1,26 @@
+$ go test ./internal/server -run TestQueenBrowserBridgeStatusAddrsHonoursBridgePort -count=1 -v
+
+=== RUN   TestQueenBrowserBridgeStatusAddrsHonoursBridgePort
+=== RUN   TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/default
+=== RUN   TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/override
+=== RUN   TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/padded_override
+=== RUN   TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/signed_override
+=== RUN   TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/underscored_override
+=== RUN   TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/max_valid_base
+=== RUN   TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/malformed
+=== RUN   TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/zero
+=== RUN   TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/negative
+=== RUN   TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/out_of_range
+--- PASS: TestQueenBrowserBridgeStatusAddrsHonoursBridgePort (0.00s)
+    --- PASS: TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/default (0.00s)
+    --- PASS: TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/override (0.00s)
+    --- PASS: TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/padded_override (0.00s)
+    --- PASS: TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/signed_override (0.00s)
+    --- PASS: TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/underscored_override (0.00s)
+    --- PASS: TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/max_valid_base (0.00s)
+    --- PASS: TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/malformed (0.00s)
+    --- PASS: TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/zero (0.00s)
+    --- PASS: TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/negative (0.00s)
+    --- PASS: TestQueenBrowserBridgeStatusAddrsHonoursBridgePort/out_of_range (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/server	0.362s

@@ -1,0 +1,30 @@
+$ /Users/mac/hive/.venv/bin/python3 go_hive/scripts/check_p0_cases.py --scan-events --json
+
+exit=0
+
+{
+  "summary": {
+    "cases": 34,
+    "by_group": {
+      "config": 6,
+      "env": 6,
+      "events": 22
+    },
+    "by_classification": {
+      "already_emitted": 11,
+      "no_gap": 8,
+      "out_of_scope": 3,
+      "frontend_gap": 1,
+      "parse_differs": 6,
+      "go_only_extension": 4,
+      "go_partial": 1
+    },
+    "anchors": "ok",
+    "event_scan": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

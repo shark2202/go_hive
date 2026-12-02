@@ -1,6 +1,6 @@
 # go_hive 验收清单矩阵（2026-12-02）
 
-> 参考：Python Hive（`hive 1.0.15`）；目标：go_hive。产品代码点：`cfd2c87dd`；最新全量 CI：**wave-167 rc=0**（7,111 tests）。
+> 参考：Python Hive（`hive 1.0.15`）；目标：go_hive。产品代码点：`cfd2c87dd`；最新全量 CI：**wave-168 rc=0**（7,112 tests）。
 > 口径：**只有契约 check + 当前产品代码的真实 E2E 同时通过，才可写“对齐”；登记差异、未验证、外部阻塞都不算 PASS。** 细粒度数据以生成物为准，本文是三张验收清单的汇总入口。
 > 交付进度看板（独立统计）：`acceptance-progress.html`，由 `scripts/gen_acceptance_progress.py` 从本页生成，`--check` 防漂移；JSON 见 `acceptance-progress.json`。
 
@@ -79,7 +79,7 @@
 
 ## 4. 验收判定
 
-- **不能把“门禁绿”当成“完全一致”**：wave-167 只证明账本/契约/测试自洽；api_parity 为 **176 条探针 / 222 条契约路由（176/176 PASS、flow PASS、契约 GET 91/91、路由覆盖 222 分类）**，且 2 条读取缺口（queen/colony 的 `csv_sql`）已登记；真实模型 UI E2E 已补 chat/stream/task/colony/worker 证据。
+- **不能把“门禁绿”当成“完全一致”**：wave-168 只证明账本/契约/测试自洽；api_parity 为 **176 条探针 / 222 条契约路由（176/176 PASS、flow PASS、契约 GET 91/91、路由覆盖 222 分类）**，且 2 条读取缺口（queen/colony 的 `csv_sql`）已登记；真实模型 UI E2E 已补 chat/stream/task/colony/worker 证据。
 - **不能把“已登记”当成“已对齐”**：4 env parse、4 MCP 配置键、17 phase go_extension、4 lifecycle SSE 事件、5 Go-only 路由都是已登记差异。
 - **不能把 CFG/DFG 当成全库证明**：当前仅 `GET /api/sessions/{id}` 一组有界 Python↔Go 证据（`docs/e2e-assets/cfg-dfg-20261202/REPORT.md`）；全库/过程间/动态派发未证明。
 - **不能把 G2 当成无条件无损**：G2 是 macOS arm64 + 合成 fixture + 假凭据的数据级复验；Windows/Linux、真实第三方 token 未验证。

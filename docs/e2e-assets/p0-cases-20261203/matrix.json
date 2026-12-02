@@ -1,0 +1,950 @@
+{
+  "schema": "hive-p0-execution-matrix/1",
+  "baseline": "1fd69f653",
+  "catalog": "go_hive/docs/p0-differential-cases-20261129.json",
+  "generated_at": "2026-12-03T02:22:58+0800",
+  "seconds": 38.7,
+  "gates": [
+    {
+      "name": "catalog_checker",
+      "command": "/Users/mac/hive/.venv/bin/python3 go_hive/scripts/check_p0_cases.py --scan-events --json",
+      "status": "PASS",
+      "detail": "exit=0",
+      "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/00-catalog-checker.log",
+      "seconds": 0.77
+    },
+    {
+      "name": "static_evidence_tests",
+      "command": "/Users/mac/hive/.venv/bin/python3 -m unittest go_hive.scripts.tests.test_p0_case_evidence -v",
+      "status": "PASS",
+      "detail": "exit=0",
+      "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/01-static-evidence-tests.log",
+      "seconds": 1.49
+    },
+    {
+      "name": "env_contract",
+      "command": "/Users/mac/hive/.venv/bin/python3 go_hive/scripts/check_env_config_contract.py --check",
+      "status": "PASS",
+      "detail": "exit=0",
+      "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/02-env-contract.log",
+      "seconds": 3.45
+    }
+  ],
+  "gates_failed": [],
+  "counts": {
+    "total": 34,
+    "pass": 24,
+    "fail": 0,
+    "blocked": 0,
+    "not_applicable": 10,
+    "executed": 34
+  },
+  "cases": [
+    {
+      "id": "EVT-001",
+      "group": "events",
+      "subject": "context_compaction_started",
+      "classification": "already_emitted",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "payload 三键一致；coverage-registry 重生成后 go_emitter=true",
+      "evidence": [
+        {
+          "command": "go test ./internal/server ./internal/agentloop -run TestPublishContextCompactedEventShape|TestBuildContextCompactedFieldsMatchUpstream|TestCompactionPublishesContextCompactedOnce -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=9",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/EVT-001.log",
+          "seconds": 1.62
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "go_hive/go-hive/internal/server/chat_context_compacted.go contains payload keys ['usage_before', 'message_count', 'llm_compaction_skipped']"
+        }
+      ],
+      "residual": ""
+    },
+    {
+      "id": "EVT-002",
+      "group": "events",
+      "subject": "credential_provider_connected",
+      "classification": "already_emitted",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "与 disconnected 成对；provider 空值转 null",
+      "evidence": [
+        {
+          "command": "go test ./internal/server -run TestAppPublishesCredentialCatalogEvents|TestCredentialCatalogEventProviderIsNullWhenUnknown|TestLocalCredentialRoutesPublishCatalogEvents -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=3",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/EVT-002.log",
+          "seconds": 0.97
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Go emitter for EventCredentialProviderConnected: ['go_hive/go-hive/internal/server/credential_events.go:31']"
+        }
+      ],
+      "residual": ""
+    },
+    {
+      "id": "EVT-003",
+      "group": "events",
+      "subject": "credential_provider_disconnected",
+      "classification": "already_emitted",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "类型与 payload 一致",
+      "evidence": [
+        {
+          "command": "go test ./internal/server -run TestAppPublishesCredentialCatalogEvents|TestCredentialCatalogEventProviderIsNullWhenUnknown|TestLocalCredentialRoutesPublishCatalogEvents -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=3",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/EVT-003.log",
+          "seconds": 0.97
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Go emitter for EventCredentialProviderDisconnected: ['go_hive/go-hive/internal/server/credential_events.go:28']"
+        }
+      ],
+      "residual": ""
+    },
+    {
+      "id": "EVT-004",
+      "group": "events",
+      "subject": "credentials_required",
+      "classification": "no_gap",
+      "check_kind": "static",
+      "expected": "NOT_APPLICABLE",
+      "status": "NOT_APPLICABLE",
+      "acceptance": "事件在 SSE 可见；data 与 Python 错误载荷同形",
+      "evidence": [
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Python branch unreachable: _preflight_credentials has no raise, its two risky calls are guarded by except Exception, and the sole call site catches CredentialError; Go publishes EventCredentialsRequired at none"
+        }
+      ],
+      "residual": "reference_unreachable: Python publish branch cannot fire; no Go port required"
+    },
+    {
+      "id": "EVT-005",
+      "group": "events",
+      "subject": "crm_changed",
+      "classification": "already_emitted",
+      "check_kind": "e2e",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "HTTP 触发后全局事件 payload 一致",
+      "evidence": [
+        {
+          "command": "go test ./internal/server -run TestCRMChangedPublishesFilteredEntities|TestCRMChangedToleratesMalformedBody -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=2",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/EVT-005.log",
+          "seconds": 0.79
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Go emitter for EventCRMChanged: ['go_hive/go-hive/internal/server/routes_events.go:161']"
+        }
+      ],
+      "residual": ""
+    },
+    {
+      "id": "EVT-006",
+      "group": "events",
+      "subject": "session_snapshot",
+      "classification": "already_emitted",
+      "check_kind": "e2e",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "首帧位置、字段、空态一致",
+      "evidence": [
+        {
+          "command": "go test ./internal/server -run TestChatSessionEventsStreamAndHistory -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=1",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/EVT-006.log",
+          "seconds": 0.93
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "go_hive/go-hive/internal/server/chat_routes.go contains ['session_snapshot', 'ComputeSessionSnapshot']"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "go_hive/go-hive/internal/eventbus/snapshot.go contains payload keys ['is_executing']"
+        }
+      ],
+      "residual": ""
+    },
+    {
+      "id": "EVT-007",
+      "group": "events",
+      "subject": "skill_install_requested",
+      "classification": "already_emitted",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "事件 payload 与 Python 同形；前端可收到",
+      "evidence": [
+        {
+          "command": "go test ./internal/skills -run TestWriteSkillToolGlobalScopePublishesInstallRequested|TestWriteSkillToolGlobalScopeWithoutSessionDirPublishesNothing|TestWriteSkillToolGlobalScopeRequestFailurePublishesNothing -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=3",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/EVT-007.log",
+          "seconds": 0.6
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Go emitter for EventSkillInstallRequested: ['go_hive/go-hive/internal/skills/agent_tools.go:362']"
+        }
+      ],
+      "residual": ""
+    },
+    {
+      "id": "EVT-008",
+      "group": "events",
+      "subject": "tool_catalog_refreshed",
+      "classification": "already_emitted",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "trigger 取值集合一致",
+      "evidence": [
+        {
+          "command": "go test ./internal/server -run TestAppPublishesCredentialCatalogEvents|TestCredentialCatalogEventProviderIsNullWhenUnknown|TestLocalCredentialRoutesPublishCatalogEvents -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=3",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/EVT-008.log",
+          "seconds": 1.03
+        },
+        {
+          "command": "go test ./internal/cli -run TestSentinelSetupPublishesToolCatalogRefreshed -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=1",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/EVT-008-2.log",
+          "seconds": 1.84
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Go emitter for EventToolCatalogRefreshed: ['go_hive/go-hive/internal/server/credential_events.go:50', 'go_hive/go-hive/internal/cli/sentinel_setup_tool.go:123']"
+        }
+      ],
+      "residual": ""
+    },
+    {
+      "id": "EVT-009",
+      "group": "events",
+      "subject": "tools_config_changed",
+      "classification": "already_emitted",
+      "check_kind": "e2e",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "两类 scope 都能广播",
+      "evidence": [
+        {
+          "command": "go test ./internal/server -run TestQueenToolsPatchPublishesToolsConfigChanged|TestQueenToolsDeletePublishesToolsConfigChangedReset|TestColonyToolsPatchPublishesToolsConfigChanged|TestNewAppWiresToolsConfigChangedBroadcast -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=4",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/EVT-009.log",
+          "seconds": 0.81
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "go_hive/go-hive/internal/server/tools_config_changed.go contains payload keys ['scope', 'scope_id', 'action']"
+        }
+      ],
+      "residual": ""
+    },
+    {
+      "id": "EVT-010",
+      "group": "events",
+      "subject": "trigger_available",
+      "classification": "already_emitted",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "available/activated/removed 三态分流一致",
+      "evidence": [
+        {
+          "command": "go test ./internal/server -run TestSessionEventsStreamRebuildsFullTriggerState -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=1",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/EVT-010.log",
+          "seconds": 0.84
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "go_hive/go-hive/internal/server/chat_routes.go contains payload keys ['trigger_id', 'trigger_type', 'trigger_config', 'name']"
+        }
+      ],
+      "residual": ""
+    },
+    {
+      "id": "EVT-011",
+      "group": "events",
+      "subject": "trigger_removed",
+      "classification": "already_emitted",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "删除路径事件可达",
+      "evidence": [
+        {
+          "command": "go test ./internal/server -run TestRemoveAllTriggersPublishesRemovedAndClearsRuntime|TestRemoveAllTriggersWithoutBusStillClears -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=2",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/EVT-011.log",
+          "seconds": 0.79
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Go emitter for EventTriggerRemoved: ['go_hive/go-hive/internal/server/trigger_runtime.go:265']"
+        }
+      ],
+      "residual": ""
+    },
+    {
+      "id": "EVT-012",
+      "group": "events",
+      "subject": "worker_colony_loaded",
+      "classification": "already_emitted",
+      "check_kind": "e2e",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "前端 colony 卡片可刷新",
+      "evidence": [
+        {
+          "command": "go test ./internal/server -run TestLoadColonyPublishesWorkerColonyLoaded|TestLoadColonyFailurePublishesNoWorkerColonyLoaded -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=2",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/EVT-012.log",
+          "seconds": 0.82
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "go_hive/go-hive/internal/server/worker_colony_loaded.go contains payload keys ['colony_id', 'agent_path', 'goal', 'node_count']"
+        }
+      ],
+      "residual": ""
+    },
+    {
+      "id": "EVT-013",
+      "group": "events",
+      "subject": "execution_resurrected",
+      "classification": "out_of_scope",
+      "check_kind": "static",
+      "expected": "NOT_APPLICABLE",
+      "status": "NOT_APPLICABLE",
+      "acceptance": "coverage-registry 标记 out_of_scope，不计缺口",
+      "evidence": [
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "both constants resolve to 'execution_resurrected'"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Go emitter for EventExecutionResurrected: none"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Python producer for EXECUTION_RESURRECTED: ['core/framework/host/execution_manager.py:774']"
+        }
+      ],
+      "residual": "out_of_scope graph-era path (C12): Python ExecutionManager still emits, Go keeps the constant only by decision"
+    },
+    {
+      "id": "EVT-014",
+      "group": "events",
+      "subject": "stream_started",
+      "classification": "out_of_scope",
+      "check_kind": "static",
+      "expected": "NOT_APPLICABLE",
+      "status": "NOT_APPLICABLE",
+      "acceptance": "registry 标记 out_of_scope",
+      "evidence": [
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "both constants resolve to 'stream_started'"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Go emitter for EventStreamStarted: none"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Python producer for STREAM_STARTED: ['core/framework/host/execution_manager.py:302']"
+        }
+      ],
+      "residual": "out_of_scope graph-era path (C12): Python ExecutionManager still emits, Go keeps the constant only by decision"
+    },
+    {
+      "id": "EVT-015",
+      "group": "events",
+      "subject": "stream_stopped",
+      "classification": "out_of_scope",
+      "check_kind": "static",
+      "expected": "NOT_APPLICABLE",
+      "status": "NOT_APPLICABLE",
+      "acceptance": "registry 标记 out_of_scope",
+      "evidence": [
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "both constants resolve to 'stream_stopped'"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Go emitter for EventStreamStopped: none"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Python producer for STREAM_STOPPED: ['core/framework/host/execution_manager.py:447']"
+        }
+      ],
+      "residual": "out_of_scope graph-era path (C12): Python ExecutionManager still emits, Go keeps the constant only by decision"
+    },
+    {
+      "id": "EVT-016",
+      "group": "events",
+      "subject": "goal_achieved",
+      "classification": "no_gap",
+      "check_kind": "static",
+      "expected": "NOT_APPLICABLE",
+      "status": "NOT_APPLICABLE",
+      "acceptance": "从缺口清单移除；标记 dead constant",
+      "evidence": [
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "both constants resolve to 'goal_achieved'"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Go emitter for EventGoalAchieved: none"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Python producer for GOAL_ACHIEVED: none"
+        }
+      ],
+      "residual": "dead constant on both sides; no Go port gap"
+    },
+    {
+      "id": "EVT-017",
+      "group": "events",
+      "subject": "state_conflict",
+      "classification": "no_gap",
+      "check_kind": "static",
+      "expected": "NOT_APPLICABLE",
+      "status": "NOT_APPLICABLE",
+      "acceptance": "从缺口清单移除",
+      "evidence": [
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "both constants resolve to 'state_conflict'"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Go emitter for EventStateConflict: none"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Python producer for STATE_CONFLICT: none"
+        }
+      ],
+      "residual": "dead constant on both sides; no Go port gap"
+    },
+    {
+      "id": "EVT-018",
+      "group": "events",
+      "subject": "task_list_reattach_mismatch",
+      "classification": "no_gap",
+      "check_kind": "static",
+      "expected": "NOT_APPLICABLE",
+      "status": "NOT_APPLICABLE",
+      "acceptance": "从缺口清单移除",
+      "evidence": [
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "both constants resolve to 'task_list_reattach_mismatch'"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Go emitter for EventTaskListReattachMismatch: none"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Python producer for TASK_LIST_REATTACH_MISMATCH: none"
+        }
+      ],
+      "residual": "dead constant on both sides; no Go port gap"
+    },
+    {
+      "id": "EVT-019",
+      "group": "events",
+      "subject": "task_list_reset",
+      "classification": "no_gap",
+      "check_kind": "static",
+      "expected": "NOT_APPLICABLE",
+      "status": "NOT_APPLICABLE",
+      "acceptance": "从缺口清单移除或标记 replay-only",
+      "evidence": [
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "both constants resolve to 'task_list_reset'"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Go emitter for EventTaskListReset: none"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Python producer for TASK_LIST_RESET: none"
+        }
+      ],
+      "residual": "allowlist/replay-only constant; no producer either side"
+    },
+    {
+      "id": "EVT-020",
+      "group": "events",
+      "subject": "missed_triggers",
+      "classification": "no_gap",
+      "check_kind": "decision",
+      "expected": "NOT_APPLICABLE",
+      "status": "NOT_APPLICABLE",
+      "acceptance": "若 Python 也缺，登记为上游 bug；若补实现，再要求 Go 对等",
+      "evidence": [
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "both constants resolve to 'missed_triggers'"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Go emitter for EventMissedTriggers: none"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "no producer either side; session_manager.py silently skips missed triggers and logs (docstring in triggers.py still claims an event, upstream doc drift)"
+        }
+      ],
+      "residual": "upstream doc drift: triggers.py claims an event, session_manager silently skips; registered P2-EVT"
+    },
+    {
+      "id": "EVT-021",
+      "group": "events",
+      "subject": "payment_required",
+      "classification": "no_gap",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "registry 的 frontend_handler 改 true；不计缺口",
+      "evidence": [
+        {
+          "command": "go test ./internal/eventbus ./internal/llm -run TestPaymentRequiredIsNeverWorkerLocal|TestOpenAIStreamPaymentRequiredEmitsClassifiedError -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=2",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/EVT-021.log",
+          "seconds": 0.68
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Go emitter for EventPaymentRequired: ['go_hive/go-hive/internal/eventbus/emit.go:107']"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "frontend handlers for payment_required: ['go_hive/go-hive/frontend/src/components/ChatPanel.paymentRequired.test.tsx:62', 'go_hive/go-hive/frontend/src/components/ChatPanel.tsx:814', 'go_hive/go-hive/frontend/src/components/ChatPanel.tsx:2227', 'go_hive/go-hive/frontend/src/components/ChatPanel.tsx:3180', 'go_hive/go-hive/frontend/src/lib/chat-helpers.ts:301', 'go_hive/go-hive/frontend/src/lib/chat-helpers.ts:319', 'go_hive/go-hive/frontend/src/lib/chat-helpers.test.ts:400', 'go_hive/go-hive/frontend/src/lib/chat-helpers.test.ts:407', 'go_hive/go-hive/frontend/src/lib/chat-helpers.test.ts:419', 'go_hive/go-hive/frontend/src/lib/chat-helpers.test.ts:424', 'go_hive/go-hive/frontend/src/api/types.ts:253', 'go_hive/go-hive/frontend/src/pages/queen-dm.tsx:1892', 'go_hive/go-hive/frontend/src/pages/colony-chat.tsx:1235', 'go_hive/go-hive/frontend/src/pages/colony-chat.tsx:1360']"
+        }
+      ],
+      "residual": "frontend vitest not executed (frontend/node_modules absent); handler presence is static evidence"
+    },
+    {
+      "id": "EVT-022",
+      "group": "events",
+      "subject": "tool_call_replay_detected",
+      "classification": "frontend_gap",
+      "check_kind": "e2e",
+      "expected": "NOT_APPLICABLE",
+      "status": "NOT_APPLICABLE",
+      "acceptance": "前端展示或登记为无 UI 需求",
+      "evidence": [
+        {
+          "command": "go test ./internal/server -run TestChatRuntimePublishesToolCallReplayDetected -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=1",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/EVT-022.log",
+          "seconds": 0.98
+        },
+        {
+          "command": "go test ./internal/agentloop -run TestReplaySteerEmitsToolCallReplayDetectedForCrossTurnPrior -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=1",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/EVT-022-2.log",
+          "seconds": 0.66
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "Go emitter for EventToolCallReplayDetected: ['go_hive/go-hive/internal/eventbus/emit.go:485']"
+        },
+        {
+          "command": "static",
+          "status": "PASS",
+          "detail": "frontend handlers for tool_call_replay_detected: none"
+        }
+      ],
+      "residual": "frontend_noop registered: backend emitted + tested, no UI requirement (P2-FE)"
+    },
+    {
+      "id": "ENV-001",
+      "group": "env",
+      "subject": "HIVE_BRIDGE_PORT",
+      "classification": "parse_differs",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "选定每消费者的参考语义（14829 或 9229），非法/边界行为逐条一致或登记",
+      "evidence": [
+        {
+          "command": "go test ./internal/pyenv -run TestIntMirrorsPythonInt|TestHelpersMatchPythonReferenceVectors -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=25",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/ENV-001.log",
+          "seconds": 0.35
+        },
+        {
+          "command": "go test ./internal/colony -run TestConnectedBrowserProfileLabelsHonoursBridgePort -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=1",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/ENV-001-2.log",
+          "seconds": 0.75
+        },
+        {
+          "command": "go test ./internal/server -run TestQueenBrowserBridgeStatusAddrsHonoursBridgePort -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=11",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/ENV-001-3.log",
+          "seconds": 0.78
+        },
+        {
+          "command": "go test ./internal/server/routesapp -run TestBrowserStatusProbeTargetsBridgePort -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=1",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/ENV-001-4.log",
+          "seconds": 0.52
+        }
+      ],
+      "residual": "registered per_site_defaults: Python defaults 9229/14829 and raises on garbage; Go probes 14829+1 with legacy 9230"
+    },
+    {
+      "id": "ENV-002",
+      "group": "env",
+      "subject": "HIVE_DESKTOP_MODE",
+      "classification": "parse_differs",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "二选一：实现 Python truthiness，或登记只支持 \"1\" 的窄化并证明无额外消费方",
+      "evidence": [
+        {
+          "command": "go test ./internal/credentials -run TestShellDesktopModeStillReadableAtShellLayer -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=1",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/ENV-002.log",
+          "seconds": 0.54
+        },
+        {
+          "command": "go test ./internal/envcontract -run TestResidualKindsAreRegistered -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=1",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/ENV-002-2.log",
+          "seconds": 0.32
+        }
+      ],
+      "residual": "registered dead_python_constant: only live gate is == \"1\" on both sides"
+    },
+    {
+      "id": "ENV-003",
+      "group": "env",
+      "subject": "HIVE_MAX_ITER",
+      "classification": "parse_differs",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "Go helper 复刻 isdigit+int 语义，或在契约中登记窄化",
+      "evidence": [
+        {
+          "command": "go test ./internal/pyenv -run TestDigitsIntMirrorsPythonIsdigitGate|TestHelpersMatchPythonReferenceVectors -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=19",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/ENV-003.log",
+          "seconds": 0.31
+        },
+        {
+          "command": "go test ./internal/colony -run TestOverseerLoopConfigHonorsHiveMaxIterCap -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=1",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/ENV-003-2.log",
+          "seconds": 0.67
+        },
+        {
+          "command": "go test ./internal/server -run TestHiveMaxIterCapsTheQueenLoop -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=1",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/ENV-003-3.log",
+          "seconds": 0.81
+        }
+      ],
+      "residual": "registered go_only_effect: Python read is shadowed by profile max_iterations; Go cap is an intentional extension"
+    },
+    {
+      "id": "ENV-004",
+      "group": "env",
+      "subject": "HIVE_SPLIT_WORKER_EVENTS",
+      "classification": "parse_differs",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "去掉 trim 或登记 trim 为 Go 扩展",
+      "evidence": [
+        {
+          "command": "go test ./internal/colony -run TestSplitWorkerEventsAllowList|TestSplitWorkerEventsResolver -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=2",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/ENV-004.log",
+          "seconds": 0.63
+        }
+      ],
+      "residual": ""
+    },
+    {
+      "id": "ENV-005",
+      "group": "env",
+      "subject": "HIVE_STORAGE_PATH",
+      "classification": "parse_differs",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "统一 Go 两个消费者，并复刻 Python truthiness",
+      "evidence": [
+        {
+          "command": "go test ./internal/tools/integrations/image ./internal/tools/integrations/scrape ./internal/cli/browsercli -run TestArtifactDirPreservesStoragePathVerbatim|TestArtifactDirBlankStoragePathIsNotAFallback|TestResolveArtifactDir|TestBrowserCLIArtifactDirPreservesStoragePath -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=27",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/ENV-005.log",
+          "seconds": 1.06
+        },
+        {
+          "command": "go test ./internal/tools/integrations -run TestBatch8AttachFileStoragePathRelative -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=1",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/ENV-005-2.log",
+          "seconds": 0.77
+        }
+      ],
+      "residual": ""
+    },
+    {
+      "id": "ENV-006",
+      "group": "env",
+      "subject": "HIVE_PAST_RECALL_TIMEOUT",
+      "classification": "parse_differs",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "决定 fail-fast 还是 fallback；若 fallback，登记为有意差异",
+      "evidence": [
+        {
+          "command": "go test ./internal/memory ./internal/agentloop -run TestPastRecallTimeoutFromEnv|TestPastConversationsRecallTimeoutDefaultAndOverride -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=31",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/ENV-006.log",
+          "seconds": 0.84
+        },
+        {
+          "command": "go test ./internal/pyenv -run TestDurationFromSecondsMatchesWaitFor|TestFloatMirrorsPythonFloat -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=26",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/ENV-006-2.log",
+          "seconds": 0.35
+        }
+      ],
+      "residual": "registered reliability_fallback: valid values match; empty/garbage Python raises, Go falls back to 3s"
+    },
+    {
+      "id": "CFG-001",
+      "group": "config",
+      "subject": "mcp.enabled",
+      "classification": "go_only_extension",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "登记为 Go 扩展；默认值不改变裸名路径",
+      "evidence": [
+        {
+          "command": "go test ./internal/cli -run TestReadMCPFileSettings -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=1",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/CFG-001.log",
+          "seconds": 1.63
+        },
+        {
+          "command": "go test ./internal/cli -run TestMCPRuntimeReloadReachesNewCatalogues -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=1",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/CFG-001-2.log",
+          "seconds": 1.2
+        }
+      ],
+      "residual": "Go-only extension: Python runtime never reads configuration.json mcp.*"
+    },
+    {
+      "id": "CFG-002",
+      "group": "config",
+      "subject": "mcp.namespace",
+      "classification": "go_only_extension",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "默认路径零差异；前缀模式登记",
+      "evidence": [
+        {
+          "command": "go test ./internal/cli ./internal/tools -run TestMCPNamespaceDefaultsToBare|TestMCPNamespacePrefixModeAliasFallbackStillResolves -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=2",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/CFG-002.log",
+          "seconds": 1.38
+        }
+      ],
+      "residual": "Go-only extension; default empty namespace keeps Python bare-name registration"
+    },
+    {
+      "id": "CFG-003",
+      "group": "config",
+      "subject": "mcp.timeout_seconds",
+      "classification": "go_only_extension",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "优先级与本文件登记一致",
+      "evidence": [
+        {
+          "command": "go test ./internal/tools -run TestMCPCallResultTimeoutPrecedence -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=8",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/CFG-003.log",
+          "seconds": 0.54
+        }
+      ],
+      "residual": "Go-only extension: env > file > 240s"
+    },
+    {
+      "id": "CFG-004",
+      "group": "config",
+      "subject": "mcp.servers",
+      "classification": "go_only_extension",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "默认空列表不改变 registry 行为",
+      "evidence": [
+        {
+          "command": "go test ./internal/cli ./internal/tools -run TestReadMCPFileSettings|TestConfiguredMCPServersReadsRegistry|TestRegistryPrecedenceOverExistingMCPServers -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=3",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/CFG-004.log",
+          "seconds": 1.33
+        }
+      ],
+      "residual": "Go-only extension: list/map shapes, registry precedence, enabled:false removal"
+    },
+    {
+      "id": "CFG-005",
+      "group": "config",
+      "subject": "channels.<name>.enabled",
+      "classification": "go_partial",
+      "check_kind": "e2e",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "自动发现语义对齐（lane/channels）；进程边界、loud failure 与 configured-only states 作为已登记扩展保留",
+      "evidence": [
+        {
+          "command": "go test ./internal/channels -run Test(SectionOnly|ExplicitEntryPoint|Discovery) -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=9",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/CFG-005.log",
+          "seconds": 0.63
+        }
+      ],
+      "residual": "registered go_partial residual: process boundary + configured-only states remain Go extensions"
+    },
+    {
+      "id": "CFG-006",
+      "group": "config",
+      "subject": "created_at",
+      "classification": "no_gap",
+      "check_kind": "unit",
+      "expected": "PASS",
+      "status": "PASS",
+      "acceptance": "不计入 unread 失败；标记 write-only",
+      "evidence": [
+        {
+          "command": "go test ./internal/server -run TestConfigWritesPreserveChannelsAndCreatedAt -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=1",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/CFG-006.log",
+          "seconds": 0.82
+        },
+        {
+          "command": "go test ./internal/cli -run TestBenchmarkConfigWritePreservesCreatedAt -count=1 -v",
+          "status": "PASS",
+          "detail": "exit=0, tests_run=1",
+          "log": "go_hive/docs/e2e-assets/p0-cases-20261203/logs/CFG-006-2.log",
+          "seconds": 1.15
+        }
+      ],
+      "residual": "write-only metadata: neither runtime reads created_at"
+    }
+  ]
+}

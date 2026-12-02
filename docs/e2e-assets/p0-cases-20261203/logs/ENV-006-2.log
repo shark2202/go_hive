@@ -1,0 +1,56 @@
+$ go test ./internal/pyenv -run TestDurationFromSecondsMatchesWaitFor|TestFloatMirrorsPythonFloat -count=1 -v
+
+=== RUN   TestFloatMirrorsPythonFloat
+=== RUN   TestFloatMirrorsPythonFloat/unset
+=== RUN   TestFloatMirrorsPythonFloat/empty
+=== RUN   TestFloatMirrorsPythonFloat/plain
+=== RUN   TestFloatMirrorsPythonFloat/spaces
+=== RUN   TestFloatMirrorsPythonFloat/exponent
+=== RUN   TestFloatMirrorsPythonFloat/underscore
+=== RUN   TestFloatMirrorsPythonFloat/hexadecimal_rejected
+=== RUN   TestFloatMirrorsPythonFloat/hexadecimal_integer_rejected
+=== RUN   TestFloatMirrorsPythonFloat/garbage
+=== RUN   TestFloatMirrorsPythonFloat/nd_digit
+=== RUN   TestFloatMirrorsPythonFloat/nd_mixed
+=== RUN   TestFloatMirrorsPythonFloat/nd_exponent
+=== RUN   TestFloatMirrorsPythonFloat/nd_underscore
+=== RUN   TestFloatMirrorsPythonFloat/non-breaking_space
+=== RUN   TestFloatMirrorsPythonFloat/zero_width_space_rejected
+=== RUN   TestFloatMirrorsPythonFloat/non-decimal_digit_rejected
+--- PASS: TestFloatMirrorsPythonFloat (0.00s)
+    --- PASS: TestFloatMirrorsPythonFloat/unset (0.00s)
+    --- PASS: TestFloatMirrorsPythonFloat/empty (0.00s)
+    --- PASS: TestFloatMirrorsPythonFloat/plain (0.00s)
+    --- PASS: TestFloatMirrorsPythonFloat/spaces (0.00s)
+    --- PASS: TestFloatMirrorsPythonFloat/exponent (0.00s)
+    --- PASS: TestFloatMirrorsPythonFloat/underscore (0.00s)
+    --- PASS: TestFloatMirrorsPythonFloat/hexadecimal_rejected (0.00s)
+    --- PASS: TestFloatMirrorsPythonFloat/hexadecimal_integer_rejected (0.00s)
+    --- PASS: TestFloatMirrorsPythonFloat/garbage (0.00s)
+    --- PASS: TestFloatMirrorsPythonFloat/nd_digit (0.00s)
+    --- PASS: TestFloatMirrorsPythonFloat/nd_mixed (0.00s)
+    --- PASS: TestFloatMirrorsPythonFloat/nd_exponent (0.00s)
+    --- PASS: TestFloatMirrorsPythonFloat/nd_underscore (0.00s)
+    --- PASS: TestFloatMirrorsPythonFloat/non-breaking_space (0.00s)
+    --- PASS: TestFloatMirrorsPythonFloat/zero_width_space_rejected (0.00s)
+    --- PASS: TestFloatMirrorsPythonFloat/non-decimal_digit_rejected (0.00s)
+=== RUN   TestDurationFromSecondsMatchesWaitFor
+=== RUN   TestDurationFromSecondsMatchesWaitFor/finite
+=== RUN   TestDurationFromSecondsMatchesWaitFor/zero
+=== RUN   TestDurationFromSecondsMatchesWaitFor/negative
+=== RUN   TestDurationFromSecondsMatchesWaitFor/nan
+=== RUN   TestDurationFromSecondsMatchesWaitFor/positive_infinity
+=== RUN   TestDurationFromSecondsMatchesWaitFor/negative_infinity
+=== RUN   TestDurationFromSecondsMatchesWaitFor/huge_positive
+=== RUN   TestDurationFromSecondsMatchesWaitFor/huge_negative
+--- PASS: TestDurationFromSecondsMatchesWaitFor (0.00s)
+    --- PASS: TestDurationFromSecondsMatchesWaitFor/finite (0.00s)
+    --- PASS: TestDurationFromSecondsMatchesWaitFor/zero (0.00s)
+    --- PASS: TestDurationFromSecondsMatchesWaitFor/negative (0.00s)
+    --- PASS: TestDurationFromSecondsMatchesWaitFor/nan (0.00s)
+    --- PASS: TestDurationFromSecondsMatchesWaitFor/positive_infinity (0.00s)
+    --- PASS: TestDurationFromSecondsMatchesWaitFor/negative_infinity (0.00s)
+    --- PASS: TestDurationFromSecondsMatchesWaitFor/huge_positive (0.00s)
+    --- PASS: TestDurationFromSecondsMatchesWaitFor/huge_negative (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/pyenv	0.238s

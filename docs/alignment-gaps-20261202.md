@@ -22,7 +22,7 @@
 | ID | 残余 | 数量/分类 |
 |---|---|---|
 | P2-C12 | C12 模块 partial / residual | 273 = 242 ported / 21 partial / 10 out_of_scope；residual 31 = graph_era 15 / surface_reexport 7 / dead 6 / reference_no_op 3；**true_gap 0** |
-| P2-EVT | 事件 emitter 缺失 | 11 条，**product 0**：`credentials_required`(reference_unreachable)、`execution_resurrected`、`goal_achieved`、`missed_triggers`、`session_snapshot`、`state_conflict`、`stream_started`、`stream_stopped`、`task_list_reattach_mismatch`、`task_list_reset`、`trigger_available` |
+| P2-EVT | 事件 emitter 缺失（registry 口径） | 2026-12-03 P0 execution lane 复核：EVT-007/009/012 的 Go emitter 已存在且有 targeted test，catalog 已改 `already_emitted`；`credentials_required` 的 Python 发布分支 `reference_unreachable`（`_preflight_credentials` 捕获 `Exception`），catalog 已改 `no_gap`；`session_snapshot`/`trigger_available` 由 SSE 首帧与 authoritative replay 提供并有测试；其余为 graph-era `out_of_scope` 或双侧 dead constant。**true gap 0**；34/34 用例执行证据见 `docs/e2e-assets/p0-cases-20261203/REPORT.md`。 |
 | P2-FE | 前端 handler 缺失 | 2 条，**product 0**：`execution_resurrected`(out_of_scope)、`tool_call_replay_detected`(frontend_noop) |
 | P2-STORE | 存储格式/权限/未跑残余 | SC-02 JSON 排版、SC-03 时间戳渲染（accepted-text-level：10/10 JSON 结构差异 0、0 瞬时不一致）；SC-04 权限宽严（accepted-security-posture：36 路径 10 处 Go 更严，不放宽）；**SC-05 已修**（cross-read `provider_id` null 归一 + 存储回写回归测试）；**SC-07 已修**（基线 546f59146 只建 metadata+worker；双跑 scaffold-probe 两侧 2 文件/0 extras）；**SC-06 已闭环**（真实 Python/Go serve API 双跑 34/34；修复 colony-bound session 目录；证据 `e2e-assets/storage-sc06-api/`，见 `docs/storage-contract-diff.md` §9.5）。本轮证据 `go_hive/docs/e2e-assets/storage-residual-20261203/` |
 | P2-STRUCT | 包级结构 | 25 个 Python 包仅 `llm` 判 aligned；`orchestrator` missing；6 struct_only；16 partial 类；package-parity `--check` 在 baseline `300f61f37` 为 rc=1（integration-surface digest/count stale），lane/phase-gates 重建生成物后本树 `gen_package_parity.py --check` rc=0（其余结构结论不变） |
@@ -32,10 +32,19 @@
 | ID | 未验证面 | 说明 |
 |---|---|---|
 | P3-CFG | CFG/DFG | **已补一组有界证据**（`lane/cfg-dfg`，baseline `ec2a78111`）：`GET /api/sessions/{id}` 的 Python `handle_get_live_session`（35 节点/41 边/40 def-use facts）↔ Go `handleGetLiveSession`+`buildEntryPoints`（57/65/66），附节点/边/顺序/DFG 差分。产物 `go_hive/docs/e2e-assets/cfg-dfg-20261202/cfg-dfg.json`、`REPORT.md`；生成器 `go_hive/scripts/cfg_dfg_python_extract.py`、`cfg_dfg_go_extract.go`、`cfg_dfg_evidence.py`，`--check` 可复现。**已证明（仅该配对）**：双侧可解析并产出显式分支/循环 CFG 与局部变量 reaching-def 事实；结构不同（入口序 LCS 12/26；投影区 12/28；映射变量计数 4/10 相等），差异可定位到 Go 的 helper 拆分、提升 getter 与 `remaining<0` clamp。**仍未证明**：全库/跨模块 CFG/DFG、过程间调用、动态派发/框架路由、行为等价；其余 handler 未覆盖。 |
-| P3-BEHAV | 行为等价 | `api_parity` 扩展读取矩阵覆盖 **176 条探针 / 222 条契约路由**（176/176 PASS；flow PASS；契约 GET 91/91；路由级分类见 `route-coverage.json`）；原 6 条登记读取缺口经**更严格值级/采样态探针**重新分类：browser status、missing-worker reap 404、colony skills 187/187 已升级为端点矩阵 PASS，**health/resources 采样态修复后本次实测一致（closed gap，不计 PASS）**；**剩余 2 条**（queen tools 28/28 成员匹配但 `csv_sql` 描述不同、colony tools 52/53 的 `csv_sql`）仍登记；原 2 条 fresh-home unsupported 已转为真实 SSE 探针（unsupported 0）；SSE 帧级 golden 已有界跑（113/148 raw、111/110 core；0 unregistered extra/missing，1 条 Python-only stop tail，keepalive 文本/相位差异已记录）；api_write_matrix 46/46（23 次写调用、13 个 write path shape + 23 次读回）PASS；真实模型 UI E2E 21 screenshots，chat/stream/task/colony/worker PASS，0 console/5xx；worker HTTP `tokens_used` 0 与 result.json 38539 的不一致已修复（`b1e6fa5ea`），stop/forced-stop 路径补 `747c49171`，overseer-stop 补 `cfd2c87dd`；failed seed path 无 loop 计数（0 准确）、force-stop 无 result.json by design、历史缺字段保持 null 仍登记；P0 34 条差分用例多未执行 unit/e2e；一致性矩阵 behavior 轴不重放执行。 |
+| P3-BEHAV | 行为等价 | `api_parity` 扩展读取矩阵覆盖 **176 条探针 / 222 条契约路由**（176/176 PASS；flow PASS；契约 GET 91/91；路由级分类见 `route-coverage.json`）；原 6 条登记读取缺口经**更严格值级/采样态探针**重新分类：browser status、missing-worker reap 404、colony skills 187/187 已升级为端点矩阵 PASS，**health/resources 采样态修复后本次实测一致（closed gap，不计 PASS）**；**剩余 2 条**（queen tools 28/28 成员匹配但 `csv_sql` 描述不同、colony tools 52/53 的 `csv_sql`）仍登记；原 2 条 fresh-home unsupported 已转为真实 SSE 探针（unsupported 0）；SSE 帧级 golden 已有界跑（113/148 raw、111/110 core；0 unregistered extra/missing，1 条 Python-only stop tail，keepalive 文本/相位差异已记录）；api_write_matrix 46/46（23 次写调用、13 个 write path shape + 23 次读回）PASS；真实模型 UI E2E 21 screenshots，chat/stream/task/colony/worker PASS，0 console/5xx；worker HTTP `tokens_used` 0 与 result.json 38539 的不一致已修复（`b1e6fa5ea`），stop/forced-stop 路径补 `747c49171`，overseer-stop 补 `cfd2c87dd`；failed seed path 无 loop 计数（0 准确）、force-stop 无 result.json by design、历史缺字段保持 null 仍登记；P0 34 条差分用例已于 2026-12-03 全量执行（24 PASS / 0 FAIL / 0 BLOCKED / 10 NOT_APPLICABLE，见 `docs/e2e-assets/p0-cases-20261203/REPORT.md`）；一致性矩阵 behavior 轴不重放执行。 |
 | P3-INTEG | 集成面 | 91 个第三方集成无凭据；真实第三方 MCP server 未全面验证。 |
 | P3-MIGRATE | 迁移范围 | G2 代码点 `42f2b932`（11-23）；11-30 lane 树复跑 v1/v2/rollback；**2026-12-02 在 `c46f5ebe8` 复跑 v1/v2 + rollback/upgrade：home-e2e GREEN（50/99，semantic 0），D0/DU 与 11-23 验收计数一致，archive 13/13；当前产品代码与 c46f 相同**；fake fixture 凭据；Windows/Linux 未实机。 |
 | P3-G3 | G3 外部 | `windows-real`、`actions-release` 未完成（截止 2026-12-18，只提前不延后）。 |
+
+## P0 差分用例执行（2026-12-03）
+
+- 运行器 `go_hive/scripts/run_p0_cases.py` 对 34 条用例逐条执行最强本地检查（Go unit/HTTP test、静态 producer/reachability、登记决策），每条用例使用临时 `HIVE_HOME`，无真实 provider/凭据/破坏性动作。
+- 结果：24 PASS / 0 FAIL / 0 BLOCKED / 10 NOT_APPLICABLE（34/34 executed）；三个 gate（catalog checker、static evidence tests、env contract）PASS。
+- 修正：EVT-007/009/012 `port_required → already_emitted`（Go emitter + targeted test 已存在）；EVT-004 `port_required → no_gap`（Python 发布分支 `reference_unreachable`）。
+- 新增：sentinel `tool_catalog_refreshed` trigger 测试、runner、8 条静态证据测试；`env-vars.json` 重新生成（单项 mention 计数），`check_env_config_contract.py --check` 由 STALE 转为 OK。
+- 残余：前端 vitest 未执行（`frontend/node_modules` 缺失），EVT-021/022 前端侧为静态 handler 检查；四项 env `parse_differs` 与 CFG-005 `go_partial` 仍按原登记保留。
+- 证据：`go_hive/docs/e2e-assets/p0-cases-20261203/`（REPORT.md、COMMANDS.md、matrix.json、logs/）。
 
 ## 判定口径
 

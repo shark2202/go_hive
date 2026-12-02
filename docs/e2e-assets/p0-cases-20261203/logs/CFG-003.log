@@ -1,0 +1,20 @@
+$ go test ./internal/tools -run TestMCPCallResultTimeoutPrecedence -count=1 -v
+
+=== RUN   TestMCPCallResultTimeoutPrecedence
+=== RUN   TestMCPCallResultTimeoutPrecedence/default_only
+=== RUN   TestMCPCallResultTimeoutPrecedence/file_over_default
+=== RUN   TestMCPCallResultTimeoutPrecedence/env_over_file
+=== RUN   TestMCPCallResultTimeoutPrecedence/env_over_default
+=== RUN   TestMCPCallResultTimeoutPrecedence/invalid_env_falls_through_to_file
+=== RUN   TestMCPCallResultTimeoutPrecedence/non-positive_env_falls_through_to_file
+=== RUN   TestMCPCallResultTimeoutPrecedence/whitespace_env_is_unset
+--- PASS: TestMCPCallResultTimeoutPrecedence (0.00s)
+    --- PASS: TestMCPCallResultTimeoutPrecedence/default_only (0.00s)
+    --- PASS: TestMCPCallResultTimeoutPrecedence/file_over_default (0.00s)
+    --- PASS: TestMCPCallResultTimeoutPrecedence/env_over_file (0.00s)
+    --- PASS: TestMCPCallResultTimeoutPrecedence/env_over_default (0.00s)
+    --- PASS: TestMCPCallResultTimeoutPrecedence/invalid_env_falls_through_to_file (0.00s)
+    --- PASS: TestMCPCallResultTimeoutPrecedence/non-positive_env_falls_through_to_file (0.00s)
+    --- PASS: TestMCPCallResultTimeoutPrecedence/whitespace_env_is_unset (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/tools	0.286s

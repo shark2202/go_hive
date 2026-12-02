@@ -1,0 +1,62 @@
+$ go test ./internal/tools/integrations/image ./internal/tools/integrations/scrape ./internal/cli/browsercli -run TestArtifactDirPreservesStoragePathVerbatim|TestArtifactDirBlankStoragePathIsNotAFallback|TestResolveArtifactDir|TestBrowserCLIArtifactDirPreservesStoragePath -count=1 -v
+
+=== RUN   TestArtifactDirPreservesStoragePathVerbatim
+=== RUN   TestArtifactDirPreservesStoragePathVerbatim/unset_falls_back_to_hive_home
+=== RUN   TestArtifactDirPreservesStoragePathVerbatim/empty_falls_back_to_dot_hive
+=== RUN   TestArtifactDirPreservesStoragePathVerbatim/absolute_storage_wins
+=== RUN   TestArtifactDirPreservesStoragePathVerbatim/padded_storage_is_not_trimmed
+=== RUN   TestArtifactDirPreservesStoragePathVerbatim/whitespace-only_storage_is_truthy
+=== RUN   TestArtifactDirPreservesStoragePathVerbatim/tilde_storage_is_not_expanded
+=== RUN   TestArtifactDirPreservesStoragePathVerbatim/hive_home_tilde_still_expands
+--- PASS: TestArtifactDirPreservesStoragePathVerbatim (0.00s)
+    --- PASS: TestArtifactDirPreservesStoragePathVerbatim/unset_falls_back_to_hive_home (0.00s)
+    --- PASS: TestArtifactDirPreservesStoragePathVerbatim/empty_falls_back_to_dot_hive (0.00s)
+    --- PASS: TestArtifactDirPreservesStoragePathVerbatim/absolute_storage_wins (0.00s)
+    --- PASS: TestArtifactDirPreservesStoragePathVerbatim/padded_storage_is_not_trimmed (0.00s)
+    --- PASS: TestArtifactDirPreservesStoragePathVerbatim/whitespace-only_storage_is_truthy (0.00s)
+    --- PASS: TestArtifactDirPreservesStoragePathVerbatim/tilde_storage_is_not_expanded (0.00s)
+    --- PASS: TestArtifactDirPreservesStoragePathVerbatim/hive_home_tilde_still_expands (0.00s)
+=== RUN   TestArtifactDirBlankStoragePathIsNotAFallback
+--- PASS: TestArtifactDirBlankStoragePathIsNotAFallback (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/tools/integrations/image	0.279s
+=== RUN   TestResolveArtifactDir
+=== RUN   TestResolveArtifactDir/storage_wins_over_hive_home
+=== RUN   TestResolveArtifactDir/unset_storage_falls_back_to_dot_hive
+=== RUN   TestResolveArtifactDir/storage_tilde_is_not_expanded
+=== RUN   TestResolveArtifactDir/padded_storage_is_not_trimmed
+=== RUN   TestResolveArtifactDir/hive_home_absolute
+=== RUN   TestResolveArtifactDir/hive_home_expands_tilde
+=== RUN   TestResolveArtifactDir/bare_tilde
+=== RUN   TestResolveArtifactDir/defaults_to_dot_hive
+=== RUN   TestResolveArtifactDir/whitespace-only_storage_is_truthy
+--- PASS: TestResolveArtifactDir (0.00s)
+    --- PASS: TestResolveArtifactDir/storage_wins_over_hive_home (0.00s)
+    --- PASS: TestResolveArtifactDir/unset_storage_falls_back_to_dot_hive (0.00s)
+    --- PASS: TestResolveArtifactDir/storage_tilde_is_not_expanded (0.00s)
+    --- PASS: TestResolveArtifactDir/padded_storage_is_not_trimmed (0.00s)
+    --- PASS: TestResolveArtifactDir/hive_home_absolute (0.00s)
+    --- PASS: TestResolveArtifactDir/hive_home_expands_tilde (0.00s)
+    --- PASS: TestResolveArtifactDir/bare_tilde (0.00s)
+    --- PASS: TestResolveArtifactDir/defaults_to_dot_hive (0.00s)
+    --- PASS: TestResolveArtifactDir/whitespace-only_storage_is_truthy (0.00s)
+=== RUN   TestResolveArtifactDirHomeError
+--- PASS: TestResolveArtifactDirHomeError (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/tools/integrations/scrape	0.437s
+=== RUN   TestBrowserCLIArtifactDirPreservesStoragePath
+=== RUN   TestBrowserCLIArtifactDirPreservesStoragePath/unset_falls_back_to_hive_home
+=== RUN   TestBrowserCLIArtifactDirPreservesStoragePath/empty_falls_back
+=== RUN   TestBrowserCLIArtifactDirPreservesStoragePath/absolute_storage_wins
+=== RUN   TestBrowserCLIArtifactDirPreservesStoragePath/padded_storage_is_not_trimmed
+=== RUN   TestBrowserCLIArtifactDirPreservesStoragePath/whitespace-only_storage_is_truthy
+=== RUN   TestBrowserCLIArtifactDirPreservesStoragePath/tilde_storage_is_not_expanded
+--- PASS: TestBrowserCLIArtifactDirPreservesStoragePath (0.00s)
+    --- PASS: TestBrowserCLIArtifactDirPreservesStoragePath/unset_falls_back_to_hive_home (0.00s)
+    --- PASS: TestBrowserCLIArtifactDirPreservesStoragePath/empty_falls_back (0.00s)
+    --- PASS: TestBrowserCLIArtifactDirPreservesStoragePath/absolute_storage_wins (0.00s)
+    --- PASS: TestBrowserCLIArtifactDirPreservesStoragePath/padded_storage_is_not_trimmed (0.00s)
+    --- PASS: TestBrowserCLIArtifactDirPreservesStoragePath/whitespace-only_storage_is_truthy (0.00s)
+    --- PASS: TestBrowserCLIArtifactDirPreservesStoragePath/tilde_storage_is_not_expanded (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/cli/browsercli	0.652s

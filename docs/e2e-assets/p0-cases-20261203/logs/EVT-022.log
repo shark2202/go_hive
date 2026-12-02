@@ -1,0 +1,6 @@
+$ go test ./internal/server -run TestChatRuntimePublishesToolCallReplayDetected -count=1 -v
+
+=== RUN   TestChatRuntimePublishesToolCallReplayDetected
+--- PASS: TestChatRuntimePublishesToolCallReplayDetected (0.18s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/server	0.555s

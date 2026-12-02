@@ -1,0 +1,68 @@
+$ go test ./internal/memory ./internal/agentloop -run TestPastRecallTimeoutFromEnv|TestPastConversationsRecallTimeoutDefaultAndOverride -count=1 -v
+
+=== RUN   TestPastRecallTimeoutFromEnv
+=== RUN   TestPastRecallTimeoutFromEnv/unset
+=== RUN   TestPastRecallTimeoutFromEnv/empty_fallback
+=== RUN   TestPastRecallTimeoutFromEnv/decimal
+=== RUN   TestPastRecallTimeoutFromEnv/padded
+=== RUN   TestPastRecallTimeoutFromEnv/exponent
+=== RUN   TestPastRecallTimeoutFromEnv/underscore
+=== RUN   TestPastRecallTimeoutFromEnv/zero
+=== RUN   TestPastRecallTimeoutFromEnv/negative
+=== RUN   TestPastRecallTimeoutFromEnv/signed_nan
+=== RUN   TestPastRecallTimeoutFromEnv/positive_infinity
+=== RUN   TestPastRecallTimeoutFromEnv/negative_infinity
+=== RUN   TestPastRecallTimeoutFromEnv/hexadecimal_fallback
+=== RUN   TestPastRecallTimeoutFromEnv/malformed_fallback
+--- PASS: TestPastRecallTimeoutFromEnv (0.00s)
+    --- PASS: TestPastRecallTimeoutFromEnv/unset (0.00s)
+    --- PASS: TestPastRecallTimeoutFromEnv/empty_fallback (0.00s)
+    --- PASS: TestPastRecallTimeoutFromEnv/decimal (0.00s)
+    --- PASS: TestPastRecallTimeoutFromEnv/padded (0.00s)
+    --- PASS: TestPastRecallTimeoutFromEnv/exponent (0.00s)
+    --- PASS: TestPastRecallTimeoutFromEnv/underscore (0.00s)
+    --- PASS: TestPastRecallTimeoutFromEnv/zero (0.00s)
+    --- PASS: TestPastRecallTimeoutFromEnv/negative (0.00s)
+    --- PASS: TestPastRecallTimeoutFromEnv/signed_nan (0.00s)
+    --- PASS: TestPastRecallTimeoutFromEnv/positive_infinity (0.00s)
+    --- PASS: TestPastRecallTimeoutFromEnv/negative_infinity (0.00s)
+    --- PASS: TestPastRecallTimeoutFromEnv/hexadecimal_fallback (0.00s)
+    --- PASS: TestPastRecallTimeoutFromEnv/malformed_fallback (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/memory	0.283s
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride/unset
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride/empty_fallback
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride/decimal
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride/padded
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride/exponent
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride/underscore
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride/zero
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride/negative
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride/tiny_exponent
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride/nan
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride/signed_nan
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride/positive_infinity
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride/negative_infinity
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride/infinity_word
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride/hexadecimal_fallback
+=== RUN   TestPastConversationsRecallTimeoutDefaultAndOverride/malformed_fallback
+--- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride (0.00s)
+    --- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride/unset (0.00s)
+    --- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride/empty_fallback (0.00s)
+    --- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride/decimal (0.00s)
+    --- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride/padded (0.00s)
+    --- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride/exponent (0.00s)
+    --- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride/underscore (0.00s)
+    --- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride/zero (0.00s)
+    --- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride/negative (0.00s)
+    --- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride/tiny_exponent (0.00s)
+    --- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride/nan (0.00s)
+    --- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride/signed_nan (0.00s)
+    --- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride/positive_infinity (0.00s)
+    --- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride/negative_infinity (0.00s)
+    --- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride/infinity_word (0.00s)
+    --- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride/hexadecimal_fallback (0.00s)
+    --- PASS: TestPastConversationsRecallTimeoutDefaultAndOverride/malformed_fallback (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/agentloop	0.533s

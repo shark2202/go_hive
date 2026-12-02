@@ -1,0 +1,15 @@
+$ /Users/mac/hive/.venv/bin/python3 go_hive/scripts/check_env_config_contract.py --check
+
+exit=0
+
+== env/config contract gate (report-only unless --check/--strict) ==
+env audit reproduced: {'python': 90, 'go': 127, 'common': 84, 'python_only': 6, 'go_only': 43} (expected {'python': 90, 'go': 127, 'common': 84, 'python_only': 6, 'go_only': 43}) -> MATCH
+env read-evidence status: {'aligned': 70, 'go_only': 10, 'literal_only': 43, 'parse_differs': 4, 'python_only': 6}
+config keys: 137 -> {'aligned': 131, 'go_only': 4, 'go_partial': 1, 'unread': 1}
+  missing (python_only)=0 extra (go_only)=4 runtime-partial=1 type/default/parse differences=0
+  python_only: []
+  go_only: ['mcp.enabled', 'mcp.namespace', 'mcp.timeout_seconds', 'mcp.servers']
+config classified residuals: mcp.*=go_only(4), channels.<name>.enabled=go_partial, created_at=unread (not counted as read)
+support ledger: mcp.*=go_extension, channels.<name>.enabled=partial, created_at=unread
+env P0 residuals: HIVE_BRIDGE_PORT=registered[per_site_defaults], HIVE_DESKTOP_MODE=registered[dead_python_constant], HIVE_MAX_ITER=registered[go_only_effect], HIVE_PAST_RECALL_TIMEOUT=registered[reliability_fallback], HIVE_SPLIT_WORKER_EVENTS=aligned[aligned], HIVE_STORAGE_PATH=aligned[aligned]
+RESULT: OK — manifests match the tree and the published env audit

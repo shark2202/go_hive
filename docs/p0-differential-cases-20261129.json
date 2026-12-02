@@ -10,7 +10,7 @@
       "go_hive/contracts/invariants.json"
     ],
     "note": "coverage-registry.json 生成于 2026-11-24，晚于此的实现文件（2026-11-25/26）未回写；事件分类已按当前源码重扫。",
-    "revision": "2026-12-02: env parsing re-audited by lane/env-parse (a8586cce8); current per-variable matrix and dispositions live in go_hive/docs/env-parse-differential-20261202.md. This file remains the 2026-11-29 baseline; its env verdicts are not the current status. 2026-12-02: CFG-005 auto-discovery is implemented by lane/channels; its row and matrix are updated here, other config verdicts remain the 2026-11-29 baseline, and the current disposition lives in go_hive/contracts/config-support-ledger.json.",
+    "revision": "2026-12-03: P0 case execution lane (lane/p0-cases) executed all 34 cases; EVT-007/009/012 reclassified port_required→already_emitted (Go emitters + tests exist), EVT-004 reclassified port_required→no_gap (Python publish branch unreachable: _preflight_credentials swallows CredentialError); every check.command now names the executable test/runner. Evidence: go_hive/docs/e2e-assets/p0-cases-20261203/REPORT.md. 2026-12-02: env parsing re-audited by lane/env-parse (a8586cce8); current per-variable matrix and dispositions live in go_hive/docs/env-parse-differential-20261202.md. This file remains the 2026-11-29 baseline; its env verdicts are not the current status. 2026-12-02: CFG-005 auto-discovery is implemented by lane/channels; its row and matrix are updated here, other config verdicts remain the 2026-11-29 baseline, and the current disposition lives in go_hive/contracts/config-support-ledger.json.",
     "superseded_by": "go_hive/docs/env-parse-differential-20261202.md"
   },
   "execution_levels": {
@@ -31,7 +31,7 @@
       "python": {"anchor": "core/framework/agent_loop/internals/compaction.py:387", "behavior": "LLM compaction 成功前发布；data={usage_before,message_count,llm_compaction_skipped}"},
       "go": {"anchor": "go_hive/go-hive/internal/server/chat_context_compacted.go:51", "behavior": "已发布；需核对 payload 三键"},
       "trigger": "压缩超预算会话",
-      "check": {"kind": "unit", "command": "go test ./internal/server -run ContextCompacted", "assert": "事件类型出现且 data 键/取整口径一致"},
+      "check": {"kind": "unit", "command": "go test ./internal/server ./internal/agentloop -run 'TestPublishContextCompactedEventShape|TestBuildContextCompactedFieldsMatchUpstream|TestCompactionPublishesContextCompactedOnce' -count=1 -v", "assert": "事件类型出现且 data 键/取整口径一致"},
       "acceptance": "payload 三键一致；coverage-registry 重生成后 go_emitter=true",
       "notes": "registry 过期导致的假缺口"
     },
@@ -46,7 +46,7 @@
       "python": {"anchor": "core/framework/server/routes_credentials.py:74", "behavior": "全局 bus，data={credential_id,provider(null 可能)}"},
       "go": {"anchor": "go_hive/go-hive/internal/server/credential_events.go:31", "behavior": "publishCredentialCatalogEvent 已发布"},
       "trigger": "POST 保存 OAuth 凭据",
-      "check": {"kind": "unit", "command": "go test ./internal/server -run CredentialCatalogEvent", "assert": "connected 分支类型、provider null 语义"},
+      "check": {"kind": "unit", "command": "go test ./internal/server -run 'TestAppPublishesCredentialCatalogEvents|TestCredentialCatalogEventProviderIsNullWhenUnknown|TestLocalCredentialRoutesPublishCatalogEvents' -count=1 -v", "assert": "connected 分支类型、provider null 语义"},
       "acceptance": "与 disconnected 成对；provider 空值转 null",
       "notes": "registry 过期导致的假缺口"
     },
@@ -61,7 +61,7 @@
       "python": {"anchor": "core/framework/server/routes_credentials.py:74", "behavior": "全局 bus，删除凭据时发布"},
       "go": {"anchor": "go_hive/go-hive/internal/server/credential_events.go:28", "behavior": "已发布"},
       "trigger": "DELETE 凭据",
-      "check": {"kind": "unit", "command": "go test ./internal/server -run CredentialCatalogEvent", "assert": "disconnected 分支与 trigger=credential_delete"},
+      "check": {"kind": "unit", "command": "go test ./internal/server -run 'TestAppPublishesCredentialCatalogEvents|TestCredentialCatalogEventProviderIsNullWhenUnknown|TestLocalCredentialRoutesPublishCatalogEvents' -count=1 -v", "assert": "disconnected 分支与 trigger=credential_delete"},
       "acceptance": "类型与 payload 一致",
       "notes": "registry 过期导致的假缺口"
     },
@@ -69,16 +69,16 @@
       "id": "EVT-004",
       "group": "events",
       "subject": "credentials_required",
-      "classification": "port_required",
+      "classification": "no_gap",
       "event": "credentials_required",
       "python_constant": "CREDENTIALS_REQUIRED",
       "go_constant": "EventCredentialsRequired",
       "python": {"anchor": "core/framework/tools/queen_lifecycle_tools.py:1465", "behavior": "run_worker 预检 CredentialError 时发布，data=credential_errors_to_json+agent_path"},
-      "go": {"anchor": "go_hive/go-hive/internal/server/chat_routes.go:415", "behavior": "仅在 SSE 允许名单；无发布点"},
+      "go": {"anchor": "go_hive/go-hive/internal/eventbus/event_type.go:104", "behavior": "仅允许名单；无发布点（Python 同一分支不可达）"},
       "trigger": "run_worker 凭据预检失败",
-      "check": {"kind": "unit", "command": "go test ./internal/... -run CredentialsRequired", "assert": "错误路径发布事件且 payload 键一致"},
+      "check": {"kind": "static", "command": "uv run --no-project python3 go_hive/scripts/run_p0_cases.py --only EVT-004", "assert": "错误路径发布事件且 payload 键一致"},
       "acceptance": "事件在 SSE 可见；data 与 Python 错误载荷同形",
-      "notes": "真实缺口"
+      "notes": "reference_unreachable：_preflight_credentials 内部捕获 Exception，run_worker 的 except CredentialError 永不触发；无 Go 移植缺口（2026-12-03 复核）"
     },
     {
       "id": "EVT-005",
@@ -91,7 +91,7 @@
       "python": {"anchor": "core/framework/server/routes_events.py:523", "behavior": "POST /api/crm/changed，data={entities,schema}"},
       "go": {"anchor": "go_hive/go-hive/internal/server/routes_events.go:161", "behavior": "已发布"},
       "trigger": "POST /api/crm/changed",
-      "check": {"kind": "e2e", "command": "go test ./internal/server -run CRMChanged", "assert": "entities 排序/去重与 schema bool"},
+      "check": {"kind": "e2e", "command": "go test ./internal/server -run 'TestCRMChangedPublishesFilteredEntities|TestCRMChangedToleratesMalformedBody' -count=1 -v", "assert": "entities 排序/去重与 schema bool"},
       "acceptance": "HTTP 触发后全局事件 payload 一致",
       "notes": "registry 过期导致的假缺口"
     },
@@ -106,7 +106,7 @@
       "python": {"anchor": "core/framework/server/routes_events.py:375", "behavior": "SSE 首次订阅注入，data=compute_session_snapshot"},
       "go": {"anchor": "go_hive/go-hive/internal/server/chat_routes.go:314", "behavior": "已构造并发送"},
       "trigger": "首次订阅 /api/sessions/{id}/events",
-      "check": {"kind": "e2e", "command": "go test ./internal/server -run SessionSnapshot", "assert": "首帧为 snapshot；字段集合一致"},
+      "check": {"kind": "e2e", "command": "go test ./internal/server -run 'TestChatSessionEventsStreamAndHistory' -count=1 -v", "assert": "首帧为 snapshot；字段集合一致"},
       "acceptance": "首帧位置、字段、空态一致",
       "notes": "registry 过期导致的假缺口"
     },
@@ -114,16 +114,16 @@
       "id": "EVT-007",
       "group": "events",
       "subject": "skill_install_requested",
-      "classification": "port_required",
+      "classification": "already_emitted",
       "event": "skill_install_requested",
       "python_constant": "SKILL_INSTALL_REQUESTED",
       "go_constant": "EventSkillInstallRequested",
       "python": {"anchor": "core/framework/tools/queen_lifecycle_tools.py:2396", "behavior": "write_skill scope=global 建请求后发布，data={request_id,name}"},
-      "go": {"anchor": "go_hive/go-hive/internal/server/chat_routes.go:417", "behavior": "仅允许名单；无发布点"},
+      "go": {"anchor": "go_hive/go-hive/internal/skills/agent_tools.go:362", "behavior": "publishSkillInstallRequested 已发布，data={request_id,name}，stream=queen"},
       "trigger": "write_skill scope=global",
-      "check": {"kind": "unit", "command": "go test ./internal/... -run SkillInstallRequested", "assert": "请求落盘后发布，request_id 与文件一致"},
+      "check": {"kind": "unit", "command": "go test ./internal/skills -run 'TestWriteSkillToolGlobalScopePublishesInstallRequested|TestWriteSkillToolGlobalScopeWithoutSessionDirPublishesNothing|TestWriteSkillToolGlobalScopeRequestFailurePublishesNothing' -count=1 -v", "assert": "请求落盘后发布，request_id 与文件一致"},
       "acceptance": "事件 payload 与 Python 同形；前端可收到",
-      "notes": "真实缺口"
+      "notes": "registry 过期；2026-12-03 复核 emitter + targeted test 均存在"
     },
     {
       "id": "EVT-008",
@@ -136,7 +136,7 @@
       "python": {"anchor": "core/framework/server/routes_credentials.py:88", "behavior": "凭据写入配对发布；sentinel_tool.py:462 另发 trigger=sentinel_setup"},
       "go": {"anchor": "go_hive/go-hive/internal/server/credential_events.go:50", "behavior": "已发布；cli/sentinel_setup_tool.go:123 也已发布"},
       "trigger": "凭据保存/删除；sentinel setup",
-      "check": {"kind": "unit", "command": "go test ./internal/server ./internal/cli -run ToolCatalogRefreshed", "assert": "两个 trigger 值都可达"},
+      "check": {"kind": "unit", "command": "go test ./internal/server -run 'TestAppPublishesCredentialCatalogEvents|TestCredentialCatalogEventProviderIsNullWhenUnknown|TestLocalCredentialRoutesPublishCatalogEvents' -count=1 -v && go test ./internal/cli -run 'TestSentinelSetupPublishesToolCatalogRefreshed' -count=1 -v", "assert": "两个 trigger 值都可达"},
       "acceptance": "trigger 取值集合一致",
       "notes": "registry 过期导致的假缺口"
     },
@@ -144,16 +144,16 @@
       "id": "EVT-009",
       "group": "events",
       "subject": "tools_config_changed",
-      "classification": "port_required",
+      "classification": "already_emitted",
       "event": "tools_config_changed",
       "python_constant": "TOOLS_CONFIG_CHANGED",
       "go_constant": "EventToolsConfigChanged",
       "python": {"anchor": "core/framework/server/routes_queen_tools.py:593", "behavior": "全局 bus，data={scope,scope_id,action}；routes_colony_tools.py:318 同形"},
-      "go": {"anchor": "go_hive/go-hive/internal/server/chat_routes.go", "behavior": "仅常量/允许名单；无发布点"},
+      "go": {"anchor": "go_hive/go-hive/internal/server/tools_config_changed.go:27", "behavior": "publishToolsConfigChanged 已发布，data={scope,scope_id,action}，global bus"},
       "trigger": "PATCH/DELETE queen/colony tools",
-      "check": {"kind": "e2e", "command": "go test ./internal/server -run ToolsConfigChanged", "assert": "scope/scope_id/action 三键与 Python 一致"},
+      "check": {"kind": "e2e", "command": "go test ./internal/server -run 'TestQueenToolsPatchPublishesToolsConfigChanged|TestQueenToolsDeletePublishesToolsConfigChangedReset|TestColonyToolsPatchPublishesToolsConfigChanged|TestNewAppWiresToolsConfigChangedBroadcast' -count=1 -v", "assert": "scope/scope_id/action 三键与 Python 一致"},
       "acceptance": "两类 scope 都能广播",
-      "notes": "真实缺口"
+      "notes": "registry 过期；2026-12-03 复核 emitter + 四条 targeted test 均存在"
     },
     {
       "id": "EVT-010",
@@ -166,7 +166,7 @@
       "python": {"anchor": "core/framework/server/session_manager.py:1899", "behavior": "会话加载/激活时逐 trigger 发布，data 含 next_fire_at/fire_count"},
       "go": {"anchor": "go_hive/go-hive/internal/server/chat_routes.go:507", "behavior": "已发布；trigger_runtime.go 同族"},
       "trigger": "会话加载、trigger 激活",
-      "check": {"kind": "unit", "command": "go test ./internal/server -run TriggerAvailable", "assert": "trigger_config 合并字段一致"},
+      "check": {"kind": "unit", "command": "go test ./internal/server -run 'TestSessionEventsStreamRebuildsFullTriggerState' -count=1 -v", "assert": "trigger_config 合并字段一致"},
       "acceptance": "available/activated/removed 三态分流一致",
       "notes": "registry 过期导致的假缺口"
     },
@@ -181,7 +181,7 @@
       "python": {"anchor": "core/framework/server/session_manager.py:1897", "behavior": "删除 trigger 时发布"},
       "go": {"anchor": "go_hive/go-hive/internal/server/trigger_runtime.go:265", "behavior": "已发布"},
       "trigger": "删除 trigger",
-      "check": {"kind": "unit", "command": "go test ./internal/server -run TriggerRemoved", "assert": "payload 与 available 同形"},
+      "check": {"kind": "unit", "command": "go test ./internal/server -run 'TestRemoveAllTriggersPublishesRemovedAndClearsRuntime|TestRemoveAllTriggersWithoutBusStillClears' -count=1 -v", "assert": "payload 与 available 同形"},
       "acceptance": "删除路径事件可达",
       "notes": "registry 过期导致的假缺口"
     },
@@ -189,16 +189,16 @@
       "id": "EVT-012",
       "group": "events",
       "subject": "worker_colony_loaded",
-      "classification": "port_required",
+      "classification": "already_emitted",
       "event": "worker_colony_loaded",
       "python_constant": "WORKER_COLONY_LOADED",
       "go_constant": "EventWorkerColonyLoaded",
       "python": {"anchor": "core/framework/server/session_manager.py:1857", "behavior": "colony 加载后发布，data={colony_id,agent_path,goal,node_count}"},
-      "go": {"anchor": "go_hive/go-hive/internal/server/chat_routes.go:412", "behavior": "仅允许名单；无发布点"},
+      "go": {"anchor": "go_hive/go-hive/internal/server/worker_colony_loaded.go:26", "behavior": "publishWorkerColonyLoaded 已发布，data={colony_id,agent_path,goal,node_count}"},
       "trigger": "colony 绑定/加载",
-      "check": {"kind": "e2e", "command": "go test ./internal/server -run WorkerColonyLoaded", "assert": "四键完整，goal/node_count 空态一致"},
+      "check": {"kind": "e2e", "command": "go test ./internal/server -run 'TestLoadColonyPublishesWorkerColonyLoaded|TestLoadColonyFailurePublishesNoWorkerColonyLoaded' -count=1 -v", "assert": "四键完整，goal/node_count 空态一致"},
       "acceptance": "前端 colony 卡片可刷新",
-      "notes": "真实缺口"
+      "notes": "registry 过期；2026-12-03 复核 emitter + success/failure 双测试均存在"
     },
     {
       "id": "EVT-013",
@@ -211,7 +211,7 @@
       "python": {"anchor": "core/framework/host/execution_manager.py:772", "behavior": "图执行 resurrection 时发布"},
       "go": {"anchor": "go_hive/go-hive/internal/eventbus/event_type.go:11", "behavior": "仅常量"},
       "trigger": "图执行 resurrection",
-      "check": {"kind": "decision", "command": "—", "assert": "C12 图宿主 out_of_scope；不要求移植"},
+      "check": {"kind": "static", "command": "uv run --no-project python3 go_hive/scripts/run_p0_cases.py --only EVT-013", "assert": "C12 图宿主 out_of_scope；不要求移植"},
       "acceptance": "coverage-registry 标记 out_of_scope，不计缺口",
       "notes": "图时代路径"
     },
@@ -226,7 +226,7 @@
       "python": {"anchor": "core/framework/host/execution_manager.py:300", "behavior": "图 ExecutionManager 启动时发布"},
       "go": {"anchor": "go_hive/go-hive/internal/eventbus/event_type.go:28", "behavior": "仅常量"},
       "trigger": "图执行启动",
-      "check": {"kind": "decision", "command": "—", "assert": "out_of_scope"},
+      "check": {"kind": "static", "command": "uv run --no-project python3 go_hive/scripts/run_p0_cases.py --only EVT-014", "assert": "out_of_scope"},
       "acceptance": "registry 标记 out_of_scope",
       "notes": "图时代路径"
     },
@@ -241,7 +241,7 @@
       "python": {"anchor": "core/framework/host/execution_manager.py:445", "behavior": "图 ExecutionManager 停止时发布"},
       "go": {"anchor": "go_hive/go-hive/internal/eventbus/event_type.go:29", "behavior": "仅常量"},
       "trigger": "图执行停止",
-      "check": {"kind": "decision", "command": "—", "assert": "out_of_scope"},
+      "check": {"kind": "static", "command": "uv run --no-project python3 go_hive/scripts/run_p0_cases.py --only EVT-015", "assert": "out_of_scope"},
       "acceptance": "registry 标记 out_of_scope",
       "notes": "图时代路径"
     },
@@ -256,7 +256,7 @@
       "python": {"anchor": "core/framework/host/event_bus.py:125", "behavior": "仅常量；core 非测试代码无生产点"},
       "go": {"anchor": "go_hive/go-hive/internal/eventbus/event_type.go:23", "behavior": "仅常量，无生产点"},
       "trigger": "—",
-      "check": {"kind": "static", "command": "scripts/check_p0_cases.py --scan-events", "assert": "两侧均无生产者"},
+      "check": {"kind": "static", "command": "uv run --no-project python3 go_hive/scripts/run_p0_cases.py --only EVT-016", "assert": "两侧均无生产者"},
       "acceptance": "从缺口清单移除；标记 dead constant",
       "notes": "不是 Go 移植缺口"
     },
@@ -271,7 +271,7 @@
       "python": {"anchor": "core/framework/host/event_bus.py:121", "behavior": "仅常量，无生产点"},
       "go": {"anchor": "go_hive/go-hive/internal/eventbus/event_type.go:18", "behavior": "仅常量"},
       "trigger": "—",
-      "check": {"kind": "static", "command": "scripts/check_p0_cases.py --scan-events", "assert": "两侧均无生产者"},
+      "check": {"kind": "static", "command": "uv run --no-project python3 go_hive/scripts/run_p0_cases.py --only EVT-017", "assert": "两侧均无生产者"},
       "acceptance": "从缺口清单移除",
       "notes": "不是 Go 移植缺口"
     },
@@ -286,7 +286,7 @@
       "python": {"anchor": "core/framework/host/event_bus.py:284", "behavior": "仅常量，全仓无生产点"},
       "go": {"anchor": "go_hive/go-hive/internal/eventbus/event_type.go:132", "behavior": "仅常量"},
       "trigger": "—",
-      "check": {"kind": "static", "command": "scripts/check_p0_cases.py --scan-events", "assert": "两侧均无生产者"},
+      "check": {"kind": "static", "command": "uv run --no-project python3 go_hive/scripts/run_p0_cases.py --only EVT-018", "assert": "两侧均无生产者"},
       "acceptance": "从缺口清单移除",
       "notes": "不是 Go 移植缺口"
     },
@@ -301,7 +301,7 @@
       "python": {"anchor": "core/framework/host/event_bus.py:283", "behavior": "仅存在于 SSE replay 允许名单；无发布点"},
       "go": {"anchor": "go_hive/go-hive/internal/eventbus/event_type.go:131", "behavior": "仅常量/允许名单"},
       "trigger": "—",
-      "check": {"kind": "static", "command": "scripts/check_p0_cases.py --scan-events", "assert": "两侧均无生产者"},
+      "check": {"kind": "static", "command": "uv run --no-project python3 go_hive/scripts/run_p0_cases.py --only EVT-019", "assert": "两侧均无生产者"},
       "acceptance": "从缺口清单移除或标记 replay-only",
       "notes": "不是 Go 移植缺口"
     },
@@ -316,7 +316,7 @@
       "python": {"anchor": "core/framework/host/event_bus.py:277", "behavior": "文档声称 triggers.py 会发，实际全仓无发布点"},
       "go": {"anchor": "go_hive/go-hive/internal/eventbus/event_type.go:124", "behavior": "仅常量"},
       "trigger": "—",
-      "check": {"kind": "decision", "command": "—", "assert": "确认 Python 侧是否漏实现"},
+      "check": {"kind": "decision", "command": "uv run --no-project python3 go_hive/scripts/run_p0_cases.py --only EVT-020", "assert": "确认 Python 侧是否漏实现"},
       "acceptance": "若 Python 也缺，登记为上游 bug；若补实现，再要求 Go 对等",
       "notes": "Py 文档与实现漂移"
     },
@@ -331,7 +331,7 @@
       "python": {"anchor": "core/framework/host/event_bus.py:1000", "behavior": "402 时 emit_payment_required"},
       "go": {"anchor": "go_hive/go-hive/internal/eventbus/emit.go:107", "behavior": "已发布；前端 ChatPanel.tsx:2227 / queen-dm.tsx:1892 / colony-chat.tsx:1235 已消费"},
       "trigger": "LLM 402",
-      "check": {"kind": "static", "command": "scripts/check_p0_cases.py --scan-events", "assert": "后端 emitter + 前端 handler 均存在"},
+      "check": {"kind": "unit", "command": "go test ./internal/eventbus ./internal/llm -run 'TestPaymentRequiredIsNeverWorkerLocal|TestOpenAIStreamPaymentRequiredEmitsClassifiedError' -count=1 -v", "assert": "后端 emitter + 前端 handler 均存在"},
       "acceptance": "registry 的 frontend_handler 改 true；不计缺口",
       "notes": "registry 过期；前端已有 PaymentRequiredCard 与三处 case"
     },
@@ -346,7 +346,7 @@
       "python": {"anchor": "core/framework/agent_loop/agent_loop.py:5513", "behavior": "重放断路器触发时发布"},
       "go": {"anchor": "go_hive/go-hive/internal/eventbus/emit.go:485", "behavior": "已发布；前端无 handler"},
       "trigger": "跨轮重复工具批次",
-      "check": {"kind": "e2e", "command": "go test ./internal/server -run ToolCallReplay", "assert": "事件可达且前端有消费"},
+      "check": {"kind": "e2e", "command": "go test ./internal/server -run 'TestChatRuntimePublishesToolCallReplayDetected' -count=1 -v && go test ./internal/agentloop -run 'TestReplaySteerEmitsToolCallReplayDetectedForCrossTurnPrior' -count=1 -v", "assert": "事件可达且前端有消费"},
       "acceptance": "前端展示或登记为无 UI 需求",
       "notes": "两侧后端均已发布"
     },
@@ -365,7 +365,7 @@
         {"input": "\"-1\"", "python": "-1", "go": "browser_profile 回默认；queen_lifecycle 接受", "verdict": "差异"},
         {"input": "\"70000\"", "python": "70000", "go": "browser_profile 回默认；queen_lifecycle 接受", "verdict": "差异"}
       ],
-      "check": {"kind": "unit", "command": "go test ./internal/colony ./internal/server ./internal/cli -run BridgePort", "assert": "每个消费者按同一张表断言"},
+      "check": {"kind": "unit", "command": "go test ./internal/pyenv -run 'TestIntMirrorsPythonInt|TestHelpersMatchPythonReferenceVectors' -count=1 -v && go test ./internal/colony -run 'TestConnectedBrowserProfileLabelsHonoursBridgePort' -count=1 -v && go test ./internal/server -run 'TestQueenBrowserBridgeStatusAddrsHonoursBridgePort' -count=1 -v && go test ./internal/server/routesapp -run 'TestBrowserStatusProbeTargetsBridgePort' -count=1 -v", "assert": "每个消费者按同一张表断言"},
       "acceptance": "选定每消费者的参考语义（14829 或 9229），非法/边界行为逐条一致或登记",
       "notes": "先解决 Python 自身 14829/9229 默认不一致"
     },
@@ -383,7 +383,7 @@
         {"input": "\"true\"", "python": "True / gate false", "go": "false", "verdict": "同上"},
         {"input": "\"\"", "python": "False", "go": "false", "verdict": "一致"}
       ],
-      "check": {"kind": "decision", "command": "go test ./internal/credentials -run DesktopMode", "assert": "明确 Go 是否要实现 config.DESKTOP_MODE 等价值"},
+      "check": {"kind": "unit", "command": "go test ./internal/credentials -run 'TestShellDesktopModeStillReadableAtShellLayer' -count=1 -v && go test ./internal/envcontract -run 'TestResidualKindsAreRegistered' -count=1 -v", "assert": "明确 Go 是否要实现 config.DESKTOP_MODE 等价值"},
       "acceptance": "二选一：实现 Python truthiness，或登记只支持 \"1\" 的窄化并证明无额外消费方",
       "notes": "需先列全 Python DESKTOP_MODE 的消费点"
     },
@@ -404,7 +404,7 @@
         {"input": "\"abc\"", "python": "999999", "go": "默认", "verdict": "一致"},
         {"input": "超 int64 的数字", "python": "大整数", "go": "Atoi 溢出→默认", "verdict": "差异"}
       ],
-      "check": {"kind": "unit", "command": "go test ./internal/server ./internal/colony -run MaxIter", "assert": "表驱动覆盖 8 行"},
+      "check": {"kind": "unit", "command": "go test ./internal/pyenv -run 'TestDigitsIntMirrorsPythonIsdigitGate|TestHelpersMatchPythonReferenceVectors' -count=1 -v && go test ./internal/colony -run 'TestOverseerLoopConfigHonorsHiveMaxIterCap' -count=1 -v && go test ./internal/server -run 'TestHiveMaxIterCapsTheQueenLoop' -count=1 -v", "assert": "表驱动覆盖 8 行"},
       "acceptance": "Go helper 复刻 isdigit+int 语义，或在契约中登记窄化",
       "notes": "0 是 Python 可观察值，不能简单当非法"
     },
@@ -422,7 +422,7 @@
         {"input": "\" true \"", "python": "false", "go": "true", "verdict": "差异"},
         {"input": "\"0\"/\"off\"/\"no\"", "python": "false", "go": "false", "verdict": "一致"}
       ],
-      "check": {"kind": "unit", "command": "go test ./internal/colony -run SplitWorkerEvents", "assert": "含空白输入"},
+      "check": {"kind": "unit", "command": "go test ./internal/colony -run 'TestSplitWorkerEventsAllowList|TestSplitWorkerEventsResolver' -count=1 -v", "assert": "含空白输入"},
       "acceptance": "去掉 trim 或登记 trim 为 Go 扩展",
       "notes": "最小改动即可对齐"
     },
@@ -438,7 +438,7 @@
         {"input": "\" \"", "python": "候选 Path(\" \")", "go": "attach 候选；CLI 忽略", "verdict": "差异 + Go 内部不一致"},
         {"input": "\"/tmp/x\"", "python": "/tmp/x", "go": "/tmp/x", "verdict": "一致"}
       ],
-      "check": {"kind": "unit", "command": "go test ./internal/tools/integrations ./internal/cli -run StoragePath", "assert": "空白值两路径一致"},
+      "check": {"kind": "unit", "command": "go test ./internal/tools/integrations/image ./internal/tools/integrations/scrape ./internal/cli/browsercli -run 'TestArtifactDirPreservesStoragePathVerbatim|TestArtifactDirBlankStoragePathIsNotAFallback|TestResolveArtifactDir|TestBrowserCLIArtifactDirPreservesStoragePath' -count=1 -v && go test ./internal/tools/integrations -run 'TestBatch8AttachFileStoragePathRelative' -count=1 -v", "assert": "空白值两路径一致"},
       "acceptance": "统一 Go 两个消费者，并复刻 Python truthiness",
       "notes": "先统一 Go 内部"
     },
@@ -457,7 +457,7 @@
         {"input": "\"abc\"/\"\"", "python": "ValueError（进程失败）", "go": "3s", "verdict": "差异"},
         {"input": "\" 2 \"", "python": "2.0", "go": "2s", "verdict": "一致"}
       ],
-      "check": {"kind": "unit", "command": "go test ./internal/agentloop -run PastRecallTimeout", "assert": "含 0/负/非法"},
+      "check": {"kind": "unit", "command": "go test ./internal/memory ./internal/agentloop -run 'TestPastRecallTimeoutFromEnv|TestPastConversationsRecallTimeoutDefaultAndOverride' -count=1 -v && go test ./internal/pyenv -run 'TestDurationFromSecondsMatchesWaitFor|TestFloatMirrorsPythonFloat' -count=1 -v", "assert": "含 0/负/非法"},
       "acceptance": "决定 fail-fast 还是 fallback；若 fallback，登记为有意差异",
       "notes": "Python 的崩溃行为是否算可观察契约需拍板"
     },
@@ -468,7 +468,7 @@
       "classification": "go_only_extension",
       "python": {"anchor": "go_hive/contracts/config-keys.json", "behavior": "无读取点；Python 通过 registry/.mcp.json 配置 MCP"},
       "go": {"anchor": "go_hive/go-hive/internal/cli/mcp_config.go:74", "behavior": "默认 true，gate 整个子系统"},
-      "check": {"kind": "unit", "command": "go test ./internal/cli -run MCPConfig", "assert": "缺省 true；false 时 MCP 全关"},
+      "check": {"kind": "unit", "command": "go test ./internal/cli -run 'TestReadMCPFileSettings' -count=1 -v && go test ./internal/cli -run 'TestMCPRuntimeReloadReachesNewCatalogues' -count=1 -v", "assert": "缺省 true；false 时 MCP 全关"},
       "acceptance": "登记为 Go 扩展；默认值不改变裸名路径",
       "notes": "无需移植到 Python"
     },
@@ -479,7 +479,7 @@
       "classification": "go_only_extension",
       "python": {"anchor": "go_hive/contracts/config-keys.json", "behavior": "无此键；默认裸名"},
       "go": {"anchor": "go_hive/go-hive/internal/cli/mcp_config.go:75", "behavior": "默认空=裸名；非空启用前缀 <ns>__<srv>__<tool>"},
-      "check": {"kind": "unit", "command": "go test ./internal/tools -run MCPNamespace", "assert": "空值路径与 Python 裸名逐字一致"},
+      "check": {"kind": "unit", "command": "go test ./internal/cli ./internal/tools -run 'TestMCPNamespaceDefaultsToBare|TestMCPNamespacePrefixModeAliasFallbackStillResolves' -count=1 -v", "assert": "空值路径与 Python 裸名逐字一致"},
       "acceptance": "默认路径零差异；前缀模式登记",
       "notes": "已登记 R1/R2"
     },
@@ -490,7 +490,7 @@
       "classification": "go_only_extension",
       "python": {"anchor": "go_hive/contracts/config-keys.json", "behavior": "无此键"},
       "go": {"anchor": "go_hive/go-hive/internal/cli/mcp_config.go:76", "behavior": "env > file > 240s"},
-      "check": {"kind": "unit", "command": "go test ./internal/tools -run MCPCallResultTimeoutPrecedence", "assert": "三优先级"},
+      "check": {"kind": "unit", "command": "go test ./internal/tools -run 'TestMCPCallResultTimeoutPrecedence' -count=1 -v", "assert": "三优先级"},
       "acceptance": "优先级与本文件登记一致",
       "notes": "已有测试"
     },
@@ -501,7 +501,7 @@
       "classification": "go_only_extension",
       "python": {"anchor": "go_hive/contracts/config-keys.json", "behavior": "无此键"},
       "go": {"anchor": "go_hive/go-hive/internal/cli/mcp_config.go:77", "behavior": "list 或 name->spec；同名覆盖；enabled:false 移除"},
-      "check": {"kind": "unit", "command": "go test ./internal/cli -run MCPServers", "assert": "两种形状 + 覆盖 + 移除"},
+      "check": {"kind": "unit", "command": "go test ./internal/cli ./internal/tools -run 'TestReadMCPFileSettings|TestConfiguredMCPServersReadsRegistry|TestRegistryPrecedenceOverExistingMCPServers' -count=1 -v", "assert": "两种形状 + 覆盖 + 移除"},
       "acceptance": "默认空列表不改变 registry 行为",
       "notes": "Go 扩展"
     },
@@ -519,7 +519,7 @@
         {"input": "未安装同名 entry point，enabled=true", "python": "不在列表中（无 off/failed 行）", "go": "failed（loud failure；已登记扩展）", "verdict": "已登记差异"},
         {"input": "已安装但无配置 section", "python": "off", "go": "不出现（configured-only states；已登记扩展）", "verdict": "已登记差异"}
       ],
-      "check": {"kind": "e2e", "command": "go test ./internal/channels -run 'Test(SectionOnly|ExplicitEntryPoint|Discovery)'", "assert": "同名自动绑定、显式优先、纯 command 不发现、逐通道发现错误不缓存"},
+      "check": {"kind": "e2e", "command": "go test ./internal/channels -run 'Test(SectionOnly|ExplicitEntryPoint|Discovery)' -count=1 -v", "assert": "同名自动绑定、显式优先、纯 command 不发现、逐通道发现错误不缓存"},
       "acceptance": "自动发现语义对齐（lane/channels）；进程边界、loud failure 与 configured-only states 作为已登记扩展保留",
       "notes": "自动发现已实现；config-keys.json 仍标 go_partial，残余为进程边界与 Go 扩展语义，disposition 见 contracts/config-support-ledger.json"
     },
@@ -530,7 +530,7 @@
       "classification": "no_gap",
       "python": {"anchor": "quickstart.sh:1048", "behavior": "安装器写入，运行时不读"},
       "go": {"anchor": "go_hive/go-hive/internal/cli", "behavior": "运行时不读；写配置时保留"},
-      "check": {"kind": "unit", "command": "go test ./internal/cli -run TestConfigWritesPreserveChannelsAndCreatedAt", "assert": "写后字段保留"},
+      "check": {"kind": "unit", "command": "go test ./internal/server -run 'TestConfigWritesPreserveChannelsAndCreatedAt' -count=1 -v && go test ./internal/cli -run 'TestBenchmarkConfigWritePreservesCreatedAt' -count=1 -v", "assert": "写后字段保留"},
       "acceptance": "不计入 unread 失败；标记 write-only",
       "notes": "已存在测试"
     }

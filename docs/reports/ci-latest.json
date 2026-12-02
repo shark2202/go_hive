@@ -1,9 +1,9 @@
 {
- "wave": 167,
- "at": "2026-12-03 01:53",
- "head": "960c298a8",
+ "wave": 168,
+ "at": "2026-12-03 02:31",
+ "head": "6a819b36e",
  "ci": 0,
  "qc": -1,
  "publish": 0,
- "note": "full make ci RC=0 on main @960c298a8; 7110 + 1 storage scaffold test (7111); compat 14/14; coverage 141/11; consistency 322/34; storage residual SC-05/07 fixed, SC-02/03/04 accepted; overseer-stop tokens fixed cfd2c87dd"
+ "note": "full make ci RC=0 on main @6a819b36e; 7111 + 1 sentinel test (7112 Go tests); P0 34/34 executed (24 PASS/10 NA/0 fail/blocked); compat 14/14; coverage 141/11; consistency 322/34"
 }

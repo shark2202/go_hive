@@ -1,0 +1,35 @@
+$ uv run --no-project python3 go_hive/scripts/check_p0_cases.py --scan-events --json
+# captured at worktree baseline 66f5251f1, before the catalogue corrections in this lane
+exit=0
+
+{
+  "summary": {
+    "cases": 34,
+    "by_group": {
+      "config": 6,
+      "env": 6,
+      "events": 22
+    },
+    "by_classification": {
+      "already_emitted": 8,
+      "port_required": 4,
+      "out_of_scope": 3,
+      "no_gap": 7,
+      "frontend_gap": 1,
+      "parse_differs": 6,
+      "go_only_extension": 4,
+      "go_partial": 1
+    },
+    "anchors": "ok",
+    "event_scan": {
+      "errors": 0,
+      "warnings": 3
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "EVT-007: marked port_required but Go emitter exists at go_hive/go-hive/internal/skills/agent_tools.go:362",
+    "EVT-009: marked port_required but Go emitter exists at go_hive/go-hive/internal/server/tools_config_changed.go:27",
+    "EVT-012: marked port_required but Go emitter exists at go_hive/go-hive/internal/server/worker_colony_loaded.go:26"
+  ]
+}

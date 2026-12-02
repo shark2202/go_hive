@@ -1,0 +1,6 @@
+$ go test ./internal/server/routesapp -run TestBrowserStatusProbeTargetsBridgePort -count=1 -v
+
+=== RUN   TestBrowserStatusProbeTargetsBridgePort
+--- PASS: TestBrowserStatusProbeTargetsBridgePort (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/server/routesapp	0.261s

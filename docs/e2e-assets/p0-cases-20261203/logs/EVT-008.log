@@ -1,0 +1,15 @@
+$ go test ./internal/server -run TestAppPublishesCredentialCatalogEvents|TestCredentialCatalogEventProviderIsNullWhenUnknown|TestLocalCredentialRoutesPublishCatalogEvents -count=1 -v
+
+=== RUN   TestAppPublishesCredentialCatalogEvents
+2026/12/03 02:22:32 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026/12/03 02:22:32 ADEN_API_KEY not set, using local-only credential storage
+--- PASS: TestAppPublishesCredentialCatalogEvents (0.08s)
+=== RUN   TestCredentialCatalogEventProviderIsNullWhenUnknown
+2026/12/03 02:22:32 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026/12/03 02:22:32 ADEN_API_KEY not set, using local-only credential storage
+--- PASS: TestCredentialCatalogEventProviderIsNullWhenUnknown (0.07s)
+=== RUN   TestLocalCredentialRoutesPublishCatalogEvents
+2026/12/03 02:22:32 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+--- PASS: TestLocalCredentialRoutesPublishCatalogEvents (0.02s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/server	0.623s

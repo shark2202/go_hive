@@ -1,0 +1,14 @@
+$ go test ./internal/cli ./internal/tools -run TestReadMCPFileSettings|TestConfiguredMCPServersReadsRegistry|TestRegistryPrecedenceOverExistingMCPServers -count=1 -v
+
+=== RUN   TestReadMCPFileSettings
+--- PASS: TestReadMCPFileSettings (0.00s)
+=== RUN   TestConfiguredMCPServersReadsRegistry
+--- PASS: TestConfiguredMCPServersReadsRegistry (0.03s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/cli	0.545s
+=== RUN   TestRegistryPrecedenceOverExistingMCPServers
+2026/12/03 02:22:55 WARNING: MCP tool 'tool_common' (server tool 'tool_common') from 's1' shadowed by 'pre' (loaded first)
+2026/12/03 02:22:55 WARNING: MCP tool 'tool_common' (server tool 'tool_common') from 's2' shadowed by 'pre' (loaded first)
+--- PASS: TestRegistryPrecedenceOverExistingMCPServers (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/tools	0.717s

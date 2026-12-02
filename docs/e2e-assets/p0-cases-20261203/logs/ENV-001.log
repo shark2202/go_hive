@@ -1,0 +1,54 @@
+$ go test ./internal/pyenv -run TestIntMirrorsPythonInt|TestHelpersMatchPythonReferenceVectors -count=1 -v
+
+=== RUN   TestIntMirrorsPythonInt
+=== RUN   TestIntMirrorsPythonInt/unset
+=== RUN   TestIntMirrorsPythonInt/empty
+=== RUN   TestIntMirrorsPythonInt/spaces_only
+=== RUN   TestIntMirrorsPythonInt/plain
+=== RUN   TestIntMirrorsPythonInt/surrounding_spaces
+=== RUN   TestIntMirrorsPythonInt/plus_sign
+=== RUN   TestIntMirrorsPythonInt/negative
+=== RUN   TestIntMirrorsPythonInt/underscore_between_digits
+=== RUN   TestIntMirrorsPythonInt/leading_underscore_rejected
+=== RUN   TestIntMirrorsPythonInt/trailing_underscore_rejected
+=== RUN   TestIntMirrorsPythonInt/double_underscore_rejected
+=== RUN   TestIntMirrorsPythonInt/float_text_rejected
+=== RUN   TestIntMirrorsPythonInt/garbage_rejected
+=== RUN   TestIntMirrorsPythonInt/hex_rejected
+=== RUN   TestIntMirrorsPythonInt/nd_digit
+=== RUN   TestIntMirrorsPythonInt/nd_digit_padded
+=== RUN   TestIntMirrorsPythonInt/nd_mixed_with_ascii
+=== RUN   TestIntMirrorsPythonInt/nd_underscore_between
+=== RUN   TestIntMirrorsPythonInt/nd_signed
+=== RUN   TestIntMirrorsPythonInt/non-breaking_space
+=== RUN   TestIntMirrorsPythonInt/zero_width_space_rejected
+=== RUN   TestIntMirrorsPythonInt/superscript_digit_rejected
+=== RUN   TestIntMirrorsPythonInt/circled_digit_rejected
+--- PASS: TestIntMirrorsPythonInt (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/unset (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/empty (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/spaces_only (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/plain (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/surrounding_spaces (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/plus_sign (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/negative (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/underscore_between_digits (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/leading_underscore_rejected (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/trailing_underscore_rejected (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/double_underscore_rejected (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/float_text_rejected (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/garbage_rejected (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/hex_rejected (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/nd_digit (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/nd_digit_padded (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/nd_mixed_with_ascii (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/nd_underscore_between (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/nd_signed (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/non-breaking_space (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/zero_width_space_rejected (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/superscript_digit_rejected (0.00s)
+    --- PASS: TestIntMirrorsPythonInt/circled_digit_rejected (0.00s)
+=== RUN   TestHelpersMatchPythonReferenceVectors
+--- PASS: TestHelpersMatchPythonReferenceVectors (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/pyenv	0.231s

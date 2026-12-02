@@ -1,0 +1,42 @@
+$ go test ./internal/channels -run Test(SectionOnly|ExplicitEntryPoint|Discovery) -count=1 -v
+
+=== RUN   TestSectionOnlyChannelStartsTheInstalledEntryPoint
+    process.go:192: channel w158auto: INFO hive.channels.bridge: channel 'w158auto': loading hive.channels entry point w158auto:Factory
+    process.go:192: channel w158auto: fake channel stdout must become a log line
+    host.go:274: channel "w158auto" started
+--- PASS: TestSectionOnlyChannelStartsTheInstalledEntryPoint (0.14s)
+=== RUN   TestSectionOnlyDiscoveryHonorsSectionEnvironment
+    process.go:192: channel w158envauto: INFO hive.channels.bridge: channel 'w158envauto': loading hive.channels entry point w158envauto:Factory
+    process.go:192: channel w158envauto: fake channel stdout must become a log line
+    host.go:274: channel "w158envauto" started
+--- PASS: TestSectionOnlyDiscoveryHonorsSectionEnvironment (0.09s)
+=== RUN   TestExplicitEntryPointSkipsDiscovery
+    process.go:192: channel renamed: INFO hive.channels.bridge: channel 'renamed': loading hive.channels entry point w158explicit:Factory
+    process.go:192: channel renamed: fake channel stdout must become a log line
+    host.go:274: channel "renamed" started
+--- PASS: TestExplicitEntryPointSkipsDiscovery (0.05s)
+=== RUN   TestSectionOnlyWithoutInstalledEntryPointFails
+    host.go:285: channel "ghost" failed to start: no command or entry_point configured and no installed hive.channels entry point named "ghost" (set channels.ghost.command for a Go stdio plugin, channels.ghost.entry_point for a Python hive.channels plugin, or install a hive.channels package whose entry-point name is "ghost")
+--- PASS: TestSectionOnlyWithoutInstalledEntryPointFails (0.00s)
+=== RUN   TestSectionOnlyDiscoveryErrorFailsTheChannel
+    host.go:285: channel "ghost" failed to start: entry point discovery failed: no Python interpreter found; no command or entry_point configured and no installed hive.channels entry point named "ghost" (set channels.ghost.command for a Go stdio plugin, channels.ghost.entry_point for a Python hive.channels plugin, or install a hive.channels package whose entry-point name is "ghost")
+--- PASS: TestSectionOnlyDiscoveryErrorFailsTheChannel (0.00s)
+=== RUN   TestDiscoveryErrorsArePerChannelAndNotCached
+    host.go:285: channel "one" failed to start: entry point discovery failed: interpreter exploded; no command or entry_point configured and no installed hive.channels entry point named "one" (set channels.one.command for a Go stdio plugin, channels.one.entry_point for a Python hive.channels plugin, or install a hive.channels package whose entry-point name is "one")
+    host.go:285: channel "two" failed to start: entry point discovery failed: interpreter exploded; no command or entry_point configured and no installed hive.channels entry point named "two" (set channels.two.command for a Go stdio plugin, channels.two.entry_point for a Python hive.channels plugin, or install a hive.channels package whose entry-point name is "two")
+--- PASS: TestDiscoveryErrorsArePerChannelAndNotCached (0.00s)
+=== RUN   TestDiscoveryUsesTheSectionEnvironment
+    host.go:285: channel "ghost" failed to start: no command or entry_point configured and no installed hive.channels entry point named "ghost" (set channels.ghost.command for a Go stdio plugin, channels.ghost.entry_point for a Python hive.channels plugin, or install a hive.channels package whose entry-point name is "ghost")
+--- PASS: TestDiscoveryUsesTheSectionEnvironment (0.00s)
+=== RUN   TestDiscoveryRunsOnlyWhenASectionNeedsIt
+    host.go:274: channel "stdio" started
+--- PASS: TestDiscoveryRunsOnlyWhenASectionNeedsIt (0.00s)
+=== RUN   TestDiscoveryCacheKeyIncludesInterpreterPythonPathAndEnv
+    host.go:285: channel "five" failed to start: no command or entry_point configured and no installed hive.channels entry point named "five" (set channels.five.command for a Go stdio plugin, channels.five.entry_point for a Python hive.channels plugin, or install a hive.channels package whose entry-point name is "five")
+    host.go:285: channel "four" failed to start: no command or entry_point configured and no installed hive.channels entry point named "four" (set channels.four.command for a Go stdio plugin, channels.four.entry_point for a Python hive.channels plugin, or install a hive.channels package whose entry-point name is "four")
+    host.go:285: channel "one" failed to start: no command or entry_point configured and no installed hive.channels entry point named "one" (set channels.one.command for a Go stdio plugin, channels.one.entry_point for a Python hive.channels plugin, or install a hive.channels package whose entry-point name is "one")
+    host.go:285: channel "three" failed to start: no command or entry_point configured and no installed hive.channels entry point named "three" (set channels.three.command for a Go stdio plugin, channels.three.entry_point for a Python hive.channels plugin, or install a hive.channels package whose entry-point name is "three")
+    host.go:285: channel "two" failed to start: no command or entry_point configured and no installed hive.channels entry point named "two" (set channels.two.command for a Go stdio plugin, channels.two.entry_point for a Python hive.channels plugin, or install a hive.channels package whose entry-point name is "two")
+--- PASS: TestDiscoveryCacheKeyIncludesInterpreterPythonPathAndEnv (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/channels	0.513s

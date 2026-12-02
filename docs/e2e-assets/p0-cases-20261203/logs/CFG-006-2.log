@@ -1,0 +1,6 @@
+$ go test ./internal/cli -run TestBenchmarkConfigWritePreservesCreatedAt -count=1 -v
+
+=== RUN   TestBenchmarkConfigWritePreservesCreatedAt
+--- PASS: TestBenchmarkConfigWritePreservesCreatedAt (0.01s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/cli	0.536s

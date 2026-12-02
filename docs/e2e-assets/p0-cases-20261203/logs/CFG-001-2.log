@@ -1,0 +1,6 @@
+$ go test ./internal/cli -run TestMCPRuntimeReloadReachesNewCatalogues -count=1 -v
+
+=== RUN   TestMCPRuntimeReloadReachesNewCatalogues
+--- PASS: TestMCPRuntimeReloadReachesNewCatalogues (0.03s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/cli	0.539s
