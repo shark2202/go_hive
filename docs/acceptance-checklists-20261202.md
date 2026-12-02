@@ -30,7 +30,7 @@
 | F-11 | Browser Bridge | browser bridge Python | `internal/browserbridge`；22/22 tool surface sha 历史证据 | P | 行为层非逐字残差（R01–R20 已登记） |
 | F-12 | Credentials / provider | `credentials/**`、provider clients | `internal/credentials`、`internal/llm`；G2 凭据互读通过 | P | Aden 云端 token/真实第三方 OAuth 未验证 |
 | F-13 | Config / env | `configuration.json`、`config.py` | `contracts/config-keys.json`、`env-vars.json`；config 131 aligned/4 go_only/1 partial/1 unread；env 70 aligned/4 parse_differs/6 py-only；4 项已机器校验 | P | 4 env parse（均 machine-checked kind）、4 MCP Go-only、1 unread、1 go_partial；Unicode Nd 数字解析已对齐 |
-| F-14 | Storage / migration | `host/storage*`、collections | G2 recheck at `c46f5ebe8`：v1 50/50、v2 99/99、semantic 0；rollback/upgrade exit 0、archive 13/13；storage residual `031a10d2c` | A（数据级，macOS） | SC-02/03/04 accepted（text-level/security-posture）；SC-05/07 fixed；SC-06 closed；Windows/Linux 未实机 |
+| F-14 | Storage / migration | `host/storage*`、collections | G2 recheck at `c46f5ebe8`：v1 50/50、v2 99/99、semantic 0；rollback/upgrade exit 0、archive 13/13；storage residual `986f530bf`/`2b977f8e7` | A（数据级，macOS） | SC-02/03/04 accepted（text-level/security-posture）；SC-05/07 fixed；SC-06 closed；Windows/Linux 未实机 |
 | F-15 | CLI | `cli/**` | `internal/cli`；INV-CLI-01 aligned；C11 CLI 外观 0 漂移 | A | 无当前未解释差异 |
 | F-16 | HTTP API 路由面 | Python 222 routes | Go 226，有效缺失 0；5 扩展 + 1 alias 已登记 | P | HTTP invariant 仍 partial（形状/WS/错误长尾） |
 | F-17 | UI/frontend | Hive React app | `frontend/`；event extensions 已接；Orca 真模型 UI E2E（21 screenshots，chat/stream/task/colony/worker，0 console error/5xx；worker tokens 已修 `b1e6fa5ea`/`747c49171`/`cfd2c87dd`） | P | 移动端仍是 desktop-first（240px sidebar）；英文 UI 日期仍中文；`queen-dm` verbose debug logs；task-list 404 轮询噪音；未做像素级视觉回归 |
@@ -68,7 +68,7 @@
 | S-06 | Prompts | `INV-PROMPT-01/02` aligned；prompt freeze | A | 无冻结文本差异 |
 | S-07 | Config | `contracts/config-keys.json` 137 keys；INV-CONFIG-01 partial | P | 4 go_only MCP、1 unread、1 go_partial |
 | S-08 | Env | `contracts/env-vars.json` 90/127；INV-ENV-01 partial；4 项 machine-checked | P | 4 parse_differs（machine-checked）、6 Python-only、43 literal/go-only；Unicode Nd 数字解析已对齐 |
-| S-09 | Storage | `contracts/storage-fields.json`；G2 recheck；storage residual `031a10d2c` | P/A | SC-02/03/04 accepted（text-level/security-posture）；SC-05/07 fixed；SC-06 closed；Windows/Linux 未实机 |
+| S-09 | Storage | `contracts/storage-fields.json`；G2 recheck；storage residual `986f530bf`/`2b977f8e7` | P/A | SC-02/03/04 accepted（text-level/security-posture）；SC-05/07 fixed；SC-06 closed；Windows/Linux 未实机 |
 | S-10 | UI/frontend | frontend/；Orca 真模型 UI E2E 21 screenshots，0 console/5xx/asset failures；1154 requests（45 个 tasks 404 已按 null 处理）；worker tokens 已修 `b1e6fa5ea`/`747c49171` | P | 移动端 desktop-first、英文日期 locale、debug log 噪音、404 轮询；未做像素级回归 |
 | S-11 | Errors/formats | `docs/formats-parity.md`、error shape 契约 | P | 长尾错误文案未全量重放 |
 | S-12 | Auth/credentials | `contracts/*`、G2 credentials；Aden/第三方未验证 | P | 真实 OAuth/provider token 未验证 |
