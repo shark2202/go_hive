@@ -1,8 +1,8 @@
 # Go hive vs Python hive — API 行为对比报告
 
 - 生成时间：2026-12-02T16:30:12+08:00
-- 仓库：`/Users/mac/hive/.wt/lane-api-probe`
-- 分支 / 提交：`lane/api-probe` / `6634142c9`
+- 仓库：`/Users/mac/hive`（lane/api-probe 快照；worktree 已清理，分支保留）
+- 分支 / 提交：`lane/api-probe` / `bd05087df`（main `adb73ae4b`）
 - Python hive：`hive 1.0.15`，端口 `53123`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-77573/python-home`
 - Go hive：`hive 1.0.27-go.1`，端口 `53124`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-77573/go-home`
 - LLM：provider=`openai` model=`deepseek-flash-1017` api_base=`https://token.tokenbroad.com/v1` key_env=`BROADTOKEN_API_KEY`
@@ -751,7 +751,7 @@
 ### 89. GET `/api/sessions/{id}/stats` — PASS
 
 - 状态码：Python `200` / Go `200`
-- 备注：已登记 Go 扩展事件（计数键不参与形状比较）：execution_completed, execution_started, node_loop_completed，登记表 /Users/mac/hive/.wt/lane-api-probe/go_hive/contracts/event-taxonomy/extensions.json
+- 备注：已登记 Go 扩展事件（计数键不参与形状比较）：execution_completed, execution_started, node_loop_completed，登记表 go_hive/contracts/event-taxonomy/extensions.json
 - ✓ stats 都非空 — python keys=['active_workers', 'adaptive_tool_budget', 'colony_id', 'event_bus', 'running', 'total_workers'] go keys=['active_workers', 'adaptive_tool_budget', 'colony_id', 'event_bus', 'running', 'total_workers']
 - ✓ event_bus.events_by_type 的 Go 扩展事件均已登记 — 已登记并从形状对比中扣除=['execution_completed', 'execution_started', 'node_loop_completed']；未登记=[]
 
@@ -775,7 +775,7 @@
 - ✓ SSE 事件类型集合相同（Go 扩展均已登记） — python=['client_input_committed', 'client_input_received', 'client_input_requested', 'client_output_delta', 'client_reasoning', 'context_usage_updated', 'llm_reasoning_delta', 'llm_turn_complete', 'loop_state_changed', 'node_loop_iteration', 'session_snapshot', 'session_title_updated'] go=['client_input_committed', 'client_input_received', 'client_input_requested', 'client_output_delta', 'client_reasoning', 'context_usage_updated', 'execution_completed', 'execution_started', 'llm_reasoning_delta', 'llm_turn_complete', 'loop_state_changed', 'node_loop_completed', 'node_loop_iteration', 'node_loop_started', 'session_snapshot', 'session_title_updated']；已登记 Go 扩展=['execution_completed', 'execution_started', 'node_loop_completed', 'node_loop_started']；未登记=[]；Go 缺失=[]；登记但未出现=[]
 - ✓ SSE 帧都带 event: 名称（或都不带） — python event 名称 0 个，go 0 个
 
-> Go 扩展事件登记表：`/Users/mac/hive/.wt/lane-api-probe/go_hive/contracts/event-taxonomy/extensions.json`。SSE 与 `stats.event_bus.events_by_type` 的额外类型只在该表登记后才判 PASS；未登记的多发事件仍是 FAIL。
+> Go 扩展事件登记表：`go_hive/contracts/event-taxonomy/extensions.json`。SSE 与 `stats.event_bus.events_by_type` 的额外类型只在该表登记后才判 PASS；未登记的多发事件仍是 FAIL。
 
 | 已登记 Go 扩展事件 | 分类 | 每轮必发 | 理由（摘要） |
 |---|---|---|---|
