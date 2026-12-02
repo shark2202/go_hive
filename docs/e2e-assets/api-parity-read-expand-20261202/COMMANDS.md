@@ -1,5 +1,7 @@
 # API read-matrix expansion — evidence
 
+> **Superseded（2026-12-02）**：本页是 `lane/api-read-expand` 的历史快照（119/119、2 条登记缺口、契约 GET 84/91）。后续更严格探针为 **122/122 PASS、契约 GET 91/91、3 条登记缺口**（queen/colony `csv_sql`、health/resources 采样态），见 `api-parity-91-coverage-20261202/REPORT.md` 与当前 `go_hive/API_PARITY_REPORT.md`。
+
 - Lane: `lane/api-read-expand` (baseline `0e4ada6d3`)
 - Date: 2026-12-02
 - Result: **119/119 PASS**, flow **PASS**, 2 registered read gaps, 4 previously
