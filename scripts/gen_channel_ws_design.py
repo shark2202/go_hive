@@ -47,18 +47,21 @@ DATA = {
         "verdict": "可行，但不是按当前配置示例原样可行。",
         "why": (
             "The current host is process-oriented: every enabled channels entry "
-            "must have command/args, Host.Start spawns one stdio child, and "
-            "Host.handlePluginRequest is only reachable from that child. The "
-            "example has type=ws, no command, and no route, so today it would "
-            "be reported failed with 'no command configured'. There is also no "
-            "WebSocket route in hive serve and no WebSocket server dependency "
-            "in go.mod. The protocol layer, however, is already a transport-"
-            "neutral JSON-RPC contract, so the work is an inbound transport "
-            "adapter plus route/auth/lifecycle work, not a new session model."
+            "must have command/args, an explicit entry_point, or a same-name "
+            "installed entry point discovered through the embedded bridge; "
+            "Host.Start spawns one stdio child, and Host.handlePluginRequest is "
+            "only reachable from that child. The example has type=ws, no "
+            "command, no same-name entry point, and no route, so today it would "
+            "be reported failed with 'no command or entry_point configured'. "
+            "There is also no WebSocket route in hive serve and no WebSocket "
+            "server dependency in go.mod. The protocol layer, however, is "
+            "already a transport-neutral JSON-RPC contract, so the work is an "
+            "inbound transport adapter plus route/auth/lifecycle work, not a "
+            "new session model."
         ),
         "current_limits": [
-            "internal/channels/config.go PluginConfig has Name, Enabled, Command, Args, Cwd, Env and Section; it does not read type or path.",
-            "internal/channels/host.go startOne requires Argv(); an enabled entry with no command is failed, as the existing nocommand test proves.",
+            "internal/channels/config.go PluginConfig has Name, Enabled, Command, Args, Cwd, Env, EntryPoint, Interpreter, PythonPath and Section; it does not read type or path.",
+            "internal/channels/host.go startOne resolves command, explicit entry_point, or a same-name discovered entry point; only when none exists it fails, as the existing nocommand test proves.",
             "There is no /channel/websocket route; internal/server/app.go registers API routes and a GET / SPA fallback, and go.mod has no WebSocket server module.",
             "internal/channels/subscription.go hard-codes *pluginProcess in delivery; the output path needs a transport-neutral sink.",
             "internal/server/app.go desktopAuth checks every path except /api/queen-mail/ when HIVE_DESKTOP_TOKEN is set; channel auth must not piggyback on it.",

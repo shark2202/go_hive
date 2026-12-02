@@ -482,7 +482,7 @@ ul,ol{{margin:7px 0 7px 20px;padding:0}} li{{margin:4px 0;color:#c6d2df}} footer
 <h3>限额</h3><ul>{lis(data['limits'])}</ul></section>
 
 <section id="s3"><h2><span class="num">07</span>S-3 状态与来源</h2>
-<div class="callout bad"><b>S-3：</b>Go 只支持 stdio 插件，不加载 Python <code>hive.channels</code> entry points；<code>host.go</code> 在 enabled 但无 command 时明确报 “Python hive.channels entry points need the Python adapter”。这是发现/加载差异，不是 stdio 协议本身的错误。</div>
+<div class="callout bad"><b>S-3：</b>Go 只用子进程承载插件，不把 Python 插件加载进 Go 进程；enabled 且无 <code>command</code>/<code>entry_point</code> 时按 section 名经内嵌 bridge 惰性发现同名已安装 entry point，找不到才报 “no command or entry_point configured”。同名发现语义已对齐，加载与进程边界仍是差异，不是 stdio 协议本身的错误。</div>
 <h3>来源</h3><ul>{source_items}</ul>
 <h3>待拍板</h3><ul>{lis(data['open_questions'])}</ul></section>
 

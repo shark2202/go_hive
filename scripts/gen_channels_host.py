@@ -1044,7 +1044,7 @@ _Subscription._queue  →  单独 worker  →  handler(output)
 <h3>5.4 已通过的验收与后续项</h3>
 <ol>
 <li>协议 conformance：<code>hello/welcome/start/stop/output</code> 与 6 个反向方法全部有 golden frame 测试。</li>
-<li>生命周期：无 command、spawn 失败、hello 超时/缺 plugin_version、start 超时、运行期崩溃、stop 超时都进入 failed 并终止进程。</li>
+<li>生命周期：无 command 且无同名 entry point、spawn 失败、hello 超时/缺 plugin_version、start 超时、运行期崩溃、stop 超时都进入 failed 并终止进程。</li>
 <li>顺序/背压：fake plugin 慢消费时事件总线不被阻塞；队列满丢最旧且 seq 缺口可观察。</li>
 <li>会话：新建/恢复/fork 跟随/colony 锁定/dashboard 隔离各一条测试。</li>
 <li>运维：<code>GET /api/channels</code> 的 running/off/failed 与 serve 日志一致；关闭顺序在会话停止之前。</li>

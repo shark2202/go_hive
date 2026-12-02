@@ -30,7 +30,7 @@ figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
 </style></head><body><div class="wrap">
 <header><div class="eyebrow">Hive · Channels Host</div><h1>Channels 插件宿主 <span>需求 · 设计 · 实现</span></h1>
 <p class="lede">外部聊天应用如何接入 queen：上游用 Python entry point 在 <code>hive serve</code> 进程内加载插件；Go 端口改用独立插件进程 + stdio JSON-line。本页把分界线、上游协议、Go 方案、Python adapter 桥、配置运维和差异风险放在一张可校验的资料里，并明确标注已合并的宿主与仍未实现的 adapter。</p>
-<div class="meta"><span>生成：<b>2026-12-02 09:23 CST</b></span><span>上游基线：<b>1.0.15 · 6703b434</b></span><span>Go HEAD：<b>694730961</b></span><span>协议：<b>hive-channel/1</b></span><span>产物：<b>HTML + JSON + contract</b></span></div>
+<div class="meta"><span>生成：<b>2026-12-02 09:24 CST</b></span><span>上游基线：<b>1.0.15 · 6703b434</b></span><span>Go HEAD：<b>c46f5ebe8</b></span><span>协议：<b>hive-channel/1</b></span><span>产物：<b>HTML + JSON + contract</b></span></div>
 <div class="toc"><a href="#s00">结论与边界</a><a href="#s01">需求来源</a><a href="#s02">概念与分界</a><a href="#s03">上游协议</a><a href="#s04">Go stdio 方案</a><a href="#s05">需求-设计-实现</a><a href="#s06">一致性矩阵</a><a href="#s07">entry-point 兼容</a><a href="#s08">配置与运维</a><a href="#s09">差异与风险</a><a href="#s10">代码索引/维护</a></div></header>
 <section id="s00"><h2><span class="num">00</span>结论与边界卡片</h2>
 
@@ -356,7 +356,7 @@ _Subscription._queue  →  单独 worker  →  handler(output)
 <h3>5.4 已通过的验收与后续项</h3>
 <ol>
 <li>协议 conformance：<code>hello/welcome/start/stop/output</code> 与 6 个反向方法全部有 golden frame 测试。</li>
-<li>生命周期：无 command、spawn 失败、hello 超时/缺 plugin_version、start 超时、运行期崩溃、stop 超时都进入 failed 并终止进程。</li>
+<li>生命周期：无 command 且无同名 entry point、spawn 失败、hello 超时/缺 plugin_version、start 超时、运行期崩溃、stop 超时都进入 failed 并终止进程。</li>
 <li>顺序/背压：fake plugin 慢消费时事件总线不被阻塞；队列满丢最旧且 seq 缺口可观察。</li>
 <li>会话：新建/恢复/fork 跟随/colony 锁定/dashboard 隔离各一条测试。</li>
 <li>运维：<code>GET /api/channels</code> 的 running/off/failed 与 serve 日志一致；关闭顺序在会话停止之前。</li>

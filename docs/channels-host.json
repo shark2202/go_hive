@@ -244,7 +244,7 @@
     }
   ],
   "baseline": {
-    "go_head": "694730961",
+    "go_head": "c46f5ebe8",
     "protocol": "hive-channel/1",
     "upstream": "1.0.15 · 6703b434"
   },
@@ -390,7 +390,7 @@
       "tradeoff": "大图直接进模型，成本和上下文占用高于上游；需要后续补缩放。"
     }
   ],
-  "generated_at": "2026-12-02T09:23:19+08:00",
+  "generated_at": "2026-12-02T09:24:52+08:00",
   "headline": {
     "call_timeout_ms": 60000,
     "current_go_state": "host merged: configured stdio plugins start, GET /api/channels reports running/off/failed; Python entry-point adapter not implemented",
