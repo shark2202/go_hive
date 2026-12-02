@@ -139,6 +139,17 @@ def update_governance_html(dates: dict[str, str]) -> None:
     if not GOV_HTML.exists():
         return
     html = GOV_HTML.read_text()
+    # The board header's "current HEAD" must not freeze at the page's last
+    # manual regeneration; every 6h recheck refreshes it from git.
+    try:
+        head = subprocess.check_output(
+            ["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"],
+            text=True,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        head = ""
+    if head:
+        html = re.sub(r"当前 HEAD <code>[a-f0-9]+</code>", f"当前 HEAD <code>{head}</code>", html)
     # 只更新仍是“目标 MM-DD”形式的门槛卡；G1/G2 卡已改为“已验收…”，
     # 不能再用顺序匹配（否则会把 G1 的日期写到 G3 卡上，2026-12-01 实测踩中）。
     labels = {"G1": "字段级逐字一致", "G2": "老用户无损替换 RC", "G3": "商业外发布"}
