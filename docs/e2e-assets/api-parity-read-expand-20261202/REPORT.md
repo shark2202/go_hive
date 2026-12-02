@@ -1,5 +1,7 @@
 # Go hive vs Python hive — API 行为对比报告
 
+> **Superseded（2026-12-02）**：本页是 `lane/api-read-expand` 的历史快照（119 端点、2 条登记缺口）。后续更严格的值级/采样态探针已更新为 **122/122 PASS、契约 GET 91/91、3 条登记缺口**（queen/colony `csv_sql`、health/resources 采样态），见 `go_hive/docs/e2e-assets/api-parity-91-coverage-20261202/REPORT.md` 与当前 `go_hive/API_PARITY_REPORT.md`。
+
 - 生成时间：2026-12-02T20:09:16+08:00
 - 仓库：`/Users/mac/hive/.wt/lane-api-read-expand`
 - 分支 / 提交：`lane/api-read-expand` / `17b731e7e`
@@ -242,7 +244,7 @@
 
 - 状态码：Python `200` / Go `200`
 - ✓ skill 数量相同 — python=195 go=195
-- ✓ skill 名称集合相同 — python 独有 ｜go 独有 
+- ✓ skill 名称集合相同 — python 独有 ｜go 独有
 
 ### 10. GET `/api/mcp/servers` — PASS
 
