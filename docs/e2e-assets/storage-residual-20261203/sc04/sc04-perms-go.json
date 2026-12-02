@@ -1,0 +1,151 @@
+{
+  "count": 36,
+  "entries": {
+    "colonies": {
+      "kind": "dir",
+      "mode": "0755"
+    },
+    "colonies/cycle_colony": {
+      "kind": "dir",
+      "mode": "0755"
+    },
+    "colonies/cycle_colony/metadata.json": {
+      "kind": "file",
+      "mode": "0600"
+    },
+    "colonies/cycle_colony/tools.json": {
+      "kind": "file",
+      "mode": "0600"
+    },
+    "colonies/cycle_colony/triggers.json": {
+      "kind": "file",
+      "mode": "0644"
+    },
+    "colonies/cycle_colony/worker.json": {
+      "kind": "file",
+      "mode": "0600"
+    },
+    "colonies/probe_colony": {
+      "kind": "dir",
+      "mode": "0755"
+    },
+    "colonies/probe_colony/metadata.json": {
+      "kind": "file",
+      "mode": "0644"
+    },
+    "colonies/probe_colony/tracker": {
+      "kind": "dir",
+      "mode": "0755"
+    },
+    "colonies/probe_colony/tracker/tracker.db": {
+      "kind": "file",
+      "mode": "0644"
+    },
+    "credentials": {
+      "kind": "dir",
+      "mode": "0700"
+    },
+    "credentials/credentials": {
+      "kind": "dir",
+      "mode": "0700"
+    },
+    "credentials/credentials/demo_api_key.enc": {
+      "kind": "file",
+      "mode": "0600"
+    },
+    "credentials/credentials/demo_oauth.enc": {
+      "kind": "file",
+      "mode": "0600"
+    },
+    "credentials/metadata": {
+      "kind": "dir",
+      "mode": "0700"
+    },
+    "credentials/metadata/index.json": {
+      "kind": "file",
+      "mode": "0600"
+    },
+    "queens": {
+      "kind": "dir",
+      "mode": "0755"
+    },
+    "queens/queen_growth": {
+      "kind": "dir",
+      "mode": "0755"
+    },
+    "queens/queen_growth/sessions": {
+      "kind": "dir",
+      "mode": "0755"
+    },
+    "queens/queen_growth/sessions/session_compat_probe_go": {
+      "kind": "dir",
+      "mode": "0755"
+    },
+    "queens/queen_growth/sessions/session_compat_probe_go/checkpoints": {
+      "kind": "dir",
+      "mode": "0755"
+    },
+    "queens/queen_growth/sessions/session_compat_probe_go/checkpoints/cp_node_complete_start_20260101T000000.json": {
+      "kind": "file",
+      "mode": "0600"
+    },
+    "queens/queen_growth/sessions/session_compat_probe_go/checkpoints/index.json": {
+      "kind": "file",
+      "mode": "0600"
+    },
+    "queens/queen_growth/sessions/session_compat_probe_go/conversations": {
+      "kind": "dir",
+      "mode": "0755"
+    },
+    "queens/queen_growth/sessions/session_compat_probe_go/conversations/cursor.json": {
+      "kind": "file",
+      "mode": "0600"
+    },
+    "queens/queen_growth/sessions/session_compat_probe_go/conversations/meta.json": {
+      "kind": "file",
+      "mode": "0600"
+    },
+    "queens/queen_growth/sessions/session_compat_probe_go/conversations/parts": {
+      "kind": "dir",
+      "mode": "0755"
+    },
+    "queens/queen_growth/sessions/session_compat_probe_go/conversations/parts/0000000000.json": {
+      "kind": "file",
+      "mode": "0600"
+    },
+    "queens/queen_growth/sessions/session_compat_probe_go/conversations/parts/0000000001.json": {
+      "kind": "file",
+      "mode": "0600"
+    },
+    "queens/queen_growth/sessions/session_compat_probe_go/conversations/parts/0000000002.json": {
+      "kind": "file",
+      "mode": "0600"
+    },
+    "queens/queen_growth/sessions/session_compat_probe_go/state.json": {
+      "kind": "file",
+      "mode": "0600"
+    },
+    "queens/queen_growth/sessions/session_sidecar_cycle": {
+      "kind": "dir",
+      "mode": "0755"
+    },
+    "queens/queen_growth/sessions/session_sidecar_cycle/meta.json": {
+      "kind": "file",
+      "mode": "0644"
+    },
+    "queens/queen_growth/sessions/session_sidecar_cycle/tasks.json": {
+      "kind": "file",
+      "mode": "0600"
+    },
+    "secrets": {
+      "kind": "dir",
+      "mode": "0700"
+    },
+    "secrets/credential_key": {
+      "kind": "file",
+      "mode": "0600"
+    }
+  },
+  "home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/storage-residual-script-run/sc04-work/sc04-go",
+  "umask": "0022"
+}

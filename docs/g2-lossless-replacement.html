@@ -123,8 +123,8 @@ ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{mar
 <tr><td>R-G2-1</td><td><code>colonies/alpha/worker.json</code> 的 <code>input_data.binding</code> 键序</td><td>排版级；字段/值一致，交叉消费不重写</td><td><span class="pill ok">不修</span></td></tr>
 <tr><td>R-G2-2</td><td>新建/重建的 <code>*.db</code> 字节不同（SQLite 页布局）</td><td>设计内；schema/行/触发器/<code>user_version</code> 全等</td><td><span class="pill ok">按结构验证</span></td></tr>
 <tr><td>R-G2-3/4</td><td><code>/api/health.resources</code> 运行期指标；读探针归一化时间戳/epoch</td><td>非存储数据；展示值</td><td><span class="pill ok">不纳入比较</span></td></tr>
-<tr><td>R-G2-5</td><td><code>provider_id</code>：Python <code>null</code> vs Go <code>""</code></td><td>空值语义；存储回写不丢，影响仅显示层</td><td><span class="pill info">已记录</span></td></tr>
-<tr><td>R2/R3/R4</td><td>JSON 排版（键序/缩进）、时间戳渲染（<code>+00:00</code> vs <code>Z</code>）、凭据目录权限（Go 更严）</td><td>值格式级/安全姿态；两侧解析互认</td><td><span class="pill ok">不修</span></td></tr>
+<tr><td>R-G2-5</td><td><code>provider_id</code>：Python <code>null</code> vs Go <code>""</code></td><td>空值语义；存储回写不丢，影响仅显示层</td><td><span class="pill ok">已修（显示层）</span><br><span class="small">cross-read 走 <code>nilIfEmpty</code>，null 不再显示为 <code>""</code>；回归测试 <code>TestProviderIDNullRoundTrip</code>；证据 <code>e2e-assets/storage-residual-20261203/</code></span></td></tr>
+<tr><td>R2/R3/R4</td><td>JSON 排版（键序/缩进）、时间戳渲染（<code>+00:00</code> vs <code>Z</code>）、凭据目录权限（Go 更严）</td><td>值格式级/安全姿态；两侧解析互认</td><td><span class="pill ok">accepted</span><br><span class="small">SC-02/03 accepted-text-level（0 结构差异、0 瞬时不一致）；SC-04 accepted-security-posture（36 路径 10 处 Go 更严，不放宽）；证据同左</span></td></tr>
 </tbody></table></div>
 <p class="sub">未验证边界：真实用户数据长尾（超大 parts、损坏 JSON、权限错误）、Windows/Linux 实机、真实 OAuth 刷新/第三方 token、sessions/history 的 HTTP 端点抓取。G2 双跑只覆盖 macOS arm64 与假凭据。</p>
 

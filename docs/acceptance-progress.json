@@ -1,7 +1,7 @@
 {
   "schema": "hive-acceptance-progress/1",
   "as_of": "2026-12-02",
-  "code_point": "747c49171",
+  "code_point": "cfd2c87dd",
   "source": "go_hive/docs/acceptance-checklists-20261202.md",
   "status_legend": {
     "A": "已对齐",
@@ -112,7 +112,7 @@
           "label": "Storage / migration",
           "status_raw": "A（数据级，macOS）",
           "status": "A",
-          "next": "SC-02/03/04/05/07；SC-06 已闭环（真实 serve API 双跑 34/34）；Windows/Linux 未实机"
+          "next": "SC-02/03/04 accepted（text-level/security-posture）；SC-05/07 fixed；SC-06 closed；Windows/Linux 未实机"
         },
         {
           "id": "F-15",
@@ -179,7 +179,7 @@
           "label": "Worker 执行",
           "status_raw": "P",
           "status": "P",
-          "next": "工具目录/凭据门控差异"
+          "next": "工具目录/凭据门控差异；failed seed path 无 loop 计数（0 准确）；force-stop 无 result.json by design；历史缺字段保持 null"
         },
         {
           "id": "B-04",
@@ -316,7 +316,7 @@
           "label": "Storage",
           "status_raw": "P/A",
           "status": "P",
-          "next": "SC-02/03/04/05/07；SC-06 已闭环（真实 serve API 双跑 34/34）；Windows/Linux 未实机"
+          "next": "SC-02/03/04 accepted（text-level/security-posture）；SC-05/07 fixed；SC-06 closed；Windows/Linux 未实机"
         },
         {
           "id": "S-10",

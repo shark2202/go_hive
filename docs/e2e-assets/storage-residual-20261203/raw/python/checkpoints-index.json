@@ -1,0 +1,16 @@
+{
+  "session_id": "session_compat_probe_py",
+  "checkpoints": [
+    {
+      "checkpoint_id": "cp_node_complete_start_20260101T000000",
+      "checkpoint_type": "node_complete",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "current_node": "start",
+      "next_node": "finish",
+      "is_clean": true,
+      "description": "compat probe"
+    }
+  ],
+  "latest_checkpoint_id": "cp_node_complete_start_20260101T000000",
+  "total_checkpoints": 1
+}

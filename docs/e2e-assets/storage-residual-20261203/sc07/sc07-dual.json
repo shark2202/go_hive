@@ -1,0 +1,38 @@
+{
+  "go": {
+    "colony": "scaffold_probe",
+    "entries": [
+      {
+        "bytes": 92,
+        "kind": "file",
+        "path": "metadata.json"
+      },
+      {
+        "bytes": 192,
+        "kind": "file",
+        "path": "worker.json"
+      }
+    ],
+    "scaffold_extras_present": [],
+    "side": "go"
+  },
+  "metadata_and_worker_only": true,
+  "presence_equal": true,
+  "python": {
+    "colony": "scaffold_probe",
+    "entries": [
+      {
+        "bytes": 92,
+        "kind": "file",
+        "path": "metadata.json"
+      },
+      {
+        "bytes": 192,
+        "kind": "file",
+        "path": "worker.json"
+      }
+    ],
+    "scaffold_extras_present": [],
+    "side": "python"
+  }
+}

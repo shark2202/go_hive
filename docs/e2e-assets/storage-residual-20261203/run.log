@@ -1,0 +1,13 @@
+[storage-residual] write probes (python)
+[storage-residual] write probes (go)
+[storage-residual] classify JSON text/structure (SC-02/03)
+[storage-residual] compare credential provider_id (SC-05)
+[storage-residual] cross-read credentials for display evidence (SC-05)
+[storage-residual] scaffold probes (python/go, SC-07)
+[storage-residual] SC-04 permission probe
+[storage-sc04-06] building the Go storage-compat harness
+[storage-sc04-06] SC-04: writing one home per implementation
+[storage-sc04-06] writing summary
+[storage-sc04-06] done; evidence in /Users/mac/.hermes/profiles/omh-tui/cache/scratch/storage-residual-script-out/sc04 (work dir: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/storage-residual-script-run/sc04-work)
+[storage-residual] regression tests
+[storage-residual] done; evidence in /Users/mac/.hermes/profiles/omh-tui/cache/scratch/storage-residual-script-out (work dir: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/storage-residual-script-run)

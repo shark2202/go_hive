@@ -79,3 +79,52 @@ func TestForceStopWorkerCarriesLoopTokens(t *testing.T) {
 		t.Fatalf("force-stopped worker TokensUsed = %d, want the loop total 4321", result.TokensUsed)
 	}
 }
+
+// Regression: the overseer's own exit synthesized an empty WorkerResult, so a
+// colony stop reported 0 tokens for an overseer that had already run turns —
+// even though runOverseer attaches the live AgentLoop to the worker. The stop
+// result (and the result.json it persists) must carry the loop total.
+//
+// Parity: core/framework/host/colony_runtime.py::ColonyRuntime.start_overseer
+// Parity: core/framework/host/worker.py::WorkerResult.tokens_used
+func TestOverseerStopCarriesLoopTokens(t *testing.T) {
+	runtime := newOverseerLoopProfileRuntime(t)
+	loop := waitOverseerLoop(t, runtime)
+	overseer := runtime.Overseer()
+	if overseer == nil {
+		t.Fatal("overseer was never registered on the runtime")
+	}
+	loop.AddSessionTokens(1000, 234)
+
+	runtime.Stop()
+
+	if status := overseer.Status(); status != WorkerStopped {
+		t.Fatalf("overseer status after Stop = %s, want stopped", status)
+	}
+	result := overseer.Result()
+	if result.Error != nil {
+		// forceStopWorker already carried telemetry; this test must pin the
+		// overseer's own exit path (clean cancellation, no force marker).
+		t.Fatalf("overseer was force-stopped instead of exiting on cancel: %s", *result.Error)
+	}
+	if result.TokensUsed != 1234 {
+		t.Fatalf("overseer stop TokensUsed = %d, want the loop total 1234", result.TokensUsed)
+	}
+
+	raw, err := os.ReadFile(filepath.Join(runtime.workerStorage(overseer.ID), workerResultFile))
+	if err != nil {
+		t.Fatalf("read overseer result.json: %v", err)
+	}
+	var snapshot struct {
+		TokensUsed *int `json:"tokens_used"`
+	}
+	if err := json.Unmarshal(raw, &snapshot); err != nil {
+		t.Fatalf("decode overseer result.json: %v", err)
+	}
+	if snapshot.TokensUsed == nil {
+		t.Fatalf("overseer result.json tokens_used is null, want 1234: %s", raw)
+	}
+	if *snapshot.TokensUsed != 1234 {
+		t.Fatalf("overseer result.json tokens_used = %d, want 1234", *snapshot.TokensUsed)
+	}
+}

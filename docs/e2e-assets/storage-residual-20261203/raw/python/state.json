@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.1",
+  "session_id": "session_compat_probe_py",
+  "stream_id": "",
+  "correlation_id": "",
+  "status": "paused",
+  "goal_id": "goal_compat",
+  "agent_id": "queen_growth",
+  "entry_point": "start",
+  "timestamps": {
+    "started_at": "2026-01-01T00:00:00+00:00",
+    "updated_at": "2026-01-01T00:05:00+00:00",
+    "completed_at": null,
+    "paused_at_time": null
+  },
+  "progress": {
+    "current_node": "start",
+    "paused_at": null,
+    "resume_from": null,
+    "steps_executed": 1,
+    "total_tokens": 0,
+    "total_latency_ms": 0,
+    "path": [
+      "start"
+    ],
+    "total_retries": 0,
+    "nodes_with_failures": [],
+    "retry_details": {},
+    "had_partial_failures": false,
+    "execution_quality": "clean",
+    "node_visit_counts": {}
+  },
+  "result": {
+    "success": null,
+    "error": null,
+    "output": {}
+  },
+  "data_buffer": {},
+  "metrics": {
+    "decision_count": 0,
+    "problem_count": 0,
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "nodes_executed": [],
+    "edges_traversed": []
+  },
+  "problems": [],
+  "decisions": [],
+  "input_data": {},
+  "current_run_id": null,
+  "pid": null,
+  "isolation_level": "shared",
+  "checkpoint_enabled": false,
+  "latest_checkpoint_id": null,
+  "active_triggers": [
+    "trg-1"
+  ],
+  "trigger_tasks": {
+    "trg-1": "check"
+  },
+  "worker_configured": true,
+  "duration_ms": 0,
+  "is_resumable": false,
+  "is_resumable_from_checkpoint": false
+}

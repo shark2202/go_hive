@@ -1459,7 +1459,13 @@ func (r *ColonyRuntime) runOverseer(ctx context.Context, worker *Worker, seed []
 		}
 		runTurn()
 	}
-	worker.finishOnce(WorkerStopped, WorkerResult{Output: map[string]any{}}, func() {
+	// The overseer runs the same loop as a worker, so its stop result carries
+	// the live tool-call/budget/token totals every terminal path reports.
+	// Synthesizing an empty WorkerResult here left the overseer's stopped
+	// result.json and GET /workers row at zero tokens after real turns.
+	//
+	// Parity: framework/host/worker.py::Worker._build_result (telemetry)
+	worker.finishOnce(WorkerStopped, r.workerTerminalResult(worker, map[string]any{}, nil), func() {
 		r.publishStopped(worker, "Overseer stopped with the colony.")
 	})
 }

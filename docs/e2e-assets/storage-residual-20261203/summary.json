@@ -1,0 +1,98 @@
+{
+  "task": "storage-residual-20261203",
+  "baseline": "759c4bb39",
+  "implementation_commit": "031a10d2c",
+  "evidence_date": "2026-12-03",
+  "status": "SC-05/SC-07 closed; SC-02/SC-03 accepted-text-level; SC-04 accepted-security-posture",
+  "residuals": {
+    "SC-02": {
+      "byte_identical": 0,
+      "classification": "accepted-text-level",
+      "decision": "Do not change Go formatting; both parsers accept each other's output.",
+      "files_compared": 10,
+      "parsed_structure_different": 0,
+      "text_different_format_only": 10
+    },
+    "SC-03": {
+      "classification": "accepted-text-level",
+      "decision": "Keep RFC3339Nano where it is; tracker timestamp was already aligned in 4.1.",
+      "timestamp_instant_mismatch_count": 0,
+      "timestamp_text_only_count": 3,
+      "timestamp_wall_clock_count": 5
+    },
+    "SC-04": {
+      "classification": "accepted-security-posture",
+      "counts": {
+        "go": 36,
+        "mode_equal": 26,
+        "mode_mismatch": 10,
+        "only_go": 0,
+        "only_py": 0,
+        "py": 36
+      },
+      "decision": "Do not loosen Go credential permissions.",
+      "direction": "all mismatches are Go-stricter (0700 dirs / 0600 files)",
+      "mismatch_count": 10
+    },
+    "SC-05": {
+      "change": "single-credential cross-read now uses credentialDetailProbe/nilIfEmpty",
+      "classification": "fixed",
+      "display_reads": {
+        "go_reads_python": {
+          "demo_api_key": {
+            "provider_id": null,
+            "provider_id_present": true
+          },
+          "demo_oauth": {
+            "provider_id": "oauth2",
+            "provider_id_present": true
+          }
+        },
+        "note": "Only provider_id is retained; key values and other credential fields are omitted.",
+        "python_reads_go": {
+          "demo_api_key": {
+            "provider_id": null,
+            "provider_id_present": true
+          },
+          "demo_oauth": {
+            "provider_id": "oauth2",
+            "provider_id_present": true
+          }
+        }
+      },
+      "storage_semantics_equal": {
+        "index_envelope": true,
+        "index_providers": true,
+        "provider_id": true
+      },
+      "tests": [
+        "TestProviderIDNullRoundTrip",
+        "TestCredentialDetailProbeNormalizesUnsetProviderID"
+      ]
+    },
+    "SC-07": {
+      "classification": "fixed",
+      "extras": {
+        "go": [],
+        "python": []
+      },
+      "metadata_and_worker_only": true,
+      "note": "Product behaviour was already fixed in baseline commit 546f59146; this lane added a function-level regression test and a dual scaffold probe.",
+      "presence_equal": true,
+      "tests": [
+        "TestEnsureMinimalColonyWritesOnlyMetadataAndWorker",
+        "TestScaffoldColonyCreatesMinimalLayoutOnly"
+      ]
+    }
+  },
+  "open": [
+    "Windows/Linux not tested on hardware",
+    "real third-party OAuth refresh not exercised"
+  ],
+  "tests": {
+    "go-test-packages.log": "ok  \tgithub.com/shark2202/go_hive/go-hive/e2e/cmd/storagecompat\t0.549s",
+    "sc05/go-probe-test.log": "ok  \tgithub.com/shark2202/go_hive/go-hive/e2e/cmd/storagecompat\t0.302s",
+    "sc05/go-test.log": "ok  \tgithub.com/shark2202/go_hive/go-hive/internal/credentials\t0.487s",
+    "sc07/go-test.log": "ok  \tgithub.com/shark2202/go_hive/go-hive/internal/server/routescolonies\t0.525s"
+  }
+}

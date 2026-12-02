@@ -361,6 +361,87 @@ func TestEncryptedStorageUsesPrivateModes(t *testing.T) {
 	}
 }
 
+// Parity: core/framework/credentials/models.py::CredentialObject.provider_id
+// (“str | None“) and core/framework/credentials/storage.py::
+// EncryptedFileStorage._serialize_credential (“model_dump“ emits null when
+// unset). Go stores the zero value internally, so this pins the observable
+// contract: a Python-written null survives a Go load/save cycle and a Python
+// reader still deserializes it as None, never as "".
+func TestProviderIDNullRoundTrip(t *testing.T) {
+	storage := newEncryptedStorage(t)
+	cred := NewCredentialObject("python_api_key")
+	cred.Keys.Set(NewCredentialKey("api_key", "value"))
+	if err := storage.Save(cred); err != nil {
+		t.Fatal(err)
+	}
+
+	// Replace the Go-written payload with Python's explicit-null shape.
+	path := storage.credPath(cred.ID)
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	plain, err := storage.fernet.Decrypt(string(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var document map[string]any
+	if err := json.Unmarshal(plain, &document); err != nil {
+		t.Fatal(err)
+	}
+	document["provider_id"] = nil
+	patched, err := json.Marshal(document)
+	if err != nil {
+		t.Fatal(err)
+	}
+	token, err := storage.fernet.Encrypt(patched)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, []byte(token), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	loaded, err := storage.Load(cred.ID)
+	if err != nil || loaded == nil {
+		t.Fatalf("load = %+v, %v", loaded, err)
+	}
+	if loaded.ProviderID != "" {
+		t.Fatalf("provider_id = %q, want Go's zero value for null", loaded.ProviderID)
+	}
+
+	// Rewrite through the Go writer, then decode the way Python does
+	// (``str | None``): null/missing must stay None, never become "".
+	loaded.Description = "rewritten through Go"
+	if err := storage.Save(loaded); err != nil {
+		t.Fatal(err)
+	}
+	raw, err = os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	plain, err = storage.fernet.Decrypt(string(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var wire struct {
+		ProviderID *string `json:"provider_id"`
+	}
+	if err := json.Unmarshal(plain, &wire); err != nil {
+		t.Fatal(err)
+	}
+	if wire.ProviderID != nil {
+		t.Fatalf("Python would read provider_id = %q, want None", *wire.ProviderID)
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(plain, &fields); err != nil {
+		t.Fatal(err)
+	}
+	if encoded, ok := fields["provider_id"]; ok && string(encoded) == `""` {
+		t.Fatal("provider_id was materialized as an empty string")
+	}
+}
+
 func sliceContains(values []string, want string) bool {
 	for _, value := range values {
 		if value == want {

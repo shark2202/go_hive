@@ -1,0 +1,4 @@
+=== RUN   TestCredentialDetailProbeNormalizesUnsetProviderID
+--- PASS: TestCredentialDetailProbeNormalizesUnsetProviderID (0.02s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/e2e/cmd/storagecompat	0.302s

@@ -19,6 +19,8 @@ Subcommands (all take --home; set HIVE_HOME before importing framework):
             tasks store, colony scaffold, tools config, trigger store).
   sidecar-read   Read the same sidecars through the real Python readers
             (used on both sides of the cross-implementation cycle).
+  scaffold-probe  Create one colony through _ensure_minimal_colony and report
+            its tree (SC-07: metadata.json + worker.json only).
   creds-save  Encrypt fake credentials into <home>/credentials (Fernet key
             from <home>/secrets/credential_key, generated if absent).
   creds-load  Decrypt every credential in <home>/credentials and print it.
@@ -370,6 +372,29 @@ def cmd_sidecar_write(args) -> int:
     )
 
     out({"phase": "python-write", "view": _cycle_view(home), "files": _cycle_file_hashes(home)})
+    return 0
+
+
+def cmd_scaffold_probe(args) -> int:
+    """Create one colony through the production minimal-scaffold writer and
+    report the resulting tree (SC-07: metadata.json + worker.json only)."""
+    home = Path(args.home).resolve()
+    bootstrap(home)
+
+    from framework.server.session_manager import _ensure_minimal_colony
+
+    colony_dir = _ensure_minimal_colony(args.colony, queen_name=args.queen or None)
+    entries = []
+    for path in sorted(colony_dir.rglob("*")):
+        entries.append(
+            {
+                "path": path.relative_to(colony_dir).as_posix(),
+                "kind": "dir" if path.is_dir() else "file",
+                "bytes": 0 if path.is_dir() else path.stat().st_size,
+            }
+        )
+    extras = [name for name in ("skills", "runs", "triggers.json") if (colony_dir / name).exists()]
+    out({"side": "python", "colony": args.colony, "entries": entries, "scaffold_extras_present": extras})
     return 0
 
 
@@ -737,6 +762,12 @@ def main() -> int:
     p.add_argument("--home", required=True)
     p.add_argument("--phase", default="read")
     p.set_defaults(func=cmd_sidecar_read)
+
+    p = sub.add_parser("scaffold-probe")
+    p.add_argument("--home", required=True)
+    p.add_argument("--colony", required=True)
+    p.add_argument("--queen", default="")
+    p.set_defaults(func=cmd_scaffold_probe)
 
     args = parser.parse_args()
     return args.func(args)

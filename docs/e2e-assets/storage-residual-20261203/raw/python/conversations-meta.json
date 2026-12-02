@@ -1,0 +1,1 @@
+{"system_prompt": "You are Hive.", "max_context_tokens": 180000, "compaction_threshold": 0.8, "compaction_buffer_tokens": 4096, "compaction_buffer_ratio": 0.05, "compaction_warning_buffer_tokens": 2048, "output_keys": ["answer"]}

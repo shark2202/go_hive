@@ -1,0 +1,200 @@
+{
+  "area_summary": {
+    "colony dirs + files": {
+      "examples": [
+        "colonies/cycle_colony/metadata.json",
+        "colonies/cycle_colony/worker.json"
+      ],
+      "go_modes": {
+        "0600": 2
+      },
+      "mismatch_count": 2,
+      "py_modes": {
+        "0644": 2
+      }
+    },
+    "credentials + secrets": {
+      "examples": [
+        "credentials",
+        "credentials/credentials",
+        "credentials/credentials/demo_api_key.enc",
+        "credentials/credentials/demo_oauth.enc",
+        "credentials/metadata",
+        "credentials/metadata/index.json",
+        "secrets",
+        "secrets/credential_key"
+      ],
+      "go_modes": {
+        "0600": 4,
+        "0700": 4
+      },
+      "mismatch_count": 8,
+      "py_modes": {
+        "0644": 4,
+        "0755": 4
+      }
+    }
+  },
+  "counts": {
+    "go": 36,
+    "mode_equal": 26,
+    "mode_mismatch": 10,
+    "only_go": 0,
+    "only_py": 0,
+    "py": 36
+  },
+  "go_home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/storage-residual-script-run/sc04-work/sc04-go",
+  "groups": [
+    {
+      "count": 6,
+      "examples": [
+        "colonies/cycle_colony/metadata.json",
+        "colonies/cycle_colony/worker.json",
+        "credentials/credentials/demo_api_key.enc",
+        "credentials/credentials/demo_oauth.enc",
+        "credentials/metadata/index.json",
+        "secrets/credential_key"
+      ],
+      "go_kind": "file",
+      "go_mode": "0600",
+      "py_kind": "file",
+      "py_mode": "0644"
+    },
+    {
+      "count": 4,
+      "examples": [
+        "credentials",
+        "credentials/credentials",
+        "credentials/metadata",
+        "secrets"
+      ],
+      "go_kind": "dir",
+      "go_mode": "0700",
+      "py_kind": "dir",
+      "py_mode": "0755"
+    }
+  ],
+  "mismatches": [
+    {
+      "go": {
+        "kind": "file",
+        "mode": "0600"
+      },
+      "path": "colonies/cycle_colony/metadata.json",
+      "py": {
+        "kind": "file",
+        "mode": "0644"
+      }
+    },
+    {
+      "go": {
+        "kind": "file",
+        "mode": "0600"
+      },
+      "path": "colonies/cycle_colony/worker.json",
+      "py": {
+        "kind": "file",
+        "mode": "0644"
+      }
+    },
+    {
+      "go": {
+        "kind": "dir",
+        "mode": "0700"
+      },
+      "path": "credentials",
+      "py": {
+        "kind": "dir",
+        "mode": "0755"
+      }
+    },
+    {
+      "go": {
+        "kind": "dir",
+        "mode": "0700"
+      },
+      "path": "credentials/credentials",
+      "py": {
+        "kind": "dir",
+        "mode": "0755"
+      }
+    },
+    {
+      "go": {
+        "kind": "file",
+        "mode": "0600"
+      },
+      "path": "credentials/credentials/demo_api_key.enc",
+      "py": {
+        "kind": "file",
+        "mode": "0644"
+      }
+    },
+    {
+      "go": {
+        "kind": "file",
+        "mode": "0600"
+      },
+      "path": "credentials/credentials/demo_oauth.enc",
+      "py": {
+        "kind": "file",
+        "mode": "0644"
+      }
+    },
+    {
+      "go": {
+        "kind": "dir",
+        "mode": "0700"
+      },
+      "path": "credentials/metadata",
+      "py": {
+        "kind": "dir",
+        "mode": "0755"
+      }
+    },
+    {
+      "go": {
+        "kind": "file",
+        "mode": "0600"
+      },
+      "path": "credentials/metadata/index.json",
+      "py": {
+        "kind": "file",
+        "mode": "0644"
+      }
+    },
+    {
+      "go": {
+        "kind": "dir",
+        "mode": "0700"
+      },
+      "path": "secrets",
+      "py": {
+        "kind": "dir",
+        "mode": "0755"
+      }
+    },
+    {
+      "go": {
+        "kind": "file",
+        "mode": "0600"
+      },
+      "path": "secrets/credential_key",
+      "py": {
+        "kind": "file",
+        "mode": "0644"
+      }
+    }
+  ],
+  "only_go": [],
+  "only_py": [],
+  "py_home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/storage-residual-script-run/sc04-work/sc04-py",
+  "renames": {
+    "queens/queen_growth/sessions/session_compat_probe_go": "queens/queen_growth/sessions/session_compat_probe",
+    "queens/queen_growth/sessions/session_compat_probe_py": "queens/queen_growth/sessions/session_compat_probe"
+  },
+  "umask": {
+    "go": "0022",
+    "py": "0022"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "sc05": {
+    "classification": "fixed-display-normalisation",
+    "go": {
+      "credentials": {
+        "demo_api_key": {
+          "credential_type": "api_key",
+          "key_names": [
+            "api_key"
+          ],
+          "provider_id": null,
+          "provider_id_present": false
+        },
+        "demo_oauth": {
+          "credential_type": "oauth2",
+          "key_names": [
+            "_alias",
+            "_identity_email",
+            "_integration_type",
+            "access_token",
+            "refresh_token"
+          ],
+          "provider_id": "oauth2",
+          "provider_id_present": true
+        }
+      },
+      "index_envelope_keys": [
+        "credentials",
+        "generated_at",
+        "store_path",
+        "version"
+      ],
+      "index_providers": {
+        "demo_api_key": null,
+        "demo_oauth": "google"
+      }
+    },
+    "note": "Secrets are not emitted; only provider_id/key names are compared.",
+    "provider_id": {
+      "go": {
+        "demo_api_key": null,
+        "demo_oauth": "oauth2"
+      },
+      "python": {
+        "demo_api_key": null,
+        "demo_oauth": "oauth2"
+      }
+    },
+    "python": {
+      "credentials": {
+        "demo_api_key": {
+          "credential_type": "api_key",
+          "key_names": [
+            "api_key"
+          ],
+          "provider_id": null,
+          "provider_id_present": true
+        },
+        "demo_oauth": {
+          "credential_type": "oauth2",
+          "key_names": [
+            "_alias",
+            "_identity_email",
+            "_integration_type",
+            "access_token",
+            "refresh_token"
+          ],
+          "provider_id": "oauth2",
+          "provider_id_present": true
+        }
+      },
+      "index_envelope_keys": [
+        "credentials",
+        "generated_at",
+        "store_path",
+        "version"
+      ],
+      "index_providers": {
+        "demo_api_key": null,
+        "demo_oauth": "google"
+      }
+    },
+    "storage_semantics_equal": {
+      "index_envelope": true,
+      "index_providers": true,
+      "provider_id": true
+    }
+  }
+}

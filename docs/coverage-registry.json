@@ -1767,7 +1767,7 @@
       "events": "30a7ef9f8b59cec03bd5a3d8b3afe9d3c0c5f5556b2f042293cabad46caf3e26",
       "phase": "8b3b20225a9b2818dd02f03f6bcb384b7e4b57c657ad5984756591ada1ac879b",
       "synthetic": "e5295c5906ffb92f4391da2250be3bdd24457d3e3a83109cdffb33a1ac7e2537",
-      "tests": "224a21dfe39019e467de9f7645726c8fd90217073e447a4652697f5d31a260cd"
+      "tests": "11ddd332c101270b27461a8126c2b43ec3b58fbe9376c297f4ab0595408204f1"
     },
     "note": "No wall-clock timestamp is emitted; reruns are byte-identical for identical inputs.",
     "upstream": [
@@ -2296,11 +2296,11 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7106,
+      "go_tests": 7110,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7796,
+      "parity_refs": 7802,
       "python_tests": 6218
     }
   },
@@ -2505,7 +2505,7 @@
       "go_packages": [
         "internal/credentials"
       ],
-      "go_tests": 193,
+      "go_tests": 194,
       "id": "tests:core/framework/credentials/aden/tests",
       "notes": "",
       "owner": "qa",
@@ -2520,11 +2520,11 @@
       "go_packages": [
         "internal/credentials"
       ],
-      "go_tests": 193,
+      "go_tests": 194,
       "id": "tests:core/framework/credentials/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 212,
+      "parity_refs": 214,
       "path": "core/framework/credentials/tests",
       "python_tests": 63,
       "status": "mapped",
@@ -2569,7 +2569,7 @@
       "id": "tests:core/framework/server/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 1352,
+      "parity_refs": 1353,
       "path": "core/framework/server/tests",
       "python_tests": 293,
       "status": "mapped",
@@ -2595,7 +2595,7 @@
       "go_packages": [
         "internal"
       ],
-      "go_tests": 7075,
+      "go_tests": 7078,
       "id": "tests:core/tests",
       "notes": "cross-cutting aggregate; overlaps package rows",
       "owner": "qa",
@@ -2606,11 +2606,11 @@
       "upstream_anchor": "core/tests/ (2464 def test_)"
     },
     {
-      "go_anchor": "go_hive/go-hive/e2e/ (first: go_hive/go-hive/e2e/concept_flows_real_helpers_test.go)",
+      "go_anchor": "go_hive/go-hive/e2e/ (first: go_hive/go-hive/e2e/cmd/storagecompat/main_test.go)",
       "go_packages": [
         "e2e"
       ],
-      "go_tests": 7,
+      "go_tests": 8,
       "id": "tests:core/tests/e2e",
       "notes": "",
       "owner": "qa",
@@ -2621,11 +2621,11 @@
       "upstream_anchor": "core/tests/e2e/ (2 def test_)"
     },
     {
-      "go_anchor": "go_hive/go-hive/e2e/ (first: go_hive/go-hive/e2e/concept_flows_real_helpers_test.go)",
+      "go_anchor": "go_hive/go-hive/e2e/ (first: go_hive/go-hive/e2e/cmd/storagecompat/main_test.go)",
       "go_packages": [
         "e2e"
       ],
-      "go_tests": 7,
+      "go_tests": 8,
       "id": "tests:core/tests/live",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -2760,7 +2760,7 @@
       "go_packages": [
         "internal/credentials"
       ],
-      "go_tests": 193,
+      "go_tests": 194,
       "id": "tests:tools/tests/credentials",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",

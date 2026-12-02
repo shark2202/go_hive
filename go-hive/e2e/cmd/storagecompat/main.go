@@ -28,6 +28,9 @@
 //	sidecar-read --home <d>  read the same sidecars through the production
 //	                         readers (used on both sides of the cross-
 //	                         implementation write-read-rewrite cycle)
+//	scaffold-probe --home <d> --colony <id>  create one colony through the
+//	                         minimal scaffold writer and report its tree
+//	                         (SC-07: metadata.json + worker.json only)
 package main
 
 import (
@@ -287,34 +290,7 @@ func cmdReadCredential(args []string) {
 		out(map[string]any{"id": *id, "missing": true})
 		return
 	}
-	keys := map[string]any{}
-	for _, name := range cred.Keys.Names() {
-		k := cred.Keys.Get(name)
-		var exp any
-		if k.ExpiresAt != nil {
-			exp = k.ExpiresAt.UTC().Format(time.RFC3339Nano)
-		}
-		keys[name] = map[string]any{"value": k.GetSecretValue(), "expires_at": exp, "metadata": k.Metadata}
-	}
-	var created, updated any
-	if cred.CreatedAt != nil {
-		created = cred.CreatedAt.UTC().Format(time.RFC3339Nano)
-	}
-	if cred.UpdatedAt != nil {
-		updated = cred.UpdatedAt.UTC().Format(time.RFC3339Nano)
-	}
-	out(map[string]any{
-		"id":              cred.ID,
-		"credential_type": string(cred.CredentialType),
-		"provider_id":     cred.ProviderID,
-		"auto_refresh":    cred.AutoRefresh,
-		"description":     cred.Description,
-		"tags":            cred.Tags,
-		"created_at":      created,
-		"updated_at":      updated,
-		"use_count":       cred.UseCount,
-		"keys":            keys,
-	})
+	out(credentialDetailProbe(cred))
 }
 
 // ---------------------------------------------------------------------------
@@ -764,6 +740,24 @@ func credentialProbe(cred *credentials.CredentialObject) map[string]any {
 	}
 }
 
+// credentialDetailProbe extends the read-probe shape with the usage/timestamp
+// fields the single-credential cross-read emits. It shares credentialProbe so
+// both outputs normalize provider_id (str | None) identically.
+func credentialDetailProbe(cred *credentials.CredentialObject) map[string]any {
+	detail := credentialProbe(cred)
+	var created, updated any
+	if cred.CreatedAt != nil {
+		created = cred.CreatedAt.UTC().Format(time.RFC3339Nano)
+	}
+	if cred.UpdatedAt != nil {
+		updated = cred.UpdatedAt.UTC().Format(time.RFC3339Nano)
+	}
+	detail["created_at"] = created
+	detail["updated_at"] = updated
+	detail["use_count"] = cred.UseCount
+	return detail
+}
+
 func readCredentialsProbe(h hivehome.Home) []any {
 	keyPath := filepath.Join(h.SecretsDir(), "credential_key")
 	raw, err := os.ReadFile(keyPath)
@@ -1060,6 +1054,51 @@ func cmdSidecarWrite(args []string) {
 	out(map[string]any{"phase": "go-write", "view": cycleView(h), "files": cycleFileHashes(h)})
 }
 
+// scaffold-probe (SC-07): create one colony through the production minimal
+// scaffold writer and report the tree. Python's counterpart uses
+// framework.server.session_manager::_ensure_minimal_colony.
+func cmdScaffoldProbe(args []string) {
+	fs := flag.NewFlagSet("scaffold-probe", flag.ExitOnError)
+	home := fs.String("home", "", "HIVE_HOME root")
+	colony := fs.String("colony", "", "colony id")
+	queen := fs.String("queen", "", "queen name")
+	_ = fs.Parse(args)
+	h := mustHome(*home)
+	fail(server.EnsureMinimalColony(h, *colony, *queen))
+
+	root := h.ColonyDir(*colony)
+	entries := []map[string]any{}
+	fail(filepath.Walk(root, func(path string, info os.FileInfo, walkErr error) error {
+		if walkErr != nil || path == root {
+			return walkErr
+		}
+		rel, err := filepath.Rel(root, path)
+		if err != nil {
+			return err
+		}
+		kind := "file"
+		size := info.Size()
+		if info.IsDir() {
+			kind = "dir"
+			size = 0
+		}
+		entries = append(entries, map[string]any{"path": rel, "kind": kind, "bytes": size})
+		return nil
+	}))
+	extras := []string{}
+	for _, name := range []string{"skills", "runs", "triggers.json"} {
+		if _, err := os.Stat(filepath.Join(root, name)); err == nil {
+			extras = append(extras, name)
+		}
+	}
+	out(map[string]any{
+		"side":                    "go",
+		"colony":                  *colony,
+		"entries":                 entries,
+		"scaffold_extras_present": extras,
+	})
+}
+
 func cmdSidecarRead(args []string) {
 	fs := flag.NewFlagSet("sidecar-read", flag.ExitOnError)
 	home := fs.String("home", "", "HIVE_HOME root")
@@ -1104,6 +1143,8 @@ func main() {
 		cmdSidecarWrite(os.Args[2:])
 	case "sidecar-read":
 		cmdSidecarRead(os.Args[2:])
+	case "scaffold-probe":
+		cmdScaffoldProbe(os.Args[2:])
 	default:
 		fmt.Fprintln(os.Stderr, "unknown subcommand:", os.Args[1])
 		os.Exit(2)

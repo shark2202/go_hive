@@ -1,0 +1,285 @@
+{
+  "sc02": {
+    "byte_identical": 0,
+    "classification": "accepted-text-level",
+    "files": [
+      {
+        "bytes_equal": false,
+        "go_shape": "compact-with-spaces",
+        "path": "colonies/probe_colony/metadata.json",
+        "python_shape": "indented",
+        "structure_equal": true,
+        "timestamp_instant_mismatch": 0,
+        "timestamp_text_only": 0
+      },
+      {
+        "bytes_equal": false,
+        "go_shape": "indented",
+        "path": "credentials/metadata/index.json",
+        "python_shape": "indented",
+        "structure_equal": true,
+        "timestamp_instant_mismatch": 0,
+        "timestamp_text_only": 1
+      },
+      {
+        "bytes_equal": false,
+        "go_shape": "indented",
+        "path": "queens/queen_growth/sessions/session_compat_probe/checkpoints/cp_node_complete_start_20260101T000000.json",
+        "python_shape": "indented",
+        "structure_equal": true,
+        "timestamp_instant_mismatch": 0,
+        "timestamp_text_only": 1
+      },
+      {
+        "bytes_equal": false,
+        "go_shape": "indented",
+        "path": "queens/queen_growth/sessions/session_compat_probe/checkpoints/index.json",
+        "python_shape": "indented",
+        "structure_equal": true,
+        "timestamp_instant_mismatch": 0,
+        "timestamp_text_only": 1
+      },
+      {
+        "bytes_equal": false,
+        "go_shape": "compact",
+        "path": "queens/queen_growth/sessions/session_compat_probe/conversations/cursor.json",
+        "python_shape": "compact-with-spaces",
+        "structure_equal": true,
+        "timestamp_instant_mismatch": 0,
+        "timestamp_text_only": 0
+      },
+      {
+        "bytes_equal": false,
+        "go_shape": "compact",
+        "path": "queens/queen_growth/sessions/session_compat_probe/conversations/meta.json",
+        "python_shape": "compact-with-spaces",
+        "structure_equal": true,
+        "timestamp_instant_mismatch": 0,
+        "timestamp_text_only": 0
+      },
+      {
+        "bytes_equal": false,
+        "go_shape": "compact",
+        "path": "queens/queen_growth/sessions/session_compat_probe/conversations/parts/0000000000.json",
+        "python_shape": "compact-with-spaces",
+        "structure_equal": true,
+        "timestamp_instant_mismatch": 0,
+        "timestamp_text_only": 0
+      },
+      {
+        "bytes_equal": false,
+        "go_shape": "compact",
+        "path": "queens/queen_growth/sessions/session_compat_probe/conversations/parts/0000000001.json",
+        "python_shape": "compact-with-spaces",
+        "structure_equal": true,
+        "timestamp_instant_mismatch": 0,
+        "timestamp_text_only": 0
+      },
+      {
+        "bytes_equal": false,
+        "go_shape": "compact",
+        "path": "queens/queen_growth/sessions/session_compat_probe/conversations/parts/0000000002.json",
+        "python_shape": "compact-with-spaces",
+        "structure_equal": true,
+        "timestamp_instant_mismatch": 0,
+        "timestamp_text_only": 0
+      },
+      {
+        "bytes_equal": false,
+        "go_shape": "indented",
+        "path": "queens/queen_growth/sessions/session_compat_probe/state.json",
+        "python_shape": "indented",
+        "structure_equal": true,
+        "timestamp_instant_mismatch": 0,
+        "timestamp_text_only": 0
+      }
+    ],
+    "files_compared": 10,
+    "key_order_examples": [
+      {
+        "go_first": [
+          "version",
+          "store_path",
+          "generated_at",
+          "credentials"
+        ],
+        "path": "credentials/metadata/index.json",
+        "python_first": [
+          "credentials",
+          "version",
+          "store_path",
+          "generated_at"
+        ]
+      },
+      {
+        "go_first": [
+          "compaction_buffer_ratio",
+          "compaction_buffer_tokens",
+          "compaction_threshold",
+          "compaction_warning_buffer_tokens",
+          "max_context_tokens",
+          "output_keys"
+        ],
+        "path": "queens/queen_growth/sessions/session_compat_probe/conversations/meta.json",
+        "python_first": [
+          "system_prompt",
+          "max_context_tokens",
+          "compaction_threshold",
+          "compaction_buffer_tokens",
+          "compaction_buffer_ratio",
+          "compaction_warning_buffer_tokens"
+        ]
+      },
+      {
+        "go_first": [
+          "content",
+          "is_client_input",
+          "role",
+          "seq"
+        ],
+        "path": "queens/queen_growth/sessions/session_compat_probe/conversations/parts/0000000000.json",
+        "python_first": [
+          "seq",
+          "role",
+          "content",
+          "is_client_input"
+        ]
+      },
+      {
+        "go_first": [
+          "content",
+          "reasoning_content",
+          "role",
+          "seq",
+          "tool_calls"
+        ],
+        "path": "queens/queen_growth/sessions/session_compat_probe/conversations/parts/0000000001.json",
+        "python_first": [
+          "seq",
+          "role",
+          "content",
+          "tool_calls",
+          "reasoning_content"
+        ]
+      },
+      {
+        "go_first": [
+          "content",
+          "is_skill_content",
+          "role",
+          "seq",
+          "spillover_path",
+          "tool_use_id"
+        ],
+        "path": "queens/queen_growth/sessions/session_compat_probe/conversations/parts/0000000002.json",
+        "python_first": [
+          "seq",
+          "role",
+          "content",
+          "tool_use_id",
+          "is_skill_content",
+          "spillover_path"
+        ]
+      }
+    ],
+    "only_go": [],
+    "only_python": [],
+    "parsed_structure_different": 0,
+    "separator_examples": [
+      {
+        "go_bytes": 52,
+        "go_shape": "compact-with-spaces",
+        "path": "colonies/probe_colony/metadata.json",
+        "python_bytes": 58,
+        "python_shape": "indented"
+      },
+      {
+        "go_bytes": 14,
+        "go_shape": "compact",
+        "path": "queens/queen_growth/sessions/session_compat_probe/conversations/cursor.json",
+        "python_bytes": 15,
+        "python_shape": "compact-with-spaces"
+      },
+      {
+        "go_bytes": 216,
+        "go_shape": "compact",
+        "path": "queens/queen_growth/sessions/session_compat_probe/conversations/meta.json",
+        "python_bytes": 229,
+        "python_shape": "compact-with-spaces"
+      },
+      {
+        "go_bytes": 64,
+        "go_shape": "compact",
+        "path": "queens/queen_growth/sessions/session_compat_probe/conversations/parts/0000000000.json",
+        "python_bytes": 71,
+        "python_shape": "compact-with-spaces"
+      },
+      {
+        "go_bytes": 190,
+        "go_shape": "compact",
+        "path": "queens/queen_growth/sessions/session_compat_probe/conversations/parts/0000000001.json",
+        "python_bytes": 207,
+        "python_shape": "compact-with-spaces"
+      },
+      {
+        "go_bytes": 276,
+        "go_shape": "compact",
+        "path": "queens/queen_growth/sessions/session_compat_probe/conversations/parts/0000000002.json",
+        "python_bytes": 287,
+        "python_shape": "compact-with-spaces"
+      }
+    ],
+    "structure_differences": [],
+    "text_different_format_only": 10
+  },
+  "sc03": {
+    "classification": "accepted-text-level",
+    "examples": [
+      {
+        "go": "2026-12-31T00:00:00Z",
+        "path": "credentials/metadata/index.json:$.credentials.demo_oauth.expires_at",
+        "python": "2026-12-31T00:00:00+00:00"
+      },
+      {
+        "go": "2026-01-01T00:00:00Z",
+        "path": "queens/queen_growth/sessions/session_compat_probe/checkpoints/cp_node_complete_start_20260101T000000.json:$.created_at",
+        "python": "2026-01-01T00:00:00+00:00"
+      },
+      {
+        "go": "2026-01-01T00:00:00Z",
+        "path": "queens/queen_growth/sessions/session_compat_probe/checkpoints/index.json:$.checkpoints[0].created_at",
+        "python": "2026-01-01T00:00:00+00:00"
+      }
+    ],
+    "instant_mismatch_examples": [],
+    "timestamp_instant_mismatch_count": 0,
+    "timestamp_text_only_count": 3,
+    "timestamp_wall_clock_count": 5,
+    "wall_clock_examples": [
+      {
+        "delta_seconds": 0.767473,
+        "go": "2026-12-02T17:39:03.764391Z",
+        "path": "credentials/metadata/index.json:$.credentials.demo_api_key.created_at",
+        "python": "2026-12-02T17:39:02.996918+00:00"
+      },
+      {
+        "delta_seconds": 0.767481,
+        "go": "2026-12-02T17:39:03.7644Z",
+        "path": "credentials/metadata/index.json:$.credentials.demo_api_key.updated_at",
+        "python": "2026-12-02T17:39:02.996919+00:00"
+      },
+      {
+        "delta_seconds": 0.770014,
+        "go": "2026-12-02T17:39:03.772468Z",
+        "path": "credentials/metadata/index.json:$.credentials.demo_oauth.created_at",
+        "python": "2026-12-02T17:39:03.002454+00:00"
+      },
+      {
+        "delta_seconds": 0.770018,
+        "go": "2026-12-02T17:39:03.772472Z",
+        "path": "credentials/metadata/index.json:$.credentials.demo_oauth.updated_at",
+        "python": "2026-12-02T17:39:03.002454+00:00"
+      }
+    ]
+  }
+}

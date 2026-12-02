@@ -1,0 +1,35 @@
+{
+  "evidence_dir": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/storage-residual-script-out/sc04",
+  "failures": [],
+  "sections": {
+    "sc04_permissions": {
+      "areas": {
+        "colony dirs + files": 2,
+        "credentials + secrets": 8
+      },
+      "counts": {
+        "go": 36,
+        "mode_equal": 26,
+        "mode_mismatch": 10,
+        "only_go": 0,
+        "only_py": 0,
+        "py": 36
+      },
+      "evidence": "sc04-perms.json",
+      "groups": [
+        {
+          "count": 6,
+          "go_mode": "0600",
+          "py_mode": "0644"
+        },
+        {
+          "count": 4,
+          "go_mode": "0700",
+          "py_mode": "0755"
+        }
+      ]
+    }
+  },
+  "suite": "sc04",
+  "verdict": "PASS"
+}
