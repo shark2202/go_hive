@@ -129,7 +129,13 @@ func (r *ColonyRuntime) forceStopWorker(worker *Worker, timeout time.Duration) {
 		worker.ID,
 		timeout.Seconds(),
 	)
-	if worker.finishOnce(WorkerStopped, WorkerResult{Output: map[string]any{}, Error: &errorText}, nil) {
+	if worker.finishOnce(WorkerStopped, WorkerResult{
+		Output:        map[string]any{},
+		Error:         &errorText,
+		ToolCallsUsed: worker.LoopToolCallsUsed(),
+		BudgetLimited: worker.LoopBudgetLimited(),
+		TokensUsed:    worker.LoopTokensUsed(),
+	}, nil) {
 		r.writeWorkerRunState(worker, string(WorkerStopped))
 	}
 }

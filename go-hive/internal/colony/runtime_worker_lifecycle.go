@@ -112,14 +112,16 @@ func (r *ColonyRuntime) finishWorkerStopped(worker *Worker, summary string) {
 		return
 	}
 	errorText := summary
-	// A21: a stopped worker reports the live tool-call/budget telemetry
+	// A21: a stopped worker reports the live tool-call/budget/token telemetry
 	// upstream's CancelledError branch fills from the loop. Without it a
-	// worker stopped mid-run looked like it never called a tool.
+	// worker stopped mid-run looked like it never called a tool or spent a
+	// token, while result.json and the HTTP worker views reported zero.
 	result := WorkerResult{
 		Output:        map[string]any{},
 		Error:         &errorText,
 		ToolCallsUsed: worker.LoopToolCallsUsed(),
 		BudgetLimited: worker.LoopBudgetLimited(),
+		TokensUsed:    worker.LoopTokensUsed(),
 	}
 	worker.finishOnce(WorkerStopped, result, func() {
 		r.publishStopped(worker, summary)

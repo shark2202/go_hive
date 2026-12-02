@@ -1,6 +1,6 @@
 # go_hive 验收清单矩阵（2026-12-02）
 
-> 参考：Python Hive（`hive 1.0.15`）；目标：go_hive。产品代码点：`5906b9240`；最新全量 CI：**wave-164 rc=0**（7,104 tests）。
+> 参考：Python Hive（`hive 1.0.15`）；目标：go_hive。产品代码点：`747c49171`；最新全量 CI：**wave-165 rc=0**（7,106 tests）。
 > 口径：**只有契约 check + 当前产品代码的真实 E2E 同时通过，才可写“对齐”；登记差异、未验证、外部阻塞都不算 PASS。** 细粒度数据以生成物为准，本文是三张验收清单的汇总入口。
 > 交付进度看板（独立统计）：`acceptance-progress.html`，由 `scripts/gen_acceptance_progress.py` 从本页生成，`--check` 防漂移；JSON 见 `acceptance-progress.json`。
 
@@ -44,7 +44,7 @@
 |---|---|---|---|---|---|
 | B-01 | DM / Queen 对话 | 建会话→发消息→流式回复→历史/统计 | P | api_parity 176/176 + 写矩阵 46/46 + flow PASS；真模型 UI chat/stream/task PASS；stats/SSE 修复；SSE golden 已有界跑 | Go lifecycle 事件登记；stop 尾 1 条 Python-only `loop_state_changed`；SSE keepalive 文本/相位差异已记录 |
 | B-02 | Colony 编排 | 建 colony→绑定 queen→worker 分派→汇报 | P | phase disposition 完成；真模型 UI 从 DM 创建 colony、worker 完成并汇报 PASS | 17 个 phase go_extension；worker 工具目录不齐 |
-| B-03 | Worker 执行 | spawn→工具调用→task/report→回收 | P | C12 worker 模块 ported；G2 worker sidecar 双跑；真模型 worker_1 完成（38539 tokens/真实 report）；HTTP `tokens_used` 修复 `b1e6fa5ea` | 工具目录/凭据门控差异 |
+| B-03 | Worker 执行 | spawn→工具调用→task/report→回收 | P | C12 worker 模块 ported；G2 worker sidecar 双跑；真模型 worker_1 完成（38539 tokens/真实 report）；HTTP `tokens_used` 修复 `b1e6fa5ea`；stop/forced-stop 修复 `747c49171` | 工具目录/凭据门控差异；overseer-stop 合成结果仍可能 0；force-stop 无 result.json by design；历史缺字段保持 null |
 | B-04 | 知识与记忆 | notes 注入→recall→reflection→历史 | P | memory notes/recall 已移植（历史 lane） | 云同步/长尾未验证 |
 | B-05 | 自动化 | triggers/playbooks/timer→执行 | P | pipeline reachability 登记；triggers phase 测试 | phase 可见性差异；全链 E2E 未全覆盖 |
 | B-06 | 工具与 MCP | 搜索工具→MCP server→调用→结果 | P/R | tool/MCP invariants partial；2 条 csv_sql 相关登记 | queen tools 28/28 成员匹配但描述不同；colony tools 52/53；同一 DuckDB 根因 |
@@ -69,7 +69,7 @@
 | S-07 | Config | `contracts/config-keys.json` 137 keys；INV-CONFIG-01 partial | P | 4 go_only MCP、1 unread、1 go_partial |
 | S-08 | Env | `contracts/env-vars.json` 90/127；INV-ENV-01 partial；4 项 machine-checked | P | 4 parse_differs（machine-checked）、6 Python-only、43 literal/go-only；Unicode Nd 数字解析已对齐 |
 | S-09 | Storage | `contracts/storage-fields.json`；G2 recheck | P/A | SC-02/03/04/05/07；SC-06 已闭环（真实 serve API 双跑 34/34）；Windows/Linux 未实机 |
-| S-10 | UI/frontend | frontend/；Orca 真模型 UI E2E 21 screenshots，0 console/5xx/asset failures；1154 requests（45 个 tasks 404 已按 null 处理）；worker tokens 已修 `b1e6fa5ea` | P | 移动端 desktop-first、英文日期 locale、debug log 噪音、404 轮询；未做像素级回归 |
+| S-10 | UI/frontend | frontend/；Orca 真模型 UI E2E 21 screenshots，0 console/5xx/asset failures；1154 requests（45 个 tasks 404 已按 null 处理）；worker tokens 已修 `b1e6fa5ea`/`747c49171` | P | 移动端 desktop-first、英文日期 locale、debug log 噪音、404 轮询；未做像素级回归 |
 | S-11 | Errors/formats | `docs/formats-parity.md`、error shape 契约 | P | 长尾错误文案未全量重放 |
 | S-12 | Auth/credentials | `contracts/*`、G2 credentials；Aden/第三方未验证 | P | 真实 OAuth/provider token 未验证 |
 | S-13 | Assets/release | slot 18；archive verify；release scripts | P | G3 Windows/Actions 阻塞 |
@@ -79,7 +79,7 @@
 
 ## 4. 验收判定
 
-- **不能把“门禁绿”当成“完全一致”**：wave-163 只证明账本/契约/测试自洽；api_parity 为 **176 条探针 / 222 条契约路由（176/176 PASS、flow PASS、契约 GET 91/91、路由覆盖 222 分类）**，且 2 条读取缺口（queen/colony 的 `csv_sql`）已登记；真实模型 UI E2E 已补 chat/stream/task/colony/worker 证据。
+- **不能把“门禁绿”当成“完全一致”**：wave-165 只证明账本/契约/测试自洽；api_parity 为 **176 条探针 / 222 条契约路由（176/176 PASS、flow PASS、契约 GET 91/91、路由覆盖 222 分类）**，且 2 条读取缺口（queen/colony 的 `csv_sql`）已登记；真实模型 UI E2E 已补 chat/stream/task/colony/worker 证据。
 - **不能把“已登记”当成“已对齐”**：4 env parse、4 MCP 配置键、17 phase go_extension、4 lifecycle SSE 事件、5 Go-only 路由都是已登记差异。
 - **不能把 CFG/DFG 当成全库证明**：当前仅 `GET /api/sessions/{id}` 一组有界 Python↔Go 证据（`docs/e2e-assets/cfg-dfg-20261202/REPORT.md`）；全库/过程间/动态派发未证明。
 - **不能把 G2 当成无条件无损**：G2 是 macOS arm64 + 合成 fixture + 假凭据的数据级复验；Windows/Linux、真实第三方 token 未验证。

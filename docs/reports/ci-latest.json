@@ -1,9 +1,9 @@
 {
- "wave": 164,
- "at": "2026-12-03 01:25",
- "head": "d363292bf",
+ "wave": 165,
+ "at": "2026-12-03 01:39",
+ "head": "7fd2b7fc2",
  "ci": 0,
  "qc": -1,
  "publish": 0,
- "note": "full make ci RC=0 on main @d363292bf; 7103 prior + 1 worker tokens regression test (7104); compat 14/14; coverage 141/11; consistency 322/34; API read 176/176, UI real-LLM 21 screenshots; worker tokens_used fix b1e6fa5ea"
+ "note": "full make ci RC=0 on main @7fd2b7fc2; 7104 + 2 stopped/forced-stop worker telemetry tests (7106); compat 14/14; coverage 141/11; consistency 322/34; API read 176/176; UI real-LLM 21 screenshots"
 }
