@@ -7,7 +7,7 @@
 #        [--python-bin <python>] [--hive-bin <hive>] [--go-binary <hive>]
 #        [--rebuild] [--keep]
 #
-# Defaults: work=<mktemp>, out=<worktree>/go_hive/go_hive/docs/e2e-assets/storage-sc06-api
+# Defaults: work=<mktemp>, out=<worktree>/go_hive/docs/e2e-assets/storage-sc06-api
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

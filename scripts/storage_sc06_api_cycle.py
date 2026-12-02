@@ -19,7 +19,7 @@ HTTP API:
      the harness reads the Go-written sidecars through the Python HTTP API,
      then unarchives the task and finalises the title.
 
-Evidence is written under ``docs/e2e-assets/storage-sc06-api/``:
+Evidence is written under ``go_hive/docs/e2e-assets/storage-sc06-api/``:
 
   py-write.json / go-boot.json / go-write.json / py-boot.json / py-final.json
       sidecar inventories (JSON values + sha256 + SQLite schema/rows)
