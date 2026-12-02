@@ -1,0 +1,397 @@
+{
+  "schema": "hive-acceptance-progress/1",
+  "as_of": "2026-12-02",
+  "code_point": "d46930e6c",
+  "source": "go_hive/docs/acceptance-checklists-20261202.md",
+  "status_legend": {
+    "A": "已对齐",
+    "P": "部分",
+    "R": "已登记",
+    "U": "未验证",
+    "B": "阻塞"
+  },
+  "weighting": "A=1.0, P=0.5, R=0.25, U=0, B=0; management-only, not acceptance PASS",
+  "matrices": [
+    {
+      "key": "function",
+      "title": "功能点清单矩阵",
+      "rows": [
+        {
+          "id": "F-01",
+          "label": "会话 REST：create/list/detail/stats/history",
+          "status_raw": "A（主路径）",
+          "status": "A",
+          "next": "无未登记会话端点差异"
+        },
+        {
+          "id": "F-02",
+          "label": "Chat turn / SSE",
+          "status_raw": "P",
+          "status": "P",
+          "next": "Go per-turn lifecycle 扩展已登记（`contracts/event-taxonomy/extensions.json`）"
+        },
+        {
+          "id": "F-03",
+          "label": "Queen profile/overlay/prompt/soul",
+          "status_raw": "A",
+          "status": "A",
+          "next": "无冻结文本差异"
+        },
+        {
+          "id": "F-04",
+          "label": "Colony/worker 装配与生命周期",
+          "status_raw": "P",
+          "status": "P",
+          "next": "17 条 phase `go_extension` 是可见性差异；worker 工具目录仍不齐"
+        },
+        {
+          "id": "F-05",
+          "label": "Tasks / tracker",
+          "status_raw": "P",
+          "status": "P",
+          "next": "P2 tracker/storage 残余；未做全量 API 双跑"
+        },
+        {
+          "id": "F-06",
+          "label": "Memory / notes / recall",
+          "status_raw": "P",
+          "status": "P",
+          "next": "云同步/长尾未验证；90 端点矩阵未覆盖全部 memory 路由"
+        },
+        {
+          "id": "F-07",
+          "label": "Playbooks / triggers",
+          "status_raw": "P",
+          "status": "P",
+          "next": "phase 17 中包含 playbook/trigger 可见性差异"
+        },
+        {
+          "id": "F-08",
+          "label": "Skills 扫描/安装/作用域",
+          "status_raw": "A",
+          "status": "A",
+          "next": "无当前未解释差异"
+        },
+        {
+          "id": "F-09",
+          "label": "Tools / MCP",
+          "status_raw": "P/R",
+          "status": "R",
+          "next": "queen tools schema、colony tools catalog（163 vs 53）仍登记"
+        },
+        {
+          "id": "F-10",
+          "label": "Channels / Queen Mail",
+          "status_raw": "P",
+          "status": "P",
+          "next": "子进程边界、configured-only state；mail MCP 面单独登记"
+        },
+        {
+          "id": "F-11",
+          "label": "Browser Bridge",
+          "status_raw": "P",
+          "status": "P",
+          "next": "行为层非逐字残差（R01–R20 已登记）"
+        },
+        {
+          "id": "F-12",
+          "label": "Credentials / provider",
+          "status_raw": "P",
+          "status": "P",
+          "next": "Aden 云端 token/真实第三方 OAuth 未验证"
+        },
+        {
+          "id": "F-13",
+          "label": "Config / env",
+          "status_raw": "P",
+          "status": "P",
+          "next": "4 env parse、4 MCP Go-only、1 unread、1 go_partial"
+        },
+        {
+          "id": "F-14",
+          "label": "Storage / migration",
+          "status_raw": "A（数据级，macOS）",
+          "status": "A",
+          "next": "SC-02…SC-07；Windows/Linux 未实机"
+        },
+        {
+          "id": "F-15",
+          "label": "CLI",
+          "status_raw": "A",
+          "status": "A",
+          "next": "无当前未解释差异"
+        },
+        {
+          "id": "F-16",
+          "label": "HTTP API 路由面",
+          "status_raw": "P",
+          "status": "P",
+          "next": "HTTP invariant 仍 partial（形状/WS/错误长尾）"
+        },
+        {
+          "id": "F-17",
+          "label": "UI/frontend",
+          "status_raw": "U/P",
+          "status": "U",
+          "next": "未做全量 UI E2E/视觉回归"
+        },
+        {
+          "id": "F-18",
+          "label": "Release / install / upgrade",
+          "status_raw": "P/B",
+          "status": "B",
+          "next": "G3 Windows 实机、Actions release 阻塞"
+        }
+      ],
+      "summary": {
+        "total": 18,
+        "counts": {
+          "A": 5,
+          "P": 10,
+          "R": 1,
+          "U": 1,
+          "B": 1
+        },
+        "strict_pass_pct": 27.8,
+        "weighted_pct": 56.9
+      }
+    },
+    {
+      "key": "business",
+      "title": "业务线清单矩阵",
+      "rows": [
+        {
+          "id": "B-01",
+          "label": "DM / Queen 对话",
+          "status_raw": "P",
+          "status": "P",
+          "next": "Go lifecycle 事件登记；SSE 帧级 golden 未跑"
+        },
+        {
+          "id": "B-02",
+          "label": "Colony 编排",
+          "status_raw": "P",
+          "status": "P",
+          "next": "17 个 phase go_extension；worker 工具目录不齐"
+        },
+        {
+          "id": "B-03",
+          "label": "Worker 执行",
+          "status_raw": "P",
+          "status": "P",
+          "next": "工具目录/凭据门控差异"
+        },
+        {
+          "id": "B-04",
+          "label": "知识与记忆",
+          "status_raw": "P",
+          "status": "P",
+          "next": "云同步/长尾未验证"
+        },
+        {
+          "id": "B-05",
+          "label": "自动化",
+          "status_raw": "P",
+          "status": "P",
+          "next": "phase 可见性差异；全链 E2E 未全覆盖"
+        },
+        {
+          "id": "B-06",
+          "label": "工具与 MCP",
+          "status_raw": "P/R",
+          "status": "R",
+          "next": "queen tools schema、colony tools catalog"
+        },
+        {
+          "id": "B-07",
+          "label": "Channels / Mail",
+          "status_raw": "P",
+          "status": "P",
+          "next": "子进程边界；真实第三方渠道未验证"
+        },
+        {
+          "id": "B-08",
+          "label": "Browser / Desktop",
+          "status_raw": "P",
+          "status": "P",
+          "next": "行为层 R01–R20 残差；真实页面回归未全跑"
+        },
+        {
+          "id": "B-09",
+          "label": "管理与运维",
+          "status_raw": "P",
+          "status": "P",
+          "next": "config MCP Go-only；health 长尾"
+        },
+        {
+          "id": "B-10",
+          "label": "迁移与升级",
+          "status_raw": "A（数据级）",
+          "status": "A",
+          "next": "Windows/Linux、真实凭据未验证"
+        },
+        {
+          "id": "B-11",
+          "label": "安装与发布",
+          "status_raw": "P",
+          "status": "P",
+          "next": "G3 Windows/Actions release 阻塞"
+        }
+      ],
+      "summary": {
+        "total": 11,
+        "counts": {
+          "A": 1,
+          "P": 9,
+          "R": 1,
+          "U": 0,
+          "B": 0
+        },
+        "strict_pass_pct": 9.1,
+        "weighted_pct": 52.3
+      }
+    },
+    {
+      "key": "surface",
+      "title": "产品面清单矩阵",
+      "rows": [
+        {
+          "id": "S-01",
+          "label": "HTTP API",
+          "status_raw": "P",
+          "status": "P",
+          "next": "HTTP invariant partial；5 Go 扩展 + 1 alias 已登记"
+        },
+        {
+          "id": "S-02",
+          "label": "WS/SSE",
+          "status_raw": "P",
+          "status": "P",
+          "next": "4 个 Go lifecycle 扩展已登记；SSE 帧级 golden 未跑"
+        },
+        {
+          "id": "S-03",
+          "label": "CLI",
+          "status_raw": "A",
+          "status": "A",
+          "next": "无当前未解释差异"
+        },
+        {
+          "id": "S-04",
+          "label": "Tool definitions",
+          "status_raw": "P",
+          "status": "P",
+          "next": "2 条 catalog 缺口；desc/schema 长尾"
+        },
+        {
+          "id": "S-05",
+          "label": "Skills",
+          "status_raw": "A",
+          "status": "A",
+          "next": "无当前未解释差异"
+        },
+        {
+          "id": "S-06",
+          "label": "Prompts",
+          "status_raw": "A",
+          "status": "A",
+          "next": "无冻结文本差异"
+        },
+        {
+          "id": "S-07",
+          "label": "Config",
+          "status_raw": "P",
+          "status": "P",
+          "next": "4 go_only MCP、1 unread、1 go_partial"
+        },
+        {
+          "id": "S-08",
+          "label": "Env",
+          "status_raw": "P",
+          "status": "P",
+          "next": "4 parse_differs、6 Python-only、43 literal/go-only"
+        },
+        {
+          "id": "S-09",
+          "label": "Storage",
+          "status_raw": "P/A",
+          "status": "P",
+          "next": "SC-02…SC-07；Windows/Linux 未实机"
+        },
+        {
+          "id": "S-10",
+          "label": "UI/frontend",
+          "status_raw": "U/P",
+          "status": "U",
+          "next": "未做全量 UI E2E/视觉回归"
+        },
+        {
+          "id": "S-11",
+          "label": "Errors/formats",
+          "status_raw": "P",
+          "status": "P",
+          "next": "长尾错误文案未全量重放"
+        },
+        {
+          "id": "S-12",
+          "label": "Auth/credentials",
+          "status_raw": "P",
+          "status": "P",
+          "next": "真实 OAuth/provider token 未验证"
+        },
+        {
+          "id": "S-13",
+          "label": "Assets/release",
+          "status_raw": "P",
+          "status": "P",
+          "next": "G3 Windows/Actions 阻塞"
+        },
+        {
+          "id": "S-14",
+          "label": "MCP",
+          "status_raw": "P/R",
+          "status": "R",
+          "next": "真实第三方 MCP server 未全面验证"
+        },
+        {
+          "id": "S-15",
+          "label": "Observability/logging",
+          "status_raw": "P",
+          "status": "P",
+          "next": "未做全量日志/指标双跑"
+        },
+        {
+          "id": "S-16",
+          "label": "文档/账本",
+          "status_raw": "A（账本自洽）",
+          "status": "A",
+          "next": "文档不等于实现；见各面证据"
+        }
+      ],
+      "summary": {
+        "total": 16,
+        "counts": {
+          "A": 4,
+          "P": 10,
+          "R": 1,
+          "U": 1,
+          "B": 0
+        },
+        "strict_pass_pct": 25.0,
+        "weighted_pct": 57.8
+      }
+    }
+  ],
+  "overall": {
+    "total": 45,
+    "counts": {
+      "A": 10,
+      "P": 29,
+      "R": 3,
+      "U": 2,
+      "B": 1
+    },
+    "strict_pass_pct": 22.2,
+    "weighted_pct": 56.1
+  }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>go_hive 验收清单交付进度</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--blue:#58a6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:40px 24px 80px}header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}
+.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:32px;margin:9px 0;letter-spacing:-.02em}h1 span{color:var(--accent)}p{color:#c6d2df;margin:8px 0}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin-top:12px}.meta b{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--accent)}.card .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.card .v{font-size:26px;font-weight:800;margin-top:5px;color:var(--ok)}.card.total{border-color:#3b4b60}.card .d{color:var(--muted);font-size:11.5px;margin-top:4px}
+section{margin:34px 0}h2{font-size:21px;margin:0 0 8px}.sub{font-size:12.5px;color:var(--muted);font-weight:400;margin-left:10px}
+.counts{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}.pill{padding:2px 8px;border-radius:999px;font-size:11.5px;border:1px solid}.pill.a{color:var(--ok);border-color:#1f6f3a}.pill.p{color:var(--warn);border-color:#6b4c12}.pill.r{color:var(--blue);border-color:#1f4f7a}.pill.u{color:var(--muted);border-color:#3b4b60}.pill.b{color:var(--bad);border-color:#7a2020}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:#0d141d;position:sticky;top:0}
+td code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#d7e3f0}.raw{color:var(--muted);font-size:11px;margin-top:3px}
+.chip{display:inline-block;width:18px;text-align:center;border-radius:5px;padding:1px 4px;font-weight:800;font-size:11px}.chip.a{background:#12351f;color:var(--ok)}.chip.p{background:#3b2b0d;color:var(--warn)}.chip.r{background:#102b45;color:var(--blue)}.chip.u{background:#1b2431;color:var(--muted)}.chip.b{background:#3b1515;color:var(--bad)}
+.note{background:#15203a;border-left:3px solid var(--warn);padding:12px 14px;border-radius:6px;margin:14px 0;color:#c6d2df;font-size:12.5px}
+footer{color:var(--muted);font-size:11.5px;border-top:1px solid var(--line);padding-top:18px;margin-top:36px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:1fr}.wrap{padding:28px 14px 60px}h1{font-size:25px}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">GO_HIVE · ACCEPTANCE DELIVERY</div><h1>验收清单<span>交付进度</span></h1>
+<p>三张独立矩阵：功能点、业务线、产品面。状态来自验收清单；本页只统计交付进度，不替代证据，不把“已登记”算作 PASS。</p>
+<div class="meta"><span>截至 <b>2026-12-02</b></span><span>产品代码点 <b><code>d46930e6c</code></b></span><span>来源 <a href="acceptance-checklists-20261202.md"><b>acceptance-checklists-20261202.md</b></a></span></div></header>
+<div class="grid"><a class="card" href="#function"><div class="k">功能点清单矩阵</div><div class="v">27.8%</div><div class="d">严格对齐 5/18 · 加权 56.9%</div></a><a class="card" href="#business"><div class="k">业务线清单矩阵</div><div class="v">9.1%</div><div class="d">严格对齐 1/11 · 加权 52.3%</div></a><a class="card" href="#surface"><div class="k">产品面清单矩阵</div><div class="v">25.0%</div><div class="d">严格对齐 4/16 · 加权 57.8%</div></a><div class="card total"><div class="k">三张矩阵合计</div><div class="v">22.2%</div><div class="d">A 10 / P 29 / R 3 / U 2 / B 1 · 加权 56.1%</div></div></div>
+<div class="note"><b>口径：</b>严格对齐率 = A / 总数；加权进度 = (A×1.0 + P×0.5 + R×0.25) / 总数，仅供管理排序。R（已登记）、U（未验证）、B（阻塞）都不算完成；门禁绿也不等于行为等价。</div>
+<section id="function"><h2>功能点清单矩阵<span class="sub">严格对齐 5/18 · 加权 56.9%</span></h2><div class="counts"><span class="pill a">A 已对齐 5</span><span class="pill p">P 部分 10</span><span class="pill r">R 已登记 1</span><span class="pill u">U 未验证 1</span><span class="pill b">B 阻塞 1</span></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>条目</th><th>状态</th><th>下一步 / 剩余</th></tr></thead><tbody><tr><td><code>F-01</code></td><td>会话 REST：create/list/detail/stats/history</td><td><span class="chip a">A</span><div class="raw">A（主路径）</div></td><td>无未登记会话端点差异</td></tr>
+<tr><td><code>F-02</code></td><td>Chat turn / SSE</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>Go per-turn lifecycle 扩展已登记（`contracts/event-taxonomy/extensions.json`）</td></tr>
+<tr><td><code>F-03</code></td><td>Queen profile/overlay/prompt/soul</td><td><span class="chip a">A</span><div class="raw">A</div></td><td>无冻结文本差异</td></tr>
+<tr><td><code>F-04</code></td><td>Colony/worker 装配与生命周期</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>17 条 phase `go_extension` 是可见性差异；worker 工具目录仍不齐</td></tr>
+<tr><td><code>F-05</code></td><td>Tasks / tracker</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>P2 tracker/storage 残余；未做全量 API 双跑</td></tr>
+<tr><td><code>F-06</code></td><td>Memory / notes / recall</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>云同步/长尾未验证；90 端点矩阵未覆盖全部 memory 路由</td></tr>
+<tr><td><code>F-07</code></td><td>Playbooks / triggers</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>phase 17 中包含 playbook/trigger 可见性差异</td></tr>
+<tr><td><code>F-08</code></td><td>Skills 扫描/安装/作用域</td><td><span class="chip a">A</span><div class="raw">A</div></td><td>无当前未解释差异</td></tr>
+<tr><td><code>F-09</code></td><td>Tools / MCP</td><td><span class="chip r">R</span><div class="raw">P/R</div></td><td>queen tools schema、colony tools catalog（163 vs 53）仍登记</td></tr>
+<tr><td><code>F-10</code></td><td>Channels / Queen Mail</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>子进程边界、configured-only state；mail MCP 面单独登记</td></tr>
+<tr><td><code>F-11</code></td><td>Browser Bridge</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>行为层非逐字残差（R01–R20 已登记）</td></tr>
+<tr><td><code>F-12</code></td><td>Credentials / provider</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>Aden 云端 token/真实第三方 OAuth 未验证</td></tr>
+<tr><td><code>F-13</code></td><td>Config / env</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>4 env parse、4 MCP Go-only、1 unread、1 go_partial</td></tr>
+<tr><td><code>F-14</code></td><td>Storage / migration</td><td><span class="chip a">A</span><div class="raw">A（数据级，macOS）</div></td><td>SC-02…SC-07；Windows/Linux 未实机</td></tr>
+<tr><td><code>F-15</code></td><td>CLI</td><td><span class="chip a">A</span><div class="raw">A</div></td><td>无当前未解释差异</td></tr>
+<tr><td><code>F-16</code></td><td>HTTP API 路由面</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>HTTP invariant 仍 partial（形状/WS/错误长尾）</td></tr>
+<tr><td><code>F-17</code></td><td>UI/frontend</td><td><span class="chip u">U</span><div class="raw">U/P</div></td><td>未做全量 UI E2E/视觉回归</td></tr>
+<tr><td><code>F-18</code></td><td>Release / install / upgrade</td><td><span class="chip b">B</span><div class="raw">P/B</div></td><td>G3 Windows 实机、Actions release 阻塞</td></tr></tbody></table></div></section><section id="business"><h2>业务线清单矩阵<span class="sub">严格对齐 1/11 · 加权 52.3%</span></h2><div class="counts"><span class="pill a">A 已对齐 1</span><span class="pill p">P 部分 9</span><span class="pill r">R 已登记 1</span><span class="pill u">U 未验证 0</span><span class="pill b">B 阻塞 0</span></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>条目</th><th>状态</th><th>下一步 / 剩余</th></tr></thead><tbody><tr><td><code>B-01</code></td><td>DM / Queen 对话</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>Go lifecycle 事件登记；SSE 帧级 golden 未跑</td></tr>
+<tr><td><code>B-02</code></td><td>Colony 编排</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>17 个 phase go_extension；worker 工具目录不齐</td></tr>
+<tr><td><code>B-03</code></td><td>Worker 执行</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>工具目录/凭据门控差异</td></tr>
+<tr><td><code>B-04</code></td><td>知识与记忆</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>云同步/长尾未验证</td></tr>
+<tr><td><code>B-05</code></td><td>自动化</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>phase 可见性差异；全链 E2E 未全覆盖</td></tr>
+<tr><td><code>B-06</code></td><td>工具与 MCP</td><td><span class="chip r">R</span><div class="raw">P/R</div></td><td>queen tools schema、colony tools catalog</td></tr>
+<tr><td><code>B-07</code></td><td>Channels / Mail</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>子进程边界；真实第三方渠道未验证</td></tr>
+<tr><td><code>B-08</code></td><td>Browser / Desktop</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>行为层 R01–R20 残差；真实页面回归未全跑</td></tr>
+<tr><td><code>B-09</code></td><td>管理与运维</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>config MCP Go-only；health 长尾</td></tr>
+<tr><td><code>B-10</code></td><td>迁移与升级</td><td><span class="chip a">A</span><div class="raw">A（数据级）</div></td><td>Windows/Linux、真实凭据未验证</td></tr>
+<tr><td><code>B-11</code></td><td>安装与发布</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>G3 Windows/Actions release 阻塞</td></tr></tbody></table></div></section><section id="surface"><h2>产品面清单矩阵<span class="sub">严格对齐 4/16 · 加权 57.8%</span></h2><div class="counts"><span class="pill a">A 已对齐 4</span><span class="pill p">P 部分 10</span><span class="pill r">R 已登记 1</span><span class="pill u">U 未验证 1</span><span class="pill b">B 阻塞 0</span></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>条目</th><th>状态</th><th>下一步 / 剩余</th></tr></thead><tbody><tr><td><code>S-01</code></td><td>HTTP API</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>HTTP invariant partial；5 Go 扩展 + 1 alias 已登记</td></tr>
+<tr><td><code>S-02</code></td><td>WS/SSE</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>4 个 Go lifecycle 扩展已登记；SSE 帧级 golden 未跑</td></tr>
+<tr><td><code>S-03</code></td><td>CLI</td><td><span class="chip a">A</span><div class="raw">A</div></td><td>无当前未解释差异</td></tr>
+<tr><td><code>S-04</code></td><td>Tool definitions</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>2 条 catalog 缺口；desc/schema 长尾</td></tr>
+<tr><td><code>S-05</code></td><td>Skills</td><td><span class="chip a">A</span><div class="raw">A</div></td><td>无当前未解释差异</td></tr>
+<tr><td><code>S-06</code></td><td>Prompts</td><td><span class="chip a">A</span><div class="raw">A</div></td><td>无冻结文本差异</td></tr>
+<tr><td><code>S-07</code></td><td>Config</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>4 go_only MCP、1 unread、1 go_partial</td></tr>
+<tr><td><code>S-08</code></td><td>Env</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>4 parse_differs、6 Python-only、43 literal/go-only</td></tr>
+<tr><td><code>S-09</code></td><td>Storage</td><td><span class="chip p">P</span><div class="raw">P/A</div></td><td>SC-02…SC-07；Windows/Linux 未实机</td></tr>
+<tr><td><code>S-10</code></td><td>UI/frontend</td><td><span class="chip u">U</span><div class="raw">U/P</div></td><td>未做全量 UI E2E/视觉回归</td></tr>
+<tr><td><code>S-11</code></td><td>Errors/formats</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>长尾错误文案未全量重放</td></tr>
+<tr><td><code>S-12</code></td><td>Auth/credentials</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>真实 OAuth/provider token 未验证</td></tr>
+<tr><td><code>S-13</code></td><td>Assets/release</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>G3 Windows/Actions 阻塞</td></tr>
+<tr><td><code>S-14</code></td><td>MCP</td><td><span class="chip r">R</span><div class="raw">P/R</div></td><td>真实第三方 MCP server 未全面验证</td></tr>
+<tr><td><code>S-15</code></td><td>Observability/logging</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>未做全量日志/指标双跑</td></tr>
+<tr><td><code>S-16</code></td><td>文档/账本</td><td><span class="chip a">A</span><div class="raw">A（账本自洽）</div></td><td>文档不等于实现；见各面证据</td></tr></tbody></table></div></section>
+<footer>生成器：<code>go_hive/scripts/gen_acceptance_progress.py</code> · <code>--check</code> 防漂移 · 这是交付进度板，不是验收结论。</footer>
+</div></body></html>

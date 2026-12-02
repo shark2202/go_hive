@@ -2,6 +2,7 @@
 
 > 参考：Python Hive（`hive 1.0.15`）；目标：go_hive。产品代码点：`d46930e6c`；最新全量 CI：**wave-156 rc=0**（7,082 tests）。
 > 口径：**只有契约 check + 当前产品代码的真实 E2E 同时通过，才可写“对齐”；登记差异、未验证、外部阻塞都不算 PASS。** 细粒度数据以生成物为准，本文是三张验收清单的汇总入口。
+> 交付进度看板（独立统计）：`acceptance-progress.html`，由 `scripts/gen_acceptance_progress.py` 从本页生成，`--check` 防漂移；JSON 见 `acceptance-progress.json`。
 
 状态码：
 - **A（已对齐）**：当前契约与实测均通过，无未解释差异。
