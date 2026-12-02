@@ -34,7 +34,7 @@
 | P3-CFG | CFG/DFG | `contracts/` 无图产物、无判定标准；架构图仅 Go 单侧。 |
 | P3-BEHAV | 行为等价 | `api_parity` 仅 18/222 端点；SSE 帧级 golden 未跑；P0 34 条差分用例多未执行 unit/e2e；一致性矩阵 behavior 轴不重放执行。 |
 | P3-INTEG | 集成面 | 91 个第三方集成无凭据；真实第三方 MCP server 未全面验证。 |
-| P3-MIGRATE | 迁移范围 | G2 代码点 `42f2b932`（11-23）；11-30 lane 树复跑 v1/v2/rollback；当前 HEAD 未正式 G2 再验收；fake fixture 凭据；Windows 未实机。 |
+| P3-MIGRATE | 迁移范围 | G2 代码点 `42f2b932`（11-23）；11-30 lane 树复跑 v1/v2/rollback；**2026-12-02 在 `c46f5ebe8` 复跑 v1/v2 + rollback/upgrade：home-e2e GREEN（50/99，semantic 0），D0/DU 与 11-23 验收计数一致，archive 13/13；当前产品代码与 c46f 相同**；fake fixture 凭据；Windows/Linux 未实机。 |
 | P3-G3 | G3 外部 | `windows-real`、`actions-release` 未完成（截止 2026-12-18，只提前不延后）。 |
 
 ## 判定口径

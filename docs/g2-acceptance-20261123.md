@@ -1,5 +1,7 @@
 # G2 验收复核：HEAD 42f2b932（2026-11-23）
 
+> 2026-12-02 再复核：在 `c46f5ebe8` 重跑 v1/v2 与非破坏 rollback/upgrade，home-e2e GREEN、archive 13/13；当前产品代码与 `c46f5ebe8` 相同。证据：`go_hive/docs/e2e-assets/g2-recheck-20261202/REPORT.md`。G2 维持 accepted；Windows/Linux 实机与真实第三方凭据仍未验证。
+
 > 范围：在当前 main（`42f2b932`）重新复核 G2 无损替换，并关闭 P0-G2-1 的文档状态。
 > 工作树：`/Users/mac/hive/.wt/w91-g2-acceptance`（分支 `w91/g2-acceptance`）。
 > 本文只记录本次实测；旧报告（`docs/g2-lossless-migration.md`、`go_hive/docs/upgrade-and-rollback.md`）保留其原始日期与数字。

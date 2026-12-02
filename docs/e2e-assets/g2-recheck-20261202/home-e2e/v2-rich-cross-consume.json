@@ -1,0 +1,10 @@
+{
+  "changed": [],
+  "clean": true,
+  "explanation": "A Go migrate pass over a Python-migrated home must not rewrite any file.",
+  "files_after": 99,
+  "files_before": 99,
+  "label": "v2-rich",
+  "only_after": [],
+  "only_before": []
+}

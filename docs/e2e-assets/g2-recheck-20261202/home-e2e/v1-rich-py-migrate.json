@@ -1,0 +1,14 @@
+{
+  "home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v1-rich-py",
+  "needs_v2": true,
+  "needs_v3": false,
+  "needs_colony_sessions": false,
+  "tracker_dbs_ensured": [
+    "colonies/.migrations/tracker/tracker.db",
+    "colonies/legacy_colony/tracker/tracker.db",
+    "colonies/ops_colony/tracker/tracker.db"
+  ],
+  "post_needs_v2": false,
+  "post_needs_v3": false,
+  "post_needs_colony_sessions": false
+}

@@ -1,0 +1,27 @@
+2026-12-02 09:25:54 [32m[INFO    ][0m ADEN_API_KEY not set, using local-only credential storage
+2026-12-02 09:25:54 [32m[INFO    ][0m migrate_v2: starting ~/.hive structure migration
+2026-12-02 09:25:54 [32m[INFO    ][0m migrate_v2: moved 2 queen session(s) to new path
+2026-12-02 09:25:54 [32m[INFO    ][0m migrate_v2: merged 1 memory file(s) into global/
+2026-12-02 09:25:54 [32m[INFO    ][0m migrate_v2: removed old ~/.hive/queen/ directory
+2026-12-02 09:25:54 [32m[INFO    ][0m migrate_v2: migration complete
+2026-12-02 09:25:54 [32m[INFO    ][0m migrate_colony_sessions: scanning for stray sessions
+2026-12-02 09:25:54 [32m[INFO    ][0m migrate_colony_sessions: nothing to migrate
+2026-12-02 09:25:54 [32m[INFO    ][0m tracker_db: initialized schema v3 at /Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v1-rich-serve-cwd/colonies/.migrations/tracker/tracker.db
+2026-12-02 09:25:54 [32m[INFO    ][0m tracker_db: ensured 1 colony tracker DB(s) at startup
+2026-12-02 09:25:54 [32m[INFO    ][0m Parent watchdog armed for PID 61467
+2026-12-02 09:25:54 [32m[INFO    ][0m resource sampler started
+2026-12-02 09:25:54 [32m[INFO    ][0m streamtoken_refresh: disabled (no HIVE_CLOUD_BASE — runtime not in cloud mode)
+2026-12-02 09:25:54 [32m[INFO    ][0m [sentinel] manager starting (0 open escalations)
+
+Hive API server running on http://127.0.0.1:50483
+Health:     http://127.0.0.1:50483/api/health
+Sessions:   0 colony, 0 queen-only
+
+Press Ctrl+C to stop
+2026-12-02 09:25:54 [32m[INFO    ][0m [access] GET /api/health -> 200 (0ms)
+
+Received SIGTERM, shutting down gracefully… (press Ctrl+C again to force quit)
+2026-12-02 09:25:54 [32m[INFO    ][0m All sessions stopped
+2026-12-02 09:25:54 [32m[INFO    ][0m All sessions stopped
+2026-12-02 09:25:54 [32m[INFO    ][0m gcu bridge mode: client (RemoteBridge → bridge_host process)
+2026-12-02 09:25:54 [32m[INFO    ][0m Cleaning up 0 pooled MCP connections

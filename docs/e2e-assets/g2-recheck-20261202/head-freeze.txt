@@ -1,0 +1,9 @@
+date: 2026-12-02T01:25:31Z
+head: c46f5ebe8c18b70a3b66eac389d3e764509db2c5
+branch: lane/g2-recheck
+worktree: /Users/mac/hive/.wt/lane-g2-recheck
+status_porcelain_before:
+?? go_hive/docs/e2e-assets/g2-recheck-20261202/
+go: go version go1.26.11 darwin/arm64
+python: Python 3.11.16
+venv: /Users/mac/hive/.venv

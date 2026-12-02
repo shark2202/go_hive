@@ -1,0 +1,401 @@
+{
+  "files": {
+    ".migrated-v2": {
+      "sha256": "4355a46b19d348dc",
+      "size": 2
+    },
+    ".migrated-v3": {
+      "sha256": "4355a46b19d348dc",
+      "size": 2
+    },
+    "colonies/.migrations/colony_sessions_v1": {
+      "sha256": "4355a46b19d348dc",
+      "size": 2
+    },
+    "colonies/.migrations/tracker/tracker.db": {
+      "sha256": "6a55d5c0cbede9c6",
+      "size": 28672
+    },
+    "colonies/alpha/colony.db": {
+      "sha256": "919350b67ea193ff",
+      "size": 12288
+    },
+    "colonies/alpha/metadata.json": {
+      "sha256": "2c4e17d186969b45",
+      "size": 271
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260201_000003_ccc33333/conversations/cursor.json": {
+      "sha256": "8d1ac3253668710e",
+      "size": 19
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260201_000003_ccc33333/conversations/meta.json": {
+      "sha256": "7cf3fb03219afc57",
+      "size": 239
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260201_000003_ccc33333/conversations/parts/0000000000.json": {
+      "sha256": "0e039726e811c77a",
+      "size": 134
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260201_000003_ccc33333/conversations/parts/0000000001.json": {
+      "sha256": "4f51cc19d717c931",
+      "size": 117
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260201_000003_ccc33333/meta.json": {
+      "sha256": "2e58e8acee2a458d",
+      "size": 338
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260201_000003_ccc33333/state.json": {
+      "sha256": "c1f9774cd6364039",
+      "size": 1513
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260201_000003_ccc33333/summary.json": {
+      "sha256": "395aff1017d34e2d",
+      "size": 142
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260202_000001_hhh88888/conversations/cursor.json": {
+      "sha256": "8d1ac3253668710e",
+      "size": 19
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260202_000001_hhh88888/conversations/meta.json": {
+      "sha256": "7cf3fb03219afc57",
+      "size": 239
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260202_000001_hhh88888/conversations/parts/0000000000.json": {
+      "sha256": "051aabbc3cde0209",
+      "size": 125
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260202_000001_hhh88888/conversations/parts/0000000001.json": {
+      "sha256": "ddc7b4b765751aaf",
+      "size": 84
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260202_000001_hhh88888/meta.json": {
+      "sha256": "284370cc08389b03",
+      "size": 336
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260202_000001_hhh88888/state.json": {
+      "sha256": "6be14730ca1ebf35",
+      "size": 1515
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260202_000001_hhh88888/summary.json": {
+      "sha256": "2b83d32484b01fe7",
+      "size": 109
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260202_000010_fff66666/conversations/cursor.json": {
+      "sha256": "60317667196e17e5",
+      "size": 19
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260202_000010_fff66666/conversations/meta.json": {
+      "sha256": "7cf3fb03219afc57",
+      "size": 239
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260202_000010_fff66666/conversations/parts/0000000000.json": {
+      "sha256": "1028f9119e26a455",
+      "size": 117
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260202_000010_fff66666/events.jsonl": {
+      "sha256": "3fa846b8793a8caa",
+      "size": 41
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260202_000010_fff66666/meta.json": {
+      "sha256": "a3c9c7bc958cc774",
+      "size": 336
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260202_000010_fff66666/summary.json": {
+      "sha256": "d960e873a6e3172d",
+      "size": 104
+    },
+    "colonies/alpha/seed_conversation/cursor.json": {
+      "sha256": "8d1ac3253668710e",
+      "size": 19
+    },
+    "colonies/alpha/seed_conversation/meta.json": {
+      "sha256": "f7fc90b487d18d61",
+      "size": 70
+    },
+    "colonies/alpha/seed_conversation/parts/0000000000.json": {
+      "sha256": "b9386fe93e51b0d9",
+      "size": 106
+    },
+    "colonies/alpha/seed_conversation/parts/0000000001.json": {
+      "sha256": "48a4f227fcc26e1c",
+      "size": 72
+    },
+    "colonies/alpha/skills/briefing/SKILL.md": {
+      "sha256": "7b596cc6757409f6",
+      "size": 124
+    },
+    "colonies/alpha/skills/house-style/SKILL.md": {
+      "sha256": "4704595d53111a56",
+      "size": 105
+    },
+    "colonies/alpha/tools.json": {
+      "sha256": "688e1f5b74fd9231",
+      "size": 108
+    },
+    "colonies/alpha/tracker/tracker.db": {
+      "sha256": "372481070f41320a",
+      "size": 49152
+    },
+    "colonies/alpha/triggers.json": {
+      "sha256": "c4143fc8310f27f6",
+      "size": 566
+    },
+    "colonies/alpha/worker.json": {
+      "sha256": "4d58e65111a40141",
+      "size": 601
+    },
+    "colonies/alpha/workers/scout/sessions/session_20260201_000005_eee55555/state.json": {
+      "sha256": "046365068ce58bcf",
+      "size": 1536
+    },
+    "colonies/alpha/workers/scout/worker.json": {
+      "sha256": "6bb759f806ed4696",
+      "size": 153
+    },
+    "colonies/alpha/workers/scout/workspace/runs.jsonl": {
+      "sha256": "3f060b6d497673a4",
+      "size": 88
+    },
+    "colonies/beta/metadata.json": {
+      "sha256": "b463eb81e788ab15",
+      "size": 79
+    },
+    "colonies/beta/queens/queen_ops/sessions/session_20260203_000001_ggg77777/conversations/cursor.json": {
+      "sha256": "8d1ac3253668710e",
+      "size": 19
+    },
+    "colonies/beta/queens/queen_ops/sessions/session_20260203_000001_ggg77777/conversations/meta.json": {
+      "sha256": "7cf3fb03219afc57",
+      "size": 239
+    },
+    "colonies/beta/queens/queen_ops/sessions/session_20260203_000001_ggg77777/conversations/parts/0000000000.json": {
+      "sha256": "14d3508a0c8744bd",
+      "size": 124
+    },
+    "colonies/beta/queens/queen_ops/sessions/session_20260203_000001_ggg77777/conversations/parts/0000000001.json": {
+      "sha256": "be4c1bbc6318d69c",
+      "size": 97
+    },
+    "colonies/beta/queens/queen_ops/sessions/session_20260203_000001_ggg77777/meta.json": {
+      "sha256": "434f9120082c02cc",
+      "size": 171
+    },
+    "colonies/beta/queens/queen_ops/sessions/session_20260203_000001_ggg77777/state.json": {
+      "sha256": "93f5ec49b3668709",
+      "size": 1512
+    },
+    "colonies/beta/queens/queen_ops/sessions/session_20260203_000001_ggg77777/summary.json": {
+      "sha256": "eea12726696def91",
+      "size": 122
+    },
+    "colonies/beta/tracker/tracker.db": {
+      "sha256": "42eec506029b733e",
+      "size": 36864
+    },
+    "configuration.json": {
+      "sha256": "ac81cca5f7fa4b18",
+      "size": 87
+    },
+    "credentials/credentials/demo_api_key.enc": {
+      "sha256": "22caab83c4cc2c57",
+      "size": 652
+    },
+    "credentials/credentials/demo_oauth.enc": {
+      "sha256": "0e56e727f4772f9f",
+      "size": 1164
+    },
+    "credentials/metadata/index.json": {
+      "sha256": "72fb1668e430f898",
+      "size": 1144
+    },
+    "mcp_registry/installed.json": {
+      "sha256": "d08a0fd1034daf48",
+      "size": 140
+    },
+    "memories/agents/queens/queen_growth/preferences.md": {
+      "sha256": "7e7d838894930954",
+      "size": 43
+    },
+    "memories/agents/queens/queen_growth/profile.md": {
+      "sha256": "e1de7fb3e9d4c127",
+      "size": 54
+    },
+    "memories/agents/scout/notes.md": {
+      "sha256": "0fe94f33df626baa",
+      "size": 52
+    },
+    "memories/colonies/alpha/context.md": {
+      "sha256": "d1c7ab83c854f5c2",
+      "size": 43
+    },
+    "memories/global/global.md": {
+      "sha256": "6658b428e662f038",
+      "size": 67
+    },
+    "memories/global/work.md": {
+      "sha256": "f82f5f7acee63266",
+      "size": 82
+    },
+    "queens/queen_growth/profile.yaml": {
+      "sha256": "01a238177a650897",
+      "size": 46
+    },
+    "queens/queen_growth/sessions/session_20260201_000001_aaa11111/artifacts/leads.json": {
+      "sha256": "0c5161e860457c08",
+      "size": 125
+    },
+    "queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/cursor.json": {
+      "sha256": "842001cd4a7fd644",
+      "size": 19
+    },
+    "queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/meta.json": {
+      "sha256": "7cf3fb03219afc57",
+      "size": 239
+    },
+    "queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/parts/0000000000.json": {
+      "sha256": "f18aa7a74c1cfe1e",
+      "size": 133
+    },
+    "queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/parts/0000000001.json": {
+      "sha256": "a853cd47937b06a0",
+      "size": 353
+    },
+    "queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/parts/0000000002.json": {
+      "sha256": "3891f128cdaddd63",
+      "size": 515
+    },
+    "queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/parts/0000000003.json": {
+      "sha256": "17b4ceed4ca85093",
+      "size": 125
+    },
+    "queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/parts/0000000004.json": {
+      "sha256": "3f57093c7225e8f6",
+      "size": 124
+    },
+    "queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/parts/0000000005.json": {
+      "sha256": "403c77565549abb1",
+      "size": 129
+    },
+    "queens/queen_growth/sessions/session_20260201_000001_aaa11111/events.jsonl": {
+      "sha256": "0bd3fea1be270cb7",
+      "size": 143
+    },
+    "queens/queen_growth/sessions/session_20260201_000001_aaa11111/meta.json": {
+      "sha256": "fc5219828d81f4c2",
+      "size": 227
+    },
+    "queens/queen_growth/sessions/session_20260201_000001_aaa11111/state.json": {
+      "sha256": "152e29fe86241960",
+      "size": 1515
+    },
+    "queens/queen_growth/sessions/session_20260201_000001_aaa11111/summary.json": {
+      "sha256": "de5ae4c937738040",
+      "size": 154
+    },
+    "queens/queen_growth/sessions/session_20260201_000001_aaa11111/tasks.json": {
+      "sha256": "861acda0c85394f8",
+      "size": 977
+    },
+    "queens/queen_growth/sessions/session_20260201_000002_bbb22222/conversations/cursor.json": {
+      "sha256": "8d1ac3253668710e",
+      "size": 19
+    },
+    "queens/queen_growth/sessions/session_20260201_000002_bbb22222/conversations/meta.json": {
+      "sha256": "7cf3fb03219afc57",
+      "size": 239
+    },
+    "queens/queen_growth/sessions/session_20260201_000002_bbb22222/conversations/parts/0000000000.json": {
+      "sha256": "3fdf23781edbc001",
+      "size": 127
+    },
+    "queens/queen_growth/sessions/session_20260201_000002_bbb22222/conversations/parts/0000000001.json": {
+      "sha256": "29846f66bf000a87",
+      "size": 123
+    },
+    "queens/queen_growth/sessions/session_20260201_000002_bbb22222/meta.json": {
+      "sha256": "cd4d420cdc39ea28",
+      "size": 174
+    },
+    "queens/queen_growth/sessions/session_20260201_000002_bbb22222/state.json": {
+      "sha256": "d4aa35208a0317b5",
+      "size": 1542
+    },
+    "queens/queen_growth/sessions/session_20260201_000002_bbb22222/summary.json": {
+      "sha256": "ab97c34a42a31313",
+      "size": 148
+    },
+    "queens/queen_growth/skills/briefing/SKILL.md": {
+      "sha256": "f5f66341edbb641d",
+      "size": 103
+    },
+    "queens/queen_growth/skills/pipeline-review/SKILL.md": {
+      "sha256": "7583f5abd228bff1",
+      "size": 136
+    },
+    "queens/queen_growth/skills_overrides.json": {
+      "sha256": "a25d94523daf4b5b",
+      "size": 92
+    },
+    "queens/queen_growth/tools.json": {
+      "sha256": "688e1f5b74fd9231",
+      "size": 108
+    },
+    "queens/queen_ops/profile.yaml": {
+      "sha256": "696d521fff78d3cc",
+      "size": 26
+    },
+    "queens/queen_ops/sessions/session_20260201_000004_ddd44444/conversations/cursor.json": {
+      "sha256": "8d1ac3253668710e",
+      "size": 19
+    },
+    "queens/queen_ops/sessions/session_20260201_000004_ddd44444/conversations/meta.json": {
+      "sha256": "7cf3fb03219afc57",
+      "size": 239
+    },
+    "queens/queen_ops/sessions/session_20260201_000004_ddd44444/conversations/parts/0000000000.json": {
+      "sha256": "d126dcddb36daf47",
+      "size": 127
+    },
+    "queens/queen_ops/sessions/session_20260201_000004_ddd44444/conversations/parts/0000000001.json": {
+      "sha256": "32099683e0cc4a29",
+      "size": 120
+    },
+    "queens/queen_ops/sessions/session_20260201_000004_ddd44444/meta.json": {
+      "sha256": "e34c989e21329922",
+      "size": 171
+    },
+    "queens/queen_ops/sessions/session_20260201_000004_ddd44444/state.json": {
+      "sha256": "1bd972a19f428717",
+      "size": 1511
+    },
+    "queens/queen_ops/sessions/session_20260201_000004_ddd44444/summary.json": {
+      "sha256": "d30c9bef317401a4",
+      "size": 145
+    },
+    "secrets/credential_key": {
+      "sha256": "fa948ea79c5d65f7",
+      "size": 44
+    },
+    "senders/senders.json": {
+      "sha256": "4492b0d2846bace9",
+      "size": 961
+    },
+    "skills/house-style/SKILL.md": {
+      "sha256": "a7a67db90c9e7a98",
+      "size": 125
+    },
+    "skills/incident-runbook/SKILL.md": {
+      "sha256": "6bd80f48623ae032",
+      "size": 137
+    },
+    "skills/incident-runbook/scripts/collect.sh": {
+      "sha256": "202181e0a387c118",
+      "size": 51
+    },
+    "trusted_repos.json": {
+      "sha256": "363e34732c8e4388",
+      "size": 60
+    }
+  },
+  "root": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-py"
+}

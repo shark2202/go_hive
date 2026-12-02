@@ -1,0 +1,368 @@
+{
+  "alpha_changes": {
+    "covered": [
+      "leads",
+      "invoices"
+    ],
+    "cursor": 3,
+    "tables": {},
+    "truncated": false
+  },
+  "alpha_invoices_rows": {
+    "columns": [
+      {
+        "dflt_value": null,
+        "name": "id",
+        "notnull": false,
+        "pk": 1,
+        "type": "TEXT"
+      },
+      {
+        "dflt_value": null,
+        "name": "lead_id",
+        "notnull": false,
+        "pk": 0,
+        "type": "TEXT"
+      },
+      {
+        "dflt_value": null,
+        "name": "amount",
+        "notnull": false,
+        "pk": 0,
+        "type": "REAL"
+      },
+      {
+        "dflt_value": null,
+        "name": "status",
+        "notnull": false,
+        "pk": 0,
+        "type": "TEXT"
+      }
+    ],
+    "limit": 100,
+    "offset": 0,
+    "primary_key": [
+      "id"
+    ],
+    "rows": [
+      {
+        "amount": 12000.5,
+        "id": "inv-1",
+        "lead_id": "l1",
+        "status": "sent"
+      },
+      {
+        "amount": 65000,
+        "id": "inv-2",
+        "lead_id": "l3",
+        "status": "paid"
+      }
+    ],
+    "table": "invoices",
+    "total": 2
+  },
+  "alpha_leads_rows": {
+    "columns": [
+      {
+        "dflt_value": null,
+        "name": "id",
+        "notnull": false,
+        "pk": 1,
+        "type": "TEXT"
+      },
+      {
+        "dflt_value": null,
+        "name": "name",
+        "notnull": false,
+        "pk": 0,
+        "type": "TEXT"
+      },
+      {
+        "dflt_value": null,
+        "name": "stage",
+        "notnull": false,
+        "pk": 0,
+        "type": "TEXT"
+      },
+      {
+        "dflt_value": null,
+        "name": "value",
+        "notnull": false,
+        "pk": 0,
+        "type": "INTEGER"
+      }
+    ],
+    "limit": 100,
+    "offset": 0,
+    "primary_key": [
+      "id"
+    ],
+    "rows": [
+      {
+        "id": "l1",
+        "name": "Acme",
+        "stage": "qualified",
+        "value": 42000
+      },
+      {
+        "id": "l2",
+        "name": "Globex",
+        "stage": "discovery",
+        "value": 18000
+      },
+      {
+        "id": "l3",
+        "name": "Initech",
+        "stage": "won",
+        "value": 65000
+      }
+    ],
+    "table": "leads",
+    "total": 3
+  },
+  "alpha_tables": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "dflt_value": null,
+            "name": "id",
+            "notnull": false,
+            "pk": 1,
+            "type": "INTEGER"
+          },
+          {
+            "dflt_value": null,
+            "name": "lead_id",
+            "notnull": false,
+            "pk": 0,
+            "type": "TEXT"
+          },
+          {
+            "dflt_value": null,
+            "name": "note",
+            "notnull": false,
+            "pk": 0,
+            "type": "TEXT"
+          },
+          {
+            "dflt_value": null,
+            "name": "occurred_at",
+            "notnull": false,
+            "pk": 0,
+            "type": "TEXT"
+          }
+        ],
+        "name": "activity",
+        "primary_key": [
+          "id"
+        ],
+        "row_count": 2
+      },
+      {
+        "columns": [
+          {
+            "dflt_value": null,
+            "name": "id",
+            "notnull": false,
+            "pk": 1,
+            "type": "TEXT"
+          },
+          {
+            "dflt_value": null,
+            "name": "lead_id",
+            "notnull": false,
+            "pk": 0,
+            "type": "TEXT"
+          },
+          {
+            "dflt_value": null,
+            "name": "amount",
+            "notnull": false,
+            "pk": 0,
+            "type": "REAL"
+          },
+          {
+            "dflt_value": null,
+            "name": "status",
+            "notnull": false,
+            "pk": 0,
+            "type": "TEXT"
+          }
+        ],
+        "name": "invoices",
+        "primary_key": [
+          "id"
+        ],
+        "row_count": 2
+      },
+      {
+        "columns": [
+          {
+            "dflt_value": null,
+            "name": "id",
+            "notnull": false,
+            "pk": 1,
+            "type": "TEXT"
+          },
+          {
+            "dflt_value": null,
+            "name": "name",
+            "notnull": false,
+            "pk": 0,
+            "type": "TEXT"
+          },
+          {
+            "dflt_value": null,
+            "name": "stage",
+            "notnull": false,
+            "pk": 0,
+            "type": "TEXT"
+          },
+          {
+            "dflt_value": null,
+            "name": "value",
+            "notnull": false,
+            "pk": 0,
+            "type": "INTEGER"
+          }
+        ],
+        "name": "leads",
+        "primary_key": [
+          "id"
+        ],
+        "row_count": 3
+      }
+    ]
+  },
+  "beta_contacts_rows": {
+    "columns": [
+      {
+        "dflt_value": null,
+        "name": "id",
+        "notnull": false,
+        "pk": 1,
+        "type": "TEXT"
+      },
+      {
+        "dflt_value": null,
+        "name": "name",
+        "notnull": false,
+        "pk": 0,
+        "type": "TEXT"
+      },
+      {
+        "dflt_value": null,
+        "name": "email",
+        "notnull": false,
+        "pk": 0,
+        "type": "TEXT"
+      }
+    ],
+    "limit": 100,
+    "offset": 0,
+    "primary_key": [
+      "id"
+    ],
+    "rows": [
+      {
+        "email": "ada@example.com",
+        "id": "c1",
+        "name": "Ada"
+      },
+      {
+        "email": "grace@example.com",
+        "id": "c2",
+        "name": "Grace"
+      }
+    ],
+    "table": "contacts",
+    "total": 2
+  },
+  "beta_tables": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "dflt_value": null,
+            "name": "id",
+            "notnull": false,
+            "pk": 1,
+            "type": "TEXT"
+          },
+          {
+            "dflt_value": null,
+            "name": "name",
+            "notnull": false,
+            "pk": 0,
+            "type": "TEXT"
+          },
+          {
+            "dflt_value": null,
+            "name": "email",
+            "notnull": false,
+            "pk": 0,
+            "type": "TEXT"
+          }
+        ],
+        "name": "contacts",
+        "primary_key": [
+          "id"
+        ],
+        "row_count": 2
+      }
+    ]
+  },
+  "discover": {
+    "Your Agents": [
+      {
+        "category": "Your Agents",
+        "created_at": 1767225600,
+        "description": "Colony worker",
+        "icon": null,
+        "is_loaded": false,
+        "last_active": "2026-01-02T08:00:00",
+        "name": "Alpha",
+        "node_count": 2,
+        "path": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-api-go/colonies/alpha",
+        "run_count": 0,
+        "session_count": 4,
+        "tags": [],
+        "tool_count": 2,
+        "workers": [
+          {
+            "colony_id": "alpha",
+            "config_path": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-api-go/colonies/alpha/tools.json",
+            "description": "",
+            "name": "tools",
+            "queen_name": "queen_growth",
+            "spawned_at": "",
+            "task": "",
+            "tool_count": 0
+          },
+          {
+            "colony_id": "alpha",
+            "config_path": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-api-go/colonies/alpha/worker.json",
+            "description": "Colony worker",
+            "name": "Alpha Worker",
+            "queen_name": "queen_growth",
+            "spawned_at": "2026-02-01T09:00:00+00:00",
+            "task": "Work on tasks for colony alpha",
+            "tool_count": 2
+          }
+        ]
+      }
+    ]
+  },
+  "health": {
+    "http": 200,
+    "status": "ok"
+  },
+  "home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-api-go",
+  "markers": [
+    ".migrated-v2",
+    ".migrated-v3",
+    "colonies/.migrations/colony_sessions_v1"
+  ],
+  "migrated_file_count": 88
+}

@@ -1,0 +1,1096 @@
+{
+  "home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-go",
+  "cold_sessions": [
+    {
+      "session_id": "session_20260201_000004_ddd44444",
+      "title": null,
+      "channel": null,
+      "forked_from": null,
+      "cold": true,
+      "live": false,
+      "has_messages": true,
+      "created_at": "2026-02-01T13:00:00+00:00",
+      "last_active_at": 1767244200.0,
+      "agent_name": null,
+      "agent_path": null,
+      "last_message": "One draft invoice for Globex; I flagged it.",
+      "message_count": 2,
+      "queen_id": "queen_ops"
+    },
+    {
+      "session_id": "session_20260201_000002_bbb22222",
+      "title": null,
+      "channel": null,
+      "forked_from": null,
+      "cold": true,
+      "live": false,
+      "has_messages": true,
+      "created_at": "2026-02-01T11:00:00+00:00",
+      "last_active_at": 1767237300.0,
+      "agent_name": null,
+      "agent_path": null,
+      "last_message": "Globex thread closed; updated the tracker row.",
+      "message_count": 2,
+      "queen_id": "queen_growth"
+    },
+    {
+      "session_id": "session_20260201_000001_aaa11111",
+      "title": "Pipeline check",
+      "channel": "desktop",
+      "forked_from": null,
+      "cold": true,
+      "live": false,
+      "has_messages": true,
+      "created_at": "2026-02-01T09:00:00+00:00",
+      "last_active_at": 1767226200.0,
+      "agent_name": null,
+      "agent_path": null,
+      "last_message": "Drafted: recap the pilot scope and propose Thursday.",
+      "message_count": 4,
+      "queen_id": "queen_growth"
+    }
+  ],
+  "colony_sessions": {
+    ".migrations": [],
+    "alpha": [
+      {
+        "session_id": "session_20260202_000010_fff66666",
+        "title": null,
+        "channel": null,
+        "forked_from": null,
+        "cold": true,
+        "live": false,
+        "has_messages": true,
+        "created_at": "2026-02-02T09:00:00+00:00",
+        "last_active_at": 1767330000.0,
+        "agent_name": null,
+        "agent_path": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-go/colonies/alpha",
+        "last_message": null,
+        "message_count": 1,
+        "queen_id": "queen_growth"
+      },
+      {
+        "session_id": "session_20260202_000001_hhh88888",
+        "title": null,
+        "channel": null,
+        "forked_from": null,
+        "cold": true,
+        "live": false,
+        "has_messages": true,
+        "created_at": "2026-02-02T10:00:00+00:00",
+        "last_active_at": 1767334200.0,
+        "agent_name": null,
+        "agent_path": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-go/colonies/alpha",
+        "last_message": "Forked.",
+        "message_count": 2,
+        "queen_id": "queen_growth"
+      },
+      {
+        "session_id": "session_20260201_000003_ccc33333",
+        "title": null,
+        "channel": null,
+        "forked_from": null,
+        "cold": true,
+        "live": false,
+        "has_messages": true,
+        "created_at": "2026-02-01T12:00:00+00:00",
+        "last_active_at": 1767241200.0,
+        "agent_name": "Alpha",
+        "agent_path": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-go/colonies/alpha",
+        "last_message": "On it - reading the alpha tracker first.",
+        "message_count": 2,
+        "queen_id": "queen_growth"
+      }
+    ],
+    "beta": [
+      {
+        "session_id": "session_20260203_000001_ggg77777",
+        "title": null,
+        "channel": null,
+        "forked_from": null,
+        "cold": true,
+        "live": false,
+        "has_messages": true,
+        "created_at": "2026-02-03T09:00:00+00:00",
+        "last_active_at": 1767411900.0,
+        "agent_name": null,
+        "agent_path": null,
+        "last_message": "Imported 2 contacts.",
+        "message_count": 2,
+        "queen_id": "queen_ops"
+      }
+    ]
+  },
+  "histories": {
+    "colonies/alpha/queens/queen_growth/sessions/session_20260201_000003_ccc33333": {
+      "state": {
+        "status": "paused",
+        "goal_id": "goal_ov",
+        "agent_id": "queen_growth",
+        "updated_at": "2026-02-01T12:20:00+00:00",
+        "steps_executed": 3
+      },
+      "summary": {
+        "message_count": 2,
+        "last_message": "On it - reading the alpha tracker first.",
+        "last_active_at": 1767241200.0,
+        "last_part_seq": 1
+      },
+      "tasks": null,
+      "parts": [
+        {
+          "seq": 0,
+          "role": "user",
+          "content": "Kick off the alpha pipeline review.",
+          "tool_use_id": null,
+          "tool_calls": [],
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "spillover_path": null
+        },
+        {
+          "seq": 1,
+          "role": "assistant",
+          "content": "On it - reading the alpha tracker first.",
+          "tool_use_id": null,
+          "tool_calls": [],
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "spillover_path": null
+        }
+      ]
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260202_000001_hhh88888": {
+      "state": {
+        "status": "paused",
+        "goal_id": "goal_fork",
+        "agent_id": "queen_growth",
+        "updated_at": "2026-02-02T10:10:00+00:00",
+        "steps_executed": 3
+      },
+      "summary": {
+        "message_count": 2,
+        "last_message": "Forked.",
+        "last_active_at": 1767334200.0,
+        "last_part_seq": 1
+      },
+      "tasks": null,
+      "parts": [
+        {
+          "seq": 0,
+          "role": "user",
+          "content": "Fork this chat into alpha.",
+          "tool_use_id": null,
+          "tool_calls": [],
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "spillover_path": null
+        },
+        {
+          "seq": 1,
+          "role": "assistant",
+          "content": "Forked.",
+          "tool_use_id": null,
+          "tool_calls": [],
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "spillover_path": null
+        }
+      ]
+    },
+    "colonies/alpha/queens/queen_growth/sessions/session_20260202_000010_fff66666": {
+      "state": null,
+      "summary": {
+        "message_count": 1,
+        "last_message": null,
+        "last_active_at": 1767330000.0,
+        "last_part_seq": 0
+      },
+      "tasks": null,
+      "parts": [
+        {
+          "seq": 0,
+          "role": "user",
+          "content": "Forked alpha chat.",
+          "tool_use_id": null,
+          "tool_calls": [],
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "spillover_path": null
+        }
+      ]
+    },
+    "colonies/alpha/workers/scout/sessions/session_20260201_000005_eee55555": {
+      "state": {
+        "status": "completed",
+        "goal_id": "goal_scout",
+        "agent_id": "scout",
+        "updated_at": "2026-02-01T14:30:00+00:00",
+        "steps_executed": 7
+      },
+      "summary": null,
+      "tasks": null,
+      "parts": []
+    },
+    "colonies/beta/queens/queen_ops/sessions/session_20260203_000001_ggg77777": {
+      "state": {
+        "status": "paused",
+        "goal_id": "goal_beta",
+        "agent_id": "queen_ops",
+        "updated_at": "2026-02-03T09:05:00+00:00",
+        "steps_executed": 3
+      },
+      "summary": {
+        "message_count": 2,
+        "last_message": "Imported 2 contacts.",
+        "last_active_at": 1767411900.0,
+        "last_part_seq": 1
+      },
+      "tasks": null,
+      "parts": [
+        {
+          "seq": 0,
+          "role": "user",
+          "content": "Import the beta contacts.",
+          "tool_use_id": null,
+          "tool_calls": [],
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "spillover_path": null
+        },
+        {
+          "seq": 1,
+          "role": "assistant",
+          "content": "Imported 2 contacts.",
+          "tool_use_id": null,
+          "tool_calls": [],
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "spillover_path": null
+        }
+      ]
+    },
+    "queens/queen_growth/sessions/session_20260201_000001_aaa11111": {
+      "state": {
+        "status": "paused",
+        "goal_id": "goal_dm_a",
+        "agent_id": "queen_growth",
+        "updated_at": "2026-02-01T09:30:00+00:00",
+        "steps_executed": 3
+      },
+      "summary": {
+        "message_count": 4,
+        "last_message": "Drafted: recap the pilot scope and propose Thursday.",
+        "last_active_at": 1767226200.0,
+        "last_part_seq": 5
+      },
+      "tasks": {
+        "meta": {
+          "role": "session",
+          "creator_agent_id": "queen_growth",
+          "goal": "goal_dm_a",
+          "created_at": 1767240000.0,
+          "schema_version": 1
+        },
+        "highwatermark": 3,
+        "tasks": [
+          {
+            "id": 1,
+            "subject": "Pull the pipeline",
+            "description": "Work item: Pull the pipeline",
+            "active_form": null,
+            "owner": null,
+            "status": "completed",
+            "blocks": [],
+            "blocked_by": [],
+            "metadata": {
+              "source": "fixture"
+            },
+            "created_at": 1767240001.0,
+            "updated_at": 1767240601.0
+          },
+          {
+            "id": 2,
+            "subject": "Draft the Acme follow-up",
+            "description": "Work item: Draft the Acme follow-up",
+            "active_form": "Drafting the Acme follow-up",
+            "owner": "queen_growth",
+            "status": "pending",
+            "blocks": [],
+            "blocked_by": [],
+            "metadata": {
+              "source": "fixture"
+            },
+            "created_at": 1767240002.0,
+            "updated_at": 1767240602.0
+          }
+        ]
+      },
+      "parts": [
+        {
+          "seq": 0,
+          "role": "user",
+          "content": "Morning - what is on the pipeline?",
+          "tool_use_id": null,
+          "tool_calls": [],
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "spillover_path": null
+        },
+        {
+          "seq": 1,
+          "role": "assistant",
+          "content": "Pulling the tracker rows.",
+          "tool_use_id": null,
+          "tool_calls": [
+            "tracker_query"
+          ],
+          "is_skill_content": false,
+          "reasoning_content": "Needs the leads table.",
+          "spillover_path": null
+        },
+        {
+          "seq": 2,
+          "role": "tool",
+          "content": "{\"ok\": true, \"kind\": \"rows\", \"columns\": [\"id\", \"name\", \"stage\"], \"rows\": [[\"l1\", \"Acme\", \"qualified\"], [\"l2\", \"Globex\", \"discovery\"]], \"rowcount\": 2, \"truncated\": false}",
+          "tool_use_id": "call_1",
+          "tool_calls": [],
+          "is_skill_content": true,
+          "reasoning_content": null,
+          "spillover_path": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-go/queens/queen_growth/sessions/session_20260201_000001_aaa11111/artifacts/leads.json"
+        },
+        {
+          "seq": 3,
+          "role": "assistant",
+          "content": "Acme is qualified at 42k; Globex is still early.",
+          "tool_use_id": null,
+          "tool_calls": [],
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "spillover_path": null
+        },
+        {
+          "seq": 4,
+          "role": "user",
+          "content": "Draft the Acme follow-up.",
+          "tool_use_id": null,
+          "tool_calls": [],
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "spillover_path": null
+        },
+        {
+          "seq": 5,
+          "role": "assistant",
+          "content": "Drafted: recap the pilot scope and propose Thursday.",
+          "tool_use_id": null,
+          "tool_calls": [],
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "spillover_path": null
+        }
+      ]
+    },
+    "queens/queen_growth/sessions/session_20260201_000002_bbb22222": {
+      "state": {
+        "status": "completed",
+        "goal_id": "goal_dm_b",
+        "agent_id": "queen_growth",
+        "updated_at": "2026-02-01T11:15:00+00:00",
+        "steps_executed": 4
+      },
+      "summary": {
+        "message_count": 2,
+        "last_message": "Globex thread closed; updated the tracker row.",
+        "last_active_at": 1767237300.0,
+        "last_part_seq": 1
+      },
+      "tasks": null,
+      "parts": [
+        {
+          "seq": 0,
+          "role": "user",
+          "content": "Close out the Globex thread.",
+          "tool_use_id": null,
+          "tool_calls": [],
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "spillover_path": null
+        },
+        {
+          "seq": 1,
+          "role": "assistant",
+          "content": "Globex thread closed; updated the tracker row.",
+          "tool_use_id": null,
+          "tool_calls": [],
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "spillover_path": null
+        }
+      ]
+    },
+    "queens/queen_ops/sessions/session_20260201_000004_ddd44444": {
+      "state": {
+        "status": "paused",
+        "goal_id": "goal_ops",
+        "agent_id": "queen_ops",
+        "updated_at": "2026-02-01T13:10:00+00:00",
+        "steps_executed": 3
+      },
+      "summary": {
+        "message_count": 2,
+        "last_message": "One draft invoice for Globex; I flagged it.",
+        "last_active_at": 1767244200.0,
+        "last_part_seq": 1
+      },
+      "tasks": null,
+      "parts": [
+        {
+          "seq": 0,
+          "role": "user",
+          "content": "Any invoices stuck in draft?",
+          "tool_use_id": null,
+          "tool_calls": [],
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "spillover_path": null
+        },
+        {
+          "seq": 1,
+          "role": "assistant",
+          "content": "One draft invoice for Globex; I flagged it.",
+          "tool_use_id": null,
+          "tool_calls": [],
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "spillover_path": null
+        }
+      ]
+    }
+  },
+  "discover": [
+    {
+      "category": "Your Agents",
+      "name": "Alpha",
+      "path": "colonies/alpha",
+      "description": "Colony worker",
+      "session_count": 4,
+      "run_count": 0,
+      "node_count": 2,
+      "tool_count": 2,
+      "last_active": "2026-01-02T08:00:00",
+      "created_at": 1767225600.0,
+      "icon": null,
+      "workers": [
+        {
+          "name": "tools",
+          "description": "",
+          "tool_count": 0,
+          "task": ""
+        },
+        {
+          "name": "Alpha Worker",
+          "description": "Colony worker",
+          "tool_count": 2,
+          "task": "Work on tasks for colony alpha"
+        }
+      ]
+    }
+  ],
+  "colonies": {
+    ".migrations": {
+      "colony": ".migrations",
+      "metadata": null,
+      "workers": {},
+      "triggers": null,
+      "skills": [],
+      "playbook_runs": null,
+      "tracker": {
+        "db": "colonies/.migrations/tracker/tracker.db",
+        "tables": {
+          "kind": "rows",
+          "columns": [
+            "name"
+          ],
+          "rows": [
+            [
+              "_tracker_changes"
+            ],
+            [
+              "_tracker_meta"
+            ],
+            [
+              "_tracker_registry"
+            ]
+          ],
+          "rowcount": 3,
+          "truncated": false
+        },
+        "registry": {
+          "kind": "rows",
+          "columns": [
+            "table_name",
+            "write_columns",
+            "key_columns",
+            "mode"
+          ],
+          "rows": [],
+          "rowcount": 0,
+          "truncated": false
+        },
+        "meta": {
+          "kind": "rows",
+          "columns": [
+            "key",
+            "value"
+          ],
+          "rows": [
+            [
+              "schema_version",
+              "3"
+            ]
+          ],
+          "rowcount": 1,
+          "truncated": false
+        },
+        "changes": {
+          "kind": "rows",
+          "columns": [
+            "table_name",
+            "pk",
+            "op"
+          ],
+          "rows": [],
+          "rowcount": 0,
+          "truncated": false
+        },
+        "user_rows": {},
+        "join": null
+      }
+    },
+    "alpha": {
+      "colony": "alpha",
+      "metadata": {
+        "name": "alpha",
+        "created_at": 1767225600.0,
+        "queen_name": "queen_growth",
+        "worker_profiles": [
+          {
+            "name": "default",
+            "description": "Default worker"
+          },
+          {
+            "name": "researcher",
+            "description": "Deep research worker"
+          }
+        ]
+      },
+      "workers": {
+        "worker.json": {
+          "name": "Alpha Worker",
+          "input_data": {
+            "binding": {
+              "dir": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-go/colonies/alpha",
+              "name": "alpha",
+              "tracker_db": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-go/colonies/alpha/tracker/tracker.db"
+            }
+          },
+          "tools": [
+            "tracker_query",
+            "tracker_upsert"
+          ]
+        }
+      },
+      "triggers": [
+        {
+          "id": "trg-1",
+          "trigger_type": "timer",
+          "trigger_config": {
+            "interval_minutes": 30
+          },
+          "description": "morning check",
+          "task": "check the pipeline",
+          "enabled": true,
+          "last_fired_at": "2026-02-01T09:00:00+00:00",
+          "next_due_at": "2026-02-01T09:30:00+00:00"
+        },
+        {
+          "id": "trg-2",
+          "trigger_type": "event",
+          "trigger_config": {
+            "event": "lead_added"
+          },
+          "description": "enrich new leads",
+          "task": "enrich the lead",
+          "enabled": false,
+          "last_fired_at": null,
+          "next_due_at": null
+        }
+      ],
+      "skills": [
+        "colonies/alpha/skills/briefing/SKILL.md",
+        "colonies/alpha/skills/house-style/SKILL.md"
+      ],
+      "playbook_runs": [
+        {
+          "run_id": "run-1",
+          "name": "pipeline-review",
+          "status": "done",
+          "error": null
+        },
+        {
+          "run_id": "run-2",
+          "name": "invoice-followup",
+          "status": "failed",
+          "error": "smtp timeout"
+        }
+      ],
+      "tracker": {
+        "db": "colonies/alpha/tracker/tracker.db",
+        "tables": {
+          "kind": "rows",
+          "columns": [
+            "name"
+          ],
+          "rows": [
+            [
+              "_tracker_changes"
+            ],
+            [
+              "_tracker_meta"
+            ],
+            [
+              "_tracker_registry"
+            ],
+            [
+              "activity"
+            ],
+            [
+              "invoices"
+            ],
+            [
+              "leads"
+            ]
+          ],
+          "rowcount": 6,
+          "truncated": false
+        },
+        "registry": {
+          "kind": "rows",
+          "columns": [
+            "table_name",
+            "write_columns",
+            "key_columns",
+            "mode"
+          ],
+          "rows": [
+            [
+              "activity",
+              "[\"lead_id\", \"note\"]",
+              "[]",
+              "append"
+            ],
+            [
+              "invoices",
+              "[\"lead_id\", \"amount\", \"status\"]",
+              "[\"id\"]",
+              "upsert"
+            ],
+            [
+              "leads",
+              "[\"name\", \"stage\", \"value\"]",
+              "[\"id\"]",
+              "upsert"
+            ]
+          ],
+          "rowcount": 3,
+          "truncated": false
+        },
+        "meta": {
+          "kind": "rows",
+          "columns": [
+            "key",
+            "value"
+          ],
+          "rows": [
+            [
+              "crm_link",
+              "leads"
+            ],
+            [
+              "crm_watermark",
+              "3"
+            ],
+            [
+              "custom_key",
+              "keep-me"
+            ],
+            [
+              "schema_version",
+              "3"
+            ]
+          ],
+          "rowcount": 4,
+          "truncated": false
+        },
+        "changes": {
+          "kind": "rows",
+          "columns": [
+            "table_name",
+            "pk",
+            "op"
+          ],
+          "rows": [
+            [
+              "leads",
+              "{\"id\": \"l1\"}",
+              "insert"
+            ],
+            [
+              "leads",
+              "{\"id\": \"l1\"}",
+              "update"
+            ],
+            [
+              "invoices",
+              "{\"id\": \"inv-1\"}",
+              "insert"
+            ]
+          ],
+          "rowcount": 3,
+          "truncated": false
+        },
+        "user_rows": {
+          "activity": {
+            "kind": "rows",
+            "columns": [
+              "id",
+              "lead_id",
+              "note",
+              "occurred_at"
+            ],
+            "rows": [
+              [
+                1,
+                "l1",
+                "call scheduled",
+                "2026-02-03T10:00:00Z"
+              ],
+              [
+                2,
+                "l2",
+                "email sent",
+                "2026-02-03T11:30:00Z"
+              ]
+            ],
+            "rowcount": 2,
+            "truncated": false
+          },
+          "invoices": {
+            "kind": "rows",
+            "columns": [
+              "id",
+              "lead_id",
+              "amount",
+              "status"
+            ],
+            "rows": [
+              [
+                "inv-1",
+                "l1",
+                12000.5,
+                "sent"
+              ],
+              [
+                "inv-2",
+                "l3",
+                65000.0,
+                "paid"
+              ]
+            ],
+            "rowcount": 2,
+            "truncated": false
+          },
+          "leads": {
+            "kind": "rows",
+            "columns": [
+              "id",
+              "name",
+              "stage",
+              "value"
+            ],
+            "rows": [
+              [
+                "l1",
+                "Acme",
+                "qualified",
+                42000
+              ],
+              [
+                "l2",
+                "Globex",
+                "discovery",
+                18000
+              ],
+              [
+                "l3",
+                "Initech",
+                "won",
+                65000
+              ]
+            ],
+            "rowcount": 3,
+            "truncated": false
+          }
+        },
+        "join": {
+          "kind": "rows",
+          "columns": [
+            "id",
+            "name",
+            "invoice_count"
+          ],
+          "rows": [
+            [
+              "l1",
+              "Acme",
+              1
+            ],
+            [
+              "l2",
+              "Globex",
+              0
+            ],
+            [
+              "l3",
+              "Initech",
+              1
+            ]
+          ],
+          "rowcount": 3,
+          "truncated": false
+        }
+      }
+    },
+    "beta": {
+      "colony": "beta",
+      "metadata": {
+        "name": "beta",
+        "created_at": 1767225600.0,
+        "queen_name": "queen_ops"
+      },
+      "workers": {},
+      "triggers": null,
+      "skills": [],
+      "playbook_runs": null,
+      "tracker": {
+        "db": "colonies/beta/tracker/tracker.db",
+        "tables": {
+          "kind": "rows",
+          "columns": [
+            "name"
+          ],
+          "rows": [
+            [
+              "_tracker_changes"
+            ],
+            [
+              "_tracker_meta"
+            ],
+            [
+              "_tracker_registry"
+            ],
+            [
+              "contacts"
+            ]
+          ],
+          "rowcount": 4,
+          "truncated": false
+        },
+        "registry": {
+          "kind": "rows",
+          "columns": [
+            "table_name",
+            "write_columns",
+            "key_columns",
+            "mode"
+          ],
+          "rows": [
+            [
+              "contacts",
+              "[\"name\", \"email\"]",
+              "[\"id\"]",
+              "upsert"
+            ]
+          ],
+          "rowcount": 1,
+          "truncated": false
+        },
+        "meta": {
+          "kind": "rows",
+          "columns": [
+            "key",
+            "value"
+          ],
+          "rows": [
+            [
+              "schema_version",
+              "3"
+            ]
+          ],
+          "rowcount": 1,
+          "truncated": false
+        },
+        "changes": {
+          "kind": "rows",
+          "columns": [
+            "table_name",
+            "pk",
+            "op"
+          ],
+          "rows": [],
+          "rowcount": 0,
+          "truncated": false
+        },
+        "user_rows": {
+          "contacts": {
+            "kind": "rows",
+            "columns": [
+              "id",
+              "name",
+              "email"
+            ],
+            "rows": [
+              [
+                "c1",
+                "Ada",
+                "ada@example.com"
+              ],
+              [
+                "c2",
+                "Grace",
+                "grace@example.com"
+              ]
+            ],
+            "rowcount": 2,
+            "truncated": false
+          }
+        },
+        "join": null
+      }
+    }
+  },
+  "senders": {
+    "present": true,
+    "version": 1,
+    "senders": [
+      {
+        "id": "snd_smtp_ops",
+        "name": "Ops SMTP",
+        "provider": "smtp",
+        "auth_type": "api_key",
+        "from_email": "ops@example.com",
+        "from_name": "Ops",
+        "weight": 100,
+        "daily_limit": 250,
+        "enabled": true,
+        "tags": [
+          "ops",
+          "compat"
+        ],
+        "can_receive": true
+      },
+      {
+        "id": "snd_google_sales",
+        "name": "Sales",
+        "provider": "google",
+        "auth_type": "oauth",
+        "from_email": "sales@example.com",
+        "from_name": null,
+        "weight": 50,
+        "daily_limit": null,
+        "enabled": false,
+        "tags": [
+          "sales"
+        ],
+        "can_receive": false
+      }
+    ]
+  },
+  "skills_user": {
+    "skills/house-style/SKILL.md": "a7a67db90c9e7a98",
+    "skills/incident-runbook/SKILL.md": "6bd80f48623ae032",
+    "skills/incident-runbook/scripts/collect.sh": "202181e0a387c118"
+  },
+  "skills_queens": {
+    "queen_growth": {
+      "queens/queen_growth/skills/briefing/SKILL.md": "f5f66341edbb641d",
+      "queens/queen_growth/skills/pipeline-review/SKILL.md": "7583f5abd228bff1"
+    }
+  },
+  "memories": {
+    "memories/agents/queens/queen_growth/preferences.md": "7e7d838894930954",
+    "memories/agents/queens/queen_growth/profile.md": "e1de7fb3e9d4c127",
+    "memories/agents/scout/notes.md": "0fe94f33df626baa",
+    "memories/colonies/alpha/context.md": "d1c7ab83c854f5c2",
+    "memories/global/global.md": "6658b428e662f038",
+    "memories/global/work.md": "f82f5f7acee63266"
+  },
+  "credentials": [
+    {
+      "id": "demo_api_key",
+      "credential_type": "api_key",
+      "provider_id": null,
+      "auto_refresh": false,
+      "description": "demo api key",
+      "tags": [
+        "demo",
+        "compat"
+      ],
+      "keys": {
+        "api_key": {
+          "value": "sk-demo-123",
+          "expires_at": null,
+          "metadata": {
+            "scope": "read"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo_oauth",
+      "credential_type": "oauth2",
+      "provider_id": "oauth2",
+      "auto_refresh": true,
+      "description": "demo oauth",
+      "tags": [],
+      "keys": {
+        "_alias": {
+          "value": "work",
+          "expires_at": null,
+          "metadata": {}
+        },
+        "_identity_email": {
+          "value": "demo@example.com",
+          "expires_at": null,
+          "metadata": {}
+        },
+        "_integration_type": {
+          "value": "google",
+          "expires_at": null,
+          "metadata": {}
+        },
+        "access_token": {
+          "value": "at-demo",
+          "expires_at": "2026-12-31T00:00:00+00:00",
+          "metadata": {}
+        },
+        "refresh_token": {
+          "value": "rt-demo",
+          "expires_at": null,
+          "metadata": {}
+        }
+      }
+    }
+  ]
+}

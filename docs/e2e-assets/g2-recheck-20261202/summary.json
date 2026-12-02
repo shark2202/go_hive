@@ -1,0 +1,60 @@
+{
+  "schema": "hive-g2-recheck/1",
+  "date": "2026-12-02",
+  "code_point": "c46f5ebe8c18b70a3b66eac389d3e764509db2c5",
+  "current_main_at_merge": "43157d508",
+  "product_code_diff_since_code_point": false,
+  "home_e2e": {
+    "green": true,
+    "v1_rich": {
+      "files_py": 50,
+      "files_go": 50,
+      "identical": 47,
+      "changed": 0,
+      "semantic": 0,
+      "opaque": 3
+    },
+    "v2_rich": {
+      "files_py": 99,
+      "files_go": 99,
+      "identical": 95,
+      "changed": 1,
+      "changed_format_only": 1,
+      "semantic": 0,
+      "opaque": 3
+    },
+    "json_field_diffs": 0,
+    "sqlite_mismatches": 0,
+    "read_probe_mismatches": 0,
+    "api_probe_mismatches": 0,
+    "credentials": "ok",
+    "cross_consume": "clean"
+  },
+  "rollback_upgrade": {
+    "exit": 0,
+    "archive_verify": "13/13 PASS",
+    "destructive_writes": 0,
+    "diffs": {
+      "D0-go1-migration": "added 59, removed 40, modified 0, sqlite_changed 6",
+      "D1a-py-cli": "added 2",
+      "D1b-py-read": "added 4",
+      "D2-py-serve": "modified 1",
+      "D3-go-cli": "0",
+      "D4-go2": "modified 1",
+      "D5-go-ui": "modified 1",
+      "DU-upgrade-migration": "added 45, removed 40, modified 0, sqlite_changed 5",
+      "DU2-old-binary-reads": "0",
+      "DU3-new-serve2": "modified 1"
+    },
+    "matches_2026_11_23_accepted_run": true
+  },
+  "verdict": "PASS (data level, macOS arm64)",
+  "unverified": [
+    "Windows/Linux real hosts",
+    "real third-party OAuth/provider credentials",
+    "long-tail real user data",
+    "full HTTP history endpoint capture",
+    "frontend interaction regression"
+  ],
+  "evidence": "go_hive/docs/e2e-assets/g2-recheck-20261202/"
+}

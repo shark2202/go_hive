@@ -1,0 +1,34 @@
+[
+  {
+    "agent_name": null,
+    "agent_path": null,
+    "channel": null,
+    "cold": true,
+    "created_at": 1796174778.4395955,
+    "forked_from": null,
+    "has_messages": true,
+    "last_active_at": 1796174778.4395955,
+    "last_message": null,
+    "live": false,
+    "message_count": 1,
+    "queen_id": "queen_growth",
+    "session_id": "session_compat_probe_go",
+    "title": null
+  },
+  {
+    "agent_name": null,
+    "agent_path": null,
+    "channel": null,
+    "cold": true,
+    "created_at": "2026-01-01T00:00:00+00:00",
+    "forked_from": null,
+    "has_messages": true,
+    "last_active_at": 1796174775.9578316,
+    "last_message": "hi there",
+    "live": false,
+    "message_count": 2,
+    "queen_id": "queen_growth",
+    "session_id": "session_20260201_000001_bbbbbbbb",
+    "title": null
+  }
+]

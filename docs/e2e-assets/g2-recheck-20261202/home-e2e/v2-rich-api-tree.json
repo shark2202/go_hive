@@ -1,0 +1,14 @@
+{
+  "equal": true,
+  "excluded_runtime_prefixes": [
+    "logs/",
+    "maintenance/",
+    "mcp_registry/"
+  ],
+  "go_files": 100,
+  "go_home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-api-go",
+  "only_go": [],
+  "only_py": [],
+  "py_files": 100,
+  "py_home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-api-py"
+}

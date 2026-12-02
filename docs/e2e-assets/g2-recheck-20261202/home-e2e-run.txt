@@ -1,0 +1,66 @@
+[g2-home-e2e] building rich fixtures
+[g2-home-e2e] migrate v1-rich (python)
+[g2-home-e2e] migrate v1-rich (go)
+[g2-home-e2e] read probes v1-rich (python)
+[g2-home-e2e] read probes v1-rich (go)
+[g2-home-e2e] diff v1-rich: tree / JSON fields / SQLite
+{
+  "label": "v1-rich",
+  "files_py": 50,
+  "files_go": 50,
+  "identical": 47,
+  "changed": 0,
+  "changed_opaque": 3,
+  "only_py": 0,
+  "only_go": 0,
+  "json_field_diffs": 0,
+  "sqlite_schema_mismatches": 0
+}
+[g2-home-e2e] diff v1-rich: read probes
+[g2-home-e2e] credentials cross-read v1-rich
+[g2-home-e2e] migrate v2-rich (python)
+[g2-home-e2e] migrate v2-rich (go)
+[g2-home-e2e] read probes v2-rich (python)
+[g2-home-e2e] read probes v2-rich (go)
+[g2-home-e2e] diff v2-rich: tree / JSON fields / SQLite
+{
+  "label": "v2-rich",
+  "files_py": 99,
+  "files_go": 99,
+  "identical": 95,
+  "changed": 1,
+  "changed_opaque": 3,
+  "only_py": 0,
+  "only_go": 0,
+  "json_field_diffs": 0,
+  "sqlite_schema_mismatches": 0
+}
+[g2-home-e2e] diff v2-rich: read probes
+[g2-home-e2e] credentials cross-read v2-rich
+[g2-home-e2e] building the Go hive binary
+[g2-home-e2e] ensuring the Python environment
+[g2-home-e2e] serve v1-rich (python) on port 50403
+[g2-home-e2e] serve v1-rich (go) on port 50430
+[g2-home-e2e] serve v2-rich (python) on port 50444
+[g2-home-e2e] serve v2-rich (go) on port 50470
+[g2-home-e2e] serve v1-rich (python, cwd=/Users/mac/hive/.wt/lane-g2-recheck/core) to record the exports lookup
+[g2-home-e2e] writing summary
+{
+  "green": true,
+  "totals": {
+    "fixtures": {
+      "v1-rich": 50,
+      "v2-rich": 99
+    },
+    "tree_changed": 1,
+    "tree_changed_semantic": 0,
+    "tree_unique": 0,
+    "json_field_diffs": 0,
+    "sqlite_mismatches": 0,
+    "read_probe_mismatches": 0,
+    "api_probe_mismatches": 0
+  }
+}
+[g2-home-e2e] g2 emblem: /Users/mac/hive/.wt/lane-g2-recheck/go_hive/docs/e2e-assets/g2-recheck-20261202/home-e2e/summary.md
+[g2-home-e2e] GREEN
+EXIT=0

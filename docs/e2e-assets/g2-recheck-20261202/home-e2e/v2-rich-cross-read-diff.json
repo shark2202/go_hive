@@ -1,0 +1,21 @@
+{
+  "counts": {
+    "only_go": 0,
+    "only_py": 0,
+    "value_mismatches": 0
+  },
+  "equal": true,
+  "go": "/Users/mac/hive/.wt/lane-g2-recheck/go_hive/docs/e2e-assets/g2-recheck-20261202/home-e2e/v2-rich-cross-go-on-py.json",
+  "go_home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-py",
+  "label": "v2-rich-cross",
+  "normalisations": [
+    "home path -> {{HOME}}",
+    "ISO timestamps -> {{TS}}",
+    "epoch numbers -> {{EPOCH}}"
+  ],
+  "only_go": [],
+  "only_py": [],
+  "py": "/Users/mac/hive/.wt/lane-g2-recheck/go_hive/docs/e2e-assets/g2-recheck-20261202/home-e2e/v2-rich-py-read.json",
+  "py_home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-py",
+  "value_mismatches": []
+}

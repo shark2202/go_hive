@@ -1,0 +1,17 @@
+{
+  "colonies": [
+    ".migrations"
+  ],
+  "data_colonies_migrated": [],
+  "exports_migrated": false,
+  "exports_still_present": [
+    "legacy_colony",
+    "ops_colony"
+  ],
+  "home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v1-rich-serve-cwd",
+  "markers": [
+    ".migrated-v2"
+  ],
+  "note": "Python `serve` ran its v2 migration but resolved the legacy `exports/` source relative to the process CWD (core/), so the home's exports/ were NOT copied into colonies/ while .migrated-v2 was still written. Go's RunMigrationV2 anchors the same lookup to $HIVE_HOME/exports. In the API section above, the Python server was started with CWD=home so both implementations received the same effective input.",
+  "python_cwd": "core/ (repository module dir)"
+}

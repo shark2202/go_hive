@@ -1,0 +1,112 @@
+{
+  "green": true,
+  "runs": {
+    "v1-rich": {
+      "api_probe_mismatches": {
+        "only_go": 0,
+        "only_py": 0,
+        "value_mismatches": 0
+      },
+      "api_startup_tree_equal": true,
+      "changed_files": [],
+      "changed_format_only": [],
+      "changed_semantic": [],
+      "credentials_python_reads_go": [
+        "demo_api_key",
+        "demo_oauth"
+      ],
+      "credentials_verify_equal": true,
+      "cross_consume_clean": true,
+      "cross_read_mismatches": {
+        "only_go": 0,
+        "only_py": 0,
+        "value_mismatches": 0
+      },
+      "cross_read_reverse_mismatches": {
+        "only_go": 0,
+        "only_py": 0,
+        "value_mismatches": 0
+      },
+      "files_go": 50,
+      "files_py": 50,
+      "identical_files": 47,
+      "json_field_diffs": 0,
+      "only_go": [],
+      "only_py": [],
+      "opaque_files": [
+        "colonies/.migrations/tracker/tracker.db",
+        "colonies/legacy_colony/tracker/tracker.db",
+        "colonies/ops_colony/tracker/tracker.db"
+      ],
+      "read_probe_mismatches": {
+        "only_go": 0,
+        "only_py": 0,
+        "value_mismatches": 0
+      },
+      "sqlite_files": 5,
+      "sqlite_mismatches": []
+    },
+    "v2-rich": {
+      "api_probe_mismatches": {
+        "only_go": 0,
+        "only_py": 0,
+        "value_mismatches": 0
+      },
+      "api_startup_tree_equal": true,
+      "changed_files": [
+        "colonies/alpha/worker.json"
+      ],
+      "changed_format_only": [
+        "colonies/alpha/worker.json"
+      ],
+      "changed_semantic": [],
+      "credentials_python_reads_go": [
+        "demo_api_key",
+        "demo_oauth"
+      ],
+      "credentials_verify_equal": true,
+      "cross_consume_clean": true,
+      "cross_read_mismatches": {
+        "only_go": 0,
+        "only_py": 0,
+        "value_mismatches": 0
+      },
+      "cross_read_reverse_mismatches": {
+        "only_go": 0,
+        "only_py": 0,
+        "value_mismatches": 0
+      },
+      "files_go": 99,
+      "files_py": 99,
+      "identical_files": 95,
+      "json_field_diffs": 0,
+      "only_go": [],
+      "only_py": [],
+      "opaque_files": [
+        "colonies/.migrations/tracker/tracker.db",
+        "colonies/alpha/tracker/tracker.db",
+        "colonies/beta/tracker/tracker.db"
+      ],
+      "read_probe_mismatches": {
+        "only_go": 0,
+        "only_py": 0,
+        "value_mismatches": 0
+      },
+      "sqlite_files": 4,
+      "sqlite_mismatches": []
+    }
+  },
+  "totals": {
+    "api_probe_mismatches": 0,
+    "fixtures": {
+      "v1-rich": 50,
+      "v2-rich": 99
+    },
+    "json_field_diffs": 0,
+    "read_probe_mismatches": 0,
+    "sqlite_mismatches": 0,
+    "tree_changed": 1,
+    "tree_changed_semantic": 0,
+    "tree_unique": 0
+  }
+}

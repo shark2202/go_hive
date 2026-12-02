@@ -1,0 +1,176 @@
+{
+  "discover": {
+    "Your Agents": [
+      {
+        "category": "Your Agents",
+        "created_at": 1767225600.0,
+        "description": "Colony legacy_colony",
+        "icon": null,
+        "is_loaded": false,
+        "last_active": null,
+        "name": "Legacy Colony",
+        "node_count": 1,
+        "path": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v1-rich-api-py/colonies/legacy_colony",
+        "run_count": 0,
+        "session_count": 0,
+        "tags": [],
+        "tool_count": 1,
+        "workers": [
+          {
+            "colony_id": "legacy_colony",
+            "config_path": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v1-rich-api-py/colonies/legacy_colony/worker.json",
+            "description": "Colony legacy_colony",
+            "name": "Legacy Worker",
+            "queen_name": "default",
+            "spawned_at": "",
+            "task": "Work on tasks for colony legacy_colony",
+            "tool_count": 1
+          }
+        ]
+      },
+      {
+        "category": "Your Agents",
+        "created_at": 1767225600.0,
+        "description": "Colony ops_colony",
+        "icon": null,
+        "is_loaded": false,
+        "last_active": null,
+        "name": "Ops Colony",
+        "node_count": 1,
+        "path": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v1-rich-api-py/colonies/ops_colony",
+        "run_count": 0,
+        "session_count": 0,
+        "tags": [],
+        "tool_count": 0,
+        "workers": [
+          {
+            "colony_id": "ops_colony",
+            "config_path": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v1-rich-api-py/colonies/ops_colony/worker.json",
+            "description": "Colony ops_colony",
+            "name": "Ops Worker",
+            "queen_name": "default",
+            "spawned_at": "",
+            "task": "Work on tasks for colony ops_colony",
+            "tool_count": 0
+          }
+        ]
+      }
+    ]
+  },
+  "health": {
+    "http": 200,
+    "status": "ok"
+  },
+  "home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v1-rich-api-py",
+  "legacy_changes": {
+    "covered": [
+      "deals"
+    ],
+    "cursor": 0,
+    "tables": {},
+    "truncated": false
+  },
+  "legacy_deals_rows": {
+    "columns": [
+      {
+        "dflt_value": null,
+        "name": "id",
+        "notnull": false,
+        "pk": 1,
+        "type": "TEXT"
+      },
+      {
+        "dflt_value": null,
+        "name": "account",
+        "notnull": false,
+        "pk": 0,
+        "type": "TEXT"
+      },
+      {
+        "dflt_value": null,
+        "name": "amount",
+        "notnull": false,
+        "pk": 0,
+        "type": "INTEGER"
+      },
+      {
+        "dflt_value": null,
+        "name": "stage",
+        "notnull": false,
+        "pk": 0,
+        "type": "TEXT"
+      }
+    ],
+    "limit": 100,
+    "offset": 0,
+    "primary_key": [
+      "id"
+    ],
+    "rows": [
+      {
+        "account": "Acme",
+        "amount": 42000,
+        "id": "d1",
+        "stage": "qualified"
+      },
+      {
+        "account": "Globex",
+        "amount": 18000,
+        "id": "d2",
+        "stage": "discovery"
+      }
+    ],
+    "table": "deals",
+    "total": 2
+  },
+  "legacy_tables": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "dflt_value": null,
+            "name": "id",
+            "notnull": false,
+            "pk": 1,
+            "type": "TEXT"
+          },
+          {
+            "dflt_value": null,
+            "name": "account",
+            "notnull": false,
+            "pk": 0,
+            "type": "TEXT"
+          },
+          {
+            "dflt_value": null,
+            "name": "amount",
+            "notnull": false,
+            "pk": 0,
+            "type": "INTEGER"
+          },
+          {
+            "dflt_value": null,
+            "name": "stage",
+            "notnull": false,
+            "pk": 0,
+            "type": "TEXT"
+          }
+        ],
+        "name": "deals",
+        "primary_key": [
+          "id"
+        ],
+        "row_count": 2
+      }
+    ]
+  },
+  "markers": [
+    ".migrated-v2",
+    ".migrated-v3",
+    "colonies/.migrations/colony_sessions_v1"
+  ],
+  "migrated_file_count": 37,
+  "ops_tables": {
+    "tables": []
+  }
+}

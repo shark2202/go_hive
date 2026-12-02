@@ -1,0 +1,6 @@
+install-serve health=200
+install-serve root=200
+{"sessions":[]}
+
+install-serve marker=present {"pid":67366,"port":null,"started_at":1796174839.365233}
+install-serve marker-after=absent

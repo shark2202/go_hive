@@ -1,0 +1,24 @@
+{
+  "probe": "g2-rollback-diff",
+  "before": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-rollback-recheck/snap/S2b-after-py-read.json",
+  "after": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-rollback-recheck/snap/S2c-after-py-serve.json",
+  "added": [],
+  "removed": [],
+  "modified": [
+    {
+      "path": "logs/hive-server.log",
+      "before_sha256": "11ad78cbfb9242b0bb6ccf73a1538b6647da164c57d6445141f12060c01871d5",
+      "after_sha256": "8d3ad378916149c6794ddfd2e49d73453ce8538ba389ba97a6736d976d328ee9",
+      "before_size": 574,
+      "after_size": 1742
+    }
+  ],
+  "sqlite_changes": {},
+  "marker_changes": {},
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "modified": 1,
+    "sqlite_changed": 0
+  }
+}

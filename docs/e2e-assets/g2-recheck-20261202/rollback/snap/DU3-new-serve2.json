@@ -1,0 +1,24 @@
+{
+  "probe": "g2-rollback-diff",
+  "before": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-rollback-recheck/snap/U2-after-old-binary.json",
+  "after": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-rollback-recheck/snap/U3-after-new-serve2.json",
+  "added": [],
+  "removed": [],
+  "modified": [
+    {
+      "path": "logs/hive-server.log",
+      "before_sha256": "341290f759c54c1dcee88e0793d16ffab7dbc1473b92c9f37ebe4e131ef12ffe",
+      "after_sha256": "2ecf594c0af362a1d4b0995827fd90a23e5b65552d4e59b8c4d6d08ef35e421a",
+      "before_size": 574,
+      "after_size": 1148
+    }
+  ],
+  "sqlite_changes": {},
+  "marker_changes": {},
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "modified": 1,
+    "sqlite_changed": 0
+  }
+}

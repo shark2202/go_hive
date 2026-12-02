@@ -25,7 +25,14 @@
       "report": "go_hive/docs/g2-acceptance-20261123.md",
       "summary": "go_hive/docs/e2e-assets/g2-acceptance-20261123/summary.json",
       "decision": "P0-G2-1 = D2 option A: keep $HIVE_HOME/exports, register Python CWD difference, no product behavior change",
-      "note": "Evidence refreshed at 42f2b932; fake fixture credentials only, not real third-party credentials."
+      "note": "Evidence refreshed at 42f2b932; fake fixture credentials only, not real third-party credentials.",
+      "recheck": {
+        "at": "2026-12-02 09:25 CST",
+        "code_point": "c46f5ebe8c18b70a3b66eac389d3e764509db2c5",
+        "report": "go_hive/docs/e2e-assets/g2-recheck-20261202/REPORT.md",
+        "verdict": "PASS (data level, macOS arm64): home-e2e GREEN; rollback/upgrade exit 0; archive 13/13",
+        "note": "Product code is unchanged since c46f5ebe8; current main 43157d508 differs only in docs/scripts. Windows/Linux real hosts and real third-party credentials remain unverified."
+      }
     }
   },
   "remaining_release_gate": "G3",

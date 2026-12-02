@@ -1,0 +1,39 @@
+2026-12-02 09:25:48 [32m[INFO    ][0m ADEN_API_KEY not set, using local-only credential storage
+2026-12-02 09:25:48 [32m[INFO    ][0m migrate_v2: starting ~/.hive structure migration
+2026-12-02 09:25:48 [32m[INFO    ][0m migrate_v2: copied 2 agent(s) from exports/ to colonies/
+2026-12-02 09:25:48 [32m[INFO    ][0m migrate_v2: moved 2 queen session(s) to new path
+2026-12-02 09:25:48 [32m[INFO    ][0m migrate_v2: merged 1 memory file(s) into global/
+2026-12-02 09:25:48 [32m[INFO    ][0m migrate_v2: removed old ~/.hive/queen/ directory
+2026-12-02 09:25:48 [32m[INFO    ][0m migrate_v2: migration complete
+2026-12-02 09:25:48 [32m[INFO    ][0m migrate_v3: starting layout migration
+2026-12-02 09:25:48 [32m[INFO    ][0m migrate_v3: renamed 2 data/ -> tracker/ dir(s)
+2026-12-02 09:25:48 [32m[INFO    ][0m migrate_v3: migration complete
+2026-12-02 09:25:48 [32m[INFO    ][0m migrate_colony_sessions: scanning for stray sessions
+2026-12-02 09:25:48 [32m[INFO    ][0m migrate_colony_sessions: nothing to migrate
+2026-12-02 09:25:48 [32m[INFO    ][0m tracker_db: initialized schema v3 at /Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v1-rich-api-py/colonies/.migrations/tracker/tracker.db
+2026-12-02 09:25:48 [32m[INFO    ][0m tracker_db: initialized schema v3 at /Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v1-rich-api-py/colonies/legacy_colony/tracker/tracker.db
+2026-12-02 09:25:48 [32m[INFO    ][0m tracker_db: initialized schema v3 at /Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v1-rich-api-py/colonies/ops_colony/tracker/tracker.db
+2026-12-02 09:25:48 [32m[INFO    ][0m tracker_db: ensured 3 colony tracker DB(s) at startup
+2026-12-02 09:25:48 [32m[INFO    ][0m Parent watchdog armed for PID 61097
+2026-12-02 09:25:48 [32m[INFO    ][0m resource sampler started
+2026-12-02 09:25:49 [32m[INFO    ][0m streamtoken_refresh: disabled (no HIVE_CLOUD_BASE — runtime not in cloud mode)
+2026-12-02 09:25:49 [32m[INFO    ][0m [sentinel] manager starting (0 open escalations)
+
+Hive API server running on http://127.0.0.1:50403
+Health:     http://127.0.0.1:50403/api/health
+Sessions:   0 colony, 0 queen-only
+
+Press Ctrl+C to stop
+2026-12-02 09:25:49 [32m[INFO    ][0m [access] GET /api/health -> 200 (0ms)
+2026-12-02 09:25:49 [32m[INFO    ][0m [access] GET /api/health -> 200 (0ms)
+2026-12-02 09:25:49 [32m[INFO    ][0m [access] GET /api/discover -> 200 (1ms)
+2026-12-02 09:25:49 [32m[INFO    ][0m [access] GET /api/colonies/legacy_colony/data/tables -> 200 (1ms)
+2026-12-02 09:25:49 [32m[INFO    ][0m [access] GET /api/colonies/legacy_colony/data/tables/deals/rows -> 200 (0ms)
+2026-12-02 09:25:49 [32m[INFO    ][0m [access] GET /api/colonies/legacy_colony/data/changes -> 200 (0ms)
+2026-12-02 09:25:49 [32m[INFO    ][0m [access] GET /api/colonies/ops_colony/data/tables -> 200 (1ms)
+
+Received SIGTERM, shutting down gracefully… (press Ctrl+C again to force quit)
+2026-12-02 09:25:49 [32m[INFO    ][0m All sessions stopped
+2026-12-02 09:25:49 [32m[INFO    ][0m All sessions stopped
+2026-12-02 09:25:49 [32m[INFO    ][0m gcu bridge mode: client (RemoteBridge → bridge_host process)
+2026-12-02 09:25:49 [32m[INFO    ][0m Cleaning up 0 pooled MCP connections

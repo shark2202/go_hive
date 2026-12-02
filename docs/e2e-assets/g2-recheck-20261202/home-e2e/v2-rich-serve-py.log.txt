@@ -1,0 +1,41 @@
+2026-12-02 09:25:51 [32m[INFO    ][0m ADEN_API_KEY not set, using local-only credential storage
+2026-12-02 09:25:51 [32m[INFO    ][0m migrate_v3: starting layout migration
+2026-12-02 09:25:51 [32m[INFO    ][0m migrate_v3: relocated 2 queen profile tree(s) to queens/
+2026-12-02 09:25:51 [32m[INFO    ][0m migrate_v3: moved 3 DM session(s) + 2 overseer session(s)
+2026-12-02 09:25:51 [32m[INFO    ][0m migrate_v3: moved 1 seed-conversation tree(s) + 1 named-worker tree(s)
+2026-12-02 09:25:51 [32m[INFO    ][0m migrate_v3: renamed 2 data/ -> tracker/ dir(s)
+2026-12-02 09:25:51 [32m[INFO    ][0m migrate_v3: removed empty agents/ root
+2026-12-02 09:25:51 [32m[INFO    ][0m migrate_v3: migration complete
+2026-12-02 09:25:51 [32m[INFO    ][0m migrate_colony_sessions: scanning for stray sessions
+2026-12-02 09:25:51 [32m[INFO    ][0m migrate_colony_sessions: relocated legacy /Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-api-py/colonies/beta/queen/session_20260203_000001_ggg77777 -> /Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-api-py/colonies/beta/queens/queen_ops/sessions/session_20260203_000001_ggg77777
+2026-12-02 09:25:51 [32m[INFO    ][0m migrate_colony_sessions: moved=1 overwrote_empty=0 archived_dup=0 skipped=3
+2026-12-02 09:25:51 [32m[INFO    ][0m tracker_db: initialized schema v3 at /Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-api-py/colonies/.migrations/tracker/tracker.db
+2026-12-02 09:25:51 [32m[INFO    ][0m tracker_db: initialized schema v3 at /Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-api-py/colonies/alpha/tracker/tracker.db
+2026-12-02 09:25:51 [32m[INFO    ][0m tracker_db: patched 1 worker config(s) in colony 'alpha' with fresh binding
+2026-12-02 09:25:51 [32m[INFO    ][0m tracker_db: initialized schema v3 at /Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v2-rich-api-py/colonies/beta/tracker/tracker.db
+2026-12-02 09:25:51 [32m[INFO    ][0m tracker_db: ensured 3 colony tracker DB(s) at startup
+2026-12-02 09:25:51 [32m[INFO    ][0m Parent watchdog armed for PID 61326
+2026-12-02 09:25:51 [32m[INFO    ][0m resource sampler started
+2026-12-02 09:25:52 [32m[INFO    ][0m streamtoken_refresh: disabled (no HIVE_CLOUD_BASE — runtime not in cloud mode)
+2026-12-02 09:25:52 [32m[INFO    ][0m [sentinel] manager starting (0 open escalations)
+
+Hive API server running on http://127.0.0.1:50444
+Health:     http://127.0.0.1:50444/api/health
+Sessions:   0 colony, 0 queen-only
+
+Press Ctrl+C to stop
+2026-12-02 09:25:52 [32m[INFO    ][0m [access] GET /api/health -> 200 (0ms)
+2026-12-02 09:25:52 [32m[INFO    ][0m [access] GET /api/health -> 200 (0ms)
+2026-12-02 09:25:52 [32m[INFO    ][0m [access] GET /api/discover -> 200 (1ms)
+2026-12-02 09:25:52 [32m[INFO    ][0m [access] GET /api/colonies/alpha/data/tables -> 200 (1ms)
+2026-12-02 09:25:52 [32m[INFO    ][0m [access] GET /api/colonies/alpha/data/tables/leads/rows -> 200 (0ms)
+2026-12-02 09:25:52 [32m[INFO    ][0m [access] GET /api/colonies/alpha/data/tables/invoices/rows -> 200 (0ms)
+2026-12-02 09:25:52 [32m[INFO    ][0m [access] GET /api/colonies/alpha/data/changes -> 200 (0ms)
+2026-12-02 09:25:52 [32m[INFO    ][0m [access] GET /api/colonies/beta/data/tables -> 200 (0ms)
+2026-12-02 09:25:52 [32m[INFO    ][0m [access] GET /api/colonies/beta/data/tables/contacts/rows -> 200 (0ms)
+
+Received SIGTERM, shutting down gracefully… (press Ctrl+C again to force quit)
+2026-12-02 09:25:52 [32m[INFO    ][0m All sessions stopped
+2026-12-02 09:25:52 [32m[INFO    ][0m All sessions stopped
+2026-12-02 09:25:52 [32m[INFO    ][0m gcu bridge mode: client (RemoteBridge → bridge_host process)
+2026-12-02 09:25:52 [32m[INFO    ][0m Cleaning up 0 pooled MCP connections

@@ -1,0 +1,20 @@
+--- go_hive/scripts/g2_rollback_drill.sh	2026-12-02 09:23:56
++++ go_hive/scripts/g2_rollback_drill_recheck.sh	2026-12-02 09:25:48
+@@ -82,7 +82,7 @@
+ # Refuse to start when one of the drill ports already has a listener: a stray
+ # server from a previous run would otherwise answer our health probes.
+ if command -v lsof >/dev/null 2>&1; then
+-	for drill_port in 8798 8799 8800 8801 8802 8803 8804 8805 8806 8810 14939 14940; do
++	for drill_port in 8798 9899 8800 8801 8802 8803 8804 8805 8806 8810 14939 14940; do
+ 		if lsof -nP -iTCP:"$drill_port" -sTCP:LISTEN >/dev/null 2>&1; then
+ 			echo "g2-rollback: port $drill_port is already in use; free it or override the drill" >&2
+ 			exit 2
+@@ -212,7 +212,7 @@
+ diffy S2a-after-py-cli.json S2b-after-py-read.json D1b-py-read.json
+ 
+ log "stage 1: Python serve on the Go home"
+-py_serve_probe "$HOME_DIR" 8799 "$LOGS/py-serve.log" "py-serve"
++py_serve_probe "$HOME_DIR" 9899 "$LOGS/py-serve.log" "py-serve"
+ manifest "$HOME_DIR" S2c-after-py-serve.json
+ diffy S2b-after-py-read.json S2c-after-py-serve.json D2-py-serve.json
+ 

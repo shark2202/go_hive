@@ -1,0 +1,205 @@
+{
+  "files": {
+    ".install_notice_shown": {
+      "sha256": "4355a46b19d348dc",
+      "size": 2
+    },
+    ".migrated-v2": {
+      "sha256": "4355a46b19d348dc",
+      "size": 2
+    },
+    ".migrated-v3": {
+      "sha256": "4355a46b19d348dc",
+      "size": 2
+    },
+    "colonies/.migrations/colony_sessions_v1": {
+      "sha256": "4355a46b19d348dc",
+      "size": 2
+    },
+    "colonies/.migrations/tracker/tracker.db": {
+      "sha256": "604149e3b54b4a0f",
+      "size": 28672
+    },
+    "colonies/legacy_colony/metadata.json": {
+      "sha256": "566b7bcb0deab0a6",
+      "size": 86
+    },
+    "colonies/legacy_colony/skills/briefing/SKILL.md": {
+      "sha256": "dbc98bf4c94d96f7",
+      "size": 89
+    },
+    "colonies/legacy_colony/tracker/tracker.db": {
+      "sha256": "4879e4acc30099c7",
+      "size": 36864
+    },
+    "colonies/legacy_colony/worker.json": {
+      "sha256": "f4f0284e6e224e6f",
+      "size": 182
+    },
+    "colonies/ops_colony/metadata.json": {
+      "sha256": "b826a2b7b60349eb",
+      "size": 83
+    },
+    "colonies/ops_colony/tracker/tracker.db": {
+      "sha256": "b53747db85bbafaf",
+      "size": 28672
+    },
+    "colonies/ops_colony/worker.json": {
+      "sha256": "d96b1d4c9b8a6687",
+      "size": 153
+    },
+    "configuration.json": {
+      "sha256": "ac81cca5f7fa4b18",
+      "size": 87
+    },
+    "credentials/credentials/demo_api_key.enc": {
+      "sha256": "230a3cbe27592f01",
+      "size": 652
+    },
+    "credentials/credentials/demo_oauth.enc": {
+      "sha256": "66319c646fbdab51",
+      "size": 1164
+    },
+    "credentials/metadata/index.json": {
+      "sha256": "12f2d938ff3f012c",
+      "size": 1144
+    },
+    "exports/legacy_colony/data/tracker.db": {
+      "sha256": "ce6d5574da121f5c",
+      "size": 20480
+    },
+    "exports/legacy_colony/metadata.json": {
+      "sha256": "566b7bcb0deab0a6",
+      "size": 86
+    },
+    "exports/legacy_colony/skills/briefing/SKILL.md": {
+      "sha256": "dbc98bf4c94d96f7",
+      "size": 89
+    },
+    "exports/legacy_colony/worker.json": {
+      "sha256": "f4f0284e6e224e6f",
+      "size": 182
+    },
+    "exports/ops_colony/data/tracker.db": {
+      "sha256": "3d80c49facae1cb4",
+      "size": 4096
+    },
+    "exports/ops_colony/metadata.json": {
+      "sha256": "b826a2b7b60349eb",
+      "size": 83
+    },
+    "exports/ops_colony/worker.json": {
+      "sha256": "d96b1d4c9b8a6687",
+      "size": 153
+    },
+    "memories/global/global.md": {
+      "sha256": "6658b428e662f038",
+      "size": 67
+    },
+    "memories/global/projects.md": {
+      "sha256": "a4e6bfa46649e933",
+      "size": 44
+    },
+    "memories/global/work.md": {
+      "sha256": "f82f5f7acee63266",
+      "size": 82
+    },
+    "queens/default/sessions/session_20260101_000001_aaaaaaaa/conversations/cursor.json": {
+      "sha256": "96ff385d3c22d53a",
+      "size": 19
+    },
+    "queens/default/sessions/session_20260101_000001_aaaaaaaa/conversations/meta.json": {
+      "sha256": "7cf3fb03219afc57",
+      "size": 239
+    },
+    "queens/default/sessions/session_20260101_000001_aaaaaaaa/conversations/parts/0000000000.json": {
+      "sha256": "d4952d482cccfa0a",
+      "size": 120
+    },
+    "queens/default/sessions/session_20260101_000001_aaaaaaaa/conversations/parts/0000000001.json": {
+      "sha256": "f692ef63033de03a",
+      "size": 366
+    },
+    "queens/default/sessions/session_20260101_000001_aaaaaaaa/conversations/parts/0000000002.json": {
+      "sha256": "722741eb42357380",
+      "size": 285
+    },
+    "queens/default/sessions/session_20260101_000001_aaaaaaaa/conversations/parts/0000000003.json": {
+      "sha256": "979a76d46d27be95",
+      "size": 102
+    },
+    "queens/default/sessions/session_20260101_000001_aaaaaaaa/events.jsonl": {
+      "sha256": "d41a5a9ca665d061",
+      "size": 148
+    },
+    "queens/default/sessions/session_20260101_000001_aaaaaaaa/meta.json": {
+      "sha256": "b00847713f73e017",
+      "size": 169
+    },
+    "queens/default/sessions/session_20260101_000001_aaaaaaaa/state.json": {
+      "sha256": "1b8fbf503a8b717e",
+      "size": 1510
+    },
+    "queens/default/sessions/session_20260101_000001_aaaaaaaa/summary.json": {
+      "sha256": "7a5bc6ccec745221",
+      "size": 127
+    },
+    "queens/default/sessions/session_20260101_000001_aaaaaaaa/tasks.json": {
+      "sha256": "989e5df0aeccbc62",
+      "size": 944
+    },
+    "queens/default/sessions/session_20260101_000002_bbbbbbbb/conversations/cursor.json": {
+      "sha256": "8d1ac3253668710e",
+      "size": 19
+    },
+    "queens/default/sessions/session_20260101_000002_bbbbbbbb/conversations/meta.json": {
+      "sha256": "7cf3fb03219afc57",
+      "size": 239
+    },
+    "queens/default/sessions/session_20260101_000002_bbbbbbbb/conversations/parts/0000000000.json": {
+      "sha256": "7ca2fd2b0fe3df18",
+      "size": 127
+    },
+    "queens/default/sessions/session_20260101_000002_bbbbbbbb/conversations/parts/0000000001.json": {
+      "sha256": "048c5c2d920bd4d2",
+      "size": 118
+    },
+    "queens/default/sessions/session_20260101_000002_bbbbbbbb/meta.json": {
+      "sha256": "98cdd52a813fcd3b",
+      "size": 169
+    },
+    "queens/default/sessions/session_20260101_000002_bbbbbbbb/state.json": {
+      "sha256": "778f919ab6d9560c",
+      "size": 1537
+    },
+    "queens/default/sessions/session_20260101_000002_bbbbbbbb/summary.json": {
+      "sha256": "455efebc253de743",
+      "size": 143
+    },
+    "secrets/credential_key": {
+      "sha256": "fa948ea79c5d65f7",
+      "size": 44
+    },
+    "senders/senders.json": {
+      "sha256": "4492b0d2846bace9",
+      "size": 961
+    },
+    "skills/house-style/SKILL.md": {
+      "sha256": "a7a67db90c9e7a98",
+      "size": 125
+    },
+    "skills/incident-runbook/SKILL.md": {
+      "sha256": "6bd80f48623ae032",
+      "size": 137
+    },
+    "skills/incident-runbook/scripts/collect.sh": {
+      "sha256": "202181e0a387c118",
+      "size": 51
+    },
+    "trusted_repos.json": {
+      "sha256": "363e34732c8e4388",
+      "size": 60
+    }
+  },
+  "root": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v1-rich-py"
+}

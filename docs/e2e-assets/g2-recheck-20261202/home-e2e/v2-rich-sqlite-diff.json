@@ -1,0 +1,82 @@
+{
+  "colonies/.migrations/tracker/tracker.db": {
+    "column_mismatches": {},
+    "indexes_only_go": [],
+    "indexes_only_py": [],
+    "journal_mode": {
+      "go": "wal",
+      "py": "wal"
+    },
+    "rows_equal": true,
+    "rows_equal_raw": true,
+    "schema_equal": true,
+    "tables_only_go": [],
+    "tables_only_py": [],
+    "triggers_only_go": [],
+    "triggers_only_py": [],
+    "user_version": {
+      "go": 3,
+      "py": 3
+    }
+  },
+  "colonies/alpha/colony.db": {
+    "column_mismatches": {},
+    "indexes_only_go": [],
+    "indexes_only_py": [],
+    "journal_mode": {
+      "go": "wal",
+      "py": "wal"
+    },
+    "rows_equal": true,
+    "rows_equal_raw": true,
+    "schema_equal": true,
+    "tables_only_go": [],
+    "tables_only_py": [],
+    "triggers_only_go": [],
+    "triggers_only_py": [],
+    "user_version": {
+      "go": 0,
+      "py": 0
+    }
+  },
+  "colonies/alpha/tracker/tracker.db": {
+    "column_mismatches": {},
+    "indexes_only_go": [],
+    "indexes_only_py": [],
+    "journal_mode": {
+      "go": "wal",
+      "py": "wal"
+    },
+    "rows_equal": true,
+    "rows_equal_raw": true,
+    "schema_equal": true,
+    "tables_only_go": [],
+    "tables_only_py": [],
+    "triggers_only_go": [],
+    "triggers_only_py": [],
+    "user_version": {
+      "go": 3,
+      "py": 3
+    }
+  },
+  "colonies/beta/tracker/tracker.db": {
+    "column_mismatches": {},
+    "indexes_only_go": [],
+    "indexes_only_py": [],
+    "journal_mode": {
+      "go": "wal",
+      "py": "wal"
+    },
+    "rows_equal": true,
+    "rows_equal_raw": true,
+    "schema_equal": true,
+    "tables_only_go": [],
+    "tables_only_py": [],
+    "triggers_only_go": [],
+    "triggers_only_py": [],
+    "user_version": {
+      "go": 3,
+      "py": 3
+    }
+  }
+}

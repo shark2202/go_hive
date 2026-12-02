@@ -1,0 +1,590 @@
+{
+  "cold_sessions": [
+    {
+      "agent_name": null,
+      "agent_path": null,
+      "channel": null,
+      "cold": true,
+      "created_at": "2026-01-02T10:00:00+00:00",
+      "forked_from": null,
+      "has_messages": true,
+      "last_active_at": 1767348300,
+      "last_message": "Review wrapped; notes are in the tracker.",
+      "live": false,
+      "message_count": 2,
+      "queen_id": "default",
+      "session_id": "session_20260101_000002_bbbbbbbb",
+      "title": null
+    },
+    {
+      "agent_name": null,
+      "agent_path": null,
+      "channel": null,
+      "cold": true,
+      "created_at": "2026-01-01T09:00:00+00:00",
+      "forked_from": null,
+      "has_messages": true,
+      "last_active_at": 1767264000,
+      "last_message": "Acme is qualified at 42k.",
+      "live": false,
+      "message_count": 2,
+      "queen_id": "default",
+      "session_id": "session_20260101_000001_aaaaaaaa",
+      "title": null
+    }
+  ],
+  "colonies": {
+    ".migrations": {
+      "colony": ".migrations",
+      "metadata": null,
+      "playbook_runs": null,
+      "skills": [],
+      "tracker": {
+        "changes": {
+          "columns": [
+            "table_name",
+            "pk",
+            "op"
+          ],
+          "kind": "rows",
+          "rowcount": 0,
+          "rows": [],
+          "truncated": false
+        },
+        "db": "colonies/.migrations/tracker/tracker.db",
+        "join": null,
+        "meta": {
+          "columns": [
+            "key",
+            "value"
+          ],
+          "kind": "rows",
+          "rowcount": 1,
+          "rows": [
+            [
+              "schema_version",
+              "3"
+            ]
+          ],
+          "truncated": false
+        },
+        "registry": {
+          "columns": [
+            "table_name",
+            "write_columns",
+            "key_columns",
+            "mode"
+          ],
+          "kind": "rows",
+          "rowcount": 0,
+          "rows": [],
+          "truncated": false
+        },
+        "tables": {
+          "columns": [
+            "name"
+          ],
+          "kind": "rows",
+          "rowcount": 3,
+          "rows": [
+            [
+              "_tracker_changes"
+            ],
+            [
+              "_tracker_meta"
+            ],
+            [
+              "_tracker_registry"
+            ]
+          ],
+          "truncated": false
+        },
+        "user_rows": {}
+      },
+      "triggers": null,
+      "workers": {}
+    },
+    "legacy_colony": {
+      "colony": "legacy_colony",
+      "metadata": {
+        "created_at": 1767225600,
+        "name": "legacy_colony",
+        "queen_name": "default"
+      },
+      "playbook_runs": null,
+      "skills": [
+        "colonies/legacy_colony/skills/briefing/SKILL.md"
+      ],
+      "tracker": {
+        "changes": {
+          "columns": [
+            "table_name",
+            "pk",
+            "op"
+          ],
+          "kind": "rows",
+          "rowcount": 0,
+          "rows": [],
+          "truncated": false
+        },
+        "db": "colonies/legacy_colony/tracker/tracker.db",
+        "join": null,
+        "meta": {
+          "columns": [
+            "key",
+            "value"
+          ],
+          "kind": "rows",
+          "rowcount": 1,
+          "rows": [
+            [
+              "schema_version",
+              "3"
+            ]
+          ],
+          "truncated": false
+        },
+        "registry": {
+          "columns": [
+            "table_name",
+            "write_columns",
+            "key_columns",
+            "mode"
+          ],
+          "kind": "rows",
+          "rowcount": 1,
+          "rows": [
+            [
+              "deals",
+              "[\"amount\", \"stage\"]",
+              "[\"id\"]",
+              "upsert"
+            ]
+          ],
+          "truncated": false
+        },
+        "tables": {
+          "columns": [
+            "name"
+          ],
+          "kind": "rows",
+          "rowcount": 4,
+          "rows": [
+            [
+              "_tracker_changes"
+            ],
+            [
+              "_tracker_meta"
+            ],
+            [
+              "_tracker_registry"
+            ],
+            [
+              "deals"
+            ]
+          ],
+          "truncated": false
+        },
+        "user_rows": {
+          "deals": {
+            "columns": [
+              "id",
+              "account",
+              "amount",
+              "stage"
+            ],
+            "kind": "rows",
+            "rowcount": 2,
+            "rows": [
+              [
+                "d1",
+                "Acme",
+                42000,
+                "qualified"
+              ],
+              [
+                "d2",
+                "Globex",
+                18000,
+                "discovery"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      },
+      "triggers": null,
+      "workers": {}
+    },
+    "ops_colony": {
+      "colony": "ops_colony",
+      "metadata": {
+        "created_at": 1767225600,
+        "name": "ops_colony",
+        "queen_name": "default"
+      },
+      "playbook_runs": null,
+      "skills": [],
+      "tracker": {
+        "changes": {
+          "columns": [
+            "table_name",
+            "pk",
+            "op"
+          ],
+          "kind": "rows",
+          "rowcount": 0,
+          "rows": [],
+          "truncated": false
+        },
+        "db": "colonies/ops_colony/tracker/tracker.db",
+        "join": null,
+        "meta": {
+          "columns": [
+            "key",
+            "value"
+          ],
+          "kind": "rows",
+          "rowcount": 1,
+          "rows": [
+            [
+              "schema_version",
+              "3"
+            ]
+          ],
+          "truncated": false
+        },
+        "registry": {
+          "columns": [
+            "table_name",
+            "write_columns",
+            "key_columns",
+            "mode"
+          ],
+          "kind": "rows",
+          "rowcount": 0,
+          "rows": [],
+          "truncated": false
+        },
+        "tables": {
+          "columns": [
+            "name"
+          ],
+          "kind": "rows",
+          "rowcount": 3,
+          "rows": [
+            [
+              "_tracker_changes"
+            ],
+            [
+              "_tracker_meta"
+            ],
+            [
+              "_tracker_registry"
+            ]
+          ],
+          "truncated": false
+        },
+        "user_rows": {}
+      },
+      "triggers": null,
+      "workers": {}
+    }
+  },
+  "colony_sessions": {
+    ".migrations": [],
+    "legacy_colony": [],
+    "ops_colony": []
+  },
+  "credentials": [
+    {
+      "auto_refresh": false,
+      "credential_type": "api_key",
+      "description": "demo api key",
+      "id": "demo_api_key",
+      "keys": {
+        "api_key": {
+          "expires_at": null,
+          "metadata": {
+            "scope": "read"
+          },
+          "value": "sk-demo-123"
+        }
+      },
+      "provider_id": null,
+      "tags": [
+        "demo",
+        "compat"
+      ]
+    },
+    {
+      "auto_refresh": true,
+      "credential_type": "oauth2",
+      "description": "demo oauth",
+      "id": "demo_oauth",
+      "keys": {
+        "_alias": {
+          "expires_at": null,
+          "metadata": {},
+          "value": "work"
+        },
+        "_identity_email": {
+          "expires_at": null,
+          "metadata": {},
+          "value": "demo@example.com"
+        },
+        "_integration_type": {
+          "expires_at": null,
+          "metadata": {},
+          "value": "google"
+        },
+        "access_token": {
+          "expires_at": "2026-12-31T00:00:00Z",
+          "metadata": {},
+          "value": "at-demo"
+        },
+        "refresh_token": {
+          "expires_at": null,
+          "metadata": {},
+          "value": "rt-demo"
+        }
+      },
+      "provider_id": "oauth2",
+      "tags": []
+    }
+  ],
+  "discover": [
+    {
+      "category": "Your Agents",
+      "created_at": 1767225600,
+      "description": "Colony legacy_colony",
+      "icon": null,
+      "last_active": null,
+      "name": "Legacy Colony",
+      "node_count": 1,
+      "path": "colonies/legacy_colony",
+      "run_count": 0,
+      "session_count": 0,
+      "tool_count": 1,
+      "workers": [
+        {
+          "description": "Colony legacy_colony",
+          "name": "Legacy Worker",
+          "task": "Work on tasks for colony legacy_colony",
+          "tool_count": 1
+        }
+      ]
+    },
+    {
+      "category": "Your Agents",
+      "created_at": 1767225600,
+      "description": "Colony ops_colony",
+      "icon": null,
+      "last_active": null,
+      "name": "Ops Colony",
+      "node_count": 1,
+      "path": "colonies/ops_colony",
+      "run_count": 0,
+      "session_count": 0,
+      "tool_count": 0,
+      "workers": [
+        {
+          "description": "Colony ops_colony",
+          "name": "Ops Worker",
+          "task": "Work on tasks for colony ops_colony",
+          "tool_count": 0
+        }
+      ]
+    }
+  ],
+  "histories": {
+    "queens/default/sessions/session_20260101_000001_aaaaaaaa": {
+      "parts": [
+        {
+          "content": "Pull the deals table.",
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "role": "user",
+          "seq": 0,
+          "spillover_path": null,
+          "tool_calls": [],
+          "tool_use_id": null
+        },
+        {
+          "content": "Checking the tracker now.",
+          "is_skill_content": false,
+          "reasoning_content": "The deals table holds the pipeline.",
+          "role": "assistant",
+          "seq": 1,
+          "spillover_path": null,
+          "tool_calls": [
+            "tracker_query"
+          ],
+          "tool_use_id": null
+        },
+        {
+          "content": "{\"ok\": true, \"kind\": \"rows\", \"columns\": [\"id\", \"account\", \"amount\", \"stage\"], \"rows\": [[\"d1\", \"Acme\", 42000, \"qualified\"]], \"rowcount\": 1, \"truncated\": false}",
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "role": "tool",
+          "seq": 2,
+          "spillover_path": null,
+          "tool_calls": [],
+          "tool_use_id": "call_a"
+        },
+        {
+          "content": "Acme is qualified at 42k.",
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "role": "assistant",
+          "seq": 3,
+          "spillover_path": null,
+          "tool_calls": [],
+          "tool_use_id": null
+        }
+      ],
+      "state": {
+        "agent_id": "default",
+        "goal_id": "goal_v1_a",
+        "status": "paused",
+        "steps_executed": 3,
+        "updated_at": "2026-01-01T09:20:00Z"
+      },
+      "summary": {
+        "last_active_at": 1767264000,
+        "last_message": "Acme is qualified at 42k.",
+        "last_part_seq": 3,
+        "message_count": 2
+      },
+      "tasks": {
+        "highwatermark": 3,
+        "meta": {
+          "created_at": 1767240000,
+          "creator_agent_id": "queen_growth",
+          "goal": "goal_v1_a",
+          "role": "session",
+          "schema_version": 1
+        },
+        "tasks": [
+          {
+            "active_form": null,
+            "blocked_by": [],
+            "blocks": [],
+            "created_at": 1767240001,
+            "description": "Work item: Review the deals pipeline",
+            "id": 1,
+            "metadata": {
+              "source": "fixture"
+            },
+            "owner": null,
+            "status": "pending",
+            "subject": "Review the deals pipeline",
+            "updated_at": 1767240601
+          },
+          {
+            "active_form": null,
+            "blocked_by": [],
+            "blocks": [],
+            "created_at": 1767240002,
+            "description": "Work item: Send Acme a recap",
+            "id": 2,
+            "metadata": {
+              "source": "fixture"
+            },
+            "owner": null,
+            "status": "completed",
+            "subject": "Send Acme a recap",
+            "updated_at": 1767240602
+          }
+        ]
+      }
+    },
+    "queens/default/sessions/session_20260101_000002_bbbbbbbb": {
+      "parts": [
+        {
+          "content": "Wrap up the pipeline review.",
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "role": "user",
+          "seq": 0,
+          "spillover_path": null,
+          "tool_calls": [],
+          "tool_use_id": null
+        },
+        {
+          "content": "Review wrapped; notes are in the tracker.",
+          "is_skill_content": false,
+          "reasoning_content": null,
+          "role": "assistant",
+          "seq": 1,
+          "spillover_path": null,
+          "tool_calls": [],
+          "tool_use_id": null
+        }
+      ],
+      "state": {
+        "agent_id": "default",
+        "goal_id": "goal_v1_b",
+        "status": "completed",
+        "steps_executed": 5,
+        "updated_at": "2026-01-02T10:05:00Z"
+      },
+      "summary": {
+        "last_active_at": 1767348300,
+        "last_message": "Review wrapped; notes are in the tracker.",
+        "last_part_seq": 1,
+        "message_count": 2
+      },
+      "tasks": null
+    }
+  },
+  "home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/g2-home-e2e-recheck/v1-rich-go",
+  "memories": {
+    "memories/global/global.md": "6658b428e662f038",
+    "memories/global/projects.md": "a4e6bfa46649e933",
+    "memories/global/work.md": "f82f5f7acee63266"
+  },
+  "senders": {
+    "present": true,
+    "senders": [
+      {
+        "auth_type": "api_key",
+        "can_receive": true,
+        "daily_limit": 250,
+        "enabled": true,
+        "from_email": "ops@example.com",
+        "from_name": "Ops",
+        "id": "snd_smtp_ops",
+        "name": "Ops SMTP",
+        "provider": "smtp",
+        "tags": [
+          "ops",
+          "compat"
+        ],
+        "weight": 100
+      },
+      {
+        "auth_type": "oauth",
+        "can_receive": false,
+        "daily_limit": null,
+        "enabled": false,
+        "from_email": "sales@example.com",
+        "from_name": null,
+        "id": "snd_google_sales",
+        "name": "Sales",
+        "provider": "google",
+        "tags": [
+          "sales"
+        ],
+        "weight": 50
+      }
+    ],
+    "version": 1
+  },
+  "skills_queens": {},
+  "skills_user": {
+    "skills/house-style/SKILL.md": "a7a67db90c9e7a98",
+    "skills/incident-runbook/SKILL.md": "6bd80f48623ae032",
+    "skills/incident-runbook/scripts/collect.sh": "202181e0a387c118"
+  }
+}
