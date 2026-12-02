@@ -1,10 +1,10 @@
 # Go hive vs Python hive — bounded API write/state matrix
 
 - Generated: `2026-12-03T00:04:54+08:00`
-- Repository: `/Users/mac/hive/.wt/lane-api-write-matrix`
-- Branch: `lane/api-write-matrix`
-- Commit: `9995b12ce`
-- Baseline (main): `c0c7bdb18`
+- Repository: `/Users/mac/hive` (evidence produced in the now-removed worktree `/Users/mac/hive/.wt/lane-api-write-matrix`)
+- Branch: `main` (lane `lane/api-write-matrix`, merged at `31f05a0cf`)
+- Commit: `682f4377b` (lane evidence commit)
+- Baseline (main at dispatch): `9995b12ce`
 - Python hive: `hive 1.0.15`, port `50175`, HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-7597/python-home`
 - Go hive: `hive 1.0.27-go.1`, port `50176`, HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-7597/go-home`
 - Phases: 配置功能开关 0.01s → 记忆设置 0.0s → 用户档案 0.08s → 提示词 CRUD 0.03s → 记忆文件 CRUD 0.01s → 会话与触发器 6.48s

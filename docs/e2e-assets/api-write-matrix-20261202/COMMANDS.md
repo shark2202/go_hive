@@ -1,8 +1,8 @@
 # API write/state matrix — commands and classification notes
 
-- Lane: `lane/api-write-matrix`
-- Worktree: `/Users/mac/hive/.wt/lane-api-write-matrix`
-- Baseline: `9995b12ce` (`main`)
+- Lane: `lane/api-write-matrix` (merged into `main` at `31f05a0cf`)
+- Worktree: `/Users/mac/hive` (the original `/Users/mac/hive/.wt/lane-api-write-matrix` was removed after merge)
+- Baseline: `9995b12ce` (`main` at dispatch)
 - Date: 2026-12-02
 - Result: **46/46 write probes PASS, 0 registered gaps, 0 unregistered
   failures.** Existing read matrix re-run: **122/122 PASS, flow PASS, 2
