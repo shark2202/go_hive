@@ -31,7 +31,7 @@ ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{mar
   <div class="eyebrow">GO_HIVE · G2 LOSSLESS REPLACEMENT</div>
   <h1>老用户 <span>无损替换</span>：数据级无损 · 可回滚 · 升级实测</h1>
   <p class="lede">一个非空旧版（v1 / v2 布局）<code>HIVE_HOME</code> 能否直接交给 Go 版 <code>hive serve</code>：自动迁移、数据不丢、字段不坏、可回滚、可升级。判定基于同一份旧 home 的 Python/Go 双跑、Go 写过的 home 用 Python 读回，以及 v1.0.25 → 1.0.26 的升级/回退演练。<b>数据级无损 ≠ 逐字节一致</b>；已知例外逐条列出，P0-G2-1 已决策 A（2026-11-23 复核）。</p>
-  <div class="meta"><span>更新：<b>2026-11-21 14:15 CST</b></span><span>复核：<b>2026-11-23 @ 42f2b932</b></span><span>基线：<b>main 059f4afe</b></span><span>被测：<b>Go 1.0.26-go.1</b> / Python 1.0.14</span><span>主机：<b>darwin/arm64</b></span><span>结论：<b>GREEN（数据级）</b></span></div>
+  <div class="meta"><span>更新：<b>2026-11-21 14:15 CST</b></span><span>复核：<b>2026-11-23 @ 42f2b932</b> · <b>2026-12-02 @ c46f5ebe8</b></span><span>基线：<b>main 059f4afe</b></span><span>被测：<b>Go 1.0.26-go.1</b> / Python 1.0.14</span><span>主机：<b>darwin/arm64</b></span><span>结论：<b>GREEN（数据级）</b></span></div>
   <div class="toc"><a href="#verdict">结论</a><a href="#fixtures">夹具与双跑</a><a href="#rollback">回滚矩阵</a><a href="#upgrade">升级步骤</a><a href="#exceptions">例外与回滚指南</a><a href="#evidence">证据</a></div>
 </header>
 
@@ -142,6 +142,7 @@ ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{mar
 <ul>
   <li><b>G2 双跑报告</b>：<a href="../../docs/g2-lossless-migration.md"><code>docs/g2-lossless-migration.md</code></a>（夹具规模、方法、分类证据、残余 R-G2-1…5、P0-G2-1）</li>
   <li><b>2026-11-23 验收</b>：<a href="g2-acceptance-20261123.md"><code>go_hive/docs/g2-acceptance-20261123.md</code></a>（HEAD <code>42f2b932</code> 重跑证据；P0-G2-1 决策同步为 A）</li>
+  <li><b>2026-12-02 再复核</b>：<a href="e2e-assets/g2-recheck-20261202/REPORT.md"><code>go_hive/docs/e2e-assets/g2-recheck-20261202/REPORT.md</code></a>（HEAD <code>c46f5ebe8</code>；home-e2e GREEN，rollback/upgrade exit 0，archive 13/13；产品代码与当前相同）</li>
   <li><b>G2 双跑产物</b>：<a href="../../docs/e2e-assets/g2-home-e2e/"><code>docs/e2e-assets/g2-home-e2e/</code></a>（<code>summary.json</code>、<code>summary.md</code>、<code>commands.md</code> + 每步 tree/field/sqlite/read/api/credentials diff）</li>
   <li><b>回滚/升级报告</b>：<a href="upgrade-and-rollback.md"><code>go_hive/docs/upgrade-and-rollback.md</code></a>（回滚矩阵、升级/安装演练、F1…F7 发现）</li>
   <li><b>回滚/升级产物</b>：<a href="e2e-assets/g2-rollback/"><code>go_hive/docs/e2e-assets/g2-rollback/</code></a>（<code>README.md</code>、<code>summary.json</code>、<code>run.txt</code>、<code>rollback/snap/*</code>、<code>upgrade/snap/*</code>）</li>
@@ -151,5 +152,5 @@ ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{mar
 </ul>
 </section>
 
-<footer>G2 无损替换 · 手工维护页面（2026-11-21 初版；2026-11-23 @ 42f2b932 复核）· 数字来自实测产物；未验证项不写成通过；数据级无损不等于逐字节一致。</footer>
+<footer>G2 无损替换 · 手工维护页面（2026-11-21 初版；2026-11-23 @ 42f2b932 复核；2026-12-02 @ c46f5ebe8 再复核）· 数字来自实测产物；未验证项不写成通过；数据级无损不等于逐字节一致。</footer>
 </div></body></html>

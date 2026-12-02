@@ -2,7 +2,7 @@
 
 > Scope: re-run the G2 old-`HIVE_HOME` lossless-replacement evidence at the current tree, because G2 was accepted on 2026-11-23 at `42f2b932` and the tree has changed since.
 > Evidence code point: `c46f5ebe8c18b70a3b66eac389d3e764509db2c5` (lane/g2-recheck worktree, frozen in `head-freeze.txt`).
-> Current main at merge: `43157d508` (slot reports only). `git diff c46f5ebe8..43157d508 -- go_hive/go-hive core tools` is empty; the only changes are the three channel doc generators, so this evidence applies to the current Go product code.
+> Main at evidence import: `43157d508` (slot reports only). `git diff c46f5ebe8..43157d508 -- go_hive/go-hive core tools` is empty; the only changes are the three channel doc generators, so this evidence applies to the current Go product code.
 > Verdict: **PASS (data level, macOS arm64)** — no new G2 blocker. This does not claim Windows/Linux real-host or real third-party-credential validation.
 
 ## 1. Environment and freeze

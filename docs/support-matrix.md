@@ -26,7 +26,7 @@
 | `hive --version` | 已实现 | 实测（发布包解压后）`hive 1.0.26-go.1` |
 | 安装 / 升级端到端（`install.sh` + slot 归档） | 已实现（Windows/Linux 未实机） | 2026-11-21 实测 slot `20261121-18`：manifest sha256、install.sh SHA256 门禁（含篡改 SHA256SUMS 被拒的负向对照）、四二进制、`hive --version`、冷启动 health/`/` 200；旧 slot `20261121-16` → 新构建原地升级后旧 v2 home **0 新增 / 0 删除 / 0 用户数据改写**（17 PASS / 0 FAIL / 1 SKIP）。证据 `docs/e2e-assets/install-verify/`、`docs/install-verify.md` §2 |
 | `hive serve` + `/api/health` | 已实现 | 实测默认 `127.0.0.1:8787`；发布包实测 `--port 8797` 健康检查 200 |
-| 老用户无损替换（旧 v1/v2 `HIVE_HOME` → Go 1.0.26） | 已实现（数据级无损；P0-G2-1 已决策 A） | 2026-11-21 同起点双跑：v1-rich 50/50、v2-rich 99/99 文件；JSON 字段差异 0、SQLite schema/行差异 0、读/API 探针差异 0；凭据 Fernet 双向互读；Go→Python 回滚 0 删除/0 覆盖；v1.0.25→1.0.26 升级 health 与内嵌 `/` 均 200，且迁移后旧二进制可回读。2026-11-23 @ `42f2b932` 复核结果一致。例外与决策见 §1.1 |
+| 老用户无损替换（旧 v1/v2 `HIVE_HOME` → Go 1.0.26） | 已实现（数据级无损；P0-G2-1 已决策 A） | 2026-11-21 同起点双跑：v1-rich 50/50、v2-rich 99/99 文件；JSON 字段差异 0、SQLite schema/行差异 0、读/API 探针差异 0；凭据 Fernet 双向互读；Go→Python 回滚 0 删除/0 覆盖；v1.0.25→1.0.26 升级 health 与内嵌 `/` 均 200，且迁移后旧二进制可回读。2026-11-23 @ `42f2b932` 复核结果一致；**2026-12-02 @ `c46f5ebe8` 再复核一致（home-e2e GREEN、archive 13/13；产品代码与当前相同）**。例外与决策见 §1.1 |
 | Agent 凭据校验与同步（`POST /api/credentials/check-agent`、`POST /api/credentials/resync`） | 已实现（Aden 云端 token 拉取未移植，P2） | 2026-11-22 实测：真实 `hive serve` + 前端 CredentialsModal 调用路径；`check-agent` 200 `required[]` 逐字段对齐（14 字段 + `has_aden_key`，Aden 平台行、`alternative_group`、缺凭据 `available=false`、未知 agent 空表、越界 400）；`resync` 无 `ADEN_API_KEY` 400 / 有则 200 `{synced, accounts_by_provider}`。证据 `docs/e2e-assets/credentials-check-agent/` |
 | 创建会话 `POST /api/sessions` | 已实现 | 实测 201，返回 `session_id` |
 | 会话投递 `POST /api/sessions/{id}/chat` | 已实现 | 实测 200；无 key 时 503；未知会话 404；空消息 400 |

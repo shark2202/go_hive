@@ -31,7 +31,7 @@
         "code_point": "c46f5ebe8c18b70a3b66eac389d3e764509db2c5",
         "report": "go_hive/docs/e2e-assets/g2-recheck-20261202/REPORT.md",
         "verdict": "PASS (data level, macOS arm64): home-e2e GREEN; rollback/upgrade exit 0; archive 13/13",
-        "note": "Product code is unchanged since c46f5ebe8; current main 43157d508 differs only in docs/scripts. Windows/Linux real hosts and real third-party credentials remain unverified."
+        "note": "Product code is unchanged since c46f5ebe8; main at evidence import 43157d508 differs only in docs/scripts. Windows/Linux real hosts and real third-party credentials remain unverified."
       }
     }
   },
