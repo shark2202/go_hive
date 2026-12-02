@@ -143,9 +143,33 @@ func (golden storageTreeGolden) wantFiles() []string {
 	return files
 }
 
+// storageSidecar reports whether a relative path is a transient SQLite
+// connection artifact. Their existence is decided by the SQLite build that
+// created the fixture, not by the implementation under test: closing the last
+// WAL connection checkpoints and unlinks -wal/-shm in SQLite >= 3.53 while 3.51
+// leaves both behind. The storage contract (19 file classes) names no sidecar,
+// so the whole-tree comparison ignores them on both sides.
+func storageSidecar(rel string) bool {
+	switch filepath.Ext(rel) {
+	case ".db-wal", ".db-shm", ".db-journal":
+		return true
+	}
+	return false
+}
+
+func stripStorageSidecars(files []string) []string {
+	kept := make([]string, 0, len(files))
+	for _, name := range files {
+		if !storageSidecar(name) {
+			kept = append(kept, name)
+		}
+	}
+	return kept
+}
+
 func assertStorageTreeMatchesGolden(t *testing.T, tree storageHomeTree, golden storageTreeGolden) {
 	t.Helper()
-	if got, want := tree.fileNames(), golden.wantFiles(); !reflect.DeepEqual(got, want) {
+	if got, want := stripStorageSidecars(tree.fileNames()), stripStorageSidecars(golden.wantFiles()); !reflect.DeepEqual(got, want) {
 		missing, extra := diffStringSets(want, got)
 		t.Fatalf("post-migration files differ from storage-compat reference\nmissing: %v\nextra: %v", missing, extra)
 	}
@@ -485,5 +509,20 @@ func assertNoPendingMigrations(t *testing.T, home string) {
 	}
 	if storage.NeedsMigrationColonySessions(home) {
 		t.Error("NeedsMigrationColonySessions is still true after startup")
+	}
+}
+
+// Parity-exempt: Go-only comparator helper; upstream has no equivalent unit
+// test because the reference run asserts on a recorded tree, not on this rule.
+func TestStripStorageSidecars(t *testing.T) {
+	files := []string{
+		"colonies/alpha/colony.db",
+		"colonies/alpha/colony.db-wal",
+		"colonies/alpha/colony.db-shm",
+		"colonies/alpha/tracker/tracker.db-journal",
+	}
+	want := []string{"colonies/alpha/colony.db"}
+	if got := stripStorageSidecars(files); !reflect.DeepEqual(got, want) {
+		t.Fatalf("stripStorageSidecars = %v, want %v", got, want)
 	}
 }

@@ -1332,6 +1332,11 @@ def strip_volatile(contract: dict) -> dict:
     stable = json.loads(json.dumps(contract))
     for key in ("generated_at", "baseline_commit", "python_bin", "python_skip"):
         stable["meta"].pop(key, None)
+    # `alignment` is the narrative ledger (fixed / kept / todo prose) that the
+    # generator embeds for docs/cli-surface-diff.md. It is not a surface, so a
+    # prose edit that is not regenerated into the artifact would read as CLI
+    # drift; the report still renders it.
+    stable.pop("alignment", None)
     for block in stable["clis"].values():
         for side in ("go", "python"):
             for probe in block[side].get("probes", []):
@@ -1371,6 +1376,14 @@ def main() -> int:
         path = Path(args.contract)
         if not path.exists():
             print(f"cli-surface: {path} 缺失（先运行 cli_surface_contract.py 生成）", file=sys.stderr)
+            return 1
+        # An interpreter that cannot run core/framework/cli.py makes every
+        # Python command look "removed", so an environment problem would be
+        # reported as contract drift. Refuse to judge until the reference is
+        # observable (the compat C11 gate turns the same case into SKIP).
+        skip = (contract.get("meta") or {}).get("python_skip")
+        if skip:
+            print(f"cli-surface: BLOCKED — Python 参考面不可观测，未判定漂移：{skip}", file=sys.stderr)
             return 1
         committed = strip_volatile(json.loads(path.read_text("utf-8")))
         if committed == stable:

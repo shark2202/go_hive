@@ -1,9 +1,9 @@
 {
- "wave": 159,
- "at": "2026-12-02 21:35",
- "head": "d7abd894d",
+ "wave": 160,
+ "at": "2026-12-02 22:30",
+ "head": "9c0f7340d",
  "ci": 0,
  "qc": -1,
  "publish": 0,
- "note": "full make ci RC=0 on main d7abd894d; all Go tests/parity annotated; compat 14/14; health/resources sampled shape fixed, api_parity 122/122 + flow PASS with 2 registered csv_sql gaps; C6/C13/C12/consistency/coverage PASS; QC pending"
+ "note": "full make ci RC=0 on integration/coney 30a8861c3 (main 9c0f7340d); 7097 tests all parity-annotated; compat 14/14; coney storage WAL-sidecar test and CLI-surface narrative guard merged after cherry-pick/revalidation; C14/C12/C6/C13/consistency/coverage PASS; QC pending"
 }

@@ -1767,7 +1767,7 @@
       "events": "30a7ef9f8b59cec03bd5a3d8b3afe9d3c0c5f5556b2f042293cabad46caf3e26",
       "phase": "8b3b20225a9b2818dd02f03f6bcb384b7e4b57c657ad5984756591ada1ac879b",
       "synthetic": "e5295c5906ffb92f4391da2250be3bdd24457d3e3a83109cdffb33a1ac7e2537",
-      "tests": "501462c3210f66e6cb80f0e99d1a916deb77e3fde9c9acbd797930a5b58f8204"
+      "tests": "c791a5b5ab03d0a85ca05f9ff42c05f8c0a34450145558faf205e416ae599658"
     },
     "note": "No wall-clock timestamp is emitted; reruns are byte-identical for identical inputs.",
     "upstream": [
@@ -2296,7 +2296,7 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7096,
+      "go_tests": 7097,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
@@ -2565,7 +2565,7 @@
       "go_packages": [
         "internal/server"
       ],
-      "go_tests": 945,
+      "go_tests": 946,
       "id": "tests:core/framework/server/tests",
       "notes": "",
       "owner": "qa",
@@ -2595,7 +2595,7 @@
       "go_packages": [
         "internal"
       ],
-      "go_tests": 7065,
+      "go_tests": 7066,
       "id": "tests:core/tests",
       "notes": "cross-cutting aggregate; overlaps package rows",
       "owner": "qa",

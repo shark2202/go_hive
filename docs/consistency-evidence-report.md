@@ -1,8 +1,8 @@
 # Consistency evidence report
 
-- generated: `2026-12-02T13:31:25.003505+00:00`
-- commit: `f8e507ebb7f46601ce7485a62c0e709f4999072e`
-- matrix: `go_hive/docs/consistency-matrix.json` (`5ae96a9b4385993b06646940ecc81d203fe77a027d91b0ed8982844e634a3136`)
+- generated: `2026-12-02T14:25:49.348183+00:00`
+- commit: `578710e0c7ddfd40cc2a1787d3c7d1f748830c7c`
+- matrix: `go_hive/docs/consistency-matrix.json` (`980ae8e40c135d63d100758fdad971a7b5d31ea06591dad5ade9cee6fa4c0547`)
 - status: **OK**
 
 ## Totals
