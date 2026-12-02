@@ -17,6 +17,11 @@ Reports:
     missing/extra relative to the manifest inventory;
   * the six P0 env residuals' dispositions, with both-side anchors, a reason,
     a matching support-ledger entry and a test that must exist;
+  * the residual `kind` and its machine check from env_residual_verify.py
+    (dead-read shadowing, per-site defaults, dead constant, reliability
+    fallback), so a registered difference cannot outlive its evidence;
+  * the CPython-generated env-parse-vectors.json fixture (freshness), which
+    internal/pyenv asserts against;
   * configuration.json keys by status (aligned / go_partial / python_only /
     go_only / unread / *_differs) — the "missing", "extra" and "type" buckets;
   * the registered configuration residuals: mcp.* = go_only / go_extension,
@@ -41,7 +46,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import env_config_contract_data as data  # noqa: E402
+import env_residual_verify as residual_verify  # noqa: E402
 import freeze_env_config_contract as freeze  # noqa: E402
+import gen_env_parse_vectors as parse_vectors  # noqa: E402
 
 
 def load(path: Path) -> dict | None:
@@ -233,6 +240,8 @@ def main(argv: list[str] | None = None) -> int:
             continue
         if entry.get("disposition") != expected["disposition"]:
             residual_problems.append(f"{name}: disposition {entry.get('disposition')!r} != {expected['disposition']!r}")
+        if entry.get("kind") != expected.get("kind"):
+            residual_problems.append(f"{name}: manifest kind {entry.get('kind')!r} != {expected.get('kind')!r}")
         if entry.get("manifest_status") != (var_by_name.get(name) or {}).get("status"):
             residual_problems.append(f"{name}: manifest_status does not match variables[].status")
         if not entry.get("python") or not entry.get("go"):
@@ -251,6 +260,8 @@ def main(argv: list[str] | None = None) -> int:
         for test_name in entry.get("tests", []):
             if test_name not in test_funcs:
                 residual_problems.append(f"{name}: named test {test_name} does not exist")
+        for problem in residual_verify.verify(root, expected):
+            residual_problems.append(problem)
     if residual_problems:
         print("env P0 residual DRIFT:")
         for line in residual_problems:
@@ -259,7 +270,10 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(
             "env P0 residuals: "
-            + ", ".join(f"{name}={entry['disposition']}" for name, entry in sorted(actual_residuals.items()))
+            + ", ".join(
+                f"{name}={entry['disposition']}[{entry['kind']}]"
+                for name, entry in sorted(actual_residuals.items())
+            )
         )
 
     # ---- staleness -------------------------------------------------------
@@ -277,6 +291,11 @@ def main(argv: list[str] | None = None) -> int:
     if not doc_path.exists() or doc_path.read_text(encoding="utf-8") != fresh_doc:
         print("STALE: docs/env-config-contract-diff.md differs from a fresh build")
         problems.append("diff doc staleness")
+    vectors_path = root / "go_hive/contracts/env-parse-vectors.json"
+    fresh_vectors = json.dumps(parse_vectors.build(), indent=2, sort_keys=False, ensure_ascii=False) + "\n"
+    if not vectors_path.exists() or vectors_path.read_text(encoding="utf-8") != fresh_vectors:
+        print("STALE: contracts/env-parse-vectors.json differs from a fresh CPython generation")
+        problems.append("env-parse-vectors.json staleness")
 
     if problems:
         print("RESULT: REPORT — " + "; ".join(sorted(set(problems))))

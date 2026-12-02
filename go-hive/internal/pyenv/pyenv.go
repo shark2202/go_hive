@@ -12,7 +12,8 @@
 //
 // Python's int()/float() are more permissive than strconv.Atoi: they strip
 // surrounding whitespace, accept a leading sign, allow single underscores
-// between digits ("1_000"), and a float accepts exponents, "inf" and "nan".
+// between digits ("1_000"), value every Unicode decimal digit (Nd) as its
+// ASCII equivalent ("٣" == 3), and a float accepts exponents, "inf" and "nan".
 // These helpers mirror that accept/settle behaviour exactly:
 //
 //   - unset            -> def
@@ -31,6 +32,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"unicode"
 )
 
 // uvPythonHomeMarker is the variable uv's Windows launcher writes beside
@@ -83,29 +85,29 @@ func ParseInt(raw string) (int, bool) { return parseInt(raw) }
 //	_default_max_iter = int(_iter_cap) if (_iter_cap and _iter_cap.isdigit()) else 999_999
 //
 // Unlike Int, it does not trim surrounding whitespace, accept a sign or
-// underscores, or parse a float: only a non-empty run of ASCII decimal digits
-// settles. The parsed value may be zero; callers that require a positive cap
-// (the Go loop configs treat <=0 as "unset") apply that bound themselves.
+// underscores, or parse a float: only a non-empty run of decimal digits
+// settles. Decimal digits include every Unicode Nd code point, exactly as
+// CPython's int() does; "٣٤" therefore parses as 34. The parsed value may be
+// zero; callers that require a positive cap (the Go loop configs treat <=0 as
+// "unset") apply that bound themselves.
 //
-// Python's str.isdigit() also accepts non-ASCII digit code points; operator
-// values are ASCII, and a non-ASCII digit string reports absent instead of
-// attempting a lossy transliteration. An integer too large for Go reports
-// absent as well (Python ints are unbounded, but no sane loop cap reaches it).
+// Python's str.isdigit() is wider than Nd: it also accepts characters whose
+// Numeric_Type is Digit (superscripts such as "²"), which CPython's int()
+// then rejects with ValueError. Upstream's import-time int() would abort the
+// process there; Go reports the value as absent and the caller keeps its
+// default. That residual is registered (contracts/env-vars.json
+// p0_residuals) rather than emulated as a crash. An integer too large for Go
+// reports absent as well (Python ints are unbounded, but no sane loop cap
+// reaches that).
 func DigitsInt(name string) (int, bool) {
 	raw, ok := os.LookupEnv(name)
 	if !ok || raw == "" {
 		return 0, false
 	}
-	for i := 0; i < len(raw); i++ {
-		if raw[i] < '0' || raw[i] > '9' {
-			return 0, false
-		}
-	}
-	value, err := strconv.Atoi(raw)
-	if err != nil {
+	if !isDecimalDigitString(raw) {
 		return 0, false
 	}
-	return value, true
+	return parseInt(raw)
 }
 
 // IntOrError mirrors a bare upstream `int(os.environ.get(name, str(def)))` that
@@ -171,11 +173,12 @@ func DenyListBool(name string, def bool) bool {
 }
 
 // parseInt reproduces the accepted subset of Python int(): optional sign,
-// ASCII digits, and single underscores between digits. Leading/trailing
-// whitespace is ignored. Anything else is not parsable.
+// decimal digits (ASCII or any Unicode Nd code point), and single underscores
+// between digits. Leading/trailing whitespace is ignored. Anything else is not
+// parsable.
 func parseInt(raw string) (int, bool) {
-	s := strings.TrimSpace(raw)
-	if s == "" {
+	s, ok := decimalDigitsToASCII(strings.TrimSpace(raw))
+	if !ok || s == "" {
 		return 0, false
 	}
 	negative := false
@@ -220,17 +223,86 @@ func parseInt(raw string) (int, bool) {
 	return int(value), true
 }
 
+// decimalDigitsToASCII rewrites every Unicode decimal digit (Nd) to its ASCII
+// equivalent, the transliteration CPython's int()/float() apply before parsing
+// (PyUnicode_TransformDecimalAndSpaceToASCII). Other code points are copied
+// unchanged and fail the ASCII grammar downstream, exactly as CPython rejects
+// them; only a digit rune with no 0..9 value reports false.
+func decimalDigitsToASCII(s string) (string, bool) {
+	ascii := true
+	for _, r := range s {
+		if r > unicode.MaxASCII {
+			ascii = false
+			break
+		}
+	}
+	if ascii {
+		return s, true
+	}
+	var b strings.Builder
+	b.Grow(len(s))
+	for _, r := range s {
+		if r <= unicode.MaxASCII {
+			b.WriteRune(r)
+			continue
+		}
+		if !unicode.IsDigit(r) {
+			b.WriteRune(r)
+			continue
+		}
+		value, ok := decimalDigitValue(r)
+		if !ok {
+			return "", false
+		}
+		b.WriteRune('0' + value)
+	}
+	return b.String(), true
+}
+
+// decimalDigitValue returns the 0..9 value of a Unicode decimal digit. Nd
+// code points occur in contiguous runs of ten starting at zero, so walking
+// back to the start of the run yields the value without a duplicate table.
+func decimalDigitValue(r rune) (rune, bool) {
+	if !unicode.IsDigit(r) {
+		return 0, false
+	}
+	start := r
+	for back := 0; back < 9 && unicode.IsDigit(start-1); back++ {
+		start--
+	}
+	value := r - start
+	if value < 0 || value > 9 {
+		return 0, false
+	}
+	return value, true
+}
+
+// isDecimalDigitString mirrors the decimal-digit part of Python's
+// str.isdigit(): a non-empty run of Nd code points.
+func isDecimalDigitString(s string) bool {
+	if s == "" {
+		return false
+	}
+	for _, r := range s {
+		if !unicode.IsDigit(r) {
+			return false
+		}
+	}
+	return true
+}
+
 // parseFloat reproduces the accepted subset of Python float(): ints, decimals,
 // exponents, "inf"/"infinity"/"nan" with an optional sign, and underscores
-// between digits. Two strconv differences are screened explicitly:
+// between digits. Unicode decimal digits are transliterated first, exactly as
+// CPython's float() does. Two strconv differences are screened explicitly:
 //
 //   - strconv.ParseFloat accepts hexadecimal spellings ("0x1p-2") that
 //     Python's float() rejects;
 //   - strconv.ParseFloat accepts a sign on infinity but not on "nan", while
 //     Python accepts "+nan"/"-nan" (the sign does not change the NaN value).
 func parseFloat(raw string) (float64, bool) {
-	s := strings.TrimSpace(raw)
-	if s == "" {
+	s, ok := decimalDigitsToASCII(strings.TrimSpace(raw))
+	if !ok || s == "" {
 		return 0, false
 	}
 	if strings.Contains(s, "_") {

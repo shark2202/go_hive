@@ -1767,7 +1767,7 @@
       "events": "30a7ef9f8b59cec03bd5a3d8b3afe9d3c0c5f5556b2f042293cabad46caf3e26",
       "phase": "8b3b20225a9b2818dd02f03f6bcb384b7e4b57c657ad5984756591ada1ac879b",
       "synthetic": "e5295c5906ffb92f4391da2250be3bdd24457d3e3a83109cdffb33a1ac7e2537",
-      "tests": "1566634557eba0220a2924fc330e094e57403eedcd76edcbdaa045aabcfb9b40"
+      "tests": "52dabe7799a579a93e2b1c3778ccf876af9cbc023f1198bed24403e30af76ddc"
     },
     "note": "No wall-clock timestamp is emitted; reruns are byte-identical for identical inputs.",
     "upstream": [
@@ -2296,11 +2296,11 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7101,
+      "go_tests": 7103,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7788,
+      "parity_refs": 7790,
       "python_tests": 6218
     }
   },
@@ -2569,7 +2569,7 @@
       "id": "tests:core/framework/server/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 1348,
+      "parity_refs": 1350,
       "path": "core/framework/server/tests",
       "python_tests": 293,
       "status": "mapped",
@@ -2595,7 +2595,7 @@
       "go_packages": [
         "internal"
       ],
-      "go_tests": 7070,
+      "go_tests": 7072,
       "id": "tests:core/tests",
       "notes": "cross-cutting aggregate; overlaps package rows",
       "owner": "qa",

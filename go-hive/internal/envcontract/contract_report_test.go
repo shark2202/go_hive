@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 )
 
@@ -18,6 +19,22 @@ type envManifest struct {
 		Status          string `json:"status"`
 		AuditMembership string `json:"audit_membership"`
 	} `json:"variables"`
+	P0Residuals []struct {
+		Name           string `json:"name"`
+		Disposition    string `json:"disposition"`
+		Kind           string `json:"kind"`
+		ManifestStatus string `json:"manifest_status"`
+		Reason         string `json:"reason"`
+		Python         []struct {
+			File string `json:"file"`
+			Line int    `json:"line"`
+		} `json:"python"`
+		Go []struct {
+			File string `json:"file"`
+			Line int    `json:"line"`
+		} `json:"go"`
+		Tests []string `json:"tests"`
+	} `json:"p0_residuals"`
 }
 
 type configManifest struct {
@@ -105,4 +122,63 @@ func TestFrozenContractManifests(t *testing.T) {
 	}
 	t.Logf("config missing in go (python_only): %v", missing)
 	t.Logf("config extra in go (go_only): %v", extra)
+}
+
+// TestResidualKindsAreRegistered keeps the machine-checked residual shape
+// honest during `go test ./...`: every P0 residual names a known kind, a
+// non-empty reason, both-side anchors and at least one proving test, and an
+// aligned disposition cannot carry a difference kind (or vice versa).
+//
+// Parity-exempt: Go-side check over generated manifests; the behavioural
+// re-derivation lives in go_hive/scripts/env_residual_verify.py and runs from
+// check_env_config_contract.py --check.
+func TestResidualKindsAreRegistered(t *testing.T) {
+	path := filepath.Join(contractDir(t), "env-vars.json")
+	raw, err := os.ReadFile(path)
+	if os.IsNotExist(err) {
+		t.Skip("contract manifest not present (standalone checkout); run go_hive/scripts/freeze_env_config_contract.py")
+	}
+	if err != nil {
+		t.Fatalf("read %s: %v", path, err)
+	}
+	var env envManifest
+	if err := json.Unmarshal(raw, &env); err != nil {
+		t.Fatalf("parse %s: %v", path, err)
+	}
+	if len(env.P0Residuals) == 0 {
+		t.Fatal("env-vars.json has no p0_residuals")
+	}
+	kinds := map[string]bool{
+		"aligned":              true,
+		"go_only_effect":       true,
+		"per_site_defaults":    true,
+		"dead_python_constant": true,
+		"reliability_fallback": true,
+	}
+	for _, residual := range env.P0Residuals {
+		if !kinds[residual.Kind] {
+			t.Errorf("%s: unknown kind %q", residual.Name, residual.Kind)
+		}
+		if strings.TrimSpace(residual.Reason) == "" {
+			t.Errorf("%s: registration has no reason", residual.Name)
+		}
+		if len(residual.Python) == 0 || len(residual.Go) == 0 {
+			t.Errorf("%s: registration lacks a reference or Go anchor", residual.Name)
+		}
+		if len(residual.Tests) == 0 {
+			t.Errorf("%s: registration names no proving test", residual.Name)
+		}
+		switch residual.Disposition {
+		case "aligned":
+			if residual.Kind != "aligned" {
+				t.Errorf("%s: aligned disposition carries kind %q", residual.Name, residual.Kind)
+			}
+		case "registered":
+			if residual.Kind == "aligned" {
+				t.Errorf("%s: registered disposition carries the aligned kind", residual.Name)
+			}
+		default:
+			t.Errorf("%s: unknown disposition %q", residual.Name, residual.Disposition)
+		}
+	}
 }

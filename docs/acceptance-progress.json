@@ -1,7 +1,7 @@
 {
   "schema": "hive-acceptance-progress/1",
   "as_of": "2026-12-02",
-  "code_point": "690f370e4",
+  "code_point": "31f05a0cf",
   "source": "go_hive/docs/acceptance-checklists-20261202.md",
   "status_legend": {
     "A": "已对齐",
@@ -105,7 +105,7 @@
           "label": "Config / env",
           "status_raw": "P",
           "status": "P",
-          "next": "4 env parse、4 MCP Go-only、1 unread、1 go_partial"
+          "next": "4 env parse（均 machine-checked kind）、4 MCP Go-only、1 unread、1 go_partial；Unicode Nd 数字解析已对齐"
         },
         {
           "id": "F-14",
@@ -309,7 +309,7 @@
           "label": "Env",
           "status_raw": "P",
           "status": "P",
-          "next": "4 parse_differs、6 Python-only、43 literal/go-only"
+          "next": "4 parse_differs（machine-checked）、6 Python-only、43 literal/go-only；Unicode Nd 数字解析已对齐"
         },
         {
           "id": "S-09",

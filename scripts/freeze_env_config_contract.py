@@ -676,7 +676,7 @@ def _env_side(agg: dict, name: str) -> dict:
 
 ENV_STATUS_NOTES = {
     "HIVE_HOME": "py: Path(expanduser), fallback ~/.hive; go: abs path, fallback ~/.hive. Go's abs conversion is the only behavioral delta.",
-    "HIVE_MAX_ITER": "py computes int(raw) only when raw.isdigit(), else 999_999, but the value is unreachable: queen_loop_config/queen_colony_loop_config always carry max_iterations=999_999, so lc.get(\"max_iterations\", _default_max_iter) always returns the profile value. go deliberately honors the cap as an operator extension (ASCII digits only, no trim/sign; <=0 = unset).",
+    "HIVE_MAX_ITER": "py computes int(raw) only when raw.isdigit(), else 999_999, but the value is unreachable: queen_loop_config/queen_colony_loop_config always carry max_iterations=999_999, so lc.get(\"max_iterations\", _default_max_iter) always returns the profile value. go deliberately honors the cap as an operator extension (decimal digits incl. Unicode Nd, no trim/sign; <=0 = unset).",
     "HIVE_SPLIT_WORKER_EVENTS": "both default off; only 1/true/yes (case-insensitive) enable the split; neither trims, so \" true \" stays off.",
     "HIVE_DESKTOP_MODE": "py bool() treats \"0\" as true but the module constant has no consumer; the live key_storage gate is == \"1\", which Go matches exactly.",
     "HIVE_STORAGE_PATH": "raw os.environ value at every Go reader: no trim, no ~ expansion, whitespace-only is truthy; HIVE_HOME still takes expanduser().",
@@ -688,7 +688,7 @@ ENV_STATUS_NOTES = {
     "HIVE_MEMORY_RECALL": "mode name, strip+lower; unknown/empty falls through to configuration.json memory_recall.mode, then index. Read at each message.",
     "HIVE_MCP_CALL_RESULT_TIMEOUT": "seconds; <=0/garbage -> 240s on both sides. configuration.json mcp.timeout_seconds (Go-only key) wins over this env var.",
     "HIVE_DEBUG_EVENTS": "true for 1/true/full and any non-empty except 0/false.",
-    "HIVE_BRIDGE_PORT": "py: int() on the raw value, per-site defaults 9229 (app) or 14829 (worker/queen/GCU), garbage raises; go: pyenv.Int (same ASCII grammar), per-site base+1 defaults 9230/14830 with a range guard, garbage/out-of-range falls back. Non-ASCII digit spellings are a registered ASCII-helper boundary.",
+    "HIVE_BRIDGE_PORT": "py: int() on the raw value (whitespace/sign/underscores/Unicode Nd digits), per-site defaults 9229 (app) or 14829 (worker/queen/GCU), garbage raises; go: pyenv.Int (same grammar), per-site base+1 defaults 9230/14830 with a range guard, garbage/out-of-range falls back. Non-decimal digit characters remain a registered boundary (Python raises, Go keeps the default).",
     "HIVE_DESKTOP_PARENT_PID": "presence used to detect a desktop-spawned runtime.",
     "HIVE_TASK_LIST_ID": "non-empty override wins over the session-derived task list id.",
     # ---- env-verbatim-port lane: read points and parse semantics both sides ----
@@ -724,11 +724,11 @@ ENV_REVIEWED = {
     "HIVE_TOOL_EXECUTOR_WORKERS": ("aligned", "both default 64 and floor at 8."),
     # ---- P0 residual dispositions (see env-vars.json:p0_residuals) ----
     "HIVE_SPLIT_WORKER_EVENTS": ("aligned", "both lower-case the raw value and enable only 1/true/yes; neither trims, so \" true \" stays off (the Go-only TrimSpace was removed)."),
-    "HIVE_MAX_ITER": ("parse_differs", "registered Go-only effect: Python's read is shadowed by the queen profile's max_iterations=999_999 (no runtime effect); Go deliberately honors the cap as an operator extension. See limits-surface.md §2.3 D2."),
-    "HIVE_BRIDGE_PORT": ("parse_differs", "registered: all four Go readers use pyenv.Int (Python int() grammar) with the per-site range guard; Python itself mixes 9229 (three app.py probes) and 14829 (worker/queen-lifecycle/GCU) defaults and raises on garbage, while Go probes the bridge it ships (base+1, default 14830) with the legacy 9230 fallback and ignores malformed/non-positive/out-of-range values."),
-    "HIVE_DESKTOP_MODE": ("parse_differs", "registered: Python's config.DESKTOP_MODE bool() (\"0\" true) has no consumer; the live gate is key_storage's == \"1\", which Go matches exactly."),
+    "HIVE_MAX_ITER": ("parse_differs", "registered Go-only effect: Python's read is shadowed by the queen profile's max_iterations=999_999 (no runtime effect); Go deliberately honors the cap as an operator extension, matching the isdigit gate for ASCII and Unicode Nd digits. Machine-checked dead-read claim. See limits-surface.md §2.3 D2."),
+    "HIVE_BRIDGE_PORT": ("parse_differs", "registered: all four Go readers use pyenv.Int (Python int() grammar incl. Unicode Nd digits) with the per-site range guard; Python itself mixes 9229 (three app.py probes) and 14829 (worker/queen-lifecycle/GCU) defaults and raises on garbage, while Go probes the bridge it ships (base+1, default 14830) with the legacy 9230 fallback and ignores malformed/non-positive/out-of-range values. Per-site defaults machine-checked."),
+    "HIVE_DESKTOP_MODE": ("parse_differs", "registered: Python's config.DESKTOP_MODE bool() (\"0\" true) has no production consumer (machine-checked); the live gate is key_storage's == \"1\", which Go matches exactly."),
     "HIVE_STORAGE_PATH": ("aligned", "raw os.environ value at every Go reader: no trim, no ~ expansion, whitespace-only is truthy; HIVE_HOME still takes expanduser(), matching Python. Pinned by the storage-path table tests."),
-    "HIVE_PAST_RECALL_TIMEOUT": ("parse_differs", "registered reliability difference: both Go readers use pyenv.Float + pyenv.DurationFromSeconds, so valid float() spellings (whitespace/sign/exponent/underscores/signed nan/infinity) settle with asyncio.wait_for semantics (nan/-Inf immediate, +Inf effectively forever), and zero/negative are kept; unset defaults to 3s on both sides. Empty/malformed falls back to 3s in Go while Python raises ValueError at import."),
+    "HIVE_PAST_RECALL_TIMEOUT": ("parse_differs", "registered reliability difference: both Go readers use pyenv.Float + pyenv.DurationFromSeconds, so valid float() spellings (whitespace/sign/exponent/underscores/Unicode Nd digits/signed nan/infinity) settle with asyncio.wait_for semantics (nan/-Inf immediate, +Inf effectively forever), and zero/negative are kept; unset defaults to 3s on both sides. Empty/malformed falls back to 3s in Go while Python raises ValueError at import; the reference expression is evaluated by env_residual_verify.py."),
 }
 
 
@@ -830,6 +830,7 @@ def build_env_manifest(root: Path, py_occ: list[dict], go_occ: list[dict]) -> di
             {
                 "name": residual["name"],
                 "disposition": residual["disposition"],
+                "kind": residual["kind"],
                 "manifest_status": residual["manifest_status"],
                 "python": [resolve_evidence(root, e) for e in residual["py"]],
                 "go": [resolve_evidence(root, e) for e in residual["go"]],
@@ -1114,11 +1115,27 @@ def build_doc(env: dict, cfg: dict) -> str:
         "",
         _table(
             [
-                [f"`{r['name']}`", r["disposition"], r["manifest_status"], _anchor(r["python"]), _anchor(r["go"])]
+                [
+                    f"`{r['name']}`",
+                    r["disposition"],
+                    r["kind"],
+                    r["manifest_status"],
+                    _anchor(r["python"]),
+                    _anchor(r["go"]),
+                ]
                 for r in env["p0_residuals"]
             ],
-            ["变量", "处置", "manifest 状态", "Python 基准", "Go 读取点"],
+            ["变量", "处置", "登记类型", "manifest 状态", "Python 基准", "Go 读取点"],
         ),
+        "",
+        "`登记类型` 一栏的 `kind` 是机器校验的登记类型，不是自由文本："
+        "`go_only_effect`（Python 读取被 profile 值遮蔽、实际不可达，Go 作为运维扩展保留）、"
+        "`per_site_defaults`（参考实现自身逐站点默认值不一致，Go 固定使用其出厂 bridge 端口）、"
+        "`dead_python_constant`（Python 常量无消费方，唯一活跃 gate 两侧相同）、"
+        "`reliability_fallback`（有效值解析一致，仅非法值一侧抛错一侧回退）。"
+        "`go_hive/scripts/env_residual_verify.py` 会从当前两侧源码重新推导每条登记；"
+        "任一前提失效（例如 DEAD 常量获得消费方、profile 不再总带 `max_iterations`、逐站点默认值被统一、"
+        "参考表达式不再抛错）都会让 `check_env_config_contract.py --check` 失败并要求重新处置。",
         "",
     ]
     for residual in env["p0_residuals"]:

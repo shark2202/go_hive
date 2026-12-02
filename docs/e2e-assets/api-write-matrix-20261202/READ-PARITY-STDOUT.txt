@@ -1,0 +1,11 @@
+[parity] python home: /var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-99129/python-home
+[parity] go home:     /var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-99129/go-home
+[parity] ports: python=63595 go=63596
+
+[parity] report: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/api_parity_read_check.md
+[parity] endpoints: 122/122 PASS
+[parity] read gaps: 2 registered (not counted as PASS)
+[parity] read gaps: 1 previously registered now match
+[parity] flow: PASS
+[parity] diff 1: 已登记读取差异 GET /api/queen/{queen}/tools — 工具 28/28 个；描述差异 ['hive_tools/csv_sql']；Go 的 queen 工具目录成员/顺序与 Python 一致；唯一值差异是 csv_sql 的描述：Python 宣称可用 DuckDB 执行 SQL，Go 标注该工具未在本构建移植（与 colony/tools 同一根因）
+[parity] diff 2: 已登记读取差异 GET /api/sessions/{session}/colony/tools — Python 53 / Go 52 条；仅 Python ['csv_sql']；Go 会话无 colony 运行时，路由改读会话目录的 queen 运行时投影（凭据门控 + 参考 MCP 目录成员裁剪）；参考面 53 条中仅剩 csv_sql 未移植（DuckDB 依赖，upstream 仅目录展示），本构建实测返回 52 条可执行工具

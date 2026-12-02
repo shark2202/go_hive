@@ -1,8 +1,12 @@
 package pyenv
 
 import (
+	"encoding/json"
 	"math"
 	"os"
+	"path/filepath"
+	"runtime"
+	"strconv"
 	"testing"
 	"time"
 )
@@ -34,6 +38,15 @@ func TestIntMirrorsPythonInt(t *testing.T) {
 		{"float text rejected", "7.0", true, 20},
 		{"garbage rejected", "abc", true, 20},
 		{"hex rejected", "0x10", true, 20},
+		{"nd digit", "\u0663", true, 3},
+		{"nd digit padded", "  \u0663  ", true, 3},
+		{"nd mixed with ascii", "1\u0663", true, 13},
+		{"nd underscore between", "\u0663_\u0664", true, 34},
+		{"nd signed", "+\u0663", true, 3},
+		{"non-breaking space", "\u00a07", true, 7},
+		{"zero width space rejected", "\u200b7", true, 20},
+		{"superscript digit rejected", "\u00b2", true, 20},
+		{"circled digit rejected", "\u2460", true, 20},
 	}
 	for _, testCase := range cases {
 		t.Run(testCase.name, func(t *testing.T) {
@@ -71,6 +84,13 @@ func TestFloatMirrorsPythonFloat(t *testing.T) {
 		{"hexadecimal rejected", "0x1p-2", true, 1.5},
 		{"hexadecimal integer rejected", "0x10", true, 1.5},
 		{"garbage", "fast", true, 1.5},
+		{"nd digit", "\u0663", true, 3},
+		{"nd mixed", "\u0661\u0662.5", true, 12.5},
+		{"nd exponent", "1e\u0661", true, 10},
+		{"nd underscore", "\u0661_\u0662", true, 12},
+		{"non-breaking space", "\u00a02.5", true, 2.5},
+		{"zero width space rejected", "\u200b2.5", true, 1.5},
+		{"non-decimal digit rejected", "\u00b2", true, 1.5},
 	}
 	for _, testCase := range cases {
 		t.Run(testCase.name, func(t *testing.T) {
@@ -270,6 +290,138 @@ func TestDropsOnlyTheLaunchersPythonHome(t *testing.T) {
 //
 // Parity: core/framework/server/queen_orchestrator.py::_queen_loop
 // (`_default_max_iter = int(_iter_cap) if (_iter_cap and _iter_cap.isdigit()) else 999_999`).
+// TestHelpersMatchPythonReferenceVectors asserts pyenv.Int, pyenv.Float and
+// pyenv.DigitsInt against go_hive/contracts/env-parse-vectors.json, which
+// go_hive/scripts/gen_env_parse_vectors.py generates by running CPython's own
+// int()/float()/str.isdigit() on the same raw strings. The fixture covers the
+// grammar the tables above sample: Unicode decimal digits, CPython's
+// whitespace set, signs, underscores, exponents, non-finite spellings and the
+// rejected hex/zero-width/superscript spellings.
+//
+// Parity: core/framework/server/queen_orchestrator.py::_queen_loop (isdigit
+// gate), framework/config.py::_env_int and the inline float(os.environ.get(...))
+// reads; the fixture is the reference interpreter's own answer.
+func TestHelpersMatchPythonReferenceVectors(t *testing.T) {
+	vectors := loadEnvParseVectors(t)
+
+	for _, testCase := range vectors.Int.Cases {
+		setVectorInput(t, vectors.Int.Name, testCase.Input)
+		if got := Int(vectors.Int.Name, vectors.Int.Fallback); got != testCase.Result {
+			t.Fatalf("Int(%q, %d) = %d, want the Python int() result %d",
+				derefString(testCase.Input), vectors.Int.Fallback, got, testCase.Result)
+		}
+	}
+
+	for _, testCase := range vectors.Float.Cases {
+		setVectorInput(t, vectors.Float.Name, testCase.Input)
+		want := parseFloatToken(t, testCase.Result)
+		got := Float(vectors.Float.Name, vectors.Float.Fallback)
+		if !floatBitsEqual(got, want) {
+			t.Fatalf("Float(%q, %v) = %v, want the Python float() result %q",
+				derefString(testCase.Input), vectors.Float.Fallback, got, testCase.Result)
+		}
+	}
+
+	for _, testCase := range vectors.Digits.Cases {
+		setVectorInput(t, vectors.Digits.Name, testCase.Input)
+		gotValue, gotOK := DigitsInt(vectors.Digits.Name)
+		if gotOK != testCase.OK || gotValue != testCase.Value {
+			t.Fatalf("DigitsInt(%q) = (%d, %v), want (%d, %v) (python=%s)",
+				derefString(testCase.Input), gotValue, gotOK, testCase.Value, testCase.OK, testCase.Python)
+		}
+	}
+}
+
+type envParseVectors struct {
+	Int struct {
+		Name     string `json:"name"`
+		Fallback int    `json:"fallback"`
+		Cases    []struct {
+			Input  *string `json:"input"`
+			Result int     `json:"result"`
+			Python string  `json:"python"`
+		} `json:"cases"`
+	} `json:"int"`
+	Float struct {
+		Name     string  `json:"name"`
+		Fallback float64 `json:"fallback"`
+		Cases    []struct {
+			Input  *string `json:"input"`
+			Result string  `json:"result"`
+			Python string  `json:"python"`
+		} `json:"cases"`
+	} `json:"float"`
+	Digits struct {
+		Name  string `json:"name"`
+		Cases []struct {
+			Input  *string `json:"input"`
+			OK     bool    `json:"ok"`
+			Value  int     `json:"value"`
+			Python string  `json:"python"`
+		} `json:"cases"`
+	} `json:"digits"`
+}
+
+func loadEnvParseVectors(t *testing.T) envParseVectors {
+	t.Helper()
+	_, src, _, ok := runtime.Caller(0)
+	if !ok {
+		t.Fatal("cannot locate the test source file")
+	}
+	// <repo>/go_hive/go-hive/internal/pyenv -> <repo>/go_hive/contracts
+	path := filepath.Join(filepath.Dir(src), "..", "..", "..", "contracts", "env-parse-vectors.json")
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("read %s: %v (run go_hive/scripts/gen_env_parse_vectors.py)", path, err)
+	}
+	var vectors envParseVectors
+	if err := json.Unmarshal(raw, &vectors); err != nil {
+		t.Fatalf("parse %s: %v", path, err)
+	}
+	return vectors
+}
+
+func setVectorInput(t *testing.T, name string, input *string) {
+	t.Helper()
+	if input == nil {
+		unsetEnv(t, name)
+		return
+	}
+	t.Setenv(name, *input)
+}
+
+func derefString(value *string) string {
+	if value == nil {
+		return "<unset>"
+	}
+	return *value
+}
+
+func parseFloatToken(t *testing.T, token string) float64 {
+	t.Helper()
+	switch token {
+	case "nan":
+		return math.NaN()
+	case "inf":
+		return math.Inf(1)
+	case "-inf":
+		return math.Inf(-1)
+	}
+	value, err := strconv.ParseFloat(token, 64)
+	if err != nil {
+		t.Fatalf("fixture float token %q does not parse: %v", token, err)
+	}
+	return value
+}
+
+func floatBitsEqual(got, want float64) bool {
+	if math.IsNaN(want) {
+		return math.IsNaN(got)
+	}
+	return math.Float64bits(got) == math.Float64bits(want)
+}
+
+// Parity: core/framework/server/queen_orchestrator.py::_default_max_iter
 func TestDigitsIntMirrorsPythonIsdigitGate(t *testing.T) {
 	cases := []struct {
 		name  string
@@ -289,7 +441,12 @@ func TestDigitsIntMirrorsPythonIsdigitGate(t *testing.T) {
 		{"underscore", "1_0", true, 0, false},
 		{"float text", "7.0", true, 0, false},
 		{"garbage", "abc", true, 0, false},
-		{"non-ascii decimal digit", "\u0663", true, 0, false},
+		{"nd digit", "\u0663", true, 3, true},
+		{"nd mixed", "1\u0663", true, 13, true},
+		{"nd underscore", "\u0663_\u0664", true, 0, false},
+		{"non-breaking space", "\u00a07", true, 0, false},
+		{"superscript digit rejected", "\u00b2", true, 0, false},
+		{"circled digit rejected", "\u2460", true, 0, false},
 	}
 	for _, testCase := range cases {
 		t.Run(testCase.name, func(t *testing.T) {

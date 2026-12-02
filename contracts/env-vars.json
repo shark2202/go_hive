@@ -924,10 +924,10 @@
         "dev_reads": [],
         "test_reads": 13,
         "writes": [],
-        "mentions": 17,
+        "mentions": 27,
         "comments": 12
       },
-      "notes": "registered: all four Go readers use pyenv.Int (Python int() grammar) with the per-site range guard; Python itself mixes 9229 (three app.py probes) and 14829 (worker/queen-lifecycle/GCU) defaults and raises on garbage, while Go probes the bridge it ships (base+1, default 14830) with the legacy 9230 fallback and ignores malformed/non-positive/out-of-range values."
+      "notes": "registered: all four Go readers use pyenv.Int (Python int() grammar incl. Unicode Nd digits) with the per-site range guard; Python itself mixes 9229 (three app.py probes) and 14829 (worker/queen-lifecycle/GCU) defaults and raises on garbage, while Go probes the bridge it ships (base+1, default 14830) with the legacy 9230 fallback and ignores malformed/non-positive/out-of-range values. Per-site defaults machine-checked."
     },
     {
       "name": "HIVE_BROWSERBRIDGE_ARGS",
@@ -1673,7 +1673,7 @@
         "dev_reads": [],
         "test_reads": 20,
         "writes": [],
-        "mentions": 44,
+        "mentions": 47,
         "comments": 9
       }
     },
@@ -1864,10 +1864,10 @@
         "dev_reads": [],
         "test_reads": 13,
         "writes": [],
-        "mentions": 12,
+        "mentions": 20,
         "comments": 2
       },
-      "notes": "registered: Python's config.DESKTOP_MODE bool() (\"0\" true) has no consumer; the live gate is key_storage's == \"1\", which Go matches exactly."
+      "notes": "registered: Python's config.DESKTOP_MODE bool() (\"0\" true) has no production consumer (machine-checked); the live gate is key_storage's == \"1\", which Go matches exactly."
     },
     {
       "name": "HIVE_DESKTOP_PARENT_PID",
@@ -2075,7 +2075,7 @@
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
-        "mentions": 32,
+        "mentions": 33,
         "comments": 1
       }
     },
@@ -2646,7 +2646,7 @@
             "scope": "test"
           }
         ],
-        "mentions": 427,
+        "mentions": 436,
         "comments": 178
       },
       "notes": "fallback ~/.hive on both; Go converts to an absolute path."
@@ -3762,7 +3762,7 @@
         "mentions": 35,
         "comments": 24
       },
-      "notes": "registered Go-only effect: Python's read is shadowed by the queen profile's max_iterations=999_999 (no runtime effect); Go deliberately honors the cap as an operator extension. See limits-surface.md §2.3 D2."
+      "notes": "registered Go-only effect: Python's read is shadowed by the queen profile's max_iterations=999_999 (no runtime effect); Go deliberately honors the cap as an operator extension, matching the isdigit gate for ASCII and Unicode Nd digits. Machine-checked dead-read claim. See limits-surface.md §2.3 D2."
     },
     {
       "name": "HIVE_MAX_PLAYBOOK_CONCURRENCY",
@@ -4183,10 +4183,10 @@
         "dev_reads": [],
         "test_reads": 6,
         "writes": [],
-        "mentions": 14,
+        "mentions": 19,
         "comments": 4
       },
-      "notes": "registered reliability difference: both Go readers use pyenv.Float + pyenv.DurationFromSeconds, so valid float() spellings (whitespace/sign/exponent/underscores/signed nan/infinity) settle with asyncio.wait_for semantics (nan/-Inf immediate, +Inf effectively forever), and zero/negative are kept; unset defaults to 3s on both sides. Empty/malformed falls back to 3s in Go while Python raises ValueError at import."
+      "notes": "registered reliability difference: both Go readers use pyenv.Float + pyenv.DurationFromSeconds, so valid float() spellings (whitespace/sign/exponent/underscores/Unicode Nd digits/signed nan/infinity) settle with asyncio.wait_for semantics (nan/-Inf immediate, +Inf effectively forever), and zero/negative are kept; unset defaults to 3s on both sides. Empty/malformed falls back to 3s in Go while Python raises ValueError at import; the reference expression is evaluated by env_residual_verify.py."
     },
     {
       "name": "HIVE_PLAYBOOK_FAST_GRACE",
@@ -4687,7 +4687,7 @@
         "dev_reads": [],
         "test_reads": 3,
         "writes": [],
-        "mentions": 6,
+        "mentions": 8,
         "comments": 2
       }
     },
@@ -4971,7 +4971,7 @@
             "scope": "runtime"
           }
         ],
-        "mentions": 6,
+        "mentions": 7,
         "comments": 0
       }
     },
@@ -5989,6 +5989,7 @@
     {
       "name": "HIVE_SPLIT_WORKER_EVENTS",
       "disposition": "aligned",
+      "kind": "aligned",
       "manifest_status": "aligned",
       "python": [
         {
@@ -6018,6 +6019,7 @@
     {
       "name": "HIVE_MAX_ITER",
       "disposition": "registered",
+      "kind": "go_only_effect",
       "manifest_status": "parse_differs",
       "python": [
         {
@@ -6058,7 +6060,7 @@
           "snippet": "func hiveMaxIterCap() (int, bool) {"
         }
       ],
-      "reason": "Go-only effect, registered rather than claimed aligned: Python's read is unreachable in practice. queen_loop_config/queen_colony_loop_config always carry max_iterations=999_999, and queen_orchestrator copies one of them into _queen_loop_config, so `lc.get(\"max_iterations\", _default_max_iter)` always returns the profile value; HIVE_MAX_ITER cannot change the Python loop (measured in go_hive/docs/limits-surface.md §2.3 D2). Go deliberately honors the cap as an operator extension, with a parser matching Python's isdigit gate for ASCII values: no whitespace trim, no sign, no underscores; <=0 keeps the autonomous default because Go's LoopConfig treats non-positive as unset. Remaining parse boundary: Go does not transliterate non-ASCII digit spellings (Python's int() would parse but then discard them), and a Python literal \"0\" is parsed but has no effect. Pinned by TestHiveMaxIterCapsTheQueenLoop / TestOverseerLoopConfigHonorsHiveMaxIterCap / TestSessionStartMaxIterationsFollowsQueenLoopBound / TestDigitsIntMirrorsPythonIsdigitGate.",
+      "reason": "Go-only effect, registered rather than claimed aligned: Python's read is unreachable in practice. queen_loop_config/queen_colony_loop_config always carry max_iterations=999_999, and queen_orchestrator copies one of them into _queen_loop_config, so `lc.get(\"max_iterations\", _default_max_iter)` always returns the profile value; HIVE_MAX_ITER cannot change the Python loop (measured in go_hive/docs/limits-surface.md §2.3 D2). Go deliberately honors the cap as an operator extension, with a parser matching Python's isdigit gate for decimal strings (ASCII or any Unicode Nd digit): no whitespace trim, no sign, no underscores; <=0 keeps the autonomous default because Go's LoopConfig treats non-positive as unset. Remaining parse boundary: non-decimal \"digit\" characters (superscripts such as \"²\") make Python's int() raise ValueError at import while Go reports the value as absent and keeps the default, and a Python literal \"0\" is parsed but has no effect. The dead-read claim is machine-checked by env_residual_verify.py (every loop profile defines max_iterations before the .get fallback). Pinned by TestHiveMaxIterCapsTheQueenLoop / TestOverseerLoopConfigHonorsHiveMaxIterCap / TestSessionStartMaxIterationsFollowsQueenLoopBound / TestDigitsIntMirrorsPythonIsdigitGate.",
       "tests": [
         "TestHiveMaxIterCapsTheQueenLoop",
         "TestOverseerLoopConfigHonorsHiveMaxIterCap",
@@ -6069,6 +6071,7 @@
     {
       "name": "HIVE_BRIDGE_PORT",
       "disposition": "registered",
+      "kind": "per_site_defaults",
       "manifest_status": "parse_differs",
       "python": [
         {
@@ -6119,7 +6122,7 @@
           "snippet": "func defaultBaseURL() string {"
         }
       ],
-      "reason": "Parser grammar aligned for ASCII values: all four Go readers use pyenv.Int, which mirrors Python's int() accept rule for a present value (surrounding whitespace, a sign, underscores), then keep the per-site range guard (base 1..65534). Registered residuals: the reference is internally inconsistent (three app.py probes default to 9229+1=9230, while worker, queen-lifecycle and the GCU bridge default to 14829+1=14830, and the GCU process binds the raw value rather than probing +1), so Go resolves the bridge it ships (14830) with the legacy 9230 fallback where applicable; Go ignores a malformed, non-positive or out-of-range value and keeps the per-site default while Python raises at the probe call site; and Python's int() accepts non-ASCII decimal digits, which the ASCII Go helper does not transliterate. Pinned by TestBrowserStatusProbeTargetsBridgePort / TestDefaultBrowserPanelBaseHonoursEnvironment / TestQueenBrowserBridgeStatusAddrsHonoursBridgePort / TestConnectedBrowserProfileLabelsHonoursBridgePort.",
+      "reason": "Parser grammar aligned for every value CPython int() accepts: all four Go readers use pyenv.Int, which mirrors Python's int() accept rule for a present value (surrounding whitespace, a sign, underscores, and Unicode Nd decimal digits such as \"١٢٨٢٩\"), then keep the per-site range guard (base 1..65534). Registered residuals: the reference is internally inconsistent (three app.py probes default to 9229+1=9230, while worker, queen-lifecycle and the GCU bridge default to 14829+1=14830, and the GCU process binds the raw value rather than probing +1), so Go resolves the bridge it ships (14830) with the legacy 9230 fallback where applicable; Go ignores a malformed, non-positive or out-of-range value and keeps the per-site default while Python raises at the probe call site; and non-decimal \"digit\" characters (superscripts such as \"²\") make Python's int() raise while Go keeps the default. The per-site default set and the +1/legacy shapes are machine-checked by env_residual_verify.py. Pinned by TestBrowserStatusProbeTargetsBridgePort / TestDefaultBrowserPanelBaseHonoursEnvironment / TestQueenBrowserBridgeStatusAddrsHonoursBridgePort / TestConnectedBrowserProfileLabelsHonoursBridgePort.",
       "tests": [
         "TestBrowserStatusProbeTargetsBridgePort",
         "TestDefaultBrowserPanelBaseHonoursEnvironment",
@@ -6130,6 +6133,7 @@
     {
       "name": "HIVE_DESKTOP_MODE",
       "disposition": "registered",
+      "kind": "dead_python_constant",
       "manifest_status": "parse_differs",
       "python": [
         {
@@ -6150,7 +6154,7 @@
           "snippet": "if os.Getenv(\"HIVE_DESKTOP_MODE\") == \"1\" {"
         }
       ],
-      "reason": "No observable production difference: Python's module constant applies bool() (so \"0\" is true) but has no consumer in the tree; the only live gate is key_storage's `== \"1\"`, which Go copies exactly. Kept parse_differs because the raw reads are not the same expression, with the dead-constant surface recorded rather than claimed aligned. Pinned by TestShellDesktopModeStillReadableAtShellLayer.",
+      "reason": "No observable production difference: Python's module constant applies bool() (so \"0\" is true, unlike the live gate) but the production tree contains no consumer of config.DESKTOP_MODE; the only live gate is key_storage's `== \"1\"`, which Go copies exactly. Kept parse_differs because the raw reads are not the same expression, with the dead-constant surface machine-checked rather than claimed aligned: env_residual_verify.py counts DESKTOP_MODE references in the production tree (must be the single definition), evaluates both Python expressions over unset/\"0\"/\"1\"/\"true\", and requires Go's gate literal. Pinned by TestShellDesktopModeStillReadableAtShellLayer.",
       "tests": [
         "TestShellDesktopModeStillReadableAtShellLayer"
       ]
@@ -6158,6 +6162,7 @@
     {
       "name": "HIVE_STORAGE_PATH",
       "disposition": "aligned",
+      "kind": "aligned",
       "manifest_status": "aligned",
       "python": [
         {
@@ -6230,6 +6235,7 @@
     {
       "name": "HIVE_PAST_RECALL_TIMEOUT",
       "disposition": "registered",
+      "kind": "reliability_fallback",
       "manifest_status": "parse_differs",
       "python": [
         {
@@ -6260,7 +6266,7 @@
           "snippet": "return pyenv.DurationFromSeconds(envFloat(\"HIVE_PAST_RECALL_TIMEOUT\", 3))"
         }
       ],
-      "reason": "Valid-value parsing and defaults are aligned: both Go readers now go through pyenv.Float (Python float() grammar: surrounding whitespace, sign, exponent, underscores, signed nan, infinity) and pyenv.DurationFromSeconds applies asyncio.wait_for's timeout semantics (nan and -Inf expire immediately, +Inf waits effectively forever, finite zero/negative values are kept). Unset defaults to 3s on both sides. Registered reliability difference: empty or malformed input falls back to 3s in Go while Python's import-time float() raises ValueError and aborts the process; non-ASCII decimal digit spellings accepted by Python's float() are not transliterated by the ASCII helpers. Pinned by TestPastConversationsRecallTimeoutDefaultAndOverride and TestPastRecallTimeoutFromEnv.",
+      "reason": "Valid-value parsing and defaults are aligned: both Go readers go through pyenv.Float (Python float() grammar: surrounding whitespace, sign, exponent, underscores, Unicode Nd decimal digits, signed nan, infinity) and pyenv.DurationFromSeconds applies asyncio.wait_for's timeout semantics (nan and -Inf expire immediately, +Inf waits effectively forever, finite zero/negative values are kept). Unset defaults to 3s on both sides. Registered reliability difference: empty or malformed input falls back to 3s in Go while Python's import-time float() raises ValueError and aborts the process; non-decimal \"digit\" characters (superscripts such as \"²\") likewise make Python's float() raise while Go keeps 3s. env_residual_verify.py evaluates the reference expression over the registered case table, so the crash path and every aligned value are re-derived rather than asserted. Pinned by TestPastConversationsRecallTimeoutDefaultAndOverride and TestPastRecallTimeoutFromEnv.",
       "tests": [
         "TestPastConversationsRecallTimeoutDefaultAndOverride",
         "TestPastRecallTimeoutFromEnv"

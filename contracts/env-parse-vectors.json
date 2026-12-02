@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "generator": "go_hive/scripts/gen_env_parse_vectors.py",
+  "reference": "CPython int(), float() and str.isdigit(); the same inputs are asserted by go_hive/go-hive/internal/pyenv",
+  "int": {
+    "name": "HIVE_PARSE_VECTOR_INT",
+    "fallback": 20,
+    "cases": [
+      {
+        "input": null,
+        "result": 20,
+        "python": "unset"
+      },
+      {
+        "input": "",
+        "result": 20,
+        "python": "ValueError"
+      },
+      {
+        "input": "   ",
+        "result": 20,
+        "python": "ValueError"
+      },
+      {
+        "input": "7",
+        "result": 7,
+        "python": "ok"
+      },
+      {
+        "input": " 7 ",
+        "result": 7,
+        "python": "ok"
+      },
+      {
+        "input": "+7",
+        "result": 7,
+        "python": "ok"
+      },
+      {
+        "input": "-7",
+        "result": -7,
+        "python": "ok"
+      },
+      {
+        "input": "1_0",
+        "result": 10,
+        "python": "ok"
+      },
+      {
+        "input": "_10",
+        "result": 20,
+        "python": "ValueError"
+      },
+      {
+        "input": "10_",
+        "result": 20,
+        "python": "ValueError"
+      },
+      {
+        "input": "1__0",
+        "result": 20,
+        "python": "ValueError"
+      },
+      {
+        "input": "7.0",
+        "result": 20,
+        "python": "ValueError"
+      },
+      {
+        "input": "abc",
+        "result": 20,
+        "python": "ValueError"
+      },
+      {
+        "input": "0x10",
+        "result": 20,
+        "python": "ValueError"
+      },
+      {
+        "input": "٣",
+        "result": 3,
+        "python": "ok"
+      },
+      {
+        "input": "  ٣  ",
+        "result": 3,
+        "python": "ok"
+      },
+      {
+        "input": "٣٤",
+        "result": 34,
+        "python": "ok"
+      },
+      {
+        "input": "+٣",
+        "result": 3,
+        "python": "ok"
+      },
+      {
+        "input": "٣_٤",
+        "result": 34,
+        "python": "ok"
+      },
+      {
+        "input": "1٣",
+        "result": 13,
+        "python": "ok"
+      },
+      {
+        "input": " 7",
+        "result": 7,
+        "python": "ok"
+      },
+      {
+        "input": "​7",
+        "result": 20,
+        "python": "ValueError"
+      },
+      {
+        "input": "²",
+        "result": 20,
+        "python": "ValueError"
+      },
+      {
+        "input": "①",
+        "result": 20,
+        "python": "ValueError"
+      }
+    ]
+  },
+  "float": {
+    "name": "HIVE_PARSE_VECTOR_FLOAT",
+    "fallback": 1.5,
+    "cases": [
+      {
+        "input": null,
+        "result": "1.5",
+        "python": "unset"
+      },
+      {
+        "input": "",
+        "result": "1.5",
+        "python": "ValueError"
+      },
+      {
+        "input": "   ",
+        "result": "1.5",
+        "python": "ValueError"
+      },
+      {
+        "input": "2.5",
+        "result": "2.5",
+        "python": "ok"
+      },
+      {
+        "input": " 2.5 ",
+        "result": "2.5",
+        "python": "ok"
+      },
+      {
+        "input": "+2.5",
+        "result": "2.5",
+        "python": "ok"
+      },
+      {
+        "input": "-2.5",
+        "result": "-2.5",
+        "python": "ok"
+      },
+      {
+        "input": "2.5e0",
+        "result": "2.5",
+        "python": "ok"
+      },
+      {
+        "input": "1_0",
+        "result": "10.0",
+        "python": "ok"
+      },
+      {
+        "input": "1_0.5",
+        "result": "10.5",
+        "python": "ok"
+      },
+      {
+        "input": "1e1_0",
+        "result": "10000000000.0",
+        "python": "ok"
+      },
+      {
+        "input": "1_.5",
+        "result": "1.5",
+        "python": "ValueError"
+      },
+      {
+        "input": "1._5",
+        "result": "1.5",
+        "python": "ValueError"
+      },
+      {
+        "input": "0x1p-2",
+        "result": "1.5",
+        "python": "ValueError"
+      },
+      {
+        "input": "0x10",
+        "result": "1.5",
+        "python": "ValueError"
+      },
+      {
+        "input": "nan",
+        "result": "nan",
+        "python": "ok"
+      },
+      {
+        "input": "+nan",
+        "result": "nan",
+        "python": "ok"
+      },
+      {
+        "input": "-nan",
+        "result": "nan",
+        "python": "ok"
+      },
+      {
+        "input": "inf",
+        "result": "inf",
+        "python": "ok"
+      },
+      {
+        "input": "+inf",
+        "result": "inf",
+        "python": "ok"
+      },
+      {
+        "input": "infinity",
+        "result": "inf",
+        "python": "ok"
+      },
+      {
+        "input": "١٢.5",
+        "result": "12.5",
+        "python": "ok"
+      },
+      {
+        "input": "٣",
+        "result": "3.0",
+        "python": "ok"
+      },
+      {
+        "input": "  ٣  ",
+        "result": "3.0",
+        "python": "ok"
+      },
+      {
+        "input": "1٣",
+        "result": "13.0",
+        "python": "ok"
+      },
+      {
+        "input": "1e١",
+        "result": "10.0",
+        "python": "ok"
+      },
+      {
+        "input": "١_٢",
+        "result": "12.0",
+        "python": "ok"
+      },
+      {
+        "input": " 2.5",
+        "result": "2.5",
+        "python": "ok"
+      },
+      {
+        "input": "​2.5",
+        "result": "1.5",
+        "python": "ValueError"
+      },
+      {
+        "input": "1e",
+        "result": "1.5",
+        "python": "ValueError"
+      },
+      {
+        "input": ".",
+        "result": "1.5",
+        "python": "ValueError"
+      },
+      {
+        "input": "+",
+        "result": "1.5",
+        "python": "ValueError"
+      },
+      {
+        "input": "1__0",
+        "result": "1.5",
+        "python": "ValueError"
+      }
+    ]
+  },
+  "digits": {
+    "name": "HIVE_PARSE_VECTOR_DIGITS",
+    "cases": [
+      {
+        "input": null,
+        "ok": false,
+        "value": 0,
+        "python": "unset"
+      },
+      {
+        "input": "",
+        "ok": false,
+        "value": 0,
+        "python": "empty"
+      },
+      {
+        "input": " ",
+        "ok": false,
+        "value": 0,
+        "python": "isdigit_false"
+      },
+      {
+        "input": "0",
+        "ok": true,
+        "value": 0,
+        "python": "ok"
+      },
+      {
+        "input": "007",
+        "ok": true,
+        "value": 7,
+        "python": "ok"
+      },
+      {
+        "input": "7",
+        "ok": true,
+        "value": 7,
+        "python": "ok"
+      },
+      {
+        "input": " 7 ",
+        "ok": false,
+        "value": 0,
+        "python": "isdigit_false"
+      },
+      {
+        "input": "+7",
+        "ok": false,
+        "value": 0,
+        "python": "isdigit_false"
+      },
+      {
+        "input": "-7",
+        "ok": false,
+        "value": 0,
+        "python": "isdigit_false"
+      },
+      {
+        "input": "1_0",
+        "ok": false,
+        "value": 0,
+        "python": "isdigit_false"
+      },
+      {
+        "input": "7.0",
+        "ok": false,
+        "value": 0,
+        "python": "isdigit_false"
+      },
+      {
+        "input": "abc",
+        "ok": false,
+        "value": 0,
+        "python": "isdigit_false"
+      },
+      {
+        "input": "٣",
+        "ok": true,
+        "value": 3,
+        "python": "ok"
+      },
+      {
+        "input": "٣٤",
+        "ok": true,
+        "value": 34,
+        "python": "ok"
+      },
+      {
+        "input": "1٣",
+        "ok": true,
+        "value": 13,
+        "python": "ok"
+      },
+      {
+        "input": "٣_٤",
+        "ok": false,
+        "value": 0,
+        "python": "isdigit_false"
+      },
+      {
+        "input": " 7",
+        "ok": false,
+        "value": 0,
+        "python": "isdigit_false"
+      },
+      {
+        "input": "​7",
+        "ok": false,
+        "value": 0,
+        "python": "isdigit_false"
+      },
+      {
+        "input": "²",
+        "ok": false,
+        "value": 0,
+        "python": "ValueError"
+      },
+      {
+        "input": "①",
+        "ok": false,
+        "value": 0,
+        "python": "ValueError"
+      }
+    ]
+  }
+}
