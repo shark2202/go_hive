@@ -9,6 +9,13 @@ the session SSE stream for ten seconds, and compares:
   * JSON key sets and value types, recursively (values are never compared, so
     ids, ports and timestamps are ignored by construction)
   * a small set of endpoint-specific semantic fields
+  * an extended, side-effect-free read matrix: static configuration/catalog
+    endpoints, the seeded session's read surface, empty-state colony reads,
+    fixed 4xx envelopes for missing objects, two SSE stream handshakes, and
+    HEAD support on core routes.  Read routes that still differ are measured
+    and reported as registered gaps; routes that need a parameter or desktop
+    state a fresh home cannot provide are listed as unsupported instead of
+    being given a fabricated fixture.
   * the assistant turn persisted under ``conversations/parts/``
   * the SSE event-type sequence published while the turn runs
   * the frontend's stale-session recovery loop after a restart, once with a
@@ -51,7 +58,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_GO_DIR = REPO_ROOT / "go_hive" / "go-hive"
@@ -578,6 +585,7 @@ class EndpointResult:
     go_preview: str = ""
     requires_json: bool = True
     body_error: str = ""
+    route: str = ""
 
     @property
     def ok(self) -> bool:
@@ -614,6 +622,7 @@ def evaluate(
     requires_json: bool = True,
     notes: list[str] | None = None,
     ignore_prefixes: set[str] | None = None,
+    route: str = "",
 ) -> EndpointResult:
     result = EndpointResult(
         name=name,
@@ -626,6 +635,7 @@ def evaluate(
         py_preview=summarize_payload(py.payload),
         go_preview=summarize_payload(go.payload),
         requires_json=requires_json,
+        route=route or path,
     )
     if requires_json and py.json_ok and go.json_ok:
         result.shape_diff = compare_shapes(py.payload, go.payload, ignore_prefixes)
@@ -654,6 +664,457 @@ def _ids(items: object, key: str) -> list[str]:
 def _len(payload: object, dotted: str) -> int | None:
     value = values_at(payload, dotted)
     return len(value) if isinstance(value, list) else None
+
+
+# ---------------------------------------------------------------------------
+# extended read matrix (P3-BEHAV)
+# ---------------------------------------------------------------------------
+
+READ_FAILURE_SESSION_ID = "session_20990101_000000_deadbeef"
+
+
+@dataclass
+class ReadProbe:
+    """One side-effect-free read route in the extended matrix.
+
+    ``path`` is formatted per side (``{session}``, ``{queen}``, ``{skill}``,
+    ``{colony}``); ``route`` is the canonical path shape used for distinct
+    route coverage.  ``checks`` receives both decoded payloads and returns
+    endpoint-specific semantic assertions; status and full shape comparison are
+    added by the runner.
+    """
+
+    name: str
+    path: str
+    expect_status: int = 200
+    checks: Callable[[object, object], list[SemanticCheck]] | None = None
+    requires_json: bool = True
+    notes: list[str] = field(default_factory=list)
+    method: str = "GET"
+    route: str = ""
+
+
+def _same_field(label: str, py: object, go: object, dotted: str) -> SemanticCheck:
+    pv, gv = values_at(py, dotted), values_at(go, dotted)
+    return SemanticCheck(label, pv == gv, f"python={pv!r} go={gv!r}")
+
+
+def _same_count(label: str, py: object, go: object, dotted: str) -> SemanticCheck:
+    pv, gv = _len(py, dotted), _len(go, dotted)
+    return SemanticCheck(label, pv is not None and pv == gv, f"python={pv} go={gv}")
+
+
+def _empty_list(label: str, py: object, go: object, dotted: str) -> SemanticCheck:
+    pv, gv = _len(py, dotted), _len(go, dotted)
+    return SemanticCheck(label, pv == 0 and gv == 0, f"python={pv} go={gv}")
+
+
+def _nonempty_list(label: str, py: object, go: object, dotted: str) -> SemanticCheck:
+    pv, gv = _len(py, dotted), _len(go, dotted)
+    return SemanticCheck(label, isinstance(pv, int) and pv > 0 and pv == gv, f"python={pv} go={gv}")
+
+
+def _same_names(label: str, py: object, go: object, dotted: str, key: str = "name") -> SemanticCheck:
+    pn = _ids(values_at(py, dotted), key)
+    gn = _ids(values_at(go, dotted), key)
+    missing = sorted(set(pn) - set(gn))
+    extra = sorted(set(gn) - set(pn))
+    detail = f"python={len(pn)} go={len(gn)}"
+    if missing or extra:
+        detail += f"；python 独有 {missing[:6]}；go 独有 {extra[:6]}"
+    return SemanticCheck(label, set(pn) == set(gn), detail)
+
+
+def _same_payload(label: str, py: object, go: object) -> SemanticCheck:
+    return SemanticCheck(
+        label,
+        py == go,
+        f"python={summarize_payload(py, 120)} go={summarize_payload(go, 120)}",
+    )
+
+
+def _same_error(py: object, go: object, label: str = "error 相同") -> SemanticCheck:
+    pv, gv = values_at(py, "error"), values_at(go, "error")
+    ok = isinstance(pv, str) and pv == gv
+    return SemanticCheck(label, ok, f"python={pv!r} go={gv!r}")
+
+
+def _keys_equal(label: str, py: object, go: object, dotted: str) -> SemanticCheck:
+    pv, gv = values_at(py, dotted), values_at(go, dotted)
+    pk = sorted(pv) if isinstance(pv, dict) else None
+    gk = sorted(gv) if isinstance(gv, dict) else None
+    return SemanticCheck(label, pk is not None and pk == gk, f"python={pk} go={gk}")
+
+
+def _is_number(label: str, py: object, go: object, dotted: str) -> SemanticCheck:
+    pv, gv = values_at(py, dotted), values_at(go, dotted)
+    ok = (
+        isinstance(pv, (int, float))
+        and not isinstance(pv, bool)
+        and isinstance(gv, (int, float))
+        and not isinstance(gv, bool)
+    )
+    return SemanticCheck(label, ok, f"python={type(pv).__name__} go={type(gv).__name__}")
+
+
+def _field_checks(*fields: str) -> Callable[[object, object], list[SemanticCheck]]:
+    return lambda py, go: [_same_field(field, py, go, field) for field in fields]
+
+
+def _count_checks(*paths: str) -> Callable[[object, object], list[SemanticCheck]]:
+    return lambda py, go: [_same_count(f"{path} 数量相同", py, go, path) for path in paths]
+
+
+def _empty_checks(*paths: str) -> Callable[[object, object], list[SemanticCheck]]:
+    return lambda py, go: [_empty_list(f"{path} 为空", py, go, path) for path in paths]
+
+
+def _error_checks() -> Callable[[object, object], list[SemanticCheck]]:
+    return lambda py, go: [_same_error(py, go)]
+
+
+def _startup_status_checks(py: object, go: object) -> list[SemanticCheck]:
+    p_history = _len(py, "history")
+    g_history = _len(go, "history")
+    p_items = values_at(py, "history")
+    g_items = values_at(go, "history")
+    p_stages = [item.get("stage") for item in (p_items if isinstance(p_items, list) else []) if isinstance(item, dict)]
+    g_stages = [item.get("stage") for item in (g_items if isinstance(g_items, list) else []) if isinstance(item, dict)]
+    return [
+        SemanticCheck(
+            "ready 两边都为 true",
+            values_at(py, "ready") is True and values_at(go, "ready") is True,
+            f"python={values_at(py, 'ready')!r} go={values_at(go, 'ready')!r}",
+        ),
+        _same_field("stage 相同", py, go, "stage"),
+        SemanticCheck(
+            "history 非空",
+            isinstance(p_history, int) and p_history > 0 and isinstance(g_history, int) and g_history > 0,
+            f"python={p_history} go={g_history}",
+        ),
+        SemanticCheck(
+            "history 到达 Queen ready",
+            "Queen ready" in p_stages and "Queen ready" in g_stages,
+            f"python={p_stages[-1:]!r} go={g_stages[-1:]!r}",
+        ),
+    ]
+
+
+def _llm_sections_checks(py: object, go: object) -> list[SemanticCheck]:
+    return [
+        _same_field("llm.provider 相同", py, go, "llm.provider"),
+        _same_field("llm.model 相同", py, go, "llm.model"),
+        _same_field("judge 槽位相同", py, go, "judge"),
+        _same_field("vision_fallback 槽位相同", py, go, "vision_fallback"),
+        _same_field("worker_llm 槽位相同", py, go, "worker_llm"),
+    ]
+
+
+def _features_checks(py: object, go: object) -> list[SemanticCheck]:
+    p_raw, g_raw = values_at(py, "features"), values_at(go, "features")
+    pv = p_raw if isinstance(p_raw, dict) else {}
+    gv = g_raw if isinstance(g_raw, dict) else {}
+    ok = isinstance(p_raw, dict) and isinstance(g_raw, dict) and set(pv) == set(gv)
+    all_bool = (
+        ok
+        and all(isinstance(value, bool) for value in pv.values())
+        and all(isinstance(value, bool) for value in gv.values())
+    )
+    return [
+        SemanticCheck("feature 名称集合相同", ok, f"python={sorted(pv)} go={sorted(gv)}"),
+        SemanticCheck("feature 值都是布尔", all_bool, f"python={sorted(pv.values()) if ok else None} go={sorted(gv.values()) if ok else None}"),
+    ]
+
+
+def _config_models_checks(py: object, go: object) -> list[SemanticCheck]:
+    p_raw, g_raw = values_at(py, "models"), values_at(go, "models")
+    pm = p_raw if isinstance(p_raw, dict) else {}
+    gm = g_raw if isinstance(g_raw, dict) else {}
+    ok = isinstance(p_raw, dict) and isinstance(g_raw, dict) and set(pm) == set(gm)
+    checks = [
+        SemanticCheck(
+            "provider 集合相同",
+            ok,
+            f"python={sorted(pm)} go={sorted(gm)}",
+        )
+    ]
+    if not ok:
+        return checks
+    for provider in sorted(pm):
+        p_items = pm[provider] if isinstance(pm[provider], list) else []
+        g_items = gm[provider] if isinstance(gm[provider], list) else []
+        pids = [item.get("id") for item in p_items if isinstance(item, dict)]
+        gids = [item.get("id") for item in g_items if isinstance(item, dict)]
+        checks.append(
+            SemanticCheck(
+                f"{provider} 模型 id 集合相同",
+                set(pids) == set(gids),
+                f"python={len(pids)} go={len(gids)}",
+            )
+        )
+    return checks
+
+
+def _config_memory_checks(py: object, go: object) -> list[SemanticCheck]:
+    return [
+        _same_field("recall_mode 相同", py, go, "memory.recall_mode"),
+        _same_field("recall_modes 相同", py, go, "memory.recall_modes"),
+        _same_field("reflection_model 相同", py, go, "memory.reflection_model"),
+        _same_field("reflection_models 相同", py, go, "memory.reflection_models"),
+    ]
+
+
+def _rate_limits_checks(py: object, go: object) -> list[SemanticCheck]:
+    p_raw, g_raw = values_at(py, "limits"), values_at(go, "limits")
+    pl = p_raw if isinstance(p_raw, list) else []
+    gl = g_raw if isinstance(g_raw, list) else []
+    p_keys = {(item.get("platform"), item.get("action_type")) for item in pl if isinstance(item, dict)}
+    g_keys = {(item.get("platform"), item.get("action_type")) for item in gl if isinstance(item, dict)}
+    numeric = all(
+        isinstance(item.get(field), (int, float)) and not isinstance(item.get(field), bool)
+        for item in [*pl, *gl]
+        if isinstance(item, dict)
+        for field in ("daily", "hourly")
+    )
+    return [
+        _same_count("limit 数量相同", py, go, "limits"),
+        SemanticCheck(
+            "(platform, action_type) 集合相同",
+            p_keys == g_keys,
+            f"python={len(p_keys)} go={len(g_keys)}",
+        ),
+        SemanticCheck("daily/hourly 都是数字", numeric),
+    ]
+
+
+def _oauth_status_checks(py: object, go: object) -> list[SemanticCheck]:
+    pv, gv = values_at(py, "has_aden_key"), values_at(go, "has_aden_key")
+    return [
+        SemanticCheck("has_aden_key 相同", pv is gv, f"python={pv!r} go={gv!r}"),
+        _keys_equal("accounts_by_provider 键相同", py, go, "accounts_by_provider"),
+        _is_number("fetched_at 是数字", py, go, "fetched_at"),
+    ]
+
+
+def _skill_scopes_checks(profile_ids: set[str]) -> Callable[[object, object], list[SemanticCheck]]:
+    def checks(py: object, go: object) -> list[SemanticCheck]:
+        pq = _ids(values_at(py, "queens"), "id")
+        gq = _ids(values_at(go, "queens"), "id")
+        return [
+            SemanticCheck("queen 作用域集合相同", set(pq) == set(gq), f"python={len(pq)} go={len(gq)}"),
+            SemanticCheck(
+                "queen 作用域是 profiles 的子集",
+                set(pq).issubset(profile_ids) and set(gq).issubset(profile_ids),
+                f"profiles={len(profile_ids)} python={len(pq)} go={len(gq)}",
+            ),
+            _empty_list("colonies 为空", py, go, "colonies"),
+        ]
+
+    return checks
+
+
+def _skill_detail_checks(skill: str) -> Callable[[object, object], list[SemanticCheck]]:
+    def checks(py: object, go: object) -> list[SemanticCheck]:
+        p_body, g_body = values_at(py, "body"), values_at(go, "body")
+        return [
+            SemanticCheck(
+                "name 回显正确",
+                values_at(py, "name") == skill and values_at(go, "name") == skill,
+                f"python={values_at(py, 'name')!r} go={values_at(go, 'name')!r}",
+            ),
+            SemanticCheck(
+                "body 非空且长度相同",
+                isinstance(p_body, str) and isinstance(g_body, str) and bool(p_body) and len(p_body) == len(g_body),
+                f"python={len(p_body) if isinstance(p_body, str) else None} go={len(g_body) if isinstance(g_body, str) else None}",
+            ),
+        ]
+
+    return checks
+
+
+def _queen_overview_checks(queen: str) -> Callable[[object, object], list[SemanticCheck]]:
+    def checks(py: object, go: object) -> list[SemanticCheck]:
+        return [
+            SemanticCheck(
+                "queen_id 回显正确",
+                values_at(py, "queen_id") == queen and values_at(go, "queen_id") == queen,
+                f"python={values_at(py, 'queen_id')!r} go={values_at(go, 'queen_id')!r}",
+            ),
+            _same_field("sessions.count 相同", py, go, "sessions.count"),
+            _same_field("memory.count 相同", py, go, "memory.count"),
+        ]
+
+    return checks
+
+
+def _queen_profile_checks(queen: str) -> Callable[[object, object], list[SemanticCheck]]:
+    def checks(py: object, go: object) -> list[SemanticCheck]:
+        p_name, g_name = values_at(py, "name"), values_at(go, "name")
+        return [
+            SemanticCheck(
+                "id 回显正确",
+                values_at(py, "id") == queen and values_at(go, "id") == queen,
+                f"python={values_at(py, 'id')!r} go={values_at(go, 'id')!r}",
+            ),
+            SemanticCheck(
+                "name 相同且非空",
+                isinstance(p_name, str) and bool(p_name) and p_name == g_name,
+                f"python={p_name!r} go={g_name!r}",
+            ),
+            _same_field("title 相同", py, go, "title"),
+        ]
+
+    return checks
+
+
+def _queen_llm_checks(queen: str) -> Callable[[object, object], list[SemanticCheck]]:
+    def checks(py: object, go: object) -> list[SemanticCheck]:
+        p_model, g_model = values_at(py, "default_model"), values_at(go, "default_model")
+        return [
+            SemanticCheck(
+                "queen_id 回显正确",
+                values_at(py, "queen_id") == queen and values_at(go, "queen_id") == queen,
+                f"python={values_at(py, 'queen_id')!r} go={values_at(go, 'queen_id')!r}",
+            ),
+            SemanticCheck(
+                "default_model 相同且非空",
+                isinstance(p_model, str) and bool(p_model) and p_model == g_model,
+                f"python={p_model!r} go={g_model!r}",
+            ),
+            _same_field("section 相同", py, go, "section"),
+        ]
+
+    return checks
+
+
+def _queen_persona_checks(py: object, go: object) -> list[SemanticCheck]:
+    return [
+        _same_field("persona.name 相同", py, go, "persona.name"),
+        _same_field("core_traits 相同", py, go, "persona.core_traits"),
+        _same_count("behavior_triggers 数量相同", py, go, "persona.behavior_triggers"),
+    ]
+
+
+def _queen_soul_checks(queen: str) -> Callable[[object, object], list[SemanticCheck]]:
+    def checks(py: object, go: object) -> list[SemanticCheck]:
+        return [
+            SemanticCheck(
+                "queen_id 回显正确",
+                values_at(py, "queen_id") == queen and values_at(go, "queen_id") == queen,
+                f"python={values_at(py, 'queen_id')!r} go={values_at(go, 'queen_id')!r}",
+            ),
+            _same_field("enabled 相同", py, go, "enabled"),
+        ]
+
+    return checks
+
+
+def _queen_skills_checks(queen: str) -> Callable[[object, object], list[SemanticCheck]]:
+    def checks(py: object, go: object) -> list[SemanticCheck]:
+        return [
+            SemanticCheck(
+                "queen_id 回显正确",
+                values_at(py, "queen_id") == queen and values_at(go, "queen_id") == queen,
+                f"python={values_at(py, 'queen_id')!r} go={values_at(go, 'queen_id')!r}",
+            ),
+            _nonempty_list("skills 非空", py, go, "skills"),
+            _same_names("skill 名称集合相同", py, go, "skills"),
+        ]
+
+    return checks
+
+
+def _queen_skill_body_checks(skill: str) -> Callable[[object, object], list[SemanticCheck]]:
+    def checks(py: object, go: object) -> list[SemanticCheck]:
+        p_body, g_body = values_at(py, "body"), values_at(go, "body")
+        return [
+            SemanticCheck(
+                "body 非空且长度相同",
+                isinstance(p_body, str) and isinstance(g_body, str) and bool(p_body) and len(p_body) == len(g_body),
+                f"python={len(p_body) if isinstance(p_body, str) else None} go={len(g_body) if isinstance(g_body, str) else None}",
+            ),
+            SemanticCheck(
+                "base_dir 指向该 skill",
+                str(values_at(py, "base_dir", )).endswith(skill) and str(values_at(go, "base_dir")).endswith(skill),
+                f"python={values_at(py, 'base_dir')!r} go={values_at(go, 'base_dir')!r}",
+            ),
+        ]
+
+    return checks
+
+
+def _history_checks(py_sid: str, go_sid: str) -> Callable[[object, object], list[SemanticCheck]]:
+    def checks(py: object, go: object) -> list[SemanticCheck]:
+        pids = _ids(values_at(py, "sessions"), "session_id")
+        gids = _ids(values_at(go, "sessions"), "session_id")
+        return [
+            _same_count("sessions 数量相同", py, go, "sessions"),
+            SemanticCheck(
+                "刚建的会话出现在两侧列表",
+                py_sid in pids and go_sid in gids,
+                f"python={py_sid in pids} go={go_sid in gids}",
+            ),
+        ]
+
+    return checks
+
+
+def _live_tools_checks(py_sid: str, go_sid: str) -> Callable[[object, object], list[SemanticCheck]]:
+    def checks(py: object, go: object) -> list[SemanticCheck]:
+        return [
+            _nonempty_list("actual_tools 非空", py, go, "actual_tools"),
+            _same_names("工具名称集合相同", py, go, "actual_tools"),
+            _same_field("phase 相同", py, go, "phase"),
+            SemanticCheck(
+                "session_id 各自回显",
+                values_at(py, "session_id") == py_sid and values_at(go, "session_id") == go_sid,
+                f"python={values_at(py, 'session_id')!r} go={values_at(go, 'session_id')!r}",
+            ),
+        ]
+
+    return checks
+
+
+def _active_session_checks(py: object, go: object) -> list[SemanticCheck]:
+    return [
+        SemanticCheck(
+            "active session 为 null",
+            values_at(py, "session") is None and values_at(go, "session") is None,
+            f"python={values_at(py, 'session')!r} go={values_at(go, 'session')!r}",
+        )
+    ]
+
+
+def _janitor_checks(py: object, go: object) -> list[SemanticCheck]:
+    return [
+        SemanticCheck(
+            "report 为 null",
+            values_at(py, "report") is None and values_at(go, "report") is None,
+            f"python={values_at(py, 'report')!r} go={values_at(go, 'report')!r}",
+        )
+    ]
+
+
+def _browser_tabs_checks(py: object, go: object) -> list[SemanticCheck]:
+    return [
+        _same_field("available 相同", py, go, "available"),
+        _same_field("reason 相同", py, go, "reason"),
+        _empty_list("tabs 为空", py, go, "tabs"),
+    ]
+
+
+def _browser_contexts_checks(py: object, go: object) -> list[SemanticCheck]:
+    return [
+        _empty_list("contexts 为空", py, go, "contexts"),
+        _same_field("count 相同", py, go, "count"),
+    ]
+
+
+def _tasks_missing_checks(py: object, go: object) -> list[SemanticCheck]:
+    return [
+        _same_error(py, go),
+        _empty_list("tasks 为空", py, go, "tasks"),
+    ]
 
 
 # ---------------------------------------------------------------------------
@@ -733,6 +1194,11 @@ class Harness:
         self.py: Side | None = None
         self.go: Side | None = None
         self.env_file = Path(args.env_file).expanduser()
+        # Measured read routes that do NOT reach parity on this checkout, and
+        # read routes that a fresh seeded home cannot exercise at all.  Both are
+        # reported separately; neither is silently dropped or counted as PASS.
+        self.read_gaps: list[dict[str, Any]] = []
+        self.unsupported_reads: list[dict[str, Any]] = []
 
     # -- setup -------------------------------------------------------------
 
@@ -1054,6 +1520,410 @@ class Harness:
             )
         )
 
+    # -- extended side-effect-free read matrix (P3-BEHAV) ------------------
+
+    def _read_context(self) -> tuple[dict[str, str], dict[str, str]]:
+        """Resolve the ids the read matrix templates need, per side.
+
+        Everything is derived from the seeded session/home: the session id and
+        queen id come from POST /api/sessions, the skill name is the first name
+        present on both /api/skills responses.  Nothing is hardcoded; when a
+        needed fixture is absent the affected routes are recorded as
+        unsupported instead of being given a fake input.
+        """
+        assert self.py and self.go
+        py_sid = self.flow.get("py_sid")
+        go_sid = self.flow.get("go_sid")
+        if not (isinstance(py_sid, str) and isinstance(go_sid, str)):
+            raise ParityError("extended read probes need a created session on both sides")
+
+        py_profiles = self.get(self.py, "/api/queen/profiles")
+        go_profiles = self.get(self.go, "/api/queen/profiles")
+        py_ids = set(_ids(values_at(py_profiles.payload, "queens"), "id"))
+        go_ids = set(_ids(values_at(go_profiles.payload, "queens"), "id"))
+        common_queens = sorted(py_ids & go_ids)
+        py_queen = self.flow.get("py_queen")
+        go_queen = self.flow.get("go_queen")
+        if not (isinstance(py_queen, str) and isinstance(go_queen, str)):
+            if not common_queens:
+                raise ParityError("extended read probes need a queen profile on both sides")
+            py_queen = py_queen or common_queens[0]
+            go_queen = go_queen or common_queens[0]
+        self._read_profile_ids = py_ids
+        self._read_py_sid = py_sid
+        self._read_go_sid = go_sid
+        self._read_queen = str(py_queen)
+
+        ps = self.get(self.py, "/api/skills")
+        gs = self.get(self.go, "/api/skills")
+        py_skills = _ids(values_at(ps.payload, "skills"), "name")
+        go_skills = _ids(values_at(gs.payload, "skills"), "name")
+        common_skills = sorted(set(py_skills) & set(go_skills))
+        skill = common_skills[0] if common_skills else ""
+        if not skill:
+            self.unsupported_reads.append(
+                {
+                    "name": "技能详情 / Queen 技能正文",
+                    "method": "GET",
+                    "path": "/api/skills/{name}、/api/queen/{id}/skills/{name}/body",
+                    "route": "",
+                    "status": "-",
+                    "reason": "两侧没有共同的 skill 名称可供选择；不伪造 skill fixture",
+                }
+            )
+
+        return (
+            {"session": py_sid, "queen": str(py_queen), "skill": skill, "colony": str(py_queen)},
+            {"session": go_sid, "queen": str(go_queen), "skill": skill, "colony": str(go_queen)},
+        )
+
+    def _read_cases(self, skill: str) -> list[ReadProbe]:
+        """The bounded side-effect-free matrix.
+
+        Every GET here is safe on a fresh seeded home: static config/catalog
+        reads, the seeded session's read surface, empty-state colony reads, and
+        fixed 4xx envelopes for missing objects.  SSE/HEAD probes are added by
+        ``probe_extended_reads``.  Routes that need a write, a real worker, a
+        spawned colony, or an LLM turn are deliberately absent.
+        """
+        cases: list[ReadProbe] = [
+            ReadProbe("启动状态", "/api/startup-status", checks=_startup_status_checks),
+            ReadProbe("LLM 槽位配置", "/api/config/llm-sections", checks=_llm_sections_checks),
+            ReadProbe(
+                "外部技能路径",
+                "/api/config/external-skills",
+                checks=_count_checks("paths", "resolved", "suggestions"),
+            ),
+            ReadProbe("Provider 库", "/api/config/provider-library", checks=lambda py, go: [_same_payload("library 相同", values_at(py, "library"), values_at(go, "library"))]),
+            ReadProbe("功能开关", "/api/config/features", checks=_features_checks),
+            ReadProbe(
+                "模型目录",
+                "/api/config/models",
+                checks=_config_models_checks,
+                notes=["只比较 provider/model 集合与类型；价格字段 5.0 vs 5 已登记为 NV-02 值差异"],
+            ),
+            ReadProbe("记忆设置", "/api/config/memory", checks=_config_memory_checks),
+            ReadProbe("速率限制", "/api/config/rate-limits", checks=_rate_limits_checks),
+            ReadProbe("用户档案", "/api/config/profile", checks=_field_checks("displayName", "about", "density", "theme", "prompt_library_sort")),
+            ReadProbe("Sentinel 配置", "/api/config/sentinel", checks=lambda py, go: [_same_payload("sentinel 相同", values_at(py, "sentinel"), values_at(go, "sentinel"))]),
+            ReadProbe("OAuth 状态", "/api/credentials/oauth-status", checks=_oauth_status_checks),
+            ReadProbe("Sentinel 凭据状态", "/api/sentinel/credentials", checks=lambda py, go: [_same_payload("凭据状态相同", py, go)]),
+            ReadProbe("技能作用域", "/api/skills/scopes", checks=_skill_scopes_checks(getattr(self, "_read_profile_ids", set()))),
+            ReadProbe("提示词目录", "/api/prompts", checks=_empty_checks("prompts")),
+            ReadProbe("记忆目录", "/api/memories", checks=_empty_checks("memories")),
+            ReadProbe("已退休记忆", "/api/memories/retired", checks=_empty_checks("retired")),
+            ReadProbe("频道目录", "/api/channels", checks=_empty_checks("channels")),
+            ReadProbe("Claude Code Queens", "/api/claude-code-queens", checks=_empty_checks("queens")),
+            ReadProbe("能力发现", "/api/discover", checks=lambda py, go: [_same_payload("discover 为空对象", py, go)]),
+            ReadProbe("Colony 列表", "/api/colonies/tools-index", checks=_empty_checks("colonies")),
+            ReadProbe("已移除 Queen", "/api/queen/removed", checks=_empty_checks("queens")),
+            ReadProbe("Queen 总览", "/api/queen/{queen}/overview", checks=_queen_overview_checks(getattr(self, "_read_queen", ""))),
+            ReadProbe("Queen 档案详情", "/api/queen/{queen}/profile", checks=_queen_profile_checks(getattr(self, "_read_queen", ""))),
+            ReadProbe("Queen 模型槽位", "/api/queen/{queen}/llm", checks=_queen_llm_checks(getattr(self, "_read_queen", ""))),
+            ReadProbe("Queen 人格", "/api/queen/{queen}/persona", checks=_queen_persona_checks),
+            ReadProbe("Queen Soul", "/api/queen/{queen}/soul", checks=_queen_soul_checks(getattr(self, "_read_queen", ""))),
+            ReadProbe("Queen 技能目录", "/api/queen/{queen}/skills", checks=_queen_skills_checks(getattr(self, "_read_queen", ""))),
+            ReadProbe("浏览器标签", "/api/browser/tabs", checks=_browser_tabs_checks),
+            ReadProbe(
+                "浏览器上下文",
+                "/api/browser/contexts",
+                checks=_browser_contexts_checks,
+                notes=["已登记空态差异：Python available=true/count=0，Go available=false/reason；本探针只断言列表为空与 count 相同"],
+            ),
+            ReadProbe("Janitor 报告", "/api/maintenance/janitor/report", checks=_janitor_checks),
+            ReadProbe("会话历史", "/api/sessions/history", checks=_history_checks(getattr(self, "_read_py_sid", ""), getattr(self, "_read_go_sid", ""))),
+            ReadProbe("会话可调用工具", "/api/sessions/{session}/live_tools", checks=_live_tools_checks(getattr(self, "_read_py_sid", ""), getattr(self, "_read_go_sid", ""))),
+            ReadProbe("会话触发器", "/api/sessions/{session}/triggers", checks=_empty_checks("triggers")),
+            ReadProbe("会话 Worker 列表", "/api/sessions/{session}/workers", checks=_empty_checks("workers")),
+            ReadProbe("待批准技能安装", "/api/sessions/{session}/skill-installs", checks=_empty_checks("requests")),
+            ReadProbe("Colony 会话列表", "/api/colonies/{colony}/sessions", checks=_empty_checks("sessions")),
+            ReadProbe("Colony 活动会话", "/api/colonies/{colony}/active-session", checks=_active_session_checks),
+            ReadProbe("Colony 数据表", "/api/colonies/{colony}/data/tables", checks=_empty_checks("tables")),
+            ReadProbe("Colony 数据变更", "/api/colonies/{colony}/data/changes?since=0", checks=lambda py, go: [_empty_list("covered 为空", py, go, "covered"), _keys_equal("tables 为空", py, go, "tables"), _same_field("truncated 相同", py, go, "truncated")]),
+            # Fixed failure envelopes: status + error text, no fixture writes.
+            ReadProbe("记忆历史-缺路径", "/api/memories/history", expect_status=400, checks=_error_checks()),
+            ReadProbe("Colony Worker 档案-不存在", "/api/colonies/{colony}/worker_profiles", expect_status=404, checks=_error_checks(), route="/api/colonies/{}/worker_profiles"),
+            ReadProbe("Colony 通知-不存在", "/api/colony/{colony}/notifications", expect_status=404, checks=_error_checks(), route="/api/colony/{}/notifications"),
+            ReadProbe("Colony 工具-不存在", "/api/colony/{colony}/tools", expect_status=404, checks=_error_checks(), route="/api/colony/{}/tools"),
+            ReadProbe("Queen Mail-未授权", "/api/queen-mail/queens", expect_status=401, checks=_error_checks()),
+            ReadProbe("记忆文件-不存在", "/api/memories/file?path=probe-missing.md", expect_status=404, checks=_error_checks(), route="/api/memories/file"),
+            ReadProbe("模型端点-不存在", "/api/models/endpoints/probe-missing/models", expect_status=404, checks=_error_checks(), route="/api/models/endpoints/{}/models"),
+            ReadProbe("用户头像-不存在", "/api/config/profile/avatar", expect_status=404, checks=_error_checks()),
+            ReadProbe("Queen 头像-不存在", "/api/queen/{queen}/avatar", expect_status=404, checks=_error_checks(), route="/api/queen/{}/avatar"),
+            ReadProbe("凭据-不存在", "/api/credentials/nope_probe", expect_status=404, checks=_error_checks(), route="/api/credentials/{}"),
+            ReadProbe("技能-不存在", "/api/skills/does-not-exist-probe", expect_status=404, checks=_error_checks(), route="/api/skills/{}"),
+            ReadProbe("会话-不存在", f"/api/sessions/{READ_FAILURE_SESSION_ID}", expect_status=404, checks=_error_checks(), route="/api/sessions/{}"),
+            ReadProbe("会话任务-不存在", f"/api/sessions/{READ_FAILURE_SESSION_ID}/tasks", expect_status=404, checks=_tasks_missing_checks, route="/api/sessions/{}/tasks"),
+            ReadProbe("附件-不存在", "/api/sessions/{session}/attachment/nope.txt", expect_status=404, requires_json=False, route="/api/sessions/{}/attachment/{}", notes=["两侧均为 404 且无 JSON 错误体"]),
+            ReadProbe("会话 Worker-不存在", "/api/sessions/{session}/workers/probe-missing", expect_status=404, checks=_error_checks(), route="/api/sessions/{}/workers/{}"),
+            ReadProbe("会话 Worker 会话-不存在", "/api/sessions/{session}/workers/probe-missing/conversation", expect_status=404, checks=_error_checks(), route="/api/sessions/{}/workers/{}/conversation"),
+            ReadProbe("Queen 技能正文-不存在", "/api/queen/{queen}/skills/nope-skill/body", expect_status=404, checks=_error_checks(), route="/api/queen/{}/skills/{}/body"),
+            ReadProbe("Colony 表行-无 tracker", "/api/colonies/{colony}/data/tables/probe_missing/rows", expect_status=404, checks=_error_checks(), route="/api/colonies/{}/data/tables/{}/rows"),
+            ReadProbe("导入状态-非法 ID", "/api/colonies/import/status/probe-missing", expect_status=400, checks=_error_checks(), route="/api/colonies/import/status/{}"),
+            ReadProbe("全局 CRM 状态", "/api/global/crm/status", expect_status=501, checks=_error_checks()),
+            ReadProbe("全局数据表-未登录", "/api/global/data/tables", expect_status=401, checks=_error_checks()),
+            ReadProbe("全局数据变更-未登录", "/api/global/data/changes", expect_status=401, checks=_error_checks()),
+            ReadProbe("全局数据外键-未登录", "/api/global/data/foreign-keys", expect_status=401, checks=_error_checks()),
+            ReadProbe("全局表行-未登录", "/api/global/data/tables/probe_missing/rows", expect_status=401, checks=_error_checks(), route="/api/global/data/tables/{}/rows"),
+            ReadProbe("CRM 网格 schema-未登录", "/api/crm/grid/schema", expect_status=401, checks=_error_checks()),
+            ReadProbe("CRM 实体-未登录", "/api/crm/grid/account/probe-missing", expect_status=401, checks=_error_checks(), route="/api/crm/grid/{}/{}"),
+        ]
+        if skill:
+            cases.extend(
+                [
+                    ReadProbe("技能详情", f"/api/skills/{skill}", checks=_skill_detail_checks(skill), route="/api/skills/{}"),
+                    ReadProbe(
+                        "Queen 技能正文",
+                        f"/api/queen/{{queen}}/skills/{skill}/body",
+                        checks=_queen_skill_body_checks(skill),
+                        route="/api/queen/{}/skills/{}/body",
+                    ),
+                ]
+            )
+        return cases
+
+    def _probe_read(self, case: ReadProbe, py_ctx: dict[str, str], go_ctx: dict[str, str]) -> None:
+        assert self.py and self.go
+        py_path = case.path.format(**py_ctx)
+        go_path = case.path.format(**go_ctx)
+        p = self.get(self.py, py_path)
+        g = self.get(self.go, go_path)
+        checks = [
+            SemanticCheck(
+                f"状态码为 {case.expect_status}",
+                p.status == case.expect_status and g.status == case.expect_status,
+                f"python={p.status} go={g.status}",
+            )
+        ]
+        if case.checks is not None:
+            checks.extend(case.checks(p.payload, g.payload))
+        self.results.append(
+            evaluate(
+                case.name,
+                case.method,
+                case.path,
+                p,
+                g,
+                checks,
+                requires_json=case.requires_json,
+                notes=list(case.notes),
+                route=case.route or case.path,
+            )
+        )
+
+    def _probe_stream_read(self, name: str, path: str, py_ctx: dict[str, str], go_ctx: dict[str, str]) -> None:
+        """SSE reads: status and Content-Type only; the body is unbounded."""
+        assert self.py and self.go
+        ps, pc = self.probe_stream_status(self.py, path.format(**py_ctx))
+        gs, gc = self.probe_stream_status(self.go, path.format(**go_ctx))
+        checks = [
+            SemanticCheck("状态码为 200", ps == 200 and gs == 200, f"python={ps} go={gs}"),
+            SemanticCheck(
+                "Content-Type 都声明 text/event-stream",
+                "text/event-stream" in pc.lower() and "text/event-stream" in gc.lower(),
+                f"python={pc!r} go={gc!r}",
+            ),
+        ]
+        self.results.append(
+            evaluate(
+                name,
+                "GET",
+                path,
+                HttpResult(status=ps, payload={}, raw=""),
+                HttpResult(status=gs, payload={}, raw=""),
+                checks,
+                requires_json=False,
+                route=path,
+            )
+        )
+
+    def _probe_head_read(self, path: str) -> None:
+        assert self.py and self.go
+        p = http_request("HEAD", self.py.base_url + path, timeout=30)
+        g = http_request("HEAD", self.go.base_url + path, timeout=30)
+        checks = [
+            SemanticCheck("状态码为 200", p.status == 200 and g.status == 200, f"python={p.status} go={g.status}"),
+            SemanticCheck("HEAD 响应体为空", p.raw == "" and g.raw == "", f"python={len(p.raw)}B go={len(g.raw)}B"),
+        ]
+        self.results.append(
+            evaluate(
+                f"HEAD {path}",
+                "HEAD",
+                path,
+                p,
+                g,
+                checks,
+                requires_json=False,
+                route=path,
+            )
+        )
+
+    def probe_extended_reads(self) -> None:
+        """Run the extended read matrix, then measure the registered gaps."""
+        assert self.py and self.go
+        py_ctx, go_ctx = self._read_context()
+        for case in self._read_cases(py_ctx["skill"]):
+            self._probe_read(case, py_ctx, go_ctx)
+        self._probe_stream_read("会话列表事件流", "/api/sessions/live", py_ctx, go_ctx)
+        self._probe_stream_read("会话 Worker 事件流", "/api/sessions/{session}/workers/stream", py_ctx, go_ctx)
+        for path in ("/api/health", "/api/queen/profiles", "/api/sessions"):
+            self._probe_head_read(path)
+        self.probe_read_gaps(py_ctx, go_ctx)
+        self.probe_unsupported_reads(py_ctx, go_ctx)
+
+    def probe_read_gaps(self, py_ctx: dict[str, str], go_ctx: dict[str, str]) -> None:
+        """Measure read routes that are real gaps, with the observed evidence.
+
+        These are not PASS results and they are not skipped: each is called on
+        both sides and its status/shape/count difference is recorded so the
+        report shows exactly what is missing.
+        """
+        assert self.py and self.go
+        gap_cases: list[tuple[str, str, str, str, str]] = [
+            (
+                "Queen 工具库（MCP schema）",
+                "/api/queen/{queen}/tools",
+                "shape",
+                "Go 的 mcp_servers[].tools[].input_schema 缺少 Python 的 default/additionalProperties 字段，并多出 anyOf（level/profile）包装",
+                "/api/queen/{}/tools",
+            ),
+            (
+                "浏览器桥状态",
+                "/api/browser/status",
+                "shape",
+                "Go 响应缺少 extension_version / last_pong_age_ms 两个 Python 侧为 null 的键",
+                "/api/browser/status",
+            ),
+            (
+                "健康资源采样",
+                "/api/health/resources",
+                "shape",
+                "两侧返回 200 但结构不同：Python 为 sampler（thresholds/history），Go 为 chrome/components/system 资源快照",
+                "/api/health/resources",
+            ),
+            (
+                "Worker reap 时间线-不存在",
+                "/api/sessions/{session}/workers/probe-missing/reap-timeline",
+                "status",
+                "缺失 worker 时 Python 返回 404，Go 返回 503（No active colony on this session）",
+                "/api/sessions/{}/workers/{}/reap-timeline",
+            ),
+            (
+                "会话 Colony 技能目录",
+                "/api/sessions/{session}/colony/skills",
+                "count",
+                "独立 queen 会话上 Python 返回完整技能目录，Go 返回空数组；形状比较因空数组规则通过，但数据缺失",
+                "/api/sessions/{}/colony/skills",
+            ),
+            (
+                "会话 Colony 工具目录",
+                "/api/sessions/{session}/colony/tools",
+                "count",
+                "独立 queen 会话上 Python 返回完整工具目录，Go 返回空数组；形状比较因空数组规则通过，但数据缺失",
+                "/api/sessions/{}/colony/tools",
+            ),
+        ]
+        for name, path, kind, reason, route in gap_cases:
+            p = self.get(self.py, path.format(**py_ctx))
+            g = self.get(self.go, path.format(**go_ctx))
+            observed = ""
+            if kind == "shape":
+                diff = compare_shapes(p.payload, g.payload)
+                observed = f"形状差异 {diff.count} 处"
+                parts = []
+                if diff.missing_in_go:
+                    parts.append(f"仅 Python 有 {len(diff.missing_in_go)} 个字段（{', '.join(diff.missing_in_go[:3])}）")
+                if diff.extra_in_go:
+                    parts.append(f"仅 Go 有 {len(diff.extra_in_go)} 个字段（{', '.join(diff.extra_in_go[:3])}）")
+                if diff.type_mismatch:
+                    parts.append(f"类型不一致 {len(diff.type_mismatch)} 处")
+                if parts:
+                    observed += "：" + "；".join(parts)
+            elif kind == "status":
+                observed = f"状态码 Python {p.status} / Go {g.status}"
+            elif kind == "count":
+                key = path.rsplit("/", 1)[-1]
+                p_items = values_at(p.payload, key)
+                g_items = values_at(g.payload, key)
+                observed = (
+                    f"Python {len(p_items) if isinstance(p_items, list) else 'n/a'} / "
+                    f"Go {len(g_items) if isinstance(g_items, list) else 'n/a'} 条"
+                )
+            self.read_gaps.append(
+                {
+                    "name": name,
+                    "method": "GET",
+                    "path": path,
+                    "route": route,
+                    "py_status": p.status,
+                    "go_status": g.status,
+                    "observed": observed,
+                    "reason": reason,
+                    "severity": 85,
+                }
+            )
+
+    def probe_unsupported_reads(self, py_ctx: dict[str, str], go_ctx: dict[str, str]) -> None:
+        """Read routes that a fresh headless home cannot exercise honestly."""
+        assert self.py and self.go
+        cases = [
+            (
+                "全局事件流",
+                "/api/events/global",
+                "/api/events/global",
+                "需要 query 参数（契约未定义具体 fixture 值）；两侧在空 home 上同为 404，不伪造参数",
+            ),
+            (
+                "浏览器状态流",
+                "/api/browser/status/stream",
+                "/api/browser/status/stream",
+                "浏览器桥未连接时两侧同为 404；桌面态事件流不在本 harness 的 headless 启动条件内",
+            ),
+        ]
+        for name, path, route, reason in cases:
+            ps, pc = self.probe_stream_status(self.py, path.format(**py_ctx))
+            gs, gc = self.probe_stream_status(self.go, path.format(**go_ctx))
+            self.unsupported_reads.append(
+                {
+                    "name": name,
+                    "method": "GET",
+                    "path": path,
+                    "route": route,
+                    "status": f"Python {ps} / Go {gs}",
+                    "reason": reason,
+                }
+            )
+
+    def contract_get_shapes(self) -> set[str]:
+        """Path shapes of the Python contract's GET routes (SPA fallback excluded)."""
+        contract = REPO_ROOT / "go_hive" / "contracts" / "api-routes.json"
+        try:
+            data = json.loads(contract.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return set()
+        routes = data.get("python", {}).get("routes", [])
+        shapes = set()
+        for route in routes:
+            if route.get("method") != "GET":
+                continue
+            shape = str(route.get("path_shape") or "")
+            if shape and shape != "{}":
+                shapes.add(shape)
+        return shapes
+
+    def read_route_coverage(self) -> tuple[int, int, list[str]]:
+        """(covered, contract_total, remaining shapes) for side-effect-free GETs."""
+        shapes = self.contract_get_shapes()
+        if not shapes:
+            return 0, 0, []
+        covered = {
+            re.sub(r"\{[^}]+\}", "{}", (result.route or result.path).split("?", 1)[0])
+            for result in self.results
+            if result.method in ("GET", "HEAD")
+        }
+        remaining = sorted(shapes - covered)
+        return len(covered & shapes), len(shapes), remaining
+
     def create_sessions(self) -> None:
         assert self.py and self.go
         p = http_request("POST", self.py.base_url + "/api/sessions", body={}, timeout=180)
@@ -1061,8 +1931,12 @@ class Harness:
         self.flow["create"] = {"py": p, "go": g}
         py_sid = p.payload.get("session_id") if isinstance(p.payload, dict) else None
         go_sid = g.payload.get("session_id") if isinstance(g.payload, dict) else None
+        py_queen = p.payload.get("queen_id") if isinstance(p.payload, dict) else None
+        go_queen = g.payload.get("queen_id") if isinstance(g.payload, dict) else None
         self.flow["py_sid"] = py_sid
         self.flow["go_sid"] = go_sid
+        self.flow["py_queen"] = py_queen
+        self.flow["go_queen"] = go_queen
 
         checks = [
             SemanticCheck("两边都创建成功 (201)", p.status == 201 and g.status == 201, f"python={p.status} go={g.status}"),
@@ -1076,6 +1950,14 @@ class Harness:
                     p.payload.get("queen_id") is not None and g.payload.get("queen_id") is not None,
                     f"python={p.payload.get('queen_id')!r} go={g.payload.get('queen_id')!r}",
                     severity=90,
+                )
+            )
+            checks.append(
+                SemanticCheck(
+                    "queen_id 相同",
+                    p.payload.get("queen_id") == g.payload.get("queen_id"),
+                    f"python={p.payload.get('queen_id')!r} go={g.payload.get('queen_id')!r}",
+                    severity=85,
                 )
             )
             checks.append(
@@ -1312,9 +2194,9 @@ class Harness:
 
     # -- restart / stale-session scenario ----------------------------------
 
-    def probe_events_status(self, side: Side, session_id: str) -> tuple[int, str]:
-        """Open the SSE route and report only its status and Content-Type, then hang up."""
-        url = f"{side.base_url}/api/sessions/{session_id}/events"
+    def probe_stream_status(self, side: Side, path: str) -> tuple[int, str]:
+        """Open a streaming route, read status + Content-Type, then hang up."""
+        url = side.base_url + path
         request = urllib.request.Request(url, headers={"Accept": "text/event-stream"})
         try:
             with urllib.request.urlopen(request, timeout=10) as response:
@@ -1323,6 +2205,10 @@ class Harness:
             return exc.code, exc.read().decode("utf-8", errors="replace")[:200]
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             return 0, str(exc)
+
+    def probe_events_status(self, side: Side, session_id: str) -> tuple[int, str]:
+        """Open the session SSE route and report only its status and Content-Type."""
+        return self.probe_stream_status(side, f"/api/sessions/{session_id}/events")
 
     def storm_loop(
         self, side: Side, session_id: str, body: dict[str, Any], window: float, cap: int
@@ -1607,6 +2493,15 @@ class Harness:
                     )
                 )
 
+        for gap in self.read_gaps:
+            self.findings.append(
+                (
+                    int(gap["severity"]),
+                    f"已登记读取差异 {gap['method']} {gap['path']} — {gap['observed']}；{gap['reason']}",
+                    f"read-gap:{gap['path']}",
+                )
+            )
+
     def top_findings(self, limit: int = 5) -> list[str]:
         ordered = sorted(self.findings, key=lambda item: -item[0])
         seen_groups: set[str] = set()
@@ -1655,6 +2550,8 @@ class Harness:
         )
         lines.append("")
         lines.append(f"**端点对比：{passed}/{total} PASS，{total - passed} FAIL。**")
+        if self.read_gaps:
+            lines.append(f"**扩展读取：另有 {len(self.read_gaps)} 条真实读取缺口已登记（不计入 PASS，明细见下）。**")
         if flow_checks:
             lines.append(
                 f"**流程对比：{'PASS' if flow_ok else 'FAIL'}**（"
@@ -1689,6 +2586,65 @@ class Harness:
                 f"| {index} | `{result.path}` | {result.method} | {result.py_status}/{result.go_status} | **{verdict}** | {result.diff_count} |"
             )
         lines.append("")
+
+        if self.read_gaps or self.unsupported_reads:
+            covered, contract_total, remaining = self.read_route_coverage()
+            lines.append("## 扩展读取覆盖（P3-BEHAV）")
+            lines.append("")
+            lines.append(
+                "上一节只统计两侧一致（PASS）的探针；本节列出**实测但不一致**的读取路由与"
+                "**当前 home 无法诚实构造输入**的路由，二者都不计入 PASS。"
+            )
+            lines.append("")
+            lines.append(
+                f"- 契约 GET 路由：{covered}/{contract_total} 条已有通过探针"
+                + ("（按 path shape 去重；HEAD 视作同一路由）" if contract_total else "")
+            )
+            lines.append(f"- 已登记读取缺口：{len(self.read_gaps)} 条（下表的差异均为实测，不是推测）")
+            lines.append(f"- 未纳入：{len(self.unsupported_reads)} 条（需要参数/桌面态，未伪造输入）")
+            lines.append("")
+            if self.read_gaps:
+                lines.append("### 已登记读取缺口")
+                lines.append("")
+                lines.append("| 端点 | 方法 | 状态码 (Py/Go) | 实测差异 | 原因 |")
+                lines.append("|------|------|----------------|----------|------|")
+                for gap in self.read_gaps:
+                    lines.append(
+                        f"| `{gap['path']}` | {gap['method']} | {gap['py_status']}/{gap['go_status']} | "
+                        f"{gap['observed']} | {gap['reason']} |"
+                    )
+                lines.append("")
+                lines.append(
+                    "> 这些是读路由的真实行为缺口：Go 侧缺少字段/数据或状态码不同。"
+                    "在修复前它们保持登记状态，不用“两边都 404”或空数组把差异藏进 PASS。"
+                )
+                lines.append("")
+            if self.unsupported_reads:
+                lines.append("### 未纳入的读取路由")
+                lines.append("")
+                lines.append("| 端点 | 方法 | 观测状态 | 原因 |")
+                lines.append("|------|------|----------|------|")
+                for item in self.unsupported_reads:
+                    lines.append(
+                        f"| `{item['path']}` | {item['method']} | {item['status']} | {item['reason']} |"
+                    )
+                lines.append("")
+            if remaining:
+                lines.append("### 契约中仍无通过探针的 GET 路由")
+                lines.append("")
+                reasons = {
+                    re.sub(r"\{[^}]+\}", "{}", (gap["route"] or gap["path"]).split("?", 1)[0]): gap["reason"]
+                    for gap in self.read_gaps
+                }
+                reasons.update(
+                    {
+                        re.sub(r"\{[^}]+\}", "{}", (item["route"] or item["path"]).split("?", 1)[0]): item["reason"]
+                        for item in self.unsupported_reads
+                    }
+                )
+                for shape in remaining:
+                    lines.append(f"- `{shape}` — {reasons.get(shape, '未配置探针（需补探针或登记原因）')}")
+                lines.append("")
 
         if self.crashes:
             lines.append("## 服务进程异常退出")
@@ -2011,6 +2967,7 @@ class Harness:
             steps = [
                 ("静态端点", self.probe_static),
                 ("创建会话", self.create_sessions),
+                ("扩展读取", self.probe_extended_reads),
             ]
             if not self.args.skip_flow:
                 steps.append(("对话流程", self.run_flow))
@@ -2036,6 +2993,10 @@ class Harness:
             print("")
             print(f"[parity] report: {report_path}")
             print(f"[parity] endpoints: {passed}/{len(self.results)} PASS")
+            if self.read_gaps:
+                print(f"[parity] read gaps: {len(self.read_gaps)} registered (not counted as PASS)")
+            if self.unsupported_reads:
+                print(f"[parity] read routes unsupported on a fresh home: {len(self.unsupported_reads)}")
             if flow_ok is not None:
                 print(f"[parity] flow: {'PASS' if flow_ok else 'FAIL'}")
             for index, text in enumerate(self.top_findings(5), 1):
