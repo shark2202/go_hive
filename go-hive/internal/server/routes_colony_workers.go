@@ -53,6 +53,10 @@ type ColonyWorkerDeps struct {
 	Home    hivehome.Home
 	Tasks   *tasks.TaskStore
 	Runtime func(*Session) ColonyWorkerReadSurface
+	// SessionSkills supplies the skill catalog for a queen DM session, which
+	// upstream backs with a unified ColonyRuntime but Go keeps runtime-free.
+	// Nil leaves the empty fallback.
+	SessionSkills func(*Session) []*skills.ParsedSkill
 
 	ResolveTrackerDB func(colonyID string) (string, error)
 	DataReadTimeout  time.Duration
@@ -589,6 +593,15 @@ func handleListColonySkills(w http.ResponseWriter, r *http.Request, deps ColonyW
 		if listed, ok := runtime.Skills(); ok {
 			catalog = listed
 		}
+	} else if deps.SessionSkills != nil && session.ColonyID == "" {
+		// Upstream starts a unified ColonyRuntime for every queen session,
+		// including a DM session with no colony binding. The Go DM session has
+		// no colony runtime, so the composition root supplies the same
+		// discovery + role-default-preset catalog this read would otherwise
+		// take from the runtime's SkillsManager. A colony-bound session keeps
+		// the empty fallback when its runtime is gone, matching upstream's
+		// None colony.
+		catalog = deps.SessionSkills(session)
 	}
 
 	skillsOut := make([]colonySkillDict, 0, len(catalog))

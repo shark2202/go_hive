@@ -1,12 +1,12 @@
 {
   "schema": "hive-api-routes/1",
   "description": "Frozen HTTP route tables. The contract reference is the Python hive checkout (reference=python@<commit>); go_hive is the target being aligned (target=go_hive@<commit>). Static extraction; path parameters are compared by shape, original spelling preserved.",
-  "reference_id": "python@3f3306fc56ac70bccc94b24ed74933b3598f3299",
-  "target_id": "go_hive@3f3306fc56ac70bccc94b24ed74933b3598f3299",
+  "reference_id": "python@e333126a4ca82a4810f0923a0dd240ec034ee3ac",
+  "target_id": "go_hive@e333126a4ca82a4810f0923a0dd240ec034ee3ac",
   "reference": {
     "implementation": "python",
     "version": "1.0.15",
-    "commit": "3f3306fc56ac70bccc94b24ed74933b3598f3299",
+    "commit": "e333126a4ca82a4810f0923a0dd240ec034ee3ac",
     "last_core_commit": "1b6a54350ebf2215648eefb0279669e85b5f2069",
     "last_tools_commit": "72eb6d7bb9f833ac221ed17ad6c334f5944d89bb",
     "source_root": "core/framework/server"
@@ -14,13 +14,13 @@
   "target": {
     "implementation": "go_hive",
     "version": "1.0.27-go.1",
-    "commit": "3f3306fc56ac70bccc94b24ed74933b3598f3299",
+    "commit": "e333126a4ca82a4810f0923a0dd240ec034ee3ac",
     "source_root": "go_hive/go-hive/internal/server"
   },
-  "generated_at": "2026-12-02T01:29:55+08:00",
+  "generated_at": "2026-12-02T19:23:18+08:00",
   "python": {
     "version": "1.0.15",
-    "commit": "3f3306fc56ac70bccc94b24ed74933b3598f3299",
+    "commit": "e333126a4ca82a4810f0923a0dd240ec034ee3ac",
     "source_root": "core/framework/server",
     "route_count": 222,
     "routes": [
@@ -1807,7 +1807,7 @@
   },
   "go": {
     "version": "1.0.27-go.1",
-    "commit": "3f3306fc56ac70bccc94b24ed74933b3598f3299",
+    "commit": "e333126a4ca82a4810f0923a0dd240ec034ee3ac",
     "source_root": "go_hive/go-hive/internal/server",
     "route_count": 226,
     "routes": [
@@ -3268,7 +3268,7 @@
         "path": "/api/sessions/{session_id}/colony/skills",
         "path_shape": "/api/sessions/{}/colony/skills",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_colony_workers.go:660",
+        "source": "go_hive/go-hive/internal/server/routes_colony_workers.go:673",
         "kind": "api"
       },
       {
@@ -3276,7 +3276,7 @@
         "path": "/api/sessions/{session_id}/colony/tools",
         "path_shape": "/api/sessions/{}/colony/tools",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_colony_workers.go:663",
+        "source": "go_hive/go-hive/internal/server/routes_colony_workers.go:676",
         "kind": "api"
       },
       {
@@ -3528,7 +3528,7 @@
         "path": "/api/sessions/{session_id}/workers",
         "path_shape": "/api/sessions/{}/workers",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_colony_workers.go:651",
+        "source": "go_hive/go-hive/internal/server/routes_colony_workers.go:664",
         "kind": "api"
       },
       {
@@ -3552,7 +3552,7 @@
         "path": "/api/sessions/{session_id}/workers/{worker_id}",
         "path_shape": "/api/sessions/{}/workers/{}",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_colony_workers.go:654",
+        "source": "go_hive/go-hive/internal/server/routes_colony_workers.go:667",
         "kind": "api"
       },
       {
@@ -3560,7 +3560,7 @@
         "path": "/api/sessions/{session_id}/workers/{worker_id}/conversation",
         "path_shape": "/api/sessions/{}/workers/{}/conversation",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routes_colony_workers.go:657",
+        "source": "go_hive/go-hive/internal/server/routes_colony_workers.go:670",
         "kind": "api"
       },
       {

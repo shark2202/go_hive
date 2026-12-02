@@ -513,6 +513,38 @@ func TestWorkerCatalogAppliesQueenProfileDefaultPresetSkills(t *testing.T) {
 	}
 }
 
+// Parity: framework/host/colony_runtime.py::_build_default_skills_config —
+// GET /api/sessions/{id}/colony/skills on a queen DM session reads the
+// unified runtime's SkillsManager catalog. SessionSkillsCatalog reproduces the
+// same discovery + role-default preset filter for a runtime-free Go session.
+func TestSessionSkillsCatalogAppliesQueenRolePresetFilter(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	queenDir := filepath.Join(home, "queens", "queen_custom")
+	writeQueenProfile(t, queenDir, "title: Custom Queen\ndefault_preset_skills:\n  - hive.linkedin-automation\n")
+
+	catalog := SessionSkillsCatalog(queenDir, filepath.Join(home, ".hive"))
+	scopes := map[string]string{}
+	for _, skill := range catalog {
+		scopes[skill.Name] = skill.SourceScope
+	}
+	if scopes["hive.linkedin-automation"] != "preset" {
+		t.Fatalf("role-default preset missing from session catalog: %#v", scopes)
+	}
+	if _, present := scopes["hive.x-automation"]; present {
+		t.Fatalf("session catalog announced a preset the queen did not opt in")
+	}
+
+	// No queen profile: every preset is filtered out, matching the unknown
+	// queen branch of defaultPresetSkillsForQueenDir.
+	anonymous := SessionSkillsCatalog(filepath.Join(home, "queens", "queen_unknown"), filepath.Join(home, ".hive"))
+	for _, skill := range anonymous {
+		if skill.SourceScope == "preset" {
+			t.Fatalf("unknown queen enabled preset %q", skill.Name)
+		}
+	}
+}
+
 // Parity: framework/skills/manager.py::SkillDiscovery (later scopes win)
 //
 // A colony_ui skill overrides a framework skill of the same name in both the

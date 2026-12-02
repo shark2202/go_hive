@@ -86,7 +86,7 @@
           "path": "go_hive/contracts/api-routes.json",
           "kind": "contract",
           "selector": "summary",
-          "sha256": "9c79d04f19a30d7f8ba84a337fc542e0a4648a7428908c0422122a0eae2666e9",
+          "sha256": "4eccddb573d8cbf13142f10c677697cb14c5e509a2baebd5bce913a06e9869f1",
           "bytes": 136298
         },
         {
@@ -129,7 +129,7 @@
           "path": "go_hive/docs/coverage-registry.json",
           "kind": "contract",
           "selector": "summary.events",
-          "sha256": "0e8f37f2d22836d05baa0f93faec34649b541ba8f0ee138648c86ce6087d0d66",
+          "sha256": "8fef7e43f2a5d53f13031e2c90a5c34b056eda5a8cc34b8380d1c1aa67efd7f3",
           "bytes": 135687
         },
         {
@@ -185,8 +185,8 @@
           "path": "go_hive/docs/g2-lossless-replacement.html",
           "kind": "report",
           "selector": null,
-          "sha256": "cf9f892ceead7d054e06cb8b938b487e0784df385cc4e8dd1ca4063dd88ee5c8",
-          "bytes": 27281
+          "sha256": "788d47ae31c04be6826923fa82907dd11d70e1d0fd5ae85c08d6f936203690e7",
+          "bytes": 27634
         },
         {
           "path": "go_hive/docs/module-interfaces.html",
@@ -274,8 +274,8 @@
           "path": "go_hive/docs/env-config-contract-diff.md",
           "kind": "report",
           "selector": null,
-          "sha256": "77e13b92df800928ccf310a082cadefbd4989b64d1e4b3661101a6ceb1f1e7f9",
-          "bytes": 83277
+          "sha256": "cdf950597a3a580ee58a970a0470ef81c48a5985a2349c581d537730ff9308b7",
+          "bytes": 83367
         },
         {
           "path": "go_hive/docs/configuration.html",
@@ -330,8 +330,8 @@
           "path": "go_hive/docs/env-config-contract-diff.md",
           "kind": "report",
           "selector": null,
-          "sha256": "77e13b92df800928ccf310a082cadefbd4989b64d1e4b3661101a6ceb1f1e7f9",
-          "bytes": 83277
+          "sha256": "cdf950597a3a580ee58a970a0470ef81c48a5985a2349c581d537730ff9308b7",
+          "bytes": 83367
         }
       ],
       "exceptions": [
@@ -601,7 +601,7 @@
     {
       "id": "artifact:go_hive/contracts/api-routes.json",
       "path": "go_hive/contracts/api-routes.json",
-      "sha256": "9c79d04f19a30d7f8ba84a337fc542e0a4648a7428908c0422122a0eae2666e9",
+      "sha256": "4eccddb573d8cbf13142f10c677697cb14c5e509a2baebd5bce913a06e9869f1",
       "bytes": 136298
     },
     {
@@ -649,14 +649,14 @@
     {
       "id": "artifact:go_hive/docs/coverage-registry.json",
       "path": "go_hive/docs/coverage-registry.json",
-      "sha256": "0e8f37f2d22836d05baa0f93faec34649b541ba8f0ee138648c86ce6087d0d66",
+      "sha256": "8fef7e43f2a5d53f13031e2c90a5c34b056eda5a8cc34b8380d1c1aa67efd7f3",
       "bytes": 135687
     },
     {
       "id": "artifact:go_hive/docs/env-config-contract-diff.md",
       "path": "go_hive/docs/env-config-contract-diff.md",
-      "sha256": "77e13b92df800928ccf310a082cadefbd4989b64d1e4b3661101a6ceb1f1e7f9",
-      "bytes": 83277
+      "sha256": "cdf950597a3a580ee58a970a0470ef81c48a5985a2349c581d537730ff9308b7",
+      "bytes": 83367
     },
     {
       "id": "artifact:go_hive/docs/env-parse-differential-20261202.md",
@@ -679,8 +679,8 @@
     {
       "id": "artifact:go_hive/docs/g2-lossless-replacement.html",
       "path": "go_hive/docs/g2-lossless-replacement.html",
-      "sha256": "cf9f892ceead7d054e06cb8b938b487e0784df385cc4e8dd1ca4063dd88ee5c8",
-      "bytes": 27281
+      "sha256": "788d47ae31c04be6826923fa82907dd11d70e1d0fd5ae85c08d6f936203690e7",
+      "bytes": 27634
     },
     {
       "id": "artifact:go_hive/docs/mcp-crosscheck.md",

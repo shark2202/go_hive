@@ -357,6 +357,19 @@ func registerLiveRouteTables(mux *http.ServeMux, deps AppDeps) {
 		Runtime: func(session *Session) ColonyWorkerReadSurface {
 			return colonyWorkerReadSurfaceFor(colonyRuntimeFor(session))
 		},
+		// A DM queen session has no colony runtime in Go, while upstream gives
+		// every queen session a unified ColonyRuntime. Expose the same
+		// role-default-filtered skill catalog for the colony/skills read.
+		SessionSkills: func(session *Session) []*skills.ParsedSkill {
+			if session == nil {
+				return nil
+			}
+			queenID := session.QueenName
+			if queenID == "" {
+				queenID = "default"
+			}
+			return colony.SessionSkillsCatalog(deps.Home.QueenDir(queenID), deps.Home.Root)
+		},
 	})
 	RegisterWorkerRoutes(mux, WorkerRouteDeps{
 		Manager: deps.Manager,

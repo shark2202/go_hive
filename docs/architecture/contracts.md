@@ -1,6 +1,6 @@
 # 接口与契约（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `959fa8349bd8`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `e333126a4ca8`
 > 契约是模块之间「靠什么约束交互」的清单：谁提供、谁消费、定义在哪、保证什么、失败怎么表现、变更属于加法还是破坏、由什么机制强制。
 > `providers` / `consumers` 里的 `ext:` 前缀表示外部消费面（前端、运维、MCP server、外部调用方），不是仓库内的包。
 
@@ -619,8 +619,8 @@
 | DELETE | `/api/sessions/{session_id}/colony` | `handleDeleteSessionColony` | `internal/server/routes_sessions.go:74` |
 | POST | `/api/sessions/{session_id}/colony` | `handleLoadColony` | `internal/server/routes_sessions.go:129` |
 | POST | `/api/sessions/{session_id}/colony/resolve_missed` | `handleResolveMissedTriggers` | `internal/server/routes_sessions.go:135` |
-| GET | `/api/sessions/{session_id}/colony/skills` | `handleListColonySkills` | `internal/server/routes_colony_workers.go:660` |
-| GET | `/api/sessions/{session_id}/colony/tools` | `handleListColonyTools` | `internal/server/routes_colony_workers.go:663` |
+| GET | `/api/sessions/{session_id}/colony/skills` | `handleListColonySkills` | `internal/server/routes_colony_workers.go:673` |
+| GET | `/api/sessions/{session_id}/colony/tools` | `handleListColonyTools` | `internal/server/routes_colony_workers.go:676` |
 | POST | `/api/sessions/{session_id}/compact-and-fork` | `handleCompactAndFork` | `internal/server/routesexecution/routes_execution.go:127` |
 | POST | `/api/sessions/{session_id}/credential-form` | `routes.handleCredentialForm` | `internal/server/routescredentials/routes_credentials.go:118` |
 | POST | `/api/sessions/{session_id}/dismiss-colony-pivot` | `handleDismissColonyPivot` | `internal/server/routes_sessions.go:132` |
@@ -651,11 +651,11 @@
 | POST | `/api/sessions/{session_id}/triggers/{trigger_id}/deactivate` | `handleDeactivateTrigger` | `internal/server/routes_sessions.go:126` |
 | POST | `/api/sessions/{session_id}/triggers/{trigger_id}/run` | `handleRunTrigger` | `internal/server/routes_sessions.go:120` |
 | POST | `/api/sessions/{session_id}/upload-attachment` | `handleUploadAttachment` | `internal/server/routes_sessions.go:108` |
-| GET | `/api/sessions/{session_id}/workers` | `handleListColonyWorkers` | `internal/server/routes_colony_workers.go:651` |
+| GET | `/api/sessions/{session_id}/workers` | `handleListColonyWorkers` | `internal/server/routes_colony_workers.go:664` |
 | POST | `/api/sessions/{session_id}/workers/stop-all` | `handleStopAllLiveWorkers` | `internal/server/routes_workers.go:94` |
 | GET | `/api/sessions/{session_id}/workers/stream` | `handleLiveWorkersStream` | `internal/server/routes_workers.go:91` |
-| GET | `/api/sessions/{session_id}/workers/{worker_id}` | `handleGetColonyWorker` | `internal/server/routes_colony_workers.go:654` |
-| GET | `/api/sessions/{session_id}/workers/{worker_id}/conversation` | `handleGetColonyWorkerConversation` | `internal/server/routes_colony_workers.go:657` |
+| GET | `/api/sessions/{session_id}/workers/{worker_id}` | `handleGetColonyWorker` | `internal/server/routes_colony_workers.go:667` |
+| GET | `/api/sessions/{session_id}/workers/{worker_id}/conversation` | `handleGetColonyWorkerConversation` | `internal/server/routes_colony_workers.go:670` |
 | GET | `/api/sessions/{session_id}/workers/{worker_id}/reap-timeline` | `handleWorkerReapTimeline` | `internal/server/routes_workers.go:100` |
 | POST | `/api/sessions/{session_id}/workers/{worker_id}/stop` | `handleStopLiveWorker` | `internal/server/routes_workers.go:97` |
 | GET | `/api/skills` | `deps.handleListAllSkills` | `internal/server/routesskills/routes_skills.go:94` |

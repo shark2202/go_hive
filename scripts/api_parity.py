@@ -1199,6 +1199,10 @@ class Harness:
         # reported separately; neither is silently dropped or counted as PASS.
         self.read_gaps: list[dict[str, Any]] = []
         self.unsupported_reads: list[dict[str, Any]] = []
+        # Routes in the gap probe that measured equal on this run. They stay in
+        # the probe list (so a regression re-registers them) but are reported as
+        # verified-equal instead of as gaps.
+        self.closed_read_gaps: list[dict[str, Any]] = []
 
     # -- setup -------------------------------------------------------------
 
@@ -1775,8 +1779,10 @@ class Harness:
         """Measure read routes that are real gaps, with the observed evidence.
 
         These are not PASS results and they are not skipped: each is called on
-        both sides and its status/shape/count difference is recorded so the
-        report shows exactly what is missing.
+        both sides and its status/shape/count difference is recorded. A case
+        that now measures equal moves to ``closed_read_gaps`` (still reported,
+        still probed every run) while a difference stays a registered gap with
+        the observed evidence.
         """
         assert self.py and self.go
         gap_cases: list[tuple[str, str, str, str, str]] = [
@@ -1784,42 +1790,47 @@ class Harness:
                 "Queen 工具库（MCP schema）",
                 "/api/queen/{queen}/tools",
                 "shape",
-                "Go 的 mcp_servers[].tools[].input_schema 缺少 Python 的 default/additionalProperties 字段，并多出 anyOf（level/profile）包装",
+                "Go 的 MCP 工具目录比 Python 宽（browser tools 22 vs 1、hive_tools 18 vs 11），"
+                "且 input_schema 参数用 anyOf/default 包装；逐字段对齐属于工具镜像改造，不是路由层单点修复",
                 "/api/queen/{}/tools",
             ),
             (
                 "浏览器桥状态",
                 "/api/browser/status",
                 "shape",
-                "Go 响应缺少 extension_version / last_pong_age_ms 两个 Python 侧为 null 的键",
+                "Python 在 bridge 可达时总是带 extension_version/last_pong_age_ms（无连接时为 null）；Go 必须保持同形",
                 "/api/browser/status",
             ),
             (
                 "健康资源采样",
                 "/api/health/resources",
                 "shape",
-                "两侧返回 200 但结构不同：Python 为 sampler（thresholds/history），Go 为 chrome/components/system 资源快照",
+                "Python 采样器启动时只 prime 不 record，首个 tick 前返回未采样快照；"
+                "Go 必须同样在首个 tick 前返回 available=false/verdict=unknown",
                 "/api/health/resources",
             ),
             (
                 "Worker reap 时间线-不存在",
                 "/api/sessions/{session}/workers/probe-missing/reap-timeline",
                 "status",
-                "缺失 worker 时 Python 返回 404，Go 返回 503（No active colony on this session）",
+                "Python 的独立 queen 会话总有统一 ColonyRuntime，缺失 worker 为 404；"
+                "只有 colony 绑定会话运行时缺失才是 503",
                 "/api/sessions/{}/workers/{}/reap-timeline",
             ),
             (
                 "会话 Colony 技能目录",
                 "/api/sessions/{session}/colony/skills",
                 "count",
-                "独立 queen 会话上 Python 返回完整技能目录，Go 返回空数组；形状比较因空数组规则通过，但数据缺失",
+                "Python 的独立 queen 会话从统一 ColonyRuntime 的 SkillsManager 读取；"
+                "Go 由 SessionSkills fallback 复现同一目录（含 queen 角色默认 preset 过滤）",
                 "/api/sessions/{}/colony/skills",
             ),
             (
                 "会话 Colony 工具目录",
                 "/api/sessions/{session}/colony/tools",
                 "count",
-                "独立 queen 会话上 Python 返回完整工具目录，Go 返回空数组；形状比较因空数组规则通过，但数据缺失",
+                "Go 会话工具注册表有 163 个工具（含需凭据的集成），Python 的 queen 运行时只加载 "
+                "53 个本地/免凭据工具，且两边 MCP 目录不同（28 vs 54）；对齐需要移植工具目录与凭据门控",
                 "/api/sessions/{}/colony/tools",
             ),
         ]
@@ -1827,6 +1838,7 @@ class Harness:
             p = self.get(self.py, path.format(**py_ctx))
             g = self.get(self.go, path.format(**go_ctx))
             observed = ""
+            is_gap = True
             if kind == "shape":
                 diff = compare_shapes(p.payload, g.payload)
                 observed = f"形状差异 {diff.count} 处"
@@ -1839,8 +1851,10 @@ class Harness:
                     parts.append(f"类型不一致 {len(diff.type_mismatch)} 处")
                 if parts:
                     observed += "：" + "；".join(parts)
+                is_gap = diff.count > 0
             elif kind == "status":
                 observed = f"状态码 Python {p.status} / Go {g.status}"
+                is_gap = p.status != g.status
             elif kind == "count":
                 key = path.rsplit("/", 1)[-1]
                 p_items = values_at(p.payload, key)
@@ -1849,19 +1863,29 @@ class Harness:
                     f"Python {len(p_items) if isinstance(p_items, list) else 'n/a'} / "
                     f"Go {len(g_items) if isinstance(g_items, list) else 'n/a'} 条"
                 )
-            self.read_gaps.append(
-                {
-                    "name": name,
-                    "method": "GET",
-                    "path": path,
-                    "route": route,
-                    "py_status": p.status,
-                    "go_status": g.status,
-                    "observed": observed,
-                    "reason": reason,
-                    "severity": 85,
-                }
-            )
+                is_gap = not (
+                    isinstance(p_items, list)
+                    and isinstance(g_items, list)
+                    and len(p_items) == len(g_items)
+                )
+            record = {
+                "name": name,
+                "method": "GET",
+                "path": path,
+                "route": route,
+                "py_status": p.status,
+                "go_status": g.status,
+                "observed": observed,
+                "reason": reason,
+                "severity": 85,
+            }
+            if is_gap:
+                self.read_gaps.append(record)
+            else:
+                # Not counted as PASS (it is outside the endpoint matrix), but
+                # the same measurement is kept: if it drifts again the route
+                # returns to read_gaps with the fresh evidence.
+                self.closed_read_gaps.append(record)
 
     def probe_unsupported_reads(self, py_ctx: dict[str, str], go_ctx: dict[str, str]) -> None:
         """Read routes that a fresh headless home cannot exercise honestly."""
@@ -2552,6 +2576,11 @@ class Harness:
         lines.append(f"**端点对比：{passed}/{total} PASS，{total - passed} FAIL。**")
         if self.read_gaps:
             lines.append(f"**扩展读取：另有 {len(self.read_gaps)} 条真实读取缺口已登记（不计入 PASS，明细见下）。**")
+        if self.closed_read_gaps:
+            lines.append(
+                f"**扩展读取：{len(self.closed_read_gaps)} 条原登记缺口本次实测已一致"
+                "（保持同一探针，不计入 PASS，明细见下）。**"
+            )
         if flow_checks:
             lines.append(
                 f"**流程对比：{'PASS' if flow_ok else 'FAIL'}**（"
@@ -2574,6 +2603,10 @@ class Harness:
                 f"- 端点契约 {passed}/{total} 全部通过：状态码相同，JSON 键集合与类型一致，"
                 "端点级语义检查全部成立。"
             )
+            if self.closed_read_gaps:
+                lines.append(
+                    f"- 另有 {len(self.closed_read_gaps)} 条原登记读取缺口本次实测一致（同一探针保持校验）。"
+                )
         lines.append("")
 
         lines.append("## 汇总")
@@ -2587,13 +2620,14 @@ class Harness:
             )
         lines.append("")
 
-        if self.read_gaps or self.unsupported_reads:
+        if self.read_gaps or self.unsupported_reads or self.closed_read_gaps:
             covered, contract_total, remaining = self.read_route_coverage()
             lines.append("## 扩展读取覆盖（P3-BEHAV）")
             lines.append("")
             lines.append(
-                "上一节只统计两侧一致（PASS）的探针；本节列出**实测但不一致**的读取路由与"
-                "**当前 home 无法诚实构造输入**的路由，二者都不计入 PASS。"
+                "上一节只统计两侧一致（PASS）的探针；本节列出**实测但不一致**的读取路由、"
+                "**本次实测已一致**的原登记缺口，以及**当前 home 无法诚实构造输入**的路由，"
+                "三者都不计入 PASS。"
             )
             lines.append("")
             lines.append(
@@ -2601,6 +2635,7 @@ class Harness:
                 + ("（按 path shape 去重；HEAD 视作同一路由）" if contract_total else "")
             )
             lines.append(f"- 已登记读取缺口：{len(self.read_gaps)} 条（下表的差异均为实测，不是推测）")
+            lines.append(f"- 本次实测已一致：{len(self.closed_read_gaps)} 条（同一探针，仍不计入 PASS）")
             lines.append(f"- 未纳入：{len(self.unsupported_reads)} 条（需要参数/桌面态，未伪造输入）")
             lines.append("")
             if self.read_gaps:
@@ -2617,6 +2652,21 @@ class Harness:
                 lines.append(
                     "> 这些是读路由的真实行为缺口：Go 侧缺少字段/数据或状态码不同。"
                     "在修复前它们保持登记状态，不用“两边都 404”或空数组把差异藏进 PASS。"
+                )
+                lines.append("")
+            if self.closed_read_gaps:
+                lines.append("### 本次实测已一致的读取缺口")
+                lines.append("")
+                lines.append("| 端点 | 方法 | 状态码 (Py/Go) | 实测结果 | 校验含义 |")
+                lines.append("|------|------|----------------|----------|----------|")
+                for gap in self.closed_read_gaps:
+                    lines.append(
+                        f"| `{gap['path']}` | {gap['method']} | {gap['py_status']}/{gap['go_status']} | "
+                        f"{gap['observed']} | {gap['reason']} |"
+                    )
+                lines.append("")
+                lines.append(
+                    "> 这些探针仍每次运行都比对；一旦再次不一致，会自动回到上面的“已登记读取缺口”。"
                 )
                 lines.append("")
             if self.unsupported_reads:
@@ -2636,6 +2686,12 @@ class Harness:
                     re.sub(r"\{[^}]+\}", "{}", (gap["route"] or gap["path"]).split("?", 1)[0]): gap["reason"]
                     for gap in self.read_gaps
                 }
+                reasons.update(
+                    {
+                        re.sub(r"\{[^}]+\}", "{}", (item["route"] or item["path"]).split("?", 1)[0]): item["reason"]
+                        for item in self.closed_read_gaps
+                    }
+                )
                 reasons.update(
                     {
                         re.sub(r"\{[^}]+\}", "{}", (item["route"] or item["path"]).split("?", 1)[0]): item["reason"]
@@ -2995,6 +3051,8 @@ class Harness:
             print(f"[parity] endpoints: {passed}/{len(self.results)} PASS")
             if self.read_gaps:
                 print(f"[parity] read gaps: {len(self.read_gaps)} registered (not counted as PASS)")
+            if self.closed_read_gaps:
+                print(f"[parity] read gaps: {len(self.closed_read_gaps)} previously registered now match")
             if self.unsupported_reads:
                 print(f"[parity] read routes unsupported on a fresh home: {len(self.unsupported_reads)}")
             if flow_ok is not None:

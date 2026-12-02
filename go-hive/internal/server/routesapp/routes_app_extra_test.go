@@ -392,6 +392,20 @@ func TestProbeBridgeStatusOverHTTP(t *testing.T) {
 		t.Fatalf("uptime_ms = %#v", payload["uptime_ms"])
 	}
 
+	// Python's dict.get semantics keep the keys when the bridge is reachable
+	// but the first connection is absent: the values are null, not omitted.
+	emptyConnections := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{"connected": false, "connections": []any{}})
+	}))
+	defer emptyConnections.Close()
+	bare := probeBridgeStatus(hostOf(t, emptyConnections.URL))
+	for _, key := range []string{"last_pong_age_ms", "extension_version", "uptime_ms"} {
+		value, present := bare[key]
+		if !present || value != nil {
+			t.Fatalf("bare bridge payload missing null %s: %#v", key, bare)
+		}
+	}
+
 	unavailable := probeBridgeStatus("127.0.0.1:1")
 	if unavailable["bridge"] != false || unavailable["connected"] != false {
 		t.Fatalf("unavailable = %#v", unavailable)

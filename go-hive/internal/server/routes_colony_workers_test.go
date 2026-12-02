@@ -554,6 +554,51 @@ func TestColonySkillsRouteWithoutCatalog(t *testing.T) {
 	}
 }
 
+// Parity: framework/server/routes_colony_workers.py::handle_list_colony_skills
+// — a queen DM session has no Go colony runtime, but upstream still serves its
+// unified runtime's catalog. The SessionSkills fallback must supply it, and it
+// must not fire for a colony-bound session whose runtime is missing.
+func TestColonySkillsRouteFallsBackToSessionCatalog(t *testing.T) {
+	deps, manager, _ := colonyWorkerTestDeps(t, nil)
+	called := 0
+	deps.SessionSkills = func(session *Session) []*skills.ParsedSkill {
+		called++
+		return []*skills.ParsedSkill{{Name: "fallback", Description: "d", Location: "/f/SKILL.md", BaseDir: "/f", SourceScope: "user"}}
+	}
+	manager.AddSession(NewSession("s1", nil))
+
+	recorder, raw := colonyWorkerDo(t, deps, http.MethodGet, "/api/sessions/s1/colony/skills", nil)
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200 (%s)", recorder.Code, string(raw))
+	}
+	var payload struct {
+		Skills []map[string]any `json:"skills"`
+	}
+	decodeColonyWorkerBody(t, raw, &payload)
+	if len(payload.Skills) != 1 || payload.Skills[0]["name"] != "fallback" {
+		t.Fatalf("skills = %#v, want the session catalog fallback", payload.Skills)
+	}
+	if called != 1 {
+		t.Fatalf("fallback called %d times, want 1", called)
+	}
+
+	bound := NewSession("s2", nil)
+	bound.ColonyID = "colony_a"
+	manager.AddSession(bound)
+	recorder, raw = colonyWorkerDo(t, deps, http.MethodGet, "/api/sessions/s2/colony/skills", nil)
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("bound status = %d, want 200 (%s)", recorder.Code, string(raw))
+	}
+	payload.Skills = nil
+	decodeColonyWorkerBody(t, raw, &payload)
+	if len(payload.Skills) != 0 {
+		t.Fatalf("bound session skills = %#v, want the empty runtime fallback", payload.Skills)
+	}
+	if called != 1 {
+		t.Fatalf("fallback ran for a colony-bound session (called=%d)", called)
+	}
+}
+
 // Parity-exempt: no upstream test drives GET /colony/tools; pins the
 // credential-provider mapping and the system-tool tag.
 func TestColonyToolsRouteMapsProviders(t *testing.T) {

@@ -1,9 +1,9 @@
 {
- "wave": 155,
- "at": "2026-12-02 09:20",
- "head": "6230d3389",
+ "wave": 156,
+ "at": "2026-12-02 19:29",
+ "head": "d46930e6c",
  "ci": 0,
  "qc": -1,
  "publish": 0,
- "note": "full make ci RC=0 on integration/channels-phase 09a8a76f9 (main merge 6230d3389); 7078 tests all parity-annotated; compat 14/14 incl C14; coverage-registry 141 rows/11 known gaps, phase port_ungated=0 missing=0; C12 242/21/10 residual31 true_gap0; consistency 322/34/0; C13/C14 PASS; arch-check PASS; channels entry-point discovery + 17 phase go_extension dispositions; QC pending"
+ "note": "full make ci RC=0 on integration/read-cfg 187f1b962 (main d46930e6c); 7082 tests all parity-annotated; compat 14/14; C6/C13 regenerated after read-gap route/doc changes; C12 242/21/10 residual31 true_gap0; consistency 322/34/0; coverage 141 rows/11 gaps; 4 api_parity read gaps fixed, 2 registered; scoped CFG/DFG evidence added; QC pending"
 }

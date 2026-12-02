@@ -204,6 +204,31 @@ func (r *ColonyRuntime) colonySkills() ([]*skills.ParsedSkill, bool) {
 	return r.workerSkillSurface().catalog, true
 }
 
+// SessionSkillsCatalog is the catalog a queen DM session exposes at
+// GET /api/sessions/{id}/colony/skills. Upstream starts a unified
+// ColonyRuntime for every queen session, so its SkillsManager is the source
+// even with no colony binding; the Go DM session has no colony runtime to
+// read. This reproduces that read: discover the framework/preset/user scopes
+// and apply the owning queen's role-default preset filter plus her override
+// store. The colony_ui scopes are absent because there is no colony directory.
+func SessionSkillsCatalog(queenDir, hiveHome string) []*skills.ParsedSkill {
+	discovery := skills.NewSkillDiscovery(skills.DiscoveryConfig{HiveHome: hiveHome})
+	discovered := discovery.Discover()
+	var queenStore *skills.SkillOverrideStore
+	if cleaned := strings.TrimSpace(queenDir); cleaned != "" {
+		queenStore = skills.LoadSkillOverrideStore(
+			filepath.Join(cleaned, "skills_overrides.json"),
+			"queen:"+filepath.Base(filepath.Clean(cleaned)),
+		)
+	}
+	return skills.ApplyManagerOverrides(
+		discovered,
+		skills.NewSkillsConfig(),
+		queenStore,
+		defaultPresetSkillsForQueenDir(queenDir),
+	)
+}
+
 // workerSkillsCatalogPrompt renders the catalog a spawning worker's prompt
 // announces: the full scope hierarchy filtered for phase "colony". The memo is
 // primed here; ReloadSkills refreshes the same memo when a skill changes while

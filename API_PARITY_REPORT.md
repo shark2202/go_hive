@@ -1,17 +1,18 @@
 # Go hive vs Python hive — API 行为对比报告
 
-- 生成时间：2026-12-02T16:30:12+08:00
-- 仓库：`/Users/mac/hive`（lane/api-probe 快照，已合并）
-- 分支 / 提交：`lane/api-probe` / `bd05087df`（main `adb73ae4b`）
-- Python hive：`hive 1.0.15`，端口 `53123`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-77573/python-home`
-- Go hive：`hive 1.0.27-go.1`，端口 `53124`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-77573/go-home`
+- 生成时间：2026-12-02T19:13:17+08:00
+- 仓库：`/Users/mac/hive`（lane/read-gaps 快照，已合并）
+- 分支 / 提交：`lane/read-gaps` / `9fefcd7cd`（main `d46930e6c`）
+- Python hive：`hive 1.0.15`，端口 `53461`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-92673/python-home`
+- Go hive：`hive 1.0.27-go.1`，端口 `53462`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-92673/go-home`
 - LLM：provider=`openai` model=`deepseek-flash-1017` api_base=`https://token.tokenbroad.com/v1` key_env=`BROADTOKEN_API_KEY`
-- 启动耗时：Python 2.08s / Go 0.27s
-- 阶段耗时：静态端点 0.14s → 创建会话 0.66s → 扩展读取 0.55s → 对话流程 30.01s → 会话端点 0.01s
+- 启动耗时：Python 2.56s / Go 0.77s
+- 阶段耗时：静态端点 0.19s → 创建会话 0.93s → 扩展读取 0.63s → 对话流程 30.01s → 会话端点 0.01s
 - 进程存活：Python 正常 / Go 正常
 
 **端点对比：90/90 PASS，0 FAIL。**
-**扩展读取：另有 6 条真实读取缺口已登记（不计入 PASS，明细见下）。**
+**扩展读取：另有 2 条真实读取缺口已登记（不计入 PASS，明细见下）。**
+**扩展读取：4 条原登记缺口本次实测已一致（保持同一探针，不计入 PASS，明细见下）。**
 **流程对比：PASS**（5/5 项通过）
 
 > 对比规则：状态码必须相同；JSON 键集合与类型（递归，数组取前 3 个元素）必须相同；
@@ -21,6 +22,7 @@
 ## 结论
 
 - 端点契约 90/90 全部通过：状态码相同，JSON 键集合与类型一致，端点级语义检查全部成立。
+- 另有 4 条原登记读取缺口本次实测一致（同一探针保持校验）。
 
 ## 汇总
 
@@ -119,24 +121,32 @@
 
 ## 扩展读取覆盖（P3-BEHAV）
 
-上一节只统计两侧一致（PASS）的探针；本节列出**实测但不一致**的读取路由与**当前 home 无法诚实构造输入**的路由，二者都不计入 PASS。
+上一节只统计两侧一致（PASS）的探针；本节列出**实测但不一致**的读取路由、**本次实测已一致**的原登记缺口，以及**当前 home 无法诚实构造输入**的路由，三者都不计入 PASS。
 
 - 契约 GET 路由：80/91 条已有通过探针（按 path shape 去重；HEAD 视作同一路由）
-- 已登记读取缺口：6 条（下表的差异均为实测，不是推测）
+- 已登记读取缺口：2 条（下表的差异均为实测，不是推测）
+- 本次实测已一致：4 条（同一探针，仍不计入 PASS）
 - 未纳入：2 条（需要参数/桌面态，未伪造输入）
 
 ### 已登记读取缺口
 
 | 端点 | 方法 | 状态码 (Py/Go) | 实测差异 | 原因 |
 |------|------|----------------|----------|------|
-| `/api/queen/{queen}/tools` | GET | 200/200 | 形状差异 39 处：仅 Python 有 19 个字段（mcp_servers[].tools[].input_schema.additionalProperties (bool), mcp_servers[].tools[].input_schema.properties.context.default (number), mcp_servers[].tools[].input_schema.properties.file_glob.default (string)）；仅 Go 有 20 个字段（mcp_servers[].tools[].input_schema.properties.level (object), mcp_servers[].tools[].input_schema.properties.level.anyOf (array), mcp_servers[].tools[].input_schema.properties.level.anyOf[].type (string)） | Go 的 mcp_servers[].tools[].input_schema 缺少 Python 的 default/additionalProperties 字段，并多出 anyOf（level/profile）包装 |
-| `/api/browser/status` | GET | 200/200 | 形状差异 2 处：仅 Python 有 2 个字段（extension_version (null), last_pong_age_ms (null)） | Go 响应缺少 extension_version / last_pong_age_ms 两个 Python 侧为 null 的键 |
-| `/api/health/resources` | GET | 200/200 | 形状差异 32 处：仅 Go 有 32 个字段（chrome (object), chrome.renderers (number), chrome.rss_mb (number)） | 两侧返回 200 但结构不同：Python 为 sampler（thresholds/history），Go 为 chrome/components/system 资源快照 |
-| `/api/sessions/{session}/workers/probe-missing/reap-timeline` | GET | 404/503 | 状态码 Python 404 / Go 503 | 缺失 worker 时 Python 返回 404，Go 返回 503（No active colony on this session） |
-| `/api/sessions/{session}/colony/skills` | GET | 200/200 | Python 187 / Go 0 条 | 独立 queen 会话上 Python 返回完整技能目录，Go 返回空数组；形状比较因空数组规则通过，但数据缺失 |
-| `/api/sessions/{session}/colony/tools` | GET | 200/200 | Python 53 / Go 0 条 | 独立 queen 会话上 Python 返回完整工具目录，Go 返回空数组；形状比较因空数组规则通过，但数据缺失 |
+| `/api/queen/{queen}/tools` | GET | 200/200 | 形状差异 39 处：仅 Python 有 19 个字段（mcp_servers[].tools[].input_schema.additionalProperties (bool), mcp_servers[].tools[].input_schema.properties.context.default (number), mcp_servers[].tools[].input_schema.properties.file_glob.default (string)）；仅 Go 有 20 个字段（mcp_servers[].tools[].input_schema.properties.level (object), mcp_servers[].tools[].input_schema.properties.level.anyOf (array), mcp_servers[].tools[].input_schema.properties.level.anyOf[].type (string)） | Go 的 MCP 工具目录比 Python 宽（browser tools 22 vs 1、hive_tools 18 vs 11），且 input_schema 参数用 anyOf/default 包装；逐字段对齐属于工具镜像改造，不是路由层单点修复 |
+| `/api/sessions/{session}/colony/tools` | GET | 200/200 | Python 53 / Go 0 条 | Go 会话工具注册表有 163 个工具（含需凭据的集成），Python 的 queen 运行时只加载 53 个本地/免凭据工具，且两边 MCP 目录不同（28 vs 54）；对齐需要移植工具目录与凭据门控 |
 
 > 这些是读路由的真实行为缺口：Go 侧缺少字段/数据或状态码不同。在修复前它们保持登记状态，不用“两边都 404”或空数组把差异藏进 PASS。
+
+### 本次实测已一致的读取缺口
+
+| 端点 | 方法 | 状态码 (Py/Go) | 实测结果 | 校验含义 |
+|------|------|----------------|----------|----------|
+| `/api/browser/status` | GET | 200/200 | 形状差异 0 处 | Python 在 bridge 可达时总是带 extension_version/last_pong_age_ms（无连接时为 null）；Go 必须保持同形 |
+| `/api/health/resources` | GET | 200/200 | 形状差异 0 处 | Python 采样器启动时只 prime 不 record，首个 tick 前返回未采样快照；Go 必须同样在首个 tick 前返回 available=false/verdict=unknown |
+| `/api/sessions/{session}/workers/probe-missing/reap-timeline` | GET | 404/404 | 状态码 Python 404 / Go 404 | Python 的独立 queen 会话总有统一 ColonyRuntime，缺失 worker 为 404；只有 colony 绑定会话运行时缺失才是 503 |
+| `/api/sessions/{session}/colony/skills` | GET | 200/200 | Python 187 / Go 187 条 | Python 的独立 queen 会话从统一 ColonyRuntime 的 SkillsManager 读取；Go 由 SessionSkills fallback 复现同一目录（含 queen 角色默认 preset 过滤） |
+
+> 这些探针仍每次运行都比对；一旦再次不一致，会自动回到上面的“已登记读取缺口”。
 
 ### 未纳入的读取路由
 
@@ -147,16 +157,16 @@
 
 ### 契约中仍无通过探针的 GET 路由
 
-- `/api/browser/status` — Go 响应缺少 extension_version / last_pong_age_ms 两个 Python 侧为 null 的键
+- `/api/browser/status` — Python 在 bridge 可达时总是带 extension_version/last_pong_age_ms（无连接时为 null）；Go 必须保持同形
 - `/api/browser/status/stream` — 浏览器桥未连接时两侧同为 404；桌面态事件流不在本 harness 的 headless 启动条件内
 - `/api/claude-code-queens/{}/conversations/{}` — 未配置探针（需补探针或登记原因）
 - `/api/events/global` — 需要 query 参数（契约未定义具体 fixture 值）；两侧在空 home 上同为 404，不伪造参数
-- `/api/health/resources` — 两侧返回 200 但结构不同：Python 为 sampler（thresholds/history），Go 为 chrome/components/system 资源快照
-- `/api/queen/{}/tools` — Go 的 mcp_servers[].tools[].input_schema 缺少 Python 的 default/additionalProperties 字段，并多出 anyOf（level/profile）包装
+- `/api/health/resources` — Python 采样器启动时只 prime 不 record，首个 tick 前返回未采样快照；Go 必须同样在首个 tick 前返回 available=false/verdict=unknown
+- `/api/queen/{}/tools` — Go 的 MCP 工具目录比 Python 宽（browser tools 22 vs 1、hive_tools 18 vs 11），且 input_schema 参数用 anyOf/default 包装；逐字段对齐属于工具镜像改造，不是路由层单点修复
 - `/api/runtime-logs` — 未配置探针（需补探针或登记原因）
-- `/api/sessions/{}/colony/skills` — 独立 queen 会话上 Python 返回完整技能目录，Go 返回空数组；形状比较因空数组规则通过，但数据缺失
-- `/api/sessions/{}/colony/tools` — 独立 queen 会话上 Python 返回完整工具目录，Go 返回空数组；形状比较因空数组规则通过，但数据缺失
-- `/api/sessions/{}/workers/{}/reap-timeline` — 缺失 worker 时 Python 返回 404，Go 返回 503（No active colony on this session）
+- `/api/sessions/{}/colony/skills` — Python 的独立 queen 会话从统一 ColonyRuntime 的 SkillsManager 读取；Go 由 SessionSkills fallback 复现同一目录（含 queen 角色默认 preset 过滤）
+- `/api/sessions/{}/colony/tools` — Go 会话工具注册表有 163 个工具（含需凭据的集成），Python 的 queen 运行时只加载 53 个本地/免凭据工具，且两边 MCP 目录不同（28 vs 54）；对齐需要移植工具目录与凭据门控
+- `/api/sessions/{}/workers/{}/reap-timeline` — Python 的独立 queen 会话总有统一 ColonyRuntime，缺失 worker 为 404；只有 colony 绑定会话运行时缺失才是 503
 - `<spa>` — 未配置探针（需补探针或登记原因）
 
 ## 端点明细
@@ -222,7 +232,7 @@
 
 - 状态码：Python `201` / Go `201`
 - ✓ 两边都创建成功 (201) — python=201 go=201
-- ✓ 响应都带 session_id — python='session_20261202_162941_badc9dac' go='session_20261202_162942_fe6ead92'
+- ✓ 响应都带 session_id — python='session_20261202_191245_a25412c0' go='session_20261202_191246_02c4455d'
 - ✓ queen 身份已绑定 (queen_id 非空) — python='queen_growth' go='queen_growth'
 - ✓ queen_id 相同 — python='queen_growth' go='queen_growth'
 - ✓ queen_phase 相同 — python='independent' go='independent'
@@ -471,7 +481,7 @@
 - ✓ actual_tools 非空 — python=21 go=21
 - ✓ 工具名称集合相同 — python=21 go=21
 - ✓ phase 相同 — python='independent' go='independent'
-- ✓ session_id 各自回显 — python='session_20261202_162941_badc9dac' go='session_20261202_162942_fe6ead92'
+- ✓ session_id 各自回显 — python='session_20261202_191245_a25412c0' go='session_20261202_191246_02c4455d'
 
 ### 44. GET `/api/sessions/{session}/triggers` — PASS
 
@@ -726,7 +736,7 @@
 ### 85. GET `/api/sessions/{id}` — PASS
 
 - 状态码：Python `200` / Go `200`
-- ✓ session_id 回显正确 — python='session_20261202_162941_badc9dac' go='session_20261202_162942_fe6ead92'
+- ✓ session_id 回显正确 — python='session_20261202_191245_a25412c0' go='session_20261202_191246_02c4455d'
 - ✓ queen_phase 相同 — python='independent' go='independent'
 - ✓ queen_id 相同 — python='queen_growth' go='queen_growth'
 
@@ -793,9 +803,9 @@
 
 **Go 事件 type 序列（去重保序）：** `session_snapshot → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → execution_started → node_loop_started → client_input_committed → node_loop_iteration → context_usage_updated → node_loop_completed → execution_completed → session_title_updated`
 
-- 帧数：Python 86 / Go 64
-- 完整事件 type 序列（按到达顺序，最多 80 帧）：Python `session_snapshot → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_committed → node_loop_iteration → context_usage_updated → llm_reasoning_delta → …（共 86 帧）`
-- 完整事件 type 序列（按到达顺序，最多 80 帧）：Go `session_snapshot → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → execution_started → loop_state_changed → node_loop_started → client_input_committed → node_loop_iteration → context_usage_updated → llm_reasoning_delta → client_reasoning → client_output_delta → llm_turn_complete → node_loop_completed → client_input_requested → loop_state_changed → execution_completed → session_title_updated`
+- 帧数：Python 57 / Go 52
+- 完整事件 type 序列（按到达顺序，最多 80 帧）：Python `session_snapshot → client_input_received → llm_reasoning_delta → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_committed → node_loop_iteration → context_usage_updated → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → session_title_updated`
+- 完整事件 type 序列（按到达顺序，最多 80 帧）：Go `session_snapshot → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → execution_started → loop_state_changed → node_loop_started → client_input_committed → node_loop_iteration → context_usage_updated → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → node_loop_completed → client_input_requested → loop_state_changed → execution_completed → session_title_updated`
 - SSE `event:` 名称：Python `[]` / Go `[]`
 - 仅 Python 有的事件类型：`[]`
 - 仅 Go 有的事件类型：`['execution_completed', 'execution_started', 'node_loop_completed', 'node_loop_started']`
@@ -813,11 +823,8 @@
 
 ## 最重要的 5 个差异
 
-1. 已登记读取差异 GET /api/queen/{queen}/tools — 形状差异 39 处：仅 Python 有 19 个字段（mcp_servers[].tools[].input_schema.additionalProperties (bool), mcp_servers[].tools[].input_schema.properties.context.default (number), mcp_servers[].tools[].input_schema.properties.file_glob.default (string)）；仅 Go 有 20 个字段（mcp_servers[].tools[].input_schema.properties.level (object), mcp_servers[].tools[].input_schema.properties.level.anyOf (array), mcp_servers[].tools[].input_schema.properties.level.anyOf[].type (string)）；Go 的 mcp_servers[].tools[].input_schema 缺少 Python 的 default/additionalProperties 字段，并多出 anyOf（level/profile）包装
-2. 已登记读取差异 GET /api/browser/status — 形状差异 2 处：仅 Python 有 2 个字段（extension_version (null), last_pong_age_ms (null)）；Go 响应缺少 extension_version / last_pong_age_ms 两个 Python 侧为 null 的键
-3. 已登记读取差异 GET /api/health/resources — 形状差异 32 处：仅 Go 有 32 个字段（chrome (object), chrome.renderers (number), chrome.rss_mb (number)）；两侧返回 200 但结构不同：Python 为 sampler（thresholds/history），Go 为 chrome/components/system 资源快照
-4. 已登记读取差异 GET /api/sessions/{session}/workers/probe-missing/reap-timeline — 状态码 Python 404 / Go 503；缺失 worker 时 Python 返回 404，Go 返回 503（No active colony on this session）
-5. 已登记读取差异 GET /api/sessions/{session}/colony/skills — Python 187 / Go 0 条；独立 queen 会话上 Python 返回完整技能目录，Go 返回空数组；形状比较因空数组规则通过，但数据缺失
+1. 已登记读取差异 GET /api/queen/{queen}/tools — 形状差异 39 处：仅 Python 有 19 个字段（mcp_servers[].tools[].input_schema.additionalProperties (bool), mcp_servers[].tools[].input_schema.properties.context.default (number), mcp_servers[].tools[].input_schema.properties.file_glob.default (string)）；仅 Go 有 20 个字段（mcp_servers[].tools[].input_schema.properties.level (object), mcp_servers[].tools[].input_schema.properties.level.anyOf (array), mcp_servers[].tools[].input_schema.properties.level.anyOf[].type (string)）；Go 的 MCP 工具目录比 Python 宽（browser tools 22 vs 1、hive_tools 18 vs 11），且 input_schema 参数用 anyOf/default 包装；逐字段对齐属于工具镜像改造，不是路由层单点修复
+2. 已登记读取差异 GET /api/sessions/{session}/colony/tools — Python 53 / Go 0 条；Go 会话工具注册表有 163 个工具（含需凭据的集成），Python 的 queen 运行时只加载 53 个本地/免凭据工具，且两边 MCP 目录不同（28 vs 54）；对齐需要移植工具目录与凭据门控
 
 ## 复现
 

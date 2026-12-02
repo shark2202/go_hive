@@ -244,7 +244,13 @@ func (m *Monitor) Start(ctx context.Context, interval time.Duration) {
 		interval = time.Duration(defaultIntervalS * float64(time.Second))
 	}
 	go func() {
-		m.Sample()
+		// Prime, do not publish: upstream's sampler calls sample() once at
+		// startup to seed the per-process CPU deltas but only record()s on
+		// the first tick. A read before that tick therefore sees the
+		// pre-sample shape (available=false, verdict="unknown", empty
+		// history). Sampling here instead would make the first
+		// /api/health/resources response differ from the Python server.
+		m.prime()
 		ticker := time.NewTicker(interval)
 		defer ticker.Stop()
 		for {
@@ -256,6 +262,16 @@ func (m *Monitor) Start(ctx context.Context, interval time.Duration) {
 			}
 		}
 	}()
+}
+
+// prime seeds the CPU tracker with one sample without publishing it as the
+// current sample or a history entry. It mirrors upstream's startup
+// `monitor.sample(...)` call, which precedes the sampler loop's record().
+func (m *Monitor) prime() {
+	if m == nil || m.sampler == nil {
+		return
+	}
+	m.sampler(&m.cpu)
 }
 
 // Snapshot returns the current sample plus thresholds and a history slice.

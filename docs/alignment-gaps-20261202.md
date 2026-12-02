@@ -1,8 +1,8 @@
 # go_hive ↔ Hive 未对齐项登记（2026-12-02）
 
 > 代码点：`6230d3389`（2026-12-02 09:30；stats + SSE + env + event-taxonomy + config + channels/phase 已合并，CI wave-155 rc=0）
-> 性质：未对齐项登记，不是等价证明。数字以生成物为准：`contracts/invariants.json`、`contracts/module-inventory.json`、`docs/coverage-registry.json`、`contracts/{api-routes,tool-definitions,env-vars,config-keys}.json`、`docs/consistency-matrix.json`。
-> 结论：**不是完全对齐**。数据迁移在 G2 验收矩阵内通过；CLI/API 主路径基本对齐；静态结构、行为等价、CFG/DFG 未成立或未证明。G1/G2 于 2026-11-23 验收，G3 两项外部未完成。
+> 性质：未对齐项登记，不是等价证明。数字以生成物为准：`contracts/invariants.json`、`contracts/module-inventory.json`、`docs/coverage-registry.json`、`docs/e2e-assets/cfg-dfg-20261202/cfg-dfg.json`、`contracts/{api-routes,tool-definitions,env-vars,config-keys}.json`、`docs/consistency-matrix.json`。
+> 结论：**不是完全对齐**。数据迁移在 G2 验收矩阵内通过；CLI/API 主路径基本对齐；静态结构、行为等价未成立；CFG/DFG 仅有一组有界配对证据（P3-CFG），整体仍未证明。G1/G2 于 2026-11-23 验收，G3 两项外部未完成。
 
 ## P1 — 真实可观察差异（需要修/查）
 
@@ -31,8 +31,8 @@
 
 | ID | 未验证面 | 说明 |
 |---|---|---|
-| P3-CFG | CFG/DFG | `contracts/` 无图产物、无判定标准；架构图仅 Go 单侧。 |
-| P3-BEHAV | 行为等价 | `api_parity` 扩展读取矩阵覆盖 **90/222** 端点（90/90 PASS；另有 6 条已登记读取缺口、2 条 fresh-home unsupported；原 18 端点与 flow PASS 保留）；SSE 帧级 golden 未跑；P0 34 条差分用例多未执行 unit/e2e；一致性矩阵 behavior 轴不重放执行。 |
+| P3-CFG | CFG/DFG | **已补一组有界证据**（`lane/cfg-dfg`，baseline `ec2a78111`）：`GET /api/sessions/{id}` 的 Python `handle_get_live_session`（35 节点/41 边/40 def-use facts）↔ Go `handleGetLiveSession`+`buildEntryPoints`（57/65/66），附节点/边/顺序/DFG 差分。产物 `go_hive/docs/e2e-assets/cfg-dfg-20261202/cfg-dfg.json`、`REPORT.md`；生成器 `go_hive/scripts/cfg_dfg_python_extract.py`、`cfg_dfg_go_extract.go`、`cfg_dfg_evidence.py`，`--check` 可复现。**已证明（仅该配对）**：双侧可解析并产出显式分支/循环 CFG 与局部变量 reaching-def 事实；结构不同（入口序 LCS 12/26；投影区 12/28；映射变量计数 4/10 相等），差异可定位到 Go 的 helper 拆分、提升 getter 与 `remaining<0` clamp。**仍未证明**：全库/跨模块 CFG/DFG、过程间调用、动态派发/框架路由、行为等价；其余 handler 未覆盖。 |
+| P3-BEHAV | 行为等价 | `api_parity` 扩展读取矩阵覆盖 **90/222** 端点（90/90 PASS；原 18 端点与 flow PASS 保留）；原 6 条登记读取缺口中 **4 条已实测一致**（browser status、health resources、missing-worker reap 404、colony skills 187/187），**剩余 2 条**（queen tools MCP schema、colony tools catalog）仍登记；2 条 fresh-home unsupported；SSE 帧级 golden 未跑；P0 34 条差分用例多未执行 unit/e2e；一致性矩阵 behavior 轴不重放执行。 |
 | P3-INTEG | 集成面 | 91 个第三方集成无凭据；真实第三方 MCP server 未全面验证。 |
 | P3-MIGRATE | 迁移范围 | G2 代码点 `42f2b932`（11-23）；11-30 lane 树复跑 v1/v2/rollback；**2026-12-02 在 `c46f5ebe8` 复跑 v1/v2 + rollback/upgrade：home-e2e GREEN（50/99，semantic 0），D0/DU 与 11-23 验收计数一致，archive 13/13；当前产品代码与 c46f 相同**；fake fixture 凭据；Windows/Linux 未实机。 |
 | P3-G3 | G3 外部 | `windows-real`、`actions-release` 未完成（截止 2026-12-18，只提前不延后）。 |

@@ -343,6 +343,33 @@ func TestWorkerReapTimeline(t *testing.T) {
 	}
 }
 
+// Parity: framework/server/routes_workers.py::handle_worker_reap_timeline —
+// a queen DM session always has a unified colony runtime upstream, so an
+// unknown worker is a 404; a colony-bound session without a live runtime is
+// the 503 "No active colony" case.
+func TestWorkerReapTimelineMissingWorkerStatus(t *testing.T) {
+	mux := workerTestMux(workerSessionManager(t), nil, 0, time.Millisecond)
+	recorder := httptest.NewRecorder()
+	mux.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/api/sessions/session_a/workers/probe-missing/reap-timeline", nil))
+	if recorder.Code != http.StatusNotFound {
+		t.Fatalf("unbound session status = %d, want 404 (%s)", recorder.Code, recorder.Body.String())
+	}
+	var body map[string]any
+	_ = json.Unmarshal(recorder.Body.Bytes(), &body)
+	if body["error"] != "Worker 'probe-missing' not found" {
+		t.Fatalf("unbound session body = %#v", body)
+	}
+
+	colonyManager := NewSessionManager()
+	colonyManager.AddSession(&Session{ID: "session_bound", ColonyID: "colony_a"})
+	mux = workerTestMux(colonyManager, nil, 0, time.Millisecond)
+	recorder = httptest.NewRecorder()
+	mux.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/api/sessions/session_bound/workers/probe-missing/reap-timeline", nil))
+	if recorder.Code != http.StatusServiceUnavailable {
+		t.Fatalf("colony-bound session status = %d, want 503 (%s)", recorder.Code, recorder.Body.String())
+	}
+}
+
 // Parity-exempt: build_live_workers_payload's 400-char task cap, nil result
 // projection and duration rounding are pinned here.
 func TestBuildLiveWorkersPayloadProjection(t *testing.T) {

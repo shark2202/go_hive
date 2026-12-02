@@ -1040,12 +1040,12 @@
     {
      "files": 52,
      "importers": 25,
-     "loc": 12275,
+     "loc": 12300,
      "name": "colony",
      "package": "internal/colony",
-     "parity_refs": 239,
+     "parity_refs": 240,
      "test_files": 62,
-     "test_funcs": 283
+     "test_funcs": 284
     },
     {
      "files": 9,
@@ -1110,32 +1110,32 @@
     {
      "files": 4,
      "importers": 2,
-     "loc": 830,
+     "loc": 846,
      "name": "resources",
      "package": "internal/resources",
-     "parity_refs": 12,
+     "parity_refs": 13,
      "test_files": 2,
-     "test_funcs": 15
+     "test_funcs": 16
     },
     {
      "files": 174,
      "importers": 37,
-     "loc": 50018,
+     "loc": 50051,
      "name": "server",
      "package": "internal/server",
-     "parity_refs": 847,
+     "parity_refs": 849,
      "test_files": 206,
-     "test_funcs": 1209
+     "test_funcs": 1211
     }
    ],
    "go_totals": {
     "files": 263,
-    "loc": 74184,
-    "parity_refs": 1381,
-    "test_funcs": 1835
+    "loc": 74258,
+    "parity_refs": 1385,
+    "test_funcs": 1839
    },
    "importers_min": 2,
-   "loc_ratio": 5.59,
+   "loc_ratio": 5.6,
    "note": "1:N 拆分最重的一行（10 个 Go 包）",
    "open_gaps": [],
    "py": "host",
@@ -1714,12 +1714,12 @@
     {
      "files": 174,
      "importers": 37,
-     "loc": 50018,
+     "loc": 50051,
      "name": "server",
      "package": "internal/server",
-     "parity_refs": 847,
+     "parity_refs": 849,
      "test_files": 206,
-     "test_funcs": 1209
+     "test_funcs": 1211
     },
     {
      "files": 3,
@@ -1784,9 +1784,9 @@
    ],
    "go_totals": {
     "files": 206,
-    "loc": 58084,
-    "parity_refs": 941,
-    "test_funcs": 1367
+    "loc": 58117,
+    "parity_refs": 943,
+    "test_funcs": 1369
    },
    "importers_min": 1,
    "loc_ratio": 2.15,
@@ -2351,10 +2351,10 @@
   "dims": 24,
   "fixed_gaps": 11,
   "go_files": 1106,
-  "go_loc": 298260,
+  "go_loc": 298334,
   "go_only": 10,
   "go_packages": 60,
-  "go_test_funcs": 7047,
+  "go_test_funcs": 7051,
   "integration_coverage": "surface_enumerated",
   "integration_mcp_anchors_ok": 866,
   "integration_mcp_duplicate_names": 0,

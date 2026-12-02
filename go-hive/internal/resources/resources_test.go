@@ -1,6 +1,7 @@
 package resources
 
 import (
+	"context"
 	"os"
 	"testing"
 	"time"
@@ -177,6 +178,37 @@ func TestMonitorPreSampleSnapshotMirrorsUpstreamShape(t *testing.T) {
 	thresholds, _ := snapshot["thresholds"].(map[string]any)
 	if thresholds["warn_avail_mb"] != 0.25 {
 		t.Fatalf("pre-sample warn_avail_mb = %v, want the raw fraction (no total to resolve against)", thresholds["warn_avail_mb"])
+	}
+}
+
+// Parity: core/framework/server/app.py::_resource_sampler_loop — the startup
+// priming sample seeds the CPU deltas but is not published; the first
+// observable snapshot arrives on the first tick. The pre-tick response must
+// keep the never-sampled shape so /api/health/resources matches Python.
+func TestMonitorStartPrimesWithoutPublishing(t *testing.T) {
+	monitor := NewMonitor()
+	primed := make(chan struct{}, 1)
+	monitor.sampler = func(*cpuTracker) *sample {
+		primed <- struct{}{}
+		return memorySample(1000, 900, 1)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	monitor.Start(ctx, time.Hour)
+	<-primed
+
+	pre := monitor.Snapshot(nil)
+	if pre["available"] != false || pre["verdict"] != "unknown" {
+		t.Fatalf("pre-tick snapshot = %#v, want the never-sampled shape", pre)
+	}
+	if history, _ := pre["history"].([]any); len(history) != 0 {
+		t.Fatalf("pre-tick history = %#v, want empty", history)
+	}
+
+	monitor.Sample()
+	after := monitor.Snapshot(nil)
+	if after["available"] != true || after["verdict"] != "ok" {
+		t.Fatalf("post-tick snapshot = %#v, want the recorded sample", after)
 	}
 }
 

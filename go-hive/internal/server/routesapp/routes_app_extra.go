@@ -429,15 +429,14 @@ func probeBridgeStatus(addr string) map[string]any {
 		"connected":   routeutil.PyTruthy(data["connected"]),
 		"connections": connections,
 	}
-	if value, present := primary["last_pong_age_ms"]; present {
-		out["last_pong_age_ms"] = value
-	}
-	if value, present := primary["version"]; present {
-		out["extension_version"] = value
-	}
-	if value, present := data["uptime_ms"]; present {
-		out["uptime_ms"] = value
-	}
+	// Python's _probe_browser_bridge always copies these three keys off the
+	// bridge response with dict.get semantics: when the bridge is reachable
+	// but a field (or the first connection) is absent, the key is present
+	// with a null value. Omitting the keys makes the payload shape differ
+	// from the Python server even though the bridge state is the same.
+	out["last_pong_age_ms"] = primary["last_pong_age_ms"]
+	out["extension_version"] = primary["version"]
+	out["uptime_ms"] = data["uptime_ms"]
 	return out
 }
 

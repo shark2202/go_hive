@@ -306,6 +306,14 @@ func handleWorkerReapTimeline(w http.ResponseWriter, r *http.Request, deps Worke
 	}
 	runtime := deps.runtime(session)
 	if runtime == nil {
+		// Upstream gives every queen DM session a unified ColonyRuntime, so a
+		// missing worker on an unbound session is a 404. A colony-bound
+		// session that lost its runtime is the genuine 503 case; keep that
+		// distinction instead of reporting 404 for an unavailable colony.
+		if session.ColonyID == "" {
+			writeJSON(w, http.StatusNotFound, map[string]any{"error": "Worker '" + workerID + "' not found"})
+			return
+		}
 		writeJSON(w, http.StatusServiceUnavailable, map[string]any{"error": "No active colony on this session"})
 		return
 	}

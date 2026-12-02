@@ -1,0 +1,4970 @@
+{
+  "baseline_ref": "ec2a78111",
+  "claims": {
+    "not_proven": [
+      "No behavioural or semantic equivalence is claimed for the handler pair.",
+      "No interprocedural CFG/DFG: calls (writeJSON, web.json_response, lookupSession, session methods) are opaque.",
+      "Dynamic dispatch, framework routing, JSON serialization, and error text are outside the extraction.",
+      "Only one handler pair is covered; no whole-codebase or cross-module CFG/DFG claim.",
+      "Python and Go are compared at statement level, not SSA or machine-level data flow."
+    ],
+    "proven": [
+      "Both listed function bodies parse and produce CFG nodes/edges with source line anchors.",
+      "Every conditional and loop in the listed functions is represented by explicit condition nodes and branch/loop edges within the extracted functions.",
+      "Local-variable def-use facts are emitted for both sides with statement-level reaching definitions.",
+      "The scoped pair is structurally non-identical under the stated criteria; observed differences include Go's separate buildEntryPoints helper (hoisted getters and helper entry/exit) and a defensive remaining<0 clamp absent from Python."
+    ]
+  },
+  "criteria": {
+    "comparison_scope": "Only the listed function bodies. No interprocedural expansion; framework calls and method dispatch remain unresolved call sites.",
+    "def_use_basis": "Statement-level reaching definitions over the extracted CFG for parameters and local variables only. obj.attr and obj[key] are uses of obj; attributes/keys/selectors are not separate variables. Function/module/builtin names are not data-flow variables.",
+    "edge_basis": "Control flow inside the listed functions only: seq/true/false/loop/loop-back/loop-exit/break/continue/return/raise/except/case/default. Calls are opaque.",
+    "equivalence_claim": "none; matching structure would not prove behavioural equivalence",
+    "node_basis": "One CFG node per executable statement. if/for/while/switch tests get explicit condition nodes, compound statements get explicit join nodes, and each function gets entry/exit nodes. Python bare-string docstring expressions are omitted as no-ops.",
+    "order_basis": "Order diff is an LCS over normalized node signatures (kind:first-op) in source order, excluding entry/exit/join nodes. It reports structural order, not semantic equivalence.",
+    "schema_version": 1
+  },
+  "diff": {
+    "call_resolution": [
+      {
+        "delta": -1,
+        "go": 4,
+        "key": "builtin",
+        "python": 5
+      },
+      {
+        "delta": -3,
+        "go": 0,
+        "key": "dynamic",
+        "python": 3
+      },
+      {
+        "delta": 2,
+        "go": 4,
+        "key": "in_file",
+        "python": 2
+      },
+      {
+        "delta": 2,
+        "go": 7,
+        "key": "method_dispatch",
+        "python": 5
+      },
+      {
+        "delta": -7,
+        "go": 0,
+        "key": "package_or_import",
+        "python": 7
+      },
+      {
+        "delta": 4,
+        "go": 4,
+        "key": "unresolved_name",
+        "python": 0
+      }
+    ],
+    "def_use": {
+      "go_only": [
+        {
+          "defs": 2,
+          "facts": 3,
+          "name": "config",
+          "uses": 2
+        },
+        {
+          "defs": 1,
+          "facts": 2,
+          "name": "defs",
+          "uses": 2
+        },
+        {
+          "defs": 1,
+          "facts": 4,
+          "name": "deps",
+          "uses": 4
+        },
+        {
+          "defs": 2,
+          "facts": 3,
+          "name": "name",
+          "uses": 2
+        },
+        {
+          "defs": 1,
+          "facts": 1,
+          "name": "nextFire",
+          "uses": 1
+        },
+        {
+          "defs": 1,
+          "facts": 1,
+          "name": "nowMono",
+          "uses": 1
+        },
+        {
+          "defs": 1,
+          "facts": 1,
+          "name": "nowWall",
+          "uses": 1
+        },
+        {
+          "defs": 2,
+          "facts": 2,
+          "name": "ok",
+          "uses": 2
+        },
+        {
+          "defs": 2,
+          "facts": 4,
+          "name": "out",
+          "uses": 2
+        },
+        {
+          "defs": 1,
+          "facts": 1,
+          "name": "stats",
+          "uses": 1
+        },
+        {
+          "defs": 1,
+          "facts": 4,
+          "name": "w",
+          "uses": 4
+        }
+      ],
+      "mapped_equal": 4,
+      "mapped_total": 10,
+      "mapped_variables": [
+        {
+          "counts_equal": true,
+          "go": "cold",
+          "go_defs": 1,
+          "go_facts": 2,
+          "go_uses": 2,
+          "python": "cold_info",
+          "python_defs": 1,
+          "python_facts": 2,
+          "python_uses": 2
+        },
+        {
+          "counts_equal": false,
+          "go": "data",
+          "go_defs": 1,
+          "go_facts": 2,
+          "go_uses": 2,
+          "python": "data",
+          "python_defs": 1,
+          "python_facts": 3,
+          "python_uses": 3
+        },
+        {
+          "counts_equal": true,
+          "go": "entry",
+          "go_defs": 1,
+          "go_facts": 5,
+          "go_uses": 5,
+          "python": "entry",
+          "python_defs": 1,
+          "python_facts": 5,
+          "python_uses": 5
+        },
+        {
+          "counts_equal": false,
+          "go": "mono",
+          "go_defs": 1,
+          "go_facts": 1,
+          "go_uses": 1,
+          "python": "mono",
+          "python_defs": 1,
+          "python_facts": 2,
+          "python_uses": 2
+        },
+        {
+          "counts_equal": false,
+          "go": "remaining",
+          "go_defs": 2,
+          "go_facts": 5,
+          "go_uses": 3,
+          "python": "remaining",
+          "python_defs": 1,
+          "python_facts": 2,
+          "python_uses": 2
+        },
+        {
+          "counts_equal": false,
+          "go": "r",
+          "go_defs": 1,
+          "go_facts": 1,
+          "go_uses": 1,
+          "python": "request",
+          "python_defs": 1,
+          "python_facts": 2,
+          "python_uses": 2
+        },
+        {
+          "counts_equal": false,
+          "go": "session",
+          "go_defs": 2,
+          "go_facts": 8,
+          "go_uses": 8,
+          "python": "session",
+          "python_defs": 1,
+          "python_facts": 5,
+          "python_uses": 5
+        },
+        {
+          "counts_equal": true,
+          "go": "sessionID",
+          "go_defs": 1,
+          "go_facts": 5,
+          "go_uses": 5,
+          "python": "session_id",
+          "python_defs": 1,
+          "python_facts": 5,
+          "python_uses": 5
+        },
+        {
+          "counts_equal": false,
+          "go": "stat",
+          "go_defs": 1,
+          "go_facts": 3,
+          "go_uses": 3,
+          "python": "stats",
+          "python_defs": 1,
+          "python_facts": 4,
+          "python_uses": 4
+        },
+        {
+          "counts_equal": true,
+          "go": "def",
+          "go_defs": 1,
+          "go_facts": 8,
+          "go_uses": 8,
+          "python": "t",
+          "python_defs": 1,
+          "python_facts": 8,
+          "python_uses": 8
+        }
+      ],
+      "python_only": [
+        {
+          "defs": 1,
+          "facts": 2,
+          "name": "manager",
+          "uses": 2
+        }
+      ]
+    },
+    "edge_kind": [
+      {
+        "delta": 3,
+        "go": 9,
+        "key": "false",
+        "python": 6
+      },
+      {
+        "delta": 0,
+        "go": 1,
+        "key": "loop",
+        "python": 1
+      },
+      {
+        "delta": 0,
+        "go": 1,
+        "key": "loop-back",
+        "python": 1
+      },
+      {
+        "delta": 0,
+        "go": 1,
+        "key": "loop-exit",
+        "python": 1
+      },
+      {
+        "delta": 0,
+        "go": 4,
+        "key": "return",
+        "python": 4
+      },
+      {
+        "delta": 18,
+        "go": 40,
+        "key": "seq",
+        "python": 22
+      },
+      {
+        "delta": 3,
+        "go": 9,
+        "key": "true",
+        "python": 6
+      }
+    ],
+    "go": {
+      "functions": {
+        "buildEntryPoints": {
+          "calls": 9,
+          "coarse": 0,
+          "def_use_facts": 45,
+          "dynamic_calls": 5,
+          "edges": 43,
+          "line": 141,
+          "nodes": 37,
+          "reachable_nodes": 37,
+          "unsupported": 0
+        },
+        "handleGetLiveSession": {
+          "calls": 10,
+          "coarse": 0,
+          "def_use_facts": 21,
+          "dynamic_calls": 2,
+          "edges": 22,
+          "line": 117,
+          "nodes": 20,
+          "reachable_nodes": 20,
+          "unsupported": 0
+        }
+      },
+      "totals": {
+        "calls": 19,
+        "def_use_facts": 66,
+        "edges": 65,
+        "functions": 2,
+        "nodes": 57
+      }
+    },
+    "node_kind": [
+      {
+        "delta": 14,
+        "go": 29,
+        "key": "basic",
+        "python": 15
+      },
+      {
+        "delta": 3,
+        "go": 10,
+        "key": "condition",
+        "python": 7
+      },
+      {
+        "delta": 1,
+        "go": 2,
+        "key": "entry",
+        "python": 1
+      },
+      {
+        "delta": 1,
+        "go": 2,
+        "key": "exit",
+        "python": 1
+      },
+      {
+        "delta": 3,
+        "go": 10,
+        "key": "join",
+        "python": 7
+      },
+      {
+        "delta": 0,
+        "go": 4,
+        "key": "return",
+        "python": 4
+      }
+    ],
+    "observations": [
+      {
+        "go": {
+          "calls": 19,
+          "def_use_facts": 66,
+          "edges": 65,
+          "functions": 2,
+          "nodes": 57
+        },
+        "id": "totals",
+        "python": {
+          "calls": 22,
+          "def_use_facts": 40,
+          "edges": 41,
+          "functions": 1,
+          "nodes": 35
+        }
+      },
+      {
+        "id": "entry_order",
+        "lcs_length": 12,
+        "max_length": 26,
+        "ratio": 0.4615
+      },
+      {
+        "id": "projection_order",
+        "lcs_length": 12,
+        "max_length": 28,
+        "ratio": 0.4286
+      },
+      {
+        "equal": 4,
+        "id": "mapped_variables",
+        "total": 10
+      }
+    ],
+    "op_kind": [
+      {
+        "delta": 11,
+        "go": 25,
+        "key": "assign",
+        "python": 14
+      },
+      {
+        "delta": 3,
+        "go": 4,
+        "key": "call",
+        "python": 1
+      },
+      {
+        "delta": 3,
+        "go": 9,
+        "key": "cond",
+        "python": 6
+      },
+      {
+        "delta": 0,
+        "go": 1,
+        "key": "loop",
+        "python": 1
+      },
+      {
+        "delta": 0,
+        "go": 4,
+        "key": "return",
+        "python": 4
+      }
+    ],
+    "order": {
+      "entry": {
+        "go_length": 15,
+        "go_sequence": [
+          {
+            "id": "go.handleGetLiveSession.n2",
+            "line": 118,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.handleGetLiveSession.n3",
+            "line": 119,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.handleGetLiveSession.n4",
+            "line": 120,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "go.handleGetLiveSession.n5",
+            "line": 121,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "go.handleGetLiveSession.n6",
+            "line": 122,
+            "sig": "basic:call"
+          },
+          {
+            "id": "go.handleGetLiveSession.n7",
+            "line": 126,
+            "sig": "return:return"
+          },
+          {
+            "id": "go.handleGetLiveSession.n9",
+            "line": 128,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.handleGetLiveSession.n10",
+            "line": 128,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "go.handleGetLiveSession.n11",
+            "line": 129,
+            "sig": "basic:call"
+          },
+          {
+            "id": "go.handleGetLiveSession.n12",
+            "line": 130,
+            "sig": "return:return"
+          },
+          {
+            "id": "go.handleGetLiveSession.n14",
+            "line": 132,
+            "sig": "basic:call"
+          },
+          {
+            "id": "go.handleGetLiveSession.n15",
+            "line": 133,
+            "sig": "return:return"
+          },
+          {
+            "id": "go.handleGetLiveSession.n17",
+            "line": 136,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.handleGetLiveSession.n18",
+            "line": 137,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.handleGetLiveSession.n19",
+            "line": 138,
+            "sig": "basic:call"
+          }
+        ],
+        "label": "session detail handler",
+        "lcs_length": 12,
+        "opcodes": [
+          {
+            "go": [],
+            "op": "delete",
+            "python": [
+              "basic:assign"
+            ]
+          },
+          {
+            "go": [
+              "basic:assign",
+              "basic:assign",
+              "condition:cond",
+              "condition:cond"
+            ],
+            "op": "equal",
+            "python": [
+              "basic:assign",
+              "basic:assign",
+              "condition:cond",
+              "condition:cond"
+            ]
+          },
+          {
+            "go": [
+              "basic:call"
+            ],
+            "op": "insert",
+            "python": []
+          },
+          {
+            "go": [
+              "return:return",
+              "basic:assign",
+              "condition:cond"
+            ],
+            "op": "equal",
+            "python": [
+              "return:return",
+              "basic:assign",
+              "condition:cond"
+            ]
+          },
+          {
+            "go": [
+              "basic:call"
+            ],
+            "op": "insert",
+            "python": []
+          },
+          {
+            "go": [
+              "return:return"
+            ],
+            "op": "equal",
+            "python": [
+              "return:return"
+            ]
+          },
+          {
+            "go": [
+              "basic:call"
+            ],
+            "op": "insert",
+            "python": []
+          },
+          {
+            "go": [
+              "return:return",
+              "basic:assign",
+              "basic:assign"
+            ],
+            "op": "equal",
+            "python": [
+              "return:return",
+              "basic:assign",
+              "basic:assign"
+            ]
+          },
+          {
+            "go": [],
+            "op": "delete",
+            "python": [
+              "condition:loop",
+              "basic:assign",
+              "basic:assign",
+              "condition:cond",
+              "basic:assign",
+              "basic:assign",
+              "basic:assign",
+              "basic:assign",
+              "condition:cond",
+              "basic:assign",
+              "condition:cond",
+              "basic:assign"
+            ]
+          },
+          {
+            "go": [
+              "basic:call"
+            ],
+            "op": "equal",
+            "python": [
+              "basic:call"
+            ]
+          },
+          {
+            "go": [],
+            "op": "delete",
+            "python": [
+              "return:return"
+            ]
+          }
+        ],
+        "python_length": 26,
+        "python_sequence": [
+          {
+            "id": "py.handle_get_live_session.n2",
+            "line": 1069,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n3",
+            "line": 1070,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n4",
+            "line": 1071,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n5",
+            "line": 1073,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "py.handle_get_live_session.n6",
+            "line": 1074,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "py.handle_get_live_session.n7",
+            "line": 1075,
+            "sig": "return:return"
+          },
+          {
+            "id": "py.handle_get_live_session.n9",
+            "line": 1080,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n10",
+            "line": 1081,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "py.handle_get_live_session.n11",
+            "line": 1082,
+            "sig": "return:return"
+          },
+          {
+            "id": "py.handle_get_live_session.n13",
+            "line": 1083,
+            "sig": "return:return"
+          },
+          {
+            "id": "py.handle_get_live_session.n15",
+            "line": 1088,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n16",
+            "line": 1092,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n17",
+            "line": 1093,
+            "sig": "condition:loop"
+          },
+          {
+            "id": "py.handle_get_live_session.n19",
+            "line": 1094,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n20",
+            "line": 1102,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n21",
+            "line": 1103,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "py.handle_get_live_session.n22",
+            "line": 1104,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n23",
+            "line": 1105,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n24",
+            "line": 1106,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n26",
+            "line": 1107,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n27",
+            "line": 1108,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "py.handle_get_live_session.n28",
+            "line": 1109,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n29",
+            "line": 1110,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "py.handle_get_live_session.n30",
+            "line": 1111,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n33",
+            "line": 1112,
+            "sig": "basic:call"
+          },
+          {
+            "id": "py.handle_get_live_session.n34",
+            "line": 1114,
+            "sig": "return:return"
+          }
+        ],
+        "ratio": 0.4615
+      },
+      "projection": {
+        "go_length": 28,
+        "go_sequence": [
+          {
+            "id": "go.buildEntryPoints.n2",
+            "line": 142,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n3",
+            "line": 143,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n4",
+            "line": 144,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n5",
+            "line": 145,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n6",
+            "line": 146,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n7",
+            "line": 148,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n8",
+            "line": 149,
+            "sig": "condition:loop"
+          },
+          {
+            "id": "go.buildEntryPoints.n10",
+            "line": 150,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n11",
+            "line": 151,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "go.buildEntryPoints.n12",
+            "line": 152,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n14",
+            "line": 154,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n15",
+            "line": 155,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "go.buildEntryPoints.n16",
+            "line": 156,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n18",
+            "line": 158,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n19",
+            "line": 166,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n20",
+            "line": 166,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "go.buildEntryPoints.n21",
+            "line": 167,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n22",
+            "line": 168,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "go.buildEntryPoints.n23",
+            "line": 169,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n25",
+            "line": 171,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n26",
+            "line": 172,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n28",
+            "line": 174,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n29",
+            "line": 174,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "go.buildEntryPoints.n30",
+            "line": 175,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n31",
+            "line": 176,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "go.buildEntryPoints.n32",
+            "line": 177,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n35",
+            "line": 180,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "go.buildEntryPoints.n36",
+            "line": 182,
+            "sig": "return:return"
+          }
+        ],
+        "label": "entry-point projection (Python inline for-region vs Go buildEntryPoints)",
+        "lcs_length": 12,
+        "opcodes": [
+          {
+            "go": [
+              "basic:assign",
+              "basic:assign",
+              "basic:assign",
+              "basic:assign",
+              "basic:assign",
+              "basic:assign"
+            ],
+            "op": "insert",
+            "python": []
+          },
+          {
+            "go": [
+              "condition:loop",
+              "basic:assign"
+            ],
+            "op": "equal",
+            "python": [
+              "condition:loop",
+              "basic:assign"
+            ]
+          },
+          {
+            "go": [
+              "condition:cond",
+              "basic:assign",
+              "basic:assign",
+              "condition:cond",
+              "basic:assign",
+              "basic:assign",
+              "basic:assign",
+              "condition:cond"
+            ],
+            "op": "insert",
+            "python": []
+          },
+          {
+            "go": [
+              "basic:assign",
+              "condition:cond",
+              "basic:assign",
+              "basic:assign",
+              "basic:assign",
+              "basic:assign",
+              "condition:cond",
+              "basic:assign",
+              "condition:cond",
+              "basic:assign"
+            ],
+            "op": "equal",
+            "python": [
+              "basic:assign",
+              "condition:cond",
+              "basic:assign",
+              "basic:assign",
+              "basic:assign",
+              "basic:assign",
+              "condition:cond",
+              "basic:assign",
+              "condition:cond",
+              "basic:assign"
+            ]
+          },
+          {
+            "go": [
+              "basic:assign",
+              "return:return"
+            ],
+            "op": "replace",
+            "python": [
+              "basic:call"
+            ]
+          }
+        ],
+        "python_length": 13,
+        "python_sequence": [
+          {
+            "id": "py.handle_get_live_session.n17",
+            "line": 1093,
+            "sig": "condition:loop"
+          },
+          {
+            "id": "py.handle_get_live_session.n19",
+            "line": 1094,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n20",
+            "line": 1102,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n21",
+            "line": 1103,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "py.handle_get_live_session.n22",
+            "line": 1104,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n23",
+            "line": 1105,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n24",
+            "line": 1106,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n26",
+            "line": 1107,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n27",
+            "line": 1108,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "py.handle_get_live_session.n28",
+            "line": 1109,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n29",
+            "line": 1110,
+            "sig": "condition:cond"
+          },
+          {
+            "id": "py.handle_get_live_session.n30",
+            "line": 1111,
+            "sig": "basic:assign"
+          },
+          {
+            "id": "py.handle_get_live_session.n33",
+            "line": 1112,
+            "sig": "basic:call"
+          }
+        ],
+        "ratio": 0.4286
+      },
+      "python_projection_region": {
+        "end_line": 1112,
+        "kind": "for",
+        "line": 1093,
+        "node_ids": [
+          "py.handle_get_live_session.n19",
+          "py.handle_get_live_session.n20",
+          "py.handle_get_live_session.n21",
+          "py.handle_get_live_session.n22",
+          "py.handle_get_live_session.n23",
+          "py.handle_get_live_session.n24",
+          "py.handle_get_live_session.n25",
+          "py.handle_get_live_session.n26",
+          "py.handle_get_live_session.n27",
+          "py.handle_get_live_session.n28",
+          "py.handle_get_live_session.n29",
+          "py.handle_get_live_session.n30",
+          "py.handle_get_live_session.n31",
+          "py.handle_get_live_session.n32",
+          "py.handle_get_live_session.n33"
+        ]
+      }
+    },
+    "python": {
+      "functions": {
+        "handle_get_live_session": {
+          "calls": 22,
+          "coarse": 0,
+          "def_use_facts": 40,
+          "dynamic_calls": 8,
+          "edges": 41,
+          "line": 1062,
+          "nodes": 35,
+          "reachable_nodes": 35,
+          "unsupported": 0
+        }
+      },
+      "totals": {
+        "calls": 22,
+        "def_use_facts": 40,
+        "edges": 41,
+        "functions": 1,
+        "nodes": 35
+      }
+    },
+    "verdict": {
+      "equivalence": "not-assessed",
+      "reason": "Diffs are expected because Go extracts entry-point projection into buildEntryPoints (with hoisted getters and a defensive remaining<0 clamp) while Python keeps the projection inline; the artifact records the difference rather than treating it as a defect or as equivalence.",
+      "structure": "differs"
+    }
+  },
+  "go": {
+    "file": "go_hive/go-hive/internal/server/routes_session_detail.go",
+    "functions": {
+      "buildEntryPoints": {
+        "calls": [
+          {
+            "callee": "session.AvailableTriggers",
+            "dynamic_dispatch": true,
+            "form": "selector",
+            "line": 142,
+            "node": "go.buildEntryPoints.n2",
+            "resolution": "method_dispatch",
+            "stmt": "defs := session.AvailableTriggers()"
+          },
+          {
+            "callee": "session.TriggerNextFire",
+            "dynamic_dispatch": true,
+            "form": "selector",
+            "line": 143,
+            "node": "go.buildEntryPoints.n3",
+            "resolution": "method_dispatch",
+            "stmt": "nextFire := session.TriggerNextFire()"
+          },
+          {
+            "callee": "session.TriggerFireStats",
+            "dynamic_dispatch": true,
+            "form": "selector",
+            "line": 144,
+            "node": "go.buildEntryPoints.n4",
+            "resolution": "method_dispatch",
+            "stmt": "stats := session.TriggerFireStats()"
+          },
+          {
+            "callee": "session.NowMonotonic",
+            "dynamic_dispatch": true,
+            "form": "selector",
+            "line": 145,
+            "node": "go.buildEntryPoints.n5",
+            "resolution": "method_dispatch",
+            "stmt": "nowMono := session.NowMonotonic()"
+          },
+          {
+            "callee": "session.NowWall",
+            "dynamic_dispatch": true,
+            "form": "selector",
+            "line": 146,
+            "node": "go.buildEntryPoints.n6",
+            "resolution": "method_dispatch",
+            "stmt": "nowWall := session.NowWall()"
+          },
+          {
+            "callee": "make",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 148,
+            "node": "go.buildEntryPoints.n7",
+            "resolution": "builtin",
+            "stmt": "out := make([]map[string]any, 0, len(defs))"
+          },
+          {
+            "callee": "len",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 148,
+            "node": "go.buildEntryPoints.n7",
+            "resolution": "builtin",
+            "stmt": "out := make([]map[string]any, 0, len(defs))"
+          },
+          {
+            "callee": "int64",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 172,
+            "node": "go.buildEntryPoints.n26",
+            "resolution": "builtin",
+            "stmt": "entry[\"next_fire_at\"] = int64((nowWall + remaining) * 1000)"
+          },
+          {
+            "callee": "append",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 180,
+            "node": "go.buildEntryPoints.n35",
+            "resolution": "builtin",
+            "stmt": "out = append(out, entry)"
+          }
+        ],
+        "coarse": [],
+        "def_use": [
+          {
+            "context": "assign_rhs",
+            "def_kind": "param",
+            "def_line": 141,
+            "def_node": "go.buildEntryPoints.n0",
+            "use_line": 142,
+            "use_node": "go.buildEntryPoints.n2",
+            "var": "session"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "param",
+            "def_line": 141,
+            "def_node": "go.buildEntryPoints.n0",
+            "use_line": 143,
+            "use_node": "go.buildEntryPoints.n3",
+            "var": "session"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "param",
+            "def_line": 141,
+            "def_node": "go.buildEntryPoints.n0",
+            "use_line": 144,
+            "use_node": "go.buildEntryPoints.n4",
+            "var": "session"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "param",
+            "def_line": 141,
+            "def_node": "go.buildEntryPoints.n0",
+            "use_line": 145,
+            "use_node": "go.buildEntryPoints.n5",
+            "var": "session"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "param",
+            "def_line": 141,
+            "def_node": "go.buildEntryPoints.n0",
+            "use_line": 146,
+            "use_node": "go.buildEntryPoints.n6",
+            "var": "session"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 142,
+            "def_node": "go.buildEntryPoints.n2",
+            "use_line": 148,
+            "use_node": "go.buildEntryPoints.n7",
+            "var": "defs"
+          },
+          {
+            "context": "iter",
+            "def_kind": "assign",
+            "def_line": 142,
+            "def_node": "go.buildEntryPoints.n2",
+            "use_line": 149,
+            "use_node": "go.buildEntryPoints.n8",
+            "var": "defs"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "loop_target",
+            "def_line": 149,
+            "def_node": "go.buildEntryPoints.n8",
+            "use_line": 150,
+            "use_node": "go.buildEntryPoints.n10",
+            "var": "def"
+          },
+          {
+            "context": "condition",
+            "def_kind": "assign",
+            "def_line": 150,
+            "def_node": "go.buildEntryPoints.n10",
+            "use_line": 151,
+            "use_node": "go.buildEntryPoints.n11",
+            "var": "config"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "loop_target",
+            "def_line": 149,
+            "def_node": "go.buildEntryPoints.n8",
+            "use_line": 154,
+            "use_node": "go.buildEntryPoints.n14",
+            "var": "def"
+          },
+          {
+            "context": "condition",
+            "def_kind": "assign",
+            "def_line": 154,
+            "def_node": "go.buildEntryPoints.n14",
+            "use_line": 155,
+            "use_node": "go.buildEntryPoints.n15",
+            "var": "name"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "loop_target",
+            "def_line": 149,
+            "def_node": "go.buildEntryPoints.n8",
+            "use_line": 156,
+            "use_node": "go.buildEntryPoints.n16",
+            "var": "def"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 150,
+            "def_node": "go.buildEntryPoints.n10",
+            "use_line": 158,
+            "use_node": "go.buildEntryPoints.n18",
+            "var": "config"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 152,
+            "def_node": "go.buildEntryPoints.n12",
+            "use_line": 158,
+            "use_node": "go.buildEntryPoints.n18",
+            "var": "config"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "loop_target",
+            "def_line": 149,
+            "def_node": "go.buildEntryPoints.n8",
+            "use_line": 158,
+            "use_node": "go.buildEntryPoints.n18",
+            "var": "def"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "loop_target",
+            "def_line": 149,
+            "def_node": "go.buildEntryPoints.n8",
+            "use_line": 158,
+            "use_node": "go.buildEntryPoints.n18",
+            "var": "def"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "loop_target",
+            "def_line": 149,
+            "def_node": "go.buildEntryPoints.n8",
+            "use_line": 158,
+            "use_node": "go.buildEntryPoints.n18",
+            "var": "def"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 154,
+            "def_node": "go.buildEntryPoints.n14",
+            "use_line": 158,
+            "use_node": "go.buildEntryPoints.n18",
+            "var": "name"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 156,
+            "def_node": "go.buildEntryPoints.n16",
+            "use_line": 158,
+            "use_node": "go.buildEntryPoints.n18",
+            "var": "name"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "loop_target",
+            "def_line": 149,
+            "def_node": "go.buildEntryPoints.n8",
+            "use_line": 166,
+            "use_node": "go.buildEntryPoints.n19",
+            "var": "def"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 143,
+            "def_node": "go.buildEntryPoints.n3",
+            "use_line": 166,
+            "use_node": "go.buildEntryPoints.n19",
+            "var": "nextFire"
+          },
+          {
+            "context": "condition",
+            "def_kind": "assign",
+            "def_line": 166,
+            "def_node": "go.buildEntryPoints.n19",
+            "use_line": 166,
+            "use_node": "go.buildEntryPoints.n20",
+            "var": "ok"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 166,
+            "def_node": "go.buildEntryPoints.n19",
+            "use_line": 167,
+            "use_node": "go.buildEntryPoints.n21",
+            "var": "mono"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 145,
+            "def_node": "go.buildEntryPoints.n5",
+            "use_line": 167,
+            "use_node": "go.buildEntryPoints.n21",
+            "var": "nowMono"
+          },
+          {
+            "context": "condition",
+            "def_kind": "assign",
+            "def_line": 167,
+            "def_node": "go.buildEntryPoints.n21",
+            "use_line": 168,
+            "use_node": "go.buildEntryPoints.n22",
+            "var": "remaining"
+          },
+          {
+            "context": "assign_target",
+            "def_kind": "assign",
+            "def_line": 158,
+            "def_node": "go.buildEntryPoints.n18",
+            "use_line": 171,
+            "use_node": "go.buildEntryPoints.n25",
+            "var": "entry"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 167,
+            "def_node": "go.buildEntryPoints.n21",
+            "use_line": 171,
+            "use_node": "go.buildEntryPoints.n25",
+            "var": "remaining"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 169,
+            "def_node": "go.buildEntryPoints.n23",
+            "use_line": 171,
+            "use_node": "go.buildEntryPoints.n25",
+            "var": "remaining"
+          },
+          {
+            "context": "assign_target",
+            "def_kind": "assign",
+            "def_line": 158,
+            "def_node": "go.buildEntryPoints.n18",
+            "use_line": 172,
+            "use_node": "go.buildEntryPoints.n26",
+            "var": "entry"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 146,
+            "def_node": "go.buildEntryPoints.n6",
+            "use_line": 172,
+            "use_node": "go.buildEntryPoints.n26",
+            "var": "nowWall"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 167,
+            "def_node": "go.buildEntryPoints.n21",
+            "use_line": 172,
+            "use_node": "go.buildEntryPoints.n26",
+            "var": "remaining"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 169,
+            "def_node": "go.buildEntryPoints.n23",
+            "use_line": 172,
+            "use_node": "go.buildEntryPoints.n26",
+            "var": "remaining"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "loop_target",
+            "def_line": 149,
+            "def_node": "go.buildEntryPoints.n8",
+            "use_line": 174,
+            "use_node": "go.buildEntryPoints.n28",
+            "var": "def"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 144,
+            "def_node": "go.buildEntryPoints.n4",
+            "use_line": 174,
+            "use_node": "go.buildEntryPoints.n28",
+            "var": "stats"
+          },
+          {
+            "context": "condition",
+            "def_kind": "assign",
+            "def_line": 174,
+            "def_node": "go.buildEntryPoints.n28",
+            "use_line": 174,
+            "use_node": "go.buildEntryPoints.n29",
+            "var": "ok"
+          },
+          {
+            "context": "assign_target",
+            "def_kind": "assign",
+            "def_line": 158,
+            "def_node": "go.buildEntryPoints.n18",
+            "use_line": 175,
+            "use_node": "go.buildEntryPoints.n30",
+            "var": "entry"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 174,
+            "def_node": "go.buildEntryPoints.n28",
+            "use_line": 175,
+            "use_node": "go.buildEntryPoints.n30",
+            "var": "stat"
+          },
+          {
+            "context": "condition",
+            "def_kind": "assign",
+            "def_line": 174,
+            "def_node": "go.buildEntryPoints.n28",
+            "use_line": 176,
+            "use_node": "go.buildEntryPoints.n31",
+            "var": "stat"
+          },
+          {
+            "context": "assign_target",
+            "def_kind": "assign",
+            "def_line": 158,
+            "def_node": "go.buildEntryPoints.n18",
+            "use_line": 177,
+            "use_node": "go.buildEntryPoints.n32",
+            "var": "entry"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 174,
+            "def_node": "go.buildEntryPoints.n28",
+            "use_line": 177,
+            "use_node": "go.buildEntryPoints.n32",
+            "var": "stat"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 158,
+            "def_node": "go.buildEntryPoints.n18",
+            "use_line": 180,
+            "use_node": "go.buildEntryPoints.n35",
+            "var": "entry"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 148,
+            "def_node": "go.buildEntryPoints.n7",
+            "use_line": 180,
+            "use_node": "go.buildEntryPoints.n35",
+            "var": "out"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 180,
+            "def_node": "go.buildEntryPoints.n35",
+            "use_line": 180,
+            "use_node": "go.buildEntryPoints.n35",
+            "var": "out"
+          },
+          {
+            "context": "return",
+            "def_kind": "assign",
+            "def_line": 148,
+            "def_node": "go.buildEntryPoints.n7",
+            "use_line": 182,
+            "use_node": "go.buildEntryPoints.n36",
+            "var": "out"
+          },
+          {
+            "context": "return",
+            "def_kind": "assign",
+            "def_line": 180,
+            "def_node": "go.buildEntryPoints.n35",
+            "use_line": 182,
+            "use_node": "go.buildEntryPoints.n36",
+            "var": "out"
+          }
+        ],
+        "edges": [
+          {
+            "from": "go.buildEntryPoints.n0",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n2"
+          },
+          {
+            "from": "go.buildEntryPoints.n2",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n3"
+          },
+          {
+            "from": "go.buildEntryPoints.n3",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n4"
+          },
+          {
+            "from": "go.buildEntryPoints.n4",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n5"
+          },
+          {
+            "from": "go.buildEntryPoints.n5",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n6"
+          },
+          {
+            "from": "go.buildEntryPoints.n6",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n7"
+          },
+          {
+            "from": "go.buildEntryPoints.n7",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n8"
+          },
+          {
+            "from": "go.buildEntryPoints.n8",
+            "kind": "loop",
+            "to": "go.buildEntryPoints.n10"
+          },
+          {
+            "from": "go.buildEntryPoints.n10",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n11"
+          },
+          {
+            "from": "go.buildEntryPoints.n11",
+            "kind": "true",
+            "to": "go.buildEntryPoints.n12"
+          },
+          {
+            "from": "go.buildEntryPoints.n12",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n13"
+          },
+          {
+            "from": "go.buildEntryPoints.n11",
+            "kind": "false",
+            "to": "go.buildEntryPoints.n13"
+          },
+          {
+            "from": "go.buildEntryPoints.n13",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n14"
+          },
+          {
+            "from": "go.buildEntryPoints.n14",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n15"
+          },
+          {
+            "from": "go.buildEntryPoints.n15",
+            "kind": "true",
+            "to": "go.buildEntryPoints.n16"
+          },
+          {
+            "from": "go.buildEntryPoints.n16",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n17"
+          },
+          {
+            "from": "go.buildEntryPoints.n15",
+            "kind": "false",
+            "to": "go.buildEntryPoints.n17"
+          },
+          {
+            "from": "go.buildEntryPoints.n17",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n18"
+          },
+          {
+            "from": "go.buildEntryPoints.n18",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n19"
+          },
+          {
+            "from": "go.buildEntryPoints.n19",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n20"
+          },
+          {
+            "from": "go.buildEntryPoints.n20",
+            "kind": "true",
+            "to": "go.buildEntryPoints.n21"
+          },
+          {
+            "from": "go.buildEntryPoints.n21",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n22"
+          },
+          {
+            "from": "go.buildEntryPoints.n22",
+            "kind": "true",
+            "to": "go.buildEntryPoints.n23"
+          },
+          {
+            "from": "go.buildEntryPoints.n23",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n24"
+          },
+          {
+            "from": "go.buildEntryPoints.n22",
+            "kind": "false",
+            "to": "go.buildEntryPoints.n24"
+          },
+          {
+            "from": "go.buildEntryPoints.n24",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n25"
+          },
+          {
+            "from": "go.buildEntryPoints.n25",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n26"
+          },
+          {
+            "from": "go.buildEntryPoints.n26",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n27"
+          },
+          {
+            "from": "go.buildEntryPoints.n20",
+            "kind": "false",
+            "to": "go.buildEntryPoints.n27"
+          },
+          {
+            "from": "go.buildEntryPoints.n27",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n28"
+          },
+          {
+            "from": "go.buildEntryPoints.n28",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n29"
+          },
+          {
+            "from": "go.buildEntryPoints.n29",
+            "kind": "true",
+            "to": "go.buildEntryPoints.n30"
+          },
+          {
+            "from": "go.buildEntryPoints.n30",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n31"
+          },
+          {
+            "from": "go.buildEntryPoints.n31",
+            "kind": "true",
+            "to": "go.buildEntryPoints.n32"
+          },
+          {
+            "from": "go.buildEntryPoints.n32",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n33"
+          },
+          {
+            "from": "go.buildEntryPoints.n31",
+            "kind": "false",
+            "to": "go.buildEntryPoints.n33"
+          },
+          {
+            "from": "go.buildEntryPoints.n33",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n34"
+          },
+          {
+            "from": "go.buildEntryPoints.n29",
+            "kind": "false",
+            "to": "go.buildEntryPoints.n34"
+          },
+          {
+            "from": "go.buildEntryPoints.n34",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n35"
+          },
+          {
+            "from": "go.buildEntryPoints.n35",
+            "kind": "loop-back",
+            "to": "go.buildEntryPoints.n8"
+          },
+          {
+            "from": "go.buildEntryPoints.n8",
+            "kind": "loop-exit",
+            "to": "go.buildEntryPoints.n9"
+          },
+          {
+            "from": "go.buildEntryPoints.n9",
+            "kind": "seq",
+            "to": "go.buildEntryPoints.n36"
+          },
+          {
+            "from": "go.buildEntryPoints.n36",
+            "kind": "return",
+            "to": "go.buildEntryPoints.exit"
+          }
+        ],
+        "end_line": 183,
+        "line": 141,
+        "name": "buildEntryPoints",
+        "nodes": [
+          {
+            "defs": [
+              {
+                "kind": "param",
+                "name": "session"
+              }
+            ],
+            "end_line": 183,
+            "id": "go.buildEntryPoints.n0",
+            "kind": "entry",
+            "line": 141,
+            "ops": [
+              "entry"
+            ],
+            "reachable": true,
+            "text": "func buildEntryPoints(...)",
+            "uses": []
+          },
+          {
+            "defs": [],
+            "end_line": 183,
+            "id": "go.buildEntryPoints.exit",
+            "kind": "exit",
+            "line": 183,
+            "ops": [
+              "exit"
+            ],
+            "reachable": true,
+            "text": "return",
+            "uses": []
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "defs"
+              }
+            ],
+            "end_line": 142,
+            "id": "go.buildEntryPoints.n2",
+            "kind": "basic",
+            "line": 142,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "defs := session.AvailableTriggers()",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "session"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "nextFire"
+              }
+            ],
+            "end_line": 143,
+            "id": "go.buildEntryPoints.n3",
+            "kind": "basic",
+            "line": 143,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "nextFire := session.TriggerNextFire()",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "session"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "stats"
+              }
+            ],
+            "end_line": 144,
+            "id": "go.buildEntryPoints.n4",
+            "kind": "basic",
+            "line": 144,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "stats := session.TriggerFireStats()",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "session"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "nowMono"
+              }
+            ],
+            "end_line": 145,
+            "id": "go.buildEntryPoints.n5",
+            "kind": "basic",
+            "line": 145,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "nowMono := session.NowMonotonic()",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "session"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "nowWall"
+              }
+            ],
+            "end_line": 146,
+            "id": "go.buildEntryPoints.n6",
+            "kind": "basic",
+            "line": 146,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "nowWall := session.NowWall()",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "session"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "out"
+              }
+            ],
+            "end_line": 148,
+            "id": "go.buildEntryPoints.n7",
+            "kind": "basic",
+            "line": 148,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "out := make([]map[string]any, 0, len(defs))",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "defs"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "loop_target",
+                "name": "def"
+              }
+            ],
+            "end_line": 181,
+            "id": "go.buildEntryPoints.n8",
+            "kind": "condition",
+            "line": 149,
+            "ops": [
+              "loop"
+            ],
+            "reachable": true,
+            "text": "for range defs",
+            "uses": [
+              {
+                "context": "iter",
+                "name": "defs"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 181,
+            "id": "go.buildEntryPoints.n9",
+            "kind": "join",
+            "line": 149,
+            "ops": [],
+            "reachable": true,
+            "text": "endfor",
+            "uses": []
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "config"
+              }
+            ],
+            "end_line": 150,
+            "id": "go.buildEntryPoints.n10",
+            "kind": "basic",
+            "line": 150,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "config := def.TriggerConfig",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "def"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 153,
+            "id": "go.buildEntryPoints.n11",
+            "kind": "condition",
+            "line": 151,
+            "ops": [
+              "cond"
+            ],
+            "reachable": true,
+            "text": "if config == nil",
+            "uses": [
+              {
+                "context": "condition",
+                "name": "config"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "config"
+              }
+            ],
+            "end_line": 152,
+            "id": "go.buildEntryPoints.n12",
+            "kind": "basic",
+            "line": 152,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "config = map[string]any{}",
+            "uses": []
+          },
+          {
+            "defs": [],
+            "end_line": 153,
+            "id": "go.buildEntryPoints.n13",
+            "kind": "join",
+            "line": 151,
+            "ops": [],
+            "reachable": true,
+            "text": "endif",
+            "uses": []
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "name"
+              }
+            ],
+            "end_line": 154,
+            "id": "go.buildEntryPoints.n14",
+            "kind": "basic",
+            "line": 154,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "name := def.Description",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "def"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 157,
+            "id": "go.buildEntryPoints.n15",
+            "kind": "condition",
+            "line": 155,
+            "ops": [
+              "cond"
+            ],
+            "reachable": true,
+            "text": "if name == \"\"",
+            "uses": [
+              {
+                "context": "condition",
+                "name": "name"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "name"
+              }
+            ],
+            "end_line": 156,
+            "id": "go.buildEntryPoints.n16",
+            "kind": "basic",
+            "line": 156,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "name = def.ID",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "def"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 157,
+            "id": "go.buildEntryPoints.n17",
+            "kind": "join",
+            "line": 155,
+            "ops": [],
+            "reachable": true,
+            "text": "endif",
+            "uses": []
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "entry"
+              }
+            ],
+            "end_line": 165,
+            "id": "go.buildEntryPoints.n18",
+            "kind": "basic",
+            "line": 158,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "entry := map[string]any{ \"id\": def.ID, \"name\": name, \"entry_node\": \"\", \"trigger_type\": def.TriggerType, \"trigger_conf...",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "def"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "name"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "def"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "config"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "def"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "mono"
+              },
+              {
+                "kind": "assign",
+                "name": "ok"
+              }
+            ],
+            "end_line": 166,
+            "id": "go.buildEntryPoints.n19",
+            "kind": "basic",
+            "line": 166,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "mono, ok := nextFire[def.ID]",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "nextFire"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "def"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 173,
+            "id": "go.buildEntryPoints.n20",
+            "kind": "condition",
+            "line": 166,
+            "ops": [
+              "cond"
+            ],
+            "reachable": true,
+            "text": "if ok",
+            "uses": [
+              {
+                "context": "condition",
+                "name": "ok"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "remaining"
+              }
+            ],
+            "end_line": 167,
+            "id": "go.buildEntryPoints.n21",
+            "kind": "basic",
+            "line": 167,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "remaining := mono - nowMono",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "mono"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "nowMono"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 170,
+            "id": "go.buildEntryPoints.n22",
+            "kind": "condition",
+            "line": 168,
+            "ops": [
+              "cond"
+            ],
+            "reachable": true,
+            "text": "if remaining < 0",
+            "uses": [
+              {
+                "context": "condition",
+                "name": "remaining"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "remaining"
+              }
+            ],
+            "end_line": 169,
+            "id": "go.buildEntryPoints.n23",
+            "kind": "basic",
+            "line": 169,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "remaining = 0",
+            "uses": []
+          },
+          {
+            "defs": [],
+            "end_line": 170,
+            "id": "go.buildEntryPoints.n24",
+            "kind": "join",
+            "line": 168,
+            "ops": [],
+            "reachable": true,
+            "text": "endif",
+            "uses": []
+          },
+          {
+            "defs": [],
+            "end_line": 171,
+            "id": "go.buildEntryPoints.n25",
+            "kind": "basic",
+            "line": 171,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "entry[\"next_fire_in\"] = remaining",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "remaining"
+              },
+              {
+                "context": "assign_target",
+                "name": "entry"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 172,
+            "id": "go.buildEntryPoints.n26",
+            "kind": "basic",
+            "line": 172,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "entry[\"next_fire_at\"] = int64((nowWall + remaining) * 1000)",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "nowWall"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "remaining"
+              },
+              {
+                "context": "assign_target",
+                "name": "entry"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 173,
+            "id": "go.buildEntryPoints.n27",
+            "kind": "join",
+            "line": 166,
+            "ops": [],
+            "reachable": true,
+            "text": "endif",
+            "uses": []
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "stat"
+              },
+              {
+                "kind": "assign",
+                "name": "ok"
+              }
+            ],
+            "end_line": 174,
+            "id": "go.buildEntryPoints.n28",
+            "kind": "basic",
+            "line": 174,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "stat, ok := stats[def.ID]",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "stats"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "def"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 179,
+            "id": "go.buildEntryPoints.n29",
+            "kind": "condition",
+            "line": 174,
+            "ops": [
+              "cond"
+            ],
+            "reachable": true,
+            "text": "if ok",
+            "uses": [
+              {
+                "context": "condition",
+                "name": "ok"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 175,
+            "id": "go.buildEntryPoints.n30",
+            "kind": "basic",
+            "line": 175,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "entry[\"fire_count\"] = stat.FireCount",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "stat"
+              },
+              {
+                "context": "assign_target",
+                "name": "entry"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 178,
+            "id": "go.buildEntryPoints.n31",
+            "kind": "condition",
+            "line": 176,
+            "ops": [
+              "cond"
+            ],
+            "reachable": true,
+            "text": "if stat.LastFiredAt != nil",
+            "uses": [
+              {
+                "context": "condition",
+                "name": "stat"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 177,
+            "id": "go.buildEntryPoints.n32",
+            "kind": "basic",
+            "line": 177,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "entry[\"last_fired_at\"] = *stat.LastFiredAt",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "stat"
+              },
+              {
+                "context": "assign_target",
+                "name": "entry"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 178,
+            "id": "go.buildEntryPoints.n33",
+            "kind": "join",
+            "line": 176,
+            "ops": [],
+            "reachable": true,
+            "text": "endif",
+            "uses": []
+          },
+          {
+            "defs": [],
+            "end_line": 179,
+            "id": "go.buildEntryPoints.n34",
+            "kind": "join",
+            "line": 174,
+            "ops": [],
+            "reachable": true,
+            "text": "endif",
+            "uses": []
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "out"
+              }
+            ],
+            "end_line": 180,
+            "id": "go.buildEntryPoints.n35",
+            "kind": "basic",
+            "line": 180,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "out = append(out, entry)",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "out"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "entry"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 182,
+            "id": "go.buildEntryPoints.n36",
+            "kind": "return",
+            "line": 182,
+            "ops": [
+              "return"
+            ],
+            "reachable": true,
+            "text": "return out",
+            "uses": [
+              {
+                "context": "return",
+                "name": "out"
+              }
+            ]
+          }
+        ],
+        "params": [
+          "session"
+        ],
+        "reachable_nodes": 37,
+        "regions": [
+          {
+            "end_line": 181,
+            "kind": "range",
+            "line": 149,
+            "node_ids": [
+              "go.buildEntryPoints.n10",
+              "go.buildEntryPoints.n11",
+              "go.buildEntryPoints.n12",
+              "go.buildEntryPoints.n13",
+              "go.buildEntryPoints.n14",
+              "go.buildEntryPoints.n15",
+              "go.buildEntryPoints.n16",
+              "go.buildEntryPoints.n17",
+              "go.buildEntryPoints.n18",
+              "go.buildEntryPoints.n19",
+              "go.buildEntryPoints.n20",
+              "go.buildEntryPoints.n21",
+              "go.buildEntryPoints.n22",
+              "go.buildEntryPoints.n23",
+              "go.buildEntryPoints.n24",
+              "go.buildEntryPoints.n25",
+              "go.buildEntryPoints.n26",
+              "go.buildEntryPoints.n27",
+              "go.buildEntryPoints.n28",
+              "go.buildEntryPoints.n29",
+              "go.buildEntryPoints.n30",
+              "go.buildEntryPoints.n31",
+              "go.buildEntryPoints.n32",
+              "go.buildEntryPoints.n33",
+              "go.buildEntryPoints.n34",
+              "go.buildEntryPoints.n35"
+            ]
+          }
+        ],
+        "unsupported": []
+      },
+      "handleGetLiveSession": {
+        "calls": [
+          {
+            "callee": "r.PathValue",
+            "dynamic_dispatch": true,
+            "form": "selector",
+            "line": 118,
+            "node": "go.handleGetLiveSession.n2",
+            "resolution": "method_dispatch",
+            "stmt": "sessionID := r.PathValue(\"session_id\")"
+          },
+          {
+            "callee": "lookupSession",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 119,
+            "node": "go.handleGetLiveSession.n3",
+            "resolution": "in_file",
+            "stmt": "session := lookupSession(deps, sessionID)"
+          },
+          {
+            "callee": "deps.Manager.IsLoading",
+            "dynamic_dispatch": true,
+            "form": "selector",
+            "line": 121,
+            "node": "go.handleGetLiveSession.n5",
+            "resolution": "method_dispatch",
+            "stmt": "if deps.Manager != nil && deps.Manager.IsLoading(sessionID)"
+          },
+          {
+            "callee": "writeJSON",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 122,
+            "node": "go.handleGetLiveSession.n6",
+            "resolution": "unresolved_name",
+            "stmt": "writeJSON(w, http.StatusAccepted, map[string]any{ \"session_id\": sessionID, \"loading\": true, })"
+          },
+          {
+            "callee": "ColdSessionInfo",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 128,
+            "node": "go.handleGetLiveSession.n9",
+            "resolution": "in_file",
+            "stmt": "cold := ColdSessionInfo(deps.Home, sessionID)"
+          },
+          {
+            "callee": "writeJSON",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 129,
+            "node": "go.handleGetLiveSession.n11",
+            "resolution": "unresolved_name",
+            "stmt": "writeJSON(w, http.StatusOK, cold)"
+          },
+          {
+            "callee": "sessionNotFound",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 132,
+            "node": "go.handleGetLiveSession.n14",
+            "resolution": "in_file",
+            "stmt": "sessionNotFound(w, sessionID)"
+          },
+          {
+            "callee": "sessionToLiveDict",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 136,
+            "node": "go.handleGetLiveSession.n17",
+            "resolution": "unresolved_name",
+            "stmt": "data := sessionToLiveDict(session)"
+          },
+          {
+            "callee": "buildEntryPoints",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 137,
+            "node": "go.handleGetLiveSession.n18",
+            "resolution": "in_file",
+            "stmt": "data[\"entry_points\"] = buildEntryPoints(session)"
+          },
+          {
+            "callee": "writeJSON",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 138,
+            "node": "go.handleGetLiveSession.n19",
+            "resolution": "unresolved_name",
+            "stmt": "writeJSON(w, http.StatusOK, data)"
+          }
+        ],
+        "coarse": [],
+        "def_use": [
+          {
+            "context": "assign_rhs",
+            "def_kind": "param",
+            "def_line": 117,
+            "def_node": "go.handleGetLiveSession.n0",
+            "use_line": 118,
+            "use_node": "go.handleGetLiveSession.n2",
+            "var": "r"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "param",
+            "def_line": 117,
+            "def_node": "go.handleGetLiveSession.n0",
+            "use_line": 119,
+            "use_node": "go.handleGetLiveSession.n3",
+            "var": "deps"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 118,
+            "def_node": "go.handleGetLiveSession.n2",
+            "use_line": 119,
+            "use_node": "go.handleGetLiveSession.n3",
+            "var": "sessionID"
+          },
+          {
+            "context": "condition",
+            "def_kind": "assign",
+            "def_line": 119,
+            "def_node": "go.handleGetLiveSession.n3",
+            "use_line": 120,
+            "use_node": "go.handleGetLiveSession.n4",
+            "var": "session"
+          },
+          {
+            "context": "condition",
+            "def_kind": "param",
+            "def_line": 117,
+            "def_node": "go.handleGetLiveSession.n0",
+            "use_line": 121,
+            "use_node": "go.handleGetLiveSession.n5",
+            "var": "deps"
+          },
+          {
+            "context": "condition",
+            "def_kind": "param",
+            "def_line": 117,
+            "def_node": "go.handleGetLiveSession.n0",
+            "use_line": 121,
+            "use_node": "go.handleGetLiveSession.n5",
+            "var": "deps"
+          },
+          {
+            "context": "condition",
+            "def_kind": "assign",
+            "def_line": 118,
+            "def_node": "go.handleGetLiveSession.n2",
+            "use_line": 121,
+            "use_node": "go.handleGetLiveSession.n5",
+            "var": "sessionID"
+          },
+          {
+            "context": "expression",
+            "def_kind": "assign",
+            "def_line": 118,
+            "def_node": "go.handleGetLiveSession.n2",
+            "use_line": 122,
+            "use_node": "go.handleGetLiveSession.n6",
+            "var": "sessionID"
+          },
+          {
+            "context": "expression",
+            "def_kind": "param",
+            "def_line": 117,
+            "def_node": "go.handleGetLiveSession.n0",
+            "use_line": 122,
+            "use_node": "go.handleGetLiveSession.n6",
+            "var": "w"
+          },
+          {
+            "context": "condition",
+            "def_kind": "assign",
+            "def_line": 128,
+            "def_node": "go.handleGetLiveSession.n9",
+            "use_line": 128,
+            "use_node": "go.handleGetLiveSession.n10",
+            "var": "cold"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "param",
+            "def_line": 117,
+            "def_node": "go.handleGetLiveSession.n0",
+            "use_line": 128,
+            "use_node": "go.handleGetLiveSession.n9",
+            "var": "deps"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 118,
+            "def_node": "go.handleGetLiveSession.n2",
+            "use_line": 128,
+            "use_node": "go.handleGetLiveSession.n9",
+            "var": "sessionID"
+          },
+          {
+            "context": "expression",
+            "def_kind": "assign",
+            "def_line": 128,
+            "def_node": "go.handleGetLiveSession.n9",
+            "use_line": 129,
+            "use_node": "go.handleGetLiveSession.n11",
+            "var": "cold"
+          },
+          {
+            "context": "expression",
+            "def_kind": "param",
+            "def_line": 117,
+            "def_node": "go.handleGetLiveSession.n0",
+            "use_line": 129,
+            "use_node": "go.handleGetLiveSession.n11",
+            "var": "w"
+          },
+          {
+            "context": "expression",
+            "def_kind": "assign",
+            "def_line": 118,
+            "def_node": "go.handleGetLiveSession.n2",
+            "use_line": 132,
+            "use_node": "go.handleGetLiveSession.n14",
+            "var": "sessionID"
+          },
+          {
+            "context": "expression",
+            "def_kind": "param",
+            "def_line": 117,
+            "def_node": "go.handleGetLiveSession.n0",
+            "use_line": 132,
+            "use_node": "go.handleGetLiveSession.n14",
+            "var": "w"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 119,
+            "def_node": "go.handleGetLiveSession.n3",
+            "use_line": 136,
+            "use_node": "go.handleGetLiveSession.n17",
+            "var": "session"
+          },
+          {
+            "context": "assign_target",
+            "def_kind": "assign",
+            "def_line": 136,
+            "def_node": "go.handleGetLiveSession.n17",
+            "use_line": 137,
+            "use_node": "go.handleGetLiveSession.n18",
+            "var": "data"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 119,
+            "def_node": "go.handleGetLiveSession.n3",
+            "use_line": 137,
+            "use_node": "go.handleGetLiveSession.n18",
+            "var": "session"
+          },
+          {
+            "context": "expression",
+            "def_kind": "assign",
+            "def_line": 136,
+            "def_node": "go.handleGetLiveSession.n17",
+            "use_line": 138,
+            "use_node": "go.handleGetLiveSession.n19",
+            "var": "data"
+          },
+          {
+            "context": "expression",
+            "def_kind": "param",
+            "def_line": 117,
+            "def_node": "go.handleGetLiveSession.n0",
+            "use_line": 138,
+            "use_node": "go.handleGetLiveSession.n19",
+            "var": "w"
+          }
+        ],
+        "edges": [
+          {
+            "from": "go.handleGetLiveSession.n0",
+            "kind": "seq",
+            "to": "go.handleGetLiveSession.n2"
+          },
+          {
+            "from": "go.handleGetLiveSession.n2",
+            "kind": "seq",
+            "to": "go.handleGetLiveSession.n3"
+          },
+          {
+            "from": "go.handleGetLiveSession.n3",
+            "kind": "seq",
+            "to": "go.handleGetLiveSession.n4"
+          },
+          {
+            "from": "go.handleGetLiveSession.n4",
+            "kind": "true",
+            "to": "go.handleGetLiveSession.n5"
+          },
+          {
+            "from": "go.handleGetLiveSession.n5",
+            "kind": "true",
+            "to": "go.handleGetLiveSession.n6"
+          },
+          {
+            "from": "go.handleGetLiveSession.n6",
+            "kind": "seq",
+            "to": "go.handleGetLiveSession.n7"
+          },
+          {
+            "from": "go.handleGetLiveSession.n7",
+            "kind": "return",
+            "to": "go.handleGetLiveSession.exit"
+          },
+          {
+            "from": "go.handleGetLiveSession.n5",
+            "kind": "false",
+            "to": "go.handleGetLiveSession.n8"
+          },
+          {
+            "from": "go.handleGetLiveSession.n8",
+            "kind": "seq",
+            "to": "go.handleGetLiveSession.n9"
+          },
+          {
+            "from": "go.handleGetLiveSession.n9",
+            "kind": "seq",
+            "to": "go.handleGetLiveSession.n10"
+          },
+          {
+            "from": "go.handleGetLiveSession.n10",
+            "kind": "true",
+            "to": "go.handleGetLiveSession.n11"
+          },
+          {
+            "from": "go.handleGetLiveSession.n11",
+            "kind": "seq",
+            "to": "go.handleGetLiveSession.n12"
+          },
+          {
+            "from": "go.handleGetLiveSession.n12",
+            "kind": "return",
+            "to": "go.handleGetLiveSession.exit"
+          },
+          {
+            "from": "go.handleGetLiveSession.n10",
+            "kind": "false",
+            "to": "go.handleGetLiveSession.n13"
+          },
+          {
+            "from": "go.handleGetLiveSession.n13",
+            "kind": "seq",
+            "to": "go.handleGetLiveSession.n14"
+          },
+          {
+            "from": "go.handleGetLiveSession.n14",
+            "kind": "seq",
+            "to": "go.handleGetLiveSession.n15"
+          },
+          {
+            "from": "go.handleGetLiveSession.n15",
+            "kind": "return",
+            "to": "go.handleGetLiveSession.exit"
+          },
+          {
+            "from": "go.handleGetLiveSession.n4",
+            "kind": "false",
+            "to": "go.handleGetLiveSession.n16"
+          },
+          {
+            "from": "go.handleGetLiveSession.n16",
+            "kind": "seq",
+            "to": "go.handleGetLiveSession.n17"
+          },
+          {
+            "from": "go.handleGetLiveSession.n17",
+            "kind": "seq",
+            "to": "go.handleGetLiveSession.n18"
+          },
+          {
+            "from": "go.handleGetLiveSession.n18",
+            "kind": "seq",
+            "to": "go.handleGetLiveSession.n19"
+          },
+          {
+            "from": "go.handleGetLiveSession.n19",
+            "kind": "seq",
+            "to": "go.handleGetLiveSession.exit"
+          }
+        ],
+        "end_line": 139,
+        "line": 117,
+        "name": "handleGetLiveSession",
+        "nodes": [
+          {
+            "defs": [
+              {
+                "kind": "param",
+                "name": "w"
+              },
+              {
+                "kind": "param",
+                "name": "r"
+              },
+              {
+                "kind": "param",
+                "name": "deps"
+              }
+            ],
+            "end_line": 139,
+            "id": "go.handleGetLiveSession.n0",
+            "kind": "entry",
+            "line": 117,
+            "ops": [
+              "entry"
+            ],
+            "reachable": true,
+            "text": "func handleGetLiveSession(...)",
+            "uses": []
+          },
+          {
+            "defs": [],
+            "end_line": 139,
+            "id": "go.handleGetLiveSession.exit",
+            "kind": "exit",
+            "line": 139,
+            "ops": [
+              "exit"
+            ],
+            "reachable": true,
+            "text": "return",
+            "uses": []
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "sessionID"
+              }
+            ],
+            "end_line": 118,
+            "id": "go.handleGetLiveSession.n2",
+            "kind": "basic",
+            "line": 118,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "sessionID := r.PathValue(\"session_id\")",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "r"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "session"
+              }
+            ],
+            "end_line": 119,
+            "id": "go.handleGetLiveSession.n3",
+            "kind": "basic",
+            "line": 119,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "session := lookupSession(deps, sessionID)",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "deps"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "sessionID"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 134,
+            "id": "go.handleGetLiveSession.n4",
+            "kind": "condition",
+            "line": 120,
+            "ops": [
+              "cond"
+            ],
+            "reachable": true,
+            "text": "if session == nil",
+            "uses": [
+              {
+                "context": "condition",
+                "name": "session"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 127,
+            "id": "go.handleGetLiveSession.n5",
+            "kind": "condition",
+            "line": 121,
+            "ops": [
+              "cond"
+            ],
+            "reachable": true,
+            "text": "if deps.Manager != nil && deps.Manager.IsLoading(sessionID)",
+            "uses": [
+              {
+                "context": "condition",
+                "name": "deps"
+              },
+              {
+                "context": "condition",
+                "name": "deps"
+              },
+              {
+                "context": "condition",
+                "name": "sessionID"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 125,
+            "id": "go.handleGetLiveSession.n6",
+            "kind": "basic",
+            "line": 122,
+            "ops": [
+              "call"
+            ],
+            "reachable": true,
+            "text": "writeJSON(w, http.StatusAccepted, map[string]any{ \"session_id\": sessionID, \"loading\": true, })",
+            "uses": [
+              {
+                "context": "expression",
+                "name": "w"
+              },
+              {
+                "context": "expression",
+                "name": "sessionID"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 126,
+            "id": "go.handleGetLiveSession.n7",
+            "kind": "return",
+            "line": 126,
+            "ops": [
+              "return"
+            ],
+            "reachable": true,
+            "text": "return",
+            "uses": []
+          },
+          {
+            "defs": [],
+            "end_line": 127,
+            "id": "go.handleGetLiveSession.n8",
+            "kind": "join",
+            "line": 121,
+            "ops": [],
+            "reachable": true,
+            "text": "endif",
+            "uses": []
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "cold"
+              }
+            ],
+            "end_line": 128,
+            "id": "go.handleGetLiveSession.n9",
+            "kind": "basic",
+            "line": 128,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "cold := ColdSessionInfo(deps.Home, sessionID)",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "deps"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "sessionID"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 131,
+            "id": "go.handleGetLiveSession.n10",
+            "kind": "condition",
+            "line": 128,
+            "ops": [
+              "cond"
+            ],
+            "reachable": true,
+            "text": "if cold != nil",
+            "uses": [
+              {
+                "context": "condition",
+                "name": "cold"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 129,
+            "id": "go.handleGetLiveSession.n11",
+            "kind": "basic",
+            "line": 129,
+            "ops": [
+              "call"
+            ],
+            "reachable": true,
+            "text": "writeJSON(w, http.StatusOK, cold)",
+            "uses": [
+              {
+                "context": "expression",
+                "name": "w"
+              },
+              {
+                "context": "expression",
+                "name": "cold"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 130,
+            "id": "go.handleGetLiveSession.n12",
+            "kind": "return",
+            "line": 130,
+            "ops": [
+              "return"
+            ],
+            "reachable": true,
+            "text": "return",
+            "uses": []
+          },
+          {
+            "defs": [],
+            "end_line": 131,
+            "id": "go.handleGetLiveSession.n13",
+            "kind": "join",
+            "line": 128,
+            "ops": [],
+            "reachable": true,
+            "text": "endif",
+            "uses": []
+          },
+          {
+            "defs": [],
+            "end_line": 132,
+            "id": "go.handleGetLiveSession.n14",
+            "kind": "basic",
+            "line": 132,
+            "ops": [
+              "call"
+            ],
+            "reachable": true,
+            "text": "sessionNotFound(w, sessionID)",
+            "uses": [
+              {
+                "context": "expression",
+                "name": "w"
+              },
+              {
+                "context": "expression",
+                "name": "sessionID"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 133,
+            "id": "go.handleGetLiveSession.n15",
+            "kind": "return",
+            "line": 133,
+            "ops": [
+              "return"
+            ],
+            "reachable": true,
+            "text": "return",
+            "uses": []
+          },
+          {
+            "defs": [],
+            "end_line": 134,
+            "id": "go.handleGetLiveSession.n16",
+            "kind": "join",
+            "line": 120,
+            "ops": [],
+            "reachable": true,
+            "text": "endif",
+            "uses": []
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "data"
+              }
+            ],
+            "end_line": 136,
+            "id": "go.handleGetLiveSession.n17",
+            "kind": "basic",
+            "line": 136,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "data := sessionToLiveDict(session)",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "session"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 137,
+            "id": "go.handleGetLiveSession.n18",
+            "kind": "basic",
+            "line": 137,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "data[\"entry_points\"] = buildEntryPoints(session)",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "session"
+              },
+              {
+                "context": "assign_target",
+                "name": "data"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 138,
+            "id": "go.handleGetLiveSession.n19",
+            "kind": "basic",
+            "line": 138,
+            "ops": [
+              "call"
+            ],
+            "reachable": true,
+            "text": "writeJSON(w, http.StatusOK, data)",
+            "uses": [
+              {
+                "context": "expression",
+                "name": "w"
+              },
+              {
+                "context": "expression",
+                "name": "data"
+              }
+            ]
+          }
+        ],
+        "params": [
+          "w",
+          "r",
+          "deps"
+        ],
+        "reachable_nodes": 20,
+        "regions": [],
+        "unsupported": []
+      }
+    },
+    "sha256": "854e2d79ad1416970cf9b466c97895ec31f6a74200cd23df7ff1206fa8ff5560"
+  },
+  "pair": {
+    "function_groups": [
+      {
+        "go": [
+          "handleGetLiveSession",
+          "buildEntryPoints"
+        ],
+        "go_entry": "handleGetLiveSession",
+        "label": "session detail handler",
+        "note": "Python keeps entry-point projection inline; Go calls buildEntryPoints.",
+        "python": [
+          "handle_get_live_session"
+        ]
+      }
+    ],
+    "go": {
+      "file": "go_hive/go-hive/internal/server/routes_session_detail.go",
+      "functions": [
+        "handleGetLiveSession",
+        "buildEntryPoints"
+      ]
+    },
+    "id": "GET /api/sessions/{session_id}",
+    "python": {
+      "file": "core/framework/server/routes_sessions.py",
+      "functions": [
+        "handle_get_live_session"
+      ]
+    },
+    "variable_map": {
+      "cold_info": "cold",
+      "data": "data",
+      "entry": "entry",
+      "mono": "mono",
+      "remaining": "remaining",
+      "request": "r",
+      "session": "session",
+      "session_id": "sessionID",
+      "stats": "stat",
+      "t": "def"
+    }
+  },
+  "python": {
+    "file": "core/framework/server/routes_sessions.py",
+    "functions": {
+      "handle_get_live_session": {
+        "calls": [
+          {
+            "callee": "_get_manager",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 1069,
+            "node": "py.handle_get_live_session.n2",
+            "resolution": "in_file",
+            "stmt": "manager = _get_manager(request)"
+          },
+          {
+            "callee": "manager.get_session",
+            "dynamic_dispatch": true,
+            "form": "selector",
+            "line": 1071,
+            "node": "py.handle_get_live_session.n4",
+            "resolution": "method_dispatch",
+            "stmt": "session = manager.get_session(session_id)"
+          },
+          {
+            "callee": "manager.is_loading",
+            "dynamic_dispatch": true,
+            "form": "selector",
+            "line": 1074,
+            "node": "py.handle_get_live_session.n6",
+            "resolution": "method_dispatch",
+            "stmt": "manager.is_loading(session_id)"
+          },
+          {
+            "callee": "web.json_response",
+            "dynamic_dispatch": false,
+            "form": "selector",
+            "line": 1075,
+            "node": "py.handle_get_live_session.n7",
+            "resolution": "package_or_import",
+            "stmt": "return web.json_response( {\"session_id\": session_id, \"loading\": True}, status=202, )"
+          },
+          {
+            "callee": "SessionManager.get_cold_session_info",
+            "dynamic_dispatch": false,
+            "form": "selector",
+            "line": 1080,
+            "node": "py.handle_get_live_session.n9",
+            "resolution": "package_or_import",
+            "stmt": "cold_info = SessionManager.get_cold_session_info(session_id)"
+          },
+          {
+            "callee": "web.json_response",
+            "dynamic_dispatch": false,
+            "form": "selector",
+            "line": 1082,
+            "node": "py.handle_get_live_session.n11",
+            "resolution": "package_or_import",
+            "stmt": "return web.json_response(cold_info)"
+          },
+          {
+            "callee": "web.json_response",
+            "dynamic_dispatch": false,
+            "form": "selector",
+            "line": 1083,
+            "node": "py.handle_get_live_session.n13",
+            "resolution": "package_or_import",
+            "stmt": "return web.json_response( {\"error\": f\"Session '{session_id}' not found\"}, status=404, )"
+          },
+          {
+            "callee": "_session_to_live_dict",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 1088,
+            "node": "py.handle_get_live_session.n15",
+            "resolution": "in_file",
+            "stmt": "data = _session_to_live_dict(session)"
+          },
+          {
+            "callee": "getattr(session, 'available_triggers', {}).values",
+            "dynamic_dispatch": true,
+            "form": "selector",
+            "line": 1093,
+            "node": "py.handle_get_live_session.n17",
+            "resolution": "dynamic",
+            "stmt": "for t in getattr(session, 'available_triggers', {}).values()"
+          },
+          {
+            "callee": "getattr",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 1093,
+            "node": "py.handle_get_live_session.n17",
+            "resolution": "builtin",
+            "stmt": "for t in getattr(session, 'available_triggers', {}).values()"
+          },
+          {
+            "callee": "getattr(session, 'trigger_next_fire', {}).get",
+            "dynamic_dispatch": true,
+            "form": "selector",
+            "line": 1102,
+            "node": "py.handle_get_live_session.n20",
+            "resolution": "dynamic",
+            "stmt": "mono = getattr(session, \"trigger_next_fire\", {}).get(t.id)"
+          },
+          {
+            "callee": "getattr",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 1102,
+            "node": "py.handle_get_live_session.n20",
+            "resolution": "builtin",
+            "stmt": "mono = getattr(session, \"trigger_next_fire\", {}).get(t.id)"
+          },
+          {
+            "callee": "max",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 1104,
+            "node": "py.handle_get_live_session.n22",
+            "resolution": "builtin",
+            "stmt": "remaining = max(0.0, mono - time.monotonic())"
+          },
+          {
+            "callee": "time.monotonic",
+            "dynamic_dispatch": false,
+            "form": "selector",
+            "line": 1104,
+            "node": "py.handle_get_live_session.n22",
+            "resolution": "package_or_import",
+            "stmt": "remaining = max(0.0, mono - time.monotonic())"
+          },
+          {
+            "callee": "int",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 1106,
+            "node": "py.handle_get_live_session.n24",
+            "resolution": "builtin",
+            "stmt": "entry[\"next_fire_at\"] = int((time.time() + remaining) * 1000)"
+          },
+          {
+            "callee": "time.time",
+            "dynamic_dispatch": false,
+            "form": "selector",
+            "line": 1106,
+            "node": "py.handle_get_live_session.n24",
+            "resolution": "package_or_import",
+            "stmt": "entry[\"next_fire_at\"] = int((time.time() + remaining) * 1000)"
+          },
+          {
+            "callee": "getattr(session, 'trigger_fire_stats', {}).get",
+            "dynamic_dispatch": true,
+            "form": "selector",
+            "line": 1107,
+            "node": "py.handle_get_live_session.n26",
+            "resolution": "dynamic",
+            "stmt": "stats = getattr(session, \"trigger_fire_stats\", {}).get(t.id)"
+          },
+          {
+            "callee": "getattr",
+            "dynamic_dispatch": false,
+            "form": "name",
+            "line": 1107,
+            "node": "py.handle_get_live_session.n26",
+            "resolution": "builtin",
+            "stmt": "stats = getattr(session, \"trigger_fire_stats\", {}).get(t.id)"
+          },
+          {
+            "callee": "stats.get",
+            "dynamic_dispatch": true,
+            "form": "selector",
+            "line": 1109,
+            "node": "py.handle_get_live_session.n28",
+            "resolution": "method_dispatch",
+            "stmt": "entry[\"fire_count\"] = stats.get(\"fire_count\", 0)"
+          },
+          {
+            "callee": "stats.get",
+            "dynamic_dispatch": true,
+            "form": "selector",
+            "line": 1110,
+            "node": "py.handle_get_live_session.n29",
+            "resolution": "method_dispatch",
+            "stmt": "stats.get('last_fired_at') is not None"
+          },
+          {
+            "callee": "data['entry_points'].append",
+            "dynamic_dispatch": true,
+            "form": "selector",
+            "line": 1112,
+            "node": "py.handle_get_live_session.n33",
+            "resolution": "method_dispatch",
+            "stmt": "data[\"entry_points\"].append(entry)"
+          },
+          {
+            "callee": "web.json_response",
+            "dynamic_dispatch": false,
+            "form": "selector",
+            "line": 1114,
+            "node": "py.handle_get_live_session.n34",
+            "resolution": "package_or_import",
+            "stmt": "return web.json_response(data)"
+          }
+        ],
+        "coarse": [],
+        "def_use": [
+          {
+            "context": "assign_rhs",
+            "def_kind": "param",
+            "def_line": 1062,
+            "def_node": "py.handle_get_live_session.n0",
+            "use_line": 1069,
+            "use_node": "py.handle_get_live_session.n2",
+            "var": "request"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "param",
+            "def_line": 1062,
+            "def_node": "py.handle_get_live_session.n0",
+            "use_line": 1070,
+            "use_node": "py.handle_get_live_session.n3",
+            "var": "request"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 1069,
+            "def_node": "py.handle_get_live_session.n2",
+            "use_line": 1071,
+            "use_node": "py.handle_get_live_session.n4",
+            "var": "manager"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 1070,
+            "def_node": "py.handle_get_live_session.n3",
+            "use_line": 1071,
+            "use_node": "py.handle_get_live_session.n4",
+            "var": "session_id"
+          },
+          {
+            "context": "condition",
+            "def_kind": "assign",
+            "def_line": 1071,
+            "def_node": "py.handle_get_live_session.n4",
+            "use_line": 1073,
+            "use_node": "py.handle_get_live_session.n5",
+            "var": "session"
+          },
+          {
+            "context": "condition",
+            "def_kind": "assign",
+            "def_line": 1069,
+            "def_node": "py.handle_get_live_session.n2",
+            "use_line": 1074,
+            "use_node": "py.handle_get_live_session.n6",
+            "var": "manager"
+          },
+          {
+            "context": "condition",
+            "def_kind": "assign",
+            "def_line": 1070,
+            "def_node": "py.handle_get_live_session.n3",
+            "use_line": 1074,
+            "use_node": "py.handle_get_live_session.n6",
+            "var": "session_id"
+          },
+          {
+            "context": "return",
+            "def_kind": "assign",
+            "def_line": 1070,
+            "def_node": "py.handle_get_live_session.n3",
+            "use_line": 1075,
+            "use_node": "py.handle_get_live_session.n7",
+            "var": "session_id"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 1070,
+            "def_node": "py.handle_get_live_session.n3",
+            "use_line": 1080,
+            "use_node": "py.handle_get_live_session.n9",
+            "var": "session_id"
+          },
+          {
+            "context": "condition",
+            "def_kind": "assign",
+            "def_line": 1080,
+            "def_node": "py.handle_get_live_session.n9",
+            "use_line": 1081,
+            "use_node": "py.handle_get_live_session.n10",
+            "var": "cold_info"
+          },
+          {
+            "context": "return",
+            "def_kind": "assign",
+            "def_line": 1080,
+            "def_node": "py.handle_get_live_session.n9",
+            "use_line": 1082,
+            "use_node": "py.handle_get_live_session.n11",
+            "var": "cold_info"
+          },
+          {
+            "context": "return",
+            "def_kind": "assign",
+            "def_line": 1070,
+            "def_node": "py.handle_get_live_session.n3",
+            "use_line": 1083,
+            "use_node": "py.handle_get_live_session.n13",
+            "var": "session_id"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 1071,
+            "def_node": "py.handle_get_live_session.n4",
+            "use_line": 1088,
+            "use_node": "py.handle_get_live_session.n15",
+            "var": "session"
+          },
+          {
+            "context": "assign_target",
+            "def_kind": "assign",
+            "def_line": 1088,
+            "def_node": "py.handle_get_live_session.n15",
+            "use_line": 1092,
+            "use_node": "py.handle_get_live_session.n16",
+            "var": "data"
+          },
+          {
+            "context": "iter",
+            "def_kind": "assign",
+            "def_line": 1071,
+            "def_node": "py.handle_get_live_session.n4",
+            "use_line": 1093,
+            "use_node": "py.handle_get_live_session.n17",
+            "var": "session"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "loop_target",
+            "def_line": 1093,
+            "def_node": "py.handle_get_live_session.n17",
+            "use_line": 1094,
+            "use_node": "py.handle_get_live_session.n19",
+            "var": "t"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "loop_target",
+            "def_line": 1093,
+            "def_node": "py.handle_get_live_session.n17",
+            "use_line": 1094,
+            "use_node": "py.handle_get_live_session.n19",
+            "var": "t"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "loop_target",
+            "def_line": 1093,
+            "def_node": "py.handle_get_live_session.n17",
+            "use_line": 1094,
+            "use_node": "py.handle_get_live_session.n19",
+            "var": "t"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "loop_target",
+            "def_line": 1093,
+            "def_node": "py.handle_get_live_session.n17",
+            "use_line": 1094,
+            "use_node": "py.handle_get_live_session.n19",
+            "var": "t"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "loop_target",
+            "def_line": 1093,
+            "def_node": "py.handle_get_live_session.n17",
+            "use_line": 1094,
+            "use_node": "py.handle_get_live_session.n19",
+            "var": "t"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "loop_target",
+            "def_line": 1093,
+            "def_node": "py.handle_get_live_session.n17",
+            "use_line": 1094,
+            "use_node": "py.handle_get_live_session.n19",
+            "var": "t"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 1071,
+            "def_node": "py.handle_get_live_session.n4",
+            "use_line": 1102,
+            "use_node": "py.handle_get_live_session.n20",
+            "var": "session"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "loop_target",
+            "def_line": 1093,
+            "def_node": "py.handle_get_live_session.n17",
+            "use_line": 1102,
+            "use_node": "py.handle_get_live_session.n20",
+            "var": "t"
+          },
+          {
+            "context": "condition",
+            "def_kind": "assign",
+            "def_line": 1102,
+            "def_node": "py.handle_get_live_session.n20",
+            "use_line": 1103,
+            "use_node": "py.handle_get_live_session.n21",
+            "var": "mono"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 1102,
+            "def_node": "py.handle_get_live_session.n20",
+            "use_line": 1104,
+            "use_node": "py.handle_get_live_session.n22",
+            "var": "mono"
+          },
+          {
+            "context": "assign_target",
+            "def_kind": "assign",
+            "def_line": 1094,
+            "def_node": "py.handle_get_live_session.n19",
+            "use_line": 1105,
+            "use_node": "py.handle_get_live_session.n23",
+            "var": "entry"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 1104,
+            "def_node": "py.handle_get_live_session.n22",
+            "use_line": 1105,
+            "use_node": "py.handle_get_live_session.n23",
+            "var": "remaining"
+          },
+          {
+            "context": "assign_target",
+            "def_kind": "assign",
+            "def_line": 1094,
+            "def_node": "py.handle_get_live_session.n19",
+            "use_line": 1106,
+            "use_node": "py.handle_get_live_session.n24",
+            "var": "entry"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 1104,
+            "def_node": "py.handle_get_live_session.n22",
+            "use_line": 1106,
+            "use_node": "py.handle_get_live_session.n24",
+            "var": "remaining"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 1071,
+            "def_node": "py.handle_get_live_session.n4",
+            "use_line": 1107,
+            "use_node": "py.handle_get_live_session.n26",
+            "var": "session"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "loop_target",
+            "def_line": 1093,
+            "def_node": "py.handle_get_live_session.n17",
+            "use_line": 1107,
+            "use_node": "py.handle_get_live_session.n26",
+            "var": "t"
+          },
+          {
+            "context": "condition",
+            "def_kind": "assign",
+            "def_line": 1107,
+            "def_node": "py.handle_get_live_session.n26",
+            "use_line": 1108,
+            "use_node": "py.handle_get_live_session.n27",
+            "var": "stats"
+          },
+          {
+            "context": "assign_target",
+            "def_kind": "assign",
+            "def_line": 1094,
+            "def_node": "py.handle_get_live_session.n19",
+            "use_line": 1109,
+            "use_node": "py.handle_get_live_session.n28",
+            "var": "entry"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 1107,
+            "def_node": "py.handle_get_live_session.n26",
+            "use_line": 1109,
+            "use_node": "py.handle_get_live_session.n28",
+            "var": "stats"
+          },
+          {
+            "context": "condition",
+            "def_kind": "assign",
+            "def_line": 1107,
+            "def_node": "py.handle_get_live_session.n26",
+            "use_line": 1110,
+            "use_node": "py.handle_get_live_session.n29",
+            "var": "stats"
+          },
+          {
+            "context": "assign_target",
+            "def_kind": "assign",
+            "def_line": 1094,
+            "def_node": "py.handle_get_live_session.n19",
+            "use_line": 1111,
+            "use_node": "py.handle_get_live_session.n30",
+            "var": "entry"
+          },
+          {
+            "context": "assign_rhs",
+            "def_kind": "assign",
+            "def_line": 1107,
+            "def_node": "py.handle_get_live_session.n26",
+            "use_line": 1111,
+            "use_node": "py.handle_get_live_session.n30",
+            "var": "stats"
+          },
+          {
+            "context": "expression",
+            "def_kind": "assign",
+            "def_line": 1088,
+            "def_node": "py.handle_get_live_session.n15",
+            "use_line": 1112,
+            "use_node": "py.handle_get_live_session.n33",
+            "var": "data"
+          },
+          {
+            "context": "expression",
+            "def_kind": "assign",
+            "def_line": 1094,
+            "def_node": "py.handle_get_live_session.n19",
+            "use_line": 1112,
+            "use_node": "py.handle_get_live_session.n33",
+            "var": "entry"
+          },
+          {
+            "context": "return",
+            "def_kind": "assign",
+            "def_line": 1088,
+            "def_node": "py.handle_get_live_session.n15",
+            "use_line": 1114,
+            "use_node": "py.handle_get_live_session.n34",
+            "var": "data"
+          }
+        ],
+        "edges": [
+          {
+            "from": "py.handle_get_live_session.n0",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n2"
+          },
+          {
+            "from": "py.handle_get_live_session.n2",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n3"
+          },
+          {
+            "from": "py.handle_get_live_session.n3",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n4"
+          },
+          {
+            "from": "py.handle_get_live_session.n4",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n5"
+          },
+          {
+            "from": "py.handle_get_live_session.n5",
+            "kind": "true",
+            "to": "py.handle_get_live_session.n6"
+          },
+          {
+            "from": "py.handle_get_live_session.n6",
+            "kind": "true",
+            "to": "py.handle_get_live_session.n7"
+          },
+          {
+            "from": "py.handle_get_live_session.n7",
+            "kind": "return",
+            "to": "py.handle_get_live_session.exit"
+          },
+          {
+            "from": "py.handle_get_live_session.n6",
+            "kind": "false",
+            "to": "py.handle_get_live_session.n8"
+          },
+          {
+            "from": "py.handle_get_live_session.n8",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n9"
+          },
+          {
+            "from": "py.handle_get_live_session.n9",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n10"
+          },
+          {
+            "from": "py.handle_get_live_session.n10",
+            "kind": "true",
+            "to": "py.handle_get_live_session.n11"
+          },
+          {
+            "from": "py.handle_get_live_session.n11",
+            "kind": "return",
+            "to": "py.handle_get_live_session.exit"
+          },
+          {
+            "from": "py.handle_get_live_session.n10",
+            "kind": "false",
+            "to": "py.handle_get_live_session.n12"
+          },
+          {
+            "from": "py.handle_get_live_session.n12",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n13"
+          },
+          {
+            "from": "py.handle_get_live_session.n13",
+            "kind": "return",
+            "to": "py.handle_get_live_session.exit"
+          },
+          {
+            "from": "py.handle_get_live_session.n5",
+            "kind": "false",
+            "to": "py.handle_get_live_session.n14"
+          },
+          {
+            "from": "py.handle_get_live_session.n14",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n15"
+          },
+          {
+            "from": "py.handle_get_live_session.n15",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n16"
+          },
+          {
+            "from": "py.handle_get_live_session.n16",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n17"
+          },
+          {
+            "from": "py.handle_get_live_session.n17",
+            "kind": "loop",
+            "to": "py.handle_get_live_session.n19"
+          },
+          {
+            "from": "py.handle_get_live_session.n19",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n20"
+          },
+          {
+            "from": "py.handle_get_live_session.n20",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n21"
+          },
+          {
+            "from": "py.handle_get_live_session.n21",
+            "kind": "true",
+            "to": "py.handle_get_live_session.n22"
+          },
+          {
+            "from": "py.handle_get_live_session.n22",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n23"
+          },
+          {
+            "from": "py.handle_get_live_session.n23",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n24"
+          },
+          {
+            "from": "py.handle_get_live_session.n24",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n25"
+          },
+          {
+            "from": "py.handle_get_live_session.n21",
+            "kind": "false",
+            "to": "py.handle_get_live_session.n25"
+          },
+          {
+            "from": "py.handle_get_live_session.n25",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n26"
+          },
+          {
+            "from": "py.handle_get_live_session.n26",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n27"
+          },
+          {
+            "from": "py.handle_get_live_session.n27",
+            "kind": "true",
+            "to": "py.handle_get_live_session.n28"
+          },
+          {
+            "from": "py.handle_get_live_session.n28",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n29"
+          },
+          {
+            "from": "py.handle_get_live_session.n29",
+            "kind": "true",
+            "to": "py.handle_get_live_session.n30"
+          },
+          {
+            "from": "py.handle_get_live_session.n30",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n31"
+          },
+          {
+            "from": "py.handle_get_live_session.n29",
+            "kind": "false",
+            "to": "py.handle_get_live_session.n31"
+          },
+          {
+            "from": "py.handle_get_live_session.n31",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n32"
+          },
+          {
+            "from": "py.handle_get_live_session.n27",
+            "kind": "false",
+            "to": "py.handle_get_live_session.n32"
+          },
+          {
+            "from": "py.handle_get_live_session.n32",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n33"
+          },
+          {
+            "from": "py.handle_get_live_session.n33",
+            "kind": "loop-back",
+            "to": "py.handle_get_live_session.n17"
+          },
+          {
+            "from": "py.handle_get_live_session.n17",
+            "kind": "loop-exit",
+            "to": "py.handle_get_live_session.n18"
+          },
+          {
+            "from": "py.handle_get_live_session.n18",
+            "kind": "seq",
+            "to": "py.handle_get_live_session.n34"
+          },
+          {
+            "from": "py.handle_get_live_session.n34",
+            "kind": "return",
+            "to": "py.handle_get_live_session.exit"
+          }
+        ],
+        "end_line": 1114,
+        "line": 1062,
+        "name": "handle_get_live_session",
+        "nodes": [
+          {
+            "defs": [
+              {
+                "kind": "param",
+                "name": "request"
+              }
+            ],
+            "end_line": 1114,
+            "id": "py.handle_get_live_session.n0",
+            "kind": "entry",
+            "line": 1062,
+            "ops": [
+              "entry"
+            ],
+            "reachable": true,
+            "text": "def handle_get_live_session(...)",
+            "uses": []
+          },
+          {
+            "defs": [],
+            "end_line": 1114,
+            "id": "py.handle_get_live_session.exit",
+            "kind": "exit",
+            "line": 1114,
+            "ops": [
+              "exit"
+            ],
+            "reachable": true,
+            "text": "return",
+            "uses": []
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "manager"
+              }
+            ],
+            "end_line": 1069,
+            "id": "py.handle_get_live_session.n2",
+            "kind": "basic",
+            "line": 1069,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "manager = _get_manager(request)",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "request"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "session_id"
+              }
+            ],
+            "end_line": 1070,
+            "id": "py.handle_get_live_session.n3",
+            "kind": "basic",
+            "line": 1070,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "session_id = request.match_info[\"session_id\"]",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "request"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "session"
+              }
+            ],
+            "end_line": 1071,
+            "id": "py.handle_get_live_session.n4",
+            "kind": "basic",
+            "line": 1071,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "session = manager.get_session(session_id)",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "manager"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "session_id"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1086,
+            "id": "py.handle_get_live_session.n5",
+            "kind": "condition",
+            "line": 1073,
+            "ops": [
+              "cond"
+            ],
+            "reachable": true,
+            "text": "if session is None",
+            "uses": [
+              {
+                "context": "condition",
+                "name": "session"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1078,
+            "id": "py.handle_get_live_session.n6",
+            "kind": "condition",
+            "line": 1074,
+            "ops": [
+              "cond"
+            ],
+            "reachable": true,
+            "text": "if manager.is_loading(session_id)",
+            "uses": [
+              {
+                "context": "condition",
+                "name": "manager"
+              },
+              {
+                "context": "condition",
+                "name": "session_id"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1078,
+            "id": "py.handle_get_live_session.n7",
+            "kind": "return",
+            "line": 1075,
+            "ops": [
+              "return"
+            ],
+            "reachable": true,
+            "text": "return web.json_response( {\"session_id\": session_id, \"loading\": True}, status=202, )",
+            "uses": [
+              {
+                "context": "return",
+                "name": "session_id"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1078,
+            "id": "py.handle_get_live_session.n8",
+            "kind": "join",
+            "line": 1078,
+            "ops": [],
+            "reachable": true,
+            "text": "endif",
+            "uses": []
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "cold_info"
+              }
+            ],
+            "end_line": 1080,
+            "id": "py.handle_get_live_session.n9",
+            "kind": "basic",
+            "line": 1080,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "cold_info = SessionManager.get_cold_session_info(session_id)",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "session_id"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1082,
+            "id": "py.handle_get_live_session.n10",
+            "kind": "condition",
+            "line": 1081,
+            "ops": [
+              "cond"
+            ],
+            "reachable": true,
+            "text": "if cold_info is not None",
+            "uses": [
+              {
+                "context": "condition",
+                "name": "cold_info"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1082,
+            "id": "py.handle_get_live_session.n11",
+            "kind": "return",
+            "line": 1082,
+            "ops": [
+              "return"
+            ],
+            "reachable": true,
+            "text": "return web.json_response(cold_info)",
+            "uses": [
+              {
+                "context": "return",
+                "name": "cold_info"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1082,
+            "id": "py.handle_get_live_session.n12",
+            "kind": "join",
+            "line": 1082,
+            "ops": [],
+            "reachable": true,
+            "text": "endif",
+            "uses": []
+          },
+          {
+            "defs": [],
+            "end_line": 1086,
+            "id": "py.handle_get_live_session.n13",
+            "kind": "return",
+            "line": 1083,
+            "ops": [
+              "return"
+            ],
+            "reachable": true,
+            "text": "return web.json_response( {\"error\": f\"Session '{session_id}' not found\"}, status=404, )",
+            "uses": [
+              {
+                "context": "return",
+                "name": "session_id"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1086,
+            "id": "py.handle_get_live_session.n14",
+            "kind": "join",
+            "line": 1086,
+            "ops": [],
+            "reachable": true,
+            "text": "endif",
+            "uses": []
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "data"
+              }
+            ],
+            "end_line": 1088,
+            "id": "py.handle_get_live_session.n15",
+            "kind": "basic",
+            "line": 1088,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "data = _session_to_live_dict(session)",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "session"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1092,
+            "id": "py.handle_get_live_session.n16",
+            "kind": "basic",
+            "line": 1092,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "data[\"entry_points\"] = []",
+            "uses": [
+              {
+                "context": "assign_target",
+                "name": "data"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "loop_target",
+                "name": "t"
+              }
+            ],
+            "end_line": 1093,
+            "id": "py.handle_get_live_session.n17",
+            "kind": "condition",
+            "line": 1093,
+            "ops": [
+              "loop"
+            ],
+            "reachable": true,
+            "text": "for t in getattr(session, 'available_triggers', {}).values()",
+            "uses": [
+              {
+                "context": "iter",
+                "name": "session"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1112,
+            "id": "py.handle_get_live_session.n18",
+            "kind": "join",
+            "line": 1112,
+            "ops": [],
+            "reachable": true,
+            "text": "endfor",
+            "uses": []
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "entry"
+              }
+            ],
+            "end_line": 1101,
+            "id": "py.handle_get_live_session.n19",
+            "kind": "basic",
+            "line": 1094,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "entry = { \"id\": t.id, \"name\": t.description or t.id, \"entry_node\": \"\", \"trigger_type\": t.trigger_type, \"trigger_confi...",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "t"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "t"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "t"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "t"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "t"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "t"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "mono"
+              }
+            ],
+            "end_line": 1102,
+            "id": "py.handle_get_live_session.n20",
+            "kind": "basic",
+            "line": 1102,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "mono = getattr(session, \"trigger_next_fire\", {}).get(t.id)",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "session"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "t"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1106,
+            "id": "py.handle_get_live_session.n21",
+            "kind": "condition",
+            "line": 1103,
+            "ops": [
+              "cond"
+            ],
+            "reachable": true,
+            "text": "if mono is not None",
+            "uses": [
+              {
+                "context": "condition",
+                "name": "mono"
+              }
+            ]
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "remaining"
+              }
+            ],
+            "end_line": 1104,
+            "id": "py.handle_get_live_session.n22",
+            "kind": "basic",
+            "line": 1104,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "remaining = max(0.0, mono - time.monotonic())",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "mono"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1105,
+            "id": "py.handle_get_live_session.n23",
+            "kind": "basic",
+            "line": 1105,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "entry[\"next_fire_in\"] = remaining",
+            "uses": [
+              {
+                "context": "assign_target",
+                "name": "entry"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "remaining"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1106,
+            "id": "py.handle_get_live_session.n24",
+            "kind": "basic",
+            "line": 1106,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "entry[\"next_fire_at\"] = int((time.time() + remaining) * 1000)",
+            "uses": [
+              {
+                "context": "assign_target",
+                "name": "entry"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "remaining"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1106,
+            "id": "py.handle_get_live_session.n25",
+            "kind": "join",
+            "line": 1106,
+            "ops": [],
+            "reachable": true,
+            "text": "endif",
+            "uses": []
+          },
+          {
+            "defs": [
+              {
+                "kind": "assign",
+                "name": "stats"
+              }
+            ],
+            "end_line": 1107,
+            "id": "py.handle_get_live_session.n26",
+            "kind": "basic",
+            "line": 1107,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "stats = getattr(session, \"trigger_fire_stats\", {}).get(t.id)",
+            "uses": [
+              {
+                "context": "assign_rhs",
+                "name": "session"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "t"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1111,
+            "id": "py.handle_get_live_session.n27",
+            "kind": "condition",
+            "line": 1108,
+            "ops": [
+              "cond"
+            ],
+            "reachable": true,
+            "text": "if stats",
+            "uses": [
+              {
+                "context": "condition",
+                "name": "stats"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1109,
+            "id": "py.handle_get_live_session.n28",
+            "kind": "basic",
+            "line": 1109,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "entry[\"fire_count\"] = stats.get(\"fire_count\", 0)",
+            "uses": [
+              {
+                "context": "assign_target",
+                "name": "entry"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "stats"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1111,
+            "id": "py.handle_get_live_session.n29",
+            "kind": "condition",
+            "line": 1110,
+            "ops": [
+              "cond"
+            ],
+            "reachable": true,
+            "text": "if stats.get('last_fired_at') is not None",
+            "uses": [
+              {
+                "context": "condition",
+                "name": "stats"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1111,
+            "id": "py.handle_get_live_session.n30",
+            "kind": "basic",
+            "line": 1111,
+            "ops": [
+              "assign"
+            ],
+            "reachable": true,
+            "text": "entry[\"last_fired_at\"] = stats[\"last_fired_at\"]",
+            "uses": [
+              {
+                "context": "assign_target",
+                "name": "entry"
+              },
+              {
+                "context": "assign_rhs",
+                "name": "stats"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1111,
+            "id": "py.handle_get_live_session.n31",
+            "kind": "join",
+            "line": 1111,
+            "ops": [],
+            "reachable": true,
+            "text": "endif",
+            "uses": []
+          },
+          {
+            "defs": [],
+            "end_line": 1111,
+            "id": "py.handle_get_live_session.n32",
+            "kind": "join",
+            "line": 1111,
+            "ops": [],
+            "reachable": true,
+            "text": "endif",
+            "uses": []
+          },
+          {
+            "defs": [],
+            "end_line": 1112,
+            "id": "py.handle_get_live_session.n33",
+            "kind": "basic",
+            "line": 1112,
+            "ops": [
+              "call"
+            ],
+            "reachable": true,
+            "text": "data[\"entry_points\"].append(entry)",
+            "uses": [
+              {
+                "context": "expression",
+                "name": "data"
+              },
+              {
+                "context": "expression",
+                "name": "entry"
+              }
+            ]
+          },
+          {
+            "defs": [],
+            "end_line": 1114,
+            "id": "py.handle_get_live_session.n34",
+            "kind": "return",
+            "line": 1114,
+            "ops": [
+              "return"
+            ],
+            "reachable": true,
+            "text": "return web.json_response(data)",
+            "uses": [
+              {
+                "context": "return",
+                "name": "data"
+              }
+            ]
+          }
+        ],
+        "params": [
+          "request"
+        ],
+        "reachable_nodes": 35,
+        "regions": [
+          {
+            "end_line": 1112,
+            "kind": "for",
+            "line": 1093,
+            "node_ids": [
+              "py.handle_get_live_session.n19",
+              "py.handle_get_live_session.n20",
+              "py.handle_get_live_session.n21",
+              "py.handle_get_live_session.n22",
+              "py.handle_get_live_session.n23",
+              "py.handle_get_live_session.n24",
+              "py.handle_get_live_session.n25",
+              "py.handle_get_live_session.n26",
+              "py.handle_get_live_session.n27",
+              "py.handle_get_live_session.n28",
+              "py.handle_get_live_session.n29",
+              "py.handle_get_live_session.n30",
+              "py.handle_get_live_session.n31",
+              "py.handle_get_live_session.n32",
+              "py.handle_get_live_session.n33"
+            ]
+          }
+        ],
+        "unsupported": []
+      }
+    },
+    "sha256": "3a5c8287120e2e68f42dbadc8c2035248e75b0cefb938fcabfba0361b93f1aaa"
+  },
+  "reproduction": {
+    "check": "uv run --no-project python3 go_hive/scripts/cfg_dfg_evidence.py --check",
+    "write": "uv run --no-project python3 go_hive/scripts/cfg_dfg_evidence.py"
+  },
+  "schema": "hive.cfg-dfg.evidence/v1",
+  "scope_id": "P3-CFG/session-detail-live",
+  "validation": {
+    "checks": [
+      "edge endpoints exist in the function node set",
+      "exactly one entry and one exit node per function",
+      "reachable non-terminal nodes have an outgoing edge",
+      "condition nodes have at least one branch/loop edge",
+      "def-use fact nodes exist"
+    ],
+    "errors": [],
+    "status": "pass"
+  }
+}

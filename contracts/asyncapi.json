@@ -2857,7 +2857,7 @@
       },
       {
         "path": "go_hive/docs/channel-websocket-design.json",
-        "sha256": "440694dc31ac4021e429f7dfd60dda01b761df62e82d645200ebada5e93e3686"
+        "sha256": "cc80d197b1e6d490a7461ae5b53f4386dc555e2027d1615c3b94b2ee21baf181"
       },
       {
         "path": "go_hive/contracts/sse-frames/index.json",
