@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 77280,
+  "runtime_ms": 65,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== ResolveTaskListID ===\ninternal/tasks/scoping.go:49:func ResolveTaskListID(ctx TaskContext) string {\ninternal/tasks/scoping_test.go:41:\tif got := ResolveTaskListID(ctx); got != \"session:x:r1\" {\ninternal/tasks/scoping_test.go:42:\t\tt.Fatalf(\"ResolveTaskListID = %q, want %q\", got, \"session:x:r1\")\ninternal/tasks/scoping_test.go:50:\tif got := ResolveTaskListID(ctx); got != \"forced\" {\ninternal/tasks/scoping_test.go:51:\t\tt.Fatalf(\"ResolveTaskListID = %q, want %q\", got, \"forced\")\ninternal/tasks/scoping_test.go:59:\tif got := ResolveTaskListID(ctx); got != \"session:alice:r123\" {\ninternal/tasks/scoping_test.go:60:\t\tt.Fatalf(\"ResolveTaskListID = %q, want %q\", got, \"session:alice:r123\")\ninternal/tasks/scoping_test.go:68:\tgot := ResolveTaskListID(ctx)\ninternal/tasks/scoping_test.go:70:\t\tt.Fatalf(\"ResolveTaskListID = %q, want prefix %q\", got, \"unscoped:\")\n\n=== agents: AgentMetadata/from_path/QueenToolContext ===\ninternal/memory/memory_test.go:103:func TestMemoryFileFromPath(t *testing.T) {\ninternal/memory/memory_test.go:125:func TestMemoryFileFromPathNoFrontmatter(t *testing.T) {\ninternal/memory/memory_test.go:138:func TestMemoryFileFromPathMissing(t *testing.T) {\ninternal/memory/memory.go:92:func MemoryFileFromPath(path string) MemoryFile {\n\n=== Python agents 落点 ===\n__init__.py\n__pycache__\ndiscovery.py\nqueen\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

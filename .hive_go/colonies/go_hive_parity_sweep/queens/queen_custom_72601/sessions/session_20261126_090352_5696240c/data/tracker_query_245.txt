@@ -1,0 +1,20 @@
+{
+  "columns": [
+    "st",
+    "n"
+  ],
+  "kind": "rows",
+  "rowcount": 2,
+  "rows": [
+    [
+      "done",
+      8
+    ],
+    [
+      "pending",
+      98
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

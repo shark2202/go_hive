@@ -1,0 +1,7 @@
+{
+  "already_loaded": [
+    "ast_analyze"
+  ],
+  "loaded": [],
+  "note": "ast_analyze is already loaded and callable right now — invoke it directly on your next step. No search_tools call is needed."
+}

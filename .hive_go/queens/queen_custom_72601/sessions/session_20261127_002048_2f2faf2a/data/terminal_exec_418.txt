@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 38355,
+  "runtime_ms": 20,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "203:@web.middleware\n204:async def cors_middleware(request: web.Request, handler):\n205:    \"\"\"CORS middleware scoped to localhost origins.\"\"\"\n226:@web.middleware\n227:async def no_cache_api_middleware(request: web.Request, handler):\n246:# Desktop shared-secret auth middleware.\n257:@web.middleware\n258:async def desktop_auth_middleware(request: web.Request, handler):\n269:@web.middleware\n270:async def error_middleware(request: web.Request, handler):\n294:            f\"[error_middleware] {request.method} {request.path}\",\n306:@web.middleware\n307:async def access_log_middleware(request: web.Request, handler):\n939:    # The auth middleware enforces the shared-secret token when the env var\n942:        middlewares=[access_log_middleware, desktop_auth_middleware, no_cache_api_middleware, error_middleware],\n1176:        from commercial.middleware import setup_commercial_middleware\n1179:        setup_commercial_middleware(app)\n---SESSION MANAGER defs---\n42\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

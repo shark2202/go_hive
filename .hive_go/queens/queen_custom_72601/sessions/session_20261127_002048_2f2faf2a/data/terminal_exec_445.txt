@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 39890,
+  "runtime_ms": 259,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "ok total 2435\n=== 全节字数 ===\n  0   1496 cn  ## 0 总纲\n  1   1062 cn  ## 1 `framework/utils`（179 行 / 5 文件）\n  2   1139 cn  ## 2 `framework/trackerdb`（151 行 / 2 文件）\n  3   2246 cn  ## 3 `framework/tracker`（1,368 行 / 6 文件）\n  4   3241 cn  ## 4 `framework/agent_loop`（17,616 行 / 30 文件\n  5   1208 cn  ## 5 `framework/observability`（432 行 / 2 个源文\n  6   1020 cn  ## 6 `framework/debugger`（98 行 / 2 个源文件）\n  7   1065 cn  ## 7 `framework/schemas`（1,281 行 / 7 个源文件）\n  8   1159 cn  ## 8 `framework/global_db`（713 行 / 5 文件）\n  9   1069 cn  ## 9 `framework/pipeline`（787 行 / 12 文件）\n 10   1313 cn  ## 10 `framework/maintenance`（1,834 行 / 5 文件\n 11   1071 cn  ## 11 `framework/testing`（1,677 行 / 9 文件）\n 12   1002 cn  ## 12 `framework/sentinel`（2,090 行 / 9 文件）\n 13   1296 cn  ## 13 `framework/storage`（2,279 行 / 9 文件）\n 14   1359 cn  ## 14 `framework/skills`（5,004 行 / 19 文件）\n 15   1475 cn  ## 15 `framework/tasks`（3,121 行 / 13 文件；含测试 \n 16   1775 cn  ## 16 `framework/llm`（6,146 行 / 12 文件）\n 17   1935 cn  ## 17 `framework/tools`（7,213 行 / 11 文件）\n 18   1719 cn  ## 18 `framework/orchestrator`（5,751 行 / 13 \n 19   1453 cn  ## 19 `framework/agents`（6,993 行 / 19 文件）\n 20   1999 cn  ## 20 `framework/host`（13,272 行 / 24 文件）\n 21   1467 cn  ## 21 `framework/loader`（8,878 行 / 11 文件）\n 22   1845 cn  ## 22 `framework/credentials`（7,922 行 / 25 文\n 23   2053 cn  ## 23 `framework/server`（26,985 行 / 42 源文件；含\nSUM 36467 lines 2435\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

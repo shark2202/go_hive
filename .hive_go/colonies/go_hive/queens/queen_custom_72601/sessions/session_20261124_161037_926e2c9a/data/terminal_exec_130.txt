@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23471,
+  "runtime_ms": 7,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "rg: internal/server/routes.go: IO error for operation on internal/server/routes.go: No such file or directory (os error 2)\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== create trigger handler tail (validation + persistence) ===\n\t} else if minutes, numeric := numericValue(intervalRaw); !numeric || minutes <= 0 {\n\t\twriteJSON(w, http.StatusBadRequest, map[string]any{\n\t\t\t\"error\": \"'trigger_config.interval_minutes' must be > 0\",\n\t\t})\n\t\treturn\n\t} else {\n\t\ttriggerConfig = map[string]any{\"interval_minutes\": intervalRaw}\n\t}\n\n\texisting := map[string]struct{}{}\n\tfor _, def := range session.AvailableTriggers() {\n\t\texisting[def.ID] = struct{}{}\n\t}\n\ttriggerID := slugifyTriggerID(name, existing)\n\n\tdef := triggers.TriggerDefinition{\n\t\tID:            triggerID,\n\t\tTriggerType:   \"timer\",\n\t\tTriggerConfig: triggerConfig,\n\t\tDescription:   strings.TrimSpace(name),\n\t\tTask:          strings.TrimSpace(task),\n\t}\n\tsession.PutTrigger(def)\n\n\tif err := StartTriggerTimer(session, triggerID, &def); err != nil {\n\t\tsession.RemoveTrigger(triggerID)\n\t\twriteJSON(w, http.StatusInternalServerError, map[string]any{\n\t\t\t\"error\": \"Failed to start trigger timer: \" + err.Error(),\n\t\t})\n\t\treturn\n\t}\n\n\tdef.Enabled = true\n\tsession.PutTrigger(def)\n\tsession.ActivateTrigger(triggerID)\n\tPersistActiveTriggers(session, sessionID)\n\t_ = saveTriggerToAgent(session, triggerID, &def)\n\n\tif session.EventBus != nil {\n\t\tconfigOut := nextFireConfigOut(session, triggerID, def.TriggerConfig)\n\t\tevent := eventbus.NewAgentEvent(eventbus.EventTriggerActivated, \"queen\")\n\t\tevent.Data = map[string]any{\n\t\t\t\"trigger_id\":     triggerID,\n\t\t\t\"trigger_type\":   \"timer\",\n\t\t\t\"trigger_config\": configOut,\n\t\t\t\"name\":           triggerName(def),\n\t\t\t\"entry_node\":     triggerEntryNode(session),\n\t\t}\n\t\tsession.EventBus.Publish(event)\n\t}\n\n\twriteJSON(w, http.StatusOK, map[string]any{\n\t\t\"trigger_id\":     triggerID,\n\t\t\"name\":           def.Description,\n\t\t\"trigger_type\":   \"timer\",\n\t\t\"trigger_config\": def.TriggerConfig,\n\t})\n}\n\nfunc validateMergedTimerConfig(session *Session, merged map[string]any) string {\n\t_ = session\n\tcronRaw := merged[\"cron\"]\n\tcronStr := \"\"\n\tif cronRaw != nil {\n\t\ttyped, isString := cronRaw.(string)\n\t\tif !isString {\n\t\t\treturn \"'trigger_config.cron' must be a string\"\n\t\t}\n\t\tcronStr = typed\n\t}\n\tintervalRaw := merged[\"interval_minutes\"]\n\tif cronStr != \"\" {\n\t\tif !triggers.IsValidCron(cronStr) {\n\t\t\treturn \"Invalid cron expression: \" + cronStr\n\t\t}\n\t\tdelete(merged, \"interval_minutes\")\n\t\treturn \"\"\n\t}\n\tif intervalRaw == nil {\n\t\treturn \"Timer trigger needs 'cron' or 'interval_minutes' in trigger_config.\"\n\t}\n\tif minutes, numeric := numericValue(intervalRaw); !numeric || minutes <= 0 {\n\t\treturn \"'trigger_config.interval_minutes' must be > 0\"\n=== route table entries for triggers ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

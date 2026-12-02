@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23466,
+  "runtime_ms": 16,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== python: timer-only gate ===\n1098:            \"trigger_type\": t.trigger_type,\n1274:    trigger_type = body.get(\"trigger_type\", \"timer\")\n1275:    if trigger_type != \"timer\":\n1276:        return web.json_response({\"error\": \"Only 'timer' schedules can be created here.\"}, status=400)\n1322:        trigger_type=\"timer\",\n1359:                    \"trigger_type\": \"timer\",\n1375:            \"trigger_type\": \"timer\",\n1420:        if tdef.trigger_type == \"timer\":\n1483:        if tdef.trigger_type == \"timer\":\n1485:        elif tdef.trigger_type == \"webhook\":\n1507:                    \"trigger_type\": tdef.trigger_type,\n1559:                trigger_type=tdef.trigger_type,\n1576:    await _emit_trigger_fired(session, trigger_id, tdef.trigger_type)\n1653:        if tdef.trigger_type == \"timer\":\n1655:        elif tdef.trigger_type == \"webhook\":\n1659:                {\"error\": f\"Unsupported trigger type: {tdef.trigger_type}\"},\n1694:                    \"trigger_type\": tdef.trigger_type,\n=== python: webhook start / secret ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #11 updated. Fields changed: status. Next pending: #12 — \"批次F：credentials\". Mark it in_progress before starting.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "调研 host 与 loader",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795710968.271499,
+    "description": "host(13272) / loader(8878)",
+    "id": 11,
+    "metadata": {},
+    "owner": "queen",
+    "status": "completed",
+    "subject": "批次E：host + loader",
+    "updated_at": 1795711688.787808
+  },
+  "task_id": 11
+}

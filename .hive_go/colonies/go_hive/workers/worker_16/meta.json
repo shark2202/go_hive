@@ -1,0 +1,10 @@
+{
+  "batch_id": "pb_87cd703a5d98",
+  "batch_index": 0,
+  "batch_size": 1,
+  "colony_id": "go_hive",
+  "goal": "Auditing 任务与 playbook for Go/Python parity",
+  "profile_name": "",
+  "task": "Follow the 'go-hive-parity-audit' skill protocol exactly. Read it first.\n\nYOUR UNIT: U09_tasks_playbook\nSCOPE: 任务与 playbook\nPYTHON SIDE: /Users/mac/hive/core/framework/tasks + pipeline  (6440 LOC)\nGO SIDE: /Users/mac/hive/go_hive/go-hive/internal/tasks, pipeline, playbook, triggers  (7904 LOC)\n\nFOCUS (what matters most for this unit):\n比任务模型字段、依赖与阻塞语义、playbook 脚本执行沙箱、converge 收敛循环、trigger 定时器精度与持久化。指出 Python pipeline stage 在 Go 侧是否有等价物。\n\nBUDGET DISCIPLINE: you have roughly 50 tool calls total. Skim the public surface with grep first, then read only the files where you suspect a divergence. Do not read whole packages end to end.\n\nWHEN DONE, do BOTH of these:\n1. tracker_upsert into table 'analysis_units' with row keys unit='U09_tasks_playbook', verdict, confidence, summary, gaps, done_at (ISO timestamp). 'gaps' must be a JSON STRING of objects with keys severity/what/python/go/impact.\n2. report_to_parent with data containing unit, verdict, confidence, summary, and gaps (same content), so the result survives even if the tracker write fails.\nEvery claim needs file:line on both sides. If you cannot verify something, say 'unverified' in gaps instead of guessing.",
+  "worker_id": "worker_16"
+}

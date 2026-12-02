@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 78048,
+  "runtime_ms": 1939,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "current: 9 C feels 8 humidity 95 desc Mist wind 4 km/h NNW precip 0.0 visibility 2 pressure 1023\n\n== 2026-11-26 max 18 min 8 avg 13 sunrise 07:05 AM sunset 05:54 PM\n  0000 T 10 feels 10 rainChance 20 % precip 0.0 mm Mist wind 1\n  0300 T 8 feels 8 rainChance 24 % precip 0.0 mm Mist wind 4\n  0600 T 8 feels 8 rainChance 26 % precip 0.0 mm Mist wind 4\n  0900 T 11 feels 11 rainChance 17 % precip 0.0 mm Smoky haze wind 5\n  1200 T 16 feels 16 rainChance 6 % precip 0.0 mm Sunny wind 4\n  1500 T 18 feels 18 rainChance 3 % precip 0.0 mm Sunny wind 1\n  1800 T 16 feels 16 rainChance 5 % precip 0.0 mm Smoky haze wind 1\n  2100 T 13 feels 13 rainChance 8 % precip 0.0 mm Smoky haze wind 0\n\n== 2026-11-27 max 22 min 10 avg 16 sunrise 07:06 AM sunset 05:54 PM\n  0000 T 12 feels 12 rainChance 10 % precip 0.0 mm Clear  wind 2\n  0300 T 11 feels 11 rainChance 11 % precip 0.0 mm Smoky haze wind 3\n  0600 T 11 feels 10 rainChance 25 % precip 0.0 mm Patchy rain nearby wind 5\n  0900 T 15 feels 14 rainChance 9 % precip 0.0 mm Smoky haze wind 7\n  1200 T 20 feels 20 rainChance 3 % precip 0.0 mm Sunny wind 4\n  1500 T 22 feels 25 rainChance 2 % precip 0.0 mm Sunny wind 4\n  1800 T 19 feels 19 rainChance 5 % precip 0.0 mm Smoky haze wind 4\n  2100 T 16 feels 16 rainChance 7 % precip 0.0 mm Smoky haze wind 6\n\n== 2026-11-28 max 24 min 12 avg 17 sunrise 07:07 AM sunset 05:54 PM\n  0000 T 14 feels 14 rainChance 8 % precip 0.0 mm Clear  wind 8\n  0300 T 13 feels 13 rainChance 10 % precip 0.0 mm Partly Cloudy  wind 8\n  0600 T 12 feels 12 rainChance 9 % precip 0.0 mm Clear  wind 8\n  0900 T 16 feels 16 rainChance 6 % precip 0.0 mm Smoky haze wind 9\n  1200 T 22 feels 24 rainChance 2 % precip 0.0 mm Sunny wind 11\n  1500 T 24 feels 25 rainChance 1 % precip 0.0 mm Sunny wind 9\n  1800 T 19 feels 19 rainChance 3 % precip 0.0 mm Clear  wind 5\n  2100 T 15 feels 15 rainChance 4 % precip 0.0 mm Smoky haze wind 5\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "columns": [
+    "unit_id",
+    "files",
+    "lines"
+  ],
+  "kind": "rows",
+  "rowcount": 1,
+  "rows": [
+    [
+      "go:internal_server",
+      145,
+      47590
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

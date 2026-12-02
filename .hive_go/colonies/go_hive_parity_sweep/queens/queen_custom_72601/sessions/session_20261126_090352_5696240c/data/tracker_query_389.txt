@@ -1,0 +1,33 @@
+{
+  "columns": [
+    "side",
+    "st",
+    "n"
+  ],
+  "kind": "rows",
+  "rowcount": 4,
+  "rows": [
+    [
+      "go",
+      "done",
+      12
+    ],
+    [
+      "go",
+      "pending",
+      70
+    ],
+    [
+      "py",
+      "done",
+      11
+    ],
+    [
+      "py",
+      "pending",
+      13
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

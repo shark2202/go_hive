@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 76733,
+  "runtime_ms": 379,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== repo-wide feishu/lark (exclude node_modules, .git) ===\n./core/frontend/public/logos/looker.svg\n./core/frontend/src/components/queen-profile/PersonaPillars.tsx\n./core/frontend/public/logos/azure_table_storage.svg\n./core/frontend/public/logos/db2_for_i.svg\n./go_hive/go-hive/frontend/src/components/queen-profile/PersonaPillars.tsx\n./go_hive/go-hive/frontend/public/logos/looker.svg\n./go_hive/go-hive/frontend/public/logos/db2_for_i.svg\n./go_hive/go-hive/frontend/public/logos/azure_table_storage.svg\n--- count ---\n       8\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

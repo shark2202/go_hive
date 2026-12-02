@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "Audit unit py:agent_loop for Go/Python parity per go-py-package-parity skill (read-only).",
+    "created_at": 1795656094.20323,
+    "schema_version": 1
+  },
+  "highwatermark": 4,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "Read brief for py:agent_loop",
+      "description": "Read sweep/briefs/py__agent_loop.md, extract gap candidates without parity links",
+      "active_form": "Reading brief",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795656094.20323,
+      "updated_at": 1795656094.20323
+    },
+    {
+      "id": 2,
+      "subject": "Batch-verify gap candidates with rg in go-hive",
+      "description": "rg 3-5 top candidates against internal/ excluding tests; zero hits = real gap",
+      "active_form": "Verifying gap candidates",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795656094.20323,
+      "updated_at": 1795656094.20323
+    },
+    {
+      "id": 3,
+      "subject": "Assign five-tier verdicts",
+      "description": "功能一致/部分一致/可接受差异/可疑/应删 with file:line evidence both sides",
+      "active_form": "Assigning verdicts",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795656094.20323,
+      "updated_at": 1795656094.20323
+    },
+    {
+      "id": 4,
+      "subject": "Write analysis_units row and report",
+      "description": "tracker_upsert status=done then report_to_parent",
+      "active_form": "Writing tracker row",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795656094.20323,
+      "updated_at": 1795656094.20323
+    }
+  ]
+}

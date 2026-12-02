@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84149,
+  "runtime_ms": 2264,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== pipeline 包文件 ===\naccounts_prompt.go\nbuiltins.go\ndoc.go\nreachability_test.go\nregistry_test.go\nregistry.go\nrunner_test.go\nrunner.go\nskill_watcher.go\nstage_cost_guard_test.go\nstage_cost_guard.go\nstage_credential_resolver_test.go\nstage_credential_resolver.go\nstage_input_validation_test.go\nstage_input_validation.go\nstage_llm_provider_keys_test.go\nstage_llm_provider_test.go\nstage_llm_provider.go\nstage_mcp_registry_test.go\nstage_mcp_registry.go\nstage_rate_limit_test.go\nstage_rate_limit.go\nstage_skill_registry_test.go\nstage_skill_registry.go\nstage.go\nsubscription_test.go\nvalues.go\n\n=== 跑测试 ===\nok  \tgithub.com/shark2202/go_hive/go-hive/internal/pipeline\t0.923s\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

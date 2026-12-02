@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": false,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 28255,
+  "runtime_ms": 3,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "direct",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "## testing (Python 侧: 9 文件 / 1677 行)\nGo 对应。parity 链接 10 条。\n\n### 已声明的符号级对应: 共 10 条, 前 45\n  llm_judge.py::LLMJudge.evaluate  ->  internal/llmjudge/prompt_parity_golden_test.go:32\n  llm_judge.py::LLMJudge.evaluate  ->  internal/llmjudge/prompt_parity_golden_test.go:51\n  llm_judge.py::LLMJudge  ->  internal/llmjudge/judge.go:3\n  llm_judge.py::LLMJudge.__init__  ->  internal/llmjudge/judge.go:37\n  llm_judge.py::LLMJudge._get_client  ->  internal/llmjudge/judge.go:44\n  llm_judge.py::LLMJudge._get_fallback_provider  ->  internal/llmjudge/judge.go:65\n  llm_judge.py::LLMJudge.evaluate  ->  internal/llmjudge/judge.go:110\n  llm_judge.py::LLMJudge._parse_json_result  ->  internal/llmjudge/judge.go:159\n  llm_judge.py::LLMJudge.evaluate  ->  internal/agentloop/llm_judge.go:21\n  llm_judge.py::LLMJudge.evaluate  ->  internal/agentloop/llm_judge.go:66\n\n### 无 parity 链接的符号: 共 73 个, 最值得核的前 30 个\n  method get_tests_by_approval_status:141\n  method categorize_with_confidence:122\n  method get_results_by_category:133\n  method get_iteration_guidance:199\n  method get_tests_by_criteria:149\n  def interactive_approval:24\n  class BatchApprovalRequest:84\n  class BatchApprovalResult:102\n  method get_failure_summary:198\n  method get_fix_suggestion:177\n  method get_failed_results:129\n  method get_approved_tests:158\n  method get_result_history:194\n  method get_tests_by_goal:131\n  method get_tests_by_type:145\n  method get_pending_tests:153\n  method get_latest_result:186\n  class ErrorCategorizer:16\n  class ApprovalRequest:24\n  method validate_action:37\n  class TestSuiteResult:78\n  def batch_approval:68\n  class ApprovalAction:15\n  class ApprovalResult:51\n  method success_result:64\n  method analyze_result:149\n  class ApprovalStatus:15\n  method list_all_goals:163\n  method record_result:103\n  class ErrorCategory:15\n  其余: approval_cli.py×5, approval_types.py×3, categorizer.py×2, debug_tool.py×6, llm_judge.py×4, test_case.py×7, test_result.py×5, test_storage.py×11",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

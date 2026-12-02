@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 20529,
+  "runtime_ms": 47,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "manifest tools: 39\n\n  list_queens                False\n  message_queen              False\n  search_tools               True\n  run_worker                 True\n  read_file                  False\n  write_file                 False\n  edit_file                  False\n  search_files               False\n  tracker_sql                False\n  tracker_upsert             False\n  ask_user                   True\n  get_worker_status          True\n  run_playbook               True\n\n我的24个里不在manifest的: ['edit_file', 'read_file', 'search_files', 'terminal_job_start', 'terminal_pty_close', 'terminal_pty_open', 'terminal_pty_run', 'tracker_query', 'tracker_register_writable', 'tracker_sql', 'tracker_upsert', 'write_file']\nmanifest里我却没有的: ['attach_file', 'browser_setup', 'collect_result', 'credentials', 'get_account_info', 'get_current_time', 'get_playbook_status', 'get_worker_status', 'image_generate', 'inject_message', 'list_browser_profiles', 'list_playbook_runs', 'list_triggers', 'list_worker_questions', 'pdf_read', 'remove_trigger', 'reply_to_worker', 'run_playbook', 'search_messages', 'search_tools', 'sentinel_setup', 'set_trigger', 'stop_playbook', 'stop_worker', 'suggest_colony', 'update_worker_profile', 'write_skill']\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

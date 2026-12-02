@@ -1,0 +1,11 @@
+{
+  "data": "BUILD_OK\nok  \tgithub.com/shark2202/go_hive/go-hive/internal/cli\t31.082s\nok  \tgithub.com/shark2202/go_hive/go-hive/internal/colony\t26.107s\nok  \tgithub.com/shark2202/go_hive/go-hive/internal/server\t29.866s\nok  \tgithub.com/shark2202/go_hive/go-hive/internal/queen\t(cached)\nok  \tgithub.com/shark2202/go_hive/go-hive/internal/queenmail\t0.456s\n",
+  "eof": true,
+  "exit_code": 0,
+  "next_offset": 338,
+  "offset": 0,
+  "runtime_ms": 40795,
+  "status": "exited",
+  "timed_out": false,
+  "truncated_bytes_dropped": 0
+}

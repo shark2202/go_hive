@@ -1,0 +1,34 @@
+{
+  "context": [],
+  "exit_code": 0,
+  "matches": [
+    {
+      "line": 2142,
+      "path": "/Users/mac/hive/core/framework/server/session_manager.py",
+      "text": "                summary = session_summary.rebuild_summary(d)"
+    },
+    {
+      "line": 12,
+      "path": "/Users/mac/hive/core/framework/storage/session_summary.py",
+      "text": "Update path: ``FileConversationStore.write_part`` calls ``update_summary``"
+    },
+    {
+      "line": 127,
+      "path": "/Users/mac/hive/core/framework/storage/session_summary.py",
+      "text": "def update_summary(session_dir: Path, part: dict[str, Any]) -> None:"
+    },
+    {
+      "line": 176,
+      "path": "/Users/mac/hive/core/framework/storage/session_summary.py",
+      "text": "        logger.debug(\"session_summary: update_summary failed\", exc_info=True)"
+    },
+    {
+      "line": 179,
+      "path": "/Users/mac/hive/core/framework/storage/session_summary.py",
+      "text": "def rebuild_summary(session_dir: Path) -> dict | None:"
+    }
+  ],
+  "stderr": "",
+  "total": 5,
+  "truncated": false
+}

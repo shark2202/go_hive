@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 10411,
+  "runtime_ms": 159,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "python tool dirs: 105  python tool names: 1127\ngo action keys: 2701   go upstream decls: 30\n\n### 只在 Python (409)\n  - add_attachment\n  - add_bookmark\n  - add_comment\n  - add_reaction\n  - add_sheet\n  - adjust_sender\n  - append_values\n  - archive_channel\n  - assert_record\n  - assign_conversation\n  - auth_test\n  - batch_clear_values\n  - batch_update\n  - batch_update_values\n  - bulk_enrich_people\n  - cancel_booking\n  - cancel_payment_intent\n  - cancel_subscription\n  - capture_charge\n  - clear_values\n  - close_conversation\n  - cloudflare_check_domain_dns_health\n  - cloudflare_create_access_policy\n  - cloudflare_create_dns_record\n  - cloudflare_create_firewall_rule\n  - cloudflare_create_worker_route\n  - cloudflare_delete_account_member\n  - cloudflare_delete_dns_record\n  - cloudflare_delete_firewall_rule\n  - cloudflare_get_account_details\n  - cloudflare_get_bot_management_settings\n  - cloudflare_get_cache_analytics\n  - cloudflare_get_cache_settings\n  - cloudflare_get_ddos_protection_settings\n  - cloudflare_get_dns_record\n  - cloudflare_get_dns_settings\n  - cloudflare_get_dnssec_status\n  - cloudflare_get_http_analytics_report\n  - cloudflare_get_http_config\n  - cloudflare_get_network_settings\n  - cloudflare_get_performance_analytics\n  - cloudflare_get_security_analytics\n  - cloudflare_get_security_settings\n  - cloudflare_get_speed_settings\n  - cloudflare_get_ssl_verification\n  - cloudflare_get_top_analytics\n  - cloudflare_get_zone\n  - cloudflare_get_zone_analytics\n  - cloudflare_get_zone_settings\n  - cloudflare_invite_account_member\n  - cloudflare_list_access_applications\n  - cloudflare_list_account_members\n  - cloudflare_list_accounts\n  - cloudflare_list_advanced_services\n  - cloudflare_list_audit_logs\n  - cloudflare_list_custom_hostnames\n  - cloudflare_list_dns_analytics_report\n  - cloudflare_list_dns_record_scan\n  - cloudflare_list_dns_records\n  - cloudflare_list_firewall_events\n  - cloudflare_list_firewall_rules\n  - cloudflare_list_managed_transforms\n  - cloudflare_list_page_rules\n  - cloudflare_list_pages_projects\n  - cloudflare_list_r2_buckets\n  - cloudflare_list_waf_rulesets\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

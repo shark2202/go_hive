@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23486,
+  "runtime_ms": 15,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== webhook activate path (Go) ===\ninternal/server/routes_session_triggers.go:322:\t\tcase \"webhook\":\ninternal/server/routes_session_triggers.go:488:\tcase \"webhook\":\ninternal/server/trigger_runtime.go:308:\t\tif triggerID == \"\" || (triggerType != \"timer\" && triggerType != \"webhook\") {\ninternal/server/trigger_runtime.go:368:\t\tcase \"webhook\":\ninternal/server/trigger_runtime.go:717:\ttriggerEvent := agentloop.NewTriggerEvent(\"webhook\", triggerID)\ninternal/server/trigger_runtime.go:730:\tEmitTriggerFired(session, triggerID, \"webhook\")\ninternal/server/queen_lifecycle_triggers.go:84:\tif tType == \"webhook\" {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 30599,
+  "runtime_ms": 103,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== trigger_fired 事件总数与最近两条 ===\n10\nseq-fired: None | at: None\nseq-fired: 2 | at: 1795613151693\n\n=== 8090 是否还在听 ===\nhive    18512  mac   21u  IPv4 0xb155937abf246cc2      0t0  TCP 127.0.0.1:8090 (LISTEN)\n\n=== 有没有新的 webhook_received 事件 ===\n2\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

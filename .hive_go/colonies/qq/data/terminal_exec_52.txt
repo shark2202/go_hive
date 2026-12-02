@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42750,
+  "runtime_ms": 428,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== call sites ===\n./internal/server/queen_phase_state.go:335:// AttachSessionPhaseState resolves a session's phase, stamps it into\n./internal/server/queen_phase_state.go:338:func AttachSessionPhaseState(session *Session, initial *string, sessionDir string) *QueenPhaseState {\n./internal/server/queen_phase_state.go:361:func ApplyQueenPhase(session *Session, phase string) bool {\n./internal/cli/loader_session_resume.go:240:\t\thiveserver.ApplyQueenPhase(existing, *initialPhase)\n./internal/cli/loader_preloaded_session.go:72:\thiveserver.AttachSessionPhaseState(record, nil, sessionDir)\n./internal/cli/loader.go:532:\tphaseState := hiveserver.AttachSessionPhaseState(record, params.InitialPhase, sessionDir)\n./internal/cli/loader.go:795:\thiveserver.ApplyQueenPhase(session, hiveserver.QueenPhaseColony)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

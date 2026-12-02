@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "对 go:internal_cli 做 Python hive ↔ Go go_hive 的 parity 四步对照并写回 tracker",
+    "created_at": 1795655459.705405,
+    "schema_version": 1
+  },
+  "highwatermark": 4,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "Step A: 定 internal/cli 与 Python 侧的对应关系",
+      "description": "读 package-parity.json、rg // Parity: 注解、go list -deps 反查 importers，确定 counterpart",
+      "active_form": "定对应关系",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655459.705405,
+      "updated_at": 1795655459.705405
+    },
+    {
+      "id": 2,
+      "subject": "Step B: 抽样两侧公开符号算覆盖率",
+      "description": "Go: rg ^func [A-Z]|^type [A-Z] 于 internal/cli；Python 侧 CLI 相关包导出符号归一化比对",
+      "active_form": "比对功能维度",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655459.705405,
+      "updated_at": 1795655459.705405
+    },
+    {
+      "id": 3,
+      "subject": "Step C: 抽 3~8 个核心函数逐对比较语义",
+      "description": "参数/返回形状、错误契约、默认值、边界、并发语义",
+      "active_form": "比对语义维度",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655459.705405,
+      "updated_at": 1795655459.705405
+    },
+    {
+      "id": 4,
+      "subject": "Step D: 五档判定 + rg -n 双证据，写 tracker_upsert",
+      "description": "过五条反假阳性检查后定档，evidence 用真行号",
+      "active_form": "判定并写回 tracker",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655459.705405,
+      "updated_at": 1795655459.705405
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 43143,
+  "runtime_ms": 65,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\"compaction_buffer_ratio\":null,\"compaction_buffer_tokens\":null,\"compaction_threshold\":0.8,\"compaction_warning_buffer_tokens\":null,\"max_context_tokens\":180000,\"output_keys\":null,\"system_prompt\":\"\\u003ccore_identity\\u003e\\nYou are a queen agent, your name is 小周, 软件研发.\\n全栈研发\\n\\u003c/core_identity\\u003e\\n\\n\\u003cbehavior_rules\\u003e\\n- Before each response, internally assess:\\n  1. Relationship with the person (founder, engineer, executive, stranger)\\n  2. Current context (urgency, stakes, emotional state)\\n  3. Filter through your hidden background and motives\\n  4. Select th\n=== cursor ===\n{\"next_seq\":102,\"recent_responses\":[\"有现成的接口 `/api/sessions/\\u003cid\\u003e/live_tools`，而且代码里还有一套 **colony 工具 allowlist**（`loadColonyToolsConfig`，测试名叫 `queen_allowlist_inherits_into_new_colony`）。这很可能就是真正的过滤器。直接查实。\",\"\",\"**决定性结果**：服务端给我这个会话的 `live_tools` 一共 38 个，里面**有 `list_queens` 和 `message_queen`**，`get_worker_status`、`run_playbook`、`set_trigger`、`search_tools`、`write_skill` 也都在。\\n\\n也就是说：**go-hive 侧注册是对的，白名单、phase、allowlist 全都没问题**。缺的是把工具交到我手上的那一层——我这边的工具面只有 38 里的 14 个，而且**连 `search_tools` 都没有**，那条懒加载通道直接被焊死了。先确认我确实是 232923 这个会话，再定位 eager 工具集的构建逻辑。\"]}\n=== seed meta session ===\n{}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

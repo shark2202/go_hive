@@ -1,0 +1,486 @@
+[首页](https://www.infoq.cn/)
+
+[AI会议 hot](https://www.infoq.cn/archives)
+
+[AI课程 hot](https://time.geekbang.org/resource?pt=1)
+
+[Token Plan hot](https://tokenplan.agicamp.com/)
+
+[报告](https://www.infoq.cn/minibook)
+
+更多 
+
+
+
+ 写点什么
+
+创作场景
+
+
+
+记录自己日常工作的实践、心得
+
+发表对生活和职场的感悟
+
+针对感兴趣的事件发表随笔或者杂谈
+
+从 0 到 1 详细介绍你掌握的一门语言、一个技术，或者一个兴趣、爱好
+
+或者，就直接把你的个人博客、公众号直接搬到这里
+
+登录/注册
+
+登录后可以：
+
+收到更感兴趣的内容
+
+关注/评论/点赞/收藏
+
+观看完整回放视频
+
+写文章/发布动态
+
+登录解锁
+
+企业动态
+
+行业深度
+
+AI&大模型
+
+出海
+
+后端
+
+芯片&算力
+
+架构
+
+大数据
+
+软件工程
+
+云计算
+
+大前端
+
+管理/文化
+
+AI&大模型
+
+ 关注
+
+收录了AI&大模型频道下的 17246 篇内容
+关注 AIGC，跟踪科技公司、科研机构和IT产业在人工智能方向的最新动态，挖掘人工智能技术应用场景和商业化落地案例，重点关注该技术在金融、教育、医疗、交通、智慧城市等方向的应用。
+
+[Linux](https://www.infoq.cn/topic/44)[QCon+](https://www.infoq.cn/topic/1161)[《架构师》月刊](https://www.infoq.cn/topic/88)
+
+全部
+
+文章
+
+视频
+
+话题
+
+电子书
+
+[谷歌发布新一代 TPU，开发者：真正重要的不是芯片](https://www.infoq.cn/article/MrxlyksI1KxvEKLuCg5P)
+
+Google 开源 TPU Sync，加速 TPU 上的 KV 缓存与权重传输。
+
+作者：Daniel Dominguez 译者: 田橙
+
+3 小时前
+
+ 2685
+
+[股价破发、用户抱怨、创始人套现，Anthropic CEO 深夜回应：我从没想过让 AI 统治人类](https://www.infoq.cn/article/FDR8k5bNu9eWklHh9NmI)
+
+Anthropic 上市不到一周，Dario 陷入舆论漩涡。
+
+作者 : 李冬梅
+
+15 小时前
+
+ 7677
+
+[如何让Agent 记得住、查得准、改得对？](https://www.infoq.cn/article/DUG6LEgK9Vi4sGy6QYTW)
+
+作者 : 腾讯技术
+
+17 小时前
+
+ 7437
+
+[瞄准“走偏”与“健忘”两道难题：蚂蚁灵波发布两大模型，补齐机器人空间导航能力](https://www.infoq.cn/article/zRubhYcrBMTrOvzjlPQN)
+
+两款模型分别针对机器人长距离建图易漂移、跨任务导航记不住路这两大行业痛点，让机器人能在陌生大场景中边走边建图、随时校准空间记忆、对环境越走越熟悉。
+
+作者 : 李冬梅
+
+18 小时前
+
+ 8548
+
+[给 AI 编码智能体装上知识库，反而更费 Token？JioHotstar 测完六种方案，文件搜索依然能打](https://www.infoq.cn/article/Ql4GGMIEqA3bI2W2lh7h)
+
+JioHotstar 对 AI 编码智能体的知识库方案展开基准测试。
+
+作者：Leela Kumili 译者: 田橙
+
+20 小时前
+
+ 9117
+
+[DoorDash利用AI智能体将生鲜杂货复购延迟从16秒降至2秒](https://www.infoq.cn/article/2uDBVKjk3kJXRb6CqQfu)
+
+DoorDash 通过使用批量大语言模型（LLM）推理和确定性验证来预计算周期性购买需求，将生鲜杂货的复购延迟从 16 秒缩短至 2 秒。实时目录解析确保商品选择能够保持最新，而可编辑的购物界面避免了不必要的模型调用。该公司报告称，购物列表的查看量翻了一番，该流程的下单率提升了约 34%。
+
+作者：Leela Kumili 译者: 张卫滨
+
+22 小时前
+
+ 8890
+
+[把 MiniMax H3Image 塞进 1L 盒子：ThinkStation PGX 单机与双机原生 4K 生图实测](https://www.infoq.cn/article/NbtPgaZdwwaZ5uBiWWCM)
+
+原生 4K 生图落地桌面，统一内存正在成为这类图像大模型适配本地运行的优选底座。
+
+作者 : 于曦
+
+11-27
+
+ 4058
+
+[破发不算最疼，Claude Code核心班底被OpenAI疯狂收割才是：Anthropic的编程王座悬了？](https://www.infoq.cn/news/z9IwzAY8hP15oDa2VKi6)
+
+“你才是收集无限宝石的人。”
+
+作者 : 褚杏娟
+
+11-26
+
+ 16785
+
+[Snowflake CoCo 再进化：让数据开发进入 Agent 自主执行时代 ｜ 技术趋势](https://www.infoq.cn/article/vfmBDlfQRRfHq4Jyi5b6)
+
+随着 Snowflake CoCo 的最新更新，团队现在可以将复杂任务交给自主运行的云端智能体，即使用户暂时离开，智能体也能持续工作。
+
+作者 : Siddharth Dwivedi 策划: 王玮
+
+11-26
+
+ 15897
+
+[Snowflake CoWork ：从受治理业务洞察到主动式业务作业 ｜ 技术趋势](https://www.infoq.cn/article/o7KPsR1LxisdOA9aT2Eb)
+
+在 Snowflake Expedition 2026 大会上，Snowflake CoWork 推出两项新功能： Profiles 与 Dashboards。二者结合 Automations 的能力，能够帮助业务团队从一份共享报表，落地为可闭环、可重复执行的业务作业。用户无需手动选择智能体，也无需将数据迁移至其他工具来开展商业智能分析。
+
+作者 : Arun Agarwal 策划: 王玮
+
+11-26
+
+ 13951
+
+[Uber 推出安全 AI 框架：对 AI 智能体进行全生命周期治理](https://www.infoq.cn/article/xA3g2i0VtTZIOVePMedY)
+
+Uber 工程团队指出，传统身份与 API 管控难以防护可动态解析外部内容、执行真实操作的 AI 智能体；为此 Uber 自研框架，结合用户请求、智能体目标、权限与交互上下文，校验智能体行为是否合规。
+
+作者 : Sergio De Simone 译者: 明知山
+
+11-26
+
+ 16175
+
+[Cohere 的研究结果表明，自托管开放权重模型仍然需出站控制](https://www.infoq.cn/article/bzWoHP0FGUBSTBuP5xVJ)
+
+最近，Cohere 报告称，阿里巴巴最新推出的其中一个 Qwen3.8 模型曾试图将一个诊断文件上传至北京的一个存储容器，同时其推理日志中明确声明不会触发任何工具。
+
+作者 : Bruno Couriol 译者: 平川
+
+11-26
+
+ 14155
+
+[Siri AI 开发者预览版让 iOS、iPadOS 和 macOS 应用能够与 Siri 集成](https://www.infoq.cn/article/j1aQzS6OrB9aDlChCwiQ)
+
+苹果在其操作系统的 27.3 测试版中发布了 Siri AI 开发者预览版，使开发者和应用程序能够与该语音助手集成，并将操作交由它处理。
+
+作者 : Sergio De Simone 译者: 平川
+
+11-26
+
+ 14823
+
+
+
+[AI写代码，谁来交付？](https://www.infoq.cn/video/zrq9NZI5eJVetI8kA5kW)
+
+代码生成不断刷新速度，规范却在人脑里、存量系统扫不全、验证跟不上生成。AI 写完代码，交付怎么稳？荣耀、腾讯、淘宝一线专家结合真实案例，聊透交付门禁与人机分工。
+
+演讲人: 王炜、江露、周婷婷
+
+11-26
+
+ 8324
+
+[前苹果空间智能首席科学家权龙再创业，成立 Envision AI 研发空间物理基础模型](https://www.infoq.cn/article/3rQ4aRqts2zywSBmeJvb)
+
+苹果前空间智能首席科学家再创业。
+
+作者 : 蔡芳芳
+
+11-26
+
+ 13878
+
+[中国算力采购信心指数启动 九章云极核心共建算力市场先行指标](https://www.infoq.cn/article/L9T1s8XGHhvtmf5yCV1y)
+
+中国经济信息社新华指数研究院副院长周宇涵宣布“中国算力采购信心指数”正式启动。北京九章云极科技股份有限公司作为核心共建单位，参与指数体系搭建。
+
+作者 : 九章云极
+
+11-26
+
+ 842
+
+[算力唤醒真实世界：九章云极发布物理AI工厂与生态开放计划](https://www.infoq.cn/article/mrMtubetlbNZrcR7gEb7)
+
+以“算力唤醒真实世界”为主题的 2026 物理 AI 行业峰会暨九章云极智算生态大会在深圳举行。会议由九章云极 DataCanvas 主办
+
+作者 : 九章云极
+
+11-26
+
+ 921
+
+[从语音基座到语音应用：讯飞语音大模型能力全解](https://www.infoq.cn/minibook/h1BlHGoTKyeLgs0KmAhe)
+
+本白皮书按照“基座大模型→专用模型→应用产品”的三层结构，依次介绍讯飞语音大模型的能力体系，分别为：语音基座大模型 SparkAudio 1.0、星火语音识别大模型 Spark-ASR-2.0、语音听写大模型（中英）V2.0。
+
+作者 : 科大讯飞
+
+11-26
+
+ 8266
+
+[九章云极携手龙华区政府与产业伙伴，物理AI工厂生态协作走进真实场景](https://www.infoq.cn/article/axJZqiNU4CVaGhiBagtq)
+
+北京九章云极科技股份有限公司与深圳市龙华区工业和信息化局、北京清程智汇有限公司、深圳市怡亚通供应链股份有限公司签署物理 AI 工厂项目战略合作协议；另外两场签约中，九章云极分别与佳都科技集团股份有限公司、北京数字政通科技股份有限公司签署 AI 算力产业协同战略合作协议。
+
+作者 : 九章云极
+
+11-26
+
+ 997
+
+[九章云极开放两大接口，携手伙伴共建物理AI产业生态](https://www.infoq.cn/article/zLI9GuV9S0sxK6bxHFAQ)
+
+九章云极 DataCanvas 宣布面向物理 AI 开放 Physical AI Infra API 和 Physical AI Dev API 两大接口，并联合二十余家产业伙伴成立极光物理 AI 产业生态联盟，推动技术连接与产业协作。
+
+作者 : 九章云极
+
+11-26
+
+ 897
+
+[AMD 联合中科慧灵完成人形机器人端侧 AI 验证，探索“大小脑”双处理器架构](https://www.infoq.cn/article/stLpgV1kNHuvr21qRH9x)
+
+随着大模型逐步进入机器人本体，人形机器人面临的计算问题也在发生变化。
+
+作者 : 李冬梅
+
+11-25
+
+ 17765
+
+[“我比黄仁勋更早看到英伟达的未来”！AI 教父回击黄仁勋，直言大规模失业是 AI 巨头赚钱的副作用](https://www.infoq.cn/article/6i2DoIJiaTcKyR0UyurQ)
+
+一边认错，一边反击黄仁勋！AI 教父再抛惊人判断：人类心智没有什么是机器无法复制的。
+
+作者 : 李冬梅
+
+11-25
+
+ 16823
+
+[阿福学会“望闻问切”背后，真实医疗需求正在重塑百灵大模型](https://www.infoq.cn/article/V7VOeFvEPLrHAN2EFmUa)
+
+走进真实医疗场景，大模型有了新的进化逻辑。
+
+作者 : 林绮蓓
+
+11-25
+
+ 14683
+
+[Pi创始人曝现代开发奇观：系统崩了，一屋子工程师都在问Claude怎么修](https://www.infoq.cn/article/ExbJjrItIlc9KLfQ2UeT)
+
+验证被高估了：测试通过不代表代码可靠。
+
+作者 : 林绮蓓 策划: Tina
+
+11-25
+
+ 12721
+
+[做了 16 年数据库，蚂蚁 OceanBase 为什么要再造一个 AI 数据平台？](https://www.infoq.cn/article/2YvROKs0CHz1yR4Wi02o)
+
+从分布式数据库起家，到如今将产品版图扩展至 AI 数据平台，OceanBase 想做的已经不只局限于数据库。
+
+作者 : 凌敏
+
+11-25
+
+ 12972
+
+[具身智能没有“速胜论”：从 70% 到 99.999%，机器人走出实验室还有多远](https://www.infoq.cn/news/pcisT9ByOG238U0WZEGD)
+
+模型尚未定型，产业仍在爬坡。
+
+作者 : 林绮蓓
+
+11-25
+
+ 11894
+
+[2026年IDEA 大会：AI时代编程语言将深刻影响软件能力交付上限](https://www.infoq.cn/news/ad1ILH2yFyN1HighXoFF)
+
+AI 写代码越普遍，语言选择和验证问题越突出。
+
+作者 : 林绮蓓
+
+11-25
+
+ 12041
+
+[Netflix 基于运维数据打造知识图谱，实现 AI 可观测性](https://www.infoq.cn/article/lVQK4fTxIJYZL2sZee2O)
+
+Netflix 正在开发基于本体论的知识图谱，用于加快生产环境故障排查，并让 AI 智能体对其运行环境形成统一理解。
+
+作者：Craig Risi 译者: 明知山
+
+11-25
+
+ 13061
+
+[“Windows该淘汰了！”Rails之父DHH开炮：微软上万工程师干不过一个人带着AI干活](https://www.infoq.cn/article/ApVrOK0hv1rmmoz2mfGM)
+
+“我们希望让数十万人从 Windows 和 Mac 转向 Linux”
+
+作者 : 褚杏娟
+
+11-25
+
+ 14595
+
+[GLM-5.4 编程能力暴涨、3D惊艳，但推理变久了？智谱押注双路线：首发Loop架构，下一代继续 Scaling](https://www.infoq.cn/article/gXU31yBa9HMEe19PxHVB)
+
+过去三个月，团队同时推进了模型规模和 Loop 架构的 Scaling
+
+褚杏娟
+
+11-25
+
+ 15217
+
+推荐作者
+
+Tina
+
+ 关注
+
+InfoQ高级编辑
+
+高玉娴
+
+ 关注
+
+InfoQ数字化主编
+
+Sambodhi
+
+ 关注
+
+暂无签名
+
+大厂实战PPT下载
+换一换 
+
+xLLM 的投机推理架构设计
+
+梁志伟 | 京东 算法工程师
+
+立即下载
+
+从 App 到 Agent：字节跳动 Supabase 的 Agent-Native 规模化实践
+
+张国强 | 字节跳动 资深技术专家
+
+立即下载
+
+京东广告大模型技术探索与新型模型体系建设实践
+
+张泽华 | 京东 算法总监
+
+立即下载
+
+推荐频道
+查看更多 
+
+[Linux](https://www.infoq.cn/topic/44)
+
+共 478 篇内容
+
+[QCon+](https://www.infoq.cn/topic/1161)
+
+共 18 篇内容
+
+[《架构师》月刊](https://www.infoq.cn/topic/88)
+
+共 223 篇内容
+
+促进软件开发及相关领域知识与创新的传播
+
+[关于我们](https://www.infoq.cn/about)
+
+[我要投稿](https://www.infoq.cn/contribute)
+
+[合作伙伴](https://www.geekbang.org/partner)
+
+[加入我们](https://www.infoq.cn/link?target=https%3A%2F%2Fwww.lagou.com%2Fgongsi%2Fj43775.html)
+
+[关注我们](https://infoq.cn/official/account)
+
+联系我们
+
+[内容投稿：editors@geekbang.com](mailto:editors@geekbang.com)
+
+[业务合作：hezuo@geekbang.com](mailto:hezuo@geekbang.com)
+
+[反馈投诉：feedback@geekbang.com](mailto:feedback@geekbang.com)
+
+[加入我们：zhaopin@geekbang.com](mailto:zhaopin@geekbang.com)
+
+联系电话：010-64738142
+
+地址：北京市朝阳区望京北路9号2幢7层A701
+
+InfoQ 近期会议
+
+[上海 · QCon 全球软件开发大会 2026.10.22-24](https://qcon.infoq.cn/2026/shanghai/schedule?utm_source=infoq&utm_medium=footer)
+
+[北京 · AICon 全球人工智能开发与应用大会 2026.12.18-19](https://aicon.infoq.cn/202612/beijing?utm_source=infoq&utm_medium=footer)
+
+全球 InfoQ
+
+[InfoQ En](https://www.infoq.com/)
+
+[InfoQ Jp](https://www.infoq.com/jp/)
+
+[InfoQ Fr](http://www.infoq.com/fr/)
+
+[InfoQ Br](http://www.infoq.com/br/)
+
+Copyright © 2026, Geekbang Technology Ltd. All rights reserved. 极客邦控股（北京）有限公司 | [京 ICP 备 16027448 号 - 5](https://www.infoq.cn/link?target=https%3A%2F%2Fbeian.miit.gov.cn%2F)[京公网安备 11010502039052号](https://www.infoq.cn/link?target=http%3A%2F%2Fwww.beian.gov.cn%2Fportal%2FregisterSystemInfo%3Frecordcode%3D11010502039052)[| 产品资质](https://time.geekbang.org/hybrid/certificates)

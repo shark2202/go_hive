@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 14963,
+  "runtime_ms": 15,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "            logger.warning(f\"end_run called but no run for execution {execution_id}\")\n            return\n\n        status = RunStatus.COMPLETED if success else RunStatus.FAILED\n        run.output_data = output_data or {}\n        run.complete(status, narrative)\n\n        # Save to storage asynchronously\n        asyncio.create_task(self._save_run(execution_id, run))\n\n        logger.debug(f\"Ended run {run.id} for execution {execution_id}: {status.value}\")\n\n    async def _save_run(self, execution_id: str, run: Run) -> None:\n        \"\"\"Save run to storage and clean up.\"\"\"\n        try:\n            await self._storage.save_run(run)\n        except Exception as e:\n            logger.error(f\"Failed to save run {run.id}: {e}\")\n        finally:\n            # Clean up\n            self._runs.pop(execution_id, None)\n            self._run_locks.pop(execution_id, None)\n            self._current_nodes.pop(execution_id, None)\n\n    def set_node(self, execution_id: str, node_id: str) -> None:\n        \"\"\"Set the current node context for an execution.\"\"\"\n=== Run 类型来源 ===\n17:from framework.schemas.run import Run, RunStatus\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

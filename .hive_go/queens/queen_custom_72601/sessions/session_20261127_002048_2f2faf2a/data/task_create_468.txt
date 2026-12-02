@@ -1,0 +1,65 @@
+{
+  "message": "Created 4 task(s): #22-#25. Mark #22 in_progress before starting it.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task_ids": [
+    22,
+    23,
+    24,
+    25
+  ],
+  "tasks": [
+    {
+      "active_form": "画架构图",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795714669.576436,
+      "description": "",
+      "id": 22,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "画架构图：24 包五层分层 + 依赖走向 + 进程/端口边界",
+      "updated_at": 1795714669.576436
+    },
+    {
+      "active_form": "画生命周期图",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795714669.576436,
+      "description": "",
+      "id": 23,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "画生命周期图：agent_loop 主循环 + ParkReason 状态机 + Session/Worker/Task 状态",
+      "updated_at": 1795714669.576436
+    },
+    {
+      "active_form": "画交互序列图",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795714669.576436,
+      "description": "",
+      "id": 24,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "画序列图：一条用户消息从 HTTP 到 SSE 回流的完整时序，含凭据刷新支线",
+      "updated_at": 1795714669.576436
+    },
+    {
+      "active_form": "验证渲染并交付",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795714669.576436,
+      "description": "",
+      "id": 25,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "浏览器实开三张 HTML 核对排版无重叠，然后 attach",
+      "updated_at": 1795714669.576436
+    }
+  ]
+}

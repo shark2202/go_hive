@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 88031,
+  "runtime_ms": 7,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== ratelimit call sites ===\ninternal/llm/transport.go:45:\tprovider.Gate = ratelimit.AcquireLLMRequest\ninternal/server/config_meta.go:83:\t\t\"limits\": ratelimit.GetAllLimitsWithOverrides(rateLimitsSection(HiveConfig(home))),\ninternal/server/config_meta.go:126:\t\tif !ratelimit.LimitEntryExists(platform, action) {\ninternal/server/config_meta.go:129:\t\tval, ok := ratelimit.CoerceInt(value)\ninternal/server/config_meta.go:136:\t\tif ceiling, hasCeiling := ratelimit.LimitCeiling(platform, action, window); hasCeiling && val > ceiling {\ninternal/server/config_meta.go:160:\t\t\"limits\": ratelimit.GetAllLimitsWithOverrides(rateLimitsSection(HiveConfig(home))),\ninternal/server/llm_config.go:484:\t\t\tvalue, ok := ratelimit.CoerceInt(body[\"max_tokens\"])\ninternal/server/llm_config.go:492:\t\t\tvalue, ok := ratelimit.CoerceInt(body[\"max_context_tokens\"])\ninternal/agentloop/tool_rate_limit.go:23:var defaultToolCallGate = ratelimit.AcquireToolCall\ninternal/agentloop/tool_rate_limit.go:41:\t\tvar limitErr *ratelimit.CallLimitError\n\n=== agentloop/tool_rate_limit.go head ===\npackage agentloop\n\n// Tool-call pacing.\n//\n// rate_limits.tools.* in hive.config.json configures a request budget for tool\n// executions. The loop consults its gate before each call reaches the\n// executor; a rejection becomes a retryable tool result instead of running the\n// tool and hoping the upstream tolerates it. Unconfigured means unlimited: the\n// installed gate is a no-op until a bucket exists, and LoopConfig.ToolCallGate\n// can be set to a no-op by tests that do not want the process-wide limiter.\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\n\t\"github.com/shark2202/go_hive/go-hive/internal/ratelimit\"\n)\n\n// defaultToolCallGate is what NewAgentLoop installs when LoopConfig leaves the\n// gate nil. A variable so tests can observe/replace it without touching the\n// per-loop config.\nvar defaultToolCallGate = ratelimit.AcquireToolCall\n\nconst toolRateLimitedMessage = \"[Not executed — the %s tool-call rate limit rejected this call: %s \" +\n\t\"This is not a tool failure and the call did not run; retry it once the limit clears.]\"\n\n// paceToolCall applies the configured tool limit. blocked is true when the\n// call must be replaced by the returned retryable result.\n//\n// Parity-exempt: Go-only execution of the rate_limits section; upstream has no\n// tool-call pacing stage.\nfunc (l *AgentLoop) paceToolCall(ctx context.Context, toolName string) (ToolResult, bool) {\n\tgate := l.Config.ToolCallGate\n\tif gate == nil {\n\t\treturn ToolResult{}, false\n\t}\n\tif err := gate(ctx, toolName); err != nil {\n\t\tl.bumpBy(\"tool_rate_limited\", 1)\n\t\tdetail := err.Error()\n\t\tvar limitErr *ratelimit.CallLimitError\n\t\tif errors.As(err, &limitErr) {\n\t\t\tdetail = fmt.Sprintf(\"%s (retry in %.1fs)\", limitErr.Key, limitErr.RetryAfterSeconds())\n\t\t}\n\t\treturn ToolResult{\n\t\t\tContent: fmt.Sprintf(toolRateLimitedMessage, toolName, detail),\n\t\t\tIsError: true,\n\t\t}, true\n\t}\n\treturn ToolResult{}, false\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

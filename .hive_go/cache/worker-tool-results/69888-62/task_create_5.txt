@@ -1,0 +1,65 @@
+{
+  "message": "Created 4 task(s): #1-#4. Mark #1 in_progress before starting it.",
+  "session_id": "worker_58",
+  "success": true,
+  "task_ids": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "tasks": [
+    {
+      "active_form": "Confirming Python counterpart",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655898.221899,
+      "description": "",
+      "id": 1,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Confirm Python counterpart exists and read bundle",
+      "updated_at": 1795655898.221899
+    },
+    {
+      "active_form": "Verifying claims with rg -n",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655898.221899,
+      "description": "",
+      "id": 2,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Pick 3-5 consequential claims and verify with rg -n on both sides",
+      "updated_at": 1795655898.221899
+    },
+    {
+      "active_form": "Running anti-false-positive checks",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655898.221899,
+      "description": "",
+      "id": 3,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Run 5 anti-false-positive checks",
+      "updated_at": 1795655898.221899
+    },
+    {
+      "active_form": "Writing tracker row and reporting",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655898.221899,
+      "description": "",
+      "id": 4,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Write tracker_upsert row to analysis_units and report",
+      "updated_at": 1795655898.221899
+    }
+  ]
+}

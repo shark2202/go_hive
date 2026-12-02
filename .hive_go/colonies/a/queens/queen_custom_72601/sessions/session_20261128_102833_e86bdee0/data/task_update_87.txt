@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #9 updated. Fields changed: status. All tasks complete (goal: 把每 10 分钟的巡检从\"跑脚本抓取\"改成\"agent 用 tools 自主检索资讯\"，脚本只留去重记账). Wrap up: report results to the user and stop. If the user follows up with work that doesn't fit this goal, treat it as a pivot, not a continuation.",
+  "session_id": "session_20261128_102833_e86bdee0",
+  "success": true,
+  "task": {
+    "active_form": "实跑一轮 agent 驱动的巡检",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795834742.122091,
+    "description": "按新任务描述完整跑一轮，产出真实的条目清单，验证链路",
+    "id": 9,
+    "metadata": {},
+    "owner": "queen",
+    "status": "completed",
+    "subject": "实跑一轮 agent 驱动的巡检",
+    "updated_at": 1795834880.9314182
+  },
+  "task_id": 9
+}

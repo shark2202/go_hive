@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 38086,
+  "runtime_ms": 7,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "    def _configure(self, conf: ClientConfig) -> None:\n        self._reconnect_count = conf.ReconnectCount\n        self._reconnect_interval = conf.ReconnectInterval\n        self._reconnect_nonce = conf.ReconnectNonce\n        self._ping_interval = conf.PingInterval\n\n    def _fmt_log(self, fmt: str, *args) -> str:\n        log = fmt.format(*args)\n        if self._conn_id != \"\":\n            log += f' [conn_id={self._conn_id}]'\n\n        return log\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "medium",
+    "evidence_strength": "C",
+    "top_gap": "No rg cross-check of the brief's no-parity-link gap candidate symbols, and no confirmation of where the Python 'brevo_tool/calendly_tool/...' sources named in each Action's Source field actually live (or existed) — a Python counterpart elsewhere in the tree would move this unit to the five-tier scale and could downgrade 合理新增 toward 部分一致.",
+    "unit_id": "go:internal_tools_integrations_schedchat",
+    "verdict": "合理新增"
+  },
+  "duration_seconds": 28.599143625,
+  "error": null,
+  "status": "partial",
+  "summary": "Scope owned: read-only parity audit of Go package internal/tools/integrations/schedchat (unit go:internal_tools_integrations_schedchat) under the go-py-package-parity skill. Brief shows 9 production files / 2425 LOC, importer_count=1 (internal/tools/integrations), and zero `// Parity:` annotations pointing into this package, so I took the Go-only verdict scale (合理新增/可疑/应删). I confirmed via directory listing that Python core/framework/tools contains only browser/harness/playbook/tracker/worker_monitoring/queen_lifecycle tool modules and no brevo/calcom/calendly/discord/mattermost integration package, i.e. no Python counterpart package exists at that path. The package itself is the Go reimplementation of five scheduling/chat tool surfaces (brevoTool brevo.go:17, calcomTool calcom.go:15, calendlyTool calendly.go:15, discord.go, mattermost.go) whose Action `Source` fields still name Python files (brevo.go:24 'brevo_tool/brevo_tool.py'), plus a Go-side shared HTTP/JSON layer (common.go:28 baseURL, common.go:477-483 accessors) and a registration surface (register.go, kit.go); digest_test.go:3-6,25 records this as the int-p2-schedchat wholesale directory move at base 63d64352 gated on a byte-identical published catalog digest. Verdict 合理新增, confidence medium, evidence_strength C — my iteration budget ran out before I could run the planned batch `rg` over the brief's no-parity-link gap candidates, so I did not verify whether any individual symbol (e.g. brevoListIDs:141, calcomUpdateSchedule:261) is a genuine whole-repo-missing gap, did not confirm the single importer with `go list`, and did not diff per-Action request shapes against any Python original. Row written to analysis_units with status='done' and all unverified items listed in notes. Read-only: neither repo was modified.",
+  "tokens_used": 71610,
+  "tool_calls_used": 6,
+  "worker_id": "worker_147"
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 70971,
+  "runtime_ms": 14,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "package cli\n\n// Colony-host assembly: the live colony runtime a session holds, its overseer\n// and the model slots that back it. Split out of loader.go (which carries a\n// frozen size budget) when the worker_llm / queen_llm slots were wired.\n//\n// Parity: framework/host/colony_runtime.py (ColonyRuntime.start_overseer),\n// framework/server/session_manager.py::SessionManager.build_worker_llm\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"os\"\n\t\"strings\"\n\n\t\"github.com/shark2202/go_hive/go-hive/internal/agentloop\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/agents\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/hivehome\"\n\tcolonyhost \"github.com/shark2202/go_hive/go-hive/internal/host\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/queen\"\n\thiveserver \"github.com/shark2202/go_hive/go-hive/internal/server\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/tools/builtin\"\n)\n\n// buildColonyHost constructs and starts the live colony runtime a\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

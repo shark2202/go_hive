@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 52845,
+  "runtime_ms": 63,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\n \"colony_id\": \"qq\",\n \"created_at\": 1795534163.560601,\n \"name\": \"qq\",\n \"queen_name\": \"queen_custom_72601\",\n \"queen_session_id\": \"session_20261124_232923_d74c6e44\",\n \"source_session_id\": \"session_20261124_231551_257da967\",\n \"updated_at\": \"2026-11-24T15:29:23.560601+00:00\",\n \"workers\": {\n  \"worker\": {\n   \"spawned_at\": \"2026-11-24T15:29:23.560601+00:00\",\n   \"task\": \"Work on tasks for colony qq\"\n  }\n }\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

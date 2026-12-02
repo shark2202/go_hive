@@ -1,0 +1,33 @@
+{
+  "columns": [
+    "unit_id",
+    "status",
+    "verdict"
+  ],
+  "kind": "rows",
+  "rowcount": 4,
+  "rows": [
+    [
+      "go:internal_channels",
+      "pending",
+      null
+    ],
+    [
+      "go:internal_queenmail",
+      "pending",
+      null
+    ],
+    [
+      "go:internal_storage",
+      "pending",
+      null
+    ],
+    [
+      "go:internal_tools_integrations_cloudflare",
+      "pending",
+      null
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

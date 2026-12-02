@@ -344,6 +344,9 @@ func (r *Runner) defaultServe(args *parsedArgs) int {
 	// the `resources` rollup on /api/health. It starts sampling immediately so
 	// the first request has a real snapshot (upstream's monitor does the same).
 	resourceMonitor := resources.NewMonitor()
+	resourceMonitor.SetContextProvider(func() map[string]any {
+		return hiveserver.ResourceContext(manager)
+	})
 	resourceMonitor.Start(context.Background(), 0)
 	soulProbeAnswerFor := newSoulProbeAnswerFor(home, args.str("model"))
 

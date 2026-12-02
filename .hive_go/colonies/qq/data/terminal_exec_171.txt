@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 53116,
+  "runtime_ms": 530,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "./internal/server/chat_queen_static.go:27:\treturn queen.StaticPrompt(queen.StaticPromptOptions{\n./internal/server/chat_queen_static.go:29:\t\tBase:        queen.PhasePrompt(chatPhaseLabel(deps)),\n./internal/server/routes_queens_sessions.go:109:\treturn queen.StaticPrompt(queen.StaticPromptOptions{\n./internal/server/routes_queens_sessions.go:111:\t\tBase:        queen.PhasePrompt(chatPhaseLabel(deps)),\n./internal/queen/static_prompt.go:39:func IndependentPhasePrompt() string {\n./internal/queen/static_prompt.go:55:func ColonyPhasePrompt() string {\n./internal/queen/static_prompt.go:68:\t\treturn ColonyPhasePrompt()\n./internal/queen/static_prompt.go:70:\treturn IndependentPhasePrompt()\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

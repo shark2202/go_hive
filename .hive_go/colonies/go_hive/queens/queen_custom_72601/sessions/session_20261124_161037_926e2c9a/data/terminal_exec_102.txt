@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 29245,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "1:# Python Hive ↔ Go Hive 逐源码包一致性审计\n9:## 0. 结论摘要\n25:## 1. 总量与映射\n36:## 2. 逐包判定\n69:## 3. 实测一致证据（可放心）\n94:## 4. 差异清单\n96:### 4.1 P0（功能会坏 / 会挂死）\n113:### 4.2 P1（可观察语义偏差）\n162:### 4.3 P2（低影响 / 实现差异）\n172:## 5. 误报与已更正\n180:## 6. 未验证项\n191:## 7. 修复优先级\n193:### 已实施（2026-11-25，本次）\n228:## 8. 审计方法与限制\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

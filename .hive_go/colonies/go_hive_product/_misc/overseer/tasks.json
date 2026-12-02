@@ -1,0 +1,591 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告",
+    "created_at": 1795510889.808446,
+    "schema_version": 1
+  },
+  "highwatermark": 35,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "盘点代码面与工具链",
+      "description": "统计包/文件分布，确认 gosec/staticcheck/govulncheck 是否可用",
+      "active_form": "盘点代码面与工具链",
+      "owner": "queen",
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.0605388,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795510889.808447,
+      "updated_at": 1795516132.0605388
+    },
+    {
+      "id": 2,
+      "subject": "跑静态安全检查",
+      "description": "gosec + govulncheck + go vet，收集原始告警",
+      "active_form": "跑静态安全检查",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.065941,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795510889.808447,
+      "updated_at": 1795516132.065941
+    },
+    {
+      "id": 3,
+      "subject": "审查认证与输入边界",
+      "description": "审查 server/ 的路由鉴权、token 校验、CORS、path traversal、命令执行",
+      "active_form": "审查认证与输入边界",
+      "owner": "queen",
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.070094,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795510889.808447,
+      "updated_at": 1795516132.070094
+    },
+    {
+      "id": 4,
+      "subject": "审查密钥与凭据处理",
+      "description": "审查 credentials、logging、配置文件中的明文/权限/日志泄漏",
+      "active_form": "审查密钥与凭据处理",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.075596,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795510889.808447,
+      "updated_at": 1795516132.075607
+    },
+    {
+      "id": 5,
+      "subject": "审查并发与性能热点",
+      "description": "goroutine 泄漏、锁竞争、O(n^2)、无界缓冲、热路径分配",
+      "active_form": "审查并发与性能热点",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.082583,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795510889.808447,
+      "updated_at": 1795516132.0825841
+    },
+    {
+      "id": 6,
+      "subject": "汇总分级报告",
+      "description": "按 P0/P1/P2 分级，给文件:行号与修复方案",
+      "active_form": "汇总分级报告",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.087965,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795510889.808447,
+      "updated_at": 1795516132.087965
+    },
+    {
+      "id": 7,
+      "subject": "审计依赖面与已知 CVE",
+      "description": "go.mod/go.sum 版本盘点，人工比对已知漏洞",
+      "active_form": "审计依赖面与已知 CVE",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.093119,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795512760.8740659,
+      "updated_at": 1795516132.093119
+    },
+    {
+      "id": 8,
+      "subject": "审查技能/MCP 信任链",
+      "description": "skills/trust.go、installer.go、mcpregistry —— 第三方代码执行与信任模型",
+      "active_form": "审查技能/MCP 信任链",
+      "owner": "queen",
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.09833,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795512760.8740659,
+      "updated_at": 1795516132.09833
+    },
+    {
+      "id": 9,
+      "subject": "审查 LLM provider 响应解析",
+      "description": "工具调用参数解析、流式分帧、JSON 注入面",
+      "active_form": "审查 LLM provider 响应解析",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.104007,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795512760.8740659,
+      "updated_at": 1795516132.104008
+    },
+    {
+      "id": 10,
+      "subject": "全扫前端渲染注入面",
+      "description": "eval/new Function/危险属性/链接协议",
+      "active_form": "全扫前端渲染注入面",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.1096058,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795512760.8740659,
+      "updated_at": 1795516132.1096058
+    },
+    {
+      "id": 11,
+      "subject": "定稿 v2 报告",
+      "description": "新增章节并入报告，修正分级",
+      "active_form": "定稿 v2 报告",
+      "owner": "queen",
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.115666,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795512760.8740659,
+      "updated_at": 1795516132.1156669
+    },
+    {
+      "id": 12,
+      "subject": "退查全部 exec.Command 调用点",
+      "description": "25 处调用点逐个溯源，判定哪些可达自 HTTP 路由 + 输入是否可控",
+      "active_form": "退查全部 exec.Command 调用点",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.123903,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514182.987852,
+      "updated_at": 1795516132.123903
+    },
+    {
+      "id": 13,
+      "subject": "审查 skills 安装/升级路径",
+      "description": "git clone、信任确认、安装后是否自动执行",
+      "active_form": "审查 skills 安装/升级路径",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.129531,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514182.987852,
+      "updated_at": 1795516132.1295319
+    },
+    {
+      "id": 14,
+      "subject": "审查 channels 进程管理",
+      "description": "channels/process.go 及对应路由",
+      "active_form": "审查 channels 进程管理",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.136676,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514182.987852,
+      "updated_at": 1795516132.136676
+    },
+    {
+      "id": 15,
+      "subject": "重试 govulncheck",
+      "description": "尝试离线/代理方案",
+      "active_form": "重试 govulncheck",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.142452,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514182.987852,
+      "updated_at": 1795516132.142453
+    },
+    {
+      "id": 16,
+      "subject": "定稿 v3",
+      "description": "并入新发现，修正 P0 范围",
+      "active_form": "定稿 v3",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.148673,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514182.987852,
+      "updated_at": 1795516132.148674
+    },
+    {
+      "id": 17,
+      "subject": "读透现有 parity 台账（contracts/diff + 15 矩阵 + API_PARITY_REPORT）",
+      "description": "api-responses/diff.json、sse-frames/diff.json、api-proto-check.json、API_PARITY_REPORT.md、15-test-parity-matrix.md，提取已声明差异与已知缺口",
+      "active_form": "读 parity 台账",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.156916,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514647.473908,
+      "updated_at": 1795516132.156917
+    },
+    {
+      "id": 18,
+      "subject": "审计 parity 门禁脚本的真实覆盖力",
+      "description": "check_parity.sh / check_parity_targets.sh / export_api_routes.py / freeze_api_responses.py：注解门禁能否发现「注解指向不存在的 Python 测试」之外的问题",
+      "active_form": "审计门禁脚本",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.165034,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514647.473908,
+      "updated_at": 1795516132.165034
+    },
+    {
+      "id": 19,
+      "subject": "核对台账时效性：reference 版本 vs 当前 Go 版本",
+      "description": "reference=python hive 1.0.14，target=1.0.26-go.1，当前 1.0.27-go.1。确认契约冻结点之后上游/端口各自演进造成的未覆盖区间",
+      "active_form": "核对台账时效性",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.172161,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514647.473908,
+      "updated_at": 1795516132.172162
+    },
+    {
+      "id": 20,
+      "subject": "分析 API 面差异（missing/extra/type_mismatch）",
+      "description": "107 端点里 1 missing、1 extra、3 type_mismatch、2 declared 逐条定性；再查路由清单两侧差集（export_api_routes.py 产物）",
+      "active_form": "分析 API 面差异",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.178973,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514647.473908,
+      "updated_at": 1795516132.178974
+    },
+    {
+      "id": 21,
+      "subject": "分析 SSE 事件面差异",
+      "description": "Go 独有 6 类 envelope（execution_*/node_loop_*）、iteration 计数器语义、model provider 前缀、context_usage 计算口径、stop 流缺帧",
+      "active_form": "分析 SSE 事件面差异",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.1856399,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514647.473908,
+      "updated_at": 1795516132.185641
+    },
+    {
+      "id": 22,
+      "subject": "分析配置/环境变量/CLI 契约差异",
+      "description": "contracts/env-vars.json、config-keys.json、config-support-ledger.json、cli-surface.json 的 declared vs actual",
+      "active_form": "分析配置与 CLI 契约差异",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516136.143334,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514647.473908,
+      "updated_at": 1795516136.143334
+    },
+    {
+      "id": 23,
+      "subject": "分析提示词与工具定义对齐度",
+      "description": "prompt_catalog_parity.py 产物、contracts/tool-definitions.json 与 tool-types.proto 的对齐状态",
+      "active_form": "分析提示词与工具定义对齐度",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516136.1491048,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514647.473908,
+      "updated_at": 1795516136.149106
+    },
+    {
+      "id": 24,
+      "subject": "找出台账未覆盖的一致性盲区",
+      "description": "错误语义/状态码/Content-Type/分页排序/默认值/并发语义等未被冻结的契约面；以及 Parity-exempt 是否站得住",
+      "active_form": "找台账盲区",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516136.1533241,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514647.473908,
+      "updated_at": 1795516136.1533241
+    },
+    {
+      "id": 25,
+      "subject": "定稿一致性差异报告",
+      "description": "写入 docs/parity-analysis-20261124.md，分级 + 证据 + 修复优先级",
+      "active_form": "定稿报告",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516136.1566908,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514647.473908,
+      "updated_at": 1795516136.1566908
+    },
+    {
+      "id": 26,
+      "subject": "盘点一致性台账与门禁（contracts/ + scripts/ + Makefile）",
+      "description": "读取 contracts 下全部冻结契约、parity 脚本、CI 接线情况",
+      "active_form": "盘点一致性台账与门禁",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.19187,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514935.539685,
+      "updated_at": 1795516132.191871
+    },
+    {
+      "id": 27,
+      "subject": "核对 API 端点面覆盖缺口",
+      "description": "Go 路由总数 vs 契约冻结的 107 个端点，找出未覆盖部分",
+      "active_form": "核对 API 端点覆盖缺口",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.198338,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514935.539685,
+      "updated_at": 1795516132.198338
+    },
+    {
+      "id": 28,
+      "subject": "分析工具定义层差异（59 vs 149）",
+      "description": "go_only 103 / python_only 13 / 层归属 mcp_catalog+lifecycle 全缺",
+      "active_form": "分析工具定义层差异",
+      "owner": "queen",
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.204545,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514935.539685,
+      "updated_at": 1795516132.204546
+    },
+    {
+      "id": 29,
+      "subject": "分析 CLI / SSE / env / config 四面差异",
+      "description": "",
+      "active_form": "分析 CLI/SSE/env/config 差异",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.209907,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514935.539685,
+      "updated_at": 1795516132.209907
+    },
+    {
+      "id": 30,
+      "subject": "分析 parity 注解门禁的有效性",
+      "description": "注解覆盖率、弱注解、check_parity_targets 软通过风险",
+      "active_form": "分析 parity 注解门禁有效性",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516132.2179918,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514935.539685,
+      "updated_at": 1795516132.2179918
+    },
+    {
+      "id": 31,
+      "subject": "撰写一致性差异报告 v1",
+      "description": "只读，写入 docs/，不改产品代码",
+      "active_form": "撰写一致性差异报告",
+      "owner": null,
+      "status": "archived",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "archived_at": 1795516136.161131,
+        "archived_from": "completed",
+        "archived_goal": "深度分析 hive/go_hive（Go 端口）与上游 Python 实现的一致性差异，产出只读分析报告"
+      },
+      "created_at": 1795514935.539685,
+      "updated_at": 1795516136.161133
+    },
+    {
+      "id": 32,
+      "subject": "定性 type_mismatches 7 条",
+      "description": "逐条比对两侧 schema 类型，判定是表示层还是真类型分歧",
+      "active_form": "定性工具 schema 类型分歧",
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795517002.548883,
+      "updated_at": 1795517087.230347
+    },
+    {
+      "id": 33,
+      "subject": "分析 parse_differs 5 + default_and_parse_differ 1",
+      "description": "逐条判定解析语义差异的实际后果，找出 fail-open/fail-closed 反转",
+      "active_form": "分析环境变量解析语义分歧",
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795517002.548883,
+      "updated_at": 1795517087.2367349
+    },
+    {
+      "id": 34,
+      "subject": "扫上游 876 提交的行为变更",
+      "description": "git log core/framework/** 区间内变更，看是否有行为改动未被台账覆盖",
+      "active_form": "扫描上游行为变更窗口",
+      "owner": "queen",
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795517002.548883,
+      "updated_at": 1795518196.3004138
+    },
+    {
+      "id": 35,
+      "subject": "补写报告 v2 章节并定稿",
+      "description": "把新增定性并入 docs/parity-analysis-20261124.md",
+      "active_form": "补写报告 v2",
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795517002.548883,
+      "updated_at": 1795518199.223049
+    }
+  ]
+}

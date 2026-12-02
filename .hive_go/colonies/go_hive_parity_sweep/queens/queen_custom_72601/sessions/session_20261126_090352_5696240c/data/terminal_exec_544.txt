@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 11041,
+  "runtime_ms": 28,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "### similarweb Go 声明名\nName:        \"similarweb\"\n--- 总数 ---\n2\n\n### Python similarweb 工具名\ndef similarweb_v5_traffic_and_engagement\ndef similarweb_v5_website_rank\ndef similarweb_v5_traffic_sources\ndef similarweb_v5_geography\ndef similarweb_v5_demographics\ndef similarweb_v5_company_info\ndef similarweb_v5_top_sites_by_category\ndef similarweb_v5_referrals\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

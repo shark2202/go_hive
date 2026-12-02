@@ -1,0 +1,17 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "low",
+    "top_gap": "Bundle py__llm.json has no go_files key; Go-side line numbers could not be taken, so no two-sided verification and no five-tier verdict was possible.",
+    "unit_id": "py:llm",
+    "verdict": "unverified"
+  },
+  "duration_seconds": 16.410753667,
+  "error": null,
+  "status": "failed",
+  "summary": "Scope owned: audit unit py:llm (Python package core/framework/llm) only. I read the bundle once and confirmed it covers 12 Python files (__init__.py, anthropic.py, antigravity.py, capabilities.py, endpoints.py, key_check.py, key_pool.py, litellm.py ~3678 loc, mock.py, model_catalog.py, provider.py, stream_events.py) but the payload has NO go_files key — only pkg, rel, side, py_files, parity_links and parity_link_count. Because the Go counterpart file list was absent, I could not run the required two-sided rg line verification, and the iteration budget was exhausted before I could fall back to parity_links. I therefore did not issue any of the five-tier verdicts; writing one would have been an estimate, which the task explicitly forbids. Persisted a tracker row for py:llm with verdict='unverified', confidence=low, evidence_strength=C so the work is not silently dropped. Recommended fix for re-dispatch: the bundle builder appears to omit the Go side for this unit; rebuilding py__llm.json with go_files populated (or driving verification from parity_links) is required before this unit can be judged.",
+  "tokens_used": 66244,
+  "tool_calls_used": 5,
+  "worker_id": "worker_49"
+}

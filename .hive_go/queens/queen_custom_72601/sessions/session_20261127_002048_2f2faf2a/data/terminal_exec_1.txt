@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 1374,
+  "runtime_ms": 32,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "AGENTS.md\nCHANGELOG.md\nCLAUDE.md\ncontracts\nCONTRIBUTING.md\ncore\ndocs\nexamples\ngo_hive\nhive\nhive.ps1\nLICENSE\nMakefile\npackage-lock.json\npackage.json\npi_hive\npyproject.toml\nquickstart.ps1\nquickstart.sh\nREADME.md\nscripts\nSECURITY.md\nstartlux-decision\ntemplates\ntools\nuv.lock\n--- core ---\n__pycache__\nantigravity_auth.py\ncodex_oauth.py\nconftest.py\nexamples\nframework\nfrontend\nhatch_build.py\nhive\nMCP_BUILDER_TOOLS_GUIDE.md\nMCP_INTEGRATION_GUIDE.md\npyproject.toml\nREADME.md\nsetup_mcp.sh\ntests\nuv.lock\n--- framework pkgs ---\n__init__.py\n__main__.py\n__pycache__\nagent_loop\nagents\ncli.py\ncloud_sync_hooks.py\nconfig.py\ncredentials\ndebugger\nglobal_db\nhost\nllm\nloader\nmaintenance\nobservability\norchestrator\npipeline\npy.typed\nrate_limiter.py\nruntime\nschemas\nsentinel\nserver\nskills\nstorage\ntasks\ntesting\ntools\ntracker\ntrackerdb\nutils\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

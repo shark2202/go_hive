@@ -1,0 +1,1 @@
+{"content":"","reasoning_content":"Need to use terminal_exec with cat.","role":"assistant","seq":3,"tool_calls":[{"function":{"arguments":"{\"command\": \"cat /tmp/parity_scratch/briefs/go__internal_senders.md\"}","name":"terminal_exec"},"id":"call_6644d101be12437f95d3f6fb","type":"function"}]}

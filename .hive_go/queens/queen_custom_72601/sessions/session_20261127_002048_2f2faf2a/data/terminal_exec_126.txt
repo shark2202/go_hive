@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 13524,
+  "runtime_ms": 7,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total 16\ndrwxr-xr-x@ 3 mac  staff    96 Nov 13 11:38 .\ndrwxr-xr-x@ 3 mac  staff    96 Nov 13 11:38 ..\n-rw-r--r--@ 1 mac  staff  6050 Nov 13 11:38 test_forced_cancel_dual_execution.py\n\"\"\"Regression tests for forced cancellation overlap in ExecutionStream.\"\"\"\n\nfrom __future__ import annotations\n\nimport asyncio\nfrom types import SimpleNamespace\nfrom unittest.mock import MagicMock\n\nimport pytest\n\nfrom framework.host.event_bus import AgentEvent, EventBus, EventType\nfrom framework.host.execution_manager import (\n    EntryPointSpec,\n    ExecutionAlreadyRunningError,\n    ExecutionManager,\n)\nfrom framework.orchestrator.edge import GraphSpec\nfrom framework.orchestrator.goal import Goal\nfrom framework.orchestrator.orchestrator import ExecutionResult\n\n\ndef _build_stream(tmp_path, *, event_bus: EventBus | None = None) -> ExecutionManager:\n    graph = GraphSpec(\n        id=\"test-graph\",\n        goal_id=\"goal-1\",\n        version=\"1.0.0\",\n        entry_node=\"start\",\n        entry_points={\"start\": \"start\"},\n        terminal_nodes=[],\n        pause_nodes=[],\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 29050,
+  "runtime_ms": 12,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Go data 子包公开面 ===\ndata_platform.go:44:func NewPlatformRegistry(opts ...Option) *Registry {\ndatabases.go:59:func NewDatabasesRegistry(opts ...Option) *Registry {\nkit.go:26:func WithBaseURL(moduleID, baseURL string) Option {\nkit.go:31:func WithCredential(moduleID, value string) Option {\nkit.go:36:func WithGetenv(fn func(string) string) Option {\nkit.go:41:func WithHTTPClient(client *http.Client) Option {\nkit.go:46:func WithClock(now func() time.Time) Option { return integrationkit.WithClock(now) }\nregister.go:17:func NewRegistry(opts ...Option) *Registry {\nregister.go:32:func Register(reg *Registry) *Registry {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

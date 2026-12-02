@@ -1,0 +1,18 @@
+[
+  {
+    "enabled": true,
+    "id": "webhook-demo",
+    "last_fired_at": null,
+    "name": "webhook-demo",
+    "next_due_at": null,
+    "task": "收到 webhook 请求后，读取 payload，在会话里报告三件事：请求来自哪个来源、是什么事件、需要我做什么。",
+    "trigger_config": {
+      "methods": [
+        "POST"
+      ],
+      "path": "/hooks/demo",
+      "port": 8090
+    },
+    "trigger_type": "webhook"
+  }
+]

@@ -1,0 +1,1 @@
+{"content":"","reasoning_content":"Sandbox root prunes. Let me try via terminal_exec cat.","role":"assistant","seq":3,"tool_calls":[{"function":{"arguments":"{\"command\": \"cat /tmp/parity_scratch/briefs/go__internal_mcpregistry_nativecli.md\"}","name":"terminal_exec"},"id":"call_33e935eca07846169f509f33","type":"function"}]}

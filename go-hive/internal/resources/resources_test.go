@@ -212,6 +212,48 @@ func TestMonitorStartPrimesWithoutPublishing(t *testing.T) {
 	}
 }
 
+// Parity: framework/server/app.py::_resource_sampler_loop — the sampler hands
+// ResourceMonitor.sample the context block on every tick; the snapshot and the
+// compact history must carry it (the history copies active_workers).
+func TestMonitorSamplePublishesContextProvider(t *testing.T) {
+	monitor := NewMonitor()
+	monitor.sampler = func(*cpuTracker) *sample { return memorySample(1000, 900, 1) }
+	monitor.SetContextProvider(func() map[string]any {
+		return map[string]any{
+			"sessions":         2,
+			"active_workers":   3,
+			"colonies":         1,
+			"bridge_connected": true,
+		}
+	})
+
+	if pre := monitor.Snapshot(nil); pre["context"] != nil {
+		t.Fatalf("pre-tick snapshot context = %#v, want the never-sampled shape", pre["context"])
+	}
+
+	monitor.Sample()
+	snapshot := monitor.Snapshot(nil)
+	block, ok := snapshot["context"].(map[string]any)
+	if !ok {
+		t.Fatalf("context = %#v, want the provider block", snapshot["context"])
+	}
+	for key, want := range map[string]any{
+		"sessions": 2, "active_workers": 3, "colonies": 1, "bridge_connected": true,
+	} {
+		if block[key] != want {
+			t.Fatalf("context[%q] = %#v, want %#v", key, block[key], want)
+		}
+	}
+	history, _ := snapshot["history"].([]any)
+	if len(history) != 1 {
+		t.Fatalf("history len = %d, want 1", len(history))
+	}
+	entry, _ := history[0].(map[string]any)
+	if entry["active_workers"] != 3 {
+		t.Fatalf("history active_workers = %#v, want 3", entry["active_workers"])
+	}
+}
+
 // Parity: core/tests/test_runtime_resources.py::test_sample_attribution_and_chrome_excludes_electron, core/tests/test_runtime_resources.py::test_tools_servers_bucket_as_mcp_not_other, core/tests/test_runtime_resources.py::test_is_chrome_renderer_cross_platform
 func TestProcessTableBucketsAndChromeRenderers(t *testing.T) {
 	table := `    1     0   1024   0:00.00 /sbin/launchd /sbin/launchd

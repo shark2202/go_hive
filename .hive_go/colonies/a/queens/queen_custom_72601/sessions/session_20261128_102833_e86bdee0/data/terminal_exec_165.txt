@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 48706,
+  "runtime_ms": 3055,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "{\n \"url\": \"https://www.ithome.com/tags/AI/\",\n \"total\": 233,\n \"rows\": [\n  {\n   \"textLen\": 0,\n   \"text\": \"\",\n   \"cls\": \"\",\n   \"parentTag\": \"LI.\",\n   \"h\": \"//www.ithome.com/0/655/926.htm\"\n  },\n  {\n   \"textLen\": 17,\n   \"text\": \"Win11/10/7 系统镜像下载\",\n   \"cls\": \"\",\n   \"parentTag\": \"P.pro-name\",\n   \"h\": \"//www.ithome.com/0/655/926.htm\"\n  },\n  {\n   \"textLen\": 4,\n   \"text\": \"立即下载\",\n   \"cls\": \"down_btn\",\n   \"parentTag\": \"LI.\",\n   \"h\": \"//www.ithome.com/0/655/926.htm\"\n  },\n  {\n   \"textLen\": 0,\n   \"text\": \"\",\n   \"cls\": \"\",\n   \"parentTag\": \"LI.\",\n   \"h\": \"//www.ithome.com/0/342/425.htm\"\n  },\n  {\n   \"textLen\": 12,\n   \"text\": \"iOS 描述文件下载大全\",\n   \"cls\": \"\",\n   \"parentTag\": \"P.pro-name\",\n   \"h\": \"//www.ithome.com/0/342/425.htm\"\n  },\n  {\n   \"textLen\": 4,\n   \"text\": \"立即下载\",\n   \"cls\": \"down_btn\",\n   \"parentTag\": \"LI.\",\n   \"h\": \"//www.ithome.com/0/342/425.htm\"\n  }\n ]\n}\n\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

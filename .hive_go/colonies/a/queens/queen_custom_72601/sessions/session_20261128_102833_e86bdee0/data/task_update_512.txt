@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #17 updated. Fields changed: status. Next pending: #19 — \"新建 20:00 日报触发器并验证排期\". Mark it in_progress before starting.",
+  "session_id": "session_20261128_102833_e86bdee0",
+  "success": true,
+  "task": {
+    "active_form": "生成今天的日报",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795870995.7629068,
+    "description": "跑 daily.py --date 2026-11-28，attach 文件。",
+    "id": 17,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "生成并发出 2026-11-28 的日报",
+    "updated_at": 1795871606.896148
+  },
+  "task_id": 17
+}

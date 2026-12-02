@@ -1,0 +1,17 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "low",
+    "top_gap": "unverified: round-2 rg over go-hive/internal/ for _install_blocking_executor, _build_stream, test_forced_cancel_timeout_keeps_stream_locked_until_task_exit, test_repeated_forced_restarts_do_not_accumulate_parallel_tasks was never run; all 4 candidates look like Python test-only scaffolding (2 test_* funcs + 2 _-prefixed local helpers in one test module), which is the skill's 'pure test gate' false-positive class",
+    "unit_id": "py:runtime",
+    "verdict": "可接受差异"
+  },
+  "duration_seconds": 19.060705791,
+  "error": null,
+  "status": "partial",
+  "summary": "Scope owned: unit_id=py:runtime (side=py, pkg=runtime) — read-only parity audit following go-py-package-parity. I completed round 1 only (read the brief: runtime = 1 Python file / 180 lines, 0 parity links, 4 unlinked candidate symbols: test_forced_cancel_timeout_keeps_stream_locked_until_task_exit:77, test_repeated_forced_restarts_do_not_accumulate_parallel_tasks:136, _install_blocking_executor:59, _build_stream:22). My iteration budget was exhausted before I could run the round-2 batch rg verification against the Go tree or read either implementation, so the verdict below is a brief-only (evidence strength C) judgement and must be re-checked before being treated as final. All four names are unambiguous Python test scaffolding (two `test_*` functions, two `_`-prefixed local helpers) in a single test module, i.e. the \"pure test-gate\" false-positive class the skill tells us to exclude from missing-feature candidates; a Go package would not be expected to mirror pylint/pytest helper names, so the most likely verdict is 可接受差异 (acceptable difference), not a real functional gap. Nothing was written to the repos; no tracker row was persisted because I could not verify the evidence class required to write an honest row.",
+  "tokens_used": 62657,
+  "tool_calls_used": 4,
+  "worker_id": "worker_191"
+}

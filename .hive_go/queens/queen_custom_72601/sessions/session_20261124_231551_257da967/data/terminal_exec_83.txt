@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 41311,
+  "runtime_ms": 6,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== routes_session_create.go ===\n19:var validInitialPhases = []string{\"colony\", \"independent\"}\n22:\t\"working\":    \"colony\",\n23:\t\"reviewing\":  \"colony\",\n27:var colonySlugPattern = regexp.MustCompile(`^[a-z0-9_]+$`)\n29:// invalidForkSlug mirrors the slug check in _create_colony_from_source:\n30:// (colony_id or \"\").strip() must match ^[a-z0-9_]+$.\n31:func invalidForkSlug(colonyID string) bool {\n32:\treturn !colonySlugPattern.MatchString(strings.TrimSpace(colonyID))\n38:\t\t\"error\": \"colony_id must be lowercase alphanumeric with underscores\",\n42:// CreateSessionParams mirrors the keyword arguments handle_create_session\n44:type CreateSessionParams struct {\n55:// fork-into-new-colony path threads into _create_colony_from_source.\n73:// colony_id names a colony that is not on disk; the route maps it to 404.\n80:\treturn \"colony not found\"\n113:func handleCreateSession(w http.ResponseWriter, r *http.Request, deps SessionRouteDeps) {\n129:\tcolonyID := bodyString(body, \"colony_id\")\n164:\t\tif !ok || (text != \"colony\" && text != \"independent\") {\n182:\t// A create bound to an existing colony inherits that colony's queen.\n183:\tresolvedQueen, err := resolveColonyQueenForCreate(deps.Home, colonyID, sourceSessionID, queenName)\n185:\t\twriteJSON(w, http.StatusInternalServerError, map[string]any{\"error\": \"failed to resolve colony queen: \" + err.Error()})\n192:\t\tif _, err := queen.LoadQueenProfile(deps.Home.QueensDir(), *queenName); err != nil {\n205:\tcolonyValue := \"\"\n206:\tif colonyID != nil {\n207:\t\tcolonyValue = *colonyID\n214:\t// Frontend \"Create Colony\" fork: a soft-deleted colony squatting on the\n216:\tif colonyValue != \"\" && sourceValue != \"\" {\n219:\t\tif invalidForkSlug(colonyValue) {\n223:\t\tif deps.VacateSoftDeleted != nil {\n224:\t\t\tif err := deps.VacateSoftDeleted(colonyValue); err != nil {\n226:\t\t\t\t\t\"error\": fmt.Sprintf(\"failed to clear soft-deleted colony '%s': %v\", colonyValue, err),\n231:\t\tif colonyMetadataExists(deps.Home, colonyValue) {\n232:\t\t\tcolonyValue = deduplicateColonyID(deps.Home, colonyValue)\n234:\t\t// Upstream re-checks the deduplicated value (cn = colony_id.strip()).\n235:\t\tif invalidForkSlug(colonyValue) {\n240:\t\tif deps.CreateColonyFromSource == nil {\n244:\t\t// Python creates with the trimmed slug (cn = colony_id.strip()); the\n245:\t\t// hook sees the name the colony actually lands under.\n246:\t\tsession, err := deps.CreateColonyFromSource(CreateColonyFromSourceParams{\n248:\t\t\tColonyID:        strings.TrimSpace(colonyValue),\n275:\t// Go-only guard: upstream forwards colony_id untouched and it becomes a\n277:\tif colonyID != nil && *colonyID != \"\" && !session.ValidSegment(*colonyID) {\n278:\t\twriteJSON(w, http.StatusBadRequest, map[string]any{\"error\": \"Invalid colony_id\"})\n282:\tif deps.CreateSession == nil {\n286:\tsession, err := deps.CreateSession(CreateSessionParams{\n287:\t\tColonyID:        colonyID,\n301:\t\t\t\t\t\"colony_id\": colonyValue,\n311:\t\t\tlabel := colonyValue\n313:\t\t\t\tlabel = \"no colony_id\"\n324:\t\t\t\t\"agent_path\": colonyValue,\n339:// Parity: framework/server/session_manager.py::_deduplicate_colony_id\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

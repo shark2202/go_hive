@@ -1,0 +1,1 @@
+{"content":"I'll start by reading the skill and the bundle.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{}","name":"list_skills"},"id":"call_00_zod5nzcy9038ex8j87q2j168","type":"function"}]}

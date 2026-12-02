@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 21371,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "def build_harness_tool(name: str, description: str, fn: Callable[..., Any]) -> HarnessTool:\n    \"\"\"Turn a plain (sync or async) tool function into a :class:`HarnessTool`.\"\"\"\n    sig = inspect.signature(fn)\n    hints = _resolve_annotations(fn)\n    fields: dict[str, Any] = {}\n    accepts_var_kw = False\n    for pname, param in sig.parameters.items():\n        if param.kind is inspect.Parameter.VAR_KEYWORD:\n            accepts_var_kw = True\n            continue\n        if param.kind is inspect.Parameter.VAR_POSITIONAL:\n            continue\n        annotation = hints.get(pname, Any)\n        default = ... if param.default is inspect.Parameter.empty else param.default\n        fields[pname] = (annotation, default)\n\n    model: type[BaseModel] = create_model(  # type: ignore[call-overload]\n        f\"{name}_arguments\",\n        __config__=ConfigDict(arbitrary_types_allowed=True, extra=\"ignore\"),\n        **fields,\n    )\n    schema = _strip_titles(model.model_json_schema())\n    schema.setdefault(\"properties\", {})\n    schema[\"type\"] = \"object\"\n    field_names = list(model.model_fields)\n\n    def _kwargs(inputs: dict[str, Any]) -> dict[str, Any]:\n        validated = model.model_validate(inputs)\n        kwargs = {fname: getattr(validated, fname) for fname in field_names}\n        if accepts_var_kw:\n            kwargs.update({k: v for k, v in inputs.items() if k not in kwargs})\n        return kwargs\n\n    if inspect.iscoroutinefunction(fn):\n\n        async def invoke_async(inputs: dict[str, Any]) -> Any:\n            try:\n                kwargs = _kwargs(inputs)\n            except ValidationError as exc:\n                return {\"error\": f\"Invalid arguments for {name}: {exc}\"}\n            return _normalize_result(await fn(**kwargs))\n\n        invoke: Callable[[dict[str, Any]], Any] = invoke_async\n    else:\n\n        def invoke_sync(inputs: dict[str, Any]) -> Any:\n            try:\n                kwargs = _kwargs(inputs)\n            except ValidationError as exc:\n                return {\"error\": f\"Invalid arguments for {name}: {exc}\"}\n            return _normalize_result(fn(**kwargs))\n\n        invoke = invoke_sync\n\n    return HarnessTool(\n        name=name,\n        description=description,\n        input_schema=schema,\n        invoke=invoke,\n        params=set(sig.parameters) - {\"self\", \"cls\"},\n    )\n\n\n# ---------------------------------------------------------------------------\n# Groups\n# ---------------------------------------------------------------------------\n\n_shutdown_registered = False\n_shutdown_lock = threading.Lock()\n\n\ndef _reap_terminal_children() -> None:\n    \"\"\"Stop background jobs and PTYs at host exit (was the server's lifespan).\"\"\"\n    try:\n        from terminal_tools.jobs.manager import get_manager\n\n        get_manager().shutdown_all(grace_sec=2.0)\n    except Exception:\n        logger.debug(\"harness: job manager shutdown failed\", exc_info=True)\n    try:\n        from terminal_tools.pty.tools import get_registry\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

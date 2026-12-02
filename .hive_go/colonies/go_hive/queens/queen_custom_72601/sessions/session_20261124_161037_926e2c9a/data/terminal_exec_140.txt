@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23624,
+  "runtime_ms": 4,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "async def _start_trigger_webhook(session: Any, trigger_id: str, tdef: Any) -> None:\n    \"\"\"Subscribe to WEBHOOK_RECEIVED events and route matching ones to the queen.\"\"\"\n    from framework.agent_loop.agent_loop import TriggerEvent\n    from framework.host.webhook_server import WebhookRoute, WebhookServer, WebhookServerConfig\n\n    bus = session.event_bus\n    path = tdef.trigger_config.get(\"path\", \"\")\n    methods = [m.upper() for m in tdef.trigger_config.get(\"methods\", [\"POST\"])]\n\n    async def _on_webhook(event: AgentEvent) -> None:\n        data = event.data or {}\n        if data.get(\"path\") != path:\n            return\n        if data.get(\"method\", \"\").upper() not in methods:\n            return\n        # Gate on a colony being bound to this session\n        if getattr(session, \"colony_id\", None) is None:\n            return\n        executor = getattr(session, \"queen_executor\", None)\n        if executor is None:\n            return\n        queen_node = getattr(executor, \"node_registry\", {}).get(\"queen\")\n        if queen_node is None:\n            return\n\n        trigger_event = TriggerEvent(\n            trigger_type=\"webhook\",\n            source_id=trigger_id,\n            payload={\n                \"task\": tdef.task or \"\",\n                \"path\": data.get(\"path\", \"\"),\n                \"method\": data.get(\"method\", \"\"),\n                \"headers\": data.get(\"headers\", {}),\n                \"payload\": data.get(\"payload\", {}),\n                \"query_params\": data.get(\"query_params\", {}),\n            },\n        )\n        await queen_node.inject_trigger(trigger_event)\n        await _emit_trigger_fired(session, trigger_id, \"webhook\")\n\n    sub_id = bus.subscribe(\n        event_types=[EventType.WEBHOOK_RECEIVED],\n        handler=_on_webhook,\n        filter_stream=trigger_id,\n    )\n    if not hasattr(session, \"active_webhook_subs\"):\n        session.active_webhook_subs = {}\n    session.active_webhook_subs[trigger_id] = sub_id\n\n    # Ensure the webhook HTTP server is running\n    if getattr(session, \"queen_webhook_server\", None) is None:\n        port = int(tdef.trigger_config.get(\"port\", 8090))\n        config = WebhookServerConfig(host=\"127.0.0.1\", port=port)\n        server = WebhookServer(bus, config)\n        session.queen_webhook_server = server\n\n    server = session.queen_webhook_server\n    route = WebhookRoute(source_id=trigger_id, path=path, methods=methods)\n    server.add_route(route)\n    if not getattr(server, \"is_running\", False):\n        await server.start()\n        server.is_running = True\n\n\ndef register_queen_lifecycle_tools(\n    registry: ToolRegistry,\n    session: Any = None,\n    session_id: str | None = None,\n    # Server context — enables load_built_agent tool\n    session_manager: Any = None,\n    manager_session_id: str | None = None,\n    # Mode switching\n    phase_state: QueenPhaseState | None = None,\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

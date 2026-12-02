@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 73845,
+  "runtime_ms": 18,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== internal/triggers ===\n     778 internal/triggers/cron_seconds_parity_test.go\n     796 internal/triggers/cron.go\n     377 internal/triggers/missed_test.go\n     101 internal/triggers/persistence_test.go\n     127 internal/triggers/triggers_store.go\n     386 internal/triggers/triggers.go\n    2565 total\n\nfunc BuildTriggerView\nfunc ComputeMissed\nfunc FormatISO\nfunc IsValidCron\nfunc NextCronMatch\nfunc ParseISO\nfunc ReadAgentTriggersJSON\nfunc RemoveTriggerFromAgent\nfunc SaveTriggerToAgent\nfunc TestBuildTriggerViewEmptySession\nfunc TestBuildTriggerViewProjection\nfunc TestComputeMissedCapsReportedTicksAt100\nfunc TestComputeMissedCronCountsBeyondFiveYears\nfunc TestComputeMissedCronCountsTicksBetweenLastFiredAndNow\nfunc TestComputeMissedCronZeroWhenNoFullTickElapsed\nfunc TestComputeMissedHandlesInvalidCronGracefully\nfunc TestComputeMissedIntervalFloorsDivision\nfunc TestComputeMissedIntervalZeroWhenUnderOneStep\nfunc TestComputeMissedSkipsDisabledTriggers\nfunc TestComputeMissedSkipsNeverFiredTriggers\nfunc TestComputeMissedSkipsWebhookTriggers\nfunc TestCronAcceptedWithoutIteration\nfunc TestCronFieldAliasesAndWRejection\nfunc TestCronInvalidCorpusParityAgainstCroniter\nfunc TestCronLastDayOfMonth\nfunc TestCronLastWeekdayOfMonth\nfunc TestCronMacroEquivalence\nfunc TestCronNamedFieldsMatchNumeric\nfunc TestCronNextDueStrictlyAfterNow\nfunc TestCronNextMatchAcrossLeapCenturyGap\nfunc TestCronNextMatchNeverMatchingScheduleTerminates\nfunc TestCronNoMatchCorpus\nfunc TestCronNthWeekday\nfunc TestCronNthWeekdayDayOrBranches\nfunc TestCronQuestionMark\nfunc TestCronSecondsParityAgainstCroniter\nfunc TestCronSevenFieldYear\nfunc TestCronWrapRange\nfunc TestMissedCronSecondsCapsTicksAt100\nfunc TestMissedCronSecondsCountsAndTicks\nfunc TestMissedCronSecondsCrossesMinuteBoundary\nfunc TestMissedTriggerToDictShape\nfunc TestNextCronMatchSixFieldLayoutAndBoundaries\nfunc TestParseCronSupportedSyntax\nfunc TestSaveTriggerRoundTripsLastAndNext\nfunc TestSaveTriggerWritesNoneForUnsetTimestamps\nfunc TestTriggerDefinitionDefaultsLastAndNextToNone\nfunc WriteAgentTriggersJSON\ntype MissedTrigger\ntype TriggerDefinition\ntype TriggerFireStat\ntype TriggerView\ntype TriggerViewSession\ntype WorkerPathSession\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

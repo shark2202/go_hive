@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 76904,
+  "runtime_ms": 61,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== llm: KeyPool / capabilities / model catalog ===\ninternal/llm/catalog.go:18:type ModelCatalogError struct {\ninternal/llm/catalog.go:616:func GetModelPricing(modelID string) (map[string]float64, bool) {\ninternal/llm/capabilities.go:5:func SupportsImageToolResults(model string) bool {\ninternal/llm/capabilities.go:12:func FilterToolsForModel(tools []ToolDef, model string) ([]ToolDef, []string) {\ninternal/llm/keypool.go:16:type KeyPool struct {\ninternal/tools/capabilities.go:160:func SupportsImageToolResults(model string) bool {\ninternal/tools/capabilities.go:167:func FilterToolsForModel(toolList []Tool, model string) ([]Tool, []string) {\n\n=== llm: 注解 distribution ===\n   9 Parity: framework/llm/provider.py\n   2 Parity: framework/llm/litellm.py\n   1 Parity: framework/llm/mock.py\n   1 Parity: framework/llm/endpoints.py\n   1 Parity: framework/llm/anthropic.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 99878,
+  "runtime_ms": 60,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "wrote 2\n�其申请关闭，消息称海信商场展示机已无广告\",\n   \"link\": \"https://www.ithome.com/1/034/011.htm\",\n   \"source\": \"ithome\",\n   \"first_seen\": \"2026-11-28T23:30:40+00:00\",\n   \"verdict\": \"drop\"\n  },\n  {\n   \"title\": \"Anthropic denies that Claude is ‘trained to sabotage work’\",\n   \"link\": \"https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work\",\n   \"source\": \"techcrunch\",\n   \"first_seen\": \"2026-11-28T23:30:40+00:00\",\n   \"verdict\": \"drop\"\n  }\n ]\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

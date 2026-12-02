@@ -1,0 +1,16 @@
+{"attached":[{"bytes":670,"filename":"2026-11-29.md","hive_attachment_url":"hive-attachment://data/attachments/2026-11-29.md","kind":"text","mime":"text/markdown","path":"/Users/mac/hive/go_hive/.hive_go/colonies/a/queens/queen_custom_72601/ai-agent-watch/reports/2026-11-29.md","resolved":"/Users/mac/hive/go_hive/.hive_go/colonies/a/queens/queen_custom_72601/sessions/session_20261128_102833_e86bdee0/data/attachments/2026-11-29.md"}],"errors":[]}
+[attached 2026-11-29.md (text/markdown)]
+
+# AI Agent 资讯日报 · 2026-11-29
+
+> 判定口径：只列当日判定为 AI Agent 实质进展的条目 —— 模型发布与能力跃升、agent 框架与协议、产品与工具发布、开源项目、重要研究结论、关键行业事件。手机/汽车/影视/人事/股价/算力软文等按口径剔除，不计入。
+
+共 2 条。
+
+1. **微软给 AI 编码智能体配上“权威命令行”，但本地运行也可能改动云端**
+   infoq · 08:00
+   <https://www.infoq.cn/article/SIbrDUHW0RWVoNaKDGbA>
+
+2. **Datadog 将生产环境实验能力引入 AI 智能体可观测性**
+   infoq · 10:00
+   <https://www.infoq.cn/article/xKUCY2MvJKSaJ4SkXkG7>

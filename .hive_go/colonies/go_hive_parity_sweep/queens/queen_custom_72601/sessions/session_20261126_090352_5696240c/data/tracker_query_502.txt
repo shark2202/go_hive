@@ -1,0 +1,20 @@
+{
+  "columns": [
+    "unit_id",
+    "pkg",
+    "files",
+    "lines"
+  ],
+  "kind": "rows",
+  "rowcount": 1,
+  "rows": [
+    [
+      "py:credentials",
+      "credentials",
+      29,
+      9473
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

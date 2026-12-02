@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 14641,
+  "runtime_ms": 563,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "pyright                  (not found)\nbasedpyright             (not found)\npylsp                    (not found)\npython-lsp-server        (not found)\njedi-language-server     (not found)\nruff-lsp                 (not found)\n--- npm globals ---\n/usr/local/lib\n├── @agegr/pi-web@0.15.0\n├── bytecoder@1.1.0\n├── corepack@0.36.0\n├── npm@11.19.0\n├── opcteam@1.1.8-preview\n└── pactive@0.0.5-alpha.1\n\n--- python pkg ---\npyright False\npylsp False\njedi_language_server False\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

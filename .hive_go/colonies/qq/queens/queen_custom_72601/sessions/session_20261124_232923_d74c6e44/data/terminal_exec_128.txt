@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42944,
+  "runtime_ms": 4,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "     1\t\t// instead of building a second one on the same transcript.\n     2\t\tif existing, resumeErr := resumeLiveSession(manager, identity, params.InitialPrompt, params.InitialPhase); resumeErr != nil || existing != nil {\n     3\t\t\treturn existing, resumeErr\n     4\t\t}\n     5\t\n     6\t\tvar runtime *hiveserver.ChatRuntime\n     7\t\tprovider, providerErr := queenAwareChatProvider(home, requestedModel, queenScope)\n     8\t\tif providerErr != nil {\n     9\t\t\t// Credentials are missing for a remote model: keep the session\n    10\t\t\t// listable but leave Chat nil so POST /chat answers 503 rather than\n    11\t\t\t// faking delivery against an endpoint that would 401.\n    12\t\t\tfmt.Fprintf(r.Stdout, \"Warning: chat runtime unavailable for %s: %v\\n\", sessionID, providerErr)\n    13\t\t} else {\n    14\t\t\ttoolbox := builtin.New(\"\")\n    15\t\t\ttools := newSessionToolCatalogue(sessionDir, toolbox, home)\n    16\t\t\trecord.QueenToolRegistry = tools.Registry()\n    17\t\t\tonTurnStart := r.enableQueenTools(tools, manager, sessionID, record, home, liveMu, live, defaultModel)\n    18\t\t\t// The lazy surface, runtime deps and title/trigger wiring live in\n    19\t\t\t// loader_session_runtime.go to keep this function within the frozen\n    20\t\t\t// function-size budget.\n    21\t\t\truntime = r.attachCreatedChatRuntime(record, sessionID, sessionDir, queenScope, home, tools, provider, onTurnStart,\n    22\t\t\t\tparams.InitialPrompt != nil && strings.TrimSpace(*params.InitialPrompt) != \"\")\n    23\t\t}\n    24\t\n    25\t\t// A session bound to a colony carries that colony's live runtime, not\n    26\t\t// just its id: arm the host (overseer included) before the session is\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 96464,
+  "runtime_ms": 33,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "KEYS ['unit_id', 'side', 'pkg', 'rel', 'py_files', 'py_total_files', 'py_total_loc', 'parity_links', 'parity_link_count']\npy_files 24 ['core/framework/host/__init__.py', 'core/framework/host/agent_host.py', 'core/framework/host/colony_binding.py', 'core/framework/host/colony_db.py', 'core/framework/host/colony_metadata.py', 'core/framework/host/colony_runtime.py', 'core/framework/host/colony_tools_config.py', 'core/framework/host/event_bus.py', 'core/framework/host/event_log.py', 'core/framework/host/events_policy.py', 'core/framework/host/execution_manager.py', 'core/framework/host/isolation.py', 'core/framework/host/outcome_aggregator.py', 'core/framework/host/runtime_health.py', 'core/framework/host/runtime_resources.py', 'core/framework/host/shared_state.py', 'core/framework/host/stream_runtime.py', 'core/framework/host/tracker_db.py', 'core/framework/host/triggers.py', 'core/framework/host/webhook_server.py', 'core/framework/host/worker.py', 'core/framework/host/worker_profiles.py', 'core/framework/host/playbook/__init__.py', 'core/framework/host/playbook/runner.py']\ngo_files 0 []\nimporter_count None\nimporter_count capped? 0\npy_refs_seen_here None\nparity_links n= 18\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

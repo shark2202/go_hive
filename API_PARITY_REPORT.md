@@ -1,18 +1,18 @@
 # Go hive vs Python hive — API 行为对比报告
 
-- 生成时间：2026-12-02T21:08:55+08:00
-- 仓库：`/Users/mac/hive`（verification lane 快照，已合并）
-- 分支 / 提交：`main` / `5c000c0bf`
-- Python hive：`hive 1.0.15`，端口 `58044`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-63944/python-home`
-- Go hive：`hive 1.0.27-go.1`，端口 `58045`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-63944/go-home`
+- 生成时间：2026-12-02T21:19:48+08:00
+- 仓库：`/Users/mac/hive`（health-sampled lane 快照，已合并）
+- 分支 / 提交：`main` / `f968df2df`
+- Python hive：`hive 1.0.15`，端口 `50478`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-59657/python-home`
+- Go hive：`hive 1.0.27-go.1`，端口 `50479`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-59657/go-home`
 - LLM：provider=`openai` model=`deepseek-flash-1017` api_base=`https://token.tokenbroad.com/v1` key_env=`BROADTOKEN_API_KEY`
-- 启动耗时：Python 2.06s / Go 1.02s
-- 阶段耗时：静态端点 0.2s → 创建会话 0.63s → 扩展读取 0.8s → 对话流程 30.01s → 会话端点 0.01s → 重启场景 16.03s
+- 启动耗时：Python 2.31s / Go 1.3s
+- 阶段耗时：静态端点 0.15s → 创建会话 0.75s → 扩展读取 0.73s → 会话端点 0.01s
 - 进程存活：Python 正常 / Go 正常
 
 **端点对比：122/122 PASS，0 FAIL。**
-**扩展读取：另有 3 条真实读取缺口已登记（不计入 PASS，明细见下）。**
-**流程对比：PASS**（5/5 项通过）
+**扩展读取：另有 2 条真实读取缺口已登记（不计入 PASS，明细见下）。**
+**扩展读取：1 条原登记缺口本次实测已一致（保持同一探针，不计入 PASS，明细见下）。**
 
 > 对比规则：状态码必须相同；JSON 键集合与类型（递归，数组取前 3 个元素）必须相同；
 > 动态值（id、时间戳、端口等）不参与比较。`额外字段` 记入差异但仍判 FAIL，
@@ -21,6 +21,7 @@
 ## 结论
 
 - 端点契约 122/122 全部通过：状态码相同，JSON 键集合与类型一致，端点级语义检查全部成立。
+- 另有 1 条原登记读取缺口本次实测一致（同一探针保持校验）。
 
 ## 汇总
 
@@ -156,9 +157,9 @@
 本轮补齐契约中最后 7 个 GET path shape：浏览器桥状态、健康资源采样、Queen 工具库、会话 Colony 技能/工具目录、Worker reap 时间线、SPA fallback。原“已一致”的浏览器状态、reap 时间线、Colony 技能目录升级为端点矩阵内的值级探针；Queen 工具库与 Colony 工具目录登记同一 csv_sql 根因；健康资源改为等待两侧进入采样态后比较（`HIVE_RESOURCE_INTERVAL_S=0.5`）。
 
 - 契约 GET 路由：91/91 条已有实测探针（按 path shape 去重；HEAD 视作同一路由）
-- 覆盖构成：端点矩阵 PASS 88 条；登记读取缺口 3 条；已一致缺口 0 条
-- 已登记读取缺口：3 条（下表的差异均为实测，不是推测）
-- 本次实测已一致：0 条（同一探针，仍不计入 PASS）
+- 覆盖构成：端点矩阵 PASS 88 条；登记读取缺口 2 条；已一致缺口 1 条
+- 已登记读取缺口：2 条（下表的差异均为实测，不是推测）
+- 本次实测已一致：1 条（同一探针，仍不计入 PASS）
 - 未纳入：0 条（需要参数/桌面态，未伪造输入）
 
 ### 已登记读取缺口
@@ -166,10 +167,17 @@
 | 端点 | 方法 | 状态码 (Py/Go) | 实测差异 | 原因 |
 |------|------|----------------|----------|------|
 | `/api/queen/{queen}/tools` | GET | 200/200 | 工具 28/28 个；描述差异 ['hive_tools/csv_sql'] | Go 的 queen 工具目录成员/顺序与 Python 一致；唯一值差异是 csv_sql 的描述：Python 宣称可用 DuckDB 执行 SQL，Go 标注该工具未在本构建移植（与 colony/tools 同一根因） |
-| `/api/health/resources` | GET | 200/200 | 采样后形状差异 11 处：仅 Python 有 4 个字段（context.active_workers (number), context.bridge_connected (bool), context.colonies (number)）；类型不一致 7 处 | 两侧在首 tick 后都进入采样态；本构建 Go 的 macOS system 字段为 null、context 为空对象，Python 返回 psutil system/context 数值与扁平化历史字段。脚本以 HIVE_RESOURCE_INTERVAL_S=0.5 固定节奏并等待 available=true 后比较 |
 | `/api/sessions/{session}/colony/tools` | GET | 200/200 | Python 53 / Go 52 条；仅 Python ['csv_sql'] | Go 会话无 colony 运行时，路由改读会话目录的 queen 运行时投影（凭据门控 + 参考 MCP 目录成员裁剪）；参考面 53 条中仅剩 csv_sql 未移植（DuckDB 依赖，upstream 仅目录展示），本构建实测返回 52 条可执行工具 |
 
 > 这些是读路由的真实行为缺口：Go 侧缺少字段/数据或状态码不同。在修复前它们保持登记状态，不用“两边都 404”或空数组把差异藏进 PASS。
+
+### 本次实测已一致的读取缺口
+
+| 端点 | 方法 | 状态码 (Py/Go) | 实测结果 | 校验含义 |
+|------|------|----------------|----------|----------|
+| `/api/health/resources` | GET | 200/200 | 采样后形状差异 0 处 | 两侧在首 tick 后都进入采样态（`HIVE_RESOURCE_INTERVAL_S=0.5`，等待 `available=true`）；Go 已补 context provider（sessions/active_workers/colonies/bridge_connected）并修复 darwin system 总内存解析，字段/类型 0 差异。具体数值因采样时刻、进程树、bridge 端点不同而不做逐值相等断言。 |
+
+> 这些探针仍每次运行都比对；一旦再次不一致，会自动回到上面的“已登记读取缺口”。
 
 - 无未覆盖 shape：91/91 个契约 GET path shape 均有实测探针。
 
@@ -239,7 +247,7 @@
 
 - 状态码：Python `201` / Go `201`
 - ✓ 两边都创建成功 (201) — python=201 go=201
-- ✓ 响应都带 session_id — python='session_20261202_210807_3d249b90' go='session_20261202_210808_edff2ede'
+- ✓ 响应都带 session_id — python='session_20261202_211946_e6996095' go='session_20261202_211947_6feb24d4'
 - ✓ queen 身份已绑定 (queen_id 非空) — python='queen_growth' go='queen_growth'
 - ✓ queen_id 相同 — python='queen_growth' go='queen_growth'
 - ✓ queen_phase 相同 — python='independent' go='independent'
@@ -488,7 +496,7 @@
 - ✓ actual_tools 非空 — python=21 go=21
 - ✓ 工具名称集合相同 — python=21 go=21
 - ✓ phase 相同 — python='independent' go='independent'
-- ✓ session_id 各自回显 — python='session_20261202_210807_3d249b90' go='session_20261202_210808_edff2ede'
+- ✓ session_id 各自回显 — python='session_20261202_211946_e6996095' go='session_20261202_211947_6feb24d4'
 
 ### 44. GET `/api/sessions/{session}/triggers` — PASS
 
@@ -1002,7 +1010,7 @@
 ### 117. GET `/api/sessions/{id}` — PASS
 
 - 状态码：Python `200` / Go `200`
-- ✓ session_id 回显正确 — python='session_20261202_210807_3d249b90' go='session_20261202_210808_edff2ede'
+- ✓ session_id 回显正确 — python='session_20261202_211946_e6996095' go='session_20261202_211947_6feb24d4'
 - ✓ queen_phase 相同 — python='independent' go='independent'
 - ✓ queen_id 相同 — python='queen_growth' go='queen_growth'
 
@@ -1015,21 +1023,20 @@
 ### 119. GET `/api/sessions/{id}/events/history` — PASS
 
 - 状态码：Python `200` / Go `200`
-- ✓ 历史事件非空（turn 之后） — python total=18 go total=25
+- ✓ 历史事件非空（turn 之后） — python total=5 go total=5
 - ✓ events 都是数组
 
 ### 120. GET `/api/sessions/{id}/snapshot` — PASS
 
 - 状态码：Python `200` / Go `200`
-- ✓ activity 相同 — python='awaiting_user' go='awaiting_user'
-- ✓ awaiting_input 相同 — python=True go=True
+- ✓ activity 相同 — python=None go=None
+- ✓ awaiting_input 相同 — python=False go=False
 
 ### 121. GET `/api/sessions/{id}/stats` — PASS
 
 - 状态码：Python `200` / Go `200`
-- 备注：已登记 Go 扩展事件（计数键不参与形状比较）：execution_completed, execution_started, node_loop_completed，登记表 go_hive/contracts/event-taxonomy/extensions.json
 - ✓ stats 都非空 — python keys=['active_workers', 'adaptive_tool_budget', 'colony_id', 'event_bus', 'running', 'total_workers'] go keys=['active_workers', 'adaptive_tool_budget', 'colony_id', 'event_bus', 'running', 'total_workers']
-- ✓ event_bus.events_by_type 的 Go 扩展事件均已登记 — 已登记并从形状对比中扣除=['execution_completed', 'execution_started', 'node_loop_completed']；未登记=[]
+- ✓ event_bus.events_by_type 的 Go 扩展事件均已登记 — 已登记并从形状对比中扣除=[]；未登记=[]
 
 ### 122. GET `/api/sessions/{id}/tasks` — PASS
 
@@ -1039,85 +1046,23 @@
 
 ## 流程对比（创建会话 → /chat → 落盘 → SSE）
 
-- 提示词：`Reply with exactly: PARITY_OK`
-- POST `/api/sessions/{id}/chat`：Python `200` / Go `200`
-- assistant 落盘 part 数：Python 2 / Go 2
-- 回复文本：Python `PARITY_OK` / Go `PARITY_OK`
-- assistant part 字段：Python `['content', 'reasoning_content', 'role', 'seq']` / Go `['content', 'reasoning_content', 'role', 'seq']`
-
-- ✓ chat 都返回 200 — python=200 go=200
-- ✓ 两边都落盘了 assistant part — python=True go=True
-- ✓ assistant 回复包含 PARITY_OK — python='PARITY_OK' go='PARITY_OK'
-- ✓ SSE 事件类型集合相同（Go 扩展均已登记） — python=['client_input_committed', 'client_input_received', 'client_input_requested', 'client_output_delta', 'client_reasoning', 'context_usage_updated', 'llm_reasoning_delta', 'llm_turn_complete', 'loop_state_changed', 'node_loop_iteration', 'session_snapshot', 'session_title_updated'] go=['client_input_committed', 'client_input_received', 'client_input_requested', 'client_output_delta', 'client_reasoning', 'context_usage_updated', 'execution_completed', 'execution_started', 'llm_reasoning_delta', 'llm_turn_complete', 'loop_state_changed', 'node_loop_completed', 'node_loop_iteration', 'node_loop_started', 'session_snapshot', 'session_title_updated']；已登记 Go 扩展=['execution_completed', 'execution_started', 'node_loop_completed', 'node_loop_started']；未登记=[]；Go 缺失=[]；登记但未出现=[]
-- ✓ SSE 帧都带 event: 名称（或都不带） — python event 名称 0 个，go 0 个
-
-> Go 扩展事件登记表：`go_hive/contracts/event-taxonomy/extensions.json`。SSE 与 `stats.event_bus.events_by_type` 的额外类型只在该表登记后才判 PASS；未登记的多发事件仍是 FAIL。
-
-| 已登记 Go 扩展事件 | 分类 | 每轮必发 | 理由（摘要） |
-|---|---|---|---|
-| `execution_started` | required-go-extension | 是 | Go runs one bounded agent loop per chat turn, so each turn opens an execution envelope. The frontend consumes it to mark the queen ready, light the typing indicator, and advance the replay turn counter used for stable message ids. |
-| `execution_completed` | required-go-extension | 是 | Go's bounded turn must announce its terminal boundary on the session bus. The frontend clears the typing indicator on it, the history bootstrap uses it to decide whether a restored transcript has finished processing, and the overseer transcript recorder folds a turn's deltas into one assistant row at this boundary. |
-| `node_loop_started` | required-go-extension | 是 | The per-turn boundary is the frontend's fallback streaming signal when an auto-park turn never emits execution_started, and it is in the server's critical-event set so backpressure cannot silently drop a turn start. The session-start occurrence is shared with Python; only the per-turn recurrence is Go-specific. |
-| `node_loop_completed` | required-go-extension | 是 | It closes the per-turn loop envelope opened by node_loop_started and carries the iteration count Go's chat tests pin. Colony chat consumes node_loop_completed for a node's log, and the server's SSE contract includes it in the default feed. |
-| `execution_failed` | required-go-extension | 否 | The Go bounded turn uses execution_failed as its terminal failure frame so the dashboard renders the error and the transcript recorder drops the failed turn's partial text. It is registered with expected_in_chat_flow=false because the parity scenario drives a successful turn only. |
-
-> 注：Python 额外落盘的 assistant part 是会话创建时的开场白；`event:` 名称差异属于线格式（Python 只发 `data:`，Go 额外带 `event:` 名），当前前端 `api/client.ts::subscribeSse` 会解析但 `onEvent` 不消费事件名，所以不影响现有 UI。
-
-### SSE（各订阅 15 秒）
-
-**Python 事件 type 序列（去重保序）：** `session_snapshot → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → llm_turn_complete → client_input_committed → node_loop_iteration → context_usage_updated → session_title_updated → client_input_requested → loop_state_changed`
-
-**Go 事件 type 序列（去重保序）：** `session_snapshot → client_input_received → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → execution_started → node_loop_started → client_input_committed → node_loop_iteration → context_usage_updated → llm_reasoning_delta → client_reasoning → node_loop_completed → execution_completed → session_title_updated`
-
-- 帧数：Python 26 / Go 27
-- 完整事件 type 序列（按到达顺序，最多 80 帧）：Python `session_snapshot → client_input_received → llm_reasoning_delta → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_committed → node_loop_iteration → context_usage_updated → session_title_updated → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed`
-- 完整事件 type 序列（按到达顺序，最多 80 帧）：Go `session_snapshot → client_input_received → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → execution_started → loop_state_changed → node_loop_started → client_input_committed → node_loop_iteration → context_usage_updated → llm_reasoning_delta → client_reasoning → client_output_delta → llm_turn_complete → node_loop_completed → client_input_requested → loop_state_changed → execution_completed → session_title_updated`
-- SSE `event:` 名称：Python `[]` / Go `[]`
-- 仅 Python 有的事件类型：`[]`
-- 仅 Go 有的事件类型：`['execution_completed', 'execution_started', 'node_loop_completed', 'node_loop_started']`
-
-## 场景对比：重启后打开已不在内存的会话
-
-模拟前端：先用返回的 session id 打开会话页，然后重启 serve（同端口、同 HIVE_HOME），再用旧 id 订阅 `/events`；若 `/events` 非 200，就像页面那样再 POST 一次 `/api/sessions`。两种请求体各测 10 秒：`blank` = `{}`（新建一个无关会话），`resume` = `{"queen_resume_from": 旧 id}`（`pages/queen-dm.tsx` 的 `onSessionGone` 实际发的恢复请求）。
-
-| 指标 | Python | Go |
-|------|--------|----|
-| 重启耗时 | 1.81s | 0.26s |
-| GET `/api/sessions/{旧 id}` | 200 | 200 |
-| 旧会话出现在 `/api/sessions` 列表 | False | False |
-| `/events` 首次状态码 | 404 | 404 |
-| `/events` 状态码集合（blank 循环） | [404] | [404] |
-| blank：POST 次数 | ≥30（达上限） | ≥30（达上限） |
-| blank：POST 状态码集合 | [201] | [201] |
-| blank：POST 耗时 min/中位/max | 109.3/114.2/572.7ms | 39.9/46.5/56.2ms |
-| blank：按中位耗时折算的创建速率 | ≈9/s | ≈22/s |
-| resume：POST 次数 | 1 | 1 |
-| resume：POST 后旧 id 的 `/events` | 200 | 200 |
-| resume：旧 id 是否恢复可订阅 | True | True |
-| resume：POST 返回的 session id 是否复用旧 id | True | True |
-| resume：产生的不同 session id 数 | 1 | 1 |
-| resume：POST 耗时 min/中位/max | 179.1/179.1/179.1ms | 24.4/24.4/24.4ms |
-
-> blank 循环 POST 计数上限 30 次：达到上限的一侧记 `≥30`，真实速率看折算值。
-
-**结论：** 两边都会自愈：POST `queen_resume_from=<旧 id>` 之后旧 id 的 `/events` 都回到 200，前端循环会停止。差别只在速率放大器：空创建（POST `{}`）两边都陷入循环：Python 30 次 / Go 30 次（10s 窗口，上限 30），中位耗时 Python 114.2ms / Go 46.5ms，约 2×。
+本次运行使用 `--skip-flow`，未执行对话流程。
 
 ## 磁盘证据
 
 | 证据 | Python | Go |
 |------|--------|----|
-| `events.jsonl` 文件数 | 31 | 31 |
-| `events.jsonl` 总行数（前 50 个文件） | 272 | 177 |
+| `events.jsonl` 文件数 | 1 | 1 |
+| `events.jsonl` 总行数（前 50 个文件） | 5 | 5 |
 | `queens/` 下的身份目录 | `['queen_growth']` | `['queen_growth']` |
-| 会话目录数 | 31 | 31 |
+| 会话目录数 | 1 | 1 |
 
 两侧的 `events.jsonl` 与会话树都随会话创建落盘；上表用于核对同一组文件的规模。
 
 ## 最重要的 5 个差异
 
 1. 已登记读取差异 GET /api/queen/{queen}/tools — 工具 28/28 个；描述差异 ['hive_tools/csv_sql']；Go 的 queen 工具目录成员/顺序与 Python 一致；唯一值差异是 csv_sql 的描述：Python 宣称可用 DuckDB 执行 SQL，Go 标注该工具未在本构建移植（与 colony/tools 同一根因）
-2. 已登记读取差异 GET /api/health/resources — 采样后形状差异 11 处：仅 Python 有 4 个字段（context.active_workers (number), context.bridge_connected (bool), context.colonies (number)）；类型不一致 7 处；两侧在首 tick 后都进入采样态；本构建 Go 的 macOS system 字段为 null、context 为空对象，Python 返回 psutil system/context 数值与扁平化历史字段。脚本以 HIVE_RESOURCE_INTERVAL_S=0.5 固定节奏并等待 available=true 后比较
-3. 已登记读取差异 GET /api/sessions/{session}/colony/tools — Python 53 / Go 52 条；仅 Python ['csv_sql']；Go 会话无 colony 运行时，路由改读会话目录的 queen 运行时投影（凭据门控 + 参考 MCP 目录成员裁剪）；参考面 53 条中仅剩 csv_sql 未移植（DuckDB 依赖，upstream 仅目录展示），本构建实测返回 52 条可执行工具
+2. 已登记读取差异 GET /api/sessions/{session}/colony/tools — Python 53 / Go 52 条；仅 Python ['csv_sql']；Go 会话无 colony 运行时，路由改读会话目录的 queen 运行时投影（凭据门控 + 参考 MCP 目录成员裁剪）；参考面 53 条中仅剩 csv_sql 未移植（DuckDB 依赖，upstream 仅目录展示），本构建实测返回 52 条可执行工具
 
 ## 复现
 

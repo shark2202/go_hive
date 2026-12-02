@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 74022,
+  "runtime_ms": 11,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 这些注解在 Go 里写了什么 ===\ninternal/cli/browser_supervisor_windows.go:5:// Parity: tools/src/gcu/bridge_host.py::ensure_bridge_host_running\ninternal/cli/browser_supervisor.go:3:// Parity: tools/src/gcu/bridge_host.py::ensure_bridge_host_running\ninternal/cli/browser_cli_ensure_test.go:6:// ensure_bridge_host_running() for the Go transport.\ninternal/cli/browser_cli_ensure_test.go:41:// _run_with_bridge → ensure_bridge_host_running() behavior.\ninternal/cli/browser_cli_ensure_test.go:81:// Parity: tools/src/gcu/bridge_host.py::ensure_bridge_host_running\ninternal/cli/browser_control_test.go:353:// Parity: tools/src/gcu/bridge_host.py::ensure_bridge_host_running\ninternal/cli/browser_cli_ensure.go:3:// Parity: tools/src/gcu/bridge_host.py::ensure_bridge_host_running\ninternal/cli/browser_cli_ensure.go:5:// tools/src/gcu/errors.py::_run_with_bridge calls ensure_bridge_host_running()\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

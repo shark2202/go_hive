@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 22706,
+  "runtime_ms": 26,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total 88 new 1\nithome | 《黑神话：悟空》制作人冯骥：无论如何论证 AI 给普通人赋能，人类智力的总稀缺性都大大下降 | https://www.ithome.com/1/034/049.htm\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

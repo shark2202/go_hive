@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": true,
+  "auto_shell": true,
+  "exit_code": null,
+  "job_id": "job_69ab8bc8066d",
+  "output_handle": null,
+  "pid": 68771,
+  "runtime_ms": 30000,
+  "semantic_message": "Still running",
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "01_architecture.svg {'texts': 127, 'filled_text': 127, 'rects': 78, 'first_rect_fill': 'url(\"#grid\")', 'first_text_fill': 'rgb(34, 211, 238)', 'first_text_size': '8px', 'first_text_family': '\"JetBrains Mono\", \"SF Mono\", Menlo, Cons', 'svg_w': 1240, 'svg_h': 900}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

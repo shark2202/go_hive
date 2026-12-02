@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 81949,
+  "runtime_ms": 44,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/tracker/errors.go:23:\tExitNotRegistered = 5\ninternal/tracker/errors.go:117:func NotRegistered(table string, details ...Detail) *CLIError {\ninternal/tracker/errors.go:120:\t\tCode: \"not_registered\",\ninternal/tracker/errors.go:125:\t\tExitCode: ExitNotRegistered,\ninternal/tracker/errors.go:162:\t\tCode: \"no_colony\",\ninternal/tracker/errors.go:181:\t\t\t// errors.py::run) catches only TrackerError, so anything else\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

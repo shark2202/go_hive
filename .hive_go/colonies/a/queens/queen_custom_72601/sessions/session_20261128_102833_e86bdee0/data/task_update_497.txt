@@ -1,0 +1,23 @@
+{
+  "fields": [
+    "subject",
+    "status"
+  ],
+  "message": "Task #16 updated. Fields changed: subject, status. Next pending: #17 — \"生成并发出 2026-11-28 的日报\". Mark it in_progress before starting.",
+  "session_id": "session_20261128_102833_e86bdee0",
+  "success": true,
+  "task": {
+    "active_form": "写日报生成器",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795870995.7629068,
+    "description": "读 verdicts.jsonl，按 CST 日期取当天 keep 条目，输出 reports/YYYY-MM-DD.md，无条目写「今日无」。",
+    "id": 16,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "写日报生成器 daily_report.py",
+    "updated_at": 1795871313.945673
+  },
+  "task_id": 16
+}

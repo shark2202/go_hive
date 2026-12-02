@@ -1,0 +1,10 @@
+{
+  "turns_total": 4,
+  "turns_since_task_op": 1,
+  "task_tool_ever_used": true,
+  "turns_since_last_reminder": 1000004,
+  "drift_reminders_sent": 0,
+  "turns_since_snapshot": 0,
+  "snapshots_sent": 1,
+  "last_snapshot_fingerprint": "7e46bf09edd4"
+}

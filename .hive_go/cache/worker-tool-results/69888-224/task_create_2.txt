@@ -1,0 +1,65 @@
+{
+  "message": "Created 4 task(s): #1-#4. Mark #1 in_progress before starting it.",
+  "session_id": "worker_224",
+  "success": true,
+  "task_ids": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "tasks": [
+    {
+      "active_form": "Reading brief",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795656397.8002079,
+      "description": "",
+      "id": 1,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Read py:llm brief",
+      "updated_at": 1795656397.8002079
+    },
+    {
+      "active_form": "Verifying gap candidates",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795656397.8002079,
+      "description": "",
+      "id": 2,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Verify gap candidates with rg in Go repo",
+      "updated_at": 1795656397.8002079
+    },
+    {
+      "active_form": "Assigning verdicts",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795656397.8002079,
+      "description": "",
+      "id": 3,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Assign verdict tiers",
+      "updated_at": 1795656397.8002079
+    },
+    {
+      "active_form": "Writing tracker row and reporting",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795656397.8002079,
+      "description": "",
+      "id": 4,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Write analysis_units and report",
+      "updated_at": 1795656397.8002079
+    }
+  ]
+}

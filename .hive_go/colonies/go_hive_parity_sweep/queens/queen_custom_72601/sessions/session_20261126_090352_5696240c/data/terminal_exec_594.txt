@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 14320,
+  "runtime_ms": 33,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python pdf_read 签名 ===\n    def pdf_read(\n        file_path: str | None = None,\n        files: list[str] | None = None,\n        pages: str | None = None,\n        max_pages: int = _DEFAULT_MAX_PAGES,\n        max_bytes_mb: float = _DEFAULT_MAX_BYTES_MB,\n        password: str | None = None,\n        include_metadata: bool = True,\n    ) -> dict:\n        \"\"\"Read and extract text from one or many PDF files.\n\n        Single-file mode (``file_path``) returns a flat result:\n        ``{path, name, total_pages, pages_extracted, content, char_count,\n        pages: [{number, text, needs_vision}], needs_vision_pages?, metadata?}``.\n\n        Multi-file mode (``files``, up to 10) returns ``{pdfs: [...]}`` with\n        each entry in the single-file shape. Pages below 200 chars of\n        extracted text are flagged ``needs_vision: true``; the result also\n        carries a ``next_step`` field telling the caller to use\n        ``attach_file`` on the original PDF — it sends the pages as\n        ImageContent so vision reads them directly (no OCR, no per-page\n        image rendering).\n\n        Args:\n            file_path: One PDF (local path or http(s):// URL). Back-compat.\n            files: Up to 10 PDFs. Mutually-exclusive with ``file_path``.\n            pages: ``\"all\"``/None, ``\"5\"``, ``\"1-10\"``, or ``\"1,3,5\"``.\n            max_pages: Per-PDF cap on parsed pages (1-1000).\n            max_bytes_mb: Per-PDF download cap for URL inputs.\n            password: Decrypt password for encrypted PDFs.\n            include_metadata: Include title/author/dates if available.\n        \"\"\"\n=== Go pdf_read 参数 ===\n22:\tSummary:     \"Read and extract text from one or many PDF files (local path or http(s) URL).\",\n30:\t\t\t\t\"file_path\":        param(\"string\"),\n31:\t\t\t\t\"files\":            paramItems(\"array\", \"string\"),\n32:\t\t\t\t\"pages\":            paramDefault(\"string\", \"all\"),\n33:\t\t\t\t\"max_pages\":        paramDefault(\"integer\", defaultMaxPages),\n34:\t\t\t\t\"max_bytes_mb\":     paramDefault(\"number\", defaultMaxBytesMB),\n35:\t\t\t\t\"password\":         param(\"string\"),\n44:\tpages           string\n47:\tpassword        string\n53:\t\tpages:           stringArg(input, \"pages\"),\n54:\t\tmaxPages:        intArg(input, \"max_pages\", defaultMaxPages),\n55:\t\tpassword:        stringArg(input, \"password\"),\n64:\topts.maxBytes = int(floatArg(input, \"max_bytes_mb\", defaultMaxBytesMB) * 1024 * 1024)\n69:\tfilePath := strings.TrimSpace(stringArg(input, \"file_path\"))\n70:\tfiles := stringSliceArg(input, \"files\")\n71:\tif filePath != \"\" && len(files) > 0 {\n72:\t\treturn map[string]any{\"error\": \"Pass either file_path or files, not both.\"}, nil\n74:\tif len(files) > maxFiles {\n75:\t\treturn map[string]any{\"error\": fmt.Sprintf(\"Too many PDFs: %d provided, max %d.\", len(files), maxFiles)}, nil\n77:\tmultiMode := len(files) > 0\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

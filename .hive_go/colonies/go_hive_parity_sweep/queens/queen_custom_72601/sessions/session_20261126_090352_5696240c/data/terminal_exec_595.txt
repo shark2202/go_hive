@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 14352,
+  "runtime_ms": 10,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== include_metadata / 200 / next_step / needs_vision ===\ncrypt.go:3:// Standard security handler decryption (ISO 32000-1 §7.6): RC4 40/128-bit,\ncrypt.go:189:\t\t\t// ISO 32000-1 default is Identity.\ncrypt.go:505:// pdfRevision6Hash is Algorithm 2.B from ISO 32000-2.\npdf_read.go:27:\t\t\t\t\"Scanned PDFs return an explicit needs_vision error; encrypted PDFs return an explicit error.\",\npdf_read.go:36:\t\t\t\t\"include_metadata\": paramDefault(\"boolean\", true),\npdf_read.go:56:\t\tincludeMetadata: boolArg(input, \"include_metadata\", true),\npdf_read.go:165:\t\t\t\"needs_vision\": needsVision,\npdf_read.go:176:\t\t\t\"needs_vision\":       true,\npdf_read.go:177:\t\t\t\"needs_vision_pages\": needsVisionPages,\npdf_read.go:182:\t\t\t\"next_step\":          \"Attach the original PDF to a vision-capable model, or run OCR (for example pdftoppm + tesseract).\",\npdf_read.go:198:\t\tresult[\"needs_vision_pages\"] = needsVisionPages\npdf_read.go:199:\t\tresult[\"next_step\"] = \"Pages with little or no text were flagged needs_vision. Attach the original PDF to a vision-capable model for those pages.\"\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

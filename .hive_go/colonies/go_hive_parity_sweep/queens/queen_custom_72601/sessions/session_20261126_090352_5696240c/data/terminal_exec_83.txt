@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 73850,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python 定时器语义（AgentHost）===\n    def pause_timers(self) -> None:\n        \"\"\"Pause all timer-driven entry points.\n\n        Timers will skip their ticks until ``resume_timers()`` is called.\n        \"\"\"\n        self._timers_paused = True\n        logger.info(\"Timers paused\")\n\n    def resume_timers(self) -> None:\n        \"\"\"Resume timer-driven entry points after a pause.\"\"\"\n        self._timers_paused = False\n        logger.info(\"Timers resumed\")\n\n    def _resolve_stream(\n        self,\n        entry_point_id: str,\n        graph_id: str | None = None,\n    ) -> ExecutionManager | None:\n        \"\"\"Find the stream for an entry point, searching the active graph first.\n\n    def get_timer_next_fire_in(self, entry_point_id: str) -> float | None:\n        \"\"\"Return seconds until the next timer fire for *entry_point_id*.\n\n        Checks the primary graph's ``_timer_next_fire`` dict as well as\n        all registered secondary graphs.  Returns ``None`` when no fire\n        time is recorded (e.g. the timer is currently executing or the\n        entry point is not a timer).\n        \"\"\"\n        mono = self._timer_next_fire.get(entry_point_id)\n        if mono is not None:\n            return max(0.0, mono - time.monotonic())\n        for reg in self._graphs.values():\n            mono = reg.timer_next_fire.get(entry_point_id)\n            if mono is not None:\n                return max(0.0, mono - time.monotonic())\n        return None\n\n    def get_stream(self, entry_point_id: str) -> ExecutionManager | None:\n        \"\"\"Get a specific execution stream.\"\"\"\n        return self._streams.get(entry_point_id)\n\n    def find_awaiting_node(self) -> tuple[str | None, str | None]:\n        \"\"\"Find a node that is currently awaiting user input.\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

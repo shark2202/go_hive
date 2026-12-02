@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 47535,
+  "runtime_ms": 36829,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "## ifanr 20\n## ithome 2\n## infoq 28\n## simon 30\n## techcrunch 30\n\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 前几条样本 ===\n## ifanr 20 \n    Claude Code 灵魂人物，开始反思 Vibe Coding 的未来了 | https://www.ifanr.com/1695671\n    ChatGPT即将到来的大更新，为何让老用户集体破防 | https://www.ifanr.com/1695589\n    实测小豆：主动办事的背后，AI 正在走向每一个人 | https://www.ifanr.com/1691355\n    突发！黄仁勋恢复英伟达 CEO 职位，董事会全票通过 | https://www.ifanr.com/1691096\n    自变量发布 WALL-API-1.0，主流榜单超越 Astra，扛起具身智能「预训练」的大旗 | https://www.ifanr.com/1691043\n    华为OSTA星芒 O1 Pro 评测：一台真正为 AI 而生的鸿蒙手机 | https://www.ifanr.com/1690613\n## ithome 2 \n    Win11/10/7 系统镜像下载 | https://www.ithome.com/0/655/926.htm\n    iOS 描述文件下载大全 | https://www.ithome.com/0/342/425.htm\n## infoq 28 \n    技术没有按时改变世界，但有些事正在发生｜与 Werner 聊 2027 技术趋势的一小时 | https://www.infoq.cn/article/FBXHYmfe2kQm7gTAu4yK\n    谷歌发布新一代 TPU，开发者：真正重要的不是芯片 | https://www.infoq.cn/article/MrxlyksI1KxvEKLuCg5P\n    股价破发、用户抱怨、创始人套现，Anthropic CEO 深夜回应：我从没想过让 AI 统治人类 | https://www.infoq.cn/article/FDR8k5bNu9eWklHh9NmI\n    如何让Agent 记得住、查得准、改得对？ | https://www.infoq.cn/article/DUG6LEgK9Vi4sGy6QYTW\n    瞄准“走偏”与“健忘”两道难题：蚂蚁灵波发布两大模型，补齐机器人空间导航能力 | https://www.infoq.cn/article/zRubhYcrBMTrOvzjlPQN\n    给 AI 编码智能体装上知识库，反而更费 Token？JioHotstar 测完六种方案，文件搜索依然能打 | https://www.infoq.cn/article/Ql4GGMIEqA3bI2W2lh7h\n## simon 30 \n    27th Nov 2026, 11:57 pm | https://simonwillison.net/2026/Nov/27/datasette-charts\n    11:59 AM – 1:19 PM | https://simonwillison.net/2026/Nov/27/sighting-417300096\n    27th Nov 2026, 12:26 am | https://simonwillison.net/2026/Nov/27/datasette-mcp\n    I wrote about this application of sqlite_rsync | https://simonwillison.net/2024/Oct/4/sqlite-rsync\n    1:23 PM – 2:20 PM | https://simonwillison.net/2026/Nov/25/sighting-416951042\n    25th Nov 2026, 6:16 pm | https://simonwillison.net/2026/Nov/25/datasette-charts\n## techcrunch 30 \n    Nvidia hits pause on chip shipments to Southeast Asia | https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia\n    Grand Theft Auto VI proves why efficiency isn’t a virtue | https://techcrunch.com/2026/11/26/as-anthropic-ipos-grand-theft-auto-vi-proves-why-efficiency-i\n    S&P considers Nvidia credit downgrade over governance and ‘key man’ risk | https://techcrunch.com/2026/11/25/sp-considers-nvidia-credit-downgrade-over-governance-and-key-\n    OpenAI says heavy ChatGPT users may hit limits sooner as it merges Chat  | https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-m\n    Jensen Huang broke Nvidia’s code of conduct, and his employees may not f | https://techcrunch.com/2026/11/25/jensen-huang-broke-nvidias-code-of-conduct-and-his-employees-\n    Anthropic’s Dario Amodei calls accusations of surrendering human control | https://techcrunch.com/2026/11/25/anthropics-dario-amodei-calls-accusations-of-surrendering-hum\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

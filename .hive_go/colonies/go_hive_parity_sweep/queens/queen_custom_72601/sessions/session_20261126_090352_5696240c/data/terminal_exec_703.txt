@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 75457,
+  "runtime_ms": 63,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "--- Host.Start 生产调用 ---\ninternal/cli/loader_channels.go:55:\thost.Start(context.Background())\ninternal/cli/loader_colony_host.go:132:\tif err := built.Start(ctx); err != nil {\n--- EnsureDefaultQueens ---\ninternal/queen/profiles.go:90:func EnsureDefaultQueens() {}\n--- GeneratedCredentialSpecs ---\ninternal/credentials/specs_gen_test.go:38:\t\tt.Fatalf(\"GeneratedCredentialSpecs = %d, want %d\", len(GeneratedCredentialSpecs), upstreamSpecCount)\ninternal/credentials/specs_gen.go:44:var GeneratedCredentialSpecs = []GeneratedCredentialSpec{\n--- SleepSeconds 调用 ---\ninternal/streamtoken/refresher.go:160:\tsleepSeconds := r.policy.SleepSeconds(exp, r.nowUnix())\ninternal/streamtoken/token.go:58:func (p Policy) SleepSeconds(expUnix *int64, nowUnix float64) int {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

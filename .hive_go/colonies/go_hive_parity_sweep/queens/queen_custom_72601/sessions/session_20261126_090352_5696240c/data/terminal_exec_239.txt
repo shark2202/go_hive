@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 58611,
+  "runtime_ms": 13,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== py llm_judge.py 规模与公开面 ===\n     140 testing/llm_judge.py\n18:class LLMJudge:\n24:    def __init__(self, llm_provider: LLMProvider | None = None):\n29:    def _get_client(self):\n43:    def _get_fallback_provider(self) -> LLMProvider | None:\n73:    def evaluate(\n127:    def _parse_json_result(self, text: str) -> dict[str, Any]:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

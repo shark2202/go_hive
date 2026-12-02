@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 77645,
+  "runtime_ms": 19,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== crm_setup / meta.json persist ===\ne2e/cmd/storagecompat/main.go:882:\t\t\"phase\":  phaseView,\ne2e/cmd/storagecompat/main.go:969:\t\t\"phase\":      server.QueenPhaseIndependent,\ne2e/cmd/storagecompat/main.go:985:\t\tMetadata:    map[string]any{\"phase\": \"draft\"},\ne2e/cmd/storagecompat/main.go:1015:\t\tout(map[string]any{\"phase\": \"go-seed\", \"view\": cycleView(h), \"files\": cycleFileHashes(h)})\ne2e/cmd/storagecompat/main.go:1037:\t\tMetadata:    map[string]any{\"phase\": \"ship\"},\ne2e/cmd/storagecompat/main.go:1060:\tout(map[string]any{\"phase\": \"go-write\", \"view\": cycleView(h), \"files\": cycleFileHashes(h)})\ne2e/cmd/storagecompat/main.go:1066:\tphase := fs.String(\"phase\", \"read\", \"label recorded in the probe output\")\ne2e/cmd/storagecompat/main.go:1069:\tout(map[string]any{\"phase\": *phase, \"view\": cycleView(h), \"files\": cycleFileHashes(h)})\ninternal/session/fork_test.go:75:\t\t\"queen_id\": \"queen_x\", \"phase\": \"independent\", \"title\": \"Trip plan\", \"superseded_by\": \"session_z\",\ninternal/cli/loader_colony_fork.go:157:\t//    the explicit phase also keeps a copied meta.json[\"phase\"] (the DM's\ninternal/agentloop/compaction.go:354:\t\t\tentry[\"phase\"] = *message.PhaseID\ninternal/agentloop/compaction_debug.go:118:\t\tif phase, ok := entry[\"phase\"].(string); ok && phase != \"\" {\ninternal/cli/loader_phase_persist_test.go:74:\tif meta := readSessionMeta(t, session.QueenDir); meta[\"phase\"] != hiveserver.QueenPhaseIndependent {\ninternal/cli/loader_phase_persist_test.go:138:\tif meta := readSessionMeta(t, loaded.QueenDir); meta[\"phase\"] != hiveserver.QueenPhaseColony {\ninternal/cli/loader_session_layout_test.go:198:\tif meta[\"phase\"] != hiveserver.QueenPhaseIndependent {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

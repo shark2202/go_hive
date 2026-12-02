@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 54506,
+  "runtime_ms": 86,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": ".\n..\nconversations\ndata\nevents.jsonl\nlogs\nmeta.json\nreminder_state.json\nsummary.json\ntool_tiers.json\n=== repo git status ===\n M core/framework/tasks/tools/colony_tools.py\n M core/framework/tasks/tools/register.py\n M go_hive/GOVERNANCE.md\n M go_hive/GOVERNANCE_LEDGER.csv\n M go_hive/README.md\n M go_hive/STATUS.md\n M go_hive/TIME_EVENTS.csv\n M go_hive/architecture/graph.json\n M go_hive/architecture/model.yaml\n M go_hive/contracts/README.md\n M go_hive/docs/agent-runner-protocol.html\n M go_hive/docs/architecture/MODULES.md\n M go_hive/docs/architecture/capability-map.mmd\n M go_hive/docs/architecture/capability-tech-crosswalk.md\n M go_hive/docs/architecture/contracts.md\n M go_hive/docs/architecture/dependency-map.dot\n M go_hive/docs/architecture/dependency-map.mmd\n M go_hive/docs/claude-code-queen-runner.md\n M go_hive/docs/delivery-targets.json\n M go_hive/docs/package-consistency-report-20261126.html\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": "may force-remove files"
+}

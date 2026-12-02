@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84733,
+  "runtime_ms": 6,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== node.py 619-650 真身 ===\n    \"\"\"\n    The interface all nodes must implement.\n\n    To create a node:\n    1. Subclass NodeProtocol\n    2. Implement execute()\n    3. Register with the executor\n\n    Example:\n        class CalculatorNode(NodeProtocol):\n            async def execute(self, ctx: NodeContext) -> NodeResult:\n                expression = ctx.input_data.get(\"expression\")\n\n                # Record decision\n                decision_id = ctx.runtime.decide(\n                    intent=\"Calculate expression\",\n                    options=[...],\n                    chosen=\"evaluate\",\n                    reasoning=\"Direct evaluation\"\n                )\n\n                # Do the work\n                result = eval(expression)\n\n                # Record outcome\n                ctx.runtime.record_outcome(decision_id, success=True, result=result)\n\n                return NodeResult(success=True, output={\"result\": result})\n    \"\"\"\n\n    @abstractmethod\n    async def execute(self, ctx: NodeContext) -> NodeResult:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

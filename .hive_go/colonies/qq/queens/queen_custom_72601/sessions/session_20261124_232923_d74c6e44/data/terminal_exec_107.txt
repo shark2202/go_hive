@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42265,
+  "runtime_ms": 387,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/server/queen_lifecycle_tools.go:383:// colonyBoundQueenTool reports whether name belongs to the colony-phase tool\ninternal/server/queen_lifecycle_tools.go:391:func colonyBoundQueenTool(name string) bool {\ninternal/server/phase_tool_surface.go:329:\t\tif def.Name == colony.RunWorkerToolName || colonyBoundQueenTool(def.Name) {\ninternal/cli/tool_surface_flat.go:183:// (server.ChatRuntime.toolsForTurn / colonyBoundQueenTool): these tools reach\ninternal/cli/tool_surface_flat.go:203:// verbatim. The server gate (colonyBoundQueenTool) hides it while no colony\ninternal/cli/colony_pivot_lean.go:526:// queenWorkerInheritedTools are the \"work-doing\" primitives a worker keeps\ninternal/cli/colony_pivot_lean.go:531:var queenWorkerInheritedTools = map[string]struct{}{\ninternal/cli/colony_pivot_lean.go:606:\tfor name := range queenWorkerInheritedTools {\ninternal/cli/session_tools_queen_lifecycle.go:42:// colony-bound turn advertises it, and server.colonyBoundQueenTool hides it\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

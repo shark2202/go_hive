@@ -1,0 +1,1 @@
+{"unit_id": "go:internal_envcontract", "side": "go", "pkg": "internal/envcontract", "rel": "go-hive/internal/envcontract", "go_files": [{"path": "internal/envcontract/doc.go", "loc": 9, "decls": []}], "go_prod_files": 1, "go_test_files": 2, "go_prod_loc": 9, "importers": [], "importer_count": 0, "py_refs_seen_here": []}

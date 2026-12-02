@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "对 4 个 Go 包做 Python↔Go parity 对照并写回 tracker",
+    "created_at": 1795655501.9324758,
+    "schema_version": 1
+  },
+  "highwatermark": 5,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "对照 go:internal_playbook",
+      "description": "走完 A/B/C/D 四步，tracker_upsert 一行",
+      "active_form": "对照 internal/playbook",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655501.932477,
+      "updated_at": 1795655501.932477
+    },
+    {
+      "id": 2,
+      "subject": "对照 go:internal_maintenance",
+      "description": "走完 A/B/C/D 四步，tracker_upsert 一行",
+      "active_form": "对照 internal/maintenance",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655501.932477,
+      "updated_at": 1795655501.932477
+    },
+    {
+      "id": 3,
+      "subject": "对照 go:internal_tools_integrations_schedchat",
+      "description": "走完 A/B/C/D 四步，tracker_upsert 一行",
+      "active_form": "对照 internal/tools/integrations/schedchat",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655501.932477,
+      "updated_at": 1795655501.932477
+    },
+    {
+      "id": 4,
+      "subject": "对照 go:internal_tools_integrations_devops",
+      "description": "走完 A/B/C/D 四步，tracker_upsert 一行",
+      "active_form": "对照 internal/tools/integrations/devops",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655501.932477,
+      "updated_at": 1795655501.932477
+    },
+    {
+      "id": 5,
+      "subject": "汇总 report_to_parent",
+      "description": "report_to_parent 带 units 数组",
+      "active_form": "回报结果",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655501.932477,
+      "updated_at": 1795655501.932477
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #14 updated. Fields changed: status. All tasks complete (goal: 对 /Users/mac/hive/core/framework 的 24 个 Python 包逐个做深度源码调研，产出 markdown 报告（总纲 + 每包一节，含核心类/对象、特性、生命周期、状态机、并发模型、异常与降级路径）。pilot 4 包已交付，余 19 个包自主串行推进到底。). Wrap up: report results to the user and stop. If the user follows up with work that doesn't fit this goal, treat it as a pivot, not a continuation.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "全文校对与交付",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795710968.271499,
+    "description": "回读全文，校对引用与结论；补依赖图；交付",
+    "id": 14,
+    "metadata": {},
+    "owner": "queen",
+    "status": "completed",
+    "subject": "收尾：全文校对 + attach 交付",
+    "updated_at": 1795712013.600136
+  },
+  "task_id": 14
+}

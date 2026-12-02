@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 97957,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "AGENTS.md\nCHANGELOG.md\nCLAUDE.md\ncontracts\nCONTRIBUTING.md\ncore\ndocs\nexamples\ngo_hive\nhive\nhive.ps1\nLICENSE\nMakefile\npackage-lock.json\npackage.json\npi_hive\npyproject.toml\nquickstart.ps1\nquickstart.sh\nREADME.md\nscripts\nSECURITY.md\nstartlux-decision\ntemplates\ntools\nuv.lock\n---\ngo:cmd_hive                  go       1 files       12 loc  bundle=0KB\ngo:cmd_hive-browser          go       1 files       21 loc  bundle=0KB\ngo:cmd_hive-cred             go       1 files       12 loc  bundle=0KB\ngo:cmd_hive-longmemeval      go       1 files      600 loc  bundle=0KB\ngo:hive                      go      18 files     2339 loc  bundle=6KB\ngo:internal_agentloop        go      69 files    17076 loc  bundle=34KB\ngo:internal_agents           go       7 files     1407 loc  bundle=2KB\ngo:internal_arghelp          go       3 files      516 loc  bundle=1KB\ngo:internal_astgrep          go      12 files     2053 loc  bundle=3KB\ngo:internal_atomicfs         go       1 files      116 loc  bundle=2KB\ngo:internal_attachments      go       1 files      159 loc  bundle=0KB\ngo:internal_channels         go       8 files     2234 loc  bundle=3KB\ngo:internal_charts           go       5 files     1296 loc  bundle=1KB\ngo:internal_claudecode       go       8 files     1627 loc  bundle=2KB\ngo:internal_cli              go      67 files    17836 loc  bundle=27KB\ngo:internal_colony           go      52 files    12217 loc  bundle=21KB\ngo:internal_credentials      go      34 files    12620 loc  bundle=18KB\ngo:internal_envcontract      go       1 files        9 loc  bundle=0KB\ngo:internal_eventbus         go       9 files     2302 loc  bundle=7KB\ngo:internal_globaldb         go       3 files      772 loc  bundle=2KB\ngo:internal_hiveclock        go       1 files       34 loc  bundle=0KB\ngo:internal_hiveconf         go       3 files      958 loc  bundle=1KB\ngo:internal_hivehome         go       1 files      199 loc  bundle=4KB\ngo:internal_host             go       3 files      554 loc  bundle=1KB\ngo:internal_llm              go      27 files     9917 loc  bundle=18KB\ngo:internal_llmjudge         go       1 files      220 loc  bundle=0KB\ngo:internal_logging          go       1 files      187 loc  bundle=0KB\ngo:internal_longmemeval      go       9 files     2799 loc  bundle=3KB\ngo:internal_lsp              go      18 files     5637 loc  bundle=7KB\ngo:internal_maintenance      go       8 files     2434 loc  bundle=4KB\ngo:internal_mcpregistry      go      22 files     8630 loc  bundle=11KB\ngo:internal_mcpregistry_nativecli go      11 files     4005 loc  bundle=5KB\ngo:internal_memory           go      12 files     5617 loc  bundle=9KB\ngo:internal_orchestrator     go       3 files     3410 loc  bundle=5KB\ngo:internal_pipeline         go      15 files     1768 loc  bundle=4KB\ngo:internal_platform         go       1 files       24 loc  bundle=0KB\ngo:internal_playbook         go       7 files     2538 loc  bundle=4KB\ngo:internal_pyenv            go       1 files      225 loc  bundle=1KB\ngo:internal_quality          go       1 files       29 loc  bundle=0KB\ngo:internal_queen            go       4 files      984 loc  bundle=3KB\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

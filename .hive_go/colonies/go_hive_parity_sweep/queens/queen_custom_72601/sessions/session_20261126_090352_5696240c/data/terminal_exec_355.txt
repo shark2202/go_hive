@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 91396,
+  "runtime_ms": 18,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== server/_session_report.py 公开面 ===\n64:def scrub_credentials(text: str) -> str:\n73:class BundleStats:\n83:def _now_iso() -> str:\n87:def write_user_report_marker(session_dir: Path, description: str, severity: str) -> dict:\n106:def build_session_report_bundle(\n183:def _add_bytes(tar: tarfile.TarFile, arcname: str, data: bytes) -> None:\n190:def sha256_hex(data: bytes) -> str:\n\n=== routes_sessions sanitize basename ===\n2653:    # Per session dir, search order for the requested basename:\n2662:    # validated basename (traversal chars rejected above), so joining it onto\n2667:    # URL carries only id + basename, not the colony, so we must check every\n2819:        sanitize_attachment_basename,\n2822:    base = sanitize_attachment_basename(original_name, force_ext=ext)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

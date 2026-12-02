@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 73816,
+  "runtime_ms": 193,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "DrainTriggerQueue                —\nEnsureBridgeHostRunning          —\nForkSessionIntoColony            —\nJudgeTurn                        —\nPostRefresh                      —\nRegisterCommands                 —\nRegisterWorkerMonitoringTools    —\nSelectQueen                      server/routes_messages_extra.go:132:\tselection := SelectQueenWithReason(r.Context(), message, provider, deps.auxMaxTokens()) server/routes_messages_extra.go:166:\tselection := SelectQueenAndColony(r.Context(), message, provider, activeQueenIDs, deps.Home.QueensDir(), deps.auxMaxTokens()) \nCreateQueen                      server/routes_skills.go:63:\tmux.HandleFunc(\"POST /api/queen/{queen_id}/skills\", deps.handleCreateQueenSkill) server/routes_skills.go:403:func (d SkillsRouteDeps) handleCreateQueenSkill(w http.ResponseWriter, r *http.Request) { \nRefreshBefore                    streamtoken/refresher.go:122:\t\tr.policy.RefreshBeforeSeconds, r.policy.MinSleepSeconds, r.policy.MaxSleepSeconds, r.baseURL, streamtoken/token.go:24:\t// RefreshBeforeSeconds is how much life a token must have left before the \n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

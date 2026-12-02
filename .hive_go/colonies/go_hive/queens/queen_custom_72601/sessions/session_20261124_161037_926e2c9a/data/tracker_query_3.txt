@@ -1,0 +1,32 @@
+{
+  "columns": [
+    "verdict",
+    "n"
+  ],
+  "kind": "rows",
+  "rowcount": 5,
+  "rows": [
+    [
+      "partial",
+      14
+    ],
+    [
+      "divergent",
+      2
+    ],
+    [
+      "删（置信度高）",
+      1
+    ],
+    [
+      "reimplemented",
+      1
+    ],
+    [
+      null,
+      1
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

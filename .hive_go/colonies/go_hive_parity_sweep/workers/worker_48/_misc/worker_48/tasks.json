@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "Audit Go package internal/tools/integrations/data for Python parity and record verdict in tracker",
+    "created_at": 1795655746.531272,
+    "schema_version": 1
+  },
+  "highwatermark": 4,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "Verify Python-side counterpart existence for internal/tools/integrations/data",
+      "description": "",
+      "active_form": "Verifying Python counterpart",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655746.531272,
+      "updated_at": 1795655746.531272
+    },
+    {
+      "id": 2,
+      "subject": "Verify importer_count=0 with go list -deps (dead code vs wired)",
+      "description": "",
+      "active_form": "Verifying importers with go list",
+      "owner": "worker_48",
+      "status": "in_progress",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655746.531272,
+      "updated_at": 1795655753.084569
+    },
+    {
+      "id": 3,
+      "subject": "Spot-check 3-5 risky claims with rg line numbers on both sides",
+      "description": "",
+      "active_form": "Spot-checking claims with rg",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655746.531272,
+      "updated_at": 1795655746.531272
+    },
+    {
+      "id": 4,
+      "subject": "Write verdict row to analysis_units and report",
+      "description": "",
+      "active_form": "Writing tracker row and reporting",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655746.531272,
+      "updated_at": 1795655746.531272
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"content":"","role":"assistant","seq":392,"tool_calls":[{"function":{"arguments":"{\"command\": \"cd /Users/mac/hive/go_hive/go-hive \u0026\u0026 sed -n '685,760p' internal/server/trigger_runtime.go\", \"max_output_kb\": 7}","name":"terminal_exec"},"id":"call_00_iin480vklgf097qutc91kap1","type":"function"}]}

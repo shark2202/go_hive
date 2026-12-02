@@ -1,0 +1,1 @@
+{"content":"{\"matches\":[{\"path\":\"/Users/mac/hive/go_hive/go-hive/internal/server/webhook_server.go\",\"line\":87,\"text\":\"\\tmux.HandleFunc(\\\"/\\\", s.handleRequest)\"}],\"context\":[],\"total\":1,\"truncated\":false,\"exit_code\":0,\"stderr\":\"\"}","role":"tool","seq":167,"tool_use_id":"call_830d613fbf284fd38d9f6135"}

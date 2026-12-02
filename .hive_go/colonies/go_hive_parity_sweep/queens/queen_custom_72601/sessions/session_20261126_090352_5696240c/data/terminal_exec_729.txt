@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 76951,
+  "runtime_ms": 63,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "fixed notes: go:internal_server/chat\nfixed notes: go:internal_server/session\nevidence 写入: 86\n剩余空 evidence: 0\n('go', '功能一致', 99, 236952)\n('go', '部分一致', 25, 151614)\n('go', '可接受差异', 8, 25652)\n('go', '应删', 1, 3410)\n('go', '合理新增', 5, 3238)\n('py', '功能一致', 16, 100429)\n('py', '部分一致', 5, 21753)\n('py', '可接受差异', 2, 11897)\n('py', '合理新增', 1, 180)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

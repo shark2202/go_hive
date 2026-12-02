@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 75109,
+  "runtime_ms": 59,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 抽验满分包 storage: 随机取 3 个 Python 公开符号去 Go 里找 ===\nstorage: n=55 miss=2 cov=96.4%\n   MISS func needs_migration storage/migrate_colony_sessions.py:40\n   MISS func run_migration storage/migrate_colony_sessions.py:46\ntasks: n=67 miss=2 cov=97.0%\n   MISS func fingerprint_for_test tasks/store.py:851\n   MISS func current_context tasks/tools/_context.py:16\nskills: n=120 miss=5 cov=95.8%\n   MISS method SkillsConfig.from_agent_vars skills/config.py:63\n   MISS method SkillsManager.from_precomputed skills/manager.py:112\n   MISS method SkillsManager.start_watching skills/manager.py:306\n   MISS func validate_files skills/skill_writer.py:85\n   MISS func build_draft skills/skill_writer.py:114\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

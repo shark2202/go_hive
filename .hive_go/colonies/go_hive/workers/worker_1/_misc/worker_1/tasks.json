@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "按 go-only-package-classification 协议对 3 个 Go-only 包做三分类判定并落库 go_only_packages",
+    "created_at": 1795508929.8066308,
+    "schema_version": 1
+  },
+  "highwatermark": 10,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "Read Python judge_pipeline + Go judge/loop wiring",
+      "description": "Understand Level 0/1/2 short-circuit order, implicit judge trigger, and how Go invokes judge in loop.go/loop_judge.go",
+      "active_form": null,
+      "owner": "worker_1",
+      "status": "in_progress",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795508929.806632,
+      "updated_at": 1795508932.03234
+    },
+    {
+      "id": 2,
+      "subject": "Implement Go Level-2 implicit judge in judge.go",
+      "description": "Missing output keys => RETRY; tool_results => RETRY w/o feedback; keep narrow interfaces",
+      "active_form": null,
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795508929.806632,
+      "updated_at": 1795508929.806632
+    },
+    {
+      "id": 3,
+      "subject": "Add implicit judge tests with Parity anchors",
+      "description": "Each test annotated // Parity: judge_pipeline.py::<symbol>",
+      "active_form": null,
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795508929.806632,
+      "updated_at": 1795508929.806632
+    },
+    {
+      "id": 4,
+      "subject": "Read Python queen agent.py loop configs and Go loop_config.go",
+      "description": "Map queen_goal/queen_loop_config/queen_colony_loop_config fields",
+      "active_form": null,
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795508929.806632,
+      "updated_at": 1795508929.806632
+    },
+    {
+      "id": 5,
+      "subject": "Implement phase-aware loop config (chat vs colony)",
+      "description": "colony budget 50x10=500, keep chat defaults",
+      "active_form": null,
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795508929.806632,
+      "updated_at": 1795508929.806632
+    },
+    {
+      "id": 6,
+      "subject": "Add phase config tests with Parity anchors",
+      "description": "Cover both phases",
+      "active_form": null,
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795508929.806632,
+      "updated_at": 1795508929.806632
+    },
+    {
+      "id": 7,
+      "subject": "Run go test ./internal/agentloop/... and check_parity.sh",
+      "description": "Both must be green / TOTAL pass",
+      "active_form": null,
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795508929.806632,
+      "updated_at": 1795508929.806632
+    },
+    {
+      "id": 8,
+      "subject": "判定 internal/mcpregistry",
+      "description": "四步：包用途 → Python 等价搜索 → 死码判定 → 定性，tracker_upsert",
+      "active_form": null,
+      "owner": "worker_1",
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795608559.341398,
+      "updated_at": 1795608670.607868
+    },
+    {
+      "id": 9,
+      "subject": "判定 internal/senders",
+      "description": "四步，注意 Python 侧散落发送逻辑（Slack/Telegram/邮件）",
+      "active_form": null,
+      "owner": "worker_1",
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795608559.341398,
+      "updated_at": 1795608670.6164742
+    },
+    {
+      "id": 10,
+      "subject": "判定 internal/claudecode",
+      "description": "四步，确认 Python 侧 provider/adapter 对应物",
+      "active_form": null,
+      "owner": "worker_1",
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795608559.341398,
+      "updated_at": 1795608670.6238341
+    }
+  ]
+}

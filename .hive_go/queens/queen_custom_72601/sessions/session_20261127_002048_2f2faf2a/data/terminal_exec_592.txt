@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 70745,
+  "runtime_ms": 55,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== ws/client.py ===\n  _get_by_key(headers, key)  L41\n  _new_ping_frame(service_id)  L49\n  _ordinal(n)  L62\n  _select()  L71\n  _ws_connect_kwargs(connection_headers)  L76\n  _get_ws_conn_exception_headers(e)  L91\n  _parse_ws_conn_exception(e)  L102\n  __init__(self, app_id, app_secret, log_level, event_handler, domain, auto_reconnect, source, extra_ua_tags, headers, client_assertion_provider, connection_host, connection_headers)  L126\n  start(self)  L184\n  _ping_loop(self)  L201\n  _connect(self)  L213\n  _receive_message_loop(self)  L237\n  _get_conn_url(self)  L252\n  _handle_message(self, msg)  L311\n  _handle_control_frame(self, frame)  L324\n  _handle_data_frame(self, frame)  L338\n  _reconnect(self)  L381\n  _fire_on_reconnected(self)  L412\n  _try_connect(self, cnt)  L418\n  _disconnect(self)  L430\n  _write_message(self, data)  L444\n  _combine(self, msg_id, sum_, seq, bs)  L450\n  _configure(self, conf)  L468\n  _fmt_log(self, fmt)  L474\n\n=== im/v1/resource/message.py 方法 ===\n  __init__(self, config)  L45\n  create(self, request, option)  L48\n  acreate(self, request, option)  L72\n  delete(self, request, option)  L92\n  adelete(self, request, option)  L116\n  forward(self, request, option)  L136\n  aforward(self, request, option)  L160\n  get(self, request, option)  L180\n  aget(self, request, option)  L204\n  list(self, request, option)  L224\n  alist(self, request, option)  L248\n  merge_forward(self, request, option)  L268\n  amerge_forward(self, request, option)  L294\n  patch(self, request, option)  L316\n  apatch(self, request, option)  L340\n  push_follow_up(self, request, option)  L360\n  apush_follow_up(self, request, option)  L386\n  read_users(self, request, option)  L408\n  aread_users(self, request, option)  L432\n  reply(self, request, option)  L452\n  areply(self, request, option)  L476\n  search(self, request, option)  L496\n  asearch(self, request, option)  L520\n  update(self, request, option)  L540\n  aupdate(self, request, option)  L564\n  urgent_app(self, request, option)  L584\n  aurgent_app(self, request, option)  L608\n  urgent_phone(self, request, option)  L628\n  aurgent_phone(self, request, option)  L652\n  urgent_sms(self, request, option)  L672\n  aurgent_sms(self, request, option)  L696\n\n=== ws/client.py 里 start/stop/连接逻辑 ===\n-- class : [(125, 'class Client(object):')]\n-- async def _: [(71, 'async def _select():'), (201, 'async def _ping_loop(self):'), (213, 'async def _connect(self) -> None:'), (237, 'async def _receive_message_loop(self):')]\n-- def start: [(184, 'def start(self) -> None:')]\n-- websocket: [(12, 'import websockets'), (13, 'from websockets.exceptions import InvalidHandshake'), (77, 'params = inspect.signature(websockets.connect).parameters'), (80, '# websockets 14 renamed extra_headers to additional_headers.')]\n-- ping: [(8, 'from typing import Callable, Dict, Mapping, Optional'), (49, 'def _new_ping_frame(service_id: int) -> Frame:'), (135, 'headers: Optional[Mapping[str, str]] = None,'), (138, 'connection_headers: Optional[Mapping[str, str]] = None) -> None:')]\n-- reconnect: [(132, 'auto_reconnect: bool = True,'), (142, 'hostname. Headers are copied and reused on reconnect. Protocol-owned'), (153, 'self._auto_reconnect: bool = auto_reconnect'), (169, 'self._reconnect_nonce: int = 30')]\n-- pbbp2: [(32, 'from lark_oapi.ws.pb.pbbp2_pb2 import Frame')]\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

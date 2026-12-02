@@ -1,0 +1,11 @@
+{
+  "agent_name": "Go Hive Product",
+  "agent_path": "/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_product",
+  "colony_fork": true,
+  "created_at": 1795508230.495649,
+  "forked_from": "session_20261124_161710_e39d5291",
+  "phase": "colony",
+  "queen_id": "queen_custom_72601",
+  "title": "Go代码质量安全性能审查",
+  "title_source": "auto"
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 9799,
+  "runtime_ms": 14,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== runtime_logger 骨架 ===\n41:class RuntimeLogger:\n47:    def __init__(self, store: RuntimeLogStore, agent_id: str = \"\") -> None:\n56:    def start_run(self, goal_id: str = \"\", session_id: str = \"\") -> str:\n81:    def log_step(\n151:    def log_node_complete(\n237:    def ensure_node_logged(\n270:    async def end_run(\n=== runtime_log_store 骨架 ===\n43:class RuntimeLogStore:\n46:    def __init__(self, base_path: Path) -> None:\n50:    def _session_logs_dir(self, run_id: str) -> Path:\n56:    def _legacy_run_dir(self, run_id: str) -> Path:\n60:    def _get_run_dir(self, run_id: str) -> Path:\n82:    def ensure_run_dir(self, run_id: str) -> None:\n87:    def ensure_session_run_dir(self, run_id: str) -> None:\n91:    def append_step(self, run_id: str, step: NodeStepLog) -> None:\n98:    def append_node_detail(self, run_id: str, detail: NodeDetail) -> None:\n105:    def read_node_details_sync(self, run_id: str) -> list[NodeDetail]:\n117:    async def save_summary(self, run_id: str, summary: RunSummaryLog) -> None:\n127:    async def load_summary(self, run_id: str) -> RunSummaryLog | None:\n132:    async def load_details(self, run_id: str) -> RunDetailsLog | None:\n144:    async def load_tool_logs(self, run_id: str) -> RunToolLogs | None:\n156:    async def list_runs(\n202:    def _scan_run_dirs(self) -> list[str]:\n244:    async def _write_json(path: Path, data: dict) -> None:\n256:    async def _read_json(path: Path) -> dict | None:\n276:def _read_jsonl_as_models(path: Path, model_cls: type) -> list:\n301:def _infer_started_at(run_id: str) -> str:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

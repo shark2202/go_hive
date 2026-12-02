@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #8 updated. Fields changed: status. Still in progress: #5.",
+  "session_id": "session_20261124_161037_926e2c9a",
+  "success": true,
+  "task": {
+    "active_form": "跑 hiveclock pilot",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795608421.605011,
+    "description": "亲自对 internal/hiveclock 做完整三分类（Python 是否有等价能力、Go 侧生产调用方、合理新增/可疑/应删），落库为 done，用真实结果校准 worker 的任务措辞。",
+    "id": 8,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "自跑 pilot：hiveclock 三分类验证协议",
+    "updated_at": 1795608549.9168918
+  },
+  "task_id": 8
+}

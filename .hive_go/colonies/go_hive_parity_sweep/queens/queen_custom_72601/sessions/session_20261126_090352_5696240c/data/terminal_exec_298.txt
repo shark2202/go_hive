@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84318,
+  "runtime_ms": 7,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== registry 的 builtin 列表 ===\ndef _ensure_builtins_registered() -> None:\n    \"\"\"Import built-in stage modules so their ``@register`` decorators fire.\"\"\"\n    if _STAGE_REGISTRY:\n        return  # already populated\n    try:\n        import framework.pipeline.stages.cost_guard  # noqa: F401\n        import framework.pipeline.stages.credential_resolver  # noqa: F401\n        import framework.pipeline.stages.input_validation  # noqa: F401\n        import framework.pipeline.stages.llm_provider  # noqa: F401\n        import framework.pipeline.stages.mcp_registry  # noqa: F401\n        import framework.pipeline.stages.rate_limit  # noqa: F401\n        import framework.pipeline.stages.skill_registry  # noqa: F401\n    except ImportError:\n        pass\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

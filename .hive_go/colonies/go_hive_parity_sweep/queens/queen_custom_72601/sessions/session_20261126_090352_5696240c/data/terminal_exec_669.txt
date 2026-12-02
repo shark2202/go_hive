@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 72148,
+  "runtime_ms": 13,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Host 方法 ===\ninternal/channels/host.go:116:func (h *Host) Start(ctx context.Context) {\ninternal/channels/host.go:269:func (h *Host) States() map[string]map[string]any {\ninternal/channels/host.go:287:func (h *Host) Stop() {\n=== Output/QueenOutput ===\ntype Output struct {\n\tSessionID string\n\tKind      OutputKind\n\tText      string\n\tQuestions []map[string]any\n\tFiles     []string\n}\n\n// rpcError is the JSON-RPC error object.\ntype rpcError struct {\n\tCode    int            `json:\"code\"`\n\tMessage string         `json:\"message\"`\n\tData    map[string]any `json:\"data,omitempty\"`\n}\n\n// envelope is one decoded frame. Exactly one of method / result / error is\n// expected; id is raw so a string id round-trips byte for byte.\ntype envelope struct {\n\tJSONRPC string          `json:\"jsonrpc\"`\n=== Python start_channels 做什么 ===\nasync def start_channels(app: web.Application) -> None:\n    \"\"\"aiohttp on_startup hook: start each installed, enabled channel.\"\"\"\n    from framework.config import get_hive_config\n\n    settings = get_hive_config().get(\"channels\") or {}\n    running: dict[str, _Running] = {}\n    states: dict[str, dict[str, Any]] = {}\n    for name, entry_point in sorted(_installed().items()):\n        section = settings.get(name) if isinstance(settings, dict) else None\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

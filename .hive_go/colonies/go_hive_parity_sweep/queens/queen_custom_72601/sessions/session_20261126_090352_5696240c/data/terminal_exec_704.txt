@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 75532,
+  "runtime_ms": 20,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\t\t\t}\n\t\t\tprofile, ok := asStringMap(parsed)\n\t\t\tif !ok {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tdefaultQueens[strings.TrimSuffix(name, \".yaml\")] = profile\n\t\t}\n\t})\n}\n\nfunc EnsureDefaultQueens() {}\n\nfunc PersonaOnly(profile map[string]any) map[string]any {\n\tout := make(map[string]any, len(profile))\n\tfor key, value := range profile {\n\t\tif capabilityKeys[key] {\n\t\t\tcontinue\n\t\t}\n\t\tout[key] = value\n\t}\n\treturn out\n=== 谁调 EnsureDefaultQueens ===\ninternal/server/routes_queens.go:131:\tqueen.EnsureDefaultQueens()\ninternal/server/routes_queens.go:405:\tqueen.EnsureDefaultQueens()\ninternal/server/routes_session_create.go:177:\t\tqueen.EnsureDefaultQueens()\ninternal/server/routes_session_create.go:191:\t\tqueen.EnsureDefaultQueens()\ninternal/server/routes_queens_sessions.go:188:\tqueen.EnsureDefaultQueens()\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

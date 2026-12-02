@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": true,
+  "auto_shell": true,
+  "exit_code": null,
+  "job_id": "job_4ee9e44e2716",
+  "output_handle": null,
+  "pid": 32818,
+  "runtime_ms": 30000,
+  "semantic_message": "Still running",
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "closed 1\n\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "--- fetch ---\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

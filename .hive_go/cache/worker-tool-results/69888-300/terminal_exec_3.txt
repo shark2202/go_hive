@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 85060,
+  "runtime_ms": 18,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total 8\ndrwxr-xr-x@ 3 mac  staff   96 Nov 23 00:17 .\ndrwxr-xr-x@ 6 mac  staff  192 Nov 22 20:48 ..\n-rw-r--r--@ 1 mac  staff  216 Nov 23 00:17 main.go\n     1\t// Parity: framework/cli.py::main\n     2\tpackage main\n     3\t\n     4\timport (\n     5\t\t\"os\"\n     6\t\n     7\t\t\"github.com/shark2202/go_hive/go-hive/internal/cli\"\n     8\t)\n     9\t\n    10\tfunc main() {\n    11\t\tos.Exit(cli.GuardMain(func() int { return cli.NewRunner().Run(os.Args[1:]) }))\n    12\t}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

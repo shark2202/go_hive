@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42336,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\t}\n\treturn out\n}\n\n// flatSurfaceEagerOrder is the Python reference's first-request tools[]\n// order, captured verbatim from a default queen_growth session\n// (toolresidual/out/py-gateway.jsonl row 0, 2026-11-21: fake gateway, POST\n// /api/queen/queen_growth/session then POST /api/sessions/<id>/chat): the\n// always-enabled categories (file_ops · terminal_basic · context_awareness ·\n// browser_core) plus the phase registry tools, the image_generate seeding,\n// and the loop's synthetic tools. The ref manifest's `layers.llm_request`\n// list holds the same 24 names in bytewise order; this is the wire order.\nvar flatSurfaceEagerOrder = []string{\n\t\"search_tools\",\n\t\"write_skill\",\n\t\"task_create\",\n\t\"task_update\",\n\t\"task_list\",\n\t\"task_get\",\n\t\"suggest_colony\",\n\t\"pdf_read\",\n\t\"attach_file\",\n\t\"get_current_time\",\n\t\"image_generate\",\n\t\"get_account_info\",\n\t\"terminal_exec\",\n\t\"terminal_job_logs\",\n\t\"terminal_job_manage\",\n\t\"terminal_rg\",\n\t\"terminal_glob\",\n\t\"terminal_output_get\",\n\t\"search_messages\",\n\t\"browser_setup\",\n\t\"collect_result\",\n\t\"ask_user\",\n\t\"credentials\",\n\t\"sentinel_setup\",\n}\n\n// flatSurfaceEagerNameSet is the eager membership set (24 names).\nfunc flatSurfaceEagerNameSet() map[string]struct{} {\n\tout := make(map[string]struct{}, len(flatSurfaceEagerOrder))\n\tfor _, name := range flatSurfaceEagerOrder {\n\t\tout[name] = struct{}{}\n\t}\n\treturn out\n}\n\n// flatSurfaceGroupedModule reports whether a live definition is a grouped\n// integration module (one tool per module with an `action` enum) rather than\n// a flat one-action tool. The lazy layer carries flat names only, matching\n// the Python one-tool-per-action shape; grouped modules keep their grouped\n// surface and stay out of the deferred manifest.\n//\n// The browser tools are flat by construction even though browser_interact and\n// browser_dialog_respond legitimately take an `action` argument — the gcu\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

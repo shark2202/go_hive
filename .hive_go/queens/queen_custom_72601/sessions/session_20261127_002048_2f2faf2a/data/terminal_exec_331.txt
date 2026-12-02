@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 25028,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "class CredentialType(StrEnum):\n    \"\"\"Types of credentials the store can manage.\"\"\"\n\n    API_KEY = \"api_key\"\n    \"\"\"Simple API key (e.g., Brave Search, OpenAI)\"\"\"\n\n    OAUTH2 = \"oauth2\"\n    \"\"\"OAuth2 with refresh token support\"\"\"\n\n    BASIC_AUTH = \"basic_auth\"\n    \"\"\"Username/password pair\"\"\"\n\n    BEARER_TOKEN = \"bearer_token\"\n    \"\"\"JWT or bearer token without refresh\"\"\"\n\n    CUSTOM = \"custom\"\n    \"\"\"User-defined credential type\"\"\"\n\n\nclass CredentialKey(BaseModel):\n    \"\"\"\n    A single key within a credential object.\n\n    Example: 'api_key' within a 'brave_search' credential\n=== CredentialObject ===\n13:                \"access_token\": CredentialKey(name=\"access_token\", value=SecretStr(\"ghp_xxx\")),\n14:                \"refresh_token\": CredentialKey(name=\"refresh_token\", value=SecretStr(\"ghr_xxx\")),\n20:        id: Unique identifier (e.g., 'brave_search', 'github_oauth')\n21:        credential_type: Type of credential (API_KEY, OAUTH2, etc.)\n22:        keys: Dictionary of key name to CredentialKey\n23:        provider_id: ID of provider responsible for lifecycle management\n24:        auto_refresh: Whether to automatically refresh when expired\n27:    id: str = Field(description=\"Unique identifier (e.g., 'brave_search', 'github_oauth')\")\n28:    credential_type: CredentialType = CredentialType.API_KEY\n29:    keys: dict[str, CredentialKey] = Field(default_factory=dict)\n32:    provider_id: str | None = Field(\n36:    last_refreshed: datetime | None = None\n37:    auto_refresh: bool = False\n40:    last_used: datetime | None = None\n41:    use_count: int = 0\n44:    description: str = \"\"\n45:    tags: list[str] = Field(default_factory=list)\n46:    created_at: datetime = Field(default_factory=_utc_now)\n47:    updated_at: datetime = Field(default_factory=_utc_now)\n49:    model_config = {\"extra\": \"allow\"}\n51:    def get_key(self, key_name: str) -> str | None:\n56:            key_name: Name of the key to retrieve\n66:    def set_key(\n68:        key_name: str,\n69:        value: str,\n70:        expires_at: datetime | None = None,\n71:        metadata: dict[str, Any] | None = None,\n77:            key_name: Name of the key\n78:            value: Secret value\n79:            expires_at: Optional expiration time\n80:            metadata: Optional key-specific metadata\n90:    def has_key(self, key_name: str) -> bool:\n95:    def needs_refresh(self) -> bool:\n103:    def is_valid(self) -> bool:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 43382,
+  "runtime_ms": 34,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\n  \"admitted_by_provider\": {},\n  \"dropped_by_provider\": {\n    \"airtable_pat\": {\n      \"count\": 9,\n      \"sample\": [\n        \"airtable_create_records\",\n        \"airtable_delete_records\",\n        \"airtable_get_base_schema\",\n        \"airtable_get_record\",\n        \"airtable_list_bases\"\n      ]\n    },\n    \"apify\": {\n      \"count\": 6,\n      \"sample\": [\n        \"apify_get_dataset_items\",\n        \"apify_get_kv_store_record\",\n        \"apify_get_run\",\n        \"apify_list_actors\",\n        \"apify_list_runs\"\n      ]\n    },\n    \"apollo\": {\n      \"count\": 7,\n      \"sample\": [\n        \"apollo_bulk_enrich_people\",\n        \"apollo_enrich_company\",\n        \"apollo_enrich_person\",\n        \"apollo_get_person_activities\",\n        \"apollo_list_email_accounts\"\n      ]\n    },\n    \"asana\": {\n      \"count\": 9,\n      \"sample\": [\n        \"asana_add_comment\",\n        \"asana_create_subtask\",\n        \"asana_create_task\",\n        \"asana_get_task\",\n        \"asana_list_projects\"\n      ]\n    },\n    \"attio\": {\n      \"count\": 15,\n      \"sample\": [\n        \"attio_list_entries_get\",\n        \"attio_list_entry_create\",\n        \"attio_list_entry_delete\",\n        \"attio_list_lists\",\n        \"attio_member_get\"\n      ]\n    },\n    \"aws_secret_key\": {\n      \"count\": 8,\n      \"sample\": [\n        \"s3_copy_object\",\n        \"s3_delete_object\",\n        \"s3_generate_presigned_url\",\n        \"s3_get_object\",\n        \"s3_get_object_metadata\"\n      ]\n    },\n    \"azure_subscription_id\": {\n      \"count\": 5,\n      \"sample\": [\n        \"azure_sql_get_database\",\n        \"azure_sql_get_server\",\n        \"azure_sql_list_databases\",\n        \"azure_sql_list_firewall_rules\",\n        \"azure_sql_list_servers\"\n      ]\n    },\n    \"bigquery_project\": {\n      \"count\": 2,\n      \"sample\": [\n        \"describe_dataset\",\n        \"run_bigquery_query\"\n      ]\n    },\n    \"brave_search\": {\n      \"count\": 1,\n      \"sample\": [\n        \"web_search\"\n      ]\n    },\n    \"brevo\": {\n      \"count\": 9,\n      \"sample\": [\n        \"brevo_create_contact\",\n        \"brevo_delete_contact\",\n        \"brevo_get_contact\",\n        \"brevo_get_email_stats\",\n        \"brevo_list_contacts\"\n      ]\n    },\n    \"calcom\": {\n      \"count\": 9,\n      \"sample\": [\n        \"calcom_cancel_booking\",\n        \"calcom_create_booking\",\n        \"calcom_get_availability\",\n        \"calcom_get_booking\",\n        \"calcom_get_event_type\"\n      ]\n    },\n    \"calendly_pat\": {\n      \"count\": 8,\n      \"sample\": [\n        \"calendly_cancel_event\",\n        \"calendly_get_current_user\",\n        \"\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

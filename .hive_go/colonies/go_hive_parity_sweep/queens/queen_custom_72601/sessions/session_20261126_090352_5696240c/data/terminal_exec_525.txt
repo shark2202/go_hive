@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 10351,
+  "runtime_ms": 20,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\"\"\"\nGmail Tool - Read, modify, and manage Gmail messages.\n\nSupports:\n- Listing messages with Gmail search queries\n- Reading message details (headers, snippet, body)\n- Trashing messages\n- Modifying labels (star, mark read/unread, etc.)\n- Batch message fetching\n- Batch label modifications\n\nRequires: GOOGLE_ACCESS_TOKEN (via Aden OAuth2)\n\"\"\"\n\nfrom __future__ import annotations\n\nimport base64\nimport os\nfrom typing import TYPE_CHECKING, Literal\n\nimport httpx\nfrom fastmcp import FastMCP\n\nif TYPE_CHECKING:\n    from aden_tools.credentials import CredentialStoreAdapter\n\nGMAIL_API_BASE = \"https://gmail.googleapis.com/gmail/v1/users/me\"\n\n\ndef _sanitize_path_param(param: str, param_name: str = \"parameter\") -> str:\n    \"\"\"Sanitize URL path parameters to prevent path traversal.\"\"\"\n    if \"/\" in param or \"..\" in param:\n        raise ValueError(f\"Invalid {param_name}: cannot contain '/' or '..'\")\n    return param\n\n\ndef _ensure_list(value: str | list[str] | None) -> list[str] | None:\n    \"\"\"Coerce a bare string to a single-element list.\n\n    LLMs frequently pass ``\"STARRED\"`` instead of ``[\"STARRED\"]`` for\n    list parameters.  This normalises the input so Pydantic validation\n    doesn't reject it.\n    \"\"\"\n    if isinstance(value, str):\n        return [value]\n    return value\n\n\ndef register_tools(\n    mcp: FastMCP,\n...\n30:def _sanitize_path_param(param: str, param_name: str = \"parameter\") -> str:\n33:        raise ValueError(f\"Invalid {param_name}: cannot contain '/' or '..'\")\n37:def _ensure_list(value: str | list[str] | None) -> list[str] | None:\n49:def register_tools(\n55:    def _get_token(account: str = \"\") -> str | None:\n63:    def _gmail_request(method: str, path: str, access_token: str, **kwargs: object) -> httpx.Response:\n76:    def _handle_error(response: httpx.Response) -> dict | None:\n91:    def _require_token(account: str = \"\") -> dict | str:\n101:    def _parse_headers(headers: list[dict]) -> dict:\n105:            name = h.get(\"name\", \"\").lower()\n106:            if name in (\"subject\", \"from\", \"to\", \"date\", \"cc\"):\n107:                result[name] = h.get(\"value\", \"\")\n111:    def gmail_list_messages(\n163:    def gmail_get_message(\n231:    def _extract_body(payload: dict) -> str | None:\n255:    def gmail_trash_message(message_id: str, account: str = \"\") -> dict:\n288:    def gmail_modify_message(\n360:    def gmail_batch_modify_messages(\n417:    def gmail_batch_get_messages(\n496:    def gmail_create_draft(\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

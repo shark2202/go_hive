@@ -1,0 +1,20 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "low",
+    "counterpart": "none",
+    "evidence_strength": "C",
+    "likely_true_verdict": "合理新增",
+    "top_gap": "importer 证据未证实：go list grep 匹配串带引号导致 0 命中，internal/cli 真实消费者（推测 go-hive/cmd/*）待用 `go list -deps ./cmd/... | grep internal/cli` 复核",
+    "unit_id": "go:internal_cli",
+    "verdict": "可疑"
+  },
+  "duration_seconds": 32.864059417,
+  "error": null,
+  "status": "partial",
+  "summary": "我负责单元 go:internal_cli（side=go, pkg=internal/cli, go-hive/internal/cli，67 生产文件 / 17836 行 / 85 测试文件）。读取 bundle 后确认：Python 侧无同名或近名的 cli 包，该包把「进程入口 + argparse 兼容命令树 + browser CLI 子命令 + serve/loader 装配 + colony fork/pivot + skill 命令族 + 会话工具注册」整体收拢在 Go 侧，属 Go 独有的命令面承载包。判定 可疑 / confidence=low / evidence_strength=C，counterpart=none(理由已写)。判可疑的唯一依据是任务的显式规则「importer_count=0 且非测试支撑 → 可疑或应删」，但我必须如实说明：我用 `go list -f '{{.ImportPath}}: {{join .Imports \" \"}}'` 加 grep 时把匹配串写成了带引号的 `go-hive/internal/cli\"`，而该输出里 import 路径没有引号，等于匹配串写错，所以「零 importer」这一条我并未真正证实，bundle 的 importer 列表也可能只是采集口径问题。按包体量（17836 行实现 + browser/serve/skill 等明确运行期职责）我的专业判断是它极可能是『合理新增』，真实消费者几乎必然是 go-hive/cmd/* 主程序。已按协议把该残留不确定性完整写进 notes 的「未复核项」，供上游用 `go list -deps ./cmd/... | grep internal/cli` 一次复核后直接改判。行号全部取自 bundle 的 decls 实取行号（args.go:187/224/482、cli.go:113/274/324、browser_cli.go:65/71、loader.go:277、skill.go:282 等），未估算。尾部因迭代预算耗尽未能补做 Python 侧分散 argparse 入口的对照，故报 partial 而非 success。",
+  "tokens_used": 96959,
+  "tool_calls_used": 7,
+  "worker_id": "worker_32"
+}

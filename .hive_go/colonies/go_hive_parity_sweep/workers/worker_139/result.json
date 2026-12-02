@@ -1,0 +1,45 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "brief_facts_unverified": {
+      "go_lines": 3011,
+      "go_prod_files": 9,
+      "importer": "internal/tools/integrations",
+      "importer_count": 1,
+      "parity_links": 0,
+      "provider_families_seen": [
+        "huggingFace",
+        "langfuse",
+        "(第三族被前40截断，未读)"
+      ],
+      "public_decls": 108,
+      "test_files": 1
+    },
+    "confidence": "low",
+    "reason_no_row": "无任何已打印的 file:line，写 status='done' 会是伪造证据",
+    "recommended_scale_if_confirmed": "Go-only (0 parity links → 合理新增/可疑/应删)，需先跑 Step 1",
+    "scope": "只读审计 internal/tools/integrations/ai（go 侧）",
+    "steps_completed": [
+      "读简报",
+      "加载 go-py-package-parity 技能"
+    ],
+    "steps_not_run": [
+      "Step 1 counterpart 检查 (ls core/framework/)",
+      "Step 2 五项假阳性排除 rg",
+      "Step 3 3~5 条 rg -n 行号验证",
+      "Step 4 tracker_upsert 写回"
+    ],
+    "top_gap": "零验证：未运行第 2 轮 rg 批量核实，也未读任何一侧实现；0 条 // Parity: 注解只是简报 metadata，未经 Step 1 counterpart 检查与五项假阳性排除确认。",
+    "tracker_row_written": false,
+    "unit_id": "go:internal_tools_integrations_ai",
+    "verdict": "未审计"
+  },
+  "duration_seconds": 17.008155833,
+  "error": null,
+  "status": "failed",
+  "summary": "Scope owned: read-only parity audit of Go unit go:internal_tools_integrations_ai (side=go, pkg=internal/tools/integrations/ai). I completed only the first two steps: I read the pre-built brief and loaded the go-py-package-parity skill, then my iteration budget was exhausted before I could run the mandatory rg verification pass or read either implementation. No claim in this report is verified — no file:line was ever printed. What the brief does establish (metadata only, evidence_strength C): the package has 9 production Go files / 3011 lines plus 1 test file, exactly 1 production importer (internal/tools/integrations), 0 `// Parity:` annotations pointing at any Python package, and 108 public declarations, of which the first 40 are dominated by shared HTTP/auth helpers (doRequest:102, httpReply:95, basicAuth:46, decodeAny:38, decodeObject:36, asMap:24, asSlice:26, asString:28, boolArg:60, floatArg:56, intArg:52, clampInt:40, firstN:196, isTimeout:22) and three provider surfaces: huggingFace (huggingFaceTool:16, huggingFaceGetModel:334, huggingFaceRunInference:471, huggingFaceRunEmbedding:503, huggingFaceListInferenceEndpoints:537, huggingFaceSearchDatasets:364, huggingFaceSearchSpaces:417, huggingFaceWhoami:443) and langfuse (langfuseAuth:109, langfuseCall:131, langfuseGetTrace:241, langfuseCreateScore:352, langfuseGetPrompt:430). Because the brief shows zero parity links, the skill's Step 1 rule would likely put this unit on the Go-only scale (合理新增 / 可疑 / 应删), but that determination requires the Step 1 counterpart check (`ls /Users/mac/hive/core/framework/...`) and all five anti-false-positive checks, none of which I ran. I deliberately did NOT write an analysis_units row: per the skill, a fabricated verdict with `status='done'` and no printed file:line is worse than no row, and a wrong row silently leaves the sweep queue. This unit needs re-dispatch with a larger iteration budget. Out-of-scope note for whoever picks it up: the three provider families (huggingFace, langfuse, and a likely third beyond the first-40 truncation) each need their own Python counterpart check, since core/framework probably has parallel integrations packages with different names than this Go package.",
+  "tokens_used": 65367,
+  "tool_calls_used": 4,
+  "worker_id": "worker_139"
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 54245,
+  "runtime_ms": 69,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/astanalyze/paths.go:91:\t\treturn \"\", &Error{Kind: ErrPathEscape, Message: \"path escapes the workspace root: \" + raw}\ninternal/astanalyze/paths.go:136:\t\treturn nil, &Error{Kind: ErrPathEscape, Message: \"path escapes the workspace root: \" + target}\ninternal/astgrep/paths.go:113:\t\treturn \"\", nil, 0, NewError(ErrPathEscape, \"path escapes the workspace root: %s\", entry)\ninternal/astgrep/paths.go:206:\t\treturn \"\", \"\", NewError(ErrPathEscape, \"glob escapes the workspace root: %s\", absPattern)\ninternal/astgrep/paths.go:211:\t\treturn \"\", \"\", NewError(ErrPathEscape, \"glob escapes the workspace root: %s\", absPattern)\ninternal/astgrep/paths.go:215:\t\treturn \"\", \"\", NewError(ErrPathEscape, \"glob escapes the workspace root: %s\", absPattern)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

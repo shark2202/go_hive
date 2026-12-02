@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "updated_at": "2026-11-24T18:30:06+08:00",
+  "sections": {
+    "now": [
+      {
+        "text": "Hive codebase procedure for answering \"does feature X exist?\" — trace server route → frontend API wrapper → actual UI control and its render condition → pinning test; report implemented/wired/reachable separately",
+        "date": "2026-11-24"
+      }
+    ]
+  }
+}

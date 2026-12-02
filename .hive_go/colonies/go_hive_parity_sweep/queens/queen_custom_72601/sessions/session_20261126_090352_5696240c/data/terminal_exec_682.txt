@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 73580,
+  "runtime_ms": 422,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "REFRESH_BEFORE_SECONDS             —\ncreate_app                         internal/credentials/specs_gen.go \ndrain_trigger_queue                —\nensure_bridge_host_running         —\nensure_split                       —\nfork_session_into_colony           —\njudge_turn                         —\npost_refresh                       —\nregister_commands                  —\nregister_worker_monitoring_tools   —\nClaudeCodeQueens                   internal/server/claude_code_queens.go internal/claudecode/claude_runner_turn.go \nClaudeCodeQueenConfig              internal/queenmail/config.go \nselect_queen                       —\ncreate_queen                       —\ntest_longmemeval                   —\nload_question                      —\npast_session                       internal/longmemeval/dataset.go internal/cli/tool_contract_parity.json \nreference_run                      internal/playbook/python_mirror.go internal/tools/integrationkit/runtime.go \n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

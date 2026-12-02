@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #7 updated. Fields changed: status. Next pending: #8 — \"写 worker 对照协议 skill\". Mark it in_progress before starting.",
+  "session_id": "session_20261126_074810_bffc892b",
+  "success": true,
+  "task": {
+    "active_form": "建立 82 单元 tracker 表",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795655251.999208,
+    "description": "24 个 Python 包 + 58 个 Go 包，各建一行，带 files/lines 基线",
+    "id": 7,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "建立 82 单元 tracker 表并种子化",
+    "updated_at": 1795655384.826622
+  },
+  "task_id": 7
+}

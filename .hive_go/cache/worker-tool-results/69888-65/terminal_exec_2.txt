@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 96432,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total 56\ndrwxr-xr-x@    7 mac   wheel     224 Nov 26 09:17 .\ndrwxrwxrwt  3333 root  wheel  106656 Nov 26 09:17 ..\n-rw-r--r--@    1 mac   wheel    5315 Nov 26 09:15 all_pkgs.txt\ndrwxr-xr-x@  108 mac   wheel    3456 Nov 26 09:12 bundles\n-rw-r--r--@    1 mac   wheel    5663 Nov 26 09:16 gen_bundle.py\n-rw-r--r--@    1 mac   wheel    7703 Nov 26 09:17 index.txt\n-rw-r--r--@    1 mac   wheel     961 Nov 26 09:17 restore.py\n  124140 /tmp/parity_scratch/bundles/go__internal_tools.json\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

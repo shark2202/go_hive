@@ -1,0 +1,16 @@
+{
+  "columns": [
+    "status",
+    "n"
+  ],
+  "kind": "rows",
+  "rowcount": 1,
+  "rows": [
+    [
+      "pending",
+      106
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

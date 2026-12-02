@@ -51,3 +51,31 @@ func TestParseDarwinVMStatPartial(t *testing.T) {
 		t.Fatalf("used = %v, want 0 when wired is absent", used)
 	}
 }
+
+// syscall.Sysctl strips a terminating NUL from its result; for hw.memsize that
+// NUL is the high byte of the integer, so 16 GiB arrives as 7 bytes. The probe
+// must pad it back instead of reporting the whole system block as null.
+// Parity-exempt: Go-only sysctl transport detail; upstream reads psutil.
+func TestParseDarwinTotalBytesRestoresTrimmedSysctlNUL(t *testing.T) {
+	const sixteenGiB = uint64(17179869184) // 0x400000000
+	cases := []struct {
+		name string
+		raw  string
+		want uint64
+		ok   bool
+	}{
+		{"trimmed trailing NUL", string([]byte{0, 0, 0, 0, 4, 0, 0}), sixteenGiB, true},
+		{"full eight bytes", string([]byte{0, 0, 0, 0, 4, 0, 0, 0}), sixteenGiB, true},
+		{"empty", "", 0, false},
+		{"wider than a uint64", "123456789", 0, false},
+	}
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
+			got, ok := parseDarwinTotalBytes(testCase.raw)
+			if ok != testCase.ok || got != testCase.want {
+				t.Fatalf("parseDarwinTotalBytes(%q) = (%d, %v), want (%d, %v)",
+					testCase.raw, got, ok, testCase.want, testCase.ok)
+			}
+		})
+	}
+}

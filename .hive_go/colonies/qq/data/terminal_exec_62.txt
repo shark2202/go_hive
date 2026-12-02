@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 43148,
+  "runtime_ms": 371,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== eager toolset builders ===\ninternal/tools/integrations/browser_tools.go:21:// Tier: the brower tools are NOT part of the Python default (eager) session\ninternal/tools/integrations/browser_tools.go:24:// first-request names stay the only eager set, and these definitions land in\ninternal/tools/integrations/browser_tools.go:138:// untouched: the eager default surface keeps its own frozen definition.\ninternal/tools/tiers.go:161:\teagerPool    []Tool\ninternal/tools/tiers.go:216:\ts.eagerPool = make([]Tool, 0, len(s.filteredPool))\ninternal/tools/tiers.go:219:\t\t\ts.eagerPool = append(s.eagerPool, t)\ninternal/tools/tiers.go:222:\ts.memo = s.eagerPool\ninternal/tools/tiers.go:230:\treturn s.eagerPool\ninternal/colony/queen_tools.go:123:\t\t\t\t\t\t\t\t\"description\": \"Exact tool names to pre-load into this worker's eager \" +\ninternal/colony/worker_tool_selection.go:25:// Parity-exempt: the builtin base stays eager for colony workers; upstream\ninternal/colony/runtime.go:64:\t// PreloadTools promotes the named tools into the worker's eager set at\ninternal/colony/runtime.go:516:\t// for the tool upstream ships eager on every worker.\ninternal/colony/tiering_view.go:11:// WorkerToolTiering is one worker's eager/searchable split for the debug\ninternal/colony/tiering_view.go:14:// toolset eagerly.\ninternal/server/routes_session_live_tools.go:97:\t//                      phase_state.get_current_tools() (the eager set)\ninternal/server/routes_session_live_tools.go:108:\tvar eagerTools []tools.Tool\ninternal/server/routes_session_live_tools.go:114:\t\t\t\teagerTools = fetched\ninternal/server/routes_session_live_tools.go:136:\t// actual_tools: the eager (callable-now) set.\ninternal/server/routes_session_live_tools.go:138:\tfor _, tool := range eagerTools {\ninternal/server/routes_session_live_tools.go:175:\tfor _, tool := range eagerTools {\ninternal/server/routes_session_live_tools.go:483:\t\t\t\t\t\t\"eager_total\": worker.EagerTotal,\ninternal/server/routes_session_live_tools.go:496:\t\t\t\t\t\"eager_total\":       worker.EagerTotal,\ninternal/server/chat_tool_tiers.go:5:// Upstream's queen phase carries a tool tier: non-MCP tools are eager, while\ninternal/server/chat_tool_tiers.go:33:// Upstream announces exactly the per-queen allowlist minus the eager set, so\ninternal/server/chat_tool_tiers.go:71:\t// eager surface of an independent session; deferred are the loadable flat\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

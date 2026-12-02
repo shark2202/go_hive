@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": false,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 98378,
+  "runtime_ms": 1,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "direct",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "## internal/tools/integrations/gworkspace (Go 侧: 13 生产文件 / 3195 行, 7 测试文件)\nimporter 数: 1\nimporter 示例: internal/tools/integrations\n\n### 本包内 // Parity: 注解指向的 Python 包 (4 个)\n  tools/tests/tools/test_calendar_tool.py, tools/tests/tools/test_gmail_tool.py, tools/tests/tools/test_google_docs_tool.py, tools/tests/tools/test_google_sheets_tool.py\n\n### Go 公开声明: 共 167 个, 前 40\n  accessToken:150, accountCredential:123, accountToken:116, asBool:23, asMap:17, asSlice:19, asString:21, basicAuth:77, bearerJSONHeaders:87, boolArg:82, boolOr:25, calAuthError:31, calAvailabilityEvent:170, calBusyFree:202, calCall:81, calCheckAvailability:601, calCreateEvent:348, calCredentialError:40, calDateOnly:16, calDeleteEvent:537, calendarImpls:18, calendarTool:6, calEventPath:287, calFormatEvent:124, calGetCalendar:589, calGetEvent:336, calInterval:194, calListCalendars:557, calListEvents:291, calParseDT:104, calResponse:48, calSendUpdates:424, calUpdateEvent:431, calValidateTimezone:93, clampFloat:61, clampInt:59, credential:132, decodeAny:37, decodeObject:33, do:177",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 79339,
+  "runtime_ms": 31,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== RecallsSelector / queen_profiles ===\nhive/state_test.go:83:func TestQueenProfilesIncludeBuiltins(t *testing.T) {\nhive/state_test.go:105:\tprofile, err := LoadQueenProfile(home, \"queen_technology\")\nhive/state_test.go:107:\t\tt.Fatalf(\"LoadQueenProfile: %v\", err)\nhive/queen.go:18:// QueenProfile is a queen's persona plus the capability defaults the runtime\nhive/queen.go:26:type QueenProfile struct {\nhive/queen.go:48:// LoadQueenProfile loads one queen's profile, materialising a built-in default\nhive/queen.go:52:func LoadQueenProfile(home Home, queenID string) (QueenProfile, error) {\nhive/queen.go:53:\tprofile, err := queen.LoadQueenProfile(home.QueensDir(), queenID)\n\n=== maintenance 公开面 ===\ninternal/maintenance/archive.go:20:type ArchiveDisposer struct {\ninternal/maintenance/archive.go:32:func NewArchiveDisposer(home hivehome.Home, archiveDir string) (*ArchiveDisposer, error) {\ninternal/maintenance/janitor.go:29:type JanitorReport struct {\ninternal/maintenance/janitor.go:81:func MaintenanceDir(home hivehome.Home) string {\ninternal/maintenance/janitor.go:85:func ServerMarkerPath(home hivehome.Home) string {\ninternal/maintenance/janitor.go:90:func WriteServerMarker(home hivehome.Home, port *int) {\ninternal/maintenance/janitor.go:116:func ClearServerMarker(home hivehome.Home) {\ninternal/maintenance/janitor.go:131:func LiveServerOwnsHiveHome(home hivehome.Home) bool {\ninternal/maintenance/janitor.go:168:func GlobalLockPath(home hivehome.Home) string {\ninternal/maintenance/janitor.go:173:func AcquireGlobalLock(home hivehome.Home, now float64) bool {\ninternal/maintenance/janitor.go:190:func ReleaseGlobalLock(home hivehome.Home) {\ninternal/maintenance/janitor.go:195:func LoadLastReport(home hivehome.Home) (any, bool) {\ninternal/maintenance/janitor.go:208:func SaveReport(home hivehome.Home, report *JanitorReport) error {\ninternal/maintenance/janitor.go:221:func WriteManifest(home hivehome.Home, manifest *Manifest, startedAt float64) string {\ninternal/maintenance/janitor.go:254:type RunOptions struct {\ninternal/maintenance/janitor.go:272:func RunOnce(home hivehome.Home, safety *SafetyContext, cfg *RetentionConfig, opts RunOptions) *JanitorReport {\ninternal/maintenance/pid_unix.go:11:func PidAlive(pid int) bool {\ninternal/maintenance/retention.go:80:func ParseSessionDirTS(name string) (float64, bool) {\ninternal/maintenance/retention.go:97:func ReadJSONObject(path string) map[string]any {\ninternal/maintenance/retention.go:110:func SafeStatMtime(path string) float64 {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

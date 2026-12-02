@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 25116,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "class CompositeStorage(CredentialStorage):\n    \"\"\"\n    Composite storage that reads from multiple backends.\n\n    Useful for layering storages, e.g., encrypted file with env var fallback:\n    - Writes go to the primary storage\n    - Reads check primary first, then fallback storages\n\n    Example:\n        storage = CompositeStorage(\n            primary=EncryptedFileStorage(\"~/.hive/credentials\"),\n            fallbacks=[EnvVarStorage({\"brave_search\": \"BRAVE_SEARCH_API_KEY\"})]\n        )\n    \"\"\"\n\n    def __init__(\n        self,\n        primary: CredentialStorage,\n        fallbacks: list[CredentialStorage] | None = None,\n    ):\n        \"\"\"\n        Initialize composite storage.\n\n        Args:\n            primary: Primary storage for writes and first read attempt\n            fallbacks: List of fallback storages to check if primary doesn't have credential\n        \"\"\"\n        self._primary = primary\n        self._fallbacks = fallbacks or []\n\n    def save(self, credential: CredentialObject) -> None:\n        \"\"\"Save to primary storage.\"\"\"\n        self._primary.save(credential)\n\n    def load(self, credential_id: str) -> CredentialObject | None:\n        \"\"\"Load from primary, then fallbacks.\"\"\"\n        # Try primary first\n        credential = self._primary.load(credential_id)\n        if credential is not None:\n            return credential\n\n        # Try fallbacks\n        for fallback in self._fallbacks:\n            credential = fallback.load(credential_id)\n            if credential is not None:\n                return credential\n\n        return None\n\n    def delete(self, credential_id: str) -> bool:\n        \"\"\"Delete from primary storage only.\"\"\"\n        return self._primary.delete(credential_id)\n\n    def list_all(self) -> list[str]:\n        \"\"\"List credentials from all storages.\"\"\"\n        all_ids = set(self._primary.list_all())\n        for fallback in self._fallbacks:\n            all_ids.update(fallback.list_all())\n        return list(all_ids)\n\n    def exists(self, credential_id: str) -> bool:\n        \"\"\"Check if credential exists in any storage.\"\"\"\n        if self._primary.exists(credential_id):\n            return True\n        return any(fallback.exists(credential_id) for fallback in self._fallbacks)\n=== oauth2 lifecycle ===\n30: class TokenRefreshResult:\n39: class TokenLifecycleManager:\n70:     def __init__(\n103:     async def get_valid_token(self) -> OAuth2Token | None:\n144:     async def acquire_token_client_credentials(\n167:     async def revoke(self) -> bool:\n184:     def sync_get_valid_token(self) -> OAuth2Token | None:\n219:     def sync_acquire_token_client_credentials(\n231:     def _needs_refresh(self, token: OAuth2Token) -> bool:\n237:     def _credential_to_token(self, credential: CredentialObject) -> OAuth2Token | None:\n256:     def _save_token_to_store(self, token: OAuth2Token) -> None:\n286:     async def _async_refresh_token(self, credential: CredentialObject) -> TokenRefreshResult:\n291:     def _sync_refresh_token(self, credential: CredentialObject) -> TokenRefreshResult:\n331:     def invalidate_cache(self) -> None:\n338:     def get_request_headers(self) -> dict[str, str]:\n351:     def get_request_kwargs(self) -> dict:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

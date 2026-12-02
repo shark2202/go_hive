@@ -1,0 +1,26 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #15 updated. Fields changed: status.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "复核报告各节深度与包体量的比例",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795712115.176836,
+    "description": "",
+    "id": 15,
+    "metadata": {
+      "archived_at": 1795715141.330466,
+      "archived_from": "completed",
+      "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+    },
+    "owner": null,
+    "status": "archived",
+    "subject": "复核报告现状，定位深度不足的大包（server/host/loader/credentials/agents/llm）",
+    "updated_at": 1795715141.330466
+  },
+  "task_id": 15
+}

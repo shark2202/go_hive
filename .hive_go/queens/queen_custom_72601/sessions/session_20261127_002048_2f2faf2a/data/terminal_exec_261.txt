@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 20339,
+  "runtime_ms": 3,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "             ``all_defaults_disabled`` for framework defaults AND over the\n             preset-scope default-off rule).\n          4. Preset-scope skills are off by default, EXCEPT those in\n             ``default_preset_skills`` (this scope's role defaults) — the\n             in-memory parallel to role-default tools.\n          5. Otherwise everything inherits\n             :meth:`SkillsConfig.is_default_enabled`.\n        \"\"\"\n        tombstones: set[str] = set(queen_store.deleted_ui_skills) if queen_store is not None else set()\n\n        out = []\n        for skill in discovered:\n            if skill.name in tombstones:\n                continue\n            explicit: bool | None = None\n            master_disabled = False\n            if queen_store is not None:\n                entry = queen_store.get(skill.name)\n                if entry is not None and entry.enabled is not None:\n                    explicit = entry.enabled\n                elif queen_store.all_defaults_disabled:\n                    master_disabled = True\n            if explicit is False:\n                continue\n            if explicit is True:\n                out.append(skill)\n                continue\n            # Preset-scope capability packs are bundled but ship OFF; the\n            # user must explicitly enable them per queen. This\n            # runs even when no store is present so bare agents don't\n            # silently load x-com-automation etc. Exception: presets named as\n            # this scope's role defaults are on by default (still\n            # overridable above), mirroring role-default tools.\n            if skill.source_scope == \"preset\":\n                if skill.name in default_preset_skills:\n                    out.append(skill)\n                continue\n            # No explicit entry — master switch takes effect against framework defaults.\n            default_enabled = skills_config.is_default_enabled(skill.name)\n            if master_disabled and default_enabled and skill.source_scope == \"framework\":\n                continue\n            if default_enabled:\n                out.append(skill)\n        return out\n\n    # ------------------------------------------------------------------\n    # Override accessors\n    # ------------------------------------------------------------------\n\n    @property\n    def queen_overrides(self) -> object:\n        \"\"\"The queen-scope :class:`SkillOverrideStore` or ``None``.\"\"\"\n        return self._queen_overrides\n\n    @property\n    def mutation_lock(self) -> asyncio.Lock:\n        \"\"\"Serializes in-process override mutations (routes + queen tools).\"\"\"\n        return self._mutation_lock\n\n    def reload(self) -> None:\n        \"\"\"Re-run discovery and rebuild cached prompts. Public wrapper for ``_reload``.\"\"\"\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

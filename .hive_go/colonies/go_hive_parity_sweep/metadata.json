@@ -1,0 +1,15 @@
+{
+  "colony_id": "go_hive_parity_sweep",
+  "created_at": 1795655032.752058,
+  "name": "go_hive_parity_sweep",
+  "queen_name": "queen_custom_72601",
+  "queen_session_id": "session_20261126_090352_5696240c",
+  "source_session_id": "session_20261126_074810_bffc892b",
+  "updated_at": "2026-11-26T01:03:52.752058+00:00",
+  "workers": {
+    "worker": {
+      "spawned_at": "2026-11-26T01:03:52.752058+00:00",
+      "task": "Work on tasks for colony go_hive_parity_sweep"
+    }
+  }
+}

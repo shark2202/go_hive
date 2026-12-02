@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 89074,
+  "runtime_ms": 23,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "enabled: True\ncron: {'cron': '*/10 * * * *'}\nfire_count: None\nlast_fire_at: None\nnext_fire_at: None\n--- task 正文前 120 字 ---\nAI Agent 资讯巡检（每 10 分钟）。这一轮由你自己动手检索，不要调用 collect.py 或任何抓取脚本来代劳。\n\n第一步，用 web_scrape 逐个抓下面这些列表页（每个都带 include_links=true），拿到标\n--- 是否仍含旧指令 ---\n含 collect.py: True\n含 不要调用 web_scrape: False\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

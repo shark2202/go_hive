@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #2 updated. Fields changed: status. Next pending: #3 — \"确认 colony 相位是否装配 queen_mail\". Mark it in_progress before starting.",
+  "session_id": "session_20261124_231551_257da967",
+  "success": true,
+  "task": {
+    "active_form": "确认 DM 相位装配条件",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795533420.7952719,
+    "description": "",
+    "id": 2,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "确认 DM 相位（queen）装配 queen_mail 的条件",
+    "updated_at": 1795533748.4648802
+  },
+  "task_id": 2
+}

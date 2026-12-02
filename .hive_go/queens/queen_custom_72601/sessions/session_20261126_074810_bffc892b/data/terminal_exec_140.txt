@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 89426,
+  "runtime_ms": 183,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total units 106 py 24 go 82\nLARGEST:\n  go:internal_server                             47529 lines  142 files\n  py:server                                      34672 lines   74 files\n  go:internal_cli                                17836 lines   67 files\n  py:agent_loop                                  17690 lines   32 files\n  go:internal_tools_integrations                 17589 lines   68 files\n  go:internal_agentloop                          17076 lines   69 files\n  py:host                                        13272 lines   24 files\n  go:internal_credentials                        12620 lines   34 files\n  go:internal_colony                             12217 lines   52 files\n  go:internal_llm                                 9917 lines   27 files\n  py:credentials                                  9473 lines   29 files\n  py:loader                                       8878 lines   11 files\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

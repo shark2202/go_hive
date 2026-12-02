@@ -1,0 +1,1 @@
+{"content":"","reasoning_content":"Now write the three rows. Timestamp — get current time.\n\nLet me get ISO timestamp.","role":"assistant","seq":53,"tool_calls":[{"function":{"arguments":"{\"timezone\": \"UTC\"}","name":"get_current_time"},"id":"call_00_d2h4ajkweit0fi8615tu9jmh","type":"function"}]}

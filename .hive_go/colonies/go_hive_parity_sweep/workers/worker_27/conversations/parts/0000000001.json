@@ -1,0 +1,1 @@
+{"content":"I'll start by loading the parity skill protocol.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{}","name":"list_skills"},"id":"call_00_bote72kkh3yec61r5u3mjxc6","type":"function"}]}

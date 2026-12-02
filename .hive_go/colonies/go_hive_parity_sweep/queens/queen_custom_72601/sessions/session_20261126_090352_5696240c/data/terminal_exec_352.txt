@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 91332,
+  "runtime_ms": 7,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== atomicfs.WriteFile 12-48 ===\nfunc WriteFile(path string, data []byte, perm os.FileMode) error {\n\tdir := filepath.Dir(path)\n\tif err := os.MkdirAll(dir, 0o755); err != nil {\n\t\treturn fmt.Errorf(\"mkdir %s: %w\", dir, err)\n\t}\n\ttmp, err := os.CreateTemp(dir, \".\"+filepath.Base(path)+\".*.tmp\")\n\tif err != nil {\n\t\treturn fmt.Errorf(\"create temp for %s: %w\", path, err)\n\t}\n\ttmpName := tmp.Name()\n\tcleanup := func() {\n\t\t_ = tmp.Close()\n\t\t_ = os.Remove(tmpName)\n\t}\n\tif _, err := tmp.Write(data); err != nil {\n\t\tcleanup()\n\t\treturn fmt.Errorf(\"write temp for %s: %w\", path, err)\n\t}\n\tif err := tmp.Sync(); err != nil {\n\t\tcleanup()\n\t\treturn fmt.Errorf(\"fsync temp for %s: %w\", path, err)\n\t}\n\tif err := tmp.Close(); err != nil {\n\t\t_ = os.Remove(tmpName)\n\t\treturn fmt.Errorf(\"close temp for %s: %w\", path, err)\n\t}\n\tif err := os.Chmod(tmpName, perm); err != nil {\n\t\t_ = os.Remove(tmpName)\n\t\treturn fmt.Errorf(\"chmod temp for %s: %w\", path, err)\n\t}\n\tif err := os.Rename(tmpName, path); err != nil {\n\t\t_ = os.Remove(tmpName)\n\t\treturn fmt.Errorf(\"rename %s: %w\", path, err)\n\t}\n\treturn nil\n}\n\n=== runtimehealth IsUpstream 42-66 ===\nfunc IsUpstreamNetworkError(text string) bool {\n\tlowered := strings.ToLower(text)\n\tfor _, marker := range networkErrorMarkers {\n\t\tif strings.Contains(lowered, marker) {\n\t\t\treturn true\n\t\t}\n\t}\n\treturn false\n}\n\n// Parity: framework/host/runtime_health.py::mark_upstream_degraded\nfunc MarkUpstreamDegraded(reason string) {\n\tnow := epochNow()\n\tmu.Lock()\n\tdefer mu.Unlock()\n\tif !state.Degraded {\n\t\tstate.SinceEpoch = &now\n\t}\n\tstate.Degraded = true\n\ttrimmed := truncateChars(reason, maxReasonChars)\n\tstate.Reason = &trimmed\n\tstate.LastEventEpoch = &now\n}\n\n// Parity: framework/host/runtime_health.py::mark_upstream_healthy\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

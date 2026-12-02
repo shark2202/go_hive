@@ -1,0 +1,1 @@
+{"unit_id": "go:cmd_hive-browser", "side": "go", "pkg": "cmd/hive-browser", "rel": "go-hive/cmd/hive-browser", "go_files": [{"path": "cmd/hive-browser/main.go", "loc": 21, "decls": [["main", 19]]}], "go_prod_files": 1, "go_test_files": 0, "go_prod_loc": 21, "importers": [], "importer_count": 0, "py_refs_seen_here": []}

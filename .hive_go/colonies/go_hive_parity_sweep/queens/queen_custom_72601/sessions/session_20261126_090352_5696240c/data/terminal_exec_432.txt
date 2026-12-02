@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 77640,
+  "runtime_ms": 21,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Go 相位机 ===\nhive/goal.go\nhive/loop.go\ninternal/session/fork_test.go\ninternal/lsp/doc.go\ninternal/lsp/position_test.go\ninternal/agentloop/colony_worker_snapshot_reminder.go\ninternal/playbook/rows.go\ninternal/agentloop/colony_dispatch.go\ninternal/server/chat_park.go\ninternal/agentloop/tracker_snapshot_reminder.go\ninternal/playbook/rows_test.go\ninternal/tasks/integration_test.go\ninternal/tasks/reminders_test.go\ninternal/agentloop/synthetic_tools.go\ninternal/server/chat_routes.go\n--- 关键符号 ---\ne2e/cmd/storagecompat/main.go:969:\t\t\"phase\":      server.QueenPhaseIndependent,\ne2e/cmd/storagecompat/main.go:1021:\tphaseState := server.NewQueenPhaseState(server.QueenPhaseColony, cycleQueen, nil, filepath.Join(sessionDir, \"meta.json\"), nil)\ninternal/cli/loader_colony_fork.go:52:\tif phase == hiveserver.QueenPhaseColony {\ninternal/cli/loader_colony_fork.go:63:\tif phase != hiveserver.QueenPhaseIndependent {\ninternal/cli/loader_colony_fork.go:159:\tcolonyPhase := hiveserver.QueenPhaseColony\ninternal/cli/loader_phase_persist_test.go:58:\tstate, ok := session.PhaseState.(*hiveserver.QueenPhaseState)\ninternal/cli/loader_phase_persist_test.go:60:\t\tt.Fatalf(\"phase state = %#v, want a live QueenPhaseState\", session.PhaseState)\ninternal/cli/loader_phase_persist_test.go:62:\tif state.Phase() != hiveserver.QueenPhaseIndependent {\ninternal/cli/loader_phase_persist_test.go:71:\tif got := hiveserver.ReadSessionPhase(session.QueenDir); got != hiveserver.QueenPhaseIndependent {\ninternal/cli/loader_phase_persist_test.go:74:\tif meta := readSessionMeta(t, session.QueenDir); meta[\"phase\"] != hiveserver.QueenPhaseIndependent {\ninternal/cli/loader_phase_persist_test.go:106:\tstate, ok := resumed.PhaseState.(*hiveserver.QueenPhaseState)\ninternal/cli/loader_phase_persist_test.go:107:\tif !ok || state == nil || state.Phase() != hiveserver.QueenPhaseIndependent {\ninternal/cli/loader_phase_persist_test.go:131:\tstate, ok := loaded.PhaseState.(*hiveserver.QueenPhaseState)\ninternal/cli/loader_phase_persist_test.go:132:\tif !ok || state == nil || state.Phase() != hiveserver.QueenPhaseColony {\ninternal/cli/loader_phase_persist_test.go:135:\tif got := hiveserver.ReadSessionPhase(loaded.QueenDir); got != hiveserver.QueenPhaseColony {\ninternal/cli/loader_phase_persist_test.go:138:\tif meta := readSessionMeta(t, loaded.QueenDir); meta[\"phase\"] != hiveserver.QueenPhaseColony {\ninternal/cli/loader_session_layout_test.go:198:\tif meta[\"phase\"] != hiveserver.QueenPhaseIndependent {\ninternal/cli/loader_reminders.go:124:// every render, exactly like upstream's QueenPhaseState.render_skills_catalog\ninternal/cli/loader_reminders.go:128:// Parity: framework/tools/queen_lifecycle_tools.py::QueenPhaseState.render_skills_catalog\ninternal/cli/colony_fork_worker_surface_test.go:28:func (p colonyForkPhaseState) Phase() string { return hiveserver.QueenPhaseIndependent }\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

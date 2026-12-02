@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #1 updated. Fields changed: status. Next pending: #2 — \"确认 DM 相位（queen）装配 queen_mail 的条件\". Mark it in_progress before starting.",
+  "session_id": "session_20261124_231551_257da967",
+  "success": true,
+  "task": {
+    "active_form": "定位 queen_mail 的定义与注册点",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795533420.7952719,
+    "description": "",
+    "id": 1,
+    "metadata": {},
+    "owner": "queen",
+    "status": "completed",
+    "subject": "定位 queen_mail 的工具定义与注册点",
+    "updated_at": 1795533540.717953
+  },
+  "task_id": 1
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 68638,
+  "runtime_ms": 75,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "__pycache__\napi_contract_lib.py\napi_parity.py\napi_response_values.py\nbackground_recall_probe.py\nbrowser_dpr_probe_analyze.py\nbrowser_dpr_probe.sh\nbuild_browser_host.sh\ncapture_tool_output.py\ncheck_api_proto.py\ncheck_colony_sidebar_presence.py\ncheck_compat_contracts.py\ncheck_doc_paths.py\ncheck_env_config_contract.py\ncheck_integrations_evidence.py\ncheck_openapi_contract.py\ncheck_parity_targets.sh\ncheck_parity.sh\ncheck_queen_profiles.py\ncheckpoint.sh\ncli_help_layout_compare.py\ncli_surface_contract.py\ncolony_ui_gate.py\nconcept_flows_real_compare.py\nconcept_flows_real_python.py\ndocker_installer_probe.sh\ndocker_installer_verify.sh\ne2e_browser_final_parity.py\ne2e_browser_host.sh\ne2e_browser_panel_fakeext.py\ne2e_browser_panel.sh\ne2e_browser_residuals_fakeext.py\ne2e_browser_residuals.sh\ne2e_browser_transport.py\ne2e_browser_transport.sh\ne2e_colony_sidebar.sh\ne2e_colony_surface.sh\ne2e_config_hotswap.py\ne2e_vision_caption.py\nembed_ui.sh\n=== git ===\npy 4b90c9e08 2026-11-25\ngo 4b90c9e08 2026-11-25\n M go_hive/TIME_EVENTS.csv\n M go_hive/docs/package-parity-matrix.html\n M go_hive/docs/package-parity.json\n M go_hive/docs/reports/package-parity-20261125.md\n M go_hive/go-hive/Makefile\n M go_hive/go-hive/internal/colony/runtime.go\n M go_hive/scripts/gen_package_parity.py\n?? .hermes/\n?? .omp/\n?? .opcteam/\n?? .pi/\n?? .standalone/\n?? .wt/\n?? docs/colony-multi-session-gap.md\n?? docs/manual-assets/\n?? go_hive/.gate_err.txt\n?? go_hive/.gate_result.json\n?? go_hive/.hive_go/\n?? go_hive/docs/agent-loader-design.html\n?? go_hive/docs/agent-loader-design.json\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

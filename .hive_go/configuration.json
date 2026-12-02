@@ -1,0 +1,107 @@
+{
+  "channels": {},
+  "judge": {
+    "api_base": "http://127.0.0.1:18099/v1",
+    "api_key": "local",
+    "model": "0.8B-Instant-MLX-4bit",
+    "protocol": "typesafe",
+    "threshold": 0.5
+  },
+  "llm": {
+    "api_base": "https://token.tokenbroad.com/v1",
+    "api_key_env_var": "BROADTOKEN_API_KEY",
+    "model": "deepseek-flash-1017",
+    "provider": "openai"
+  },
+  "provider_library": {
+    "a": {
+      "api_base": "https://token.tokenbroad.com/v1",
+      "api_key_env_var": "BROADTOKEN_API_KEY",
+      "model": "deepseek-flash-1017",
+      "provider": "openai"
+    }
+  },
+  "queen_mail": {
+    "daily_limit": 100,
+    "enabled": true,
+    "max_depth": 8,
+    "max_parallel_turns": 2,
+    "queens": [
+      "queen_custom_72601",
+      "queen_brand_design",
+      "queen_content_creation",
+      "queen_finance_fundraising",
+      "queen_growth",
+      "queen_lead_gen",
+      "queen_legal",
+      "queen_market_research",
+      "queen_operations",
+      "queen_outbound",
+      "queen_product_strategy",
+      "queen_sales",
+      "queen_talent",
+      "queen_technology"
+    ]
+  },
+  "soul": {
+    "queens": {
+      "queen_brand_design": {
+        "enabled": true,
+        "mode": "review"
+      },
+      "queen_content_creation": {
+        "enabled": true,
+        "mode": "review"
+      },
+      "queen_custom_72601": {
+        "enabled": true,
+        "mode": "review"
+      },
+      "queen_finance_fundraising": {
+        "enabled": true,
+        "mode": "review"
+      },
+      "queen_growth": {
+        "enabled": true,
+        "mode": "review"
+      },
+      "queen_lead_gen": {
+        "enabled": true,
+        "mode": "review"
+      },
+      "queen_legal": {
+        "enabled": true,
+        "mode": "review"
+      },
+      "queen_market_research": {
+        "enabled": true,
+        "mode": "review"
+      },
+      "queen_operations": {
+        "enabled": true,
+        "mode": "review"
+      },
+      "queen_outbound": {
+        "enabled": true,
+        "mode": "review"
+      },
+      "queen_product_strategy": {
+        "enabled": true,
+        "mode": "review"
+      },
+      "queen_sales": {
+        "enabled": true,
+        "mode": "review"
+      },
+      "queen_talent": {
+        "enabled": true,
+        "mode": "review"
+      },
+      "queen_technology": {
+        "enabled": true,
+        "mode": "review"
+      }
+    }
+  },
+  "stall_check": true
+}

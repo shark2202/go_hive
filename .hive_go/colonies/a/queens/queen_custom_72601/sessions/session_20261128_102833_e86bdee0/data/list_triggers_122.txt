@@ -1,0 +1,14 @@
+{
+  "triggers": [
+    {
+      "description": "",
+      "enabled": true,
+      "id": "ai_agent_news_watch",
+      "task": "AI Agent 资讯巡检（每 10 分钟）。这一轮由你自己动手检索，不要调用 collect.py 或任何抓取脚本来代劳。\n\n第一步，用 web_scrape 逐个抓下面这些列表页（每个都带 include_links=true），拿到标题与链接：\n1. https://www.ifanr.com/tags/ai\n2. https://www.ithome.com/tag/AI\n3. https://www.infoq.cn/topic/AI\n4. https://simonwillison.net/\n5. https://techcrunch.com/category/artificial-intelligence/\n哪个源超时或报错就跳过，最多重试一次，不要因为一个源失败就中止整轮。\n\n第二步，你自己判断哪些属于 AI Agent 的实质进展：模型发布与能力跃升、agent 框架与协议（MCP、function calling、coding agent）、工具与产品发布、开源项目、重要研究结论、关键行业事件。纯股价与财报解读、手机平板评测、概念炒作、营销软文都不要。\n\n第三步，把筛出来的候选写进 /tmp/cand.json，格式是 [{\"title\":\"...\",\"link\":\"...\",\"source\":\"...\"}]，然后执行 python3 /Users/mac/hive/go_hive/.hive_go/colonies/a/queens/queen_custom_72601/ai-agent-watch/ledger.py --in /tmp/cand.json。它只负责滤掉已报过的并记账，返回 JSON。\n\n第四步，如果返回的 count 是 0，本轮到此结束，不要产出任何消息。否则每条一行「标题 — 链接」，拿不到链接的写「标题 — 来源」，最多 15 条，超出只报剩余数量；不要复述正文，不要加分析和评论。\n\n如果多个源同时失败，末尾单独一行写「本轮源失败：列表」。",
+      "trigger_config": {
+        "cron": "*/10 * * * *"
+      },
+      "trigger_type": "timer"
+    }
+  ]
+}

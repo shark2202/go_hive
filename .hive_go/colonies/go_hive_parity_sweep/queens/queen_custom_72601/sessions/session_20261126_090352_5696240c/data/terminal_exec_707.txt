@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 75629,
+  "runtime_ms": 16,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python routes_queens 注册 ===\n1040:    app.router.add_get(\"/api/queen/profiles\", handle_list_profiles)\n1041:    app.router.add_get(\"/api/queen/{queen_id}/profile\", handle_get_profile)\n1043:    app.router.add_get(\"/api/queen/{queen_id}/llm\", handle_get_queen_llm)\n1044:    app.router.add_put(\"/api/queen/{queen_id}/llm\", handle_put_queen_llm)\n1045:    app.router.add_get(\"/api/queen/{queen_id}/persona\", handle_get_persona)\n1046:    app.router.add_put(\"/api/queen/{queen_id}/persona\", handle_put_persona)\n1047:    app.router.add_get(\"/api/queen/{queen_id}/overview\", handle_get_overview)\n1048:    app.router.add_post(\"/api/queen/create\", handle_create_queen)\n1049:    app.router.add_get(\"/api/queen/removed\", handle_list_removed)\n1050:    app.router.add_post(\"/api/queen/{queen_id}/remove\", handle_remove_queen)\n1051:    app.router.add_post(\"/api/queen/{queen_id}/restore\", handle_restore_queen)\n1052:    app.router.add_post(\"/api/queen/initialize-preferences\", handle_initialize_preferences)\n1053:    app.router.add_post(\"/api/queen/{queen_id}/avatar\", handle_upload_avatar)\n1054:    app.router.add_get(\"/api/queen/{queen_id}/avatar\", handle_get_avatar)\n1055:    app.router.add_delete(\"/api/queen/{queen_id}/avatar\", handle_delete_avatar)\n1056:    app.router.add_post(\"/api/queen/{queen_id}/session\", handle_queen_session)\n1057:    app.router.add_post(\"/api/queen/{queen_id}/session/select\", handle_select_queen_session)\n1058:    app.router.add_post(\"/api/queen/{queen_id}/session/new\", handle_new_queen_session)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

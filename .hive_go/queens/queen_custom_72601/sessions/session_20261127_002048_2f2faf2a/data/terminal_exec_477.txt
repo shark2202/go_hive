@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 64099,
+  "runtime_ms": 110,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "ok 17884\n-rw-r--r--@ 1 mac  staff  27671 Nov 27 01:39 01_architecture.html\n-rw-r--r--@ 1 mac  staff  26692 Nov 27 01:39 02_lifecycle.html\n-rw-r--r--@ 1 mac  staff  18676 Nov 27 01:40 03_sequence.html\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

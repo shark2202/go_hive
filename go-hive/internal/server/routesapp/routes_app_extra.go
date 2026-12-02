@@ -74,6 +74,18 @@ type Deps struct {
 	KeepaliveTicks int
 }
 
+// ProbeBrowserBridgeConnected reports whether the bridge endpoint selected by
+// the /api/browser/status probe order has an attached extension. It is the Go
+// spelling of the `connected` half of app.py's _probe_browser_bridge, used by
+// the resource sampler's context block.
+//
+// Parity: framework/server/app.py::_probe_browser_bridge
+func ProbeBrowserBridgeConnected() bool {
+	deps := Deps{}
+	_, status := deps.resolveBridgeStatus()
+	return routeutil.PyTruthy(status["connected"])
+}
+
 // statusAddrs is the bridge-status probe order: the injected seam first, then
 // the environment (HIVE_BROWSERBRIDGE_HTTP, HIVE_BRIDGE_PORT base + 1, default
 // 14830), then the legacy 9230 endpoint.

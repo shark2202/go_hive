@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 82060,
+  "runtime_ms": 10,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 金文本目录 ===\ntotal 96\ndrwxr-xr-x@ 10 mac  staff   320 Nov 22 20:48 .\ndrwxr-xr-x@  4 mac  staff   128 Nov 22 20:48 ..\n-rw-r--r--@  1 mac  staff  3092 Nov 22 20:48 caps.compact.txt\n-rw-r--r--@  1 mac  staff  3976 Nov 22 20:48 caps.none.txt\n-rw-r--r--@  1 mac  staff  4181 Nov 22 20:48 edge.colony.txt\n-rw-r--r--@  1 mac  staff  3905 Nov 22 20:48 edge.independent.txt\n-rw-r--r--@  1 mac  staff  4999 Nov 22 20:48 edge.none.txt\n-rw-r--r--@  1 mac  staff  4820 Nov 22 20:48 small.colony.txt\n-rw-r--r--@  1 mac  staff  4404 Nov 22 20:48 small.independent.txt\n-rw-r--r--@  1 mac  staff  3619 Nov 22 20:48 small.none.txt\n\n=== 生成脚本存在吗 ===\n-rw-r--r--@ 1 mac  staff  9804 Nov 22 20:48 scripts/prompt_catalog_parity.py\n-rw-r--r--@ 1 mac  staff  6362 Nov 22 20:48 scripts/prompt_catalog_render.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

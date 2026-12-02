@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 13083,
+  "runtime_ms": 404,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/queenmail/mail.go:33:// message_queen tools. One per server.\ninternal/queenmail/mail.go:292:\t\treturn nil, &Error{Message: \"There's no queen \" + pyReprString(toQueen) + \" to write to; list_queens names them\"}\ninternal/queenmail/mcp_stdio.go:5:// The `hive` MCP server a Claude Code queen's runs get: list_queens and\ninternal/queenmail/mcp_stdio.go:6:// message_queen. Claude Code starts it (--mcp-config, written by the runner)\ninternal/queenmail/mcp_stdio.go:205:// (message_queen's keeps its \"\\n    \" continuation indent, byte for byte),\ninternal/queenmail/mcp_stdio.go:213:\t\t\t\"name\":        \"list_queens\",\ninternal/queenmail/mcp_stdio.go:214:\t\t\t\"description\": \"The other queens you can write to with message_queen: each one's id, name and title.\",\ninternal/queenmail/mcp_stdio.go:218:\t\t\t\t\"title\":      \"list_queensArguments\",\ninternal/queenmail/mcp_stdio.go:220:\t\t\t\"outputSchema\": queenMailMCPOutputSchema(\"list_queens\"),\ninternal/queenmail/mcp_stdio.go:223:\t\t\t\"name\":        \"message_queen\",\ninternal/queenmail/mcp_stdio.go:233:\t\t\t\t\"title\":    \"message_queenArguments\",\ninternal/queenmail/mcp_stdio.go:235:\t\t\t\"outputSchema\": queenMailMCPOutputSchema(\"message_queen\"),\ninternal/queenmail/mcp_stdio.go:268:\tcase \"list_queens\":\ninternal/queenmail/mcp_stdio.go:272:\tcase \"message_queen\":\ninternal/queenmail/letter.go:137:\treturn \"(A letter from \" + name + \", another queen, sent with message_queen. What you say in this \" +\ninternal/queenmail/letter.go:138:\t\t\"conversation goes back to her, so just answer here; you don't need message_queen to reply.)\\n\" +\ninternal/queenmail/letter.go:144:\treturn \"(A reply from \" + name + \" to your message_queen letter. To go on, write to her again.)\\n\" +\ninternal/claudecode/claude_runner.go:28:var claudeMCPTools = []string{\"mcp__hive__list_queens\", \"mcp__hive__message_queen\"}\ninternal/claudecode/claude_runner_turn.go:385:\t\t\"yourself, use list_queens and message_queen (the hive MCP server); her answer comes back later as a new \" +\ninternal/cli/loader_queen_mail.go:37:// enableQueenMailTools puts list_queens/message_queen on a queen session's\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

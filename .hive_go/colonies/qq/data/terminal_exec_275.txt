@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 83036,
+  "runtime_ms": 33,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/cli/loader_colony_host.go:116:func liveOverseerEnabled() bool {\ninternal/cli/loader_colony_host.go-117-\tswitch strings.ToLower(strings.TrimSpace(os.Getenv(colonyOverseerEnabledEnv))) {\ninternal/cli/loader_colony_host.go-118-\tcase \"1\", \"true\", \"yes\", \"on\", \"live\":\ninternal/cli/loader_colony_host.go-119-\t\treturn true\ninternal/cli/loader_colony_host.go-120-\tdefault:\ninternal/cli/loader_colony_host.go-121-\t\treturn false\ninternal/cli/loader_colony_host.go-122-\t}\ninternal/cli/loader_colony_host.go-123-}\ninternal/cli/loader_colony_host.go-124-\ninternal/cli/loader_colony_host.go-125-// startColonyHost arms a colony host. The runtime always starts; the\ninternal/cli/loader_colony_host.go-126-// client-facing overseer is opt-in so the default ownership matches Hive:\ninternal/cli/loader_colony_host.go-127-// the colony-bound queen chat executes the turn and the overseer stays\ninternal/cli/loader_colony_host.go-128-// dormant. With the opt-in env set, the overseer becomes the executor and the\ninternal/cli/loader_colony_host.go-129-// chat runtime relays to it (the Go-only two-loop topology).\ninternal/cli/loader_colony_host.go-130-// Every failure is returned to the caller: the colony lifecycle turns a nil\ninternal/cli/loader_colony_host.go-131-// return into an HTTP 500/503 instead of leaving a session that looks loaded\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

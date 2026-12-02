@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 77492,
+  "runtime_ms": 24,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== sentinel manager/runtime identity ===\ninternal/sentinel/manager.go:56:type ManagerOptions struct {\ninternal/sentinel/manager.go:78:type Manager struct {\ninternal/sentinel/manager.go:109:func NewManager(opts ManagerOptions) *Manager {\n\n=== Python get_runtime_kind 定义 ===\n33:def get_runtime_kind() -> str:\n34-    \"\"\"``\"cloud\"`` or ``\"local\"``. Explicit env wins; otherwise a cloud id env\n35-    implies cloud, else local.\"\"\"\n36-    k = os.environ.get(\"HIVE_RUNTIME_KIND\", \"\").strip().lower()\n37-    if k in (\"local\", \"cloud\"):\n38-        return k\n39-    if os.environ.get(\"HIVE_RUNTIME_ID\", \"\").strip() or os.environ.get(\"E2B_SANDBOX_ID\", \"\").strip():\n--\n44:def get_runtime_id() -> str:\n45-    \"\"\"Stable id for this runtime. Env override > E2B sandbox id > persisted\n46-    local uuid (created lazily).\"\"\"\n47-    global _cached_id\n48-    if _cached_id is not None:\n49-        return _cached_id\n50-\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

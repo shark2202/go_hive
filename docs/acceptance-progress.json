@@ -1,7 +1,7 @@
 {
   "schema": "hive-acceptance-progress/1",
   "as_of": "2026-12-02",
-  "code_point": "5c000c0bf",
+  "code_point": "f968df2df",
   "source": "go_hive/docs/acceptance-checklists-20261202.md",
   "status_legend": {
     "A": "已对齐",
@@ -221,7 +221,7 @@
           "label": "管理与运维",
           "status_raw": "P",
           "status": "P",
-          "next": "config MCP Go-only；health 采样/日志长尾"
+          "next": "config MCP Go-only；日志/指标长尾"
         },
         {
           "id": "B-10",
@@ -358,7 +358,7 @@
           "label": "Observability/logging",
           "status_raw": "P",
           "status": "P",
-          "next": "采样后 11 处：4 个 Python-only `context.*` 字段 + 7 个 `system.*`/`history[0].*` 类型差异；日志/指标未全量双跑"
+          "next": "采样后 0 字段/类型差异；数值因采样时刻/进程树/bridge 端点不同不做逐值断言；日志/指标未全量双跑"
         },
         {
           "id": "S-16",

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 41749,
+  "runtime_ms": 24,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== queenmail pkg files ===\nclaude_config_test.go\nclaude_side.go\nconfig_order_test.go\nconfig_test.go\nconfig.go\nletter.go\nmail_reply_audit_test.go\nmail_test.go\nmail.go\nmcp_stdio_test.go\nmcp_stdio.go\nqueue.go\nref.go\nstore_test.go\nstore.go\ntestdata\n\n=== Includes / Allowed ===\ninternal/queenmail/config.go:203:func (c Config) ClaudeQueens() []ClaudeQueen {\ninternal/queenmail/config.go:231:func (c *Config) setClaudeCodeOrder(order []string) {\ninternal/queenmail/config.go:446:func (c Config) Includes(queenID string) bool {\ninternal/queenmail/config.go:465:func (c Config) Claude(queenID string) (ClaudeQueen, bool) {\ninternal/queenmail/mail.go:206:\t\tif !m.config.Includes(id) {\ninternal/queenmail/mail.go:376:\tif !(m.config.Includes(queenID) && m.config.Includes(writer)) {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 83366,
+  "runtime_ms": 5,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== schemas parity_test 内容 ===\npackage schemas\n\nimport (\n\t\"encoding/json\"\n\t\"strings\"\n\t\"testing\"\n\t\"time\"\n)\n\n// Parity: framework/schemas/types.py + run.py/goal.py — Python writes\n// datetime.now().isoformat() (local, naive, microsecond precision).\nfunc TestTimestampMarshalMatchesPythonLocalISOFormat(t *testing.T) {\n\tlocal := time.Date(2026, time.November, 24, 9, 30, 15, 123456000, time.Local)\n\tencoded, err := json.Marshal(NewTimestamp(local))\n\tif err != nil {\n\t\tt.Fatalf(\"marshal: %v\", err)\n\t}\n\tif got, want := string(encoded), `\"2026-11-24T09:30:15.123456\"`; got != want {\n\t\tt.Fatalf(\"naive timestamp = %s, want %s\", got, want)\n\t}\n\n\t// A whole second carries no fraction, exactly like isoformat().\n\twhole := time.Date(2026, time.November, 24, 9, 30, 15, 0, time.Local)\n\tencoded, err = json.Marshal(NewTimestamp(whole))\n\tif err != nil {\n\t\tt.Fatalf(\"marshal: %v\", err)\n\t}\n\tif got, want := string(encoded), `\"2026-11-24T09:30:15\"`; got != want {\n\t\tt.Fatalf(\"whole-second timestamp = %s, want %s\", got, want)\n\t}\n\n\t// An aware value keeps its offset, as datetime.isoformat() does.\n\taware := time.Date(2026, time.November, 24, 1, 30, 15, 0, time.UTC)\n\tencoded, err = json.Marshal(NewTimestamp(aware))\n\tif err != nil {\n\t\tt.Fatalf(\"marshal: %v\", err)\n\t}\n\tif got, want := string(encoded), `\"2026-11-24T01:30:15+00:00\"`; got != want {\n\t\tt.Fatalf(\"aware timestamp = %s, want %s\", got, want)\n\t}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

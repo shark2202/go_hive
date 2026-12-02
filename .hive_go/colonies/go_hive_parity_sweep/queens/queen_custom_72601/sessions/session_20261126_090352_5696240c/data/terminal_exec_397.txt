@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 1,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 74136,
+  "runtime_ms": 23,
+  "semantic_message": "Command failed with exit code 1",
+  "semantic_status": "error",
+  "shell_kind": "bash",
+  "stderr": "head: bundles/py__host.md: No such file or directory\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "go__cmd_hive-browser.json\ngo__cmd_hive-cred.json\ngo__cmd_hive-longmemeval.json\ngo__cmd_hive.json\ngo__hive.json\n---count---\n     106\n---py server bundle head---\nls: bundles/py__agent_loop.md: No such file or directory\nls: bundles/py__host.md: No such file or directory\nls: bundles/py__server.md: No such file or directory\n---sample---\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

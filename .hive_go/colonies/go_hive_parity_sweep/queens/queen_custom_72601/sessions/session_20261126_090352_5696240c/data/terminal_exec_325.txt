@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 85811,
+  "runtime_ms": 5,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python stream_runtime.py 95-140 ===\n\n    def start_run(\n        self,\n        execution_id: str,\n        goal_id: str,\n        goal_description: str = \"\",\n        input_data: dict[str, Any] | None = None,\n    ) -> str:\n        \"\"\"\n        Start a new run for an execution.\n\n        Args:\n            execution_id: Unique execution identifier\n            goal_id: The ID of the goal being pursued\n            goal_description: Human-readable description of the goal\n            input_data: Initial input to the run\n\n        Returns:\n            The run ID\n        \"\"\"\n        timestamp = datetime.now().strftime(\"%Y%m%d_%H%M%S\")\n        run_id = f\"run_{self.stream_id}_{timestamp}_{uuid.uuid4().hex[:8]}\"\n        trace_id = uuid.uuid4().hex\n        otel_execution_id = uuid.uuid4().hex  # 32 hex, OTel/W3C-aligned for logs\n\n        set_trace_context(\n            trace_id=trace_id,\n            execution_id=otel_execution_id,\n            run_id=run_id,\n            goal_id=goal_id,\n            stream_id=self.stream_id,\n        )\n\n        run = Run(\n            id=run_id,\n            goal_id=goal_id,\n            goal_description=goal_description,\n            input_data=input_data or {},\n        )\n\n        self._runs[execution_id] = run\n        self._run_locks[execution_id] = asyncio.Lock()\n        self._current_nodes[execution_id] = \"unknown\"\n\n        logger.debug(f\"Started run {run_id} for execution {execution_id} in stream {self.stream_id}\")\n        return run_id\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 12453,
+  "runtime_ms": 35,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== utils 内容 ===\n       7 utils/__init__.py\n     144 utils/attachments.py\n      32 utils/env_helpers.py\n     183 total\n=== 各工具目录是否有公共 http/oauth 依赖 ===\n      93\n工具目录总数:\n     105\n=== 是否有 common/base 模块 ===\n./tools/trello_tool/trello_client.py\n./credentials/base.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

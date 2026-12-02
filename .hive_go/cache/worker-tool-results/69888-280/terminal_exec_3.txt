@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": false,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84520,
+  "runtime_ms": 22,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/agentloop/vision_caption.go:50:\tintent := visionfallback.IntentForTool(toolName, input, func() string {\ninternal/agentloop/vision_caption.go:55:\t\treturn visionfallback.ExhaustedMarker\ninternal/agentloop/vision_caption.go:57:\treturn visionfallback.CaptionMarker + \"\\n\" + visionfallback.RemapCaptionForCrop(caption, result.Content)\ninternal/cli/loader_model_slots.go:93:\treturn visionfallback.NewResolver(func() (llm.Completer, string, int, bool) {\ninternal/visionfallback/visionfallback.go:73:// CaptionMarker prefixes the caption spliced into a tool result, mirroring\ninternal/visionfallback/visionfallback.go:75:const CaptionMarker = \"[vision-fallback caption]\"\ninternal/visionfallback/visionfallback.go:77:// ExhaustedMarker replaces the images when captioning could not produce a\ninternal/visionfallback/visionfallback.go:80:const ExhaustedMarker = \"[image stripped — vision fallback exhausted]\"\ninternal/visionfallback/visionfallback.go:119:// NewResolver returns a captioner that re-resolves its slot per caption. It is\ninternal/visionfallback/visionfallback.go:122:func NewResolver(resolve Resolver) *Captioner {\ninternal/visionfallback/visionfallback.go:228:// IntentForTool builds the intent string handed to the vision subagent.\ninternal/visionfallback/visionfallback.go:236:func IntentForTool(toolName string, toolArgs map[string]any, lastAssistantText func() string) string {\ninternal/visionfallback/visionfallback.go:428:// CropBoxFromToolResult pulls a crop_box ([vx0, vy0, vx1, vy1]) out of an image\ninternal/visionfallback/visionfallback.go:435:func CropBoxFromToolResult(toolResultText string) ([4]float64, bool) {\ninternal/visionfallback/visionfallback.go:490:// RemapCaptionForCrop rewrites the subagent's (fx, fy) labels from\ninternal/visionfallback/visionfallback.go:500:func RemapCaptionForCrop(caption, toolResultText string) string {\ninternal/visionfallback/visionfallback.go:501:\tbox, ok := CropBoxFromToolResult(toolResultText)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

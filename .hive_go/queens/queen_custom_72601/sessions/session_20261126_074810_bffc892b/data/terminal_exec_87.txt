@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 74310,
+  "runtime_ms": 1408,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python 生产代码调用 pause_timers ===\ncore/framework/tools/queen_lifecycle_tools.py:1274:                legacy.pause_timers()\ncore/framework/host/colony_runtime.py:2730:    def get_timer_next_fire_in(self, trigger_id: str) -> float | None:\ncore/framework/host/agent_host.py:1698:    def get_timer_next_fire_in(self, entry_point_id: str) -> float | None:\n--- 空 = 无生产调用 ---\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 45190,
+  "runtime_ms": 3,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "58:func newPhaseToolSurface(runtime *ChatRuntime) *PhaseToolSurface {\n84:func (s *Session) attachPhaseToolSurface() {\n95:func (p *PhaseToolSurface) tier() *tools.ToolTierState {\n104:func (p *PhaseToolSurface) advertisedTools() []tools.Tool {\n119:func (p *PhaseToolSurface) phaseTool(tool tools.Tool) bool {\n129:func (p *PhaseToolSurface) colonyPhase() bool {\n137:func (p *PhaseToolSurface) GetCurrentTools() []tools.Tool {\n172:func (p *PhaseToolSurface) allows(name string) bool {\n189:func (p *PhaseToolSurface) GetSearchableTools() []tools.Tool {\n213:func (p *PhaseToolSurface) UnregisteredAllowlistedNames() map[string]struct{} {\n234:func (p *PhaseToolSurface) MCPToolNamesAll() map[string]struct{} {\n247:func (p *PhaseToolSurface) EnabledMCPTools() ([]string, bool) {\n256:func (p *PhaseToolSurface) phaseLifecycleTools() []tools.Tool {\n269:func (p *PhaseToolSurface) mcpToolStubs() []tools.Tool {\n297:func (p *PhaseToolSurface) IndependentTools() []tools.Tool {\n304:func (p *PhaseToolSurface) FilteredIndependentTools() []tools.Tool {\n322:func (r *ChatRuntime) toolsForTurn() []llm.ToolDef {\n345:func filterToolsForPhase(tools []llm.ToolDef, phase string) []llm.ToolDef {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 93651,
+  "runtime_ms": 72,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "1\n{\n \"count\": 1,\n \"keeps\": 0,\n \"items\": [\n  {\n   \"title\": \"微信鸿蒙版 App 获 8.0.24.37 尝鲜升级，多人通话接入 Call Service Kit（通话服务）\",\n   \"link\": \"https://www.ithome.com/1/034/063.htm\",\n   \"source\": \"ithome\",\n   \"first_seen\": \"2026-11-29T14:20:32+00:00\",\n   \"verdict\": \"drop\"\n  }\n ]\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

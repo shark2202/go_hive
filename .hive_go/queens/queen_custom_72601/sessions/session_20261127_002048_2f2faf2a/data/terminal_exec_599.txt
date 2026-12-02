@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 71407,
+  "runtime_ms": 58,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== METADATA ===\nName: lark-oapi\nVersion: 1.9.0\nRequires-Python: >=3.8\nRequires-Dist: requests>=2.25\nRequires-Dist: requests_toolbelt>=0.9\nRequires-Dist: pycryptodome>=3.9\nRequires-Dist: websockets<16,>=11\nRequires-Dist: httpx<1.0,>=0.24\nRequires-Dist: aiohttp>=3.8; extra == \"aiohttp\"\nRequires-Dist: fastapi>=0.100; extra == \"fastapi\"\nRequires-Dist: uvicorn>=0.23; extra == \"fastapi\"\nRequires-Dist: Flask>=2; extra == \"flask\"\n\n=== 事件注册接口 ===\nclass WebhookCredentials\nclass EventDispatcherHandler\nclass EventDispatcherHandlerBuilder\n  __init__(self) L66\n  do_without_validation(self, payload) L159\n  __init__(self, encrypt_key, verification_token) L267\n\n=== 是否有 receive_v1 便捷注册 ===\nlark_oapi/event/dispatcher_handler.py:2079:    def register_p2_im_message_receive_v1(\nlark_oapi/event/dispatcher_handler.py:2080:        self, f: Callable[[P2ImMessageReceiveV1], None]\nlark_oapi/event/dispatcher_handler.py:2086:        self._processorMap[\"p2.im.message.receive_v1\"] = P2ImMessageReceiveV1Processor(\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

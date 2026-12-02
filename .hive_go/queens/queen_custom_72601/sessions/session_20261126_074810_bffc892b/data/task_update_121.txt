@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #6 updated. Fields changed: status. All tasks complete (goal: 逐个源码包对照 /Users/mac/hive（Python 版 hive）与 /Users/mac/hive/go_hive（Go 版），产出功能一致性与语义一致性的分析结论，只分析不改代码。). Wrap up: report results to the user and stop. If the user follows up with work that doesn't fit this goal, treat it as a pivot, not a continuation.",
+  "session_id": "session_20261126_074810_bffc892b",
+  "success": true,
+  "task": {
+    "active_form": "产出对照报告并核实结论",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795650780.920322,
+    "description": "输出逐包结论表与差异清单，每条结论带 file:line 证据，最后抽验关键行确认无误",
+    "id": 6,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "产出对照报告并核实结论",
+    "updated_at": 1795651272.242424
+  },
+  "task_id": 6
+}

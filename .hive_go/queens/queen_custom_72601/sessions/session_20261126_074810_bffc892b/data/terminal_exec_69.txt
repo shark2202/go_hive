@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 72249,
+  "runtime_ms": 1654,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "ApprovalCategorizer    <<< NOT FOUND >>>\nTestCase               <<< NOT FOUND >>>\nTestResult             <<< NOT FOUND >>>\nTestStorage            <<< NOT FOUND >>>\nDebugTool              <<< NOT FOUND >>>\nApprovalCLI            <<< NOT FOUND >>>\napprovalQueue          <<< NOT FOUND >>>\nevalRun                <<< NOT FOUND >>>\n\n=== Go 有无 approval/eval 路由 ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

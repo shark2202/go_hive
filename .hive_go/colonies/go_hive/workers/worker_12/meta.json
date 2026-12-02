@@ -1,0 +1,10 @@
+{
+  "batch_id": "pb_87cd703a5d98",
+  "batch_index": 0,
+  "batch_size": 1,
+  "colony_id": "go_hive",
+  "goal": "Auditing LLM 提供方层 for Go/Python parity",
+  "profile_name": "",
+  "task": "Follow the 'go-hive-parity-audit' skill protocol exactly. Read it first.\n\nYOUR UNIT: U05_llm\nSCOPE: LLM 提供方层\nPYTHON SIDE: /Users/mac/hive/core/framework/llm  (6146 LOC)\nGO SIDE: /Users/mac/hive/go_hive/go-hive/internal/llm  (7950 LOC)\n\nFOCUS (what matters most for this unit):\n比 provider 支持矩阵、流式解析、重试/退避、超时、token 计量、工具调用编码差异、vision 回退边界。指出 Go 侧缺的 provider 或缺的容错分支。\n\nBUDGET DISCIPLINE: you have roughly 50 tool calls total. Skim the public surface with grep first, then read only the files where you suspect a divergence. Do not read whole packages end to end.\n\nWHEN DONE, do BOTH of these:\n1. tracker_upsert into table 'analysis_units' with row keys unit='U05_llm', verdict, confidence, summary, gaps, done_at (ISO timestamp). 'gaps' must be a JSON STRING of objects with keys severity/what/python/go/impact.\n2. report_to_parent with data containing unit, verdict, confidence, summary, and gaps (same content), so the result survives even if the tracker write fails.\nEvery claim needs file:line on both sides. If you cannot verify something, say 'unverified' in gaps instead of guessing.",
+  "worker_id": "worker_12"
+}

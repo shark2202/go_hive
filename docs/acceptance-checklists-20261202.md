@@ -1,6 +1,6 @@
 # go_hive 验收清单矩阵（2026-12-02）
 
-> 参考：Python Hive（`hive 1.0.15`）；目标：go_hive。产品代码点：`5c000c0bf`；最新全量 CI：**wave-158 rc=0**（7,093 tests）。
+> 参考：Python Hive（`hive 1.0.15`）；目标：go_hive。产品代码点：`5c000c0bf`；最新全量 CI：**wave-159 rc=0**（7,099 tests）。
 > 口径：**只有契约 check + 当前产品代码的真实 E2E 同时通过，才可写“对齐”；登记差异、未验证、外部阻塞都不算 PASS。** 细粒度数据以生成物为准，本文是三张验收清单的汇总入口。
 > 交付进度看板（独立统计）：`acceptance-progress.html`，由 `scripts/gen_acceptance_progress.py` 从本页生成，`--check` 防漂移；JSON 见 `acceptance-progress.json`。
 
@@ -50,7 +50,7 @@
 | B-06 | 工具与 MCP | 搜索工具→MCP server→调用→结果 | P/R | tool/MCP invariants partial；2 条 csv_sql 相关登记 | queen tools 28/28 成员匹配但描述不同；colony tools 52/53；同一 DuckDB 根因 |
 | B-07 | Channels / Mail | 配置 channel→收消息→queen 回复→mail | P | section-name discovery 已实现；channels tests | 子进程边界；真实第三方渠道未验证 |
 | B-08 | Browser / Desktop | 启动 bridge→tab/context→截图/动作 | P | browser 22/22 tool surface sha；bridge 13/13 | 行为层 R01–R20 残差；真实页面回归未全跑 |
-| B-09 | 管理与运维 | 配置/健康/日志/凭据管理 | P | health/resources 首样本已对齐，采样态仍有 11 处 shape 差异；config/env 契约 | config MCP Go-only；health 采样/日志长尾 |
+| B-09 | 管理与运维 | 配置/健康/日志/凭据管理 | P | health/resources 预采样与采样态 shape 均已对齐（数值按设计不逐值比较）；config/env 契约 | config MCP Go-only；日志/指标长尾 |
 | B-10 | 迁移与升级 | 旧 HIVE_HOME→Go→Python 回滚→升级 | A（数据级） | G2 recheck v1/v2 + rollback/upgrade | Windows/Linux、真实凭据未验证 |
 | B-11 | 安装与发布 | slot 构建→archive→install.sh→版本 | P | slot 18 `ok/compat=ok`；archive 13/13 | G3 Windows/Actions release 阻塞 |
 
@@ -74,12 +74,12 @@
 | S-12 | Auth/credentials | `contracts/*`、G2 credentials；Aden/第三方未验证 | P | 真实 OAuth/provider token 未验证 |
 | S-13 | Assets/release | slot 18；archive verify；release scripts | P | G3 Windows/Actions 阻塞 |
 | S-14 | MCP | `contracts/mcp*`、INV-MCP-01 partial；2 条 csv_sql 相关 gap | P/R | queen/colony 的 `csv_sql`（DuckDB）仍登记；真实第三方 MCP server 未全面验证 |
-| S-15 | Observability/logging | health/resources 首样本已对齐；采样态仍有形状差异；日志面未全量双跑 | P | 采样后 11 处：4 个 Python-only `context.*` 字段 + 7 个 `system.*`/`history[0].*` 类型差异；日志/指标未全量双跑 |
+| S-15 | Observability/logging | health/resources 预采样与采样态 shape 均已对齐；日志面未全量双跑 | P | 采样后 0 字段/类型差异；数值因采样时刻/进程树/bridge 端点不同不做逐值断言；日志/指标未全量双跑 |
 | S-16 | 文档/账本 | 本页 + `alignment-gaps` + matrices | A（账本自洽） | 文档不等于实现；见各面证据 |
 
 ## 4. 验收判定
 
-- **不能把“门禁绿”当成“完全一致”**：wave-158 只证明账本/契约/测试自洽；api_parity 覆盖 122/222（122/122 PASS；契约 GET 91/91），且 3 条读取缺口（queen/colony 的 `csv_sql`、health/resources 采样态）已登记。
+- **不能把“门禁绿”当成“完全一致”**：wave-159 只证明账本/契约/测试自洽；api_parity 覆盖 122/222（122/122 PASS；契约 GET 91/91），且 2 条读取缺口（queen/colony 的 `csv_sql`）已登记；health/resources 采样态已实测一致。
 - **不能把“已登记”当成“已对齐”**：4 env parse、4 MCP 配置键、17 phase go_extension、4 lifecycle SSE 事件、5 Go-only 路由都是已登记差异。
 - **不能把 CFG/DFG 当成全库证明**：当前仅 `GET /api/sessions/{id}` 一组有界 Python↔Go 证据（`docs/e2e-assets/cfg-dfg-20261202/REPORT.md`）；全库/过程间/动态派发未证明。
 - **不能把 G2 当成无条件无损**：G2 是 macOS arm64 + 合成 fixture + 假凭据的数据级复验；Windows/Linux、真实第三方 token 未验证。

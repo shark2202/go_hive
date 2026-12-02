@@ -1,0 +1,14 @@
+lsp status
+catalog: 7 embedded (target 55)
+settings: enabled=true lazy=true requestTimeout=30s shared=false diagnosticsOnWrite=true diagnosticsOnEdit=false formatOnWrite=false
+idleTimeout: 5m0s
+config: built-in, /Users/mac/hive/go_hive/.hive_go/lsp.json
+servers: 8 configured, 3 available, 0 running
+  bashls  unrooted  command=bash-language-server  reason=no root marker in /Users/mac/hive/go_hive/.hive_go/queens/queen_custom_72601/sessions/session_20261127_002048_2f2faf2a (.shellcheckrc, .bashrc)
+  clangd  unrooted  /usr/bin/clangd  reason=no root marker in /Users/mac/hive/go_hive/.hive_go/queens/queen_custom_72601/sessions/session_20261127_002048_2f2faf2a (compile_commands.json, compile_flags.txt, CMakeLists.txt, .clangd)
+  gopls  available  /opt/homebrew/bin/gopls  root=go.mod
+  jdtls  unrooted  /opt/homebrew/bin/jdtls  reason=no root marker in /Users/mac/hive/go_hive/.hive_go/queens/queen_custom_72601/sessions/session_20261127_002048_2f2faf2a (pom.xml, build.gradle, build.gradle.kts, settings.gradle, settings.gradle.kts, gradlew, mvnw, .project, .classpath)
+  pyright  available  /Users/mac/.hive/lsp-servers/node_modules/.bin/pyright-langserver  root=pyproject.toml
+  rust-analyzer  unrooted  /Users/mac/.cargo/bin/rust-analyzer  reason=no root marker in /Users/mac/hive/go_hive/.hive_go/queens/queen_custom_72601/sessions/session_20261127_002048_2f2faf2a (Cargo.toml)
+  typescript-language-server  available  /Users/mac/.hive/lsp-servers/node_modules/.bin/typescript-language-server  root=tsconfig.json
+  yamlls  unrooted  command=yaml-language-server  reason=no root marker in /Users/mac/hive/go_hive/.hive_go/queens/queen_custom_72601/sessions/session_20261127_002048_2f2faf2a (.yamllint, .yaml-language-server, docker-compose.yml)

@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #18 updated. Fields changed: status. Next pending: #13 — \"逐单元判定 aden_tools 工具族（对 Go integrations 15 组）\". Mark it in_progress before starting.",
+  "session_id": "session_20261126_090352_5696240c",
+  "success": true,
+  "task": {
+    "active_form": "补齐 86 个单元的证据字段",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795708195.348799,
+    "description": "回查发现 162 个已完成单元中 86 个 evidence 为空（74 功能一致/6 部分一致/6 可接受差异），按真实文件集重算 Parity 注解命中、路由注册、工具名声明，写入 tracker；同时把 create_queen 从 EnsureDefaultQueens 改回 routes_queens.go:253 createQueenProfile",
+    "id": 18,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "把 86 个单元缺失的 file:line 证据补齐并修正错记的 create_queen 落点",
+    "updated_at": 1795708198.465099
+  },
+  "task_id": 18
+}

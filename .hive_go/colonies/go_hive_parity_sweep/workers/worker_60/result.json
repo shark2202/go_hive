@@ -1,0 +1,17 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "low",
+    "top_gap": "Step 3 (rg -n line-level verification on both sides) not executed; bundle lacks go_files/importer_count/py_refs_seen_here, so neither the five-tier scale decision nor any 可疑/部分一致 claim can be grounded. No tracker row written (status never set to done; no fabricated evidence).",
+    "unit_id": "py:host",
+    "verdict": "unverified"
+  },
+  "duration_seconds": 18.855546834,
+  "error": null,
+  "status": "partial",
+  "summary": "Scope owned: audit of unit_id=py:host (Python core/framework/host, 24 files / 13272 LOC) against its Go counterpart under internal/host. I read the skill and the pre-built evidence bundle (/tmp/parity_scratch/bundles/py__host.json: 24 py_files, 18 parity_links, py_refs_seen_here omitted/None, go_files empty in bundle) but the run was cut off before Step 3 (real `rg -n` line-number verification on both sides) could be executed, so I have NO verified file:line evidence of my own and am deliberately NOT writing a row to analysis_units — any verdict I could emit now would be a guess from bundle metadata alone (evidence_strength C), which the skill explicitly forbids for 可疑/应删/部分一致 conclusions. No files in either repo were modified; nothing was written to /tmp/parity_scratch/ beyond reading the bundle. This unit needs a re-dispatch with enough iteration budget to run the anti-false-positive checks (renamed / re-homed / collapsed hierarchy / comment-only / test-gate) and the `rg -n` proofs. Note outside my scope: the bundle itself carries no `go_files`, `importer_count`, or `py_refs_seen_here` for this unit, which blocks Step 1's five-tier-vs-Go-only scale decision and the Step 3 dead-code check — worth fixing in the bundle builder before re-running.",
+  "tokens_used": 75772,
+  "tool_calls_used": 5,
+  "worker_id": "worker_60"
+}

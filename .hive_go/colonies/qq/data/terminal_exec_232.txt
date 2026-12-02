@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 68539,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/colony/runtime.go:109:type ColonyRuntime struct {\ninternal/colony/runtime.go-110-\tagentSpec     agentloop.AgentSpec\ninternal/colony/runtime.go-111-\tgoal          *schemas.Goal\ninternal/colony/runtime.go-112-\tstoragePath   string\ninternal/colony/runtime.go-113-\tllm           llm.Completer\ninternal/colony/runtime.go-114-\ttools         []llm.ToolDef\ninternal/colony/runtime.go-115-\tdeclaredTools []llm.ToolDef\ninternal/colony/runtime.go-116-\ttoolExec      func(agentloop.ToolCallRequest) (agentloop.ToolResult, error)\ninternal/colony/runtime.go-117-\t// toolProber / toolKiller are the executor's liveness handles (see\ninternal/colony/runtime.go-118-\t// RuntimeOptions.ToolProber): every loop this runtime builds (worker and\ninternal/colony/runtime.go-119-\t// overseer) carries them so a timed-out tool call probes and reclaims its\ninternal/colony/runtime.go-120-\t// shared MCP transport instead of leaking it.\ninternal/colony/runtime.go-121-\ttoolProber tools.LivenessProber\ninternal/colony/runtime.go-122-\ttoolKiller tools.ToolKiller\ninternal/colony/runtime.go-123-\tbus        *eventbus.EventBus\ninternal/colony/runtime.go-124-\tstreamID   string\ninternal/colony/runtime.go-125-\tkeepSet    func() map[string]struct{}\ninternal/colony/runtime.go-126-\ninternal/colony/runtime.go-127-\ttoolsMu         sync.RWMutex\ninternal/colony/runtime.go-128-\tenabledMCPTools []string\ninternal/colony/runtime.go-129-\tmcpToolNamesAll map[string]struct{}\ninternal/colony/runtime.go-130-\ninternal/colony/runtime.go-131-\tworkerLLM      llm.Completer\ninternal/colony/runtime.go-132-\tskillsProvider func() ([]*skills.ParsedSkill, bool)\ninternal/colony/runtime.go-133-\t// defaultPresetSkills is the preset-scope enable set applied to the worker\ninternal/colony/runtime.go-134-\t// catalog. It is resolved once at construction from the owning queen's\ninternal/colony/runtime.go-135-\t// profile (empty for a colony with no queen).\ninternal/colony/runtime.go-136-\tdefaultPresetSkills map[string]struct{}\ninternal/colony/runtime.go-137-\t// queenDir is the owning queen's home; empty omits the queen_ui scope\ninternal/colony/runtime.go-138-\t// (see RuntimeOptions.QueenDir).\ninternal/colony/runtime.go-139-\tqueenDir        string\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

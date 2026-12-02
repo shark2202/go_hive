@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 17809,
+  "runtime_ms": 13,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== server/llm 取 key ===\ninternal/server/llm_config_test.go\ninternal/server/llm_config.go\n140:\tValidate            func(provider, apiKey string, apiBase, model *string) map[string]any\n141:\tHotSwap             func(fullModel string, apiKey, apiBase *string) int\n155:\t\tdeps.Validate = func(provider, apiKey string, apiBase, model *string) map[string]any {\n156:\t\t\treturn llm.ValidateProviderKey(provider, apiKey, apiBase, model)\n287:\thasKey, err := deps.configuredAPIKeyPresent(config)\n292:\t\tresolved, err := deps.resolveAPIKey(provider)\n=== charts 主题 ===\ninternal/charts/html.go:16:func buildPage(kind string, spec any, width, height int, theme string) (string, error) {\ninternal/charts/html.go:34:\tbackground, foreground := pageColors(theme)\ninternal/charts/html.go:37:\t\tscript = echartsPageScript(spec, theme)\ninternal/charts/html.go:39:\t\tscript = mermaidPageScript(spec.(string), theme)\ninternal/charts/html.go:90:// OpenHive theme, disable animation, pin title/legend/grid to disjoint\ninternal/charts/html.go:92:func echartsPageScript(spec any, theme string) string {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

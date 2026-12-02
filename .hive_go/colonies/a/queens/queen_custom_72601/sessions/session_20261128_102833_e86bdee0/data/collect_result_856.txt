@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": true,
+  "auto_shell": true,
+  "exit_code": null,
+  "job_id": "job_d6d08be64bd4",
+  "output_handle": null,
+  "pid": 77902,
+  "runtime_ms": 30002,
+  "semantic_message": "Still running",
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

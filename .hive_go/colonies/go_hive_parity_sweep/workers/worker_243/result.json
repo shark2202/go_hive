@@ -1,0 +1,18 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "low",
+    "evidence_strength": "C",
+    "top_gap": "第2-4轮未执行：无 rg 缺口核实、无 Python 实现对读；且简报缺失『无 parity 链接的缺口候选』清单（公开声明仅截断到前40/150），导致缺口抽样无法进行",
+    "unit_id": "go:internal_playbook",
+    "verdict": "部分一致"
+  },
+  "duration_seconds": 17.794993375,
+  "error": null,
+  "status": "partial",
+  "summary": "Scope owned: read-only parity audit of Go package internal/playbook (unit go:internal_playbook), 7 production files / 2538 lines, 2 importers (internal/colony, internal/server). I completed round 1 (brief read) and the tracker row read, and wrote back a preliminary analysis_units row, but ran out of iteration budget before rounds 2-4: no rg gap-verification, no side-by-side read of the Python implementation. Key finding from the brief is that this package is NOT Go-only — it carries 3 // Parity: annotations pointing at framework/tools/playbook_tools.py plus tests/test_playbook_runner.py and tests/test_playbook_tools.py, so the five-tier Python scale applies. My row records verdict 部分一致 with confidence low and evidence_strength C: the Go public surface (DispatchOne:117, Converge:423, ConvergeDispatch:406, Execute:471/645, BatchWorkerColony:362, ColonyQueenTools:318, DeadLetter:37) clearly mirrors the Python playbook dispatch/converge/execute tool surface, but Go adds structured option/result types (ConvergeOptions:408, ConvergeResult:416, DispatchOptions:121) and a BatchWorkerColony queue concept whose Python counterparts I did not confirm. Also worth flagging for the queen: the brief's 'Go 公开声明' section is truncated to the first 40 of 150 declarations and the body contains no '无 parity 链接的缺口候选' list, which is why round 2 had no candidates to pick from — that section appears to have been dropped from this brief format. Nothing outside my scope was touched; both repos are unmodified.",
+  "tokens_used": 63847,
+  "tool_calls_used": 5,
+  "worker_id": "worker_243"
+}

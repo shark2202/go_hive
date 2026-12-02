@@ -1,0 +1,1 @@
+{"content":"","role":"assistant","seq":345,"tool_calls":[{"function":{"arguments":"{\"command\": \"cd /Users/mac/hive/go_hive/go-hive \u0026\u0026 sed -n '1,120p' internal/server/queen_lifecycle_triggers.go\", \"max_output_kb\": 8}","name":"terminal_exec"},"id":"call_00_bj9wgqyurdted8m4jnnfyppb","type":"function"}]}

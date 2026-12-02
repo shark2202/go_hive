@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84735,
+  "runtime_ms": 40,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== stream_runtime.py 40-60 (StreamDecisionTracker 内部) ===\n        run_id = runtime.start_run(\n            execution_id=\"exec_123\",\n            goal_id=\"support-goal\",\n            goal_description=\"Handle support tickets\",\n        )\n\n        # Record decisions (thread-safe)\n        decision_id = runtime.decide(\n            execution_id=\"exec_123\",\n            intent=\"Classify ticket\",\n            options=[...],\n            chosen=\"howto\",\n            reasoning=\"Question matches how-to pattern\",\n        )\n\n        # Record outcome\n        runtime.record_outcome(\n            execution_id=\"exec_123\",\n            decision_id=decision_id,\n            success=True,\n            result={\"category\": \"howto\"},\n\n=== 谁调 StreamDecisionTracker 的 decide/record_outcome (非 self) ===\n./orchestrator/node.py:633:                decision_id = ctx.runtime.decide(\n./orchestrator/node.py:644:                ctx.runtime.record_outcome(decision_id, success=True, result=result)\n./tracker/decision_tracker.py:35:        decision_id = runtime.decide(\n./tracker/decision_tracker.py:47:        runtime.record_outcome(\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

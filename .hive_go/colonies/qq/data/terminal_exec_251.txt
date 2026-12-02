@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 70509,
+  "runtime_ms": 13,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/host/host.go:105:\truntime := colony.NewColonyRuntime(colony.RuntimeOptions{\n--- host.Config 有没有 runtime 注入位 ---\n33:\tTools        []llm.ToolDef\n38:\t// and reclaimed rather than left unknown (see colony.RuntimeOptions).\n41:\t// DeclaredTools is the optional tool pool colony workers select from via\n44:\tDeclaredTools []llm.ToolDef\n74:\truntime *colony.ColonyRuntime\n105:\truntime := colony.NewColonyRuntime(colony.RuntimeOptions{\n110:\t\tTools:                cfg.Tools,\n111:\t\tDeclaredTools:        cfg.DeclaredTools,\n126:\tif enabled, present := readColonyToolsAllowlist(cfg.StoragePath); present {\n137:func (h *Host) Runtime() *colony.ColonyRuntime { return h.runtime }\n166:// start_overseer requires an already-running ColonyRuntime).\n168:// Parity: framework/host/colony_runtime.py::ColonyRuntime.start_overseer\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

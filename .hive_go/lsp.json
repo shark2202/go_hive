@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "settings": {
+    "enabled": true,
+    "lazy": true,
+    "requestTimeout": 30,
+    "formatOnWrite": false,
+    "diagnosticsOnWrite": true,
+    "diagnosticsOnEdit": false,
+    "shared": false
+  },
+  "idleTimeoutMs": 300000,
+  "servers": {
+    "gopls": {
+      "command": "/opt/homebrew/bin/gopls",
+      "rootDir": "/Users/mac/hive/go_hive/go-hive",
+      "args": ["serve"],
+      "fileTypes": [".go", ".mod", ".sum", ".work"],
+      "rootMarkers": ["go.mod", "go.work", "go.sum"],
+      "languageId": "go",
+      "warmupTimeoutMs": 10000
+    },
+    "pyright": {
+      "command": "/Users/mac/.hive/lsp-servers/node_modules/.bin/pyright-langserver",
+      "rootDir": "/Users/mac/hive",
+      "args": ["--stdio"],
+      "fileTypes": [".py", ".pyi"],
+      "rootMarkers": [
+        "pyproject.toml",
+        "pyrightconfig.json",
+        "setup.py",
+        "setup.cfg",
+        "requirements.txt",
+        "Pipfile"
+      ],
+      "languageId": "python",
+      "warmupTimeoutMs": 15000
+    },
+    "typescript-language-server": {
+      "command": "/Users/mac/.hive/lsp-servers/node_modules/.bin/typescript-language-server",
+      "rootDir": "/Users/mac/hive/core/frontend",
+      "args": ["--stdio"],
+      "fileTypes": [
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".mts",
+        ".cts"
+      ],
+      "rootMarkers": ["tsconfig.json", "jsconfig.json", "package.json"],
+      "languageId": "typescript",
+      "warmupTimeoutMs": 15000
+    },
+    "jdtls": {
+      "command": "/opt/homebrew/bin/jdtls",
+      "args": ["-data", ".hive/jdtls-workspace"],
+      "fileTypes": [".java"],
+      "rootMarkers": [
+        "pom.xml",
+        "build.gradle",
+        "build.gradle.kts",
+        "settings.gradle",
+        "settings.gradle.kts",
+        "gradlew",
+        "mvnw",
+        ".project",
+        ".classpath"
+      ],
+      "languageId": "java",
+      "warmupTimeoutMs": 30000
+    }
+  }
+}

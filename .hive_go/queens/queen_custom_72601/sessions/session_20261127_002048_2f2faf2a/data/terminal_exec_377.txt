@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 35009,
+  "runtime_ms": 13,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "class LLMJudge:\n    \"\"\"\n    LLM-based judge for semantic evaluation of test results.\n    Automatically detects available providers (OpenAI/Anthropic) if none injected.\n    \"\"\"\n\n    def __init__(self, llm_provider: LLMProvider | None = None):\n        \"\"\"Initialize the LLM judge.\"\"\"\n        self._provider = llm_provider\n        self._client = None  # Fallback Anthropic client (lazy-loaded for tests)\n\n    def _get_client(self):\n        \"\"\"\n        Lazy-load the Anthropic client.\n        REQUIRED: Kept for backward compatibility with existing unit tests.\n        \"\"\"\n        if self._client is None:\n            try:\n                import anthropic\n\n                self._client = anthropic.Anthropic()\n            except ImportError as err:\n                raise RuntimeError(\"anthropic package required for LLM judge\") from err\n        return self._client\n\n    def _get_fallback_provider(self) -> LLMProvider | None:\n        \"\"\"\n        Auto-detects available API keys and returns an appropriate provider.\n=== debug_tool ===\nclass DebugInfo(BaseModel):\n    \"\"\"\n    Comprehensive debug information for a failed test.\n    \"\"\"\n\n    test_id: str\n    test_name: str\n\n    # Test definition\n    input: dict[str, Any] = Field(default_factory=dict)\n    expected: dict[str, Any] = Field(default_factory=dict)\n\n    # Actual result\n    actual: Any = None\n    passed: bool = False\n\n    # Error details\n    error_message: str | None = None\n    error_category: str | None = None\n    stack_trace: str | None = None\n\n    # Runtime data\n    logs: list[dict[str, Any]] = Field(default_factory=list)\n    runtime_data: dict[str, Any] = Field(default_factory=dict)\n\n    # Fix guidance\n    suggested_fix: str | None = None\n    iteration_guidance: dict[str, Any] = Field(default_factory=dict)\n\n    def to_dict(self) -> dict[str, Any]:\n        \"\"\"Convert to dict for JSON serialization.\"\"\"\n        return self.model_dump()\n\n\nclass DebugTool:\n    \"\"\"\n    Debug tool for analyzing failed tests.\n\n    Integrates with:\n    - TestStorage for test and result data\n    - Runtime storage (optional) for decision logs\n    - ErrorCategorizer for classification\n    \"\"\"\n\n    def __init__(\n        self,\n        test_storage: TestStorage,\n        runtime_storage: Any | None = None,\n    ):\n        \"\"\"\n        Initialize debug tool.\n\n        Args:\n            test_storage: Storage for test and result data\n=== global_db init ===\n\"\"\"Runtime client for the cloud team global DB (hive-backend ``/v1/global-db/*``).\n\nThe shared, cross-colony GTM tracker lives in the backend's Postgres\n(schema-per-team), not on local disk. ``scope=\"global\"`` tracker calls and\nthe ``hive-global-db`` CLI route through here. Requires a signed-in cloud\nsession (``HIVE_CLOUD_JWT`` / ``HIVE_CLOUD_BASE``); without one, calls raise\n:class:`NotSignedInError`.\n\"\"\"\n\nfrom framework.global_db.client import (\n    GlobalDbError,\n    NotSignedInError,\n    import_rows,\n    list_rows,\n    list_tables,\n    query,\n    request,\n    sql,\n    update_row,\n    upsert,\n)\n\n__all__ = [\n    \"GlobalDbError\",\n    \"NotSignedInError\",\n    \"import_rows\",\n    \"list_rows\",\n    \"list_tables\",\n    \"query\",\n    \"request\",\n    \"sql\",\n    \"update_row\",\n    \"upsert\",\n]\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

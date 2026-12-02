@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 94754,
+  "runtime_ms": 35,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "['unit_id', 'side', 'pkg', 'rel', 'py_files', 'py_total_files', 'py_total_loc', 'parity_links', 'parity_link_count']\n== unit_id == 10\n== side == 4\n== pkg == 7\n== rel == 22\npy_files 12\n== py_total_files == 2\n== py_total_loc == 4\n== parity_links == 23746\n== parity_link_count == 3\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

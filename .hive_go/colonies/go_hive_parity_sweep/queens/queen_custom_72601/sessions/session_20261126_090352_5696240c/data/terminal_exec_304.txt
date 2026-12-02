@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84532,
+  "runtime_ms": 36,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python DecisionTracker 生产调用方 ===\n./server/queen_orchestrator.py:1669:                runtime=DecisionTracker(queen_dir),\n./host/execution_manager.py:260:        self._runtime = StreamDecisionTracker(\n./host/colony_runtime.py:2841:        return StreamDecisionTracker(\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

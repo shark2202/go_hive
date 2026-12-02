@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 75719,
+  "runtime_ms": 65,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "package          pub  ann  same MISS   cov%\n---------------------------------------------\ntesting           25    2     3   20   20.0\norchestrator     120   12    32   76   36.7\nobservability     12    3     4    5   58.3\nloader           110   27    47   36   67.3\nhost             344   54   186  104   69.8\ntools             49   16    19   14   71.4\nserver           365  238    81   46   87.4\nagents           140   62    64   14   90.0\ntrackerdb         12    2     9    1   91.7\nagent_loop       265  109   135   21   92.1\nschemas           59    5    50    4   93.2\ncredentials      261   40   207   14   94.6\nsentinel          65    9    53    3   95.4\nskills           120   23    92    5   95.8\nstorage           55    3    50    2   96.4\ntasks             67    5    60    2   97.0\npipeline          36   17    18    1   97.2\nmaintenance       55   33    21    1   98.2\nllm               76   13    62    1   98.7\ndebugger           2    2     0    0  100.0\nglobal_db         35    8    27    0  100.0\ntracker           35   10    25    0  100.0\nutils              6    3     3    0  100.0\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

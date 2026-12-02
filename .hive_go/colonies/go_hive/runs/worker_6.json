@@ -1,0 +1,12 @@
+{
+  "batch_id": "rpw_20261124T083124Z_b86acaf8",
+  "batch_index": 0,
+  "batch_size": 1,
+  "colony_id": "go_hive",
+  "goal": "Smoke test: confirm a worker can start and read a file",
+  "profile_name": "",
+  "status": "completed",
+  "task": "Read the first 20 lines of /Users/mac/hive/go_hive/go-hive/internal/globaldb/grid_query.go and report back with report_to_parent what package name it declares. Do nothing else.",
+  "updated_at": "2026-11-24T08:33:20.385763Z",
+  "worker_id": "worker_6"
+}

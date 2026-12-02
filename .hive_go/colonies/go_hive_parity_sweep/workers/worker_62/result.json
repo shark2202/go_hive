@@ -1,0 +1,17 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "low",
+    "top_gap": "No source-level verification performed: zero rg -n line numbers gathered on either side, so no functional/semantic claim can be made. Scale determined only: py_refs_seen_here=75 (non-empty) =\u003e five-tier scale applies, not the three-tier Go-only scale the queen initially assigned. importer_count=16 confirms the package is live (not dead code), so 应删 is not plausible for the unit as a whole.",
+    "unit_id": "go:internal_tools_integrations",
+    "verdict": "undetermined"
+  },
+  "duration_seconds": 15.719535417,
+  "error": null,
+  "status": "partial",
+  "summary": "Scope owned: unit go:internal_tools_integrations (Go side, internal/tools/integrations, 257 prod files / 64736 LOC). I completed the bundle read and the Step-1 scale determination but ran out of iteration budget before any source-level verification, so I deliberately wrote NO row to analysis_units rather than fabricate a verdict — an evidence-free 'done' row with a five-tier verdict would silently mislead the sweep. What is established from the bundle (C-strength metadata only): py_refs_seen_here has 75 distinct Python packages referenced by // Parity: annotations inside this Go package, which is non-empty, so per the skill's Step 1 this unit DOES have a Python counterpart and the five-tier scale (功能一致 / 部分一致 / 可接受差异 / 可疑 / 应删) applies — the queen's initial guess of the three-tier Go-only scale (合理新增 / 可疑 / 应删) is WRONG for this unit and should be corrected before re-dispatch. Bundle facts also captured: importer_count=16 (below the 80 cap, so genuinely 16 production importers — this unit is live, not dead code), 103 _test.go files, var name go_prod_loc=64736. Nothing was verified at file:line on either side, no anti-false-positive check was executed, and no files in either repo were touched (read-only respected; the only write was the /tmp bundle read, and no scratch files were needed). Recommended re-dispatch: same unit, five-tier scale, and the 3-5 checks should start from the parity_links[] entries already in the bundle (they map each Go file:line to its Python path::symbol, which is the cheapest route to real evidence for a 257-file unit that cannot be read exhaustively).",
+  "tokens_used": 67780,
+  "tool_calls_used": 6,
+  "worker_id": "worker_62"
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 69234,
+  "runtime_ms": 51,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\n \"count\": 1,\n \"items\": [\n  {\n   \"title\": \"《黑神话：悟空》制作人冯骥：AI 正在改写一条数百年未变的硬边界，智力首次脱离肉身变资本要素\",\n   \"link\": \"https://www.ithome.com/1/033/986.htm\",\n   \"source\": \"ithome\",\n   \"first_seen\": \"2026-11-28T11:51:04+00:00\"\n  }\n ]\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

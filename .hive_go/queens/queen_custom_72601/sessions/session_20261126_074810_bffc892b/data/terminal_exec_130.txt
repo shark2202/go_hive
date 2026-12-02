@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84507,
+  "runtime_ms": 24,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\"max_context_tokens\":180000,\"system_prompt\":\"\"}=== 段大小 ===\ntotal 56\ndrwxr-xr-x@ 3 mac  staff     96 Nov 26 09:05 .\ndrwxr-xr-x@ 5 mac  staff    160 Nov 26 09:05 ..\n-rw-------@ 1 mac  staff  27980 Nov 26 09:05 0000000000.json\n=== 种子是否含关键结论 ===\norchestrator             1\n3410                     1\ntesting                  1\nget_timer_next_fire_in   1\nobservability            1\ngo_only_packages         1\n五档                   1\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

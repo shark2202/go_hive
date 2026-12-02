@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 25103,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/host/host.go:26:type Config struct {\n--- fields ---\n8:\tTools        []llm.ToolDef\n16:\t// DeclaredTools is the optional tool pool colony workers select from via\n19:\tDeclaredTools []llm.ToolDef\n37:\t// QueenDir is the owning queen's home (…/queens/<id>); when set, the\n41:\tQueenDir string\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

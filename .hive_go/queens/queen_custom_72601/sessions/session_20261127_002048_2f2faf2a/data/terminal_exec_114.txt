@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 12759,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "    tool_call_lifetime_budget: int = 0\n    max_tool_result_chars: int = 30_000\n    spillover_dir: str | None = None\n    max_retained_screenshots: int = 2\n    max_output_value_chars: int = 2_000\n    max_stream_retries: int = 5\n    stream_retry_backoff_base: float = 2.0\n    stream_retry_max_delay: float = 60.0\n    capacity_retry_max_seconds: float = 600.0\n    capacity_retry_max_delay: float = 60.0\n    tool_doom_loop_threshold: int = 3\n    cf_grace_turns: int = 1\n    worker_escalation_grace_turns: int = 2\n    tool_doom_loop_enabled: bool = True\n    silent_tool_streak_threshold: int = 5\n    tool_call_timeout_seconds: float = 60.0\n    tool_timeout_overrides: dict[str, float] = field(default_factory=lambda: {\"browser_\": 180.0})\n    background_tools: set[str] = field(default_factory=lambda: {\"image_generate\", \"terminal_exec\"})\n    background_tool_timeout_seconds: float = 235.0\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

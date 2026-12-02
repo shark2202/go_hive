@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 43605,
+  "runtime_ms": 551,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== is liveOverseerEnabled in HEAD? ===\nNOT IN HEAD -> new uncommitted function\n\n=== where defined ===\ngo-hive/internal/cli/loader_colony_host.go:116:func liveOverseerEnabled() bool {\ngo-hive/internal/cli/loader_colony_host.go-117-\tswitch strings.ToLower(strings.TrimSpace(os.Getenv(colonyOverseerEnabledEnv))) {\ngo-hive/internal/cli/loader_colony_host.go-118-\tcase \"1\", \"true\", \"yes\", \"on\", \"live\":\ngo-hive/internal/cli/loader_colony_host.go-119-\t\treturn true\ngo-hive/internal/cli/loader_colony_host.go-120-\tdefault:\ngo-hive/internal/cli/loader_colony_host.go-121-\t\treturn false\ngo-hive/internal/cli/loader_colony_host.go-122-\t}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

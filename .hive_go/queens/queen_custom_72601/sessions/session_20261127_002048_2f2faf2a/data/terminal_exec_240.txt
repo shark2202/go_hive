@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 19415,
+  "runtime_ms": 6,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "     252 parser.py\n     254 overrides.py\n     109 tool_gating.py\n     438 manager.py\n     483 trust.py\n    1536 total\n=== parser key ===\n\"\"\"SKILL.md parser — extracts YAML frontmatter and markdown body.\n\nParses SKILL.md files per the Agent Skills standard (agentskills.io/specification).\nLenient validation: warns on non-critical issues, skips only on missing description\nor completely unparseable YAML.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport logging\nimport re\nfrom dataclasses import dataclass\nfrom pathlib import Path\nfrom typing import Any\n\nfrom framework.skills.skill_errors import SkillErrorCode, log_skill_error\n\nlogger = logging.getLogger(__name__)\n\n# Maximum name length before a warning is logged\n_MAX_NAME_LENGTH = 64\n\n\n@dataclass\nclass ParsedSkill:\n    \"\"\"In-memory representation of a parsed SKILL.md file.\"\"\"\n\n    name: str\n    description: str\n    location: str  # absolute path to SKILL.md\n    base_dir: str  # parent directory of SKILL.md\n    source_scope: str  # \"project\", \"user\", or \"framework\"\n    body: str  # markdown body after closing ---\n\n    # Optional frontmatter fields\n    license: str | None = None\n    compatibility: list[str] | None = None\n    metadata: dict[str, Any] | None = None\n    allowed_tools: list[str] | None = None\n    # List of queen phases in which this skill appears in the catalog.\n    # None = visible in all phases. Example: [\"planning\", \"building\"]\n    # hides a framework-authoring skill from the INDEPENDENT/DM prompt.\n    visibility: list[str] | None = None\n\n\ndef _try_fix_yaml(raw: str) -> str:\n    \"\"\"Attempt to fix common YAML issues (unquoted colon values).\n\n    Some SKILL.md files written for other clients may contain unquoted\n    values with colons, e.g. ``description: Use for: research tasks``.\n    This wraps such values in quotes as a best-effort fixup.\n    \"\"\"\n    lines = raw.split(\"\\n\")\n    fixed = []\n    for line in lines:\n        # Match \"key: value\" where value contains an unquoted colon\n        m = re.match(r\"^(\\s*\\w[\\w-]*:\\s*)(.+)$\", line)\n        if m:\n            key_part, value_part = m.group(1), m.group(2)\n            # If value contains a colon and isn't already quoted\n            if \":\" in value_part and not (value_part.startswith('\"') or value_part.startswith(\"'\")):\n                value_part = f'\"{value_part}\"'\n            fixed.append(f\"{key_part}{value_part}\")\n        else:\n            fixed.append(line)\n    return \"\\n\".join(fixed)\n\n\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

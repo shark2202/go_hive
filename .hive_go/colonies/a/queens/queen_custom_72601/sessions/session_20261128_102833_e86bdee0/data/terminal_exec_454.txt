@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 88701,
+  "runtime_ms": 41,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\n \"count\": 2,\n \"items\": [\n  {\n   \"title\": \"消息称苹果 iPhone Duo 销量突破 40 万台，国行定价 15,999 元起\",\n   \"link\": \"https://www.ithome.com/1/033/979.htm\",\n   \"source\": \"ithome\",\n   \"first_seen\": \"2026-11-28T13:00:37+00:00\"\n  },\n  {\n   \"title\": \"网友反馈 OSTA O1 Pro 华为商城断货，星芒刘赫回应“在补货了，这两天整的鸡飞狗跳”\",\n   \"link\": \"https://www.ithome.com/1/033/976.htm\",\n   \"source\": \"ithome\",\n   \"first_seen\": \"2026-11-28T13:00:37+00:00\"\n  }\n ]\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

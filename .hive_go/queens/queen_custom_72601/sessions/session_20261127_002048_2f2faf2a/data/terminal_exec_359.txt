@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 32391,
+  "runtime_ms": 509,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "agent_loop      17616  t=3    (core 1 + pkg 2)\nagents           6993  t=4    (core 0 + pkg 4)\ncredentials      7922  t=4    (core 0 + pkg 4)\ndebugger           98  t=0    (core 0 + pkg 0)\nglobal_db         713  t=2    (core 0 + pkg 2)\nhost            13272  t=0    (core 0 + pkg 0)\nllm              6146  t=5    (core 5 + pkg 0)\nloader           8878  t=1    (core 1 + pkg 0)\nmaintenance      1834  t=0    (core 0 + pkg 0)\nobservability     432  t=0    (core 0 + pkg 0)\norchestrator     5751  t=0    (core 0 + pkg 0)\npipeline          787  t=0    (core 0 + pkg 0)\nruntime             0  t=6    (core 5 + pkg 1)\nschemas          1281  t=0    (core 0 + pkg 0)\nsentinel         2090  t=8    (core 8 + pkg 0)\nserver          26985  t=33   (core 1 + pkg 32)\nskills           5004  t=2    (core 2 + pkg 0)\nstorage          2279  t=1    (core 1 + pkg 0)\ntasks            3121  t=7    (core 0 + pkg 7)\ntesting          1677  t=1    (core 1 + pkg 0)\ntools            7213  t=8    (core 7 + pkg 1)\ntracker          1368  t=3    (core 3 + pkg 0)\ntrackerdb         151  t=0    (core 0 + pkg 0)\nutils             179  t=0    (core 0 + pkg 0)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

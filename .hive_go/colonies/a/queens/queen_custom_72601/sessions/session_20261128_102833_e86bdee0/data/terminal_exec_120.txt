@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 1,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 31462,
+  "runtime_ms": 14,
+  "semantic_message": "Command failed with exit code 1",
+  "semantic_status": "error",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total 96\ndrwxr-xr-x@ 8 mac  staff    256 Nov 28 11:20 .\ndrwxr-xr-x@ 4 mac  staff    128 Nov 28 10:31 ..\n-rw-r--r--@ 1 mac  staff   8972 Nov 28 10:34 collect.py\n-rw-r--r--@ 1 mac  staff  13265 Nov 28 11:20 ledger.json\n-rw-r--r--@ 1 mac  staff   3233 Nov 28 11:00 ledger.py\n-rw-r--r--@ 1 mac  staff    171 Nov 28 10:50 new_items.json\n-rw-r--r--@ 1 mac  staff    415 Nov 28 10:50 runs.log\n-rw-r--r--@ 1 mac  staff   4312 Nov 28 10:50 seen.json\n=== ledger lines ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

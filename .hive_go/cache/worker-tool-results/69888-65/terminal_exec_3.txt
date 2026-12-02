@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 96452,
+  "runtime_ms": 44,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "keys: ['unit_id', 'side', 'pkg', 'rel', 'go_files', 'go_prod_files', 'go_test_files', 'go_prod_loc', 'importers', 'importer_count', 'py_refs_seen_here']\nunit_id = go:internal_tools\nside = go\npkg = internal/tools\nrel = go-hive/internal/tools\ngo_files len 322\ngo_prod_files = 322\ngo_test_files = 142\ngo_prod_loc = 84357\nimporters len 80\nimporter_count = 80\npy_refs_seen_here len 16\n\npy_refs_seen_here: ['framework/agent_loop/internals/credential_tool.py', 'framework/agent_loop/internals/tool_result_handler.py', 'framework/agents/queen/queen_tools_defaults.py', 'framework/loader/mcp_client.py', 'framework/loader/tool_registry.py', 'tests/test_harness_tools.py', 'tests/test_mcp_client.py', 'tests/test_mcp_connection_manager.py', 'tests/test_mcp_registry_loader.py', 'tests/test_tool_context_propagation.py', 'tests/test_tool_executor_isolation.py', 'tests/test_tool_input_coercer.py', 'tests/test_tool_registry.py', 'tests/test_tool_timeout_probe_policy.py', 'tests/test_toolset_tier_invariants.py', 'tests/test_worker_tool_tiers.py']\nimporter_count: 80\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 53053,
+  "runtime_ms": 260,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/queen/static_prompt.go:41:\t\tqueenRoleIndependent +\ninternal/queen/static_prompt.go:57:\t\tqueenRoleColony +\ninternal/queen/prompt_sections.go:24:const queenRoleIndependent = \"You are in INDEPENDENT mode. You have full coding tools via the terminal (terminal_exec, plus terminal_rg and terminal_glob for search), and you drive the browser through the ``hive-browser`` CLI. Execute the user's task directly using planning, conversation and tools.\\n\" +\ninternal/queen/prompt_sections.go:67:const queenRoleColony = \"You are in COLONY mode. The scope is settled by construction — this colony exists for the work the user kicked it off for. You now run that work mostly by delegation, with direct action only for small fixes, setup, validation, or blockers.\\n\" +\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

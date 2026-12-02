@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23108,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "19:from enum import StrEnum\n35:# Enums & data types\n39:class WorkerLifecycle(StrEnum):\n100:class RetryState:\n---\n39:class WorkerLifecycle(StrEnum):\n40-    PENDING = \"pending\"\n41-    RUNNING = \"running\"\n42-    COMPLETED = \"completed\"\n43-    FAILED = \"failed\"\n44-\n45-\n46-@dataclass\n47-class FanOutTag:\n48-    \"\"\"Carried in activations, propagated through the worker chain.\n49-\n50-    When a source activates multiple targets (fan-out), each activation\n51-    receives a FanOutTag.  Downstream convergence workers track these tags\n52-    to determine when all parallel branches have reached them.\n53-    \"\"\"\n54-\n55-    fan_out_id: str  # Unique ID for this fan-out event\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42362,
+  "runtime_ms": 10,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== filterToolsForPhase + 相位常量 ===\n     1\tfunc filterToolsForPhase(tools []llm.ToolDef, phase string) []llm.ToolDef {\n     2\t\tcolonyPhase := strings.TrimSpace(phase) == QueenPhaseColony\n     3\t\tout := make([]llm.ToolDef, 0, len(tools)+1)\n     4\t\tseen := make(map[string]struct{}, len(tools)+1)\n     5\t\tfor _, def := range tools {\n     6\t\t\tif def.Name == agentloop.SuggestColonyToolName && colonyPhase {\n     7\t\t\t\tcontinue\n     8\t\t\t}\n     9\t\t\tseen[def.Name] = struct{}{}\n    10\t\t\tout = append(out, def)\n    11\t\t}\n    12\t\tif !colonyPhase {\n    13\t\t\tif _, present := seen[agentloop.SuggestColonyToolName]; !present {\n    14\t\t\t\tout = append(out, agentloop.BuildSuggestColonyTool())\n    15\t\t\t}\n    16\t\t}\n    17\t\treturn out\n    18\t}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

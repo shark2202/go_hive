@@ -1,0 +1,1 @@
+{"content":"I'll start by loading the mandatory skill protocol.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{}","name":"list_skills"},"id":"call_00_41ni5a7evx8gr6kl6dhytq7e","type":"function"}]}

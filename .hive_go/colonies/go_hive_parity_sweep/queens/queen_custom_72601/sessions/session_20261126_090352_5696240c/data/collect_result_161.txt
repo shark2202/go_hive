@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 92838,
+  "runtime_ms": 12380,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "patched\nlinks: 8\n  logging.py :: configure_logging -> internal/cli/env_verbatim_test.go:28\n  logging.py :: configure_logging -> internal/cli/env_verbatim_test.go:59\n  logging.py :: get_trace_context -> internal/runtimelogs/runtime_logger.go:22\n  logging.py :: (file-level) -> internal/logging/logging.go:3\n  logging.py :: configure_logging -> internal/logging/logging_test.go:22\n  logging.py :: configure_logging -> internal/logging/logging_test.go:43\n  logging.py :: configure_logging -> internal/logging/logging_test.go:63\n  logging.py :: HumanReadableFormatter -> internal/logging/logging_test.go:71\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": false,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 11325,
+  "runtime_ms": 2,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "direct",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "## hive (Go 侧: 18 生产文件 / 2339 行, 4 测试文件)\nimporter 数: 0\n\n### 本包内 // Parity: 注解指向的 Python 包 (41 个)\n  //, framework/__init__.py, framework/agent_loop/agent_loop.py, framework/agent_loop/conversation.py, framework/agent_loop/internals/types.py, framework/agent_loop/reminders.py, framework/agent_loop/types.py, framework/agents/queen/agent.py, framework/agents/queen/memory_log.py, framework/agents/queen/queen_memory_v2.py, framework/agents/queen/queen_profiles.py, framework/agents/queen/soul.py, framework/agents/queen/worker_definition.py, framework/config.py, framework/host/colony_runtime.py, framework/host/event_bus.py, framework/host/playbook/runner.py, framework/host/worker.py, framework/llm/anthropic.py, framework/llm/litellm.py, framework/llm/mock.py, framework/llm/provider.py, framework/loader/tool_registry.py, framework/schemas/goal.py, framework/server/session_manager.py, framework/skills/catalog.py, framework/skills/discovery.py, framework/skills/parser.py, framework/skills/tool_gating.py, framework/tools/playbook_tools.py, framework/tools/queen_lifecycle_tools.py, hive/__init__.py, tests/test_colony_runtime_overseer.py, tests/test_event_bus.py, tests/test_event_loop_node.py, tests/test_memory_log.py, tests/test_public_api.py, tests/test_queen_identity_prompt.py, tests/test_session_listing_order.py, tests/test_skill_catalog.py, tests/test_tool_registry.py\n\n### Go 公开声明: 共 197 个, 前 40\n  Active:618, ActiveColonySession:49, AddAssistantMessage:269, AddUserMessage:262, AgentContext:138, AgentReport:61, AgentResult:66, AgentSpec:48, AllowlistedDirs:94, Attachment:121, boolValue:97, BudgetLimited:628, ChatMessage:28, Clear:311, Colony:255, ColonyMemoryDir:44, ColonyOptions:218, ColonyQueenLoopConfig:40, Completion:18, CompletionRequest:23, ComputeHardTimeout:58, Constraint:34, Conversation:248, Count:70, DefaultLoopConfig:24, DefaultWorkerDefinition:20, Definitions:183, Done:538, EnsureTracker:30, EstimateTokens:304, Event:17, EventBus:40, EventFilter:29, EventHandler:23, Events:384, EventType:12, EventTypeByName:153, EventTypes:146, Execute:199, ExecuteTurn:345",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

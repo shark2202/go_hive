@@ -1,0 +1,1 @@
+Error: path escapes the sandbox root: /Users/mac/hive/go_hive/.hive_go/colonies/a/queens/queen_custom_72601/ai-agent-watch/ledger.py

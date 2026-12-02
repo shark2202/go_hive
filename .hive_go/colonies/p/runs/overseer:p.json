@@ -1,0 +1,12 @@
+{
+  "batch_id": "",
+  "batch_index": 0,
+  "batch_size": 0,
+  "colony_id": "p",
+  "goal": "",
+  "profile_name": "",
+  "status": "stopped",
+  "task": "",
+  "updated_at": "2026-11-24T15:33:18.790156Z",
+  "worker_id": "overseer:p"
+}

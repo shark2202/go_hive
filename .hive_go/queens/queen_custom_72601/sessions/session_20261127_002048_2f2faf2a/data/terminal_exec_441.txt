@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 39676,
+  "runtime_ms": 16,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "            if _ctx_token is not None:\n                from framework.loader.tool_registry import ToolRegistry\n\n                ToolRegistry.reset_execution_context(_ctx_token)\n\n    VALID_NODE_TYPES = {\n        \"event_loop\",\n    }\n    # Node types removed in v0.5 — provide migration guidance\n    REMOVED_NODE_TYPES = {\n        \"function\": \"event_loop\",\n        \"llm_tool_use\": \"event_loop\",\n        \"llm_generate\": \"event_loop\",\n        \"router\": \"event_loop\",  # Unused theoretical infrastructure\n        \"human_input\": \"event_loop\",  # Use queen interaction / escalation instead\n    }\n\n    def _get_node_implementation(self, node_spec: NodeSpec, cleanup_llm_model: str | None = None) -> NodeProtocol:\n        \"\"\"Get or create a node implementation.\"\"\"\n        # Check registry first\n        if node_spec.id in self.node_registry:\n            logger.debug(\"[Orchestrator._get_node_implementation] Found node '%s' in registry\", node_spec.id)\n            return self.node_registry[node_spec.id]\n        logger.debug(\n            \"[Orchestrator._get_node_implementation] Node '%s' not in registry (keys: %s), creating new\",\n            node_spec.id,\n            list(self.node_registry.keys()),\n        )\n\n        # Reject removed node types with migration guidance\n        if node_spec.node_type in self.REMOVED_NODE_TYPES:\n            replacement = self.REMOVED_NODE_TYPES[node_spec.node_type]\n            raise RuntimeError(\n                f\"Node type '{node_spec.node_type}' was removed in v0.5. \"\n                f\"Migrate node '{node_spec.id}' to '{replacement}'. \"\n                f\"See https://github.com/adenhq/hive/issues/4753 for migration guide.\"\n            )\n\n        # Validate node type\n        if node_spec.node_type not in self.VALID_NODE_TYPES:\n            raise RuntimeError(\n                f\"Invalid node type '{node_spec.node_type}' for node '{node_spec.id}'. Must be one of: {sorted(self.VALID_NODE_TYPES)}.\"\n            )\n\n        # Create based on type\n        if node_spec.node_type == \"event_loop\":\n            # Auto-create EventLoopNode with sensible defaults.\n            # Custom configs can still be pre-registered via node_registry.\n            from framework.agent_loop.agent_loop import AgentLoop, LoopConfig\n\n            # Create a FileConversationStore if a storage path is available\n            conv_store = None\n            if self._storage_path:\n                from framework.storage.conversation_store import FileConversationStore\n\n                store_path = self._storage_path / \"conversations\"\n== EDGE ==\n40:class EdgeCondition(StrEnum):\n44:    ON_SUCCESS = \"on_success\"  # Only if source succeeds\n45:    ON_FAILURE = \"on_failure\"  # Only if source fails\n50:class EdgeSpec(BaseModel):\n133:        if self.condition == EdgeCondition.ALWAYS:\n136:        if self.condition == EdgeCondition.ON_SUCCESS:\n139:        if self.condition == EdgeCondition.ON_FAILURE:\n142:        if self.condition == EdgeCondition.CONDITIONAL:\n145:        if self.condition == EdgeCondition.LLM_DECIDE:\n304:class GraphSpec(BaseModel):\n429:            success_edges = [e for e in outgoing if e.condition == EdgeCondition.ON_SUCCESS]\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

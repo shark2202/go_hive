@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 91054,
+  "runtime_ms": 42,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "account_alias_test.go\nai\nai_install.go\nai_platform_test.go\narxiv.go\nattach_file_test.go\nattach_file.go\nbatch3_shared_test.go\nbatch3_shared.go\nbrowser_setup_test.go\nbrowser_setup.go\nbrowser_tool_defs.json\nbrowser_tools_test.go\nbrowser_tools.go\ncatalog_digest_test.go\ncatalog_gen.go\ncloudflare\ncloudflare_install.go\ncloudflare_test.go\ncloudinary_test.go\ncloudinary.go\ncollab\ncommerce\ncrm\ncsv_file.go\ndata\ndevops\ndevops_hosting_test.go\ndevops_install.go\ndns_wire.go\ndns.go\ndoc.go\nduckduckgo.go\nemail_test.go\nemail.go\nenrichment\nenrichment_install.go\nenrichment_search_test.go\nexcel\nexcel_install.go\nextras_registry.go\ngen_catalog.py\ngoogle_analytics_reports.go\ngoogle_analytics_search_console.go\ngoogle_analytics_test.go\ngoogle_analytics.go\ngworkspace\nhttp_fetch.go\nhttp_headers.go\nimage_test.go\nimage.go\ninfra\ninfra_automation_test.go\ninfra_install.go\nintegration_test.go\nintegration.go\nkit_aliases.go\nkit_shared.go\nlocal_account.go\nlocal_composite_test.go\nlocal_composite.go\nlocal_risk.go\nlocal_slack_github_test.go\nlocal_stripe_test.go\nlocal_stripe.go\nlocal_test.go\nlocal_time_csv.go\nmarketing_productivity_test.go\nmarketing_productivity.go\nmicrosoft_graph_test.go\nmicrosoft_graph.go\nmodule_configs.go\nnetwork_scanners_test.go\noauth_refresh_test.go\noauth.go\nopenmeteo.go\np3_installs.go\npdf\npdf_install.go\npdf_test.go\nport.go\nresearch_registry_test.go\nresearch_registry.go\nresearch_web_test.go\nresponse_shapes.go\nrest_pagination_test.go\nrest_shapes_test.go\nrest_test.go\nschedchat\nschedchat_install.go\nscheduling_chat_test.go\nscrape_browser.go\nscrape_html.go\nscrape_render_test.go\nscrape_test.go\nscrape.go\nshapes_airtable.go\nshapes_github.go\nshapes_slack.go\nshapes_stripe.go\nshapes_telegram.go\nshapes_trello.go\nsocial\nsocial_install.go\nspecs_providers.go\nspecs_slack.go\nspecs_stripe.go\nspreadsheet_aliases_test.go\nspreadsheet_aliases.go\nsubdomain_test.go\nsubdomain.go\ntech_stack_test.go\ntech_stack.go\ntest_helpers_test.go\ntls.go\ntool_output_golden_test.go\ntool_schema_p1_test.go\nweb_search_test.go\nweb_search.go\nwebintel\nwebintel_install.go\nwikipedia.go\nyahoo_youtube_test.go\nyahoo.go\nyoutube.go\nzoom.go\n===\ncommon.go\ndigest_test.go\ndoc.go\nfinance_commerce_test.go\nfinance_commerce.go\nkit.go\nplaid_test.go\nplaid.go\nquickbooks_test.go\nquickbooks.go\nrazorpay_test.go\nrazorpay.go\nshared.go\nshopify_test.go\nshopify.go\n===\ncolony_test.go\ncolony.go\nconfig.go\nconsumer_test.go\ndoc.go\nevents.go\ngoal.go\nhelpers.go\nhome.go\nloop_test.go\nloop.go\nmemory.go\nmodel.go\nplaybook.go\nqueen.go\nsession.go\nskills.go\nstate_test.go\ntools.go\ntracker.go\nversion.go\nworker.go\n===\nbus.go\nemit.go\nevent_bus_test.go\nevent_log.go\nevent_type_extension_test.go\nevent_type_lookup.go\nevent_type.go\nevent.go\nevents_history_page_test.go\nevents_history_tail_test.go\nevents_policy_test.go\nevents_policy.go\nglobal.go\nreliability_test.go\nsession_log_flush_test.go\nsnapshot.go\n===\ncommon.go\ndigest_test.go\ndoc.go\nkafka.go\nkit.go\nn8n.go\npagerduty.go\nprometheus.go\nregister.go\nterraform.go\ntines.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

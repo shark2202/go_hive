@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 22664,
+  "runtime_ms": 4,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "    async def _execute_with_retries(self, node_impl: NodeProtocol, ctx: NodeContext) -> NodeResult:\n        \"\"\"Execute node with exponential backoff retry.\"\"\"\n        gc = self._gc\n        # Only skip retries for actual EventLoopNode instances (they handle\n        # retries internally).  Custom NodeProtocol impls registered via\n        # register_node should be retried by the executor.\n        from framework.agent_loop.agent_loop import AgentLoop as _ELN\n\n        if isinstance(node_impl, _ELN):\n            max_retries = 0\n        else:\n            max_retries = self.retry_state.max_retries\n\n        total_attempts = max(1, max_retries)\n        for attempt in range(total_attempts):\n            # Check pause\n            await self._run_gate.wait()\n\n            ctx.attempt = attempt + 1\n            start = time.monotonic()\n\n            try:\n                result = await node_impl.execute(ctx)\n                result.latency_ms = int((time.monotonic() - start) * 1000)\n\n                if result.success:\n                    return result\n\n                # Failure\n                if attempt + 1 < total_attempts:\n                    gc.retry_counts[self.node_spec.id] = gc.retry_counts.get(self.node_spec.id, 0) + 1\n                    gc.nodes_with_retries.add(self.node_spec.id)\n                    delay = 1.0 * (2**attempt)\n                    logger.warning(\n                        \"Worker %s failed (attempt %d/%d), retrying in %.1fs: %s\",\n                        self.node_spec.id,\n                        attempt + 1,\n                        max_retries,\n                        delay,\n                        result.error,\n                    )\n                    # Emit retry event\n                    if gc.event_bus:\n                        await gc.event_bus.emit_node_retry(\n                            stream_id=gc.stream_id,\n                            node_id=self.node_spec.id,\n                            attempt=attempt + 1,\n                            max_retries=max_retries,\n                            execution_id=gc.execution_id,\n                        )\n                    await asyncio.sleep(delay)\n                    continue\n                else:\n                    return NodeResult(\n                        success=False,\n                        error=f\"failed after {attempt + 1} attempts: {result.error}\",\n                    )\n\n            except Exception as exc:\n                if attempt + 1 < total_attempts:\n                    gc.retry_counts[self.node_spec.id] = gc.retry_counts.get(self.node_spec.id, 0) + 1\n                    gc.nodes_with_retries.add(self.node_spec.id)\n                    delay = 1.0 * (2**attempt)\n                    logger.warning(\n                        \"Worker %s raised %s (attempt %d/%d), retrying in %.1fs\",\n                        self.node_spec.id,\n                        type(exc).__name__,\n                        attempt + 1,\n                        max(1, max_retries),\n                        delay,\n                    )\n                    await asyncio.sleep(delay)\n                    continue\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

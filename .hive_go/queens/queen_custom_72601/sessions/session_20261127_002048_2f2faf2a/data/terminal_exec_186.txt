@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 16889,
+  "runtime_ms": 5,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== token secret ===\n\nfrom framework.config import HIVE_HOME\n\nlogger = logging.getLogger(__name__)\n\n_SECRET_PATH = HIVE_HOME / \"sentinel_secret\"\n# base32 alphabet is A-Z2-7; we lowercase the token, so match a-z2-7.\n_REF_RE = re.compile(r\"ref:\\s*([a-z2-7]{6,32})\", re.IGNORECASE)\n_TOKEN_LEN = 16\n\n_cached_secret: bytes | None = None\n\n\ndef _load_or_create_secret() -> bytes:\n    \"\"\"Return the per-install HMAC secret, creating it (0600) if absent.\"\"\"\n    global _cached_secret\n    if _cached_secret is not None:\n        return _cached_secret\n    try:\n        if _SECRET_PATH.exists():\n            data = _SECRET_PATH.read_bytes().strip()\n            if data:\n                _cached_secret = base64.b64decode(data)\n                return _cached_secret\n    except (OSError, ValueError):\n        logger.warning(\"sentinel: could not read secret, regenerating\", exc_info=True)\n\n    secret = secrets.token_bytes(32)\n    try:\n        _SECRET_PATH.parent.mkdir(parents=True, exist_ok=True)\n        fd = os.open(str(_SECRET_PATH), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)\n        with os.fdopen(fd, \"wb\") as fh:\n            fh.write(base64.b64encode(secret))\n    except OSError:\n        # In-memory only this run — tokens still work until restart.\n        logger.warning(\"sentinel: could not persist secret; using ephemeral\", exc_info=True)\n    _cached_secret = secret\n    return secret\n\n\ndef make_token(escalation_id: str) -> str:\n    \"\"\"Deterministic opaque token for an escalation id.\"\"\"\n    mac = hmac.new(_load_or_create_secret(), escalation_id.encode(), hashlib.sha256).digest()\n    return base64.b32encode(mac).decode().rstrip(\"=\").lower()[:_TOKEN_LEN]\n\n\ndef verify_token(token: str | None, escalation_id: str) -> bool:\n    \"\"\"Constant-time check that ``token`` matches ``escalation_id``.\"\"\"\n    if not token:\n        return False\n    return hmac.compare_digest(token.lower(), make_token(escalation_id))\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 75891,
+  "runtime_ms": 26,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "-rw-r--r--@ 1 mac  staff   15816 Nov 27 14:10 feishu_sentinel_feasibility.md\n-rw-r--r--@ 1 mac  staff    5567 Nov 27 00:59 fix04.py\n-rw-r--r--@ 1 mac  staff    3174 Nov 27 00:56 frag_16.md\n-rw-r--r--@ 1 mac  staff    4073 Nov 27 00:58 frag_17.md\n-rw-r--r--@ 1 mac  staff    3451 Nov 27 00:58 frag_18.md\n-rw-r--r--@ 1 mac  staff    2382 Nov 27 00:56 frag_19.md\n-rw-r--r--@ 1 mac  staff    3017 Nov 27 00:57 frag_20.md\n-rw-r--r--@ 1 mac  staff    1770 Nov 27 00:57 frag_21.md\n-rw-r--r--@ 1 mac  staff    4118 Nov 27 00:57 frag_22.md\n-rw-r--r--@ 1 mac  staff    2687 Nov 27 00:57 frag_23.md\n-rw-r--r--@ 1 mac  staff  219130 Nov 27 01:45 hive_framework_pilot.md\n-rw-r--r--@ 1 mac  staff    1394 Nov 27 00:57 merge.py\n-rw-r--r--@ 1 mac  staff     169 Nov 27 00:35 meta.json\n-rw-------@ 1 mac  staff     247 Nov 27 14:11 reminder_state.json\n-rw-------@ 1 mac  staff     328 Nov 27 12:48 summary.json\n-rw-------@ 1 mac  staff   20510 Nov 27 14:08 tasks.json\n-rw-r--r--@ 1 mac  staff      24 Nov 27 00:34 tool_tiers.json\n=== analysis dir ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

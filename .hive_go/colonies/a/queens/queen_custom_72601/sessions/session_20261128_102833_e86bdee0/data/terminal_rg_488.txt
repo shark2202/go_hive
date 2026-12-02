@@ -1,0 +1,670 @@
+{
+  "context": [
+    {
+      "line": 951,
+      "path": "/Users/mac/hive/go_hive/go-hive/e2e/cmd/storagecompat/main.go",
+      "text": "\t\t\"trigger_config\": map[string]any{\"minutes\": 60},"
+    },
+    {
+      "line": 952,
+      "path": "/Users/mac/hive/go_hive/go-hive/e2e/cmd/storagecompat/main.go",
+      "text": "\t\t\"task\":           task,"
+    },
+    {
+      "line": 953,
+      "path": "/Users/mac/hive/go_hive/go-hive/e2e/cmd/storagecompat/main.go",
+      "text": "\t\t\"enabled\":        true,"
+    },
+    {
+      "line": 954,
+      "path": "/Users/mac/hive/go_hive/go-hive/e2e/cmd/storagecompat/main.go",
+      "text": "\t\t\"last_fired_at\":  nil,"
+    },
+    {
+      "line": 956,
+      "path": "/Users/mac/hive/go_hive/go-hive/e2e/cmd/storagecompat/main.go",
+      "text": "\t}"
+    },
+    {
+      "line": 957,
+      "path": "/Users/mac/hive/go_hive/go-hive/e2e/cmd/storagecompat/main.go",
+      "text": "}"
+    },
+    {
+      "line": 958,
+      "path": "/Users/mac/hive/go_hive/go-hive/e2e/cmd/storagecompat/main.go",
+      "text": ""
+    },
+    {
+      "line": 959,
+      "path": "/Users/mac/hive/go_hive/go-hive/e2e/cmd/storagecompat/main.go",
+      "text": "// seedSidecars writes the same base artifacts the Python sidecar-write probe"
+    },
+    {
+      "line": 515,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_session_triggers_test.go",
+      "text": "\t\tt.Fatalf(\"reschedule injected %d events, want 0\", len(node.triggerEvents()))"
+    },
+    {
+      "line": 516,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_session_triggers_test.go",
+      "text": "\t}"
+    },
+    {
+      "line": 517,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_session_triggers_test.go",
+      "text": "\tstored, _ := session.LookupTrigger(\"z\")"
+    },
+    {
+      "line": 518,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_session_triggers_test.go",
+      "text": "\tif stored.NextDueAt == nil {"
+    },
+    {
+      "line": 520,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_session_triggers_test.go",
+      "text": "\t}"
+    },
+    {
+      "line": 521,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_session_triggers_test.go",
+      "text": "\tparsed := triggers.ParseISO(stored.NextDueAt)"
+    },
+    {
+      "line": 522,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_session_triggers_test.go",
+      "text": "\tif parsed == nil || !parsed.After(time.Now().UTC()) {"
+    },
+    {
+      "line": 524,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_session_triggers_test.go",
+      "text": "\t}"
+    },
+    {
+      "line": 525,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_session_triggers_test.go",
+      "text": "}"
+    },
+    {
+      "line": 526,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_session_triggers_test.go",
+      "text": ""
+    },
+    {
+      "line": 527,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_session_triggers_test.go",
+      "text": "// Parity: tests/test_missed_triggers.py::test_resolve_missed_unknown_trigger_returns_marker"
+    },
+    {
+      "line": 18,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t\t\"trigger_config\": config,"
+    },
+    {
+      "line": 19,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t\t\"task\":           \"do it\","
+    },
+    {
+      "line": 20,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t\t\"enabled\":        enabled,"
+    },
+    {
+      "line": 21,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t\t\"last_fired_at\":  lastFiredAt,"
+    },
+    {
+      "line": 23,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t}"
+    },
+    {
+      "line": 24,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "}"
+    },
+    {
+      "line": 25,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": ""
+    },
+    {
+      "line": 26,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "func strPtr(s string) *string { return &s }"
+    },
+    {
+      "line": 31,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": ""
+    },
+    {
+      "line": 32,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "func requireNextDue(t *testing.T, got *string, want string) {"
+    },
+    {
+      "line": 33,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\tt.Helper()"
+    },
+    {
+      "line": 34,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\tif got == nil {"
+    },
+    {
+      "line": 36,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t}"
+    },
+    {
+      "line": 37,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\tif *got != want {"
+    },
+    {
+      "line": 39,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t}"
+    },
+    {
+      "line": 40,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "}"
+    },
+    {
+      "line": 41,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": ""
+    },
+    {
+      "line": 42,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "// Parity: tests/test_missed_triggers.py::test_compute_missed_cron_counts_ticks_between_last_fired_and_now"
+    },
+    {
+      "line": 177,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t\t\"trigger_id\":   \"x\","
+    },
+    {
+      "line": 178,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t\t\"trigger_type\": \"timer\","
+    },
+    {
+      "line": 179,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t\t\"count\":        2,"
+    },
+    {
+      "line": 180,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t\t\"ticks\":        []string{\"a\", \"b\"},"
+    },
+    {
+      "line": 182,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t}"
+    },
+    {
+      "line": 183,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\tif got := m.ToDict(); !reflect.DeepEqual(got, want) {"
+    },
+    {
+      "line": 184,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t\tt.Fatalf(\"to_dict = %#v, want %#v\", got, want)"
+    },
+    {
+      "line": 185,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t}"
+    },
+    {
+      "line": 22,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\tif tdef.LastFiredAt != nil {"
+    },
+    {
+      "line": 23,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\t\tt.Fatalf(\"last_fired_at = %v, want nil\", *tdef.LastFiredAt)"
+    },
+    {
+      "line": 24,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\t}"
+    },
+    {
+      "line": 25,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\tif tdef.NextDueAt != nil {"
+    },
+    {
+      "line": 27,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\t}"
+    },
+    {
+      "line": 28,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "}"
+    },
+    {
+      "line": 29,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": ""
+    },
+    {
+      "line": 30,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "// Parity: tests/test_trigger_persistence.py::test_save_trigger_round_trips_last_and_next"
+    },
+    {
+      "line": 59,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\tentry := raw[0]"
+    },
+    {
+      "line": 60,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\tif entry[\"last_fired_at\"] != \"2026-05-22T16:00:00Z\" {"
+    },
+    {
+      "line": 61,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\t\tt.Fatalf(\"last_fired_at = %v\", entry[\"last_fired_at\"])"
+    },
+    {
+      "line": 62,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\t}"
+    },
+    {
+      "line": 65,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\t}"
+    },
+    {
+      "line": 66,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\tif entry[\"enabled\"] != true {"
+    },
+    {
+      "line": 67,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\t\tt.Fatalf(\"enabled = %v, want true\", entry[\"enabled\"])"
+    },
+    {
+      "line": 68,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\t}"
+    },
+    {
+      "line": 94,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\t}"
+    },
+    {
+      "line": 95,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\tif raw[0][\"last_fired_at\"] != nil {"
+    },
+    {
+      "line": 96,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\t\tt.Fatalf(\"last_fired_at = %v, want nil\", raw[0][\"last_fired_at\"])"
+    },
+    {
+      "line": 97,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\t}"
+    },
+    {
+      "line": 100,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\t}"
+    },
+    {
+      "line": 101,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "}"
+    },
+    {
+      "line": 94,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers_store.go",
+      "text": "\t\t\"trigger_config\": config,"
+    },
+    {
+      "line": 95,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers_store.go",
+      "text": "\t\t\"task\":           tdef.Task,"
+    },
+    {
+      "line": 96,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers_store.go",
+      "text": "\t\t\"enabled\":        tdef.Enabled,"
+    },
+    {
+      "line": 97,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers_store.go",
+      "text": "\t\t\"last_fired_at\":  nullableString(tdef.LastFiredAt),"
+    },
+    {
+      "line": 99,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers_store.go",
+      "text": "\t})"
+    },
+    {
+      "line": 100,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers_store.go",
+      "text": "\treturn WriteAgentTriggersJSON(agentPath, kept)"
+    },
+    {
+      "line": 101,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers_store.go",
+      "text": "}"
+    },
+    {
+      "line": 102,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers_store.go",
+      "text": ""
+    },
+    {
+      "line": 16,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tDescription   string         `json:\"description\"`"
+    },
+    {
+      "line": 17,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tTask          string         `json:\"task\"`"
+    },
+    {
+      "line": 18,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tEnabled       bool           `json:\"enabled\"`"
+    },
+    {
+      "line": 19,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tLastFiredAt   *string        `json:\"last_fired_at\"`"
+    },
+    {
+      "line": 21,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "}"
+    },
+    {
+      "line": 22,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": ""
+    },
+    {
+      "line": 23,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "type MissedTrigger struct {"
+    },
+    {
+      "line": 24,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tTriggerID   string   `json:\"trigger_id\"`"
+    },
+    {
+      "line": 25,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tTriggerType string   `json:\"trigger_type\"`"
+    },
+    {
+      "line": 26,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tCount       int      `json:\"count\"`"
+    },
+    {
+      "line": 27,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tTicks       []string `json:\"ticks\"`"
+    },
+    {
+      "line": 29,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "}"
+    },
+    {
+      "line": 30,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": ""
+    },
+    {
+      "line": 31,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "func (m MissedTrigger) ToDict() map[string]any {"
+    },
+    {
+      "line": 32,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tticks := make([]string, len(m.Ticks))"
+    },
+    {
+      "line": 35,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\t\t\"trigger_id\":   m.TriggerID,"
+    },
+    {
+      "line": 36,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\t\t\"trigger_type\": m.TriggerType,"
+    },
+    {
+      "line": 37,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\t\t\"count\":        m.Count,"
+    },
+    {
+      "line": 38,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\t\t\"ticks\":        ticks,"
+    },
+    {
+      "line": 40,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\t}"
+    },
+    {
+      "line": 41,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "}"
+    },
+    {
+      "line": 42,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": ""
+    },
+    {
+      "line": 43,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "func ParseISO(ts *string) *time.Time {"
+    },
+    {
+      "line": 241,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tName          string         `json:\"name\"`"
+    },
+    {
+      "line": 242,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tTask          string         `json:\"task\"`"
+    },
+    {
+      "line": 243,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tEnabled       bool           `json:\"enabled\"`"
+    },
+    {
+      "line": 244,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tLastFiredAt   *string        `json:\"last_fired_at\"`"
+    },
+    {
+      "line": 246,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "}"
+    },
+    {
+      "line": 247,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": ""
+    },
+    {
+      "line": 248,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "func BuildTriggerView(session TriggerViewSession) []TriggerView {"
+    },
+    {
+      "line": 249,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tavailable := session.AvailableTriggers()"
+    },
+    {
+      "line": 328,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/trigger_runtime.go",
+      "text": "\t\t}"
+    },
+    {
+      "line": 329,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/trigger_runtime.go",
+      "text": "\t\tif last, ok := entry[\"last_fired_at\"].(string); ok && last != \"\" {"
+    },
+    {
+      "line": 330,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/trigger_runtime.go",
+      "text": "\t\t\tdef.LastFiredAt = &last"
+    },
+    {
+      "line": 331,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/trigger_runtime.go",
+      "text": "\t\t}"
+    },
+    {
+      "line": 333,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/trigger_runtime.go",
+      "text": "\t\t\tdef.NextDueAt = &next"
+    },
+    {
+      "line": 334,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/trigger_runtime.go",
+      "text": "\t\t}"
+    },
+    {
+      "line": 335,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/trigger_runtime.go",
+      "text": "\t\tsession.PutTrigger(def)"
+    },
+    {
+      "line": 336,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/trigger_runtime.go",
+      "text": "\t\tloaded++"
+    }
+  ],
+  "exit_code": 0,
+  "matches": [
+    {
+      "line": 955,
+      "path": "/Users/mac/hive/go_hive/go-hive/e2e/cmd/storagecompat/main.go",
+      "text": "\t\t\"next_due_at\":    nil,"
+    },
+    {
+      "line": 519,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_session_triggers_test.go",
+      "text": "\t\tt.Fatalf(\"next_due_at is nil, want a future stamp\")"
+    },
+    {
+      "line": 523,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_session_triggers_test.go",
+      "text": "\t\tt.Fatalf(\"next_due_at = %#v, want a future time\", stored.NextDueAt)"
+    },
+    {
+      "line": 22,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t\t\"next_due_at\":    nil,"
+    },
+    {
+      "line": 35,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t\tt.Fatalf(\"next_due_at = nil, want %q\", want)"
+    },
+    {
+      "line": 38,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t\tt.Fatalf(\"next_due_at = %q, want %q\", *got, want)"
+    },
+    {
+      "line": 181,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t\t\"next_due_at\":  strPtr(\"c\"),"
+    },
+    {
+      "line": 26,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\t\tt.Fatalf(\"next_due_at = %v, want nil\", *tdef.NextDueAt)"
+    },
+    {
+      "line": 63,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\tif entry[\"next_due_at\"] != \"2026-05-25T16:00:00Z\" {"
+    },
+    {
+      "line": 64,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\t\tt.Fatalf(\"next_due_at = %v\", entry[\"next_due_at\"])"
+    },
+    {
+      "line": 98,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\tif raw[0][\"next_due_at\"] != nil {"
+    },
+    {
+      "line": 99,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\t\tt.Fatalf(\"next_due_at = %v, want nil\", raw[0][\"next_due_at\"])"
+    },
+    {
+      "line": 98,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers_store.go",
+      "text": "\t\t\"next_due_at\":    nullableString(tdef.NextDueAt),"
+    },
+    {
+      "line": 20,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tNextDueAt     *string        `json:\"next_due_at\"`"
+    },
+    {
+      "line": 28,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tNextDueAt   *string  `json:\"next_due_at\"`"
+    },
+    {
+      "line": 39,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\t\t\"next_due_at\":  m.NextDueAt,"
+    },
+    {
+      "line": 245,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\tNextDueAt     *string        `json:\"next_due_at\"`"
+    },
+    {
+      "line": 332,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/trigger_runtime.go",
+      "text": "\t\tif next, ok := entry[\"next_due_at\"].(string); ok && next != \"\" {"
+    }
+  ],
+  "stderr": "",
+  "total": 18,
+  "truncated": false
+}

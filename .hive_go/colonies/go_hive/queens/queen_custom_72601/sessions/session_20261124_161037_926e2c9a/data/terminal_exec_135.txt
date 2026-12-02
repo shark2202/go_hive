@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23526,
+  "runtime_ms": 12,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== StartTriggerWebhook body ===\nfunc StartTriggerWebhook(session *Session, triggerID string, def *triggers.TriggerDefinition) error {\n\tif session == nil || def == nil {\n\t\treturn errors.New(\"trigger definition missing\")\n\t}\n\tif session.EventBus == nil {\n\t\treturn errors.New(\"session has no event bus\")\n\t}\n\n\tpath, _ := def.TriggerConfig[\"path\"].(string)\n\tmethods := webhookMethods(def.TriggerConfig)\n\n\thandler := func(event *eventbus.AgentEvent) {\n\t\thandleTriggerWebhook(session, triggerID, def, path, methods, event)\n\t}\n\tsubID := session.EventBus.Subscribe(\n\t\t[]eventbus.EventType{eventbus.EventWebhookReceived},\n\t\thandler,\n\t\teventbus.WithFilterStream(triggerID),\n\t)\n\tsession.SetActiveWebhookSub(triggerID, subID)\n\n\tif session.WebhookServer == nil {\n\t\tif NewTriggerWebhookServer == nil {\n\t\t\treturn ErrNoWebhookServer\n\t\t}\n\t\tport := 8090\n\t\tif portValue, ok := floatValue(def.TriggerConfig[\"port\"]); ok {\n\t\t\tport = int(portValue)\n\t\t}\n\t\tsession.WebhookServer = NewTriggerWebhookServer(session.EventBus, \"127.0.0.1\", port)\n\t}\n\n\tserver := session.WebhookServer\n\tserver.AddRoute(triggerID, path, methods)\n\tif !server.Running() {\n\t\tif err := server.Start(); err != nil {\n\t\t\treturn err\n\t\t}\n\t}\n\treturn nil\n}\n=== webhook registration in triggers pkg ===\ninternal/server/webhook_server.go:52:\tsecret   string\ninternal/server/webhook_server.go:67:func newWebhookServer(bus *eventbus.EventBus, host string, port int) TriggerWebhookServer {\ninternal/server/webhook_server.go:77:\ts.AddRouteWithSecret(sourceID, path, \"\", methods)\ninternal/server/webhook_server.go:80:func (s *webhookServer) AddRouteWithSecret(sourceID, path, secret string, methods []string) {\ninternal/server/webhook_server.go:96:\t\tsecret:   secret,\ninternal/server/webhook_server.go:203:\tif route.secret != \"\" && !verifyWebhookSignature(r.Header.Get(\"X-Hub-Signature-256\"), route.secret, body) {\ninternal/server/webhook_server.go:226:func writeWebhookJSON(w http.ResponseWriter, status int, body string) {\ninternal/server/webhook_server.go:264:func parseWebhookBody(body []byte) any {\ninternal/server/webhook_server.go:326:func readWebhookBody(r *http.Request, limit int64) ([]byte, error) {\ninternal/server/webhook_server.go:340:func verifyWebhookSignature(headerValue, secret string, body []byte) bool {\ninternal/server/webhook_server.go:346:\tmac := hmac.New(sha256.New, []byte(secret))\ninternal/triggers/missed_test.go:117:func TestComputeMissedSkipsWebhookTriggers(t *testing.T) {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 1,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 90805,
+  "runtime_ms": 54,
+  "semantic_message": "Command failed with exit code 1",
+  "semantic_status": "error",
+  "shell_kind": "bash",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nFileNotFoundError: [Errno 2] No such file or directory: 'docs/package-parity.json'\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

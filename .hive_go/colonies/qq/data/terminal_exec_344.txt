@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 19514,
+  "runtime_ms": 52,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 我可能留下的未跟踪文件 ===\n?? ../.hermes/\n?? ../.omp/\n?? ../.opcteam/\n?? ../.pi/\n?? ../.standalone/\n?? ../.wt/\n?? ../docs/colony-multi-session-gap.md\n?? ../docs/manual-assets/\n?? .gate_err.txt\n?? .gate_result.json\n?? .hive_go/\n?? docs/agent-runner-requirement-chain.html\n?? docs/alignment-surface-inventory.html\n?? docs/bridge-mode-assessment.md\n?? docs/code-quality-review-20261124.md\n?? docs/colony-capability-gap.md\n?? docs/colony-fork-clone.md\n?? docs/colony-fork-ui-entry-audit.md\n?? docs/colony-multi-session-gap.md\n?? docs/colony-pivot-gating-gap.md\n?? docs/coordination-w94.md\n?? docs/e2e-assets/agent-speed/\n?? docs/e2e-assets/colony-name-ime/\n?? docs/e2e-assets/journey-e2e/wave83.json\n?? docs/e2e-assets/linux-docker/\n?? docs/e2e-assets/package-parity/\n?? docs/event-bus.html\n?? docs/event-bus.json\n?? docs/goal-outcome-design.html\n?? docs/hive-architecture.json\n?? docs/hive-concepts-inventory.html\n?? docs/hive-concepts-inventory.json\n?? docs/loop-vocabulary.html\n?? docs/loop-vocabulary.json\n?? docs/memory-and-soul.html\n?? docs/memory-and-soul.json\n?? docs/migration-known-gaps.md\n?? docs/parity-analysis-20261124.md\n?? docs/program-sedimentation.html\n?? docs/reports/acp-mcp-research-20261124.md\n?? docs/reports/gate-20261123/\n?? docs/reports/package-consistency-20261124/\n?? docs/reports/package-parity-refresh-20261124.md\n?? docs/reports/parity-consistency-20261124.md\n?? docs/time-and-efficiency-governance.html\n?? go-hive/docs/\n?? go-hive/internal/cli/.hive_go/\n?? go-hive/internal/server/.hive_go/\n?? scripts/check_colony_sidebar_presence.py\n?? scripts/colony_ui_gate.py\n?? scripts/e2e_colony_sidebar.sh\n?? scripts/e2e_colony_surface.sh\n?? scripts/gen_entry_points_doc.py\n?? scripts/gen_eventbus_doc.py\n?? scripts/gen_hive_architecture.py\n?? scripts/gen_hive_concepts_inventory.py\n?? scripts/gen_loop_vocabulary.py\n?? scripts/gen_memory_doc.py\n?? scripts/ui_colony_e2e.py\n?? scripts/ui_colony_journey_e2e.py\n?? scripts/ui_colony_sidebar_e2e.py\n?? scripts/ui_colony_surface_check.py\n?? scripts/ui_e2e_colony.py\n?? scripts/ui_e2e_colony_gate.py\n?? scripts/ui_e2e_colony_gate.sh\n?? scripts/ui_sidebar_e2e.py\n?? scripts/verify_ui_colony_presence.sh\n?? ../pi_hive/\n?? ../startlux-decision/\n--- 检查 go-hive 根 ---\nnone\n--- colony 探针目录 ---\ncleaned\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

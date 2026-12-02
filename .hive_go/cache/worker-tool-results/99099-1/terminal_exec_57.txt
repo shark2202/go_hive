@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 65420,
+  "runtime_ms": 224,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== internal dirs with ONLY _test.go ===\n=== py darwin branch around 2525-2540 ===\n        folder = _find_queen_session_dir(storage_session_id)\n    folder.mkdir(parents=True, exist_ok=True)\n\n    try:\n        if sys.platform == \"darwin\":\n            subprocess.Popen([\"open\", str(folder)])\n        elif sys.platform == \"win32\":\n            subprocess.Popen([\"explorer\", str(folder)])\n        else:\n            subprocess.Popen([\"xdg-open\", str(folder)])\n    except Exception as exc:\n        return web.json_response({\"error\": str(exc)}, status=500)\n\n    return web.json_response({\"path\": str(folder)})\n\n\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

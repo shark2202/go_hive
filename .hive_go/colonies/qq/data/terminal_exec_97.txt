@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 49008,
+  "runtime_ms": 3,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\tresult := TurnResult{Success: true}\n\tlimit := l.maxIterations()\n\tgraceIterations := l.Config.GraceIterations\n\ttotalIterations := limit + graceIterations\n\t// softBudgetReminders tracks how many soft checkpoints this turn-loop has\n\t// already emitted; each new budget multiple escalates by one.\n\tsoftBudgetReminders := 0\n\t// recentResponses is the upstream stall window for this turn-loop. It is\n\t// restored from the cursor so a resumed worker keeps the same signal.\n\trecentResponses := l.restoreRecentResponses(conv)\n\tstallThreshold := l.stallDetectionThreshold()\n\tstallSimilarity := l.stallSimilarityThreshold()\n\n\tfor inner := 0; inner < totalIterations; inner++ {\n\t\titerStart := time.Now()\n\t\tif err := ctx.Err(); err != nil {\n\t\t\treturn TurnResult{Success: false, InnerTurns: inner, ToolResults: result.ToolResults}, err\n\t\t}\n\n\t\tl.stateMu.Lock()\n\t\tlifetimeBudget := l.Config.ToolCallLifetimeBudget\n\t\tbudgetExhausted := lifetimeBudget > 0 && l.toolCallsUsed >= lifetimeBudget\n\t\tl.inGrace = inner >= limit || budgetExhausted\n\t\tinGrace := l.inGrace\n\t\tif inGrace && l.graceStartIteration == nil {\n\t\t\tstart := inner\n\t\t\tl.graceStartIteration = &start\n\t\t}\n\t\tgraceStart := l.graceStartIteration\n\t\tl.stateMu.Unlock()\n\n\t\treportTerminated := agentCtx.StopAfterToolBatch != nil && agentCtx.StopAfterToolBatch()\n\t\tif graceStart != nil && !reportTerminated && inner-*graceStart >= maxInt(1, graceIterations) {\n\t\t\tbreak\n\t\t}\n\n\t\tif inGrace && !l.graceAnnounced && !reportTerminated {\n\t\t\tif err := l.announceGrace(conv, budgetExhausted); err != nil {\n\t\t\t\treturn TurnResult{Success: false, InnerTurns: inner, ToolResults: result.ToolResults}, err\n\t\t\t}\n\t\t}\n\n\t\tl.mu.Lock()\n\t\tl.unread = false\n\t\tl.mu.Unlock()\n\n\t\t// Parity: framework/agent_loop/agent_loop.py::_publish_iteration\n\t\tif agentCtx.Observer != nil {\n\t\t\tagentCtx.Observer.IterationStarted(inner + 1)\n\t\t}\n\n\t\ttools = l.RefreshDynamicTools(agentCtx, tools)\n\t\tl.compactConversationIfNeeded(ctx, agentCtx, conv, reminderCtx)\n\t\tcompletion, requestMessages, err := l.requestCompletion(ctx, agentCtx, conv, model, tools)\n\t\tif err != nil {\n\t\t\t// A stalled stream is recoverable: nudge, then re-stream this same\n\t\t\t// inner turn (upstream's continue-nudge recovery path).\n\t\t\tif l.injectStreamStallNudge(err, reminderCtx, conv) {\n\t\t\t\tinner--\n\t\t\t\tcontinue\n\t\t\t}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

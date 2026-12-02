@@ -1,0 +1,11 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hivekaif",
+  "data": {},
+  "duration_seconds": 3075.503281,
+  "error": null,
+  "status": "stopped",
+  "summary": "Overseer stopped with the colony.",
+  "tool_calls_used": 0,
+  "worker_id": "overseer:go_hivekaif"
+}

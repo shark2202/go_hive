@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 9,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 11879,
+  "runtime_ms": 14892,
+  "semantic_message": "Command failed with exit code 9",
+  "semantic_status": "error",
+  "shell_kind": "bash",
+  "stderr": "[ego-browser:notice] Ego Lite update is available (current 0.6.3.17). Finish the current browser task, then ask the user before running `ego-browser upgrade`; re-read the ego-browser Skill afterward.\nclosed 0\n\nego lite closed the connection before the command finished. It may have quit or restarted; run the command again.\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "--- fetch ---\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

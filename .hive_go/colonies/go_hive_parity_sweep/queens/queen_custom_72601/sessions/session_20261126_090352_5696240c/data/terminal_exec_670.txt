@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 72152,
+  "runtime_ms": 45,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== hiveconf 消费点抽样 ===\nvision_fallback      internal/agentloop/vision_caption.go internal/server/main_slot.go \nqueen_api_key        internal/agentloop/vision_caption.go internal/server/main_slot.go \npreferred_model      internal/server/main_slot.go internal/cli/loader_model_slots.go \n=== visionfallback 包 ===\ninternal/visionfallback/visionfallback.go:88:type Captioner struct {\ninternal/visionfallback/visionfallback.go:108:type Resolver func() (provider llm.Completer, model string, maxTokens int, ok bool)\ninternal/visionfallback/visionfallback.go:112:func New(provider llm.Completer, model string, maxTokens int) *Captioner {\ninternal/visionfallback/visionfallback.go:122:func NewResolver(resolve Resolver) *Captioner {\ninternal/visionfallback/visionfallback.go:236:func IntentForTool(toolName string, toolArgs map[string]any, lastAssistantText func() string) string {\ninternal/visionfallback/visionfallback.go:435:func CropBoxFromToolResult(toolResultText string) ([4]float64, bool) {\ninternal/visionfallback/visionfallback.go:500:func RemapCaptionForCrop(caption, toolResultText string) string {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

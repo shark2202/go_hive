@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 16650,
+  "runtime_ms": 146,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "新单元 45\n   14944  79f  internal/server/rest\n   10949  59f  internal/agentloop/rest\n    9763  58f  internal/cli/rest\n    5150   7f  internal/server/srv_r_colonies\n    4715  26f  internal/credentials/rest\n    4144   6f  internal/server/srv_chat\n    3416  12f  internal/server/srv_r_sessions\n    3367   2f  internal/cli/cli_skill_loader\n    3356   2f  internal/credentials/gen_specs\n    3163  19f  internal/llm/rest\n    2811   8f  internal/server/srv_r_app_misc\n    2788   6f  internal/server/srv_r_queens\n    2762   3f  internal/llm/transport\n    2241   3f  internal/server/srv_core\n    2076   2f  internal/agentloop/conversation\n    2031   7f  internal/server/srv_r_credentials\n    1987   3f  internal/cli/cli_browser_gcu\n    1672   2f  internal/agentloop/loop_core\n    1505   2f  internal/credentials/storage\n    1462   1f  internal/server/srv_r_skills\n    1459   3f  internal/cli/cli_session_tools\n    1424   2f  internal/credentials/aden_sync\n    1391   3f  internal/server/srv_r_data_misc\n    1110   2f  internal/server/srv_adapters\n    1067   1f  internal/llm/codex\n    1056   1f  internal/credentials/health\n     985   3f  internal/agentloop/judge\n     972   1f  internal/server/srv_r_models\n     965   1f  internal/llm/antigravity\n     912   3f  internal/server/srv_r_agents_tasks\n     844   1f  internal/server/srv_trigger\n     807   1f  internal/cli/cli_args\n     790   2f  internal/server/srv_r_events\n     771   1f  internal/llm/openai\n     756   1f  internal/server/srv_session_core\n     705   1f  internal/server/srv_r_execution\n     636   1f  internal/cli/cli_colony_pivot\n     609   1f  internal/llm/anthropic\n     602   1f  internal/server/srv_r_mcp\n     580   1f  internal/llm/keys\n     564   1f  internal/agentloop/synthetic_tools\n     564   1f  internal/credentials/validation\n     488   1f  internal/agentloop/streaming\n     478   1f  internal/server/srv_queen_tools\n     382   1f  internal/agentloop/worker_stall\n总单元: 147\npending: (92, 173302)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

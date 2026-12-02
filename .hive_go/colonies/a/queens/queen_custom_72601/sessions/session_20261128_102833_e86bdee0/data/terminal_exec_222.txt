@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 50771,
+  "runtime_ms": 10,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "- Always `await page.close()` in a `finally` after extracting, and start each run with a sweep:\n  `for (let i=1;i<=12;i++) { try { await task.page(\"p\"+i).close() } catch(e){} }`\n- Do **not** fan out one source per parallel `terminal_exec`: parallel processes compete for the\n  same 8 slots. Loop all sources sequentially inside ONE process (~35s for five sources).\n- Reusing `task.page(\"pN\").goto(url)` is the alternative to newPage, but a fixed page name only\n  resolves if that page already exists; `newPage()` + `close()` is the simpler invariant.\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

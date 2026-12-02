@@ -1,0 +1,42 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "low",
+    "counterpart_suspected": "core/framework safe_eval (Python) + tests/test_safe_eval.py, tests/test_hallucination_detection.py",
+    "evidence_strength": "C",
+    "go_files": 3,
+    "go_loc": 3410,
+    "go_public_decls": 218,
+    "importer_count": 0,
+    "top_gap": "No rg-verified file:line evidence obtained; verdict and tracker row deliberately not written rather than guessed",
+    "tracker_row_written": false,
+    "unit_id": "go:internal_orchestrator",
+    "unverified": [
+      "parity link symbol existence on Python side",
+      "five anti-false-positive checks",
+      "go list importer confirmation",
+      "possible test-gate package caveat for importer_count=0"
+    ],
+    "verdict": "unverified",
+    "writable_columns": [
+      "status",
+      "verdict",
+      "confidence",
+      "evidence_strength",
+      "counterpart",
+      "functional",
+      "semantic",
+      "evidence",
+      "notes",
+      "updated_at"
+    ]
+  },
+  "duration_seconds": 19.339348542,
+  "error": null,
+  "status": "partial",
+  "summary": "Scope owned: read-only parity audit of unit go:internal_orchestrator (Go pkg internal/orchestrator). I read the skill (go-py-package-parity) and the 7-line brief at /tmp/parity_scratch/briefs/go__internal_orchestrator.md, but the iteration budget ran out before I could run a single rg evidence command, so I have NO verified file:line evidence on the Go side and did NOT write a tracker row. Writing status='done' with an unverified verdict would have been a fabricated assessment, so the row is intentionally left for re-dispatch. What the brief establishes (C-level metadata only): unit has 3 production files / 3410 LOC + 2 test files, importer count = 0, 218 public declarations (top 40 listed). Parity links are non-empty and point at Python tests/test_hallucination_detection.py and tests/test_safe_eval.py, so the five-tier scale applies and the counterpart subject is Python safe_eval / hallucination detection. The declaration names (builtinAbs:2453, builtinLen:2242, builtinInt:2261, builtinAllAny:2524, builtinRound:2470, builtinSequence:2338, applyBinaryOperator:1695, applyComparisonOperator:2027, applyUnaryOperator:1998, arithmeticValues:1742, bitwiseValues:1978, compareSequences:2108, callBoundMethod:2569, builtinFunc:1359, boundMethod:1361, bufferState:29, canRead:61, canWrite:65, childPath:309, checkTimeout:1375) strongly indicate a sandboxed Python-expression evaluator matching core/framework/**/safe_eval.py — i.e. a genuine counterpart, not Go-only code — but every one of those line numbers comes from the brief's regex scan, not from a command I ran. NOT verified: (a) whether each parity-annotated symbol actually exists at the cited Python location; (b) the five anti-false-positive checks (rename / re-home / collapsed-hierarchy / comment-only / test-gate) — note the package looks like test support for the Python tests, which is exactly the 'test-gate package' shape where importer_count=0 is by design and must not be read as dead code; (c) that importer_count=0 is real via `go list`. Needed to finish: one rg pass per candidate plus a read of the parity-annotated Go files around builtinAbs/builtinSequence/applyBinaryOperator and checkTimeout/bufferState, then the row.",
+  "tokens_used": 66364,
+  "tool_calls_used": 6,
+  "worker_id": "worker_100"
+}

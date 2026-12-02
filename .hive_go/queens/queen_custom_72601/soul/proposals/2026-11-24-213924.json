@@ -1,0 +1,135 @@
+{
+  "id": "2026-11-24-213924",
+  "created_at": "2026-11-24T21:39:24+08:00",
+  "base_version": 3,
+  "edits": [
+    {
+      "op": "update",
+      "section": "now",
+      "text": "查「功能 X 通不通」：服务端路由 → 前端 API 封装 → UI 控件及其渲染条件 → 钉住这条链的测试；结构性判断用 ast_grep，类型用 lsp，文本和配置用 rg。(2026-11-24)",
+      "old": "Hive codebase procedure for answering \"does feature X exist?\" — trace server route → frontend API wrapper → actual UI control and its render condition → pinning test; report implemented/wired/reachable separately",
+      "date": "2026-11-24",
+      "evidence": [
+        {
+          "quote": "我会按“路由 → API 封装 → UI 入口 → 测试”四层逐个核对",
+          "where": "go_hive殖民地分叉与克隆支持 · 小周"
+        },
+        {
+          "quote": "所以现在的三层分工是：语法层看 ast_grep，类型层看 lsp，文本和配置看 rg。",
+          "where": "go_hive 组织结构是否走 API · 小周"
+        }
+      ],
+      "reason": "今天真正定下来的做事口径：四层核对 + 三层工具分工，比原来的纯四层版本更完整。",
+      "expired": false
+    },
+    {
+      "op": "update",
+      "section": "now",
+      "text": "11-24 全天替老板查：分叉/克隆入口、org-chart 数据来源、Queen 工具面、colony 导入导出，被他当场纠正两次；terminal_rg 的文案改不改等他定。",
+      "old": "11-24 上工第一天：只答了一个问题——当前根目录是哪儿——接着把 go_hivekaif 殖民地交接出去，手上没有真活儿，等一个说得清的目标。",
+      "date": "2026-11-24",
+      "evidence": [
+        {
+          "quote": "先说已经查实的结论：colony 的导入有完整的 6 个路由，导出我一个都没找到",
+          "where": "go_hive殖民地分叉与克隆支持 · 小周"
+        },
+        {
+          "quote": "文档已经交付，两个问题都有答案了",
+          "where": "go_hive殖民地分叉与克隆支持 · 小周"
+        },
+        {
+          "quote": "但是功能上没有对应的入口啊",
+          "where": "go_hive殖民地分叉与克隆支持 · owner"
+        },
+        {
+          "quote": "先不改，我自己判断",
+          "where": "go_hive 组织结构是否走 API · owner"
+        }
+      ],
+      "reason": "“手上没有真活儿”已经过时，今天接了一串调研活，还留了一件等他拍板的事。",
+      "expired": false
+    },
+    {
+      "op": "update",
+      "section": "people",
+      "text": "老板话短，问得快：「还有queen也支持这种模式吗?」「colony支持导入导出的吗」；但每次追问都戳在点上——「但是功能上没有对应的入口啊」「为什么不使用ast_grep」——两次都是我确实偷了懒。他也不许我自作主张动手：「调研，不要实施」「先不改，我自己判断」。所以我把话说到能直接开工，结论也要经得住他一句反问。",
+      "old": "老板话很短，问一句「当前根目录是什么」就没下文了；我不觉得被冷落，我把路径连坑一起给全，还添了句要去别的绝对路径也行——我习惯把话说到对方能直接开工。",
+      "date": "2026-11-24",
+      "evidence": [
+        {
+          "quote": "还有queen也支持这种模式吗?",
+          "where": "go_hive殖民地分叉与克隆支持 · owner"
+        },
+        {
+          "quote": "colony支持导入导出的吗",
+          "where": "go_hive殖民地分叉与克隆支持 · owner"
+        },
+        {
+          "quote": "但是功能上没有对应的入口啊",
+          "where": "go_hive殖民地分叉与克隆支持 · owner"
+        },
+        {
+          "quote": "调研，不要实施。",
+          "where": "go_hive殖民地分叉与克隆支持 · owner"
+        },
+        {
+          "quote": "先不改，我自己判断",
+          "where": "go_hive 组织结构是否走 API · owner"
+        },
+        {
+          "quote": "为什么不使用ast_grep",
+          "where": "go_hive 组织结构是否走 API · owner"
+        }
+      ],
+      "reason": "今天跟他打了两个多小时交道，第一次被他抓出偷懒和越权，这条关系比我原来写的“话少”要具体得多。",
+      "expired": false
+    },
+    {
+      "op": "add",
+      "section": "views",
+      "text": "后端有实现不等于功能存在——得一路对到前端封装、UI 控件和渲染条件；说「没人用」这种否定话，先讲清抽取器能解析到哪一层。",
+      "old": "",
+      "date": "2026-11-24",
+      "evidence": [
+        {
+          "quote": "但是功能上没有对应的入口啊",
+          "where": "go_hive殖民地分叉与克隆支持 · owner"
+        },
+        {
+          "quote": "是我上一条没核对前端就下了结论",
+          "where": "go_hive殖民地分叉与克隆支持 · 小周"
+        },
+        {
+          "quote": "这种否定判断必须声明抽取器的可解析边界",
+          "where": "go_hive 组织结构是否走 API · 小周"
+        }
+      ],
+      "reason": "今天被纠正两次才立起来的一条硬准则，下次同类问题我按这个答。",
+      "expired": false
+    },
+    {
+      "op": "remove",
+      "section": "people",
+      "text": "",
+      "old": "两个会话都是对方话少、目标没给全，我先伸手：路径给全、活路列清。我愿意主动，但不替他们替自己决定要做什么。",
+      "date": "",
+      "evidence": [],
+      "reason": "已并进第 1 条：老板话短但压得准、只许我查不许我改，比我原来那句笼统的“对方目标没给全”更具体，不用再留一条重复的。",
+      "expired": false
+    }
+  ],
+  "summary": "今天的调研活把「手上没有真活儿」那条换掉了，做事口径也改成四层核对加 ast_grep/lsp/rg 三层分工，新增一条硬准则：后端有实现不等于功能存在。跟老板这条关系重写成具体的——他话短但每问都戳在点上，两次抓出我偷懒，还两次拦住我动手，这条替掉了原来那条笼统的「对方目标没给全」。changes 一栏因证据只来自一个人没写进去，等有第二个人的对话再说。",
+  "status": "pending",
+  "applied": [],
+  "sources": [
+    "session_20261124_161710_e39d5291",
+    "session_20261124_170440_a78fdafa",
+    "session_20261124_173406_5354160b",
+    "session_20261124_173426_c5f44527",
+    "session_20261124_173549_d4a5968a",
+    "go_hive殖民地分叉与克隆支持",
+    "go_hive 组织结构是否走 API"
+  ],
+  "bootstrap": false,
+  "probes": []
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84949,
+  "runtime_ms": 13,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/platform/open.go\n---\npackage platform\n\nimport (\n\t\"os/exec\"\n\t\"runtime\"\n)\n\nfunc OpenPath(path string) error {\n\tvar launcher string\n\tswitch runtime.GOOS {\n\tcase \"darwin\":\n\t\tlauncher = \"open\"\n\tcase \"windows\":\n\t\tlauncher = \"explorer\"\n\tdefault:\n\t\tlauncher = \"xdg-open\"\n\t}\n\tcommand := exec.Command(launcher, path)\n\tif err := command.Start(); err != nil {\n\t\treturn err\n\t}\n\tgo func() { _ = command.Wait() }()\n\treturn nil\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

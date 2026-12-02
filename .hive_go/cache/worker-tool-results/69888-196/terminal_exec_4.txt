@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 82002,
+  "runtime_ms": 5,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== FILE ===\npackage atomicfs\n\nimport (\n\t\"encoding/json\"\n\t\"errors\"\n\t\"fmt\"\n\t\"io\"\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc WriteFile(path string, data []byte, perm os.FileMode) error {\n\tdir := filepath.Dir(path)\n\tif err := os.MkdirAll(dir, 0o755); err != nil {\n\t\treturn fmt.Errorf(\"mkdir %s: %w\", dir, err)\n\t}\n\ttmp, err := os.CreateTemp(dir, \".\"+filepath.Base(path)+\".*.tmp\")\n\tif err != nil {\n\t\treturn fmt.Errorf(\"create temp for %s: %w\", path, err)\n\t}\n\ttmpName := tmp.Name()\n\tcleanup := func() {\n\t\t_ = tmp.Close()\n\t\t_ = os.Remove(tmpName)\n\t}\n\tif _, err := tmp.Write(data); err != nil {\n\t\tcleanup()\n\t\treturn fmt.Errorf(\"write temp for %s: %w\", path, err)\n\t}\n\tif err := tmp.Sync(); err != nil {\n\t\tcleanup()\n\t\treturn fmt.Errorf(\"fsync temp for %s: %w\", path, err)\n\t}\n\tif err := tmp.Close(); err != nil {\n\t\t_ = os.Remove(tmpName)\n\t\treturn fmt.Errorf(\"close temp for %s: %w\", path, err)\n\t}\n\tif err := os.Chmod(tmpName, perm); err != nil {\n\t\t_ = os.Remove(tmpName)\n\t\treturn fmt.Errorf(\"chmod temp for %s: %w\", path, err)\n\t}\n\tif err := os.Rename(tmpName, path); err != nil {\n\t\t_ = os.Remove(tmpName)\n\t\treturn fmt.Errorf(\"rename %s: %w\", path, err)\n\t}\n\treturn nil\n}\n\nfunc WriteJSON(path string, v any, perm os.FileMode) error {\n\tdata, err := json.MarshalIndent(v, \"\", \"  \")\n\tif err != nil {\n\t\treturn fmt.Errorf(\"marshal %s: %w\", path, err)\n\t}\n\tdata = append(data, '\\n')\n\treturn WriteFile(path, data, perm)\n}\n\nfunc ReadJSON(path string, v any) error {\n\tf, err := os.Open(path)\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer f.Close()\n\tdec := json.NewDecoder(f)\n\tif err := dec.Decode(v); err != nil {\n\t\treturn fmt.Errorf(\"decode %s: %w\", path, err)\n\t}\n\treturn nil\n}\n\nfunc AppendJSONL(path string, v any) error {\n\tif err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {\n\t\treturn fmt.Errorf(\"mkdir %s: %w\", filepath.Dir(path), err)\n\t}\n\tdata, err := json.Marshal(v)\n\tif err != nil {\n\t\treturn fmt.Errorf(\"marshal jsonl: %w\", err)\n\t}\n\tf, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)\n\tif err != nil {\n\t\treturn fmt.Errorf(\"open %s: %w\", path, err)\n\t}\n\tdefer f.Close()\n\tif _, err := f.Write(append(data, '\\n')); err != nil {\n\t\treturn fmt.Errorf(\"append %s: %w\", path, err)\n\t}\n\treturn f.Sync()\n}\n\nfunc ReadAll(path string) ([]byte, error) {\n\tdata, err := os.ReadFile(path)\n\tif err != nil {\n\t\treturn nil, fmt.Errorf(\"read %s: %w\", path, err)\n\t}\n\treturn data, nil\n}\n\nfunc Exists(path string) bool {\n\t_, err := os.Stat(path)\n\treturn err == nil\n}\n\nfunc CopyFile(src, dst string, perm os.FileMode) error {\n\tin, err := os.Open(src)\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer in.Close()\n\tdata, err := io.ReadAll(in)\n\tif err != nil {\n\t\treturn err\n\t}\n\treturn WriteFile(dst, data, perm)\n}\n\nvar ErrEmpty = errors.New(\"empty input\")\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

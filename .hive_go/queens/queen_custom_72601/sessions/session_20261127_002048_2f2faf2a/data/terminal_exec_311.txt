@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23679,
+  "runtime_ms": 119,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== host ===\nhost/__init__.py                                     56\nhost/agent_host.py                                 1879\nhost/colony_binding.py                              100\nhost/colony_db.py                                   114\nhost/colony_metadata.py                             144\nhost/colony_runtime.py                             2935\nhost/colony_tools_config.py                         172\nhost/event_bus.py                                  2269\nhost/event_log.py                                   102\nhost/events_policy.py                               103\nhost/execution_manager.py                          1269\nhost/isolation.py                                     9\nhost/outcome_aggregator.py                           21\nhost/playbook/__init__.py                            31\nhost/playbook/runner.py                             494\nhost/runtime_health.py                              105\nhost/runtime_resources.py                           365\nhost/shared_state.py                                 61\nhost/stream_runtime.py                              537\nhost/tracker_db.py                                  903\nhost/triggers.py                                    269\nhost/webhook_server.py                              172\nhost/worker_profiles.py                             206\nhost/worker.py                                      956\n=== loader ===\nloader/__init__.py                                    4\nloader/agent_loader.py                             2082\nloader/cli.py                                      1050\nloader/mcp_cli.py                                   151\nloader/mcp_client.py                               1140\nloader/mcp_connection_manager.py                    401\nloader/mcp_errors.py                                 97\nloader/mcp_registry_cli.py                          982\nloader/mcp_registry.py                             1063\nloader/preload_validation.py                        188\nloader/tool_registry.py                            1720\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

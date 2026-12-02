@@ -1,0 +1,16 @@
+{
+  "kind": "script",
+  "results": [
+    {
+      "kind": "exec",
+      "last_insert_rowid": 0,
+      "rowcount": 1
+    },
+    {
+      "kind": "exec",
+      "last_insert_rowid": 0,
+      "rowcount": 1
+    }
+  ],
+  "success": true
+}

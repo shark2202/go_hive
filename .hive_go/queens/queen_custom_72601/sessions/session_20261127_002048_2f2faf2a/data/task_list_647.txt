@@ -1,0 +1,559 @@
+{
+  "count": 32,
+  "goal": "用脚本并行重新分析：飞书机器人能否满足 Hive Sentinel 的「发消息」与「按消息回复」两条链路。",
+  "lines": [
+    "Goal: 用脚本并行重新分析：飞书机器人能否满足 Hive Sentinel 的「发消息」与「按消息回复」两条链路。",
+    "#1 [archived] 盘点 24 个包的文件结构与符号清单，落总纲骨架",
+    "#2 [archived] Pilot 1：深挖 framework/runtime（最小包，验格式底线）",
+    "#3 [archived] Pilot 2：深挖 framework/tracker（DecisionTracker，中等包） (queen)",
+    "#4 [archived] Pilot 3：深挖 framework/agent_loop（核心包，32 文件约 1.77 万行） (queen)",
+    "#5 [archived] 组装 pilot 报告并请用户验收质量与后续方式 (queen)",
+    "#6 [archived] Pilot 1：深挖 framework/utils 与 framework/trackerdb（小包）",
+    "#7 [archived] 批次A：基础设施层 8 包 (queen)",
+    "#8 [archived] 批次B：storage + skills + tasks (queen)",
+    "#9 [archived] 批次C：llm + tools (queen)",
+    "#10 [archived] 批次D：orchestrator + agents (queen)",
+    "#11 [archived] 批次E：host + loader (queen)",
+    "#12 [archived] 批次F：credentials",
+    "#13 [archived] 批次G：server（最大包）",
+    "#14 [archived] 收尾：全文校对 + attach 交付 (queen)",
+    "#15 [archived] 复核报告现状，定位深度不足的大包（server/host/loader/credentials/agents/llm）",
+    "#16 [archived] 并行取数：server 路由表、SSE、Session 状态机",
+    "#17 [archived] 并行取数：host 的 stream_runtime/event_bus/colony_runtime 细节",
+    "#18 [archived] 并行取数：loader 的 tool_registry/agent_loader 与 credentials 的 25 文件分层",
+    "#19 [archived] 并行取数：agents 的 soul/reflection/recall/prompt 装配 与 llm 的 litellm 重试/密钥池",
+    "#20 [archived] 把新取到的事实写入报告，六个大包各加厚到与体量相称（≥2000 字） (queen)",
+    "#21 [archived] 校验：逐节字数、行号引用可回溯、repo 未被污染，然后 attach 报告",
+    "#22 [archived] 画架构图：24 包五层分层 + 依赖走向 + 进程/端口边界",
+    "#23 [archived] 画生命周期图：agent_loop 主循环 + ParkReason 状态机 + Session/Worker/Task 状态",
+    "#24 [archived] 画序列图：一条用户消息从 HTTP 到 SSE 回流的完整时序，含凭据刷新支线 (queen)",
+    "#25 [archived] 浏览器实开三张 HTML 核对排版无重叠，然后 attach",
+    "#26 [completed] 导出三张图的自包含 SVG (queen)",
+    "#27 [completed] 重截 2x 高清整页 PNG (queen)",
+    "#28 [completed] 校验 SVG 与高清 PNG 并 attach (queen)",
+    "#29 [completed] 用 AST 抽取 Sentinel 通道契约 (queen)",
+    "#30 [completed] 扫描全仓通道硬编码点（Py+Go）",
+    "#31 [completed] 核飞书机器人四项能力 (queen)",
+    "#32 [completed] 出契约对照矩阵并写报告 (queen)"
+  ],
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "tasks": [
+    {
+      "active_form": "盘点 24 个包结构与符号",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795710407.369817,
+      "description": "列出每包文件数/行数/入口模块，用 rg 抽取 class / def / async def 骨架，形成总纲的包清单表与分层视图。",
+      "id": 1,
+      "metadata": {
+        "archived_at": 1795715141.266512,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": null,
+      "status": "archived",
+      "subject": "盘点 24 个包的文件结构与符号清单，落总纲骨架",
+      "updated_at": 1795715141.266512
+    },
+    {
+      "active_form": "深挖 framework/runtime",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795710407.369817,
+      "description": "1 个文件约 180 行。逐类逐函数读完，写职责、核心对象、生命周期、异常路径。",
+      "id": 2,
+      "metadata": {
+        "archived_at": 1795710472.833007,
+        "archived_from": "pending",
+        "archived_goal": "对 /Users/mac/hive/core/framework 的 24 个 Python 包逐个做深度源码调研，产出 markdown 报告（总纲 + 每包一节，含核心类/对象、特性、生命周期、状态机、并发模型、异常与降级路径），先交 3 个包当 pilot 由用户验质量，再决定是否拆 colony 并行。"
+      },
+      "owner": null,
+      "status": "archived",
+      "subject": "Pilot 1：深挖 framework/runtime（最小包，验格式底线）",
+      "updated_at": 1795710472.833007
+    },
+    {
+      "active_form": "深挖 framework/tracker",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795710407.369817,
+      "description": "6 文件约 1368 行。含存储后端、并发写入、记录语义。",
+      "id": 3,
+      "metadata": {
+        "archived_at": 1795715141.2714381,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": "queen",
+      "status": "archived",
+      "subject": "Pilot 2：深挖 framework/tracker（DecisionTracker，中等包）",
+      "updated_at": 1795715141.2714381
+    },
+    {
+      "active_form": "深挖 framework/agent_loop",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795710407.369817,
+      "description": "LLM+工具主循环，含状态机、并发/中断、异常与降级。这是判断深度是否够的关键样本。",
+      "id": 4,
+      "metadata": {
+        "archived_at": 1795715141.27653,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": "queen",
+      "status": "archived",
+      "subject": "Pilot 3：深挖 framework/agent_loop（核心包，32 文件约 1.77 万行）",
+      "updated_at": 1795715141.27653
+    },
+    {
+      "active_form": "组装 pilot 报告待验收",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795710407.369817,
+      "description": "总纲 + 三节写进 md 文件，attach 给用户，明确问：深度够不够、是否拆 colony 并行跑剩下 21 个包。",
+      "id": 5,
+      "metadata": {
+        "archived_at": 1795715141.281495,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": "queen",
+      "status": "archived",
+      "subject": "组装 pilot 报告并请用户验收质量与后续方式",
+      "updated_at": 1795715141.281495
+    },
+    {
+      "active_form": "深挖 framework/utils 与 trackerdb",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795710469.5482628,
+      "description": "runtime 是空包（只有 tests，源码 0 行），换成 utils + trackerdb 这组小/基础包，验“小包也不写空”的底线。",
+      "id": 6,
+      "metadata": {
+        "archived_at": 1795715141.286577,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": null,
+      "status": "archived",
+      "subject": "Pilot 1：深挖 framework/utils 与 framework/trackerdb（小包）",
+      "updated_at": 1795715141.286577
+    },
+    {
+      "active_form": "深挖基础设施小包",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795710968.271499,
+      "description": "observability(432) / debugger(98) / schemas(1281) / global_db(902) / pipeline(787) / maintenance(1834) / testing(1677) / sentinel(2090)",
+      "id": 7,
+      "metadata": {
+        "archived_at": 1795715141.291695,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": "queen",
+      "status": "archived",
+      "subject": "批次A：基础设施层 8 包",
+      "updated_at": 1795715141.291695
+    },
+    {
+      "active_form": "深挖状态与持久化",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795710968.271499,
+      "description": "storage(2279) / skills(5004) / tasks(5672)",
+      "id": 8,
+      "metadata": {
+        "archived_at": 1795715141.296269,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": "queen",
+      "status": "archived",
+      "subject": "批次B：storage + skills + tasks",
+      "updated_at": 1795715141.296269
+    },
+    {
+      "active_form": "调研 llm 与 tools 两包",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795710968.271499,
+      "description": "llm(6146) / tools(7213)",
+      "id": 9,
+      "metadata": {
+        "archived_at": 1795715141.3014138,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": "queen",
+      "status": "archived",
+      "subject": "批次C：llm + tools",
+      "updated_at": 1795715141.3014138
+    },
+    {
+      "active_form": "调研 orchestrator 与 agents",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795710968.271499,
+      "description": "orchestrator(5751) / agents(7230)",
+      "id": 10,
+      "metadata": {
+        "archived_at": 1795715141.306767,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": "queen",
+      "status": "archived",
+      "subject": "批次D：orchestrator + agents",
+      "updated_at": 1795715141.306768
+    },
+    {
+      "active_form": "调研 host 与 loader",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795710968.271499,
+      "description": "host(13272) / loader(8878)",
+      "id": 11,
+      "metadata": {
+        "archived_at": 1795715141.3114529,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": "queen",
+      "status": "archived",
+      "subject": "批次E：host + loader",
+      "updated_at": 1795715141.3114529
+    },
+    {
+      "active_form": "深挖凭证包",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795710968.271499,
+      "description": "credentials(9473)，OAuth 与凭证表单",
+      "id": 12,
+      "metadata": {
+        "archived_at": 1795715141.31575,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": null,
+      "status": "archived",
+      "subject": "批次F：credentials",
+      "updated_at": 1795715141.31575
+    },
+    {
+      "active_form": "深挖 server 包",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795710968.271499,
+      "description": "server(34672 / 193 文件)，按路由族分区",
+      "id": 13,
+      "metadata": {
+        "archived_at": 1795715141.320652,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": null,
+      "status": "archived",
+      "subject": "批次G：server（最大包）",
+      "updated_at": 1795715141.320652
+    },
+    {
+      "active_form": "全文校对与交付",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795710968.271499,
+      "description": "回读全文，校对引用与结论；补依赖图；交付",
+      "id": 14,
+      "metadata": {
+        "archived_at": 1795715141.32514,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": "queen",
+      "status": "archived",
+      "subject": "收尾：全文校对 + attach 交付",
+      "updated_at": 1795715141.32514
+    },
+    {
+      "active_form": "复核报告各节深度与包体量的比例",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795712115.176836,
+      "description": "",
+      "id": 15,
+      "metadata": {
+        "archived_at": 1795715141.330466,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": null,
+      "status": "archived",
+      "subject": "复核报告现状，定位深度不足的大包（server/host/loader/credentials/agents/llm）",
+      "updated_at": 1795715141.330466
+    },
+    {
+      "active_form": "并行取数 server 42 个路由文件",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795712115.176836,
+      "description": "",
+      "id": 16,
+      "metadata": {
+        "archived_at": 1795715141.335527,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": null,
+      "status": "archived",
+      "subject": "并行取数：server 路由表、SSE、Session 状态机",
+      "updated_at": 1795715141.335528
+    },
+    {
+      "active_form": "并行取数 host 执行边界",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795712115.176836,
+      "description": "",
+      "id": 17,
+      "metadata": {
+        "archived_at": 1795715141.340466,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": null,
+      "status": "archived",
+      "subject": "并行取数：host 的 stream_runtime/event_bus/colony_runtime 细节",
+      "updated_at": 1795715141.340466
+    },
+    {
+      "active_form": "并行取数 loader 与 credentials",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795712115.176836,
+      "description": "",
+      "id": 18,
+      "metadata": {
+        "archived_at": 1795715141.3454778,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": null,
+      "status": "archived",
+      "subject": "并行取数：loader 的 tool_registry/agent_loader 与 credentials 的 25 文件分层",
+      "updated_at": 1795715141.3454778
+    },
+    {
+      "active_form": "并行取数 agents 与 llm",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795712115.176836,
+      "description": "",
+      "id": 19,
+      "metadata": {
+        "archived_at": 1795715141.350317,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": null,
+      "status": "archived",
+      "subject": "并行取数：agents 的 soul/reflection/recall/prompt 装配 与 llm 的 litellm 重试/密钥池",
+      "updated_at": 1795715141.350317
+    },
+    {
+      "active_form": "扩写报告章节",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795712115.176836,
+      "description": "",
+      "id": 20,
+      "metadata": {
+        "archived_at": 1795715141.355403,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": "queen",
+      "status": "archived",
+      "subject": "把新取到的事实写入报告，六个大包各加厚到与体量相称（≥2000 字）",
+      "updated_at": 1795715141.355403
+    },
+    {
+      "active_form": "校验并交付",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795712115.176836,
+      "description": "",
+      "id": 21,
+      "metadata": {
+        "archived_at": 1795715141.360457,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": null,
+      "status": "archived",
+      "subject": "校验：逐节字数、行号引用可回溯、repo 未被污染，然后 attach 报告",
+      "updated_at": 1795715141.360457
+    },
+    {
+      "active_form": "画架构图",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795714669.576436,
+      "description": "",
+      "id": 22,
+      "metadata": {
+        "archived_at": 1795715141.365563,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": null,
+      "status": "archived",
+      "subject": "画架构图：24 包五层分层 + 依赖走向 + 进程/端口边界",
+      "updated_at": 1795715141.3655639
+    },
+    {
+      "active_form": "画生命周期图",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795714669.576436,
+      "description": "",
+      "id": 23,
+      "metadata": {
+        "archived_at": 1795715141.370558,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": null,
+      "status": "archived",
+      "subject": "画生命周期图：agent_loop 主循环 + ParkReason 状态机 + Session/Worker/Task 状态",
+      "updated_at": 1795715141.370559
+    },
+    {
+      "active_form": "画交互序列图",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795714669.576436,
+      "description": "",
+      "id": 24,
+      "metadata": {
+        "archived_at": 1795715141.375347,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": "queen",
+      "status": "archived",
+      "subject": "画序列图：一条用户消息从 HTTP 到 SSE 回流的完整时序，含凭据刷新支线",
+      "updated_at": 1795715141.3753479
+    },
+    {
+      "active_form": "验证渲染并交付",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795714669.576436,
+      "description": "",
+      "id": 25,
+      "metadata": {
+        "archived_at": 1795715141.3806221,
+        "archived_from": "completed",
+        "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+      },
+      "owner": null,
+      "status": "archived",
+      "subject": "浏览器实开三张 HTML 核对排版无重叠，然后 attach",
+      "updated_at": 1795715141.3806322
+    },
+    {
+      "active_form": "导出三张图的自包含 SVG",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795715271.606006,
+      "description": "从 01/02/03 html 抽出内联 svg，补 font-family 与 xmlns，写成独立 .svg",
+      "id": 26,
+      "metadata": {},
+      "owner": "queen",
+      "status": "completed",
+      "subject": "导出三张图的自包含 SVG",
+      "updated_at": 1795715291.251979
+    },
+    {
+      "active_form": "重截 2x 高清整页 PNG",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795715271.606006,
+      "description": "device_scale_factor=2 重截整页，输出 3120 宽版本",
+      "id": 27,
+      "metadata": {},
+      "owner": "queen",
+      "status": "completed",
+      "subject": "重截 2x 高清整页 PNG",
+      "updated_at": 1795715340.237499
+    },
+    {
+      "active_form": "校验 SVG 与高清 PNG 并 attach",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795715271.606006,
+      "description": "核对尺寸、文件大小、无渲染塌陷，交付给用户",
+      "id": 28,
+      "metadata": {},
+      "owner": "queen",
+      "status": "completed",
+      "subject": "校验 SVG 与高清 PNG 并 attach",
+      "updated_at": 1795715432.545165
+    },
+    {
+      "active_form": "用 AST 抽取 Sentinel 通道契约",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795759457.912589,
+      "description": "Python ast 解析 sentinel 包，机器枚举通道常量、分发分支、listener 类、入站回调签名",
+      "id": 29,
+      "metadata": {},
+      "owner": "queen",
+      "status": "completed",
+      "subject": "用 AST 抽取 Sentinel 通道契约",
+      "updated_at": 1795759566.012943
+    },
+    {
+      "active_form": "用 AST 抽取 Python/Go 两侧通道硬编码点",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795759457.912589,
+      "description": "全仓扫描 _VALID_CHANNELS 类集合字面量与实例化点，确认改动面",
+      "id": 30,
+      "metadata": {},
+      "owner": null,
+      "status": "completed",
+      "subject": "扫描全仓通道硬编码点（Py+Go）",
+      "updated_at": 1795759685.407277
+    },
+    {
+      "active_form": "核飞书机器人能力与约束",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795759457.912589,
+      "description": "查开放平台文档与 SDK：出站发消息、事件订阅、长连接模式、thread 回复",
+      "id": 31,
+      "metadata": {},
+      "owner": "queen",
+      "status": "completed",
+      "subject": "核飞书机器人四项能力",
+      "updated_at": 1795759715.9929879
+    },
+    {
+      "active_form": "出契约对照矩阵并写报告",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795759457.912589,
+      "description": "逐项对齐 Sentinel 需求 vs 飞书能力，标出可行/不可行/需改造点",
+      "id": 32,
+      "metadata": {},
+      "owner": "queen",
+      "status": "completed",
+      "subject": "出契约对照矩阵并写报告",
+      "updated_at": 1795760022.658283
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # API read-matrix 91/91 coverage — evidence
 
+> **Update（2026-12-02）**：本页是 122/3 的 lane 快照；随后 `lane/health-sampled` 修复 health/resources 采样态，当前为 **122/122 PASS、2 条登记缺口**（queen/colony `csv_sql`），以 `go_hive/API_PARITY_REPORT.md` 为准。
+
 - Lane: `lane/api-coverage-91` (product baseline `f6429aca0`)
 - Date: 2026-12-02
 - Scope: `go_hive/scripts/api_parity.py` + this evidence package. No product

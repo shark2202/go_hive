@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 76775,
+  "runtime_ms": 482,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "done\n     134 cov/agent_loop.txt\n      86 cov/agents.txt\n     265 cov/credentials.txt\n     247 cov/host.txt\n      52 cov/llm.txt\n      82 cov/loader.txt\n      16 cov/maintenance.txt\n     118 cov/orchestrator.txt\n      61 cov/sentinel.txt\n     297 cov/server.txt\n      60 cov/storage.txt\n      89 cov/tasks.txt\n      29 cov/tools.txt\n    1536 total\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

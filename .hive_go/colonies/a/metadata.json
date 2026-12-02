@@ -1,0 +1,15 @@
+{
+  "colony_id": "a",
+  "created_at": 1795832913.278229,
+  "name": "a",
+  "queen_name": "queen_custom_72601",
+  "queen_session_id": "session_20261128_102833_e86bdee0",
+  "source_session_id": "session_20261128_004020_f784f34c",
+  "updated_at": "2026-11-28T02:28:33.278229+00:00",
+  "workers": {
+    "worker": {
+      "spawned_at": "2026-11-28T02:28:33.278229+00:00",
+      "task": "Work on tasks for colony a"
+    }
+  }
+}

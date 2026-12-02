@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 90862,
+  "runtime_ms": 27,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "########## internal/hivehome ##########\nhome.go:13:const EnvHome = \"HIVE_HOME\"\nhome.go:15:type Home struct {\nhome.go:19:func Resolve() (Home, error) {\nhome.go:75:func ResolveAt(root string) (Home, error) {\nhome.go:86:func DefaultRoot() (string, error) {\nhome.go:94:func Platform() string {\nhome.go:170:type Colony struct {\nhome.go:189:func ColonyFromDict(data map[string]any) (Colony, bool) {\n\n########## internal/toolgolden ##########\ncanonical.go:24:type Envelope struct {\ncanonical.go:43:type Options struct {\ncanonical.go:89:func DefaultOptions() Options { return Options{} }\ncanonical.go:98:func Canonicalize(content string, opts Options) Envelope {\ncanonical.go:132:func FromGoldenPayload(isError bool, form string, payload string, trailer string, reminder bool) Envelope {\ngolden.go:12:type Scenario struct {\ngolden.go:49:func LoadScenarios(path string) (map[string]Scenario, error) {\ngolden.go:80:func LoadFixtures(path string) (map[string]string, error) {\ngolden.go:95:func WriteFixtures(dir string, fixtures map[string]string) error {\n\n########## internal/sessionreport ##########\nsession_report.go:30:var Severities = []string{\"low\", \"medium\", \"high\", \"critical\"}\nsession_report.go:59:type BundleStats struct {\nsession_report.go:69:type UserReportMarker struct {\nsession_report.go:98:func ScrubCredentials(text string) string {\nsession_report.go:108:func SeverityValid(severity string) bool {\nsession_report.go:117:func NowISO() string {\nsession_report.go:121:func WriteUserReportMarker(sessionDir, description, severity string) (UserReportMarker, error) {\nsession_report.go:146:func BuildSessionReportBundle(sessionDir, sessionID, description, severity string, marker *UserReportMarker) ([]byte, BundleStats, error) {\nsession_report.go:251:func Sha256Hex(data []byte) string {\n\n########## internal/server/uiembed ##########\nuiembed.go:13:func Assets() (fs.FS, bool) {\n\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #2 updated. Fields changed: status. Next pending: #3 — \"实跑一遍验证脚本输出\". Mark it in_progress before starting.",
+  "session_id": "session_20261128_102833_e86bdee0",
+  "success": true,
+  "task": {
+    "active_form": "建去重账本与抓取脚本",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795832987.897814,
+    "description": "写 collector 脚本：多源抓取、按链接去重、输出 new_items.json；账本 seen.json 存 colony 目录",
+    "id": 2,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "建去重账本与抓取脚本",
+    "updated_at": 1795833100.024388
+  },
+  "task_id": 2
+}

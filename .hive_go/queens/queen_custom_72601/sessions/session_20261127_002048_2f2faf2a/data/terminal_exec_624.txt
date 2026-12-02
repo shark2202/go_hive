@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 74865,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== notifier.go 通道常量/Send/TokenProvider ===\n27:\tChannelTelegram = \"telegram\"\n28:\tChannelSlack    = \"slack\"\n32:\tChannelHive = \"hive\"\n59:// ChannelTokenProvider reports which inbound channels are configured.\n60:type ChannelTokenProvider interface {\n154:func (n *HTTPNotifier) Send(ctx context.Context, channel string, target map[string]any, text string, threadRef map[string]any, meta map[string]any) NotifierResult {\n156:\tcase ChannelTelegram:\n158:\tcase ChannelSlack:\n160:\tcase ChannelHive:\n\n=== manager.go 关键位点 ===\n241:func (m *Manager) RefreshListeners() {\n252:\tm.ensureListener(\"telegram\", provider.TelegramToken() != \"\", factory)\n253:\tm.ensureListener(\"slack\", provider.SlackAppToken() != \"\", factory)\n255:\tm.ensureListener(\"hive\", provider.HiveConnected(), factory)\n579:func (m *Manager) ThreadRefFor(channel string, thread map[string]any) map[string]any {\n594:func (m *Manager) ReplyAnchor(channel, messageID string) map[string]any {\n779:func DefaultListenerFactory(name string, manager *Manager) Listener {\n\n=== Go 合法通道集合 ===\n../server/routes_sentinel.go:27:\t\"telegram\": true,\n../server/routes_sentinel.go:157:\t\t\"telegram\": map[string]any{\"configured\": telegram != \"\"},\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

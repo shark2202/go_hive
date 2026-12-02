@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 65940,
+  "runtime_ms": 15,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "3:package release_test\n22:// Parity-exempt: release.sh packaging guard; the Python tree has no release\n24:func TestReleaseScriptBuildsAndShipsCredCLI(t *testing.T) {\n25:\tscript := readPackagingFile(t, \"scripts/release.sh\")\n28:\t\t\tt.Fatalf(\"scripts/release.sh lost %q; every archive must build and ship hive and hive-cred\", want)\n33:// Parity-exempt: install.sh packaging guard; a release without hive-cred must\n35:func TestInstallScriptInstallsCredCLI(t *testing.T) {\n36:\tscript := readPackagingFile(t, \"install.sh\")\n39:\t\t\tt.Fatalf(\"install.sh lost %q; it must install hive-cred or fail loudly\", want)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

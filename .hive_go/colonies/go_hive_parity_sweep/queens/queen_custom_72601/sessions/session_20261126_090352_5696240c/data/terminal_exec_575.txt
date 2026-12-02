@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 12528,
+  "runtime_ms": 199,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 类目包内的 provider 文件 ===\nsocial       common doc kit pushover reddit register twilio twitter youtube \ncollab       asana atlassian_asana common confluence doc jira kit linear_common linear_issues linear_projects linear_queries linear_resources linear notion_common notion_databases notion_pages notion register shared \ndevops       common doc dockerhub gitlab kit register s3 vercel \nenrichment   apify apollo common doc exa kit lusha register serpapi \ngworkspace   calendar common doc gmail google_docs google_sheets google_workspace_calendar google_workspace_docs google_workspace_gmail google_workspace_sheets google_workspace kit shared \nwebintel     common doc google_maps kit news register similarweb \ninfra        common doc kafka kit n8n pagerduty prometheus register terraform tines \ncommerce     common doc finance_commerce kit plaid quickbooks razorpay shared shopify \nschedchat    brevo calcom calendly common discord doc kit mattermost register \n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

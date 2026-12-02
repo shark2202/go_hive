@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 71218,
+  "runtime_ms": 35,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "keys: ['c12', 'dimensions', 'gaps', 'go_only', 'inputs', 'method', 'module_notes', 'pairs', 'schema_version', 'summary']\nc12: dict[4]\ndimensions: dict[24]\ngaps: list[11]\ngo_only: list[7]\ninputs: dict[4]\nmethod: 静态包扫描 + 行为登记册锚点归属 + 外观维度状态；包级判定不等于逐行等价\nmodule_notes: list[10]\npairs: list[25]\nschema_version: 1\nsummary: dict[19]\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

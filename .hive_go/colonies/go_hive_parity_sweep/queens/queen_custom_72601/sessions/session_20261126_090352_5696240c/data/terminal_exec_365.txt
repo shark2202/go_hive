@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 96399,
+  "runtime_ms": 25,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Go credentials 包文件 ===\nadapter_env_test.go\nadapter.go\naden_client_test.go\naden_client.go\naden_presync_test.go\naden_presync.go\naden_sync_test.go\naden_sync.go\nagent_nodes.go\nagent_validation.go\nbootstrap_test.go\nbootstrap.go\ncatalog.go\nenvsync_test.go\nenvsync.go\nfernet_test.go\nfernet.go\nhealth_check_test.go\nhealth_check.go\nkeys.go\n--- Parity 注解指向哪 ===\nParity: core/framework/agents/queen/queen_tools_defaults.py\nParity: core/framework/credentials/aden/client.py\nParity: core/framework/credentials/aden/provider.py\nParity: core/framework/credentials/aden/storage.py\nParity: core/framework/credentials/aden/tests/test_aden_sync.py\nParity: core/framework/credentials/local/registry.py\nParity: core/framework/credentials/oauth2/base_provider.py\nParity: core/framework/credentials/oauth2/hubspot_provider.py\nParity: core/framework/credentials/oauth2/lifecycle.py\nParity: core/framework/credentials/oauth2/zoho_provider.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

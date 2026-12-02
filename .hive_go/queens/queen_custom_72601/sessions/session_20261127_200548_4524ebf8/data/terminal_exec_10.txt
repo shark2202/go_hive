@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 54291,
+  "runtime_ms": 55,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/tools/builtin/ast_analyze.go:3:// Native repository AST analysis adapter. The core lives in internal/astanalyze;\ninternal/tools/builtin/ast_analyze.go:13:\t\"github.com/shark2202/go_hive/go-hive/internal/astanalyze\"\ninternal/tools/builtin/ast_analyze.go:19:\tToolAstAnalyze = \"ast_analyze\"\ninternal/tools/builtin/ast_analyze.go:26:// AstAnalyzeToolbox executes ast_analyze for one workspace root.\ninternal/tools/builtin/ast_analyze.go:30:\tcfg  astanalyze.Config\ninternal/tools/builtin/ast_analyze.go:34:// <HIVE_HOME>/ast_analyze.json (default enabled).\ninternal/tools/builtin/ast_analyze.go:36:\treturn astanalyze.LoadConfig(home).Enabled\ninternal/tools/builtin/ast_analyze.go:41:\treturn &AstAnalyzeToolbox{root: root, home: home, cfg: astanalyze.LoadConfig(home)}\ninternal/tools/builtin/ast_analyze.go:109:// Execute runs one ast_analyze call.\ninternal/tools/builtin/ast_analyze.go:112:\t\treturn Result{Content: \"Error: ast_analyze is disabled by configuration\", IsError: true}, nil\ninternal/tools/builtin/ast_analyze.go:118:\treport, err := astanalyze.Analyze(ctx, t.cfg, t.root, req)\ninternal/tools/builtin/ast_analyze.go:120:\t\tvar typed *astanalyze.Error\ninternal/tools/builtin/ast_analyze.go:137:\t\t\tpath, err = astanalyze.ResolvePath(t.root, req.WriteTo, true)\ninternal/tools/builtin/ast_analyze.go:139:\t\t\tpath, err = astanalyze.SpillReport(t.root, req.Format, []byte(text))\ninternal/tools/builtin/ast_analyze.go:144:\t\tif err := astanalyze.WriteReport(path, []byte(text)); err != nil {\ninternal/tools/builtin/ast_analyze.go:154:func parseAstAnalyzeRequest(input map[string]any) (astanalyze.Request, error) {\ninternal/tools/builtin/ast_analyze.go:155:\treq := astanalyze.Request{}\ninternal/tools/builtin/ast_analyze.go:230:func applyDetail(report *astanalyze.Report, detail string) {\ninternal/tools/builtin/ast_analyze.go:243:func renderAstAnalyze(report astanalyze.Report, format string) string {\ninternal/tools/builtin/ast_analyze.go:254:func renderAstAnalyzeMetadata(report astanalyze.Report) string {\ninternal/tools/builtin/ast_analyze.go:279:func renderAstAnalyzeMarkdown(report astanalyze.Report) string {\ninternal/cli/session_tools_ast_analyze.go:5:// ast_analyze is Go-only and read-only. The catalogue owns one adapter per\ninternal/cli/session_tools_ast_analyze.go:8:// absolute and must stay inside it. Configuration is $HIVE_HOME/ast_analyze.json\ninternal/cli/session_tools_ast_analyze.go:17:// registerAstAnalyzeTools appends ast_analyze when the family is enabled.\ninternal/cli/session_tools_ast_analyze.go:29:// executeAstAnalyzeTool routes one ast_analyze call. handled is false for every\ninternal/cli/session_tools.go:67:\t// (internal/astanalyze). WithRoot re-roots it per worker.\ninternal/cli/session_tools.go:293:\t// Repository AST analysis (internal/astanalyze). Read-only and lazy-tier.\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

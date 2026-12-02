@@ -1,0 +1,28 @@
+{
+  "already_loaded": [],
+  "loaded": [
+    "tracker_sql",
+    "tracker_query",
+    "tracker_upsert",
+    "tracker_register_writable"
+  ],
+  "note": "Loaded. These tools are callable from your next step and stay loaded for the rest of this session.",
+  "tools": [
+    {
+      "description": "Run raw SQL against this colony's tracker.db. The tracker is your queen-owned domain model — design the table(s) that describe progress toward the goal, then v…",
+      "name": "tracker_sql"
+    },
+    {
+      "description": "Read rows from the colony's tracker.db. SELECT-only — DDL, INSERT, UPDATE, and DELETE are rejected (use tracker_upsert for writes).",
+      "name": "tracker_query"
+    },
+    {
+      "description": "Write a row to a tracker table the queen has registered for worker writes. This is your channel for reporting findings — prefer it over embedding structured da…",
+      "name": "tracker_upsert"
+    },
+    {
+      "description": "Whitelist a tracker table for worker writes. Workers cannot call tracker_upsert against an unregistered table — without registration the table is invisible to…",
+      "name": "tracker_register_writable"
+    }
+  ]
+}

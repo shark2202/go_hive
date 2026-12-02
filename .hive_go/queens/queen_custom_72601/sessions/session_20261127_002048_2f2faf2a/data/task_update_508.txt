@@ -1,0 +1,26 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #1 updated. Fields changed: status.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "盘点 24 个包结构与符号",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795710407.369817,
+    "description": "列出每包文件数/行数/入口模块，用 rg 抽取 class / def / async def 骨架，形成总纲的包清单表与分层视图。",
+    "id": 1,
+    "metadata": {
+      "archived_at": 1795715141.266512,
+      "archived_from": "completed",
+      "archived_goal": "为已交付的 hive framework 调研报告补三张图：包级架构图、生命周期/状态机图、一次运行的交互序列图。"
+    },
+    "owner": null,
+    "status": "archived",
+    "subject": "盘点 24 个包的文件结构与符号清单，落总纲骨架",
+    "updated_at": 1795715141.266512
+  },
+  "task_id": 1
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42612,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "// ResolveQueenPhase is the boot cascade from prepare_queen_session: an explicit\n// initial_phase wins, then the persisted meta.json answer, then the physical\n// bindings, then independent.\nfunc ResolveQueenPhase(initial *string, persisted string, colonyBound bool) string {\n\tif initial != nil {\n\t\tif phase := normalizeQueenPhaseName(strings.TrimSpace(*initial)); ValidQueenPhase(phase) {\n\t\t\treturn phase\n\t\t}\n\t}\n\tif phase := normalizeQueenPhaseName(strings.TrimSpace(persisted)); ValidQueenPhase(phase) {\n\t\treturn phase\n\t}\n\tif colonyBound {\n\t\treturn QueenPhaseColony\n\t}\n\treturn QueenPhaseIndependent\n}\n\n// AttachSessionPhaseState resolves a session's phase, stamps it into\n// meta.json and attaches the state to the session. It is the create/resume\n// entry point: sessionDir is the session's on-disk root.\nfunc AttachSessionPhaseState(session *Session, initial *string, sessionDir string) *QueenPhaseState {\n\tif session == nil {\n\t\treturn nil\n\t}\n\troot := strings.TrimSpace(sessionDir)\n\tmetaPath := \"\"\n\tif root != \"\" {\n\t\tmetaPath = filepath.Join(root, \"meta.json\")\n\t}\n\tcolonyBound := session.ColonyID != \"\" || session.WorkerPath != \"\" || session.Colony != nil\n\tphase := ResolveQueenPhase(initial, ReadSessionPhase(root), colonyBound)\n\tstate := NewQueenPhaseState(phase, sessionQueenPhaseID(session), nil, metaPath, session.EventBus)\n\tif err := state.PersistPhase(); err != nil {\n\t\t// Persistence is best effort upstream (_persist_meta swallows OSError):\n\t\t// a read-only session tree must not fail the create.\n\t\tlog.Printf(\"session %s: phase persistence unavailable: %v\", session.ID, err)\n\t}\n\tsession.PhaseState = state\n\treturn state\n}\n\n// ApplyQueenPhase moves an existing session to phase and persists it. False\n// means the session has no phase state to move (a cold record or a test stub).\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

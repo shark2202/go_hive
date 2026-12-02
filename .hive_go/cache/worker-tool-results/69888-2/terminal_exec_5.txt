@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 90279,
+  "runtime_ms": 30,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total 1216\n-rw-r--r--@  1 mac  staff     994 Nov 13 11:38 __init__.py\ndrwxr-xr-x@ 19 mac  staff     608 Nov 23 08:53 __pycache__\ndrwxr-xr-x@ 22 mac  staff     704 Nov 22 20:48 .\ndrwxr-xr-x@ 34 mac  staff    1088 Nov 22 08:17 ..\n-rw-r--r--@  1 mac  staff    4514 Nov 13 11:38 active_workers_reminder.py\n-rw-r--r--@  1 mac  staff  373250 Nov 22 08:17 agent_loop.py\n-rw-r--r--@  1 mac  staff    6949 Nov 13 11:38 colony_parallel_nudge.py\n-rw-r--r--@  1 mac  staff    4176 Nov 13 11:38 colony_worker_snapshot_reminder.py\n-rw-r--r--@  1 mac  staff   81065 Nov 22 20:48 conversation.py\n-rw-r--r--@  1 mac  staff   22477 Nov 13 11:38 idle_nudge.py\ndrwxr-xr-x@ 16 mac  staff     512 Nov 19 10:50 internals\n-rw-r--r--@  1 mac  staff    6802 Nov 22 08:17 memory_reminders.py\n-rw-r--r--@  1 mac  staff    2446 Nov 13 11:38 past_conversations_reminder.py\n-rw-r--r--@  1 mac  staff    9117 Nov 13 11:38 prompting.py\n-rw-r--r--@  1 mac  staff   24036 Nov 13 11:38 reminders.py\n-rw-r--r--@  1 mac  staff    3258 Nov 13 11:38 stream_stall.py\ndrwxr-xr-x@  4 mac  staff     128 Nov 13 11:38 tests\n-rw-r--r--@  1 mac  staff    8562 Nov 13 11:38 tool_skill_reminders.py\n-rw-r--r--@  1 mac  staff   13303 Nov 13 11:38 tracker_snapshot_reminder.py\n-rw-r--r--@  1 mac  staff    1262 Nov 13 11:38 turn_context_reminder.py\n-rw-r--r--@  1 mac  staff   16439 Nov 22 08:17 types.py\n-rw-r--r--@  1 mac  staff     683 Nov 13 11:38 visible_error.py\n---FILES---\n./__init__.py\n./active_workers_reminder.py\n./agent_loop.py\n./colony_parallel_nudge.py\n./colony_worker_snapshot_reminder.py\n./conversation.py\n./idle_nudge.py\n./internals/__init__.py\n./internals/compaction.py\n./internals/credential_tool.py\n./internals/cursor_persistence.py\n./internals/event_publishing.py\n./internals/judge_pipeline.py\n./internals/sentinel_tool.py\n./internals/stall_detector.py\n./internals/synthetic_tools.py\n./internals/tool_input_coercer.py\n./internals/tool_result_handler.py\n./internals/types.py\n./internals/vision_fallback.py\n./memory_reminders.py\n./past_conversations_reminder.py\n./prompting.py\n./reminders.py\n./stream_stall.py\n./tests/__init__.py\n./tests/test_reminder_energize.py\n./tool_skill_reminders.py\n./tracker_snapshot_reminder.py\n./turn_context_reminder.py\n./types.py\n./visible_error.py\n---LINES---\n     119 ./active_workers_reminder.py\n     107 ./colony_worker_snapshot_reminder.py\n      31 ./turn_context_reminder.py\n     312 ./tracker_snapshot_reminder.py\n   17690 total\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

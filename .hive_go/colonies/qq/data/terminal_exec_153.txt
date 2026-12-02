@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 24694,
+  "runtime_ms": 24,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "func (r *Runner) attachPreloadedChatRuntime(record *hiveserver.Session, manager *hiveserver.SessionManager, home hivehome.Home, model, sessionDir string) {\n\tif record == nil || record.Colony == nil {\n\t\treturn\n\t}\n\tprovider, err := queenAwareChatProvider(home, model, record.QueenName)\n\tif err != nil {\n\t\tfmt.Fprintf(r.Stdout, \"Warning: chat runtime unavailable for %s: %v\\n\", record.ID, err)\n\t\treturn\n\t}\n\tif sessionDir == \"\" {\n\t\tsessionDir = chatSessionDir(home, chatSessionQueenScope(record.QueenName), record.ID)\n\t}\n\t// A resumed channel session keeps its channel (upstream create_queen\n\t// restores session.channel from meta.json).\n\trecord.SetChannel(hiveserver.ReadSessionChannel(sessionDir))\n\ttoolbox := builtin.New(\"\")\n\ttools := newSessionToolCatalogue(sessionDir, toolbox, home)\n\t// Same live registry handle a created session carries, so the diagnosis\n\t// endpoints and the Tool Library see this session's MCP bookkeeping.\n\trecord.QueenToolRegistry = tools.Registry()\n\tskillsCatalog := liveSkillsCatalog(record, home, chatSessionQueenScope(record.QueenName))\n\t// A preloaded colony session is still a queen chat session: it gets the\n\t// same queen-mail and session-bound lifecycle tools a created one does.\n\t// A session whose queen was not picked yet registers them and is refused\n\t// when it writes.\n\tonTurnStart := enableQueenSessionTools(tools, manager, record.ID, record, home)\n\t// A preloaded colony session is a colony-phase queen: task_create exposes\n\t// the new_colony pivot field, whose dispatch is intercepted in the loop.\n\tenableColonyTaskPivot(tools)\n\t// Same flat lazy split a created session gets (24 always-on + deferred),\n\t// with the same searchable-manifest filter.\n\talwaysOnTools, deferredTools := tools.LazySurfaceDeps()\n\tmanifestNames, manifestFiltered := tools.SearchableManifestNames(chatSessionQueenScope(record.QueenName))\n\t// One registry executor carries both liveness handles (probe / kill) for\n\t// the shared MCP pool.\n\t//\n\t// Parity: framework/loader/tool_registry.py (executor.probe_for_tool /\n\t// executor.kill_for_tool)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

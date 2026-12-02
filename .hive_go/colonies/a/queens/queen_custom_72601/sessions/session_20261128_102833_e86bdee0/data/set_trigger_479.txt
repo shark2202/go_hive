@@ -1,0 +1,8 @@
+{
+  "status": "activated",
+  "trigger_config": {
+    "cron": "0 12 * * *"
+  },
+  "trigger_id": "ai_agent_daily_report",
+  "trigger_type": "timer"
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 49059,
+  "runtime_ms": 4,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "#!/usr/bin/env python3\n# -*- coding: utf-8 -*-\n\"\"\"去重账本。只做记账，不抓任何网页。\n\n输入: 一个 JSON 数组文件, 元素形如 {\"title\": \"...\", \"link\": \"...\", \"source\": \"...\"}\n输出: 只打印本次真正新增(账本里没有过)的条目, 以 JSON 数组形式; 同时把它们记进账本。\n\n用法:\n  python3 ledger.py --in /tmp/cand.json          # 过滤并记账\n  python3 ledger.py --in /tmp/cand.json --dry   # 只过滤, 不记账\n  python3 ledger.py --stat                      # 看账本规模\n  python3 ledger.py --reset                     # 清空账本\n\n去重键: 标题归一化(去空白/标点/大小写)后的 sha1 前 16 位。\n标题相同即视为同一条, 不依赖链接, 因为不少源的列表页拿不到文章链接。\n\"\"\"\nimport json, os, re, sys, hashlib, unicodedata\nfrom datetime import datetime, timezone, timedelta\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nLEDGER = os.path.join(HERE, \"ledger.json\")\nKEEP_DAYS = 60\n\n\ndef norm_title(t):\n    t = unicodedata.normalize(\"NFKC\", t or \"\").lower()\n    t = re.sub(r\"[\\s\\u3000]+\", \"\", t)\n    t = re.sub(r\"[^\\w\\u4e00-\\u9fff]+\", \"\", t)\n    return t\n\n\ndef key_of(title):\n    return hashlib.sha1(norm_title(title).encode(\"utf-8\")).hexdigest()[:16]\n\n\ndef load():\n    if not os.path.exists(LEDGER):\n        return {}\n    try:\n        with open(LEDGER, \"r\", encoding=\"utf-8\") as f:\n            return json.load(f)\n    except Exception:\n        return {}\n\n\ndef save(d):\n    now = datetime.now(timezone.utc)\n    horizon = (now - timedelta(days=KEEP_DAYS)).isoformat()\n    d = {k: v for k, v in d.items() if v.get(\"first_seen\", \"\") >= horizon}\n    tmp = LEDGER + \".tmp\"\n    with open(tmp, \"w\", encoding=\"utf-8\") as f:\n        json.dump(d, f, ensure_ascii=False, indent=0)\n    os.replace(tmp, LEDGER)\n\n\ndef main():\n    args = sys.argv[1:]\n    if \"--stat\" in args:\n        d = load()\n        print(\"ledger entries: %d\" % len(d))\n        return\n    if \"--reset\" in args:\n        save({})\n        print(\"ledger reset\")\n        return\n    path = None\n    if \"--in\" in args:\n        path = args[args.index(\"--in\") + 1]\n    elif args and not args[0].startswith(\"-\"):\n        path = args[0]\n    if not path:\n        print(\"usage: ledger.py --in candidates.json [--dry]\", file=sys.stderr)\n        sys.exit(2)\n\n    with open(path, \"r\", encoding=\"utf-8\") as f:\n        cands = json.load(f)\n    if not isinstance(cands, list):\n        print(\"input must be a JSON array\", file=sys.stderr)\n        sys.exit(2)\n\n    dry = \"--dry\" in args\n    ledger = load()\n    now = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")\n    new = []\n    for c in cands:\n        title = (c.get(\"title\") or \"\").strip()\n        if not title:\n            continue\n        k = key_of(title)\n        if k in ledger:\n            continue\n        entry = {\"title\": title,\n                 \"link\": (c.get(\"link\") or \"\").strip(),\n                 \"source\": (c.get(\"source\") or \"\").strip(),\n                 \"first_seen\": now}\n        new.append(entry)\n        if not dry:\n            ledger[k] = entry\n    if not dry:\n        save(ledger)\n    print(json.dumps({\"count\": len(new), \"items\": new}, ensure_ascii=False, indent=1))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

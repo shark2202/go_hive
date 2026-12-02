@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 39539,
+  "runtime_ms": 60,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== py_refs 指向 framework/testing 的 Go 注解 ===\n./internal/llmjudge/judge.go:3:// Parity: framework/testing/llm_judge.py::LLMJudge\n./internal/llmjudge/judge.go:37:// Parity: framework/testing/llm_judge.py::LLMJudge.__init__\n./internal/llmjudge/judge.go:44:// Parity: framework/testing/llm_judge.py::LLMJudge._get_client\n./internal/llmjudge/judge.go:65:// Parity: framework/testing/llm_judge.py::LLMJudge._get_fallback_provider\n./internal/llmjudge/judge.go:110:// Parity: framework/testing/llm_judge.py::LLMJudge.evaluate\n./internal/llmjudge/judge.go:159:// Parity: framework/testing/llm_judge.py::LLMJudge._parse_json_result\n./internal/llmjudge/prompt_parity_golden_test.go:32:// Parity: core/framework/testing/llm_judge.py::LLMJudge.evaluate\n./internal/llmjudge/prompt_parity_golden_test.go:51:// Parity: core/framework/testing/llm_judge.py::LLMJudge.evaluate\n./internal/agentloop/llm_judge.go:21:// Parity: framework/testing/llm_judge.py::LLMJudge.evaluate\n./internal/agentloop/llm_judge.go:66:// Parity: framework/testing/llm_judge.py::LLMJudge.evaluate\n\n=== testing 相关 Go 包 ===\ninternal/envcontract\ninternal/quality\ninternal/toolgolden\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

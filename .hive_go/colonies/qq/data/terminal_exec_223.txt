@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 68050,
+  "runtime_ms": 10,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/queen/static_prompt.go:57:\t\tqueenRoleColony +\ninternal/queen/prompt_sections.go:67:const queenRoleColony = \"You are in COLONY mode. The scope is settled by construction — this colony exists for the work the user kicked it off for. You now run that work mostly by delegation, with direct action only for small fixes, setup, validation, or blockers.\\n\" +\n--- 定义 ---\ninternal/queen/prompt_sections.go:67:const queenRoleColony = \"You are in COLONY mode. The scope is settled by construction — this colony exists for the work the user kicked it off for. You now run that work mostly by delegation, with direct action only for small fixes, setup, validation, or blockers.\\n\" +\ninternal/queen/prompt_sections.go-68-\t\"\\n\" +\ninternal/queen/prompt_sections.go-69-\t\"Your colony has its own directory and a pre-provisioned ``tracker.db`` SQLite database inside it. The tracker tools (``tracker_sql``, ``tracker_query``, ``tracker_upsert``, ``tracker_register_writable``) operate against that database automatically via the colony binding. \\\"Create the tracker table\\\" means run ``CREATE TABLE`` inside that existing DB; it does NOT mean provisioning storage.\\n\" +\ninternal/queen/prompt_sections.go-70-\t\"\"\ninternal/queen/prompt_sections.go-71-\ninternal/queen/prompt_sections.go-72-// COLONY tool docs. Parity: nodes/__init__.py::_queen_tools_colony\ninternal/queen/prompt_sections.go-73-const queenToolsColony = \"\\n\" +\ninternal/queen/prompt_sections.go-74-\t\"# Tools (COLONY mode)\\n\" +\ninternal/queen/prompt_sections.go-75-\t\"\\n\" +\ninternal/queen/prompt_sections.go-76-\t\"Tool schemas carry syntax — read them before invoking. The canonical use sequence for fan-out work is the Delegation loop below. ``set_trigger`` / ``list_triggers`` / ``remove_trigger`` are for recurring runs of THIS colony only — not one-shot follow-ups.\\n\" +\ninternal/queen/prompt_sections.go-77-\t\"\\n\" +\ninternal/queen/prompt_sections.go-78-\t\"## Credentials (hive-cred CLI) — run via terminal_exec\\n\" +\ninternal/queen/prompt_sections.go-79-\t\"\\n\" +\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

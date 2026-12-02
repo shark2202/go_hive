@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 66377,
+  "runtime_ms": 12,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "streamtoken_refresh.py\n---\n     419 core/framework/server/streamtoken_refresh.py\n---\n96:def decode_jwt_exp(token: str) -> int | None:\n121:def compute_sleep_seconds(\n153:async def post_refresh(\n194:def _read_current_token(store: Any) -> str | None:\n211:def _save_token(store: Any, token: str) -> bool:\n226:async def _refresh_loop(\n310:async def _sleep_with_force(\n351:async def try_refresh_now() -> str | None:\n401:async def start_streamtoken_refresh(app: Any) -> None:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,415 @@
+{
+  "context": [
+    {
+      "line": 171,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tl.bumpBy(\"judge_\"+strings.ToLower(string(verdict.Action)), 1)"
+    },
+    {
+      "line": 172,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tl.emitJudgeVerdict(agentCtx, verdict, iteration)"
+    },
+    {
+      "line": 173,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tif l.OnJudgeVerdict != nil {"
+    },
+    {
+      "line": 174,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t\tl.OnJudgeVerdict(verdict, iteration)"
+    },
+    {
+      "line": 175,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t}"
+    },
+    {
+      "line": 176,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\treturn verdict, nil"
+    },
+    {
+      "line": 177,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t}"
+    },
+    {
+      "line": 178,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\trequest := JudgeRequest{"
+    },
+    {
+      "line": 179,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tAgentSpec:           agentCtx.AgentSpec,"
+    },
+    {
+      "line": 180,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tCriteria:            successCriteria(agentCtx.AgentSpec),"
+    },
+    {
+      "line": 181,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tAssistantText:       completion,"
+    },
+    {
+      "line": 182,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tToolResults:         append([]ToolCallRecord(nil), records...),"
+    },
+    {
+      "line": 183,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tConversationSummary: conv.ExportSummary(),"
+    },
+    {
+      "line": 184,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tIteration:           iteration,"
+    },
+    {
+      "line": 185,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tOutputAccumulator:   accumulator,"
+    },
+    {
+      "line": 186,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tOutputKeys:          append([]string(nil), agentCtx.AgentSpec.OutputKeys...),"
+    },
+    {
+      "line": 187,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tNullableKeys:        append([]string(nil), agentCtx.AgentSpec.NullableOutputKeys...),"
+    },
+    {
+      "line": 188,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tMissingOutputKeys:   append([]string(nil), missing...),"
+    },
+    {
+      "line": 189,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t}"
+    },
+    {
+      "line": 190,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\tverdict, err := l.evaluateJudgeWithRetry(ctx, request)"
+    },
+    {
+      "line": 191,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\tif err != nil {"
+    },
+    {
+      "line": 192,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\treturn JudgeVerdict{}, err"
+    },
+    {
+      "line": 193,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t}"
+    },
+    {
+      "line": 194,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\tl.bumpBy(\"judge_\"+strings.ToLower(string(verdict.Action)), 1)"
+    },
+    {
+      "line": 195,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\tl.emitJudgeVerdict(agentCtx, verdict, iteration)"
+    },
+    {
+      "line": 196,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\tif l.OnJudgeVerdict != nil {"
+    },
+    {
+      "line": 197,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tl.OnJudgeVerdict(verdict, iteration)"
+    },
+    {
+      "line": 198,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t}"
+    },
+    {
+      "line": 199,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\treturn verdict, nil"
+    },
+    {
+      "line": 200,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "}"
+    },
+    {
+      "line": 201,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": ""
+    },
+    {
+      "line": 202,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "// implicitOutputKeyVerdict is upstream judge_pipeline Level 2's local"
+    },
+    {
+      "line": 203,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "// output-key gate. It reports ok=false when the spec declares no output keys or"
+    },
+    {
+      "line": 204,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "// when the keys are satisfied and a configured criteria judge should run next."
+    },
+    {
+      "line": 205,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "//"
+    },
+    {
+      "line": 206,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "// Order matters and follows upstream exactly:"
+    },
+    {
+      "line": 207,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "//  1. tool results in this turn -> silent RETRY (keep working);"
+    },
+    {
+      "line": 208,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "//  2. missing required keys -> RETRY with the \"Task incomplete\" feedback;"
+    },
+    {
+      "line": 209,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "//  3. every key nullable and none set -> RETRY with the set_output hint;"
+    },
+    {
+      "line": 210,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "//  4. otherwise ACCEPT when no criteria judge is armed."
+    },
+    {
+      "line": 212,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\tif len(spec.OutputKeys) == 0 {"
+    },
+    {
+      "line": 213,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\treturn JudgeVerdict{}, false"
+    },
+    {
+      "line": 214,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t}"
+    },
+    {
+      "line": 215,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\tif len(records) > 0 {"
+    },
+    {
+      "line": 216,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\treturn JudgeVerdict{Action: JudgeRetry, Silent: true, Implicit: true}, true"
+    },
+    {
+      "line": 217,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t}"
+    },
+    {
+      "line": 218,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\tif len(missing) > 0 {"
+    },
+    {
+      "line": 219,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\treturn JudgeVerdict{"
+    },
+    {
+      "line": 220,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t\tAction:   JudgeRetry,"
+    },
+    {
+      "line": 221,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t\tImplicit: true,"
+    },
+    {
+      "line": 222,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t\tFeedback: \"Task incomplete. Required outputs not yet produced: \" +"
+    },
+    {
+      "line": 223,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t\t\tpyStringListRepr(missing) +"
+    },
+    {
+      "line": 224,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t\t\t\". Follow your system prompt instructions to complete the work.\","
+    },
+    {
+      "line": 225,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t}, true"
+    },
+    {
+      "line": 226,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t}"
+    },
+    {
+      "line": 227,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\tallNullable := len(spec.OutputKeys) > 0"
+    },
+    {
+      "line": 228,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\tnullable := make(map[string]struct{}, len(spec.NullableOutputKeys))"
+    },
+    {
+      "line": 229,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\tfor _, key := range spec.NullableOutputKeys {"
+    },
+    {
+      "line": 230,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tnullable[key] = struct{}{}"
+    },
+    {
+      "line": 231,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t}"
+    },
+    {
+      "line": 232,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\tfor _, key := range spec.OutputKeys {"
+    },
+    {
+      "line": 233,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tif _, ok := nullable[key]; !ok {"
+    },
+    {
+      "line": 234,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t\tallNullable = false"
+    },
+    {
+      "line": 235,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t\tbreak"
+    },
+    {
+      "line": 236,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t}"
+    },
+    {
+      "line": 237,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t}"
+    },
+    {
+      "line": 238,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\tnoneSet := true"
+    },
+    {
+      "line": 239,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\tfor _, key := range spec.OutputKeys {"
+    },
+    {
+      "line": 240,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\tif value, ok := accumulator[key]; ok && value != nil {"
+    },
+    {
+      "line": 241,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t\tnoneSet = false"
+    },
+    {
+      "line": 242,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t\tbreak"
+    },
+    {
+      "line": 243,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t}"
+    },
+    {
+      "line": 244,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t}"
+    },
+    {
+      "line": 245,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\tif allNullable && noneSet {"
+    },
+    {
+      "line": 246,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\treturn JudgeVerdict{"
+    },
+    {
+      "line": 247,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t\tAction:   JudgeRetry,"
+    },
+    {
+      "line": 248,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t\tImplicit: true,"
+    },
+    {
+      "line": 249,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t\tFeedback: \"No output keys have been set yet. Use set_output to set at least one of: \" +"
+    },
+    {
+      "line": 250,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t\t\tpyStringListRepr(spec.OutputKeys),"
+    },
+    {
+      "line": 251,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "\t\t}, true"
+    }
+  ],
+  "exit_code": 0,
+  "matches": [
+    {
+      "line": 211,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/agentloop/judge.go",
+      "text": "func implicitOutputKeyVerdict(spec AgentSpec, accumulator map[string]any, missing []string, records []ToolCallRecord, judge Judge) (JudgeVerdict, bool) {"
+    }
+  ],
+  "stderr": "",
+  "total": 1,
+  "truncated": false
+}

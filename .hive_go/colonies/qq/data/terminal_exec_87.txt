@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 44904,
+  "runtime_ms": 21,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== tool_tiers.json ===\n{\"loaded_tools\":[\"list_queens\",\"message_queen\"]}\n=== summary.json ===\n{\"message_count\":19,\"last_message\":\"[overseer] 没有。我现在手上的工具就这些：\\n\\n`read_file` `write_file` `edit_file` `search_files` `terminal_*`（exec / rg / glob / job_* / \",\"last_active_at\":1795534492.9215033,\"last_part_seq\":228}\n=== logs ===\nlogs/:\ntotal 968\ndrwxr-xr-x@  3 mac  staff      96 Nov 24 23:29 .\ndrwxr-xr-x@ 12 mac  staff     384 Nov 24 23:36 ..\n-rw-r--r--@  1 mac  staff  475610 Nov 24 23:33 tool_logs.jsonl\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

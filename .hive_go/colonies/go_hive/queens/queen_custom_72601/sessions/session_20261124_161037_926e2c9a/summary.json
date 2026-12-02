@@ -1,0 +1,1 @@
+{"message_count":21,"last_message":"补完了，有两条要更正我上一条的说法。\n\n## 更正一：签名校验的代码存在，但永远打不开\n\nGo 和 Python 两侧都实现了 `X-Hub-Signature-256` 的 HMAC-SHA256 校验（Go `internal/serv","last_active_at":1795611664.8338017,"last_part_seq":676}

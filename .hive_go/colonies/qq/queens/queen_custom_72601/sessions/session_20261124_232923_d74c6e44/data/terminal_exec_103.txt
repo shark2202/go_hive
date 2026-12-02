@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42119,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== loader_queen_mail.go ===\n     1\t// worker's catalogue is never passed here, matching upstream's queen-only\n     2\t// surface.\n     3\tfunc enableQueenMailTools(tools *sessionToolCatalogue, manager *hiveserver.SessionManager, sessionID, queenName string) func() {\n     4\t\tadapter := manager.QueenMail()\n     5\t\tif adapter == nil {\n     6\t\t\treturn nil\n     7\t\t}\n     8\t\ttools.enableQueenMail(adapter.Mail(), sessionID, queenName)\n     9\t\treturn func() { adapter.Mail().ForgetCause(sessionID) }\n    10\t}\n=== enableQueenMail 头部 ===\n     1\t// called only for queen chat sessions: a colony worker's catalogue never\n     2\t// enables them, matching upstream, where the tools are the queens' alone.\n     3\tfunc (c *sessionToolCatalogue) enableQueenMail(mail *queenmail.Mail, sessionID, queenName string) {\n     4\t\tif c == nil || c.queenMail != nil {\n     5\t\t\treturn\n     6\t\t}\n     7\t\tconfig := queenmail.DefaultConfig()\n     8\t\tif mail != nil {\n     9\t\t\tconfig = mail.Config()\n    10\t\t} else if c.home.Root != \"\" {\n    11\t\t\t// A server whose queen mail isn't running still advertises the tools\n    12\t\t\t// when configuration.json turns the feature on; each call then says so\n    13\t\t\t// instead of the queen silently losing the capability.\n    14\t\t\tconfig = queenmail.ConfigFromHive(hiveserver.HiveConfig(c.home))\n    15\t\t}\n    16\t\tqueenID := strings.TrimSpace(queenName)\n    17\t\t// A session whose queen is picked later (no queen_name yet) is checked\n    18\t\t// when she writes; an unbound session is refused there too.\n    19\t\tif !config.Enabled || (queenID != \"\" && !config.Includes(queenID)) {\n    20\t\t\treturn\n    21\t\t}\n    22\t\tbinding := &queenMailToolBinding{mail: mail, sessionID: sessionID, queenID: queenID}\n    23\t\tdefs := []llm.ToolDef{\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

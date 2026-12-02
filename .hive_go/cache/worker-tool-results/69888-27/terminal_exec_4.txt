@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 91175,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "/Users/mac/hive/go_hive/go-hive/internal/agents:\nagent_spec_fuzz_test.go\nagent_spec_test.go\nagent_spec.go\nbirthtime_darwin.go\nbirthtime_other.go\nbirthtime_windows.go\ndiscovery_test.go\ndiscovery.go\ngoal_marshal_parity_test.go\nlegacy_worker_spec_test.go\npathname.go\nsuccess_criteria_test.go\nvalidate_test.go\nvalidate.go\n\n/Users/mac/hive/go_hive/go-hive/internal/charts:\nassets\nassets.go\ncharts_test.go\ncharts.go\nchrome.go\nhtml.go\ntestdata\ntheme.go\n\n/Users/mac/hive/go_hive/go-hive/internal/claudecode:\nclaude_runner_env_test.go\nclaude_runner_real_test.go\nclaude_runner_test.go\nclaude_runner_turn.go\nclaude_runner_unix_test.go\nclaude_runner.go\nclaude_transcript_test.go\nclaude_transcript.go\nconversations_test.go\nconversations.go\ndoc.go\nfixtures_test.go\ninboxfile.go\nprocsys_unix.go\nprocsys_windows.go\n\n/Users/mac/hive/go_hive/go-hive/internal/triggers:\ncron_seconds_parity_test.go\ncron.go\nmissed_test.go\npersistence_test.go\ntestdata\ntriggers_store.go\ntriggers.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

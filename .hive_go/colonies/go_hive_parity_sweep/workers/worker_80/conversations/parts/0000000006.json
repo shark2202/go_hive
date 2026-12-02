@@ -1,0 +1,1 @@
+{"content":"","reasoning_content":"Let me load the skill.","role":"assistant","seq":6,"tool_calls":[{"function":{"arguments":"{\"skill_name\": \"go-py-package-parity\"}","name":"skill_view"},"id":"call_00_5y3qzvhvg8odlo021rphszbr","type":"function"}]}

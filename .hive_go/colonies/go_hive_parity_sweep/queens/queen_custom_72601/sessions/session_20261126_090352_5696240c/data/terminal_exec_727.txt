@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 76885,
+  "runtime_ms": 275,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "patched\n\n-- go:internal_cli/loader \n   21 个非测试 go 文件；Parity 注解 28 个去重符号；命中 cmd_serve→internal/cli/loader.go:236；cmd_open→internal/cli/loader.go:241；SessionManager→internal/server/session.go:476；persist_colony_spawn_lock→internal/server/routes_execution.go:373；cmd_queen_list→internal/cli/loader.go:1121；cmd_queen_show→internal/cli/loader.go:1147…；未见同名 register_commands\n\n-- go:internal_tasks \n   14 个非测试 go 文件；Parity 注解 3 个去重符号；命中 TaskStatus→internal/tasks/models.go:10；TaskReminderSource→internal/tasks/reminders.go:458；未见同名 TaskRegistry(注解在 internal/tasks/task_registry.go:3)；导出符号 129，例 TaskStatus@internal/tasks/models.go:10；ValidTaskStatus@internal/tasks/models.go:23；InvalidTaskStatusMessage@internal/tasks/models.go:33\n\n合计: 86 条；仍为0文件的: 0\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

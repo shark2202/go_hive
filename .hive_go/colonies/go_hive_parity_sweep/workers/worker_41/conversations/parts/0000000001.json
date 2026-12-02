@@ -1,0 +1,1 @@
+{"content":"I'll start by reading the package bundle.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"path\": \"/tmp/parity_scratch/bundles/py__credentials.json\"}","name":"read_file"},"id":"call_00_yzj07ko9lwretn2q1nkcg0l3","type":"function"},{"function":{"arguments":"{}","name":"list_skills"},"id":"call_01_6qg86peuenhfu5s9pzuv18pp","type":"function"}]}

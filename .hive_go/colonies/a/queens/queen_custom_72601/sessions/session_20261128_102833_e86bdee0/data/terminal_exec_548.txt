@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 7911,
+  "runtime_ms": 58,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\n \"count\": 1,\n \"keeps\": 0,\n \"items\": [\n  {\n   \"title\": \"Sakana AI's CEO says its homegrown models are about more than Japan's national security\",\n   \"link\": \"https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security\",\n   \"source\": \"techcrunch\",\n   \"first_seen\": \"2026-11-28T14:01:14+00:00\",\n   \"verdict\": \"drop\"\n  }\n ]\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

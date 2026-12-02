@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 82777,
+  "runtime_ms": 22,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== workers/playbooks ===\nplaybooks:\ngo-hive-parity-audit-v2.play.py\ngo-hive-parity-audit.play.py\nprobe-dispatch-signature.play.py\n\nworkers:\noverseer:go_hive\nworker_1\nworker_10\nworker_11\nworker_12\nworker_13\nworker_14\nworker_15\nworker_16\nworker_17\nworker_18\nworker_19\nworker_2\nworker_20\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

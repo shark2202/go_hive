@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 58764,
+  "runtime_ms": 12,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "account_info airtable apify apollo arxiv asana attach_file attio aws_s3 azure_sql bigquery brevo calcom calendar calendly cloudflare cloudinary confluence csv databricks discord docker_hub duckduckgo email exa_search excel freshdesk github gitlab gmail google_analytics google_docs google_maps google_search_console google_sheets greenhouse hubspot huggingface image_gen intercom jira kafka langfuse linear lusha mattermost microsoft_graph mongodb n8n news notion obsidian openmeteo pagerduty pdf_read pinecone pipedrive plaid postgres powerbi prometheus pushover quickbooks razorpay reddit redis redshift salesforce sap senders serpapi shopify similarweb slack snowflake stripe supabase telegram terraform time tines trello twilio twitter vercel vision wandb web_scrape web_search wikipedia yahoo_finance youtube youtube_transcript zendesk zoho_crm zoom \ndns_security_scanner file_system_toolkits http_headers_scanner port_scanner risk_scorer ssl_tls_scanner subdomain_enumerator tech_stack_detector ",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

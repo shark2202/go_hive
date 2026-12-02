@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 11174,
+  "runtime_ms": 15,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "// the query string.\ntype swAction struct {\n\taction   string\n\tsummary  string\n\tpath     string\n\tparams   map[string]any\n\trequired []string\n\t// send lists input names forwarded as query parameters (empty values are\n\t// dropped, like the upstream optional-date handling).\n\tsend []string\n\t// rename maps input names onto provider field names (segment_id ->\n\t// segment).\n\trename map[string]string\n\t// constants are always sent (metrics, web_source).\n\tconstants map[string]any\n}\n\n// swDomainAction is the plain domain-only endpoint shape.\nfunc swDomainAction(action, summary, path string) swAction {\n\treturn swAction{\n\t\taction:   action,\n\t\tsummary:  summary,\n\t\tpath:     path,\n\t\tparams:   map[string]any{\"domain\": param(\"string\")},\n\t\trequired: []string{\"domain\"},\n\t\tsend:     []string{\"domain\"},\n\t}\n}\n\n// swRangeAction is the domain + start/end + country shape.\nfunc swRangeAction(action, summary, path string) swAction {\n\treturn swAction{\n\t\taction:  action,\n\t\tsummary: summary,\n\t\tpath:    path,\n\t\tparams: map[string]any{\n\t\t\t\"domain\":     param(\"string\"),\n\t\t\t\"start_date\": paramDefault(\"string\", \"\"),\n\t\t\t\"end_date\":   paramDefault(\"string\", \"\"),\n\t\t\t\"country\":    paramDefault(\"string\", \"world\"),\n\t\t},\n=== 表行 ===\n87:\t\taction:  \"similarweb_v5_traffic_and_engagement\",\n105:\t\t\"similarweb_v5_website_rank\",\n110:\t\t\"similarweb_v5_traffic_sources\",\n115:\t\t\"similarweb_v5_geography\",\n120:\t\t\"similarweb_v5_demographics\",\n总数:\n      29\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

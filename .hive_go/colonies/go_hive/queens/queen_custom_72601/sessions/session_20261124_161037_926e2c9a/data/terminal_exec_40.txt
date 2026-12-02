@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 76209,
+  "runtime_ms": 10,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "head: contracts/env-vars.json: No such file or directory\ngrep: contracts/env-vars.json: No such file or directory\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 该契约里有没有其他 Go-only 变量示例 ===\n       0\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

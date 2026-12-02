@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 75597,
+  "runtime_ms": 22,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== queen 包全部导出 ===\ninternal/queen/profiles.go:38:func DefaultQueens() map[string]map[string]any {\ninternal/queen/profiles.go:47:func IsDefaultQueen(id string) bool {\ninternal/queen/profiles.go:53:func DefaultQueenProfile(id string) map[string]any {\ninternal/queen/profiles.go:90:func EnsureDefaultQueens() {}\ninternal/queen/profiles.go:92:func PersonaOnly(profile map[string]any) map[string]any {\ninternal/queen/profiles.go:103:func DefaultProfilePersona(id string) map[string]any {\ninternal/queen/profiles.go:112:func DefaultToolsFor(id string) []string {\ninternal/queen/profiles.go:134:func DefaultSkillsFor(id string) map[string]struct{} {\ninternal/queen/profiles.go:144:func PresetSkillsFromProfile(profile map[string]any) map[string]struct{} {\ninternal/queen/profiles.go:158:func CurrentTitle(queenID string, onDiskTitle any) any {\ninternal/queen/profiles.go:178:func ValidQueenID(id string) bool {\ninternal/queen/profiles.go:188:func QueenHasAvatar(queensDir, queenID string) bool {\ninternal/queen/profiles.go:209:func RemovedQueenIDs(queensDir string) map[string]bool {\ninternal/queen/profiles.go:235:func ListQueens(queensDir string) []map[string]any {\ninternal/queen/profiles.go:248:func ListRemovedQueens(queensDir string) []map[string]any {\ninternal/queen/profiles.go:260:func KnownQueens(queensDir string) []map[string]any {\ninternal/queen/profiles.go:317:func LoadQueenProfile(queensDir, queenID string) (map[string]any, error) {\ninternal/queen/static_prompt.go:39:func IndependentPhasePrompt() string {\ninternal/queen/static_prompt.go:55:func ColonyPhasePrompt() string {\ninternal/queen/static_prompt.go:66:func PhasePrompt(phase string) string {\n=== 建 queen 的路由 ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

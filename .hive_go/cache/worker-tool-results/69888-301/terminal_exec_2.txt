@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": false,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 85059,
+  "runtime_ms": 1,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "direct",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "## cmd/hive-cred (Go 侧: 1 生产文件 / 12 行, 0 测试文件)\nimporter 数: 0\n\n### 本包内 // Parity: 注解指向的 Python 包 (1 个)\n  framework/credentials/cli.py\n\n### Go 公开声明: 共 1 个, 前 40\n  main:10",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

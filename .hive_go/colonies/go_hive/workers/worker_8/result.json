@@ -1,0 +1,46 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hivekaif",
+  "data": {
+    "confidence": "low",
+    "gaps": [
+      {
+        "go": "go_hive/go-hive/internal/server/routes_*.go（235 条唯一 METHOD+path）",
+        "impact": "U01 核心产出（路由差集）缺失，missing / go_only 判定全部无法做出",
+        "python": "core/framework/server/app.py（grep 返回空，未定位）",
+        "severity": "P1",
+        "what": "Python 路由清单未能提取，双向差集未计算；装饰器正则 '@(app|router).(get|post|put|patch|delete|websocket)(…)' 对该包返回 0 条，真实注册点（add_api_route / include_router / APIRouter 别名）未定位"
+      },
+      {
+        "go": "go_hive/go-hive/internal/server/routes_*.go",
+        "impact": "Go 侧语义退化或新增路由无法证实/证伪，本行 verdict 仅为占位",
+        "python": "core/framework/server/routes_*.py",
+        "severity": "P1",
+        "what": "focus 指定的 Top30 热路由逐条对照（请求体校验、状态码、错误结构、鉴权、分页/流式）完全未执行，unverified"
+      },
+      {
+        "go": "go_hive/go-hive/internal/server/app.go",
+        "impact": "存在未鉴权路由暴露的可能，未验证",
+        "python": "core/framework/server/app.py",
+        "severity": "P1",
+        "what": "鉴权中间件两侧未对照：Python 鉴权挂载点与 Go middleware 是否覆盖同一路由集合，unverified"
+      },
+      {
+        "go": "go_hive/go-hive/internal/server/routes_session_create.go",
+        "impact": "拆分而非重复实现的可能性高但未验证，影响对膨胀的定性",
+        "python": "core/framework/server/routes_sessions.py",
+        "severity": "P2",
+        "what": "Go 45551 LOC vs Python 34672 LOC 的 1.31 倍体量未做死码判定（skill 第 3 步 import 反向 grep 未执行）；怀疑来源为单包文件爆炸：Python 集中式 routes_sessions.py 在 Go 被拆为 routes_session_create/detail/fork/history/live/report/triggers.go + routes_queens_sessions.go，另 chat_*.go 系列混居 internal/server"
+      }
+    ],
+    "summary": "审计未完成。唯一硬证据：Go internal/server 注册 235 条唯一路由（\"METHOD /path\" 字面量，排除 _test.go），命名族与 Python routes_credentials/routes_sessions/routes_colonies/routes_colony_workers 同构。Python 侧路由清单提取失败（装饰器正则返回 0 条，真实注册点未定位），差集未计算；Top30 热路由行为对照（校验/状态码/错误结构/鉴权/分页流式）完全未执行；Go 1.31 倍体量的死码判定未执行。verdict=partial 为占位，confidence=low，本轮结论不可用于决策。",
+    "unit": "U01_server_http",
+    "verdict": "partial"
+  },
+  "duration_seconds": 29.915216916,
+  "error": null,
+  "status": "partial",
+  "summary": "我负责的 scope 是 U01_server_http（Python core/framework/server 对 Go internal/server 的 HTTP 服务与路由语义对照），任务未完成，我如实报告。已取得的唯一硬证据：Go 侧以 \"METHOD /path\" 字面量在 internal/server/*.go（排除 _test.go）注册了 235 条唯一路由，命名族覆盖了 Python 的 routes_credentials / routes_sessions / routes_colonies / routes_colony_workers 四大族（可见 /api/credentials/{credential_id}、/api/sessions/{session_id}、/api/colonies/{colony_id}/worker_profiles/{profile_name}），说明 Go 的 export 面与 Python 路由族同构。但 Python 侧的路由清单我没提取出来——对 core/framework/server/*.py 用 '@(app|router)\\.(get|post|put|patch|delete|websocket)\\(\"' 抓取返回 0 条，该包显然不是这种装饰器形态（可能是 add_api_route、include_router 集中注册或 APIRouter 别名），所以差集压根没算出来。focus 点名的 Top30 热路由逐条行为对照（请求体校验、状态码、错误结构、鉴权、分页/流式）一步都没开始，因此对 Go 侧语义退化或新增路由我无法给任何有证据的断言。Go 45551 对 Python 34672 的 1.31 倍体量也未做死码判定（skill 第 3 步的 import 反向 grep 未执行）；我注意到的最可能膨胀来源是单包文件爆炸——Python 集中在 routes_sessions.py 的逻辑在 Go 被拆成 routes_session_create/detail/fork/history/live/report/triggers.go 七个文件外加 routes_queens_sessions.go，且 chat_*.go 系列混居在 internal/server 内，但这只是结构观察，未验证。verdict 填 partial 仅作占位，confidence 必须按 low 看。下一轮接手请先把 Python 真实注册点定位出来（grep add_api_route / include_router / @router），再取全量路由表做双向差集，然后才谈 Top30 行为对照。我碰到的审计盲点不属于我的 scope 但值得提一句：internal/server 里混着大量非 HTTP 逻辑（chat_runtime、queen_lifecycle、sentinel_runtime、judge），边界本身就不干净，路由审计容易被这些文件污染。",
+  "tool_calls_used": 8,
+  "worker_id": "worker_8"
+}

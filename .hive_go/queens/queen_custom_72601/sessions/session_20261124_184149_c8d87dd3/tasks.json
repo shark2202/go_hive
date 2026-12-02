@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "确认 Hive 的 rg 能力是内嵌实现还是依赖外部安装的 ripgrep 二进制，并给出二进制解析与缺失时的行为",
+    "created_at": 1795517253.581218,
+    "schema_version": 1
+  },
+  "highwatermark": 8,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "用 ast_grep 确认 Sidebar 中 org-chart 入口是否受条件渲染包裹",
+      "description": "",
+      "active_form": "确认入口按钮的渲染条件",
+      "owner": "queen",
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795517253.581218,
+      "updated_at": 1795517286.979386
+    },
+    {
+      "id": 2,
+      "subject": "抽取服务端全部路由注册与前端全部 API 调用路径",
+      "description": "",
+      "active_form": "抽取两侧端点集合",
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795517253.581218,
+      "updated_at": 1795517292.4906728
+    },
+    {
+      "id": 3,
+      "subject": "计算双向差集：前端调了但服务端无、服务端有但前端未用",
+      "description": "",
+      "active_form": "计算端点差集",
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795517253.581218,
+      "updated_at": 1795517297.892075
+    },
+    {
+      "id": 4,
+      "subject": "核对结论并把结果写入文件",
+      "description": "",
+      "active_form": "核对并落盘结论",
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795517253.581218,
+      "updated_at": 1795517331.1328042
+    },
+    {
+      "id": 5,
+      "subject": "读 terminal_rg 实现，判断是 exec 外部二进制还是进程内实现",
+      "description": "看 internal/tools/builtin/terminal_search.go 里是否 os/exec 调用 rg",
+      "active_form": "读 terminal_rg 实现",
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795518097.1279008,
+      "updated_at": 1795518132.431565
+    },
+    {
+      "id": 6,
+      "subject": "追 rg 二进制的解析顺序与自动安装/自带机制",
+      "description": "HIVE_RIPGREP_PATH、PATH、local bin dirs、ensure_ripgrep、hermes tools 目录",
+      "active_form": "追 rg 二进制解析路径",
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795518097.1279008,
+      "updated_at": 1795518144.964282
+    },
+    {
+      "id": 7,
+      "subject": "对照 search_files 是否原生 Go 实现",
+      "description": "internal/tools/builtin/search.go 与 run_shell 无关的沙箱 walker",
+      "active_form": "对照 search_files 实现",
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795518097.1279008,
+      "updated_at": 1795518144.9683578
+    },
+    {
+      "id": 8,
+      "subject": "实测 rg 缺失时的返回码与提示",
+      "description": "PATH 剥离后验证 ripgrep_required 路径",
+      "active_form": "实测 rg 缺失行为",
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795518097.1279008,
+      "updated_at": 1795518144.973438
+    }
+  ]
+}

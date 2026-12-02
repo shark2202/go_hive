@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 44619,
+  "runtime_ms": 258,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "./internal/server/queen_lifecycle_tools.go:383:// colonyBoundQueenTool reports whether name belongs to the colony-phase tool\n./internal/server/queen_lifecycle_tools.go:391:func colonyBoundQueenTool(name string) bool {\n./internal/server/phase_tool_surface.go:329:\t\tif def.Name == colony.RunWorkerToolName || colonyBoundQueenTool(def.Name) {\n./internal/cli/tool_surface_flat.go:183:// (server.ChatRuntime.toolsForTurn / colonyBoundQueenTool): these tools reach\n./internal/cli/tool_surface_flat.go:203:// verbatim. The server gate (colonyBoundQueenTool) hides it while no colony\n./internal/cli/session_tools_queen_lifecycle.go:42:// colony-bound turn advertises it, and server.colonyBoundQueenTool hides it\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42473,
+  "runtime_ms": 88,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 临时会话残留 ===\nnone\n=== p 目录 ===\n_misc\nconversations\ndata\nmetadata.json\nruns\nskills\ntracker\ntriggers.json\nworker.json\nworkers\n=== git status ===\n M go_hive/GOVERNANCE_LEDGER.csv\n M go_hive/QC_REPORT.md\n M go_hive/TIME_EVENTS.csv\n M go_hive/docs/delivery-targets.json\n M go_hive/docs/lan-pipes-design.html\n M go_hive/docs/lan-pipes-design.json\n M go_hive/docs/queen-mail.md\n M go_hive/docs/surface-audit.md\n M go_hive/go-hive/go.sum\n M go_hive/scripts/gen_lan_pipes_design.py\n?? .hermes/\n?? .omp/\n?? .opcteam/\n?? .pi/\n?? .standalone/\n?? docs/colony-multi-session-gap.md\n?? docs/manual-assets/\n?? go_hive/.gate_err.txt\n?? go_hive/.gate_result.json\n?? go_hive/.hive_go/\n(空即未改动)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 11176,
+  "runtime_ms": 5,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\"\"\"\nRuntime Core - The interface agents use to record their behavior.\n\nThis is designed to make it EASY for agents to record decisions in a way\nthat Builder can analyze. The agent calls simple methods, and the runtime\nhandles all the structured logging.\n\"\"\"\n\nimport logging\nimport uuid\nfrom collections.abc import Callable\nfrom datetime import datetime\nfrom pathlib import Path\nfrom typing import Any\n\nfrom framework.observability import set_trace_context\nfrom framework.schemas.decision import Decision, DecisionType, Option, Outcome\nfrom framework.schemas.run import Run, RunStatus\nfrom framework.storage.concurrent import ConcurrentStorage\n\nlogger = logging.getLogger(__name__)\n\n\nclass DecisionTracker:\n    \"\"\"\n    The runtime environment that agents execute within.\n\n    Usage:\n        runtime = Runtime(\"/path/to/storage\")\n\n        # Start a run\n        run_id = runtime.start_run(\"goal_123\", \"Qualify sales leads\")\n\n        # Record a decision\n        decision_id = runtime.decide(\n            node_id=\"lead-qualifier\",\n            intent=\"Determine if lead has budget\",\n            options=[\n                {\"id\": \"ask\", \"description\": \"Ask the lead directly\"},\n                {\"id\": \"infer\", \"description\": \"Infer from company size\"},\n            ],\n            chosen=\"infer\",\n            reasoning=\"Company data is available, asking would be slower\"\n        )\n\n        # Record the outcome\n        runtime.record_outcome(\n            decision_id=decision_id,\n            success=True,\n            result={\"has_budget\": True, \"estimated\": \"$50k\"},\n            summary=\"Inferred budget of $50k from company revenue\"\n        )\n\n        # End the run\n        runtime.end_run(success=True, narrative=\"Qualified 10 leads successfully\")\n    \"\"\"\n\n    def __init__(self, storage_path: str | Path):\n        # Validate and create storage path if needed\n        path = Path(storage_path) if isinstance(storage_path, str) else storage_path\n        if not path.exists():\n            logger.warning(f\"Storage path does not exist, creating: {path}\")\n            path.mkdir(parents=True, exist_ok=True)\n\n        self.storage = ConcurrentStorage(storage_path)\n        self._current_run: Run | None = None\n        self._current_node: str = \"unknown\"\n\n    @property\n    def execution_id(self) -> str:\n        return \"\"\n\n    # === RUN LIFECYCLE ===\n\n    def start_run(\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

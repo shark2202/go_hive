@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 67943,
+  "runtime_ms": 5,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "from playwright.sync_api import sync_playwright\nimport pathlib, sys\nbase = pathlib.Path(\".\").resolve()\nfiles = [\"01_architecture.html\", \"02_lifecycle.html\", \"03_sequence.html\"]\nwith sync_playwright() as p:\n    b = p.chromium.launch()\n    pg = b.new_page(viewport={\"width\": 1560, \"height\": 1200}, device_scale_factor=2)\n    for f in files:\n        pg.goto((base / f).as_uri())\n        pg.wait_for_timeout(900)\n        # 检查 SVG 内是否有文字超出自己的父盒边界（粗检：取所有 text 的 bbox）\n        info = pg.evaluate(\"\"\"() => {\n          const svg = document.querySelector('svg');\n          const vb = svg.viewBox.baseVal;\n          const texts = [...svg.querySelectorAll('text')];\n          let over = [];\n          for (const t of texts) {\n            const bb = t.getBBox();\n            if (bb.width === 0) continue;\n            if (bb.x < vb.x - 1 || bb.x + bb.width > vb.x + vb.width + 1) {\n              over.push({txt: t.textContent.slice(0,40), x: Math.round(bb.x), r: Math.round(bb.x+bb.width)});\n            }\n          }\n          return {w: vb.width, h: vb.height, n: texts.length, over: over.slice(0,8)};\n        }\"\"\")\n        print(f, info)\n        pg.screenshot(path=f.replace(\".html\", \".png\"), full_page=True)\n    b.close()\nprint(\"shots done\")\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

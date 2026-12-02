@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #5 updated. Fields changed: status. Next pending: #11 — \"汇总裁决写入 docs 差距说明\". Mark it in_progress before starting.",
+  "session_id": "session_20261124_161037_926e2c9a",
+  "success": true,
+  "task": {
+    "active_form": "汇总裁决并生成刷新版 parity 报告",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795508913.513388,
+    "description": "",
+    "id": 5,
+    "metadata": {},
+    "owner": "queen",
+    "status": "completed",
+    "subject": "审查死信与缺口，汇总裁决并补进报告",
+    "updated_at": 1795608965.9597042
+  },
+  "task_id": 5
+}

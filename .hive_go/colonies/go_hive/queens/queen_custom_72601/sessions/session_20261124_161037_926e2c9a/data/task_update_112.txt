@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #12 updated. Fields changed: status. All tasks complete (goal: 并行 worker 深度分析 go_hive 相对 hive（Python）的复刻一致性). Wrap up: report results to the user and stop. If the user follows up with work that doesn't fit this goal, treat it as a pivot, not a continuation.",
+  "session_id": "session_20261124_161037_926e2c9a",
+  "success": true,
+  "task": {
+    "active_form": "验证落库与文档",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795608421.605011,
+    "description": "tracker_query 确认 go_only_packages 全部 done_at 非空且 verdict 合法；抽检文档里新引用的 file:line 是否真实存在；git status 确认未改动源码。",
+    "id": 12,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "验证：表无未完成行、文档引用可解析",
+    "updated_at": 1795608973.003428
+  },
+  "task_id": 12
+}

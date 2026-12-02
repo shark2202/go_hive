@@ -1,0 +1,36 @@
+{
+  "columns": [
+    "pkg",
+    "go_loc",
+    "py_equiv",
+    "verdict",
+    "done_at"
+  ],
+  "kind": "rows",
+  "rowcount": 3,
+  "rows": [
+    [
+      "mcpregistry",
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "senders",
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "claudecode",
+      null,
+      null,
+      null,
+      null
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

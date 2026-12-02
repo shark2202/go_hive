@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #3 updated. Fields changed: status. All tasks complete (goal: 查清 colony 阶段 queen_mail（list_queens/message_queen）以及 colony 工具集为什么没挂到 colony queen 会话上，并给出可验证的修复。). Wrap up: report results to the user and stop. If the user follows up with work that doesn't fit this goal, treat it as a pivot, not a continuation.",
+  "session_id": "overseer",
+  "success": true,
+  "task": {
+    "active_form": "修方案并验证",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795534267.419625,
+    "description": "改完后重建二进制、重启、在新 colony 会话里验证 list_queens 出现在工具面",
+    "id": 3,
+    "metadata": {},
+    "owner": "queen",
+    "status": "completed",
+    "subject": "给出修复方案并验证",
+    "updated_at": 1795539864.460723
+  },
+  "task_id": 3
+}

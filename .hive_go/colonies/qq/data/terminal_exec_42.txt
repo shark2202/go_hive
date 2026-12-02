@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42569,
+  "runtime_ms": 25,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== tools\n<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <link rel=\"icon\" type=\"image/png\" href=\"/favicon.png\" />\n    <title>Hive</title>\n    <script type=\"module\" crossorigin src=\"/assets/index-C0kktE5o.j\n=== tool-surface\n<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <link rel=\"icon\" type=\"image/png\" href=\"/favicon.png\" />\n    <title>Hive</title>\n    <script type=\"module\" crossorigin src=\"/assets/index-C0kktE5o.j\n=== real session list api ===\n{\"sessions\":[{\"agent_path\":\"\",\"colony_id\":\"qq\",\"colony_spawned\":true,\"description\":\"\",\"goal\":\"\",\"has_worker\":true,\"loaded_at\":1795533974.241921,\"node_count\":0,\"queen_id\":\"queen_custom_72601\",\"queen_name\":\"小周\",\"queen_phase\":\"independent\",\"queen_supports_images\":true,\"session_id\":\"session_20261124",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

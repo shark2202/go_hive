@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 40494,
+  "runtime_ms": 20,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "tests\n== core/tests 文件数 ==\n     172\n== 按被测包前缀归类 ==\n  17 skill\n  10 mcp\n   8 sentinel\n   8 colony\n   6 worker\n   6 tool\n   6 session\n   5 routes\n   5 janitor\n   4 queen\n   3 soul\n   3 runtime\n   3 run\n   3 node\n   3 missed\n   3 memory\n   3 events\n   3 event\n   2 trigger\n   2 tracker\n   2 stream\n   2 sse\n   2 runner\n   2 playbook\n   2 litellm\n   2 hive\n   2 e2e/test\n   2 codex\n   2 antigravity\n   1 write\n   1 vision\n   1 validate\n   1 two\n   1 toolset\n   1 testing\n   1 subagent\n   1 streamtoken\n   1 storage\n   1 social\n   1 serve\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

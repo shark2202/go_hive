@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 77864,
+  "runtime_ms": 34,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== migrate_v3 干什么 ===\n\"\"\"One-time migration to the v3 ~/.hive/ directory structure.\n\nv2 → v3 changes:\n\n- ``agents/queens/<q>/``            → ``queens/<q>/``\n- ``agents/queens/<q>/sessions/``   → either ``queens/<q>/sessions/<sid>/``\n                                       (DM sessions) or\n                                       ``colonies/<c>/queens/<q>/sessions/<sid>/``\n                                       (overseer sessions, when meta.json\n                                       binds the session to an existing\n                                       colony via ``agent_path``).\n- ``agents/<colony>/worker/conversations/`` → ``colonies/<c>/seed_conversation/``\n- ``agents/<colony>/<worker_name>/``        → ``colonies/<c>/workers/<worker_name>/``\n- ``colonies/<c>/data/tracker.db``  → ``colonies/<c>/tracker/tracker.db``\n\nMemory layout (``memories/global/``, ``memories/agents/queens/<q>/``,\n``memories/agents/<worker>/``) is **unchanged** and is not touched by\nthis migration.\n\nMarker: ``$HIVE_HOME/.migrated-v3``, written only when a migration\nactually runs (a fresh v3 install has nothing to migrate and gets no\nmarker). Idempotent; safe to re-run.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport logging\nimport shutil\nfrom pathlib import Path\n\nfrom framework.config import (\n    COLONIES_DIR,\n    HIVE_HOME,\n    QUEENS_DIR,\n)\n\nlogger = logging.getLogger(__name__)\n\n_MIGRATION_MARKER = HIVE_HOME / \".migrated-v3\"\n\n\n=== migrate_v3 被谁调用 ===\ntests/test_janitor_safety.py:141:    \"\"\"HIVE_HOME/agents is live storage (v3 reuses it — see migrate_v3.py);\ntests/conftest.py:52:    \"framework.storage.migrate_v2\",\ntests/test_hive_home_isolation.py:20:    (\"framework.storage.migrate_v3\", \"_MIGRATION_MARKER\"),\nframework/host/tracker_db.py:356:    ``tracker/``; v2 layouts are migrated by ``migrate_v3.py`` on startup.\nframework/server/session_manager.py:434:        from framework.storage.migrate_v2 import run_migration as run_v2\nframework/server/session_manager.py:444:        from framework.storage.migrate_v3 import run_migration as run_v3\nframework/server/session_manager.py:454:        from framework.storage.migrate_colony_sessions import (\nframework/maintenance/retention.py:1142:    destinations; see storage/migrate_v3.py). The janitor therefore never deletes the tree.\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

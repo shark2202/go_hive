@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 83274,
+  "runtime_ms": 29,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "===== pipeline =====\n__init__.py\n__pycache__\nregistry.py\nrunner.py\nstage.py\nstages\n--- 公开符号 ---\npipeline/runner.py:17:class PipelineRunner:\npipeline/registry.py:33:def register(name: str):\npipeline/registry.py:50:def get_registered_stages() -> dict[str, type[PipelineStage]]:\npipeline/registry.py:55:def build_stage(spec: dict[str, Any]) -> PipelineStage:\npipeline/registry.py:77:def build_pipeline_from_config(\npipeline/registry.py:91:def _ensure_builtins_registered() -> None:\npipeline/stage.py:10:class PipelineRejectedError(Exception):\npipeline/stage.py:20:class PipelineContext:\npipeline/stage.py:31:class PipelineResult:\npipeline/stage.py:39:class PipelineStage(ABC):\n\n===== schemas =====\n__init__.py\n__pycache__\nagent_config.py\ncheckpoint.py\ndecision.py\ngoal.py\nrun.py\nsession_state.py\n--- 公开符号 ---\nschemas/run.py:17:class RunStatus(StrEnum):\nschemas/run.py:27:class Problem(BaseModel):\nschemas/run.py:45:class RunMetrics(BaseModel):\nschemas/run.py:68:class Run(BaseModel):\nschemas/run.py:190:class RunSummary(BaseModel):\nschemas/decision.py:19:class DecisionType(StrEnum):\nschemas/decision.py:32:class Option(BaseModel):\nschemas/decision.py:55:class Outcome(BaseModel):\nschemas/decision.py:80:class DecisionEvaluation(BaseModel):\nschemas/decision.py:109:class Decision(BaseModel):\nschemas/session_state.py:19:class SessionStatus(StrEnum):\nschemas/session_state.py:29:class SessionTimestamps(BaseModel):\nschemas/session_state.py:40:class SessionProgress(BaseModel):\nschemas/session_state.py:62:class SessionResult(BaseModel):\nschemas/session_state.py:72:class SessionMetrics(BaseModel):\nschemas/session_state.py:85:class SessionState(BaseModel):\nschemas/goal.py:16:class GoalStatus(StrEnum):\nschemas/goal.py:25:class SuccessCriterion(BaseModel):\nschemas/goal.py:37:class Constraint(BaseModel):\nschemas/goal.py:47:class Goal(BaseModel):\nschemas/checkpoint.py:14:class Checkpoint(BaseModel):\nschemas/checkpoint.py:106:class CheckpointSummary(BaseModel):\nschemas/checkpoint.py:138:class CheckpointIndex(BaseModel):\nschemas/agent_config.py:18:class ToolAccessConfig(BaseModel):\nschemas/agent_config.py:56:class NodeConfig(BaseModel):\n\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

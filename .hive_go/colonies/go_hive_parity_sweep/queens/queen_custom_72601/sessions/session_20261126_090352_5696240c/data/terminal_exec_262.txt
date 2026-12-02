@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 82630,
+  "runtime_ms": 87,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== humanize_slug / slug 显示 ===\ninternal/server/routes_queens.go:298:func slugifyQueenID(name string) string {\ninternal/charts/charts.go:469:func Slugify(title string) string {\ninternal/memory/memory.go:196:func SlugifyMemoryName(raw string) string {\ninternal/server/routes_session_create.go:31:func invalidForkSlug(colonyID string) bool {\ninternal/server/routes_session_create.go:36:func writeForkSlugError(w http.ResponseWriter) {\ninternal/server/routes_colonies.go:478:\t\t\t\"name\":        humanizeSlug(colonyID),\n\n=== atomic write ===\ninternal/atomicfs/atomicfs.go\n\n=== PYTHONHOME 剥离 ===\ninternal/pyenv/pyenv.go:37:// PYTHONHOME so an interpreter can tell the value its launcher set from one the\ninternal/pyenv/pyenv.go:39:const uvPythonHomeMarker = \"UV_INTERNAL__PYTHONHOME\"\ninternal/pyenv/pyenv.go:41:// DropLauncherPythonHome removes the PYTHONHOME uv's launcher set for this\ninternal/pyenv/pyenv.go:45:// (AssertionError: SRE module mismatch). A PYTHONHOME the user set is kept.\ninternal/pyenv/pyenv.go:54:\thome, ok := os.LookupEnv(\"PYTHONHOME\")\ninternal/pyenv/pyenv.go:58:\tos.Unsetenv(\"PYTHONHOME\")\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

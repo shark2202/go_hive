@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 12074,
+  "runtime_ms": 4,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "58:    def __init__(self, storage_path: str | Path):\n70:    def execution_id(self) -> str:\n75:    def start_run(\n111:    def end_run(\n139:    def set_node(self, node_id: str) -> None:\n144:    def current_run(self) -> Run | None:\n150:    def decide(\n226:    def record_outcome(\n272:    def report_problem(\n312:    def decide_and_execute(\n372:    def quick_decision(\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 90441,
+  "runtime_ms": 15,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "agentloop\nagents\narghelp\nastgrep\natomicfs\nattachments\nchannels\ncharts\nclaudecode\ncli\ncolony\ncredentials\nenvcontract\neventbus\nglobaldb\nhiveclock\nhiveconf\nhivehome\nhost\nllm\nllmjudge\nlogging\nlongmemeval\nlsp\nmaintenance\nmcpregistry\nmemory\norchestrator\npipeline\nplatform\nplaybook\npyenv\nquality\nqueen\nqueenmail\nratelimit\nrelease\nresources\nruntimehealth\nruntimelogs\nschemas\nsenders\nsentinel\nserver\nsession\nsessionreport\nskills\nsoul\nstorage\nstreamtoken\ntasks\ntoolgolden\ntools\ntracker\ntriggers\nversion\nvisionfallback\n---\nmodule github.com/shark2202/go_hive/go-hive\n\ngo 1.26.11\n---\n/Users/mac/hive/core/framework/global_db:\n__init__.py\n__pycache__\ncli.py\nclient.py\ncount_cache.py\ngrid_query.py\ntests\n\n/Users/mac/hive/core/framework/observability:\n__init__.py\n__pycache__\nlogging.py\nREADME.md\n\n/Users/mac/hive/core/framework/pipeline:\n__init__.py\n__pycache__\nregistry.py\nrunner.py\nstage.py\nstages\n\n/Users/mac/hive/core/framework/schemas:\n__init__.py\n__pycache__\nagent_config.py\ncheckpoint.py\ndecision.py\ngoal.py\nrun.py\nsession_state.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

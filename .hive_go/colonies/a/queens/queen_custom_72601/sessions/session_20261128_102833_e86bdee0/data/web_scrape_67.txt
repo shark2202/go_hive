@@ -1,0 +1,119 @@
+{
+  "description": "IT之家，青岛软媒旗下的前沿科技门户网站。快速播报科技行业新闻头条快讯和手机数码产品评测，关注智能车电动车、AR/VR虚拟现实、苹果iOS/iPadOS、鸿蒙OS、谷歌Android、微软Win11/Win10/Win7，紧盯iPhone/iPad、安卓智能设备手机等数码潮流。",
+  "final_url": "https://www.ithome.com/",
+  "headings": [
+    {
+      "level": 2,
+      "text": "测评"
+    },
+    {
+      "level": 2,
+      "text": "手机"
+    },
+    {
+      "level": 3,
+      "text": "安卓手机"
+    },
+    {
+      "level": 3,
+      "text": "苹果手机"
+    },
+    {
+      "level": 3,
+      "text": "手机系统"
+    },
+    {
+      "level": 2,
+      "text": "电脑"
+    },
+    {
+      "level": 3,
+      "text": "笔记本"
+    },
+    {
+      "level": 3,
+      "text": "电脑硬件"
+    },
+    {
+      "level": 3,
+      "text": "数码硬件"
+    },
+    {
+      "level": 3,
+      "text": "操作系统"
+    },
+    {
+      "level": 3,
+      "text": "软件"
+    },
+    {
+      "level": 3,
+      "text": "平板电脑"
+    },
+    {
+      "level": 2,
+      "text": "AI & 5G"
+    },
+    {
+      "level": 3,
+      "text": "智能穿戴"
+    },
+    {
+      "level": 3,
+      "text": "智能家居"
+    },
+    {
+      "level": 3,
+      "text": "运营商 / 5G"
+    },
+    {
+      "level": 2,
+      "text": "资讯"
+    },
+    {
+      "level": 3,
+      "text": "业界"
+    },
+    {
+      "level": 3,
+      "text": "电商"
+    },
+    {
+      "level": 3,
+      "text": "网络"
+    },
+    {
+      "level": 3,
+      "text": "人物"
+    },
+    {
+      "level": 3,
+      "text": "囧科技"
+    },
+    {
+      "level": 3,
+      "text": "科学探索"
+    },
+    {
+      "level": 2,
+      "text": "汽车 & 游戏"
+    },
+    {
+      "level": 3,
+      "text": "智能汽车"
+    },
+    {
+      "level": 3,
+      "text": "新能源汽车"
+    },
+    {
+      "level": 3,
+      "text": "主机/游戏"
+    }
+  ],
+  "page_type": "page",
+  "saved_to": "/Users/mac/hive/go_hive/.hive_go/tool-artifacts/web_scrape_1795834743850_www.ithome.com.txt",
+  "title": "IT之家",
+  "total_length": 55404,
+  "url": "https://www.ithome.com/"
+}

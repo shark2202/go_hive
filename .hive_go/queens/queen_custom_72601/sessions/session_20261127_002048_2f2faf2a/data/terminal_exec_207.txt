@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 18364,
+  "runtime_ms": 7,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "36:class ConcurrentStorage:\n37-    \"\"\"\n38-    Thread-safe storage backend with file locking and batch writes.\n39-\n40-    Provides:\n41-    - Async file locking to prevent concurrent write corruption\n--- write_part body ---\n        await self._run(self._write_json, path, data)\n\n    async def read_parts(self) -> list[dict[str, Any]]:\n        def _read_all() -> list[dict[str, Any]]:\n            if not self._parts_dir.exists():\n                return []\n            files = sorted(self._parts_dir.glob(\"*.json\"))\n            parts = []\n            for f in files:\n                data = self._read_json(f)\n                if data is not None:\n                    parts.append(data)\n            return parts\n\n        return await self._run(_read_all)\n\n    async def write_meta(self, data: dict[str, Any]) -> None:\n        await self._run(self._write_json, self._base / \"meta.json\", data)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

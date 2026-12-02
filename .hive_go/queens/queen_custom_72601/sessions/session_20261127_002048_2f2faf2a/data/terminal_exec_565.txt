@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 77459,
+  "runtime_ms": 64,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== CHANNEL_ usages (framework, non-test) ===\n./sentinel/manager.py:206:                if rec.channel == notifier.CHANNEL_HIVE:\n./sentinel/manager.py:246:        if channel == notifier.CHANNEL_HIVE:\n./sentinel/manager.py:333:        if channel == notifier.CHANNEL_TELEGRAM and thread.get(\"message_id\"):\n./sentinel/manager.py:335:        if channel == notifier.CHANNEL_SLACK and thread.get(\"ts\"):\n./sentinel/manager.py:344:        if channel == notifier.CHANNEL_TELEGRAM:\n./sentinel/manager.py:346:        if channel == notifier.CHANNEL_HIVE:\n./sentinel/store.py:40:# telegram/slack. Kept in sync with ``notifier.CHANNEL_HIVE``.\n./sentinel/notifier.py:23:CHANNEL_TELEGRAM = \"telegram\"\n./sentinel/notifier.py:24:CHANNEL_SLACK = \"slack\"\n./sentinel/notifier.py:29:CHANNEL_HIVE = \"hive\"\n./sentinel/notifier.py:105:    if channel == CHANNEL_TELEGRAM:\n./sentinel/notifier.py:107:    if channel == CHANNEL_SLACK:\n./sentinel/notifier.py:109:    if channel == CHANNEL_HIVE:\n./sentinel/escalation_source.py:297:        if kind == REPORT_PROGRESS and cfg.channel != notifier.CHANNEL_HIVE:\n./sentinel/escalation_source.py:299:        if cfg.channel != notifier.CHANNEL_HIVE and not store.escalate_when_ui_attached() and self._ui_attached(session_id):\n\n=== 'telegram' in server routes ===\nserver/routes_sentinel.py:9:- POST /api/sentinel/telegram/validate              — validate a bot token (getMe)\nserver/routes_sentinel.py:10:- POST /api/sentinel/telegram/detect-chat           — discover the chat id after the user DMs the bot (getUpdates)\nserver/routes_sentinel.py:14:(encrypted store, ids: telegram / slack / slack_app); these routes only read\nserver/routes_sentinel.py:31:_VALID_CHANNELS = {\"hive\", \"telegram\", \"slack\"}\nserver/routes_sentinel.py:42:        \"telegram\": {\"configured\": bool(notifier.telegram_token())},\nserver/routes_sentinel.py:88:        return web.json_response({\"error\": \"channel must be 'telegram' or 'slack' when enabled\"}, status=400)\nserver/routes_sentinel.py:165:async def handle_telegram_validate(request: web.Request) -> web.Response:\nserver/routes_sentinel.py:170:    token = (body or {}).get(\"token\") or notifier.telegram_token()\nserver/routes_sentinel.py:175:            resp = await client.get(f\"https://api.telegram.org/bot{token}/getMe\")\nserver/routes_sentinel.py:185:async def handle_telegram_detect_chat(request: web.Request) -> web.Response:\nserver/routes_sentinel.py:188:    token = notifier.telegram_token()\nserver/routes_sentinel.py:195:                f\"https://api.telegram.org/bot{token}/getUpdates\",\nserver/routes_sentinel.py:247:    app.router.add_post(\"/api/sentinel/telegram/validate\", handle_telegram_validate)\nserver/routes_sentinel.py:248:    app.router.add_post(\"/api/sentinel/telegram/detect-chat\", handle_telegram_detect_chat)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

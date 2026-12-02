@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 44642,
+  "runtime_ms": 26,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "list_queens occurrences in events.jsonl: 55\nmessage_queen: 44\nsearch_tools: 14\n-rw-r--r--@ 1 mac  staff  763929 Nov 24 23:37 events.jsonl\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

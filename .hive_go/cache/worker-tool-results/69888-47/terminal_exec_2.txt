@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 94741,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/workers/worker_47\ngo__cmd_hive-browser.json\ngo__cmd_hive-cred.json\ngo__cmd_hive-longmemeval.json\ngo__cmd_hive.json\ngo__hive.json\ngo__internal_agentloop.json\ngo__internal_agents.json\ngo__internal_arghelp.json\ngo__internal_astgrep.json\ngo__internal_atomicfs.json\ngo__internal_attachments.json\ngo__internal_channels.json\ngo__internal_charts.json\ngo__internal_claudecode.json\ngo__internal_cli.json\ngo__internal_colony.json\ngo__internal_credentials.json\ngo__internal_envcontract.json\ngo__internal_eventbus.json\ngo__internal_globaldb.json\n---\n/tmp/parity_scratch\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 86029,
+  "runtime_ms": 4242,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 含嵌套的 go 包总数 ===\n      77\n=== 除 internal 外 ===\n./cmd/hive\n./cmd/hive-browser\n./cmd/hive-cred\n./cmd/hive-longmemeval\n./e2e/cmd/memgw\n./e2e/cmd/recordproxy\n./e2e/cmd/runtimelogs\n./e2e/cmd/stallgw\n./e2e/cmd/storagecompat\n./e2e/escalationgw\n./e2e/memgw\n./e2e/paritydump\n./e2e/perfrecall15k\n./e2e/recordproxy\n./e2e/soulgw\n./e2e/stallgw\n./hive\n=== internal 下二层 ===\ninternal/mcpregistry/nativecli 11\ninternal/tools/integrations 68\ninternal/tools/integrationkit 11\ninternal/tools/builtin 33\ninternal/server/uiembed 3\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

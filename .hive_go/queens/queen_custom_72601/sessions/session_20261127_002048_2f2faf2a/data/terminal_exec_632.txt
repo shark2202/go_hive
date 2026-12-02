@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 76414,
+  "runtime_ms": 121,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "terminal_exec_62.txt\nterminal_exec_620.txt\nterminal_exec_621.txt\nterminal_exec_622.txt\nterminal_exec_623.txt\nterminal_exec_624.txt\nterminal_exec_625.txt\nterminal_exec_626.txt\nterminal_exec_627.txt\nterminal_exec_628.txt\nterminal_exec_629.txt\nterminal_exec_63.txt\nterminal_exec_630.txt\nterminal_exec_631.txt\nterminal_exec_64.txt\nterminal_exec_65.txt\nterminal_exec_66.txt\nterminal_exec_67.txt\nterminal_exec_68.txt\nterminal_exec_69.txt\n=== grep feishu 域名 ===\nterminal_exec_590.txt\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

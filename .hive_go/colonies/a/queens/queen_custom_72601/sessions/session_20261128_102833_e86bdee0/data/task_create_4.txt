@@ -1,0 +1,79 @@
+{
+  "message": "Created 5 task(s): #1-#5. Mark #1 in_progress before starting it.",
+  "session_id": "session_20261128_102833_e86bdee0",
+  "success": true,
+  "task_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "tasks": [
+    {
+      "active_form": "探测网络与信息源可用性",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795832987.897814,
+      "description": "实测 curl 能否取到 Hacker News、arXiv、GitHub trending、国内源等 AI Agent 相关 RSS/接口",
+      "id": 1,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "探测网络与信息源可用性",
+      "updated_at": 1795832987.897814
+    },
+    {
+      "active_form": "建去重账本与抓取脚本",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795832987.897814,
+      "description": "写 collector 脚本：多源抓取、按链接去重、输出 new_items.json；账本 seen.json 存 colony 目录",
+      "id": 2,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "建去重账本与抓取脚本",
+      "updated_at": 1795832987.897814
+    },
+    {
+      "active_form": "实跑一遍验证脚本",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795832987.897814,
+      "description": "手动执行脚本两次，确认第一次有产出、第二次因去重静默",
+      "id": 3,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "实跑一遍验证脚本输出",
+      "updated_at": 1795832987.897814
+    },
+    {
+      "active_form": "注册每 10 分钟的 cron 触发器",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795832987.897814,
+      "description": "set_trigger 配 cron */10 * * * *，任务内容为跑脚本并仅在新增时汇报",
+      "id": 4,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "注册每 10 分钟的 cron 触发器",
+      "updated_at": 1795832987.897814
+    },
+    {
+      "active_form": "验证触发器登记与触发",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795832987.897814,
+      "description": "list_triggers 与 triggers.json 双向确认定义已持久化，说清验证阶梯的哪几层过了",
+      "id": 5,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "验证触发器真的登记并会触发",
+      "updated_at": 1795832987.897814
+    }
+  ]
+}

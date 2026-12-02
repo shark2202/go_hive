@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 8387,
+  "runtime_ms": 75,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "count 1\n{\"method\": \"DELETE\", \"path\": \"/api/sessions/history/{session_id}\", \"path_shape\": \"/api/sessions/history/{}\", \"handler\": \"handle_delete_history_session\", \"source\": \"core/framework/server/routes_sessions.py:3207\", \"kind\": \"api\", \"served_by_alias\": \"DELETE /api/sessions/{first}/{second}\"}\n--- effective ---\ncount 0\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

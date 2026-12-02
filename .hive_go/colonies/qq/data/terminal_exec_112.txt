@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 4373,
+  "runtime_ms": 364,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== files defining tracker_ tools ===\n./internal/colony/queen_tools.go\n./internal/colony/worker_definition.go\n./internal/colony/runtime.go\n./internal/colony/tracker.go\n./internal/tracker/tools.go\n./internal/cli/colony_pivot_lean.go\n./internal/cli/session_tools.go\n./internal/agentloop/colony_parallel_nudge.go\n./internal/agentloop/loop.go\n./internal/agentloop/tracker_snapshot_reminder.go\n\n=== is tracker a separate MCP/toolset? ===\ninternal/cli/tool_surface_flat_test.go:523:\t\t\"edit_file\", \"search_files\", \"tracker_sql\", \"skill_view\", \"list_skills\",\ninternal/cli/tool_surface_flat.go:48:// surface (chart_render, web_scrape, web_search, file ops, tracker_*,\ninternal/cli/tool_surface_manifest_test.go:73:\tfor _, want := range []string{\"csv_read\", \"edit_file\", \"read_file\", \"tracker_upsert\", \"web_search\"} {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

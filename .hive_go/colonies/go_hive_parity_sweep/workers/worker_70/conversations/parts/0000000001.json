@@ -1,0 +1,1 @@
+{"content":"I'll start by reading the bundle file and the skill.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"path\": \"/tmp/parity_scratch/bundles/py__llm.json\"}","name":"read_file"},"id":"call_00_uv9bjnft2fvhqo2efzh1z2vs","type":"function"},{"function":{"arguments":"{}","name":"list_skills"},"id":"call_01_p5c2n73viaqw11gh4nx3dccb","type":"function"}]}

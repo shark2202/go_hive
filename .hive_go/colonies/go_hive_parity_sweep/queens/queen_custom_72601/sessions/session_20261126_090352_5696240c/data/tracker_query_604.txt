@@ -1,0 +1,20 @@
+{
+  "columns": [
+    "unit_id",
+    "side",
+    "status",
+    "verdict"
+  ],
+  "kind": "rows",
+  "rowcount": 1,
+  "rows": [
+    [
+      "go:internal_charts",
+      "go",
+      "pending",
+      null
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

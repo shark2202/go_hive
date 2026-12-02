@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 96107,
+  "runtime_ms": 227,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "rows restored: 106\n('go:internal_agentloop', 'go', 69, 17076)\n('go:internal_llm', 'go', 27, 9917)\n('go:internal_server', 'go', 145, 47590)\n('py:loader', 'py', 11, 8878)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

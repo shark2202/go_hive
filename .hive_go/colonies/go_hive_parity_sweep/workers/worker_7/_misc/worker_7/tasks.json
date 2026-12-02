@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "对 4 个 Python 审计单元做 Python hive ↔ Go go_hive parity 对照并写回 tracker",
+    "created_at": 1795655452.098315,
+    "schema_version": 1
+  },
+  "highwatermark": 4,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "审计 py:sentinel 包",
+      "description": "core/framework/sentinel ↔ go-hive/internal/*，四步 A/B/C/D + tracker_upsert",
+      "active_form": "审计 py:sentinel",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655452.098315,
+      "updated_at": 1795655452.098315
+    },
+    {
+      "id": 2,
+      "subject": "审计 py:maintenance 包",
+      "description": "core/framework/maintenance ↔ go-hive/internal/*，四步 A/B/C/D + tracker_upsert",
+      "active_form": "审计 py:maintenance",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655452.098315,
+      "updated_at": 1795655452.098315
+    },
+    {
+      "id": 3,
+      "subject": "审计 py:testing 包",
+      "description": "core/framework/testing ↔ go-hive/internal/*，四步 A/B/C/D + tracker_upsert",
+      "active_form": "审计 py:testing",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655452.098315,
+      "updated_at": 1795655452.098315
+    },
+    {
+      "id": 4,
+      "subject": "审计 py:tracker 包",
+      "description": "core/framework/tracker ↔ go-hive/internal/*，四步 A/B/C/D + tracker_upsert",
+      "active_form": "审计 py:tracker",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655452.098315,
+      "updated_at": 1795655452.098315
+    }
+  ]
+}

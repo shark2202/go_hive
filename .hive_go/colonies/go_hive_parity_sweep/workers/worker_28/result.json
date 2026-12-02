@@ -1,0 +1,51 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "units": [
+      {
+        "confidence": "low",
+        "evidence_strength": "C",
+        "functional": "not analyzed - iteration budget exhausted before any file read",
+        "notes": "未复核项: 全部。技能协议与任务计划已完成，A/B/C/D 四步均未执行。",
+        "semantic": "not analyzed - no file:line evidence gathered",
+        "unit_id": "go:internal_session",
+        "verdict": "unanalyzed"
+      },
+      {
+        "confidence": "low",
+        "evidence_strength": "C",
+        "functional": "not analyzed - iteration budget exhausted before any file read",
+        "notes": "未复核项: 全部。技能协议与任务计划已完成，A/B/C/D 四步均未执行。",
+        "semantic": "not analyzed - no file:line evidence gathered",
+        "unit_id": "go:internal_ratelimit",
+        "verdict": "unanalyzed"
+      },
+      {
+        "confidence": "low",
+        "evidence_strength": "C",
+        "functional": "not analyzed - iteration budget exhausted before any file read",
+        "notes": "未复核项: 全部。技能协议与任务计划已完成，A/B/C/D 四步均未执行。",
+        "semantic": "not analyzed - no file:line evidence gathered",
+        "unit_id": "go:internal_queen",
+        "verdict": "unanalyzed"
+      },
+      {
+        "confidence": "low",
+        "evidence_strength": "C",
+        "functional": "not analyzed - iteration budget exhausted before any file read",
+        "notes": "未复核项: 全部。技能协议与任务计划已完成，A/B/C/D 四步均未执行。",
+        "semantic": "not analyzed - no file:line evidence gathered",
+        "unit_id": "go:internal_hiveconf",
+        "verdict": "unanalyzed"
+      }
+    ]
+  },
+  "duration_seconds": 15.747434375,
+  "error": null,
+  "status": "failed",
+  "summary": "Scope owned: the 4 Go-side units (go:internal_session, go:internal_ratelimit, go:internal_queen, go:internal_hiveconf) under /Users/mac/hive/go_hive/go-hive. I completed only the protocol-loading phase — read the go-py-package-parity SKILL.md and created the 6-step task plan — before my iteration budget ran out. No source files were opened, no `// Parity:` annotations or `go list -deps` importer reverse-lookups were run, no symbol/semantic comparison was performed, and therefore NO verdict can be honestly produced. The instruction explicitly forbids estimating line numbers or guessing counterparts, so I am returning failed rather than fabricating four 五档 judgments. Nothing was written to tracker.db (no evidence to record), and no source file on either side was modified. Re-dispatch this batch to a fresh worker with the same unit list; the analysis is unstarted, not partial.",
+  "tokens_used": 68297,
+  "tool_calls_used": 4,
+  "worker_id": "worker_28"
+}

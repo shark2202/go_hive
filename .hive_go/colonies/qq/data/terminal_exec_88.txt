@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 44910,
+  "runtime_ms": 31,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "tool_call_started 2026-11-24T23:27:44.820396 stream= queen idx= 6 {'query': 'inventory'}\ntool_call_completed 2026-11-24T23:27:44.849061 stream= queen idx= 6 None\ntool_call_started 2026-11-24T23:27:51.452215 stream= queen idx= 8 {'query': 'select:list_queens,message_queen'}\ntool_call_completed 2026-11-24T23:27:51.473060 stream= queen idx= 8 None\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

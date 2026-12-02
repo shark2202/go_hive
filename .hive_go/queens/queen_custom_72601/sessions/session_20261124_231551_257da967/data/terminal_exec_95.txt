@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 41680,
+  "runtime_ms": 497,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== GetCurrentTools impls ===\n./internal/tools/tiers.go:226:func (s *ToolTierState) GetCurrentTools() []Tool {\n./internal/tools/tiers.go:242:func (s *ToolTierState) GetSearchableTools() []Tool {\n./internal/server/routes_session_live_tools_test.go:36:func (f *fakeLivePhaseState) IndependentTools() []tools.Tool { return f.Pool }\n./internal/server/routes_session_live_tools_test.go:38:func (f *fakeLivePhaseState) FilteredIndependentTools() []tools.Tool {\n./internal/server/phase_tool_surface.go:137:func (p *PhaseToolSurface) GetCurrentTools() []tools.Tool {\n./internal/server/phase_tool_surface.go:189:func (p *PhaseToolSurface) GetSearchableTools() []tools.Tool {\n./internal/server/phase_tool_surface.go:297:func (p *PhaseToolSurface) IndependentTools() []tools.Tool {\n./internal/server/phase_tool_surface.go:304:func (p *PhaseToolSurface) FilteredIndependentTools() []tools.Tool {\n./internal/server/queen_phase_state.go:168:func (p *QueenPhaseState) GetCurrentTools() []tools.Tool {\n./internal/server/queen_phase_state.go:173:func (p *QueenPhaseState) GetSearchableTools() []tools.Tool {\n./internal/server/queen_phase_state.go:194:func (p *QueenPhaseState) IndependentTools() []tools.Tool {\n./internal/server/queen_phase_state.go:199:func (p *QueenPhaseState) FilteredIndependentTools() []tools.Tool {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

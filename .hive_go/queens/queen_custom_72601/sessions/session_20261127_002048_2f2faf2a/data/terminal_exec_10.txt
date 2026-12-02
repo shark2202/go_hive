@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 6382,
+  "runtime_ms": 43,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== runtime ===\ntotal 0\ndrwxr-xr-x@  3 mac  staff    96 Nov 13 11:38 .\ndrwxr-xr-x@ 34 mac  staff  1088 Nov 22 08:17 ..\ndrwxr-xr-x@  3 mac  staff    96 Nov 13 11:38 tests\n\n=== utils ===\ntotal 40\n-rw-r--r--@  1 mac  staff   256 Nov 13 11:38 __init__.py\ndrwxr-xr-x@ 12 mac  staff   384 Nov 18 15:35 __pycache__\ndrwxr-xr-x@  8 mac  staff   256 Nov 24 16:33 .\ndrwxr-xr-x@ 34 mac  staff  1088 Nov 22 08:17 ..\n-rw-r--r--@  1 mac  staff  1185 Nov 13 11:38 io.py\n-rw-r--r--@  1 mac  staff  1166 Nov 13 11:38 python_env.py\n-rw-r--r--@  1 mac  staff  2994 Nov 13 11:38 task_registry.py\n-rw-r--r--@  1 mac  staff   463 Nov 13 11:38 text.py\n\n=== 根模块行数 ===\n      49 __init__.py\n       6 __main__.py\n     102 cli.py\n      46 cloud_sync_hooks.py\n    1546 config.py\n     361 rate_limiter.py\n    2110 total\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 69647,
+  "runtime_ms": 124,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\n \"set_literals\": [\n  {\n   \"file\": \"agent_loop/internals/sentinel_tool.py\",\n   \"line\": 31,\n   \"values\": [\n    \"hive\",\n    \"telegram\",\n    \"slack\"\n   ]\n  },\n  {\n   \"file\": \"agent_loop/internals/sentinel_tool.py\",\n   \"line\": 33,\n   \"values\": [\n    \"slack\",\n    \"slack_app\",\n    \"telegram\"\n   ]\n  },\n  {\n   \"file\": \"agent_loop/internals/sentinel_tool.py\",\n   \"line\": 106,\n   \"values\": [\n    \"slack\",\n    \"slack_app\",\n    \"telegram\"\n   ]\n  },\n  {\n   \"file\": \"agent_loop/internals/sentinel_tool.py\",\n   \"line\": 115,\n   \"values\": [\n    \"slack\",\n    \"telegram\"\n   ]\n  },\n  {\n   \"file\": \"server/routes_sentinel.py\",\n   \"line\": 31,\n   \"values\": [\n    \"hive\",\n    \"telegram\",\n    \"slack\"\n   ]\n  }\n ],\n \"dict_literals\": [\n  {\n   \"file\": \"agent_loop/internals/sentinel_tool.py\",\n   \"line\": 31,\n   \"name\": \"_VALID_CHANNELS\",\n   \"values\": [\n    \"hive\",\n    \"telegram\",\n    \"slack\"\n   ]\n  },\n  {\n   \"file\": \"server/routes_sentinel.py\",\n   \"line\": 31,\n   \"name\": \"_VALID_CHANNELS\",\n   \"values\": [\n    \"hive\",\n    \"telegram\",\n    \"slack\"\n   ]\n  }\n ],\n \"dispatch\": [],\n \"classes\": [\n  {\n   \"kind\": \"class\",\n   \"file\": \"sentinel/listeners.py\",\n   \"line\": 31,\n   \"name\": \"TelegramListener\",\n   \"bases\": []\n  },\n  {\n   \"kind\": \"class\",\n   \"file\": \"sentinel/listeners.py\",\n   \"line\": 90,\n   \"name\": \"SlackSocketListener\",\n   \"bases\": []\n  },\n  {\n   \"kind\": \"class\",\n   \"file\": \"sentinel/listeners.py\",\n   \"line\": 158,\n   \"name\": \"HiveInboxListener\",\n   \"bases\": []\n  },\n  {\n   \"kind\": \"func\",\n   \"file\": \"sentinel/manager.py\",\n   \"line\": 116,\n   \"name\": \"refresh_listeners\",\n   \"args\": [\n    \"self\"\n   ]\n  },\n  {\n   \"kind\": \"func\",\n   \"file\": \"server/routes_sentinel.py\",\n   \"line\": 40,\n   \"name\": \"_channel_status\",\n   \"args\": []\n  }\n ],\n \"call_sites\": [\n  {\n   \"file\": \"sentinel/listeners.py\",\n   \"line\": 74,\n   \"literal\": \"telegram\"\n  },\n  {\n   \"file\": \"sentinel/listeners.py\",\n   \"line\": 87,\n   \"literal\": \"telegram\"\n  },\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

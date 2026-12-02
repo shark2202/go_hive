@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #8 updated. Fields changed: status. Next pending: #9 — \"复核 Go 侧 82 个包的归类与 应删/可疑 判定\". Mark it in_progress before starting.",
+  "session_id": "session_20261126_090352_5696240c",
+  "success": true,
+  "task": {
+    "active_form": "正在复核 Python 侧 24 个包",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795655437.4607732,
+    "description": "重点补做 host / loader / testing / observability / orchestrator 的语义深度，纠正已记录的假阳性",
+    "id": 8,
+    "metadata": {},
+    "owner": "queen",
+    "status": "completed",
+    "subject": "复核 Python 侧 24 个包的五档判定",
+    "updated_at": 1795657510.729305
+  },
+  "task_id": 8
+}

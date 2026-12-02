@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 81758,
+  "runtime_ms": 75,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "2\n{\n \"count\": 2,\n \"keeps\": 0,\n \"items\": [\n  {\n   \"title\": \"重返中国市场！《愤怒的小鸟：经典归来》上架苹果 App Store，预计 12 月 30 日推出\",\n   \"link\": \"https://www.ithome.com/1/034/070.htm\",\n   \"source\": \"ithome\",\n   \"first_seen\": \"2026-11-29T14:00:38+00:00\",\n   \"verdict\": \"drop\"\n  },\n  {\n   \"title\": \"估值430亿、明年1月量产：何小鹏详谈人形机器人何以反向颠覆车企\",\n   \"link\": \"https://www.infoq.cn/article/yBW8DMsxTdqOzpmqJCCZ\",\n   \"source\": \"infoq\",\n   \"first_seen\": \"2026-11-29T14:00:38+00:00\",\n   \"verdict\": \"drop\"\n  }\n ]\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

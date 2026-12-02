@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 72908,
+  "runtime_ms": 6,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "334:func (c *sessionToolCatalogue) EagerModelDefNames() []string {\n335-\tif c == nil || !flatToolSurfaceEnabled() {\n336-\t\treturn nil\n337-\t}\n338-\tlive := map[string]struct{}{}\n339-\tfor _, def := range c.flatModelDefs() {\n340-\t\tlive[def.Name] = struct{}{}\n341-\t}\n342-\tout := make([]string, 0, len(flatSurfaceEagerOrder))\n343-\tfor _, name := range flatSurfaceEagerOrder {\n344-\t\tif _, ok := live[name]; ok {\n345-\t\t\tout = append(out, name)\n346-\t\t}\n347-\t}\n348-\treturn out\n349-}\n350-\n351-// LazyModelDefs returns the definitions the lazy layer can load on demand\n352-// (Python's searchable tier): the default-surface names not in the eager\n353-// order — the lifecycle/colony layer — followed by the flat directory tools\n354-// outside the default surface that this build can execute. Grouped\n355-// integration modules are excluded; they remain registered and reachable by\n356-// name and through HIVE_TOOL_SURFACE=grouped.\n357-func (c *sessionToolCatalogue) LazyModelDefs() []llm.ToolDef {\n358-\tif c == nil || !flatToolSurfaceEnabled() {\n359-\t\treturn nil\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

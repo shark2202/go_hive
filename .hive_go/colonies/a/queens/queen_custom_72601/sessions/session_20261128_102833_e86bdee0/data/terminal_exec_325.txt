@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 5170,
+  "runtime_ms": 86,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\n \"count\": 49,\n \"items\": [\n  {\n   \"title\": \"15 家电动自行车企业被集中约谈\",\n   \"link\": \"https://www.ithome.com/1/033/546.htm\",\n   \"source\": \"ithome\",\n   \"first_seen\": \"2026-11-28T08:11:50+00:00\"\n  },\n  {\n   \"title\": \"英特尔 Gaudi2 加速卡逆袭：软件优化后部分 AI 性能超\nledger total 142\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

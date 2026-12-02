@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 41278,
+  "runtime_ms": 43,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== create response ===\nsession_id = 'session_check_qmail_tmp1'\nqueen_id = 'queen_custom_72601'\nqueen_name = '小周'\ncolony_id = 'p'\nqueen_phase = 'colony'\nkeys: ['agent_path', 'colony_id', 'colony_spawned', 'description', 'goal', 'has_worker', 'loaded_at', 'node_count', 'queen_id', 'queen_name', 'queen_phase', 'queen_supports_images', 'session_id', 'spawned_colony_id', 'uptime_seconds']\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

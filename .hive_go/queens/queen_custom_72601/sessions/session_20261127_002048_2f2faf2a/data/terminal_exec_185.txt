@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 16886,
+  "runtime_ms": 23,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== KEEP_ALWAYS ===\n52:KEEP_ALWAYS: frozenset[str] = frozenset(\n53-    {\n54-        \"memories\",\n55-        \"charts\",\n56-        \"credentials\",\n57-        \"secrets\",\n58-        \"mcp_registry\",\n59-        \"configuration.json\",\n60-        \"runtime_id\",\n61-        \"sentinel_secret\",\n62-        \"desktop\",\n63-        \"skills\",\n64-        \"workspace\",\n65-        \"sessions\",\n66-        \"archive\",\n67-        \"maintenance\",\n68-    }\n69-)\n70-\n71-# Top-level entries the janitor knows about (used by the junk detector:\n72:# anything top-level NOT in KEEP_ALWAYS ∪ KNOWN_ENTRIES is \"unknown\").\n73-KNOWN_ENTRIES: frozenset[str] = frozenset(\n74-    {\n75-        \"queens\",\n76-        \"colonies\",\n77-        \"agents\",\n78-        \"event_logs\",\n79-        \"llm_logs\",\n80-        \"compaction_log\",\n81-        \"tool-artifacts\",\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

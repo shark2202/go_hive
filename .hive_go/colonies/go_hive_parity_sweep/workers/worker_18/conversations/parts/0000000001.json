@@ -1,0 +1,1 @@
+{"content":"I'll start by reading the parity skill protocol, then work through the four units.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{}","name":"list_skills"},"id":"call_20e5ba10567d4069a65a8599","type":"function"}]}

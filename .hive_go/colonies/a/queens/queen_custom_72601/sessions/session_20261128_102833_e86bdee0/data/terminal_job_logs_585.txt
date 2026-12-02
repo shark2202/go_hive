@@ -1,0 +1,11 @@
+{
+  "data": "",
+  "eof": true,
+  "exit_code": 0,
+  "next_offset": 0,
+  "offset": 0,
+  "runtime_ms": 54619,
+  "status": "exited",
+  "timed_out": false,
+  "truncated_bytes_dropped": 0
+}

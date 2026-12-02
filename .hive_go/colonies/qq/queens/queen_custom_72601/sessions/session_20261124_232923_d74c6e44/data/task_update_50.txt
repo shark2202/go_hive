@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #4 updated. Fields changed: status. Next pending: #5 — \"汇总结论：哪些能用、哪些被开关挡住\". Mark it in_progress before starting.",
+  "session_id": "session_20261124_231551_257da967",
+  "success": true,
+  "task": {
+    "active_form": "运行时实测验证",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795533420.7952719,
+    "description": "",
+    "id": 4,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "用运行时实测验证两边真实工具面",
+    "updated_at": 1795533755.65726
+  },
+  "task_id": 4
+}

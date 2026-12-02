@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 47336,
+  "runtime_ms": 26,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/server/chat_runtime.go:135:\t// AlwaysOnToolNames is the ordered always-on model surface of the flat\ninternal/server/chat_runtime.go:141:\tAlwaysOnToolNames []string\ninternal/server/chat_reminders.go:56:\tif tier := newChatToolTier(r.deps.Root, r.toolsForTurn, r.deps.AlwaysOnToolNames, r.deps.DeferredTools, chatManifestFilter{\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

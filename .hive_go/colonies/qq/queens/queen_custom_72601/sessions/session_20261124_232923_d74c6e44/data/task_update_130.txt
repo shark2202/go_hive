@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #9 updated. Fields changed: status. Next pending: #10 — \"汇总结论：生效范围、仍需动作、证据链\". Mark it in_progress before starting.",
+  "session_id": "session_20261124_232923_d74c6e44",
+  "success": true,
+  "task": {
+    "active_form": "核对运行时工具面",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795534049.113604,
+    "description": "",
+    "id": 9,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "核对本会话与三个 colony 的运行时工具面是否已含 list_queens/message_queen",
+    "updated_at": 1795534401.0256
+  },
+  "task_id": 9
+}

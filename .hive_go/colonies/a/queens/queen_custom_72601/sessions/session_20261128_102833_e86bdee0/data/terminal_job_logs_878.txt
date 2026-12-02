@@ -1,0 +1,11 @@
+{
+  "data": "ifanr 20 \nithome 40 \ninfoq 28 \nsimon 0 navErr\ntechcrunch 0 navErr\n\n",
+  "eof": true,
+  "exit_code": 0,
+  "next_offset": 67,
+  "offset": 0,
+  "runtime_ms": 51077,
+  "status": "exited",
+  "timed_out": false,
+  "truncated_bytes_dropped": 0
+}

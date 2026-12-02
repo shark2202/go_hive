@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42229,
+  "runtime_ms": 11,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\n  \"description\": \"Colony p\",\n  \"goal\": {\n    \"description\": \"Work on tasks for colony p\"\n  },\n  \"name\": \"P\",\n  \"queen_name\": \"queen_custom_72601\",\n  \"tools\": []\n}---\n{\n  \"created_at\": 1795528047.350314,\n  \"name\": \"p\",\n  \"queen_name\": \"queen_custom_72601\"\n}---\n[]\n---\n_misc:\noverseer\n\n_misc/overseer:\nreminder_state.json\n\nconversations:\ncursor.json\nmeta.json\nparts\n\nconversations/parts:\n0000000000.json\n0000000001.json\n0000000002.json\n0000000003.json\n0000000004.json\n0000000005.json\n0000000006.json\n\nruns:\noverseer:p.json\n\nworkers:\noverseer:p\n\nworkers/overseer:p:\nevents.jsonl\nresult.json\nstate.json\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

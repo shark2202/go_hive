@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 85813,
+  "runtime_ms": 14,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Go stream_runtime.go 85-110 ===\n\n// StreamID reports the stream this runtime belongs to.\nfunc (s *StreamDecisionTracker) StreamID() string { return s.streamID }\n\n// Storage exposes the shared backend.\nfunc (s *StreamDecisionTracker) Storage() *storage.ConcurrentStorage { return s.storage }\n\n// StartRun opens a run for an execution and returns its id. A second start on\n// the same execution replaces the previous run, matching upstream's dict-slot\n// overwrite semantics.\nfunc (s *StreamDecisionTracker) StartRun(executionID, goalID, goalDescription string, inputData map[string]any) string {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\tif _, exists := s.executions[executionID]; !exists {\n\t\ts.order = append(s.order, executionID)\n\t}\n\tentry := &streamExecution{tracker: newDecisionTracker(s.storage)}\n\ts.executions[executionID] = entry\n\ts.nodes[executionID] = \"unknown\"\n\treturn entry.tracker.startRun(newDecisionRunForStream(s.streamID, goalID, goalDescription, inputData))\n}\n\n// EndRun completes, persists and stops tracking an execution. The execution is\n// detached before the write, so a decide racing the end either lands in the\n// saved run or returns \"\" — never in a run nobody will persist. An unknown or\n// already-ended execution is a no-op, as upstream's warning path is.\n=== StreamRuntimeAdapter 构造 250-265 ===\n}\n\n// CurrentRun returns this execution's in-flight run.\nfunc (a *StreamRuntimeAdapter) CurrentRun() *schemas.Run {\n\tif a.runtime == nil {\n\t\treturn nil\n\t}\n\treturn a.runtime.GetRun(a.executionID)\n}\n\n// StartRun opens a run for this execution.\nfunc (a *StreamRuntimeAdapter) StartRun(goalID, goalDescription string, inputData map[string]any) string {\n\tif a.runtime == nil {\n\t\treturn \"\"\n\t}\n\treturn a.runtime.StartRun(a.executionID, goalID, goalDescription, inputData)\n}\n\n// EndRun ends this execution's run.\nfunc (a *StreamRuntimeAdapter) EndRun(success bool, narrative string, outputData map[string]any) error {\n\tif a.runtime == nil {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

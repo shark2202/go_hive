@@ -1,0 +1,10 @@
+{
+  "batch_id": "rpw_20261125T120909Z_e780c9b7",
+  "batch_index": 1,
+  "batch_size": 5,
+  "colony_id": "go_hive",
+  "goal": "判定 3 个 Go 独有包（图表、LSP、AST 检索）该保留还是删除",
+  "profile_name": "",
+  "task": "按 skill `go-only-package-classification` 的协议，对下列 3 个只存在于 Go 侧的包逐个做三分类判定，每包一次 tracker_upsert 写入 go_only_packages 表：\n\n1. internal/charts\n2. internal/lsp\n3. internal/astgrep\n\n每个包都要跑完 skill 的四步（包用途 → Python 等价能力搜索含 core/tests/ → Go 生产调用方死码判定 → 定性），verdict 只能是 `合理新增`/`可疑`/`应删`，rationale 里必须带两侧 file:line。\n\n重点提示：这三个包都对应「工具能力」，很可能是 Python 侧 tool 的 Go 重写。charts 对应 Python 的画图工具（可能依赖 matplotlib/plotly 之类），要判断 Go 是用什么实现的、生成的图表类型是否覆盖 Python 侧。lsp 和 astgrep 是代码检索工具：Python 侧可能是 ast-grep 这个外部二进制 + 一个薄的 subprocess 包装，Go 侧若是 native 实现就要判断能力是否对齐（比如 rg/ast-grep 的 exit code 语义、语言覆盖范围）。注意 tools/ 目录下可能有 Python 的工具定义，而真正的检索后端是外部二进制——不要把「外部二进制存在于两侧」误判成「Go 侧无等价物」。\n\n做完只回复：包名 → verdict → 一句理由 → 关键 file:line。不要复述流程。",
+  "worker_id": "worker_2"
+}

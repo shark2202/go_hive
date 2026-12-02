@@ -1,0 +1,26 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #27 updated. Fields changed: status.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "重截 2x 高清整页 PNG",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795715271.606006,
+    "description": "device_scale_factor=2 重截整页，输出 3120 宽版本",
+    "id": 27,
+    "metadata": {
+      "archived_at": 1795760062.022174,
+      "archived_from": "completed",
+      "archived_goal": "用脚本并行重新分析：飞书机器人能否满足 Hive Sentinel 的「发消息」与「按消息回复」两条链路。"
+    },
+    "owner": "queen",
+    "status": "archived",
+    "subject": "重截 2x 高清整页 PNG",
+    "updated_at": 1795760062.022174
+  },
+  "task_id": 27
+}

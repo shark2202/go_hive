@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 70731,
+  "runtime_ms": 323,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "./internal/cli/colony_pivot_lean.go:369:\tif startErr := startColonyHost(context.Background(), built, l.home, queenName, colonyID); startErr != nil {\n./internal/cli/loader.go:642:\t\tif startErr := startColonyHost(context.Background(), built, home, record.QueenName, record.ColonyID); startErr != nil {\n./internal/cli/loader.go:786:\tif startErr := startColonyHost(context.Background(), built, l.home, queenName, colonyID); startErr != nil {\n./internal/cli/loader_colony_host.go:133:func startColonyHost(ctx context.Context, built *colonyhost.Host, home hivehome.Home, queenName, colonyID string) error {\n./internal/cli/loader_colony_fork.go:124:\tif startErr := startColonyHost(context.Background(), built, l.home, queenName, colonyID); startErr != nil {\n--- 调用处上下文 ---\ninternal/cli/colony_pivot_lean.go-361-func (l *colonyLifecycle) startSiblingColonySession(\ninternal/cli/colony_pivot_lean.go-362-\tcolonyPath, colonyID, queenName, colonySessionID string,\ninternal/cli/colony_pivot_lean.go-363-\tparams hiveserver.CreateColonyFromSourceParams,\ninternal/cli/colony_pivot_lean.go-364-) (*hiveserver.Session, error) {\ninternal/cli/colony_pivot_lean.go-365-\tbuilt, buildErr := l.build(colonyPath, colonyID, l.modelFor(params.Model))\ninternal/cli/colony_pivot_lean.go-366-\tif buildErr != nil {\ninternal/cli/colony_pivot_lean.go-367-\t\treturn nil, colonySiblingForkError(http.StatusServiceUnavailable, \"colony runtime unavailable: \"+buildErr.Error())\ninternal/cli/colony_pivot_lean.go-368-\t}\ninternal/cli/colony_pivot_lean.go:369:\tif startErr := startColonyHost(context.Background(), built, l.home, queenName, colonyID); startErr != nil {\n--\ninternal/cli/loader_colony_fork.go-116-\t\t_ = os.RemoveAll(colonyPath)\ninternal/cli/loader_colony_fork.go-117-\t\treturn nil, &hiveserver.ColonyForkError{Message: \"failed to copy source queen session: \" + seedErr.Error(), Status: http.StatusInternalServerError}\ninternal/cli/loader_colony_fork.go-118-\t}\ninternal/cli/loader_colony_fork.go-119-\tbuilt, buildErr := l.build(colonyPath, colonyID, model)\ninternal/cli/loader_colony_fork.go-120-\tif buildErr != nil {\ninternal/cli/loader_colony_fork.go-121-\t\t_ = os.RemoveAll(colonyPath)\ninternal/cli/loader_colony_fork.go-122-\t\treturn nil, &hiveserver.ColonyForkError{Message: \"colony runtime unavailable: \" + buildErr.Error(), Status: http.StatusServiceUnavailable}\ninternal/cli/loader_colony_fork.go-123-\t}\ninternal/cli/loader_colony_fork.go:124:\tif startErr := startColonyHost(context.Background(), built, l.home, queenName, colonyID); startErr != nil {\n--\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

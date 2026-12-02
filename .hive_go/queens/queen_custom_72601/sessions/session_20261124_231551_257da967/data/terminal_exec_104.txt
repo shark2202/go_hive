@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 41884,
+  "runtime_ms": 59,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== phaseStandaloneShims + independent-only lists ===\ninternal/server/phase_tool_surface.go:26:// phaseStandaloneShims are advertised-but-standalone names with no live tier\ninternal/server/phase_tool_surface.go:34:var phaseStandaloneShims = map[string]struct{}{\ninternal/server/phase_tool_surface.go:123:\t_, shim := phaseStandaloneShims[tool.Name]\ninternal/server/phase_tool_surface.go:225:\t\tif _, shim := phaseStandaloneShims[name]; shim {\n---\ninternal/server/phase_tool_surface.go-31-// independent_tools (sentinel_setup is appended to the loop's tools[] at\ninternal/server/phase_tool_surface.go-32-// dispatch, exactly like ask_user), so the phase surface excludes them rather\ninternal/server/phase_tool_surface.go-33-// than presenting a different callable set than the reference view.\ninternal/server/phase_tool_surface.go:34:var phaseStandaloneShims = map[string]struct{}{\ninternal/server/phase_tool_surface.go-35-\t\"ask_user\":       {},\ninternal/server/phase_tool_surface.go-36-\t\"collect_result\": {},\ninternal/server/phase_tool_surface.go-37-\t\"credentials\":    {},\ninternal/server/phase_tool_surface.go-38-\t\"sentinel_setup\": {},\ninternal/server/phase_tool_surface.go-39-}\ninternal/server/phase_tool_surface.go-40-\ninternal/server/phase_tool_surface.go-41-// PhaseToolSurface is one session's live tool tier projected through the\ninternal/server/phase_tool_surface.go-42-// upstream QueenPhaseState surface. It reads the same tools.ToolTierState the\ninternal/server/phase_tool_surface.go-43-// chat runtime advertises, so a search_tools promotion or an allowlist refresh\ninternal/server/phase_tool_surface.go-44-// shows up here on the next read.\ninternal/server/phase_tool_surface.go-45-type PhaseToolSurface struct {\ninternal/server/phase_tool_surface.go-46-\truntime *ChatRuntime\ninternal/server/phase_tool_surface.go-47-\t// mcpNames is the MCP-origin name universe (harness groups plus connected\ninternal/server/phase_tool_surface.go-48-\t// MCP servers), upstream's QueenPhaseState.mcp_tool_names_all.\ninternal/server/phase_tool_surface.go-49-\tmcpNames map[string]struct{}\ninternal/server/phase_tool_surface.go-50-\t// allowlist mirrors enabled_mcp_tools: isNone reports Python's None\ninternal/server/phase_tool_surface.go-51-\t// (allow every MCP tool) versus an authoritative list.\ninternal/server/phase_tool_surface.go-52-\tallowlist []string\ninternal/server/phase_tool_surface.go-53-\tisNone    bool\ninternal/server/phase_tool_surface.go-54-}\ninternal/server/phase_tool_surface.go-55-\ninternal/server/phase_tool_surface.go-56-// newPhaseToolSurface builds the surface over a live chat runtime. Nil when\ninternal/server/phase_tool_surface.go-57-// the runtime has no catalogue to describe.\ninternal/server/phase_tool_surface.go-58-func newPhaseToolSurface(runtime *ChatRuntime) *PhaseToolSurface {\ninternal/server/phase_tool_surface.go-59-\tif runtime == nil {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

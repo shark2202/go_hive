@@ -1,0 +1,17 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "low",
+    "top_gap": "Python split 仓未检出：counterpart 路径 tools/src/aden_tools/tools/excel_tool/excel_tool.py 在工作区不存在，双侧对比无法开始",
+    "unit_id": "go:internal_tools_integrations_excel",
+    "verdict": "blocked"
+  },
+  "duration_seconds": 19.8999265,
+  "error": null,
+  "status": "failed",
+  "summary": "我的范围是 unit go:internal_tools_integrations_excel（Go 包 internal/tools/integrations/excel 对 Python tools/.../excel_tool）。第 1 轮简报已读通：2 条 // Parity: 注解、Go importer 数 2、公开声明 84 个、生产文件 9 个。但在准备第 2/3 轮时发现，简报注解里的 Python 路径 /Users/mac/hive/go_hive/tools/src/aden_tools/tools/excel_tool/excel_tool.py 根本不存在——工作区根目录只有 architecture/ browserbridge/ contracts/ dist/ docs/ go-hive/ go-hive-cloud/ scripts/ wxbot_channel/，没有顶层 tools/ 树。没有 Python 侧文件就无法做符号核实、也无法按五档定级，所以我没有硬编一个 verdict，而是把 blocked 状态和已确认的 Go 侧事实写进了 tracker（evidence_strength=C）。需要持有 Python 检出路径的人重新派发这个单元，或者告诉我 py 仓库在哪。",
+  "tokens_used": 66035,
+  "tool_calls_used": 6,
+  "worker_id": "worker_259"
+}

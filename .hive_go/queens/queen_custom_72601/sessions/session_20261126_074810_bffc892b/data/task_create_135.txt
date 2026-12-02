@@ -1,0 +1,79 @@
+{
+  "message": "Created 5 task(s): #7-#11. Mark #7 in_progress before starting it.",
+  "session_id": "session_20261126_074810_bffc892b",
+  "success": true,
+  "task_ids": [
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "tasks": [
+    {
+      "active_form": "建立 82 单元 tracker 表",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655251.999208,
+      "description": "24 个 Python 包 + 58 个 Go 包，各建一行，带 files/lines 基线",
+      "id": 7,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "建立 82 单元 tracker 表并种子化",
+      "updated_at": 1795655251.999208
+    },
+    {
+      "active_form": "编写 worker 对照协议",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655251.999208,
+      "description": "五档判定口径、证据强度、假阳性回查清单、输出 schema",
+      "id": 8,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "写 worker 对照协议 skill",
+      "updated_at": 1795655251.999208
+    },
+    {
+      "active_form": "并行跑 82 单元对照",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655251.999208,
+      "description": "按行数打包分片，并行跑完 82 单元",
+      "id": 9,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "编写并运行 parity 收敛 playbook",
+      "updated_at": 1795655251.999208
+    },
+    {
+      "active_form": "交叉校验结论",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655251.999208,
+      "description": "对 low confidence 与可疑/应删判定做假阳性回查",
+      "id": 10,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "汇总并交叉校验五档结论",
+      "updated_at": 1795655251.999208
+    },
+    {
+      "active_form": "交付结论",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655251.999208,
+      "description": "不落文件，只给结论与证据",
+      "id": 11,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "在聊天里交付最终结论",
+      "updated_at": 1795655251.999208
+    }
+  ]
+}

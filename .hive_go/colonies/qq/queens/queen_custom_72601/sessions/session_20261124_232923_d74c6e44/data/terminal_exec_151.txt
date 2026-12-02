@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 53399,
+  "runtime_ms": 636,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== PhasePrompt 定义与全仓调用点 ===\n./internal/server/chat_queen_static.go:29:\t\tBase:        queen.PhasePrompt(chatPhaseLabel(deps)),\n./internal/server/routes_queens_sessions.go:111:\t\tBase:        queen.PhasePrompt(chatPhaseLabel(deps)),\n./internal/queen/static_prompt.go:35:// IndependentPhasePrompt is the INDEPENDENT-phase base prompt.\n./internal/queen/static_prompt.go:39:func IndependentPhasePrompt() string {\n./internal/queen/static_prompt.go:47:// ColonyPhasePrompt is the COLONY-phase base prompt.\n./internal/queen/static_prompt.go:55:func ColonyPhasePrompt() string {\n./internal/queen/static_prompt.go:63:// PhasePrompt returns the base prompt for one phase.\n./internal/queen/static_prompt.go:66:func PhasePrompt(phase string) string {\n./internal/queen/static_prompt.go:68:\t\treturn ColonyPhasePrompt()\n./internal/queen/static_prompt.go:70:\treturn IndependentPhasePrompt()\n./internal/queen/static_prompt.go:81:\t// Base is the phase prompt (PhasePrompt).\n./internal/queen/static_prompt_test.go:59:func TestPhasePromptMatchesUpstreamGolden(t *testing.T) {\n./internal/queen/static_prompt_test.go:71:\t\t\tif got := PhasePrompt(tc.phase); got != want {\n./internal/queen/static_prompt_test.go:72:\t\t\t\tt.Fatalf(\"PhasePrompt(%q) differs from the upstream-rendered golden: got %d chars, want %d\\nfirst difference: %s\",\n./internal/queen/static_prompt_test.go:80:func TestPhasePromptFallsBackToIndependent(t *testing.T) {\n./internal/queen/static_prompt_test.go:81:\tindependent := IndependentPhasePrompt()\n./internal/queen/static_prompt_test.go:83:\t\tif got := PhasePrompt(phase); got != independent {\n./internal/queen/static_prompt_test.go:84:\t\t\tt.Errorf(\"PhasePrompt(%q) did not fall back to the independent base\", phase)\n./internal/queen/static_prompt_test.go:87:\tif PhasePrompt(PhaseColony) == independent {\n./internal/queen/static_prompt_test.go:98:func TestIndependentPhasePromptSectionOrder(t *testing.T) {\n\n=== queenRoleColony / queenRoleIndependent 定义 ===\ninternal/queen/static_prompt.go:41:\t\tqueenRoleIndependent +\ninternal/queen/static_prompt.go:57:\t\tqueenRoleColony +\ninternal/queen/prompt_sections.go:24:const queenRoleIndependent = \"You are in INDEPENDENT mode. You have full coding tools via the terminal (terminal_exec, plus terminal_rg and terminal_glob for search), and you drive the browser through the ``hive-browser`` CLI. Execute the user's task directly using planning, conversation and tools.\\n\" +\ninternal/queen/prompt_sections.go:67:const queenRoleColony = \"You are in COLONY mode. The scope is settled by construction — this colony exists for the work the user kicked it off for. You now run that work mostly by delegation, with direct action only for small fixes, setup, validation, or blockers.\\n\" +\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

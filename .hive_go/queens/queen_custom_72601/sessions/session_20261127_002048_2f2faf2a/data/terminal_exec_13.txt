@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 7779,
+  "runtime_ms": 7,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== tracker 符号 ===\n########## tracker\ntracker/tracker/llm_debug_logger.py:34:def _llm_debug_dir() -> Path:\ntracker/tracker/llm_debug_logger.py:53:def _open_log() -> IO[str] | None:\ntracker/tracker/llm_debug_logger.py:63:def _serialize_tools(tools: Any) -> list[dict[str, Any]]:\ntracker/tracker/llm_debug_logger.py:85:def _content_hash(payload: Any) -> str:\ntracker/tracker/llm_debug_logger.py:90:def _write_line(record: dict[str, Any]) -> None:\ntracker/tracker/llm_debug_logger.py:96:def log_llm_turn(\ntracker/tracker/runtime_log_schemas.py:19:class ToolCallLog(BaseModel):\ntracker/tracker/runtime_log_schemas.py:31:class NodeStepLog(BaseModel):\ntracker/tracker/runtime_log_schemas.py:68:class NodeDetail(BaseModel):\ntracker/tracker/runtime_log_schemas.py:104:class RunSummaryLog(BaseModel):\ntracker/tracker/runtime_log_schemas.py:133:class RunDetailsLog(BaseModel):\ntracker/tracker/runtime_log_schemas.py:140:class RunToolLogs(BaseModel):\ntracker/tracker/decision_tracker.py:24:class DecisionTracker:\ntracker/tracker/runtime_logger.py:41:class RuntimeLogger:\ntracker/tracker/runtime_log_store.py:43:class RuntimeLogStore:\ntracker/tracker/runtime_log_store.py:276:def _read_jsonl_as_models(path: Path, model_cls: type) -> list:\ntracker/tracker/runtime_log_store.py:301:def _infer_started_at(run_id: str) -> str:\n########## trackerdb\n=== utils 符号 ===\n########## utils\nutils/utils/text.py:6:def humanize_slug(slug: str) -> str:\nutils/utils/task_registry.py:29:class TaskRegistry:\nutils/utils/python_env.py:14:def drop_launcher_pythonhome(environ: MutableMapping[str, str]) -> bool:\nutils/utils/io.py:8:def atomic_write(path: Path, mode: str = \"w\", encoding: str = \"utf-8\"):\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

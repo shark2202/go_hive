@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 32158,
+  "runtime_ms": 69,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "llm              5\norchestrator     0\nsentinel         8\nmaintenance      0\ntracker          3\ntrackerdb        0\nagent_loop       1\nstorage          1\nskills           2\ntasks            0\nserver           1\ncredentials      0\nloader           1\nhost             0\norchestrator     0\ntools            7\nagents           0\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

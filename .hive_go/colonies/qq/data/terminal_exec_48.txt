@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42674,
+  "runtime_ms": 69,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "phase               = \"colony\"\nqueen_id            = \"queen_custom_72601\"\n--- all keys ---\nagent_name, agent_path, colony_fork, created_at, forked_from, phase, queen_id, title, title_source\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

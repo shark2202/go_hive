@@ -1,0 +1,23 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "checks_run": "brief read; full Go source read (pyenv.go 1-225); Go test file read; symbol-by-symbol semantic comparison against annotation targets",
+    "confidence": "medium",
+    "counterpart": "framework/utils/python_env.py, framework/config.py, tests/test_python_env.py",
+    "evidence_strength": "C",
+    "notable_acceptable_difference": "go: internal/pyenv/pyenv.go:23-25 per-call env reads instead of upstream import-time resolution (documented, value semantics unchanged)",
+    "parity_annotated_symbols": "12/12 public declarations annotated; zero gap candidates in brief and zero unannotated public symbols found",
+    "status": "done",
+    "top_gap": "Python-side source files (core/framework/utils/python_env.py, framework/config.py) not opened to verify the annotated symbols line-by-line; Go test suite not executed",
+    "unit_id": "go:internal_pyenv",
+    "verdict": "功能一致"
+  },
+  "duration_seconds": 27.643376875,
+  "error": null,
+  "status": "success",
+  "summary": "Scope: audit unit go:internal_pyenv (Go internal/pyenv, 225 lines / 1 prod file / 1 test file / 11 importers) against its Python counterparts. Read the brief: it lists 3 parity-mapped Python packages (framework/config.py, framework/utils/python_env.py, tests/test_python_env.py) and, importantly, NO gap-candidate section — all 12 public declarations already carry either a // Parity: annotation or an explicit // Parity-exempt: justification, so the round-2 rg gap hunt had no candidates to verify (I confirmed by reading the full Go source: DropLauncherPythonHome, Int/ParseInt/IntOrError, Float, NonEmpty, Is1OrTrue, DenyListBool, plus the three unexported parsers all carry annotations). Verdict: 功能一致 (acceptable-difference only). The env helpers faithfully reproduce Python int()/float() accept-and-settle rules (whitespace, sign, single underscores between digits, exponents, garbage-\u003edefault) and the launch-time PYTHONHOME/PYTHONHOME-marker cleanup matches the named upstream test. The one real divergence is documented in the package doc: Go reads per call instead of upstream's import-time resolution, which is an intentional acceptable difference (resolved values stay identical, live overrides visible). evidence_strength is C, not B, because I read the Go implementation and its embedded parity claims but never opened the Python source files to verify the referenced symbols line by line — flagged in notes as the main unreviewed item, along with not running go test and not auditing the 11 importer call sites. One out-of-scope note: this package is a leaf utility with no Python named-helper counterpart for Int/Float (it mirrors CPython builtins), so any further parity work here belongs in the consumers, not this package. Tracker row written to analysis_units with status=done, verdict=功能一致.",
+  "tokens_used": 76523,
+  "tool_calls_used": 7,
+  "worker_id": "worker_284"
+}

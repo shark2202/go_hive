@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 12217,
+  "runtime_ms": 101,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python 侧 MCP 相关文件 ===\ncore/framework/pipeline/stages/mcp_registry.py\ncore/framework/pipeline/stages/skill_registry.py\ncore/framework/pipeline/registry.py\ncore/framework/pipeline/__pycache__/registry.cpython-311.pyc\ncore/framework/agents/queen/mcp_registry.json\ncore/framework/agents/queen/mcp_servers.json\ncore/framework/server/routes_mcp.py\ncore/framework/server/__pycache__/queen_mail_mcp.cpython-311.pyc\ncore/framework/server/__pycache__/routes_mcp.cpython-311.pyc\ncore/framework/server/queen_mail_mcp.py\ncore/framework/utils/task_registry.py\ncore/framework/utils/__pycache__/task_registry.cpython-312.pyc\ncore/framework/utils/__pycache__/task_registry.cpython-311.pyc\ncore/framework/loader/mcp_registry.py\ncore/framework/loader/mcp_cli.py\ncore/framework/loader/mcp_registry_cli.py\ncore/framework/loader/mcp_errors.py\ncore/framework/loader/mcp_connection_manager.py\ncore/framework/loader/tool_registry.py\ncore/framework/loader/__pycache__/mcp_cli.cpython-311.pyc\n=== 行数 ===\n   11323 total\n    4000 core/framework/tools/queen_lifecycle_tools.py\n     980 core/framework/tools/tracker_tools.py\n     931 core/framework/tools/playbook_tools.py\n     777 core/framework/tasks/tools/session_tools.py\n     703 core/framework/agents/queen/queen_tools_defaults.py\n     678 core/framework/server/routes_queen_tools.py\n     545 core/framework/agent_loop/internals/synthetic_tools.py\n     424 core/framework/tools/tool_tiers.py\n     374 core/framework/tools/harness_tools.py\n     365 core/framework/server/routes_colony_tools.py\n     314 core/framework/agents/queen/queen_tools_config.py\n     249 core/framework/tasks/tools/colony_tools.py\n     227 core/framework/tools/worker_monitoring_tools.py\n     178 core/framework/agents/queen/tools_ga_migration.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

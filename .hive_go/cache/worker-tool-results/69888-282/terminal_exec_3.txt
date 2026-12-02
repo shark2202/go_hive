@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": false,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84480,
+  "runtime_ms": 5,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "direct",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "## internal/sessionreport (Go 侧: 1 生产文件 / 363 行, 1 测试文件)\nimporter 数: 1\nimporter 示例: internal/server\n\n### 本包内 // Parity: 注解指向的 Python 包 (1 个)\n  framework/server/_session_report.py\n\n### Go 公开声明: 共 21 个, 前 40\n  addBytes:302, addFile:317, BuildSessionReportBundle:146, BundleStats:59, collectSessionFiles:268, credentialPattern:43, credentialPatterns:48, escapeNonASCII:348, manifestStats:78, marshalIndent:336, maxSingleBinary:28, NowISO:117, reportManifest:87, ScrubCredentials:98, Severities:30, SeverityValid:108, Sha256Hex:251, textSuffixes:32, UserReportMarker:69, validArchiveSessionID:258, WriteUserReportMarker:121",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 12888,
+  "runtime_ms": 6,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "    async def _truncate_tool_result(\n        self,\n        result: ToolResult,\n        tool_name: str,\n    ) -> ToolResult:\n        \"\"\"Persist tool result to file and optionally truncate for context.\n\n        When *spillover_dir* is configured, EVERY non-error tool result is\n        saved to a file (short filename like ``web_search_1.txt``).  A\n        ``[Saved to '...']`` annotation is appended so the reference\n        survives pruning and compaction.\n\n        - Small results (≤ limit): full content kept + file annotation\n        - Large results (> limit): preview + file reference\n        - Errors: pass through unchanged\n\n        For large results this does a synchronous JSON round-trip\n        (``json.loads`` + pretty-print ``json.dumps(indent=2)``) plus a\n        file write. On big payloads — web_search, web_fetch, full-page\n        extractions — this can block the event loop for hundreds of ms\n        per call. We offload to a worker thread so concurrent tool\n        executions keep running while one large result is being\n        pretty-printed and spilled to disk.\n        \"\"\"\n        # Fast path: small results don't need thread offload. The\n        # function only touches disk / does heavy JSON work when the\n        # result exceeds either the truncation or spillover threshold,\n        # so cheap pass-throughs stay on the main loop.\n        needs_offload = len(result.content) > 10_000 and not result.is_error\n        if not needs_offload:\n            return truncate_tool_result(\n                result=result,\n                tool_name=tool_name,\n                max_tool_result_chars=self._config.max_tool_result_chars,\n                spillover_dir=self._config.spillover_dir,\n                next_spill_filename_fn=self._next_spill_filename,\n            )\n        return await asyncio.to_thread(\n            truncate_tool_result,\n            result=result,\n            tool_name=tool_name,\n            max_tool_result_chars=self._config.max_tool_result_chars,\n            spillover_dir=self._config.spillover_dir,\n            next_spill_filename_fn=self._next_spill_filename,\n        )\n\n    # --- Compaction -----------------------------------------------------------\n\n    # Optional override for the window-derived split threshold (tests\n    # shrink it); None -> llm_compact_char_limit(max_context_tokens).\n    _LLM_COMPACT_CHAR_LIMIT: int | None = None\n    # Max recursion depth for binary-search splitting.\n    _LLM_COMPACT_MAX_DEPTH = 10\n\n    def _compact_char_limit(self) -> int:\n        if self._LLM_COMPACT_CHAR_LIMIT is not None:\n            return self._LLM_COMPACT_CHAR_LIMIT\n        from framework.agent_loop.internals.compaction import llm_compact_char_limit\n\n        return llm_compact_char_limit(self._config.max_context_tokens)\n\n    async def _compact(\n        self,\n        ctx: AgentContext,\n        conversation: NodeConversation,\n        accumulator: OutputAccumulator | None = None,\n    ) -> None:\n        \"\"\"Compact conversation history to stay within token budget.\n\n        0. Microcompaction — count-based clearing of old compactable tool results.\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

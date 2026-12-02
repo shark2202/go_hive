@@ -1,0 +1,14 @@
+{
+  "batch_id": "rpw_20261126T012048Z_dd45f79a",
+  "batch_index": 1,
+  "batch_size": 1,
+  "colony_id": "go_hive_parity_sweep",
+  "goal": "验证 worker 能否读取 colony 内的简报文件",
+  "profile_name": "",
+  "queen_name": "queen_custom_72601",
+  "queen_session_id": "go_hive_parity_sweep",
+  "spawned_at": 1795656048.8339899,
+  "task": "验证沙箱读取。执行：cat /Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/sweep/briefs/py__tasks.md | head -20\n\n然后报告：文件是否可读、前 5 行内容。不要做别的。",
+  "worker_id": "worker_108",
+  "worker_seq": 0
+}

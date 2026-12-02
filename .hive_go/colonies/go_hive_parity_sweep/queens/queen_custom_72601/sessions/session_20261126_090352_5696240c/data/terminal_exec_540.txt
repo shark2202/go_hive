@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 10939,
+  "runtime_ms": 21,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "### github\ninternal/cli/session_tools_credentials_test.go\ninternal/credentials/load_agent_nodes_test.go\ninternal/server/mcp_tool_names_test.go\ninternal/credentials/validate_agent_credentials_test.go\ninternal/credentials/aden_presync_test.go\n\n### telegram\ninternal/tools/integrations/social/twilio.go:\t\t\t\t\"to\":\ninternal/tools/integrations/social/twilio.go:\t\t\t\t\"from_number\":\ninternal/tools/integrations/social/twilio.go:\t\t\t\t\"body\":\ninternal/tools/integrations/social/twilio.go:\t\t\t\t\"to\":\ninternal/tools/integrations/social/twilio.go:\t\t\t\t\"from_number\":\ninternal/tools/integrations/social/twilio.go:\t\t\t\t\"body\":\ninternal/tools/integrations/social/twilio.go:\t\t\t\t\"to\":\ninternal/tools/integrations/social/twilio.go:\t\t\t\t\"from_number\":\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

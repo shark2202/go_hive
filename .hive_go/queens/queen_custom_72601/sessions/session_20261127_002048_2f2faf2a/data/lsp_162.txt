@@ -1,0 +1,7 @@
+references [pyright] 6 result(s)
+  core/framework/agent_loop/agent_loop.py:798:14  self._park_reason: ParkReason | None = None
+  core/framework/agent_loop/agent_loop.py:998:30  park_reason=self._park_reason,
+  core/framework/agent_loop/agent_loop.py:1021:23  reason = self._park_reason
+  core/framework/agent_loop/agent_loop.py:1183:48  if self._activity == activity and self._park_reason == park_reason and self._interrupt_cause == interrupt_cause:
+  core/framework/agent_loop/agent_loop.py:3855:14  self._park_reason = reason
+  core/framework/agent_loop/agent_loop.py:3867:18  self._park_reason = None

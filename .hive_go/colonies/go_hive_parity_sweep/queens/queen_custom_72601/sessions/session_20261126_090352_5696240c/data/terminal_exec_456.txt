@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 78881,
+  "runtime_ms": 36,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/server/queen_worker_monitoring.go:3:// get_worker_health_summary: the queen's read-only health snapshot over the\ninternal/server/queen_worker_monitoring.go:22:// Parity: framework/tools/worker_monitoring_tools.py::get_worker_health_summary\ninternal/server/queen_worker_monitoring.go:38:\tQueenWorkerHealthSummaryToolName = \"get_worker_health_summary\"\ninternal/server/queen_worker_monitoring.go:89:// Parity: framework/tools/worker_monitoring_tools.py::get_worker_health_summary\ninternal/server/queen_worker_monitoring.go:223:// Parity: framework/tools/worker_monitoring_tools.py::get_worker_health_summary\n\n=== harness_tools.py 结构 ===\n\"\"\"Harness tools: the framework's own tools, run in-process.\n\nThe terminal, file, chart, memory and core Hive tools used to ship as bundled\nMCP servers, each a ``uv run python …_server.py --stdio`` subprocess the host\nspawned at boot and spoke MCP to. They are the harness's own capabilities, so\nthey now run inside the host process instead: no subprocess, no MCP session.\n\nEach bundled server name becomes a *harness group* of the same name. Allowlists,\n``@server:<name>`` category references, the Tool Library and per-colony gating\nall key off those names through ``ToolRegistry``'s server bookkeeping, so they\nkeep working unchanged. ``ToolRegistry.register_mcp_server`` routes a request\nfor a group name here rather than spawning anything.\n\nThe tool modules are still written against FastMCP's ``@mcp.tool()`` decorator.\n:class:`_Collector` stands in for the FastMCP instance so they register\nunchanged. The JSON schema, argument validation and calling convention are\nrebuilt here with pydantic.\n\nOnly ``hive_tools`` shrinks. It now holds the subset of the old ``aden_tools``\nsuite that the default queen categories use. The ~850 third-party integrations\nare no longer loaded; a user who wants one adds it as an external MCP server.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport atexit\nimport importlib.util\nimport inspect\nimport json\nimport logging\nimport threading\nimport typing\nfrom collections.abc import Callable, Mapping\nfrom dataclasses import dataclass, field\nfrom typing import Any\n\nfrom pydantic import BaseModel, ConfigDict, ValidationError, create_model\n\nlogger = logging.getLogger(__name__)\n\n# group name -> description shown in the Tool Library.\nHARNESS_GROUPS: dict[str, str] = {\n    \"terminal-tools\": \"Terminal: command execution, background jobs, PTY sessions, ripgrep/glob search\",\n    \"files-tools\": \"File system: read, write, edit and search files\",\n    \"chart-tools\": \"BI/financial chart + diagram rendering: ECharts, Mermaid\",\n    \"memory-tools\": \"System memory: regex search across a queen/colony's messages\",\n    \"hive_tools\": \"Core Hive tools: attachments, PDFs, web scraping, spreadsheets, image generation\",\n}\nHARNESS_GROUP_NAMES: frozenset[str] = frozenset(HARNESS_GROUPS)\n\nScopeEnvGetter = Callable[[], Mapping[str, str]]\n\n\n@dataclass\nclass HarnessTool:\n    \"\"\"One in-process tool: what the registry needs to expose and call it.\"\"\"\n\n    name: str\n    description: str\n    input_schema: dict[str, Any]\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

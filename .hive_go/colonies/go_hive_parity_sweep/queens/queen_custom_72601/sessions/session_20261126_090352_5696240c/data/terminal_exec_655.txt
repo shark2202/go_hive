@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 18098,
+  "runtime_ms": 577,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "重判 35 个机械筛选单元\n\n    7377 internal/server/chat               候选 0 改名 0 真缺 0  全为改名\n    4847 internal/sentinel                  候选 0 改名 0 真缺 0  全为改名\n    3848 internal/cli/loader                候选 0 改名 0 真缺 0  全为改名\n    3654 internal/tasks                     候选 0 改名 0 真缺 0  全为改名\n    3510 internal/cli/browser               候选 0 改名 0 真缺 0  全为改名\n    3171 internal/server/queen              候选 0 改名 0 真缺 0  全为改名\n    3123 internal/soul                      候选 0 改名 0 真缺 0  全为改名\n    2799 internal/longmemeval               候选 0 改名 0 真缺 0  全为改名\n    2615 internal/credentials/specs         候选 0 改名 0 真缺 0  全为改名\n    2434 internal/maintenance               候选 0 改名 0 真缺 0  全为改名\n    2424 internal/agentloop/loop            候选 0 改名 0 真缺 0  全为改名\n    2234 internal/channels                  候选 0 改名 0 真缺 0  全为改名\n    2116 internal/queenmail                 候选 0 改名 0 真缺 0  全为改名\n    2081 internal/cli/session               候选 0 改名 0 真缺 0  全为改名\n    2042 internal/server/session            候选 0 改名 0 真缺 0  全为改名\n    1789 internal/llm/stream                候选 0 改名 0 真缺 0  全为改名\n    1768 internal/pipeline                  候选 0 改名 0 真缺 0  全为改名\n    1702 internal/server/adapters           候选 0 改名 0 真缺 0  全为改名\n    1676 internal/agentloop/conversation    候选 0 改名 0 真缺 0  全为改名\n    1627 internal/claudecode                候选 0 改名 0 真缺 0  全为改名\n    1601 internal/cli/skill                 候选 0 改名 0 真缺 0  全为改名\n    1419 internal/server/config             候选 0 改名 0 真缺 0  全为改名\n    1407 internal/agents                    候选 0 改名 0 真缺 0  全为改名\n    1387 internal/cli/colony                候选 0 改名 0 真缺 0  全为改名\n    1056 internal/credentials/health        候选 0 改名 0 真缺 0  全为改名\n     984 internal/queen                     候选 0 改名 0 真缺 0  全为改名\n     958 internal/hiveconf                  候选 0 改名 0 真缺 0  全为改名\n     887 internal/agentloop/tool            候选 0 改名 0 真缺 0  全为改名\n     844 internal/server/trigger            候选 0 改名 0 真缺 0  全为改名\n     801 internal/cli/tool                  候选 0 改名 0 真缺 0  全为改名\n     700 internal/agentloop/compaction      候选 0 改名 0 真缺 0  全为改名\n     682 internal/server/prepare            候选 0 改名 0 真缺 0  全为改名\n     540 internal/streamtoken               候选 0 改名 0 真缺 0  全为改名\n     526 internal/visionfallback            候选 0 改名 0 真缺 0  全为改名\n     159 internal/attachments               候选 0 改名 0 真缺 0  全为改名\n\nverdict: [('功能一致', 123), ('部分一致', 25), ('可接受差异', 7), ('合理新增', 6), ('应删', 1)]\n仍为部分一致: (25, 157710)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

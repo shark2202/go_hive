@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 80705,
+  "runtime_ms": 64,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "seq>=540 的事件:\n(540, '2026-11-28T10:35:04.452374', 'context_usage_updated')\n(541, '2026-11-28T10:35:04.455489', 'llm_turn_complete')\n(542, '2026-11-28T10:35:04.461608', 'node_loop_iteration')\n(543, '2026-11-28T10:35:04.465559', 'context_usage_updated')\n(544, '2026-11-28T10:35:06.199656', 'tool_call_started')\n(545, '2026-11-28T10:40:00.063384', 'trigger_fired')\n(546, '2026-11-28T10:40:27.612240', 'tool_call_completed')\n(547, '2026-11-28T10:40:27.616312', 'context_usage_updated')\n(548, '2026-11-28T10:40:27.619162', 'context_usage_updated')\n(549, '2026-11-28T10:40:27.623086', 'llm_turn_complete')\n(550, '2026-11-28T10:40:27.630181', 'node_loop_iteration')\n(551, '2026-11-28T10:40:27.634185', 'context_usage_updated')\n(552, '2026-11-28T10:40:34.056045', 'tool_call_started')\n(553, '2026-11-28T10:40:34.158328', 'tool_call_completed')\n(554, '2026-11-28T10:40:34.162377', 'context_usage_updated')\n(555, '2026-11-28T10:40:34.166303', 'context_usage_updated')\n(556, '2026-11-28T10:40:34.170063', 'llm_turn_complete')\n(557, '2026-11-28T10:40:34.178167', 'node_loop_iteration')\n(558, '2026-11-28T10:40:34.182221', 'context_usage_updated')\n(559, '2026-11-28T10:40:40.439288', 'tool_call_started')\n(560, '2026-11-28T10:40:40.531525', 'tool_call_completed')\n(561, '2026-11-28T10:40:40.535465', 'context_usage_updated')\n(562, '2026-11-28T10:40:40.539507', 'context_usage_updated')\n(563, '2026-11-28T10:40:40.543380', 'llm_turn_complete')\n(564, '2026-11-28T10:40:40.551285', 'node_loop_iteration')\n(565, '2026-11-28T10:40:40.555313', 'context_usage_updated')\n(566, '2026-11-28T10:40:43.999009', 'tool_call_started')\n(567, '2026-11-28T10:40:44.100476', 'tool_call_completed')\n(568, '2026-11-28T10:40:44.104444', 'context_usage_updated')\n(569, '2026-11-28T10:40:44.108501', 'context_usage_updated')\n(570, '2026-11-28T10:40:44.111489', 'llm_turn_complete')\n(571, '2026-11-28T10:40:44.125687', 'node_loop_iteration')\n(572, '2026-11-28T10:40:44.128520', 'context_usage_updated')\n(598, '2026-11-28T10:40:49.110994', 'tool_call_started')\n总条数 34\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

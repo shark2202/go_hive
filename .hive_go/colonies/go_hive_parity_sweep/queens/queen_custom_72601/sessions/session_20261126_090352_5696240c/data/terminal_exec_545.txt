@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 11048,
+  "runtime_ms": 27,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "### senders Go\nargs.go\nbody_test.go\nbody.go\nengine_test.go\nengine.go\nmailer_test.go\nmailer.go\nprovider_test.go\nprovider.go\nrotation_test.go\nrotation.go\nsender.go\nsendlog_test.go\nsendlog.go\nstore_test.go\nstore.go\nsuppress.go\nthreads_lock_unix.go\nthreads_lock_windows.go\nthreads_test.go\nthreads.go\ntool.go\n--- 工具名声明 ---\ninternal/senders/args.go:\"false\"\ninternal/senders/args.go:\"no\"\ninternal/senders/args.go:\"off\"\ninternal/senders/args.go:\"on\"\ninternal/senders/args.go:\"strconv\"\ninternal/senders/args.go:\"strings\"\ninternal/senders/args.go:\"true\"\ninternal/senders/args.go:\"yes\"\ninternal/senders/body_test.go:\"simplified\"\ninternal/senders/body_test.go:\"strings\"\n\n### csv_sql / excel_sql\ninternal/cli/queen_tool_library_test.go:\t\t\"attach_file\", \"csv_append\", \"csv_info\", \"csv_read\", \"n\", \"csv_write\",\ninternal/cli/queen_tool_library_test.go:// Parity-exempt: n is not ported (DuckDB); pins the explicitly marked\ninternal/cli/queen_tool_library_test.go:\t\tif candidate[\"name\"] == \"n\" {\ninternal/cli/queen_tool_library_test.go:\t\tt.Fatal(\"n row missing from hive_tools\")\ninternal/cli/queen_tool_library_test.go:\t\tt.Fatalf(\"n description does not mark the tool unavailable: %q\", description)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

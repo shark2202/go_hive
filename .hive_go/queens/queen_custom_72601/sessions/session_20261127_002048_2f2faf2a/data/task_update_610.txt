@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #30 updated. Fields changed: status. Still in progress: #31.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "用 AST 抽取 Python/Go 两侧通道硬编码点",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795759457.912589,
+    "description": "全仓扫描 _VALID_CHANNELS 类集合字面量与实例化点，确认改动面",
+    "id": 30,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "扫描全仓通道硬编码点（Py+Go）",
+    "updated_at": 1795759685.407277
+  },
+  "task_id": 30
+}

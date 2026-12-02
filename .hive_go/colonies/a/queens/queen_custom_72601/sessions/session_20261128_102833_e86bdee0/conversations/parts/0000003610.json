@@ -1,0 +1,1 @@
+{"content":"","role":"assistant","seq":3610,"tool_calls":[{"function":{"arguments":"{\"handle\": \"bg_970\"}","name":"collect_result"},"id":"call_cb46d5ca295c43a98b603bbd","type":"function"}]}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 19447,
+  "runtime_ms": 15,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== loader_colony_host.go diff ===\ndiff --git a/go_hive/go-hive/internal/cli/loader_colony_host.go b/go_hive/go-hive/internal/cli/loader_colony_host.go\nindex 57d820561..7528b28a6 100644\n--- a/go_hive/go-hive/internal/cli/loader_colony_host.go\n+++ b/go_hive/go-hive/internal/cli/loader_colony_host.go\n@@ -10,6 +10,7 @@ package cli\n import (\n \t\"context\"\n \t\"fmt\"\n+\t\"os\"\n \t\"strings\"\n \n \t\"github.com/shark2202/go_hive/go-hive/internal/agentloop\"\n@@ -104,7 +105,28 @@ func (r *Runner) newColonyHost(colonyPath, colonyID string, home hivehome.Home,\n \t})\n }\n \n-// startColonyHost arms a colony host and starts its client-facing overseer.\n+// colonyOverseerEnabledEnv opts a serve process into the Go-only live\n+// overseer loop. Upstream 1.0.15 runs the colony's queen as the session\n+// executor and leaves ColonyRuntime's overseer dormant; the default here is\n+// the same, so a colony-bound chat session owns the turn and its tool surface\n+// is the one the model actually receives. Set the env to 1/true/live only for\n+// the experimental two-loop topology.\n+const colonyOverseerEnabledEnv = \"HIVE_COLONY_OVERSEER_ENABLED\"\n+\n+func liveOverseerEnabled() bool {\n+\tswitch strings.ToLower(strings.TrimSpace(os.Getenv(colonyOverseerEnabledEnv))) {\n+\tcase \"1\", \"true\", \"yes\", \"on\", \"live\":\n+\t\treturn true\n+\tdefault:\n+\t\treturn false\n+\t}\n+}\n+\n+// startColonyHost arms a colony host. The runtime always starts; the\n+// client-facing overseer is opt-in so the default ownership matches Hive:\n+// the colony-bound queen chat executes the turn and the overseer stays\n+// dormant. With the opt-in env set, the overseer becomes the executor and the\n+// chat runtime relays to it (the Go-only two-loop topology).\n // Every failure is returned to the caller: the colony lifecycle turns a nil\n // return into an HTTP 500/503 instead of leaving a session that looks loaded\n // but can never answer.\n@@ -112,6 +134,9 @@ func startColonyHost(ctx context.Context, built *colonyhost.Host, home hivehome.\n \tif err := built.Start(ctx); err != nil {\n \t\treturn fmt.Errorf(\"start colony runtime for %s: %w\", colonyID, err)\n \t}\n+\tif !liveOverseerEnabled() {\n+\t\treturn nil\n+\t}\n \tif _, err := built.StartOverseer(ctx, queenOverseerSpec(home, queenName), nil); err != nil {\n \t\tbuilt.Stop()\n \t\treturn fmt.Errorf(\"start colony overseer for %s: %w\", colonyID, err)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

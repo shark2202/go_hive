@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #7 updated. Fields changed: status. Still in progress: #5.",
+  "session_id": "worker_4",
+  "success": true,
+  "task": {
+    "active_form": "判定 internal/toolgolden",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795608558.922061,
+    "description": "",
+    "id": 7,
+    "metadata": {},
+    "owner": "worker_4",
+    "status": "completed",
+    "subject": "判定 internal/toolgolden 并落库",
+    "updated_at": 1795608683.135189
+  },
+  "task_id": 7
+}

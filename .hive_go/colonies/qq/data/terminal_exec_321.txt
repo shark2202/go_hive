@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 47404,
+  "runtime_ms": 10,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "47:func (f chatManifestFilter) includes(name string) bool {\n96:func newChatToolTier(root string, source func() []llm.ToolDef, alwaysOn []string, deferred []llm.ToolDef, manifest chatManifestFilter, colonyBound func() bool) *chatToolTier {\n134:func (c *chatToolTier) statePtr() *tools.ToolTierState {\n147:func (c *chatToolTier) setAllowlist(names []string) bool {\n169:func (c *chatToolTier) allowsMCPTool(name string) bool {\n184:func (c *chatToolTier) refreshLocked() {\n290:func (c *chatToolTier) toolDefs() []llm.ToolDef {\n326:func (c *chatToolTier) searchableTools() []agentloop.Tool {\n344:func (c *chatToolTier) loadedToolNames() []string {\n356:func mcpToolNames() map[string]struct{} {\n379:func isMCPTool(name string, connected map[string]struct{}) bool {\n389:func isNamespacedMCPTool(name string) bool {\n403:func (r *ChatRuntime) ApplyQueenMCPToolAllowlist(enabled any) bool {\n421:func RefreshQueenToolAllowlist(session *Session, enabled any) bool {\n430:func parseMCPToolAllowlist(enabled any) ([]string, bool) {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

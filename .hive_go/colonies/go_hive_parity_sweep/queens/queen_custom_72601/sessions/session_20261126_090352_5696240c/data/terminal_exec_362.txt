@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 91754,
+  "runtime_ms": 6,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 顶层包结构(确认我的 24 包范围是否有漏) ===\ncontracts/\ncore/\ndocs/\nexamples/\ngo_hive/\npi_hive/\nscripts/\nstartlux-decision/\ntemplates/\ntools/\n\n=== core/ 下 ===\n__pycache__\nantigravity_auth.py\ncodex_oauth.py\nconftest.py\nexamples\nframework\nfrontend\nhatch_build.py\nhive\nMCP_BUILDER_TOOLS_GUIDE.md\nMCP_INTEGRATION_GUIDE.md\npyproject.toml\nREADME.md\nsetup_mcp.sh\ntests\nuv.lock\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

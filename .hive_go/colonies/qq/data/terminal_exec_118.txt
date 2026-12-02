@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 20083,
+  "runtime_ms": 70,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/cli/tool_surface_flat.go:127:func flatSurfaceManifest() *flatSurfaceManifestDoc {\n--- body ---\nFILE=internal/cli/tool_surface_flat.go\nfunc flatSurfaceManifest() *flatSurfaceManifestDoc {\n\tdoc, err := flatSurfaceOnce()\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\treturn doc\n}\n\n// toolSurfaceMode resolves the requested surface. Only an explicit \"grouped\"\n// (or \"full\") selects the legacy surface: an unset or unrecognised value keeps\n// the flat default so grouping cannot leak into a default request by typo.\nfunc toolSurfaceMode() string {\n\tswitch strings.ToLower(strings.TrimSpace(os.Getenv(ToolSurfaceEnvVar))) {\n\tcase ToolSurfaceGrouped, \"full\":\n\t\treturn ToolSurfaceGrouped\n\tdefault:\n\t\treturn ToolSurfaceFlat\n\t}\n}\n\n// flatToolSurfaceEnabled reports whether the default flat surface is active.\nfunc flatToolSurfaceEnabled() bool { return toolSurfaceMode() == ToolSurfaceFlat }\n\n// flatSurfaceDefaultNames returns the frozen default set in canonical order.\nfunc flatSurfaceDefaultNames() []string {\n\tmanifest := flatSurfaceManifest()\n\tnames := make([]string, 0, len(manifest.Tools))\n\tfor _, entry := range manifest.Tools {\n\t\tnames = append(names, entry.Name)\n\t}\n\treturn names\n}\n\n// flatSurfaceStandaloneTools are default-set names this build advertises\n// without a live catalogue definition: ask_user is synthetic (the chat runtime\n// appends it; the loop executes it), search_tools answers with the inventory\n// fallback, sentinel_setup executes through the session catalogue's own route\n// (internal/sentinel — it stays out of the live defs so the colony worker pool\n// never sees it, as upstream gives the tool to the queen's loop only), and the\n// remaining three are Python-only tools whose Go port has no executor yet —\n// they stay advertised for name parity and answer with an explicit\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

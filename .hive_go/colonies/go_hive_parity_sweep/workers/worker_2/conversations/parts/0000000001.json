@@ -1,0 +1,1 @@
+{"content":"I'll start by loading the parity skill protocol and inspecting the workspace.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{}","name":"list_skills"},"id":"call_0642d346d4c1408ea791f318","type":"function"},{"function":{"arguments":"{\"command\": \"pwd; ls\"}","name":"terminal_exec"},"id":"call_d7fb7c3ac00647db962cf5fa","type":"function"}]}

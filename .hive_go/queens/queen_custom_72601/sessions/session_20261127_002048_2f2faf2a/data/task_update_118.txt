@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #3 updated. Fields changed: status. Next pending: #4 — \"Pilot 3：深挖 framework/agent_loop（核心包，32 文件约 1.77 万行）\". Mark it in_progress before starting.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "深挖 framework/tracker",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795710407.369817,
+    "description": "6 文件约 1368 行。含存储后端、并发写入、记录语义。",
+    "id": 3,
+    "metadata": {},
+    "owner": "queen",
+    "status": "completed",
+    "subject": "Pilot 2：深挖 framework/tracker（DecisionTracker，中等包）",
+    "updated_at": 1795710756.701681
+  },
+  "task_id": 3
+}

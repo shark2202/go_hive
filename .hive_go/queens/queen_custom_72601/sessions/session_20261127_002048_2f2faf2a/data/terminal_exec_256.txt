@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 20019,
+  "runtime_ms": 198,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "./tasks/models.py:23:    # task hasn't been touched within IDLE_TASK_THRESHOLD_SECONDS — typically\n./tasks/models.py:45:IDLE_TASK_THRESHOLD_SECONDS: float = 30 * 60\n./tasks/models.py:57:    return current - (record.updated_at or 0.0) > IDLE_TASK_THRESHOLD_SECONDS\n=== callers of is_stale/rebuild/read_summary ===\n./server/session_manager.py:2141:            if session_summary.is_stale(d):\n./server/session_manager.py:2142:                summary = session_summary.rebuild_summary(d)\n./server/session_manager.py:2144:                summary = session_summary.read_summary(d)\n./server/routes_queens.py:894:                summary = session_summary.read_summary(prior_dir)\n./storage/session_summary.py:142:        existing = read_summary(session_dir) or {}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

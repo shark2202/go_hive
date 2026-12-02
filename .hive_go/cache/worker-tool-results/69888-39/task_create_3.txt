@@ -1,0 +1,65 @@
+{
+  "message": "Created 4 task(s): #1-#4. Mark #1 in_progress before starting it.",
+  "session_id": "worker_39",
+  "success": true,
+  "task_ids": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "tasks": [
+    {
+      "active_form": null,
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655726.647328,
+      "description": "Find py package(s) that internal/colony corresponds to",
+      "id": 1,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Locate Python counterpart for internal/colony",
+      "updated_at": 1795655726.647328
+    },
+    {
+      "active_form": null,
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655726.647328,
+      "description": "Hard evidence on consumers of internal/colony",
+      "id": 2,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Verify importer_count=0 with go list",
+      "updated_at": 1795655726.647328
+    },
+    {
+      "active_form": null,
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655726.647328,
+      "description": "Real line numbers, five anti-false-positive checks",
+      "id": 3,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Pick 3-5 most-likely-wrong conclusions and verify with rg -n",
+      "updated_at": 1795655726.647328
+    },
+    {
+      "active_form": null,
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655726.647328,
+      "description": "tracker_upsert analysis_units then report_to_parent",
+      "id": 4,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Write tracker row + report",
+      "updated_at": 1795655726.647328
+    }
+  ]
+}

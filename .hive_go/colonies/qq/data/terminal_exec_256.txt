@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 70781,
+  "runtime_ms": 30,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/cli/loader.go:651:type colonyLifecycle struct {\ninternal/cli/loader.go-652-\tmanager *hiveserver.SessionManager\ninternal/cli/loader.go-653-\thome    hivehome.Home\ninternal/cli/loader.go-654-\tmodel   string\ninternal/cli/loader.go-655-\tout     io.Writer\ninternal/cli/loader.go-656-\ninternal/cli/loader.go-657-\t// build is the host factory. It is a field so tests can substitute a\ninternal/cli/loader.go-658-\t// runtime backed by a scripted completer; production points at\ninternal/cli/loader.go-659-\t// Runner.newColonyHost.\ninternal/cli/loader.go-660-\tbuild func(colonyPath, colonyID, model string) (*colonyhost.Host, error)\ninternal/cli/loader.go-661-\ninternal/cli/loader.go-662-\t// createSession registers the colony session on an already-armed runtime.\ninternal/cli/loader.go-663-\t// Field for the same reason as build: it closes over the runner's live\ninternal/cli/loader.go-664-\t// session bookkeeping without those locks living on the lifecycle.\ninternal/cli/loader.go-665-\tcreateSession func(params hiveserver.CreateSessionParams, built *colonyhost.Host, colonyPath string) (*hiveserver.Session, error)\ninternal/cli/loader.go-666-\ninternal/cli/loader.go-667-\t// mu serialises load/unload/fork: a session's Colony field is read by\ninternal/cli/loader.go-668-\t// concurrent HTTP handlers, so two lifecycle calls must not race to\ninternal/cli/loader.go-669-\t// replace it.\ninternal/cli/loader.go-670-\tmu sync.Mutex\ninternal/cli/loader.go-671-\ninternal/cli/loader.go-672-\t// forkBackground tracks the background fork finalizers (inherited\ninternal/cli/loader.go-673-\t// transcript compaction + seed_conversation copy) so tests and shutdown\ninternal/cli/loader.go-674-\t// can wait for them.\ninternal/cli/loader.go-675-\tforkBackground sync.WaitGroup\ninternal/cli/loader.go-676-\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

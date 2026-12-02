@@ -1,0 +1,14 @@
+{
+  "batch_id": "pb_767a960536d0",
+  "batch_index": 1,
+  "batch_size": 1,
+  "colony_id": "go_hive_parity_sweep",
+  "goal": "审计 orchestrator 与 Python 原版的一致性",
+  "profile_name": "",
+  "queen_name": "queen_custom_72601",
+  "queen_session_id": "go_hive_parity_sweep",
+  "spawned_at": 1795656004.3176131,
+  "task": "审计单元 unit_id=py:orchestrator  side=py  pkg=orchestrator\n\n严格按 go-py-package-parity 技能执行。只读，禁止改动两侧仓库；临时文件只写 /tmp/parity_scratch/。\n\n第 1 步（一次调用，文件很小）：\n  cat /tmp/parity_scratch/briefs/py__orchestrator.md\n这份简报已经算好了：parity 注解链接、无链接的缺口候选符号(带行号)、Go importer 数。不要再扫目录、不要读原始 bundle。\n\n第 2 步：从「无 parity 链接的缺口候选」里挑 3~5 个最像真缺口的，逐个用 rg 在 Go 侧实取证据。\n  cd /Users/mac/hive/go_hive/go-hive \u0026\u0026 rg -n '\u003c符号名\u003e' --glob '*.go' -g '!*_test.go' internal/\n要求：区分「改名/搬家后存在」和「真的没有」。只有 rg 全仓零命中(且不是注释命中)才算缺失。\n另外必须排除五类假阳性：改名、职责搬到别的包、类层次压成 Code* 常量、符号只出现在注释里、纯测试门禁包。\n\n第 3 步：给这个 Python 包定五档之一：功能一致 / 部分一致 / 可接受差异 / 可疑 / 应删\n如果缺口全是语义级的(参数/错误契约/默认值/边界/并发)，判 部分一致；只有确实丢了功能才判更低。\n\n第 4 步：tracker_upsert 写回 analysis_units。\n可写列：status, verdict, confidence, evidence_strength, counterpart, functional, semantic, evidence, notes, updated_at。\nstatus 必须写 'done'（不许 partial/blocked/unverified，那会让这行掉出队列）。\nevidence_strength：A=跑过命令拿到输出验证；B=两侧实现都读过；C=只读简报。尽量做到 B 以上。\nfunctional/semantic 每条带 file:line；evidence 用 'py: ... | go: ...'；notes 写做过的检查和 未复核 项。\n\n最后 report_to_parent 回报 unit_id、verdict、confidence、top_gap。",
+  "worker_id": "worker_93",
+  "worker_seq": 18
+}

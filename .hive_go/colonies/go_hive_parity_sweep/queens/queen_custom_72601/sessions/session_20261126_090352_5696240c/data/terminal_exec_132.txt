@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 90049,
+  "runtime_ms": 22,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "go:internal_server|142|47529\ngo:internal_cli|67|17836\ngo:internal_tools_integrations|68|17589\ngo:internal_agentloop|69|17076\ngo:internal_credentials|34|12620\ngo:internal_colony|52|12217\ngo:internal_llm|27|9917\ngo:internal_tools_builtin|33|8547\ngo:internal_tools|21|7908\ngo:internal_tools_integrations_crm|21|6640\ngo:internal_tools_integrations_data|21|6512\ngo:internal_lsp|18|5637\ngo:internal_memory|12|5617\ngo:internal_skills|21|5273\ngo:internal_sentinel|13|4847\ngo:internal_mcpregistry|11|4625\ngo:internal_tools_integrations_collab|19|4138\ngo:internal_mcpregistry_nativecli|11|4005\ngo:internal_tasks|14|3654\ngo:internal_orchestrator|3|3410\ngo:internal_senders|14|3309\ngo:internal_tools_integrations_gworkspace|13|3195\ngo:internal_tools_integrationkit|11|3166\ngo:internal_tracker|7|3166\ngo:internal_soul|7|3123\ngo:internal_tools_integrations_ai|9|3011\ngo:internal_schemas|8|2991\ngo:internal_tools_integrations_pdf|15|2907\ngo:internal_tools_integrations_enrichment|9|2831\ngo:internal_longmemeval|9|2799\ngo:internal_tools_integrations_social|9|2613\ngo:internal_playbook|7|2538\ngo:internal_maintenance|8|2434\ngo:internal_tools_integrations_schedchat|9|2425\ngo:internal_tools_integrations_devops|8|2366\ngo:internal_tools_integrations_commerce|9|2356\ngo:hive|18|2339\ngo:internal_eventbus|9|2302\ngo:internal_tools_integrations_infra|10|2241\ngo:internal_channels|8|2234\ngo:internal_tools_integrations_cloudflare|21|2138\ngo:internal_queenmail|8|2116\ngo:internal_storage|8|2104\ngo:internal_astgrep|10|2027\ngo:internal_tools_integrations_webintel|7|1894\ngo:internal_tools_integrations_excel|9|1880\ngo:internal_pipeline|15|1768\ngo:internal_claudecode|8|1627\ngo:internal_agents|7|1407\ngo:internal_triggers|3|1309\ngo:internal_charts|5|1296\ngo:internal_session|3|1055\ngo:internal_ratelimit|2|992\ngo:internal_queen|4|984\ngo:internal_hiveconf|3|958\ngo:internal_runtimelogs|3|908\ngo:internal_resources|4|830\ngo:internal_globaldb|3|772\ngo:cmd_hive-longmemeval|1|600\ngo:internal_host|3|554\ngo:internal_streamtoken|3|540\ngo:internal_visionfallback|1|526\ngo:internal_arghelp|3|516\ngo:internal_sessionreport|1|363\ngo:internal_toolgolden|2|318\ngo:internal_pyenv|1|225\ngo:internal_llmjudge|1|220\ngo:internal_hivehome|1|199\ngo:internal_logging|1|187\ngo:internal_attachments|1|159\ngo:internal_runtimehealth|1|124\ngo:internal_atomicfs|1|116\ngo:internal_server_uiembed|3|61\ngo:internal_hiveclock|1|34\ngo:internal_quality|1|29\ngo:internal_platform|1|24\ngo:cmd_hive-browser|1|21\ngo:cmd_hive|1|12\ngo:cmd_hive-cred|1|12\ngo:internal_envcontract|1|9\ngo:internal_version|1|5\ngo:internal_release|0|0\n=== tot ===\ngo|1029|290862\npy|345|134259\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 99870,
+  "runtime_ms": 99,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total 129\nNEW 49\n- ithome | 15 家电动自行车企业被集中约谈\n- ithome | 英特尔 Gaudi2 加速卡逆袭：软件优化后部分 AI 性能超英伟达 H100\n- ithome | 不眠不休的芯片设计师：台积电推出 ADK 套件，用 AI 设计下一代芯片\n- ithome | 要求遏制 AI 发展脚步：抗议者在 Anthropic 总部绝食已至第 4 天，抗议“AI 自我进化”\n- ithome | 不到 90 天从空地到建筑群：SpaceX 数据中心已初具规模，网友直呼“中国速度”\n- ithome | 魏建军回应“长城汽车销量从第一掉到第九”：内卷、资本裹挟、财务造假是主因\n- ithome | 民间移植给力：苹果 M 芯片 Mac 已跑通《GTA 6》游戏，1080P 场景最高解锁 6FPS\n- ithome | 《GTA 6》女主角露西娅扮演者佩雷斯致谢粉丝：为演好角色付出近十年心血\n- ithome | “GTA 6 终于来了”：微软 GitHub 力挺 PS5 转 PC 工具惹争议，官方火速删除推文\n- ithome | 苹果官网上架 mophie Frost 支架保护壳：适用于 iPhone 17 / 18 Pro / Air 系列机型，398 元\n- ithome | 歼-35A 飞抵珠海将首次以真机形式进馆展出，12 月 7 日航展开幕\n- ithome | 小米澎程 OTA 1.20 开启全量推送：新增 iPhone 数字钥匙功能，城区领航辅助解锁门槛降至 100 公里\n- ithome | 美团 CEO 王兴谈外卖行业拐点：客单价同比明显回升，行业补贴趋于理性\n- ithome | 李健：荣耀 700 系列手机销量已打破 2026 年安卓新品首销日纪录\n- ithome | 男子开辅助驾驶巡航后低头玩手机撞死见义勇为救人者：获刑一年九个月，判赔 200 余万元\n- ithome | 九年长篇今日完结：国漫《斗破苍穹》剧场版《双帝之战》定档午间 12 点开播\n- ithome | 懂车帝最新回应“尊界 V800 刹车踏板支架断裂”事件：公司内部仍在等待相关结果\n- ithome | 华为“发钱”了：鸿蒙一亿感恩有礼活动细则公开，设备使用一天 = 100 积分，最高价值 883 元\n- ithome | 曝海康威视取消大小周实现双休、但早晚餐补没了，员工称每月少 3000 元\n- ithome | 踩刹车！李想宣布理想汽车更新节奏从一年一次调整为两年一次\n- infoq | 中国算力采购信心指数启动 九章云极核心共建算力市场先行指标\n- infoq | 算力唤醒真实世界：九章云极发布物理AI工厂与生态开放计划\n- infoq | 九章云极携手龙华区政府与产业伙伴，物理AI工厂生态协作走进真实场景\n- infoq | 九章云极开放两大接口，携手伙伴共建物理AI产业生态\n- simon | Ladybird’s first alpha release\n- simon | Running the full server-side Datasette Python app in the browser with service workers and \n- techcrunch | Grand Theft Auto VI proves why efficiency isn’t a virtue\n- techcrunch | S&P considers Nvidia credit downgrade over governance and ‘key man’ risks\n- techcrunch | Jensen Huang broke Nvidia’s code of conduct, and his employees may not forget it\n- techcrunch | The questions Jensen Huang and Nvidia will still have to answer about Megaspeed\n- techcrunch | Yale’s Sonnenfeld: Nvidia is a ‘detriment’ to US industrial might — not a champion\n- techcrunch | Jensen Huang still thinks a succession plan creates unnecessary hierarchy\n- techcrunch | In all-hands meeting, Jensen Huang thanks White House and says he’s in therapy\n- techcrunch | Anthropic shares fall below IPO price, a worrying sign for AI startups\n- techcrunch | Tidal to ban and remove millions of AI-generated tracks as AI slop inundates music streami\n- techcrunch | Why a Crusoe investor is betting on solar and batteries to power future AI data centers\n- techcrunch | Pinterest will now let parents limit the AI-generated content their teens see\n- techcrunch | Elon Musk and others rejoice as Jensen Huang is reinstated at Nvidia amid scandal\n- techcrunch | Megaspeed, the company at the center of the Jensen Huang scandal, appears headed for a US \n- techcrunch | Nvidia employees greet Jensen Huang like a hero as he returns to company’s HQ\n- techcrunch | A month with the iPhone Duo has changed how I use my phone\n- techcrunch | The canceled Tesla Cybertruck is the fastest-selling used truck in America\n- techcrunch | 1Password said hackers broke into its internal systems, but customer passwords are safe\n- techcrunch | Figma employee sues, alleging company forced her to confront harassers\n- techcrunch | Can a TV be too large? An investigation\n- techcrunch | Jensen Huang\n- techcrunch | Crowdstrike\n- techcrunch | Anthropic\n- techcrunch | Tech Layoffs\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

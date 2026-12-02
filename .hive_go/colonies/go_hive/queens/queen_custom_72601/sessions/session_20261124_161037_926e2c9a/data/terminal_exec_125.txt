@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23357,
+  "runtime_ms": 29,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== POST create trigger handler ===\n88:func handleCreateTrigger(w http.ResponseWriter, r *http.Request, deps SessionRouteDeps) {\n89-\tsessionID := r.PathValue(\"session_id\")\n90-\tsession := lookupSession(deps, sessionID)\n91-\tif session == nil {\n92-\t\tsessionNotFound(w, sessionID)\n93-\t\treturn\n94-\t}\n95-\n96-\tbody, err := decodeTriggerBody(r)\n97-\tif err != nil {\n98-\t\twriteJSON(w, http.StatusBadRequest, map[string]any{\"error\": \"Invalid JSON body\"})\n99-\t\treturn\n100-\t}\n101-\n102-\tname, _ := body[\"name\"].(string)\n103-\tif strings.TrimSpace(name) == \"\" {\n104-\t\twriteJSON(w, http.StatusBadRequest, map[string]any{\"error\": \"'name' is required\"})\n105-\t\treturn\n106-\t}\n107-\ttask, _ := body[\"task\"].(string)\n108-\tif strings.TrimSpace(task) == \"\" {\n109-\t\twriteJSON(w, http.StatusBadRequest, map[string]any{\"error\": \"'task' is required\"})\n110-\t\treturn\n111-\t}\n112-\n113-\ttriggerType := \"timer\"\n114-\tif value, present := body[\"trigger_type\"]; present {\n115-\t\ttriggerType, _ = value.(string)\n116-\t}\n117-\tif triggerType != \"timer\" {\n118-\t\twriteJSON(w, http.StatusBadRequest, map[string]any{\n119-\t\t\t\"error\": \"Only 'timer' schedules can be created here.\",\n120-\t\t})\n121-\t\treturn\n122-\t}\n123-\n124-\trawConfig, ok := body[\"trigger_config\"].(map[string]any)\n125-\tif !ok {\n126-\t\twriteJSON(w, http.StatusBadRequest, map[string]any{\"error\": \"'trigger_config' must be an object\"})\n127-\t\treturn\n128-\t}\n129-\n130-\tcronRaw := rawConfig[\"cron\"]\n131-\tintervalRaw := rawConfig[\"interval_minutes\"]\n132-\tcronStr := \"\"\n133-\tif cronRaw != nil {\n134-\t\ttyped, isString := cronRaw.(string)\n135-\t\tif !isString {\n136-\t\t\twriteJSON(w, http.StatusBadRequest, map[string]any{\n137-\t\t\t\t\"error\": \"'trigger_config.cron' must be a string\",\n138-\t\t\t})\n139-\t\t\treturn\n140-\t\t}\n141-\t\tcronStr = typed\n142-\t}\n143-\n144-\tvar triggerConfig map[string]any\n145-\tif cronStr != \"\" {\n146-\t\tif !triggers.IsValidCron(cronStr) {\n147-\t\t\twriteJSON(w, http.StatusBadRequest, map[string]any{\n148-\t\t\t\t\"error\": \"Invalid cron expression: \" + cronStr,\n149-\t\t\t})\n150-\t\t\treturn\n151-\t\t}\n152-\t\ttriggerConfig = map[string]any{\"cron\": cronStr}\n153-\t} else if intervalRaw == nil {\n154-\t\twriteJSON(w, http.StatusBadRequest, map[string]any{\n155-\t\t\t\"error\": \"Timer trigger needs 'cron' or 'interval_minutes' in trigger_config.\",\n156-\t\t})\n157-\t\treturn\n158-\t} else if minutes, numeric := numericValue(intervalRaw); !numeric || minutes <= 0 {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

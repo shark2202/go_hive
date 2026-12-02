@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23891,
+  "runtime_ms": 13,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== restore active triggers on session load? ===\ninternal/triggers/triggers_store.go:14:const TriggersFileName = \"triggers.json\"\ninternal/triggers/triggers_store.go:21:\tpath := filepath.Join(agentPath, TriggersFileName)\ninternal/triggers/triggers_store.go:54:\treturn atomicfs.WriteFile(filepath.Join(agentPath, TriggersFileName), data, 0o644)\ninternal/triggers/triggers.go:227:\tActiveTriggerIDs() map[string]struct{}\ninternal/triggers/triggers.go:253:\tactive := session.ActiveTriggerIDs()\ninternal/server/trigger_runtime.go:178:func PersistActiveTriggers(session *Session, sessionID string) {\ninternal/server/trigger_runtime.go:187:\tactive := session.ActiveTriggerIDs()\ninternal/server/trigger_runtime.go:206:\t\tlog.Printf(\"Failed to save trigger '%s' to %s/triggers.json: %v\", triggerID, session.WorkerPath, err)\ninternal/server/trigger_runtime.go:277:// colony's triggers.json. The persisted catalog replaces whatever the session\ninternal/server/trigger_runtime.go:367:\t\t\terr = StartTriggerTimer(session, def.ID, &def)\ninternal/server/trigger_runtime.go:369:\t\t\terr = StartTriggerWebhook(session, def.ID, &def)\ninternal/server/trigger_runtime.go:375:\t\tsession.ActivateTrigger(def.ID)\ninternal/server/trigger_runtime.go:380:\t\tPersistActiveTriggers(session, session.ID)\ninternal/server/session.go:129:\tActiveTriggers        map[string]struct{}\ninternal/server/session.go:209:func (s *Session) ActiveTriggerIDs() map[string]struct{} {\ninternal/server/session.go:212:\tout := make(map[string]struct{}, len(s.ActiveTriggers))\ninternal/server/session.go:213:\tfor id := range s.ActiveTriggers {\ninternal/server/session.go:251:func (s *Session) ActivateTrigger(id string) {\ninternal/server/session.go:254:\tif s.ActiveTriggers == nil {\ninternal/server/session.go:255:\t\ts.ActiveTriggers = map[string]struct{}{}\ninternal/server/session.go:257:\ts.ActiveTriggers[id] = struct{}{}\ninternal/server/session.go:263:\tdelete(s.ActiveTriggers, id)\ninternal/server/session.go:320:\t_, ok := s.ActiveTriggers[id]\ninternal/server/session.go:398:\ts.ActiveTriggers = nil\ninternal/server/routes_colonies.go:491:\t// skills/, runs/ and triggers.json are created when a real session opens\ninternal/server/routes_sessions.go:124:\t\thandleActivateTrigger(w, r, deps)\ninternal/cli/loader_preloaded_session.go:83:\t// Rebuild the colony's triggers.json runtime: enabled timers and\ninternal/cli/loader.go:593:\t// A colony-bound session rebuilds its triggers.json runtime before it is\ninternal/server/routes_session_triggers.go:182:\tif err := StartTriggerTimer(session, triggerID, &def); err != nil {\ninternal/server/routes_session_triggers.go:192:\tsession.ActivateTrigger(triggerID)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

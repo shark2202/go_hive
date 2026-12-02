@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 1505,
+  "runtime_ms": 230,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "34672  74  server/\n17690  32  agent_loop/\n13272  24  host/\n9473  29  credentials/\n8878  11  loader/\n7230  23  agents/\n7213  12  tools/\n6146  12  llm/\n5751  13  orchestrator/\n5672  20  tasks/\n5004  19  skills/\n2279  9  storage/\n2090  9  sentinel/\n1834  5  maintenance/\n1677  9  testing/\n1368  6  tracker/\n1281  7  schemas/\n902  7  global_db/\n787  12  pipeline/\n432  2  observability/\n180  1  runtime/\n179  5  utils/\n151  2  trackerdb/\n98  2  debugger/\n0  0  __pycache__/\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

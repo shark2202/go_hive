@@ -1,0 +1,51 @@
+{
+  "message": "Created 3 task(s): #11-#13. Mark #11 in_progress before starting it.",
+  "session_id": "worker_2",
+  "success": true,
+  "task_ids": [
+    11,
+    12,
+    13
+  ],
+  "tasks": [
+    {
+      "active_form": null,
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795608565.812248,
+      "description": "四步判定 + tracker_upsert",
+      "id": 11,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "判定 internal/charts",
+      "updated_at": 1795608565.812248
+    },
+    {
+      "active_form": null,
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795608565.812248,
+      "description": "四步判定 + tracker_upsert",
+      "id": 12,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "判定 internal/lsp",
+      "updated_at": 1795608565.812248
+    },
+    {
+      "active_form": null,
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795608565.812248,
+      "description": "四步判定 + tracker_upsert",
+      "id": 13,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "判定 internal/astgrep",
+      "updated_at": 1795608565.812248
+    }
+  ]
+}

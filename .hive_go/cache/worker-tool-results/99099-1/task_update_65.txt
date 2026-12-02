@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #7 updated. Fields changed: status. Still in progress: #4.",
+  "session_id": "worker_5",
+  "success": true,
+  "task": {
+    "active_form": null,
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795608673.862897,
+    "description": "四步同上，重点区分构建分发侧 vs 运行时，确认 Python 发布流程位置",
+    "id": 7,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "研判 internal/release 并落库",
+    "updated_at": 1795608772.918539
+  },
+  "task_id": 7
+}

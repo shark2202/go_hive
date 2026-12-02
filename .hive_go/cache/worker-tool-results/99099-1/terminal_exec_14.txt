@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 91279,
+  "runtime_ms": 785,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== python llm_judge.py ===\n-rw-r--r--@ 1 mac  staff  5200 Nov 13 11:38 core/framework/testing/llm_judge.py\n18:class LLMJudge:\n24:    def __init__(self, llm_provider: LLMProvider | None = None):\n29:    def _get_client(self):\n43:    def _get_fallback_provider(self) -> LLMProvider | None:\n73:    def evaluate(\n127:    def _parse_json_result(self, text: str) -> dict[str, Any]:\n\n=== judge_pipeline ===\ncore/frontend/dist/logos/judge_me.svg\ncore/frontend/public/logos/judge_me.svg\ncore/framework/server/tests/test_judge.py\ncore/framework/server/__pycache__/judge.cpython-311.pyc\ncore/framework/server/judge.py\ncore/framework/agent_loop/internals/judge_pipeline.py\ncore/framework/agent_loop/internals/__pycache__/judge_pipeline.cpython-311.pyc\ncore/framework/testing/llm_judge.py\ncore/framework/orchestrator/conversation_judge.py\ncore/tests/test_llm_judge.py\n\n=== level 1 / level 2 in judge_pipeline ===\ncore/framework/tracker/runtime_log_store.py:19:            summary.json     # Level 1 — written once at end\ncore/framework/tracker/runtime_log_store.py:20:            details.jsonl    # Level 2 — appended per node completion\ncore/framework/tracker/runtime_log_store.py:128:        \"\"\"Load Level 1 summary for a specific run.\"\"\"\ncore/framework/tracker/runtime_log_store.py:133:        \"\"\"Load Level 2 details from details.jsonl for a specific run.\"\"\"\ncore/framework/tracker/runtime_log_schemas.py:3:Level 1 - SUMMARY:    Per graph run pass/fail, token counts, timing\ncore/framework/tracker/runtime_log_schemas.py:4:Level 2 - DETAILS:    Per node completion results and attention flags\ncore/framework/tracker/runtime_log_schemas.py:64:# Level 2: Per-node completion details\ncore/framework/tracker/runtime_log_schemas.py:100:# Level 1: Run summary — one per full graph execution\ncore/framework/tracker/runtime_log_schemas.py:134:    \"\"\"Level 2 container: all node details for a run.\"\"\"\ncore/framework/agent_loop/internals/judge_pipeline.py:79:    # --- Level 1: custom judge -----------------------------------------\ncore/framework/agent_loop/internals/judge_pipeline.py:98:    # --- Level 2: implicit judge ---------------------------------------\ncore/framework/agent_loop/internals/judge_pipeline.py:126:    # Level 2b: conversation-aware quality check (if success_criteria set)\ncore/framework/orchestrator/conversation_judge.py:1:\"\"\"Level 2 Conversation-Aware Judge.\ncore/framework/orchestrator/conversation_judge.py:26:    \"\"\"Result of Level 2 conversation-aware evaluation.\"\"\"\ncore/framework/orchestrator/conversation_judge.py:42:    \"\"\"Level 2 judge: read the conversation and evaluate quality.\ncore/framework/orchestrator/conversation_judge.py:95:            logger.debug(\"Level 2 judge: empty response, accepting by default\")\ncore/framework/orchestrator/conversation_judge.py:99:        logger.warning(f\"Level 2 judge failed, accepting by default: {e}\")\ncore/framework/orchestrator/node.py:167:    # Phase completion criteria for conversation-aware judge (Level 2)\ncore/framework/orchestrator/node.py:172:            \"implicit judge upgrades to Level 2: after output keys are satisfied, \"\ncore/tests/test_runtime_logger.py:466:        # Verify Level 1: Summary\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

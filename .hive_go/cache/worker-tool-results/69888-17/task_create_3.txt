@@ -1,0 +1,65 @@
+{
+  "message": "Created 4 task(s): #1-#4. Mark #1 in_progress before starting it.",
+  "session_id": "worker_17",
+  "success": true,
+  "task_ids": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "tasks": [
+    {
+      "active_form": null,
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655485.322114,
+      "description": "四步 A/B/C/D，21 文件 7908 行",
+      "id": 1,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "分析 go:internal_tools (internal/tools)",
+      "updated_at": 1795655485.322114
+    },
+    {
+      "active_form": null,
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655485.322114,
+      "description": "四步 A/B/C/D，21 文件 6640 行",
+      "id": 2,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "分析 go:internal_tools_integrations_crm",
+      "updated_at": 1795655485.322114
+    },
+    {
+      "active_form": null,
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655485.322114,
+      "description": "四步 A/B/C/D，21 文件 6512 行",
+      "id": 3,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "分析 go:internal_tools_integrations_data",
+      "updated_at": 1795655485.322114
+    },
+    {
+      "active_form": null,
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655485.322114,
+      "description": "汇总 units 数组",
+      "id": 4,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "report_to_parent 回传 RECEIPT",
+      "updated_at": 1795655485.322114
+    }
+  ]
+}

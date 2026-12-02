@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 91986,
+  "runtime_ms": 31,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "keep rows 11 distinct links 10\nDUP x2 https://www.infoq.cn/article/zRubhYcrBMTrOvzjlPQN\n    2026-11-28T03:02:43+00:00 蚂蚁灵波发布两大模型，补齐机器人空间导航能力\n    2026-11-28T04:20:47+00:00 瞄准「走偏」与「健忘」两道难题：蚂蚁灵波发布两大模型，补齐机器人空间导航能力\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 21439,
+  "runtime_ms": 10,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "128:     phase: str = \"independent\"  # one of QUEEN_PHASES\n129:     independent_tools: list = field(default_factory=list)  # list[Tool]\n130:     colony_tools: list = field(default_factory=list)  # list[Tool]\n131:     inject_notification: Any = None  # async (str) -> None\n132:     event_bus: Any = None  # EventBus — for emitting QUEEN_PHASE_CHANGED events\n138:     meta_path: Path | None = None\n141:     agent_path: str | None = None\n144:     prompt_independent: str = \"\"\n145:     prompt_colony: str = \"\"\n148:     protocols_prompt: str = \"\"\n150:     skills_catalog_prompt: str = \"\"\n156:     skills_manager: Any = None\n162:     credentials_prompt_provider: Any = None  # Callable[[], str] | None\n166:     mcp_cli_prompt: str = \"\"\n170:     queen_id: str | None = None\n171:     queen_profile: dict | None = None\n172:     queen_identity_prompt: str = \"\"\n180:     _cached_global_recall_block: str = \"\"\n181:     _cached_queen_recall_block: str = \"\"\n183:     global_memory_dir: Path | None = None\n184:     queen_memory_dir: Path | None = None\n190:     enabled_mcp_tools: list[str] | None = None\n195:     mcp_tool_names_all: set = field(default_factory=set)\n200:     _filtered_independent_tools: list = field(default_factory=list)\n205:     always_enabled_names: set = field(default_factory=set)\n208:     loaded_tool_names: list[str] = field(default_factory=list)\n210:     _eager_independent_tools: list = field(default_factory=list)\n212:     async def switch_to_colony(self, source: str = \"tool\") -> None:\n236:     def _passes_allowlist(self, name: str) -> bool:\n251:     def _is_eager(self, name: str) -> bool:\n264:     def rebuild_independent_filter(self) -> None:\n300:     def _filter_mcp_tools_for_phase(self, tools: list) -> list:\n304:     def _filtered_tools_for_current_phase(self) -> list:\n313:     def get_current_tools(self) -> list:\n328:     def get_searchable_tools(self) -> list:\n332:     def unregistered_allowlisted_names(self) -> set[str]:\n347:     def tool_inventory(self) -> dict[str, list[str]]:\n356:     def promote_searched_tools(self, names: list[str]) -> list[str]:\n374:     def restore_loaded_tools(self, persisted: list[str], registered_names: set[str]) -> None:\n385:     def render_skills_catalog(self) -> str:\n402:     def get_static_prompt(self) -> str:\n447:     def render_recall_block(self) -> str:\n466:     def get_current_prompt(self) -> str:\n476:     async def _emit_phase_event(self) -> None:\n490:     def _persist_meta(self, updates: dict[str, Any]) -> None:\n508:     def persist_phase(self) -> None:\n512:     def persist_loaded_tools(self) -> None:\n516:     def persist_crm_setup(self) -> None:\n525:     async def switch_to_independent(self, source: str = \"tool\") -> None:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

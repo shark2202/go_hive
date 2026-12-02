@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 47542,
+  "runtime_ms": 99,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "line 30 step=2 exec= trace=\n  names: ['search_tools', 'terminal_exec']\n  llm_text: 活体已确认：8787 的进程 cwd 就是 `/Users/mac/hive/go_hive`，`HIVE_HOME=./.hive_go`，读的正是刚改过的那份配置；`/api/queen-mail/queens` 返回 401 加 JSON `{\"error\":\"unauthorized\"}`，是真路由（假路径返回的是 SPA 的 HTML）。接下来看这个会话自己的工具面里到底有没有那两个工具\nline 31 step=3 exec= trace=\n  names: ['search_tools']\n  llm_text: 关键证据出现了：本会话的可加载工具列表里现在有 `list_queens` 和 `message_queen`（改动前是没有的）。我再实际调一次 `list_queens`，确认背后服务是真的活着，而不是只有路由空壳。\nline 32 step=4 exec= trace=\n  names: ['list_queens']\n  llm_text: \n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

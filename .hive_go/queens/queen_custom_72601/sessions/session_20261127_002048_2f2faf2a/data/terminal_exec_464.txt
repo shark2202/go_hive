@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 61281,
+  "runtime_ms": 14,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "-rw-r--r--@ 1 mac  staff  218131 Nov 27 00:59 hive_framework_pilot.md\n---\n    2481  218131 hive_framework_pilot.md\n--- 首尾确认 ---\n# Hive 源码调研报告（全量 24 包）\n\n调研对象：`/Users/mac/hive/core/framework`\n...\n三者共享 `sse.py` 的编码与心跳逻辑，但各自的路由写在各自文件里，因此超时与断连处理不统一。这是 `server` 必须与 `host/stream_runtime.py`（见 20.10）对照阅读的地方：推送由 server 发起，数据由 stream_runtime 提供，而持久化是 fire-and-forget 的。\n\n`session_manager.py` 有 42 个方法，是内存态会话的唯一持有者，`routes_sessions.py` 的所有端点最终都落到它上面。会话的创建、恢复、销毁、以及与磁盘的同步都在这里，它同时也是 §13 惰性重建摘要的触发方（`server/session_manager.py:2141` 先判 `is_stale` 再重建）。",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

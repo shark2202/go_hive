@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 57882,
+  "runtime_ms": 66,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "3\n{\n \"count\": 1,\n \"keeps\": 0,\n \"items\": [\n  {\n   \"title\": \"突破性能限制，玩家在越狱 PS5 Pro 上解锁《GTA 6》4K+120fps 游戏体验\",\n   \"link\": \"https://www.ithome.com/1/034/033.htm\",\n   \"source\": \"ithome\",\n   \"first_seen\": \"2026-11-29T12:51:31+00:00\",\n   \"verdict\": \"drop\"\n  }\n ]\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

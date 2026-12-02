@@ -1,0 +1,11 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hivekaif",
+  "data": {},
+  "duration_seconds": 13.535468583,
+  "error": "agent loop: exceeded 3 inner turns",
+  "status": "failed",
+  "summary": "Worker crashed: agent loop: exceeded 3 inner turns",
+  "tool_calls_used": 4,
+  "worker_id": "worker_9"
+}

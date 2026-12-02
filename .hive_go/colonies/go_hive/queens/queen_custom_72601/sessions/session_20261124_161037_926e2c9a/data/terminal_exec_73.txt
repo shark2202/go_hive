@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 64697,
+  "runtime_ms": 1224,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Go 侧是否有云连接器承接 OAuth/ESP 发送 ===\ninternal/senders/engine.go:192:\t\t\t\"Sender %q uses %s over OAuth. This build can only deliver through an SMTP mailbox; OAuth delivery requires the Aden cloud connector.\",\ninternal/senders/engine.go:197:\t\t\t\"Sender %q uses provider %q. This build can only deliver through an SMTP mailbox; ESP API delivery requires the Aden cloud connector. Reconfigure this sender as an SMTP mailbox to send from it.\",\ninternal/senders/engine.go:471:\t\t\t\t\t\"cloud connector, which is not part of this build. Add this mailbox as an SMTP sender instead.\",\n--- 计数 ---\n       3\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

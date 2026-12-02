@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 20788,
+  "runtime_ms": 177,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "shell pid=20788\n  20788 <- ppid=40120 : /bin/bash -c P=$$; echo \"shell pid=$P\"; c=$P; for i in 1 2 3 4 5; do read -r ppid cmd <<< \"$(ps -o ppid=,comma\n  40120 <- ppid=1929 : /tmp/hive-forkfix serve --host 0.0.0.0 --port 8787\n  1929 <- ppid=1928 : /Users/mac/.hermes/tools/python-3.14.7+20260901-darwin-arm64/bin/python3 /opt/homebrew/Cellar/omh/4.0.8/libexe\n  1928 <- ppid=1927 : /opt/homebrew/Cellar/python@3.14/3.14.10/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Conten\n  1927 <- ppid=1908 : /Users/mac/.hermes/tools/node-26.7.0-darwin-arm64/bin/node --expose-gc /opt/homebrew/Cellar/omh/4.0.8/libexec/\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

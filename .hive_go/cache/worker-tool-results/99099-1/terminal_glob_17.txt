@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/Users/mac/.hermes/tools/ripgrep-15.2.0-darwin-arm64/rg",
+    "--files",
+    "--no-messages",
+    "--",
+    "/Users/mac/hive/go_hive/go-hive"
+  ],
+  "count": 2,
+  "expanded_pattern": "internal/attachments/*.go",
+  "paths": [
+    "/Users/mac/hive/go_hive/go-hive/internal/attachments/attachments.go",
+    "/Users/mac/hive/go_hive/go-hive/internal/attachments/attachments_test.go"
+  ],
+  "stderr": "",
+  "timed_out": false,
+  "truncated": false
+}

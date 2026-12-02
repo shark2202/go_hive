@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42898,
+  "runtime_ms": 1466,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 每个文件 diff 行数 + mtime ===\n+26/-1     11-25 01:04:48  loader_colony_host.go\n+36/-6     11-25 00:57:39  loader_colony_lifecycle_test.go\n+9/-0      11-25 00:50:03  loader_preloaded_chat_test.go\n+4/-3      11-25 00:47:47  loader_preloaded_session.go\n+7/-2      11-25 00:50:29  loader_preloaded_skills_test.go\n+27/-0     11-25 00:57:39  overseer_runtime_loop_test.go\n+11/-0     11-25 01:04:48  overseer_tools.go\n+4/-3      11-25 00:50:37  chat_colony_bridge.go\n+4/-3      11-25 00:50:37  chat_runtime.go\n+48/-0     11-25 00:48:46  routes_session_live_tools.go\n+3/-0      11-25 00:49:09  routes_session_live_tools_test.go\n\n=== 我声称新建的测试文件是否存在 ===\nMISSING go_hive/go-hive/internal/cli/tool_surface_queen_mail_test.go\nEXISTS go_hive/go-hive/internal/cli/loader_colony_spec_test.go  tracked=yes\n\n=== 我声称加过的符号，现在在源码里还在吗 ===\nflatSurfaceQueenMailOnly               0\nQueenMailToolDefs                      0\nNewQueenMailExecutor                   0\nSetOverseerExtraTools                  0\nTestQueenMailReachesModelDefs          0\nTestQueenOverseerSpecRunsColonyPrompt  0\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

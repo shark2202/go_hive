@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 17001,
+  "runtime_ms": 18,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Go 路由注册计数 ===\n     226\n=== 样例 ===\ninternal/server/routes_queens.go:HandleFunc(\"GET /api/queen/profiles\"\ninternal/server/routes_queens.go:HandleFunc(\"GET /api/queen/removed\"\ninternal/server/routes_queens.go:HandleFunc(\"POST /api/queen/create\"\ninternal/server/routes_queens.go:HandleFunc(\"POST /api/queen/initialize-preferences\"\ninternal/server/routes_queens.go:HandleFunc(\"POST /api/queen/{queen_id}/session\"\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

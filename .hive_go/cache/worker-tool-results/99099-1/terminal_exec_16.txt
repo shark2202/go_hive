@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 10230,
+  "runtime_ms": 11,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== py tool list in tools/ ===\naden_tools\nchart_tools\ngcu\nmemory_tools\npyproject.toml\nterminal_tools\n\n=== builtin py tool names ===\ncore/framework/tools/playbook_tools.py:588:            '  meta = {\"name\": \"enrich\", \"description\": \"...\", \"concurrency\": 4}\\n'\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

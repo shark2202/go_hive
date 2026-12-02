@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 18181,
+  "runtime_ms": 45,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "回退 35 个单元\nverdict: [('功能一致', 88), ('部分一致', 60), ('可接受差异', 7), ('合理新增', 6), ('应删', 1)]\n证据级: [('A', 121, 438877), ('C', 35, 70788), ('B', 6, 45460)]\n单元/行: (162, 555125)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

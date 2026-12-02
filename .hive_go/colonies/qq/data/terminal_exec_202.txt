@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 65940,
+  "runtime_ms": 5,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "110:\tagentSpec     agentloop.AgentSpec\n239:\t\tagentSpec:     opts.AgentSpec,\n463:func (r *ColonyRuntime) buildWorkerContext(worker *Worker, spec agentloop.AgentSpec, spawnTools []llm.ToolDef, storage string, preload []string) *agentloop.AgentContext {\n945:func (r *ColonyRuntime) StartOverseer(ctx context.Context, queenSpec agentloop.AgentSpec, seedConversation []SeedMessage) (*Worker, error) {\n970:\t\t\tSystemPrompt: systemPromptFor(queenSpec),\n1046:func systemPromptFor(spec agentloop.AgentSpec) string {\n1047:\tif spec.SystemPrompt != nil {\n1048:\t\treturn *spec.SystemPrompt\n1053:func (r *ColonyRuntime) buildContext(worker *Worker, spec agentloop.AgentSpec) *agentloop.AgentContext {\n1067:\t\tAgentSpec:      spec,\n1092:func (r *ColonyRuntime) specForWorker(worker *Worker) agentloop.AgentSpec {\n1094:\t\treturn agentloop.AgentSpec{}\n1367:\tjudgeSpec := worker.Context.AgentSpec\n1371:\t\t\tworker.Context.AgentSpec.SuccessCriteria = goalCriteria\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

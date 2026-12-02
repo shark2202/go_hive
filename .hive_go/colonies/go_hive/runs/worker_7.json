@@ -1,0 +1,12 @@
+{
+  "batch_id": "pb_1a7fad31bc82",
+  "batch_index": 0,
+  "batch_size": 1,
+  "colony_id": "go_hive",
+  "goal": "Probing the playbook dispatch path",
+  "profile_name": "",
+  "status": "completed",
+  "task": "Call report_to_parent exactly once with status='success', summary='probe ok', and data={'probe': true}. Do nothing else. Do not read any files.",
+  "updated_at": "2026-11-24T08:59:08.431061Z",
+  "worker_id": "worker_7"
+}

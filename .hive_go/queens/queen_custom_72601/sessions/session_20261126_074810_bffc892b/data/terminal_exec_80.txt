@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 73707,
+  "runtime_ms": 46,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== internal/colony 导出 API ===\n     193 internal/colony/worker_transcript.go\n     630 internal/colony/worker.go\n   26564 total\nfunc (e *LoopOverrideError) Error\nfunc (r *ColonyRuntime) ActiveWorkerCount\nfunc (r *ColonyRuntime) AdaptiveToolBudget\nfunc (r *ColonyRuntime) AdaptiveToolBudgetStats\nfunc (r *ColonyRuntime) AnswerOverseer\nfunc (r *ColonyRuntime) ApplyAdaptiveBudget\nfunc (r *ColonyRuntime) BatchRemaining\nfunc (r *ColonyRuntime) BlockDispatch\nfunc (r *ColonyRuntime) BoundWorkersForProfile\nfunc (r *ColonyRuntime) BuildWorker\nfunc (r *ColonyRuntime) ColonyID\nfunc (r *ColonyRuntime) DispatchBlocked\nfunc (r *ColonyRuntime) EventBus\nfunc (r *ColonyRuntime) GetStats\nfunc (r *ColonyRuntime) GetWorker\nfunc (r *ColonyRuntime) Goal\nfunc (r *ColonyRuntime) ImprovementSignals\nfunc (r *ColonyRuntime) InjectInput\nfunc (r *ColonyRuntime) InjectOverseer\nfunc (r *ColonyRuntime) ListWorkers\nfunc (r *ColonyRuntime) LiveWorker\nfunc (r *ColonyRuntime) LiveWorkers\nfunc (r *ColonyRuntime) LLM\nfunc (r *ColonyRuntime) MaxConcurrentWorkers\nfunc (r *ColonyRuntime) NotifyPlaybookComplete\nfunc (r *ColonyRuntime) Overseer\nfunc (r *ColonyRuntime) OverseerID\nfunc (r *ColonyRuntime) OverseerPendingQuestions\nfunc (r *ColonyRuntime) RecordImprovementSignal\nfunc (r *ColonyRuntime) ReloadSkills\nfunc (r *ColonyRuntime) ResumeInFlightWorkers\nfunc (r *ColonyRuntime) ResumeWorkers\nfunc (r *ColonyRuntime) RunBatch\nfunc (r *ColonyRuntime) SetAdaptiveToolBudget\nfunc (r *ColonyRuntime) SetMaxConcurrentWorkers\nfunc (r *ColonyRuntime) SetToolAllowlist\nfunc (r *ColonyRuntime) SetWorkerToolExecutorFactory\nfunc (r *ColonyRuntime) Skills\nfunc (r *ColonyRuntime) Spawn\nfunc (r *ColonyRuntime) SpawnBatch\nfunc (r *ColonyRuntime) SpawnBatchWithOptions\nfunc (r *ColonyRuntime) SpawnRun\nfunc (r *ColonyRuntime) Start\nfunc (r *ColonyRuntime) StartOverseer\nfunc (r *ColonyRuntime) Stop\nfunc (r *ColonyRuntime) StopAllLiveWorkers\nfunc (r *ColonyRuntime) StopLiveWorker\nfunc (r *ColonyRuntime) StopWorker\nfunc (r *ColonyRuntime) StopWorkers\nfunc (r *ColonyRuntime) StoragePath\nfunc (r *ColonyRuntime) StreamID\nfunc (r *ColonyRuntime) SubscribeToEvents\nfunc (r *ColonyRuntime) ToolAllowlistSnapshot\nfunc (r *ColonyRuntime) Tools\nfunc (r *ColonyRuntime) TrackerBinding\nfunc (r *ColonyRuntime) Trigger\nfunc (r *ColonyRuntime) UnblockDispatch\nfunc (r *ColonyRuntime) Unsubscribe\nfunc (r *ColonyRuntime) WaitForWorkerReports\nfunc (r *ColonyRuntime) WatchBatchTimeouts\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 82593,
+  "runtime_ms": 6,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 测试内容 1-60 ===\n\"\"\"Regression tests for forced cancellation overlap in ExecutionStream.\"\"\"\n\nfrom __future__ import annotations\n\nimport asyncio\nfrom types import SimpleNamespace\nfrom unittest.mock import MagicMock\n\nimport pytest\n\nfrom framework.host.event_bus import AgentEvent, EventBus, EventType\nfrom framework.host.execution_manager import (\n    EntryPointSpec,\n    ExecutionAlreadyRunningError,\n    ExecutionManager,\n)\nfrom framework.orchestrator.edge import GraphSpec\nfrom framework.orchestrator.goal import Goal\nfrom framework.orchestrator.orchestrator import ExecutionResult\n\n\ndef _build_stream(tmp_path, *, event_bus: EventBus | None = None) -> ExecutionManager:\n    graph = GraphSpec(\n        id=\"test-graph\",\n        goal_id=\"goal-1\",\n        version=\"1.0.0\",\n        entry_node=\"start\",\n        entry_points={\"start\": \"start\"},\n        terminal_nodes=[],\n        pause_nodes=[],\n        nodes=[],\n        edges=[],\n    )\n    goal = Goal(id=\"goal-1\", name=\"goal-1\", description=\"test goal\")\n    entry_spec = EntryPointSpec(\n        id=\"webhook\",\n        name=\"Webhook\",\n        entry_node=\"start\",\n        trigger_type=\"webhook\",\n        isolation_level=\"shared\",\n        max_concurrent=1,\n    )\n\n    storage = SimpleNamespace(base_path=tmp_path)\n    stream = ExecutionManager(\n        stream_id=\"webhook\",\n        entry_spec=entry_spec,\n        graph=graph,\n        goal=goal,\n        state_manager=MagicMock(),\n        storage=storage,\n        outcome_aggregator=MagicMock(),\n        event_bus=event_bus,\n    )\n    stream._running = True\n    return stream\n\n\ndef _install_blocking_executor(monkeypatch, release: asyncio.Event) -> None:\n    class BlockingExecutor:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

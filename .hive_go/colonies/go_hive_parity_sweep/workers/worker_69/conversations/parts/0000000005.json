@@ -1,0 +1,1 @@
+{"content":"","role":"assistant","seq":5,"tool_calls":[{"function":{"arguments":"{\"command\": \"cat /tmp/parity_scratch/bundles/go__internal_tools_integrations_crm.json | head -c 20000\"}","name":"terminal_exec"},"id":"call_00_38nrjl5264n1j42wl9w4amf0","type":"function"}]}

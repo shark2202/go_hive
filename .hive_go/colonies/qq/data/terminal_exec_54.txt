@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42794,
+  "runtime_ms": 97,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== sessions: id | colony_id | phase | queen_id ===\ncount 6\nsession_20261124_231551_257da967         colony=qq       phase=independent  queen=queen_custom_72601 name=小周\nsession_20261124_225940_68c823bf         colony=None     phase=independent  queen=queen_custom_72601 name=小周\nsession_20261124_232618_710454d1         colony=None     phase=independent  queen=queen_custom_72601 name=小周\nsession_20261124_232923_d74c6e44         colony=qq       phase=colony       queen=queen_custom_72601 name=小周\nsession_check_qmail_tmp2                 colony=p        phase=colony       queen=queen_custom_72601 name=小周\nsession_check_qmail_dm3                  colony=None     phase=independent  queen=queen_growth name=Steve Jobs\n=== config gate recheck (repo home) ===\nenabled True | count 14 | 72601 in list: True\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

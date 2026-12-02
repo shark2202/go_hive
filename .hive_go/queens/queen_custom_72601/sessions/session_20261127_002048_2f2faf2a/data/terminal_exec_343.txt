@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 25621,
+  "runtime_ms": 11,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "86:def _resolve_queen_only_tools() -> frozenset[str]:\n115:async def handle_chat(request: web.Request) -> web.Response:\n203:async def prepare_queen_input(session: Any, message: str, image_content: list[dict] | None) -> tuple[str, list[dict] | None, list[str]]:\n729:class QueenUnavailableError(RuntimeError):\n733:async def deliver_to_queen(\n870:async def handle_queen_context(request: web.Request) -> web.Response:\n917:async def handle_record_user_message(request: web.Request) -> web.Response:\n1017:async def handle_cancel_queen(request: web.Request) -> web.Response:\n1079:async def handle_session_presence(request: web.Request) -> web.Response:\n1094:def persist_colony_spawn_lock(session: Any, colony_id: str) -> None:\n1141:async def handle_mark_colony_spawned(request: web.Request) -> web.Response:\n1177:async def _compact_queen_conversation_in_place(\n1287:async def _write_seed_message(session_dir: Any, content: str) -> None:\n1308:class ForkSessionError(Exception):\n1321:async def _retire_superseded_session(manager: Any, old_session: Any, new_id: str) -> None:\n1367:async def fork_queen_session_for_split(\n1647:async def handle_compact_and_fork(request: web.Request) -> web.Response:\n1682:def _queen_window_tokens(queen_loop: Any) -> int:\n1690:async def _inherited_transcript_size(queen_dir: Any) -> tuple[int, int]:\n1701:async def _compact_inherited_conversation(\n1804:async def fork_session_into_colony(\n2335:def register_routes(app: web.Application) -> None:\n=== session_manager ===\n35:def _generate_session_id() -> str:\n41:def _queen_session_dir(\n64:def _iter_queen_session_dirs(session_id: str) -> Iterator[Path]:\n97:def _find_queen_session_dir(session_id: str) -> Path:\n107:def _colony_id_for_session_dir(session_dir: Path) -> str | None:\n119:def _derive_resume_colony_id(session_id: str) -> str | None:\n145:def _find_colony_queen_session_dir(\n182:def _latest_colony_queen_session_id(\n220:class Session:\n323:def _deduplicate_colony_id(colony_id: str) -> str:\n342:def _ensure_minimal_colony(colony_id: str, *, queen_name: str | None = None) -> Path:\n381:class _MemoryLLM:\n412:class SessionManager:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,1 @@
+{"message_count":23,"last_message":"刚才那句“仓库保持原样”说得不准确，我自己查了一下，发现确实有一处遗留。\n\n之前做 AST 分析时，我把一个 TypeScript Compiler API 的分析脚本写进了 `go-hive/frontend/ts_analyze.cjs","last_active_at":1795533319.1923795,"last_part_seq":240}

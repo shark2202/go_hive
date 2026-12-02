@@ -1,0 +1,65 @@
+{
+  "message": "Created 4 task(s): #7-#10. Mark #7 in_progress before starting it.",
+  "session_id": "session_20261126_090352_5696240c",
+  "success": true,
+  "task_ids": [
+    7,
+    8,
+    9,
+    10
+  ],
+  "tasks": [
+    {
+      "active_form": "正在登记单元并启动并行 playbook",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655437.4607732,
+      "description": "analysis_units 已有 24 py + 82 go 单元，登记 write_columns 后由 parity-sweep-v1 收敛",
+      "id": 7,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "把 106 个审计单元登记进 colony tracker 并跑并行 playbook",
+      "updated_at": 1795655437.4607732
+    },
+    {
+      "active_form": "正在复核 Python 侧 24 个包",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655437.4607732,
+      "description": "重点补做 host / loader / testing / observability / orchestrator 的语义深度，纠正已记录的假阳性",
+      "id": 8,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "复核 Python 侧 24 个包的五档判定",
+      "updated_at": 1795655437.4607732
+    },
+    {
+      "active_form": "正在复核 Go 侧 82 个包",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655437.4607732,
+      "description": "含 57 顶层 internal 包、嵌套包与 cmd 目录；死码判定必须靠 go list -deps 反查生产引用",
+      "id": 9,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "复核 Go 侧 82 个包的归类与 应删/可疑 判定",
+      "updated_at": 1795655437.4607732
+    },
+    {
+      "active_form": "正在汇总逐包结论",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655437.4607732,
+      "description": "只在聊天里给结论，不落文件、不写仓库；每条结论带两侧 file:line",
+      "id": 10,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "按五档汇总并在聊天里给出逐包结论",
+      "updated_at": 1795655437.4607732
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "units": []
+  },
+  "duration_seconds": 16.259100417,
+  "error": null,
+  "status": "failed",
+  "summary": "Scope owned: parity audit of the single unit `py:agent_loop` (Python root /Users/mac/hive/core/framework/agent_loop, 32 files / 17690 lines) against Go go_hive, per go-py-package-parity. No unit was completed and nothing was written to analysis_units — my iteration budget expired immediately after loading the skill and enumerating the Python package, before Step A (counterpart mapping via `// Parity:` reverse lookup and `go list -deps`) could be run. What I did establish: the package is a large multi-file subsystem (agent_loop.py 373KB, conversation.py 81KB, idle_nudge.py 22KB, reminders.py 24KB, types.py 16KB, tracker_snapshot_reminder.py 13KB, plus internals/ subpackage with compaction, credential_tool, cursor_persistence, event_publishing, judge_pipeline, sentinel_tool, stall_detector, synthetic_tools, tool_input_coercer, tool_result_handler, vision_fallback, and a tests/ dir with only test_reminder_energize.py). That file inventory suggests the Go side is likely split across several packages (agentloop, reminders/nudge, conversation persistence, compaction) rather than one, but this is an unverified hypothesis, not a finding — no rg -n evidence was collected and no verdict, confidence, or evidence_strength is defensible. Recommend re-dispatching this unit with a fresh worker; it deserves a full four-step pass, and given the 17690-line footprint and the likely multi-package split on the Go side it should probably be sharded further (e.g. core agent_loop.py+conversation.py, the *_reminder/nudge modules, and internals/) so each shard fits one budget.",
+  "tokens_used": 68808,
+  "tool_calls_used": 6,
+  "worker_id": "worker_2"
+}

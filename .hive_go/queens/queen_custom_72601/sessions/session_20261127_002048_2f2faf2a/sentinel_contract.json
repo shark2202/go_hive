@@ -1,0 +1,1226 @@
+{
+  "sentinel_modules": {
+    "__init__.py": {
+      "constants": {},
+      "classes": [],
+      "functions": []
+    },
+    "classifier.py": {
+      "constants": {
+        "VERDICT_CONTINUE": "continue",
+        "VERDICT_NEEDS_HUMAN": "needs_human",
+        "VERDICT_DONE": "done",
+        "_SYSTEM": "You are the supervisor of an autonomous agent (the 'queen') that is working toward a goal with a task list. The queen has paused. Decide whether it should keep going on its own, or whether a human is genuinely needed.\n\nAnswer 'continue' when the pause is just the queen seeking permission or reporting progress while work clearly remains (e.g. 'shall I continue?', 'should I proceed to the next batch?'). The queen has standing authority to finish its goal without asking.\nAnswer 'needs_human' ONLY for a genuine blocker the queen cannot resolve alone: expired/invalid login or credentials, a crashed or unavailable tool/browser, missing information only the human has, or a real decision with materially different outcomes. When unsure and work can still proceed, prefer 'continue'.\nAnswer 'done' when the queen has clearly COMPLETED its goal — all work finished and a final result or summary delivered, with nothing left to do (e.g. a closing report, a final scoreboard, 'all done'). Judge completion from the goal, the absence of remaining work, and the queen's last message — never from an empty task list alone (a queen can stall before it ever records tasks).\nBLOCKED-REMAINDER — when the goal is substantially complete but a remainder is blocked by something the queen cannot resolve on its own (an external limit it has hit — rate/credit/quota/InMail/monthly limit — billing, exhausted capacity, or a dependency outside its control), do NOT answer 'continue': continuing is futile because the work cannot make progress. Answer 'done' if the queen has delivered a completion/closing report on what it finished, or 'needs_human' if the human must act on the blocker. 'continue' is ONLY for work that can actually progress now.\nEXCEPTION — user intent overrides standing authority: if the user's most recent message asked the queen to stop, pause, hold, wait for them, or hand control back, answer 'needs_human' even if work remains. (A message that merely redirects the work — 'stop using X, do Y instead' — is NOT a request to halt; keep going.)\nIf workers from an earlier fan-out are still running, an idle queen is normally just waiting for their reports — that is healthy autonomous progress, not a blocker: answer 'continue'.\n\nRespond ONLY with JSON: {\"verdict\": \"continue\" | \"needs_human\" | \"done\", \"reason\": \"<one short sentence>\"}"
+      },
+      "classes": [
+        {
+          "name": "ParkContext",
+          "lineno": 38,
+          "bases": [],
+          "methods": [],
+          "fields": [
+            "park_reason",
+            "goal",
+            "open_tasks",
+            "last_assistant_text",
+            "recent_user_text",
+            "pending_questions",
+            "recent_errors",
+            "running_workers",
+            "hard_blocker"
+          ]
+        },
+        {
+          "name": "ClassifierVerdict",
+          "lineno": 98,
+          "bases": [],
+          "methods": [
+            {
+              "name": "needs_human",
+              "lineno": 109,
+              "is_async": false,
+              "params": [
+                "self"
+              ],
+              "kwonly": [],
+              "returns": "bool"
+            },
+            {
+              "name": "is_done",
+              "lineno": 113,
+              "is_async": false,
+              "params": [
+                "self"
+              ],
+              "kwonly": [],
+              "returns": "bool"
+            }
+          ],
+          "fields": [
+            "verdict",
+            "reason",
+            "errored"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "_fmt_elapsed",
+          "lineno": 63,
+          "is_async": false,
+          "params": [
+            "seconds"
+          ],
+          "kwonly": [],
+          "returns": "str"
+        },
+        {
+          "name": "format_running_workers",
+          "lineno": 75,
+          "is_async": false,
+          "params": [
+            "workers",
+            "limit"
+          ],
+          "kwonly": [],
+          "returns": "str"
+        },
+        {
+          "name": "_build_prompt",
+          "lineno": 152,
+          "is_async": false,
+          "params": [
+            "ctx"
+          ],
+          "kwonly": [],
+          "returns": "str"
+        },
+        {
+          "name": "_log_decision",
+          "lineno": 177,
+          "is_async": false,
+          "params": [
+            "ctx",
+            "verdict"
+          ],
+          "kwonly": [],
+          "returns": "None"
+        },
+        {
+          "name": "classify_park",
+          "lineno": 218,
+          "is_async": true,
+          "params": [
+            "ctx",
+            "llm"
+          ],
+          "kwonly": [],
+          "returns": "ClassifierVerdict"
+        }
+      ]
+    },
+    "escalation_source.py": {
+      "constants": {
+        "_SKIP_REASONS": "<expr>",
+        "ESCALATE_BLOCKER": "blocker",
+        "ESCALATE_HEARTBEAT": "heartbeat",
+        "REPORT_DONE": "done",
+        "REPORT_PROGRESS": "progress"
+      },
+      "classes": [
+        {
+          "name": "EscalationSource",
+          "lineno": 70,
+          "bases": [
+            "ReminderSource"
+          ],
+          "methods": [
+            {
+              "name": "__init__",
+              "lineno": 73,
+              "is_async": false,
+              "params": [
+                "self"
+              ],
+              "kwonly": [
+                "park_context_provider",
+                "on_escalate",
+                "has_attached_ui",
+                "classify_fn",
+                "now_fn"
+              ],
+              "returns": "None"
+            },
+            {
+              "name": "applies_to",
+              "lineno": 101,
+              "is_async": false,
+              "params": [
+                "self",
+                "agent_ctx"
+              ],
+              "kwonly": [],
+              "returns": "bool"
+            },
+            {
+              "name": "points",
+              "lineno": 125,
+              "is_async": false,
+              "params": [
+                "self"
+              ],
+              "kwonly": [],
+              "returns": "set[ReminderPoint]"
+            },
+            {
+              "name": "tick_interval",
+              "lineno": 128,
+              "is_async": false,
+              "params": [
+                "self"
+              ],
+              "kwonly": [],
+              "returns": "float | None"
+            },
+            {
+              "name": "reset",
+              "lineno": 136,
+              "is_async": false,
+              "params": [
+                "self"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "render",
+              "lineno": 145,
+              "is_async": true,
+              "params": [
+                "self",
+                "rctx"
+              ],
+              "kwonly": [],
+              "returns": "Reminder | None"
+            },
+            {
+              "name": "_decide",
+              "lineno": 247,
+              "is_async": true,
+              "params": [
+                "self",
+                "reason",
+                "pctx",
+                "llm"
+              ],
+              "kwonly": [],
+              "returns": "str | None"
+            },
+            {
+              "name": "_ui_attached",
+              "lineno": 276,
+              "is_async": false,
+              "params": [
+                "self",
+                "session_id"
+              ],
+              "kwonly": [],
+              "returns": "bool"
+            },
+            {
+              "name": "_report",
+              "lineno": 284,
+              "is_async": false,
+              "params": [
+                "self",
+                "colony_id",
+                "session_id",
+                "reason",
+                "pctx",
+                "cfg",
+                "kind"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "_nudge_body",
+              "lineno": 336,
+              "is_async": false,
+              "params": [
+                "self",
+                "pctx"
+              ],
+              "kwonly": [],
+              "returns": "str"
+            },
+            {
+              "name": "_question_text",
+              "lineno": 357,
+              "is_async": false,
+              "params": [
+                "self",
+                "pctx"
+              ],
+              "kwonly": [],
+              "returns": "str"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": [
+        {
+          "name": "_manager_enqueue_escalation",
+          "lineno": 366,
+          "is_async": false,
+          "params": [
+            "payload"
+          ],
+          "kwonly": [],
+          "returns": "bool"
+        },
+        {
+          "name": "_manager_has_attached_ui",
+          "lineno": 375,
+          "is_async": false,
+          "params": [
+            "session_id"
+          ],
+          "kwonly": [],
+          "returns": "bool"
+        }
+      ]
+    },
+    "listeners.py": {
+      "constants": {
+        "_TELEGRAM_API": "https://api.telegram.org",
+        "_SLACK_API": "https://slack.com/api"
+      },
+      "classes": [
+        {
+          "name": "TelegramListener",
+          "lineno": 31,
+          "bases": [],
+          "methods": [
+            {
+              "name": "__init__",
+              "lineno": 32,
+              "is_async": false,
+              "params": [
+                "self",
+                "manager"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "run",
+              "lineno": 35,
+              "is_async": true,
+              "params": [
+                "self"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "_handle_update",
+              "lineno": 62,
+              "is_async": true,
+              "params": [
+                "self",
+                "upd"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "SlackSocketListener",
+          "lineno": 90,
+          "bases": [],
+          "methods": [
+            {
+              "name": "__init__",
+              "lineno": 91,
+              "is_async": false,
+              "params": [
+                "self",
+                "manager"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "run",
+              "lineno": 94,
+              "is_async": true,
+              "params": [
+                "self"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "_open_socket",
+              "lineno": 121,
+              "is_async": true,
+              "params": [
+                "self",
+                "session",
+                "app_token"
+              ],
+              "kwonly": [],
+              "returns": "str | None"
+            },
+            {
+              "name": "_handle_ws_message",
+              "lineno": 132,
+              "is_async": true,
+              "params": [
+                "self",
+                "ws",
+                "raw"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            }
+          ],
+          "fields": []
+        },
+        {
+          "name": "HiveInboxListener",
+          "lineno": 158,
+          "bases": [],
+          "methods": [
+            {
+              "name": "__init__",
+              "lineno": 168,
+              "is_async": false,
+              "params": [
+                "self",
+                "manager"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "run",
+              "lineno": 171,
+              "is_async": true,
+              "params": [
+                "self"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "_consume",
+              "lineno": 206,
+              "is_async": true,
+              "params": [
+                "self",
+                "resp"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "_handle_event",
+              "lineno": 224,
+              "is_async": true,
+              "params": [
+                "self",
+                "event",
+                "raw"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": []
+    },
+    "manager.py": {
+      "constants": {
+        "_BOLD_RE": "<expr>"
+      },
+      "classes": [
+        {
+          "name": "SentinelManager",
+          "lineno": 85,
+          "bases": [],
+          "methods": [
+            {
+              "name": "__init__",
+              "lineno": 86,
+              "is_async": false,
+              "params": [
+                "self",
+                "session_manager"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "start",
+              "lineno": 103,
+              "is_async": true,
+              "params": [
+                "self"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "refresh_listeners",
+              "lineno": 116,
+              "is_async": false,
+              "params": [
+                "self"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "is_listening",
+              "lineno": 141,
+              "is_async": false,
+              "params": [
+                "self",
+                "channel"
+              ],
+              "kwonly": [],
+              "returns": "bool"
+            },
+            {
+              "name": "record_recent_chat",
+              "lineno": 151,
+              "is_async": false,
+              "params": [
+                "self",
+                "channel"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "recent_chat",
+              "lineno": 158,
+              "is_async": false,
+              "params": [
+                "self",
+                "channel",
+                "max_age_s"
+              ],
+              "kwonly": [],
+              "returns": "dict[str, Any] | None"
+            },
+            {
+              "name": "stop",
+              "lineno": 171,
+              "is_async": true,
+              "params": [
+                "self"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "enqueue_escalation",
+              "lineno": 186,
+              "is_async": false,
+              "params": [
+                "self",
+                "payload"
+              ],
+              "kwonly": [],
+              "returns": "bool"
+            },
+            {
+              "name": "has_attached_ui",
+              "lineno": 195,
+              "is_async": false,
+              "params": [
+                "self",
+                "session_id"
+              ],
+              "kwonly": [],
+              "returns": "bool"
+            },
+            {
+              "name": "on_local_resume",
+              "lineno": 199,
+              "is_async": true,
+              "params": [
+                "self",
+                "session_id"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "_drain_escalations",
+              "lineno": 219,
+              "is_async": true,
+              "params": [
+                "self"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "_handle_escalation",
+              "lineno": 231,
+              "is_async": true,
+              "params": [
+                "self",
+                "payload"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "_format_message",
+              "lineno": 294,
+              "is_async": false,
+              "params": [
+                "self",
+                "payload"
+              ],
+              "kwonly": [],
+              "returns": "str"
+            },
+            {
+              "name": "_hive_title",
+              "lineno": 318,
+              "is_async": false,
+              "params": [
+                "payload"
+              ],
+              "kwonly": [],
+              "returns": "str"
+            },
+            {
+              "name": "_thread_ref_for",
+              "lineno": 331,
+              "is_async": false,
+              "params": [
+                "channel",
+                "thread"
+              ],
+              "kwonly": [],
+              "returns": "dict[str, Any] | None"
+            },
+            {
+              "name": "_reply_anchor",
+              "lineno": 340,
+              "is_async": false,
+              "params": [
+                "channel",
+                "message_id"
+              ],
+              "kwonly": [],
+              "returns": "dict[str, Any]"
+            },
+            {
+              "name": "on_inbound",
+              "lineno": 353,
+              "is_async": true,
+              "params": [
+                "self",
+                "channel",
+                "sender_id",
+                "text",
+                "thread_ref",
+                "source"
+              ],
+              "kwonly": [],
+              "returns": "None"
+            },
+            {
+              "name": "_resolve_record",
+              "lineno": 378,
+              "is_async": false,
+              "params": [
+                "self",
+                "channel",
+                "text",
+                "thread_ref"
+              ],
+              "kwonly": [],
+              "returns": "store.EscalationRecord | None"
+            },
+            {
+              "name": "_thread_matches",
+              "lineno": 398,
+              "is_async": false,
+              "params": [
+                "rec",
+                "thread_ref"
+              ],
+              "kwonly": [],
+              "returns": "bool"
+            },
+            {
+              "name": "_resume",
+              "lineno": 406,
+              "is_async": true,
+              "params": [
+                "self",
+                "rec",
+                "reply"
+              ],
+              "kwonly": [],
+              "returns": "bool"
+            },
+            {
+              "name": "_cold_restore",
+              "lineno": 421,
+              "is_async": true,
+              "params": [
+                "self",
+                "rec"
+              ],
+              "kwonly": [],
+              "returns": "Any | None"
+            },
+            {
+              "name": "_get_live_session",
+              "lineno": 431,
+              "is_async": false,
+              "params": [
+                "self",
+                "session_id"
+              ],
+              "kwonly": [],
+              "returns": "Any | None"
+            }
+          ],
+          "fields": []
+        }
+      ],
+      "functions": [
+        {
+          "name": "_to_mrkdwn",
+          "lineno": 33,
+          "is_async": false,
+          "params": [
+            "text"
+          ],
+          "kwonly": [],
+          "returns": "str"
+        },
+        {
+          "name": "get_sentinel_manager",
+          "lineno": 40,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "SentinelManager | None"
+        },
+        {
+          "name": "set_sentinel_manager",
+          "lineno": 44,
+          "is_async": false,
+          "params": [
+            "mgr"
+          ],
+          "kwonly": [],
+          "returns": "None"
+        },
+        {
+          "name": "_install_sentinel_log_file",
+          "lineno": 49,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "None"
+        }
+      ]
+    },
+    "notifier.py": {
+      "constants": {
+        "CHANNEL_TELEGRAM": "telegram",
+        "CHANNEL_SLACK": "slack",
+        "CHANNEL_HIVE": "hive",
+        "_TELEGRAM_API": "https://api.telegram.org",
+        "_SLACK_API": "https://slack.com/api"
+      },
+      "classes": [
+        {
+          "name": "NotifierResult",
+          "lineno": 36,
+          "bases": [],
+          "methods": [],
+          "fields": [
+            "ok",
+            "message_id",
+            "error"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "_credential",
+          "lineno": 42,
+          "is_async": false,
+          "params": [
+            "cred_id",
+            "env_var"
+          ],
+          "kwonly": [],
+          "returns": "str | None"
+        },
+        {
+          "name": "telegram_token",
+          "lineno": 57,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "str | None"
+        },
+        {
+          "name": "slack_bot_token",
+          "lineno": 61,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "str | None"
+        },
+        {
+          "name": "slack_app_token",
+          "lineno": 65,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "str | None"
+        },
+        {
+          "name": "hive_backend_base",
+          "lineno": 70,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "str | None"
+        },
+        {
+          "name": "hive_jwt",
+          "lineno": 75,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "str | None"
+        },
+        {
+          "name": "hive_connected",
+          "lineno": 80,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "bool"
+        },
+        {
+          "name": "send",
+          "lineno": 86,
+          "is_async": true,
+          "params": [
+            "channel",
+            "target",
+            "text",
+            "thread_ref"
+          ],
+          "kwonly": [
+            "meta"
+          ],
+          "returns": "NotifierResult"
+        },
+        {
+          "name": "_send_hive",
+          "lineno": 114,
+          "is_async": true,
+          "params": [
+            "body",
+            "meta"
+          ],
+          "kwonly": [],
+          "returns": "NotifierResult"
+        },
+        {
+          "name": "resolve_hive_session",
+          "lineno": 150,
+          "is_async": true,
+          "params": [
+            "session_id",
+            "resolved_by"
+          ],
+          "kwonly": [],
+          "returns": "bool"
+        },
+        {
+          "name": "_send_telegram",
+          "lineno": 174,
+          "is_async": true,
+          "params": [
+            "target",
+            "text",
+            "thread_ref"
+          ],
+          "kwonly": [],
+          "returns": "NotifierResult"
+        },
+        {
+          "name": "_send_slack",
+          "lineno": 199,
+          "is_async": true,
+          "params": [
+            "target",
+            "text",
+            "thread_ref"
+          ],
+          "kwonly": [],
+          "returns": "NotifierResult"
+        }
+      ]
+    },
+    "runtime_identity.py": {
+      "constants": {
+        "_ID_PATH": "<expr>"
+      },
+      "classes": [],
+      "functions": [
+        {
+          "name": "get_runtime_kind",
+          "lineno": 33,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "str"
+        },
+        {
+          "name": "get_runtime_id",
+          "lineno": 44,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "str"
+        }
+      ]
+    },
+    "store.py": {
+      "constants": {
+        "_DEFAULT_CLASSIFY_AFTER_SECONDS": 300.0,
+        "_DEFAULT_MAX_NUDGES_BEFORE_ESCALATE": 5,
+        "_DEFAULT_ESCALATE_WHEN_UI_ATTACHED": false,
+        "DEFAULT_CHANNEL": "hive",
+        "STATUS_OPEN": "open",
+        "STATUS_RESOLVED": "resolved"
+      },
+      "classes": [
+        {
+          "name": "NotificationsConfig",
+          "lineno": 81,
+          "bases": [],
+          "methods": [],
+          "fields": [
+            "sentinel_enabled",
+            "channel",
+            "target",
+            "allowlist",
+            "thread",
+            "classify_after_seconds"
+          ]
+        },
+        {
+          "name": "EscalationRecord",
+          "lineno": 210,
+          "bases": [],
+          "methods": [
+            {
+              "name": "to_dict",
+              "lineno": 224,
+              "is_async": false,
+              "params": [
+                "self"
+              ],
+              "kwonly": [],
+              "returns": "dict[str, Any]"
+            },
+            {
+              "name": "from_dict",
+              "lineno": 241,
+              "is_async": false,
+              "params": [
+                "cls",
+                "data"
+              ],
+              "kwonly": [],
+              "returns": "EscalationRecord"
+            }
+          ],
+          "fields": [
+            "escalation_id",
+            "colony_id",
+            "session_id",
+            "correlation_token",
+            "park_reason",
+            "question_text",
+            "channel",
+            "thread_ref",
+            "status",
+            "created_at",
+            "resolved_at",
+            "resolved_by"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "name": "global_sentinel_config",
+          "lineno": 49,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "dict[str, Any]"
+        },
+        {
+          "name": "classify_after_seconds",
+          "lineno": 55,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "float"
+        },
+        {
+          "name": "max_nudges_before_escalate",
+          "lineno": 63,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "int"
+        },
+        {
+          "name": "escalate_when_ui_attached",
+          "lineno": 71,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "bool"
+        },
+        {
+          "name": "notifications_config_path",
+          "lineno": 101,
+          "is_async": false,
+          "params": [
+            "colony_id"
+          ],
+          "kwonly": [],
+          "returns": "Path"
+        },
+        {
+          "name": "load_notifications_config",
+          "lineno": 105,
+          "is_async": false,
+          "params": [
+            "colony_id"
+          ],
+          "kwonly": [],
+          "returns": "NotificationsConfig"
+        },
+        {
+          "name": "update_notifications_config",
+          "lineno": 140,
+          "is_async": false,
+          "params": [
+            "colony_id"
+          ],
+          "kwonly": [
+            "sentinel_enabled",
+            "channel",
+            "target",
+            "allowlist",
+            "classify_after_seconds"
+          ],
+          "returns": "None"
+        },
+        {
+          "name": "update_notifications_thread",
+          "lineno": 181,
+          "is_async": false,
+          "params": [
+            "colony_id",
+            "thread"
+          ],
+          "kwonly": [],
+          "returns": "None"
+        },
+        {
+          "name": "escalations_dir",
+          "lineno": 258,
+          "is_async": false,
+          "params": [
+            "colony_id"
+          ],
+          "kwonly": [],
+          "returns": "Path"
+        },
+        {
+          "name": "_record_path",
+          "lineno": 262,
+          "is_async": false,
+          "params": [
+            "colony_id",
+            "escalation_id"
+          ],
+          "kwonly": [],
+          "returns": "Path"
+        },
+        {
+          "name": "write_escalation",
+          "lineno": 266,
+          "is_async": false,
+          "params": [
+            "record"
+          ],
+          "kwonly": [],
+          "returns": "None"
+        },
+        {
+          "name": "load_escalation",
+          "lineno": 270,
+          "is_async": false,
+          "params": [
+            "colony_id",
+            "escalation_id"
+          ],
+          "kwonly": [],
+          "returns": "EscalationRecord | None"
+        },
+        {
+          "name": "list_open",
+          "lineno": 281,
+          "is_async": false,
+          "params": [
+            "colony_id"
+          ],
+          "kwonly": [],
+          "returns": "list[EscalationRecord]"
+        },
+        {
+          "name": "list_all_open",
+          "lineno": 296,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "list[EscalationRecord]"
+        },
+        {
+          "name": "resolve_escalation",
+          "lineno": 308,
+          "is_async": false,
+          "params": [
+            "colony_id",
+            "escalation_id",
+            "resolved_by"
+          ],
+          "kwonly": [],
+          "returns": "bool"
+        },
+        {
+          "name": "_atomic_write_json",
+          "lineno": 325,
+          "is_async": false,
+          "params": [
+            "path",
+            "data"
+          ],
+          "kwonly": [],
+          "returns": "None"
+        }
+      ]
+    },
+    "token.py": {
+      "constants": {
+        "_SECRET_PATH": "<expr>",
+        "_REF_RE": "<expr>",
+        "_TOKEN_LEN": 16
+      },
+      "classes": [],
+      "functions": [
+        {
+          "name": "_load_or_create_secret",
+          "lineno": 43,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "bytes"
+        },
+        {
+          "name": "make_token",
+          "lineno": 70,
+          "is_async": false,
+          "params": [
+            "escalation_id"
+          ],
+          "kwonly": [],
+          "returns": "str"
+        },
+        {
+          "name": "verify_token",
+          "lineno": 76,
+          "is_async": false,
+          "params": [
+            "token",
+            "escalation_id"
+          ],
+          "kwonly": [],
+          "returns": "bool"
+        },
+        {
+          "name": "extract_token",
+          "lineno": 83,
+          "is_async": false,
+          "params": [
+            "text"
+          ],
+          "kwonly": [],
+          "returns": "str | None"
+        },
+        {
+          "name": "format_ref",
+          "lineno": 91,
+          "is_async": false,
+          "params": [
+            "token"
+          ],
+          "kwonly": [],
+          "returns": "str"
+        },
+        {
+          "name": "strip_ref",
+          "lineno": 96,
+          "is_async": false,
+          "params": [
+            "text"
+          ],
+          "kwonly": [],
+          "returns": "str"
+        },
+        {
+          "name": "_reset_secret_cache_for_tests",
+          "lineno": 103,
+          "is_async": false,
+          "params": [],
+          "kwonly": [],
+          "returns": "None"
+        }
+      ]
+    }
+  },
+  "feishu_hits": []
+}

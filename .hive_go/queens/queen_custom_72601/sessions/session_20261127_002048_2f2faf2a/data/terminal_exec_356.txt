@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 1,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 31936,
+  "runtime_ms": 214,
+  "semantic_message": "Command failed with exit code 1",
+  "semantic_status": "error",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "     173\n--- in-package test dirs ---\nagent_loop: 2\nagents: 4\ncredentials: 4\nglobal_db: 2\nruntime: 1\nserver: 32\ntasks: 7\ntools: 1\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

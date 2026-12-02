@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 15745,
+  "runtime_ms": 992,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python 侧有无这些概念 ===\ntool_golden      <<< 无 >>>\ngolden           core/framework/tools/browser_tools.py \nquality_lint     <<< 无 >>>\nenvcontract      <<< 无 >>>\nenv_contract     <<< 无 >>>\nast_grep         <<< 无 >>>\nastgrep          <<< 无 >>>\nstream_token     core/framework/llm/litellm.py core/framework/server/streamtoken_refresh.py \nsession_report   core/framework/server/routes_sessions.py core/framework/server/_session_report.py \n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

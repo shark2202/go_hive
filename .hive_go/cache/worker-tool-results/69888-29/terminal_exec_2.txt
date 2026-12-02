@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 91142,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "Applications\nbin\ncores\ndev\netc\nhome\nLibrary\nopt\nprivate\nsbin\nSystem\ntmp\nUsers\nusr\nvar\nVolumes\n报销\n住房补贴\n曲尺\n4g\n6.29 软件工厂3份软著材料\na-game\nai-2080ti22g\nai-native\nai-native-engineering-achievement\nApplications\nAweSun\nbook\nbytecoder培训\nchrome-pcb-agent\ncodes\nconfig.json\nDesktop\nDocuments\nDownloads\nego\nego-products-20261023\ngitrunner\ngo\ngo_hive\nhive\nhive-dev\nLibrary\nmac_kernel\nMovies\nMusic\nopcteam申报\nopcteam软著\nopcteam-all\nopcteam-video\nOrbStack\norca\nPictures\nPublic\nqa01-evidence-preserve-2026-11-10\nremote-worker-node\ntranning\nWorkBuddy\nwpsrender\nwt-m0\nwt-p1p2\nz-agents\nz-fde\nz-fde-dist\n/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/workers/worker_29\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

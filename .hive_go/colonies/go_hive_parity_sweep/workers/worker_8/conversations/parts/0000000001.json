@@ -1,0 +1,1 @@
+{"content":"我会先加载技能并查看工作区布局。","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{}","name":"list_skills"},"id":"call_00_zb79nr9zdvn2ctph38nfzaxg","type":"function"},{"function":{"arguments":"{\"command\": \"ls; echo ---; cat *.md 2\u003e/dev/null | head -50\"}","name":"terminal_exec"},"id":"call_01_idr0g71blgd20t8bqz2l0dpz","type":"function"}]}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 90922,
+  "runtime_ms": 52,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{'enabled': True, 'id': 'ai_agent_news_watch', 'last_fired_at': '2026-11-28T12:59:59.997907+00:00', 'name': 'ai_agent_news_watch', 'next_due_at': '2026-11-28T13:00:00+00:00', 'trigger_config': {'cron': '*/10 * * * *'}, 'trigger_type': 'timer'}\nnow local 2026-11-28T21:04:31.154374\nnow utc   2026-11-28T13:04:31.154384\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

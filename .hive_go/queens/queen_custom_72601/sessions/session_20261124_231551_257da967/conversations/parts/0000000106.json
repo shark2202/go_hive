@@ -1,0 +1,1 @@
+{"content":"","reasoning_content":"Now call list_queens.","role":"assistant","seq":106,"tool_calls":[{"function":{"arguments":"{}","name":"list_queens"},"id":"call_00_cwp3v6byw85c2di39igf68vu","type":"function"}]}

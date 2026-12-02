@@ -1,0 +1,1 @@
+Error: path escapes the sandbox root: /Users/mac/hive/go_hive/go-hive/internal/release/release_script_test.go

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 77868,
+  "runtime_ms": 17,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Go 有没有 schema 版本/迁移 ===\ninternal/session/session.go:\tSchemaVersion  string           `json:\"n\"`\ninternal/lsp/config_test.go:\tif err := os.WriteFile(path, []byte(`{\"n\":2,\"servers\":{}}`), 0o600); err != nil {\ninternal/lsp/config_test.go:\tif !strings.Contains(strings.Join(cfg.Warnings, \"\\n\"), \"unsupported n\") {\ninternal/tasks/models.go:\tSchemaVersion  int     `json:\"n\"`\ninternal/lsp/config.go:\tSchemaVersion *int                       `json:\"n\"`\ninternal/lsp/config.go:\t\treturn fmt.Errorf(\"unsupported n %d\", *file.SchemaVersion)\ninternal/llm/antigravity_credentials.go:\tn := 1.0\ninternal/llm/antigravity_credentials.go:\tif value, ok := antigravityFloat(doc[\"n\"]); ok {\ninternal/llm/antigravity_credentials.go:\t\tn = value\ninternal/llm/antigravity_credentials.go:\tif n >= 4 {\ninternal/tracker/tracker_test.go:\tif err := db.QueryRow(\"SELECT value FROM _tracker_meta WHERE key='n'\").Scan(&value); err != nil {\ninternal/tracker/tracker_test.go:\t\tt.Fatalf(\"meta n = %q, want 3\", value)\ninternal/tracker/tracker.go:\t\t\tif err := SetTrackerMeta(db, \"n\", fmt.Sprintf(\"%d\", SchemaVersion)); err != nil {\ninternal/llm/antigravity_test.go:\t\t\"n\": 4,\ninternal/llm/antigravity_test.go:\t\t\"n\": 4,\ninternal/llm/antigravity_test.go:\t\t\"n\": 4,\ninternal/llm/antigravity_test.go:\t\t\t\"n\": 4,\ninternal/llm/antigravity_test.go:\t\t\"n\": 4,\ninternal/llm/antigravity_test.go:\t\t\"n\": 4,\ninternal/pipeline/stage_llm_provider_test.go:\t\t\"n\": 4,\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

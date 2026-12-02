@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #6 updated. Fields changed: status. Next pending: #7 — \"建去重账本助手\". Mark it in_progress before starting.",
+  "session_id": "session_20261128_102833_e86bdee0",
+  "success": true,
+  "task": {
+    "active_form": "重测 web_scrape 在候选源上的可靠性",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795834742.122091,
+    "description": "对中英文候选源逐一实测 web_scrape 能否拿到标题与链接，记录超时率",
+    "id": 6,
+    "metadata": {},
+    "owner": "queen",
+    "status": "completed",
+    "subject": "重测 web_scrape 在候选源上的可靠性",
+    "updated_at": 1795834829.164814
+  },
+  "task_id": 6
+}

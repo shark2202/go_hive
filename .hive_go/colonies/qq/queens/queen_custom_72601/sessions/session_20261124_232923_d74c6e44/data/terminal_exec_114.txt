@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42413,
+  "runtime_ms": 61,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== filterToolsByColonyAllowlist ===\ninternal/server/chat_mcp_allowlist.go:42:func filterToolsByColonyAllowlist(runtime *colony.ColonyRuntime, defs []llm.ToolDef) []llm.ToolDef {\ninternal/server/chat_mcp_allowlist.go-43-\tif runtime == nil {\ninternal/server/chat_mcp_allowlist.go-44-\t\treturn defs\ninternal/server/chat_mcp_allowlist.go-45-\t}\ninternal/server/chat_mcp_allowlist.go-46-\tenabled, all, gated := runtime.ToolAllowlistSnapshot()\ninternal/server/chat_mcp_allowlist.go-47-\tif !gated || len(all) == 0 {\ninternal/server/chat_mcp_allowlist.go-48-\t\treturn defs\ninternal/server/chat_mcp_allowlist.go-49-\t}\ninternal/server/chat_mcp_allowlist.go-50-\tout := make([]llm.ToolDef, 0, len(defs))\ninternal/server/chat_mcp_allowlist.go-51-\tfor _, def := range defs {\ninternal/server/chat_mcp_allowlist.go-52-\t\tif _, isMCP := all[def.Name]; isMCP {\ninternal/server/chat_mcp_allowlist.go-53-\t\t\tif _, allowed := enabled[def.Name]; !allowed {\ninternal/server/chat_mcp_allowlist.go-54-\t\t\t\tcontinue\ninternal/server/chat_mcp_allowlist.go-55-\t\t\t}\ninternal/server/chat_mcp_allowlist.go-56-\t\t}\ninternal/server/chat_mcp_allowlist.go-57-\t\tout = append(out, def)\ninternal/server/chat_mcp_allowlist.go-58-\t}\ninternal/server/chat_mcp_allowlist.go-59-\treturn out\ninternal/server/chat_mcp_allowlist.go-60-}\ninternal/server/chat_mcp_allowlist.go-61-\ninternal/server/chat_mcp_allowlist.go-62-// mcpToolRefusal is the tool result an excluded MCP name gets when the model\ninternal/server/chat_mcp_allowlist.go-63-// calls it anyway. It is an actionable refusal, not a silent no-op.\ninternal/server/chat_mcp_allowlist.go-64-func mcpToolRefusal(name string) agentloop.ToolResult {\ninternal/server/chat_mcp_allowlist.go-65-\treturn agentloop.ToolResult{\ninternal/server/chat_mcp_allowlist.go-66-\t\tContent: fmt.Sprintf(\"Tool '%s' is not enabled for this colony. Ask the operator to enable it in the colony tool settings.\", name),\ninternal/server/chat_mcp_allowlist.go-67-\t\tIsError: true,\ninternal/server/chat_mcp_allowlist.go-68-\t}\ninternal/server/chat_mcp_allowlist.go-69-}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

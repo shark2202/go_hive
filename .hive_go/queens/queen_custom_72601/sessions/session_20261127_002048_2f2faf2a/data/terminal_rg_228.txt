@@ -1,0 +1,44 @@
+{
+  "context": [],
+  "exit_code": 0,
+  "matches": [
+    {
+      "line": 22,
+      "path": "/Users/mac/hive/core/framework/tasks/models.py",
+      "text": "    # Set by the sweep job (TaskStore.sweep_idle_tasks) when an in_progress"
+    },
+    {
+      "line": 40,
+      "path": "/Users/mac/hive/core/framework/tasks/models.py",
+      "text": "# abandoned by `TaskStore.sweep_idle_tasks`. The frontend mirrors this"
+    },
+    {
+      "line": 38,
+      "path": "/Users/mac/hive/core/framework/server/routes_tasks.py",
+      "text": "        swept = await store.sweep_idle_tasks(raw)"
+    },
+    {
+      "line": 42,
+      "path": "/Users/mac/hive/core/framework/server/routes_tasks.py",
+      "text": "        logger.debug(\"sweep_idle_tasks failed for %s\", raw, exc_info=True)"
+    },
+    {
+      "line": 357,
+      "path": "/Users/mac/hive/core/framework/tasks/store.py",
+      "text": "    async def sweep_idle_tasks(self, session_id: str) -> list[TaskRecord]:"
+    },
+    {
+      "line": 367,
+      "path": "/Users/mac/hive/core/framework/tasks/store.py",
+      "text": "        return await asyncio.to_thread(self._sweep_idle_tasks_sync, session_id)"
+    },
+    {
+      "line": 603,
+      "path": "/Users/mac/hive/core/framework/tasks/store.py",
+      "text": "    def _sweep_idle_tasks_sync(self, session_id: str) -> list[TaskRecord]:"
+    }
+  ],
+  "stderr": "",
+  "total": 7,
+  "truncated": false
+}

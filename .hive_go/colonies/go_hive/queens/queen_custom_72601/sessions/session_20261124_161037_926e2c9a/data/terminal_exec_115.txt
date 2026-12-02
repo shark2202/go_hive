@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23185,
+  "runtime_ms": 164,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== grep webhook (case-insensitive) counts by area ===\n  41 go-hive/internal\n  11 docs/reports\n  11 docs/e2e-assets\n   6 go-hive/frontend\n   3 docs/architecture\n   2 contracts/api-responses\n   1 WAVE_PLAN.md/\n   1 STATUS.md/\n   1 SECURITY_REVIEW.md/\n   1 scripts/gen_session_limits.py\n   1 scripts/gen_qmail_mcp_http_design.py\n   1 scripts/gen_package_parity.py\n   1 scripts/gen_loop_vocabulary.py\n   1 scripts/gen_hive_package_atlas.py\n   1 scripts/gen_hive_concepts_inventory.py\n   1 scripts/gen_eventbus_doc.py\n   1 scripts/gen_entry_points_doc.py\n   1 scripts/gen_channels_host.py\n   1 scripts/gen_arch.py\n   1 scripts/gen_agent_loader_design.py\n   1 RUNTIME_SPINE_AUDIT.md/\n   1 hive-features.html/\n   1 docs/webhook-guide.html\n   1 docs/triggers-webhook.html\n   1 docs/trial\n   1 docs/tool-parity-matrix.html\n   1 docs/tool-consistency-audit.json\n   1 docs/session-limits.html\n   1 docs/queen-worker-colony-parity-audit.html\n   1 docs/queen-lifecycle-tools.md\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

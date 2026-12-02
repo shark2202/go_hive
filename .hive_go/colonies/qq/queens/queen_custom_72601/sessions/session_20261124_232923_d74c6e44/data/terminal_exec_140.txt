@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 25774,
+  "runtime_ms": 5,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "}\n```\n\n| 键 | 默认 | 语义 |\n| --- | --- | --- |\n| `enabled` | `false` | 是否给 queen 会话注册 `list_queens` / `message_queen`，以及是否接受信件 |\n| `queens` | 全部 queen | 参与互写的 queen id 列表；缺省时目录里的每个 queen 都参与（被移除的 queen 除外） |\n| `daily_limit` | `100` | 一个 queen 每天最多发送的「信」数；回复不计数 |\n| `max_depth` | `8` | 一条信链最多几跳；超过后写信被拒绝，回复被丢弃并记录 |\n| `max_parallel_turns` | `2` | 仅 Claude Code queen 使用：同时运行的 `claude -p` 回合数上限；见 `docs/claude-code-queen-runner.md` |\n\nGo 在**启动 `hive serve` 时**读取该段并构造 `qmail.Mail`；修改配置后需要重启服务，新会话才会看到新的开关状态（上游 Python 在每次注册/发送时重读配置）。\n\n## 2. 会话工具面\n\n两个工具只注册在 **queen 聊天会话**的工具表里：\n\n- 会话的 queen 在 `queens` 列表内（或 `queens` 缺省，或会话尚未选 queen）→ 注册；\n- `enabled=false`、或会话 queen 不在列表内 → 两个工具都不可见；\n- colony worker 的工具池（`colonyWorkerToolSurface`）与 overseer 不注册，与上游 `_QUEEN_INDEPENDENT_TOOLS` / `_QUEEN_COLONY_TOOLS` 的 queen-only 语义一致。\n\n### `list_queens`\n\n无参数。返回：\n\n```json\n{\"queens\": [{\"id\": \"queen_ivy\", \"name\": \"Ivy\", \"title\": \"Cartographer\"}]}\n```\n\n只列出**除自己以外**、参与 queen mail 的 queen；未开启时返回 `{\"error\": \"Queen mail isn't running in this server\"}`。\n\n### `message_queen`\n\n| 参数 | 类型 | 必填 | 说明 |\n| --- | --- | --- | --- |\n| `queen_id` | string | 是 | 收信 queen 的 id，来自 `list_queens` |\n| `message` | string | 是 | 信件正文；空白消息被拒绝 |\n\n成功返回（与上游同形）：\n\n```json\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 3132,
+  "runtime_ms": 68,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "### integrations/crm\nParity: tools/tests/tools/test_attio_tool.py\nParity: tools/tests/tools/test_freshdesk_tool.py\nParity: tools/tests/tools/test_greenhouse_tool.py\nParity: tools/tests/tools/test_hubspot_tool.py\n\n### integrations/collab\nParity: tools/tests/tools/test_asana_tool.py\nParity: tools/tests/tools/test_confluence_tool.py\nParity: tools/tests/tools/test_jira_tool.py\nParity: tools/tests/tools/test_linear_tool.py\n\n### integrations/ai\n\n### integrations/data\nParity: tools/src/aden_tools/tools/mongodb_tool/mongodb_tool.py\nParity: tools/src/aden_tools/tools/postgres_tool/postgres_tool.py\nParity: tools/src/aden_tools/tools/redis_tool/redis_tool.py\nParity: tools/src/aden_tools/tools/supabase_tool/supabase_tool.py\n\n### integrations/devops\n\n### integrations/commerce\nParity: tools/tests/tools/test_plaid_tool.py\nParity: tools/tests/tools/test_quickbooks_tool.py\nParity: tools/tests/tools/test_razorpay_tool.py\nParity: tools/tests/tools/test_shopify_tool.py\n\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

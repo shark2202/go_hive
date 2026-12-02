@@ -1,0 +1,11 @@
+{
+  "data": "01_architecture.svg {'texts': 127, 'filled_text': 127, 'rects': 78, 'first_rect_fill': 'url(\"#grid\")', 'first_text_fill': 'rgb(34, 211, 238)', 'first_text_size': '8px', 'first_text_family': '\"JetBrains Mono\", \"SF Mono\", Menlo, Cons', 'svg_w': 1240, 'svg_h': 900}\n",
+  "eof": true,
+  "exit_code": 1,
+  "next_offset": 263,
+  "offset": 0,
+  "runtime_ms": 47053,
+  "status": "exited",
+  "timed_out": false,
+  "truncated_bytes_dropped": 0
+}

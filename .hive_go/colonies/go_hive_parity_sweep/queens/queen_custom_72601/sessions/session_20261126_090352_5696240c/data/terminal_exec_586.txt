@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 13687,
+  "runtime_ms": 227,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "python provider dirs=103  全落点=99  部分=3  零落点=1\n总工具数=865  有落点=830\n\n== 零落点 ==\n  senders_tool 9 ['pick_sender', 'suppress_recipient', 'sender_history', 'send_from_sender', 'list_suppressed', 'adjust_sender']\n\n== 部分落点 ==\n  csv_tool                   4/5 miss=['csv_sql']\n  excel_tool                 6/7 miss=['excel_sql']\n  similarweb_tool            5/29 miss=['similarweb_v5_similar_sites', 'similarweb_v5_ppc_spend', 'similarweb_v5_technologies', 'similarweb_v5_leading_folders']\n\n== 落点文件 top15 ==\n   165  tools/integrations/catalog_gen.go\n    46  tools/integrations/specs_slack.go\n    21  tools/integrations/collab/linear.go\n    19  tools/integrations/research_registry.go\n    17  tools/integrations/crm/freshdesk.go\n    15  tools/integrations/crm/attio.go\n    15  tools/integrations/crm/hubspot.go\n    13  tools/integrations/collab/notion.go\n    13  tools/integrations/crm/pipedrive.go\n    11  tools/integrations/gworkspace/google_workspace_docs.go\n    11  tools/integrations/crm/intercom.go\n    11  tools/integrations/microsoft_graph.go\n    11  tools/integrations/data/redis.go\n    10  tools/integrations/cloudflare/catalog_security.go\n    10  tools/integrations/gworkspace/google_workspace_gmail.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

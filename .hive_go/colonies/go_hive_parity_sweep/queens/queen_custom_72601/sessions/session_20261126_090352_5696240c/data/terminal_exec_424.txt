@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 77455,
+  "runtime_ms": 162,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== storage GONE ===\n\n########## storage (# storage files=9 loc=2279 links=1 pysyms=1 publicsyms=59 annotated=1)\n  GONE 6: needs_migration run_migration needs_migration run_migration needs_migration run_migration\n\n=== Python storage 模块 ===\n__init__.py\n__pycache__\ncheckpoint_store.py\nconcurrent.py\nconversation_store.py\nmigrate_colony_sessions.py\nmigrate_v2.py\nmigrate_v3.py\nsession_store.py\nsession_summary.py\n       6 /Users/mac/hive/core/framework/storage/__init__.py\n     323 /Users/mac/hive/core/framework/storage/checkpoint_store.py\n     493 /Users/mac/hive/core/framework/storage/concurrent.py\n     192 /Users/mac/hive/core/framework/storage/conversation_store.py\n     304 /Users/mac/hive/core/framework/storage/migrate_colony_sessions.py\n     142 /Users/mac/hive/core/framework/storage/migrate_v2.py\n     352 /Users/mac/hive/core/framework/storage/migrate_v3.py\n     219 /Users/mac/hive/core/framework/storage/session_store.py\n     248 /Users/mac/hive/core/framework/storage/session_summary.py\n    2279 total\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

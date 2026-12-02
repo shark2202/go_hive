@@ -1,6 +1,6 @@
 # 接口与契约（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `ed5399e74799`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `f8e507ebb7f4`
 > 契约是模块之间「靠什么约束交互」的清单：谁提供、谁消费、定义在哪、保证什么、失败怎么表现、变更属于加法还是破坏、由什么机制强制。
 > `providers` / `consumers` 里的 `ext:` 前缀表示外部消费面（前端、运维、MCP server、外部调用方），不是仓库内的包。
 
@@ -443,9 +443,9 @@
 | PATCH | `/api/agents/metadata` | `handleUpdateAgentMetadata` | `internal/server/routesagents/routes_agents.go:66` |
 | GET | `/api/browser/contexts` | `handleBrowserPanelContexts` | `internal/server/routesbrowser/routes_browser_panel.go:90` |
 | POST | `/api/browser/contexts/close` | `handleBrowserPanelClose` | `internal/server/routesbrowser/routes_browser_panel.go:96` |
-| GET | `/api/browser/status` | `handleBrowserStatus` | `internal/server/routesapp/routes_app_extra.go:153` |
-| GET | `/api/browser/status/stream` | `handleBrowserStatusStream` | `internal/server/routesapp/routes_app_extra.go:156` |
-| POST | `/api/browser/tab/reveal` | `handleBrowserTabReveal` | `internal/server/routesapp/routes_app_extra.go:159` |
+| GET | `/api/browser/status` | `handleBrowserStatus` | `internal/server/routesapp/routes_app_extra.go:165` |
+| GET | `/api/browser/status/stream` | `handleBrowserStatusStream` | `internal/server/routesapp/routes_app_extra.go:168` |
+| POST | `/api/browser/tab/reveal` | `handleBrowserTabReveal` | `internal/server/routesapp/routes_app_extra.go:171` |
 | GET | `/api/browser/tabs` | `handleBrowserPanelTabs` | `internal/server/routesbrowser/routes_browser_panel.go:93` |
 | GET | `/api/channels` | `handleListChannels` | `internal/server/routescredentials/routes_credentials_channels.go:19` |
 | GET | `/api/claude-code-queens` | `handleClaudeCodeQueenList` | `internal/server/routes_queens_claude_code.go:136` |
@@ -532,7 +532,7 @@
 | PATCH | `/api/global/data/tables/{table}/rows` | `handleGlobalUpdateRowRoute` | `internal/server/routes_colony_workers_global.go:745` |
 | POST | `/api/global/data/tables/{table}/rows` | `handleGlobalInsertRow` | `internal/server/routes_colony_workers_global.go:742` |
 | GET | `/api/health` | `app.handleHealth` | `internal/server/app.go:239` |
-| GET | `/api/health/resources` | `handleHealthResources` | `internal/server/routesapp/routes_app_extra.go:150` |
+| GET | `/api/health/resources` | `handleHealthResources` | `internal/server/routesapp/routes_app_extra.go:162` |
 | GET | `/api/maintenance/janitor/report` | `handleJanitorReport` | `internal/server/routes_maintenance.go:80` |
 | POST | `/api/maintenance/janitor/run` | `handleJanitorRun` | `internal/server/routes_maintenance.go:77` |
 | POST | `/api/mcp/reload` | `handleReloadMCP` | `internal/server/routesmcp/routes_mcp.go:101` |

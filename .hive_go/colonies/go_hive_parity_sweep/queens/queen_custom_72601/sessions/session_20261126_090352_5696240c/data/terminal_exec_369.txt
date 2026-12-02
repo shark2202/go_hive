@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 10033,
+  "runtime_ms": 100,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 三棵 Python 源码树 ===\nsrc/aden_tools         71393 行 / \n324\n 文件\nsrc/gcu                17617 行 / \n37\n 文件\n\n=== gcu 结构 ===\nserver.py\ncli_commands/dialog.py\ncli_commands/__init__.py\ncli_commands/page.py\ncli_commands/capture.py\ncli_commands/lifecycle.py\ncli_commands/nav.py\ncli_commands/evaluate.py\ncli_commands/tab.py\ncli_commands/script.py\ncli_commands/interact.py\n__init__.py\nbridge_host.py\nbrowser/tools/advanced.py\nbrowser/tools/tabs.py\nbrowser/tools/__init__.py\nbrowser/tools/inspection.py\nbrowser/tools/lifecycle.py\nbrowser/tools/navigation.py\nbrowser/tools/interactions.py\n\n=== tools/ 顶层还有啥 ===\nbrowser-extension/\nsrc/\ntests/\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

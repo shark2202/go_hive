@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 71636,
+  "runtime_ms": 2575,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "RecentLogs                 internal/logging/logging.go:53:// (HumanReadableFormatter: \"%Y-%m-%d %H:%M:%S\"; RecentLogs uses the same). \nstripANSI                  <<< NOT FOUND >>>\nStripANSI                  <<< NOT FOUND >>>\ntraceContext               internal/runtimelogs/runtime_logger.go:153:\ttraceID, executionID := traceContext() internal/runtimelogs/runtime_logger.go:207:\ttraceID, _ := traceContext() \nTraceContext               <<< NOT FOUND >>>\nconfigureLogging           <<< NOT FOUND >>>\nConfigureLogging           internal/server/sentinel_runtime.go:49:\tsentinel.ConfigureLogging(homeRoot) internal/sentinel/logging.go:42:// ConfigureLogging installs the dedicated sentinel file sink when the env gate \nStructuredFormatter        <<< NOT FOUND >>>\nHumanReadableFormatter     internal/logging/logging.go:15:// Line shape: upstream's HumanReadableFormatter writes internal/logging/logging.go:53:// (HumanReadableFormatter: \"%Y-%m-%d %H:%M:%S\"; RecentLogs uses the same). \n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

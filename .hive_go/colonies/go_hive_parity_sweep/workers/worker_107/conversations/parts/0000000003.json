@@ -1,0 +1,1 @@
+{"content":"","reasoning_content":"Need to use terminal_exec.","role":"assistant","seq":3,"tool_calls":[{"function":{"arguments":"{\"command\": \"cat /tmp/parity_scratch/briefs/go__internal_schemas.md\"}","name":"terminal_exec"},"id":"call_eb96ce1449fc47ecbeda768e","type":"function"}]}

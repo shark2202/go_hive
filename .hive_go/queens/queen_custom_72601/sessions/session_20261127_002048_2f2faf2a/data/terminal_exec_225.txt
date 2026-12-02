@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 18924,
+  "runtime_ms": 3,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "    base_catalog_prompt: str,\n    tool_names: Iterable[str],\n) -> str:\n    \"\"\"Return the catalog prompt with tool-gated skill bodies appended.\n\n    For each entry in ``_TOOL_GATED_SKILLS`` whose prefix matches any\n    name in ``tool_names``, appends the skill's full body as a\n    ``--- Pre-Activated Skill: <name> ---`` block. When no tool-gated\n    skill matches, returns ``base_catalog_prompt`` unchanged.\n    \"\"\"\n    names = {str(name) for name in tool_names if name}\n    if not names:\n        return base_catalog_prompt\n\n    blocks: list[str] = []\n    for prefix, dir_name, display in _TOOL_GATED_SKILLS:\n        if not any(n.startswith(prefix) for n in names):\n            continue\n        body = _load_body(dir_name)\n        if not body:\n            continue\n        blocks.append(f\"--- Pre-Activated Skill: {display} ---\\n{body}\")\n\n    if not blocks:\n        return base_catalog_prompt\n\n    suffix = \"\\n\\n\".join(blocks)\n    if not base_catalog_prompt:\n        return suffix\n    return f\"{base_catalog_prompt}\\n\\n{suffix}\"\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

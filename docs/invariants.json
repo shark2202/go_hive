@@ -86,7 +86,7 @@
           "path": "go_hive/contracts/api-routes.json",
           "kind": "contract",
           "selector": "summary",
-          "sha256": "4eccddb573d8cbf13142f10c677697cb14c5e509a2baebd5bce913a06e9869f1",
+          "sha256": "9115c9907cc0a7371ddb410f1535a7d63e63fdc8cc800e35eb3adb687185bcee",
           "bytes": 136298
         },
         {
@@ -129,8 +129,8 @@
           "path": "go_hive/docs/coverage-registry.json",
           "kind": "contract",
           "selector": "summary.events",
-          "sha256": "8fef7e43f2a5d53f13031e2c90a5c34b056eda5a8cc34b8380d1c1aa67efd7f3",
-          "bytes": 135687
+          "sha256": "e68fb3cba9bc6cdffa2e056a051d89752d8d9ae8dbc03a0d66eff9b1314075ab",
+          "bytes": 135690
         },
         {
           "path": "go_hive/docs/sse-payload-parity.md",
@@ -274,8 +274,8 @@
           "path": "go_hive/docs/env-config-contract-diff.md",
           "kind": "report",
           "selector": null,
-          "sha256": "cdf950597a3a580ee58a970a0470ef81c48a5985a2349c581d537730ff9308b7",
-          "bytes": 83367
+          "sha256": "8201361861c5bde0980da432494c7b6fa0b069da2f2af7dec2d0393044bf6c82",
+          "bytes": 84309
         },
         {
           "path": "go_hive/docs/configuration.html",
@@ -309,15 +309,15 @@
           "path": "go_hive/contracts/env-vars.json",
           "kind": "contract",
           "selector": "summary",
-          "sha256": "8657e40f76ffd7609ef01d9b0e75f7ad497282e719e8b6931fdc7ffb72092611",
-          "bytes": 193341
+          "sha256": "a4532d9796bc83740b376308d6de2654c4c00b4bc74b00b92a3da281cc4a51b6",
+          "bytes": 195008
         },
         {
           "path": "go_hive/docs/env-parse-differential-20261202.md",
           "kind": "report",
           "selector": null,
-          "sha256": "0013b65c67645ce6c09caf761060a00f673ba92f17538828f49dc8edcd1fd9c7",
-          "bytes": 8084
+          "sha256": "e5f6dcf0e79df8b0b176302d230900f1ede0e6d984af073b8a902d741355f367",
+          "bytes": 10067
         },
         {
           "path": "go_hive/docs/environment-variables.html",
@@ -330,8 +330,8 @@
           "path": "go_hive/docs/env-config-contract-diff.md",
           "kind": "report",
           "selector": null,
-          "sha256": "cdf950597a3a580ee58a970a0470ef81c48a5985a2349c581d537730ff9308b7",
-          "bytes": 83367
+          "sha256": "8201361861c5bde0980da432494c7b6fa0b069da2f2af7dec2d0393044bf6c82",
+          "bytes": 84309
         }
       ],
       "exceptions": [
@@ -601,7 +601,7 @@
     {
       "id": "artifact:go_hive/contracts/api-routes.json",
       "path": "go_hive/contracts/api-routes.json",
-      "sha256": "4eccddb573d8cbf13142f10c677697cb14c5e509a2baebd5bce913a06e9869f1",
+      "sha256": "9115c9907cc0a7371ddb410f1535a7d63e63fdc8cc800e35eb3adb687185bcee",
       "bytes": 136298
     },
     {
@@ -619,8 +619,8 @@
     {
       "id": "artifact:go_hive/contracts/env-vars.json",
       "path": "go_hive/contracts/env-vars.json",
-      "sha256": "8657e40f76ffd7609ef01d9b0e75f7ad497282e719e8b6931fdc7ffb72092611",
-      "bytes": 193341
+      "sha256": "a4532d9796bc83740b376308d6de2654c4c00b4bc74b00b92a3da281cc4a51b6",
+      "bytes": 195008
     },
     {
       "id": "artifact:go_hive/contracts/tool-definitions.json",
@@ -649,20 +649,20 @@
     {
       "id": "artifact:go_hive/docs/coverage-registry.json",
       "path": "go_hive/docs/coverage-registry.json",
-      "sha256": "8fef7e43f2a5d53f13031e2c90a5c34b056eda5a8cc34b8380d1c1aa67efd7f3",
-      "bytes": 135687
+      "sha256": "e68fb3cba9bc6cdffa2e056a051d89752d8d9ae8dbc03a0d66eff9b1314075ab",
+      "bytes": 135690
     },
     {
       "id": "artifact:go_hive/docs/env-config-contract-diff.md",
       "path": "go_hive/docs/env-config-contract-diff.md",
-      "sha256": "cdf950597a3a580ee58a970a0470ef81c48a5985a2349c581d537730ff9308b7",
-      "bytes": 83367
+      "sha256": "8201361861c5bde0980da432494c7b6fa0b069da2f2af7dec2d0393044bf6c82",
+      "bytes": 84309
     },
     {
       "id": "artifact:go_hive/docs/env-parse-differential-20261202.md",
       "path": "go_hive/docs/env-parse-differential-20261202.md",
-      "sha256": "0013b65c67645ce6c09caf761060a00f673ba92f17538828f49dc8edcd1fd9c7",
-      "bytes": 8084
+      "sha256": "e5f6dcf0e79df8b0b176302d230900f1ede0e6d984af073b8a902d741355f367",
+      "bytes": 10067
     },
     {
       "id": "artifact:go_hive/docs/environment-variables.html",

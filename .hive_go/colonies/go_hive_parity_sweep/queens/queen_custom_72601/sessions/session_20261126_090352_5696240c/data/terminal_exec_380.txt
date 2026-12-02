@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 70719,
+  "runtime_ms": 301,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Go 路由注册总数 ===\n     227\n=== 样本 30 ===\n/\nDELETE /api/agents\nDELETE /api/colonies/{colony_id}\nDELETE /api/colonies/{colony_id}/worker_profiles/{profile_name}\nDELETE /api/colonies/import/{upload_id}\nDELETE /api/credentials/{credential_id}\nDELETE /api/credentials/local/{credential_id}/{alias}\nDELETE /api/crm/grid/{entity}/{id}\nDELETE /api/global/data/tables/{table}/rows\nDELETE /api/mcp/servers/{name}\nDELETE /api/memories/file\nDELETE /api/models/endpoints/{name}\nDELETE /api/models/slots/{slot}\nDELETE /api/prompts/{prompt_id}\nDELETE /api/queen/{queen_id}/avatar\nDELETE /api/queen/{queen_id}/skills/{skill_name}\nDELETE /api/queen/{queen_id}/tools\nDELETE /api/sessions/{first}/{second}\nDELETE /api/sessions/{session_id}\nDELETE /api/sessions/{session_id}/colony\nDELETE /api/sessions/{session_id}/reminders\nGET /\nGET /api/browser/contexts\nGET /api/browser/status\nGET /api/browser/status/stream\nGET /api/browser/tabs\nGET /api/channels\nGET /api/claude-code-queens\nGET /api/claude-code-queens/{queen_id}/conversations/{session_id}\nGET /api/colonies/{colony_id}/active-session\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 26372,
+  "runtime_ms": 5,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== queen-mail.md 44-56 原文 ===\n     1\t\n     2\t两个工具只注册在 **queen 聊天会话**的工具表里：\n     3\t\n     4\t- 会话的 queen 在 `queens` 列表内（或 `queens` 缺省，或会话尚未选 queen）→ 注册；\n     5\t- `enabled=false`、或会话 queen 不在列表内 → 两个工具都不可见；\n     6\t- colony worker 的工具池（`colonyWorkerToolSurface`）与 overseer 不注册，与上游 `_QUEEN_INDEPENDENT_TOOLS` / `_QUEEN_COLONY_TOOLS` 的 queen-only 语义一致。\n     7\t\n     8\t### `list_queens`\n     9\t\n    10\t无参数。返回：\n    11\t\n    12\t```json\n    13\t{\"queens\": [{\"id\": \"queen_ivy\", \"name\": \"Ivy\", \"title\": \"Cartographer\"}]}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,9 +1,9 @@
 {
- "wave": 158,
- "at": "2026-12-02 21:14",
- "head": "3e7d375a7",
+ "wave": 159,
+ "at": "2026-12-02 21:35",
+ "head": "d7abd894d",
  "ci": 0,
  "qc": -1,
  "publish": 0,
- "note": "full make ci RC=0 on main 3e7d375a7; 7093 tests all parity-annotated; compat 14/14; SSE golden 113/148 raw (111/110 core), api_parity 122/122 + flow PASS, 3 registered read gaps (queen/colony csv_sql, health/resources sampled); verification-only lanes, no product code change; QC pending"
+ "note": "full make ci RC=0 on main d7abd894d; all Go tests/parity annotated; compat 14/14; health/resources sampled shape fixed, api_parity 122/122 + flow PASS with 2 registered csv_sql gaps; C6/C13/C12/consistency/coverage PASS; QC pending"
 }

@@ -1,0 +1,874 @@
+{
+  "context": [],
+  "exit_code": 0,
+  "matches": [
+    {
+      "line": 11,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config_order_test.go",
+      "text": "// Parity: framework/config.py::get_queen_mail_config (claude_code is an"
+    },
+    {
+      "line": 14,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config_order_test.go",
+      "text": "\traw := []byte(`{\"queen_mail\": {\"enabled\": true, \"queens\": [], \"claude_code\": {"
+    },
+    {
+      "line": 65,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config_order_test.go",
+      "text": "\tbody := `{\"queen_mail\": {\"enabled\": true, \"claude_code\": {"
+    },
+    {
+      "line": 85,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config_order_test.go",
+      "text": "\tconfig := ConfigFromJSON([]byte(`{\"queen_mail\": {\"enabled\": true}} trailing`))"
+    },
+    {
+      "line": 5,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail_reply_audit_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_a_reply_past_max_depth_isnt_delivered"
+    },
+    {
+      "line": 194,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mcp_stdio_test.go",
+      "text": "// queen_mail_mcp 的工具函数）；本测试钉住 2026-11-21 双跑实测的 FastMCP 1.26.0"
+    },
+    {
+      "line": 5,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config.go",
+      "text": "// Parity: framework/server/queen_mail.py"
+    },
+    {
+      "line": 24,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config.go",
+      "text": "\t// configuration says nothing (queen_mail.daily_limit)."
+    },
+    {
+      "line": 28,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config.go",
+      "text": "\t// DefaultMaxParallelTurns mirrors queen_mail.max_parallel_turns."
+    },
+    {
+      "line": 43,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config.go",
+      "text": "// ClaudeQueen is one queen run by Claude Code, as queen_mail.claude_code"
+    },
+    {
+      "line": 95,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config.go",
+      "text": "// Config is the queen_mail section, with the defaults upstream applies to"
+    },
+    {
+      "line": 104,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config.go",
+      "text": "\t// claudeCodeOrder is the queen_mail.claude_code key order read from the"
+    },
+    {
+      "line": 113,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config.go",
+      "text": "// DefaultConfig is queen_mail's \"off\" configuration."
+    },
+    {
+      "line": 123,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config.go",
+      "text": "// ConfigFromHive reads the queen_mail section out of an already-parsed"
+    },
+    {
+      "line": 128,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config.go",
+      "text": "\tsection, _ := hive[\"queen_mail\"].(map[string]any)"
+    },
+    {
+      "line": 133,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config.go",
+      "text": "\t// Parity: framework/config.py::get_queen_mail_config (enabled is `is True`)"
+    },
+    {
+      "line": 169,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config.go",
+      "text": "// queen_mail.claude_code key order, which get_queen_mail_config keeps in its"
+    },
+    {
+      "line": 174,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config.go",
+      "text": "// Parity: framework/config.py::get_queen_mail_config (dict insertion order)"
+    },
+    {
+      "line": 187,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config.go",
+      "text": "\tconfig.setClaudeCodeOrder(orderedKeysAtPath(raw, \"queen_mail\", \"claude_code\"))"
+    },
+    {
+      "line": 340,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config.go",
+      "text": "// ClaudeQueenFromEntry reads one queen_mail.claude_code entry, with upstream's"
+    },
+    {
+      "line": 446,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config.go",
+      "text": "func (c Config) Includes(queenID string) bool {"
+    },
+    {
+      "line": 206,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail.go",
+      "text": "\t\tif !m.config.Includes(id) {"
+    },
+    {
+      "line": 283,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail.go",
+      "text": "\t\treturn nil, &Error{Message: \"You don't take part in queen mail (queen_mail in configuration.json)\"}"
+    },
+    {
+      "line": 297,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail.go",
+      "text": "\t\t\t\" hops, the most queen_mail.max_depth allows. It starts again when someone else writes to you.\"}"
+    },
+    {
+      "line": 301,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail.go",
+      "text": "\t\t\t\" letters today, the most queen_mail.daily_limit allows\"}"
+    },
+    {
+      "line": 376,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail.go",
+      "text": "\tif !(m.config.Includes(queenID) && m.config.Includes(writer)) {"
+    },
+    {
+      "line": 443,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail.go",
+      "text": "\t\t\t\t\t\" letters today, the most queen_mail.daily_limit allows\"}"
+    },
+    {
+      "line": 591,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail.go",
+      "text": "// Parity: framework/server/queen_mail.py::QueenMail._watch (the else branch)"
+    },
+    {
+      "line": 613,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail.go",
+      "text": "// Parity: framework/server/queen_mail.py::QueenMail._reply (reply_to lookup)"
+    },
+    {
+      "line": 105,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_a_letter_to_no_one_she_may_write_to_is_refused"
+    },
+    {
+      "line": 125,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_a_queen_outside_queen_mail_cant_write"
+    },
+    {
+      "line": 126,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail_test.go",
+      "text": "func TestAQueenOutsideQueenMailCantWrite(t *testing.T) {"
+    },
+    {
+      "line": 135,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_a_queen_sends_at_most_daily_limit_letters_a_day"
+    },
+    {
+      "line": 153,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_a_chain_of_letters_stops_at_max_depth_until_someone_else_writes"
+    },
+    {
+      "line": 175,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_every_hop_is_logged_with_what_set_it_off_and_never_the_text"
+    },
+    {
+      "line": 264,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_a_removed_queen_takes_no_letters"
+    },
+    {
+      "line": 277,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_a_letter_cant_pass_words_off_as_someone_elses"
+    },
+    {
+      "line": 10,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/claude_config_test.go",
+      "text": "\thive := decodeSection(t, `{\"queen_mail\": {\"enabled\": true, \"queens\": [\"queen_ava\", \"queen_ivy\"],"
+    },
+    {
+      "line": 14,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/claude_config_test.go",
+      "text": "\tif !config.Includes(claude) || config.Includes(zed) {"
+    },
+    {
+      "line": 15,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/claude_config_test.go",
+      "text": "\t\tt.Fatalf(\"includes: claude=%v zed=%v\", config.Includes(claude), config.Includes(zed))"
+    },
+    {
+      "line": 36,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/claude_config_test.go",
+      "text": "\thive := decodeSection(t, `{\"queen_mail\": {\"enabled\": true, \"claude_code\": {\"q\": {"
+    },
+    {
+      "line": 73,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/claude_config_test.go",
+      "text": "\thive = decodeSection(t, `{\"queen_mail\": {\"enabled\": true, \"claude_code\": {\"q\": {"
+    },
+    {
+      "line": 86,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/claude_config_test.go",
+      "text": "\thive = decodeSection(t, `{\"queen_mail\": {\"enabled\": true, \"claude_code\": {\"q\": {\"command\": \"/opt/claude\"}}}}`)"
+    },
+    {
+      "line": 3,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mcp_stdio.go",
+      "text": "// Parity: framework/server/queen_mail_mcp.py"
+    },
+    {
+      "line": 49,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mcp_stdio.go",
+      "text": "func ServeQueenMailMCP(stdin io.Reader, stdout io.Writer, getenv func(string) string) error {"
+    },
+    {
+      "line": 256,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/mcp_stdio.go",
+      "text": "func callQueenMailTool(params json.RawMessage, getenv func(string) string) (string, bool, *mcpError) {"
+    },
+    {
+      "line": 205,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/loader_session_resume_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_after_a_restart_what_she_says_still_goes_back"
+    },
+    {
+      "line": 35,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config_test.go",
+      "text": "// defaults are pinned from framework/config.py::get_queen_mail_config."
+    },
+    {
+      "line": 36,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config_test.go",
+      "text": "func TestQueenMailConfigReadsTheSection(t *testing.T) {"
+    },
+    {
+      "line": 37,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config_test.go",
+      "text": "\thive := decodeSection(t, `{\"queen_mail\": {"
+    },
+    {
+      "line": 61,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config_test.go",
+      "text": "// pinned from get_queen_mail_config's `positive` helper and `is True` check."
+    },
+    {
+      "line": 62,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config_test.go",
+      "text": "func TestQueenMailConfigFallsBackOnInvalidValues(t *testing.T) {"
+    },
+    {
+      "line": 63,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config_test.go",
+      "text": "\thive := decodeSection(t, `{\"queen_mail\": {"
+    },
+    {
+      "line": 88,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config_test.go",
+      "text": "\thive := decodeSection(t, `{\"queen_mail\": {"
+    },
+    {
+      "line": 94,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config_test.go",
+      "text": "\tif !config.Includes(\"queen_claude\") {"
+    },
+    {
+      "line": 97,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config_test.go",
+      "text": "\tif config.Includes(\"queen_zed\") {"
+    },
+    {
+      "line": 98,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config_test.go",
+      "text": "\t\tt.Fatal(\"queen_zed is not in queen_mail.queens\")"
+    },
+    {
+      "line": 100,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/queenmail/config_test.go",
+      "text": "\tif !config.Includes(\"queen_ava\") {"
+    },
+    {
+      "line": 18,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/loader_queen_mail.go",
+      "text": "func (r *Runner) newQueenMailService("
+    },
+    {
+      "line": 38,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/loader_queen_mail.go",
+      "text": "// catalogue when queen_mail is on, and returns the turn hook that starts a new"
+    },
+    {
+      "line": 42,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/loader_queen_mail.go",
+      "text": "func enableQueenMailTools(tools *sessionToolCatalogue, manager *hiveserver.SessionManager, sessionID, queenName string) func() {"
+    },
+    {
+      "line": 14,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/queen_mail_mcp_test.go",
+      "text": "// Parity-exempt: 上游以 pytest 直接调用 queen_mail_mcp 模块；Go 侧另测命令装配"
+    },
+    {
+      "line": 16,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/queen_mail_mcp_test.go",
+      "text": "func TestQueenMailMCPCommandServesJSONRPC(t *testing.T) {"
+    },
+    {
+      "line": 23,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/queen_mail_mcp.go",
+      "text": "\t\tDest: \"queen_mail_mcp\","
+    },
+    {
+      "line": 42,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools.go",
+      "text": "\t// nil for colony workers and when queen_mail is off: enableQueenMail is"
+    },
+    {
+      "line": 8,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail.go",
+      "text": "// Parity: framework/tools/queen_mail_tools.py::register_queen_mail_tools"
+    },
+    {
+      "line": 37,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail.go",
+      "text": "// catalogue when queen_mail is on and the session's queen takes part. It is"
+    },
+    {
+      "line": 40,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail.go",
+      "text": "func (c *sessionToolCatalogue) enableQueenMail(mail *queenmail.Mail, sessionID, queenName string) {"
+    },
+    {
+      "line": 56,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail.go",
+      "text": "\tif !config.Enabled || (queenID != \"\" && !config.Includes(queenID)) {"
+    },
+    {
+      "line": 122,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail.go",
+      "text": "// Parity: framework/tools/queen_mail_tools.py::_roster"
+    },
+    {
+      "line": 40,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/claudecode/claude_runner_turn.go",
+      "text": "\t\t\t\"claude code queen %s is no longer in queen_mail.claude_code; what %s wrote to her waits unanswered\","
+    },
+    {
+      "line": 203,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/claudecode/claude_runner_turn.go",
+      "text": "\t\treturn nil, \"(Her reply failed: she has no API key. Set queen_mail.claude_code.\" + config.ID +"
+    },
+    {
+      "line": 400,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/loader.go",
+      "text": "\t// queen_mail.base_url once serve listens)."
+    },
+    {
+      "line": 13,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/claudecode/claude_runner.go",
+      "text": "// turns, at most queen_mail.max_parallel_turns at a time, each in its own"
+    },
+    {
+      "line": 31,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/claudecode/claude_runner.go",
+      "text": "// queen_mail.claude_code. One per server; attached to the Mail service with"
+    },
+    {
+      "line": 46,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/claudecode/claude_runner.go",
+      "text": "\t// (queen_mail.max_parallel_turns)."
+    },
+    {
+      "line": 86,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/claudecode/fixtures_test.go",
+      "text": "// testConfig is queen_mail on with two Hive queens and one Claude Code queen."
+    },
+    {
+      "line": 101,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/claudecode/fixtures_test.go",
+      "text": "func newQueenMailService(t *testing.T, home hivehome.Home, config queenmail.Config, deliverer queenmail.HiveDeliverer) (*queenmail.Mail, *Store) {"
+    },
+    {
+      "line": 3,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "// Parity: framework/server/queen_mail.py::QueenMail (server backend)"
+    },
+    {
+      "line": 25,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "// correspondents (upstream queen_mail.CHANNEL). Those sessions are channel"
+    },
+    {
+      "line": 69,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "// registered with. It never returns nil: with queen_mail off the same"
+    },
+    {
+      "line": 72,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func NewQueenMailAdapter(options QueenMailAdapterOptions) *QueenMailAdapter {"
+    },
+    {
+      "line": 96,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) Close() {"
+    },
+    {
+      "line": 104,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) Mail() *queenmail.Mail {"
+    },
+    {
+      "line": 113,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) ClaudeStore() *claudecode.Store {"
+    },
+    {
+      "line": 122,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) ClaudeRunner() *claudecode.Runner {"
+    },
+    {
+      "line": 130,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) TokenFor(ref string) string {"
+    },
+    {
+      "line": 138,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) Authorizes(ref, token string) bool {"
+    },
+    {
+      "line": 146,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) QueenOf(ref string) (string, bool) {"
+    },
+    {
+      "line": 154,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) Correspondents(queenID string) []map[string]any {"
+    },
+    {
+      "line": 163,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) SendFromConversation(ref, toQueen, message string) (map[string]any, error) {"
+    },
+    {
+      "line": 181,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "// Parity: framework/server/queen_mail.py::QueenMail._send_to_hive_queen"
+    },
+    {
+      "line": 182,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) Deliver(ctx context.Context, toQueen, writer, fromRef string, letter queenmail.Letter) (string, error) {"
+    },
+    {
+      "line": 227,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "// Parity: framework/server/queen_mail.py::QueenMail._reachable"
+    },
+    {
+      "line": 228,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) DeliverReply(ctx context.Context, replyTo, queenID, writer string, letter queenmail.Letter) (string, error) {"
+    },
+    {
+      "line": 266,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "// Parity: framework/server/queen_mail.py::QueenMail._thread_of"
+    },
+    {
+      "line": 267,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) threadOf(toQueen, writer string) (string, bool) {"
+    },
+    {
+      "line": 294,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) threadDirs(toQueen string) []string {"
+    },
+    {
+      "line": 310,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) markThread(session *Session, queenID, writer, fromRef, title string) {"
+    },
+    {
+      "line": 331,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) sessionDirOf(session *Session) string {"
+    },
+    {
+      "line": 392,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "// Parity: framework/server/queen_mail.py::QueenMail._subscribe"
+    },
+    {
+      "line": 393,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "// Parity: framework/server/queen_mail.py::QueenMail._reply"
+    },
+    {
+      "line": 394,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) subscribeReplies(session *Session, queenID, writer string) {"
+    },
+    {
+      "line": 493,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) deliverQueenReply(session *Session, queenID, writer, text string) {"
+    },
+    {
+      "line": 505,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func (a *QueenMailAdapter) threadMeta(session *Session) map[string]any {"
+    },
+    {
+      "line": 516,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "// Parity: framework/server/queen_mail.py::_reply_text (question)"
+    },
+    {
+      "line": 559,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail.go",
+      "text": "func isQueenMailVisibleError(text string) bool {"
+    },
+    {
+      "line": 4,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "// reference is core/framework/server/tests/test_queen_mail.py (tool section)"
+    },
+    {
+      "line": 5,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "// and core/framework/tools/queen_mail_tools.py."
+    },
+    {
+      "line": 45,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "func writeQueenMailTestFile(t *testing.T, path, body string) {"
+    },
+    {
+      "line": 71,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "\treturn `{\"queen_mail\": ` + body + `}`"
+    },
+    {
+      "line": 94,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "func callQueenMailTool(t *testing.T, catalogue *sessionToolCatalogue, name string, input map[string]any) map[string]any {"
+    },
+    {
+      "line": 110,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_the_tools_are_off_until_queen_mail_is_on"
+    },
+    {
+      "line": 111,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "func TestQueenMailToolsAreOffUntilQueenMailIsOn(t *testing.T) {"
+    },
+    {
+      "line": 124,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_a_queen_outside_queen_mail_gets_no_tools"
+    },
+    {
+      "line": 125,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_the_tools_are_the_queens_alone_in_every_phase"
+    },
+    {
+      "line": 126,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "func TestQueenMailToolsAreTheQueensAlone(t *testing.T) {"
+    },
+    {
+      "line": 132,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "\t\tt.Fatalf(\"queen_zed outside queen_mail got tools: %v\", names)"
+    },
+    {
+      "line": 155,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_the_tools_list_the_queens_and_send_a_letter"
+    },
+    {
+      "line": 156,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "func TestQueenMailToolsListTheQueensAndSendALetter(t *testing.T) {"
+    },
+    {
+      "line": 195,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_the_tools_say_so_when_queen_mail_isnt_running"
+    },
+    {
+      "line": 196,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "func TestQueenMailToolsSaySoWhenQueenMailIsntRunning(t *testing.T) {"
+    },
+    {
+      "line": 213,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_a_letter_to_no_one_she_may_write_to_is_refused"
+    },
+    {
+      "line": 214,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_a_queen_outside_queen_mail_cant_write"
+    },
+    {
+      "line": 215,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "func TestQueenMailToolsRefuseOwnIDEmptyMessageAndNonParticipants(t *testing.T) {"
+    },
+    {
+      "line": 241,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "\tif refused[\"error\"] != \"You don't take part in queen mail (queen_mail in configuration.json)\" {"
+    },
+    {
+      "line": 246,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_a_queen_sends_at_most_daily_limit_letters_a_day"
+    },
+    {
+      "line": 247,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "func TestQueenMailToolsRespectTheDailyLimit(t *testing.T) {"
+    },
+    {
+      "line": 256,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "\twant := \"You've sent 1 letters today, the most queen_mail.daily_limit allows\""
+    },
+    {
+      "line": 262,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_a_chain_of_letters_stops_at_max_depth_until_someone_else_writes"
+    },
+    {
+      "line": 263,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "func TestQueenMailToolsRespectMaxDepth(t *testing.T) {"
+    },
+    {
+      "line": 278,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "\tif !strings.Contains(message, \"the most queen_mail.max_depth allows\") {"
+    },
+    {
+      "line": 292,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/cli/session_tools_queen_mail_test.go",
+      "text": "func TestQueenMailToolDescriptionNamesTheCorrespondents(t *testing.T) {"
+    },
+    {
+      "line": 466,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/session.go",
+      "text": "\t// /api/queen-mail routes use. Mirrors upstream's SessionManager.queen_mail:"
+    },
+    {
+      "line": 505,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/session.go",
+      "text": "func (m *SessionManager) SetQueenMail(mail *QueenMailAdapter) {"
+    },
+    {
+      "line": 516,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/session.go",
+      "text": "// queen_mail)."
+    },
+    {
+      "line": 517,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/session.go",
+      "text": "func (m *SessionManager) QueenMail() *QueenMailAdapter {"
+    },
+    {
+      "line": 46,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_queens_mail_test.go",
+      "text": "func queenMailTestMux(stub QueenMailBackend) *http.ServeMux {"
+    },
+    {
+      "line": 52,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_queens_mail_test.go",
+      "text": "func doQueenMailRequest(t *testing.T, mux *http.ServeMux, method, target, body, ref, token string) *httptest.ResponseRecorder {"
+    },
+    {
+      "line": 80,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_queens_mail_test.go",
+      "text": "func TestQueenMailRoutesWantTheTokenAndOneOfHerConversations(t *testing.T) {"
+    },
+    {
+      "line": 135,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_queens_mail_test.go",
+      "text": "func TestQueenMailQueensUnknownConversationIs404(t *testing.T) {"
+    },
+    {
+      "line": 145,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_queens_mail_test.go",
+      "text": "func TestQueenMailLetterValidatesBodyAndRefusals(t *testing.T) {"
+    },
+    {
+      "line": 22,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_queens_claude_code.go",
+      "text": "// feature switch (queen_mail.enabled): off empties the list, as upstream's"
+    },
+    {
+      "line": 85,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_queens_claude_code.go",
+      "text": "\t// configured queen still reads with queen_mail.enabled off."
+    },
+    {
+      "line": 677,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/chat_runtime.go",
+      "text": "// Parity: framework/server/queen_mail.py::QueenMail._send_to_hive_queen"
+    },
+    {
+      "line": 678,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/chat_runtime.go",
+      "text": "func (r *ChatRuntime) InjectQueenMail(content string) error {"
+    },
+    {
+      "line": 6,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/claude_code_queens.go",
+      "text": "// (queen_mail.claude_code). It is built from the same queen-mail service the"
+    },
+    {
+      "line": 71,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/claude_code_queens.go",
+      "text": "// order. Upstream keeps the queen_mail.claude_code dict's insertion order;"
+    },
+    {
+      "line": 48,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/claude_code_queens_test.go",
+      "text": "\t\t`{\"queen_mail\": {\"enabled\": %t, \"claude_code\": {\"%s\": {\"name\": \"Claude\", \"title\": \"Engineer\", \"api_key\": \"sk-ant-secret\"}}}}`,"
+    },
+    {
+      "line": 177,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/claude_code_queens_test.go",
+      "text": "// Parity-exempt: 上游没有覆盖 queen_mail.enabled=false 的两个 handler；这里钉住"
+    },
+    {
+      "line": 180,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/claude_code_queens_test.go",
+      "text": "func TestTheDashboardIsEmptyWithQueenMailOffYetReadsAConfiguredQueensTranscript(t *testing.T) {"
+    },
+    {
+      "line": 206,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/claude_code_queens_test.go",
+      "text": "func TestTheDashboardWithoutQueenMailRuntimeIsEmpty(t *testing.T) {"
+    },
+    {
+      "line": 272,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/claude_code_queens_test.go",
+      "text": "\twriteTestFile(t, home.ConfigurationFile(), `{\"queen_mail\": {\"enabled\": true, \"claude_code\": {"
+    },
+    {
+      "line": 3,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_queens_mail.go",
+      "text": "// Parity: framework/server/queen_mail.py::register_routes"
+    },
+    {
+      "line": 17,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_queens_mail.go",
+      "text": "func (e *QueenMailError) Error() string { return e.Message }"
+    },
+    {
+      "line": 37,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_queens_mail.go",
+      "text": "func (deps QueenMailRouteDeps) mailFor(w http.ResponseWriter, r *http.Request, ref string) QueenMailBackend {"
+    },
+    {
+      "line": 45,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_queens_mail.go",
+      "text": "// Parity: framework/server/queen_mail.py::handle_queens"
+    },
+    {
+      "line": 46,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_queens_mail.go",
+      "text": "func handleQueenMailQueens(w http.ResponseWriter, r *http.Request, deps QueenMailRouteDeps) {"
+    },
+    {
+      "line": 64,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_queens_mail.go",
+      "text": "// Parity: framework/server/queen_mail.py::handle_letter"
+    },
+    {
+      "line": 65,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_queens_mail.go",
+      "text": "func handleQueenMailLetter(w http.ResponseWriter, r *http.Request, deps QueenMailRouteDeps) {"
+    },
+    {
+      "line": 95,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_queens_mail.go",
+      "text": "// Parity: framework/server/queen_mail.py::register_routes"
+    },
+    {
+      "line": 96,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_queens_mail.go",
+      "text": "func RegisterQueenMailRoutes(mux *http.ServeMux, deps QueenMailRouteDeps) {"
+    },
+    {
+      "line": 38,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail_test.go",
+      "text": "func writeQueenMailRouteFile(t *testing.T, path, body string) {"
+    },
+    {
+      "line": 57,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail_test.go",
+      "text": "\twriteQueenMailRouteFile(t, home.ConfigurationFile(), `{\"queen_mail\": {"
+    },
+    {
+      "line": 68,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail_test.go",
+      "text": "func TestQueenMailRoutesUseTheAdapterAndDeliverALetter(t *testing.T) {"
+    },
+    {
+      "line": 163,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail_test.go",
+      "text": "func TestQueenMailRoutesRefusePosingAndUnknownConversations(t *testing.T) {"
+    },
+    {
+      "line": 192,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_a_queen_outside_queen_mail_cant_write"
+    },
+    {
+      "line": 193,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail_test.go",
+      "text": "func TestQueenMailRoutesPassRefusalsThrough(t *testing.T) {"
+    },
+    {
+      "line": 211,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_a_writer_whose_session_stopped_is_woken_in_it"
+    },
+    {
+      "line": 212,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail_test.go",
+      "text": "func TestQueenMailAdapterWakesAStoppedWritersSession(t *testing.T) {"
+    },
+    {
+      "line": 256,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail_test.go",
+      "text": "func waitForQueenMailInjections(t *testing.T, node *queenMailRouteNode, count int) []string {"
+    },
+    {
+      "line": 268,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail_test.go",
+      "text": "// Parity: framework/server/tests/test_queen_mail.py::test_what_she_says_goes_back_to_the_writer_in_her_name"
+    },
+    {
+      "line": 269,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/adapters_qmail_test.go",
+      "text": "func TestQueenMailRepliesGoBackToTheWriterAndContinueTheChain(t *testing.T) {"
+    }
+  ],
+  "stderr": "",
+  "total": 173,
+  "truncated": false
+}

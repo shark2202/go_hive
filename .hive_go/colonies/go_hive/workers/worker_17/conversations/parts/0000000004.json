@@ -1,0 +1,1 @@
+{"content":"{\"error\": \"task_create on a fresh task list requires a `goal` — one sentence describing what this plan is for, in the user's terms. The goal anchors the plan so a later batch that drifts from it can be recognised as a real pivot. Call task_create again with `goal` set.\", \"success\": false}","role":"tool","seq":4,"tool_use_id":"call_00_aazfquvu9u7m79brdmlje2ed"}

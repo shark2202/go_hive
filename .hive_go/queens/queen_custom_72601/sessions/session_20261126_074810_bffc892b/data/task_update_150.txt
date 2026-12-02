@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #8 updated. Fields changed: status. Next pending: #9 — \"编写并运行 parity 收敛 playbook\". Mark it in_progress before starting.",
+  "session_id": "session_20261126_074810_bffc892b",
+  "success": true,
+  "task": {
+    "active_form": "编写 worker 对照协议",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795655251.999208,
+    "description": "五档判定口径、证据强度、假阳性回查清单、输出 schema",
+    "id": 8,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "写 worker 对照协议 skill",
+    "updated_at": 1795655387.158488
+  },
+  "task_id": 8
+}

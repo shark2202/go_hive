@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 65766,
+  "runtime_ms": 12,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\trestore := tasks.SetExecContext(tasks.ExecContext{\n\t\tAgentID:   overseerTaskAgentID,\n\t\tSessionID: s.sessionID,\n\t})\n\tdefer restore()\n\treturn tools.PythonJSONDumps(tool.Execute(input)), false, nil\n}\n\n// overseerToolDefs is the tool surface the persistent overseer advertises: the\n// colony's configured tools plus run_worker, the queen tracker table, and the\n// session task tools. run_worker stays colony-gated by construction — this\n// surface is only reachable through a colony runtime's overseer.\n//\n// Parity: framework/host/colony_runtime.py::ColonyRuntime.start_overseer\nfunc (r *ColonyRuntime) overseerToolDefs() []llm.ToolDef {\n\tdefs := appendMissingToolDefs(r.applyToolAllowlist(r.tools), trackerToolDefs(\"queen\")...)\n\tdefs = appendMissingToolDefs(defs, RunWorkerToolDef())\n\tdefs = appendMissingToolDefs(defs, r.overseerTasks.Defs()...)\n\t// The overseer is the colony's client-facing lead: when it needs a\n\t// decision it asks in the same conversation the session front end\n\t// renders, so it advertises the same synthetic question tool a chat queen\n\t// gets. Its answer arrives as an injected client input.\n\tdefs = appendMissingToolDefs(defs, agentloop.BuildAskUserTool())\n\treturn defs\n}\n\n// OverseerToolDefs exposes the live overseer's executable tool surface to the\n// read-only diagnostics routes. It is the same slice the overseer's loop is\n// built from, so /live_tools cannot report a different surface than the model\n// receives. Nil when no overseer has been started.\nfunc (r *ColonyRuntime) OverseerToolDefs() []llm.ToolDef {\n\tif r == nil || r.Overseer() == nil {\n\t\treturn nil\n\t}\n\treturn r.overseerToolDefs()\n}\n\n// overseerTrackerRegistry binds the queen-role tracker tools to the colony's\n// own ledger. The binding is resolved per call: Start provisions it, and a\n// runtime whose storage is not a colony directory simply has none (the tools\n// return ErrNoBinding rather than lying).\nfunc (r *ColonyRuntime) overseerTrackerRegistry() *tracker.Registry {\n\tif r == nil {\n\t\treturn nil\n\t}\n\tregistry := tracker.NewRegistry(func() (*tracker.Binding, error) {\n\t\treturn r.TrackerBinding(), nil\n\t})\n\tif err := tracker.RegisterTrackerTools(registry, \"queen\"); err != nil {\n\t\treturn nil\n\t}\n\treturn registry\n}\n\n// executeOverseerTool runs one overseer-only tool. ok is false for names this\n// surface does not own, letting the caller fall through to the shared colony\n// executor.\nfunc (r *ColonyRuntime) executeOverseerTool(registry *tracker.Registry, req agentloop.ToolCallRequest) (agentloop.ToolResult, bool) {\n\tif req.Name == RunWorkerToolName {\n\t\tcontent, isError := RunWorker(r.spawnContext(), r, req.Input)\n\t\treturn agentloop.ToolResult{Content: content, IsError: isError}, true\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

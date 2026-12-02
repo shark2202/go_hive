@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 82161,
+  "runtime_ms": 45,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "docs/tools.md\ndocs/roadmap.md\nquickstart.sh\ndocs/architecture/README.md\nCHANGELOG.md\npi_hive/hive_docs/01-features.md\npi_hive/hive_docs/20-learning-assets.md\ndocs/releases/v1.0.0.md\nquickstart.ps1\ntools/src/gcu/errors.py\ntools/src/gcu/cli.py\ntools/src/gcu/browser/identity.py\ncore/framework/tools/browser_tools.py\ncore/framework/server/queen_orchestrator.py\ntools/browser-extension/README.md\ncore/framework/tools/queen_lifecycle_tools.py\ntools/src/gcu/browser/tools/script.py\ncore/tests/test_mcp_registry.py\ncore/framework/tools/harness_tools.py\ntools/tests/test_browser_profile_conflict.py\ntools/src/gcu/browser/tools/lifecycle.py\ntools/src/gcu/browser/tools/inspection.py\ndocs/e2e-assets/vision-caption/vectors.json\ntools/src/gcu/cli_commands/interact.py\ncore/framework/skills/_default_skills/browser-automation/SKILL.md\ntools/src/gcu/cli_commands/script.py\ntools/src/gcu/cli_commands/tab.py\ndocs/e2e-assets/vision-caption/python/proxy.jsonl\ncore/framework/tasks/tools/session_tools.py\ncore/framework/skills/_default_skills/telegram-notifications-setup/SKILL.md\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

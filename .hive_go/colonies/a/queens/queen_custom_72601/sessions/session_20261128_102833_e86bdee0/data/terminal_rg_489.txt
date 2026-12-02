@@ -1,0 +1,59 @@
+{
+  "context": [],
+  "exit_code": 0,
+  "matches": [
+    {
+      "line": 174,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/missed_test.go",
+      "text": "\t\tNextDueAt:   strPtr(\"c\"),"
+    },
+    {
+      "line": 48,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/persistence_test.go",
+      "text": "\t\tNextDueAt:     &next,"
+    },
+    {
+      "line": 214,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\t\t\tNextDueAt:   nextDue,"
+    },
+    {
+      "line": 300,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/triggers/triggers.go",
+      "text": "\t\t\tNextDueAt:     t.NextDueAt,"
+    },
+    {
+      "line": 518,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/routes_session_triggers_test.go",
+      "text": "\tif stored.NextDueAt == nil {"
+    },
+    {
+      "line": 333,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/trigger_runtime.go",
+      "text": "\t\t\tdef.NextDueAt = &next"
+    },
+    {
+      "line": 472,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/trigger_runtime.go",
+      "text": "\t\tdef.NextDueAt = NextDueFrom(&def, now)"
+    },
+    {
+      "line": 629,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/trigger_runtime.go",
+      "text": "\t\t\t\tdef.NextDueAt = &nextStamp"
+    },
+    {
+      "line": 631,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/trigger_runtime.go",
+      "text": "\t\t\t\tdef.NextDueAt = nil"
+    },
+    {
+      "line": 635,
+      "path": "/Users/mac/hive/go_hive/go-hive/internal/server/trigger_runtime.go",
+      "text": "\t\t\tdef.NextDueAt = &nextStamp"
+    }
+  ],
+  "stderr": "",
+  "total": 10,
+  "truncated": false
+}

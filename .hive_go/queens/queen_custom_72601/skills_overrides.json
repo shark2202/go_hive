@@ -1,0 +1,12 @@
+{
+  "all_defaults_disabled": false,
+  "overrides": {
+    "go-py-package-parity": {
+      "created_at": "2026-11-26T01:09:28.224269+00:00",
+      "created_by": "queen:queen_custom_72601",
+      "enabled": true,
+      "provenance": "queen_created"
+    }
+  },
+  "version": 1
+}

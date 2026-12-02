@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 37604,
+  "runtime_ms": 10,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 脚本位置 ===\n-rw-r--r--@ 1 mac  staff  1084 Nov 19 09:29 .standalone/go_hive/scripts/timegov_record.sh\n-rw-r--r--@ 1 mac  staff  1718 Nov 22 20:48 go_hive/scripts/timegov_record.sh\n\n=== 脚本内容 ===\n#!/usr/bin/env bash\n# 独立时间记录器：只采样事实，不解释、不修改任何代码。\n# 每 INTERVAL 秒向 TIME_EVENTS.csv 追加一行（时间、HEAD、路由、测试、worktree 脏数）。\nset -uo pipefail\nROOT=\"$(cd \"$(dirname \"$0\")/../..\" && pwd)\"\nMOD=\"$ROOT/go_hive/go-hive\"\nOUT=\"$ROOT/go_hive/TIME_EVENTS.csv\"\nINTERVAL=\"${1:-300}\"\n\n[ -f \"$OUT\" ] || echo \"ts,head,routes,tests,dirty_worktrees,open_lanes\" > \"$OUT\"\n\nwhile true; do\n  cycle_start=\"$(date +%s)\"\n  ts=\"$(date '+%Y-%m-%d %H:%M:%S')\"\n  head=\"$(git -C \"$ROOT\" rev-parse --short HEAD 2>/dev/null)\"\n  routes=$(grep -rhoE '\"(GET|POST|PUT|DELETE|PATCH) /[^\"]*\"' \"$MOD/internal/server\" --include=*.go --exclude='*_test.go' 2>/dev/null | sort -u | wc -l | tr -d ' ')\n  tests=$(grep -rhoE '^func Test[A-Za-z0-9_]+' \"$MOD\" --include=*_test.go 2>/dev/null | wc -l | tr -d ' ')\n  dirty=0\n  for w in \"$ROOT\"/.wt/*/; do\n    [ -d \"$w\" ] || continue\n    n=$(git -C \"$w\" status --short --untracked-files=no 2>/dev/null | wc -l | tr -d ' ')\n    [ \"$n\" -gt 0 ] && dirty=$((dirty+1))\n  done\n  echo \"$ts,$head,$routes,$tests,$dirty,\" >> \"$OUT\"\n  # 固定节拍：采样耗时从睡眠里扣掉，否则 73 个 worktree 的扫描会让“5 分钟”漂成十几分钟。\n  # 用短睡眠累加而不是一次 sleep 300：系统休眠会冻结长睡眠，醒来后下一次采样\n  # 要等整整一个周期；15 秒粒度保证唤醒后立刻补采一行。\n  now=\"$(date +%s)\"\n  elapsed=$((now - cycle_start))\n  remaining=$((INTERVAL - elapsed))\n  [ \"$remaining\" -lt 1 ] && remaining=1\n  while [ \"$remaining\" -gt 0 ]; do\n    step=15\n    [ \"$remaining\" -lt \"$step\" ] && step=\"$remaining\"\n    sleep \"$step\"\n    remaining=$((remaining - step))\n  done\ndone\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

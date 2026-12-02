@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 68028,
+  "runtime_ms": 10,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "package cli\n\nimport (\n\t\"bytes\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"strings\"\n\t\"testing\"\n\n\t\"github.com/shark2202/go_hive/go-hive/internal/hivehome\"\n\tcolonyhost \"github.com/shark2202/go_hive/go-hive/internal/host\"\n)\n\nfunc writeColonySpecFixture(t *testing.T, home hivehome.Home, colonyID, config string) string {\n\tt.Helper()\n\tif err := os.MkdirAll(home.Root, 0o755); err != nil {\n\t\tt.Fatalf(\"mkdir home: %v\", err)\n\t}\n\tconfigPath := home.ConfigurationFile()\n\tif err := os.WriteFile(configPath, []byte(`{\"llm\":{\"model\":\"ollama/llama3\"}}`), 0o644); err != nil {\n\t\tt.Fatalf(\"write configuration: %v\", err)\n\t}\n\tcolonyPath := filepath.Join(home.ColoniesDir(), colonyID)\n\tif err := os.MkdirAll(colonyPath, 0o755); err != nil {\n\t\tt.Fatalf(\"mkdir colony: %v\", err)\n\t}\n\tif config != \"\" {\n\t\tif err := os.WriteFile(filepath.Join(colonyPath, \"worker.json\"), []byte(config), 0o644); err != nil {\n\t\t\tt.Fatalf(\"write worker config: %v\", err)\n\t\t}\n\t}\n\tif err := os.WriteFile(filepath.Join(colonyPath, \"metadata.json\"), []byte(`{\"queen_name\":\"queen_alpha\"}`), 0o644); err != nil {\n\t\tt.Fatalf(\"write metadata: %v\", err)\n\t}\n\treturn colonyPath\n}\n\n// Parity-exempt: serve --colony wiring is Go-only (upstream preloads a session\n// through SessionManager); pins that the live host carries the on-disk worker\n// spec and goal instead of a synthetic colony placeholder.\nfunc TestBuildColonyHostUsesWorkerSpecOnDisk(t *testing.T) {\n\troot := testTempDir(t)\n\thome, err := hivehome.ResolveAt(filepath.Join(root, \"hive\"))\n\tif err != nil {\n\t\tt.Fatalf(\"resolve home: %v\", err)\n\t}\n\tcolonyPath := writeColonySpecFixture(t, home, \"honeycomb\",\n\t\t`{\"name\":\"worker\",\"description\":\"trader\",\"system_prompt\":\"be a careful trader\",`+\n\t\t\t`\"tools\":[\"read_file\"],\"goal\":{\"description\":\"trade honeycomb\"}}`)\n\n\tvar stdout bytes.Buffer\n\trunner := &Runner{Stdout: &stdout, Stderr: &stdout}\n\tbuilt := runner.buildColonyHost(colonyPath, \"honeycomb\", home, \"\")\n\tif built == nil {\n\t\tt.Fatalf(\"host is nil; output: %s\", stdout.String())\n\t}\n\tif built.StreamID() != \"honeycomb\" {\n\t\tt.Fatalf(\"stream id = %q\", built.StreamID())\n\t}\n\thost, ok := built.(*colonyhost.Host)\n\tif !ok {\n\t\tt.Fatalf(\"host type = %T\", built)\n\t}\n\tgoal := host.Runtime().Goal()\n\tif goal == nil {\n\t\tt.Fatal(\"runtime goal is nil\")\n\t}\n\tif goal.ID != \"honeycomb-goal\" || goal.Description != \"trade honeycomb\" {\n\t\tt.Fatalf(\"goal = %#v\", goal)\n\t}\n}\n\n// Parity-exempt: a colony with no worker config has nothing to run; pins the\n// fall-back-to-disk path instead of a synthetic worker.\nfunc TestBuildColonyHostSkipsColonyWithoutWorkerSpec(t *testing.T) {\n\troot := testTempDir(t)\n\thome, err := hivehome.ResolveAt(filepath.Join(root, \"hive\"))\n\tif err != nil {\n\t\tt.Fatalf(\"resolve home: %v\", err)\n\t}\n\tcolonyPath := writeColonySpecFixture(t, home, \"empty_colony\", \"\")\n\n\tvar stdout bytes.Buffer\n\trunner := &Runner{Stdout: &stdout, Stderr: &stdout}\n\tif built := runner.buildColonyHost(colonyPath, \"empty_colony\", home, \"\"); built != nil {\n\t\tt.Fatalf(\"host = %#v, want nil\", built)\n\t}\n\tif !strings.Contains(stdout.String(), \"No worker config found\") {\n\t\tt.Fatalf(\"output = %q\", stdout.String())\n\t}\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

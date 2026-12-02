@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 38350,
+  "runtime_ms": 14,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "1527:    def resync_mcp_servers_if_needed(self, *, force: bool = False) -> bool:\n1528-        \"\"\"Restart MCP servers if credential files changed since last load.\n1529-\n1530-        Compares the current credential directory listing against the snapshot\n1531-        taken when MCP servers were first loaded.  If new files appeared (e.g.\n1532-        user connected an OAuth account mid-session), disconnects all MCP\n1533-        clients and re-loads them so the new subprocess picks up the fresh\n1534-        credentials.\n1535-\n1536-        ``force=True`` skips the credential-snapshot diff and ALWAYS rebuilds.\n1537-        Used by the credential save handler so re-authorising a provider\n1538-        (which can overwrite the same credential file in-place without\n1539-        changing its mtime) immediately rebuilds the catalog rather than\n---GATE---\n209:        # Full MCP tool catalog (pre-credential-admission) used by the\n227:        # one ``load_registry_servers`` batch so the admission gate doesn't\n824:        # Compute the admission-gate credential snapshot once for the whole\n955:            # Build admission gate: only admit MCP tools that are either\n960:            admit, library_admit, tool_provider_map = self._build_mcp_admission_gate(client)\n1285:        \"\"\"Snapshot (tool→provider map, live provider set) for the admission gate.\n1303:    def _build_mcp_admission_gate(self, client: Any) -> tuple[Callable[[str], bool], Callable[[str], bool], dict[str, str]]:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

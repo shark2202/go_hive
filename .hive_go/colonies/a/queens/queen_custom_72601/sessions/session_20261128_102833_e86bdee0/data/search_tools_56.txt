@@ -1,0 +1,48 @@
+{
+  "already_loaded": [],
+  "loaded": [
+    "similarweb_v5_serp_players",
+    "web_search",
+    "browser_interact",
+    "browser_snapshot",
+    "chart_render",
+    "edit_file",
+    "excel_search",
+    "message_queen"
+  ],
+  "note": "Loaded. These tools are callable from your next step and stay loaded for the rest of this session.",
+  "tools": [
+    {
+      "description": "Get top websites driving search traffic for keywords (SERP players).",
+      "name": "similarweb_v5_serp_players"
+    },
+    {
+      "description": "Search the web for information.",
+      "name": "web_search"
+    },
+    {
+      "description": "Interact with a web browser tab: click, type, press keys, hover,",
+      "name": "browser_interact"
+    },
+    {
+      "description": "Get an accessibility snapshot of the page.",
+      "name": "browser_snapshot"
+    },
+    {
+      "description": "Render a chart or diagram to a high-DPI PNG and return a rich",
+      "name": "chart_render"
+    },
+    {
+      "description": "Edit files: one string in one file (replace mode), or many edits across many files (patch mode). Use this instead of `sed`, `awk`, or shell redirects. Returns…",
+      "name": "edit_file"
+    },
+    {
+      "description": "Search for values across Excel sheets.",
+      "name": "excel_search"
+    },
+    {
+      "description": "Write to another queen. It returns at once; her answer arrives later as a message from her, \"[Name(queen_id)]: ...\", and each time you write she goes on with t…",
+      "name": "message_queen"
+    }
+  ]
+}

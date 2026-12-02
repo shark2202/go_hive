@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 79838,
+  "runtime_ms": 29,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 这些改动的时间戳 vs 本会话开始时间(11-27 00:20) ===\n11-27 12:05  go_hive/GOVERNANCE_LEDGER.csv\n11-27 14:12  go_hive/TIME_EVENTS.csv\n11-26 13:12  go_hive/contracts/README.md\n11-27 12:05  go_hive/docs/delivery-targets.json\n11-26 13:12  core/framework/tasks/tools/colony_tools.py\n11-26 13:12  core/framework/tasks/tools/register.py\n\n=== 未跟踪 .hermes/ ===\ndrwxr-xr-x@ 3 mac  staff  96 Nov 19 00:44 .hermes\n11-19 00:44\n\n=== 本次会话产物核对 ===\n     232 go_hive/.hive_go/queens/queen_custom_72601/sessions/session_20261127_002048_2f2faf2a/feishu_sentinel_feasibility.md\n2. **飞书长连接的并发上限与重连退避参数**。`ws/client.py:169-171` 有 `_reconnect_nonce=30` / `_reconnect_count=-1` / `_reconnect_interval=120` 三个字段，但它们的运行时语义（是抖动、是次数上限、是秒数）需要读 `start()` 的实现体才能确认。当前按\"SDK 自带自动重连，无需自研\"下结论，这是保守说法。\n\n这两点不影响\"可行\"的总判定，只影响实现时的参数选择。\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

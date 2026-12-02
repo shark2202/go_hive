@@ -1,0 +1,4 @@
+{
+  "status": "deactivated",
+  "trigger_id": "ai_agent_daily_report"
+}

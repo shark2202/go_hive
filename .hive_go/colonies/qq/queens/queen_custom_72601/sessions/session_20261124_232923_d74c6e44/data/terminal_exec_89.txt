@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 41590,
+  "runtime_ms": 13,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== filterToolsForPhase + phase lists ===\n     1\t// builder when the catalogue did not carry it (grouped surface), so the\n     2\t// independent request always matches upstream's phase list.\n     3\t//\n     4\t// Parity: framework/agents/queen/nodes/__init__.py::_QUEEN_INDEPENDENT_TOOLS\n     5\t// Parity: framework/server/queen_orchestrator.py::_phase_tools\n     6\tfunc filterToolsForPhase(tools []llm.ToolDef, phase string) []llm.ToolDef {\n     7\t\tcolonyPhase := strings.TrimSpace(phase) == QueenPhaseColony\n     8\t\tout := make([]llm.ToolDef, 0, len(tools)+1)\n     9\t\tseen := make(map[string]struct{}, len(tools)+1)\n    10\t\tfor _, def := range tools {\n    11\t\t\tif def.Name == agentloop.SuggestColonyToolName && colonyPhase {\n    12\t\t\t\tcontinue\n    13\t\t\t}\n    14\t\t\tseen[def.Name] = struct{}{}\n    15\t\t\tout = append(out, def)\n    16\t\t}\n    17\t\tif !colonyPhase {\n    18\t\t\tif _, present := seen[agentloop.SuggestColonyToolName]; !present {\n    19\t\t\t\tout = append(out, agentloop.BuildSuggestColonyTool())\n    20\t\t\t}\n    21\t\t}\n    22\t\treturn out\n    23\t}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

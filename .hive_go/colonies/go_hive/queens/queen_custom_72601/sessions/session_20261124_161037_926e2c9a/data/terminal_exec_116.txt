@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23209,
+  "runtime_ms": 100,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== go files ===\ngo-hive/frontend/src/lib/chat-helpers.ts\ngo-hive/internal/triggers/missed_test.go\ngo-hive/frontend/src/lib/graphUtils.ts\ngo-hive/internal/tracker/stream_runtime_test.go\ngo-hive/frontend/src/i18n/zh/chat.ts\ngo-hive/frontend/src/api/types.ts\ngo-hive/internal/server/webhook_server.go\ngo-hive/internal/credentials/tool_provider_map_gen.go\ngo-hive/frontend/src/components/ChatPanel.tsx\ngo-hive/internal/credentials/specs_gen.go\ngo-hive/internal/server/chat_runtime_delivery.go\ngo-hive/internal/eventbus/emit.go\ngo-hive/internal/eventbus/event_type.go\ngo-hive/frontend/src/components/ColonyPanel.tsx\ngo-hive/internal/eventbus/event_type_extension_test.go\ngo-hive/internal/eventbus/event_type_lookup.go\ngo-hive/internal/cli/loader_colony_lifecycle_test.go\ngo-hive/internal/server/queen_lifecycle_triggers_validation_test.go\ngo-hive/internal/eventbus/event_bus_test.go\ngo-hive/internal/cli/loader.go\ngo-hive/internal/server/webhook_semantics_parity_test.go\ngo-hive/internal/tools/credentials_tool_test.go\ngo-hive/internal/server/app.go\ngo-hive/internal/cli/loader_preloaded_session.go\ngo-hive/internal/cli/loader_session_runtime.go\ngo-hive/internal/tools/integrations/schedchat/calendly.go\ngo-hive/internal/server/access_log_test.go\ngo-hive/internal/server/queen_lifecycle_triggers.go\ngo-hive/internal/server/trigger_wiring_test.go\ngo-hive/internal/server/session_stats_test.go\ngo-hive/internal/server/routes_session_triggers.go\ngo-hive/internal/tools/integrations/devops_hosting_test.go\ngo-hive/internal/server/routes_session_triggers_test.go\ngo-hive/internal/tools/integrations/devops/dockerhub.go\ngo-hive/internal/server/queen_lifecycle_actions_test.go\ngo-hive/internal/server/trigger_batch_parity_test.go\ngo-hive/internal/server/http_limits.go\ngo-hive/internal/server/webhook_payload_parity_test.go\ngo-hive/internal/tools/integrations/specs_stripe.go\ngo-hive/internal/server/chat_runtime.go\ngo-hive/internal/server/session.go\ngo-hive/internal/server/trigger_runtime.go\ngo-hive/internal/tools/integrations/catalog_gen.go\ngo-hive/internal/tools/integrations/scheduling_chat_test.go\ngo-hive/internal/tools/integrations/shapes_stripe.go\ngo-hive/internal/tools/integrations/local_composite_test.go\ngo-hive/internal/tools/integrations/local_composite.go\n=== python side ===\n./09-engineering.md\n./15-test-parity-matrix.md\n./12-design.md\n./11-product-requirements.md\n./04-colony-runtime.md\n./14-quality-assurance.md\n./STATUS.md\n./WAVE_PLAN.md\n./hive-features.html\n./RUNTIME_SPINE_AUDIT.md\n./architecture/graph.json\n./SECURITY_REVIEW.md\n./architecture/model.yaml\n./01-project-overview.md\n./contracts/api-responses/reference/credentials_specs.json\n./scripts/gen_package_parity.py\n./contracts/openapi.json\n./contracts/tool-definitions.json\n./scripts/gen_entry_points_doc.py\n./scripts/gen_agent_loader_design.py\n./scripts/gen_hive_concepts_inventory.py\n./contracts/api-responses/target/credentials_specs.json\n./scripts/gen_channels_host.py\n./scripts/gen_arch.py\n./scripts/gen_session_limits.py\n./scripts/gen_qmail_mcp_http_design.py\n./scripts/gen_loop_vocabulary.py\n./scripts/gen_hive_package_atlas.py\n./scripts/gen_eventbus_doc.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

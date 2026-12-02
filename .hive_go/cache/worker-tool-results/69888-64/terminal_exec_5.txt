@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 1,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 96510,
+  "runtime_ms": 34,
+  "semantic_message": "Command failed with exit code 1",
+  "semantic_status": "error",
+  "shell_kind": "bash",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nKeyError: 'go_files'\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "KEYS: ['unit_id', 'side', 'pkg', 'rel', 'py_files', 'py_total_files', 'py_total_loc', 'parity_links', 'parity_link_count']\npy_files: 32 total_loc 17690\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

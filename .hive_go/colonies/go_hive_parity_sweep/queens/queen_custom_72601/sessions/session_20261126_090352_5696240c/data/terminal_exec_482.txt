@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 27257,
+  "runtime_ms": 17,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python reminders ===\nserver/queen_orchestrator.py:    from framework.agent_loop.memory_n import RECALL_HEADER\nserver/queen_orchestrator.py:    # \"index\" are reminder sources (framework.agent_loop.memory_n),\nserver/queen_orchestrator.py:                # says so (framework.agent_loop.memory_n).\nserver/queen_orchestrator.py:                # checkpoint n (tracker + fleet snapshots).\n=== Python mcp/reload ===\nserver/routes_skills.py:   POST   /api/queen/{queen_id}/n\nserver/routes_skills.py:    r.add_post(\"/api/queen/{queen_id}/n\", handle_reload_queen_skills)\n=== Python runtime-logs ===\nserver/routes_logs.py:GET /api/n?after=<seq>&boot=<boot>\nserver/routes_logs.py:PATH = \"/api/n\"\nserver/routes_logs.py:async def handle_n(request: web.Request) -> web.Response:\nserver/routes_logs.py:    app.router.add_get(PATH, handle_n)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

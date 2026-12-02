@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 2348,
+  "runtime_ms": 14,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "./validation.py:576:def build_setup_session_from_error(\n./models.py:359:class AccountSelectionRequiredError(CredentialError):\n./key_storage.py:137:def generate_and_save_credential_key() -> str:\n./oauth2/lifecycle.py:144:    async def acquire_token_client_credentials(\n./oauth2/base_provider.py:460:    def format_credential_for_request(self, credential: CredentialObject) -> dict[str, Any]:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

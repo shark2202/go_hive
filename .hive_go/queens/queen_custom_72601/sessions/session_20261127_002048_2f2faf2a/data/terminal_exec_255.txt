@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 19991,
+  "runtime_ms": 21,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "37:def is_client_facing(part: dict[str, Any]) -> bool:\n53:def _extract_text(content: Any) -> str:\n63:def _summary_path(session_dir: Path) -> Path:\n67:def read_summary(session_dir: Path) -> dict | None:\n78:def is_stale(session_dir: Path) -> bool:\n117:def _write_summary(session_dir: Path, data: dict) -> None:\n127:def update_summary(session_dir: Path, part: dict[str, Any]) -> None:\n179:def rebuild_summary(session_dir: Path) -> dict | None:\n--- write_part 70-100 ---\n\n    async def _run(self, fn, *args):\n        return await asyncio.to_thread(fn, *args)\n\n    # --- ConversationStore interface -----------------------------------------\n\n    async def write_part(self, seq: int, data: dict[str, Any]) -> None:\n        path = self._parts_dir / f\"{seq:010d}.json\"\n        await self._run(self._write_json, path, data)\n\n    async def read_parts(self) -> list[dict[str, Any]]:\n        def _read_all() -> list[dict[str, Any]]:\n            if not self._parts_dir.exists():\n                return []\n            files = sorted(self._parts_dir.glob(\"*.json\"))\n            parts = []\n            for f in files:\n                data = self._read_json(f)\n                if data is not None:\n                    parts.append(data)\n            return parts\n\n        return await self._run(_read_all)\n\n    async def write_meta(self, data: dict[str, Any]) -> None:\n        await self._run(self._write_json, self._base / \"meta.json\", data)\n\n    async def read_meta(self) -> dict[str, Any] | None:\n        return await self._run(self._read_json, self._base / \"meta.json\")\n\n    async def write_cursor(self, data: dict[str, Any]) -> None:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

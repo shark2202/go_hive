@@ -1,0 +1,11 @@
+{
+  "data": "2026-11-28T02:50:02+00:00 fetched=1690 new=0 errors=1 ledger=77 errs=Simon Willison(https://simonwillison.net/atom/everything/): timeout\nERR: Simon Willison(https://simonwillison.net/atom/everything/): timeout\ncount 0\nerrors ['Simon Willison(https://simonwillison.net/atom/everything/): timeout']\n",
+  "eof": true,
+  "exit_code": 0,
+  "next_offset": 297,
+  "offset": 0,
+  "runtime_ms": 47469,
+  "status": "exited",
+  "timed_out": false,
+  "truncated_bytes_dropped": 0
+}

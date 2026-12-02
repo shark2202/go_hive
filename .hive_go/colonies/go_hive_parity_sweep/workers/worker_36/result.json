@@ -1,0 +1,17 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "low",
+    "top_gap": "Audit not performed: bundle read and skill loaded only; no line-number verification, no five-tier verdict, no analysis_units row written (deliberately, to avoid recording unverified evidence). Re-dispatch needed. Bundle facts captured: rel=core/framework/server, 74 files, 34672 LOC, 67 parity links / 1254 links; key files app.py (1234 LOC, create_app@920), channels.py (548 LOC), claude_code_queens.py (553 LOC), _session_report.py (191 LOC), boot_status.py (64 LOC).",
+    "unit_id": "py:server",
+    "verdict": "unjudged"
+  },
+  "duration_seconds": 13.737446042,
+  "error": null,
+  "status": "partial",
+  "summary": "Owned unit py:server (side=py, pkg=server, rel=core/framework/server, 74 files / 34672 LOC, 67 parity links / 1254 link count). I loaded the go-py-package-parity skill and the bundle /tmp/parity_scratch/bundles/py__server.json, and confirmed the bundle's shape and top-line contents (74 py_files, parity_links list), but my iteration budget ran out before I could (a) pick the 3-5 suspect conclusions, (b) run rg on both sides to obtain real line numbers, (c) assign one of the five verdicts, and (d) write the analysis_units row. I deliberately did NOT write a tracker row, because any verdict/evidence I would have written at this point would be unverified estimation, which the skill explicitly forbids (file:line must be actually retrieved, and 可疑/应删 requires the five anti-false-positive checks). No source files were modified; no code was touched. The unit is UNJUDGED and needs re-dispatch to a fresh worker with enough budget for ~5 rg passes (py side core/framework/server, go side go-hive/internal/server + the 67 parity links as anchors).",
+  "tokens_used": 70325,
+  "tool_calls_used": 6,
+  "worker_id": "worker_36"
+}

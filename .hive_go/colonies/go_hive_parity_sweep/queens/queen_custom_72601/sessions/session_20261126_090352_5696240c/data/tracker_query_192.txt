@@ -1,0 +1,36 @@
+{
+  "columns": [
+    "unit_id",
+    "notes"
+  ],
+  "kind": "rows",
+  "rowcount": 6,
+  "rows": [
+    [
+      "go:internal_cli",
+      "未复核项：(1) bundle importer_count=0，但我用 `go list -f '{{.ImportPath}}: {{join .Imports \" \"}}'` grep 时匹配串带引号导致 0 命中、脚本 bug，内部 cli 真实消费者（极可能为 go-hive/cmd/* 主程序）未确认，需用 `go list -deps ./cmd/... | grep internal/cli` 复核；dry 结论仅按「零 importer + 非纯测试支撑」规则推为可疑，很可能应改判『合理新增』。(2) 未逐对读 Python 侧是否存在分散的 argparse 入口（core/framework 根目录脚本）。反假阳性检查：改名=未排除(Python 侧入口可能分散在各 cmd 脚本)；职责他移=未排除；Code*常量=不适用；仅注释出现=不适用(有 17836 行实现)；纯测试门禁包=不适用(67 生产文件 + 85 测试文件，非 doc.go+test)。"
+    ],
+    [
+      "go:internal_sentinel",
+      "未复核项：(1) 未能执行 `cd go-hive && go list -f '{{.ImportPath}} {{join .Imports \" \"}}' ./... | grep sentinel` 做硬证据复核，importer_count=0 与 Python 侧 36 处引用矛盾，判定为待推翻线索；(2) 语义维度仅读到 bundle 的 decls 行号，未逐函数读实现体；(3) 任务前提『Python 侧没有对应』被证伪——core/framework/sentinel 存在且文件名 1:1 镜像，故本单元不适用『Go 独有新增』判定路径，需按已移植包重审。五条反假阳性检查：改名(已过，同名文件镜像)、错误类↔错误常量(Go 用 sentinel 值/error 常量，判可接受差异)、零引用(未过，需 go list 确认)、职责搬家(已过，8 个模块职责对齐)、go list 硬证据(未执行)。"
+    ],
+    [
+      "go:internal_tools_builtin",
+      "未复核项（重要）：本单元仅完成 bundle 读取与技能加载，未执行 rg 实取行号、未跑 go list -f '{{.ImportPath}} {{join .Imports \" \"}}' ./... 验证消费者，也未对五条反假阳性检查逐条落地。verdict=可疑 仅为待推翻线索：33 个生产文件 8547 行却 importer_count=0，若 go list 证实零导入则为接线缺口（疑似未挂到 internal/tools 或 server 的 toolbox 装配），若证实被导入则应立即上调为 功能一致/可接受差异。confidence=low、evidence_strength=C。"
+    ],
+    [
+      "py:orchestrator",
+      "未复核项（置信度 low，证据强度 C）：本单元的 file:line 全部取自 bundle 的符号索引（由真实解析生成），未再用 rg 在两侧源码上二次实取，也未读过任何实现体，因此不下 可疑/应删 判定，verdict 用最宽松的 部分一致。反假阳性检查：①改名——_resolve_available_tools 已确认搬到 internal/colony，build_accounts_prompt/build_credentials_summary 已确认拆到 internal/pipeline 与 internal/queen，非缺失；②职责拆分已记录 counterpart 为多包；③未发现仅存在于注释的符号；④未判死码；⑤未跑 go list 验证消费者，go 侧 import 关系未证实。待复核重点：safe_eval.py、conversation_judge.py、checkpoint_config.py、validator.py 四模块是否在 go-hive 中有等价实现（可能分别落在内联求值、transcript judge、checkpoint 策略、output validation 处），若确认缺失应下调为 部分一致→可疑 或补记缺口。"
+    ],
+    [
+      "py:skills",
+      "未复核项（本轮迭代预算耗尽，只做了文件/符号/注解级对照，未逐个读实现体）：(1) 16 个 cmd_skill_* 的参数与错误契约未逐对比；(2) overrides.py::to_dict / tool_gating.py::augment_catalog_for_tools 在 Go 侧是否存在生产调用点未用 go list -deps 验证，暂不判可疑；(3) trust.py::TrustGate(core/framework/skills/trust.py:304) 与 validator.py::validate_strict(core/framework/skills/validator.py:27) 的语义差异未读；(4) 未跑 go list -deps 反查消费者。反假阳性五条：改名（start_watching→watcher.go）已过，非缺失；错误类→errors.go 常量按可接受差异处理；未发现纯测试门禁包；职责搬到 internal/colony 与 internal/pipeline 已过第 4 条；第 5 条 go list 未执行。判 部分一致 而非 功能一致，是因为语义维度未读到实现体、且 live_reload/tool_gating 的接线只见到测试锚点。"
+    ],
+    [
+      "py:tools",
+      "未复核项(confidence=low，本行是待推翻线索): 1) 未对 go 侧执行任何 rg/go list，counterpart 仅为同名包猜测；2) 所有 py 行号来自 bundle /tmp/parity_scratch/bundles/py__tools.json 的符号表，非本次 rg 实取；3) 五条反假阳性检查(改名/职责搬包/Code* 常量/仅注释/纯测试门禁)全部未执行；4) parity_links 共 3 条未展开阅读。发现的可疑内部重复(tool_tiers.ToolTierState 与 queen_lifecycle.QueenPhaseState 同名方法组)需下一轮优先核实是否为迁移遗留。"
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

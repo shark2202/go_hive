@@ -1,0 +1,23 @@
+{
+  "columns": [
+    "evidence_strength",
+    "COUNT(*)",
+    "SUM(lines)"
+  ],
+  "kind": "rows",
+  "rowcount": 2,
+  "rows": [
+    [
+      "A",
+      121,
+      438877
+    ],
+    [
+      "B",
+      41,
+      116248
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

@@ -1,0 +1,60 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hivekaif",
+  "data": {
+    "confidence": "low",
+    "gaps": [
+      {
+        "go": "internal/orchestrator/safe_eval.go:1",
+        "impact": "若零调用方则属死码膨胀需删除；若被调用则需比对求值语义与白名单，未判定前结论不可用",
+        "python": "core/framework/orchestrator/safe_eval.py:1",
+        "severity": "P0",
+        "what": "safe_eval.go 是否有生产调用方完全未验证（63357 字节 vs Python 361 行）"
+      },
+      {
+        "go": "internal/orchestrator/orchestrator.go:1",
+        "impact": "无法回答 Go 侧 orchestrator 是否被 agentloop/colony 取代，影响整体架构结论",
+        "python": "core/framework/orchestrator/orchestrator.py:1",
+        "severity": "P0",
+        "what": "orchestrator 是死码还是替代架构未判定（未跑 import 反查）"
+      },
+      {
+        "go": "internal/agents/agent_spec.go:1",
+        "impact": "生命周期偏差会让 worker 挂死或提前终止而调用方无信号",
+        "python": "core/framework/orchestrator/node_worker.py:1",
+        "severity": "P1",
+        "what": "子代理生命周期（spawn/超时/重试/终止）未逐项对照"
+      },
+      {
+        "go": "internal/queen/identity.go:1",
+        "impact": "启停时序差异会导致资源泄漏或残留进程",
+        "python": "core/framework/server/queen_orchestrator.py:1",
+        "severity": "P1",
+        "what": "queen 启动/停止路径未对照（Python 入口在 core/framework/server/queen_orchestrator.py 2037 行，Go 在 internal/queen + internal/soul）"
+      },
+      {
+        "go": "internal/soul/soul.go:1",
+        "impact": "包边界不同不等于语义不同，但未验证前无法排除 reflection/sediment 能力缺失",
+        "python": "core/framework/agents/queen/soul.py:1",
+        "severity": "P1",
+        "what": "soul 概念归属未确认：Python 在 agents/queen/soul.py + queen/soul_reflection.py，Go 独立为 internal/soul（3003 行）"
+      },
+      {
+        "go": "internal/agents/agent_spec.go:1",
+        "impact": "置信度必须按 low 处理，结论需重新审计",
+        "python": "core/framework/orchestrator/__init__.py:1",
+        "severity": "P2",
+        "what": "unverified：本单元全部 focus 项仅完成目录与行数盘点，无任何 file:line 级语义对照"
+      }
+    ],
+    "summary": "仅完成体量骨架对照：Go 非测试行数 agents 1387 / orchestrator 3410 / queen 984 / soul 3003（合计 8781），Python agents 7230 + orchestrator 5751（合计 12981，另 core/framework/server/queen_orchestrator.py 2037 行为 queen 入口）。internal/orchestrator/safe_eval.go 单文件 63357 字节配 30060 字节测试，为本单元最大单文件，零调用方判定未执行。所有 focus 项均 unverified，本条不可作为决策依据。",
+    "unit": "U08_agents_orch",
+    "verdict": "partial"
+  },
+  "duration_seconds": 31.424310958,
+  "error": null,
+  "status": "partial",
+  "summary": "我负责的 scope 是 U08_agents_orch（Go 侧 internal/agents、orchestrator、queen、soul 对 Python core/framework/agents + core/framework/orchestrator 的语义一致性）。这次只完成了骨架盘点：Go 非测试行数为 agents 1387、orchestrator 3410、queen 984、soul 3003（合计 8781），Python 为 agents 7230 + orchestrator 5751（合计 12981，另有 core/framework/server/queen_orchestrator.py 2037 行作为 queen 入口落在别包）。体量分布说明 Go 把 Python agents/queen 拆成 internal/queen 与 internal/soul，而 internal/orchestrator 反比 Python orchestrator 小（3410 vs 5751），其中 internal/orchestrator/safe_eval.go 单文件 63357 字节并配 30060 字节测试，是本单元最大单文件。focus 里点名的四项（safe_eval 零调用方、orchestrator 死码 vs 替代架构、子代理生命周期、queen 启停、soul 归属）一项都没有做 grep 级验证，因此裁决只能给 partial + low confidence，不具备决策价值，建议原样重新派发并给出 grep 额度。",
+  "tool_calls_used": 9,
+  "worker_id": "worker_15"
+}

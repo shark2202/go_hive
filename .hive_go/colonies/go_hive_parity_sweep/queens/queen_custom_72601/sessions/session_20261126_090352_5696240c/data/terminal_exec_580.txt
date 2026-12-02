@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 13547,
+  "runtime_ms": 46,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== resync 语义 ===\ninternal/tools/mcp_bootstrap.go:85:// resyncs, sees a newer generation, and re-attaches.\ninternal/credentials/agent_validation.go:171:\t\tpresyncAdenTokens(specs, opts.ForceRefresh, opts.AdenClient)\ninternal/tools/integrations/browser_setup.go:73:\t// record, mirroring upstream record_builtin_tools (a credential resync\ninternal/credentials/aden_presync.go:3:// Parity: framework/credentials/validation.py::_presync_aden_tokens\ninternal/credentials/aden_presync.go:25:// PresyncAdenTokens is the exported entry point for the resync route: force\ninternal/credentials/aden_presync.go:28:// Parity: core/framework/credentials/validation.py::_presync_aden_tokens\ninternal/credentials/aden_presync.go:29:func PresyncAdenTokens(specs []GeneratedCredentialSpec, force bool, client AdenTokenClient) {\ninternal/credentials/aden_presync.go:30:\tpresyncAdenTokens(specs, force, client)\ninternal/credentials/aden_presync.go:33:// presyncAdenTokens mirrors validation.py::_presync_aden_tokens.\ninternal/credentials/aden_presync.go:35:func presyncAdenTokens(specs []GeneratedCredentialSpec, force bool, injected AdenTokenClient) {\n=== 名字访问器 ===\ninternal/tools/registry.go:237:func (r *ToolRegistry) RegisteredNames() []string {\n=== Python resync 干什么 ===\n    def resync_mcp_servers_if_needed(self, *, force: bool = False) -> bool:\n        \"\"\"Restart MCP servers if credential files changed since last load.\n\n        Compares the current credential directory listing against the snapshot\n        taken when MCP servers were first loaded.  If new files appeared (e.g.\n        user connected an OAuth account mid-session), disconnects all MCP\n        clients and re-loads them so the new subprocess picks up the fresh\n        credentials.\n\n        ``force=True`` skips the credential-snapshot diff and ALWAYS rebuilds.\n        Used by the credential save handler so re-authorising a provider\n        (which can overwrite the same credential file in-place without\n        changing its mtime) immediately rebuilds the catalog rather than\n        waiting for some other change to nudge it.\n\n        Note: Individual credential TTL/refresh is handled by the MCP server\n        process internally -- it resolves tokens from the credential store\n        on every tool call, not at startup. This method only handles the case\n        where entirely new credential files appear.\n\n        Returns True if a resync was performed, False otherwise.\n        \"\"\"\n        if not self._mcp_clients or self._mcp_config_path is None:\n            return False\n\n        current = self._snapshot_credentials()\n        current_aden_key = os.environ.get(\"ADEN_API_KEY\")\n        files_changed = current != self._mcp_cred_snapshot\n        aden_key_changed = current_aden_key != self._mcp_aden_key_snapshot\n\n        if not force and not files_changed and not aden_key_changed:\n            return False\n\n        if force and not files_changed and not aden_key_changed:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

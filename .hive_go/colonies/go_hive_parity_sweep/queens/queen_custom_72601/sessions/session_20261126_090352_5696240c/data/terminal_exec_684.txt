@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 73908,
+  "runtime_ms": 45,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "--- 触发器队列 ---\n--- bridge host ---\n59:func (r *ChatRuntime) syncColonyEventBridge(runtime ColonyRuntime) {\n--- fork into colony ---\ninternal/server/chat_queen_snapshot.go:37:func (r *ChatRuntime) ForkSurfaceSnapshot() QueenForkSurface {\ninternal/server/routes_execution.go:468:func (e *ForkSessionError) Error() string { return e.Message }\ninternal/server/routes_execution.go:470:func handleCompactAndFork(w http.ResponseWriter, r *http.Request, deps ExecutionRouteDeps) {\ninternal/server/routes_execution.go:487:func forkQueenSessionForSplit(session *Session, deps ExecutionRouteDeps) (map[string]any, *ForkSessionError) {\ninternal/server/routes_session_create.go:31:func invalidForkSlug(colonyID string) bool {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

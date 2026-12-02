@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #8 updated. Fields changed: status. Still in progress: #4.",
+  "session_id": "worker_5",
+  "success": true,
+  "task": {
+    "active_form": null,
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795608673.862897,
+    "description": "tracker_query 确认 verdict/rationale/file:line 齐全",
+    "id": 8,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "核验 tracker 两行写入正确",
+    "updated_at": 1795608777.0156748
+  },
+  "task_id": 8
+}

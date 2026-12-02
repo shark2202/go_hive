@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42089,
+  "runtime_ms": 6,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\t\"list_queens\",\n\t\"message_queen\",\n}\n\n// queenLifecycleExtraTools are queen-lifecycle tools registered outside the\n// phase lists; they are stripped too.\n//\n// Parity: framework/server/routes_execution.py::_QUEEN_LIFECYCLE_EXTRAS\nvar queenLifecycleExtraTools = []string{\n\t\"switch_to_independent\",\n\t\"get_worker_health_summary\",\n}\n\nvar queenOnlyLifecycleTools = sync.OnceValue(func() map[string]struct{} {\n\tqueenOnly := map[string]struct{}{}\n\tfor _, name := range queenIndependentPhaseTools {\n\t\tqueenOnly[name] = struct{}{}\n\t}\n\tfor _, name := range queenColonyPhaseTools {\n\t\tqueenOnly[name] = struct{}{}\n\t}\n\tfor name := range queenWorkerInheritedTools {\n\t\tdelete(queenOnly, name)\n\t}\n\tfor _, name := range queenLifecycleExtraTools {\n\t\tqueenOnly[name] = struct{}{}\n\t}\n\treturn queenOnly\n})\n\n// colonySiblingInheritedToolNames strips the queen-only lifecycle tools from\n// the source queen's available-tool names, preserving her order.\n//\n// Parity: framework/server/routes_execution.py::_resolve_queen_only_tools\nfunc colonySiblingInheritedToolNames(names []string) []string {\n\tqueenOnly := queenOnlyLifecycleTools()\n\tout := make([]string, 0, len(names))\n\tfor _, name := range names {\n\t\tif _, stripped := queenOnly[name]; stripped {\n\t\t\tcontinue\n\t\t}\n\t\tout = append(out, name)\n\t}\n\treturn out\n}\n\n// colonySiblingString reads a payload value as a string, treating a missing or\n// non-string field as empty (the pivot payload is queen-authored JSON).\nfunc colonySiblingString(value any) string {\n\ttext, _ := value.(string)\n\treturn text\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,23 @@
+{
+  "fields": [
+    "owner",
+    "status"
+  ],
+  "message": "Task #20 updated. Fields changed: owner, status.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "扩写报告章节",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795712115.176836,
+    "description": "",
+    "id": 20,
+    "metadata": {},
+    "owner": "queen",
+    "status": "in_progress",
+    "subject": "把新取到的事实写入报告，六个大包各加厚到与体量相称（≥2000 字）",
+    "updated_at": 1795712276.2324731
+  },
+  "task_id": 20
+}

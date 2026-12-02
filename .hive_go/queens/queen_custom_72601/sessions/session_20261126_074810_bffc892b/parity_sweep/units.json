@@ -1,0 +1,850 @@
+[
+ {
+  "unit_id": "py:agent_loop",
+  "side": "py",
+  "pkg": "agent_loop",
+  "rel": "core/framework/agent_loop",
+  "files": 32,
+  "lines": 17690
+ },
+ {
+  "unit_id": "py:agents",
+  "side": "py",
+  "pkg": "agents",
+  "rel": "core/framework/agents",
+  "files": 23,
+  "lines": 7230
+ },
+ {
+  "unit_id": "py:credentials",
+  "side": "py",
+  "pkg": "credentials",
+  "rel": "core/framework/credentials",
+  "files": 29,
+  "lines": 9473
+ },
+ {
+  "unit_id": "py:debugger",
+  "side": "py",
+  "pkg": "debugger",
+  "rel": "core/framework/debugger",
+  "files": 2,
+  "lines": 98
+ },
+ {
+  "unit_id": "py:global_db",
+  "side": "py",
+  "pkg": "global_db",
+  "rel": "core/framework/global_db",
+  "files": 7,
+  "lines": 902
+ },
+ {
+  "unit_id": "py:host",
+  "side": "py",
+  "pkg": "host",
+  "rel": "core/framework/host",
+  "files": 24,
+  "lines": 13272
+ },
+ {
+  "unit_id": "py:llm",
+  "side": "py",
+  "pkg": "llm",
+  "rel": "core/framework/llm",
+  "files": 12,
+  "lines": 6146
+ },
+ {
+  "unit_id": "py:loader",
+  "side": "py",
+  "pkg": "loader",
+  "rel": "core/framework/loader",
+  "files": 11,
+  "lines": 8878
+ },
+ {
+  "unit_id": "py:maintenance",
+  "side": "py",
+  "pkg": "maintenance",
+  "rel": "core/framework/maintenance",
+  "files": 5,
+  "lines": 1834
+ },
+ {
+  "unit_id": "py:observability",
+  "side": "py",
+  "pkg": "observability",
+  "rel": "core/framework/observability",
+  "files": 2,
+  "lines": 432
+ },
+ {
+  "unit_id": "py:orchestrator",
+  "side": "py",
+  "pkg": "orchestrator",
+  "rel": "core/framework/orchestrator",
+  "files": 13,
+  "lines": 5751
+ },
+ {
+  "unit_id": "py:pipeline",
+  "side": "py",
+  "pkg": "pipeline",
+  "rel": "core/framework/pipeline",
+  "files": 12,
+  "lines": 787
+ },
+ {
+  "unit_id": "py:runtime",
+  "side": "py",
+  "pkg": "runtime",
+  "rel": "core/framework/runtime",
+  "files": 1,
+  "lines": 180
+ },
+ {
+  "unit_id": "py:schemas",
+  "side": "py",
+  "pkg": "schemas",
+  "rel": "core/framework/schemas",
+  "files": 7,
+  "lines": 1281
+ },
+ {
+  "unit_id": "py:sentinel",
+  "side": "py",
+  "pkg": "sentinel",
+  "rel": "core/framework/sentinel",
+  "files": 9,
+  "lines": 2090
+ },
+ {
+  "unit_id": "py:server",
+  "side": "py",
+  "pkg": "server",
+  "rel": "core/framework/server",
+  "files": 74,
+  "lines": 34672
+ },
+ {
+  "unit_id": "py:skills",
+  "side": "py",
+  "pkg": "skills",
+  "rel": "core/framework/skills",
+  "files": 19,
+  "lines": 5004
+ },
+ {
+  "unit_id": "py:storage",
+  "side": "py",
+  "pkg": "storage",
+  "rel": "core/framework/storage",
+  "files": 9,
+  "lines": 2279
+ },
+ {
+  "unit_id": "py:tasks",
+  "side": "py",
+  "pkg": "tasks",
+  "rel": "core/framework/tasks",
+  "files": 20,
+  "lines": 5672
+ },
+ {
+  "unit_id": "py:testing",
+  "side": "py",
+  "pkg": "testing",
+  "rel": "core/framework/testing",
+  "files": 9,
+  "lines": 1677
+ },
+ {
+  "unit_id": "py:tools",
+  "side": "py",
+  "pkg": "tools",
+  "rel": "core/framework/tools",
+  "files": 12,
+  "lines": 7213
+ },
+ {
+  "unit_id": "py:tracker",
+  "side": "py",
+  "pkg": "tracker",
+  "rel": "core/framework/tracker",
+  "files": 6,
+  "lines": 1368
+ },
+ {
+  "unit_id": "py:trackerdb",
+  "side": "py",
+  "pkg": "trackerdb",
+  "rel": "core/framework/trackerdb",
+  "files": 2,
+  "lines": 151
+ },
+ {
+  "unit_id": "py:utils",
+  "side": "py",
+  "pkg": "utils",
+  "rel": "core/framework/utils",
+  "files": 5,
+  "lines": 179
+ },
+ {
+  "unit_id": "go:cmd_hive",
+  "side": "go",
+  "pkg": "cmd/hive",
+  "rel": "go-hive/cmd/hive",
+  "files": 1,
+  "lines": 12
+ },
+ {
+  "unit_id": "go:cmd_hive-browser",
+  "side": "go",
+  "pkg": "cmd/hive-browser",
+  "rel": "go-hive/cmd/hive-browser",
+  "files": 1,
+  "lines": 21
+ },
+ {
+  "unit_id": "go:cmd_hive-cred",
+  "side": "go",
+  "pkg": "cmd/hive-cred",
+  "rel": "go-hive/cmd/hive-cred",
+  "files": 1,
+  "lines": 12
+ },
+ {
+  "unit_id": "go:cmd_hive-longmemeval",
+  "side": "go",
+  "pkg": "cmd/hive-longmemeval",
+  "rel": "go-hive/cmd/hive-longmemeval",
+  "files": 1,
+  "lines": 600
+ },
+ {
+  "unit_id": "go:hive",
+  "side": "go",
+  "pkg": "hive",
+  "rel": "go-hive/hive",
+  "files": 18,
+  "lines": 2339
+ },
+ {
+  "unit_id": "go:internal_agentloop",
+  "side": "go",
+  "pkg": "internal/agentloop",
+  "rel": "go-hive/internal/agentloop",
+  "files": 69,
+  "lines": 17076
+ },
+ {
+  "unit_id": "go:internal_agents",
+  "side": "go",
+  "pkg": "internal/agents",
+  "rel": "go-hive/internal/agents",
+  "files": 7,
+  "lines": 1407
+ },
+ {
+  "unit_id": "go:internal_arghelp",
+  "side": "go",
+  "pkg": "internal/arghelp",
+  "rel": "go-hive/internal/arghelp",
+  "files": 3,
+  "lines": 516
+ },
+ {
+  "unit_id": "go:internal_astgrep",
+  "side": "go",
+  "pkg": "internal/astgrep",
+  "rel": "go-hive/internal/astgrep",
+  "files": 10,
+  "lines": 2027
+ },
+ {
+  "unit_id": "go:internal_atomicfs",
+  "side": "go",
+  "pkg": "internal/atomicfs",
+  "rel": "go-hive/internal/atomicfs",
+  "files": 1,
+  "lines": 116
+ },
+ {
+  "unit_id": "go:internal_attachments",
+  "side": "go",
+  "pkg": "internal/attachments",
+  "rel": "go-hive/internal/attachments",
+  "files": 1,
+  "lines": 159
+ },
+ {
+  "unit_id": "go:internal_channels",
+  "side": "go",
+  "pkg": "internal/channels",
+  "rel": "go-hive/internal/channels",
+  "files": 8,
+  "lines": 2234
+ },
+ {
+  "unit_id": "go:internal_charts",
+  "side": "go",
+  "pkg": "internal/charts",
+  "rel": "go-hive/internal/charts",
+  "files": 5,
+  "lines": 1296
+ },
+ {
+  "unit_id": "go:internal_claudecode",
+  "side": "go",
+  "pkg": "internal/claudecode",
+  "rel": "go-hive/internal/claudecode",
+  "files": 8,
+  "lines": 1627
+ },
+ {
+  "unit_id": "go:internal_cli",
+  "side": "go",
+  "pkg": "internal/cli",
+  "rel": "go-hive/internal/cli",
+  "files": 67,
+  "lines": 17836
+ },
+ {
+  "unit_id": "go:internal_colony",
+  "side": "go",
+  "pkg": "internal/colony",
+  "rel": "go-hive/internal/colony",
+  "files": 52,
+  "lines": 12217
+ },
+ {
+  "unit_id": "go:internal_credentials",
+  "side": "go",
+  "pkg": "internal/credentials",
+  "rel": "go-hive/internal/credentials",
+  "files": 34,
+  "lines": 12620
+ },
+ {
+  "unit_id": "go:internal_envcontract",
+  "side": "go",
+  "pkg": "internal/envcontract",
+  "rel": "go-hive/internal/envcontract",
+  "files": 1,
+  "lines": 9
+ },
+ {
+  "unit_id": "go:internal_eventbus",
+  "side": "go",
+  "pkg": "internal/eventbus",
+  "rel": "go-hive/internal/eventbus",
+  "files": 9,
+  "lines": 2302
+ },
+ {
+  "unit_id": "go:internal_globaldb",
+  "side": "go",
+  "pkg": "internal/globaldb",
+  "rel": "go-hive/internal/globaldb",
+  "files": 3,
+  "lines": 772
+ },
+ {
+  "unit_id": "go:internal_hiveclock",
+  "side": "go",
+  "pkg": "internal/hiveclock",
+  "rel": "go-hive/internal/hiveclock",
+  "files": 1,
+  "lines": 34
+ },
+ {
+  "unit_id": "go:internal_hiveconf",
+  "side": "go",
+  "pkg": "internal/hiveconf",
+  "rel": "go-hive/internal/hiveconf",
+  "files": 3,
+  "lines": 958
+ },
+ {
+  "unit_id": "go:internal_hivehome",
+  "side": "go",
+  "pkg": "internal/hivehome",
+  "rel": "go-hive/internal/hivehome",
+  "files": 1,
+  "lines": 199
+ },
+ {
+  "unit_id": "go:internal_host",
+  "side": "go",
+  "pkg": "internal/host",
+  "rel": "go-hive/internal/host",
+  "files": 3,
+  "lines": 554
+ },
+ {
+  "unit_id": "go:internal_llm",
+  "side": "go",
+  "pkg": "internal/llm",
+  "rel": "go-hive/internal/llm",
+  "files": 27,
+  "lines": 9917
+ },
+ {
+  "unit_id": "go:internal_llmjudge",
+  "side": "go",
+  "pkg": "internal/llmjudge",
+  "rel": "go-hive/internal/llmjudge",
+  "files": 1,
+  "lines": 220
+ },
+ {
+  "unit_id": "go:internal_logging",
+  "side": "go",
+  "pkg": "internal/logging",
+  "rel": "go-hive/internal/logging",
+  "files": 1,
+  "lines": 187
+ },
+ {
+  "unit_id": "go:internal_longmemeval",
+  "side": "go",
+  "pkg": "internal/longmemeval",
+  "rel": "go-hive/internal/longmemeval",
+  "files": 9,
+  "lines": 2799
+ },
+ {
+  "unit_id": "go:internal_lsp",
+  "side": "go",
+  "pkg": "internal/lsp",
+  "rel": "go-hive/internal/lsp",
+  "files": 18,
+  "lines": 5637
+ },
+ {
+  "unit_id": "go:internal_maintenance",
+  "side": "go",
+  "pkg": "internal/maintenance",
+  "rel": "go-hive/internal/maintenance",
+  "files": 8,
+  "lines": 2434
+ },
+ {
+  "unit_id": "go:internal_mcpregistry",
+  "side": "go",
+  "pkg": "internal/mcpregistry",
+  "rel": "go-hive/internal/mcpregistry",
+  "files": 11,
+  "lines": 4625
+ },
+ {
+  "unit_id": "go:internal_mcpregistry_nativecli",
+  "side": "go",
+  "pkg": "internal/mcpregistry/nativecli",
+  "rel": "go-hive/internal/mcpregistry/nativecli",
+  "files": 11,
+  "lines": 4005
+ },
+ {
+  "unit_id": "go:internal_memory",
+  "side": "go",
+  "pkg": "internal/memory",
+  "rel": "go-hive/internal/memory",
+  "files": 12,
+  "lines": 5617
+ },
+ {
+  "unit_id": "go:internal_orchestrator",
+  "side": "go",
+  "pkg": "internal/orchestrator",
+  "rel": "go-hive/internal/orchestrator",
+  "files": 3,
+  "lines": 3410
+ },
+ {
+  "unit_id": "go:internal_pipeline",
+  "side": "go",
+  "pkg": "internal/pipeline",
+  "rel": "go-hive/internal/pipeline",
+  "files": 15,
+  "lines": 1768
+ },
+ {
+  "unit_id": "go:internal_platform",
+  "side": "go",
+  "pkg": "internal/platform",
+  "rel": "go-hive/internal/platform",
+  "files": 1,
+  "lines": 24
+ },
+ {
+  "unit_id": "go:internal_playbook",
+  "side": "go",
+  "pkg": "internal/playbook",
+  "rel": "go-hive/internal/playbook",
+  "files": 7,
+  "lines": 2538
+ },
+ {
+  "unit_id": "go:internal_pyenv",
+  "side": "go",
+  "pkg": "internal/pyenv",
+  "rel": "go-hive/internal/pyenv",
+  "files": 1,
+  "lines": 225
+ },
+ {
+  "unit_id": "go:internal_quality",
+  "side": "go",
+  "pkg": "internal/quality",
+  "rel": "go-hive/internal/quality",
+  "files": 1,
+  "lines": 29
+ },
+ {
+  "unit_id": "go:internal_queen",
+  "side": "go",
+  "pkg": "internal/queen",
+  "rel": "go-hive/internal/queen",
+  "files": 4,
+  "lines": 984
+ },
+ {
+  "unit_id": "go:internal_queenmail",
+  "side": "go",
+  "pkg": "internal/queenmail",
+  "rel": "go-hive/internal/queenmail",
+  "files": 8,
+  "lines": 2116
+ },
+ {
+  "unit_id": "go:internal_ratelimit",
+  "side": "go",
+  "pkg": "internal/ratelimit",
+  "rel": "go-hive/internal/ratelimit",
+  "files": 2,
+  "lines": 992
+ },
+ {
+  "unit_id": "go:internal_release",
+  "side": "go",
+  "pkg": "internal/release",
+  "rel": "go-hive/internal/release",
+  "files": 0,
+  "lines": 0
+ },
+ {
+  "unit_id": "go:internal_resources",
+  "side": "go",
+  "pkg": "internal/resources",
+  "rel": "go-hive/internal/resources",
+  "files": 4,
+  "lines": 830
+ },
+ {
+  "unit_id": "go:internal_runtimehealth",
+  "side": "go",
+  "pkg": "internal/runtimehealth",
+  "rel": "go-hive/internal/runtimehealth",
+  "files": 1,
+  "lines": 124
+ },
+ {
+  "unit_id": "go:internal_runtimelogs",
+  "side": "go",
+  "pkg": "internal/runtimelogs",
+  "rel": "go-hive/internal/runtimelogs",
+  "files": 3,
+  "lines": 908
+ },
+ {
+  "unit_id": "go:internal_schemas",
+  "side": "go",
+  "pkg": "internal/schemas",
+  "rel": "go-hive/internal/schemas",
+  "files": 8,
+  "lines": 2991
+ },
+ {
+  "unit_id": "go:internal_senders",
+  "side": "go",
+  "pkg": "internal/senders",
+  "rel": "go-hive/internal/senders",
+  "files": 14,
+  "lines": 3309
+ },
+ {
+  "unit_id": "go:internal_sentinel",
+  "side": "go",
+  "pkg": "internal/sentinel",
+  "rel": "go-hive/internal/sentinel",
+  "files": 13,
+  "lines": 4847
+ },
+ {
+  "unit_id": "go:internal_server",
+  "side": "go",
+  "pkg": "internal/server",
+  "rel": "go-hive/internal/server",
+  "files": 142,
+  "lines": 47529
+ },
+ {
+  "unit_id": "go:internal_server_uiembed",
+  "side": "go",
+  "pkg": "internal/server/uiembed",
+  "rel": "go-hive/internal/server/uiembed",
+  "files": 3,
+  "lines": 61
+ },
+ {
+  "unit_id": "go:internal_session",
+  "side": "go",
+  "pkg": "internal/session",
+  "rel": "go-hive/internal/session",
+  "files": 3,
+  "lines": 1055
+ },
+ {
+  "unit_id": "go:internal_sessionreport",
+  "side": "go",
+  "pkg": "internal/sessionreport",
+  "rel": "go-hive/internal/sessionreport",
+  "files": 1,
+  "lines": 363
+ },
+ {
+  "unit_id": "go:internal_skills",
+  "side": "go",
+  "pkg": "internal/skills",
+  "rel": "go-hive/internal/skills",
+  "files": 21,
+  "lines": 5273
+ },
+ {
+  "unit_id": "go:internal_soul",
+  "side": "go",
+  "pkg": "internal/soul",
+  "rel": "go-hive/internal/soul",
+  "files": 7,
+  "lines": 3123
+ },
+ {
+  "unit_id": "go:internal_storage",
+  "side": "go",
+  "pkg": "internal/storage",
+  "rel": "go-hive/internal/storage",
+  "files": 8,
+  "lines": 2104
+ },
+ {
+  "unit_id": "go:internal_streamtoken",
+  "side": "go",
+  "pkg": "internal/streamtoken",
+  "rel": "go-hive/internal/streamtoken",
+  "files": 3,
+  "lines": 540
+ },
+ {
+  "unit_id": "go:internal_tasks",
+  "side": "go",
+  "pkg": "internal/tasks",
+  "rel": "go-hive/internal/tasks",
+  "files": 14,
+  "lines": 3654
+ },
+ {
+  "unit_id": "go:internal_toolgolden",
+  "side": "go",
+  "pkg": "internal/toolgolden",
+  "rel": "go-hive/internal/toolgolden",
+  "files": 2,
+  "lines": 318
+ },
+ {
+  "unit_id": "go:internal_tools",
+  "side": "go",
+  "pkg": "internal/tools",
+  "rel": "go-hive/internal/tools",
+  "files": 21,
+  "lines": 7908
+ },
+ {
+  "unit_id": "go:internal_tools_builtin",
+  "side": "go",
+  "pkg": "internal/tools/builtin",
+  "rel": "go-hive/internal/tools/builtin",
+  "files": 33,
+  "lines": 8547
+ },
+ {
+  "unit_id": "go:internal_tools_integrationkit",
+  "side": "go",
+  "pkg": "internal/tools/integrationkit",
+  "rel": "go-hive/internal/tools/integrationkit",
+  "files": 11,
+  "lines": 3166
+ },
+ {
+  "unit_id": "go:internal_tools_integrations",
+  "side": "go",
+  "pkg": "internal/tools/integrations",
+  "rel": "go-hive/internal/tools/integrations",
+  "files": 68,
+  "lines": 17589
+ },
+ {
+  "unit_id": "go:internal_tools_integrations_ai",
+  "side": "go",
+  "pkg": "internal/tools/integrations/ai",
+  "rel": "go-hive/internal/tools/integrations/ai",
+  "files": 9,
+  "lines": 3011
+ },
+ {
+  "unit_id": "go:internal_tools_integrations_cloudflare",
+  "side": "go",
+  "pkg": "internal/tools/integrations/cloudflare",
+  "rel": "go-hive/internal/tools/integrations/cloudflare",
+  "files": 21,
+  "lines": 2138
+ },
+ {
+  "unit_id": "go:internal_tools_integrations_collab",
+  "side": "go",
+  "pkg": "internal/tools/integrations/collab",
+  "rel": "go-hive/internal/tools/integrations/collab",
+  "files": 19,
+  "lines": 4138
+ },
+ {
+  "unit_id": "go:internal_tools_integrations_commerce",
+  "side": "go",
+  "pkg": "internal/tools/integrations/commerce",
+  "rel": "go-hive/internal/tools/integrations/commerce",
+  "files": 9,
+  "lines": 2356
+ },
+ {
+  "unit_id": "go:internal_tools_integrations_crm",
+  "side": "go",
+  "pkg": "internal/tools/integrations/crm",
+  "rel": "go-hive/internal/tools/integrations/crm",
+  "files": 21,
+  "lines": 6640
+ },
+ {
+  "unit_id": "go:internal_tools_integrations_data",
+  "side": "go",
+  "pkg": "internal/tools/integrations/data",
+  "rel": "go-hive/internal/tools/integrations/data",
+  "files": 21,
+  "lines": 6512
+ },
+ {
+  "unit_id": "go:internal_tools_integrations_devops",
+  "side": "go",
+  "pkg": "internal/tools/integrations/devops",
+  "rel": "go-hive/internal/tools/integrations/devops",
+  "files": 8,
+  "lines": 2366
+ },
+ {
+  "unit_id": "go:internal_tools_integrations_enrichment",
+  "side": "go",
+  "pkg": "internal/tools/integrations/enrichment",
+  "rel": "go-hive/internal/tools/integrations/enrichment",
+  "files": 9,
+  "lines": 2831
+ },
+ {
+  "unit_id": "go:internal_tools_integrations_excel",
+  "side": "go",
+  "pkg": "internal/tools/integrations/excel",
+  "rel": "go-hive/internal/tools/integrations/excel",
+  "files": 9,
+  "lines": 1880
+ },
+ {
+  "unit_id": "go:internal_tools_integrations_gworkspace",
+  "side": "go",
+  "pkg": "internal/tools/integrations/gworkspace",
+  "rel": "go-hive/internal/tools/integrations/gworkspace",
+  "files": 13,
+  "lines": 3195
+ },
+ {
+  "unit_id": "go:internal_tools_integrations_infra",
+  "side": "go",
+  "pkg": "internal/tools/integrations/infra",
+  "rel": "go-hive/internal/tools/integrations/infra",
+  "files": 10,
+  "lines": 2241
+ },
+ {
+  "unit_id": "go:internal_tools_integrations_pdf",
+  "side": "go",
+  "pkg": "internal/tools/integrations/pdf",
+  "rel": "go-hive/internal/tools/integrations/pdf",
+  "files": 15,
+  "lines": 2907
+ },
+ {
+  "unit_id": "go:internal_tools_integrations_schedchat",
+  "side": "go",
+  "pkg": "internal/tools/integrations/schedchat",
+  "rel": "go-hive/internal/tools/integrations/schedchat",
+  "files": 9,
+  "lines": 2425
+ },
+ {
+  "unit_id": "go:internal_tools_integrations_social",
+  "side": "go",
+  "pkg": "internal/tools/integrations/social",
+  "rel": "go-hive/internal/tools/integrations/social",
+  "files": 9,
+  "lines": 2613
+ },
+ {
+  "unit_id": "go:internal_tools_integrations_webintel",
+  "side": "go",
+  "pkg": "internal/tools/integrations/webintel",
+  "rel": "go-hive/internal/tools/integrations/webintel",
+  "files": 7,
+  "lines": 1894
+ },
+ {
+  "unit_id": "go:internal_tracker",
+  "side": "go",
+  "pkg": "internal/tracker",
+  "rel": "go-hive/internal/tracker",
+  "files": 7,
+  "lines": 3166
+ },
+ {
+  "unit_id": "go:internal_triggers",
+  "side": "go",
+  "pkg": "internal/triggers",
+  "rel": "go-hive/internal/triggers",
+  "files": 3,
+  "lines": 1309
+ },
+ {
+  "unit_id": "go:internal_version",
+  "side": "go",
+  "pkg": "internal/version",
+  "rel": "go-hive/internal/version",
+  "files": 1,
+  "lines": 5
+ },
+ {
+  "unit_id": "go:internal_visionfallback",
+  "side": "go",
+  "pkg": "internal/visionfallback",
+  "rel": "go-hive/internal/visionfallback",
+  "files": 1,
+  "lines": 526
+ }
+]

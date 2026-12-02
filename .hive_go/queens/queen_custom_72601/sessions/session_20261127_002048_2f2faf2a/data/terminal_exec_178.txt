@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 15969,
+  "runtime_ms": 11,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\"\"\"Pipeline middleware for the agent runtime.\n\nStages run in order when :meth:`AgentRuntime.trigger` receives a request.\nEach stage can pass the context through, transform the input data, or reject\nthe request entirely.  This is the runtime-level analogue of AstrBot's\npipeline architecture and lets operators compose rate limiting, validation,\ncost guards, and custom pre/post-processing without patching core code.\n\"\"\"\n\nfrom framework.pipeline.registry import (\n    build_pipeline_from_config,\n    build_stage,\n    register,\n)\nfrom framework.pipeline.runner import PipelineRunner\nfrom framework.pipeline.stage import (\n    PipelineContext,\n    PipelineRejectedError,\n    PipelineResult,\n    PipelineStage,\n)\n\n__all__ = [\n    \"PipelineContext\",\n    \"PipelineRejectedError\",\n    \"PipelineResult\",\n    \"PipelineRunner\",\n    \"PipelineStage\",\n    \"build_pipeline_from_config\",\n    \"build_stage\",\n    \"register\",\n]\n=== grid_query 安全 ===\nclass SqlBuildError(ValueError):\n    \"\"\"A filter/search/identifier failed validation. Surfaced as HTTP 400.\"\"\"\n\n\ndef quote_ident(name: str, allowed: set[str] | None = None) -> str:\n    \"\"\"Validate and double-quote a column/table identifier.\n\n    ``allowed`` (when given) is the set of real column names for the table;\n    an identifier outside it is rejected rather than passed to the DB, so a\n    crafted filter can't probe other columns/tables.\n    \"\"\"\n    if not isinstance(name, str) or not _IDENT_RE.match(name):\n        raise SqlBuildError(f\"invalid identifier: {name!r}\")\n    if allowed is not None and name not in allowed:\n        raise SqlBuildError(f\"unknown column: {name}\")\n    return f'\"{name}\"'\n\n\ndef sql_literal(value: Any) -> str:\n    \"\"\"Render a JSON scalar as a Postgres literal. Rejects non-finite floats.\"\"\"\n    if value is None:\n        return \"NULL\"\n    if isinstance(value, bool):  # bool is a subclass of int — check first\n        return \"TRUE\" if value else \"FALSE\"\n    if isinstance(value, int):\n        return str(value)\n    if isinstance(value, float):\n        if value != value or value in (float(\"inf\"), float(\"-inf\")):\n            raise SqlBuildError(\"non-finite numeric literal\")\n        return repr(value)\n    # Treat everything else as text. NUL bytes can't be stored in a pg text\n    # column and would corrupt the statement; drop them.\n    s = str(value).replace(\"\\x00\", \"\")\n    return \"'\" + s.replace(\"'\", \"''\") + \"'\"\n\n\ndef _like_escape(value: Any) -> str:\n    \"\"\"Escape LIKE metacharacters so a user's value matches literally.\"\"\"\n    s = str(value).replace(\"\\x00\", \"\")\n    return s.replace(\"\\\\\", \"\\\\\\\\\").replace(\"%\", \"\\\\%\").replace(\"_\", \"\\\\_\")\n\n\ndef _as_text(ident: str) -> str:\n    \"\"\"Cast an identifier to text so ILIKE works on non-text columns too.\"\"\"\n    return f\"CAST({ident} AS TEXT)\"\n\n\ndef _condition(f: dict[str, Any], allowed: set[str]) -> str:\n    if not isinstance(f, dict):\n        raise SqlBuildError(\"each filter must be an object\")\n    col = f.get(\"column\")\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

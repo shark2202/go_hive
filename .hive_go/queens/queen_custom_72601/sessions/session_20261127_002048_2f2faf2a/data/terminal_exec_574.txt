@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 81590,
+  "runtime_ms": 54,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== routes_sentinel.py _VALID_CHANNELS 区 ===\n20 import logging\n21 from typing import Any\n22\n23 import httpx\n24 from aiohttp import web\n25\n26 from framework.host.colony_metadata import colony_metadata_path\n27 from framework.sentinel import notifier, store\n28\n29 logger = logging.getLogger(__name__)\n30\n31 _VALID_CHANNELS = {\"hive\", \"telegram\", \"slack\"}\n32\n33\n34 def _colony_missing(colony_id: str) -> web.Response | None:\n35 if not colony_metadata_path(colony_id).exists():\n36 return web.json_response({\"error\": f\"Colony '{colony_id}' not found\"}, status=404)\n37 return None\n38\n39\n40 def _channel_status() -> dict[str, Any]:\n41 return {\n42 \"telegram\": {\"configured\": bool(notifier.telegram_token())},\n43 \"slack\": {\n44 \"bot\": bool(notifier.slack_bot_token()),\n45 \"app\": bool(notifier.slack_app_token()),\n46 },\n47 }\n48\n49\n50 def _config_payload(colony_id: str) -> dict[str, Any]:\n51 cfg = store.load_notifications_config(colony_id)\n52 return {\n53 \"colony_id\": colony_id,\n54 \"sentinel_enabled\": cfg.sentinel_enabled,\n55 \"channel\": cfg.channel,\n56 \"target\": cfg.target,\n57 \"allowlist\": cfg.allowlist,\n58 \"thread\": cfg.thread,\n59 \"classify_after_seconds\": cfg.classify_after_seconds,\n60 \"credentials\": _channel_status(),\n\n=== 前端 channel 选项 ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 83769,
+  "runtime_ms": 29,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python global_db 文件与公开符号 ===\n__init__.py\n__pycache__\ncli.py\nclient.py\ncount_cache.py\ngrid_query.py\ntests\n--- 公开符号 ---\ngrid_query.py:50:class SqlBuildError(ValueError):\ngrid_query.py:54:def quote_ident(name: str, allowed: set[str] | None = None) -> str:\ngrid_query.py:68:def sql_literal(value: Any) -> str:\ngrid_query.py:86:def _like_escape(value: Any) -> str:\ngrid_query.py:92:def _as_text(ident: str) -> str:\ngrid_query.py:97:def _condition(f: dict[str, Any], allowed: set[str]) -> str:\ngrid_query.py:120:def build_filter_clause(filters: Iterable[dict[str, Any]] | None, allowed: set[str]) -> str:\ngrid_query.py:128:def build_search_clause(search: Any, allowed: set[str]) -> str:\ngrid_query.py:141:def _combine_where(*clauses: str) -> str:\ngrid_query.py:148:def build_select(\ngrid_query.py:172:def build_count(\ngrid_query.py:187:def build_group_counts(\ngrid_query.py:213:def build_delete(table: str, pk: dict[str, Any], pk_cols: list[str]) -> str:\nclient.py:28:class NotSignedInError(Exception):\nclient.py:32:class GlobalDbError(Exception):\nclient.py:40:def _cloud_config() -> tuple[str, str]:\nclient.py:49:def _extract_error(resp: httpx.Response) -> str:\ncli.py:34:def _run(coro: Any) -> Any:\ncli.py:45:def _dump(obj: Any) -> None:\ncli.py:49:def cmd_tables(args: argparse.Namespace) -> None:\ncli.py:53:def cmd_query(args: argparse.Namespace) -> None:\ncli.py:57:def cmd_sql(args: argparse.Namespace) -> None:\ncli.py:61:def cmd_upsert(args: argparse.Namespace) -> None:\ncli.py:70:def _read_rows(path: str) -> list[dict[str, Any]]:\ncli.py:81:def cmd_import(args: argparse.Namespace) -> None:\ncli.py:92:def cmd_export(args: argparse.Namespace) -> None:\ncli.py:115:def main(argv: list[str] | None = None) -> None:\ncount_cache.py:37:class CountSnapshot:\ncount_cache.py:45:class TableCountCache:\ncount_cache.py:131:def note_global_used() -> None:\ncount_cache.py:137:def global_was_used() -> bool:\ncount_cache.py:141:def record_global_tables(tables: list[dict]) -> None:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

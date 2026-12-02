@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 72386,
+  "runtime_ms": 6,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== testing 包 __init__ 导出 ===\n\"\"\"\nGoal-Based Testing Framework\nA framework where tests are written based on success_criteria and constraints,\nthen run with pytest and debugged with LLM assistance.\n1. **Goal Stage**: Define success_criteria and constraints\n2. **Agent Stage**: Build nodes + edges, write tests\n3. **Eval Stage**: Run tests, debug failures\n- **Schemas**: Test, TestResult, TestSuiteResult, ApprovalStatus, ErrorCategory\n- **Storage**: TestStorage for persisting tests and results\n- **Runner**: Test execution via pytest subprocess with pytest-xdist parallelization\n- **Debug**: Error categorization and fix suggestions\nTesting tools are available via the package generator:\n- generate_constraint_tests, generate_success_tests (return guidelines)\n- run_tests, debug_test, list_tests\n```bash\n    uv run python -m framework test-run <agent_path> --goal <goal_id>\n    uv run python -m framework test-debug <agent_path> <test_name>\n    uv run python -m framework test-list <agent_path> --goal <goal_id>\n```\n\"\"\"\nfrom framework.testing.approval_cli import batch_approval, interactive_approval\nfrom framework.testing.approval_types import (\n    ApprovalAction,\n    ApprovalRequest,\n    ApprovalResult,\n    BatchApprovalRequest,\n    BatchApprovalResult,\n)\nfrom framework.testing.categorizer import ErrorCategorizer\nfrom framework.testing.debug_tool import DebugInfo, DebugTool\nfrom framework.testing.llm_judge import LLMJudge\nfrom framework.testing.test_case import (\n    ApprovalStatus,\n    Test,\n    TestType,\n)\nfrom framework.testing.test_result import (\n    ErrorCategory,\n    TestResult,\n    TestSuiteResult,\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

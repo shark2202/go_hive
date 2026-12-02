@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 17177,
+  "runtime_ms": 71,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "colonies             py 13行  5150  OK     []\nsessions             py 32行  3416  缺1     [('DELETE', '/api/sessions/history/{}')]\nqueens               py 19行  2788  OK     []\ncredentials          py 12行  2031  OK     []\nskills               py 14行  1462  OK     []\nmodels               py  6行   972  OK     []\ndata                 py  0行   958  OK     []\nagents_tasks_workers py  0行   912  OK     []\nevents               py  3行   790  缺1     [('GET', '/api/sessions/{}/events')]\nexecution            py  7行   705  缺1     [('POST', '/api/sessions/{}/chat')]\napp                  py  0行   659  OK     []\nmcp                  py  7行   602  OK     []\nsentinel             py  7行   553  OK     []\nreminders            py  0行   433  OK     []\nbrowser              py  0行   340  OK     []\nprompts              py  4行   324  OK     []\nconfig               py 22行   298  OK     []\nmaintenance          py  2行   256  OK     []\nruntime              py  0行   231  OK     []\nsoul                 py  6行   150  OK     []\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

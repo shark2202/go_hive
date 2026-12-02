@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 65459,
+  "runtime_ms": 16,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total 120\ndrwxr-xr-x@ 17 mac  staff    544 Nov 25 19:25 .\ndrwxr-xr-x@ 77 mac  staff   2464 Nov 26 07:45 ..\n-rw-r--r--@  1 mac  staff    290 Nov 25 19:24 .staticcheck.conf\ndrwxr-xr-x@  6 mac  staff    192 Nov 22 20:48 cmd\ndrwxr-xr-x@ 17 mac  staff    544 Nov 26 00:45 dist\ndrwxr-xr-x@  3 mac  staff     96 Nov 23 01:56 docs\ndrwxr-xr-x@ 19 mac  staff    608 Nov 23 01:44 e2e\ndrwxr-xr-x@ 14 mac  staff    448 Nov 24 19:13 frontend\n-rw-r--r--@  1 mac  staff    922 Nov 24 00:38 go.mod\n-rw-r--r--@  1 mac  staff   5191 Nov 24 23:16 go.sum\ndrwxr-xr-x@ 24 mac  staff    768 Nov 25 16:52 hive\ndrwxr-xr-x@ 59 mac  staff   1888 Nov 25 20:29 internal\n-rw-r--r--@  1 mac  staff  10753 Nov 22 20:48 LICENSE\n-rw-r--r--@  1 mac  staff  16049 Nov 25 19:25 Makefile\n-rw-r--r--@  1 mac  staff   1203 Nov 22 20:48 NOTICE\ndrwxr-xr-x@  3 mac  staff     96 Nov 23 01:37 scripts\n-rw-r--r--@  1 mac  staff  11807 Nov 23 00:17 THIRD_PARTY_NOTICES.md\n=====GO MOD=====\nmodule github.com/shark2202/go_hive/go-hive\n\ngo 1.26.11\n\nrequire (\n\tgithub.com/ebitengine/purego v0.11.3\n\tgithub.com/go-rod/rod v0.116.2\n\tgithub.com/go-rod/stealth v0.4.9\n\tgithub.com/mattn/go-isatty v0.0.24\n\tgithub.com/odvcencio/gotreesitter v0.57.0\n\tgopkg.in/yaml.v3 v3.0.1\n\tmodernc.org/sqlite v1.60.1\n)\n\nrequire (\n\tgithub.com/dustin/go-humanize v1.0.1 // indirect\n\tgithub.com/google/uuid v1.6.0 // indirect\n\tgithub.com/ncruces/go-strftime v1.0.0 // indirect\n\tgithub.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect\n\tgithub.com/ysmood/fetchup v0.2.3 // indirect\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,98 @@
+{
+  "columns": [
+    "pkg",
+    "lines",
+    "evidence_strength",
+    "substr(notes,1,150)"
+  ],
+  "kind": "rows",
+  "rowcount": 14,
+  "rows": [
+    [
+      "internal/tools/integrations",
+      64736,
+      "A",
+      "四个例外：csv_sql/excel_sql 刻意不做(cli/session_tools_harness_groups.go:53-54, integrations/spreadsheet_aliases.go:17)；similarweb_v5_* 29 个收进分发工具(webintel/sim"
+    ],
+    [
+      "host",
+      13272,
+      "A",
+      "internal/host/ 只有 host.go、mcp_allowlist.go、seams.go 三个文件，其余职责散在 8 个包，属职责迁移不算缺失。唯一实质差异是 trace context。"
+    ],
+    [
+      "internal/colony",
+      12217,
+      "B",
+      "【bundle 前提被证伪】bundle 给的 importer_count=0 经 `go list -f '{{.ImportPath}}|{{join .Imports \" \"}}' ./...` 实测为 5 个生产 importer（internal/host、internal/server"
+    ],
+    [
+      "internal/tools/integrations/crm",
+      6640,
+      "A",
+      "工具名层面零缺；参数 schema 与错误契约逐工具未全查，父包 go:internal_tools_integrations 已判部分一致，本条为其类目细分。"
+    ],
+    [
+      "internal/tools/integrations/data",
+      6512,
+      "A",
+      "【范围修正记录】原判「合理新增」的根因: 建单元时只扫了 core/framework, 漏了 tools/src/aden_tools, 导致在 core/framework 里找不到 postgres/redis 对应物就误判为 Go 独有。实际对应物在 tools/src/aden_tools"
+    ],
+    [
+      "internal/memory",
+      5617,
+      "B",
+      "反假阳性检查: (1)改名 — 通过, Python 侧无 internal/memory 同名包, 职责由 py tools/src/memory_tools + queen 记忆模块承担; (2)类层次压成常量 — 通过, memory_log.go:53-67 的 OwnerWritten/T"
+    ],
+    [
+      "internal/skills",
+      5273,
+      "A",
+      "判定保持「部分一致」但证据级从 B 升到 A: catalog/prompt 渲染这一层是字节级可执行等价, 不是人工对读。仍有 Go 独有文件(watcher.go 轮询替代 watchfiles 回调、agent_tools.go、external.go、write_skill_contract"
+    ],
+    [
+      "skills",
+      5004,
+      "A",
+      "这是全部 106 个单元里证据最硬的一个: 不是「我读了两边觉得像」, 是跨语言字节级对比通过。Python 侧 19 文件对 Go 侧 21 个, Go 多出的 watcher.go 用轮询替代 watchfiles 回调(反假阳性 #1: 改名+职责搬移, 非缺失)。"
+    ],
+    [
+      "internal/tools/integrations/collab",
+      4138,
+      "A",
+      "工具名层面零缺；参数 schema 未全查。"
+    ],
+    [
+      "internal/tools/integrations/gworkspace",
+      3195,
+      "A",
+      "工具名层面零缺；参数 schema 未全查。"
+    ],
+    [
+      "internal/tools/integrations/ai",
+      3011,
+      "A",
+      "工具名层面零缺；参数 schema 未全查。"
+    ],
+    [
+      "internal/tools/integrations/pdf",
+      2907,
+      "A",
+      "行数差 6 倍源于替代第三方库而非功能扩张；自建解析器对 pdfplumber 的行为等价性未经字节级测试验证，是本次审计里语义风险最高的单点。next_step 文案差异对 agent 行为有实际影响。"
+    ],
+    [
+      "internal/tools/integrations/enrichment",
+      2831,
+      "A",
+      "工具名层面零缺；参数 schema 未全查。"
+    ],
+    [
+      "internal/tools/integrations/social",
+      2613,
+      "A",
+      "工具名层面零缺；参数 schema 未全查。"
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

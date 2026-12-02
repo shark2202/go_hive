@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 82391,
+  "runtime_ms": 4,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== NotificationConfig 定义 ===\n75 # --------------------------------------------------------------------------\n76 # Per-colony config (~/.hive/colonies/<id>/notifications.json)\n77 # --------------------------------------------------------------------------\n78\n79\n80 @dataclass\n81 class NotificationsConfig:\n82 \"\"\"Resolved per-colony notification settings.\n83\n84 ``sentinel_enabled`` is on by default (the built-in Hive Inbox channel is\n85 always connected when signed in). For telegram/slack, whether an escalation\n86 can actually be delivered additionally depends on a configured channel token\n87 — enforced at send time, not here.\n88\n89 ``classify_after_seconds`` is an optional per-colony idle budget; ``None``\n90 means inherit the global default (:func:`classify_after_seconds`).\n91 \"\"\"\n92\n93 sentinel_enabled: bool = True\n94 channel: str | None = DEFAULT_CHANNEL # \"hive\" | \"telegram\" | \"slack\"\n95 target: dict[str, Any] = field(default_factory=dict)\n96 allowlist: list[str] = field(default_factory=list)\n97 thread: dict[str, Any] = field(default_factory=dict)\n98 classify_after_seconds: float | None = None\n99\n100\n101 def notifications_config_path(colony_id: str) -> Path:\n102 return COLONIES_DIR / colony_id / \"notifications.json\"\n103\n104\n105 def load_notifications_config(colony_id: str) -> NotificationsConfig:\n106 \"\"\"Load + resolve a colony's notification config (best-effort).\"\"\"\n107 path = notifications_config_path(colony_id)\n108 raw: dict[str, Any] = {}\n109 if path.exists():\n110 try:\n111 data = json.loads(path.read_text(encoding=\"utf-8\"))\n112 if isinstance(data, dict):\n113 raw = data\n114 except (json.JSONDecodeError, OSError):\n115 logger.warning(\"sentinel: invalid notifications.json for %s; treating as disabled\", colony_id)\n116\n117 allow = raw.get(\"allowlist\") or []\n118 if not isinstance(allow, list):\n119 allow = []\n120 # Optional per-colony idle budget; clamp to the same >=1s floor as the\n121 # global value, None when unset (→ inherit global at decision time).\n122 cas = raw.get(\"classify_after_seconds\")\n123 try:\n124 per_colony_budget = max(1.0, float(cas)) if cas is not None else None\n125 except (TypeError, ValueError):\n126 per_colony_budget = None\n127 # Migration / defaults: a colony with no config (empty raw) → Hive Inbox,\n128 # enabled. An existing file is honored as-is; a file that predates the\n129 # channel field resolves to the built-in channel rather than None.\n130 return NotificationsConfig(\n131 sentinel_enabled=bool(raw.get(\"sentinel_enabled\", True)),\n132 channel=raw.get(\"channel\") or DEFAULT_CHANNEL,\n133 target=raw.get(\"target\") if isinstance(raw.get(\"target\"), dict) else {},\n134 allowlist=[str(x) for x in allow],\n135 thread=raw.get(\"thread\") if isinstance(raw.get(\"thread\"), dict) else {},\n136 classify_after_seconds=per_colony_budget,\n137 )\n138\n139\n140 def update_notifications_config(\n141 colony_id: str,\n142 *,\n143 sentinel_enabled: bool,\n144 channel: str | None,\n145 target: dict[str, Any],\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

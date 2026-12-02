@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 67532,
+  "runtime_ms": 89,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== internal/colony 已 import 什么 server/cli? ===\ninternal/colony/worker_task_tools.go:27:// executors read. Same reason as the queen side (internal/cli/task_tools.go):\n\n=== internal/server 是否 import colony? ===\ninternal/server/adapters_colony.go:13:\t\"github.com/shark2202/go_hive/go-hive/internal/colony\"\ninternal/server/app.go:23:\t\"github.com/shark2202/go_hive/go-hive/internal/colony\"\ninternal/server/chat_mcp_allowlist.go:15:\t\"github.com/shark2202/go_hive/go-hive/internal/colony\"\ninternal/server/chat_runtime_colony.go:12:\t\"github.com/shark2202/go_hive/go-hive/internal/colony\"\ninternal/server/chat_runtime_tool_surface.go:13:\t\"github.com/shark2202/go_hive/go-hive/internal/colony\"\ninternal/server/chat_runtime.go:19:\t\"github.com/shark2202/go_hive/go-hive/internal/colony\"\ninternal/server/phase_tool_surface.go:21:\t\"github.com/shark2202/go_hive/go-hive/internal/colony\"\ninternal/server/queen_lifecycle_tools.go:8:// port carries all of them: `run_worker` lives in internal/colony (it only\ninternal/server/queen_lifecycle_worker_status_full.go:16:\t\"github.com/shark2202/go_hive/go-hive/internal/colony\"\ninternal/server/queen_lifecycle_worker_status.go:19:\t\"github.com/shark2202/go_hive/go-hive/internal/colony\"\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 1,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 89938,
+  "runtime_ms": 35,
+  "semantic_message": "Command failed with exit code 1",
+  "semantic_status": "error",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== tree ===\n/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep\n/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/metadata.json\n/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/tracker\n/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/tracker/tracker.db\n/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/tracker/tracker.db-shm\n/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/tracker/tracker.db-wal\n/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/worker.json\n/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/seed_conversation\n/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/seed_conversation/cursor.json\n/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/seed_conversation/parts\n/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/seed_conversation/meta.json\n/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/queens\n/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/queens/queen_custom_72601\n=== tracker ===\n_tracker_changes   _tracker_meta      _tracker_registry  analysis_units   \n=== registry ===\n=== counts ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

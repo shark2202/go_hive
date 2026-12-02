@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 77650,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "     232 feishu_sentinel_feasibility.md\n   16055 feishu_sentinel_feasibility.md\n=== 结构 ===\n1:# 飞书机器人能否承载 Hive Sentinel：出站与入站双链路可行性调研\n9:## 1. 结论摘要\n21:## 2. 出站链路：`sentinel/notifier.py`\n69:## 3. 入站链路：`sentinel/manager.py`\n105:# Sender authentication — strict per-colony allowlist.\n116:## 4. 飞书侧能力核实\n144:## 5. 契约对照矩阵\n163:## 6. 与 Telegram / Slack 的接入成本对比\n180:## 7. 落地路径（不含代码改动，交决策）\n192:## 8. 调研方法附录\n204:## 9. 接入飞书必须守住的 10 条不变量\n225:## 10. 仍待确认的两点\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

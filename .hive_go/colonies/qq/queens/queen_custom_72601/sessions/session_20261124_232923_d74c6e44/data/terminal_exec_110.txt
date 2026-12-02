@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42289,
+  "runtime_ms": 4,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== phase_tool_surface.go 300-345 ===\n     1\t}\n     2\t\n     3\t// FilteredIndependentTools is IndependentTools after the allowlist gate; the\n     4\t// non-MCP lifecycle tools always pass, as upstream's _passes_allowlist does.\n     5\tfunc (p *PhaseToolSurface) FilteredIndependentTools() []tools.Tool {\n     6\t\tout := append([]tools.Tool{}, p.phaseLifecycleTools()...)\n     7\t\tfor _, tool := range p.mcpToolStubs() {\n     8\t\t\tif p.allows(tool.Name) {\n     9\t\t\t\tout = append(out, tool)\n    10\t\t\t}\n    11\t\t}\n    12\t\treturn out\n    13\t}\n    14\t\n    15\t// toolsForTurn advertises the session tools for one turn. The colony-runtime\n    16\t// lifecycle tools (run_worker, get_worker_status, inject_message,\n    17\t// stop_worker) are colony-gated: without a bound colony the queen does not see\n    18\t// the defs at all (a direct call still returns an actionable no-colony error\n    19\t// from the executor), matching upstream's colony-phase tool list.\n    20\t//\n    21\t// Parity: framework/tools/queen_lifecycle_tools.py::register_queen_lifecycle_tools\n    22\t// (the colony-runtime tools only reach a colony-phase registry)\n    23\tfunc (r *ChatRuntime) toolsForTurn() []llm.ToolDef {\n    24\t\truntime := r.boundColonyRuntime()\n    25\t\tif runtime != nil {\n    26\t\t\treturn filterToolsForPhase(filterToolsByColonyAllowlist(runtime, r.tools), QueenPhaseColony)\n    27\t\t}\n    28\t\tout := make([]llm.ToolDef, 0, len(r.tools))\n    29\t\tfor _, def := range r.tools {\n    30\t\t\tif def.Name == colony.RunWorkerToolName || colonyBoundQueenTool(def.Name) {\n    31\t\t\t\tcontinue\n    32\t\t\t}\n    33\t\t\tout = append(out, def)\n    34\t\t}\n    35\t\treturn filterToolsForPhase(out, chatPhaseLabel(r.deps))\n    36\t}\n    37\t\n    38\t// filterToolsForPhase applies the synthetic phase partition: suggest_colony is\n    39\t// advertised in the independent (DM) phase only — a colony-phase queen fans out\n    40\t// with run_worker instead. The definition comes from the loop's synthetic\n    41\t// builder when the catalogue did not carry it (grouped surface), so the\n    42\t// independent request always matches upstream's phase list.\n    43\t//\n    44\t// Parity: framework/agents/queen/nodes/__init__.py::_QUEEN_INDEPENDENT_TOOLS\n    45\t// Parity: framework/server/queen_orchestrator.py::_phase_tools\n    46\tfunc filterToolsForPhase(tools []llm.ToolDef, phase string) []llm.ToolDef {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

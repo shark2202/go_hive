@@ -1,0 +1,17 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "low",
+    "top_gap": "Round 2-4 not executed: no rg verification, no Python-side reading, no tracker row. Correct scale confirmed as five-tier (parity_links non-empty -\u003e framework/config.py, framework/config.py's, framework/loader/agent_loader.py), and the audit must treat the config cluster (Load/Section/JSONInt/readJSONObject at hiveconf) as the comparison target against framework/config.py while the OAuth/subscription-token cluster (ClaudeCodeToken/CodexToken/KimiCodeToken/AntigravityToken/refreshSubscriptionToken/requestOAuthTokenWithRetry) is the prime Go-only-candidate block.",
+    "unit_id": "go:internal_hiveconf",
+    "verdict": "unverified_no_row_written"
+  },
+  "duration_seconds": 16.926788917,
+  "error": null,
+  "status": "partial",
+  "summary": "Scope owned: read-only parity audit of unit go:internal_hiveconf (Go package internal/hiveconf, 3 production files / 958 lines, 8 production importers: internal/colony, internal/memory, internal/pipeline, internal/server, etc.), judged against Python core/framework/. I completed rounds 1 and the protocol load (parity brief + go-py-package-parity skill) but ran out of iteration budget before the rg verification round, so I have NOT produced a verdict. What is established with certainty from the brief: the package has 3 `// Parity:` annotations pointing at Python (framework/config.py, framework/config.py's, framework/loader/agent_loader.py), so per skill Step 1 the correct verdict scale is the FIVE-TIER one (功能一致 / 部分一致 / 可接受差异 / 可疑 / 应删), not the Go-only scale. Go surface is 42 public declarations (top 40 listed), and it splits into two obvious subject clusters: (a) config loading — Load, Section, JSONInt, numericConfigInt, readJSONObject, int64Value, floatValue, truthy, homeDir, MaxToolResultChars, sectionCatalogContext; (b) subscription/OAuth token lifecycle — ClaudeCodeToken, CodexToken, KimiCodeToken, AntigravityToken, SubscriptionToken, refreshClaudeCredentials, refreshCodexCredentials, refreshSubscriptionToken, requestOAuthToken(WithRetry), parseOAuthTokenGrant, saveClaude/CodexCredentials, tokenRetryDelay, retryableTokenStatus, summarizeTokenBody, subscriptionRefreshFlight, sleepContext, parseISO8601. Cluster (b) has no plausible Python twin named in the brief and is the most likely 合理新增/Go-only block, while cluster (a) is the part that must be diffed against framework/config.py. I deliberately did NOT write an analysis_units row, because any verdict would rest on bundle metadata alone (evidence_strength C) with zero printed file:line verification, and the skill treats a confident guess as worse than an honest gap — a fabricated `status='done'` row would silently mark this unit swept. Needs re-dispatch from round 2 (batch rg for the renamed/re-homed/comment-only checks) onward; the remaining work is small, maybe 4-6 tool calls.",
+  "tokens_used": 65453,
+  "tool_calls_used": 4,
+  "worker_id": "worker_271"
+}

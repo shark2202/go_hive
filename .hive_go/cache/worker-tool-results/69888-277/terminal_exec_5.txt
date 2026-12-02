@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84369,
+  "runtime_ms": 272,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "README.md\ncontracts/module-inventory.json\nCHANGELOG.md\ndocs/memory-benchmark.md\npi_hive/hive_docs/17-memory-soul.md\ndocs/releases/v1.0.15.md\ndocs/releases/v1.0.14.md\ndocs/releases/v1.0.0.md\ncore/tests/e2e/test_longmemeval.py\ncore/tests/e2e/conftest.py\ncore/tests/e2e/longmemeval.py\ndocs/key_concepts/queen.md\ntools/src/memory_tools/recall.py\n=== count ===\npi_hive/hive_docs/17-memory-soul.md:2\nREADME.md:4\ncontracts/module-inventory.json:1\ntools/src/memory_tools/recall.py:2\ncore/tests/e2e/test_longmemeval.py:6\ncore/tests/e2e/conftest.py:6\ndocs/key_concepts/queen.md:1\ncore/tests/e2e/longmemeval.py:18\ndocs/memory-benchmark.md:31\ndocs/releases/v1.0.15.md:2\ndocs/releases/v1.0.14.md:1\ndocs/releases/v1.0.0.md:5\nCHANGELOG.md:2\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

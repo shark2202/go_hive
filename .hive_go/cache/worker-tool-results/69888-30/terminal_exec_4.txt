@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 91198,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "/Users/mac/hive/go_hive/go-hive/internal/arghelp:\narghelp_test.go\narghelp.go\ntermwidth_unix.go\ntermwidth_windows.go\n\n/Users/mac/hive/go_hive/go-hive/internal/host:\nhost_test.go\nhost.go\nmcp_allowlist_test.go\nmcp_allowlist.go\noverseer_inject_test.go\noverseer_test.go\nseams_test.go\nseams.go\n\n/Users/mac/hive/go_hive/go-hive/internal/streamtoken:\nclient_test.go\nclient.go\nrefresher_test.go\nrefresher.go\ntoken_test.go\ntoken.go\n\n/Users/mac/hive/go_hive/go-hive/internal/visionfallback:\nvisionfallback_hotswap_test.go\nvisionfallback_test.go\nvisionfallback.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,107 @@
+{
+  "message": "Created 7 task(s): #15-#21. Mark #15 in_progress before starting it.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task_ids": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "tasks": [
+    {
+      "active_form": "复核报告各节深度与包体量的比例",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795712115.176836,
+      "description": "",
+      "id": 15,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "复核报告现状，定位深度不足的大包（server/host/loader/credentials/agents/llm）",
+      "updated_at": 1795712115.176836
+    },
+    {
+      "active_form": "并行取数 server 42 个路由文件",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795712115.176836,
+      "description": "",
+      "id": 16,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "并行取数：server 路由表、SSE、Session 状态机",
+      "updated_at": 1795712115.176836
+    },
+    {
+      "active_form": "并行取数 host 执行边界",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795712115.176836,
+      "description": "",
+      "id": 17,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "并行取数：host 的 stream_runtime/event_bus/colony_runtime 细节",
+      "updated_at": 1795712115.176836
+    },
+    {
+      "active_form": "并行取数 loader 与 credentials",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795712115.176836,
+      "description": "",
+      "id": 18,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "并行取数：loader 的 tool_registry/agent_loader 与 credentials 的 25 文件分层",
+      "updated_at": 1795712115.176836
+    },
+    {
+      "active_form": "并行取数 agents 与 llm",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795712115.176836,
+      "description": "",
+      "id": 19,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "并行取数：agents 的 soul/reflection/recall/prompt 装配 与 llm 的 litellm 重试/密钥池",
+      "updated_at": 1795712115.176836
+    },
+    {
+      "active_form": "扩写报告章节",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795712115.176836,
+      "description": "",
+      "id": 20,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "把新取到的事实写入报告，六个大包各加厚到与体量相称（≥2000 字）",
+      "updated_at": 1795712115.176836
+    },
+    {
+      "active_form": "校验并交付",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795712115.176836,
+      "description": "",
+      "id": 21,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "校验：逐节字数、行号引用可回溯、repo 未被污染，然后 attach 报告",
+      "updated_at": 1795712115.176836
+    }
+  ]
+}

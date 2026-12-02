@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 19823,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "9:## 0 总纲\n98:## 1 `framework/utils`（179 行 / 5 文件）\n161:## 2 `framework/trackerdb`（151 行 / 2 文件）\n232:## 3 `framework/tracker`（1,368 行 / 6 文件）\n362:## 4 `framework/agent_loop`（17,690 行 / 32 文件）\n547:## 5 `framework/observability`（432 行 / 2 文件）\n588:## 6 `framework/debugger`（98 行 / 2 文件）\n600:## 7 `framework/schemas`（1,281 行 / 4 文件）\n620:## 8 `framework/global_db`（902 行 / 4 文件）\n674:## 9 `framework/pipeline`（787 行 / 3 文件）\n704:## 10 `framework/maintenance`（1,834 行 / 4 文件）\n794:## 11 `framework/testing`（1,677 行 / 8 文件）\n827:## 12 `framework/sentinel`（2,090 行 / 7 文件）\n--- total ---\n     889 hive_framework_pilot.md\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

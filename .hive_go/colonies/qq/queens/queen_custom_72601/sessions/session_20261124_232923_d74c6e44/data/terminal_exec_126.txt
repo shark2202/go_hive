@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42893,
+  "runtime_ms": 4,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== createSessionWithRuntime 内是否调 enableQueenTools ===\n24:513-\tif params.ColonyID != nil {\n25:514-\t\trecord.ColonyID = *params.ColonyID\n67:556-\tprovider, providerErr := queenAwareChatProvider(home, requestedModel, queenScope)\n68:557-\tif providerErr != nil {\n72:561-\t\tfmt.Fprintf(r.Stdout, \"Warning: chat runtime unavailable for %s: %v\\n\", sessionID, providerErr)\n77:566-\t\tonTurnStart := r.enableQueenTools(tools, manager, sessionID, record, home, liveMu, live, defaultModel)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

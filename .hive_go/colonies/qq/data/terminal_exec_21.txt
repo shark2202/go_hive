@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42063,
+  "runtime_ms": 24,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== colony queen session bootstrap ===\ninternal/cli/colony_pivot_lean.go:342:\t\t\"queen_session_id\":  colonySessionID,\ninternal/cli/colony_worker_definition.go:152:// and loader read back. queen_session_id is stamped later, once the session\ninternal/cli/colony_worker_definition.go:153:// opens (recordColonyQueenSessionID).\ninternal/cli/colony_worker_definition.go:188:// recordColonyQueenSessionID stamps the session id a forked colony resumes\ninternal/cli/colony_worker_definition.go:190:// metadata[\"queen_session_id\"] = colony_session_id). The loader's\ninternal/cli/colony_worker_definition.go:198:func recordColonyQueenSessionID(colonyPath, sessionID, queenName string) {\ninternal/cli/colony_worker_definition.go:208:\tif existing, present := meta[\"queen_session_id\"].(string); present && strings.TrimSpace(existing) != \"\" {\ninternal/cli/colony_worker_definition.go:211:\tmeta[\"queen_session_id\"] = sessionID\ninternal/cli/loader_colony_fork.go:192:\t// writes metadata[\"queen_session_id\"] = colony_session_id). The loader's\ninternal/cli/loader_colony_fork.go:197:\trecordColonyQueenSessionID(colonyPath, session.ID, queenName)\ninternal/cli/loader_preloaded_session.go:108:// (queen_session_id). When that session's directory still exists, the loader\ninternal/cli/loader_preloaded_session.go:149:\traw, _ := meta[\"queen_session_id\"].(string)\ninternal/cli/loader_preloaded_session.go:162:\tmeta[\"queen_session_id\"] = sessionID\ninternal/cli/loader.go:815:\t\t\"queen_session_id\":  queenSessionID,\ninternal/cli/loader.go:1265:\t\t\t\"queen_session_id\": mapStringDefault(meta, \"queen_session_id\", \"\"),\ninternal/cli/loader.go:1355:\tfmt.Fprintf(r.Stdout, \"Queen Session:    %s\\n\", pyStr(mapValueDefault(metadata, \"queen_session_id\", \"?\")))\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 74390,
+  "runtime_ms": 21,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/server/trigger_runtime.go:35:func injectTrigger(node QueenNode, event agentloop.TriggerEvent) error {\ninternal/server/trigger_runtime.go-36-\tif node == nil {\ninternal/server/trigger_runtime.go-37-\t\treturn errors.New(\"queen node not ready\")\ninternal/server/trigger_runtime.go-38-\t}\ninternal/server/trigger_runtime.go-39-\tinjector, ok := node.(TriggerInjector)\ninternal/server/trigger_runtime.go-40-\tif !ok {\ninternal/server/trigger_runtime.go-41-\t\treturn ErrTriggerInjectorUnsupported\ninternal/server/trigger_runtime.go-42-\t}\ninternal/server/trigger_runtime.go-43-\treturn injector.InjectTrigger(event)\ninternal/server/trigger_runtime.go-44-}\ninternal/server/trigger_runtime.go-45-\ninternal/server/trigger_runtime.go-46-func queenNode(session *Session) QueenNode {\ninternal/server/trigger_runtime.go-47-\tif session == nil || session.QueenExecutor == nil {\n=== agentloop 侧接收 ===\ninternal/agentloop/types.go:14:type TriggerEvent struct {\ninternal/agentloop/types.go:21:func NewTriggerEvent(triggerType, sourceID string) TriggerEvent {\ninternal/agentloop/types.go:22:\treturn TriggerEvent{\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

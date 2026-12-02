@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 86284,
+  "runtime_ms": 407,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python output_keys 赋值点 ===\ncore/framework/llm/mock.py:44:    def _extract_output_keys(self, system: str) -> list[str]:\ncore/framework/llm/mock.py:49:        - \"output_keys: [key1, key2]\"\ncore/framework/llm/mock.py:61:        # Pattern 1: output_keys: [key1, key2]\ncore/framework/llm/mock.py:62:        match = re.search(r\"output_keys:\\s*\\[(.*?)\\]\", system, re.IGNORECASE)\ncore/framework/llm/mock.py:102:            keys = self._extract_output_keys(system)\ncore/framework/host/worker.py:707:                        \"output_keys\": (list(agent_result.output.keys()) if agent_result.output else []),\ncore/framework/agents/queen/nodes/__init__.py:770:    output_keys=[],  # Queen should never have this\ncore/framework/agents/queen/nodes/__init__.py:771:    nullable_output_keys=[],  # Queen should never have this\ncore/framework/server/queen_orchestrator.py:1613:            # output_keys are produced). A chat/paint persona never \"completes a\ncore/framework/schemas/agent_config.py:70:    output_keys: list[str] = Field(default_factory=list)\ncore/framework/schemas/agent_config.py:71:    nullable_output_keys: list[str] = Field(default_factory=list)\ncore/framework/agent_loop/conversation.py:493:        output_keys: list[str] | None = None,\ncore/framework/agent_loop/conversation.py:526:        self._output_keys = output_keys\ncore/framework/agent_loop/conversation.py:1309:        if not self._output_keys:\ncore/framework/agent_loop/conversation.py:1313:        remaining_keys = set(self._output_keys)\ncore/framework/agent_loop/conversation.py:1585:        if self._output_keys:\ncore/framework/agent_loop/conversation.py:1674:        if self._output_keys:\ncore/framework/agent_loop/conversation.py:1675:            lines.append(f\"output_keys: {', '.join(self._output_keys)}\")\ncore/framework/agent_loop/conversation.py:1750:            \"output_keys\": self._output_keys,\ncore/framework/agent_loop/conversation.py:1794:            output_keys=meta.get(\"output_keys\"),\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

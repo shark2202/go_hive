@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 49236,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "go-hive-parity-audit.md\nhive-code-search-tooling.md\nhive-framework-layout-and-sizing.md\nhive-lsp-setup.md\nhive-orchestrator-node-types.md\nhive-ripgrep-resolution.md\nhive-sentinel-channels-and-auth.md\nhive-timegov-sampler.md\nhive-tool-surface-contracts.md\nhive-trigger-semantics.md\nhive-web-research-tool-availability.md\nhive-worker-sandbox-and-turn-budget.md\nlog.jsonl\nplan-hygiene-close-finished-goals.md\nqueen-workspace-hygiene.md\nuser-decision-rights.md\nuser-deep-dive-report-production.md\nuser-profile.md\nuser-recurring-monitor-design.md\nuser-wants-proactive-progress-reports.md\n---\n17:## `web_scrape` per-site behaviour (list pages)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

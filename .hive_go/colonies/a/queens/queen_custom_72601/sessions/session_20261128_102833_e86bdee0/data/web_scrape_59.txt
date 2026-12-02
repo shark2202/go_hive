@@ -1,0 +1,31 @@
+{
+  "description": "Search with Microsoft Bing and use the power of AI to find information, explore webpages, images, videos, maps, and more. A smart search engine for the forever curious.",
+  "final_url": "https://cn.bing.com/",
+  "headings": [
+    {
+      "level": 3,
+      "text": "捷克布拉格老城区与伏尔塔瓦河"
+    },
+    {
+      "level": 2,
+      "text": "跨越时光的桥梁"
+    }
+  ],
+  "page_type": "page",
+  "saved_to": "/Users/mac/hive/go_hive/.hive_go/tool-artifacts/web_scrape_1795834626183_cn.bing.com.txt",
+  "structured_data": {
+    "open_graph": {
+      "description": "从莱特纳公园望去，秋色中的布拉格沿捷克伏尔塔瓦河两岸铺展。照片中，河水穿过历史悠久的老城区和小城区，",
+      "image": "https://www.bing.com/th?id=OHR.VltavaPrague_ZH-CN9898139716_tmb.jpg&rf=",
+      "image:height": "768",
+      "image:width": "1366",
+      "site_name": "Search - Microsoft Bing",
+      "title": "跨越时光的桥梁",
+      "type": "website",
+      "url": "https://www.bing.com/?form=HPFBBK&ssd=20261127_1600&mkt=zh-CN"
+    }
+  },
+  "title": "Search - Microsoft Bing",
+  "total_length": 922,
+  "url": "https://www.bing.com/news/search?q=AI+agent&qft=interval%3d%227%22"
+}

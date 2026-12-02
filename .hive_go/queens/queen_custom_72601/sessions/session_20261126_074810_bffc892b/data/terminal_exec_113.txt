@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 14226,
+  "runtime_ms": 3093,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== internal/toolgolden (469 行) ===\n./internal/tools/integrations/tool_output_golden_test.go\n./internal/tools/builtin/tool_output_golden_test.go\n./internal/tools/builtin/terminal_exec_golden_test.go\n\n=== internal/quality (1067 行) ===\n\n=== internal/envcontract (405 行) ===\n\n=== internal/astgrep (3267 行) ===\n./internal/tools/builtin/ast_grep.go\n\n=== internal/charts (2204 行) ===\n./internal/cli/session_tools_charts.go\n./internal/cli/session_tools_charts_test.go\n\n=== internal/lsp (8408 行) ===\n./internal/tools/builtin/lsp_test.go\n./internal/tools/builtin/lsp.go\n\n=== internal/streamtoken (1306 行) ===\n./internal/server/streamtoken.go\n\n=== internal/sessionreport (742 行) ===\n./internal/server/routes_session_report.go\n\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

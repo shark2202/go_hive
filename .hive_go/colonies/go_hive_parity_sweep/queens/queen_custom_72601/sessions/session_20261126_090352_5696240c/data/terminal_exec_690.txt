@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 74049,
+  "runtime_ms": 11,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/agentloop/active_workers_reminder.go:15:// on every user turn while a batch is still draining. Stateless: the presence\ninternal/agentloop/escalate.go:254:// It reports true when input arrived (the queen's guidance drains into the\ninternal/agentloop/escalate.go:277:// queued and drains into the conversation on the next boundary).\ninternal/agentloop/worker_stall.go:312:\t// Guidance arrived: drain it into the conversation and reset the streak —\ninternal/agentloop/reminder_hub.go:408:// PendingReminders returns a copy of the parked queue without draining it.\ninternal/server/chat_park.go:161:// construction: upstream's guard only fires when the first iteration drained\ninternal/agentloop/types.go:257:// the context readouts upstream publishes while a tool batch drains: one\ninternal/server/chat_runtime.go:112:\t// the first iteration drained no user injection. False keeps the guard on.\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

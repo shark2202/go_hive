@@ -1,0 +1,16 @@
+{
+  "log_db": "/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/colony.db",
+  "note": "This build runs a playbook inside the tool call, so `running` only ever holds a run started by another turn of this session that has not returned yet. Finished runs come from colony.db.",
+  "running": [
+    {
+      "elapsed_seconds": 23,
+      "playbook_name": "parity-sweep-v1",
+      "run_id": "pb_a9ad958bcbdb",
+      "started_at": "2026-11-26T09:10:31+08:00",
+      "status": "running"
+    }
+  ],
+  "running_count": 1,
+  "runs": [],
+  "status": "ok"
+}

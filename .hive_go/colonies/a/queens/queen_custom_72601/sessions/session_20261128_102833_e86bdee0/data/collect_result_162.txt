@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 47973,
+  "runtime_ms": 5596,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "ITHOME patterns: [[\"https://www.ithome.com/#/#/#.htm\",83],[\"https://www.ithome.com/tags/AI/\",20],[\"https://www.zuihuimai.com/\",6],[\"https://yaozhi.ruanmei.com/\",5],[\"https://mofang.ruanmei.com/\",5],[\"https://www.ithome.com/tags/%e#%be%ae%e#%bd%af/\",5],[\"https://win#.ithome.com/\",4],[\"https://www.ithome.com/\",3],[\"https://www.ruanmei.com/\",3],[\"https://m.ruanmei.com/\",3],[\"https://www.ithome.com/iosfirmware\",3],[\"https://www.ithome.com/zt/xijiayi\",3]]\nSIMON: [\n {\n  \"tag\": \"SPAN\",\n  \"t\": \"Entries\",\n  \"h\": \"https://simonwillison.net/entries/\"\n },\n {\n  \"tag\": \"SPAN\",\n  \"t\": \"Links\",\n  \"h\": \"https://simonwillison.net/blogmarks/\"\n },\n {\n  \"tag\": \"SPAN\",\n  \"t\": \"Quotes\",\n  \"h\": \"https://simonwillison.net/quotations/\"\n },\n {\n  \"tag\": \"SPAN\",\n  \"t\": \"Notes\",\n  \"h\": \"https://simonwillison.net/notes/\"\n },\n {\n  \"tag\": \"SPAN\",\n  \"t\": \"Guides\",\n  \"h\": \"https://simonwillison.net/guides/\"\n },\n {\n  \"tag\": \"SPAN\",\n  \"t\": \"Elsewhere\",\n  \"h\": \"https://simonwillison.net/elsewhere/\"\n },\n {\n  \"tag\": \"H3\",\n  \"t\": \"Three LLM inflection points in twelve months\",\n  \"h\": \"https://simonwillison.net/2026/Nov/24/llm-inflection-points/\"\n },\n {\n  \"tag\": \"H3\",\n  \"t\": \"Ladybird’s first alpha release\",\n  \"h\": \"https://simonwillison.net/2026/Nov/23/ladybird/\"\n },\n {\n  \"tag\": \"H3\",\n  \"t\": \"Running the full server-side Datasette Python app in the browser with service wo\",\n  \"h\": \"https://simonwillison.net/2026/Nov/17/datasette-lite/\"\n }\n]\n\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

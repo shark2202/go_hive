@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 81758,
+  "runtime_ms": 13,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "9:   channel routing). Escalation is *on by default* via the built-in Hive Inbox\n10:   channel (no token needed — it rides the account's cloud JWT). A colony with\n11:   no config resolves to ``channel=\"hive\"`` + ``sentinel_enabled=True``; an\n39:# The built-in always-connected channel a colony uses unless switched to\n84:    ``sentinel_enabled`` is on by default (the built-in Hive Inbox channel is\n86:    can actually be delivered additionally depends on a configured channel token\n94:    channel: str | None = DEFAULT_CHANNEL  # \"hive\" | \"telegram\" | \"slack\"\n129:    # channel field resolves to the built-in channel rather than None.\n132:        channel=raw.get(\"channel\") or DEFAULT_CHANNEL,\n144:    channel: str | None,\n170:    data[\"channel\"] = channel\n182:    \"\"\"Persist the channel thread anchor (parent message id/ts) for a colony.\n185:    enable/channel/allowlist settings survive a thread-pointer update.\n217:    channel: str\n232:            \"channel\": self.channel,\n249:            channel=data.get(\"channel\", \"\"),\n=== dataclass config ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

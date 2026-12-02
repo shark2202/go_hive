@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 71592,
+  "runtime_ms": 62,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== PY observability ===\n     409 core/framework/observability/logging.py\n      23 core/framework/observability/__init__.py\n     432 total\n\n=== 全部公开符号 ===\n--- __init__.py\n--- logging.py\n  def strip_ansi_codes\n  class StructuredFormatter\n  class HumanReadableFormatter\n  class RecentLogs\n  def configure_logging\n  def _disable_third_party_colors\n  def set_trace_context\n  def get_trace_context\n  def clear_trace_context\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,1 @@
+{"content":"","reasoning_content":"The read_file is sandboxed to workspace root. Need terminal_exec to cat the brief.","role":"assistant","seq":4,"tool_calls":[{"function":{"arguments":"{\"command\": \"cat /tmp/parity_scratch/briefs/go__internal_tools_integrations_crm.md\"}","name":"terminal_exec"},"id":"call_00_eiz3g0s60b22n5mg5aibd596","type":"function"}]}

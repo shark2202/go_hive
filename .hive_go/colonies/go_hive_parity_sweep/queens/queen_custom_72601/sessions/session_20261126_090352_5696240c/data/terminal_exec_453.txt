@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 78811,
+  "runtime_ms": 11,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== credentials Go ===\nadapter.go\naden_client.go\naden_presync.go\naden_sync.go\nagent_nodes.go\nagent_validation.go\nbootstrap.go\ncatalog.go\nenvsync.go\nfernet.go\nhealth_check.go\nkeys.go\nlocal.go\nlog.go\nmodels.go\noauth_refresh.go\noauth2_hubspot.go\noauth2_lifecycle.go\noauth2_provider.go\noauth2_zoho.go\noauth2.go\nprovider_keys.go\nprovider_map.go\nprovider.go\nresolve.go\nshell.go\nspecs_api.go\nspecs_catalog.go\nspecs_gen.go\nspecs_unmerged_gen.go\nstorage.go\nstore.go\ntemplate.go\ntool_provider_map_gen.go\n\n=== credentials symbols ===\ninternal/credentials/validate_agent_credentials_test.go:4:// compute_unavailable_tools / CredentialValidationResult\ninternal/credentials/validate_agent_credentials_test.go:52:func rowsByName(result AgentCredentialValidationResult) map[string]AgentCredentialStatus {\ninternal/credentials/validate_agent_credentials_test.go:83:\tif !github.Available || github.Valid != nil || github.ValidationMessage != nil {\ninternal/credentials/validate_agent_credentials_test.go:195:\tif status.ValidationMessage == nil || *status.ValidationMessage != \"GitHub token is invalid or expired\" {\ninternal/credentials/validate_agent_credentials_test.go:196:\t\tt.Fatalf(\"message = %#v\", status.ValidationMessage)\ninternal/credentials/aden_presync_test.go:212:\trun := func(t *testing.T) AgentCredentialValidationResult {\ninternal/credentials/oauth2_provider_test.go:748:\tzoho := NewZohoOAuth2Provider(\"client-1\", \"secret-1\", ZohoOAuth2Options{})\ninternal/credentials/oauth2_provider_test.go:749:\tsubclassStore := NewCredentialStore(WithStorage(NewInMemoryStorage(nil)), WithProviders(hubSpot, zoho))\ninternal/credentials/oauth2_provider_test.go:750:\tif got := subclassStore.GetProvider(\"hubspot_oauth2\"); got != hubSpot {\ninternal/credentials/oauth2_provider_test.go:751:\t\tt.Fatalf(\"hubspot provider = %v\", got)\ninternal/credentials/oauth2_provider_test.go:753:\tif got := subclassStore.GetProvider(\"zoho_crm_oauth2\"); got != zoho {\ninternal/credentials/oauth2_provider_test.go:754:\t\tt.Fatalf(\"zoho provider = %v\", got)\ninternal/credentials/agent_validation.go:41:\tValidationMessage     *string\ninternal/credentials/agent_validation.go:49:// AgentCredentialValidationResult is the result of validating every credential\ninternal/credentials/agent_validation.go:51:// Parity: core/framework/credentials/validation.py::CredentialValidationResult\ninternal/credentials/agent_validation.go:52:type AgentCredentialValidationResult struct {\ninternal/credentials/agent_validation.go:129:func ValidateAgentCredentials(nodes []AgentNode, store AgentCredentialStore, opts ValidateAgentCredentialsOptions) (AgentCredentialValidationResult, error) {\ninternal/credentials/agent_validation.go:130:\tresult := AgentCredentialValidationResult{Credentials: []AgentCredentialStatus{}}\ninternal/credentials/agent_validation.go:305:\t\tstatus.ValidationMessage = &message\ninternal/credentials/agent_validation.go:386:// Parity: core/framework/credentials/validation.py::CredentialValidationResult.failed\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

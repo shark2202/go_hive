@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 17007,
+  "runtime_ms": 39,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== SafetyContext 构造 ===\n296:class SafetyContext:\n297-    \"\"\"Everything needed to decide whether a session dir is touchable.\"\"\"\n298-\n299-    protected_session_ids: frozenset[str]\n300-    live_session_dirs: frozenset[str]\n301-    grace_seconds: float\n302-    now: float = field(default_factory=time.time)\n303-    # CLI-offline runs cannot see in-process state; when a local server is\n304-    # detected the CLI refuses tiers 2/3 outright instead of guessing.\n305-    offline: bool = False\n306-    # Optional callable returning a fresh (protected_ids, live_dirs)\n307-    # snapshot; used to re-check right before destructive tier-3 steps so\n308-    # a session resumed mid-run (after the initial snapshot) is seen.\n309-    refresher: Callable[[], tuple[frozenset[str], frozenset[str]]] | None = None\n310-\n311-    def refresh(self) -> None:\n312-        if self.refresher is None:\n313-            return\n314-        try:\n315-            protected, live_dirs = self.refresher()\n316-        except Exception:\n317-            logger.warning(\"janitor: protected-set refresh failed; keeping stale snapshot\", exc_info=True)\n318-            return\n319-        self.protected_session_ids = protected\n320-        self.live_session_dirs = live_dirs\n321-\n322-    @classmethod\n323-    def from_manager(cls, manager: SessionManager, cfg) -> SafetyContext:\n324-        \"\"\"Snapshot live sessions + in-flight workers from the running server.\n325-\n326-        Must be called on the event loop thread (plain dict reads; the\n327-        registry is only mutated from that same loop).\n328-        \"\"\"\n329-        protected: set[str] = set()\n330-        live_dirs: set[str] = set()\n331-        for session in manager.list_sessions():\n332-            protected.add(session.id)\n333-            queen_dir = getattr(session, \"queen_dir\", None)\n334-            if queen_dir:\n335-                live_dirs.add(str(queen_dir))\n336-                protected.add(Path(queen_dir).name)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

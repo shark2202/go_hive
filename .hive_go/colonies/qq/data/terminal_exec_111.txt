@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 3907,
+  "runtime_ms": 464,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== tracker_upsert registration ===\n./internal/tracker/tools.go:1011:\t\t\tName:        \"tracker_upsert\",\n./internal/cli/colony_pivot_lean.go:537:\t\"tracker_upsert\":   {},\n./internal/cli/colony_pivot_lean.go:578:\t\"tracker_upsert\",\n./internal/agentloop/colony_parallel_nudge.go:25:var trackerWriteTools = map[string]bool{\"tracker_upsert\": true, \"tracker_sql\": true}\n./internal/agentloop/loop.go:62:\t\"tracker_upsert\":   {},\n\n=== tracker_sql ===\n./internal/tracker/tools.go:687:\t\"tracker_sql\":               true,\n./internal/tracker/tools.go:952:\t\t\tName:        \"tracker_sql\",\n./internal/cli/colony_pivot_lean.go:576:\t\"tracker_sql\",\n./internal/agentloop/colony_parallel_nudge.go:25:var trackerWriteTools = map[string]bool{\"tracker_upsert\": true, \"tracker_sql\": true}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

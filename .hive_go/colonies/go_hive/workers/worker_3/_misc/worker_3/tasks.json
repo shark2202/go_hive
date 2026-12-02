@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "审计 U04_tools_core：Go 工具注册与调度核心对 Python core/framework/tools 的一致性",
+    "created_at": 1795508917.198397,
+    "schema_version": 1
+  },
+  "highwatermark": 10,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "Locate generation script and reference-version source",
+      "description": "grep scripts/ and docs/ for tool-definitions.json generator (freeze_tool_contract.py?), read collection logic, confirm where reference version comes from.",
+      "active_form": "Locating generation script and reference version source",
+      "owner": "worker_3",
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795508917.198397,
+      "updated_at": 1795508971.8106492
+    },
+    {
+      "id": 2,
+      "subject": "Re-capture tool definitions snapshot to /tmp",
+      "description": "Run generator against current Python /Users/mac/hive/core, output to /tmp/tool-definitions-new.json. Do not overwrite contracts/.",
+      "active_form": "Re-capturing tool definitions snapshot to /tmp",
+      "owner": "worker_3",
+      "status": "in_progress",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795508917.198397,
+      "updated_at": 1795508975.007231
+    },
+    {
+      "id": 3,
+      "subject": "Diff new snapshot vs contracts/tool-definitions.json",
+      "description": "Per-tool diff: added/removed/description-changed/schema-changed. Split into Go-breaking vs cosmetic.",
+      "active_form": "Diffing new snapshot vs existing contract",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795508917.198397,
+      "updated_at": 1795508917.198397
+    },
+    {
+      "id": 4,
+      "subject": "Cross-check new snapshot vs Go tool registry",
+      "description": "Compare new/changed tools against go-hive/internal/tools registry; count how many Go has not caught up with.",
+      "active_form": "Cross-checking new snapshot vs Go tool registry",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795508917.198397,
+      "updated_at": 1795508917.198397
+    },
+    {
+      "id": 5,
+      "subject": "Write drift measurement report",
+      "description": "Report generation script path + version source, diff stats, Go-breaking list item by item, Go files to touch (paths only), blockers if capture failed.",
+      "active_form": "Writing drift measurement report",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795508917.198397,
+      "updated_at": 1795508917.198397
+    },
+    {
+      "id": 6,
+      "subject": "读 contracts 已有产物与 Go 工具目录骨架",
+      "description": "tool-definitions.json / tool-capture-meta.json / ls internal/tools",
+      "active_form": "读契约与骨架",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795511138.6764622,
+      "updated_at": 1795511138.6764622
+    },
+    {
+      "id": 7,
+      "subject": "A. 死码清扫：internal/tools + synthetic_tools.go 反向 import grep",
+      "description": "列出零生产调用方的工具构造函数",
+      "active_form": "做死码清扫",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795511138.6764622,
+      "updated_at": 1795511138.6764622
+    },
+    {
+      "id": 8,
+      "subject": "B. 注册面核对：Go 注册表 vs Python 注册路径",
+      "description": "确认 149 并集口径",
+      "active_form": "核对注册面",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795511138.6764622,
+      "updated_at": 1795511138.6764622
+    },
+    {
+      "id": 9,
+      "subject": "C. 降级三件的用户可见后果 + BuildCollectResultTool 接线判断",
+      "description": "collect_result/credentials/suggest_colony",
+      "active_form": "分析降级后果",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795511138.6764622,
+      "updated_at": 1795511138.6764622
+    },
+    {
+      "id": 10,
+      "subject": "落库 analysis_units (unit=U04_tools_core)",
+      "description": "tracker_upsert 最终裁决",
+      "active_form": "落库",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795511138.6764622,
+      "updated_at": 1795511138.6764622
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 82461,
+  "runtime_ms": 36,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 谁 import framework.runtime ===\n\n=== utils 各文件职责 ===\nimport os\nimport tempfile\nfrom contextlib import contextmanager\nfrom pathlib import Path\n\n\n@contextmanager\ndef atomic_write(path: Path, mode: str = \"w\", encoding: str = \"utf-8\"):\n    \"\"\"tempfile + os.replace so readers never observe a half-written file.\n\n    The temp name comes from ``tempfile.mkstemp`` — UNIQUE per writer. The\n    previous fixed ``<name>.tmp`` scheme made concurrent writers of the same\n---\n\"\"\"Tracked ``asyncio.create_task`` — prevents silent task loss.\n\nBare ``asyncio.create_task(...)`` has two well-known failure modes:\n\n1. **Garbage collection.** The event loop only holds a *weak* reference\n   to the task, so if the caller doesn't hold a strong reference the\n   task can be collected mid-flight and silently cancelled.\n2. **Swallowed exceptions.** If a fire-and-forget task raises, the\n   exception is stored on the Task object and only surfaces when the\n   task is awaited or garbage-collected. If nothing ever awaits it,\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

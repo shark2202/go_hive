@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 16937,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 清理目标遍历入口 ===\nmaintenance/janitor.py:320:            # Dedupe by resolved path: in layouts where QUEENS_DIR is the\nmaintenance/retention.py:75:        \"queens\",\nmaintenance/retention.py:76:        \"colonies\",\nmaintenance/retention.py:563:    colonies_dir = config.COLONIES_DIR\nmaintenance/retention.py:742:    queens_dir = config.QUEENS_DIR\nmaintenance/retention.py:745:    colonies_dir = config.COLONIES_DIR\nmaintenance/retention.py:1091:    \"queens\" reads from HIVE_HOME/agents/queens/<owner>/sessions/<sid>,\nmaintenance/retention.py:1092:    scope \"colonies\" from HIVE_HOME/colonies/<owner>/sessions/<sid>.\nmaintenance/retention.py:1104:        if scope == \"queens\":\nmaintenance/retention.py:1105:            source = config.HIVE_HOME / \"agents\" / \"queens\" / owner / \"sessions\" / session / \"events.jsonl\"\nmaintenance/retention.py:1106:        elif scope == \"colonies\":\nmaintenance/retention.py:1107:            source = config.HIVE_HOME / \"colonies\" / owner / \"sessions\" / session / \"events.jsonl\"\nmaintenance/retention.py:1148:    legacy_queens = config.HIVE_HOME / \"agents\" / \"queens\"\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

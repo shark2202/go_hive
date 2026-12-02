@@ -1,0 +1,14 @@
+{
+  "triggers": [
+    {
+      "description": "",
+      "enabled": true,
+      "id": "ai_agent_news_watch",
+      "task": "AI Agent 资讯巡检（每 10 分钟）。只做这两步：第一步，执行 `cd /Users/mac/hive/go_hive/.hive_go/colonies/a/queens/queen_custom_72601/ai-agent-watch && python3 collect.py`；抓取和去重都在这个脚本里完成，你不要自己上网搜索、不要开浏览器、不要调用 web_scrape。第二步，读同目录的 new_items.json。如果 count 为 0，本轮直接结束，不要产出任何消息。如果 count 大于 0，按来源分组的顺序用中文列出新增条目，每条一行，格式是「标题 — 链接」，最多列 15 条，超出部分只报一句剩余数量；不要复述正文，不要写分析和评论。如果 errors 字段非空，末尾单独一行写「抓取失败：源名列表」。",
+      "trigger_config": {
+        "cron": "*/10 * * * *"
+      },
+      "trigger_type": "timer"
+    }
+  ]
+}

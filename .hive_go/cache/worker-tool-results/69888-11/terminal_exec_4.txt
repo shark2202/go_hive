@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 90494,
+  "runtime_ms": 33,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "args_hidden_test.go\nargs.go\nbrowser_cli_artifacts.go\nbrowser_cli_client.go\nbrowser_cli_commands.go\nbrowser_cli_ensure_test.go\nbrowser_cli_ensure.go\nbrowser_cli_test.go\nbrowser_cli.go\nbrowser_control_test.go\nbrowser_control.go\nbrowser_supervisor_test.go\nbrowser_supervisor_unix.go\nbrowser_supervisor_windows.go\nbrowser_supervisor.go\nbrowser_tool_surface_test.go\nbrowser_tools_gate_test.go\nbrowser_viewport_scale_test.go\ncli_test.go\ncli.go\ncolony_fork_loop_inheritance_test.go\ncolony_fork_seed_test.go\ncolony_fork_seed.go\ncolony_fork_worker_surface_test.go\ncolony_pivot_accept_test.go\ncolony_pivot_lean.go\ncolony_worker_definition.go\ncrash_test.go\ncrash.go\ncred_env_test.go\ncred_log_test.go\ncred_oauth2_boundary_test.go\ncred_test.go\ncred.go\ndebugger_test.go\ndebugger.go\nenv_verbatim_test.go\nglobaldb_test.go\nglobaldb.go\nhelp_layout_test.go\ninstall_references_test.go\njanitor_test.go\njanitor.go\nllm_real_crosscheck_e2e_test.go\nloader_background_services.go\nloader_channels.go\nloader_colony_fork.go\nloader_colony_host.go\nloader_colony_lifecycle_test.go\nloader_colony_spec_test.go\nloader_colony_worker_identity_test.go\nloader_gate_snapshot.go\nloader_host_test.go\nloader_model_slots_test.go\nloader_model_slots.go\nloader_phase_persist_test.go\nloader_phase_tool_surface_test.go\nloader_preloaded_chat_test.go\nloader_preloaded_resume_test.go\nloader_preloaded_session.go\nloader_preloaded_skills_test.go\nloader_queen_mail.go\nloader_reminders_test.go\nloader_reminders.go\nloader_serve_setup.go\nloader_session_colony_bootstrap_test.go\nloader_session_colony_bootstrap.go\nloader_session_layout_test.go\nloader_session_queen_test.go\nloader_session_queen.go\nloader_session_resume_test.go\nloader_session_resume.go\nloader_session_runtime.go\nloader_session_start_events_test.go\nloader_session_turns.go\nloader_soul_daily_test.go\nloader_soul_daily.go\nloader_soul_model.go\nloader_soul_probe_test.go\nloader_soul_probe.go\n---FILE COUNT---\n     152\n---LINES---\n   40382\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

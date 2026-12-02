@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #7 updated. Fields changed: status. Next pending: #8 — \"复核 Python 侧 24 个包的五档判定\". Mark it in_progress before starting.",
+  "session_id": "session_20261126_090352_5696240c",
+  "success": true,
+  "task": {
+    "active_form": "正在登记单元并启动并行 playbook",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795655437.4607732,
+    "description": "analysis_units 已有 24 py + 82 go 单元，登记 write_columns 后由 parity-sweep-v1 收敛",
+    "id": 7,
+    "metadata": {},
+    "owner": "queen",
+    "status": "completed",
+    "subject": "把 106 个审计单元登记进 colony tracker 并跑并行 playbook",
+    "updated_at": 1795656086.961706
+  },
+  "task_id": 7
+}

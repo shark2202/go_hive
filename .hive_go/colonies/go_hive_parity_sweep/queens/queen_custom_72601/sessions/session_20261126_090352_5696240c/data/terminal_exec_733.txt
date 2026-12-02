@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 77064,
+  "runtime_ms": 16,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 抽查证据里的 file:line 是否真指到东西 ===\nfunc createQueenProfile(queensDir, name, title, persona, queenID string) (map[string]any, int, string) {\nfunc (r *Runner) cmdServe(args *parsedArgs) int {\ntype TaskStatus string\n\t// node_tool_doom_loop at the threshold that also raises the escalation, so\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

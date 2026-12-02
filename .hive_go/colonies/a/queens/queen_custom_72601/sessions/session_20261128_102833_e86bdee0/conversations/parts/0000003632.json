@@ -1,0 +1,1 @@
+{"content":"","reasoning_content":"Let me make the tool call.","role":"assistant","seq":3632,"tool_calls":[{"function":{"arguments":"{\"handle\": \"bg_977\"}","name":"collect_result"},"id":"call_b5b4b854da8e45bcbf134069","type":"function"}]}

@@ -1,0 +1,121 @@
+{"attached":[{"bytes":52720,"filename":"hive_framework_pilot.md","hive_attachment_url":"hive-attachment://data/attachments/hive_framework_pilot.md","kind":"text","mime":"text/markdown","path":"/Users/mac/hive/go_hive/.hive_go/queens/queen_custom_72601/sessions/session_20261127_002048_2f2faf2a/hive_framework_pilot.md","resolved":"/Users/mac/hive/go_hive/.hive_go/queens/queen_custom_72601/sessions/session_20261127_002048_2f2faf2a/data/attachments/hive_framework_pilot.md"}],"errors":[]}
+[attached hive_framework_pilot.md (text/markdown)]
+
+# Hive 源码调研报告 · 阶段一（Pilot）
+
+调研对象：`/Users/mac/hive/core/framework`
+调研口径：逐包读源码，产出「职责与源码结构 / 核心概念与对象 / 特性 / 生命周期 / 状态机 / 并发模型 / 异常与降级路径」，附 `file:line` 证据。
+本阶段交付：总纲 + 3 个包（`utils`、`trackerdb`、`tracker`）+ 1 个核心包（`agent_loop`）。剩余 19 个包等你验过深度后再决定执行方式。
+
+---
+
+## 0 总纲
+
+### 0.1 调研对象与边界
+
+`core/framework` 下共有 24 个目录带 `__init__.py` 之外的结构，其中：
+
+- **23 个包有 Python 源码**，合计 **134,079 行**；
+- **1 个包 `runtime/` 只有 `tests/`，源码为 0 行**，`find runtime -name '*.py'` 返回空。它是一个纯测试占位包（详见 0.4 的风险项）；
+- 根级模块 6 个（`config.py`、`cli.py`、`__init__.py` 等）合计 **2,110 行**。
+
+合计实际读到的 Python 源码 **136,189 行**。`core/frontend`（React/TS）、`core/hive`（公开门面包）、`pi_hive`、`tools`、`contracts` 均不在本次范围内。
+
+### 0.2 包的规模全景（按行数降序）
+
+| 包 | 文件 | 测试文件 | 行数 | 占比 |
+|---|---|---|---|---|
+| server | 193 | 30 | 34,672 | 25.9% |
+| agent_loop | 32 | 1 | 17,690 | 13.2% |
+| host | 76 | 11 | 13,272 | 9.9% |
+| credentials | 40 | 2 | 9,473 | 7.1% |
+| loader | 76 | 8 | 8,878 | 6.6% |
+| agents | 47 | 2 | 7,230 | 5.4% |
+| tools | 52 | 13 | 7,213 | 5.4% |
+| llm | 20 | 0 | 6,146 | 4.6% |
+| orchestrator | 4 | 0 | 5,751 | 4.3% |
+| tasks | 7 | 6 | 5,672 | 4.2% |
+| skills | 12 | 1 | 5,004 | 3.7% |
+| sentinel | 5 | 0 | 2,090 | 1.6% |
+| storage | 9 | 6 | 2,279 | 1.7% |
+| maintenance | 9 | 0 | 1,834 | 1.4% |
+| testing | 8 | 3 | 1,677 | 1.3% |
+| tracker | 6 | 0 | 1,368 | 1.0% |
+| schemas | 4 | 0 | 1,281 | 1.0% |
+| global_db | 4 | 0 | 902 | 0.7% |
+| pipeline | 3 | 0 | 787 | 0.6% |
+| observability | 2 | 1 | 432 | 0.3% |
+| utils | 5 | 0 | 179 | 0.1% |
+| trackerdb | 2 | 0 | 151 | 0.1% |
+| debugger | 2 | 0 | 98 | 0.1% |
+| runtime | 0 | — | 0 | 0% |
+
+前 5 个包（server、agent_loop、host、credentials、loader）占了 **62.7%** 的代码量。
+
+### 0.3 分层视图
+
+按职责可以把 23 个包归成五层。这个分层是后续逐包调研的叙述骨架：
+
+1. **执行引擎核**：`agent_loop`（17.7k，LLM↔工具主循环）、`llm`（6.1k，模型客户端与流式解析）、`tools`（7.2k，工具注册与执行）
+2. **编排与调度**：`host`（13.3k，运行时宿主、会话装配）、`agents`（7.2k，角色与 worker 定义）、`orchestrator`（5.8k，多 agent 收敛）、`tasks`（5.7k，任务面板与依赖）、`sentinel`（2.1k，告警与介入）
+3. **对外接口**：`server`（34.7k，HTTP/SSE 路由）、`loader`（8.9k，启动装配与依赖注入）、根级 `cli.py`
+4. **状态与持久化**：`storage`（2.3k，并发安全的多后端存储）、`tracker`（1.4k，决策追踪）、`trackerdb`（0.15k，tracker CLI 错误分类）、`global_db`（0.9k）、`maintenance`（1.8k，清理与迁移）、`schemas`（1.3k，跨包 Pydantic 模型）、`skills`（5.0k，技能装载）
+5. **能力与外设**：`credentials`（9.5k，凭证与 OAuth）、`pipeline`（0.8k）、`observability`（0.4k，日志与 trace 上下文）、`testing`（1.7k）、`utils`（0.2k）、`debugger`（0.1k）
+
+依赖走向大致是自下而上：第 5 层被所有人用，第 4 层是横切的状态底座，第 1、2 层组合成一次 agent 运行，第 3 层把这一切包成进程与 HTTP 服务。
+
+### 0.4 规模与测试覆盖的分布观察（本次总纲最重要的发现）
+
+代码量和测试量严重脱节，而且不是随机分布，是系统性的：
+
+- `server` 34,672 行配 30 个测试文件，`tasks` 5,672 行配 6 个，`storage` 2,279 行配 6 个 —— 这些包的测试是跟得上的。
+- **`agent_loop` 17,690 行只有 1 个测试文件**，占全仓 13.2% 的核心执行引擎基本没有单测覆盖。
+- **`llm` 6,146 行 0 个测试文件、`orchestrator` 5,751 行 0 个、`sentinel` 2,090 行 0 个、`maintenance` 1,834 行 0 个、`tracker` 1,368 行 0 个**。
+- `runtime/` 整个包没有源码，`tests/` 里唯一的文件 `test_forced_cancel_dual_execution.py`（6,050 字节）**测的还不是自己**：它 import 的是 `framework.host.execution_manager`、`framework.host.event_bus`、`framework.orchestrator.*`，验证的是 `ExecutionStream` 的强制取消重叠行为。所以这是一个**名不副实的幽灵包**——目录名叫 runtime，内容是 host/orchestrator 的回归测试。后续清点包边界时应当处理掉。
+
+这意味着两层风险：**模型调用与流式解析（`llm`）零单测**，**主循环（`agent_loop`）近乎零单测**。这两块恰好是最容易出并发与边界 bug 的地方，目前只能靠集成测试和线上行为兜。后续逐包调研时，我会把每个包的实际测试覆盖（测了什么行为、没测什么）单列一节，而不是只数文件数。
+
+### 0.5 贯穿全仓的横切机制
+
+有几套机制是跨包共用的，先在这里点名，后面各包只讲自己那一份的实现：
+
+- **追踪上下文（trace context）**：`observability` 用 `ContextVar` 持有当前 trace，`tracker` 的 `DecisionTracker` 在构造时就 `import set_trace_context`，说明决策记录与日志流共用一条 trace 链。这是全仓唯一一处「隐式全局状态」，要注意协程隔离是否真的成立。
+- **并发安全写盘**：`utils.atomic_write` 提供「临时文件 + `os.replace`」的原子写，被 cursor、summary、reminder_state 一类状态文件共用。
+- **后台任务登记**：`utils.TaskRegistry` 是全仓所有 fire-and-forget `asyncio.create_task` 的统一入口。
+- **上下文预算**：`agent_loop.LoopConfig` 里的一套阈值（180k 窗口、8k 绝对 + 40% 比例的压缩缓冲、30k 工具结果外溢）实际上是全仓的「上下文经济」参数，`llm` 和 `tools` 都要服从。
+- **工具调用预算**：`tool_call_budget`（每 turn 重置）+ `tool_call_lifetime_budget`（整个 run 累计）+ 硬停倍数，三层嵌套。
+
+### 0.6 Pilot 选样理由与阅读约定
+
+原计划第一个 pilot 是 `runtime`，实测它是空包，所以换成「小包 + 中包 + 核心包」这组：
+
+- `utils`（179 行）和 `trackerdb`（151 行）—— 验「小包也不写空」的底线，这两包虽然小，但分别是全仓的原子写地基和 CLI 错误契约，值得单独成节。
+- `tracker`（1,368 行）—— 中等包，有完整的对象生命周期（run → decision → outcome → end），是「生命周期」这个栏目的标准样本。
+- `agent_loop`（17,690 行）—— 核心包，有真正的状态机、并发模型和多层降级，是判断深度够不够的关键样本。
+
+下文所有行号都是在 `/Users/mac/hive/core/framework` 下用 `rg -n` / `cat -n` 实测得到的，可以直接跳转核对。
+
+---
+## 1 `framework/utils`（179 行 / 5 文件）
+
+### 1.1 职责与源码结构
+
+全仓最底层的工具包，只做四件事，没有一行业务逻辑：
+
+| 文件 | 行数 | 内容 |
+|---|---|---|
+| `__init__.py` | 7 | 只做 re-export，`__all__ = ["atomic_write", "TaskRegistry", "humanize_slug"]` |
+| `task_registry.py` | 92 | `TaskRegistry`，受管的 `asyncio.create_task` |
+| `io.py` | 36 | `atomic_write`，原子写盘上下文管理器 |
+| `python_env.py` | 31 | `drop_launcher_pythonhome`，清理子进程继承的 `PYTHONHOME` |
+| `text.py` | 13 | `humanize_slug`，slug 转显示名 |
+
+注意 `python_env` 里的 `drop_launcher_pythonhome` 没有被 `__init__.py` 导出，是一个「有明确调用方但不在公开面」的隐藏工具。
+
+### 1.2 核心概念与对象
+
+**`TaskRegistry`（`utils/task_registry.py:29`）** 是本包唯一的类。它解决的是裸 `asyncio.create_task` 的两个经典缺陷，模块 docstring 第 3-11 行把这两点写得很清楚：事件循环只持弱引用，任务可能被 GC 中途回收；fire-and-forget 任务抛的异常会被存在 Task 上，没人 await 就永远不冒泡。
+
+对象的全部状态就是两个字�
+
+…[preview truncated at 8192 bytes — download the full file via the chip, or read it with a terminal tool]

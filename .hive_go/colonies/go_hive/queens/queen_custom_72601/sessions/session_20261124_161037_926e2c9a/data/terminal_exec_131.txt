@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23483,
+  "runtime_ms": 43,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== set_trigger impl ===\ninternal/agentloop/colony_dispatch.go:\t\t\"runs with n, or share protocol with workers via write_skill.\"\ninternal/playbook/rows.go:\t\"n\":       {},\ninternal/server/queen_lifecycle_triggers.go:// Trigger lifecycle tools: n / list_triggers / remove_trigger.\ninternal/server/queen_lifecycle_triggers.go:// Parity: framework/tools/queen_lifecycle_tools.py::n\ninternal/server/queen_lifecycle_triggers.go:// Parity: framework/tools/queen_lifecycle_tools.py::n\ninternal/server/queen_lifecycle_triggers.go:// Parity: framework/tools/queen_lifecycle_tools.py::n\ninternal/server/queen_lifecycle_triggers.go:// Parity: framework/tools/queen_lifecycle_tools.py::n\ninternal/server/queen_lifecycle_tools.go:\tQueenSetTriggerToolName = \"n\"\ninternal/queen/prompt_sections.go:\t\"Tool schemas carry syntax — read them before invoking. The canonical use sequence for fan-out work is the Delegation loop below. ``n`` / ``list_triggers`` / ``remove_trigger`` are for recurring runs of THIS colony only — not one-shot follow-ups.\\n\" +\ninternal/queen/testdata/prompt/colony.txt:Tool schemas carry syntax — read them before invoking. The canonical use sequence for fan-out work is the Delegation loop below. ``n`` / ``list_triggers`` / ``remove_trigger`` are for recurring runs of THIS colony only — not one-shot follow-ups.\ninternal/cli/session_tools_queen_lifecycle.go:// names (remove_trigger / reply_to_worker / n / update_worker_profile\ninternal/cli/colony_pivot_lean.go:\t\"n\",\ninternal/cli/tool_surface_flat.json:   \"n\",\ninternal/cli/tool_surface_flat.json:   \"name\": \"n\",\ninternal/cli/tool_contract_parity.json:   \"n\",\ninternal/cli/tool_contract_parity.json:  \"n\": {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

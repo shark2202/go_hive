@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42286,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== queen_lifecycle_tools.go 370-400 ===\n     1\t\t\t\t\t\"required\": []any{\"colony_id\", \"profile_name\"},\n     2\t\t\t\t},\n     3\t\t\t},\n     4\t\t\t{\n     5\t\t\t\tName: QueenListBrowserProfilesToolName,\n     6\t\t\t\tDescription: \"List the Chrome profiles whose Hive extension is currently connected, each with the \" +\n     7\t\t\t\t\t\"label to pass as browser_profile in update_worker_profile. Call this before binding \" +\n     8\t\t\t\t\t\"workers to browser profiles so you bind to real, connected labels.\",\n     9\t\t\t\tParameters: map[string]any{\"type\": \"object\", \"properties\": map[string]any{}},\n    10\t\t\t},\n    11\t\t}\n    12\t}\n    13\t\n    14\t// colonyBoundQueenTool reports whether name belongs to the colony-phase tool\n    15\t// surface: while no colony runtime is bound, the def is not advertised (a\n    16\t// direct call still returns the tool's own actionable no-colony error). This\n    17\t// mirrors the upstream phase split, where these tools exist only in the\n    18\t// COLONY list; the worker-monitoring tool is registered upstream only when a\n    19\t// colony is bound (`if session.colony_id` in queen_orchestrator.py).\n    20\t//\n    21\t// Parity: framework/agents/queen/nodes/__init__.py::_QUEEN_COLONY_TOOLS\n    22\tfunc colonyBoundQueenTool(name string) bool {\n    23\t\tswitch name {\n    24\t\tcase QueenGetWorkerStatusToolName, QueenInjectMessageToolName, QueenStopWorkerToolName,\n    25\t\t\tQueenWorkerHealthSummaryToolName:\n    26\t\t\treturn true\n    27\t\t}\n    28\t\treturn false\n    29\t}\n    30\t\n    31\t// queenLifecycleJSON encodes a tool payload the way Python's json.dumps does\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

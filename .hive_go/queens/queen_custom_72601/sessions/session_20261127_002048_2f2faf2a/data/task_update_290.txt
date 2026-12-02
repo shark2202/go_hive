@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #9 updated. Fields changed: status. Next pending: #10 — \"批次D：orchestrator + agents\". Mark it in_progress before starting.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "调研 llm 与 tools 两包",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795710968.271499,
+    "description": "llm(6146) / tools(7213)",
+    "id": 9,
+    "metadata": {},
+    "owner": "queen",
+    "status": "completed",
+    "subject": "批次C：llm + tools",
+    "updated_at": 1795711488.236799
+  },
+  "task_id": 9
+}

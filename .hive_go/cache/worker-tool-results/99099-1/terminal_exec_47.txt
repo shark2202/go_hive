@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 64434,
+  "runtime_ms": 299,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== release importers ===\n=== release pkg src files ===\ntotal 8\ndrwxr-xr-x@  3 mac  staff    96 Nov 22 20:48 .\ndrwxr-xr-x@ 58 mac  staff  1856 Nov 24 00:38 ..\n-rw-r--r--@  1 mac  staff  1427 Nov 22 20:48 release_script_test.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

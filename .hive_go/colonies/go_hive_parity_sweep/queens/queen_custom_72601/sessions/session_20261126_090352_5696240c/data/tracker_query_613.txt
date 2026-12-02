@@ -1,0 +1,18 @@
+{
+  "columns": [
+    "unit_id",
+    "status",
+    "verdict"
+  ],
+  "kind": "rows",
+  "rowcount": 1,
+  "rows": [
+    [
+      "go:internal_llmjudge",
+      "pending",
+      null
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 71870,
+  "runtime_ms": 202,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 谁依赖 websockets ===\n  fastmcp                websockets>=15.0.1\n  aden-tools             websockets>=12.0\n  mcp                    websockets>=15.0.1; extra == 'ws'\n  uvicorn                websockets>=10.4; extra == 'standard'\n  litellm                websockets (==15.0.1) ; extra == \"proxy\"\n  openai                 websockets<16,>=13; extra == 'realtime'\n\n=== sentinel 各文件的 import ===\n--- __init__.py\nfrom framework.sentinel.classifier import (\nfrom framework.sentinel.escalation_source import EscalationSource\nfrom framework.sentinel.manager import (\n--- classifier.py\nimport json\nimport logging\nfrom dataclasses import dataclass, field\nfrom typing import TYPE_CHECKING\nfrom framework.config import get_aux_max_tokens\n--- escalation_source.py\nimport logging\nimport time\nimport uuid\nfrom collections.abc import Awaitable, Callable\nfrom typing import Any\nfrom framework.agent_loop.reminders import (\n--- listeners.py\nimport asyncio\nimport json\nimport logging\nfrom typing import TYPE_CHECKING\nfrom framework.sentinel import notifier\n--- manager.py\nimport asyncio\nimport logging\nimport re\nfrom typing import Any\nfrom framework.sentinel import notifier, store, token\n--- notifier.py\nimport logging\nimport os\nfrom dataclasses import dataclass\nfrom typing import Any\n--- runtime_identity.py\nimport logging\nimport os\nimport uuid\nfrom framework.config import HIVE_HOME\n--- store.py\nimport json\nimport logging\nimport os\nimport tempfile\nfrom dataclasses import dataclass, field\nfrom datetime import UTC, datetime\n--- token.py\nimport base64\nimport hashlib\nimport hmac\nimport logging\nimport os\nimport re\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

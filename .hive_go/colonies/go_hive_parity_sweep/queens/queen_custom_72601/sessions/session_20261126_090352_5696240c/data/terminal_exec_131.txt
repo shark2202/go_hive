@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 89991,
+  "runtime_ms": 34,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== status ===\ngo|pending|82\npy|pending|24\n=== verdict ===\n|106\n=== registry ===\n=== sample ===\nunit_id|side|pkg|rel|files|lines|status\npy:agent_loop|py|agent_loop|core/framework/agent_loop|32|17690|pending\npy:agents|py|agents|core/framework/agents|23|7230|pending\npy:credentials|py|credentials|core/framework/credentials|29|9473|pending\npy:debugger|py|debugger|core/framework/debugger|2|98|pending\npy:global_db|py|global_db|core/framework/global_db|7|902|pending\npy:host|py|host|core/framework/host|24|13272|pending\npy:llm|py|llm|core/framework/llm|12|6146|pending\npy:loader|py|loader|core/framework/loader|11|8878|pending\npy:maintenance|py|maintenance|core/framework/maintenance|5|1834|pending\npy:observability|py|observability|core/framework/observability|2|432|pending\npy:orchestrator|py|orchestrator|core/framework/orchestrator|13|5751|pending\npy:pipeline|py|pipeline|core/framework/pipeline|12|787|pending\n=== playbooks ===\nnone\nmetadata.json\nqueens\nseed_conversation\ntracker\nworker.json\n=== old colony units ===\nU01_server_http|partial|1\nU02_server_ws|partial|1\nU03_agent_loop|partial|1\nU04_tools_core|partial|1\nU05_llm|partial|1\nU06_credentials|partial|1\nU07_loader_host|partial|1\nU08_agents_orch|partial|1\nU09_tasks_playbook|partial|1\nU10_skills_memory|partial|1\nU11_storage_tracker|partial|1\nU12_sentinel|reimplemented|1\nU13_maint_schemas|partial|1\nU14_cli|partial|1\nU15_colony_runtime|partial|1\nU16_go_only||0\nU17_globaldb|partial|1\nU08b_orchestrator|删（置信度高）|1\nagentloop.colony_dispatch/colony_pivot_sink|divergent|1\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

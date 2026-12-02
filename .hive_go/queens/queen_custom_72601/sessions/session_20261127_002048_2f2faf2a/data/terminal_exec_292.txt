@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 22151,
+  "runtime_ms": 105,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== orchestrator ===\norchestrator/__init__.py                           39\norchestrator/checkpoint_config.py                  81\norchestrator/context.py                           350\norchestrator/conversation_judge.py                201\norchestrator/edge.py                              564\norchestrator/files.py                              23\norchestrator/goal.py                              189\norchestrator/node_worker.py                       812\norchestrator/node.py                              675\norchestrator/orchestrator.py                     1740\norchestrator/prompting.py                         473\norchestrator/safe_eval.py                         361\norchestrator/validator.py                         243\n=== agents ===\nagents/__init__.py                                 13\nagents/discovery.py                               297\nagents/queen/__init__.py                           15\nagents/queen/agent.py                              38\nagents/queen/config.py                             51\nagents/queen/memory_log.py                        207\nagents/queen/nodes/__init__.py                    793\nagents/queen/queen_memory_v2.py                   235\nagents/queen/queen_profiles.py                    923\nagents/queen/queen_tools_config.py                314\nagents/queen/queen_tools_defaults.py              703\nagents/queen/recall_selector.py                   273\nagents/queen/reflection_agent.py                 1035\nagents/queen/soul_probes.py                       114\nagents/queen/soul_reflection.py                   683\nagents/queen/soul.py                              326\nagents/queen/timeline.py                          431\nagents/queen/tools_ga_migration.py                178\nagents/queen/worker_definition.py                 364\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

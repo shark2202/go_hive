@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 75096,
+  "runtime_ms": 409,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "Traceback (most recent call last):\n  File \"/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/sweep/tools/cov.py\", line 19, in <module>\n    for m in miss: print(f\"  {m[0]}:{m[3]} {m[1]} {m[2]}\")\nBrokenPipeError: [Errno 32] Broken pipe\nTraceback (most recent call last):\n  File \"/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/sweep/tools/cov.py\", line 19, in <module>\n    for m in miss: print(f\"  {m[0]}:{m[3]} {m[1]} {m[2]}\")\nBrokenPipeError: [Errno 32] Broken pipe\nTraceback (most recent call last):\n  File \"/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/sweep/tools/cov.py\", line 19, in <module>\n    for m in miss: print(f\"  {m[0]}:{m[3]} {m[1]} {m[2]}\")\nBrokenPipeError: [Errno 32] Broken pipe\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "# host files=24 loc=13272 links=280 pysyms=109 publicsyms=346 annotated=101\n## MISSING (no // Parity: annotation points at this symbol name)\n  agent_host.py:40 class AgentRuntimeConfig\n# agent_loop files=32 loc=17690 links=880 pysyms=241 publicsyms=273 annotated=141\n## MISSING (no // Parity: annotation points at this symbol name)\n  agent_loop.py:708 class TurnCancelled\n# server files=74 loc=34672 links=1254 pysyms=678 publicsyms=783 annotated=488\n## MISSING (no // Parity: annotation points at this symbol name)\n  _session_report.py:64 def scrub_credentials\n# credentials files=29 loc=9473 links=209 pysyms=121 publicsyms=387 annotated=124\n## MISSING (no // Parity: annotation points at this symbol name)\n  catalog.py:22 def account_provider\n# loader files=11 loc=8878 links=127 pysyms=64 publicsyms=110 annotated=30\n## MISSING (no // Parity: annotation points at this symbol name)\n  agent_loader.py:518 def get_kimi_code_token\n# agents files=23 loc=7230 links=204 pysyms=110 publicsyms=154 annotated=70\n## MISSING (no // Parity: annotation points at this symbol name)\n  __init__.py:8 def list_framework_agents\n# tools files=12 loc=7213 links=170 pysyms=70 publicsyms=49 annotated=22\n## MISSING (no // Parity: annotation points at this symbol name)\n  browser_tools.py:83 def build_browser_tools\n# llm files=12 loc=6146 links=163 pysyms=57 publicsyms=76 annotated=26\n## MISSING (no // Parity: annotation points at this symbol name)\n  capabilities.py:19 def supports_image_tool_results\n# orchestrator files=13 loc=5751 links=12 pysyms=5 publicsyms=120 annotated=4\n## MISSING (no // Parity: annotation points at this symbol name)\n  checkpoint_config.py:9 class CheckpointConfig\n# tasks files=20 loc=5672 links=170 pysyms=133 publicsyms=214 annotated=127\n## MISSING (no // Parity: annotation points at this symbol name)\n  events.py:37 def set_default_event_bus\n# storage files=9 loc=2279 links=1 pysyms=1 publicsyms=59 annotated=1\n## MISSING (no // Parity: annotation points at this symbol name)\n  checkpoint_store.py:19 class CheckpointStore\n# sentinel files=9 loc=2090 links=96 pysyms=9 publicsyms=65 annotated=6\n## MISSING (no // Parity: annotation points at this symbol name)\n  classifier.py:38 class ParkContext\n# maintenance files=5 loc=1834 links=66 pysyms=56 publicsyms=55 annotated=41\n## MISSING (no // Parity: annotation points at this symbol name)\n  archive.py:50   method archive_path\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

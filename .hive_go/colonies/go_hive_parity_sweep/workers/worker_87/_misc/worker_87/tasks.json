@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "Audit python package `loader` against Go port and write a five-tier verdict row to analysis_units",
+    "created_at": 1795655997.090778,
+    "schema_version": 1
+  },
+  "highwatermark": 4,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "Read brief for py:loader",
+      "description": "cat /tmp/parity_scratch/briefs/py__loader.md",
+      "active_form": "Reading brief",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {
+        "_internal": true
+      },
+      "created_at": 1795655997.090778,
+      "updated_at": 1795655997.090778
+    },
+    {
+      "id": 2,
+      "subject": "Verify 3-5 gap candidates with rg in Go repo",
+      "description": "rg each candidate symbol in /Users/mac/hive/go_hive/go-hive/internal, classify renamed/re-homed/collapsed/comment-only/test-gate",
+      "active_form": "Verifying gap candidates",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655997.090778,
+      "updated_at": 1795655997.090778
+    },
+    {
+      "id": 3,
+      "subject": "Pin py file:line evidence for findings",
+      "description": "rg symbol in core/framework/loader to get exact file:line on Python side",
+      "active_form": "Pinning Python evidence",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655997.090778,
+      "updated_at": 1795655997.090778
+    },
+    {
+      "id": 4,
+      "subject": "Write tracker row and report",
+      "description": "tracker_upsert analysis_units with status=done, then report_to_parent",
+      "active_form": "Writing tracker row",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655997.090778,
+      "updated_at": 1795655997.090778
+    }
+  ]
+}

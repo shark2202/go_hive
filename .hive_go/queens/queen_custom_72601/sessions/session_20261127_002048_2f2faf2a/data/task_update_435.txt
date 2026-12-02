@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #17 updated. Fields changed: status. Next pending: #18 — \"并行取数：loader 的 tool_registry/agent_loader 与 credentials 的 25 文件分层\". Mark it in_progress before starting.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "并行取数 host 执行边界",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795712115.176836,
+    "description": "",
+    "id": 17,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "并行取数：host 的 stream_runtime/event_bus/colony_runtime 细节",
+    "updated_at": 1795712276.21963
+  },
+  "task_id": 17
+}

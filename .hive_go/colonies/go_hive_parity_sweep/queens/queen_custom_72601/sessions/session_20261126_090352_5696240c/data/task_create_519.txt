@@ -1,0 +1,93 @@
+{
+  "message": "Created 6 task(s): #11-#16. Mark #11 in_progress before starting it.",
+  "session_id": "session_20261126_090352_5696240c",
+  "success": true,
+  "task_ids": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "tasks": [
+    {
+      "active_form": "正在摸底 tools/src 两棵树结构",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795673109.192842,
+      "description": "aden_tools 106 个工具目录 + gcu，量化为可审计单元，与 Go internal/tools 的 15 个分组包建立映射",
+      "id": 11,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "摸底 tools/src 两棵树的结构并定单元粒度",
+      "updated_at": 1795673109.192842
+    },
+    {
+      "active_form": "正在扩充审计单元表",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795673109.192842,
+      "description": "从 106 单元扩到约 200，注册 worker 可写列",
+      "id": 12,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "扩充 analysis_units 表并种子化新增单元",
+      "updated_at": 1795673109.192842
+    },
+    {
+      "active_form": "正在判定 aden_tools 工具族",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795673109.192842,
+      "description": "每个工具目录给出五档判定与两侧 file:line",
+      "id": 13,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "逐单元判定 aden_tools 工具族（对 Go integrations 15 组）",
+      "updated_at": 1795673109.192842
+    },
+    {
+      "active_form": "正在判定 gcu 树",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795673109.192842,
+      "description": "",
+      "id": 14,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "判定 gcu 树与 Go 侧对应",
+      "updated_at": 1795673109.192842
+    },
+    {
+      "active_form": "正在判定剩余 Go 包",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795673109.192842,
+      "description": "",
+      "id": 15,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "完成剩余 70 个 Go 包单元的五档判定",
+      "updated_at": 1795673109.192842
+    },
+    {
+      "active_form": "正在汇总全量结论",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795673109.192842,
+      "description": "含范围说明、五档分布、真洞清单、账本与实测的偏差",
+      "id": 16,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "全量汇总并在聊天里给出逐包结论表",
+      "updated_at": 1795673109.192842
+    }
+  ]
+}

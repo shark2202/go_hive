@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "Audit U15_colony_runtime parity between Python hive colony runtime and go_hive internal/colony+session",
+    "created_at": 1795510857.5663629,
+    "schema_version": 1
+  },
+  "highwatermark": 5,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "Map Python public surface (scoping.py + colony routes)",
+      "description": "grep class/def/route decorators in scoping.py + routes_colonies*.py",
+      "active_form": "Mapping Python public surface",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510857.5663629,
+      "updated_at": 1795510857.5663629
+    },
+    {
+      "id": 2,
+      "subject": "Map Go public surface (colony pkg + session pkg)",
+      "description": "grep ^func/^type in internal/colony and internal/session; count LOC per file",
+      "active_form": "Mapping Go public surface",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510857.5663629,
+      "updated_at": 1795510857.5663629
+    },
+    {
+      "id": 3,
+      "subject": "Compare runtime semantics: checkpoint, node retry, conditional routing",
+      "description": "graph engine (nodes, checkpoint, retry, conditional edges) vs colony+agentloop",
+      "active_form": "Comparing checkpoint/retry/routing semantics",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510857.5663629,
+      "updated_at": 1795510857.5663629
+    },
+    {
+      "id": 4,
+      "subject": "Dead-code / bloat judgment on Go colony+session",
+      "description": "grep importers of internal/colony and internal/session excluding tests",
+      "active_form": "Judging dead code",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510857.5663629,
+      "updated_at": 1795510857.5663629
+    },
+    {
+      "id": 5,
+      "subject": "Write analysis_units row + report_to_parent",
+      "description": "both sinks",
+      "active_form": "Writing tracker row",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510857.5663629,
+      "updated_at": 1795510857.5663629
+    }
+  ]
+}

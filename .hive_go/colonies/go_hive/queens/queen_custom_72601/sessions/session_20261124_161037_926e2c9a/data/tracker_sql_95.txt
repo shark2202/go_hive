@@ -1,0 +1,178 @@
+{
+  "columns": [
+    "pkg",
+    "go_loc",
+    "py_equiv",
+    "py_evidence",
+    "go_callers",
+    "verdict",
+    "rationale",
+    "done_at"
+  ],
+  "kind": "rows",
+  "rowcount": 16,
+  "rows": [
+    [
+      "astgrep",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "attachments",
+      159,
+      "有 — 逐函数对应，非新增能力：MIME 表 + 文本嗅探 + 文件名净化 + 同名去重四个函数在 Python 侧一一存在，Go 版只是把这四项从 3 处散落调用点收敛进一个包",
+      "tools/src/aden_tools/utils/attachments.py:36 TEXT_EXT_TO_MIME / :84 looks_like_text / :99 sanitize_attachment_basename / :130 disambiguate_attachment_filename；散落的上游调用方：server 的 multipart 上传路径（Python 侧 UploadFile 处理）与 tools/src/aden_tools 里的 attach_file 工具。已搜模式：grep -rn 'sanitize_attachment_basename|disambiguate_attachment_filename|looks_like_text' core/ tools/（排除 tests）+ grep -rn 'UploadFile|multipart' core/",
+      "internal/server/routes_session_attachment.go:233,234,239,269；internal/server/prepare_chat_input.go:51,67；internal/tools/integrations/attach_file.go:90,97,388,389",
+      "合理新增",
+      "判据=「Python 有等价能力，Go 因语言差异换机制，作用域相当」→ 合理新增。等价性：attachments.TextExtToMIME ↔ tools/src/aden_tools/utils/attachments.py:36；LooksLikeText ↔ :84；SanitizeBasename ↔ :99；DisambiguateFilename ↔ :130，语义一致（含 .svg 当文本处理的例外，见 routes_session_attachment.go:269）。作用域没有放大：Python 侧同样在**生产**上传路径上跑这四个函数（server 的 multipart handler + attach_file 工具），不是测试期 seam，所以 Go 编译进生产路径是等价移植而非扩大。抽包本身只是结构调整，但结构是必要的：Go 侧有 3 个互不相关的调用面（server 路由 / chat 输入准备 / 工具集成），不抽包就得三处重复定义 MIME 表，且 sanitize_attachment_basename 是路径穿越防线（文件名来自客户端原文），单点实现比三份拷贝更安全。无死码：3 处生产调用方、4 个导出符号全部有非测试调用者。建议动作：保留，无需改动。",
+      "2026-11-25T20:10:28+08:00"
+    ],
+    [
+      "charts",
+      1296,
+      "有 — 同一个 chart_render 工具、同一对 kind(echarts|mermaid)、同一批 JS 资产与主题；仅渲染后端从 Playwright 换成本地 Chrome/Chromium 可执行文件",
+      "tools/src/chart_tools/tools.py:55 (async def chart_render)；tools.py:101 \"kind\": \"echarts\" | \"mermaid\"；tools.py:116 if kind not in (\"echarts\",\"mermaid\")；tools.py:74-81 工具描述文本被逐字复制到 Go 侧 internal/charts/charts.go:141-148（同一段 bar/line/flowchart/sequence/gantt/ERD 措辞）；renderer.py 按 kind 分 echarts/mermaid 两路，渲染走浏览器",
+      "internal/cli/session_tools_charts.go:16 registerChartTool（:19 名字去重、:30 追加 charts.ToolDef()）、:50 executeChartTool → charts.ExecuteTool",
+      "合理新增",
+      "判据表第 1 行（Python 有等价能力，Go 因语言差异换机制，作用域相当）。能力等价：internal/charts/charts.go:300 func Render / :318 kind 白名单 / :325 echarts 分支，与 Python tools.py:55/116 同为 chart_render 单工具 + echarts|mermaid 双 kind，且 charts.go:141-148 把 tools.py:74-81 的工具描述原样搬过来，证明是有意的等价移植而非各自演进。机制差异是可解释的语言差异：Python 用 Playwright 驱 Chromium（进程内库依赖），Go 侧 internal/charts/chrome.go 改为 exec 本地 Chrome/Chromium 二进制（LookPath autodetect）。作用域相当：两侧都只暴露 chart_render 一个工具、都产 PNG、都读同一套主题资产，Go 侧没有任何 Python 不具备的开关或副作用面。唯一能力缺口值得记录但不改变定性：Go 依赖机器上已装 Chrome，找不到时直接返回错误（chrome.go 的 findChrome 失败路径），而 Python 侧 Playwright 自带 browser bundle，因此 Go 在无 Chrome 的机器上 chart_render 会硬失败 —— 这是运行时可用性缺口，建议后续探测失败时给可操作错误提示（而非静默降级），不需要删包。注：core/tests/queen_tools_defaults.py 里出现的 diagram_render 只在测试默认值里、tools.py 生产侧只注册 chart_render，不构成 Go 侧缺工具。",
+      "2026-11-25T20:12:27+08:00"
+    ],
+    [
+      "claudecode",
+      1627,
+      "有 —— 不是新 provider/adapter 抽象：Python 有同名、同职责的 ClaudeCodeQueens 类（由 queen mail 持有），Go 是同名类的逐方法翻译，每个文件头都带 Parity: 注释",
+      "core/framework/server/claude_code_queens.py:103 class ClaudeCodeQueens、:226 _turn、:290 _pool、:333 _env、:355 _args、:378 _mcp_config、:445 _kill_tree、:465 _parse_result、:489 _read_transcript；接线 core/framework/server/queen_mail.py:41 import / :83 self.claude_code = ClaudeCodeQueens(self)；配置 core/framework/config.py:1097 ClaudeCodeQueenConfig / :1151 claude_code: dict。搜索模式：ClaudeCodeQueens|ClaudeCodeQueenConfig|claude_code_queens|claude -p|--session-id over core/ tools/ core/tests/",
+      "internal/queenmail/claude_side.go; internal/server/adapters_qmail.go; internal/server/claude_code_queens.go",
+      "合理新增",
+      "判据：Python 有等价能力，Go 因语言差异换机制，作用域相当。三类对应关系干净：Go claude_runner_turn.go:36 turn 对 Python :226 _turn，turnEnv 对 :333 _env，turnArgs 对 :355 _args，claude_transcript.go 对 :489 _read_transcript，conversations.go Store 对 :85 _Conversation + :413 _save；并且 conversation 的落盘路径同构（HIVE_HOME/claude_code/<id>/conversations.json）。不是“Go 为 Claude 新增 provider”的自我发明，Python 已把它接进 queen mail（core/framework/server/queen_mail.py:83），Go 侧待在 queenmail/claude_side.go + server/claude_code_queens.go 的同位置。非死码：3 处生产调用。重点查了作用域放大（skill 提到的 monkeypatch seam 变生产开关）：非测试代码内 os.Getenv 零命中，运行环境全部由配置推导而非全局开关，无前者风险。差异仅为并发实现（Python ThreadPoolExecutor :290 对 Go 每轮独立进程树 + 杀树），两边上限都来自同一 queen_mail.max_parallel_turns 配置。建议动作：保留，无需改动。",
+      "2026-11-25T12:10:34Z"
+    ],
+    [
+      "hiveclock",
+      38,
+      "有，但只在测试期：core/tests/e2e/longmemeval.py:375 freeze_clock() 用 monkeypatch 替换模块内 datetime.now",
+      "core/tests/e2e/longmemeval.py:375 def freeze_clock(monkeypatch, when)，_CLOCK_MODULES 列表 + 对 framework.agent_loop.prompting 缺失即 raise；唯一调用点 core/tests/e2e/test_longmemeval.py:74。全仓无生产代码读取该能力。",
+      "4 处生产调用（排除 _test.go）：internal/tools/integrations/local_time_csv.go、internal/server/chat_runtime.go、internal/agentloop/prompting.go、internal/agentloop/loop.go",
+      "合理新增",
+      "能力等价物存在，机制无法照搬（Go 无 monkeypatch），改用 env seam + 单一 Now() 出口是正确取舍。两点须登记为差异而非缺陷：①作用域扩张——Python 侧 freeze_clock 只在 core/tests/e2e 使用，Go 侧 hiveclock 被 4 处生产调用点编译进二进制，误设 HIVE_FAKE_NOW 会让全部时间戳静默失真，建议加 test-build 或显式 warning；②契约低估——contracts/env-vars.json 将该变量标为 status=literal_only、go.prod_reads=[] ，实际读取是 clock.go:25 os.Getenv(FrozenEnv) 常量间接引用，扫描器只认内联字面量，故 env 覆盖率统计对这类变量系统性偏低（同类还有 HIVE_RETENTION_* 等）。",
+      "2026-11-25T12:20:00Z"
+    ],
+    [
+      "internal/astgrep",
+      2027,
+      "无 — Python 侧无 ast-grep 二进制调用、无 tree-sitter、无任何结构化/语法感知检索；Python 只有文本层 ripgrep 搜索，语义与 ast-grep 的 AST 模式匹配不同类",
+      "按能力而非名字搜过且全空（排除 go_hive 自身与 node_modules）：(1) grep -rni \"ast.grep|ast_grep|astgrep\" --include=*.py --include=*.json --include=*.yaml --include=*.yml --include=*.toml core/ tools/ 以及全仓（除 go_hive）→ 0 命中；(2) grep -rni \"tree.sitter|tree_sitter\" --include=*.py core/ tools/ → 0 命中；(3) contracts/tool-definitions.json 无 ast_grep 条目（契约未要求）；(4) 文检基线：Python 只有 ripgrep 式文本 Grep，无结构化模式引擎。故不存在「ast-grep 是外部二进制、两侧都有」的情形 —— Python 侧从来没接过它",
+      "internal/cli/session_tools_code_intel.go:30-31（c.astGrepTool = builtin.NewAstGrepTool(c.root); c.appendCodeIntelligenceDef(c.astGrepTool.Def()) —— 无任何 if 条件，无条件注册）、:68-71 执行路由到 astGrepTool.Execute；适配器在 internal/tools/builtin/ast_grep.go",
+      "可疑",
+      "判据表第 3 行（作用域被放大：Python 侧完全没有，Go 直接编进每个会话的生产工具面且无护栏）→ 可疑。事实层：Python 零实现零调用（见 py_evidence 四组搜索，含契约文件与全仓非 .py 配置），而 Go 侧是 2027 行自包含原生实现（internal/astgrep 内 matcher/pattern/parse 等，自带语法层，不 exec ast-grep 二进制），声明 13 种语言。真正的矛盾在这里：internal/cli/session_tools_code_intel.go:10-11 的注释自己写着「ast_grep is a post-1.0 opt-in capability (docs/ast-grep-design.json)」，但 :30-31 的代码没有任何 opt-in 条件 —— 直接 NewAstGrepTool 后无条件 appendCodeIntelligenceDef；紧接着 :32-35 给 lsp 写了真正的闸门（LSPEnabled 读 lsp.json settings.enabled）。即注释声称的 opt-in 在代码里根本不存在，且同一文件内就有一份相反写法的对照实现，这不是误读而是可验证的自相矛盾。授权依据也弱：docs/ast-grep-design.json 的 status 字段为 \"design\"（设计阶段，非 approved/shipped），而代码注释把它当作已生效依据引用。误触发后果（必须写明）：ast-grep 的模式语法与 ripgrep 正则不同类（$VAR 捕获、元变量、语言特定 AST），模型在 lazy tier 里看到名字相似的两个工具有真实误选风险；一旦用错，跨 13 种语言的元变量误匹配会产出看似精确实则错误的「批量改写建议」，比文本 grep 的误命中危险得多；同时无条件把这份语法层依赖加进每个会话（含从不使用结构化检索的会话）。建议动作：二选一 —— (a) 按注释本意补上与 lsp 对称的配置闸门（ast_grep.json settings.enabled，默认 false），使其真正成为 opt-in；或 (b) 若本阶段只需要与 Python 对齐，则移除 :30-31 的注册行，保留 internal/astgrep 作为未接线库。在任一动作落地前，不应计入已验证的 parity 能力。",
+      "2026-11-25T12:12:27Z"
+    ],
+    [
+      "llmjudge",
+      220,
+      "有 — core/framework/testing/llm_judge.py 的 1:1 移植（同签名、同调用点、同 Anthropic 客户端 + fallback provider 结构）；它覆盖的是 judge 体系的 Level 1（显式自定义 judge），不是缺失的 Level 2",
+      "core/framework/testing/llm_judge.py:18 class LLMJudge、:73 def evaluate(constraint, source_document, summary, criteria)（Go 侧 internal/llmjudge/judge.go:111 Evaluate 同四参签名，judge.go:160 parseJSONResult 对应 Python _parse_json_result）；消费点同构：core/framework/skills/cli.py:1146 judge = LLMJudge(llm_provider=provider) ↔ internal/cli/skill.go:1269。Level 2 另有归属：core/framework/agent_loop/internals/judge_pipeline.py::judge_turn ↔ internal/agentloop/judge.go:170,211 implicitOutputKeyVerdict（注阴本地门，不耗 LLM 调用）。已搜模式：find core -iname '*judge*'、grep -rn 'Level 1|Level 2|level_1|level_2'、grep LLMJudge 在 core/ 非测试路径 —— 非测试消费仅 skills/cli.py:1146 一处，与 Go 完全对齐",
+      "internal/cli/cli.go:139 (r.NewJudge = func(...) { return llmjudge.New(provider) }，经 cli.go:92 的 NewJudge 函数型 seam 注入)；真实消耗点 internal/cli/skill.go:1269 (judge := r.NewJudge(provider)，skill 评估时构造判官)",
+      "合理新增",
+      "判据命中第 4 步『Python 有等价能力、机制相当、作用域相当』。逐层比对：Go 包自述 judge.go:3 'Parity: framework/testing/llm_judge.py::LLMJudge'，且每个方法都有对应注释（judge.go:37 __init__、:45 _get_client、:66 _get_fallback_provider、:110 evaluate、:160 _parse_json_result），这不是重新发明，是可核对的逐方法移植；Python 侧 judge_2 能力（LLMJudge）在非测试代码里也只有 skills/cli.py:1146 一个消费者，Go 侧对应 internal/cli/skill.go:1269 也是唯一消费者，作用域 1:1 未放大。关于是否『就是缺失的 Level-2 判官』：不是。Level 2 隐式判官已由 internal/agentloop/judge.go:211 implicitOutputKeyVerdict 实现，agentloop/judge.go:110 注释写明 'judge_pipeline.py::judge_turn (Level 2'，:202 写明 'upstream judge_pipeline Level 2's local'——即输出键缺失时的本地校验门；llmjudge 提供的是另一样东西：Level 1 的显式 LLM 判官（针对约束/源文档/摘要/标准产出判决），两者是不同层不是重复。没有任何缺口需要这个包去补，它本来就是 skill 评估链上的一个必需件。注意事项（不改变定性）：Go 侧 Provider 是 interface（judge.go:16）而非直接拿 litellm，属 Go 接口化改造，作用域等价；fallback provider（judge.go:66 defaultFallbackProvider）直连 Anthropic 客户端，与 Python 行为一致。建议动作：保留，无需改动。",
+      "2026-11-25T12:10:55Z"
+    ],
+    [
+      "logging",
+      187,
+      "有 — 文件 sink 能力等价：轮转文件 + 时间戳前缀，Python 用 RotatingFileHandler + HumanReadableFormatter，Go 用自实现 RotatingFile + TimestampWriter。但 Go 版**不是**对 slog/zerolog 的薄封装，也与 internal/sentinel/logging.go 的 sentinel 专用 sink 不重叠（后者反过来复用本包）",
+      "core/framework/observability/logging.py:116 class HumanReadableFormatter；:289 if not os.getenv(\"HIVE_NO_FILE_LOG\")（默认开、opt-out）；:291,297-299 RotatingFileHandler(log_dir/\"hive-server.log\", maxBytes=20*1024*1024)。已搜模式：grep -n 'RotatingFileHandler|HIVE_NO_FILE_LOG|hive-server.log|maxBytes|HumanReadableFormatter' core/framework/observability/logging.py + 全仓 grep 'internal/logging\"' 找调用方",
+      "internal/cli/loader_soul_probe.go:26,34；internal/sentinel/logging.go:55,65",
+      "合理新增",
+      "判据=「Python 有等价能力，Go 因语言差异换机制，作用域相当」→ 合理新增，而非可疑。先回答重点提示里的三个问题：(1) **不是薄封装**。包内只有 OpenServerLog / OpenRotating / NewTimestampWriter 三个导出符号，全文无 zerolog 依赖、也不 import slog；它提供的是 Go 标准库 `log` 缺的一块——无内置 RotatingFileHandler，轮转必须自写（Python 有 logging.handlers.RotatingFileHandler 可白嫆）。既然标准库没有这个能力，「为什么不用标准库」的质疑不成立。(2) **强制了日志格式契约，且契约合理不多余**：统一 \"2006-01-02 15:04:05 \" 前缀并且必须先 log.SetFlags(0)，见 internal/cli/loader_soul_probe.go:33-34；不清标志就会出现 Go 自带的 \"2006/01/02\" 双重时间戳。这个契约对应上游 HumanReadableFormatter 的 asctime（core/framework/observability/logging.py:116），去掉它会让日志 grep / asctime 对齐失效，所以它是承重的。(3) **环境变量方向与 Python 一致**：HIVE_NO_FILE_LOG 是 opt-out（默认写文件），见 loader_soul_probe.go:18-20 的注释，不是把测试期 seam 升级成生产开关，不存在「作用域放大」。作⽤域相当：两边都是主进程 root logger 的生产日志地面。无死码：2 处生产调用方（cli 主进程 + sentinel），两个导出函数均有调用。残留差异（不影响 verdict，建议后续补）：Go 行内无 levelname / 模块名，sentinel 侧已在 internal/sentinel/logging.go:61-64 明确成文这是有意缩减；若需要级别过滤得在调用点写前缀。建议动作：保留。",
+      "2026-11-25T20:10:28+08:00"
+    ],
+    [
+      "lsp",
+      5637,
+      "无 — Python 侧没有任何 LSP 客户端/语言服务器协议实现，也无任何工具暴露 definition/hover/references 语义能力",
+      "按能力而非名字搜过且全空：(1) grep -rni \"language server|gopls|pyright|typescript-language-server|textDocument/\" --include=*.py core/ tools/ → 0 命中；(2) grep -rni \"\\blsp\\b\" --include=*.py core/ tools/ → 仅 urlsplit / parse_qs 之类子串误命中，无真实模块；(3) contracts/tool-definitions.json 中无 \"lsp\" 条目（契约未要求此工具）；(4) core/framework/agents/queen/queen_tools_defaults.py 的 15 个工具组里无 lsp 组。Python 的代码检索只有文本层（ripgrep 式 Grep），无符号层",
+      "internal/cli/session_tools_code_intel.go:32-35（if builtin.LSPEnabled(c.root, c.home.Root) 才 NewLSPToolbox + appendCodeIntelligenceDef(LSPToolDef())）、:68-71 执行路由到 lspToolbox；闸门实现在 internal/tools/builtin/lsp.go:167 LSPEnabled（读 lsp.json settings.enabled，禁用或不可读则整工具不进目录）",
+      "合理新增",
+      "判据表第 2 行（Python 无等价能力，但 Go 侧有真实生产调用方，且填补的是 Go 架构必需的缝）。两侧都核过：Python 仓内 lsp/语言服务器/符号级检索零实现（见 py_evidence 四组搜索，含契约文件与工具组清单），所以不存在「外部二进制两侧都有」的误判风险 —— Python 连外部 LSP 二进制都没调过。Go 侧不是死码：session_tools_code_intel.go:32-35 是生产注册点（非 _test.go），执行路由在 :68-71。关键区别在于它有真正的护栏：LSPEnabled（internal/tools/builtin/lsp.go:167）读冻结配置链 lsp.json 的 settings.enabled，配置缺失/不可读/显式 false 时整个工具不进工具目录，默认即关闭。因此这 5637 行是按需 opt-in 的新能力，不进入 39 个默认工具面，也不污染未开启它的会话。它填补的缝是真实的：Go 侧没有编辑器/IDE 层，进程内 LSP 客户端是把「跳到定义/查引用/悬停类型」这类符号级能力带给 agent 的最小自洽实现，而 Python 侧靠的是人类在 IDE 里自己看。建议动作：保持现状；确保 lsp.json 不被默认创建为 enabled=true（默认关闭是这条判定的前提）。",
+      "2026-11-25T20:12:27+08:00"
+    ],
+    [
+      "mcpregistry",
+      8630,
+      "有 —— Python 侧有同名同职责的 MCP server 注册表（安装/删除/启停/搜索/索引更新/健康检查），且 Go 另有一个子包 nativecli 顶替 Python 依赖的第三方 mcp2cli 库",
+      "core/framework/loader/mcp_registry.py:28 DEFAULT_INDEX_URL / :73 class MCPRegistry / :155 list / :161 get / :191 get_registry / :336 install / :599 update_index / :916 health_check；core/framework/pipeline/stages/mcp_registry.py:20 阶段封装；core/framework/loader/mcp_cli.py:38 + :93 import mcp2cli（第三方库，Go 无法 import 故需 nativecli 重写）。搜索模式：mcp_registry|mcpregistry|registry_index|hive-mcp-registry|mcp2cli|MCP2CLI over core/ tools/",
+      "internal/pipeline/stage_mcp_registry.go; internal/server/routes_mcp.go; internal/cli/mcp_config.go; internal/cli/cli.go; internal/cli/loader_session_runtime.go; internal/cli/loader_preloaded_session.go; internal/mcpregistry/mcp2cli.go; internal/claudecode/claude_transcript.go",
+      "合理新增",
+      "判据：Python 有等价能力，Go 因语言差异换机制，作用域相当。两侧逐项对齐——索引地址字符串完全一致（core/framework/loader/mcp_registry.py:28 对 internal/mcpregistry/registry.go:20），API 表面一致（Python MCPRegistry 的 list/get/install/update_index/health_check 对 Go Registry 同名方法）；两条注册来源（hive-mcp-registry 索引 + 用户自加）也一致。nativecli 子包不是新发明：Python 靠 import 第三方 mcp2cli 包完成 stdio 桥接（core/framework/loader/mcp_cli.py:93），Go 无法 import Python 包，必须用 Go 重实现同一 CLI 契约，属于填空题而非扩权。非死码：8 处生产调用覆盖 CLI/服务端路由/pipeline 阶段/Claude 会话转录。无作用域放大——没有新增 Python 侧不存在的开关或旁路。建议动作：保留；与既有 internal/pipeline、internal/server 的依赖方向正常，无需改动。",
+      "2026-11-25T12:10:34Z"
+    ],
+    [
+      "platform",
+      24,
+      "有 — 同一能力：把会话/colony 目录交给 OS 文件管理器。Python 用 sys.platform 三路分支调 subprocess，Go 换成 runtime.GOOS 三路分支直接 exec，作用域都是生产 server 的 reveal 路由",
+      "core/framework/server/routes_sessions.py:2529-2534 (darwin→open / win32→explorer / else→xdg-open)；core/framework/server/routes_colonies.py:1427-1429 (同三路分支)。另搜过 def open_path/def reveal/def open_in/def show_in（0 命中）、os.startfile、webbrowser.*（仅用于前端 URL，非文件夹）",
+      "go-hive/internal/server/routes_colonies.go:21 (import) + :418 (reveal = platform.OpenPath)；go-hive/internal/server/routes_session_history.go:20 (import) + :249 (reveal = platform.OpenPath)",
+      "合理新增",
+      "【判据】Python 有等价能力，Go 因语言差异换机制且作用域相当 → 合理新增。【第1步】internal/platform/open.go 仅 24 行、1 个导出 OpenPath()，按 GOOS 分发 open/explorer/xdg-open，无 build tag、无环境变量开关、无测试专属 seam。【第2步】Python 侧能力对等且实现同构：routes_sessions.py:2529-2534 与 routes_colonies.py:1427-1429 都是 darwin/win32/else 三分支 subprocess.Popen。差异仅在语言原语（sys.platform → runtime.GOOS，subprocess → exec.Command），无功能增减。【第3步】非死码：2 处生产调用 routes_colonies.go:418、routes_session_history.go:249，均在 internal/server 的 HTTP reveal 路由里，进运行时二进制；无 _test.go 依赖它。【第4步】作用域未被放大——Python 侧同样是生产路由在调，不是测试 monkeypatch 上移；Go 侧也没有把这能力做成环境变量开关，误设置无额外后果。【建议】保留。若想再瘦身可把 24 行的三分支并入 internal/server 的调用点，但独立成包便于两处路由复用，收益不足以抵消改动风险，故不建议动。",
+      "2026-11-25T12:12:38Z"
+    ],
+    [
+      "ratelimit",
+      992,
+      "部分有 — rate_limiter.go 是 core/framework/rate_limiter.py 业务平台限流表的 1:1 移植；call_limiter.go 的出站主动节奏门（llm/tools 桶，阻塞等待）Python 无对应物，且不是 429/Retry-After 处理",
+      "core/framework/rate_limiter.py:41 (平台窗口表 linkedin/x/instagram hourly/daily/weekly + min_delay_s，对应 go internal/ratelimit/rate_limiter.go:120 RateCadence)；core/framework/llm/litellm.py:1686 _completion_with_rate_limit_retry (反应式 429 退避，对应 Go internal/llm/provider.go:347 ParseRetryAfter + internal/llm/transport.go:141 的 429 分支 —— 与 call_limiter 无关)；core/framework/pipeline/stages/rate_limit.py:13 RateLimitStage (入站按 session 拒绝，Go 侧已有独立移植 internal/pipeline/stage_rate_limit.go:16)；已搜模式：find -iname '*rate_limit*'/'*ratelimit*'、grep 429|retry_after|Retry-After、grep min_delay|pace|throttle in core/framework/llm|server —— 未发现任何出站 LLM 请求或工具执行的主动节流实现",
+      "internal/llm/transport.go:45 (provider.Gate = ratelimit.AcquireLLMRequest，每个模型请求过闸)；internal/agentloop/tool_rate_limit.go:23 (defaultToolCallGate = ratelimit.AcquireToolCall，每次工具执行过闸)；internal/server/config_meta.go:83,126,129,136,160 (rate_limits 配置元数据)；internal/server/llm_config.go:484,492 (复用 ratelimit.CoerceInt)",
+      "合理新增",
+      "拆两层看。(a) 业务平台限流：internal/ratelimit/rate_limiter.go:120 的窗口表与 core/framework/rate_limiter.py:41 同构，属忠实移植，作用域相当。(b) 调用节奏门：internal/ratelimit/call_limiter.go:42-46 定义 CallBucketLLM/CallBucketTools，call_limiter.go:396 AcquireLLMRequest 与 :405 AcquireToolCall 是出站主动 pacing（阻塞到窗口允许），Python 无此能力——Python 侧只有反应式退避 core/framework/llm/litellm.py:1686，那是收到 429 之后的行为，不是发请求之前的节流；Go 的反应式一侧另有 internal/llm/provider.go:347 承担。结论：ratelimit 不是 429/Retry-After 处理器，而是业务限流 + 一块 Go-only 出站节流，两者无重叠。不判可疑的理由（关键护栏，均需保留）：默认 nil = 无限制（call_limiter.go:289 注释 'returns nil when the section names no llm/tools bucket'），即不配就不生效；桶命名空间与社交限流隔离，call_limiter.go:332 callBucketValid 显式拒绝 linkedin.invite.hourly 这类键，避免把业务限流配置误当调用限流；有真实生产调用方且位于架构必需的缝（transport Gate、agentloop 工具闸）。建议动作：保留；唯一可清理项是 internal/server/llm_config.go:484,492 仅为取整数就 import 整个 ratelimit 包属于弱耦合泄漏，应把 CoerceInt 提到 internal/util 之类的公共小包。",
+      "2026-11-25T12:10:55Z"
+    ],
+    [
+      "release",
+      0,
+      "无 — Python 树里根本没有发布/打包代码：发布流程全在 .github/workflows/release.yml，而它第 245 行本身就是调 bash go_hive/scripts/release.sh 做六平台交叉编译。即发布侧早已是 Go/shell 单一实现，不是 Python 有等价物",
+      "搜过 pyinstaller/PyInstaller/build_binary/publish/notariz 于 */*.sh 与 *.yml（Python 侧无打包脚本）；core/ tools/ 下无 release 相关 py。Python 的发布入口：/Users/mac/hive/.github/workflows/release.yml:245 → go_hive/scripts/release.sh（守门对象：go_hive/scripts/release.sh 12849 字节，go_hive/install.sh）。测试内的自带说明 internal/release/release_script_test.go:22,33 也自承 'Parity-exempt: the Python tree has no release ...'",
+      "无。0 处 import：grep -rn 'internal/release' --include=*.go 在包外 0 命中（生产 0、测试 0均无）。且 go build ./internal/release/ 直接报 'no non-test Go files'，该包不可被 import",
+      "应删",
+      "【判据】整包无 Go 代码、0 调用方、仅剩一个 _test.go → 应删（但断言要搬家，不是删掉）。【第1步】ls internal/release/ 只有 release_script_test.go，文件头 release_script_test.go:3 是 'package release_test'，目录里没有任何非测试 .go，生产 LOC=0。【第2步】Python 无等价能力，但这点不构成 Go 需要新包的理由：发布流程的唯一实现在 .github/workflows/release.yml:245 → go_hive/scripts/release.sh（shell，12849 字节，产出六平台归档）。即发布能力本身合理且是 Go/shell 侧的，缺的只是一个测试的家。【第3步】比死码更彻底——不是'只有 _test.go 引用'，而是'包体不存在'：go build ./internal/release/ 输出 'no non-test Go files in .../internal/release'，go list 能列出目录但包不可 import，0 处调用方。【第4步】为什么不是合理新增：该目录没有为发布流程新增任何 Go 能力（发布逻辑在 scripts/release.sh），它只是在 internal/ 下给两个 shell 脚本的字符串断言找了个空壳包。判定它应删，但它守的东西有价值：release_script_test.go:24-31 断言每个归档都构并装 hive 与 hive-cred，:35-40 断言 install.sh 必须装 hive-cred。【受影响面】删掉后不碰运行时（两处路由与本包无关），仅丢 2 个打包回归测试。【建议动作】把这两个 Test 整体迁到一个有真实包体的位置（如 internal/bundle 下作为 _test.go，或独立 make check-packaging 目标），保留断言、去掉空壳目录；顺带修 go build ./... 里这一条 'no non-test Go files' 噪音。注意：不参与 agent 运行时，属构建/分发侧。",
+      "2026-11-25T12:12:38Z"
+    ],
+    [
+      "senders",
+      2843,
+      "有 —— 不是新抽的一层：Python 侧早已把发送能力收成独立包 aden_tools/senders/（registry/providers/rotation/sendlog/model），Go 逐模块搬运；唯一真实差异是 Go local 模式只落地 SMTP，其余 provider 显式报不支持",
+      "tools/src/aden_tools/senders/registry.py:87 class SenderRegistry；tools/src/aden_tools/senders/providers.py:50 send_via_gmail / :73 send_via_sendgrid / :108 send_via_mailjet / :148 send_via_hubspot_marketing / :183 send_via_smtp / :267 send_one；tools/src/aden_tools/senders/rotation.py:84 record_send / :122 pick（日限额轮换）；tools/src/aden_tools/senders/sendlog.py 发送日志；工具入口 tools/src/aden_tools/tools/senders_tool/senders_tool.py:266 等 9 个 @mcp.tool。搜索模式：senders/|SenderRegistry|send_via_|rotation|sendlog|slack|telegram over core/ tools/",
+      "internal/server/adapters_senders.go; e2e/cmd/storagecompat/main.go",
+      "合理新增",
+      "证伪了「Go 把 Python 散落的 Slack/Telegram/邮件逻辑新抽成一层」这个假设：Python 侧本来就是一层（tools/src/aden_tools/senders/registry.py:87 + providers.py:267），且 Slack/Telegram 走的是既有其他通道，并不在 senders 里。两侧模块切分近一一对应：Go engine.go 对 Python providers.py:267 send_one，轮换/日志对 rotation.py:84 / sendlog.py。非死码：internal/server/adapters_senders.go 是真实服务端适配层（engine.go:149 SendFromSender），另有 e2e 存储兼容程序。作用域未放大，Go 反而更窄：local 模式下非 SMTP provider 直接返回错误（internal/senders/engine.go:188 unsupportedProvider + :237-238），既不静默忽略也不误发。建议动作：保留；唯一真实欠账是 Go 缺 gmail/sendgrid/mailjet/hubspot 的 API 发送路径（Python providers.py:50-182），属能力缺口而非冗余，应登记进 parity 清单而不是删包。",
+      "2026-11-25T12:10:34Z"
+    ],
+    [
+      "toolgolden",
+      318,
+      "有 — 它就是 go_hive/scripts/tool_output_golden.py 的 Go 镜像，连注释都写明两边必须手动保持一致；纯测试基础设施，非生产能力",
+      "go_hive/scripts/tool_output_golden.py:155 canonicalize / :191 compare / :85 mask_text / :178 shape_of / :222 build_report（Python 侧规范形与比对实现，产出已提交的 goldens）；docs/tool-output-contract.md §2 为共享规则；goldens 资产在 go_hive/docs/e2e-assets/tool-output/results.json + scenarios.json。已搜模式：grep -rniE 'canonicali[sz]|golden' core/tests/ 未命中其他 Python 等价物，说明 Python 侧就这一个脚本，没有生产路径使用规范化能力",
+      "无生产调用方。仅 4 个 _test.go 引用：internal/tools/integrations/tool_output_golden_test.go:7,29,33,40,132,136；internal/tools/builtin/tool_output_golden_test.go:10,20,24,29,33,50,77,81；internal/tools/builtin/terminal_exec_golden_test.go:9,24,53,77；internal/cli/task_tools_test.go:16,276,305",
+      "应删",
+      "判据命中第 3 步死码分支与第 4 步『只有测试引用』行：包内两个文件 internal/toolgolden/canonical.go:98 Canonicalize、internal/toolgolden/canonical.go:132 FromGoldenPayload、internal/toolgolden/golden.go:49/80/95 LoadScenarios/LoadFixtures/WriteFixtures 在仓库里零生产调用，全部 18 处引用均来自 _test.go（如 internal/cli/task_tools_test.go:276 仅为跑 golden 对比）。包自身的 doc 已自认为测试设施：canonical.go:1 'Package toolgolden canonicalises tool *result* text so the two runtimes can be compared'，canonical.go:12 'Rules ... are mirrored by go_hive/scripts/tool_output_golden.py ... Keep the two in sync' —— 它不是运行时能力，而是跨运行时快照测试的比对器。所谓『工具金样本测试』确实是测试基础设施被放进了生产代码目录。不改编译产物（Go 测试专包不进二进制），但存在的代价实在：一是同一套规范化规则在 Python（tool_output_golden.py:155）与 Go（canonical.go:98）各维护一份、靠人工同步，漂移后表现为『测试通过但两运行时实际不一致』的假绿；二是 internal/ 下出现一个可被任何生产代码 import 的包，误用即把快照去敏逻辑带进消息体。建议动作：不是把能力删掉，而是迁出生产树 —— 移到 internal/testutil/toolgolden（或与调用方同目录的 testhelper 子包，如 internal/tools/builtin/goldentest），仅保留 _test.go 可见性。受影响面：4 个测试文件需改 import 路径，覆盖率零损失。同时建议给规则加一个共享 fixtures 断言（两侧对同一批输入产出同一规范形）以除人工同步。",
+      "2026-11-25T12:10:55Z"
+    ],
+    [
+      "visionfallback",
+      526,
+      "有 — 不是 Go 新增的容错，是逐函数移植：主模型不支持视觉时启一个专用子 agent 用 vision_fallback 配置的模型给图片生成描述，再把描述（含裁切坐标重映射）以文本形式回注主模型。Python 同一套触发链、同一套 marker 协议、同一个 _VISION_SUBAGENT_SYSTEM 提示词",
+      "core/framework/agent_loop/internals/vision_fallback.py:78 _VISION_SUBAGENT_SYSTEM（与 Go 版同一段提示词）；:110 crop_box_from_tool_result ↔ Go CropBoxFromToolResult；:143 remap_caption_for_crop ↔ Go RemapCaptionForCrop；:178 extract_intent_for_tool ↔ Go IntentForTool；:247 async caption_tool_image（真正派发子 agent）↔ Go Captioner；:270-279 从配置块 vision_fallback 取 model/api_key/api_base，未配置则 skipping（与 Go 侧 resolver 返回 bool=false 后走 ExhaustedMarker 等价）。已搜模式：grep -n 'def |vision_fallback' core/framework/agent_loop/internals/vision_fallback.py + grep -rn 'visionfallback\\.' --include=*.go 排除测试",
+      "internal/agentloop/vision_caption.go:50 (IntentForTool),:55 (ExhaustedMarker),:57 (CaptionMarker + RemapCaptionForCrop)；internal/cli/loader_model_slots.go:92-93 (visionfallback.NewResolver)",
+      "合理新增",
+      "判据=「Python 有等价能力，Go 因语言差异换机制，作用域相当」→ 合理新增。重点提示的两个问题：(1) **触发条件**：主模型不具备视觉能力 / 工具返回的是图片时，agentloop 在 vision_caption.go:50 用 IntentForTool 抽当前工具意图，调 Captioner 派发一次子 agent（模型来自 ~/.hive/configuration.json 的 vision_fallback 块），拿到 caption 后用 RemapCaptionForCrop 把子 agent 看到的裁切坐标映射回原图像素坐标，再以 CaptionMarker + 文本回注（vision_caption.go:57）；未配置或失败则回注 ExhaustedMarker（:55），即“本会话不再重试”。降级目标是“文本描述”而非“丢图”，且坐标映射保证主模型基于描述下的裁切指令仍能落到正确像素。(2) **Python 有等价降级逻辑，不是 Go 新增容错**：vision_fallback.py:247 的 caption_tool_image 就是同一个降级通道，连 marker 协议与提示词（:78）都是同一份；Python 侧未配置时也是跳过而不是报错（:277），与 Go 的 ExhaustedMarker 语义一致。所以这是移植，不是佩助。(3) **无作用域放大**：两边都是生产 agent loop 内的降级路径，Python 也不是只在测试期用（测试 harness 只是额外覆盖它），Go 没有新增“测试 seam 变生产开关”的毛病。无死码：2 处生产调用方，IntentForTool / RemapCaptionForCrop / CaptionMarker / ExhaustedMarker / NewResolver 均有非测试调用者；_test 里另有 vision_caption_vectors_test.go 做向量对拖。建议动作：保留。注：本包只判定该包自身，agentloop 侧 caption 接线是否完整属其他 unit 范围。",
+      "2026-11-25T20:10:28+08:00"
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

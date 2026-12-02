@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 70081,
+  "runtime_ms": 1979,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== RUN   TestOverseerExtraToolsReachOverseerOnly\n--- PASS: TestOverseerExtraToolsReachOverseerOnly (0.00s)\nPASS\nok  \tgithub.com/shark2202/go_hive/go-hive/internal/colony\t0.469s\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

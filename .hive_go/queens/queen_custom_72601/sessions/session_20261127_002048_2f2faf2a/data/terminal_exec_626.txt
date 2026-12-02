@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 75157,
+  "runtime_ms": 13,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== notifier.py 关键行 ===\n23:CHANNEL_TELEGRAM = \"telegram\"\n24:CHANNEL_SLACK = \"slack\"\n29:CHANNEL_HIVE = \"hive\"\n36:class NotifierResult:\n86:async def send(\n114:async def _send_hive(body: str, meta: dict[str, Any]) -> NotifierResult:\n174:async def _send_telegram(target: dict[str, Any], text: str, thread_ref: dict[str, Any] | None) -> NotifierResult:\n199:async def _send_slack(target: dict[str, Any], text: str, thread_ref: dict[str, Any] | None) -> NotifierResult:\n\n=== manager.py 关键行 ===\n353:    async def on_inbound(\n367:        if cfg.allowlist and str(sender_id) not in cfg.allowlist:\n406:    async def _resume(self, rec: store.EscalationRecord, reply: str) -> bool:\n421:    async def _cold_restore(self, rec: store.EscalationRecord) -> Any | None:\n\n=== listeners.py ===\n31:class TelegramListener:\n35:    async def run(self) -> None:\n90:class SlackSocketListener:\n94:    async def run(self) -> None:\n158:class HiveInboxListener:\n171:    async def run(self) -> None:\n\n=== store.py ===\n41:DEFAULT_CHANNEL = \"hive\"\n81:class NotificationsConfig:\n94:    channel: str | None = DEFAULT_CHANNEL  # \"hive\" | \"telegram\" | \"slack\"\n132:        channel=raw.get(\"channel\") or DEFAULT_CHANNEL,\n210:class EscalationRecord:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

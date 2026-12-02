@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 24152,
+  "runtime_ms": 34,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== any code reading a 'secret' config key? ===\ninternal/cli/tool_surface_flat.json:        n: {\ninternal/tools/credentials_help.txt:      {\"name\": \"api_key\", \"label\": \"API key\", n: true, \"required\": true}\ninternal/tools/credentials_help.txt:               \"fields\": [{\"name\": \"api_key\", \"label\": \"Secret key\", n: true}]})\ninternal/lsp/transport.go:\t\"token\", n, \"password\", \"passwd\", \"api_key\", \"apikey\",\ninternal/server/routes_credentials_local.go:var localPrimaryKeyHints = []string{\"api_key\", \"token\", \"access_token\", \"password\", n, \"value\", \"key\"}\ninternal/tools/integrations/commerce/plaid.go:\tpayload[n] = secret\ninternal/server/routes_credentials_form.go:var credentialFormPrimaryKeyHints = []string{\"api_key\", \"token\", \"access_token\", \"password\", n, \"value\", \"key\"}\ninternal/tools/credentials_tool.go:\t\"api_key\", \"apikey\", \"token\", \"access_token\", n, \"password\", \"key\",\ninternal/tools/credentials_tool.go:\t\tsecret, given := object[n].(bool)\ninternal/tools/credentials_tool.go:\t\t\tn:      secret,\ninternal/tools/credentials_tool.go:\treturn []any{map[string]any{\"name\": keyName, \"label\": label, n: true, \"required\": true}}\ninternal/server/chat_credential_park.go:\t\t\t\tn:      true,\ninternal/server/app.go:\t\t\"api_key\", \"apikey\", n, \"client_secret\", \"password\", \"signature\",\n=== (empty above = dead) ===\n=== python secret ===\n28:    secret: str | None = None  # For HMAC-SHA256 signature verification\n119:        # Verify HMAC signature if secret is configured\n120:        if route.secret:\n121:            if not self._verify_signature(request, body, route.secret):\n122:                return web.json_response({\"error\": \"Invalid signature\"}, status=401)\n142:    def _verify_signature(\n146:        secret: str,\n148:        \"\"\"Verify HMAC-SHA256 signature from X-Hub-Signature-256 header.\"\"\"\n149:        signature_header = request.headers.get(\"X-Hub-Signature-256\", \"\")\n150:        if not signature_header.startswith(\"sha256=\"):\n153:        expected_sig = signature_header[7:]  # strip \"sha256=\"\n155:            secret.encode(\"utf-8\"),\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

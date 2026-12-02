@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 85258,
+  "runtime_ms": 169,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Go StartRun 定义与调用 ===\ninternal/runtimelogs/runtime_logger.go:112:func (l *RuntimeLogger) StartRun(goalID, sessionID string) string {\ninternal/tracker/decision_tracker.go:143:func (t *DecisionTracker) StartRun(goalID, goalDescription string, inputData map[string]any) string {\ninternal/tracker/stream_runtime.go:95:func (s *StreamDecisionTracker) StartRun(executionID, goalID, goalDescription string, inputData map[string]any) string {\ninternal/tracker/stream_runtime.go:256:func (a *StreamRuntimeAdapter) StartRun(goalID, goalDescription string, inputData map[string]any) string {\ninternal/tracker/stream_runtime.go:260:\treturn a.runtime.StartRun(a.executionID, goalID, goalDescription, inputData)\ninternal/server/chat_runtime_logs.go:36:\tlogger.StartRun(\"\", sessionID)\n\n=== 对比: Python start_run 生产调用者数 ===\n./host/stream_runtime.py:2\n./host/execution_manager.py:1\n./orchestrator/orchestrator.py:2\n./observability/logging.py:3\n./tracker/decision_tracker.py:1\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

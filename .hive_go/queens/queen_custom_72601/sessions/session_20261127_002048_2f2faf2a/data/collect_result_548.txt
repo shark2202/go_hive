@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 68465,
+  "runtime_ms": 5781,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "01_architecture_2x.png 3120 x 2738 626145 bytes\n02_lifecycle_2x.png 3120 x 3220 631112 bytes\n03_sequence_2x.png 3120 x 2862 453343 bytes\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

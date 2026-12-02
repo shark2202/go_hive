@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23886,
+  "runtime_ms": 23,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== webhook HTTP handler ===\n170:\t\twriteWebhookJSON(w, http.StatusNotFound, webhookJSONNotFound)\n178:\t\twriteWebhookJSON(w, http.StatusNotFound, webhookJSONNotFound)\n189:\t\tw.WriteHeader(http.StatusMethodNotAllowed)\n228:\tw.WriteHeader(status)\n=== full handler body ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 37548,
+  "runtime_ms": 63,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "wrote 17\n{\n \"count\": 1,\n \"keeps\": 0,\n \"items\": [\n  {\n   \"title\": \"张朝阳：“有点庆幸”搜狐没做大模型，这个钱是烧不完的\",\n   \"link\": \"https://www.ithome.com/1/034/083.htm\",\n   \"source\": \"ithome\",\n   \"first_seen\": \"2026-11-29T08:50:33+00:00\",\n   \"verdict\": \"drop\"\n  }\n ]\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

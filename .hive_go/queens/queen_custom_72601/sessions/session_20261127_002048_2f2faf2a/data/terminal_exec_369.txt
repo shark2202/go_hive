@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 33857,
+  "runtime_ms": 11,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "class RunStatus(StrEnum):\n    \"\"\"Status of a run.\"\"\"\n\n    RUNNING = \"running\"\n    COMPLETED = \"completed\"\n    FAILED = \"failed\"\n    STUCK = \"stuck\"  # Making no progress\n    CANCELLED = \"cancelled\"\n\n\nclass Problem(BaseModel):\n    \"\"\"\n    A problem that occurred during the run.\n\nclass SessionStatus(StrEnum):\n    \"\"\"Status of a session execution.\"\"\"\n\n    ACTIVE = \"active\"  # Currently executing\n    PAUSED = \"paused\"  # Waiting for resume (client input, pause node)\n    COMPLETED = \"completed\"  # Finished successfully\n    FAILED = \"failed\"  # Finished with error\n    CANCELLED = \"cancelled\"  # User/system cancelled\n\n\nclass SessionTimestamps(BaseModel):\n    \"\"\"Timestamps tracking session lifecycle.\"\"\"\n\n    started_at: str  # ISO 8601 format\nclass GoalStatus(StrEnum):\n    DRAFT = \"draft\"\n    READY = \"ready\"\n    ACTIVE = \"active\"\n    COMPLETED = \"completed\"\n    FAILED = \"failed\"\n    SUSPENDED = \"suspended\"\n\n\nclass SuccessCriterion(BaseModel):\n    id: str\nclass DecisionType(StrEnum):\n    \"\"\"Types of decisions an agent can make.\"\"\"\n\n    TOOL_SELECTION = \"tool_selection\"  # Which tool to use\n    PARAMETER_CHOICE = \"parameter_choice\"  # What parameters to pass\n    PATH_CHOICE = \"path_choice\"  # Which branch to take\n    OUTPUT_FORMAT = \"output_format\"  # How to format output\n    RETRY_STRATEGY = \"retry_strategy\"  # How to handle failure\n    DELEGATION = \"delegation\"  # Whether to delegate to another node\n    TERMINATION = \"termination\"  # Whether to stop or continue\n    CUSTOM = \"custom\"  # User-defined decision type\n\n\nclass Option(BaseModel):\n    \"\"\"\n    One possible choice the agent could make.\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

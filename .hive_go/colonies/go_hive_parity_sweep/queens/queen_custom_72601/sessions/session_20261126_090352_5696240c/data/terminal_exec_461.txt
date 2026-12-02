@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 79347,
+  "runtime_ms": 18,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "rg: agents/recall_selector.py: IO error for operation on agents/recall_selector.py: No such file or directory (os error 2)\nrg: agents/queen_profiles.py: IO error for operation on agents/queen_profiles.py: No such file or directory (os error 2)\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python maintenance 公开面 ===\nmaintenance/archive.py:33:class ArchiveDisposer:\nmaintenance/cli.py:26:def register_janitor_commands(subparsers: argparse._SubParsersAction) -> None:\nmaintenance/cli.py:48:def _server_is_up(port: int) -> bool:\nmaintenance/cli.py:69:def _human(n: int) -> str:\nmaintenance/cli.py:77:def cmd_janitor_run(args: argparse.Namespace) -> int:\nmaintenance/cli.py:132:def cmd_janitor_status(args: argparse.Namespace) -> int:\nmaintenance/cli.py:143:def _print_report(report: dict, *, verbose: bool) -> None:\nmaintenance/janitor.py:36:def _pid_alive(pid: int) -> bool:\nmaintenance/janitor.py:60:def server_marker_path() -> Path:\nmaintenance/janitor.py:64:def write_server_marker(port: int | None = None) -> None:\nmaintenance/janitor.py:79:def clear_server_marker() -> None:\nmaintenance/janitor.py:88:def live_server_owns_hive_home() -> bool:\nmaintenance/janitor.py:99:class JanitorReport:\nmaintenance/janitor.py:132:def maintenance_dir() -> Path:\nmaintenance/janitor.py:136:def _global_lock_path() -> Path:\nmaintenance/janitor.py:140:def _acquire_global_lock(now: float) -> bool:\nmaintenance/janitor.py:158:def _release_global_lock() -> None:\nmaintenance/janitor.py:162:def load_last_report() -> dict | None:\nmaintenance/janitor.py:170:def _save_report(report: JanitorReport) -> None:\nmaintenance/janitor.py:177:def _write_manifest(manifest: Manifest, started_at: float) -> str:\n\n=== recall_selector.py ===\n\n=== queen_profiles.py ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

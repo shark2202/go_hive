@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 77460,
+  "runtime_ms": 17431,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 1. HN Algolia (agent) ===\n{\"exhaustive\":{\"nbHits\":false,\"typo\":false},\"exhaustiveNbHits\":false,\"exhaustiveTypo\":false,\"hits\":[{\"_highlightResult\":{\"author\":{\"matchLevel\":\"none\",\"matchedWords\":[],\"value\":\"reachjalil\"},\"title\":{\"fullyHighlighted\":false,\"matchLevel\":\"full\",\"matchedWords\":[\"ai\",\"agent\"],\"value\":\"Show HN: OpenMessageBoard: a message board spec for people and <em>AI</em> <em>agents</em>\"}},\"_tags\":[\"story\",\"auth\n=== 2. arXiv cs.AI feed ===\n\n=== 3. GitHub trending 页面 ===\n200\n=== 4. 机器之心 RSS ===\n302\n=== 5. 量子位 ===\n403\n=== 6. Google News RSS (中文) ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

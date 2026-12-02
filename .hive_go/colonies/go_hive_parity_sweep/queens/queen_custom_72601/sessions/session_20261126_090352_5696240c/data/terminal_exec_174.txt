@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 94734,
+  "runtime_ms": 1220,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== who imports internal/server ===\n4\n--- via go list deps ---\n1\n=== old grep method ===\ninternal/cli/loader_channels.go\ninternal/cli/loader_queen_mail.go\ninternal/cli/loader_soul_daily.go\ninternal/cli/loader_reminders.go\ninternal/cli/loader_serve_setup.go\n=== count ===\n31\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

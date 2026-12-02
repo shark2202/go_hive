@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 38607,
+  "runtime_ms": 50,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 核 §4.1 里 Client 的类名与 auto_reconnect 行号 ===\n125:class Client(object):\n132:                 auto_reconnect: bool = True,\n153:        self._auto_reconnect: bool = auto_reconnect\n193:            if self._auto_reconnect:\n247:            if self._auto_reconnect:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

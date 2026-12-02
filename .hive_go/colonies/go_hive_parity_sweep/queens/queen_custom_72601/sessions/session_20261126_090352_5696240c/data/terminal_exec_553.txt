@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 11837,
+  "runtime_ms": 231,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "distinct declared tool names: 924\nraw hit counts: {'ToolName': 9, 'Name:': 926, 'action:': 51}\nfiles with decls: 99\n   171  tools/integrations/catalog_gen.go\n    46  tools/integrations/specs_slack.go\n    24  tools/integrations/research_registry.go\n    22  tools/integrations/collab/linear.go\n    18  tools/integrations/crm/freshdesk.go\n    16  tools/integrations/crm/hubspot.go\n    16  tools/integrations/crm/attio.go\n    14  tools/integrations/crm/pipedrive.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

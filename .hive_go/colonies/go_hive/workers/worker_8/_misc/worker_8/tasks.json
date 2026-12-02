@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "审计 U01_server_http：Python core/framework/server 与 Go internal/server 的 HTTP 服务与路由语义等价性",
+    "created_at": 1795510766.139162,
+    "schema_version": 1
+  },
+  "highwatermark": 4,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "抓两侧路由公开面清单并算差集",
+      "description": "",
+      "active_form": "抓两侧路由公开面清单",
+      "owner": "worker_8",
+      "status": "in_progress",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510766.1391628,
+      "updated_at": 1795510769.3434439
+    },
+    {
+      "id": 2,
+      "subject": "对照 Top30 热路由的校验/状态码/错误结构/鉴权/分页流式",
+      "description": "",
+      "active_form": "对照热路由行为",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510766.1391628,
+      "updated_at": 1795510766.1391628
+    },
+    {
+      "id": 3,
+      "subject": "判定 Go 侧体量膨胀来源与 Go 独有路由",
+      "description": "",
+      "active_form": "判定体量膨胀来源",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510766.1391628,
+      "updated_at": 1795510766.1391628
+    },
+    {
+      "id": 4,
+      "subject": "写 tracker_upsert 与 report_to_parent",
+      "description": "",
+      "active_form": "落库并上报",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510766.1391628,
+      "updated_at": 1795510766.1391628
+    }
+  ]
+}

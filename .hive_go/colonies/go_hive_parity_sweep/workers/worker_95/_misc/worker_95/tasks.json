@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "Audit Python package skills against Go port, write verdict row for unit py:skills",
+    "created_at": 1795656013.725611,
+    "schema_version": 1
+  },
+  "highwatermark": 3,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "rg-verify 3-5 gap candidates on Go side",
+      "description": "trust, installer registry/git, defaults, install_requests, skill_writer",
+      "active_form": "Verifying gap candidates in Go side",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795656013.725611,
+      "updated_at": 1795656013.725611
+    },
+    {
+      "id": 2,
+      "subject": "Assign five-tier verdict for skills",
+      "description": "",
+      "active_form": "Assigning verdict",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795656013.725611,
+      "updated_at": 1795656013.725611
+    },
+    {
+      "id": 3,
+      "subject": "Write tracker row and report",
+      "description": "",
+      "active_form": "Writing tracker row",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795656013.725611,
+      "updated_at": 1795656013.725611
+    }
+  ]
+}

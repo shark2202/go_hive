@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23404,
+  "runtime_ms": 20,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "rg: framework/server/routes_sessions.py: IO error for operation on framework/server/routes_sessions.py: No such file or directory (os error 2)\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== python handle_create_trigger: type gate ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

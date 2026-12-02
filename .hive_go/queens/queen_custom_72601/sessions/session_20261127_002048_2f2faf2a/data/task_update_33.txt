@@ -1,0 +1,26 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #2 updated. Fields changed: status.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "深挖 framework/runtime",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795710407.369817,
+    "description": "1 个文件约 180 行。逐类逐函数读完，写职责、核心对象、生命周期、异常路径。",
+    "id": 2,
+    "metadata": {
+      "archived_at": 1795710472.833007,
+      "archived_from": "pending",
+      "archived_goal": "对 /Users/mac/hive/core/framework 的 24 个 Python 包逐个做深度源码调研，产出 markdown 报告（总纲 + 每包一节，含核心类/对象、特性、生命周期、状态机、并发模型、异常与降级路径），先交 3 个包当 pilot 由用户验质量，再决定是否拆 colony 并行。"
+    },
+    "owner": null,
+    "status": "archived",
+    "subject": "Pilot 1：深挖 framework/runtime（最小包，验格式底线）",
+    "updated_at": 1795710472.833007
+  },
+  "task_id": 2
+}

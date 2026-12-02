@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 53508,
+  "runtime_ms": 91,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total lines 1062\nrole/type counts: {'context_usage_updated': 328, 'tool_call_started': 156, 'tool_call_completed': 154, 'client_output_delta': 144, 'node_loop_iteration': 91, 'llm_turn_complete': 87, 'loop_state_changed': 30, 'execution_started': 14, 'client_input_received': 11, 'execution_completed': 11, 'node_loop_started': 9, 'client_input_requested': 9}\n\n--- first line mentioning a phase mode: line 835 ---\nkeys: ['colony_id', 'correlation_id', 'data', 'execution_id', 'node_id', 'seq', 'stream_id', 'timestamp', 'type']\n... 、131 次工具调用，**`list_queens` 出现 0 次**——从没被 advertise 过。\\n\\n> 所以断点在 `chatToolTier.toolDefs()` → agent loop 请求体 `tools` 数组这一段，不在 queen_mail 的注册和闸门。\\n\\n## 两个附带发现\\n1. 这个 colony 是从 **23:15:51 那个配置修复前的 independent 会话 fork 的**（`colony_fork_marker`: parent=`231551`, inherited 59 条）。所以 seed 里带的还是 \\\"You are in INDEPENDENT mode\\\" 的旧提示词——colony 会话继承了 DM 的模式文案。\\n2. sentinel 那条 `is_queen_stream=true colony_id=\\\"\\\"` 的日志，`stream_id` 正是我这个会话。会话记录里 `colony_id=qq`，sentinel 上下文里却是空串，两边不一致，值得单独复核（也可能 queen 流本来就该是空）。\\n\\n## 需要你定\\n继续往下钻要在 loop 发请求的地方打点/重编二进制，**重启会杀掉我现在这个会话**（我就活在 40120 里）。\\n\\n两个选项：**(a)** 你允许重启，我改代码加日志 ...\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

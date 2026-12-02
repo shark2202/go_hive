@@ -1,0 +1,13 @@
+{
+  "already_loaded": [],
+  "loaded": [
+    "tracker_register_writable"
+  ],
+  "note": "Loaded. These tools are callable from your next step and stay loaded for the rest of this session.",
+  "tools": [
+    {
+      "description": "Whitelist a tracker table for worker writes. Workers cannot call tracker_upsert against an unregistered table — without registration the table is invisible to…",
+      "name": "tracker_register_writable"
+    }
+  ]
+}

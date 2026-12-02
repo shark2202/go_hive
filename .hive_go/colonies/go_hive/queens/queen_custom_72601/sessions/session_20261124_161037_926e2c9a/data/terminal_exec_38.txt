@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 75843,
+  "runtime_ms": 13,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== env-vars 契约里有没有 HIVE_FAKE_NOW ===\n0 命中\n\n=== 4 个调用点上下文 ===\ninternal/tools/integrations/local_time_csv.go:25:\tnow := hiveclock.Now().In(location)\ninternal/server/chat_runtime.go:914:\tstamp := hiveclock.Now().Format(\"2006-01-02 15:04 MST\")\ninternal/agentloop/prompting.go:33:\tlocal := hiveclock.Now()\ninternal/agentloop/loop.go:267:\treturn hiveclock.Now()\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

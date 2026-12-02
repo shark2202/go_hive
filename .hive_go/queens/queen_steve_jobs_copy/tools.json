@@ -1,0 +1,31 @@
+{
+  "enabled_mcp_tools": [
+    "list_senders",
+    "setup_email_sender",
+    "send_from_sender",
+    "pick_sender",
+    "send_campaign",
+    "sender_history",
+    "suppress_recipient",
+    "list_suppressed",
+    "adjust_sender",
+    "pdf_read",
+    "attach_file",
+    "terminal_exec",
+    "terminal_rg",
+    "terminal_glob",
+    "terminal_output_get",
+    "terminal_job_logs",
+    "terminal_job_manage",
+    "browser_setup",
+    "web_scrape",
+    "get_current_time",
+    "get_account_info",
+    "search_messages",
+    "search_timeline",
+    "chart_render",
+    "image_generate"
+  ],
+  "saved_on_version": "0.0.0",
+  "updated_at": "2026-11-25T12:25:24.514340+00:00"
+}

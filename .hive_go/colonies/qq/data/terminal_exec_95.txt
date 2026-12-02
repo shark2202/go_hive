@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 47544,
+  "runtime_ms": 576,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== requestCompletion call sites ===\ninternal/agentloop/loop.go:753:\t\tcompletion, requestMessages, err := l.requestCompletion(ctx, agentCtx, conv, model, tools)\ninternal/agentloop/loop.go:966:func (l *AgentLoop) requestCompletion(ctx context.Context, agentCtx *AgentContext, conv *NodeConversation, model string, tools []llm.ToolDef) (llm.Completion, []map[string]any, error) {\n\n=== ModelDefs def ===\ninternal/cli/tool_surface_flat.go:357:func (c *sessionToolCatalogue) LazyModelDefs() []llm.ToolDef {\ninternal/cli/tool_surface_flat.go:425:func (c *sessionToolCatalogue) ModelDefs() []llm.ToolDef {\ninternal/cli/tool_surface_flat.go:440:func (c *sessionToolCatalogue) flatModelDefs() []llm.ToolDef {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

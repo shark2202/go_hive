@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23940,
+  "runtime_ms": 342,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/agents/discovery.go:46:\t\t\"queen_name\":  w.QueenName,\ninternal/agents/discovery.go:94:\t\t\t\tif value, ok := mdata[\"queen_name\"].(string); ok {\ninternal/server/routes_colonies.go:442:\tqueenName := strings.TrimSpace(pythonString(body[\"queen_name\"]))\ninternal/server/routes_colonies.go:468:\t\t\tmeta[\"queen_name\"] = queenName\ninternal/server/routes_colonies.go:484:\t\t\tworker[\"queen_name\"] = queenName\ninternal/server/routes_sessions.go:235:\t\t\"queen_name\":            queenName,\ninternal/server/routes_session_live.go:146:\t\t\"queen_name\":          queenName,\ninternal/server/routes_colony_tools.go:414:\t\t\t\t\"queen_name\":    meta[\"queen_name\"],\ninternal/server/routes_skills.go:208:\tqueenName, _ := meta[\"queen_name\"].(string)\ninternal/server/tools_ga_migration.go:197:\t\tqueenName, _ := metadata[\"queen_name\"].(string)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

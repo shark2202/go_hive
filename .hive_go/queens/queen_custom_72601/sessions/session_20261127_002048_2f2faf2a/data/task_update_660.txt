@@ -1,0 +1,26 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #35 updated. Fields changed: status.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "等待接入档位决策",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795760069.806706,
+    "description": "报告 §7 给了三档：1) 只做只读出站告警（新增 _send_feishu + 一个分派分支）；2) 补齐入站完整闭环（加 FeishuListener，核心解析与恢复逻辑零改动）；3) 顺手修 manager.py:367 的 allowlist 空列表短路缺陷。三档都不动才需要你拍板——按既有约定，源码改动是你的决定权，未经确认我不落地。此项在此之前保持 pending。",
+    "id": 35,
+    "metadata": {
+      "archived_at": 1795760134.548844,
+      "archived_from": "pending",
+      "archived_goal": "用脚本并行重新分析：飞书机器人能否满足 Hive Sentinel 的「发消息」与「按消息回复」两条链路。"
+    },
+    "owner": null,
+    "status": "archived",
+    "subject": "等你选定接入档位后实施（改代码由你决定）",
+    "updated_at": 1795760134.548844
+  },
+  "task_id": 35
+}

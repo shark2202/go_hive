@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 10863,
+  "runtime_ms": 273,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "go names: 1642 | extra registries: ['cli/session_tools_harness_groups.go', 'cli/queen_tool_library.go', 'tools/category_additions.go', 'tools/tier_defaults.go']\n\n全命中 86 | 部分 4 | 零命中 13\n\n===== 零命中 =====\n  cloudflare_tool                   54  cloudflare_check_domain_dns_health, cloudflare_create_access_policy, cloudflare_create_dns_record, cloudflare_create_firewall_rule\n  similarweb_tool                   29  similarweb_v5_ad_networks, similarweb_v5_audience_interests, similarweb_v5_audience_overlap, similarweb_v5_company_info\n  github_tool                       19  github_create_issue, github_create_pull_request, github_create_release, github_get_branch\n  telegram_tool                     13  telegram_delete_message, telegram_edit_message, telegram_forward_message, telegram_get_chat\n  asana_tool                         9  asana_add_comment, asana_create_subtask, asana_create_task, asana_get_task\n  dns_security_scanner               1  dns_security_scan\n  http_headers_scanner               1  http_headers_scan\n  port_scanner                       1  port_scan\n  risk_scorer                        1  risk_score\n  ssl_tls_scanner                    1  ssl_tls_scan\n  subdomain_enumerator               1  subdomain_enumerate\n  tech_stack_detector                1  tech_stack_detect\n  web_search_tool                    1  web_search\n\n===== 部分命中 =====\n  stripe_tool                      36/54 miss(18): stripe_cancel_subscription, stripe_get_subscription_status, stripe_list_balance_transactions, stripe_list_charges, stripe_list_coupons\n  slack_tool                       45/51 miss(6): slack_get_conversation_context, slack_get_messages_for_analysis, slack_get_team_stats, slack_send_dm, slack_trigger_workflow\n  trello_tool                      9/12 miss(3): trello_list_boards, trello_list_cards, trello_list_lists\n  airtable_tool                    7/9 miss(2): airtable_create_records, airtable_update_records\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

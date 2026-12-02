@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 47223,
+  "runtime_ms": 92,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== tool_logs.jsonl first line ===\nkeys: ['node_id', 'node_type', 'step_index', 'llm_text', 'tool_calls', 'input_tokens', 'output_tokens', 'latency_ms', 'verdict', 'verdict_feedback', 'error', 'stacktrace', 'is_partial', 'trace_id', 'span_id', 'parent_span_id', 'execution_id']\n{\"node_id\": \"queen\", \"node_type\": \"event_loop\", \"step_index\": 0, \"llm_text\": \"\", \"tool_calls\": [{\"tool_use_id\": \"call_01a20e21b31f77148a8065dc\", \"tool_name\": \"task_create\", \"tool_input\": {\"goal\": \"确认 /Users/mac/hive/go_hive 里 queen_mail 这套功能在 queen（DM 相位）和 colony 相位是否都能用，并给出代码与运行时两方面的证据\", \"tasks\": [{\"active_form\": \"定位 queen_mail 的定义与注册点\", \"subject\": \"定位 queen_mail 的工具定义与注册点\"}, {\"active_form\": \"确认 DM 相位装配条件\", \"subject\": \"确认 DM 相位（queen）装配 queen_mail 的条件\"}, {\"active_form\": \"确认 colony 相位装配情况\", \"subject\": \"确认 colony 相位是否装配 queen_mail\"}, {\"active_form\": \"运行时实测验证\", \"subject\": \"用运行时实测验证两边真实工具面\"}, {\"a\n\n=== distinct tool names in tool_logs ===\n71 ?\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

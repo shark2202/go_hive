@@ -1,0 +1,73 @@
+{
+  "columns": [
+    "pkg",
+    "lines",
+    "substr(notes,1,90)"
+  ],
+  "kind": "rows",
+  "rowcount": 12,
+  "rows": [
+    [
+      "internal/agentloop/misc",
+      10146,
+      "0 条 Parity 注解指向的公开符号全部在 Go 全树中存在"
+    ],
+    [
+      "internal/server/chat",
+      7377,
+      "18 个唯一未命中：AgentLoader→agents/agent_spec.go:134 LoadAgentSpec；create_queen→queen.EnsureDefa"
+    ],
+    [
+      "internal/server/misc",
+      5606,
+      "0 条 Parity 注解指向的公开符号全部在 Go 全树中存在"
+    ],
+    [
+      "internal/sentinel",
+      4847,
+      "SentinelManager→sentinel/manager.go:47（Parity 注解在，类型名改为 Manager）；build_sentinel_setup_tool"
+    ],
+    [
+      "internal/mcpregistry/nativecli",
+      4005,
+      "0 条 Parity 注解指向的公开符号全部在 Go 全树中存在"
+    ],
+    [
+      "internal/cli/misc",
+      3984,
+      "0 条 Parity 注解指向的公开符号全部在 Go 全树中存在"
+    ],
+    [
+      "internal/cli/loader",
+      3848,
+      "6 个唯一未命中全部为改名/搬迁：caption_tool_image→visionfallback.CaptionToolImage；ensure_bridge_host_run"
+    ],
+    [
+      "internal/tasks",
+      3654,
+      "TaskRegistry 是 asyncio 专有的后台任务集合（spawn/cancel_all），Go 用 goroutine + context 取消，无对应类型是语言层差异"
+    ],
+    [
+      "internal/cli/browser",
+      3510,
+      "classify_result 与 ensure_bridge_host_running 均落地：后者在 cli/browser_cli_ensure.go:3（对应 tools/"
+    ],
+    [
+      "internal/senders",
+      3309,
+      "0 条 Parity 注解指向的公开符号全部在 Go 全树中存在"
+    ],
+    [
+      "internal/server/queen",
+      3171,
+      "register_queen_lifecycle_tools / register_worker_monitoring_tools → 工具注册函数改名（Register* 族，如"
+    ],
+    [
+      "internal/tracker",
+      3166,
+      "13 条 Parity 注解指向的公开符号全部在 Go 全树中存在"
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

@@ -1,0 +1,23 @@
+{
+  "columns": [
+    "unit_id",
+    "status",
+    "verdict"
+  ],
+  "kind": "rows",
+  "rowcount": 2,
+  "rows": [
+    [
+      "py:host",
+      "pending",
+      null
+    ],
+    [
+      "go:internal_host",
+      "pending",
+      null
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

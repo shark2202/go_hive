@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 16888,
+  "runtime_ms": 68,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "    5150  7f  routes_colonies  ← routes_colonies.go, routes_colonies_import.go, routes_colonies_profile\n    3416 12f  routes_sessions  ← routes_session_attachment.go, routes_session_colony.go, routes_session\n    2788  6f  routes_queens  ← routes_queens.go, routes_queens_avatar.go, routes_queens_claude_code.g\n    2031  7f  routes_credentials  ← routes_credentials.go, routes_credentials_channels.go, routes_credenti\n    1462  1f  routes_skills  ← routes_skills.go\n     972  1f  routes_models  ← routes_models.go\n     958  2f  routes_data  ← routes_memories_extra.go, routes_messages_extra.go\n     912  3f  routes_agents_tasks_workers  ← routes_agents.go, routes_tasks.go, routes_workers.go\n     790  2f  routes_events  ← routes_events.go, routes_events_history.go\n     705  1f  routes_execution  ← routes_execution.go\n     659  1f  routes_app  ← routes_app_extra.go\n     602  1f  routes_mcp  ← routes_mcp.go\n     553  1f  routes_sentinel  ← routes_sentinel.go\n     433  1f  routes_reminders  ← routes_reminders.go\n     340  1f  routes_browser  ← routes_browser_panel.go\n     324  1f  routes_prompts  ← routes_prompts_extra.go\n     298  1f  routes_config  ← routes_config.go\n     256  1f  routes_maintenance  ← routes_maintenance.go\n     231  1f  routes_runtime  ← routes_runtime_logs.go\n     150  1f  routes_soul  ← routes_soul_probe.go\n\n总单元: 162\ndone: (55, 381884) pending: (107, 173241) 合计行: 555125\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

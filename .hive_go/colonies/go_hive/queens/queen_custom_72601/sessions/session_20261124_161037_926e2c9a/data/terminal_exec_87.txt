@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 66344,
+  "runtime_ms": 6,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "package cli\n\n// Independent code-intelligence adapters for the session catalogue.\n//\n// ast_grep (internal/astgrep) and lsp (internal/lsp) are standalone packages\n// with their own adapters in internal/tools/builtin. They are not integrations,\n// so they do not go through tools.ToolRegistry: the catalogue owns one adapter\n// each, appends the definition to its pool and routes calls explicitly.\n//\n// Neither definition joins the frozen 39-name default surface. ast_grep is a\n// post-1.0 opt-in capability (docs/ast-grep-design.json); both are flat\n// directory tools in the existing lazy tier (LazyModelDefs -> search_tools), so\n// a model loads them on demand and then calls them by name. lsp is\n// additionally gated on its frozen config chain: LSPEnabled reads lsp.json\n// settings.enabled, and a disabled or unreadable config keeps the tool out of\n// the catalogue entirely.\n\nimport (\n\t\"context\"\n\n\t\"github.com/shark2202/go_hive/go-hive/internal/llm\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/tools/builtin\"\n)\n\n// registerCodeIntelligenceTools appends the adapters this session may use.\n// It runs after the integration registry definitions so a colliding name is\n// skipped instead of advertised twice; execution still prefers the adapter\n// route (the builtin-wins rule).\nfunc (c *sessionToolCatalogue) registerCodeIntelligenceTools() {\n\tc.astGrepTool = builtin.NewAstGrepTool(c.root)\n\tc.appendCodeIntelligenceDef(c.astGrepTool.Def())\n\tif builtin.LSPEnabled(c.root, c.home.Root) {\n\t\tc.lspToolbox = builtin.NewLSPToolbox(c.root, c.home.Root)\n\t\tc.appendCodeIntelligenceDef(builtin.LSPToolDef())\n\t}\n}\n\n// appendCodeIntelligenceDef adds one definition unless the pool already owns\n// the name, so a same-named integration tool cannot produce a duplicate.\nfunc (c *sessionToolCatalogue) appendCodeIntelligenceDef(def llm.ToolDef) {\n\tfor _, existing := range c.defs {\n\t\tif existing.Name == def.Name {\n\t\t\treturn\n\t\t}\n\t}\n\tc.defs = append(c.defs, def)\n}\n\n// Close releases the language servers a session started. Safe on a nil\n// receiver and when lsp was never enabled; the catalogue itself never closes\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

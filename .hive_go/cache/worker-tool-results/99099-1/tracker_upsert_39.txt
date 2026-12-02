@@ -1,0 +1,7 @@
+{
+  "last_insert_rowid": 19,
+  "mode": "upsert",
+  "rowcount": 1,
+  "success": true,
+  "table": "go_only_packages"
+}

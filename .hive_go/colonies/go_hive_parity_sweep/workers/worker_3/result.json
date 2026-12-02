@@ -1,0 +1,14 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "units": []
+  },
+  "duration_seconds": 12.058909375,
+  "error": null,
+  "status": "failed",
+  "summary": "Scope owned: none completed — I was assigned the three Python-side units (py:agents, py:tools, py:llm) under the go-py-package-parity protocol, but my iteration budget ran out after setup only. I loaded the full skill protocol (five-tier verdicts, four-step A/B/C/D flow, the five anti-false-positive checks), read the tracker schema for analysis_units, confirmed the current ISO timestamp (2026-11-26T01:10:34Z), and enumerated all three Python roots: core/framework/agents (discovery.py, queen/, __init__.py), core/framework/tools (browser_tools.py, harness_tools.py, playbook_tools.py, queen_lifecycle/, queen_lifecycle_tools.py, queen_mail_tools.py, tool_tiers.py, tracker_tools.py, worker_monitoring_tools.py, tests/), core/framework/llm (anthropic.py, antigravity.py, capabilities.py, endpoints.py, key_check.py, key_pool.py, litellm.py, mock.py, model_catalog.py, provider.py, stream_events.py, model_catalog.json). Note the file counts in the assignment differ from what is on disk at those roots (agents shows 3 top-level entries plus a queen/ subdir, tools 10 entries plus tests/, llm 12 modules) — the assigned counts (23/12/12 files) evidently include the nested subpackages, so a re-run should recurse with `find` rather than `ls`. No parity comparison, no rg line evidence, and no verdicts were produced, so I deliberately wrote NO rows to analysis_units rather than fabricate a verdict — the three units remain status='pending' and need re-dispatch. Everything here is re-doable from scratch; nothing partial is worth preserving.",
+  "tokens_used": 67611,
+  "tool_calls_used": 6,
+  "worker_id": "worker_3"
+}

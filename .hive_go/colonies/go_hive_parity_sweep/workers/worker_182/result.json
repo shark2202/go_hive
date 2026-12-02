@@ -1,0 +1,19 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "medium",
+    "counterpart": "core/framework/server/streamtoken_refresh.py",
+    "evidence_strength": "B",
+    "top_gap": "未逐行读 Python 函数体（read_file 被沙箱根限制在 go_hive），语义等价仅由 43 条 Parity 注解+符号映射支撑；try_refresh_now(py:351) 的并发去重语义与 New/Run 在 internal/server 中的实际注册未复核",
+    "unit_id": "go:internal_streamtoken",
+    "verdict": "功能一致"
+  },
+  "duration_seconds": 38.644337792,
+  "error": null,
+  "status": "success",
+  "summary": "Unit go:internal_streamtoken (internal/streamtoken, 3 生产文件/540 行, importer=internal/server) audited per go-py-package-parity, read-only. Brief lists 2 parity-linked Python files (framework/server/streamtoken_refresh.py, tests/test_streamtoken_refresh.py), so the five-tier scale applies; I picked the 5 most consequential gap candidates (DecodeJWTExp, NeedsRefresh, SleepSeconds/DefaultPolicy, RefreshNow, CredentialStore) and batch-verified with one rg over internal/ — all hit real declarations, so no name-mismatch gaps. All 9 Python top-level defs (py:96,121,153,194,211,226,310,351,401) map to Go counterparts carrying 43 dense // Parity annotations: DecodeJWTExp token.go:93, Policy.SleepSeconds token.go:58, DefaultPolicy token.go:42, Client.Refresh client.go:46, Refresher.Run/tick refresher.go:111/148, RefreshNow refresher.go:218, sleepWithForce refresher.go:254, readToken refresher.go:295, saveToken refresher.go:312, New refresher.go:71. Go-only additions (Enabled refresher.go:102, ForceRefresh refresher.go:203, wakeChan/forcePending/clearForce refresher.go:277/283/289) are idiomatic materialisations of Python's asyncio.Event plus module-global gate, not missing Python functionality. Verdict 功能一致, confidence medium, evidence_strength B — the one real limit is that Python bodies could not be read (read_file refused: sandbox root is go_hive), so semantic equality rests on symbol map + annotation density rather than a line-by-line body diff; noted explicitly as 未复核. Tracker row written with status=done.",
+  "tokens_used": 79363,
+  "tool_calls_used": 8,
+  "worker_id": "worker_182"
+}

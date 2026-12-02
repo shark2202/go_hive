@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 21848,
+  "runtime_ms": 698,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "./internal/cli/loader_queen_mail.go:47:\ttools.enableQueenMail(adapter.Mail(), sessionID, queenName)\n./internal/cli/session_tools_queen_mail.go:40:func (c *sessionToolCatalogue) enableQueenMail(mail *queenmail.Mail, sessionID, queenName string) {\n--- enableQueenTools caller ---\n./internal/cli/session_tools_task_pivot.go:40:func (r *Runner) enableQueenTools(tools *sessionToolCatalogue, manager *hiveserver.SessionManager, sessionID string, record *hiveserver.Session, home hivehome.Home, liveMu *sync.Mutex, live *[]*hiveserver.Session, defaultModel string) func() {\n./internal/cli/loader.go:566:\t\tonTurnStart := r.enableQueenTools(tools, manager, sessionID, record, home, liveMu, live, defaultModel)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

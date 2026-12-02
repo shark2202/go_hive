@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 30670,
+  "runtime_ms": 4,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\t\t}\n\t\tsession.EventBus.Publish(event)\n\t}\n\n\twriteJSON(w, http.StatusOK, map[string]any{\n\t\t\"trigger_id\":     triggerID,\n\t\t\"task\":           def.Task,\n\t\t\"trigger_config\": def.TriggerConfig,\n\t})\n}\n\nfunc handleRunTrigger(w http.ResponseWriter, r *http.Request, deps SessionRouteDeps) {\n\tsessionID := r.PathValue(\"session_id\")\n\tsession := lookupSession(deps, sessionID)\n\tif session == nil {\n\t\tsessionNotFound(w, sessionID)\n\t\treturn\n\t}\n\n\ttriggerID := r.PathValue(\"trigger_id\")\n\tdef, ok := session.LookupTrigger(triggerID)\n\tif !ok {\n\t\ttriggerNotFound(w, triggerID)\n\t\treturn\n\t}\n\n\tif session.ColonyID == \"\" {\n\t\twriteJSON(w, http.StatusConflict, map[string]any{\"error\": \"Colony not loaded\"})\n\t\treturn\n\t}\n\tnode := queenNode(session)\n\tif node == nil {\n\t\twriteJSON(w, http.StatusConflict, map[string]any{\"error\": \"Queen not ready\"})\n\t\treturn\n\t}\n\n\tevent := agentloop.NewTriggerEvent(def.TriggerType, triggerID)\n\tevent.Payload = map[string]any{\n\t\t\"task\":           def.Task,\n\t\t\"trigger_config\": def.TriggerConfig,\n\t\t\"forced\":         true,\n\t}\n\tif err := injectTrigger(node, event); err != nil {\n\t\twriteJSON(w, http.StatusInternalServerError, map[string]any{\n\t\t\t\"error\": \"Failed to fire trigger: \" + err.Error(),\n\t\t})\n\t\treturn\n\t}\n\n\tEmitTriggerFired(session, triggerID, def.TriggerType)\n\twriteJSON(w, http.StatusOK, map[string]any{\n\t\t\"status\":     \"fired\",\n\t\t\"trigger_id\": triggerID,\n\t})\n}\n\nfunc handleResolveMissedTriggers(w http.ResponseWriter, r *http.Request, deps SessionRouteDeps) {\n\tsessionID := r.PathValue(\"session_id\")\n\tsession := lookupSession(deps, sessionID)\n\tif session == nil {\n\t\tsessionNotFound(w, sessionID)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

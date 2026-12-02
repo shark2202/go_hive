@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 29020,
+  "runtime_ms": 34,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== data 子包对应的 4 个 Python 工具 ===\nmongodb_tool          326 total\npostgres_tool         755 total\nredis_tool            346 total\nsupabase_tool         409 total\n\n=== 各工具公开面(以 postgres 为例) ===\n55:def validate_sql(sql: str) -> str:\n114:def _get_pool(database_url: str):\n137:def _get_connection(database_url: str):\n177:def _hash_sql(sql: str) -> str:\n193:def _error_response(message: str) -> dict:\n206:def _missing_credential_response() -> dict:\n224:def _get_database_url(\n251:def register_tools(\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

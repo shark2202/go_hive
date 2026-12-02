@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 19732,
+  "runtime_ms": 56,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "KEYS: ['actual_tools', 'connected_providers', 'diagnostic', 'expected_tools', 'framework_added', 'mcp_tool_count_registered', 'phase', 'phase_state_ready', 'session_id', 'tools', 'workers']\ncounts mine=24 tools=38 eager=38 expected=78\nMINE_NOT_IN_ANY= ['tracker_query', 'tracker_register_writable', 'tracker_sql', 'tracker_upsert']\nMINE_IN_EXPECTED_NOT_EAGER= ['edit_file', 'read_file', 'search_files', 'terminal_job_start', 'terminal_pty_close', 'terminal_pty_open', 'terminal_pty_run', 'write_file']\nEAGER_NOT_MINE= ['attach_file', 'browser_setup', 'get_account_info', 'get_current_time', 'get_playbook_status', 'get_worker_health_summary', 'get_worker_status', 'image_generate', 'inject_message', 'list_browser_profiles', 'list_playbook_runs', 'list_queens', 'list_triggers', 'list_worker_questions', 'message_queen', 'pdf_read', 'remove_trigger', 'reply_to_worker', 'run_playbook', 'search_messages', 'search_tools', 'set_trigger', 'stop_playbook', 'stop_worker', 'update_worker_profile', 'write_skill']\nQUEENMAIL_IN_EAGER= ['list_queens', 'message_queen']\nQUEENMAIL_IN_TOOLS= ['list_queens', 'message_queen']\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42276,
+  "runtime_ms": 25,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "file: internal/cli/loader.go\n     1\tfunc (r *Runner) bindSessionColony(record *hiveserver.Session, home hivehome.Home, requestedModel string, requestedQueen *string, prebuilt *colonyhost.Host, prebuiltPath string) error {\n     2\t\tswitch {\n     3\t\tcase prebuilt != nil:\n     4\t\t\trecord.Colony = prebuilt\n     5\t\t\trecord.WorkerPath = prebuiltPath\n     6\t\tcase record.ColonyID != \"\":\n     7\t\t\t// SessionManager.create_session's fresh-colony branch: a colony_id\n     8\t\t\t// with no metadata.json on disk is bootstrapped before its runtime is\n     9\t\t\t// built, so the create lands in a real colony instead of a 404. An\n    10\t\t\t// existing colony (a scaffold-only one included) is loaded as-is.\n    11\t\t\tif err := ensureColonyForCreate(home, record.ColonyID, requestedQueen); err != nil {\n    12\t\t\t\treturn err\n    13\t\t\t}\n    14\t\t\tcolonyPath := home.ColonyDir(record.ColonyID)\n    15\t\t\tinfo, statErr := os.Stat(colonyPath)\n    16\t\t\tif statErr != nil || !info.IsDir() {\n    17\t\t\t\tif statErr == nil {\n    18\t\t\t\t\tstatErr = fmt.Errorf(\"colony '%s' is not a directory\", record.ColonyID)\n    19\t\t\t\t}\n    20\t\t\t\treturn &hiveserver.SessionCreateColonyNotFoundError{Err: statErr}\n    21\t\t\t}\n    22\t\t\tbuilt, buildErr := r.newColonyHost(colonyPath, record.ColonyID, home, requestedModel)\n    23\t\t\tif buildErr != nil {\n    24\t\t\t\treturn fmt.Errorf(\"colony runtime unavailable for %s: %w\", record.ColonyID, buildErr)\n    25\t\t\t}\n    26\t\t\tif startErr := startColonyHost(context.Background(), built, home, record.QueenName, record.ColonyID); startErr != nil {\n    27\t\t\t\treturn startErr\n    28\t\t\t}\n    29\t\t\trecord.Colony = built\n    30\t\t\trecord.WorkerPath = colonyPath\n    31\t\t}\n    32\t\treturn nil\n    33\t}\n    34\t\n    35\ttype colonyLifecycle struct {\n    36\t\tmanager *hiveserver.SessionManager\n    37\t\thome    hivehome.Home\n    38\t\tmodel   string\n    39\t\tout     io.Writer\n    40\t\n    41\t\t// build is the host factory. It is a field so tests can substitute a\n    42\t\t// runtime backed by a scripted completer; production points at\n    43\t\t// Runner.newColonyHost.\n    44\t\tbuild func(colonyPath, colonyID, model string) (*colonyhost.Host, error)\n    45\t\n    46\t\t// createSession registers the colony session on an already-armed runtime.\n    47\t\t// Field for the same reason as build: it closes over the runner's live\n    48\t\t// session bookkeeping without those locks living on the lifecycle.\n    49\t\tcreateSession func(params hiveserver.CreateSessionParams, built *colonyhost.Host, colonyPath string) (*hiveserver.Session, error)\n    50\t\n    51\t\t// mu serialises load/unload/fork: a session's Colony field is read by\n    52\t\t// concurrent HTTP handlers, so two lifecycle calls must not race to\n    53\t\t// replace it.\n    54\t\tmu sync.Mutex\n    55\t\n    56\t\t// forkBackground tracks the background fork finalizers (inherited\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

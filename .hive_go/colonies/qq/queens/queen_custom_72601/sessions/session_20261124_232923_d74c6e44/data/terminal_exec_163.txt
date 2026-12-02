@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 18998,
+  "runtime_ms": 133,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== git status 中的 .go 改动 ===\n M go_hive/go-hive/internal/cli/loader_colony_host.go\n M go_hive/go-hive/internal/cli/loader_colony_lifecycle_test.go\n M go_hive/go-hive/internal/cli/loader_colony_spec_test.go\n M go_hive/go-hive/internal/cli/loader_preloaded_chat_test.go\n M go_hive/go-hive/internal/cli/loader_preloaded_session.go\n M go_hive/go-hive/internal/cli/loader_preloaded_skills_test.go\n M go_hive/go-hive/internal/cli/session_tools_queen_mail.go\n M go_hive/go-hive/internal/cli/tool_surface_flat.go\n M go_hive/go-hive/internal/colony/overseer_runtime_loop_test.go\n M go_hive/go-hive/internal/colony/overseer_tools.go\n M go_hive/go-hive/internal/colony/runtime.go\n M go_hive/go-hive/internal/colony/runtime_options.go\n M go_hive/go-hive/internal/server/chat_colony_bridge.go\n M go_hive/go-hive/internal/server/chat_runtime.go\n M go_hive/go-hive/internal/server/routes_session_live_tools.go\n M go_hive/go-hive/internal/server/routes_session_live_tools_test.go\n?? go_hive/go-hive/internal/cli/tool_surface_queen_mail_test.go\n?? go_hive/go-hive/internal/colony/overseer_extra_tools_test.go\n\n=== 我声称改过的文件是否存在改动 ===\n   M go_hive/go-hive/internal/cli/tool_surface_flat.go   go-hive/internal/cli/tool_surface_flat.go\n   M go_hive/go-hive/internal/cli/loader_colony_host.go   go-hive/internal/cli/loader_colony_host.go\n   M go_hive/go-hive/internal/cli/session_tools_queen_mail.go   go-hive/internal/cli/session_tools_queen_mail.go\n  MISSING        go-hive/internal/cli/overseer_tools.go\n  MISSING        go-hive/internal/host/runtime.go\n  MISSING        go-hive/internal/host/runtime_options.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

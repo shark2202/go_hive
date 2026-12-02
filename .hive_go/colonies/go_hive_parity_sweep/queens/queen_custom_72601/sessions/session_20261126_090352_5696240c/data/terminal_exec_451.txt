@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 78758,
+  "runtime_ms": 13,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== tools 侧 ===\ninternal/tools/capabilities.go\ninternal/tools/category_additions.go\ninternal/tools/coerce.go\ninternal/tools/credentials_tool.go\ninternal/tools/difflib.go\ninternal/tools/execute.go\ninternal/tools/mcp_bootstrap.go\ninternal/tools/mcp_client.go\ninternal/tools/mcp_connection_manager.go\ninternal/tools/mcp_content_order.go\ninternal/tools/mcp_pagination.go\ninternal/tools/mcp_registry.go\ninternal/tools/mcp_sse.go\ninternal/tools/mcp_transport_support.go\ninternal/tools/mcp.go\ninternal/tools/pyjson.go\ninternal/tools/registry.go\ninternal/tools/schema.go\ninternal/tools/tier_defaults.go\ninternal/tools/tiers.go\ninternal/tools/tool.go\n\n=== worker_monitoring / harness / tracker_tools 符号 ===\ninternal/colony/tracker_wiring_test.go:71:func trackerToolCall(name string, input map[string]any) llm.ToolCall {\ninternal/colony/tracker_wiring_test.go:77:\treturn trackerToolCall(\"report_to_parent\", map[string]any{\ninternal/colony/tracker_wiring_test.go:101:func trackerToolNames(defs []llm.ToolDef) map[string]struct{} {\ninternal/colony/tracker_wiring_test.go:196:func TestWorkerTrackerToolsUpsertAndQuery(t *testing.T) {\ninternal/colony/tracker_wiring_test.go:198:\t\ttrackerToolCall(\"tracker_upsert\", map[string]any{\ninternal/colony/tracker_wiring_test.go:202:\t\ttrackerToolCall(\"tracker_query\", map[string]any{\ninternal/colony/tracker_wiring_test.go:234:\tnames := trackerToolNames(worker.Context.AvailableTools)\ninternal/colony/tracker_wiring_test.go:242:\tif turnTools := trackerToolNames(runtime.workerTools(worker)); len(turnTools) == 0 {\ninternal/colony/tracker_wiring_test.go:268:func TestWorkerTrackerToolsRejectWithoutBinding(t *testing.T) {\ninternal/colony/tracker_wiring_test.go:287:\tnames := trackerToolNames(worker.Context.AvailableTools)\ninternal/colony/tracker_wiring_test.go:320:\t\ttrackerToolCall(\"tracker_upsert\", map[string]any{\ninternal/colony/tracker_wiring_test.go:327:\t\ttrackerToolCall(\"tracker_upsert\", map[string]any{\ninternal/tracker/tools_test.go:22:\tfor _, tool := range BuildTrackerTools(func() (*Binding, error) { return b, nil }) {\ninternal/tracker/tools_test.go:115:\tfor _, tool := range BuildTrackerTools(func() (*Binding, error) { return nil, nil }) {\ninternal/tracker/tools_test.go:411:func TestTrackerToolRoles(t *testing.T) {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

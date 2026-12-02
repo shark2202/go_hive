@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "Audit Go package internal/credentials against Python framework/credentials for the go_hive_parity_sweep colony",
+    "created_at": 1795655898.221898,
+    "schema_version": 1
+  },
+  "highwatermark": 4,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "Confirm Python counterpart exists and read bundle",
+      "description": "",
+      "active_form": "Confirming Python counterpart",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655898.221899,
+      "updated_at": 1795655898.221899
+    },
+    {
+      "id": 2,
+      "subject": "Pick 3-5 consequential claims and verify with rg -n on both sides",
+      "description": "",
+      "active_form": "Verifying claims with rg -n",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655898.221899,
+      "updated_at": 1795655898.221899
+    },
+    {
+      "id": 3,
+      "subject": "Run 5 anti-false-positive checks",
+      "description": "",
+      "active_form": "Running anti-false-positive checks",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655898.221899,
+      "updated_at": 1795655898.221899
+    },
+    {
+      "id": 4,
+      "subject": "Write tracker_upsert row to analysis_units and report",
+      "description": "",
+      "active_form": "Writing tracker row and reporting",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655898.221899,
+      "updated_at": 1795655898.221899
+    }
+  ]
+}

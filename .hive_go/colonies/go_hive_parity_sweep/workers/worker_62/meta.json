@@ -1,0 +1,14 @@
+{
+  "batch_id": "pb_e0e05b6cc0a4",
+  "batch_index": 1,
+  "batch_size": 1,
+  "colony_id": "go_hive_parity_sweep",
+  "goal": "审计 internal/tools/integrations 与 Python 原版的一致性",
+  "profile_name": "",
+  "queen_name": "queen_custom_72601",
+  "queen_session_id": "go_hive_parity_sweep",
+  "spawned_at": 1795655888.595351,
+  "task": "审计单元 unit_id=go:internal_tools_integrations  side=go  pkg=internal/tools/integrations  (257 文件 / 64736 行)\n\n严格按 go-py-package-parity 技能执行。只读，禁止改动两侧仓库任何文件；临时文件只写 /tmp/parity_scratch/。\n\n第 1 步（只读一次，别重扫目录）：\n  cat /tmp/parity_scratch/bundles/go__internal_tools_integrations.json\n包里有两侧文件清单与每个符号的行号、// Parity: 注解链接、生产 importer 列表。\n\n第 2 步：按技能第 1 步判定该用哪套口径。本单元初判为：合理新增 / 可疑 / 应删（但先用第 1 步确认它到底有没有 Python 对应，有对应就改用五档：功能一致 / 部分一致 / 可接受差异 / 可疑 / 应删）\n\n第 3 步：挑 3~5 条最可能出错的结论，用 rg -n 在两侧源码上实取行号（不许估算）。\n判 可疑/应删/部分一致 之前，五条反假阳性检查（改名、职责搬到别的包、类层次压成 Code* 常量、注释里出现符号名、纯测试门禁包）必须逐条过。\n\n第 4 步：tracker_upsert 写回 analysis_units。\n可写列只有：status, verdict, confidence, evidence_strength, counterpart, functional, semantic, evidence, notes, updated_at。\nstatus 必须写字符串 'done'。绝对不要写 partial/blocked/unverified，那样这一行会静默掉出队列、永远补不上。真做不完就什么都不写，在 report_to_parent 里说明。\nfunctional/semantic 每条结论带 file:line；evidence 用 'py: ... | go: ...' 两段式；notes 里列出做过的反假阳性检查和未复核项。\n\n最后 report_to_parent 回报 unit_id、verdict、confidence、top_gap。",
+  "worker_id": "worker_62",
+  "worker_seq": 3
+}

@@ -1,0 +1,59 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "units": [
+      {
+        "confidence": "low",
+        "counterpart": "unknown(likely py:tools/integrations finance+commerce split; unconfirmed)",
+        "evidence": "go-hive/internal/tools/integrations/commerce (dir listing only; no rg -n line evidence taken)",
+        "evidence_strength": "C",
+        "functional": "not analyzed — 15 Go files inventoried only (finance_commerce.go, plaid.go, quickbooks.go, razorpay.go, shopify.go, kit.go, shared.go, common.go, doc.go, digest_test.go + 5 test files)",
+        "notes": "未复核项: 全部。Step A/B/C/D 均未执行; no tracker write performed, row still pending.",
+        "semantic": "not analyzed",
+        "unit_id": "go:internal_tools_integrations_commerce",
+        "verdict": "unverified"
+      },
+      {
+        "confidence": "low",
+        "counterpart": "unknown(likely py:framework/agents+orchestrator+colony split; unconfirmed)",
+        "evidence": "go-hive/hive (dir listing only; no rg -n line evidence taken)",
+        "evidence_strength": "C",
+        "functional": "not analyzed — 23 Go files inventoried only (colony.go, queen.go, worker.go, loop.go, session.go, memory.go, model.go, goal.go, playbook.go, skills.go, tools.go, tracker.go, config.go, events.go, helpers.go, home.go, version.go, doc.go + tests)",
+        "notes": "未复核项: 全部。Step A/B/C/D 均未执行; no tracker write performed, row still pending.",
+        "semantic": "not analyzed",
+        "unit_id": "go:hive",
+        "verdict": "unverified"
+      },
+      {
+        "confidence": "low",
+        "counterpart": "unknown(likely py:framework/observability or global_db event log; unconfirmed)",
+        "evidence": "go-hive/internal/eventbus (dir listing only; no rg -n line evidence taken)",
+        "evidence_strength": "C",
+        "functional": "not analyzed — 13 Go files inventoried only (bus.go, emit.go, event.go, event_log.go, event_type.go, event_type_lookup.go, events_policy.go, global.go, snapshot.go + 4 test files)",
+        "notes": "未复核项: 全部。Step A/B/C/D 均未执行; no tracker write performed, row still pending.",
+        "semantic": "not analyzed",
+        "unit_id": "go:internal_eventbus",
+        "verdict": "unverified"
+      },
+      {
+        "confidence": "low",
+        "counterpart": "unknown(look for py:tools/integrations devops+infra split; unconfirmed)",
+        "evidence": "go-hive/internal/tools/integrations/infra (dir listing only; no rg -n line evidence taken)",
+        "evidence_strength": "C",
+        "functional": "not analyzed — 11 Go files inventoried only (kafka.go, n8n.go, pagerduty.go, prometheus.go, terraform.go, tines.go, register.go, kit.go, common.go, doc.go, digest_test.go)",
+        "notes": "未复核项: 全部。Step A/B/C/D 均未执行; no tracker write performed, row still pending.",
+        "semantic": "not analyzed",
+        "unit_id": "go:internal_tools_integrations_infra",
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "duration_seconds": 20.871313083,
+  "error": null,
+  "status": "partial",
+  "summary": "Scope owned: parity 对照 of the four assigned Go units (internal_tools_integrations_commerce, hive, internal_eventbus, internal_tools_integrations_infra). I loaded the go-py-package-parity protocol, confirmed all four tracker rows were still status='pending', read the Go module path (github.com/shark2202/go_hive/go-hive) and mapped the file inventory of both sides, then ran out of iteration budget before completing any Step A–D analysis. Concretely I established: commerce = 15 files (common/digest/doc/finance_commerce/kit/plaid/quickbooks/razorpay/shared/shopify + 5 tests); hive = 23 files (colony/config/doc/events/goal/helpers/home/loop/memory/model/playbook/queen/session/skills/tools/tracker/version/worker + tests); eventbus = 13 files (bus/emit/event/event_log/event_type/event_type_lookup/events_policy/global/snapshot + tests); infra = 11 files (common/digest/doc/kafka/kit/n8n/pagerduty/prometheus/register/terraform/tines + test). Python-side candidate counterparts are all still unconfirmed. IMPORTANT: no verdicts were produced and nothing was written to analysis_units — all four rows remain status='pending'. The units array below is deliberately marked verdict='unverified' (outside the five-tier enum) because writing 可疑/应删 without the five anti-false-positive checks, or any tier without rg -n file:line evidence, would be a fabricated result. Needs re-dispatch.",
+  "tokens_used": 74064,
+  "tool_calls_used": 7,
+  "worker_id": "worker_24"
+}

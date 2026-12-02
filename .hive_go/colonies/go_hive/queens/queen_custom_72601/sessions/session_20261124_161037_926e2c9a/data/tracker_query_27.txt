@@ -1,0 +1,18 @@
+{
+  "columns": [
+    "go_path",
+    "py_loc",
+    "go_loc"
+  ],
+  "kind": "rows",
+  "rowcount": 1,
+  "rows": [
+    [
+      "/Users/mac/hive/go_hive/go-hive/internal/mcpregistry, lsp, astgrep, senders, claudecode, charts, ratelimit, toolgolden, llmjudge, visionfallback, attachments, logging, hiveclock, platform, release",
+      0,
+      25000
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

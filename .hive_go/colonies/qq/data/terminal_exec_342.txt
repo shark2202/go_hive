@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 19435,
+  "runtime_ms": 18,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== overseer_tools.go 剩余 diff 摘要 ===\n+// OverseerToolDefs exposes the live overseer's executable tool surface to the\n+// read-only diagnostics routes. It is the same slice the overseer's loop is\n+// built from, so /live_tools cannot report a different surface than the model\n+// receives. Nil when no overseer has been started.\n+func (r *ColonyRuntime) OverseerToolDefs() []llm.ToolDef {\n+\tif r == nil || r.Overseer() == nil {\n+\t\treturn nil\n+\t}\n+\treturn r.overseerToolDefs()\n+}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 43394,
+  "runtime_ms": 25,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== binary mtime ===\n2026-11-24 23:18:14 /tmp/hive-forkfix\n\n=== is flat surface file newer than binary? ===\nNEWER  internal/cli/tool_surface_flat.go  2026-11-25 01:04:48\nolder  internal/cli/tool_surface_flat.json  2026-11-24 20:55:50\nNEWER  internal/cli/session_tools_queen_mail.go  2026-11-25 01:04:48\nolder  internal/cli/session_tools_queen_lifecycle.go  2026-11-23 00:17:59\nNEWER  internal/cli/loader_preloaded_session.go  2026-11-25 00:47:47\nNEWER  internal/cli/loader_colony_host.go  2026-11-25 01:04:48\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

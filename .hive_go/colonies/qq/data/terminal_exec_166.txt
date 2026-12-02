@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 53019,
+  "runtime_ms": 609,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/queen/prompt_sections.go:57:\t\"### Independent-only system rules\\n\" +\ninternal/queen/prompt_sections.go:67:const queenRoleColony = \"You are in COLONY mode. The scope is settled by construction — this colony exists for the work the user kicked it off for. You now run that work mostly by delegation, with direct action only for small fixes, setup, validation, or blockers.\\n\" +\ninternal/queen/prompt_sections.go:74:\t\"# Tools (COLONY mode)\\n\" +\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

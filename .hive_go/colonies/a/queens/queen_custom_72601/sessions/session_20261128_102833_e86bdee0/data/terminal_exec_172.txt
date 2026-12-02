@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 49169,
+  "runtime_ms": 73,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\n \"count\": 6,\n \"items\": [\n  {\n   \"title\": \"Nvidia hits pause on chip shipments to Southeast Asia\",\n   \"link\": \"https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia\",\n   \"source\": \"TechCrunch\",\n   \"first_seen\": \"2026-11-28T04:56:32+00:00\"\n  },\n  {\n   \"title\": \"UK warns AI-driven cyberattacks are exposing years of weak security\",\n   \"link\": \"https://techcrunch.com/2026/11/24/uk-warns-ai-driven-cyberattacks-are-exposing-years-of-weak-security\",\n   \"source\": \"TechCrunch\",\n   \"first_seen\": \"2026-11-28T04:56:32+00:00\"\n  },\n  {\n   \"title\": \"Character.AI's plan to auction off users' private chats challenged by state AG\",\n   \"link\": \"https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats\",\n   \"source\": \"TechCrunch\",\n   \"first_seen\": \"2026-11-28T04:56:32+00:00\"\n  },\n  {\n   \"title\": \"小米汽车世界模型 2.0 发布，已在实际业务场景中落地\",\n   \"link\": \"https://www.ithome.com/1/033/614.htm\",\n   \"source\": \"IT之家\",\n   \"first_seen\": \"2026-11-28T04:56:32+00:00\"\n  },\n  {\n   \"title\": \"英伟达董事会恢复黄仁勋总裁兼首席执行官职务，英伟达美股盘前涨幅最高达 30%\",\n   \"link\": \"https://www.ithome.com/1/031/207.htm\",\n   \"source\": \"IT之家\",\n   \"first_seen\": \"2026-11-28T04:56:32+00:00\"\n  },\n  {\n   \"title\": \"B站就“AI 大肥鱼”智能体账号泛滥发布调查问卷，征集治理意见\",\n   \"link\": \"https://www.ithome.com/1/030/702.htm\",\n   \"source\": \"IT之家\",\n   \"first_seen\": \"2026-11-28T04:56:32+00:00\"\n  }\n ]\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

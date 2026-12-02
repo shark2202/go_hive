@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 44721,
+  "runtime_ms": 46,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "tools: len=38 sample=['get_playbook_status', 'get_worker_health_summary', 'get_worker_status', 'inject_message', 'list_browser_profiles']\nactual_tools: len=38 sample=['get_playbook_status', 'get_worker_health_summary', 'get_worker_status', 'inject_message', 'list_browser_profiles']\nexpected_tools: len=78 sample=['get_playbook_status', 'get_worker_health_summary', 'get_worker_status', 'inject_message', 'list_browser_profiles']\nframework_added: [{\"description\": \"Ask the user a question.\", \"kind\": \"synthetic\", \"name\": \"ask_user\"}]\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

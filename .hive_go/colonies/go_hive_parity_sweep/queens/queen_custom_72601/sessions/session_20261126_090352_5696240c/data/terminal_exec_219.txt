@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 1,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 2603,
+  "runtime_ms": 1429,
+  "semantic_message": "No matches found",
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 反向依赖(排除自身) ===\n--- count(排除自身) ---\n       0\n\n=== cmd 全量 deps 是否含它 ===\n0\n\n=== 源码里 grep 全模块路径(非测试) ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

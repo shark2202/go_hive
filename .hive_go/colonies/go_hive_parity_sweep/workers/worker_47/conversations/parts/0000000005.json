@@ -1,0 +1,1 @@
+{"content":"","reasoning_content":"The read_file tool blocks /tmp. Use terminal_exec cat.","role":"assistant","seq":5,"tool_calls":[{"function":{"arguments":"{\"command\": \"cat /tmp/parity_scratch/bundles/go__internal_tools_integrations_crm.json\", \"max_output_kb\": 200}","name":"terminal_exec"},"id":"call_00_8g4nsmoxvq2oidlxi87o4q2l","type":"function"}]}

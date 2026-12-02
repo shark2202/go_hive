@@ -1,0 +1,51 @@
+{
+  "message": "Created 3 task(s): #26-#28. Mark #26 in_progress before starting it.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task_ids": [
+    26,
+    27,
+    28
+  ],
+  "tasks": [
+    {
+      "active_form": "导出三张图的自包含 SVG",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795715271.606006,
+      "description": "从 01/02/03 html 抽出内联 svg，补 font-family 与 xmlns，写成独立 .svg",
+      "id": 26,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "导出三张图的自包含 SVG",
+      "updated_at": 1795715271.606006
+    },
+    {
+      "active_form": "重截 2x 高清整页 PNG",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795715271.606006,
+      "description": "device_scale_factor=2 重截整页，输出 3120 宽版本",
+      "id": 27,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "重截 2x 高清整页 PNG",
+      "updated_at": 1795715271.606006
+    },
+    {
+      "active_form": "校验 SVG 与高清 PNG 并 attach",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795715271.606006,
+      "description": "核对尺寸、文件大小、无渲染塌陷，交付给用户",
+      "id": 28,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "校验 SVG 与高清 PNG 并 attach",
+      "updated_at": 1795715271.606006
+    }
+  ]
+}

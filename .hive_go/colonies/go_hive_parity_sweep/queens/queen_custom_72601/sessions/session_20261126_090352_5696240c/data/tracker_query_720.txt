@@ -1,0 +1,62 @@
+{
+  "columns": [
+    "unit_id",
+    "pkg",
+    "rel",
+    "files"
+  ],
+  "kind": "rows",
+  "rowcount": 8,
+  "rows": [
+    [
+      "go:internal_agentloop/misc",
+      "internal/agentloop/misc",
+      "go-hive/internal/agentloop/misc",
+      null
+    ],
+    [
+      "go:internal_server/chat",
+      "internal/server/chat",
+      "go-hive/internal/server/chat",
+      null
+    ],
+    [
+      "go:internal_server/misc",
+      "internal/server/misc",
+      "go-hive/internal/server/misc",
+      null
+    ],
+    [
+      "go:internal_sentinel",
+      "internal/sentinel",
+      "go-hive/internal/sentinel",
+      13
+    ],
+    [
+      "go:internal_mcpregistry_nativecli",
+      "internal/mcpregistry/nativecli",
+      "go-hive/internal/mcpregistry/nativecli",
+      11
+    ],
+    [
+      "go:internal_cli/misc",
+      "internal/cli/misc",
+      "go-hive/internal/cli/misc",
+      null
+    ],
+    [
+      "go:internal_cli/loader",
+      "internal/cli/loader",
+      "go-hive/internal/cli/loader",
+      null
+    ],
+    [
+      "go:internal_tasks",
+      "internal/tasks",
+      "go-hive/internal/tasks",
+      14
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

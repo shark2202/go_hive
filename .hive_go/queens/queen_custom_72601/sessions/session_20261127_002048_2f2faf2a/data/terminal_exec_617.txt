@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 73989,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 谁定义 PingInterval / ReconnectInterval ===\nlark_oapi/ws/client.py:470:        self._reconnect_interval = conf.ReconnectInterval\nlark_oapi/ws/client.py:472:        self._ping_interval = conf.PingInterval\nlark_oapi/ws/model.py:11:        self.ReconnectInterval: Optional[int] = None\nlark_oapi/ws/model.py:13:        self.PingInterval: Optional[int] = None\n\n=== conf 类 ===\n__init__.py\nclient.py\nconnection_config.py\nconst.py\nenum.py\nexception.py\nmodel.py\npb\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

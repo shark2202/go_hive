@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 17091,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Go 该文件所有 DELETE 注册 ===\n74:\tmux.HandleFunc(\"DELETE /api/sessions/{session_id}/colony\", func(w http.ResponseWriter, r *http.Request) {\n80:\tmux.HandleFunc(\"DELETE /api/sessions/{first}/{second}\", func(w http.ResponseWriter, r *http.Request) {\n93:\tmux.HandleFunc(\"DELETE /api/sessions/{session_id}\", func(w http.ResponseWriter, r *http.Request) {\n=== history 相关 ===\n58:\tmux.HandleFunc(\"GET /api/sessions/history\", func(w http.ResponseWriter, r *http.Request) {\n68:\t// \"DELETE /api/sessions/history/{session_id}\" pattern instead: those two\n69:\t// conflict (both match /api/sessions/history/colony, neither is more\n70:\t// specific) and http.ServeMux panics on registration. That is why history\n72:\t// reproduces aiohttp's first-match-wins order on the /history/colony\n78:\t// the colony pattern — \"DELETE /api/sessions/history/{session_id}\" — folded\n83:\t\tif first != \"history\" {\n138:\tmux.HandleFunc(\"GET /api/sessions/{session_id}/events/history\", func(w http.ResponseWriter, r *http.Request) {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

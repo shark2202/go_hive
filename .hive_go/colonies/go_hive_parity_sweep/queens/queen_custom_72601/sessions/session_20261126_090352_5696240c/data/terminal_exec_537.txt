@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 10726,
+  "runtime_ms": 136,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== integrations 15 组 ===\nai\ncloudflare\ncollab\ncommerce\ncrm\ndata\ndevops\nenrichment\nexcel\ngworkspace\ninfra\npdf\nschedchat\nsocial\nwebintel\n\n=== 每组工具数 ===\nai             403\ncloudflare     130\ncollab         507\ncommerce       423\ncrm            823\ndata           452\ndevops         300\nenrichment     479\nexcel          80\ngworkspace     324\ninfra          308\npdf            43\nschedchat      306\nsocial         320\nwebintel       179\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

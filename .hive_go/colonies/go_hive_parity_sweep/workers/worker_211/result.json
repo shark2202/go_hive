@@ -1,0 +1,17 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "medium",
+    "top_gap": "ExecutionAlreadyRunningError (py host:37) 在 internal/ 全仓零命中, 疑为改名为 Go Err* 哨兵错误, 未复核",
+    "unit_id": "py:host",
+    "verdict": "可接受差异"
+  },
+  "duration_seconds": 26.661430625,
+  "error": null,
+  "status": "partial",
+  "summary": "范围: 只审 unit_id=py:host (side=py, pkg=host, 24 文件/13272 行, 280 条已声明 parity 链接, 401 个无链接符号)。按 go-py-package-parity 只读执行: 第 1 轮读简报, 第 2 轮从缺口候选里挑 6 个最像真缺口的 (is_fanout_worker_stream:79、install_change_triggers:146、compute_session_snapshot:2103、collect_resolved_request_seqs:2244、ensure_all_colony_tracker_dbs:443、ExecutionAlreadyRunningError:37) 做一次批量 rg 核实。结论: 前 5 个在 Go 侧全部有实现, 但落在 internal/eventbus 与 internal/tracker 两个更细的包, 属\"职责搬到别的包\"这一假阳性分支, 不是缺口, 且都有真实调用方 (server/chat_routes.go:447、routes_session_live.go:35,107、storage_startup.go:26、tracker/tools.go:281), 故判可接受差异。唯一零命中是 ExecutionAlreadyRunningError, 未及复核是否已改名为 Go 的 Err* 哨兵错误, 因此标为未复核而非直接判缺失。整体 verdict=可接受差异, confidence=medium, evidence_strength=B (跑了命令但未逐个读两侧实现体)。预算耗尽于第二轮, 剩余 395 个无链接符号未抽检, 已写入 notes 供下一轮接手。",
+  "tokens_used": 68852,
+  "tool_calls_used": 5,
+  "worker_id": "worker_211"
+}

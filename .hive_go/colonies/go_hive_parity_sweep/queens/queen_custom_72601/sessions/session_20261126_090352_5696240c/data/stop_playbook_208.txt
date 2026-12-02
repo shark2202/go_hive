@@ -1,0 +1,5 @@
+{
+  "message": "Cancelled the run's context: no further rows will be dispatched. Rows already done stay done, so re-running the playbook resumes the gap.",
+  "run_id": "pb_767a960536d0",
+  "status": "stopped"
+}

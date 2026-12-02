@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84995,
+  "runtime_ms": 55,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== traceContext() 328-340 ===\n\t}\n\tlog.Printf(\"runtimelogs: runtime logs saved: run_id=%s status=%s nodes=%d\", runID, status, len(nodeDetails))\n}\n\n// traceContext reads the ambient trace context, defaulting to empty strings.\nfunc traceContext() (string, string) {\n\tif TraceContextProvider == nil {\n\t\treturn \"\", \"\"\n\t}\n\treturn TraceContextProvider()\n}\n\n// nowISO mirrors datetime.now(UTC).isoformat(): microsecond precision with an\n// explicit +00:00 offset.\nfunc nowISO() string {\n\treturn time.Now().UTC().Format(\"2006-01-02T15:04:05.000000\") + \"+00:00\"\n}\n\n// NowISO is the exported spelling hosts use to stamp tool-call start times\n// with the same shape upstream's datetime.now(UTC).isoformat() produces.\nfunc NowISO() string { return nowISO() }\n\n=== 生产代码有没有任何地方设 TraceContextProvider ===\n./e2e/cmd/runtimelogs/main.go:61:\truntimelogs.TraceContextProvider = func() (string, string) { return traceID, executionID }\n./internal/runtimelogs/runtime_logger.go:331:\tif TraceContextProvider == nil {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

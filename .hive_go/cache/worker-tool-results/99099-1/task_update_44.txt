@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #12 updated. Fields changed: status. Still in progress: #6.",
+  "session_id": "worker_2",
+  "success": true,
+  "task": {
+    "active_form": null,
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795608565.812248,
+    "description": "四步判定 + tracker_upsert",
+    "id": 12,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "判定 internal/lsp",
+    "updated_at": 1795608758.345792
+  },
+  "task_id": 12
+}

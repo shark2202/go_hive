@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 1,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42492,
+  "runtime_ms": 3,
+  "semantic_message": "Command failed with exit code 1",
+  "semantic_status": "error",
+  "shell_kind": "bash",
+  "stderr": "wc: docs/queen-mail.md: open: No such file or directory\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

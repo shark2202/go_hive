@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 18407,
+  "runtime_ms": 20,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total 208\ndrwxr-xr-x@  24 mac  staff   768 Nov 23 00:17 .\ndrwxr-xr-x@ 128 mac  staff  4096 Nov 25 20:29 ..\n-rw-r--r--@   1 mac  staff  2811 Nov 22 20:48 accessors.go\n-rw-r--r--@   1 mac  staff  2424 Nov 22 20:48 accounts.go\n-rw-r--r--@   1 mac  staff  2311 Nov 22 20:48 analytics.go\n-rw-r--r--@   1 mac  staff  2359 Nov 22 20:48 catalog_accounts.go\n-rw-r--r--@   1 mac  staff  2027 Nov 22 20:48 catalog_analytics.go\n-rw-r--r--@   1 mac  staff  3591 Nov 22 20:48 catalog_dns.go\n-rw-r--r--@   1 mac  staff  2507 Nov 22 20:48 catalog_performance.go\n-rw-r--r--@   1 mac  staff  3730 Nov 22 20:48 catalog_security.go\n-rw-r--r--@   1 mac  staff  3117 Nov 22 20:48 catalog_services.go\n-rw-r--r--@   1 mac  staff  2956 Nov 22 20:48 catalog_zones.go\n-rw-r--r--@   1 mac  staff  2170 Nov 22 20:48 catalog.go\n-rw-r--r--@   1 mac  staff  1762 Nov 22 20:48 digest_test.go\n-rw-r--r--@   1 mac  staff  3835 Nov 22 20:48 dispatch.go\n-rw-r--r--@   1 mac  staff  8699 Nov 22 20:48 dns.go\n-rw-r--r--@   1 mac  staff  2713 Nov 22 20:48 doc.go\n-rw-r--r--@   1 mac  staff  2423 Nov 23 00:17 kit.go\n-rw-r--r--@   1 mac  staff  1656 Nov 23 00:17 register.go\n-rw-r--r--@   1 mac  staff  4138 Nov 22 20:48 security.go\n-rw-r--r--@   1 mac  staff  3014 Nov 22 20:48 settings.go\n-rw-r--r--@   1 mac  staff  5440 Nov 22 20:48 wire.go\n-rw-r--r--@   1 mac  staff  1646 Nov 22 20:48 workers.go\n-rw-r--r--@   1 mac  staff  3742 Nov 22 20:48 zones.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

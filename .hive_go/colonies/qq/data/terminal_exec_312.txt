@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 47120,
+  "runtime_ms": 16,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\t}\n\t// Colony-phase-only extensions: not in the frozen default set, advertised\n\t// only while a colony is bound (the server gate drops them otherwise).\n\tfor _, name := range sortedColonyPhaseOnlyNames() {\n\t\tif def, ok := live[name]; ok {\n\t\t\tout = append(out, def)\n\t\t}\n\t}\n\treturn out\n}\n\n// sortedColonyPhaseOnlyNames returns the colony-phase-only names in stable\n// (bytewise) order so the advertised tail is deterministic.\nfunc sortedColonyPhaseOnlyNames() []string {\n\tnames := make([]string, 0, len(flatSurfaceColonyPhaseOnly))\n\tfor name := range flatSurfaceColonyPhaseOnly {\n\t\tnames = append(names, name)\n\t}\n\tsort.Strings(names)\n\treturn names\n}\n\n// flatSurfacePlaybookActions maps the flat playbook-control names onto the\n// actions the playbook runner serves. Python exposes these as separate tools;\n// they are separate Go definitions too now (colony.PlaybookControlToolDefs),\n// and the cli dispatch routes them here. Kept in the flat-surface file because\n// the names come from the frozen flat contract.\nvar flatSurfacePlaybookActions = map[string]string{\n\t\"get_playbook_status\": \"status\",\n\t\"list_playbook_runs\":  \"status\",\n=== colonyPhaseOnly 定义 ===\n205:var flatSurfaceColonyPhaseOnly = map[string]string{\n206-\t\"get_worker_health_summary\": \"Python registers it only while a colony is bound (queen_orchestrator.py:937); live definition is the Python Tool(...) text verbatim\",\n207-}\n208-\n209-// flatSurfaceLifecycleOnly reports whether the frozen entry comes from the\n210-// lifecycle layer alone. Python's Tool Library renders those rows with a name\n211-// and description but no input schema, so the Go schema is strictly richer and\n212-// is kept (docs/tool-contract-diff.md §11.4 records the layer gap).\n213-func flatSurfaceLifecycleOnly(entry flatSurfaceTool) bool {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

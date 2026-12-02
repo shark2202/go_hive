@@ -1,0 +1,15 @@
+{
+  "colony_id": "go_hive_product",
+  "created_at": 1795510844.652432,
+  "name": "go_hive_product",
+  "queen_name": "queen_custom_72601",
+  "queen_session_id": "session_20261124_170044_f73ab3c7",
+  "source_session_id": "session_20261124_161710_e39d5291",
+  "updated_at": "2026-11-24T09:00:44.652432+00:00",
+  "workers": {
+    "worker": {
+      "spawned_at": "2026-11-24T09:00:44.652432+00:00",
+      "task": "Goal: /Users/mac/hive/go_hive产品维护\n\nKnowledge to carry over from the previous chat:\n/Users/mac/hive/g"
+    }
+  }
+}

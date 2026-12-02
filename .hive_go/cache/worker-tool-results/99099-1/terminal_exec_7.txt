@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 83805,
+  "runtime_ms": 873,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "### mcpregistry package doc\npackage mcpregistry\n\nimport (\n\t\"encoding/json\"\n\t\"errors\"\n\t\"io\"\n\t\"net/http\"\n\t\"net/url\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"strconv\"\n\t\"strings\"\n\t\"time\"\n\n\t\"github.com/shark2202/go_hive/go-hive/internal/atomicfs\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/hivehome\"\n)\n\nconst (\n\tDefaultIndexURL             = \"https://raw.githubusercontent.com/aden-hive/hive-mcp-registry/main/registry_index.json\"\n\tDefaultRefreshIntervalHours = 24\n\n\tlastFetchedFilename       = \"last_fetched\"\n\tlegacyLastFetchedFilename = \"last_fetched.json\"\n)\n\n### go callers (non-test)\n-- mcpregistry --\n./internal/pipeline/stage_mcp_registry.go:10:\t\"github.com/shark2202/go_hive/go-hive/internal/mcpregistry\"\n./internal/server/routes_mcp.go:13:\t\"github.com/shark2202/go_hive/go-hive/internal/mcpregistry\"\n./internal/cli/loader_session_runtime.go:14:\t\"github.com/shark2202/go_hive/go-hive/internal/mcpregistry\"\n./internal/cli/loader_preloaded_session.go:19:\t\"github.com/shark2202/go_hive/go-hive/internal/mcpregistry\"\n./internal/cli/cli.go:27:\t\"github.com/shark2202/go_hive/go-hive/internal/mcpregistry\"\n./internal/cli/mcp_config.go:23:\t\"github.com/shark2202/go_hive/go-hive/internal/mcpregistry\"\n-- senders --\n./internal/server/adapters_senders.go:18:\t\"github.com/shark2202/go_hive/go-hive/internal/senders\"\n./e2e/cmd/storagecompat/main.go:52:\t\"github.com/shark2202/go_hive/go-hive/internal/senders\"\n-- claudecode --\n./internal/server/adapters_qmail.go:18:\t\"github.com/shark2202/go_hive/go-hive/internal/claudecode\"\n./internal/server/claude_code_queens.go:15:\t\"github.com/shark2202/go_hive/go-hive/internal/claudecode\"\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

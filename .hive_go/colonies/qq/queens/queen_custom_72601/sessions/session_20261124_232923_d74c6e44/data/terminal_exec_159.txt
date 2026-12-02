@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 53809,
+  "runtime_ms": 10,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== routes_queens_sessions.go:95-125 ===\n     1\t\t}\n     2\t\tif homeRoot != \"\" {\n     3\t\t\thome := hivehome.Home{Root: homeRoot}\n     4\t\t\tif soulPrompt := soul.PromptFor(HiveConfig(home), home.QueensDir(), queenName); soulPrompt != \"\" {\n     5\t\t\t\tidentity = identity + \"\\n\\n\" + soulPrompt\n     6\t\t\t}\n     7\t\t}\n     8\t\treturn identity\n     9\t}\n    10\t\n    11\t// chatQueenStaticPromptWithIdentity assembles the same cache-stable prompt\n    12\t// chatQueenStaticPrompt builds, with the identity segment supplied by the\n    13\t// caller: identity + the phase base prompt + the ambient credentials block.\n    14\tfunc chatQueenStaticPromptWithIdentity(deps ChatRuntimeDeps, identity string) string {\n    15\t\treturn queen.StaticPrompt(queen.StaticPromptOptions{\n    16\t\t\tIdentity:    identity,\n    17\t\t\tBase:        queen.PhasePrompt(chatPhaseLabel(deps)),\n    18\t\t\tCredentials: queen.CredentialsSummaryBlock(chatConnectedAccounts(deps)),\n    19\t\t\tMCPCLI:      chatMCPCLIPrompt(deps),\n    20\t\t})\n    21\t}\n    22\t\n    23\t// RefreshQueenIdentity rebases this runtime's cache-stable system prompt on a\n    24\t// just-saved profile, so the next model request carries the new persona. The\n    25\t// turn goroutine is the conversation's only writer, so an edit landing while a\n    26\t// turn runs waits for the next idle edit; the phase state and the identity\n    27\t// event already carry the change immediately.\n    28\tfunc (r *ChatRuntime) RefreshQueenIdentity(profile map[string]any) {\n    29\t\tif r == nil || r.conv == nil || r.agentCtx == nil {\n    30\t\t\treturn\n    31\t\t}\n=== chat_queen_static.go:20-36 ===\n     1\t// get_static_prompt is handed to the loop as its dynamic_prompt_provider, which\n     2\t// bypasses the generic spec entirely. Her tool guidance is the `# Tools`\n     3\t// section of the base prompt plus the catalog entries she reads on demand.\n     4\t//\n     5\t// Parity: framework/tools/queen_lifecycle_tools.py::QueenPhaseState.get_static_prompt\n     6\t// Parity: framework/server/queen_orchestrator.py::create_queen\n     7\tfunc chatQueenStaticPrompt(deps ChatRuntimeDeps, queenName string) string {\n     8\t\treturn queen.StaticPrompt(queen.StaticPromptOptions{\n     9\t\t\tIdentity:    chatQueenIdentityPrompt(deps.HomeRoot, queenName),\n    10\t\t\tBase:        queen.PhasePrompt(chatPhaseLabel(deps)),\n    11\t\t\tCredentials: queen.CredentialsSummaryBlock(chatConnectedAccounts(deps)),\n    12\t\t\tMCPCLI:      chatMCPCLIPrompt(deps),\n    13\t\t})\n    14\t}\n    15\t\n    16\t// chatPhaseLabel reads the session's live phase, defaulting to independent when\n    17\t// the deps carry no provider (an embedded host, a test).\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

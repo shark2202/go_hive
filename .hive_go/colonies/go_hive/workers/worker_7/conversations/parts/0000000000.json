@@ -1,0 +1,1 @@
+{"content":"Call report_to_parent exactly once with status='success', summary='probe ok', and data={'probe': true}. Do nothing else. Do not read any files.","role":"user","seq":0}

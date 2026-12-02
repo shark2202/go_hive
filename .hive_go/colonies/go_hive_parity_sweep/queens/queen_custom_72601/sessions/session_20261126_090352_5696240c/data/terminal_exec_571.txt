@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 12387,
+  "runtime_ms": 172,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 这些方法是否在 mcpregistry / cli 里 ===\nOK  RunHealthCheck\n      internal/mcpregistry/health.go:122:func (r *Registry) RunHealthCheck(name string) (map[string]any, error) { return r.HealthCheck(name) }\nOK  ResolveForAgent\n      internal/mcpregistry/resolve.go:58:func (r *Registry) ResolveForAgent(opts ResolveOptions) ([]*ServerConfig, error) {\nOK  LoadAgentSelection\n      internal/mcpregistry/resolve.go:273:func (r *Registry) LoadAgentSelection(agentPath string) ([]map[string]any, *int, error) {\nOK  IsIndexStale\n      internal/mcpregistry/registry.go:824:func (r *Registry) IsIndexStale() bool {\nOK  UpdateIndex\n      internal/mcpregistry/registry.go:889:func (r *Registry) UpdateIndex() (int, error) {\nOK  SetMode\n      internal/mcpregistry/registry.go:569:func (r *Registry) SetMode(name, mode string) error {\nMISS CliServers\nOK  SetOverride\n      internal/mcpregistry/registry.go:742:func (r *Registry) SetOverride(name, overrideType, key, value string) error {\nOK  EnsureDefaults\n      internal/mcpregistry/registry.go:128:func (r *Registry) EnsureDefaults() []string {\nOK  AddLocal\n      internal/mcpregistry/registry.go:324:func (r *Registry) AddLocal(name string, opts AddLocalOptions) error {\nOK  ListInstalled\n      internal/mcpregistry/registry.go:629:func (r *Registry) ListInstalled() ([]map[string]any, error) {\nOK  ServerConfig\n      internal/mcpregistry/mcp2cli.go:18:func MCP2CLIInvocation(config *ServerConfig) ([]string, map[string]string, *string, error) {\n      internal/mcpregistry/mcp2cli.go:245:func RunMCP2CLI(config *ServerConfig, args []string) (int, error) {\nMISS HealthCheckFor\nMISS ResolveServersFor\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

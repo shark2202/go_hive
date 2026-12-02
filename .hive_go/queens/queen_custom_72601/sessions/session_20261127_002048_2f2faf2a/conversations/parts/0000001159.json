@@ -1,0 +1,1 @@
+{"content":"","role":"assistant","seq":1159,"tool_calls":[{"function":{"arguments":"{\"command\": \"cd /Users/mac/hive/go_hive/.hive_go/queens/queen_custom_72601/sessions/session_20261127_002048_2f2faf2a/larkprobe/src/lark_oapi/ws \u0026\u0026 sed -n '468,492p' client.py\"}","name":"terminal_exec"},"id":"call_00_877h42f73sbgpc9seqd52jtm","type":"function"}]}

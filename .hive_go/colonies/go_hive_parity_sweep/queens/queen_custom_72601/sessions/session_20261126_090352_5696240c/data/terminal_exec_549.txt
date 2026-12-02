@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 11159,
+  "runtime_ms": 14,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "_get_api_key\n_make_request\nregister_tools\nsimilarweb_v5_ad_networks\nsimilarweb_v5_audience_interests\nsimilarweb_v5_audience_overlap\nsimilarweb_v5_company_info\nsimilarweb_v5_deduplicated_audience\nsimilarweb_v5_demographics\nsimilarweb_v5_demographics_traffic\nsimilarweb_v5_geography\nsimilarweb_v5_geography_details\nsimilarweb_v5_keyword_competitors\nsimilarweb_v5_keyword_opportunities\nsimilarweb_v5_leading_folders\nsimilarweb_v5_organic_keywords\nsimilarweb_v5_paid_keywords\nsimilarweb_v5_popular_pages\nsimilarweb_v5_ppc_spend\nsimilarweb_v5_referrals\nsimilarweb_v5_segment_analysis\nsimilarweb_v5_segments_list\nsimilarweb_v5_serp_features\nsimilarweb_v5_serp_players\nsimilarweb_v5_similar_sites\nsimilarweb_v5_social_referrals\nsimilarweb_v5_subdomains\nsimilarweb_v5_technologies\nsimilarweb_v5_top_sites_by_category\nsimilarweb_v5_traffic_and_engagement\nsimilarweb_v5_traffic_sources\nsimilarweb_v5_website_rank\n总数:\nsimilarweb_tool.py:29\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

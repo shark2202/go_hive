@@ -1,0 +1,12 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {},
+  "duration_seconds": 15.2294245,
+  "error": "agent loop: exceeded 3 inner turns",
+  "status": "failed",
+  "summary": "Worker crashed: agent loop: exceeded 3 inner turns",
+  "tokens_used": 63796,
+  "tool_calls_used": 4,
+  "worker_id": "worker_145"
+}

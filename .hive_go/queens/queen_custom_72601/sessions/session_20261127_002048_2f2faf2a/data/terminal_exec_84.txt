@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 10876,
+  "runtime_ms": 12,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\"\"\"Framework-level reminder injection.\n\nA *reminder* is advisory context the agent loop injects at well-known\npoints — distinct from config-driven hooks (``run_hooks``) and from\nreactive error corrections. Reminders are framework-defined: a\n:class:`ReminderSource` registers with the :class:`ReminderHub` and is\nconsulted at the :class:`ReminderPoint`\\\\ (s) it declares.\n\nPoints come in two flavours:\n\n*Lifecycle points* — fired synchronously by the loop when it reaches a\nknown code location::\n\n    SESSION_START      — once, at session bringup\n    USER_PROMPT_SUBMIT — each time a user / external message arrives\n    POST_TOOL_USE      — after a tool batch executes (rides the result tail)\n    PRE_COMPACT        — before context compaction\n    POST_COMPACT       — after context compaction (re-announce into the fresh\n                         post-summary context; for surfaces invisible to the\n                         model unless announced — deferred tools, skills)\n    STOP               — when the agent yields after a text-only turn\n\n*Temporal points* — fired by a hub-owned background ticker on a clock,\nso a source can intervene even while the loop is parked::\n\n    IDLE_TICK          — periodic; sources see a :class:`LoopSignals`\n                         snapshot and decide whether to nudge\n\nFor lifecycle points the loop calls :meth:`ReminderHub.fire` and places\nthe wrapped ``<system-reminder>`` block itself. For temporal points the\nhub's ticker calls :meth:`ReminderHub.collect`, parks whatever the\nsources produce, and the loop drains it via :meth:`take_pending` at its\nnext iteration boundary — so conversation writes never race the loop.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport asyncio\nimport logging\nfrom collections.abc import Callable\nfrom dataclasses import dataclass, field\nfrom enum import StrEnum\nfrom typing import Any\n\nlogger = logging.getLogger(__name__)\n\n\nclass ReminderPoint(StrEnum):\n    \"\"\"Points at which the loop / ticker consults reminder sources.\"\"\"\n\n    # Lifecycle points — fired inline by the loop.\n    SESSION_START = \"session_start\"\n    USER_PROMPT_SUBMIT = \"user_prompt_submit\"\n    POST_TOOL_USE = \"post_tool_use\"\n    # Fired when the per-turn tool-call budget crosses a new soft multiple\n    # (rides the current turn's tool_result tail) and again when the hard\n    # limit is hit (merged into the deferred-advisory posted for next turn).\n    # Sources fire at both sites — the loop owns timing.\n    TOOL_BUDGET_CHECKPOINT = \"tool_budget_checkpoint\"\n    PRE_COMPACT = \"pre_compact\"\n...\n80:class LoopActivity(StrEnum):\n100:class InterruptCause(StrEnum):\n113:class ParkReason(StrEnum):\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

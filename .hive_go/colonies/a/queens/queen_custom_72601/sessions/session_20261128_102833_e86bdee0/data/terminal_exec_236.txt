@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 61928,
+  "runtime_ms": 80,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "未记录条目数 48\n含关键词 6\n  [ithome] 不眠不休的芯片设计师：台积电推出 ADK 套件，用 AI 设计下一代芯片 | https://www.ithome.com/1/033/838.htm\n  [ithome] 要求遏制 AI 发展脚步：抗议者在 Anthropic 总部绝食已至第 4 天，抗议“AI 自我进化” | https://www.ithome.com/1/033/833.htm\n  [techcrunch] Anthropic shares fall below IPO price, a worrying sign for AI startups | https://techcrunch.com/2026/11/24/anthropic-shares-fall-below-ipo-price-a-worrying-sign-for-ai-startups\n  [techcrunch] Tidal to ban and remove millions of AI-generated tracks as AI slop inundates mus | https://techcrunch.com/2026/11/24/tidal-to-ban-and-remove-millions-of-ai-generated-tracks-as-ai-slop-inundates-music-streaming\n  [techcrunch] Why a Crusoe investor is betting on solar and batteries to power future AI data  | https://techcrunch.com/2026/11/24/why-a-crusoe-investor-is-betting-on-solar-and-batteries-to-power-future-ai-data-centers\n  [techcrunch] Pinterest will now let parents limit the AI-generated content their teens see | https://techcrunch.com/2026/11/24/pinterest-will-now-let-parents-limit-the-ai-generated-content-their-teens-see\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

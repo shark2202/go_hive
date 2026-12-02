@@ -7733,7 +7733,7 @@
     },
     "/api/browser/status": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:153.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:165.",
         "operationId": "getApiBrowserStatus",
         "responses": {
           "200": {
@@ -7768,12 +7768,12 @@
         "x-snapshot-endpoints": [
           "browser_status"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:153"
+        "x-source": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:165"
       }
     },
     "/api/browser/status/stream": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:156.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:168.",
         "operationId": "getApiBrowserStatusStream",
         "responses": {
           "default": {
@@ -7790,12 +7790,12 @@
         "x-route-kind": "api",
         "x-skip-class": "sse-stream",
         "x-skip-reason": "Long-lived SSE status feed; /api/browser/status already freezes the snapshot contract.",
-        "x-source": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:156"
+        "x-source": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:168"
       }
     },
     "/api/browser/tab/reveal": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:159.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:171.",
         "operationId": "postApiBrowserTabReveal",
         "responses": {
           "default": {
@@ -7810,7 +7810,7 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:159"
+        "x-source": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:171"
       }
     },
     "/api/browser/tabs": {
@@ -14273,7 +14273,7 @@
     },
     "/api/health/resources": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:150.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:162.",
         "operationId": "getApiHealthResources",
         "responses": {
           "default": {
@@ -14290,7 +14290,7 @@
         "x-route-kind": "api",
         "x-skip-class": "documented-functional-gap",
         "x-skip-reason": "Python serves its renderer-sampler shape ({available,history,thresholds,verdict}); Go serves the resource-monitor rollup ({available,chrome,components,context,...}). Different feature surfaces, recorded in docs/api-ws-golden.md §8; /api/health already freezes the contract fields.",
-        "x-source": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:150"
+        "x-source": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go:162"
       }
     },
     "/api/maintenance/janitor/report": {
@@ -29992,7 +29992,7 @@
     "sources": [
       {
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "66eba035f0bfa6736ec2a5cdf1f4f0dfb3db89df7c732e39b2e2096813c2669d"
+        "sha256": "9115c9907cc0a7371ddb410f1535a7d63e63fdc8cc800e35eb3adb687185bcee"
       },
       {
         "path": "go_hive/contracts/api-responses/index.json",

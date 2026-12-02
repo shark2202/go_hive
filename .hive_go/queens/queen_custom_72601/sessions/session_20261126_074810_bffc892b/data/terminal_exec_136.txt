@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 85993,
+  "runtime_ms": 298,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "PY=24 GO=56 TOTAL=80\nINSERT OR REPLACE INTO analysis_units(unit_id,side,pkg,files,lines,status) VALUES('PY01_agent_loop','py','agent_loop',32,17690,'pending');\nINSERT OR REPLACE INTO analysis_units(unit_id,side,pkg,files,lines,status) VALUES('PY02_agents','py','agents',23,7230,'pending');\nINSERT OR REPLACE INTO analysis_units(unit_id,side,pkg,files,lines,status) VALUES('PY03_credentials','py','credentials',29,9473,'pe\ntotal 32\ndrwxr-xr-x@    4 mac   wheel     128 Nov 26 09:07 .\ndrwxrwxrwt  3329 root  wheel  106528 Nov 26 09:07 ..\n-rw-r--r--@    1 mac   wheel   10608 Nov 26 09:07 seed.sql\n-rw-r--r--@    1 mac   wheel    3810 Nov 26 09:07 units.json\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

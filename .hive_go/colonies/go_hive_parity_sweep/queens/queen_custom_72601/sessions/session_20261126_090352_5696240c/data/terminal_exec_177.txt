@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 95233,
+  "runtime_ms": 123,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "patched importer\nexit=1\ngo__internal_server          importers=0   pyrefs=[]\ngo__internal_agentloop       importers=0   pyrefs=[]\ngo__internal_credentials     importers=0   pyrefs=[]\ngo__internal_orchestrator    importers=0   pyrefs=[]\ngo__internal_quality         importers=0   pyrefs=[]\ngo__internal_toolgolden      importers=0   pyrefs=[]\ngo__internal_envcontract     importers=0   pyrefs=[]\ngo__internal_release         importers=0   pyrefs=[]\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

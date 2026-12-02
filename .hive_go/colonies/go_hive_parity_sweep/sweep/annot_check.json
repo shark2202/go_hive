@@ -1,0 +1,931 @@
+{
+ "internal/server/chat": {
+  "loc": 7377,
+  "annotated": 67,
+  "missing": [
+   [
+    "core/framework/agents/queen/reflection_agent.py",
+    "subscribe_reflection_triggers",
+    "internal/server/chat_context_compacted.go"
+   ],
+   [
+    "core/framework/agents/queen/reflection_agent.py",
+    "subscribe_reflection_triggers",
+    "internal/server/chat_runtime.go"
+   ],
+   [
+    "core/framework/server/queen_orchestrator.py",
+    "initialize_memory_scopes",
+    "internal/server/chat_memory_wiring.go"
+   ],
+   [
+    "framework/agent_loop/internals/compaction.py",
+    "log_compaction",
+    "internal/server/chat_context_compacted.go"
+   ],
+   [
+    "framework/agent_loop/internals/credential_tool.py",
+    "validate_collect_input",
+    "internal/server/chat_colony_bridge.go"
+   ],
+   [
+    "framework/agent_loop/internals/credential_tool.py",
+    "validate_collect_input",
+    "internal/server/chat_credential_park.go"
+   ],
+   [
+    "framework/agent_loop/internals/cursor_persistence.py",
+    "drain_trigger_queue",
+    "internal/server/chat_runtime.go"
+   ],
+   [
+    "framework/agent_loop/internals/cursor_persistence.py",
+    "drain_trigger_queue",
+    "internal/server/chat_runtime_delivery.go"
+   ],
+   [
+    "framework/agent_loop/internals/event_publishing.py",
+    "publish_context_usage",
+    "internal/server/chat_turn_emitter.go"
+   ],
+   [
+    "framework/agent_loop/internals/event_publishing.py",
+    "publish_llm_turn_complete",
+    "internal/server/chat_turn_emitter.go"
+   ],
+   [
+    "framework/agent_loop/internals/event_publishing.py",
+    "publish_text_delta",
+    "internal/server/chat_turn_emitter.go"
+   ],
+   [
+    "framework/agent_loop/internals/event_publishing.py",
+    "publish_tool_completed",
+    "internal/server/chat_turn_emitter.go"
+   ],
+   [
+    "framework/agent_loop/internals/event_publishing.py",
+    "publish_tool_started",
+    "internal/server/chat_turn_emitter.go"
+   ],
+   [
+    "framework/agent_loop/internals/judge_pipeline.py",
+    "judge_turn",
+    "internal/server/chat_implicit_judge.go"
+   ],
+   [
+    "framework/config.py",
+    "get_max_tokens",
+    "internal/server/chat_memory_wiring.go"
+   ],
+   [
+    "framework/config.py",
+    "get_memory_reflection_config",
+    "internal/server/chat_memory_wiring.go"
+   ],
+   [
+    "framework/loader/agent_loader.py",
+    "AgentLoader",
+    "internal/server/chat_runtime_logs.go"
+   ],
+   [
+    "framework/server/queen_orchestrator.py",
+    "create_queen",
+    "internal/server/chat_queen_static.go"
+   ],
+   [
+    "framework/server/routes_events.py",
+    "handle_events",
+    "internal/server/chat_routes.go"
+   ],
+   [
+    "framework/server/routes_execution.py",
+    "deliver_to_queen",
+    "internal/server/chat_runtime.go"
+   ],
+   [
+    "framework/server/routes_execution.py",
+    "handle_chat",
+    "internal/server/chat_routes.go"
+   ]
+  ]
+ },
+ "internal/sentinel": {
+  "loc": 4847,
+  "annotated": 5,
+  "missing": [
+   [
+    "framework/agent_loop/internals/sentinel_tool.py",
+    "build_sentinel_setup_tool",
+    "internal/sentinel/sentinel_tool.go"
+   ],
+   [
+    "framework/agent_loop/internals/sentinel_tool.py",
+    "handle",
+    "internal/sentinel/sentinel_tool.go"
+   ],
+   [
+    "framework/sentinel/manager.py",
+    "SentinelManager",
+    "internal/sentinel/manager.go"
+   ]
+  ]
+ },
+ "internal/cli/loader": {
+  "loc": 3848,
+  "annotated": 34,
+  "missing": [
+   [
+    "core/framework/server/queen_orchestrator.py",
+    "create_queen",
+    "internal/cli/loader_preloaded_session.go"
+   ],
+   [
+    "framework/agent_loop/internals/vision_fallback.py",
+    "caption_tool_image",
+    "internal/cli/loader_model_slots.go"
+   ],
+   [
+    "framework/agents/queen/queen_profiles.py",
+    "select_queen",
+    "internal/cli/loader_session_queen.go"
+   ],
+   [
+    "framework/loader/cli.py",
+    "register_commands",
+    "internal/cli/loader.go"
+   ],
+   [
+    "framework/server/routes_execution.py",
+    "fork_session_into_colony",
+    "internal/cli/loader_colony_fork.go"
+   ],
+   [
+    "tools/src/gcu/bridge_host.py",
+    "ensure_bridge_host_running",
+    "internal/cli/loader_background_services.go"
+   ]
+  ]
+ },
+ "internal/tasks": {
+  "loc": 3654,
+  "annotated": 3,
+  "missing": [
+   [
+    "framework/utils/task_registry.py",
+    "TaskRegistry",
+    "internal/tasks/task_registry.go"
+   ]
+  ]
+ },
+ "internal/cli/browser": {
+  "loc": 3510,
+  "annotated": 6,
+  "missing": [
+   [
+    "tools/src/gcu/bridge_host.py",
+    "ensure_bridge_host_running",
+    "internal/cli/browser_cli_ensure.go"
+   ],
+   [
+    "tools/src/gcu/bridge_host.py",
+    "ensure_bridge_host_running",
+    "internal/cli/browser_supervisor.go"
+   ],
+   [
+    "tools/src/gcu/bridge_host.py",
+    "ensure_bridge_host_running",
+    "internal/cli/browser_supervisor_unix.go"
+   ],
+   [
+    "tools/src/gcu/bridge_host.py",
+    "ensure_bridge_host_running",
+    "internal/cli/browser_supervisor_windows.go"
+   ],
+   [
+    "tools/src/gcu/errors.py",
+    "classify_result",
+    "internal/cli/browser_cli_client.go"
+   ]
+  ]
+ },
+ "internal/server/queen": {
+  "loc": 3171,
+  "annotated": 15,
+  "missing": [
+   [
+    "framework/tools/queen_lifecycle_tools.py",
+    "register_queen_lifecycle_tools",
+    "internal/server/queen_lifecycle_tools.go"
+   ],
+   [
+    "framework/tools/worker_monitoring_tools.py",
+    "register_worker_monitoring_tools",
+    "internal/server/queen_worker_monitoring.go"
+   ]
+  ]
+ },
+ "internal/soul": {
+  "loc": 3123,
+  "annotated": 13,
+  "missing": [
+   [
+    "framework/agents/queen/soul_reflection.py",
+    "due",
+    "internal/soul/reflection_run.go"
+   ],
+   [
+    "framework/agents/queen/soul_reflection.py",
+    "load_state",
+    "internal/soul/reflection.go"
+   ],
+   [
+    "framework/agents/queen/soul_reflection.py",
+    "save_state",
+    "internal/soul/reflection.go"
+   ],
+   [
+    "framework/agents/queen/soul_reflection.py",
+    "scheduler",
+    "internal/soul/reflection_run.go"
+   ]
+  ]
+ },
+ "internal/longmemeval": {
+  "loc": 2799,
+  "annotated": 19,
+  "missing": [
+   [
+    "tests/e2e/longmemeval.py",
+    "build_notes",
+    "internal/longmemeval/notes.go"
+   ],
+   [
+    "tests/e2e/longmemeval.py",
+    "ensure_split",
+    "internal/longmemeval/dataset.go"
+   ],
+   [
+    "tests/e2e/longmemeval.py",
+    "load_question",
+    "internal/longmemeval/dataset.go"
+   ],
+   [
+    "tests/e2e/longmemeval.py",
+    "reference_run",
+    "internal/longmemeval/reference.go"
+   ],
+   [
+    "tests/e2e/synthetic.py",
+    "past_session",
+    "internal/longmemeval/seed.go"
+   ],
+   [
+    "tests/e2e/test_longmemeval.py",
+    "test_longmemeval",
+    "internal/longmemeval/run.go"
+   ]
+  ]
+ },
+ "internal/credentials/specs": {
+  "loc": 2615,
+  "annotated": 2,
+  "missing": [
+   [
+    "framework/credentials/catalog.py",
+    "credential_specs",
+    "internal/credentials/specs_catalog.go"
+   ]
+  ]
+ },
+ "internal/maintenance": {
+  "loc": 2434,
+  "annotated": 31,
+  "missing": []
+ },
+ "internal/agentloop/loop": {
+  "loc": 2424,
+  "annotated": 11,
+  "missing": [
+   [
+    "core/framework/agents/queen/agent.py",
+    "queen_colony_loop_config",
+    "internal/agentloop/loop_config.go"
+   ],
+   [
+    "framework/agent_loop/internals/compaction.py",
+    "log_compaction",
+    "internal/agentloop/loop.go"
+   ],
+   [
+    "framework/agent_loop/internals/stall_detector.py",
+    "is_tool_doom_loop",
+    "internal/agentloop/loop.go"
+   ]
+  ]
+ },
+ "internal/channels": {
+  "loc": 2234,
+  "annotated": 16,
+  "missing": [
+   [
+    "framework/server/channels.py",
+    "ChannelHost",
+    "internal/channels/backend.go"
+   ],
+   [
+    "framework/server/channels.py",
+    "ChannelHost",
+    "internal/channels/doc.go"
+   ],
+   [
+    "framework/server/channels.py",
+    "ChannelHost",
+    "internal/channels/host.go"
+   ],
+   [
+    "framework/server/channels.py",
+    "ChannelHost",
+    "internal/channels/protocol.go"
+   ],
+   [
+    "framework/server/channels.py",
+    "QueenOutput",
+    "internal/channels/doc.go"
+   ],
+   [
+    "framework/server/channels.py",
+    "QueenOutput",
+    "internal/channels/protocol.go"
+   ],
+   [
+    "framework/server/channels.py",
+    "start_channels",
+    "internal/channels/config.go"
+   ],
+   [
+    "framework/server/channels.py",
+    "start_channels",
+    "internal/channels/doc.go"
+   ],
+   [
+    "framework/server/channels.py",
+    "start_channels",
+    "internal/channels/host.go"
+   ],
+   [
+    "framework/server/channels.py",
+    "start_channels",
+    "internal/channels/python.go"
+   ],
+   [
+    "framework/server/channels.py",
+    "stop_channels",
+    "internal/channels/doc.go"
+   ],
+   [
+    "framework/server/channels.py",
+    "stop_channels",
+    "internal/channels/host.go"
+   ]
+  ]
+ },
+ "internal/queenmail": {
+  "loc": 2116,
+  "annotated": 3,
+  "missing": [
+   [
+    "framework/config.py",
+    "ClaudeCodeQueenConfig",
+    "internal/queenmail/config.go"
+   ],
+   [
+    "framework/config.py",
+    "get_queen_mail_config",
+    "internal/queenmail/config.go"
+   ]
+  ]
+ },
+ "internal/cli/session": {
+  "loc": 2081,
+  "annotated": 7,
+  "missing": [
+   [
+    "framework/loader/agent_loader.py",
+    "AgentLoader",
+    "internal/cli/session_tools.go"
+   ],
+   [
+    "framework/tools/queen_lifecycle_tools.py",
+    "register_queen_lifecycle_tools",
+    "internal/cli/session_tools_queen_lifecycle.go"
+   ],
+   [
+    "framework/tools/queen_mail_tools.py",
+    "register_queen_mail_tools",
+    "internal/cli/session_tools_queen_mail.go"
+   ]
+  ]
+ },
+ "internal/server/session": {
+  "loc": 2042,
+  "annotated": 17,
+  "missing": [
+   [
+    "core/framework/agent_loop/internals/event_publishing.py",
+    "publish_loop_started",
+    "internal/server/session_start_events.go"
+   ],
+   [
+    "framework/agent_loop/internals/event_publishing.py",
+    "publish_context_usage",
+    "internal/server/session_start_events.go"
+   ],
+   [
+    "framework/server/channels.py",
+    "ChannelHost",
+    "internal/server/session.go"
+   ],
+   [
+    "framework/server/queen_orchestrator.py",
+    "create_queen",
+    "internal/server/session_channel.go"
+   ],
+   [
+    "framework/server/queen_orchestrator.py",
+    "materialize_queen_identity",
+    "internal/server/session_start_events.go"
+   ]
+  ]
+ },
+ "internal/llm/stream": {
+  "loc": 1789,
+  "annotated": 5,
+  "missing": [
+   [
+    "core/framework/llm/litellm.py",
+    "LiteLLMProvider",
+    "internal/llm/stream.go"
+   ],
+   [
+    "core/framework/llm/litellm.py",
+    "LiteLLMProvider",
+    "internal/llm/stream_anthropic.go"
+   ],
+   [
+    "core/framework/llm/litellm.py",
+    "LiteLLMProvider",
+    "internal/llm/stream_openai.go"
+   ]
+  ]
+ },
+ "internal/pipeline": {
+  "loc": 1768,
+  "annotated": 21,
+  "missing": [
+   [
+    "framework/config.py",
+    "get_api_keys",
+    "internal/pipeline/stage_llm_provider.go"
+   ],
+   [
+    "framework/config.py",
+    "get_preferred_model",
+    "internal/pipeline/stage_llm_provider.go"
+   ],
+   [
+    "framework/pipeline/registry.py",
+    "build_pipeline_from_config",
+    "internal/pipeline/registry.go"
+   ],
+   [
+    "framework/pipeline/runner.py",
+    "PipelineRunner",
+    "internal/pipeline/runner.go"
+   ],
+   [
+    "framework/pipeline/stage.py",
+    "PipelineContext",
+    "internal/pipeline/stage.go"
+   ],
+   [
+    "framework/pipeline/stage.py",
+    "PipelineRejectedError",
+    "internal/pipeline/stage.go"
+   ],
+   [
+    "framework/pipeline/stage.py",
+    "PipelineResult",
+    "internal/pipeline/stage.go"
+   ],
+   [
+    "framework/pipeline/stage.py",
+    "PipelineStage",
+    "internal/pipeline/stage.go"
+   ]
+  ]
+ },
+ "internal/server/adapters": {
+  "loc": 1702,
+  "annotated": 6,
+  "missing": [
+   [
+    "framework/server/channels.py",
+    "ChannelHost",
+    "internal/server/adapters_channels.go"
+   ],
+   [
+    "framework/server/channels.py",
+    "ChannelHost",
+    "internal/server/adapters_channels_subscription.go"
+   ],
+   [
+    "framework/server/channels.py",
+    "QueenOutput",
+    "internal/server/adapters_channels_subscription.go"
+   ],
+   [
+    "framework/server/routes_execution.py",
+    "deliver_to_queen",
+    "internal/server/adapters_channels.go"
+   ]
+  ]
+ },
+ "internal/agentloop/conversation": {
+  "loc": 1676,
+  "annotated": 2,
+  "missing": [
+   [
+    "framework/agent_loop/internals/vision_fallback.py",
+    "extract_intent_for_tool",
+    "internal/agentloop/conversation_text.go"
+   ]
+  ]
+ },
+ "internal/claudecode": {
+  "loc": 1627,
+  "annotated": 2,
+  "missing": [
+   [
+    "framework/server/claude_code_queens.py",
+    "ClaudeCodeQueens",
+    "internal/claudecode/claude_runner.go"
+   ],
+   [
+    "framework/server/claude_code_queens.py",
+    "ClaudeCodeQueens",
+    "internal/claudecode/claude_runner_turn.go"
+   ]
+  ]
+ },
+ "internal/cli/skill": {
+  "loc": 1601,
+  "annotated": 13,
+  "missing": [
+   [
+    "framework/skills/cli.py",
+    "register_skill_commands",
+    "internal/cli/skill.go"
+   ]
+  ]
+ },
+ "internal/server/config": {
+  "loc": 1419,
+  "annotated": 38,
+  "missing": [
+   [
+    "core/framework/llm/litellm.py",
+    "LiteLLMProvider",
+    "internal/server/config_slots.go"
+   ],
+   [
+    "framework/agent_loop/internals/vision_fallback.py",
+    "caption_tool_image",
+    "internal/server/config_slots.go"
+   ],
+   [
+    "framework/agents/queen/queen_tools_defaults.py",
+    "configured_worker_always_enabled_categories",
+    "internal/server/config_slots.go"
+   ],
+   [
+    "framework/config.py",
+    "get_adaptive_tool_budget_enabled",
+    "internal/server/config_features.go"
+   ],
+   [
+    "framework/config.py",
+    "get_antigravity_client_id",
+    "internal/server/config_slots.go"
+   ],
+   [
+    "framework/config.py",
+    "get_antigravity_client_secret",
+    "internal/server/config_slots.go"
+   ],
+   [
+    "framework/config.py",
+    "get_aux_max_tokens",
+    "internal/server/config_slots.go"
+   ],
+   [
+    "framework/config.py",
+    "get_email_senders_enabled",
+    "internal/server/config_features.go"
+   ],
+   [
+    "framework/config.py",
+    "get_max_context_tokens",
+    "internal/server/config_slots.go"
+   ],
+   [
+    "framework/config.py",
+    "get_max_tokens",
+    "internal/server/config_slots.go"
+   ],
+   [
+    "framework/config.py",
+    "get_max_tool_result_chars",
+    "internal/server/config_slots.go"
+   ],
+   [
+    "framework/config.py",
+    "get_memory_recall_env_mode",
+    "internal/server/config_memory.go"
+   ],
+   [
+    "framework/config.py",
+    "get_memory_reflection_config",
+    "internal/server/config_memory.go"
+   ],
+   [
+    "framework/config.py",
+    "get_memory_timeline_enabled",
+    "internal/server/config_features.go"
+   ],
+   [
+    "framework/config.py",
+    "get_preferred_worker_model",
+    "internal/server/config_slots.go"
+   ],
+   [
+    "framework/config.py",
+    "get_queen_api_base",
+    "internal/server/config_slots.go"
+   ],
+   [
+    "framework/config.py",
+    "get_queen_api_key",
+    "internal/server/config_slots.go"
+   ],
+   [
+    "framework/config.py",
+    "get_queen_llm_section",
+    "internal/server/config_slots.go"
+   ],
+   [
+    "framework/config.py",
+    "get_queen_max_context_tokens",
+    "internal/server/config_slots.go"
+   ],
+   [
+    "framework/config.py",
+    "get_vision_fallback_model",
+    "internal/server/config_slots.go"
+   ],
+   [
+    "framework/config.py",
+    "get_worker_max_tokens",
+    "internal/server/config_slots.go"
+   ],
+   [
+    "framework/server/routes_config.py",
+    "handle_get_sentinel_config",
+    "internal/server/config_meta.go"
+   ],
+   [
+    "framework/server/routes_config.py",
+    "handle_update_sentinel_config",
+    "internal/server/config_meta.go"
+   ]
+  ]
+ },
+ "internal/agents": {
+  "loc": 1407,
+  "annotated": 6,
+  "missing": [
+   [
+    "framework/loader/agent_loader.py",
+    "AgentLoader",
+    "internal/agents/agent_spec.go"
+   ]
+  ]
+ },
+ "internal/cli/colony": {
+  "loc": 1387,
+  "annotated": 5,
+  "missing": [
+   [
+    "framework/server/routes_execution.py",
+    "fork_session_into_colony",
+    "internal/cli/colony_fork_seed.go"
+   ],
+   [
+    "framework/server/routes_execution.py",
+    "fork_session_into_colony",
+    "internal/cli/colony_worker_definition.go"
+   ]
+  ]
+ },
+ "internal/credentials/health": {
+  "loc": 1056,
+  "annotated": 6,
+  "missing": [
+   [
+    "tools/src/aden_tools/credentials/health_check.py",
+    "BaseHttpHealthChecker",
+    "internal/credentials/health_check.go"
+   ],
+   [
+    "tools/src/aden_tools/credentials/health_check.py",
+    "GoogleSearchHealthChecker",
+    "internal/credentials/health_check.go"
+   ],
+   [
+    "tools/src/aden_tools/credentials/health_check.py",
+    "OAuthBearerHealthChecker",
+    "internal/credentials/health_check.go"
+   ]
+  ]
+ },
+ "internal/queen": {
+  "loc": 984,
+  "annotated": 4,
+  "missing": [
+   [
+    "framework/orchestrator/prompting.py",
+    "build_credentials_summary",
+    "internal/queen/static_prompt.go"
+   ],
+   [
+    "framework/server/queen_orchestrator.py",
+    "create_queen",
+    "internal/queen/static_prompt.go"
+   ]
+  ]
+ },
+ "internal/hiveconf": {
+  "loc": 958,
+  "annotated": 6,
+  "missing": [
+   [
+    "core/framework/loader/agent_loader.py",
+    "get_claude_code_token",
+    "internal/hiveconf/subscription_refresh.go"
+   ],
+   [
+    "core/framework/loader/agent_loader.py",
+    "get_codex_token",
+    "internal/hiveconf/subscription_refresh.go"
+   ],
+   [
+    "framework/config.py",
+    "get_hive_config",
+    "internal/hiveconf/hiveconf.go"
+   ],
+   [
+    "framework/config.py",
+    "get_max_tool_result_chars",
+    "internal/hiveconf/hiveconf.go"
+   ],
+   [
+    "framework/config.py",
+    "get_worker_max_context_tokens",
+    "internal/hiveconf/hiveconf.go"
+   ],
+   [
+    "framework/loader/agent_loader.py",
+    "get_claude_code_token",
+    "internal/hiveconf/subscription.go"
+   ]
+  ]
+ },
+ "internal/agentloop/tool": {
+  "loc": 887,
+  "annotated": 7,
+  "missing": [
+   [
+    "framework/agent_loop/internals/event_publishing.py",
+    "publish_context_usage",
+    "internal/agentloop/tool_batch_store.go"
+   ]
+  ]
+ },
+ "internal/server/trigger": {
+  "loc": 844,
+  "annotated": 4,
+  "missing": [
+   [
+    "framework/agent_loop/internals/cursor_persistence.py",
+    "drain_trigger_queue",
+    "internal/server/trigger_runtime.go"
+   ]
+  ]
+ },
+ "internal/cli/tool": {
+  "loc": 801,
+  "annotated": 5,
+  "missing": [
+   [
+    "framework/server/app.py",
+    "create_app",
+    "internal/cli/tools_ga_migration.go"
+   ]
+  ]
+ },
+ "internal/agentloop/compaction": {
+  "loc": 700,
+  "annotated": 12,
+  "missing": [
+   [
+    "framework/agent_loop/internals/compaction.py",
+    "MAX_CONSECUTIVE_FAILURES",
+    "internal/agentloop/compaction.go"
+   ],
+   [
+    "framework/agent_loop/internals/compaction.py",
+    "log_compaction",
+    "internal/agentloop/compaction_run.go"
+   ]
+  ]
+ },
+ "internal/server/prepare": {
+  "loc": 682,
+  "annotated": 1,
+  "missing": [
+   [
+    "framework/server/routes_execution.py",
+    "prepare_queen_input",
+    "internal/server/prepare_chat_input.go"
+   ]
+  ]
+ },
+ "internal/streamtoken": {
+  "loc": 540,
+  "annotated": 8,
+  "missing": [
+   [
+    "core/framework/server/streamtoken_refresh.py",
+    "REFRESH_BEFORE_SECONDS",
+    "internal/streamtoken/token.go"
+   ],
+   [
+    "core/framework/server/streamtoken_refresh.py",
+    "compute_sleep_seconds",
+    "internal/streamtoken/token.go"
+   ],
+   [
+    "core/framework/server/streamtoken_refresh.py",
+    "post_refresh",
+    "internal/streamtoken/client.go"
+   ],
+   [
+    "core/framework/server/streamtoken_refresh.py",
+    "try_refresh_now",
+    "internal/streamtoken/refresher.go"
+   ]
+  ]
+ },
+ "internal/visionfallback": {
+  "loc": 526,
+  "annotated": 4,
+  "missing": [
+   [
+    "framework/agent_loop/internals/vision_fallback.py",
+    "caption_tool_image",
+    "internal/visionfallback/visionfallback.go"
+   ],
+   [
+    "framework/agent_loop/internals/vision_fallback.py",
+    "extract_intent_for_tool",
+    "internal/visionfallback/visionfallback.go"
+   ]
+  ]
+ },
+ "internal/attachments": {
+  "loc": 159,
+  "annotated": 3,
+  "missing": [
+   [
+    "tools/src/aden_tools/utils/attachments.py",
+    "disambiguate_attachment_filename",
+    "internal/attachments/attachments.go"
+   ],
+   [
+    "tools/src/aden_tools/utils/attachments.py",
+    "sanitize_attachment_basename",
+    "internal/attachments/attachments.go"
+   ]
+  ]
+ }
+}

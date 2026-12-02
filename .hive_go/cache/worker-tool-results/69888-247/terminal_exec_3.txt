@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 83561,
+  "runtime_ms": 12,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "       8 /Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/sweep/briefs/go__internal_tools_integrations_commerce.md\n---\ncommon.go\ndigest_test.go\ndoc.go\nfinance_commerce_test.go\nfinance_commerce.go\nkit.go\nplaid_test.go\nplaid.go\nquickbooks_test.go\nquickbooks.go\nrazorpay_test.go\nrazorpay.go\nshared.go\nshopify_test.go\nshopify.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

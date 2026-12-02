@@ -1,0 +1,24 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "blocked_step": 2,
+    "checks_done": [
+      "读 /tmp/parity_scratch/briefs/go__internal_schemas.md",
+      "确认 6 条 // Parity 注解 -\u003e 走五档评分",
+      "确认 importer=11 且含 6 个核心消费包 -\u003e 排除 importer=0 可疑/应删分支"
+    ],
+    "confidence": "low",
+    "evidence_strength": "C",
+    "top_gap": "简报在第 2 节『Go 公开声明 前 40』处被截断，整节『无 parity 链接的缺口候选符号(带行号)』缺失，导致第 2 步无可挑样本；需补全简报该节后对 3~5 个候选符号在 internal/ 下 rg 实取证据（并逐项排除改名/搬家/Code* 常量/仅注释/纯测试门禁五类假阳性），才能把 evidence_strength 从 C 提到 A/B 并给出可信 verdict。",
+    "unit_id": "go:internal_schemas",
+    "verdict": "部分一致"
+  },
+  "duration_seconds": 21.883419,
+  "error": null,
+  "status": "partial",
+  "summary": "Scope owned: read-only parity audit of unit go:internal_schemas (Go side, pkg internal/schemas) under the go-py-package-parity skill. I read the assigned brief and confirmed the package has 6 // Parity annotations pointing at Python counterparts (framework/schemas/goal.py, framework/schemas/types.py, pydantic, run.py, tests/test_run.py, datetime.fromisoformat), so it must be judged on the five-tier scale rather than the Go-only three-tier scale, and that importer=11 (agentloop, agents, colony, host, storage, tracker) rules out the \"importer=0 -\u003e 可疑/应删\" branch. Blocking problem: the brief at /tmp/parity_scratch/briefs/go__internal_schemas.md is only 8 lines and truncates mid-way through the \"Go 公开声明: 共 168 个, 前 40\" listing, so the entire third section, the \"无 parity 链接的缺口候选符号(带行号)\" candidate list that step 2 depends on, is absent. With no candidate set I could not pick 3-5 symbols and therefore ran zero rg evidence passes, meaning none of the five false-positive classes (renamed, moved to another package, collapsed into Code* constants, comment-only, test-only gating package) were excluded symbol by symbol. I persisted a conservative 部分一致 / low-confidence / evidence_strength=C row to analysis_units so the unit does not drop out of the queue, and flagged exactly what a re-dispatch needs to finish the job.",
+  "tokens_used": 64950,
+  "tool_calls_used": 5,
+  "worker_id": "worker_107"
+}

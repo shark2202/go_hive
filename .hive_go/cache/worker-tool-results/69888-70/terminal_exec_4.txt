@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 96657,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/workers/worker_70\ngo__cmd_hive-browser.json\ngo__cmd_hive-cred.json\ngo__cmd_hive-longmemeval.json\ngo__cmd_hive.json\ngo__hive.json\ngo__internal_agentloop.json\ngo__internal_agents.json\ngo__internal_arghelp.json\ngo__internal_astgrep.json\ngo__internal_atomicfs.json\ngo__internal_attachments.json\ngo__internal_channels.json\ngo__internal_charts.json\ngo__internal_claudecode.json\ngo__internal_cli.json\ngo__internal_colony.json\ngo__internal_credentials.json\ngo__internal_envcontract.json\ngo__internal_eventbus.json\ngo__internal_globaldb.json\ngo__internal_hiveclock.json\ngo__internal_hiveconf.json\ngo__internal_hivehome.json\ngo__internal_host.json\ngo__internal_llm.json\ngo__internal_llmjudge.json\ngo__internal_logging.json\ngo__internal_longmemeval.json\ngo__internal_lsp.json\ngo__internal_maintenance.json\ngo__internal_mcpregistry_nativecli.json\ngo__internal_mcpregistry.json\ngo__internal_memory.json\ngo__internal_orchestrator.json\ngo__internal_pipeline.json\ngo__internal_platform.json\ngo__internal_playbook.json\ngo__internal_pyenv.json\ngo__internal_quality.json\ngo__internal_queen.json\ngo__internal_queenmail.json\ngo__internal_ratelimit.json\ngo__internal_release.json\ngo__internal_resources.json\ngo__internal_runtimehealth.json\ngo__internal_runtimelogs.json\ngo__internal_schemas.json\ngo__internal_senders.json\ngo__internal_sentinel.json\ngo__internal_server_uiembed.json\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 73102,
+  "runtime_ms": 75,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "type Channel = \"telegram\" | \"slack\";\n\nconst CHANNELS: { id: Channel; name: string; blurb: string }[] = [\n  {\n    id: \"telegram\",\n    name: \"Telegram\",\n    blurb: \"Get pinged on Telegram when a colony stalls — reply to keep it moving.\",\n  },\n  {\n    id: \"slack\",\n    name: \"Slack\",\n    blurb: \"Get pinged in Slack when a colony stalls — reply in-thread to keep it moving.\",\n  },\n];\n\nfunction openExternal(url: string) {\n  window.open(url, \"_blank\", \"noopener\");\n}\n\nconst linkCls =\n  \"inline-flex items-center gap-0.5 text-primary hover:underline cursor-pointer\";\n\n/** Inline external link — opens in the user's regular browser via the\n *  preload bridge (Electron won't follow a plain <a target=\"_blank\">). */\nfunction Lnk({ href, children }: { href: string; children: React.ReactNode }) {\n  return (\n    <span className={linkCls} onClick={() => openExternal(href)}>\n      {children} <ExternalLink className=\"w-2.5 h-2.5\" />\n    </span>\n  );\n}\n\n/** Brand mark drawn from the shared provider-logo table so it matches the\n *  rest of the credentials UI. */\nfunction ChannelLogo({ provider, size = 18 }: { provider: string; size?: number }) {\n  const logo = getProviderLogo(provider);\n  if (!logo) return <Bell className=\"text-muted-foreground\" style={{ width: size, height: size }} />;\n  return <ProviderLogo provider={provider} size={size} />;\n}\n\nfunction isConnected(creds: SentinelCredentialStatus | null, ch: Channel): boolean {\n  if (!creds) return false;\n  return ch === \"telegram\" ? creds.telegram.configured : creds.slack.bot && creds.slack.app;\n}\n\n/** Number of alert channels (Telegram, Slack) the page can offer. */\nexport const SENTINEL_CHANNEL_COUNT = CHANNELS.length;\n\n/** How many alert channels currently have their global bot token connected. */\nexport function sentinelConnectedCount(creds: SentinelCredentialStatus | null): number {\n  return CHANNELS.filter((c) => isConnected(creds, c.id)).length;\n=== 连接器源 ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

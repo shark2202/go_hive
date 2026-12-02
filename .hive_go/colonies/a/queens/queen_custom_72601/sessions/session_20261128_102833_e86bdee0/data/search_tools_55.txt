@@ -1,0 +1,23 @@
+{
+  "already_loaded": [],
+  "loaded": [
+    "web_scrape",
+    "read_file",
+    "write_file"
+  ],
+  "note": "Loaded. These tools are callable from your next step and stay loaded for the rest of this session.",
+  "tools": [
+    {
+      "description": "Scrape and extract text content from a webpage.",
+      "name": "web_scrape"
+    },
+    {
+      "description": "Read file contents with line numbers. Use this instead of `cat`. Binary files are detected and rejected. Large files are auto-truncated at 2000 lines or 50KB —…",
+      "name": "read_file"
+    },
+    {
+      "description": "Create or overwrite a file with the given content. Parent directories are created automatically. Use this instead of `cat > file` or shell redirects. For targe…",
+      "name": "write_file"
+    }
+  ]
+}

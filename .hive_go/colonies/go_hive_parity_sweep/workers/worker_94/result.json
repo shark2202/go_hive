@@ -1,0 +1,17 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "low",
+    "top_gap": "Not determined — Go-side rg verification (skill step 2) never executed; leading unlinked candidates to check first: reminders.py (25 unlinked symbols), store.py::claim_task_with_busy_check:377, store.py::archive_completed_tasks:243, store.py::create_tasks_batch:272, scoping.py::resolve_task_list_id:48, models.py::ClaimAlreadyCompleted:128 (test for Code* constant collapse before declaring missing). Tracker row left at status='pending' for re-dispatch.",
+    "unit_id": "py:tasks",
+    "verdict": "unverified_no_verdict_written"
+  },
+  "duration_seconds": 18.945532042,
+  "error": null,
+  "status": "partial",
+  "summary": "Scope owned: audit of py unit `py:tasks` (Python `core/framework/tasks`, 20 files / 5672 lines) against the Go port under `internal/tasks`. I loaded the skill, the precomputed brief, and the tracker row, and confirmed the Python package layout (`__init__.py`, `events.py`, `hooks.py`, `models.py`, `reminders.py`, `scoping.py`, `store.py`, `tools/`, `tests/`, 1966 lines outside tests). The brief reports 170 declared parity links (models.go:3 for TaskStatus, register.go:3, colony_tools.go:3, an extensive store_test.go symbol map) and 157 Python symbols with no parity link, concentrated in store.py (39), reminders.py (25), session_tools.py (10), models.py (8), colony_tools.py (7), events.py (6), hooks.py (5). I did NOT get to step 2 — no `rg` verification against the Go tree was executed, so no anti-false-positive check (rename / re-home / Code* constant collapse / comment-only / test-gate package) was actually run and no verdict was formed. Per the skill's rule (\"if you genuinely cannot finish, write nothing\"), I deliberately left the `analysis_units` row for `py:tasks` at `status='pending'` rather than writing an unverified verdict: the row is still in the sweep queue and needs a re-dispatch. Highest-value candidates for the next pass, from the unlinked list: `store.py::claim_task_with_busy_check:377`, `store.py::archive_completed_tasks:243`, `store.py::create_tasks_batch:272`, `reminders.py` (25 unlinked symbols, likely the biggest real gap surface), `scoping.py::resolve_task_list_id:48` / `parse_task_list_id:31`, and `models.py::ClaimAlreadyCompleted:128` (check for a Go `Code*` constant before calling it missing).",
+  "tokens_used": 71170,
+  "tool_calls_used": 6,
+  "worker_id": "worker_94"
+}

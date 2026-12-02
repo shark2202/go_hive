@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #23 updated. Fields changed: status. Next pending: #24 — \"画序列图：一条用户消息从 HTTP 到 SSE 回流的完整时序，含凭据刷新支线\". Mark it in_progress before starting.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "画生命周期图",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795714669.576436,
+    "description": "",
+    "id": 23,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "画生命周期图：agent_loop 主循环 + ParkReason 状态机 + Session/Worker/Task 状态",
+    "updated_at": 1795714856.3834481
+  },
+  "task_id": 23
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84464,
+  "runtime_ms": 15,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== runtimelogs 包 ===\nruntime_log_schemas_test.go\nruntime_log_schemas.go\nruntime_log_store_test.go\nruntime_log_store.go\nruntime_logger_test.go\nruntime_logger.go\n--- 公开面 ---\nruntime_log_store.go:35:type RuntimeLogStore struct {\nruntime_log_store.go:40:func NewRuntimeLogStore(basePath string) *RuntimeLogStore {\nruntime_logger.go:27:type ToolCallInput struct {\nruntime_logger.go:39:type StepInput struct {\nruntime_logger.go:57:type NodeCompleteInput struct {\nruntime_logger.go:80:type RuntimeLogger struct {\nruntime_logger.go:92:func NewRuntimeLogger(store *RuntimeLogStore, agentID string) *RuntimeLogger {\nruntime_logger.go:345:func NowISO() string { return nowISO() }\nruntime_log_schemas.go:16:type ToolCallLog struct {\nruntime_log_schemas.go:30:type NodeStepLog struct {\nruntime_log_schemas.go:53:type NodeDetail struct {\nruntime_log_schemas.go:80:type RunSummaryLog struct {\nruntime_log_schemas.go:101:type RunDetailsLog struct {\nruntime_log_schemas.go:109:type RunToolLogs struct {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -2211,9 +2211,9 @@ class Harness:
                 "健康资源采样（采样后契约）",
                 "/api/health/resources",
                 "resource",
-                "两侧在首 tick 后都进入采样态；本构建 Go 的 macOS system 字段为 null、"
-                "context 为空对象，Python 返回 psutil system/context 数值与扁平化历史字段。"
-                "脚本以 HIVE_RESOURCE_INTERVAL_S=0.5 固定节奏并等待 available=true 后比较",
+                "两侧在首 tick 后都进入采样态；探针以 HIVE_RESOURCE_INTERVAL_S=0.5 固定节奏并等待 "
+                "available=true，再比较采样后契约（psutil system 数值、context 的 sessions/"
+                "active_workers/colonies/bridge_connected、扁平化历史字段）",
                 "/api/health/resources",
             ),
             (

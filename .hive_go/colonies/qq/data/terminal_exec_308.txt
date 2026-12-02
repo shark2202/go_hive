@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 46901,
+  "runtime_ms": 17,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "func filterToolsByColonyAllowlist(runtime *colony.ColonyRuntime, defs []llm.ToolDef) []llm.ToolDef {\n\tif runtime == nil {\n\t\treturn defs\n\t}\n\tenabled, all, gated := runtime.ToolAllowlistSnapshot()\n\tif !gated || len(all) == 0 {\n\t\treturn defs\n\t}\n\tout := make([]llm.ToolDef, 0, len(defs))\n\tfor _, def := range defs {\n\t\tif _, isMCP := all[def.Name]; isMCP {\n\t\t\tif _, allowed := enabled[def.Name]; !allowed {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t}\n\t\tout = append(out, def)\n\t}\n\treturn out\n}\n\n// mcpToolRefusal is the tool result an excluded MCP name gets when the model\n// calls it anyway. It is an actionable refusal, not a silent no-op.\nfunc mcpToolRefusal(name string) agentloop.ToolResult {\n\treturn agentloop.ToolResult{\n\t\tContent: fmt.Sprintf(\"Tool '%s' is not enabled for this colony. Ask the operator to enable it in the colony tool settings.\", name),\n\t\tIsError: true,\n\t}\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

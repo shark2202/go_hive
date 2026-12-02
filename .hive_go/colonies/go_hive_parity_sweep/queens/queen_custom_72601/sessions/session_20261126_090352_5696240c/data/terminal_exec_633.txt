@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 17038,
+  "runtime_ms": 95,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "Python 221   Go 226   交集 219\n\n=== Python 有 Go 无 (2) ===\n  DELETE /api/sessions/history/{}                             server/routes_sessions.py\n  GET    /{}                                                  server/app.py\n\n=== Go 有 Python 无 (7) ===\n  DELETE /api/sessions/{}/reminders                           routes_reminders.go\n  DELETE /api/sessions/{}/{}                                  routes_sessions.go\n  GET    /                                                    app.go\n  GET    /api/runtime-logs                                    routes_runtime_logs.go\n  GET    /api/sessions/{}/reminders                           routes_reminders.go\n  POST   /api/mcp/reload                                      routes_mcp.go\n  POST   /api/skills/reload                                   routes_skills.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

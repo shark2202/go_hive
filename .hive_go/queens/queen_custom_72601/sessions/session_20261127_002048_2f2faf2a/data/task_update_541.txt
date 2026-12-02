@@ -1,0 +1,23 @@
+{
+  "fields": [
+    "owner",
+    "status"
+  ],
+  "message": "Task #26 updated. Fields changed: owner, status.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "导出三张图的自包含 SVG",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795715271.606006,
+    "description": "从 01/02/03 html 抽出内联 svg，补 font-family 与 xmlns，写成独立 .svg",
+    "id": 26,
+    "metadata": {},
+    "owner": "queen",
+    "status": "in_progress",
+    "subject": "导出三张图的自包含 SVG",
+    "updated_at": 1795715276.783231
+  },
+  "task_id": 26
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 66448,
+  "runtime_ms": 237,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "./.opcteam/private.db\n--- audit docs ---\n-rw-r--r--@ 1 mac  staff    2654 Nov 22 20:48 go_hive/元原则.md\n-rw-r--r--@ 1 mac  staff    9565 Nov 24 21:18 go_hive/00-product-goals.md\n-rw-r--r--@ 1 mac  staff    7171 Nov 22 20:48 go_hive/01-project-overview.md\n-rw-r--r--@ 1 mac  staff   12183 Nov 23 09:28 go_hive/02-architecture.md\n-rw-r--r--@ 1 mac  staff   10444 Nov 23 09:28 go_hive/03-agent-loop.md\n-rw-r--r--@ 1 mac  staff   11036 Nov 23 09:28 go_hive/04-colony-runtime.md\n-rw-r--r--@ 1 mac  staff    9226 Nov 23 09:28 go_hive/05-tools-and-integrations.md\n-rw-r--r--@ 1 mac  staff   10812 Nov 22 20:48 go_hive/06-server-and-frontend.md\n-rw-r--r--@ 1 mac  staff   15305 Nov 23 09:42 go_hive/07-memory-and-skills.md\n-rw-r--r--@ 1 mac  staff   19761 Nov 25 22:14 go_hive/08-storage-and-data.md\n-rw-r--r--@ 1 mac  staff    8908 Nov 22 20:48 go_hive/09-engineering.md\n-rw-r--r--@ 1 mac  staff   11003 Nov 22 20:48 go_hive/10-assessment.md\n-rw-r--r--@ 1 mac  staff   54161 Nov 22 20:48 go_hive/11-product-requirements.md\n-rw-r--r--@ 1 mac  staff   75287 Nov 22 20:48 go_hive/12-design.md\n-rw-r--r--@ 1 mac  staff    8358 Nov 22 20:48 go_hive/13-cross-platform-and-purego.md\n-rw-r--r--@ 1 mac  staff   60218 Nov 22 20:48 go_hive/14-quality-assurance.md\n-rw-r--r--@ 1 mac  staff   53762 Nov 22 20:48 go_hive/15-test-parity-matrix.md\n-rw-r--r--@ 1 mac  staff   14031 Nov 21 09:41 go_hive/ALERTS.md\n-rw-r--r--@ 1 mac  staff    7421 Nov 22 20:48 go_hive/API_PARITY_REPORT.md\n-rw-r--r--@ 1 mac  staff    4665 Nov 22 20:48 go_hive/BENCHMARKS.md\n-rw-r--r--@ 1 mac  staff  130796 Nov 25 07:36 go_hive/CONCEPT_WIRING_AUDIT.md\n-rw-r--r--@ 1 mac  staff    8364 Nov 22 20:48 go_hive/COORDINATION.md\n-rw-r--r--@ 1 mac  staff    8321 Nov 22 20:48 go_hive/DELIVERY.md\n-rw-r--r--@ 1 mac  staff   17043 Nov 23 00:17 go_hive/DEPENDENCIES.md\n-rw-r--r--@ 1 mac  staff    6015 Nov 22 20:48 go_hive/GOVERNANCE.md\n-rw-r--r--@ 1 mac  staff   15252 Nov 23 00:17 go_hive/handoff.md\n-rw-r--r--@ 1 mac  staff    7250 Nov 22 20:48 go_hive/INTEGRATION_BACKLOG.md\n-rw-r--r--@ 1 mac  staff    4969 Nov 22 20:48 go_hive/INTEGRATION_MAP.md\n-rw-r--r--@ 1 mac  staff    2479 Nov 22 20:48 go_hive/QA_PLAN.md\n-rw-r--r--@ 1 mac  staff   11385 Nov 22 20:48 go_hive/QA_QC_WAVE4.md\n-rw-r--r--@ 1 mac  staff    5792 Nov 22 20:48 go_hive/QA_REPORT.md\n-rw-r--r--@ 1 mac  staff     983 Nov 25 15:39 go_hive/QC_REPORT.md\n-rw-r--r--@ 1 mac  staff   18834 Nov 25 16:46 go_hive/README.md\n-rw-r--r--@ 1 mac  staff    9667 Nov 22 20:48 go_hive/RELEASE_CHECKLIST.md\n-rw-r--r--@ 1 mac  staff    4342 Nov 22 20:48 go_hive/RELEASE_PLAN.md\n-rw-r--r--@ 1 mac  staff   13053 Nov 22 20:48 go_hive/RELIABILITY_REPORT.md\n-rw-r--r--@ 1 mac  staff    3468 Nov 22 20:48 go_hive/REMAINING_MODULES.md\n-rw-r--r--@ 1 mac  staff  101536 Nov 25 07:36 go_hive/RUNTIME_SPINE_AUDIT.md\n-rw-r--r--@ 1 mac  staff   24021 Nov 24 23:09 go_hive/SECURITY_REVIEW.md\n-rw-r--r--@ 1 mac  staff  162063 Nov 22 20:48 go_hive/STATUS.md\n-rw-r--r--@ 1 mac  staff    1719 Nov 22 20:48 go_hive/TIME_REPORT.md\n-rw-r--r--@ 1 mac  staff  345202 Nov 26 07:45 go_hive/WATCHDOG_REPORT.md\n-rw-r--r--@ 1 mac  staff    3290 Nov 22 20:48 go_hive/WAVE_PLAN.md\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

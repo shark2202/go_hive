@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 41881,
+  "runtime_ms": 124,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== queen mail names in server pkg ===\ninternal/server/adapters_qmail_test.go:130:\twantLetter := \"(A letter from Claude, another queen, sent with message_queen. What you say in this conversation goes back to her, so just answer here; you don't need message_queen to reply.)\\n[Claude(queen_claude)]: Hi\"\ninternal/server/adapters_qmail_test.go:241:\twant := \"(A reply from Ivy to your message_queen letter. To go on, write to her again.)\\n[Ivy(queen_ivy)]: North shore done.\"\ninternal/server/adapters_qmail_test.go:314:\t// to send with message_queen.\ninternal/server/adapters_qmail_test.go:319:\twant := \"(A reply from Ivy to your message_queen letter. To go on, write to her again.)\\n[Ivy(queen_ivy)]: The map is done.\"\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

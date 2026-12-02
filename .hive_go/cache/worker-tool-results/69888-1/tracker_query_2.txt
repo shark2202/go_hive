@@ -1,0 +1,44 @@
+{
+  "columns": [
+    "unit_id",
+    "side",
+    "pkg",
+    "rel",
+    "files",
+    "lines",
+    "status",
+    "verdict",
+    "confidence",
+    "evidence_strength",
+    "counterpart",
+    "functional",
+    "semantic",
+    "evidence",
+    "notes",
+    "updated_at"
+  ],
+  "kind": "rows",
+  "rowcount": 1,
+  "rows": [
+    [
+      "py:server",
+      "py",
+      "server",
+      "core/framework/server",
+      74,
+      34672,
+      "pending",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

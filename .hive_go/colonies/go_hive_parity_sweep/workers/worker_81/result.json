@@ -1,0 +1,17 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "none",
+    "top_gap": "No gap established — audit step 2 (rg verification of the no-parity-link gap candidates) was never executed, so no missing/renamed symbol was confirmed or refuted for internal/cli. Baseline captured: 67 prod files, 17836 lines, 85 test files, 4 importers (cmd/hive, cmd/hive-browser, cmd/hive-cred, cmd/hive-longmemeval), 97 Python packages referenced by // Parity: annotations, 742 Go public declarations. Recommended re-dispatch.",
+    "unit_id": "go:internal_cli",
+    "verdict": "inconclusive"
+  },
+  "duration_seconds": 17.761443667,
+  "error": null,
+  "status": "failed",
+  "summary": "Scope owned: read-only five-tier parity audit of Go package internal/cli (unit go:internal_cli) against its Python counterparts, per the go-py-package-parity skill. I read the pre-built brief at /tmp/parity_scratch/briefs/go__internal_cli.md and confirmed the package baseline (67 production files / 17,836 lines, 85 test files, 4 importers: cmd/hive, cmd/hive-browser, cmd/hive-cred, cmd/hive-longmemeval, and a 97-entry // Parity: annotation list dominated by framework/cli.py, framework/server/*, framework/tools/*, and tools/src/gcu/cli_commands/*). I also enumerated the 742 Go public declarations (first 40 shown, e.g. Accounts, AccountToken, allDigits, appendCodeIntelligenceDef, applyToolContractParity, bridge*/browserBridge* families). I did NOT complete the required evidence step: my iteration budget was exhausted before I could run a single `rg -n '\u003csymbol\u003e' --glob '*.go' -g '!*_test.go' internal/` verification against the gap candidates, so I have zero command-verified file:line evidence on the Go side and therefore cannot assign an honest five-tier verdict. I deliberately did not write an analysis_units row, because the task requires status='done' with a verdict and I would have had to fabricate one from an unread brief (evidence strength C at best) — a false 'done' row is worse than a clean failure for the queen's validation pass. Note outside my scope: the brief's parity-annotation list contains a malformed duplicate entry (\"framework/cli.py,,\" with trailing comma) which suggests the bundle generator may be double-emitting paths. Recommend re-dispatching this unit with the same brief; the work is purely mechanical and should fit in a single pass.",
+  "tokens_used": 65336,
+  "tool_calls_used": 4,
+  "worker_id": "worker_81"
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 13699,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "    async def _await_user_input(\n        self,\n        ctx: AgentContext,\n        *,\n        reason: ParkReason = ParkReason.UNKNOWN,\n        questions: list[dict] | None = None,\n        colony_suggestion: dict | None = None,\n        colony_pivot: dict | None = None,\n        credential_form: dict | None = None,\n        emit_client_request: bool = True,\n    ) -> bool:\n        \"\"\"Block until user input arrives or shutdown is signaled.\n\n        Called in two situations:\n        - The LLM explicitly calls ask_user() or suggest_colony().\n        - Auto-block: any text-only turn (no real tools, no set_output)\n          from the queen node — ensures the user sees and responds\n          before the judge runs.\n\n        Args:\n            reason: Why the loop is parking — see :class:`ParkReason`.\n                Recorded in ``self._park_reason`` for the duration of the\n                wait so the idle nudge can tell a legitimate question-park\n                from a broken or normal-idle one. Each call site declares\n                its own; ``UNKNOWN`` flags a site that forgot to.\n            questions: Optional list of question dicts from ask_user. Each\n                dict has id, prompt, and optional options. Passed through to\n                the CLIENT_INPUT_REQUESTED event so the frontend can render\n                the appropriate widget (QuestionWidget for one, else\n                MultiQuestionWidget).\n            colony_suggestion: Optional payload from suggest_colony with\n                ``colony_id`` and optional ``reason``. When set, the\n                COLONY_SUGGESTION_REQUESTED event is emitted in place of\n                CLIENT_INPUT_REQUESTED so the frontend opens the\n                \"Create Colony\" popup pre-filled. Mutually exclusive with\n                ``questions`` (the queen calls one or the other per turn).\n            emit_client_request: When False, wait silently without publishing\n                CLIENT_INPUT_REQUESTED. Used for worker waits where input is\n                expected from the queen via inject_message().\n\n        Returns True if input arrived, False if shutdown was signaled.\n        \"\"\"\n        # If messages or triggers arrived while the LLM was processing, skip\n        # blocking — the next drain pass will pick them up.\n        if not self._injection_queue.empty() or not self._trigger_queue.empty():\n            return True\n\n        # Clear BEFORE emitting so that synchronous handlers (e.g. the\n        # headless stdin handler) can call inject_event() during the emit\n        # and the signal won't be lost.  TUI handlers return immediately\n        # without injecting, so the wait still blocks until the user types.\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

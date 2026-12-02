@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 44841,
+  "runtime_ms": 222,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "ColonyRuntime      hive/colony_test.go hive/colony.go \nEventBus           e2e/p0_chat_test.go hive/consumer_test.go \nExecutionManager   \nAgentHost          \nTriggerRegistry    \nWorkerProfile      internal/colony/runtime_worker_lifecycle.go internal/colony/resume_workers.go \nColonyMetadata     internal/server/routes_colonies.go internal/server/routes_session_colony_test.go \nColonyDB           \nRuntimeHealth      \n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

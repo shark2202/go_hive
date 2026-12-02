@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 24014,
+  "runtime_ms": 51,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== secret plumbing ===\ninternal/server/webhook_server.go:52:\tsecret   string\ninternal/server/webhook_server.go:77:\ts.AddRouteWithSecret(sourceID, path, \"\", methods)\ninternal/server/webhook_server.go:80:func (s *webhookServer) AddRouteWithSecret(sourceID, path, secret string, methods []string) {\ninternal/server/webhook_server.go:96:\t\tsecret:   secret,\ninternal/server/webhook_server.go:203:\tif route.secret != \"\" && !verifyWebhookSignature(r.Header.Get(\"X-Hub-Signature-256\"), route.secret, body) {\ninternal/server/webhook_server.go:340:func verifyWebhookSignature(headerValue, secret string, body []byte) bool {\ninternal/server/webhook_server.go:346:\tmac := hmac.New(sha256.New, []byte(secret))\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

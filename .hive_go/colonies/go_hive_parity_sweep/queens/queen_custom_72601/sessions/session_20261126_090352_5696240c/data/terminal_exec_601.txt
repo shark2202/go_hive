@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 14741,
+  "runtime_ms": 93,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== ast_grep 在 Python 哪儿 ===\n=== gcu 落点 ===\ntools/src/gcu/__init__.py\ntools/src/gcu/bridge_host.py\ntools/src/gcu/cli.py\ntools/src/gcu/errors.py\ntools/src/gcu/memtrace.py\ngo_hive/go-hive/internal/server/hive_config.go:75:Parity: framework/config.py::get_gcu\ngo_hive/go-hive/internal/cli/browser_cli_client.go:3:Parity: tools/src/gcu\ngo_hive/go-hive/internal/cli/browser_supervisor_windows.go:5:Parity: tools/src/gcu\ngo_hive/go-hive/internal/cli/browser_supervisor_windows.go:32:Parity: tools/src/gcu\n=== chart_tools / memory_tools ===\ntools/src/chart_tools:\n__init__.py\n__pycache__\nrenderer.py\nserver.py\nstatic\ntheme.py\ntools.py\n=== Go chart/memory 工具名 ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

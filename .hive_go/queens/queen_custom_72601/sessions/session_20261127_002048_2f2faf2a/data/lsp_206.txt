@@ -1,0 +1,9 @@
+references [pyright] 8 result(s)
+  core/framework/storage/session_summary.py:127:5  def update_summary(session_dir: Path, part: dict[str, Any]) -> None:
+  core/tests/test_session_summary.py:87:21  session_summary.update_summary(d, {"role": "user", "content": "hi", "seq": 0, "created_at": 1.0})
+  core/tests/test_session_summary.py:92:21  session_summary.update_summary(d, {"role": "assistant", "content": "ok", "seq": 1, "created_at": 2.0})
+  core/tests/test_session_summary.py:101:21  session_summary.update_summary(d, {"role": "tool", "content": "x", "seq": 0, "created_at": 1.0})
+  core/tests/test_session_summary.py:102:21  session_summary.update_summary(d, {"role": "assistant", "content": "", "tool_calls": [{"id": "x"}], "seq": 1, "created_a...
+  core/tests/test_session_summary.py:109:21  session_summary.update_summary(d, {"role": "assistant", "content": "answer", "seq": 0, "created_at": 1.0})
+  core/tests/test_session_summary.py:110:21  session_summary.update_summary(d, {"role": "user", "content": "next q", "seq": 1, "created_at": 2.0})
+  core/tests/test_session_summary.py:126:21  session_summary.update_summary(d, {"role": "assistant", "content": "x", "seq": 0, "created_at": 1.0})

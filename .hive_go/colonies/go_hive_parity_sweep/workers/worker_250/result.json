@@ -1,0 +1,17 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "low",
+    "top_gap": "CheckpointStore/prune_checkpoints/needs_migration/run_migration (migrate_v2/migrate_v3 families) unverified — plausible real structural gap; only 1 of 8 sampled candidates adjudicated (ConcurrentStorage = false positive)",
+    "unit_id": "py:storage",
+    "verdict": "部分一致"
+  },
+  "duration_seconds": 19.55825,
+  "error": null,
+  "status": "partial",
+  "summary": "Scope owned: audit unit py:storage (side=py, pkg=storage) read-only parity check against go-hive. I read the brief (9 py files / 2279 lines, 1 declared parity link FileConversationStore -\u003e internal/colony/worker_transcript.go:19, 91 unlinked symbols) and ran one batched rg over go-hive/internal for 8 of the top gap candidates. Result was dominated by ConcurrentStorage hits and got truncated at 60 lines, so only one candidate was actually adjudicated: ConcurrentStorage (py concurrent.py:36) is fully present in Go at internal/storage/concurrent.go:46 with Start/Stop/SaveRun/LoadRun/DeleteRun/ListAllRuns/ClearCache/InvalidateCache/GetCacheStats/SaveRunSync/LoadRunSync, and is consumed by internal/tracker/decision_tracker.go:103 and stream_runtime.go:26 — a false positive (naming//layer difference, not a gap). The remaining high-value candidates (delete_parts_before, prune_checkpoints, generate_session_id, is_client_facing, needs_migration, rebuild_summary, run_migration, CheckpointStore, write_partial/read_all_partials) were NOT confirmed either way — my iteration budget ran out before the follow-up rg. Verdict recorded as 部分一致 with confidence low and evidence_strength C; this unit needs one more targeted pass focused on CheckpointStore/prune_checkpoints/needs_migration/run_migration (the migrate_v2/migrate_v3 families look like the most likely real structural gap, since Go keeps migration logic inside storage rather than separate migration modules). No repos were modified.",
+  "tokens_used": 66362,
+  "tool_calls_used": 6,
+  "worker_id": "worker_250"
+}

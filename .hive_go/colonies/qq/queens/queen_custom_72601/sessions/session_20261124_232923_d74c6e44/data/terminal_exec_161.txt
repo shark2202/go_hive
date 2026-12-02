@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 53857,
+  "runtime_ms": 69,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== chatPhaseLabel 全文 ===\ninternal/server/chat_queen_static.go:37:func chatPhaseLabel(deps ChatRuntimeDeps) string {\ninternal/server/chat_queen_static.go-38-\tif deps.Phase != nil {\ninternal/server/chat_queen_static.go-39-\t\tif phase := strings.TrimSpace(deps.Phase()); phase != \"\" {\ninternal/server/chat_queen_static.go-40-\t\t\treturn phase\ninternal/server/chat_queen_static.go-41-\t\t}\ninternal/server/chat_queen_static.go-42-\t}\ninternal/server/chat_queen_static.go-43-\treturn queen.PhaseIndependent\ninternal/server/chat_queen_static.go-44-}\ninternal/server/chat_queen_static.go-45-\ninternal/server/chat_queen_static.go-46-// chatConnectedAccounts snapshots the connected accounts for the prompt's\ninternal/server/chat_queen_static.go-47-// credentials block. Nil provider means nothing connected, which renders the\ninternal/server/chat_queen_static.go-48-// \"no credentials yet\" text instead of dropping the section.\ninternal/server/chat_queen_static.go-49-func chatConnectedAccounts(deps ChatRuntimeDeps) []map[string]any {\ninternal/server/chat_queen_static.go-50-\tif deps.Credentials == nil {\ninternal/server/chat_queen_static.go-51-\t\treturn nil\ninternal/server/chat_queen_static.go-52-\t}\ninternal/server/chat_queen_static.go-53-\treturn deps.Credentials()\ninternal/server/chat_queen_static.go-54-}\ninternal/server/chat_queen_static.go-55-\ninternal/server/chat_queen_static.go-56-// chatMCPCLIPrompt returns the command-line MCP server list, empty when the\ninternal/server/chat_queen_static.go-57-// provider is absent or the registry has no CLI-mode server.\ninternal/server/chat_queen_static.go-58-//\ninternal/server/chat_queen_static.go-59-// Parity: framework/loader/mcp_cli.py::registry_cli_servers_prompt\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

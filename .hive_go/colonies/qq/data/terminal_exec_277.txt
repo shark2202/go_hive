@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 97368,
+  "runtime_ms": 3,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\t\t\tLayers:      tool.Layers,\n\t\t}\n\t}\n\treturn out\n}\n\n// queenFlatCatalogue builds the catalogue a queen chat session gets: the\n// session catalogue plus the ten queen lifecycle definitions\n// (enableQueenSessionTools is called after construction on the real path).\nfunc queenFlatCatalogue(t *testing.T) *sessionToolCatalogue {\n\tt.Helper()\n\troot := testTempDir(t)\n\thome := hivehome.Home{Root: root}\n\tcatalogue := newSessionToolCatalogue(root, builtin.New(root), home)\n\tenableQueenLifecycleTools(catalogue, &hiveserver.Session{}, home)\n\treturn catalogue\n}\n\nfunc defNames(defs []llm.ToolDef) []string {\n\tout := make([]string, 0, len(defs))\n\tfor _, def := range defs {\n\t\tout = append(out, def.Name)\n\t}\n\treturn out\n}\n\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

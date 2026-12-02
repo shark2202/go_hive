@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 92630,
+  "runtime_ms": 4,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\t\t\tnextDelay := 60.0\n\t\t\tif peek, ok := triggers.NextCronMatch(cronExpr, now); ok {\n\t\t\t\tnextDelay = math.Max(0, peek.Sub(now).Seconds())\n\t\t\t}\n\t\t\tsession.SetTriggerNextFire(triggerID, session.NowMonotonic()+nextDelay)\n\t\t} else if hasInterval && interval != 0 {\n\t\t\tsession.SetTriggerNextFire(triggerID, session.NowMonotonic()+interval*60)\n\t\t} else {\n\t\t\tsession.SetTriggerNextFire(triggerID, session.NowMonotonic()+60)\n\t\t}\n\n\t\tif session.ColonyID == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tnode := queenNode(session)\n\t\tif node == nil {\n\t\t\tcontinue\n\t\t}\n\t\tif current, ok := session.LookupTrigger(triggerID); ok {\n\t\t\tdef = current\n\t\t}\n\n\t\tevent := agentloop.NewTriggerEvent(\"timer\", triggerID)\n\t\tevent.Payload = map[string]any{\n\t\t\t\"task\":           def.Task,\n\t\t\t\"trigger_config\": def.TriggerConfig,\n\t\t}\n\t\tif err := injectTrigger(node, event); err != nil {\n\t\t\tlog.Printf(\"Timer trigger '%s' tick failed: %v\", triggerID, err)\n\t\t\tcontinue\n\t\t}\n\t\tEmitTriggerFired(session, triggerID, \"timer\")\n\n\t\tfireDT := time.Now().UTC()\n\t\tstamp := triggers.FormatISO(fireDT)\n\t\tdef.LastFiredAt = &stamp\n\t\tif cronExpr != \"\" {\n\t\t\tif next, ok := triggers.NextCronMatch(cronExpr, fireDT); ok {\n\t\t\t\tnextStamp := triggers.FormatISO(next)\n\t\t\t\tdef.NextDueAt = &nextStamp\n\t\t\t} else {\n\t\t\t\tdef.NextDueAt = nil\n\t\t\t}\n\t\t} else if hasInterval && interval != 0 {\n\t\t\tnextStamp := triggers.FormatISO(fireDT.Add(time.Duration(interval * float64(time.Minute))))\n\t\t\tdef.NextDueAt = &nextStamp\n\t\t}\n\t\tsession.PutTrigger(def)\n\t\t_ = saveTriggerToAgent(session, triggerID, &def)\n\t}\n}\n\n// Parity: framework/tools/queen_lifecycle_tools.py::_start_trigger_webhook\nfunc StartTriggerWebhook(session *Session, triggerID string, def *triggers.TriggerDefinition) error {\n\tif session == nil || def == nil {\n\t\treturn errors.New(\"trigger definition missing\")\n\t}\n\tif session.EventBus == nil {\n\t\treturn errors.New(\"session has no event bus\")\n\t}\n\n\tpath, _ := def.TriggerConfig[\"path\"].(string)\n\tmethods := webhookMethods(def.TriggerConfig)\n\n\thandler := func(event *eventbus.AgentEvent) {\n\t\thandleTriggerWebhook(session, triggerID, def, path, methods, event)\n\t}\n\tsubID := session.EventBus.Subscribe(\n\t\t[]eventbus.EventType{eventbus.EventWebhookReceived},\n\t\thandler,\n\t\teventbus.WithFilterStream(triggerID),\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

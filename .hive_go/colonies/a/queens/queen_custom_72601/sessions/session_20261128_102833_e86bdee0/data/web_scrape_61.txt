@@ -1,0 +1,35 @@
+{
+  "description": "关注 AIGC，跟踪科技公司、科研机构和IT产业在人工智能方向的最新动态，挖掘人工智能技术应用场景和商业化落地案例，重点关注该技术在金融、教育、医疗、交通、智慧城市等方向的应用。",
+  "final_url": "https://www.infoq.cn/topic/AI",
+  "headings": [
+    {
+      "level": 4,
+      "text": "创作场景"
+    },
+    {
+      "level": 1,
+      "text": "AI&大模型"
+    },
+    {
+      "level": 3,
+      "text": "推荐作者"
+    },
+    {
+      "level": 3,
+      "text": "推荐频道"
+    }
+  ],
+  "page_type": "page",
+  "saved_to": "/Users/mac/hive/go_hive/.hive_go/tool-artifacts/web_scrape_1795834662994_www.infoq.cn.txt",
+  "structured_data": {
+    "open_graph": {
+      "description": "关注 AIGC，跟踪科技公司、科研机构和IT产业在人工智能方向的最新动态，挖掘人工智能技术应用场景和商业化落地案例，重点关注该技术在金融、教育、医疗、交通、智慧城市等方向的应用。",
+      "image": "https://static001.infoq.cn/resource/image/42/a7/42111e2f2cfa590b6239e78098bf69a7.jpg",
+      "title": "AI&大模型",
+      "type": "website"
+    }
+  },
+  "title": "AI&大模型 - InfoQ",
+  "total_length": 1964,
+  "url": "https://www.infoq.cn/topic/AI"
+}

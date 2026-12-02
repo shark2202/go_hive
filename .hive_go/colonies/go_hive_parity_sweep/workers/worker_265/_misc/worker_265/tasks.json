@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "Audit Go package internal/triggers for Python parity and record verdict in tracker",
+    "created_at": 1795656512.737134,
+    "schema_version": 1
+  },
+  "highwatermark": 4,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "Read brief for go:internal_triggers",
+      "description": "",
+      "active_form": "Reading brief",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795656512.737134,
+      "updated_at": 1795656512.737134
+    },
+    {
+      "id": 2,
+      "subject": "Verify gap-candidate symbols via rg (Go side)",
+      "description": "",
+      "active_form": "Verifying gap candidates",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795656512.737134,
+      "updated_at": 1795656512.737134
+    },
+    {
+      "id": 3,
+      "subject": "Compare against Python framework/host/triggers.py",
+      "description": "",
+      "active_form": "Comparing against Python triggers",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795656512.737134,
+      "updated_at": 1795656512.737134
+    },
+    {
+      "id": 4,
+      "subject": "Write verdict to tracker analysis_units and report",
+      "description": "",
+      "active_form": "Writing tracker row and reporting",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795656512.737134,
+      "updated_at": 1795656512.737134
+    }
+  ]
+}

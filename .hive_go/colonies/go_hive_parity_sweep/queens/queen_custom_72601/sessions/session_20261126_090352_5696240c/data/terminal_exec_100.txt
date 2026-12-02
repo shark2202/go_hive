@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 75611,
+  "runtime_ms": 12,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== watcher.go 是不是热重载 ===\npackage skills\n\n// Shared skill hot-reload watcher.\n//\n// Upstream starts the same SkillsManager watcher from three lifecycles: the\n// pipeline's skill_registry stage, the colony runtime, and the agent host that\n// owns a queen's catalog (framework/skills/manager.py::start_watching, called\n// from pipeline/stages/skill_registry.py, host/colony_runtime.py and\n// host/agent_host.py). The Go port has no watchfiles dependency, so every site\n// polls the watched directories instead; this type is the one implementation\n// behind all of them.\n\nimport (\n\t\"io/fs\"\n\t\"log\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"sync\"\n\t\"time\"\n)\n\nconst (\n\t// DefaultWatchInterval is the polling cadence when a caller passes no\n\t// interval.\n\tDefaultWatchInterval = time.Second\n\n=== live_reload.go ===\npackage skills\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\t\"strings\"\n\t\"sync\"\n)\n\ntype SkillReloader interface {\n\tReloadSkills() (map[string]any, error)\n}\n\n// ReloadTargetNamer lets a runtime name itself in reload reports and logs. A\n// runtime that does not implement it is reported by its Go type.\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

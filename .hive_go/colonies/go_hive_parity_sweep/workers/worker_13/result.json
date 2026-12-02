@@ -1,0 +1,14 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "units": []
+  },
+  "duration_seconds": 12.709676542,
+  "error": null,
+  "status": "failed",
+  "summary": "Scope owned: the single unit go:internal_agentloop (Go pkg internal/agentloop, go-hive/go-hive/internal/agentloop, 69 files / 17076 lines) — I was to run the four-step A/B/C/D parity protocol from skill go-py-package-parity against Python hive and write one analysis_units row. No analysis was actually performed: my iteration budget was exhausted before I could run a single read/grep/go-list call. The only actions completed were loading the skill protocol (SKILL.md, which confirms the authorized roots /Users/mac/hive/core/framework and /Users/mac/hive/go_hive/go-hive, the three authoritative ledgers go-hive/docs/package-parity.json, migration-known-gaps.md, API_PARITY_REPORT.md, and the five anti-false-positive checks) and creating the 4-step task scaffold. Nothing was written to tracker.db, so no verdict is recorded for this unit and it must be re-dispatched. Because no code was read, I deliberately return an empty units array rather than fabricate a verdict, confidence, or file:line evidence — inventing those would be worse than reporting the gap.",
+  "tokens_used": 66903,
+  "tool_calls_used": 4,
+  "worker_id": "worker_13"
+}

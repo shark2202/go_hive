@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 33105,
+  "runtime_ms": 57,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "ok\n9:## 0 总纲\n11:### 0.1 调研对象与两个行数口径\n24:### 0.2 包清单：生产源码 vs 含测试\n55:### 0.2b 覆盖索引（节号 → 包）\n77:### 0.3 分层视图\n89:### 0.4 规模与测试覆盖的分布（本次总纲最重要的发现）\n97:### 0.5 贯穿全仓的横切机制\n107:### 0.6 Pilot 选样理由与阅读约定\n120:## 1 `framework/utils`（179 行 / 5 文件）\n183:## 2 `framework/trackerdb`（151 行 / 2 文件）\n254:## 3 `framework/tracker`（1,368 行 / 6 文件）\n384:## 4 `framework/agent_loop`（17,616 行 / 30 文件）\n    1901 hive_framework_pilot.md\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 2,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 18910,
+  "runtime_ms": 7,
+  "semantic_message": "Command failed with exit code 2",
+  "semantic_status": "error",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "parser.py:25:class ParsedSkill:\nparser.py:46:def _try_fix_yaml(raw: str) -> str:\nparser.py:69:def parse_skill_md(path: Path, source_scope: str = \"project\") -> ParsedSkill | None:\noverrides.py:33:class Provenance(StrEnum):\noverrides.py:56:class OverrideEntry:\noverrides.py:67:    def clone(self) -> OverrideEntry:\noverrides.py:79:    def to_dict(self) -> dict[str, Any]:\noverrides.py:96:    def from_dict(cls, raw: dict[str, Any]) -> OverrideEntry:\noverrides.py:123:class SkillOverrideStore:\noverrides.py:142:    def load(cls, path: Path, scope_label: str = \"\") -> SkillOverrideStore:\noverrides.py:177:    def upsert(self, skill_name: str, entry: OverrideEntry) -> None:\noverrides.py:183:    def set_enabled(self, skill_name: str, enabled: bool, *, provenance: Provenance | None = None) -> None:\noverrides.py:197:    def remove(self, skill_name: str, *, tombstone: bool = True) -> None:\noverrides.py:210:    def is_disabled(self, skill_name: str, *, default_enabled: bool) -> bool:\noverrides.py:226:    def effective_enabled(self, skill_name: str, *, default_enabled: bool) -> bool:\noverrides.py:230:    def get(self, skill_name: str) -> OverrideEntry | None:\noverrides.py:237:    def save(self) -> None:\noverrides.py:252:def utc_now() -> datetime:\ntrust.py:34:def _trusted_repos_path() -> Path:\ntrust.py:40:def _notice_sentinel_path() -> Path:\ntrust.py:52:class TrustedRepoEntry:\ntrust.py:58:class TrustedRepoStore:\ntrust.py:61:    def __init__(self, path: Path | None = None) -> None:\ntrust.py:66:    def is_trusted(self, repo_key: str) -> bool:\ntrust.py:70:    def trust(self, repo_key: str, project_path: str = \"\") -> None:\ntrust.py:80:    def revoke(self, repo_key: str) -> bool:\ntrust.py:89:    def list_entries(self) -> list[TrustedRepoEntry]:\ntrust.py:93:    def _ensure_loaded(self) -> None:\ntrust.py:98:    def _load(self) -> None:\ntrust.py:123:    def _save(self) -> None:\ntrust.py:147:class ProjectTrustClassification(StrEnum):\ntrust.py:153:class ProjectTrustDetector:\ntrust.py:167:    def __init__(self, store: TrustedRepoStore | None = None) -> None:\ntrust.py:170:    def classify(self, project_dir: Path | None) -> tuple[ProjectTrustClassification, str]:\ntrust.py:201:    def _get_remote_origin(self, project_dir: Path) -> str:\ntrust.py:221:    def _matches_own_remotes(self, repo_key: str) -> bool:\ntrust.py:256:def _normalize_remote_url(url: str) -> str:\ntrust.py:283:def _is_localhost_remote(remote_url: str) -> bool:\ntrust.py:304:class TrustGate:\ntrust.py:311:    def __init__(\ntrust.py:325:    def filter_and_gate(\ntrust.py:410:    def _run_consent_flow(\ntrust.py:427:    def _maybe_show_security_notice(self, Colors) -> None:  # noqa: N803\ntrust.py:442:    def _print_consent_prompt(\ntrust.py:473:    def _prompt_consent(self, Colors) -> str:  # noqa: N803\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

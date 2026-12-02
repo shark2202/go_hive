@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 41386,
+  "runtime_ms": 3143,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "    zz_probe_test.go:48: === MODE=(unset) flat=true ModelDefs=40 alwaysOn=24 deferred=75\n    zz_probe_test.go:49:   list_queens in ModelDefs? false\n    zz_probe_test.go:50:   search_tools in alwaysOn? true\n    zz_probe_test.go:58:   与我的24个的交集(12): [ask_user run_worker task_create task_get task_list task_update terminal_exec terminal_glob terminal_job_logs terminal_job_manage terminal_output_get terminal_rg]\n    zz_probe_test.go:48: === MODE=grouped flat=false ModelDefs=180 alwaysOn=0 deferred=0\n    zz_probe_test.go:49:   list_queens in ModelDefs? false\n    zz_probe_test.go:50:   search_tools in alwaysOn? false\n    zz_probe_test.go:58:   与我的24个的交集(23): [edit_file read_file run_worker search_files task_create task_get task_list task_update terminal_exec terminal_glob terminal_job_logs terminal_job_manage terminal_job_start terminal_output_get terminal_pty_close terminal_pty_open terminal_pty_run terminal_rg tracker_query tracker_register_writable tracker_sql tracker_upsert write_file]\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

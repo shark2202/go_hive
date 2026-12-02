@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 34557,
+  "runtime_ms": 91,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\n \"count\": 1,\n \"items\": [\n  {\n   \"title\": \"破发不算最疼，Claude Code核心班底被OpenAI疯狂收割才是：Anthropic的编程王座悬了？\",\n   \"link\": \"https://www.infoq.cn/news/z9IwzAY8hP15oDa2VKi6\",\n   \"source\": \"InfoQ\",\n   \"first_seen\": \"2026-11-28T04:11:47+00:00\"\n  }\n ]\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 41482,
+  "runtime_ms": 14,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== loader_queen_mail.go 全文 ===\n     1\tpackage cli\n     2\t\n     3\t// Queen-mail wiring for `hive serve` and for every queen chat session. Kept\n     4\t// out of loader.go so the serve entry point stays inside its frozen size\n     5\t// budget; the behavior is one shared service per process.\n     6\t\n     7\timport (\n     8\t\t\"sync\"\n     9\t\n    10\t\t\"github.com/shark2202/go_hive/go-hive/internal/hivehome\"\n    11\t\thiveserver \"github.com/shark2202/go_hive/go-hive/internal/server\"\n    12\t)\n    13\t\n    14\t// newQueenMailService builds the process's queen-mail service before any\n    15\t// preloaded session exists and returns the create-session hook the adapter\n    16\t// delivers letters through. The routes, the deliverer and the chat tools all\n    17\t// see this one instance, so daily limits, tokens and return addresses agree.\n    18\tfunc (r *Runner) newQueenMailService(\n    19\t\tmanager *hiveserver.SessionManager,\n    20\t\tliveMu *sync.Mutex,\n    21\t\tlive *[]*hiveserver.Session,\n    22\t\thome hivehome.Home,\n    23\t\tdefaultModel string,\n    24\t) (*hiveserver.QueenMailAdapter, func(hiveserver.CreateSessionParams) (*hiveserver.Session, error)) {\n    25\t\tcreateSession := func(params hiveserver.CreateSessionParams) (*hiveserver.Session, error) {\n    26\t\t\treturn r.createChatSession(params, manager, liveMu, live, home, defaultModel)\n    27\t\t}\n    28\t\tadapter := hiveserver.NewQueenMailAdapter(hiveserver.QueenMailAdapterOptions{\n    29\t\t\tHome:          home,\n    30\t\t\tManager:       manager,\n    31\t\t\tCreateSession: createSession,\n    32\t\t})\n    33\t\tmanager.SetQueenMail(adapter)\n    34\t\treturn adapter, createSession\n    35\t}\n    36\t\n    37\t// enableQueenMailTools puts list_queens/message_queen on a queen session's\n    38\t// catalogue when queen_mail is on, and returns the turn hook that starts a new\n    39\t// chain of letters when someone other than a correspondent speaks. A colony\n    40\t// worker's catalogue is never passed here, matching upstream's queen-only\n    41\t// surface.\n    42\tfunc enableQueenMailTools(tools *sessionToolCatalogue, manager *hiveserver.SessionManager, sessionID, queenName string) func() {\n    43\t\tadapter := manager.QueenMail()\n    44\t\tif adapter == nil {\n    45\t\t\treturn nil\n    46\t\t}\n    47\t\ttools.enableQueenMail(adapter.Mail(), sessionID, queenName)\n    48\t\treturn func() { adapter.Mail().ForgetCause(sessionID) }\n    49\t}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

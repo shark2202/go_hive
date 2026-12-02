@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 78481,
+  "runtime_ms": 1685,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "找到的 triggers.json:\n./colonies/a/triggers.json\n=== ./colonies/a/triggers.json ===\n[\n    {\n        \"enabled\": true,\n        \"id\": \"ai_agent_news_watch\",\n        \"last_fired_at\": null,\n        \"name\": \"ai_agent_news_watch\",\n        \"next_due_at\": null,\n        \"task\": \"AI Agent \\u8d44\\u8baf\\u5de1\\u68c0\\uff08\\u6bcf 10 \\u5206\\u949f\\uff09\\u3002\\u53ea\\u505a\\u8fd9\\u4e24\\u6b65\\uff1a\\u7b2c\\u4e00\\u6b65\\uff0c\\u6267\\u884c `cd /Users/mac/hive/go_hive/.hive_go/colonies/a/queens/queen_custom_72601/ai-agent-watch && python3 collect.py`\\uff1b\\u6293\\u53d6\\u548c\\u53bb\\u91cd\\u90fd\\u5728\\u8fd9\\u4e2a\\u811a\\u672c\\u91cc\\u5b8c\\u6210\\uff0c\\u4f60\\u4e0d\\u8981\\u81ea\\u5df1\\u4e0a\\u7f51\\u641c\\u7d22\\u3001\\u4e0d\\u8981\\u5f00\\u6d4f\\u89c8\\u5668\\u3001\\u4e0d\\u8981\\u8c03\\u7528 web_scrape\\u3002\\u7b2c\\u4e8c\\u6b65\\uff0c\\u8bfb\\u540c\\u76ee\\u5f55\\u7684 new_items.json\\u3002\\u5982\\u679c count \\u4e3a 0\\uff0c\\u672c\\u8f6e\\u76f4\\u63a5\\u7ed3\\u675f\\uff0c\\u4e0d\\u8981\\u4ea7\\u51fa\\u4efb\\u4f55\\u6d88\\u606f\\u3002\\u5982\\u679c count \\u5927\\u4e8e 0\\uff0c\\u6309\\u6765\\u6e90\\u5206\\u7ec4\\u7684\\u987a\\u5e8f\\u7528\\u4e2d\\u6587\\u5217\\u51fa\\u65b0\\u589e\\u6761\\u76ee\\uff0c\\u6bcf\\u6761\\u4e00\\u884c\\uff0c\\u683c\\u5f0f\\u662f\\u300c\\u6807\\u9898 \\u2014 \\u94fe\\u63a5\\u300d\\uff0c\\u6700\\u591a\\u5217 15 \\u6761\\uff0c\\u8d85\\u51fa\\u90e8\\u5206\\u53ea\\u62a5\\u4e00\\u53e5\\u5269\\u4f59\\u6570\\u91cf\\uff1b\\u4e0d\\u8981\\u590d\\u8ff0\\u6b63\\u6587\\uff0c\\u4e0d\\u8981\\u5199\\u5206\\u6790\\u548c\\u8bc4\\u8bba\\u3002\\u5982\\u679c errors \\u5b57\\u6bb5\\u975e\\u7a7a\\uff0c\\u672b\\u5c3e\\u5355\\u72ec\\u4e00\\u884c\\u5199\\u300c\\u6293\\u53d6\\u5931\\u8d25\\uff1a\\u6e90\\u540d\\u5217\\u8868\\u300d\\u3002\",\n        \"trigger_config\": {\n            \"cron\": \"*/10 * * * *\"\n        },\n        \"trigger_type\": \"timer\"\n    }\n]\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

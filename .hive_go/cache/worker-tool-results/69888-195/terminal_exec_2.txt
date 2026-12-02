@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": false,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 81948,
+  "runtime_ms": 1,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "direct",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "## internal/runtimehealth (Go 侧: 1 生产文件 / 124 行, 1 测试文件)\nimporter 数: 2\nimporter 示例: internal/server\n\n### 本包内 // Parity: 注解指向的 Python 包 (1 个)\n  framework/host/runtime_health.py\n\n### Go 公开声明: 共 12 个, 前 40\n  copyFloat:118, copyString:110, Current:81, epochNow:98, IsUpstreamNetworkError:42, MarkUpstreamDegraded:53, MarkUpstreamHealthy:67, maxReasonChars:34, networkErrorMarkers:11, Reset:92, Snapshot:27, truncateChars:102",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

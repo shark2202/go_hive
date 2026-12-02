@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 72041,
+  "runtime_ms": 15,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== TaskRegistry 等价 ===\n--- tasks 包导出 ---\ninternal/tasks/context.go:7:type ExecContext struct {\ninternal/tasks/context.go:18:func SetExecContext(ctx ExecContext) func() {\ninternal/tasks/context.go:30:func CurrentExecContext() ExecContext {\ninternal/tasks/context.go:36:func CurrentAgentID() string { return CurrentExecContext().AgentID }\ninternal/tasks/context.go:38:func CurrentSessionID() string { return CurrentExecContext().SessionID }\ninternal/tasks/context.go:40:func CurrentUsageAgentID() string { return CurrentExecContext().UsageAgentID }\ninternal/tasks/e2e_test.go:29:func TestTaskCreatedEmitsEvent(t *testing.T) {\ninternal/tasks/e2e_test.go:63:func TestTaskUpdatedEmitsEvent(t *testing.T) {\ninternal/tasks/e2e_test.go:90:func TestDurabilitySubprocessHelper(t *testing.T) {\ninternal/tasks/e2e_test.go:136:func TestDurabilityAcrossSubprocesses(t *testing.T) {\ninternal/tasks/e2e_test.go:150:func TestGracefulNoOpPreservesFiles(t *testing.T) {\ninternal/tasks/models.go:10:type TaskStatus string\ninternal/tasks/models.go:23:func ValidTaskStatus(value string) bool {\ninternal/tasks/models.go:33:func InvalidTaskStatusMessage(value any) string {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

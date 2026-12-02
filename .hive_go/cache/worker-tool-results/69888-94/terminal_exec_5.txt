@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 98243,
+  "runtime_ms": 13,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "__init__.py\n__pycache__\nevents.py\nhooks.py\nmodels.py\nreminders.py\nscoping.py\nstore.py\ntests\ntools\n      30 /Users/mac/hive/core/framework/tasks/__init__.py\n     154 /Users/mac/hive/core/framework/tasks/events.py\n     103 /Users/mac/hive/core/framework/tasks/hooks.py\n     138 /Users/mac/hive/core/framework/tasks/models.py\n     604 /Users/mac/hive/core/framework/tasks/reminders.py\n      78 /Users/mac/hive/core/framework/tasks/scoping.py\n     859 /Users/mac/hive/core/framework/tasks/store.py\n    1966 total\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

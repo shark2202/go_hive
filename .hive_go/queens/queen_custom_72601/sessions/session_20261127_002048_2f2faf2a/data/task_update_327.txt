@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #10 updated. Fields changed: status. Next pending: #11 — \"批次E：host + loader\". Mark it in_progress before starting.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "调研 orchestrator 与 agents",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795710968.271499,
+    "description": "orchestrator(5751) / agents(7230)",
+    "id": 10,
+    "metadata": {},
+    "owner": "queen",
+    "status": "completed",
+    "subject": "批次D：orchestrator + agents",
+    "updated_at": 1795711648.376006
+  },
+  "task_id": 10
+}

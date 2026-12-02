@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 25776,
+  "runtime_ms": 1330,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python 基线 _QUEEN_COLONY_TOOLS ===\n./docs/e2e-assets/schema-residuals/py_runtime_schema_probe.py:24:     ``_QUEEN_INDEPENDENT_TOOLS`` / ``_QUEEN_COLONY_TOOLS``.\n./docs/e2e-assets/schema-residuals/py_runtime_schema_probe.py:126:    from framework.agents.queen.nodes import _QUEEN_COLONY_TOOLS, _QUEEN_INDEPENDENT_TOOLS  # noqa: PLC0415\n./docs/e2e-assets/schema-residuals/py_runtime_schema_probe.py:150:                \"independent\": name in _QUEEN_INDEPENDENT_TOOLS,\n./docs/e2e-assets/schema-residuals/py_runtime_schema_probe.py:151:                \"colony\": name in _QUEEN_COLONY_TOOLS,\n./scripts/gen_coverage_registry.py:624:        if line.startswith(\"_QUEEN_INDEPENDENT_TOOLS\"):\n./scripts/gen_coverage_registry.py:627:        if line.startswith(\"_QUEEN_COLONY_TOOLS\"):\n./scripts/gen_coverage_registry.py:672:                (i for i, value in enumerate(preceding) if value.startswith(\"_QUEEN_INDEPENDENT_TOOLS\")),\n./scripts/gen_coverage_registry.py:676:                (i for i, value in enumerate(preceding) if value.startswith(\"_QUEEN_COLONY_TOOLS\")),\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

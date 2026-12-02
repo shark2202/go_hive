@@ -1,0 +1,1 @@
+{"content":"{\"last_insert_rowid\":0,\"mode\":\"upsert\",\"rowcount\":1,\"success\":true,\"table\":\"analysis_units\"}","role":"tool","seq":10,"spillover_path":"/Users/mac/hive/go_hive/.hive_go/cache/worker-tool-results/69888-43/tracker_upsert_5.txt","tool_use_id":"call_41ed0c36b8814817b8d42cf4"}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 9264,
+  "runtime_ms": 66,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== utils 行数 ===\n       7 utils/__init__.py\n      36 utils/io.py\n      31 utils/python_env.py\n      92 utils/task_registry.py\n      13 utils/text.py\n     179 total\n=== utils 符号 ===\nutils/task_registry.py:29:class TaskRegistry:\nutils/task_registry.py:40:    def __init__(self, owner: str = \"\") -> None:\nutils/task_registry.py:44:    def spawn(\nutils/task_registry.py:56:    def _on_done(self, task: asyncio.Task[Any]) -> None:\nutils/task_registry.py:91:    def __len__(self) -> int:\nutils/io.py:8:def atomic_write(path: Path, mode: str = \"w\", encoding: str = \"utf-8\"):\nutils/text.py:6:def humanize_slug(slug: str) -> str:\nutils/python_env.py:14:def drop_launcher_pythonhome(environ: MutableMapping[str, str]) -> bool:\n\n=== trackerdb 行数+符号 ===\n      10 trackerdb/__init__.py\n     141 trackerdb/errors.py\n     151 total\ntrackerdb/errors.py:33:class TrackerError(Exception):\ntrackerdb/errors.py:49:def validation(message: str, **details: Any) -> TrackerError:\ntrackerdb/errors.py:53:def not_found(message: str, **details: Any) -> TrackerError:\ntrackerdb/errors.py:57:def not_registered(table: str, **details: Any) -> TrackerError:\ntrackerdb/errors.py:70:def permission(message: str, **details: Any) -> TrackerError:\ntrackerdb/errors.py:74:def denied(message: str, **details: Any) -> TrackerError:\ntrackerdb/errors.py:78:def domain(message: str, **details: Any) -> TrackerError:\ntrackerdb/errors.py:82:def busy(message: str, **details: Any) -> TrackerError:\ntrackerdb/errors.py:89:def from_sqlite(e: Exception, *, what: str) -> TrackerError:\ntrackerdb/errors.py:107:def no_colony() -> TrackerError:\ntrackerdb/errors.py:127:def run(func: Callable[[], Any], *, as_json: bool, render: Callable[[Any], None]) -> None:\n\n=== tracker 行数+符号 ===\n       3 tracker/__init__.py\n     405 tracker/decision_tracker.py\n     179 tracker/llm_debug_logger.py\n     144 tracker/runtime_log_schemas.py\n     308 tracker/runtime_log_store.py\n     329 tracker/runtime_logger.py\n    1368 total\ntracker/runtime_log_schemas.py:19:class ToolCallLog(BaseModel):\ntracker/runtime_log_schemas.py:31:class NodeStepLog(BaseModel):\ntracker/runtime_log_schemas.py:68:class NodeDetail(BaseModel):\ntracker/runtime_log_schemas.py:104:class RunSummaryLog(BaseModel):\ntracker/runtime_log_schemas.py:133:class RunDetailsLog(BaseModel):\ntracker/runtime_log_schemas.py:140:class RunToolLogs(BaseModel):\ntracker/runtime_logger.py:41:class RuntimeLogger:\ntracker/runtime_log_store.py:43:class RuntimeLogStore:\ntracker/runtime_log_store.py:276:def _read_jsonl_as_models(path: Path, model_cls: type) -> list:\ntracker/runtime_log_store.py:301:def _infer_started_at(run_id: str) -> str:\ntracker/llm_debug_logger.py:34:def _llm_debug_dir() -> Path:\ntracker/llm_debug_logger.py:53:def _open_log() -> IO[str] | None:\ntracker/llm_debug_logger.py:63:def _serialize_tools(tools: Any) -> list[dict[str, Any]]:\ntracker/llm_debug_logger.py:85:def _content_hash(payload: Any) -> str:\ntracker/llm_debug_logger.py:90:def _write_line(record: dict[str, Any]) -> None:\ntracker/llm_debug_logger.py:96:def log_llm_turn(\ntracker/decision_tracker.py:24:class DecisionTracker:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 15713,
+  "runtime_ms": 35,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "===== observability/__init__.py\n\"\"\"\nObservability module for automatic trace correlation and structured logging.\n\nThis module provides zero-friction observability:\n- Automatic trace context propagation via ContextVar\n- Structured JSON logging for production\n- Human-readable logging for development\n- No manual ID passing required\n\"\"\"\n\nfrom framework.observability.logging import (\n    clear_trace_context,\n    configure_logging,\n    get_trace_context,\n    set_trace_context,\n)\n\n__all__ = [\n    \"configure_logging\",\n    \"get_trace_context\",\n    \"set_trace_context\",\n    \"clear_trace_context\",\n]\n===== observability/logging.py (结构)\n36:_STANDARD_LOG_RECORD_FIELDS = set(logging.makeLogRecord({}).__dict__)\n39:ANSI_ESCAPE_PATTERN = re.compile(r\"\\x1b\\[[0-9;]*m|\\033\\[[0-9;]*m\")\n42:def strip_ansi_codes(text: str) -> str:\n47:class StructuredFormatter(logging.Formatter):\n57:    def format(self, record: logging.LogRecord) -> str:\n116:class HumanReadableFormatter(logging.Formatter):\n134:    def format(self, record: logging.LogRecord) -> str:\n164:class RecentLogs(logging.Handler):\n172:    def __init__(self, capacity: int = 500) -> None:\n180:    def emit(self, record: logging.LogRecord) -> None:\n191:    def since(self, after: int) -> list[dict[str, Any]]:\n200:def configure_logging(\n336:def _disable_third_party_colors() -> None:\n353:def set_trace_context(**kwargs: Any) -> None:\n385:def get_trace_context() -> dict:\n397:def clear_trace_context() -> None:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

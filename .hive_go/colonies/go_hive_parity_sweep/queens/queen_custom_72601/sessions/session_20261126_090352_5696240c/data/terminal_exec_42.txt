@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 70454,
+  "runtime_ms": 712,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 所有 Go 包（含嵌套）===\nagentloop                                69\nagents                                   7\narghelp                                  3\nastgrep                                  10\natomicfs                                 1\nattachments                              1\nchannels                                 8\ncharts                                   5\nclaudecode                               8\ncli                                      67\ncolony                                   52\ncredentials                              34\nenvcontract                              1\neventbus                                 9\nglobaldb                                 3\nhiveclock                                1\nhiveconf                                 3\nhivehome                                 1\nhost                                     3\nllm                                      27\nllmjudge                                 1\nlogging                                  1\nlongmemeval                              9\nlsp                                      18\nmaintenance                              8\nmcpregistry                              11\nmcpregistry/nativecli                    11\nmemory                                   12\norchestrator                             3\npipeline                                 15\nplatform                                 1\nplaybook                                 7\npyenv                                    1\nquality                                  1\nqueen                                    4\nqueenmail                                8\nratelimit                                2\nresources                                4\nruntimehealth                            1\nruntimelogs                              3\nschemas                                  8\nsenders                                  14\nsentinel                                 13\nserver                                   142\nserver/uiembed                           3\nsession                                  3\nsessionreport                            1\nskills                                   21\nsoul                                     7\nstorage                                  8\nstreamtoken                              3\ntasks                                    14\ntoolgolden                               2\ntools                                    21\ntools/builtin                            33\ntools/integrationkit                     11\ntools/integrations                       68\ntools/integrations/ai                    9\ntools/integrations/cloudflare            21\ntools/integrations/collab                19\ntools/integrations/commerce              9\ntools/integrations/crm                   21\ntools/integrations/data                  21\ntools/integrations/devops                8\ntools/integrations/enrichment            9\ntools/integrations/excel                 9\ntools/integrations/gworkspace            13\ntools/integrations/infra                 10\ntools/integrations/pdf                   15\ntools/integrations/schedchat             9\ntools/integrations/social                9\ntools/integrations/webintel              7\ntracker                                  7\ntriggers                                 3\nversion                                  1\nvisionfallback                           1\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

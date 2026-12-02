@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 70379,
+  "runtime_ms": 19,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== PY orchestrator files ===\n      39 core/framework/orchestrator/__init__.py\n      81 core/framework/orchestrator/checkpoint_config.py\n     350 core/framework/orchestrator/context.py\n     201 core/framework/orchestrator/conversation_judge.py\n     564 core/framework/orchestrator/edge.py\n      23 core/framework/orchestrator/files.py\n     189 core/framework/orchestrator/goal.py\n     812 core/framework/orchestrator/node_worker.py\n     675 core/framework/orchestrator/node.py\n    1740 core/framework/orchestrator/orchestrator.py\n     473 core/framework/orchestrator/prompting.py\n     361 core/framework/orchestrator/safe_eval.py\n     243 core/framework/orchestrator/validator.py\n    5751 total\n\n=== GO orchestrator pkg ===\n     247 go_hive/go-hive/internal/orchestrator/buffer.go\n     452 go_hive/go-hive/internal/orchestrator/hallucination_test.go\n     579 go_hive/go-hive/internal/orchestrator/safe_eval_test.go\n    2734 go_hive/go-hive/internal/orchestrator/safe_eval.go\n     429 go_hive/go-hive/internal/orchestrator/validator.go\n    4441 total\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

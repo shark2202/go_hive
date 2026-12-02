@@ -1,0 +1,22 @@
+{
+  "columns": [
+    "units",
+    "no_verdict",
+    "no_notes",
+    "no_evidence",
+    "no_counterpart"
+  ],
+  "kind": "rows",
+  "rowcount": 1,
+  "rows": [
+    [
+      162,
+      0,
+      2,
+      86,
+      86
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23566,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== set_trigger 的参数 schema 与执行体 ===\n\tQueenReplyToWorkerToolName = \"reply_to_worker\"\n\t// QueenStopWorkerToolName halts all colony work and pauses timers.\n\tQueenStopWorkerToolName = \"stop_worker\"\n\t// QueenUpdateWorkerProfileToolName inserts/updates one worker profile.\n\tQueenUpdateWorkerProfileToolName = \"update_worker_profile\"\n\t// QueenListBrowserProfilesToolName lists connected browser profiles.\n\tQueenListBrowserProfilesToolName = \"list_browser_profiles\"\n\t// QueenSetTriggerToolName activates (or creates) a trigger.\n\tQueenSetTriggerToolName = \"set_trigger\"\n\t// QueenListTriggersToolName lists the session's triggers.\n\tQueenListTriggersToolName = \"list_triggers\"\n\t// QueenRemoveTriggerToolName deactivates an active trigger.\n\tQueenRemoveTriggerToolName = \"remove_trigger\"\n)\n\n// Upstream's stop grace window: kept well under the tool-call budget so the\n// tool always returns cleanly instead of timing out and being retried.\n//\n// Parity: framework/tools/queen_lifecycle_tools.py::_DEFAULT_STOP_GRACE_SEC\nconst (\n\tdefaultStopGraceSeconds = 12.0\n--- 找 schema 定义 ---\n47:\t// QueenSetTriggerToolName activates (or creates) a trigger.\n48:\tQueenSetTriggerToolName = \"set_trigger\"\n95:\t\tQueenSetTriggerToolName,\n135:\tcase QueenSetTriggerToolName:\n281:\t\t\tName: QueenSetTriggerToolName,\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

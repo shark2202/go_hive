@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "审计 go_hive 的技能与记忆模块（U10）是否与 Python hive 语义等价",
+    "created_at": 1795510820.34068,
+    "schema_version": 1
+  },
+  "highwatermark": 6,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "Map Python skills/memory public surface",
+      "description": "grep 公开面: core/framework/skills, memory",
+      "active_form": null,
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510820.34068,
+      "updated_at": 1795510820.34068
+    },
+    {
+      "id": 2,
+      "subject": "Map Go public surface",
+      "description": "grep 公开面: internal/skills, memory, longmemeval",
+      "active_form": null,
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510820.34068,
+      "updated_at": 1795510820.34068
+    },
+    {
+      "id": 3,
+      "subject": "Diff scope/review flow",
+      "description": "对比 queen/colony/global 作用域审核流、frontmatter 解析",
+      "active_form": null,
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510820.34068,
+      "updated_at": 1795510820.34068
+    },
+    {
+      "id": 4,
+      "subject": "Diff memory write/retrieval",
+      "description": "对比记忆写入、检索排序",
+      "active_form": null,
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510820.34068,
+      "updated_at": 1795510820.34068
+    },
+    {
+      "id": 5,
+      "subject": "Dead code verdict",
+      "description": "grep import 判定生产调用方",
+      "active_form": null,
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510820.34068,
+      "updated_at": 1795510820.34068
+    },
+    {
+      "id": 6,
+      "subject": "Write tracker + report",
+      "description": "tracker_upsert + report_to_parent",
+      "active_form": null,
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510820.34068,
+      "updated_at": 1795510820.34068
+    }
+  ]
+}

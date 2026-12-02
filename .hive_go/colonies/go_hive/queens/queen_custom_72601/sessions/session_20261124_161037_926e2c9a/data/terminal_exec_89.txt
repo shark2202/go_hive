@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 66454,
+  "runtime_ms": 442,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== LazyModelDefs ===\n./internal/tools/integrations/browser_tools.go:25:// the search_tools lazy layer (sessionToolCatalogue.LazyModelDefs), loadable on\n./internal/cli/tool_surface_flat.go:352:// LazyModelDefs returns the definitions the lazy layer can load on demand\n./internal/cli/tool_surface_flat.go:358:func (c *sessionToolCatalogue) LazyModelDefs() []llm.ToolDef {\n./internal/cli/tool_surface_flat.go:407:\treturn c.EagerModelDefNames(), c.LazyModelDefs()\n./internal/cli/session_tools_code_intel.go:12:// directory tools in the existing lazy tier (LazyModelDefs -> search_tools), so\n\n=== 默认面里有没有 ast_grep ===\ninternal/cli/session_tools_code_intel_test.go:39:// TestSessionCatalogueAstGrepLazyTier pins ast_grep as a post-1.0 lazy-tier\ninternal/cli/session_tools_code_intel_test.go:45:// ast_grep catalogue entry or lazy-tier surface to mirror.\ninternal/cli/session_tools_code_intel_test.go:59:\t\tt.Fatal(\"ast_grep definition missing from the session catalogue\")\ninternal/cli/session_tools_code_intel_test.go:62:\t\tt.Fatalf(\"ast_grep catalogue definition drifted from the adapter:\\n got %#v\\nwant %#v\", def, want)\ninternal/cli/session_tools_code_intel_test.go:65:\t\tt.Fatal(\"ast_grep was misclassified as a grouped integration module\")\ninternal/cli/session_tools_code_intel_test.go:69:\t// ast_grep is opt-in and must not be advertised there.\ninternal/cli/session_tools_code_intel_test.go:73:\t\tt.Fatal(\"ast_grep leaked into the frozen 39-tool default surface\")\ninternal/cli/session_tools_code_intel_test.go:78:\t\tt.Fatalf(\"ast_grep missing from the lazy layer: %v\", lazy)\ninternal/cli/session_tools_code_intel_test.go:86:\t\tt.Fatalf(\"ast_grep execute: %v\", err)\ninternal/cli/session_tools_code_intel_test.go:89:\t\tt.Fatalf(\"ast_grep execute reported a tool error: %s\", content)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

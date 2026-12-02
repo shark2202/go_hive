@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 81635,
+  "runtime_ms": 6,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "1:# 实际差异报告（go_hive ↔ Hive 参考）\n22:## 0. 一页总表\n49:## 1. API / WS\n54:## 2. 工具 / Skill / MCP\n60:## 3. env / configuration.json\n65:## 4. CLI / 磁盘 / 迁移\n71:## 5. 语义与特性（本轮变化）\n83:## 6. 证据与质量\n89:## 7. 登记差异（有意保留，带复查条件，2026-11-24）\n100:### 7.1 本轮闭环（A5/A17/A18/A20 残余）\n107:### 7.2 A39 前端语义差（Go 侧改进，Python 不回流）\n122:### 7.3 D-1 / D-2 / S-2 闭环（2026-11-25）\n128:### 7.4 MCP 边角项（2026-11-25，第二轮复核）\n=== 行数 ===\n     140 alignment-differences.md\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

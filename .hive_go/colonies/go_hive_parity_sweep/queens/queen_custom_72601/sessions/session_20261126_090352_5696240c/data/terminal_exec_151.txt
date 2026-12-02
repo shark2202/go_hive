@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 91223,
+  "runtime_ms": 13,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "unit_id,side,pkg,rel\npy:agent_loop,py,agent_loop,core/framework/agent_loop\npy:agents,py,agents,core/framework/agents\npy:credentials,py,credentials,core/framework/credentials\npy:debugger,py,debugger,core/framework/debugger\npy:global_db,py,global_db,core/framework/global_db\npy:host,py,host,core/framework/host\npy:llm,py,llm,core/framework/llm\npy:loader,py,loader,core/framework/loader\npy:maintenance,py,maintenance,core/framework/maintenance\npy:observability,py,observability,core/framework/observability\npy:orchestrator,py,orchestrator,core/framework/orchestrator\npy:pipeline,py,pipeline,core/framework/pipeline\npy:runtime,py,runtime,core/framework/runtime\npy:schemas,py,schemas,core/framework/schemas\npy:sentinel,py,sentinel,core/framework/sentinel\npy:server,py,server,core/framework/server\npy:skills,py,skills,core/framework/skills\npy:storage,py,storage,core/framework/storage\npy:tasks,py,tasks,core/framework/tasks\npy:testing,py,testing,core/framework/testing\npy:tools,py,tools,core/framework/tools\npy:tracker,py,tracker,core/framework/tracker\npy:trackerdb,py,trackerdb,core/framework/trackerdb\npy:utils,py,utils,core/framework/utils\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

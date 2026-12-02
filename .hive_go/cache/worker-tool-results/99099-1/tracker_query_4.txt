@@ -1,0 +1,14 @@
+{
+  "columns": [
+    "sql"
+  ],
+  "kind": "rows",
+  "rowcount": 1,
+  "rows": [
+    [
+      "CREATE TABLE go_only_packages(\n  pkg TEXT PRIMARY KEY,\n  go_loc INTEGER,\n  py_equiv TEXT,\n  py_evidence TEXT,\n  go_callers TEXT,\n  verdict TEXT,\n  rationale TEXT,\n  done_at TEXT\n)"
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

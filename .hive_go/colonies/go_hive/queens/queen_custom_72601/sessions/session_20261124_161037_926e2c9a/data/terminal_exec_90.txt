@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 66502,
+  "runtime_ms": 3,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "// TestSessionCatalogueAstGrepLazyTier pins ast_grep as a post-1.0 lazy-tier\n// tool: its adapter definition is in the catalogue, the frozen 39-name default\n// surface is unchanged, search_tools can load it from the deferred layer, and\n// catalogue.Execute runs the adapter end-to-end.\n//\n// Parity-exempt: Go-only session-catalogue adapter test; upstream has no\n// ast_grep catalogue entry or lazy-tier surface to mirror.\nfunc TestSessionCatalogueAstGrepLazyTier(t *testing.T) {\n\tt.Setenv(ToolSurfaceEnvVar, \"\")\n\tcatalogue := queenFlatCatalogue(t)\n\tdefer func() { _ = catalogue.Close() }()\n\n\troot := catalogue.root\n\tif err := os.WriteFile(filepath.Join(root, \"main.go\"),\n\t\t[]byte(\"package main\\n\\nfunc main() {\\n\\tprintln(\\\"hi\\\")\\n}\\n\"), 0o644); err != nil {\n\t\tt.Fatalf(\"write fixture: %v\", err)\n\t}\n\n\tdef, ok := codeIntelDef(t, catalogue, builtin.ToolAstGrep)\n\tif !ok {\n\t\tt.Fatal(\"ast_grep definition missing from the session catalogue\")\n\t}\n\tif want := builtin.AstGrepToolDef(); !reflect.DeepEqual(def, want) {\n\t\tt.Fatalf(\"ast_grep catalogue definition drifted from the adapter:\\n got %#v\\nwant %#v\", def, want)\n\t}\n\tif flatSurfaceGroupedModule(def) {\n\t\tt.Fatal(\"ast_grep was misclassified as a grouped integration module\")\n\t}\n\n\t// The frozen default surface stays at 39 (+ colony-phase-only extension):\n\t// ast_grep is opt-in and must not be advertised there.\n\tif names := defNames(catalogue.ModelDefs()); len(names) != 39+len(flatSurfaceColonyPhaseOnly) {\n\t\tt.Fatalf(\"default flat surface has %d tools, want %d\", len(names), 39+len(flatSurfaceColonyPhaseOnly))\n\t} else if flatContainsName(names, builtin.ToolAstGrep) {\n\t\tt.Fatal(\"ast_grep leaked into the frozen 39-tool default surface\")\n\t}\n\n\t// The lazy tier is the opt-in path: search_tools can load it on demand.\n\tif lazy := defNames(catalogue.LazyModelDefs()); !flatContainsName(lazy, builtin.ToolAstGrep) {\n\t\tt.Fatalf(\"ast_grep missing from the lazy layer: %v\", lazy)\n\t}\n\n\tcontent, isError, err := catalogue.Execute(context.Background(), builtin.ToolAstGrep, map[string]any{\n\t\t\"pat\":  \"println($A)\",\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

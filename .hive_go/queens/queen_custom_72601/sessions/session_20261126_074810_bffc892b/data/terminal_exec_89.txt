@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 74596,
+  "runtime_ms": 711,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 3) mcp CLI 子命令 ===\ninternal/cli/cli.go:342:\troot.Subcommands = append(root.Subcommands, r.queenMailMCPCommands()...)\ninternal/cli/cli.go:351:\t\tDest:        \"mcp\",\ninternal/cli/queen_mail_mcp.go:15:// queenMailMCPCommands is the hidden plumbing command; it is not part of a\ninternal/cli/queen_mail_mcp.go:17:func (r *Runner) queenMailMCPCommands() []*commandSpec {\ninternal/cli/mcp_config.go:10://  2. an \"mcp\" block in <HIVE_HOME>/configuration.json, which lets an operator\ninternal/cli/mcp_config.go:38:// mcpFileSettings is the parsed \"mcp\" block of configuration.json. Namespace\ninternal/cli/mcp_config.go:48:// readMCPFileSettings reads the optional \"mcp\" block. A missing file, a missing\ninternal/cli/mcp_config.go:69:\tblock, ok := root[\"mcp\"]\n--- \n=== 4) preload 校验 ===\ninternal/tools/mcp_bootstrap.go\ninternal/host/seams.go\ninternal/colony/queen_tools.go\ninternal/colony/runtime.go\ninternal/colony/runtime_worker_lifecycle.go\n--- \n=== 5) MCP 包清单 ===\ncli_render.go\ncli_test.go\ncli_usage.go\ncli.go\nerrors.go\nhealth_test.go\nhealth.go\nhelp_test.go\nhelp.go\nhelpers_test.go\nmcp2cli_backend_test.go\nmcp2cli_test.go\nmcp2cli.go\nnativecli\nregistry_test.go\nregistry.go\nresolve_test.go\nresolve.go\nshell_join_security_test.go\nusage_shape_test.go\nvalues.go\nversion_test.go\nversion.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

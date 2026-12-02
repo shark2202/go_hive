@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 47165,
+  "runtime_ms": 143,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{'ifanr': 20, 'ithome': 40, 'infoq': 28, 'simon': 0, 'techcrunch': 38} total 126\n=== dry run ===\n{\n \"count\": 0,\n \"keeps\": 0,\n \"items\": []\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

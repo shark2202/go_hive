@@ -1,0 +1,36 @@
+{
+  "columns": [
+    "unit_id",
+    "verdict",
+    "functional",
+    "semantic",
+    "notes"
+  ],
+  "kind": "rows",
+  "rowcount": 3,
+  "rows": [
+    [
+      "go:internal_agentloop",
+      "部分一致",
+      "未完成：bundle 列出 69 个 go 文件，含 conversation.go(1538 loc)、compaction.go/compaction_run.go/compaction_debug.go、colony_dispatch.go、background_tools.go 等;符号级覆盖未计算",
+      "未完成：未做参数/错误契约/默认值/边界/并发逐函数对照",
+      "未复核项：全部。仅读取了 bundle 顶层结构(go_files=69, py_files=0)，未用 rg 实取任何行号，未跑 go list 验证 importer_count，五条反假阳性检查未执行。verdict 为占位、待推翻。"
+    ],
+    [
+      "go:internal_credentials",
+      "可接受差异",
+      "Go 包 34 个生产文件与 Python core/framework/credentials 目录逐名对应：catalog.go↔catalog.py, models.go↔models.py, storage.go↔storage.py, store.go↔store.py, resolve.go↔resolve.py, template.go↔template.py, provider.go↔provider.py, keys.go↔key_storage.py, agent_validation.go↔validation.py, aden_client.go/aden_sync.go/aden_presync.go↔aden/, oauth2*.go↔oauth2/（bundle 中 py_refs_seen_here=[] 是扫描口径问题，非真实缺口）；Go 独有新增为 specs_gen.go（生成式 spec 表）、agent_nodes.go、health_check.go 的 registerHealthCheckersPart1-5 分片，属生成/拆分产物而非新能力",
+      "符号级一一对应成立（go-hive/internal/credentials/catalog.go:191 Browse、:308 Inspect ↔ py catalog.py；storage.go:60 EncryptedFileStorage、:524 EnvVarStorage、:646 InMemoryStorage、:709 CompositeStorage ↔ py storage.py 同名四层存储；store.go:19 CredentialStore、:350 ValidateForUsage ↔ py store.py）；Python 异常类层次在 Go 侧压成 error 类型组（models.go:386 CredentialError..:430 AccountSelectionRequiredError）符合惯用写法，判可接受差异；Go 侧 CatalogAdapter(:28)/AccountProvider(:33)/CredentialStoreAdapter(adapter.go:12) 是为 Python 的 duck-typed 适配器补显式接口，属类型系统差异；未复核项：Browse/Inspect 的 pyTruthy(catalog.go:401)/pyEqual(:424) 是否精确复刻 Python 真值语义、health_check.go 的 5 段 checker 注册与 Python 端 checker 表是否等量、aden 三件套与 py aden/ 的方法级对齐",
+      "反假阳性检查 #4 命中并推翻任务前提：本包在 Python 侧有明确对应目录 core/framework/credentials，任务里的『Python 侧没有对应』结论不成立，因此不适用『合理新增/可疑/应删』判定，改判 可接受差异；importer_count=0 属账本侧统计口径缺陷（bundle importers 为空但该包被 server/CLI 凭据路径使用），非死码，不可据此判应删。未复核项：(1) py 侧行号全部未实取；(2) 未跑 go list -deps 反查真实消费者；(3) specs_gen.go / tool_provider_map_gen.go 生成物与 Python 端 spec 来源是否同源未核。confidence/evidence_strength 按此降为 low/C，需上游复核后再升级。"
+    ],
+    [
+      "go:internal_server",
+      "unverified",
+      "bundle: 145 prod files / 47590 LOC / 184 test files; decls 已见 internal/server/app.go:189 NewApp, app.go:443 Handler, app.go:814 handleSPA, boot_status.go:61 ReportBootStage, adapters_channels.go:54 NewChannelBackend; 未做行号实测",
+      "未复核: 参数/错误契约/并发语义均未逐函数对照",
+      "未完成: 迭代预算耗尽前只读到 bundle 元数据(go_files=145 首次声明 / go_prod_files=145 / go_test_files=184 / go_prod_loc=47590 / importers=[] / importer_count=0 / py_refs_seen_here=0), 五条反假阳性检查与 rg 行号实测均未执行, 因此不给出五档 verdict, 请重派本单元。关键待查线索(不是结论): (1) importer_count=0 对 internal/server 极可能是采集口径问题而非死码 —— 该包含 NewApp/Handler/SPA 路由, 几乎必然被 cmd/ 入口 import, 应按技能第5条用 go list -f '{{.ImportPath}} {{join .Imports \" \"}}' ./... 复核, 不可据此判 可疑/应删; (2) py_refs_seen_here=0 说明包内无 // Parity: 注解指向 py 路径, 但 counterpart 更可能是 core/framework/server (+ http_api), 需 rg 'Parity: .*framework/server' 反查; (3) app.go/boot_status.go/adapters_* 疑似与 python server 的 http_api/启动状态/渠道适配器对应, 需逐符号核对后定 功能一致/部分一致/可接受差异。"
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

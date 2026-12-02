@@ -1,0 +1,9 @@
+{
+  "attached": [],
+  "errors": [
+    {
+      "error": "file not found",
+      "path": "[\"/Users/mac/hive/go_hive/.hive_go/queens/queen_custom_72601/sessions/session_20261127_002048_2f2faf2a/diagrams/02_lifecycle.png\"]"
+    }
+  ]
+}

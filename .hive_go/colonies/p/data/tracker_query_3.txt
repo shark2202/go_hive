@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "name",
+    "type"
+  ],
+  "kind": "rows",
+  "rowcount": 3,
+  "rows": [
+    [
+      "_tracker_registry",
+      "table"
+    ],
+    [
+      "_tracker_meta",
+      "table"
+    ],
+    [
+      "_tracker_changes",
+      "table"
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

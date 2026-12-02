@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 71778,
+  "runtime_ms": 1022,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== RecentLogs 的消费者（Python 侧）===\ncore/framework/server/tests/test_runtime_logs.py:10:from framework.observability.logging import recent_logs\ncore/framework/server/tests/test_runtime_logs.py:20:    root.addHandler(recent_logs)\ncore/framework/server/tests/test_runtime_logs.py:25:    root.removeHandler(recent_logs)\ncore/framework/server/tests/test_runtime_logs.py:31:    entries = recent_logs.since(0)\ncore/framework/server/tests/test_runtime_logs.py:45:        first = await (await client.get(f\"/api/runtime-logs?after={after}&boot={recent_logs.boot}\")).json()\ncore/framework/server/tests/test_runtime_logs.py:47:        again = await (await client.get(f\"/api/runtime-logs?after={last}&boot={recent_logs.boot}\")).json()\ncore/framework/server/tests/test_runtime_logs.py:55:    assert again == {\"boot\": recent_logs.boot, \"entries\": []}\ncore/framework/server/tests/test_runtime_logs.py:63:        buffer = recent_logs.since(0)\ncore/framework/server/tests/test_runtime_logs.py:65:    assert body[\"boot\"] == recent_logs.boot\ncore/framework/server/tests/test_runtime_logs.py:74:        await client.get(f\"/api/runtime-logs?after={after}&boot={recent_logs.boot}\")\n\n=== trace context 的消费者 ===\ncore/framework/host/stream_runtime.py:15:from framework.observability import set_trace_context\ncore/framework/host/stream_runtime.py:120:        set_trace_context(\ncore/framework/tracker/runtime_logger.py:29:from framework.observability import get_trace_context\ncore/framework/tracker/runtime_logger.py:124:        ctx = get_trace_context()\ncore/framework/tracker/runtime_logger.py:205:        ctx = get_trace_context()\ncore/framework/tracker/runtime_logger.py:296:            ctx = get_trace_context()\ncore/framework/tracker/runtime_log_schemas.py:57:    trace_id: str = \"\"  # OTel trace id (e.g. from set_trace_context)\ncore/framework/tracker/decision_tracker.py:16:from framework.observability import set_trace_context\ncore/framework/tracker/decision_tracker.py:96:        set_trace_context(\ncore/framework/observability/__init__.py:14:    get_trace_context,\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

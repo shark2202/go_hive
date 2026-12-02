@@ -1,0 +1,1 @@
+{"content":"[2026-11-26 14:04 CST] \"审计范围怎么处理？已建的 106 单元只覆盖 core/framework（62%），tools/src 下的 aden_tools + gcu 共 89k 行漏掉。\"=\"全量扩范围重跑：106 单元 → 约 200 单元，一次做全\"\n\"剩下的 core/framework 大包（server 34k、agent_loop 17k、host 13k 等）你希望做到什么深度？\"=\"每包给出五档判定 + 关键 file:line 证据（同已完成的部分）\"","is_client_input":true,"role":"user","seq":732}

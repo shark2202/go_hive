@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #6 updated. Fields changed: status. Still in progress: #5.",
+  "session_id": "worker_4",
+  "success": true,
+  "task": {
+    "active_form": "判定 internal/ratelimit",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795608558.922061,
+    "description": "",
+    "id": 6,
+    "metadata": {},
+    "owner": "worker_4",
+    "status": "completed",
+    "subject": "判定 internal/ratelimit 并落库",
+    "updated_at": 1795608655.272949
+  },
+  "task_id": 6
+}

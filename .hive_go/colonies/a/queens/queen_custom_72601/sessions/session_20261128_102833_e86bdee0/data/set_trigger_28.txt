@@ -1,0 +1,8 @@
+{
+  "status": "activated",
+  "trigger_config": {
+    "cron": "*/10 * * * *"
+  },
+  "trigger_id": "ai_agent_news_watch",
+  "trigger_type": "timer"
+}

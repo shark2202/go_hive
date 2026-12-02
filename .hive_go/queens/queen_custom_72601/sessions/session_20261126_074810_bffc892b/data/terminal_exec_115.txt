@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 21820,
+  "runtime_ms": 38,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== internal/quality ===\ndoc.go\ngenerated_test.go\nimports_test.go\nlane_prefix_test.go\nlane_prefix_waiver.json\npackage_doc_test.go\npackage_doc_waiver.json\nsize_test.go\nstaticcheck_baseline.json\n==> internal/quality/doc.go <==\n// Package quality holds the repository's static quality gates.\n//\n// The gates run as ordinary `go test` cases, so they need no network, no\n\n==> internal/quality/generated_test.go <==\n\n=== internal/envcontract ===\ncontract_report_test.go\ndoc.go\nsupport_ledger_test.go\n==> internal/envcontract/contract_report_test.go <==\npackage envcontract\n\nimport (\n\n==> internal/envcontract/doc.go <==\n\n=== internal/toolgolden ===\ncanonical_test.go\ncanonical.go\ngolden.go\n==> internal/toolgolden/canonical_test.go <==\npackage toolgolden\n\nimport (\n\n==> internal/toolgolden/canonical.go <==\n\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 98638,
+  "runtime_ms": 222,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "0000000000.json\n0000000001.json\n0000000002.json\n0000000003.json\n0000000004.json\n== 0000000000.json user\n验证沙箱读取。执行：cat /Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/sweep/briefs/py__tasks.md | head -20\n\n然后报告：文件是否可读、前 5 行内容。不要做别的。\n== 0000000001.json assistant\nI'll read the file directly.\n== 0000000002.json tool\n{\"exit_code\":0,\"stdout\":\"## tasks (Python 侧: 20 文件 / 5672 行)\\nGo 对应。parity 链接 170 条。\\n\\n### 已声明的符号级对应: 共 170 条, 前 45\\n  models.py::TaskStatus  ->  internal/tasks/models.go:3\\n  models.py::(file-level)  ->  internal/agentloop/reminders.go:97\\n  register.py::(file-level)  ->  internal/tasks/register.go:3\\n  register.py::register_task_tools  ->  internal/colony/colony_selfhost_test.go:199\\n  register\n== 0000000003.json assistant\n\n== 0000000004.json tool\nReport delivered to the overseer.\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

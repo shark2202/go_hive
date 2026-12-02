@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 73969,
+  "runtime_ms": 774,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Go 服务端 timer 相关路由 ===\n--- 空 = 无此路由 ---\n\n=== 全仓 timersPaused / TimersPaused ===\ninternal/server/queen_lifecycle_workers.go:177:\ttimersPaused := b.pauseTriggerTimers()\ninternal/server/queen_lifecycle_workers.go:193:\t\t\"timers_paused\":     timersPaused,\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

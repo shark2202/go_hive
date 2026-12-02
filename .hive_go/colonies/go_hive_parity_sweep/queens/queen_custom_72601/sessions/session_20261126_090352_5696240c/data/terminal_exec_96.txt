@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 75250,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python start_watching 干什么 ===\n    async def start_watching(self) -> None:\n        \"\"\"Start a background task watching skill directories for changes.\n\n        Triggers a reload when any ``SKILL.md`` changes or an override\n        JSON file is modified. The next node iteration picks up the new\n        prompt via the ``dynamic_prompt_provider`` / per-worker\n        ``dynamic_skills_catalog_provider``.\n\n        Silently no-ops when ``watchfiles`` is not installed or there\n        are no paths to watch.\n        \"\"\"\n\n        try:\n            import watchfiles  # noqa: F401 -- optional dep check\n        except ImportError:\n            logger.debug(\"watchfiles not installed; skill hot-reload disabled\")\n            return\n\n        if not self._watched_dirs and not self._watched_files:\n            logger.debug(\"No skill directories to watch; hot-reload skipped\")\n            return\n\n        if self._watcher_task is not None:\n            return  # already watching\n\n        self._watcher_task = asyncio.create_task(\n            self._watch_loop(),\n            name=\"skills-hot-reload\",\n        )\n        logger.info(\n            \"Skill hot-reload enabled (watching %d dirs, %d override files)\",\n            len(self._watched_dirs),\n            len(self._watched_files),\n        )\n\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

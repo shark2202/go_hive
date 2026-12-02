@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #4 updated. Fields changed: status. Next pending: #5 — \"汇总 Go 独有包的合理性判定\". Mark it in_progress before starting.",
+  "session_id": "session_20261126_074810_bffc892b",
+  "success": true,
+  "task": {
+    "active_form": "逐包做语义一致性对照",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795650780.920322,
+    "description": "在功能对齐基础上查语义：参数与返回形状、错误类型、默认值、边界条件、并发语义",
+    "id": 4,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "逐包做语义一致性对照（签名/行为/错误契约）",
+    "updated_at": 1795651165.371843
+  },
+  "task_id": 4
+}

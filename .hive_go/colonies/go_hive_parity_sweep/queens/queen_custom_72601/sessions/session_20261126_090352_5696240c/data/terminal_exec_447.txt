@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 78069,
+  "runtime_ms": 85,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 迁移实现文件 ===\ninternal/session/:\ncold_test.go\ncold.go\nfork_test.go\nfork.go\nreliability_test.go\nsession_test.go\nsession.go\n\ninternal/storage/:\ncheckpoint_store.go\nconcurrent_test.go\nconcurrent.go\nconversation_store.go\nconversation_test.go\nmigrate_colony_sessions.go\nmigrate_v2.go\nmigrate_v3.go\npath_traversal_test.go\npermissions_test.go\nreliability_test.go\nsession_store.go\nsession_summary_test.go\nsession_summary.go\n--- migration 相关文件全仓 ---\n./internal/colony/testdata/playbook-migration\n./internal/server/tools_ga_migration.go\n./internal/server/storage_startup.go\n./internal/cli/tools_ga_migration.go\n./internal/cli/storage_startup.go\n./internal/storage/migrate_colony_sessions.go\n./internal/storage/migrate_v2.go\n./internal/storage/migrate_v3.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

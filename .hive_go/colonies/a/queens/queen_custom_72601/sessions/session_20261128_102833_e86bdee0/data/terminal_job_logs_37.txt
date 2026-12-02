@@ -1,0 +1,11 @@
+{
+  "data": "patched curl fallback\nsyntax ok\n2026-11-28T02:34:05+00:00 fetched=1720 new=0 errors=0 ledger=77\n",
+  "eof": true,
+  "exit_code": 0,
+  "next_offset": 96,
+  "offset": 0,
+  "runtime_ms": 38390,
+  "status": "exited",
+  "timed_out": false,
+  "truncated_bytes_dropped": 0
+}

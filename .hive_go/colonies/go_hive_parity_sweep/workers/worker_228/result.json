@@ -1,0 +1,18 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "low",
+    "evidence_strength": "C",
+    "top_gap": "Python 生产 counterpart 未定位(core/framework 下无 tools/integrations), 且 Go 侧全部 Parity 注解仅存在于 _test.go, 生产文件的符号级映射完全未声明, 无法判定是否存在真实功能缺口",
+    "unit_id": "go:internal_tools_integrations_collab",
+    "verdict": "部分一致"
+  },
+  "duration_seconds": 19.880848083,
+  "error": null,
+  "status": "partial",
+  "summary": "Scope owned: unit go:internal_tools_integrations_collab (Go pkg internal/tools/integrations/collab), read-only parity audit per go-py-package-parity skill. Confirmed the unit is NOT Go-only: the brief lists 5 Python counterparts, and a single grep of the package shows all 5 are Python test files (tools/tests/tools/test_{asana,confluence,jira,linear,notion}_tool.py) with every // Parity: annotation living in *_test.go on the Go side (jira_test.go:19, confluence_test.go:18, asana_test.go:14, linear_test.go:55, notion_test.go:233 and ~75 more); zero Parity annotations exist in the 19 production .go files, so alignment is declared at test level only. Also verified the package is not a test-gate package: it has 1 production importer (internal/tools/integrations) per the brief. I wrote the row as verdict 部分一致 / confidence low / evidence_strength C. Iteration budget ran out before I could locate the Python production counterpart (no tools/integrations dir under core/framework — that ls returned empty, which is itself suspicious and possibly a wrong path assumption), batch-verify 3-5 gap-candidate symbols with rg, or run the tidying/rename false-positive checks, so I deliberately kept the confidence low and listed those as 未复核 rather than guessing.",
+  "tokens_used": 73384,
+  "tool_calls_used": 7,
+  "worker_id": "worker_228"
+}

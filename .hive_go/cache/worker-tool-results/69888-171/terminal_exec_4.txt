@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 43501,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/session/reliability_test.go:56:\t\tif err := conv.AddPart(seq, map[string]any{\"seq\": seq, \"role\": \"user\", \"content\": fmt.Sprintf(\"m%d\", seq)}); err != nil {\ninternal/session/reliability_test.go:108:func TestConcurrentAddPartOnSharedDirectory(t *testing.T) {\ninternal/session/reliability_test.go:142:\t\t\t\tif err := conv.AddPart(seq, map[string]any{\"seq\": seq, \"role\": \"user\", \"content\": \"x\"}); err != nil {\ninternal/session/reliability_test.go:166:// AddPart instead of looking like a successful write.\ninternal/session/reliability_test.go:167:func TestAddPartReadOnlyDirectoryReportsError(t *testing.T) {\ninternal/session/reliability_test.go:187:\tif err := conv.AddPart(0, map[string]any{\"seq\": 0, \"role\": \"user\"}); err == nil {\ninternal/session/reliability_test.go:188:\t\tt.Fatal(\"AddPart returned nil for a read-only parts directory\")\ninternal/session/session_test.go:152:\t\tif err := conv.AddPart(i, map[string]any{\"role\": \"user\", \"text\": \"hi\", \"seq\": i}); err != nil {\ninternal/session/session_test.go:212:\tif err := conv.DeletePartial(\"call/1\"); err != nil {\ninternal/session/session_test.go:223:func TestCheckpointStore(t *testing.T) {\ninternal/session/session_test.go:225:\tcs := NewCheckpointStore(dir)\ninternal/session/cold.go:15:func ListColdSessions(queensDir string) []map[string]any {\ninternal/session/cold.go:20:func ListColonySessions(queensRoot string) []map[string]any {\ninternal/session/cold.go:26:\tfor _, entry := range ListColonySessions(queensRoot) {\ninternal/session/fork.go:23:var notCarried = map[string]bool{\ninternal/session/fork.go:31:func parkedOnUser() map[string]any {\ninternal/session/fork.go:223:\t\tif name == \"conversations\" || name == \"events.jsonl\" || name == \"meta.json\" || notCarried[name] {\ninternal/session/fork.go:290:\tcursor[\"pending_input\"] = parkedOnUser()\ninternal/session/session.go:298:func (c *ConversationStore) AddPart(seq int, data map[string]any) error {\ninternal/session/session.go:419:func (c *ConversationStore) DeletePartial(callID string) error {\ninternal/session/session.go:448:type CheckpointStore struct {\ninternal/session/session.go:452:func NewCheckpointStore(base string) *CheckpointStore { return &CheckpointStore{base: base} }\ninternal/session/session.go:454:func (s *CheckpointStore) Save(cp Checkpoint) error {\ninternal/session/session.go:468:func (s *CheckpointStore) Index() ([]string, error) {\ninternal/session/session.go:480:func (s *CheckpointStore) reindex() error {\ninternal/session/cold_test.go:29:func TestListColonySessionsKeepsColonyForks(t *testing.T) {\ninternal/session/cold_test.go:40:\tresults := ListColonySessions(queensRoot)\ninternal/session/cold_test.go:42:\t\tt.Fatalf(\"ListColonySessions = %v, want the colony_fork entry kept\", results)\ninternal/session/cold_test.go:48:\tif got := ListColonySessions(filepath.Join(t.TempDir(), \"missing\")); len(got) != 0 {\ninternal/session/cold_test.go:82:func TestListColdSessionsIsStrictNewestCreatedFirst(t *testing.T) {\ninternal/session/cold_test.go:94:\tresults := ListColdSessions(queensDir)\ninternal/session/cold_test.go:117:func TestListColdSessionsSpansMultipleQueensInOrder(t *testing.T) {\ninternal/session/cold_test.go:123:\tresults := ListColdSessions(queensDir)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

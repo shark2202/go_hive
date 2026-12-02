@@ -1,0 +1,1 @@
+{"content":"I'll start by reading the brief.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"path\": \"/tmp/parity_scratch/briefs/go__internal_tools_integrations_collab.md\"}","name":"read_file"},"id":"call_00_yt15sz1llmk3yj9kdprxb4np","type":"function"}]}

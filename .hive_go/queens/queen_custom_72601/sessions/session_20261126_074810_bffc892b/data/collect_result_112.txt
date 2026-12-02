@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 1859,
+  "runtime_ms": 15094,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "hivehome         150\nagentloop        64\neventbus         54\natomicfs         45\ncolony           25\nqueen            18\nmemory           17\nsession          15\nsoul             11\npyenv            11\nhiveconf         9\nqueenmail        8\ntriggers         7\nruntimelogs      7\nmcpregistry      6\nglobaldb         6\nversion          4\nratelimit        4\nhiveclock        4\ncli              4\nchannels         4\nplaybook         3\nattachments      3\nvisionfallback   2\nsenders          2\nruntimehealth    2\nresources        2\nplatform         2\nlongmemeval      2\nlogging          2\nllmjudge         2\nclaudecode       2\narghelp          2\nstreamtoken      1\nsessionreport    1\nlsp              1\ncharts           1\nastgrep          1\ntoolgolden       0\nquality          0\norchestrator     0\nenvcontract      0\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

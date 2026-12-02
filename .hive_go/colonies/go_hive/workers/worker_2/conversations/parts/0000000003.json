@@ -1,0 +1,1 @@
+{"content":"","role":"assistant","seq":3,"tool_calls":[{"function":{"arguments":"{\"skill_name\": \"go-only-package-classification\"}","name":"skill_view"},"id":"call_176e7591eeba4198b403196b","type":"function"}]}

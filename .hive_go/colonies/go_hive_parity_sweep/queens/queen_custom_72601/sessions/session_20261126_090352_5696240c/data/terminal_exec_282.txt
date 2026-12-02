@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 83464,
+  "runtime_ms": 12,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Go schemas 全部导出类型 ===\nAgentConfig Checkpoint CheckpointIndex CheckpointSummary Constraint Decision DecisionEvaluation DecisionType EdgeConfig EntryPointConfig ExecutionResult Goal GoalConfig GoalStatus MCPServerRef MetadataConfig NodeConfig Option OrderedMap Outcome Problem Run RunMetrics RunStatus RunSummary SessionMetrics SessionProgress SessionResult SessionState SessionStatus SessionTimestamps SuccessCriterion Timestamp ToolAccessConfig \n总数:       34\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

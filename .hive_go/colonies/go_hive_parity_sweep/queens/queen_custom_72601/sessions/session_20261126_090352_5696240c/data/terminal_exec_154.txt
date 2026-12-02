@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 91976,
+  "runtime_ms": 19,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "unit_id,pkg,rel,files,lines\ngo:internal_server,internal/server,go-hive/internal/server,142,47529\ngo:internal_cli,internal/cli,go-hive/internal/cli,67,17836\ngo:internal_tools_integrations,internal/tools/integrations,go-hive/internal/tools/integrations,68,17589\ngo:internal_agentloop,internal/agentloop,go-hive/internal/agentloop,69,17076\ngo:internal_credentials,internal/credentials,go-hive/internal/credentials,34,12620\ngo:internal_colony,internal/colony,go-hive/internal/colony,52,12217\ngo:internal_llm,internal/llm,go-hive/internal/llm,27,9917\ngo:internal_tools_builtin,internal/tools/builtin,go-hive/internal/tools/builtin,33,8547\ngo:internal_tools,internal/tools,go-hive/internal/tools,21,7908\ngo:internal_tools_integrations_crm,internal/tools/integrations/crm,go-hive/internal/tools/integrations/crm,21,6640\ngo:internal_tools_integrations_data,internal/tools/integrations/data,go-hive/internal/tools/integrations/data,21,6512\ngo:internal_lsp,internal/lsp,go-hive/internal/lsp,18,5637\ngo:internal_memory,internal/memory,go-hive/internal/memory,12,5617\ngo:internal_skills,internal/skills,go-hive/internal/skills,21,5273\ngo:internal_sentinel,internal/sentinel,go-hive/internal/sentinel,13,4847\ngo:internal_mcpregistry,internal/mcpregistry,go-hive/internal/mcpregistry,11,4625\ngo:internal_tools_integrations_collab,internal/tools/integrations/collab,go-hive/internal/tools/integrations/collab,19,4138\ngo:internal_mcpregistry_nativecli,internal/mcpregistry/nativecli,go-hive/internal/mcpregistry/nativecli,11,4005\ngo:internal_tasks,internal/tasks,go-hive/internal/tasks,14,3654\ngo:internal_orchestrator,internal/orchestrator,go-hive/internal/orchestrator,3,3410\ngo:internal_senders,internal/senders,go-hive/internal/senders,14,3309\ngo:internal_tools_integrations_gworkspace,internal/tools/integrations/gworkspace,go-hive/internal/tools/integrations/gworkspace,13,3195\ngo:internal_tools_integrationkit,internal/tools/integrationkit,go-hive/internal/tools/integrationkit,11,3166\ngo:internal_tracker,internal/tracker,go-hive/internal/tracker,7,3166\ngo:internal_soul,internal/soul,go-hive/internal/soul,7,3123\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

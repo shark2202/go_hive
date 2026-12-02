@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 44369,
+  "runtime_ms": 3882,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "    zz_probe2_test.go:29: MODE=(unset) flat=true | list_queens in ModelDefs=false | in alwaysOn=false | queenMailBound=false | ModelDefs=29\n    zz_probe2_test.go:29: MODE=grouped flat=false | list_queens in ModelDefs=false | in alwaysOn=false | queenMailBound=false | ModelDefs=169\nok  \tgithub.com/shark2202/go_hive/go-hive/internal/cli\t0.646s\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

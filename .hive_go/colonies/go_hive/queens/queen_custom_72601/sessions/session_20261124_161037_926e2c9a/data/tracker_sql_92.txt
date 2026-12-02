@@ -1,0 +1,26 @@
+{
+  "columns": [
+    "pkg",
+    "go_loc",
+    "verdict",
+    "done_at"
+  ],
+  "kind": "rows",
+  "rowcount": 2,
+  "rows": [
+    [
+      "astgrep",
+      null,
+      null,
+      null
+    ],
+    [
+      "internal/astgrep",
+      2027,
+      "可疑",
+      "2026-11-25T12:12:27Z"
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

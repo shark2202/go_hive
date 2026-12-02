@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 13619,
+  "runtime_ms": 10,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "801:        self._activity: LoopActivity = LoopActivity.EXECUTING\n999:            activity=self._activity,\n1183:        if self._activity == activity and self._park_reason == park_reason and self._interrupt_cause == interrupt_cause:\n1185:        self._activity = activity\n3644:        return self._activity\n=== park_reason 字段 ===\n798:        self._park_reason: ParkReason | None = None\n998:            park_reason=self._park_reason,\n1021:        reason = self._park_reason\n1183:        if self._activity == activity and self._park_reason == park_reason and self._interrupt_cause == interrupt_cause:\n1903:                        reason=self._park_reason_from_cursor(pending_input_state),\n3761:                Recorded in ``self._park_reason`` for the duration of the\n3855:        self._park_reason = reason\n3867:            self._park_reason = None\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

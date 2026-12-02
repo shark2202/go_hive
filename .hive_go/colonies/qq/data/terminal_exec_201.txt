@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 65908,
+  "runtime_ms": 43,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "        overseer_conv_store = FileConversationStore(self._storage_path / \"conversations\")\n        agent_loop = AgentLoop(\n            event_bus=self._scoped_event_bus,\n            tool_executor=self._tool_executor,\n            conversation_store=overseer_conv_store,\n        )\n\n        _overseer_skills_mgr = self._skills_manager\n        overseer_ctx = AgentContext(\n            runtime=self._make_runtime_adapter(overseer_id),\n            agent_id=overseer_id,\n            agent_spec=queen_spec,\n            input_data={},\n            goal_context=\"\",\n            goal=self._goal,\n            llm=self._llm,\n            available_tools=list(queen_tools or self._tools),\n            accounts_prompt=self._accounts_prompt,\n            skills_catalog_prompt=self.skills_catalog_prompt,\n            protocols_prompt=self.protocols_prompt,\n            skill_dirs=self.skill_dirs,\n            dynamic_skills_catalog_provider=lambda: _overseer_skills_mgr.skills_catalog_prompt,\n            execution_id=overseer_id,\n            stream_id=\"overseer\",\n        )\n\n        overseer = Worker(\n            worker_id=overseer_id,\n            task=\"\",  # no finite task — persistent conversation\n            agent_loop=agent_loop,\n            context=overseer_ctx,\n            event_bus=self._scoped_event_bus,\n            stream_id=self._stream_id,\n            persistent=True,\n            storage_path=self._storage_path,\n        )\n\n        if seed_conversation:\n            await overseer.seed_conversation(seed_conversation)\n\n        self._overseer = overseer\n        await overseer.start_background()\n\n        if initial_prompt:\n            await overseer.inject(initial_prompt)\n\n        logger.info(\n            \"Started overseer %s for colony %s (seeded=%d messages, initial_prompt=%s)\",\n            overseer_id,\n            self._stream_id,\n            len(seed_conversation or []),\n            \"yes\" if initial_prompt else \"no\",\n        )\n        return overseer\n\n    async def trigger(\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

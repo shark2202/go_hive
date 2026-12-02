@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 90459,
+  "runtime_ms": 6,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/workers/worker_10\ntotal 16\ndrwxr-xr-x@  5 mac  staff   160 Nov 26 09:10 .\ndrwxr-xr-x@ 13 mac  staff   416 Nov 26 09:10 ..\ndrwxr-xr-x@  5 mac  staff   160 Nov 26 09:10 conversations\n-rw-r--r--@  1 mac  staff  2093 Nov 26 09:10 meta.json\n-rw-r--r--@  1 mac  staff  2025 Nov 26 09:10 state.json\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

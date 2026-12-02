@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/Users/mac/.hermes/tools/ripgrep-15.2.0-darwin-arm64/rg",
+    "--files",
+    "--no-messages",
+    "--",
+    "/Users/mac/hive/go_hive"
+  ],
+  "count": 0,
+  "expanded_pattern": "**/*py__utils.md*",
+  "paths": [],
+  "stderr": "",
+  "timed_out": false,
+  "truncated": false
+}

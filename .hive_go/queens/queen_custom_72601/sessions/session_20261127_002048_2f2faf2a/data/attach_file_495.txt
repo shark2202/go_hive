@@ -1,0 +1,14 @@
+{
+  "attached": [
+    {
+      "bytes": 214823,
+      "filename": "03_sequence.png",
+      "hive_attachment_url": "hive-attachment://data/attachments/03_sequence (2).png",
+      "kind": "image",
+      "mime": "image/png",
+      "path": "/Users/mac/hive/go_hive/.hive_go/queens/queen_custom_72601/sessions/session_20261127_002048_2f2faf2a/diagrams/03_sequence.png",
+      "resolved": "/Users/mac/hive/go_hive/.hive_go/queens/queen_custom_72601/sessions/session_20261127_002048_2f2faf2a/data/attachments/03_sequence (2).png"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 64257,
+  "runtime_ms": 40,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "01_architecture.html boxes=34 REAL overlaps=0\n02_lifecycle.html boxes=40 REAL overlaps=0\n03_sequence.html boxes=17 REAL overlaps=4\n    ((40.0, 176.0, 1160.0, 124.0), (250.0, 246.0, 250.0, 38.0), 250.0, 38.0)\n    ((40.0, 300.0, 1160.0, 176.0), (700.0, 444.0, 230.0, 38.0), 230.0, 32.0)\n    ((40.0, 476.0, 1160.0, 188.0), (700.0, 444.0, 230.0, 38.0), 230.0, 6.0)\n    ((40.0, 476.0, 1160.0, 188.0), (830.0, 512.0, 300.0, 38.0), 300.0, 38.0)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

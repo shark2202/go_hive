@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 75190,
+  "runtime_ms": 50,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "== internal/longmemeval\n    build_notes <- tests/e2e/longmemeval.py\n    ensure_split <- tests/e2e/longmemeval.py\n    load_question <- tests/e2e/longmemeval.py\n    reference_run <- tests/e2e/longmemeval.py\n    past_session <- tests/e2e/synthetic.py\n    test_longmemeval <- tests/e2e/test_longmemeval.py\n== internal/sentinel\n    build_sentinel_setup_tool <- framework/agent_loop/internals/sentinel_tool.py\n    handle <- framework/agent_loop/internals/sentinel_tool.py\n    SentinelManager <- framework/sentinel/manager.py\n== internal/credentials/health\n    BaseHttpHealthChecker <- tools/src/aden_tools/credentials/health_check.py\n    GoogleSearchHealthChecker <- tools/src/aden_tools/credentials/health_check.py\n    OAuthBearerHealthChecker <- tools/src/aden_tools/credentials/health_check.py\n== internal/server/config\n    LiteLLMProvider <- core/framework/llm/litellm.py\n    caption_tool_image <- framework/agent_loop/internals/vision_fallback.py\n    configured_worker_always_enabled_categories <- framework/agents/queen/queen_tools_defaults.py\n    get_adaptive_tool_budget_enabled <- framework/config.py\n    get_antigravity_client_id <- framework/config.py\n    get_antigravity_client_secret <- framework/config.py\n    get_aux_max_tokens <- framework/config.py\n    get_email_senders_enabled <- framework/config.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

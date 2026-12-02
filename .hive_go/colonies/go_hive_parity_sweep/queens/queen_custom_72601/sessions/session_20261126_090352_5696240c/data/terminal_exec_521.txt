@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 10208,
+  "runtime_ms": 213,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "aden_tools       files=324   loc=71393\nchart_tools      files=5     loc=1060\ngcu              files=37    loc=17617\nmemory_tools     files=10    loc=2676\nterminal_tools   files=24    loc=3905\n\n=== 合计 ===\n   96651\n=== core/framework 对照 ===\n  136369\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

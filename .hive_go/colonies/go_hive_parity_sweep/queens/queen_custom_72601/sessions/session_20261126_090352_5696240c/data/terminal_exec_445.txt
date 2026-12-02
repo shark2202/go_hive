@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 77993,
+  "runtime_ms": 6,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== storagecompat 是测什么 ===\n// Command storagecompat is the Go half of the HIVE_HOME storage-compat /\n// G2 lossless-migration harness. It is a test harness (not a shipped binary):\n// the Python half lives in go_hive/scripts/storage_compat_probes.py and both\n// sides are driven by go_hive/scripts/{storage_compat,g2_home_e2e}_run.sh.\n//\n// Go migration functions are invoked explicitly here with the same sequence\n// production `hive serve` runs at startup (SC-01: v2 -> v3 -> colony_sessions\n// -> EnsureAllColonyTrackerDBs; see internal/server/storage_startup.go).\n//\n// Subcommands:\n//\n//\tmigrate --home <dir>     run RunMigrationV2 -> V3 -> ColonySessions +\n//\t                         EnsureAllColonyTrackerDBs (mirrors the Python\n//\t                         SessionManager.__init__ storage-prep sequence)\n//\twrite-probes --home <d>  write state.json / conversations / checkpoints /\n//\t                         credentials / fresh tracker.db through the real\n//\t                         writer APIs for field-level comparison\n//\tread-probes --home <d>   report what the Go APIs see in a migrated home:\n//\t                         session lists/histories, colony discovery, tracker\n//\t                         query output, sidecars, senders, skills, memories,\n//\t                         credentials\n//\tread-credential --dir <d> --key <path> --id <id> [--all]   decrypt one\n//\t                         credential (or the whole store) with Fernet\n//\tsidecar-write --home <d> rewrite the SC-06 session meta / tasks / colony\n//\t                         sidecars through the production writers (title,\n//\t                         queen phase, task store, colony scaffold, tools\n//\t                         config, trigger store)\n//\tsidecar-read --home <d>  read the same sidecars through the production\n//\t                         readers (used on both sides of the cross-\n//\t                         implementation write-read-rewrite cycle)\npackage main\n\nimport (\n\t\"crypto/sha256\"\n\t\"encoding/hex\"\n\t\"encoding/json\"\n\t\"errors\"\n\t\"flag\"\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"sort\"\n\t\"strings\"\n\t\"time\"\n\n\t\"github.com/shark2202/go_hive/go-hive/internal/agentloop\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/agents\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/colony\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/credentials\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/hivehome\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/schemas\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/senders\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/server\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/session\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/storage\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/tasks\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/tracker\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/triggers\"\n)\n\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,29 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "medium",
+    "evidence_strength": "A",
+    "false_positive_class": "改名(snake_case→CamelCase)",
+    "gap_candidates_total": 95,
+    "parity_links_declared": 96,
+    "sampled_symbols": [
+      "update_notifications_config",
+      "update_notifications_thread",
+      "max_nudges_before_escalate",
+      "escalate_when_ui_attached",
+      "record_recent_chat"
+    ],
+    "top_gap": "95 个缺口候选中仅抽样核实 5 个;其余约 90 个(class NotificationsConfig/ClassifierVerdict/HiveInboxListener/TelegramListener/NotifierResult, escalation_source.py×12, listeners.py×8, classifier.py×7, notifier.py×8, token.py×6, runtime_identity.py×1)与 Python 侧默认值/错误契约未逐一核实",
+    "true_gaps_found": 0,
+    "unit_id": "py:sentinel",
+    "verdict": "可接受差异"
+  },
+  "duration_seconds": 26.462360334,
+  "error": null,
+  "status": "success",
+  "summary": "审计单元 py:sentinel(Python 侧 sentinel 包 9 文件/2090 行)。只读,未改动两侧仓库。第 1 轮一次读完简报:96 条 parity 链接,95 个无链接缺口候选。第 2 轮从候选中挑最像真缺口的 5 个(update_notifications_config、update_notifications_thread、max_nudges_before_escalate、escalate_when_ui_attached、record_recent_chat),用一次 rg 在 go-hive internal/ 全仓(排除 *_test.go)批量核实,5 个全部有非零命中——均为 snake_case→CamelCase 改名假阳性,不是真缺口:store.go:293 UpdateNotificationsConfig、store.go:329 UpdateNotificationsThread、store.go:138 MaxNudgesBeforeEscalate(默认 5,store.go:37)、store.go:156 EscalateWhenUIAttached(默认 false,store.go:38)、manager.go:322 RecordRecentChat;调用链也在位(sentinel_tool.go:578 / routes_sentinel.go:289 经 adapters_sentinel.go:43 适配器写入,routes_sentinel.go:44 注释显式声明对应 framework/sentinel/store.py::update_notifications_config;escalation_source.go:326/377 消费两个配置)。第 3 轮定档为「可接受差异」,confidence=medium,evidence_strength=A(跑过命令验证)。主要限制:95 个候选中只抽样核实 5 个,其余约 90 个(class NotificationsConfig/ClassifierVerdict/HiveInboxListener/TelegramListener、escalation_source.py×12、listeners.py×8、classifier.py×7、notifier.py×8、token.py×6)以及 Python 侧默认值与错误契约文本未打开读,故未上调到功能一致/high。",
+  "tokens_used": 68458,
+  "tool_calls_used": 5,
+  "worker_id": "worker_158"
+}

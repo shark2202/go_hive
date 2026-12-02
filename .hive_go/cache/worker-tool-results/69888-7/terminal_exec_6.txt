@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 90411,
+  "runtime_ms": 7,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "module github.com/shark2202/go_hive/go-hive\n\ngo 1.26.11\n\nrequire (\n--- internal dirs ---\nagentloop\nagents\narghelp\nastgrep\natomicfs\nattachments\nchannels\ncharts\nclaudecode\ncli\ncolony\ncredentials\nenvcontract\neventbus\nglobaldb\nhiveclock\nhiveconf\nhivehome\nhost\nllm\nllmjudge\nlogging\nlongmemeval\nlsp\nmaintenance\nmcpregistry\nmemory\norchestrator\npipeline\nplatform\nplaybook\npyenv\nquality\nqueen\nqueenmail\nratelimit\nrelease\nresources\nruntimehealth\nruntimelogs\nschemas\nsenders\nsentinel\nserver\nsession\nsessionreport\nskills\nsoul\nstorage\nstreamtoken\ntasks\ntoolgolden\ntools\ntracker\ntriggers\nversion\nvisionfallback\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 71238,
+  "runtime_ms": 740,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== internal/orchestrator 被谁 import（生产代码）===\n--- 空 = 死码 ---\n\n=== 导出符号 ===\ntype DataBufferWriteError\ntype PermissionError\ntype DataBuffer\nfunc NewDataBuffer\nfunc TestDataBufferDetectsCodeAtStart\nfunc TestDataBufferDetectsCodeInMiddle\nfunc TestDataBufferDetectsCodeAtEnd\nfunc TestDataBufferDetectsJavaScriptCode\nfunc TestDataBufferDetectsSQLInjection\nfunc TestDataBufferDetectsScriptInjection\nfunc TestDataBufferAllowsShortStrings\nfunc TestDataBufferAllowsLongStringWithoutCode\nfunc TestDataBufferValidateFalseBypassesCheck\nfunc TestDataBufferSamplesVeryLongStrings\nfunc TestOutputValidatorDetectsCodeAnywhere\nfunc TestOutputValidatorContainsCodeIndicatorsFullCheck\nfunc TestOutputValidatorContainsCodeIndicatorsSampling\nfunc TestOutputValidatorNoFalsePositiveCleanText\nfunc TestOutputValidatorDetectsMultipleLanguages\nfunc TestHallucinationEdgeEmptyString\n\n=== 文件 ===\n     247 internal/orchestrator/buffer.go\n     452 internal/orchestrator/hallucination_test.go\n     579 internal/orchestrator/safe_eval_test.go\n    2734 internal/orchestrator/safe_eval.go\n     429 internal/orchestrator/validator.go\n    4441 total\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

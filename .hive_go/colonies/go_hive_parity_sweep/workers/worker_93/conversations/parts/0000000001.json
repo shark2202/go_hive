@@ -1,0 +1,1 @@
+{"content":"I'll start by reading the brief.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"path\": \"/tmp/parity_scratch/briefs/py__orchestrator.md\"}","name":"read_file"},"id":"call_00_lpmxu4ayudir36o7k9zrqgnm","type":"function"}]}

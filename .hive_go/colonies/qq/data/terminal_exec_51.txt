@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42744,
+  "runtime_ms": 124,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/server/queen_phase_state.go:320:func ResolveQueenPhase(initial *string, persisted string, colonyBound bool) string {\ninternal/server/queen_phase_state.go:338:func AttachSessionPhaseState(session *Session, initial *string, sessionDir string) *QueenPhaseState {\ninternal/server/queen_phase_state.go:361:func ApplyQueenPhase(session *Session, phase string) bool {\n=== ApplyQueenPhase ===\nfunc ApplyQueenPhase(session *Session, phase string) bool {\n\tif session == nil {\n\t\treturn false\n\t}\n\tstate, ok := session.PhaseState.(*QueenPhaseState)\n\tif !ok || state == nil {\n\t\treturn false\n\t}\n\tif err := state.SetPhase(phase); err != nil {\n\t\tlog.Printf(\"session %s: switching queen phase to %q failed: %v\", session.ID, phase, err)\n\t\treturn false\n\t}\n\treturn true\n}\n\n// sessionQueenPhaseID is the queen identity stamped on the phase state. A\n// session created under a named queen carries that id; the shared default\n// queen keeps \"\" (the upstream getattr default when the identity hook has not\n// run).\nfunc sessionQueenPhaseID(session *Session) string {\n\tname := strings.TrimSpace(session.QueenName)\n\tif name == \"default\" {\n\t\treturn \"\"\n\t}\n\treturn name\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

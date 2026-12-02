@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 85888,
+  "runtime_ms": 2913,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== ratelimit callers (non-test) ===\n./internal/llm/transport.go\n./internal/server/config_meta.go\n./internal/server/llm_config.go\n./internal/agentloop/tool_rate_limit.go\n--- count:\n       4\n--- test refs:\n./internal/llm/rate_limit_test.go\n./internal/agentloop/tool_rate_limit_test.go\n\n=== toolgolden callers (non-test) ===\n--- count:\n       0\n--- test refs:\n./internal/tools/integrations/tool_output_golden_test.go\n./internal/tools/builtin/tool_output_golden_test.go\n./internal/tools/builtin/terminal_exec_golden_test.go\n./internal/cli/task_tools_test.go\n\n=== llmjudge callers (non-test) ===\n./internal/cli/cli.go\n./internal/agentloop/llm_judge.go\n--- count:\n       2\n--- test refs:\n./internal/agentloop/llm_judge_test.go\n\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

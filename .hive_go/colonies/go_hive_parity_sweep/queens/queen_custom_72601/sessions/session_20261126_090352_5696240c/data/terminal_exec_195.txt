@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 97009,
+  "runtime_ms": 98,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total briefs: 106\nlargest:\n  124316 B  py:server\n   75636 B  py:agent_loop\n   24983 B  py:host\n   21611 B  py:credentials\n   18309 B  py:agents\n   17390 B  py:tasks\n   17306 B  py:tools\n   13660 B  py:llm\nsmallest/biggest bytes: 207 / 124316\n=== sample: py:observability ===\n## observability (Python 侧: 2 文件 / 432 行)\nGo 对应。parity 链接 8 条。\n\n### 已声明的符号级对应 (py 符号 -> go 位置)\n  logging.py::configure_logging  ->  internal/cli/env_verbatim_test.go:28\n  logging.py::configure_logging  ->  internal/cli/env_verbatim_test.go:59\n  logging.py::get_trace_context  ->  internal/runtimelogs/runtime_logger.go:22\n  logging.py::(file-level)  ->  internal/logging/logging.go:3\n  logging.py::configure_logging  ->  internal/logging/logging_test.go:22\n  logging.py::configure_logging  ->  internal/logging/logging_test.go:43\n  logging.py::configure_logging  ->  internal/logging/logging_test.go:63\n  logging.py::HumanReadableFormatter  ->  internal/logging/logging_test.go:71\n\n### 无 parity 链接的符号: 共 10 个, 最值得核的前 30 个\n  class StructuredFormatter:47\n  def clear_trace_context:397\n  def set_trace_context:353\n  def strip_ansi_codes:42\n  class RecentLogs:164\n  method format:57\n  method format:134\n  method since:191\n  method emit:180\n  def _disable_third_party_colors:336",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

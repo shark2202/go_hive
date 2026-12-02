@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 90923,
+  "runtime_ms": 104,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/eventbus/emit.go:151:\tevent.Data = map[string]any{\"max_iterations\": intOrNil(maxIterations)}\ninternal/schemas/agent_config.go:79:\tMaxIterations      int              `json:\"max_iterations\"`\ninternal/schemas/agent_config.go:87:\t// Explicit-zero bookkeeping: pydantic defaults max_iterations to 30 and\ninternal/schemas/agent_config.go:93:// SetMaxIterations records an explicit max_iterations, including 0.\ninternal/schemas/agent_config.go:155:\t_, iterationsPresent := raw[\"max_iterations\"]\ninternal/schemas/agent_config.go:406:\t\t\"max_iterations\":     100,\ninternal/agentloop/loop.go:234:\t// the max_iterations budget instead of refilling it. cursorIterationKnown\ninternal/server/session_start_events.go:144:// max_iterations and HIVE_MAX_ITER is unset (queen_orchestrator.py's\ninternal/colony/worker_loop_config.go:22:\t\"max_iterations\",\ninternal/colony/worker_loop_config.go:28:\t\"max_iterations\":            {1, 1000},\ninternal/colony/worker_loop_config.go:53:\tcfg.MaxIterations = DefaultWorkerLoopConfig[\"max_iterations\"]\ninternal/colony/worker_loop_config.go:114:\t\tcase \"max_iterations\":\ninternal/colony/worker_definition.go:10:\t\"max_iterations\":            3,\ninternal/colony/worker_definition.go:140:\tcfg[\"max_iterations\"] = queen.MaxIterations\ninternal/colony/queen_tools.go:131:\t\t\t\t\"max_iterations\": map[string]any{\ninternal/colony/queen_tools.go:151:\t\t\t\t\t\t\"(distinct from max_iterations, which counts turns, and from the per-turn \" +\ninternal/colony/queen_tools.go:171:\t\t\t\t\t\t\"'max_iterations' to give a worker that stopped near its limit room to \" +\ninternal/colony/queen_tools.go:236:\tif value, ok := intInput(input[\"max_iterations\"]); ok {\ninternal/colony/queen_tools.go:237:\t\toverrides[\"max_iterations\"] = value\n=== playbook worker sig ===\n/Users/mac/hive/go_hive/go-hive/internal/playbook/python_bootstrap.py:414:    async def worker(\n/Users/mac/hive/go_hive/go-hive/internal/playbook/python_bootstrap.py:570:            \"worker\": self.worker,\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

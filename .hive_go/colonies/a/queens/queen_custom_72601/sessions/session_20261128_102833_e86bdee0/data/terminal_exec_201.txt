@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 50042,
+  "runtime_ms": 81,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total 112\ndrwxr-xr-x@ 8 mac  staff    256 Nov 28 12:59 .\ndrwxr-xr-x@ 4 mac  staff    128 Nov 28 10:31 ..\n-rw-r--r--@ 1 mac  staff   8972 Nov 28 10:34 collect.py\n-rw-r--r--@ 1 mac  staff  22922 Nov 28 12:58 ledger.json\n-rw-r--r--@ 1 mac  staff   4078 Nov 28 12:56 ledger.py\n-rw-r--r--@ 1 mac  staff    171 Nov 28 10:50 new_items.json\n-rw-r--r--@ 1 mac  staff    415 Nov 28 10:50 runs.log\n-rw-r--r--@ 1 mac  staff   4312 Nov 28 10:50 seen.json\n--- 账本条数 ---\n93\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": "may force-remove files"
+}

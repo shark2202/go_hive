@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/Users/mac/.hermes/tools/ripgrep-15.2.0-darwin-arm64/rg",
+    "--files",
+    "--no-messages",
+    "--",
+    "/Users/mac/hive/go_hive/go-hive"
+  ],
+  "count": 3,
+  "expanded_pattern": "internal/visionfallback/*.go",
+  "paths": [
+    "/Users/mac/hive/go_hive/go-hive/internal/visionfallback/visionfallback.go",
+    "/Users/mac/hive/go_hive/go-hive/internal/visionfallback/visionfallback_test.go",
+    "/Users/mac/hive/go_hive/go-hive/internal/visionfallback/visionfallback_hotswap_test.go"
+  ],
+  "stderr": "",
+  "timed_out": false,
+  "truncated": false
+}

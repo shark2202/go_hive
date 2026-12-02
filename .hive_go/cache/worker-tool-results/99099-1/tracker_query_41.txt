@@ -1,0 +1,59 @@
+{
+  "columns": [
+    "pkg"
+  ],
+  "kind": "rows",
+  "rowcount": 16,
+  "rows": [
+    [
+      "astgrep"
+    ],
+    [
+      "attachments"
+    ],
+    [
+      "charts"
+    ],
+    [
+      "claudecode"
+    ],
+    [
+      "hiveclock"
+    ],
+    [
+      "internal/ratelimit"
+    ],
+    [
+      "llmjudge"
+    ],
+    [
+      "logging"
+    ],
+    [
+      "lsp"
+    ],
+    [
+      "mcpregistry"
+    ],
+    [
+      "platform"
+    ],
+    [
+      "ratelimit"
+    ],
+    [
+      "release"
+    ],
+    [
+      "senders"
+    ],
+    [
+      "toolgolden"
+    ],
+    [
+      "visionfallback"
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

@@ -1,0 +1,1 @@
+{"content":"I'll start by reading the brief.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"path\": \"/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/sweep/briefs/go__internal_tasks.md\"}","name":"read_file"},"id":"call_00_uwokloi2dgql2ph9l78l5v0g","type":"function"}]}

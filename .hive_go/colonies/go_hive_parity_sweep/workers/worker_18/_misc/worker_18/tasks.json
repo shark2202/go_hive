@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "Parity-audit 4 Go packages (internal/lsp, internal/memory, internal/skills, internal/sentinel) against Python hive, per go-py-package-parity skill, writing verdicts to tracker analysis_units.",
+    "created_at": 1795655486.0721128,
+    "schema_version": 1
+  },
+  "highwatermark": 5,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "Audit unit go:internal_lsp (A/B/C/D + tracker row)",
+      "description": "",
+      "active_form": "Auditing internal/lsp",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655486.0721128,
+      "updated_at": 1795655486.0721128
+    },
+    {
+      "id": 2,
+      "subject": "Audit unit go:internal_memory (A/B/C/D + tracker row)",
+      "description": "",
+      "active_form": "Auditing internal/memory",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655486.0721128,
+      "updated_at": 1795655486.0721128
+    },
+    {
+      "id": 3,
+      "subject": "Audit unit go:internal_skills (A/B/C/D + tracker row)",
+      "description": "",
+      "active_form": "Auditing internal/skills",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655486.0721128,
+      "updated_at": 1795655486.0721128
+    },
+    {
+      "id": 4,
+      "subject": "Audit unit go:internal_sentinel (A/B/C/D + tracker row)",
+      "description": "",
+      "active_form": "Auditing internal/sentinel",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655486.0721128,
+      "updated_at": 1795655486.0721128
+    },
+    {
+      "id": 5,
+      "subject": "Report all units via report_to_parent",
+      "description": "",
+      "active_form": "Reporting to parent",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655486.0721128,
+      "updated_at": 1795655486.0721128
+    }
+  ]
+}

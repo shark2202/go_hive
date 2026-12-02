@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 39554,
+  "runtime_ms": 60,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "grep: graph_executor.py: No such file or directory\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "== FILES ==\n   39 ./__init__.py\n   81 ./checkpoint_config.py\n  350 ./context.py\n  201 ./conversation_judge.py\n  564 ./edge.py\n   23 ./files.py\n  189 ./goal.py\n  812 ./node_worker.py\n  675 ./node.py\n 1740 ./orchestrator.py\n  473 ./prompting.py\n  361 ./safe_eval.py\n  243 ./validator.py\n== GRAPH EXECUTOR API ==\n== NODE TYPES ==\n./node_worker.py:140:            is_event_loop=node_spec.node_type == \"event_loop\",\n./node_worker.py:576:        if self.node_spec.node_type == \"event_loop\":\n./prompting.py:322:    if spec.node_type == \"event_loop\" and spec.output_keys:\n./orchestrator.py:695:    VALID_NODE_TYPES = {\n./orchestrator.py:699:    REMOVED_NODE_TYPES = {\n./orchestrator.py:720:        if node_spec.node_type in self.REMOVED_NODE_TYPES:\n./orchestrator.py:721:            replacement = self.REMOVED_NODE_TYPES[node_spec.node_type]\n./orchestrator.py:729:        if node_spec.node_type not in self.VALID_NODE_TYPES:\n./orchestrator.py:731:                f\"Invalid node type '{node_spec.node_type}' for node '{node_spec.id}'. Must be one of: {sorted(self.VALID_NODE_TYPES)}.\"\n./orchestrator.py:735:        if node_spec.node_type == \"event_loop\":\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

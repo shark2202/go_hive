@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 20227,
+  "runtime_ms": 77,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "./__init__.py                      50\n./catalog.py                      158\n./cli.py                         1447\n./config.py                        90\n./defaults.py                     212\n./discovery.py                    272\n./install_requests.py             104\n./installer.py                    362\n./live_reload.py                   74\n./manager.py                      438\n./models.py                        52\n./overrides.py                    254\n./parser.py                       252\n./registry.py                     215\n./skill_errors.py                  68\n./skill_writer.py                 201\n./tool_gating.py                  109\n./trust.py                        483\n./validator.py                    163\n=== manager methods ===\n89:    def __init__(self, config: SkillsManagerConfig | None = None) -> None:\n112:    def from_precomputed(\n137:    def load(self) -> None:\n148:    def _do_load(self) -> None:\n218:    def _apply_overrides(\n280:    def queen_overrides(self) -> object:\n285:    def mutation_lock(self) -> asyncio.Lock:\n289:    def reload(self) -> None:\n293:    def enumerate_skills_with_source(self) -> list:\n306:    async def start_watching(self) -> None:\n341:    async def stop_watching(self) -> None:\n354:    async def _watch_loop(self) -> None:\n358:        def _filter(_change: object, path: str) -> bool:\n393:    def _reload(self) -> None:\n410:    def skills_catalog_prompt(self) -> str:\n414:    def skills_catalog_prompt_for_phase(self, phase: str | None) -> str:\n427:    def protocols_prompt(self) -> str:\n432:    def allowlisted_dirs(self) -> list[str]:\n437:    def is_loaded(self) -> bool:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 90258,
+  "runtime_ms": 18,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total 1096\n-rw-r--r--@  1 mac  staff    1667 Nov 13 11:38 __init__.py\ndrwxr-xr-x@ 24 mac  staff     768 Nov 19 11:41 __pycache__\ndrwxr-xr-x@ 26 mac  staff     832 Nov 18 10:32 .\ndrwxr-xr-x@ 34 mac  staff    1088 Nov 22 08:17 ..\n-rw-r--r--@  1 mac  staff   79914 Nov 13 11:38 agent_host.py\n-rw-r--r--@  1 mac  staff    3720 Nov 13 11:38 colony_binding.py\n-rw-r--r--@  1 mac  staff    3645 Nov 13 11:38 colony_db.py\n-rw-r--r--@  1 mac  staff    5162 Nov 13 11:38 colony_metadata.py\n-rw-r--r--@  1 mac  staff  132867 Nov 13 11:38 colony_runtime.py\n-rw-r--r--@  1 mac  staff    5587 Nov 13 11:38 colony_tools_config.py\n-rw-r--r--@  1 mac  staff   86534 Nov 13 11:38 event_bus.py\n-rw-r--r--@  1 mac  staff    3478 Nov 13 11:38 event_log.py\n-rw-r--r--@  1 mac  staff    4491 Nov 13 11:38 events_policy.py\n-rw-r--r--@  1 mac  staff   53302 Nov 13 11:38 execution_manager.py\n-rw-r--r--@  1 mac  staff     175 Nov 13 11:38 isolation.py\n-rw-r--r--@  1 mac  staff     533 Nov 13 11:38 outcome_aggregator.py\ndrwxr-xr-x@  4 mac  staff     128 Nov 13 11:38 playbook\n-rw-r--r--@  1 mac  staff    3605 Nov 13 11:38 runtime_health.py\n-rw-r--r--@  1 mac  staff   16148 Nov 13 11:38 runtime_resources.py\n-rw-r--r--@  1 mac  staff    1947 Nov 13 11:38 shared_state.py\n-rw-r--r--@  1 mac  staff   16375 Nov 13 11:38 stream_runtime.py\n-rw-r--r--@  1 mac  staff   32593 Nov 13 11:38 tracker_db.py\n-rw-r--r--@  1 mac  staff    9429 Nov 13 11:38 triggers.py\n-rw-r--r--@  1 mac  staff    5426 Nov 13 11:38 webhook_server.py\n-rw-r--r--@  1 mac  staff    8076 Nov 13 11:38 worker_profiles.py\n-rw-r--r--@  1 mac  staff   44280 Nov 13 11:38 worker.py\n---WC---\n       9 isolation.py\n      21 outcome_aggregator.py\n      56 __init__.py\n      61 shared_state.py\n     100 colony_binding.py\n     102 event_log.py\n     103 events_policy.py\n     105 runtime_health.py\n     114 colony_db.py\n     144 colony_metadata.py\n     172 colony_tools_config.py\n     172 webhook_server.py\n     206 worker_profiles.py\n     269 triggers.py\n     365 runtime_resources.py\n     537 stream_runtime.py\n     903 tracker_db.py\n     956 worker.py\n    1269 execution_manager.py\n    1879 agent_host.py\n    2269 event_bus.py\n    2935 colony_runtime.py\n   12747 total\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

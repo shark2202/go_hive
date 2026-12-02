@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 95668,
+  "runtime_ms": 17288,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "ok\n101:        rel_clean = rel[8:] if rel.startswith(\"go-hive/\") else rel\n119:        modpath = GO_MOD + \"/\" + rel_clean\n126:        b[\"py_refs_seen_here\"] = sorted(parity_by_go.get(rel_clean, []))\nexit=0\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

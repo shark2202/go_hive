@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 72036,
+  "runtime_ms": 30,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== hiveconf 结构 ===\n=== 取配置的入口 ===\ninternal/hiveconf/hiveconf_test.go:16:func TestJSONIntAcceptsPythonNumberSpellings(t *testing.T) {\ninternal/hiveconf/hiveconf_test.go:52:func TestMaxToolResultCharsAcceptsPythonIntSpellings(t *testing.T) {\ninternal/hiveconf/subscription.go:35:func ClaudeCodeToken() string {\ninternal/hiveconf/subscription.go:41:func ClaudeCodeTokenContext(ctx context.Context) string {\ninternal/hiveconf/subscription.go:82:func CodexToken() string {\ninternal/hiveconf/subscription.go:88:func CodexTokenContext(ctx context.Context) string {\ninternal/hiveconf/subscription.go:123:func KimiCodeToken() string {\ninternal/hiveconf/subscription.go:146:func AntigravityToken(home hivehome.Home) string {\ninternal/hiveconf/subscription.go:171:func SubscriptionToken(section map[string]any, home hivehome.Home) string {\ninternal/hiveconf/subscription.go:178:func SubscriptionTokenContext(ctx context.Context, section map[string]any, home hivehome.Home) string {\ninternal/hiveconf/hiveconf.go:29:func Load(home hivehome.Home) map[string]any {\ninternal/hiveconf/hiveconf.go:49:func Section(home hivehome.Home, name string) map[string]any {\ninternal/hiveconf/hiveconf.go:58:func JSONInt(value any) (int, bool) {\ninternal/hiveconf/hiveconf.go:103:func MaxToolResultChars(home hivehome.Home, fallback int) int {\ninternal/hiveconf/hiveconf.go:142:func WorkerMaxContextTokens(home hivehome.Home, fallback int) int {\ninternal/hiveconf/subscription_refresh_test.go:140:func TestClaudeCodeTokenExpiryDetection(t *testing.T) {\ninternal/hiveconf/subscription_refresh_test.go:200:func TestClaudeCodeTokenRefreshPersistsRotatedCredentials(t *testing.T) {\ninternal/hiveconf/subscription_refresh_test.go:264:func TestClaudeCodeTokenRefreshRetriesTransientFailures(t *testing.T) {\ninternal/hiveconf/subscription_refresh_test.go:296:func TestClaudeCodeTokenRefreshStopsAfterBoundedRetries(t *testing.T) {\ninternal/hiveconf/subscription_refresh_test.go:321:func TestClaudeCodeTokenRefreshPermanentFailureFallsBack(t *testing.T) {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

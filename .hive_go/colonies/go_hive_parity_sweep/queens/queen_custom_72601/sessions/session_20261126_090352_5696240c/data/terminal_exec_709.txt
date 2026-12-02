@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 75701,
+  "runtime_ms": 25,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/server/routes_queens.go:234:\tentry, status, message := createQueenProfile(deps.queensDir(),\ninternal/server/routes_queens.go:253:func createQueenProfile(queensDir, name, title, persona, queenID string) (map[string]any, int, string) {\ninternal/server/routes_skills.go:63:\tmux.HandleFunc(\"POST /api/queen/{queen_id}/skills\", deps.handleCreateQueenSkill)\ninternal/server/routes_skills.go:403:func (d SkillsRouteDeps) handleCreateQueenSkill(w http.ResponseWriter, r *http.Request) {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

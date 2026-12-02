@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 14288,
+  "runtime_ms": 30,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 我是否改过 framework 源码 ===\n core/framework/tasks/tools/colony_tools.py | 24 +++++++++++++++++++-----\n core/framework/tasks/tools/register.py     |  5 +++++\n 2 files changed, 24 insertions(+), 5 deletions(-)\n=== 这两个文件的修改时间 ===\n-rw-r--r--@ 1 mac  staff  8087 Nov 26 13:12 core/framework/tasks/tools/colony_tools.py\n-rw-r--r--@ 1 mac  staff  2393 Nov 26 13:12 core/framework/tasks/tools/register.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -622,7 +622,7 @@
     {
      "files": 87,
      "importers": 4,
-     "loc": 19563,
+     "loc": 19566,
      "name": "cli",
      "package": "internal/cli",
      "parity_refs": 296,
@@ -672,7 +672,7 @@
    ],
    "go_totals": {
     "files": 95,
-    "loc": 21832,
+    "loc": 21835,
     "parity_refs": 336,
     "test_funcs": 497
    },
@@ -919,7 +919,7 @@
     {
      "files": 87,
      "importers": 4,
-     "loc": 19563,
+     "loc": 19566,
      "name": "cli",
      "package": "internal/cli",
      "parity_refs": 296,
@@ -929,12 +929,12 @@
    ],
    "go_totals": {
     "files": 87,
-    "loc": 19563,
+    "loc": 19566,
     "parity_refs": 296,
     "test_funcs": 440
    },
    "importers_min": 4,
-   "loc_ratio": 199.62,
+   "loc_ratio": 199.65,
    "note": "Go 不单独建包，落在 cli 内",
    "open_gaps": [],
    "py": "debugger",
@@ -1110,29 +1110,29 @@
     {
      "files": 4,
      "importers": 2,
-     "loc": 846,
+     "loc": 879,
      "name": "resources",
      "package": "internal/resources",
-     "parity_refs": 13,
+     "parity_refs": 14,
      "test_files": 2,
-     "test_funcs": 16
+     "test_funcs": 18
     },
     {
-     "files": 174,
+     "files": 175,
      "importers": 38,
-     "loc": 50081,
+     "loc": 50142,
      "name": "server",
      "package": "internal/server",
-     "parity_refs": 851,
-     "test_files": 206,
-     "test_funcs": 1213
+     "parity_refs": 852,
+     "test_files": 207,
+     "test_funcs": 1214
     }
    ],
    "go_totals": {
-    "files": 263,
-    "loc": 74288,
-    "parity_refs": 1387,
-    "test_funcs": 1841
+    "files": 264,
+    "loc": 74382,
+    "parity_refs": 1389,
+    "test_funcs": 1844
    },
    "importers_min": 2,
    "loc_ratio": 5.6,
@@ -1712,14 +1712,14 @@
    ],
    "go": [
     {
-     "files": 174,
+     "files": 175,
      "importers": 38,
-     "loc": 50081,
+     "loc": 50142,
      "name": "server",
      "package": "internal/server",
-     "parity_refs": 851,
-     "test_files": 206,
-     "test_funcs": 1213
+     "parity_refs": 852,
+     "test_files": 207,
+     "test_funcs": 1214
     },
     {
      "files": 3,
@@ -1783,13 +1783,13 @@
     }
    ],
    "go_totals": {
-    "files": 206,
-    "loc": 58147,
-    "parity_refs": 945,
-    "test_funcs": 1371
+    "files": 207,
+    "loc": 58208,
+    "parity_refs": 946,
+    "test_funcs": 1372
    },
    "importers_min": 1,
-   "loc_ratio": 2.15,
+   "loc_ratio": 2.16,
    "note": "3 个 open gap 中 2 个锚定本行（colony pivot 501、DM fork 不压缩）",
    "open_gaps": [],
    "py": "server",
@@ -2350,11 +2350,11 @@
   "core_tests_files": 182,
   "dims": 24,
   "fixed_gaps": 11,
-  "go_files": 1108,
-  "go_loc": 298813,
+  "go_files": 1109,
+  "go_loc": 298910,
   "go_only": 10,
   "go_packages": 60,
-  "go_test_funcs": 7062,
+  "go_test_funcs": 7065,
   "integration_coverage": "surface_enumerated",
   "integration_mcp_anchors_ok": 866,
   "integration_mcp_duplicate_names": 0,

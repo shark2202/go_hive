@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/mac/hive/go_hive/scripts/check_colony_sidebar_presence.py", line 228, in <module>
+    sys.exit(main())
+  File "/Users/mac/hive/go_hive/scripts/check_colony_sidebar_presence.py", line 155, in main
+    return run_checks(a, page, check)
+  File "/Users/mac/hive/go_hive/scripts/check_colony_sidebar_presence.py", line 173, in run_checks
+    goto(page, a.base + "/")
+  File "/Users/mac/hive/go_hive/scripts/check_colony_sidebar_presence.py", line 83, in goto
+    raise RuntimeError("%s: %s" % (code, err.get("message", "")))
+RuntimeError: runtime_error: The browser page closed while loading

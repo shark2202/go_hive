@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 76791,
+  "runtime_ms": 72,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "零文件单元: ['go:internal_mcpregistry_nativecli', 'go:hive']\n---\n/Users/mac/hive/go_hive/go-hive/internal/mcpregistry\n/Users/mac/hive/go_hive/go-hive/internal/mcpregistry/nativecli\n---\nactive_workers_reminder.go\nask_user_turn_test.go\nbackground_tools_test.go\nbackground_tools.go\nbudget_cap_test.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

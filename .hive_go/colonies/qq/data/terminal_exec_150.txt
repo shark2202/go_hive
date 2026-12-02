@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 1,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 24511,
+  "runtime_ms": 367,
+  "semantic_message": "Command failed with exit code 1",
+  "semantic_status": "error",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== enableQueenTools callers ===\n./internal/cli/session_tools_task_pivot.go:40:func (r *Runner) enableQueenTools(tools *sessionToolCatalogue, manager *hiveserver.SessionManager, sessionID string, record *hiveserver.Session, home hivehome.Home, liveMu *sync.Mutex, live *[]*hiveserver.Session, defaultModel string) func() {\n./internal/cli/loader.go:566:\t\tonTurnStart := r.enableQueenTools(tools, manager, sessionID, record, home, liveMu, live, defaultModel)\n\n=== does colony fork loader call it? ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

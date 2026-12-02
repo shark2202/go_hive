@@ -1,0 +1,65 @@
+{
+  "message": "Created 4 task(s): #1-#4. Mark #1 in_progress before starting it.",
+  "session_id": "worker_5",
+  "success": true,
+  "task_ids": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "tasks": [
+    {
+      "active_form": null,
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655441.885849,
+      "description": "core/framework/orchestrator vs go-hive/internal/orchestrator; steps A-D; write tracker row",
+      "id": 1,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Analyze py:orchestrator parity",
+      "updated_at": 1795655441.885849
+    },
+    {
+      "active_form": null,
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655441.885849,
+      "description": "core/framework/tasks vs go-hive/internal/tasks; steps A-D; write tracker row",
+      "id": 2,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Analyze py:tasks parity",
+      "updated_at": 1795655441.885849
+    },
+    {
+      "active_form": null,
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655441.885849,
+      "description": "core/framework/skills vs go-hive/internal/skills; steps A-D; write tracker row",
+      "id": 3,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Analyze py:skills parity",
+      "updated_at": 1795655441.885849
+    },
+    {
+      "active_form": null,
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655441.885849,
+      "description": "core/framework/storage vs go-hive/internal/storage; steps A-D; write tracker row",
+      "id": 4,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Analyze py:storage parity",
+      "updated_at": 1795655441.885849
+    }
+  ]
+}

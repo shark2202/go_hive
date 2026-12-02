@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 25035,
+  "runtime_ms": 1184,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "go-hive/internal/cli/loader_colony_host.go:18:\tcolonyhost \"github.com/shark2202/go_hive/go-hive/internal/host\"\ngo-hive/internal/cli/loader_colony_host.go:46:func (r *Runner) newColonyHost(colonyPath, colonyID string, home hivehome.Home, model string) (*colonyhost.Host, error) {\ngo-hive/internal/cli/loader_colony_host.go:72:\treturn colonyhost.New(colonyhost.Config{\n--- find pkg ---\n./.hive_go/queens/queen_custom_72601/sessions/session_20261124_214656_2cbbb194/repo/internal/host\n./.hive_go/queens/queen_custom_72601/sessions/session_20261124_214630_a0f6346c/repo/internal/host\n./.hive_go/queens/queen_custom_72601/sessions/session_20261124_225940_68c823bf/repo/internal/host\n./go-hive/internal/host\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

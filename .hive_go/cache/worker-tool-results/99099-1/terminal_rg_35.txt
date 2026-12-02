@@ -1,0 +1,49 @@
+{
+  "context": [],
+  "exit_code": 0,
+  "matches": [
+    {
+      "line": 55,
+      "path": "/Users/mac/hive/tools/src/chart_tools/tools.py",
+      "text": "    async def chart_render("
+    },
+    {
+      "line": 74,
+      "path": "/Users/mac/hive/tools/src/chart_tools/tools.py",
+      "text": "            kind: \"echarts\" for ECharts JSON specs (general BI: bar, line,"
+    },
+    {
+      "line": 77,
+      "path": "/Users/mac/hive/tools/src/chart_tools/tools.py",
+      "text": "                  \"mermaid\" for diagrams (flowchart, sequence, gantt, ERD,"
+    },
+    {
+      "line": 79,
+      "path": "/Users/mac/hive/tools/src/chart_tools/tools.py",
+      "text": "            spec: For kind=\"echarts\", a dict matching the ECharts option"
+    },
+    {
+      "line": 81,
+      "path": "/Users/mac/hive/tools/src/chart_tools/tools.py",
+      "text": "                  For kind=\"mermaid\", the raw mermaid source string."
+    },
+    {
+      "line": 101,
+      "path": "/Users/mac/hive/tools/src/chart_tools/tools.py",
+      "text": "              \"kind\": \"echarts\" | \"mermaid\","
+    },
+    {
+      "line": 116,
+      "path": "/Users/mac/hive/tools/src/chart_tools/tools.py",
+      "text": "        if kind not in (\"echarts\", \"mermaid\"):"
+    },
+    {
+      "line": 136,
+      "path": "/Users/mac/hive/tools/src/chart_tools/tools.py",
+      "text": "        if kind == \"echarts\" and isinstance(spec, str):"
+    }
+  ],
+  "stderr": "",
+  "total": 8,
+  "truncated": false
+}

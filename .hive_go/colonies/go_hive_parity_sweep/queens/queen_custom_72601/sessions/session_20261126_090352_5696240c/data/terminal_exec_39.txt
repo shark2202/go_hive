@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 70340,
+  "runtime_ms": 110,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "package           syms   ann  impl  MISS   verdict\n------------------------------------------------------------------------\nagent_loop         438   200   186    52   partial 88%\nagents             230    94    95    41   partial 82%\ncredentials        361    66   243    52   partial 86%\ndebugger             2     2     0     0   OK 100%\nglobal_db           49    12    34     3   partial 94%\nhost               467    83   227   157   partial 66%\nllm                173    39   106    28   partial 84%\nloader             220    61    76    83   partial 62%\nmaintenance         78    49    25     4   partial 95%\nobservability       14     4     4     6   GAP 57%\norchestrator       163    16    36   111   GAP 32%\npipeline            46    27    18     1   partial 98%\nschemas             62     5    52     5   partial 92%\nsentinel           106    15    83     8   partial 92%\nserver             726   414   157   155   partial 79%\nskills             174    42   119    13   partial 93%\nstorage             96     9    70    17   partial 82%\ntasks              130    13    89    28   partial 78%\ntesting             39     5     5    29   GAP 26%\ntools              127    35    43    49   partial 61%\ntracker             51    16    33     2   partial 96%\ntrackerdb           13     3     9     1   partial 92%\nutils                9     4     4     1   partial 89%\n------------------------------------------------------------------------\nTOTAL             3774  1214  1714   846\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

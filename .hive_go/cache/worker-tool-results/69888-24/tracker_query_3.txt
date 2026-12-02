@@ -1,0 +1,38 @@
+{
+  "columns": [
+    "unit_id",
+    "status",
+    "verdict",
+    "counterpart"
+  ],
+  "kind": "rows",
+  "rowcount": 4,
+  "rows": [
+    [
+      "go:hive",
+      "pending",
+      null,
+      null
+    ],
+    [
+      "go:internal_eventbus",
+      "pending",
+      null,
+      null
+    ],
+    [
+      "go:internal_tools_integrations_commerce",
+      "pending",
+      null,
+      null
+    ],
+    [
+      "go:internal_tools_integrations_infra",
+      "pending",
+      null,
+      null
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

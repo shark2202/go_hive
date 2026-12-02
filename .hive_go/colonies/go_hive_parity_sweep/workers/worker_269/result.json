@@ -1,0 +1,18 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "low",
+    "evidence_strength": "C",
+    "top_gap": "no rg verification of gap candidates and no implementation read; verdict rests on parity annotation alone (evidence_strength C)",
+    "unit_id": "go:internal_ratelimit",
+    "verdict": "部分一致"
+  },
+  "duration_seconds": 20.932570417,
+  "error": null,
+  "status": "partial",
+  "summary": "Scope owned: read-only parity audit of unit go:internal_ratelimit (Go package internal/ratelimit, 2 prod files / 992 lines, 62 public decls, 4 importers). I completed round 1 only — read the brief — and confirmed the package DOES carry // Parity: annotations pointing at framework/pipeline/stages/rate_limit.py and tests/test_social_rate_limiter.py, so the five-tier verdict scale applies. The brief's gap-candidate section was empty (the brief is 8 lines total and lists only the 40-of-62 Go decls), so round 2's batched rg verification of 3-5 symbols could not be formed and no false-positive screening (rename / moved to another package / collapsed into Code* constants / comment-only / test-only) was performed. I also did not read either side's implementation, so the row is written at evidence_strength=C with verdict \"部分一致\" as a provisional call only. Row is in analysis_units with status=done, confidence=low, and an explicit 未复核 list (no rg verification, no file:line cross-check, 22 of 62 decls unseen). Noted but out of scope: the Go side appears to include SQLite persistence (connect/ensureSchema/DefaultDBPath) that a pipeline-stage rate limiter would not have, so the true relationship may be narrower than the annotation implies — worth a B-level re-dispatch.",
+  "tokens_used": 64938,
+  "tool_calls_used": 5,
+  "worker_id": "worker_269"
+}

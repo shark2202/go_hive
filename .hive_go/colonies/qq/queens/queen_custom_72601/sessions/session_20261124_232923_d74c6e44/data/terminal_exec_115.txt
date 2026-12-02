@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42422,
+  "runtime_ms": 5,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== loader_preloaded_session.go 中 QueenName ===\n55:\tqueenName := colonyQueenName(home, colonyID)\n67:\trecord.QueenName = queenName\n84:\t\tqueenName := colonyQueenName(home, colonyID)\n118:func resolvePreloadedColonySession(home hivehome.Home, colonyID, queenScope string) (sessionID, sessionDir string, resumed bool) {\n119:\tqueenScope = chatSessionQueenScope(queenScope)\n123:\t\t\thome.ColonyQueenSessionDir(colonyID, queenScope, recorded),\n124:\t\t\tchatSessionDir(home, queenScope, recorded),\n127:\t\t\tif isSessionDir(candidate) && sessionDirQueenMatches(candidate, queenScope) {\n136:\tdir := chatSessionDir(home, queenScope, generated)\n140:\tpersistPreloadedColonySessionID(home, colonyID, queenScope, generated)\n156:func persistPreloadedColonySessionID(home hivehome.Home, colonyID, queenScope, sessionID string) {\n163:\tif _, present := meta[\"queen_name\"]; !present && queenScope != \"default\" {\n164:\t\tmeta[\"queen_name\"] = queenScope\n182:\tprovider, err := queenAwareChatProvider(home, model, record.QueenName)\n188:\t\tsessionDir = chatSessionDir(home, chatSessionQueenScope(record.QueenName), record.ID)\n198:\tskillsCatalog := liveSkillsCatalog(record, home, chatSessionQueenScope(record.QueenName))\n210:\tmanifestNames, manifestFiltered := tools.SearchableManifestNames(chatSessionQueenScope(record.QueenName))\n240:\t\tQueenName: record.QueenName,\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23816,
+  "runtime_ms": 4,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "// Parity: framework/tools/queen_lifecycle_tools.py::set_trigger\nfunc (b *QueenLifecycleBinding) setTrigger(input map[string]any) (string, bool) {\n\ttriggerID := queenInputString(input, \"trigger_id\")\n\tif b.session.IsTriggerActive(triggerID) {\n\t\treturn queenLifecycleJSON(map[string]any{\"error\": \"Trigger '\" + triggerID + \"' is already active.\"}), true\n\t}\n\n\ttriggerType := queenInputString(input, \"trigger_type\")\n\ttriggerConfig := mapDefault(input[\"trigger_config\"])\n\ttask := queenInputString(input, \"task\")\n\n\tdef, found := b.session.LookupTrigger(triggerID)\n\tif !found {\n\t\tif triggerType != \"\" && len(triggerConfig) > 0 {\n\t\t\tdef = triggers.TriggerDefinition{\n\t\t\t\tID:            triggerID,\n\t\t\t\tTriggerType:   triggerType,\n\t\t\t\tTriggerConfig: copyTriggerConfig(triggerConfig),\n\t\t\t}\n\t\t\tb.session.PutTrigger(def)\n\t\t} else {\n\t\t\treturn queenLifecycleJSON(map[string]any{\n\t\t\t\t\"error\": \"Trigger '\" + triggerID + \"' not found. Provide trigger_type and trigger_config to create a custom trigger.\",\n\t\t\t}), true\n\t\t}\n\t}\n\n\tif task != \"\" {\n\t\tdef.Task = task\n\t}\n\tif def.Task == \"\" {\n\t\treturn queenLifecycleJSON(map[string]any{\n\t\t\t\"error\": \"Trigger '\" + triggerID + \"' has no task configured. Set a task describing what the worker should do when this trigger fires.\",\n\t\t}), true\n\t}\n\n\ttType := def.TriggerType\n\tif triggerType != \"\" {\n\t\ttType = triggerType\n\t\tdef.TriggerType = tType\n\t}\n\ttConfig := def.TriggerConfig\n\tif len(triggerConfig) > 0 {\n\t\ttConfig = copyTriggerConfig(triggerConfig)\n\t\tdef.TriggerConfig = tConfig\n\t}\n\tb.session.PutTrigger(def)\n\n\tif tType == \"webhook\" {\n\t\tpath := strings.TrimSpace(stringValue(tConfig[\"path\"]))\n\t\tif path == \"\" || !strings.HasPrefix(path, \"/\") {\n\t\t\treturn queenLifecycleJSON(map[string]any{\n\t\t\t\t\"error\": \"Webhook trigger requires 'path' starting with '/' in trigger_config (e.g. '/hooks/github').\",\n\t\t\t}), true\n\t\t}\n\t\tmethods, invalid := triggerMethodList(tConfig)\n\t\tfor _, method := range methods {\n\t\t\tupper := strings.ToUpper(method)\n\t\t\tif _, ok := validWebhookMethods[upper]; !ok {\n\t\t\t\tinvalid = append(invalid, upper)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,297 @@
+{
+  "description": "",
+  "final_url": "https://www.ithome.com/tags/AI/",
+  "headings": [
+    {
+      "level": 1,
+      "text": "AI"
+    },
+    {
+      "level": 2,
+      "text": "Edge 浏览器右键菜单不加新 AI 了，微软对搁置可能造成的不便深表歉意"
+    },
+    {
+      "level": 2,
+      "text": "卡巴斯基 CEO 警告：AI 短期内未必毁灭人类，但正成为黑客新武器"
+    },
+    {
+      "level": 2,
+      "text": "Ubuntu 新桌面启动器曝光：找应用、找文件、问 AI 一站完成"
+    },
+    {
+      "level": 2,
+      "text": "一个标签页曾吃掉 8.4GB 内存：谷歌称已修复 Chrome 浏览器 Gemini 吃内存问题"
+    },
+    {
+      "level": 2,
+      "text": "全球近 3 万开发者洞察：JetBrains 称 55% 受访者认为 AI 提高其创造力"
+    },
+    {
+      "level": 2,
+      "text": "不到 90 天从空地到建筑群：SpaceX 数据中心已初具规模，网友直呼“中国速度”"
+    },
+    {
+      "level": 2,
+      "text": "纳德拉承认微软放缓应届生招聘，AI 时代年轻人的第一份工作更难拿"
+    },
+    {
+      "level": 2,
+      "text": "微软 AI 负责人警告：我们正跨越 AI 危险门槛，安全和对齐是当前最重要任务"
+    },
+    {
+      "level": 2,
+      "text": "腾讯用 AI 挑战药物研发领域前沿难题：成果登 Nature，在减重降糖、肿瘤免疫方向完成验证"
+    },
+    {
+      "level": 2,
+      "text": "微软纳德拉：自研 AI 落后 3~6 个月没关系，“量大管饱”才是硬道理"
+    },
+    {
+      "level": 2,
+      "text": "微软总裁史密斯警告：AI 让漏洞发现更快，开发者仓促打补丁或引发更多宕机"
+    },
+    {
+      "level": 2,
+      "text": "减少错别字：Canto-2 语音 AI 模型发布，让你的语音输入“零修改”直出"
+    },
+    {
+      "level": 2,
+      "text": "马斯克质疑称多数机器人演示是摆拍，Figure 接招用 41 秒视频回击"
+    },
+    {
+      "level": 2,
+      "text": "降幅约 20%~35%：报告称马斯克 SpaceX 降价出租 AI 算力"
+    },
+    {
+      "level": 2,
+      "text": "Anthropic 掌门人阿莫迪怒斥“人类将控制权交给 AI”说法荒谬，讽刺某些对手口是心非"
+    },
+    {
+      "level": 2,
+      "text": "高端 GPU“急寻下家”：数千枚英伟达 B300 涌入海外转售市场"
+    },
+    {
+      "level": 2,
+      "text": "迈出“全民隐私智能”第一步：OpenAI 开测私有推理，目标打造“零窥探 AI”"
+    },
+    {
+      "level": 2,
+      "text": "英伟达开放 Nemotron-Labs-Image-30B-A3B 生图 AI 模型权重：某些跑分超 GPT Image 2"
+    },
+    {
+      "level": 2,
+      "text": "亚马逊今年资本开支预计达 2200 亿美元创历史新高，AWS CFO 称 AI 赛道宁快勿慢"
+    },
+    {
+      "level": 2,
+      "text": "成本狂降至 100 万分之一：谷歌 DeepMind 预估如今 10 亿美元的 AI 任务 10 年后只需 1000 美元"
+    }
+  ],
+  "links": [
+    {
+      "href": "http://m.ruanmei.com/d/it/",
+      "text": "App"
+    },
+    {
+      "href": "http://m.ruanmei.com/d/it/",
+      "text": "公众号"
+    },
+    {
+      "href": "https://dyn.ithome.com/tougao/",
+      "text": "投稿"
+    },
+    {
+      "href": "https://www.ithome.com/tags/AI/#ifcomment",
+      "text": "评论"
+    },
+    {
+      "href": "javascript:;",
+      "text": "顶部"
+    },
+    {
+      "href": "https://www.ithome.com",
+      "text": "首页"
+    },
+    {
+      "href": "https://quan.ithome.com",
+      "text": "IT圈"
+    },
+    {
+      "href": "https://www.zuihuimai.com",
+      "text": "最会买"
+    },
+    {
+      "href": "https://www.ithome.com/tags/AI/#%23%23",
+      "text": "设置"
+    },
+    {
+      "href": "https://dyn.ithome.com/tougao/",
+      "text": "投稿"
+    },
+    {
+      "href": "https://www.ithome.com/tags/AI/#%23%23",
+      "text": "订阅"
+    },
+    {
+      "href": "https://www.ithome.com/rss/",
+      "text": "RSS订阅"
+    },
+    {
+      "href": "https://www.ithome.com/tags/AI/",
+      "text": "收藏IT之家"
+    },
+    {
+      "href": "https://www.ruanmei.com",
+      "text": "软媒应用"
+    },
+    {
+      "href": "https://m.ruanmei.com/",
+      "text": "App客户端"
+    },
+    {
+      "href": "https://yaozhi.ruanmei.com/",
+      "text": "要知App"
+    },
+    {
+      "href": "https://mofang.ruanmei.com/",
+      "text": "软媒魔方"
+    },
+    {
+      "href": "https://my.ruanmei.com/?page=register",
+      "text": "注册"
+    },
+    {
+      "href": "javascript:; ",
+      "text": "登录"
+    },
+    {
+      "href": "https://it.ithome.com",
+      "text": "业界"
+    },
+    {
+      "href": "https://mobile.ithome.com/",
+      "text": "手机"
+    },
+    {
+      "href": "https://www.ithome.com/pc/",
+      "text": "电脑"
+    },
+    {
+      "href": "https://www.ithome.com/labs/",
+      "text": "测评"
+    },
+    {
+      "href": "https://www.ithome.com/video/",
+      "text": "视频"
+    },
+    {
+      "href": "https://next.ithome.com/",
+      "text": "AI"
+    },
+    {
+      "href": "https://www.ithome.com/apple/",
+      "text": "苹果"
+    },
+    {
+      "href": "https://iphone.ithome.com/",
+      "text": "iPhone"
+    },
+    {
+      "href": "https://hmos.ithome.com/",
+      "text": "鸿蒙"
+    },
+    {
+      "href": "https://soft.ithome.com/",
+      "text": "软件"
+    },
+    {
+      "href": "https://auto.ithome.com",
+      "text": "智车"
+    },
+    {
+      "href": "https://digi.ithome.com/",
+      "text": "数码"
+    },
+    {
+      "href": "https://www.ithome.com/college/",
+      "text": "学院"
+    },
+    {
+      "href": "https://game.ithome.com/",
+      "text": "游戏"
+    },
+    {
+      "href": "https://www.ithome.com/live/",
+      "text": "直播"
+    },
+    {
+      "href": "https://www.ithome.com/5g/",
+      "text": "5G"
+    },
+    {
+      "href": "https://www.ithome.com/microsoft/",
+      "text": "微软"
+    },
+    {
+      "href": "https://win10.ithome.com/",
+      "text": "Win10"
+    },
+    {
+      "href": "https://win11.ithome.com/",
+      "text": "Win11"
+    },
+    {
+      "href": "https://www.ithome.com/zt/",
+      "text": "专题"
+    },
+    {
+      "href": "https://www.ithome.com/search/%E5%8D%8E%E4%B8%BA.html",
+      "text": "华为"
+    },
+    {
+      "href": "https://www.ithome.com/search/%E5%B0%8F%E7%B1%B3.html",
+      "text": "小米"
+    },
+    {
+      "href": "https://www.ithome.com/search/gta.html",
+      "text": "gta"
+    },
+    {
+      "href": "https://www.ithome.com/search/%E5%AE%9D%E9%A9%AC.html",
+      "text": "宝马"
+    },
+    {
+      "href": "https://www.ithome.com/search/%E8%8B%B9%E6%9E%9C.html",
+      "text": "苹果"
+    },
+    {
+      "href": "https://www.ithome.com/search/%E9%85%B7%E6%80%81%E7%A7%91.html",
+      "text": "酷态科"
+    },
+    {
+      "href": "https://www.ithome.com/search/deepseek.html",
+      "text": "deepseek"
+    },
+    {
+      "href": "https://www.ithome.com/search/%E6%AF%94%E4%BA%9A%E8%BF%AA.html",
+      "text": "比亚迪"
+    },
+    {
+      "href": "https://www.ithome.com/search/%E5%BE%AE%E4%BF%A1.html",
+      "text": "微信"
+    },
+    {
+      "href": "https://www.ithome.com/search/%E5%B0%8F%E9%B9%8F.html",
+      "text": "小鹏"
+    },
+    {
+      "href": "https://www.ithome.com/zt/autoguangzhou2026",
+      "text": "2026 广州国际车展专题"
+    }
+  ],
+  "page_type": "page",
+  "saved_to": "/Users/mac/hive/go_hive/.hive_go/tool-artifacts/web_scrape_1795839007000_www.ithome.com.txt",
+  "title": "AI_AI最新动态_IT之家",
+  "total_length": 20122,
+  "url": "https://www.ithome.com/tag/AI"
+}

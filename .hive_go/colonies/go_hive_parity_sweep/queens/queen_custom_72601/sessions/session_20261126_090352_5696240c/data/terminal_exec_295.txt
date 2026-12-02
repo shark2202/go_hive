@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84199,
+  "runtime_ms": 144,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python pipeline 文件 ===\n__init__.py\n__pycache__\nregistry.py\nrunner.py\nstage.py\nstages\n--- 公开符号 ---\nregistry.py:33:def register(name: str):\nregistry.py:50:def get_registered_stages() -> dict[str, type[PipelineStage]]:\nregistry.py:55:def build_stage(spec: dict[str, Any]) -> PipelineStage:\nregistry.py:77:def build_pipeline_from_config(\nregistry.py:91:def _ensure_builtins_registered() -> None:\nrunner.py:17:class PipelineRunner:\nstage.py:10:class PipelineRejectedError(Exception):\nstage.py:20:class PipelineContext:\nstage.py:31:class PipelineResult:\nstage.py:39:class PipelineStage(ABC):\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

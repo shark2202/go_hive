@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 77578,
+  "runtime_ms": 65,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== independent mode in Go ===\n\n=== harness ===\ne2e/p0_chat_test.go\ne2e/perfrecall15k/main.go\ne2e/recordproxy/recordproxy.go\ne2e/concept_flows_real_llm_test.go\ne2e/cmd/runtimelogs/main.go\ne2e/cmd/storagecompat/main.go\ninternal/toolgolden/canonical_test.go\ninternal/sentinel/escalation_source_test.go\ninternal/testframework/doc.go\ninternal/cli/queen_tool_library_test.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

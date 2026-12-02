@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 14526,
+  "runtime_ms": 40,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python terminal_tools 工具名 ===\n  terminal_glob(\n  terminal_job_logs(\n  terminal_job_manage(\n  terminal_job_start(\n  terminal_pty_close(*args, **kwargs) -> dict:  # noqa: D401\n  terminal_pty_close(session_id: str, force: bool = False) -> dict:\n  terminal_pty_open(\n  terminal_pty_open(*args, **kwargs) -> dict:\n  terminal_pty_run(\n  terminal_pty_run(*args, **kwargs) -> dict:  # noqa: D401\n  terminal_rg(\n=== Go builtin 工具名 ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

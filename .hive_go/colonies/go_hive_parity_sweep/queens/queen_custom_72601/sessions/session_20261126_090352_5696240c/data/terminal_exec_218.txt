@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 2439,
+  "runtime_ms": 1175,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 1. 包内文件与行数 ===\n     247 internal/orchestrator/buffer.go\n     429 internal/orchestrator/validator.go\n     452 internal/orchestrator/hallucination_test.go\n     579 internal/orchestrator/safe_eval_test.go\n    2734 internal/orchestrator/safe_eval.go\n    4441 total\n\n=== 2. 反向依赖: 谁 import 它 (go list 权威) ===\ngithub.com/shark2202/go_hive/go-hive/internal/orchestrator encoding/json fmt math math/big math/bits reflect regexp sort strconv strings sync time unicode/utf8\n--- count ---\n1\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

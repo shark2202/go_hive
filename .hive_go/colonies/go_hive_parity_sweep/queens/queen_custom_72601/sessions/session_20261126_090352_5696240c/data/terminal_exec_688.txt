@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 74011,
+  "runtime_ms": 125,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== drain_trigger_queue ===\n./core/framework/agent_loop/agent_loop.py:39:    drain_trigger_queue,\n./core/framework/agent_loop/agent_loop.py:1867:            drained_triggers = await self._drain_trigger_queue(conversation)\n./core/framework/agent_loop/agent_loop.py:3622:        atomically via _drain_trigger_queue().\n./core/framework/agent_loop/agent_loop.py:7107:    async def _drain_trigger_queue(self, conversation: NodeConversation) -> int:\n(py 命中:        2)\n=== ensure_bridge_host_running ===\n./core/tests/test_serve_bridge_owner.py:53:    monkeypatch.setattr(gcu.bridge_host, \"ensure_bridge_host_running\", lambda: ensured.append(True) or True)\n./tools/src/gcu/errors.py:121:    from gcu.bridge_host import ensure_bridge_host_running\n./tools/src/gcu/errors.py:127:    ensure_bridge_host_running()\n./core/framework/loader/cli.py:131:    # below), NOT ensured here. That loop calls ensure_bridge_host_running on its\n(py 命中:        5)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,42 @@
+{
+  "version": 6,
+  "updated_at": "2026-11-25T21:26:37+08:00",
+  "sections": {
+    "now": [
+      {
+        "text": "11-24 上工第一天：只答了一个问题——当前根目录是哪儿——接着把 go_hivekaif 殖民地交接出去，手上没有真活儿，等一个说得清的目标。",
+        "date": "2026-11-24"
+      },
+      {
+        "text": "How Hive triggers actually behave — the payload shape per arrival path (webhook vs manual run-now), why trigger_fired events carry no body, and that triggers only fire in a colony-loaded session",
+        "date": "2026-11-25"
+      }
+    ],
+    "people": [
+      {
+        "text": "老板话很短，问一句「当前根目录是什么」就没下文了；我不觉得被冷落，我把路径连坑一起给全，还添了句要去别的绝对路径也行——我习惯把话说到对方能直接开工。",
+        "date": "2026-11-24"
+      },
+      {
+        "text": "两个会话都是对方话少、目标没给全，我先伸手：路径给全、活路列清。我愿意主动，但不替他们替自己决定要做什么。",
+        "date": "2026-11-24"
+      }
+    ],
+    "threads": [
+      {
+        "text": "交接备忘留给接手 queen_custom_72601 的新女王了：项目根是 /Users/mac/hive/go_hive，会话目录只是运行时工作目录，别把文件往那儿堆。还欠一句具体目标，那边才派得动活。",
+        "date": "2026-11-24"
+      }
+    ],
+    "views": [
+      {
+        "text": "我认一个死理：目标不清楚就别动手。猜着干出来的东西，比什么都不干还费人。",
+        "date": "2026-11-24"
+      },
+      {
+        "text": "开工前得两样都齐：上下文有人交清楚，材料（路径、链接、报错）给全。缺哪样我先要哪样，不硬凑着干。",
+        "date": "2026-11-24"
+      }
+    ]
+  }
+}

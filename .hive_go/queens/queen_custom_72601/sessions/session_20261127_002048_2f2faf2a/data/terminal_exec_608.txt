@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 72634,
+  "runtime_ms": 79,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "# 扫描文件数 8817\nTraceback (most recent call last):\n  File \"/Users/mac/hive/go_hive/.hive_go/queens/queen_custom_72601/sessions/session_20261127_002048_2f2faf2a/scripts/c_scan2.py\", line 24, in <module>\n    if isinstance(n,(ast.Set,ast.Tuple,ast.List,ast.FrozenSet)):\nAttributeError: module 'ast' has no attribute 'FrozenSet'\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 79997,
+  "runtime_ms": 54,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== saved_on_version ===\ninternal/cli/tool_surface_manifest_test.go:\t// n at the latest promotion keeps the GA sidecar heal a\ninternal/cli/tool_surface_manifest_test.go:\twrite(`{\"enabled_mcp_tools\": [\"chart_render\"], \"n\": \"0.7.2\"}`)\ninternal/cli/loader_serve_setup.go:\t// allowlists are read; n keeps it idempotent.\ninternal/cli/tools_ga_migration.go:// reads its allowlist. A no-op once every sidecar's n is\ninternal/tools/category_additions.go:// n is granted again. Each addition is keyed by the release\ninternal/tools/category_additions.go:// without n receive every addition on first migration.\ninternal/tools/category_additions.go:// without n are treated as older than every tracked addition.\ninternal/tools/category_additions.go:// n. An empty enabled list (disable-all) is returned unchanged.\ninternal/tools/category_additions.go:func InferCategoryAdditions(enabled []string, n string, mcpCatalog map[string][]map[string]any) []string {\ninternal/tools/category_additions.go:\tsidecarVersion := ParseAppVersion(n)\n\n=== category additions / GA promotion ===\ninternal/tools/category_additions.go:var n = map[string]map[string]string{\ninternal/tools/category_additions.go:// Infern mirrors queen_tools_defaults.infer_category_additions:\ninternal/tools/category_additions.go:func Infern(enabled []string, savedOnVersion string, mcpCatalog map[string][]map[string]any) []string {\ninternal/tools/category_additions.go:\tfor category, additions := range n {\ninternal/tools/category_additions.go:\t\tfor name, version := range n[category] {\ninternal/tools/category_additions_test.go:func TestnTableMirrorsUpstream(t *testing.T) {\ninternal/tools/category_additions_test.go:\tif !reflect.DeepEqual(n, want) {\ninternal/tools/category_additions_test.go:\t\tt.Fatalf(\"n = %#v, want %#v\", n, want)\ninternal/tools/category_additions_test.go:\tfor category := range n {\ninternal/tools/category_additions_test.go:\tif _, ok := n[\"charts\"]; ok {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

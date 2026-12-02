@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #2 updated. Fields changed: status. Next pending: #3 — \"逐包做功能一致性对照（24 个包）\". Mark it in_progress before starting.",
+  "session_id": "session_20261126_074810_bffc892b",
+  "success": true,
+  "task": {
+    "active_form": "写符号抽取脚本导出两侧公开面",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795650780.920322,
+    "description": "用 Python ast 抽 Python 包的 module/class/func 签名，用 regex 抽 Go 包导出 type/func/method 签名，落在会话目录不污染仓库",
+    "id": 2,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "写符号抽取脚本，导出两侧公开面",
+    "updated_at": 1795650818.188591
+  },
+  "task_id": 2
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 79608,
+  "runtime_ms": 12,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total 32\n-rw-r--r--@  1 mac  staff    383 Nov 13 11:38 __init__.py\ndrwxr-xr-x@  4 mac  staff    128 Nov 18 15:43 __pycache__\ndrwxr-xr-x@  6 mac  staff    192 Nov 18 15:43 .\ndrwxr-xr-x@ 34 mac  staff   1088 Nov 22 08:17 ..\n-rw-r--r--@  1 mac  staff  10589 Nov 13 11:38 discovery.py\ndrwxr-xr-x@ 24 mac  staff    768 Nov 22 08:17 queen\n=== 是否有 recall_selector ===\n./queen/__pycache__/queen_profiles.cpython-311.pyc\n./queen/__pycache__/recall_selector.cpython-311.pyc\n./queen/recall_selector.py\n./queen/queen_profiles.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

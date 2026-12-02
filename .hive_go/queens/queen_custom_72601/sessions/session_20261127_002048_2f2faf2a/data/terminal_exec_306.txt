@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23062,
+  "runtime_ms": 15,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "85:class NodeSpec(BaseModel):\n86-    \"\"\"\n87-    Specification for a node in the graph.\n88-\n89-    This is the declarative definition of a node - what it does,\n90-    what it needs, and what it produces. The actual implementation\n91-    is separate (NodeProtocol).\n92-\n93-    Example:\n94-        NodeSpec(\n95-            id=\"calculator\",\n96-            name=\"Calculator Node\",\n97-            description=\"Performs mathematical calculations\",\n98-            node_type=\"event_loop\",\n99-            input_keys=[\"expression\"],\n100-            output_keys=[\"result\"],\n101-            tools=[\"calculate\", \"math_function\"],\n102-            system_prompt=\"You are a calculator...\"\n103-        )\n104-    \"\"\"\n105-\n106-    id: str\n107-    name: str\n108-    description: str\n109-\n110-    # Node behavior type\n111-    node_type: str = Field(\n112-        default=\"event_loop\",\n113-        description=\"Type: 'event_loop' (recommended), 'gcu' (browser automation).\",\n114-    )\n115-\n=== worker state use ===\n=== 350-372 ===\n        gc = self._gc\n        # Only skip retries for actual EventLoopNode instances (they handle\n        # retries internally).  Custom NodeProtocol impls registered via\n        # register_node should be retried by the executor.\n        from framework.agent_loop.agent_loop import AgentLoop as _ELN\n\n        if isinstance(node_impl, _ELN):\n            max_retries = 0\n        else:\n            max_retries = self.retry_state.max_retries\n\n        total_attempts = max(1, max_retries)\n        for attempt in range(total_attempts):\n            # Check pause\n            await self._run_gate.wait()\n\n            ctx.attempt = attempt + 1\n            start = time.monotonic()\n\n            try:\n                result = await node_impl.execute(ctx)\n                result.latency_ms = int((time.monotonic() - start) * 1000)\n\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

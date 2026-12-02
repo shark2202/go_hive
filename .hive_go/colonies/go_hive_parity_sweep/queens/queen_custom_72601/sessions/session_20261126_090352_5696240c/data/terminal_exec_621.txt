@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 16307,
+  "runtime_ms": 37,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== server 非 routes 文件 top15 ===\n   24456 total\n    1385 internal/server/chat_runtime.go\n     869 internal/server/app.go\n     844 internal/server/trigger_runtime.go\n     805 internal/server/llm_config.go\n     756 internal/server/session.go\n     682 internal/server/prepare_chat_input.go\n     615 internal/server/adapters_qmail.go\n     567 internal/server/config_slots.go\n     556 internal/server/chat_routes.go\n     536 internal/server/chat_colony_bridge.go\n     523 internal/server/chat_park.go\n     495 internal/server/adapters_channels.go\n     478 internal/server/queen_lifecycle_tools.go\n     462 internal/server/chat_reminders.go\n=== 非 routes 合计 ===\n   24456 total\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

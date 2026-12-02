@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #10 updated. Fields changed: status. Next pending: #13 — \"逐单元判定 aden_tools 工具族（对 Go integrations 15 组）\". Mark it in_progress before starting.",
+  "session_id": "session_20261126_090352_5696240c",
+  "success": true,
+  "task": {
+    "active_form": "正在汇总逐包结论",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795655437.4607732,
+    "description": "只在聊天里给结论，不落文件、不写仓库；每条结论带两侧 file:line",
+    "id": 10,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "按五档汇总并在聊天里给出逐包结论",
+    "updated_at": 1795674026.136263
+  },
+  "task_id": 10
+}

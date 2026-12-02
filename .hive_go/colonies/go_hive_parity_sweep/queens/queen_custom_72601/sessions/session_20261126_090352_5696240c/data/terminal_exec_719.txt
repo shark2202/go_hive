@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 76441,
+  "runtime_ms": 199,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "待补证据单元: 86\n\n-- go:internal_agentloop/misc :\n   0 条 Parity 注解（该单元为 Go 侧重组切块，无符号级映射可核）\n\n-- go:internal_server/chat :\n   Parity 注解 48 个去重符号；命中 compact→internal/agentloop/conversation.go:925；emit_credential_form_requested→internal/eventbus/emit.go:311；execute→internal/playbook/runner.go:645；subscribe_stall_check→internal/server/stall_check.go:79；PastConversationsReminderSource→internal/agentloop/past_conversations_remi\n\n-- go:internal_server/misc :\n   0 条 Parity 注解（该单元为 Go 侧重组切块，无符号级映射可核）\n\n-- go:internal_sentinel :\n   Parity 注解 5 个去重符号；命中 SlackSocketListener→internal/sentinel/listeners.go:230；render_help→internal/mcpregistry/nativecli/help.go:25；未见同名 SentinelManager(注解 internal/sentinel/manager.go:47)；build_sentinel_setup_tool(注解 internal/sentinel/sentinel_tool.go:72)；handle(注解 internal/sentinel/sentinel_tool.go:\n\n-- go:internal_mcpregistry_nativecli :\n   0 条 Parity 注解（该单元为 Go 侧重组切块，无符号级映射可核）\n\n-- go:internal_cli/misc :\n   0 条 Parity 注解（该单元为 Go 侧重组切块，无符号级映射可核）\n\n生成: 86 条\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 12081,
+  "runtime_ms": 41,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "keys: ['unit_id', 'side', 'pkg', 'rel', 'go_files', 'go_prod_files', 'go_test_files', 'go_prod_loc', 'importers', 'importer_count', 'py_refs_seen_here']\npyrefs: 97\nsample: ['docs/key_concepts/queen.md', 'framework/agent_loop/agent_loop.py', 'framework/agent_loop/internals/sentinel_tool.py', 'framework/agent_loop/internals/tool_result_handler.py', 'framework/agent_loop/internals/vision_fallback.py', 'framework/agents/queen/nodes/__init__.py', 'framework/agents/queen/queen_profiles.py', 'framework/agents/queen/queen_tools_config.py']\nloc: None files: None\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42086,
+  "runtime_ms": 25,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== startColonyHost signature/build ===\ninternal/cli/loader_colony_host.go:111:func startColonyHost(ctx context.Context, built *colonyhost.Host, home hivehome.Home, queenName, colonyID string) error {\ninternal/cli/loader_colony_host.go-112-\tif err := built.Start(ctx); err != nil {\ninternal/cli/loader_colony_host.go-113-\t\treturn fmt.Errorf(\"start colony runtime for %s: %w\", colonyID, err)\ninternal/cli/loader_colony_host.go-114-\t}\ninternal/cli/loader_colony_host.go-115-\tif _, err := built.StartOverseer(ctx, queenOverseerSpec(home, queenName), nil); err != nil {\ninternal/cli/loader_colony_host.go-116-\t\tbuilt.Stop()\ninternal/cli/loader_colony_host.go-117-\t\treturn fmt.Errorf(\"start colony overseer for %s: %w\", colonyID, err)\ninternal/cli/loader_colony_host.go-118-\t}\ninternal/cli/loader_colony_host.go-119-\treturn nil\ninternal/cli/loader_colony_host.go-120-}\ninternal/cli/loader_colony_host.go-121-\ninternal/cli/loader_colony_host.go-122-// queenOverseerSpec is the identity the colony's persistent overseer runs\ninternal/cli/loader_colony_host.go-123-// under: the bound queen's persona when a profile is readable, otherwise a\ninternal/cli/loader_colony_host.go-124-// plain queen prompt so a colony without a materialised profile still has a\ninternal/cli/loader_colony_host.go-125-// client-facing overseer.\ninternal/cli/loader_colony_host.go-126-func queenOverseerSpec(home hivehome.Home, queenName string) agentloop.AgentSpec {\ninternal/cli/loader_colony_host.go-127-\tprompt := \"You are the queen of this colony. Coordinate its workers and report progress to the user.\"\ninternal/cli/loader_colony_host.go-128-\tname := \"Queen\"\ninternal/cli/loader_colony_host.go-129-\tif queenID := strings.TrimSpace(queenName); queenID != \"\" {\ninternal/cli/loader_colony_host.go-130-\t\tname = queenID\ninternal/cli/loader_colony_host.go-131-\t\tif profile, err := queen.LoadQueenProfile(home.QueensDir(), queenID); err == nil {\ninternal/cli/loader_colony_host.go-132-\t\t\tif identity := strings.TrimSpace(queen.FormatQueenIdentityPrompt(profile, nil)); identity != \"\" {\ninternal/cli/loader_colony_host.go-133-\t\t\t\tprompt = identity\ninternal/cli/loader_colony_host.go-134-\t\t\t}\ninternal/cli/loader_colony_host.go-135-\t\t}\ninternal/cli/loader_colony_host.go-136-\t}\ninternal/cli/loader_colony_host.go-137-\treturn agentloop.AgentSpec{\ninternal/cli/loader_colony_host.go-138-\t\tID:               \"queen\",\ninternal/cli/loader_colony_host.go-139-\t\tName:             name,\ninternal/cli/loader_colony_host.go-140-\t\tAgentType:        \"event_loop\",\ninternal/cli/loader_colony_host.go-141-\t\tToolAccessPolicy: \"explicit\",\ninternal/cli/loader_colony_host.go-142-\t\tMaxRetries:       3,\ninternal/cli/loader_colony_host.go-143-\t\tSystemPrompt:     &prompt,\ninternal/cli/loader_colony_host.go-144-\t}\ninternal/cli/loader_colony_host.go-145-}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

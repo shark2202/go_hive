@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 83774,
+  "runtime_ms": 16,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Go globaldb 公开面 ===\ngrid_query.go:12:type SqlBuildError struct {\ngrid_query.go:16:func (e *SqlBuildError) Error() string { return e.Message }\ngrid_query.go:18:func sqlErr(format string, args ...any) error {\ngrid_query.go:44:type ColumnSet map[string]struct{}\ngrid_query.go:46:func NewColumnSet(names ...string) ColumnSet {\ngrid_query.go:54:func QuoteIdent(name string, allowed ColumnSet) (string, error) {\ngrid_query.go:66:func SQLLiteral(value any) (string, error) {\ngrid_query.go:88:func formatFloat(v float64) (string, error) {\ngrid_query.go:95:func formatInt(v any) string {\ngrid_query.go:122:func quoteText(s string) string {\ngrid_query.go:127:func likeEscape(value any) string {\ngrid_query.go:135:func asText(ident string) string { return \"CAST(\" + ident + \" AS TEXT)\" }\ngrid_query.go:137:func condition(f map[string]any, allowed ColumnSet) (string, error) {\ngrid_query.go:178:func BuildFilterClause(filters []map[string]any, allowed ColumnSet) (string, error) {\ngrid_query.go:195:func BuildSearchClause(search any, allowed ColumnSet) (string, error) {\ngrid_query.go:220:func sortedColumns(allowed ColumnSet) []string {\ngrid_query.go:229:func combineWhere(clauses ...string) string {\ngrid_query.go:242:type SelectOptions struct {\ngrid_query.go:251:func BuildSelect(table string, allowed ColumnSet, opts SelectOptions) (string, error) {\ngrid_query.go:280:func BuildCount(table string, allowed ColumnSet, filters []map[string]any, search any) (string, error) {\ngrid_query.go:296:type GroupCountsOptions struct {\ngrid_query.go:303:func BuildGroupCounts(table string, allowed ColumnSet, opts GroupCountsOptions) (string, error) {\ngrid_query.go:328:func BuildDelete(table string, pk map[string]any, pkCols []string) (string, error) {\ngrid_query.go:351:func pythonStr(value any) string {\ngrid_query.go:373:func pythonRepr(value any) string {\ngrid_query.go:386:func pythonFloatRepr(v float64) string {\nclient.go:22:type NotSignedInError struct {\nclient.go:26:func (e *NotSignedInError) Error() string { return e.Message }\nclient.go:28:type GlobalDbError struct {\nclient.go:33:func (e *GlobalDbError) Error() string { return e.Message }\nclient.go:35:type Client struct {\nclient.go:41:func NewClientFromEnv() (*Client, error) {\nclient.go:50:func NewClient(baseURL, jwt string) *Client {\nclient.go:64:func (c *Client) SetTransport(rt http.RoundTripper) {\nclient.go:68:func (c *Client) Request(ctx context.Context, method, path string, body any, params url.Values) (any, error) {\nclient.go:114:func extractError(raw []byte, status int) string {\nclient.go:135:func (c *Client) SQL(ctx context.Context, sqlText string, rowCap *int) (any, error) {\nclient.go:143:func (c *Client) Query(ctx context.Context, sqlText string, rowCap *int) (any, error) {\nclient.go:151:func (c *Client) Upsert(ctx context.Context, table string, row map[string]any, sourceColony, mode string) (any, error) {\nclient.go:162:func (c *Client) ImportRows(ctx context.Context, table string, rows []map[string]any, sourceColony string) (any, error) {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

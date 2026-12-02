@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 73276,
+  "runtime_ms": 35,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "loader: 36 missing public syms\n   func    get_kimi_code_token   <- loader/agent_loader.py:518\n   func    get_antigravity_token   <- loader/agent_loader.py:785\n   class   AgentInfo   <- loader/agent_loader.py:836\n   func    load_agent_export   <- loader/agent_loader.py:1027\n   method  AgentLoader.register_tool   <- loader/agent_loader.py:1402\n   method  AgentLoader.set_approval_callback   <- loader/agent_loader.py:1465\n   method  AgentLoader.get_entry_points   <- loader/agent_loader.py:1900\n   method  AgentLoader.cleanup_async   <- loader/agent_loader.py:2060\n   class   MCPErrorCode   <- loader/mcp_errors.py:6\n   class   MCPConnectTimeoutError   <- loader/mcp_errors.py:40\n   class   MCPAuthError   <- loader/mcp_errors.py:50\n   class   MCPInstallError   <- loader/mcp_errors.py:60\n   class   MCPProtocolMismatchError   <- loader/mcp_errors.py:70\n   class   MCPVersionConflictError   <- loader/mcp_errors.py:80\n   class   MCPHealthCheckError   <- loader/mcp_errors.py:90\n   func    cmd_mcp_install   <- loader/mcp_registry_cli.py:420\n   func    cmd_mcp_add   <- loader/mcp_registry_cli.py:453\n   func    cmd_mcp_mode   <- loader/mcp_registry_cli.py:545\n   func    cmd_mcp_run   <- loader/mcp_registry_cli.py:559\n   func    cmd_mcp_remove   <- loader/mcp_registry_cli.py:579\n   func    cmd_mcp_enable   <- loader/mcp_registry_cli.py:592\n   func    cmd_mcp_disable   <- loader/mcp_registry_cli.py:605\n   func    cmd_mcp_list   <- loader/mcp_registry_cli.py:618\n   func    cmd_mcp_info   <- loader/mcp_registry_cli.py:645\n   func    cmd_mcp_config   <- loader/mcp_registry_cli.py:746\n   func    cmd_mcp_search   <- loader/mcp_registry_cli.py:796\n   func    cmd_mcp_health   <- loader/mcp_registry_cli.py:817\n   func    cmd_mcp_init   <- loader/mcp_registry_cli.py:852\n   func    cmd_mcp_update   <- loader/mcp_registry_cli.py:869\n   class   PreloadValidationError   <- loader/preload_validation.py:20\n   class   PreloadResult   <- loader/preload_validation.py:30\n   func    validate_graph_structure   <- loader/preload_validation.py:38\n   func    validate_credentials   <- loader/preload_validation.py:49\n   func    credential_errors_to_json   <- loader/preload_validation.py:113\n   func    run_preload_validation   <- loader/preload_validation.py:158\n   method  ToolRegistry.get_registered_names   <- loader/tool_registry.py:533\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,1 @@
+{"content":"I'll start by reading the bundle for this unit.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"path\": \"/tmp/parity_scratch/bundles/py__llm.json\"}","name":"read_file"},"id":"call_0f7f8dc2d67241a283c38597","type":"function"}]}

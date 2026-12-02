@@ -1,0 +1,65 @@
+{
+  "message": "Created 4 task(s): #1-#4. Mark #1 in_progress before starting it.",
+  "session_id": "worker_11",
+  "success": true,
+  "task_ids": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "tasks": [
+    {
+      "active_form": "定对应关系",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655459.705405,
+      "description": "读 package-parity.json、rg // Parity: 注解、go list -deps 反查 importers，确定 counterpart",
+      "id": 1,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Step A: 定 internal/cli 与 Python 侧的对应关系",
+      "updated_at": 1795655459.705405
+    },
+    {
+      "active_form": "比对功能维度",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655459.705405,
+      "description": "Go: rg ^func [A-Z]|^type [A-Z] 于 internal/cli；Python 侧 CLI 相关包导出符号归一化比对",
+      "id": 2,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Step B: 抽样两侧公开符号算覆盖率",
+      "updated_at": 1795655459.705405
+    },
+    {
+      "active_form": "比对语义维度",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655459.705405,
+      "description": "参数/返回形状、错误契约、默认值、边界、并发语义",
+      "id": 3,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Step C: 抽 3~8 个核心函数逐对比较语义",
+      "updated_at": 1795655459.705405
+    },
+    {
+      "active_form": "判定并写回 tracker",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655459.705405,
+      "description": "过五条反假阳性检查后定档，evidence 用真行号",
+      "id": 4,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Step D: 五档判定 + rg -n 双证据，写 tracker_upsert",
+      "updated_at": 1795655459.705405
+    }
+  ]
+}

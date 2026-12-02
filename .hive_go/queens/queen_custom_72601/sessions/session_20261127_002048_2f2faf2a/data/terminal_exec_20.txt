@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 8130,
+  "runtime_ms": 128,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "7501 ./agent_loop.py\n1873 ./conversation.py\n1014 ./internals/compaction.py\n597 ./internals/tool_result_handler.py\n568 ./reminders.py\n545 ./internals/synthetic_tools.py\n501 ./internals/sentinel_tool.py\n486 ./idle_nudge.py\n471 ./internals/types.py\n466 ./internals/vision_fallback.py\n408 ./internals/event_publishing.py\n404 ./types.py\n379 ./internals/credential_tool.py\n350 ./internals/cursor_persistence.py\n312 ./tracker_snapshot_reminder.py\n291 ./internals/tool_input_coercer.py\n227 ./prompting.py\n191 ./tool_skill_reminders.py\n169 ./colony_parallel_nudge.py\n146 ./memory_reminders.py\n145 ./internals/judge_pipeline.py\n119 ./active_workers_reminder.py\n107 ./colony_worker_snapshot_reminder.py\n103 ./internals/stall_detector.py\n91 ./stream_stall.py\n74 ./tests/test_reminder_energize.py\n61 ./past_conversations_reminder.py\n35 ./__init__.py\n31 ./turn_context_reminder.py\n18 ./visible_error.py\n7 ./internals/__init__.py\n0 ./tests/__init__.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": false,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 47467,
+  "runtime_ms": 1,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "direct",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "## internal/hiveconf (Go 侧: 3 生产文件 / 958 行, 2 测试文件)\nimporter 数: 8\nimporter 示例: internal/colony, internal/memory, internal/pipeline, internal/server\n\n### 本包内 // Parity: 注解指向的 Python 包 (3 个)\n  framework/config.py, framework/config.py's, framework/loader/agent_loader.py\n\n### Go 公开声明: 共 42 个, 前 40\n  AntigravityToken:146, ClaudeCodeToken:35, ClaudeCodeTokenContext:41, claudeTokenExpired:91, codexLastRefresh:111, CodexToken:82, CodexTokenContext:88, codexTokenExpired:102, errSubscriptionNoRefreshToken:72, floatValue:465, homeDir:202, int64Value:441, JSONInt:58, KimiCodeToken:123, Load:29, MaxToolResultChars:103, numericConfigInt:115, oauthRefreshRequest:75, oauthTokenGrant:82, parseISO8601:133, parseOAuthTokenGrant:308, readJSONObject:397, refreshClaudeCredentials:168, refreshCodexCredentials:197, refreshSubscriptionToken:499, requestOAuthToken:257, requestOAuthTokenWithRetry:228, resetSubscriptionRefreshFlights:535, retryableTokenStatus:293, saveClaudeCredentials:351, saveCodexCredentials:373, Section:49, sectionCatalogContext:161, sleepContext:541, subscriptionRefreshFlight:485, SubscriptionToken:171, SubscriptionTokenContext:178, summarizeTokenBody:339, tokenRetryDelay:301, truthy:211",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,66 @@
+{
+  "kind": "script",
+  "results": [
+    {
+      "kind": "exec",
+      "last_insert_rowid": 0,
+      "rowcount": 7
+    },
+    {
+      "columns": [
+        "unit_id",
+        "status",
+        "verdict",
+        "evidence_strength"
+      ],
+      "kind": "rows",
+      "rowcount": 7,
+      "rows": [
+        [
+          "go:internal_colony",
+          "done",
+          "部分一致",
+          "B"
+        ],
+        [
+          "go:internal_lsp",
+          "done",
+          "可接受差异",
+          "B"
+        ],
+        [
+          "go:internal_mcpregistry",
+          "done",
+          "可接受差异",
+          "B"
+        ],
+        [
+          "go:internal_memory",
+          "done",
+          "部分一致",
+          "B"
+        ],
+        [
+          "go:internal_skills",
+          "done",
+          "部分一致",
+          "B"
+        ],
+        [
+          "go:internal_tools_integrations_data",
+          "done",
+          "合理新增",
+          "B"
+        ],
+        [
+          "py:observability",
+          "done",
+          "部分一致",
+          "A"
+        ]
+      ],
+      "truncated": false
+    }
+  ],
+  "success": true
+}

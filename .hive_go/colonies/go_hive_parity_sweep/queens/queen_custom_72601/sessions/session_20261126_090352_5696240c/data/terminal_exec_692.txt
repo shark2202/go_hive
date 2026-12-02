@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 74284,
+  "runtime_ms": 44,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "func EmitTriggerFired(session *Session, triggerID, triggerType string) {\n\tif session == nil {\n\t\treturn\n\t}\n\tnowWall := session.NowWall()\n\tlastFiredAt := int64(nowWall * 1000)\n\tstat := session.BumpTriggerFire(triggerID, lastFiredAt)\n\n\tif session.EventBus == nil {\n\t\treturn\n\t}\n\n\ttaskStr := \"\"\n\tnameStr := triggerID\n\tif def, ok := session.LookupTrigger(triggerID); ok {\n\t\ttaskStr = def.Task\n\t\tif def.Description != \"\" {\n\t\t\tnameStr = def.Description\n\t\t}\n\t}\n\n\tdata := map[string]any{\n\t\t\"trigger_id\":    triggerID,\n\t\t\"trigger_type\":  triggerType,\n\t\t\"name\":          nameStr,\n\t\t\"task\":          taskStr,\n\t\t\"last_fired_at\": lastFiredAt,\n\t\t\"fire_count\":    stat.FireCount,\n\t}\n\tif mono, ok := session.TriggerNextFire()[triggerID]; ok {\n\t\tremaining := math.Max(0, mono-session.NowMonotonic())\n\t\tdata[\"next_fire_in\"] = remaining\n\t\tdata[\"next_fire_at\"] = int64((nowWall + remaining) * 1000)\n\t}\n\n\tevent := eventbus.NewAgentEvent(eventbus.EventTriggerFired, \"queen\")\n\tevent.Data = data\n\tsession.EventBus.Publish(event)\n}\n\n// Parity: framework/tools/queen_lifecycle_tools.py::_persist_active_triggers\nfunc PersistActiveTriggers(session *Session, sessionID string) {\n=== 谁消费 trigger_fired ===\ninternal/eventbus/event_type.go:121:\tEventTriggerFired       EventType = \"trigger_fired\"\ninternal/eventbus/event_type.go:208:\tEventTriggerFired,\ninternal/eventbus/event_type_lookup.go:69:\t{\"TRIGGER_FIRED\", EventTriggerFired},\ninternal/server/chat_routes.go:369:\teventbus.EventTriggerFired:         {},\ninternal/server/chat_routes.go:424:\t\"trigger_fired\":                    {},\ninternal/server/routes_session_triggers.go:405:\tEmitTriggerFired(session, triggerID, def.TriggerType)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

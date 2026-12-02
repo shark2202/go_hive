@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 39377,
+  "runtime_ms": 78,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{'16': (1443, 2146), '19': (1689, 2146), '20': (1768, 2146), '21': (1859, 2146), '22': (1932, 2146), '23': (2033, 2146)}\ninserted §23 at 2147\ninserted §22 at 2147\ninserted §21 at 2147\ninserted §20 at 2147\ninserted §19 at 2147\ninserted §16 at 2147\nok 2339\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

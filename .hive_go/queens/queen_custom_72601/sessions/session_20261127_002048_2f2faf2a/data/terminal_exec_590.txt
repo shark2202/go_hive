@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 70442,
+  "runtime_ms": 3395,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== pip 装 lark-oapi 试探(仅下载) ===\nCollecting lark-oapi\n  Downloading lark_oapi-1.9.0-py3-none-any.whl (7.7 MB)\nSaved ./larkprobe/lark_oapi-1.9.0-py3-none-any.whl\nSuccessfully downloaded lark-oapi\nWARNING: You are using pip version 21.2.4; however, version 26.0.1 is available.\nYou should consider upgrading via the '/Applications/Xcode.app/Contents/Developer/usr/bin/python3 -m pip install --upgrade pip' command.\n=== 产物 ===\nlark_oapi-1.9.0-py3-none-any.whl\n=== 飞书文档可达性 ===\nopen.feishu.cn 200 0.250971s\npypi 200\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

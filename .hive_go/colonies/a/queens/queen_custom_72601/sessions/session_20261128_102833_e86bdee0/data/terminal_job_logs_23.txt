@@ -1,0 +1,11 @@
+{
+  "data": "patched\nsyntax ok\n=== 第二遍（验证去重）===\nfetched=1690 new=10 errors=1 ledger=77\nERR: Simon Willison(https://simonwillison.net/atom/everything/): ConnectionResetError\n=== 第三遍（确认稳定为 0）===\nfetched=1690 new=0 errors=1 ledger=77\nERR: Simon Willison(https://simonwillison.net/atom/everything/): URLError\n",
+  "eof": true,
+  "exit_code": 0,
+  "next_offset": 330,
+  "offset": 0,
+  "runtime_ms": 48236,
+  "status": "exited",
+  "timed_out": false,
+  "truncated_bytes_dropped": 0
+}

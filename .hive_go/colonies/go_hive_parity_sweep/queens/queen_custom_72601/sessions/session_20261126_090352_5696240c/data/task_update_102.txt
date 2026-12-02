@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #3 updated. Fields changed: status. Next pending: #4 — \"逐包做语义一致性对照（签名/行为/错误契约）\". Mark it in_progress before starting.",
+  "session_id": "session_20261126_074810_bffc892b",
+  "success": true,
+  "task": {
+    "active_form": "逐包做功能一致性对照",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795650780.920322,
+    "description": "每个 Python 包对照其 Go 对应物，判定功能是否齐备：模块是否都有归属、公开函数是否都有对应实现",
+    "id": 3,
+    "metadata": {},
+    "owner": "queen",
+    "status": "completed",
+    "subject": "逐包做功能一致性对照（24 个包）",
+    "updated_at": 1795651129.91938
+  },
+  "task_id": 3
+}

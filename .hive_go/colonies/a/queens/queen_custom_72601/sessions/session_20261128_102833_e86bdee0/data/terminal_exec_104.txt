@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 34508,
+  "runtime_ms": 70,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\n \"count\": 5,\n \"items\": [\n  {\n   \"title\": \"把 MiniMax H3Image 塞进 1L 盒子：ThinkStation PGX 单机与双机原生 4K 生图实测\",\n   \"link\": \"https://www.infoq.cn/article/NbtPgaZdwwaZ5uBiWWCM\",\n   \"source\": \"InfoQ 中文\",\n   \"first_seen\": \"2026-11-28T03:20:39+00:00\"\n  },\n  {\n   \"title\": \"AMD 联合中科慧灵完成人形机器人端侧 AI 验证，探索“大小脑”双处理器架构\",\n   \"link\": \"https://www.infoq.cn/article/stLpgV1kNHuvr21qRH9x\",\n   \"source\": \"InfoQ 中文\",\n   \"first_seen\": \"2026-11-28T03:20:39+00:00\"\n  },\n  {\n   \"title\": \"具身智能没有“速胜论”：从 70% 到 99.999%，机器人走出实验室还有多远\",\n   \"link\": \"https://www.infoq.cn/news/pcisT9ByOG238U0WZEGD\",\n   \"source\": \"InfoQ 中文\",\n   \"first_seen\": \"2026-11-28T03:20:39+00:00\"\n  },\n  {\n   \"title\": \"做了 16 年数据库，蚂蚁 OceanBase 为什么要再造一个 AI 数据平台？\",\n   \"link\": \"https://www.infoq.cn/article/2YvROKs0CHz1yR4Wi02o\",\n   \"source\": \"InfoQ 中文\",\n   \"first_seen\": \"2026-11-28T03:20:39+00:00\"\n  },\n  {\n   \"title\": \"从语音基座到语音应用：讯飞语音大模型能力全解\",\n   \"link\": \"https://www.infoq.cn/minibook/h1BlHGoTKyeLgs0KmAhe\",\n   \"source\": \"InfoQ 中文\",\n   \"first_seen\": \"2026-11-28T03:20:39+00:00\"\n  }\n ]\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

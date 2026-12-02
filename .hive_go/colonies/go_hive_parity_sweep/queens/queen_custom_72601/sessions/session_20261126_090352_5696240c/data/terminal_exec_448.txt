@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 78536,
+  "runtime_ms": 59,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "########## agents  (20 modules, 7230 loc)\n  NONE __init__.py                            []\n  NONE agent.py                               []\n  NONE conftest.py                            []\n  NONE queen_memory_v2.py                     []\n  NONE queen_profiles.py                      []\n  NONE queen_tools_config.py                  []\n  NONE queen_tools_defaults.py                []\n  NONE recall_selector.py                     []\n  NONE reflection_agent.py                    []\n  NONE soul_probes.py                         []\n  NONE soul_reflection.py                     []\n  NONE test_deferred_handle_redeemers.py      []\n  NONE test_queen_profiles_defaults.py        []\n########## tasks  (18 modules, 5672 loc)\n  NONE __init__.py                            []\n  NONE _context.py                            []\n  NONE test_e2e.py                            []\n  NONE test_integration.py                    []\n  NONE test_reminders.py                      []\n  NONE test_scoping.py                        []\n  NONE test_store.py                          []\n  NONE test_tools.py                          []\n########## tools  (10 modules, 7213 loc)\n  NONE __init__.py                            []\n  NONE harness_tools.py                       []\n  NONE queen_mail_tools.py                    []\n  NONE tool_tiers.py                          []\n  NONE tracker_tools.py                       []\n  NONE worker_monitoring_tools.py             []\n########## llm  (12 modules, 6146 loc)\n  NONE __init__.py                            []\n  NONE key_check.py                           []\n  NONE key_pool.py                            []\n  NONE litellm.py                             []\n  NONE model_catalog.py                       []\n########## maintenance  (5 modules, 1834 loc)\n  NONE __init__.py                            []\n########## sentinel  (9 modules, 2090 loc)\n  NONE __init__.py                            []\n########## storage  (9 modules, 2279 loc)\n  NONE __init__.py                            []\n########## credentials  (20 modules, 9473 loc)\n  NONE __init__.py                            []\n  NONE base_provider.py                       []\n  NONE hubspot_provider.py                    []\n  NONE key_storage.py                         []\n  NONE lifecycle.py                           []\n  NONE setup.py                               []\n  NONE test_aden_sync.py                      []\n  NONE test_credential_store.py               []\n  NONE validation.py                          []\n  NONE zoho_provider.py                       []\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

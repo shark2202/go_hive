@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 53082,
+  "runtime_ms": 7,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\nimport (\n\t\"fmt\"\n\t\"sort\"\n\t\"strings\"\n)\n\n// Queen phases. Anything else is treated as independent, matching upstream's\n// `if self.phase == \"colony\": base = prompt_colony else: base =\n// prompt_independent`.\nconst (\n\tPhaseIndependent = \"independent\"\n\tPhaseColony      = \"colony\"\n)\n\n// IndependentPhasePrompt is the INDEPENDENT-phase base prompt.\n//\n// Parity: framework/server/queen_orchestrator.py::create_queen --\n// character core + role + tool docs + shared rules + independent-only rules.\nfunc IndependentPhasePrompt() string {\n\treturn queenCharacterCore +\n\t\tqueenRoleIndependent +\n\t\tqueenToolsIndependent +\n\t\tqueenBehaviorAlways +\n\t\tqueenBehaviorIndependent\n}\n\n// ColonyPhasePrompt is the COLONY-phase base prompt.\n//\n// The shared rules sit last here on purpose (upstream keeps\n// `_queen_behavior_colony` ahead of `_queen_behavior_always` so the\n// colony-specific \"first step is tracker_sql CREATE TABLE\" anchor reads before\n// the generic \"task_create FIRST\" default).\n//\n// Parity: framework/server/queen_orchestrator.py::create_queen\nfunc ColonyPhasePrompt() string {\n\treturn queenCharacterCore +\n\t\tqueenRoleColony +\n\t\tqueenToolsColony +\n\t\tqueenBehaviorColony +\n\t\tqueenBehaviorAlways\n}\n\n// PhasePrompt returns the base prompt for one phase.\n//\n// Parity: framework/tools/queen_lifecycle_tools.py::QueenPhaseState.get_static_prompt\nfunc PhasePrompt(phase string) string {\n\tif phase == PhaseColony {\n\t\treturn ColonyPhasePrompt()\n\t}\n\treturn IndependentPhasePrompt()\n}\n\n// StaticPromptOptions are the inputs of the queen's cache-stable prefix.\ntype StaticPromptOptions struct {\n\t// Identity is the rendered queen persona (identity + soul, in the order\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 10321,
+  "runtime_ms": 42,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "__init__.py\n__pycache__\ngmail_tool.py\nREADME.md\n=== 一个工具的声明形态 ===\n__pycache__/:\n__init__.cpython-311.pyc\n\n\n=== 找 ToolSpec/name= 形态 ===\n---\n./hubspot_tool/tests/test_hubspot_tool.py\n./intercom_tool/tests/test_intercom_tool.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

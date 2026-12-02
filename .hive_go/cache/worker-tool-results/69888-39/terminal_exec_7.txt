@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 94690,
+  "runtime_ms": 13,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "   12747 total\n    2935 colony_runtime.py\n    2269 event_bus.py\n    1879 agent_host.py\n    1269 execution_manager.py\n     956 worker.py\n     903 tracker_db.py\n     537 stream_runtime.py\n     365 runtime_resources.py\n     269 triggers.py\n     206 worker_profiles.py\n     172 webhook_server.py\n     172 colony_tools_config.py\n     144 colony_metadata.py\n     114 colony_db.py\n     105 runtime_health.py\n     103 events_policy.py\n     102 event_log.py\n     100 colony_binding.py\n      61 shared_state.py\n      56 __init__.py\n      21 outcome_aggregator.py\n       9 isolation.py\n=== Parity annotations in internal/colony ===\ninternal/colony/runtime_stop.go:6\ninternal/colony/tracker_wiring_test.go:4\ninternal/colony/runtime_options.go:4\ninternal/colony/worker_tier_spawn_test.go:4\ninternal/colony/worker_event_split_test.go:2\ninternal/colony/adaptive_budget_test.go:14\ninternal/colony/runtime_worker_lifecycle.go:7\ninternal/colony/overseer_park_test.go:5\ninternal/colony/resume_workers.go:5\ninternal/colony/playbook_tools_test.go:7\ninternal/colony/tiering_view.go:1\ninternal/colony/worker_profile_apply.go:3\ninternal/colony/run_test.go:4\ninternal/colony/worker_task_reminders_test.go:5\ninternal/colony/worker_task_tools_test.go:1\ninternal/colony/tracker.go:2\ninternal/colony/worker_emitter.go:4\ninternal/colony/overseer_reminders.go:1\ninternal/colony/batch_ids.go:2\ninternal/colony/worker_tool_selection_test.go:1\ninternal/colony/runtime_overseer_test.go:14\ninternal/colony/browser_profile.go:2\ninternal/colony/skills_surface.go:4\ninternal/colony/replay_credits_wiring_test.go:3\ninternal/colony/reminder_matrix_test.go:1\ninternal/colony/worker_status.go:2\ninternal/colony/stream_wiring_test.go:3\ninternal/colony/worker_definition_test.go:7\ninternal/colony/overseer_tools.go:4\ninternal/colony/worker_doom_loop.go:2\ninternal/colony/worker_model_slot_test.go:2\ninternal/colony/worker_profile_test.go:8\ninternal/colony/worker_exec_root_test.go:1\ninternal/colony/stream_network_e2e_test.go:2\ninternal/colony/pipeline_outputs_test.go:2\ninternal/colony/overseer_task_reminders_test.go:2\ninternal/colony/goal_outcome.go:2\ninternal/colony/worker_transcript.go:4\ninternal/colony/playbook_verbatim_test.go:10\ninternal/colony/stream_wiring.go:3\ninternal/colony/runtime.go:36\ninternal/colony/worker_reminders.go:8\ninternal/colony/overseer_emitter_test.go:6\ninternal/colony/skills_watcher_test.go:1\ninternal/colony/worker_search_tools_test.go:1\ninternal/colony/overseer_park.go:5\ninternal/colony/queen_tools_test.go:7\ninternal/colony/playbook_notify.go:1\ninternal/colony/worker_state.go:3\ninternal/colony/worker_stall_test.go:5\ninternal/colony/worker_escalation.go:3\ninternal/colony/overseer_loop_config.go:2\ninternal/colony/worker_completion_test.go:3\ninternal/colony/overseer_emitter.go:3\ninternal/colony/playbook_worker_seq_test.go:1\ninternal/colony/worker_meta_test.go:5\ninternal/colony/trigger.go:4\ninternal/colony/colony_selfhost_test.go:9\ninternal/colony/resume_test.go:5\ninternal/colony/playbook_grace_test.go:4\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

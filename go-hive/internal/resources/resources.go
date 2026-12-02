@@ -173,6 +173,10 @@ type Monitor struct {
 	sampler func(*cpuTracker) *sample
 	// processRows lets tests inject a synthetic process table.
 	processRows func() []process
+	// contextProvider supplies upstream's `context` block (sessions / active
+	// workers / colonies / bridge_connected) for every recorded sample. It is
+	// set once before Start; nil keeps the empty object.
+	contextProvider func() map[string]any
 	// cpu carries the previous sample's CPU-time deltas.
 	cpu cpuTracker
 }
@@ -186,10 +190,23 @@ func NewMonitor() *Monitor {
 	}
 }
 
+// SetContextProvider wires the cheap in-memory context block the sampler
+// records with each tick (upstream's `context` argument to ResourceMonitor.
+// sample). Call it before Start; a nil provider leaves the block empty.
+func (m *Monitor) SetContextProvider(provider func() map[string]any) {
+	if m == nil {
+		return
+	}
+	m.contextProvider = provider
+}
+
 // Sample takes one snapshot, appends its compact form to history, and logs a
 // verdict transition. It never panics: a failed probe degrades that field.
 func (m *Monitor) Sample() map[string]any {
 	raw := m.sampler(&m.cpu)
+	if m.contextProvider != nil {
+		raw.Context = m.contextProvider()
+	}
 	compact := compactSample(raw)
 	m.mu.Lock()
 	if m.historyMax <= 0 {

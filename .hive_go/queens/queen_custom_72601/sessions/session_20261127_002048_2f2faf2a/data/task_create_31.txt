@@ -1,0 +1,23 @@
+{
+  "message": "Created 1 task(s): #6. Mark #6 in_progress before starting it.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task_ids": [
+    6
+  ],
+  "tasks": [
+    {
+      "active_form": "深挖 framework/utils 与 trackerdb",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795710469.5482628,
+      "description": "runtime 是空包（只有 tests，源码 0 行），换成 utils + trackerdb 这组小/基础包，验“小包也不写空”的底线。",
+      "id": 6,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Pilot 1：深挖 framework/utils 与 framework/trackerdb（小包）",
+      "updated_at": 1795710469.5482628
+    }
+  ]
+}

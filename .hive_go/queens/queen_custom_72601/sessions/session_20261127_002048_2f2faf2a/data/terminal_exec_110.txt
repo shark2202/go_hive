@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 12652,
+  "runtime_ms": 29,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "== 顶层 ==\n   12339 total\n    7501 agent_loop.py\n    1873 conversation.py\n     568 reminders.py\n     486 idle_nudge.py\n     404 types.py\n     312 tracker_snapshot_reminder.py\n     227 prompting.py\n     191 tool_skill_reminders.py\n     169 colony_parallel_nudge.py\n     146 memory_reminders.py\n     119 active_workers_reminder.py\n     107 colony_worker_snapshot_reminder.py\n      91 stream_stall.py\n      61 past_conversations_reminder.py\n      35 __init__.py\n      31 turn_context_reminder.py\n      18 visible_error.py\n== internals ==\n    5277 total\n    1014 internals/compaction.py\n     597 internals/tool_result_handler.py\n     545 internals/synthetic_tools.py\n     501 internals/sentinel_tool.py\n     471 internals/types.py\n     466 internals/vision_fallback.py\n     408 internals/event_publishing.py\n     379 internals/credential_tool.py\n     350 internals/cursor_persistence.py\n     291 internals/tool_input_coercer.py\n     145 internals/judge_pipeline.py\n     103 internals/stall_detector.py\n       7 internals/__init__.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

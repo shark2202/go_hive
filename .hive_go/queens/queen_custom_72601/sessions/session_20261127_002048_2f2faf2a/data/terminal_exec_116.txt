@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 12886,
+  "runtime_ms": 12,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "    def _is_stalled(self, recent_responses: list[str]) -> bool:\n        \"\"\"Detect stall using n-gram similarity. Delegates to stall_detector module.\"\"\"\n        return is_stalled(\n            recent_responses,\n            self._config.stall_detection_threshold,\n            self._config.stall_similarity_threshold,\n        )\n\n    @staticmethod\n    def _is_transient_error(exc: BaseException) -> bool:\n        \"\"\"Classify whether an exception is transient. Delegates to tool_result_handler module.\"\"\"\n        return is_transient_error(exc)\n\n    @staticmethod\n    def _is_capacity_error(exc: BaseException) -> bool:\n        \"\"\"Detect provider-side capacity / rate-limit errors.\n\n        These are the errors that typically resolve on their own if we\n        just wait long enough — 429 rate limit, 529 overloaded, and the\n        equivalent provider-specific flavours. We treat these differently\n        from generic transient errors (network blips) and retry them\n        persistently within a wall-clock budget instead of giving up\n        after a fixed attempt count.\n        \"\"\"\n        cls_name = type(exc).__name__.lower()\n        if \"ratelimit\" in cls_name or \"overloaded\" in cls_name:\n            return True\n        try:\n            from litellm.exceptions import RateLimitError, ServiceUnavailableError\n\n            if isinstance(exc, (RateLimitError, ServiceUnavailableError)):\n                return True\n        except ImportError:\n            pass\n        error_str = str(exc).lower()\n        keywords = (\n            \"429\",\n            \"529\",\n            \"rate limit\",\n            \"rate_limit\",\n            \"overloaded\",\n            \"capacity\",\n            \"too many requests\",\n            \"service unavailable\",\n        )\n        return any(kw in error_str for kw in keywords)\n\n    @staticmethod\n    def _fingerprint_tool_calls(\n        tool_results: list[dict],\n    ) -> list[tuple[str, str]]:\n        \"\"\"Create deterministic fingerprints. Delegates to stall_detector module.\"\"\"\n        return fingerprint_tool_calls(tool_results)\n\n    def _is_tool_doom_loop(\n        self,\n        recent_tool_fingerprints: list[list[tuple[str, str]]],\n    ) -> tuple[bool, str]:\n        \"\"\"Detect doom loop. Delegates to stall_detector module.\"\"\"\n        return is_tool_doom_loop(\n            recent_tool_fingerprints=recent_tool_fingerprints,\n            threshold=self._config.tool_doom_loop_threshold,\n            enabled=self._config.tool_doom_loop_enabled,\n        )\n\n    async def _trip_tool_breaker(\n        self,\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

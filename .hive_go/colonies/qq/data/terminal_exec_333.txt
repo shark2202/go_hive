@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 3529,
+  "runtime_ms": 18,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 我改的文件 ===\n go_hive/go-hive/internal/cli/loader_colony_host.go | 51 +++++++++++++++---\n .../internal/cli/loader_colony_spec_test.go        | 55 +++++++++++++++++++\n .../internal/cli/session_tools_queen_mail.go       | 62 ++++++++++++++--------\n go_hive/go-hive/internal/cli/tool_surface_flat.go  | 38 +++++++++++++\n go_hive/go-hive/internal/colony/overseer_tools.go  | 43 +++++++++++++++\n go_hive/go-hive/internal/colony/runtime.go         | 55 +++++++++++--------\n go_hive/go-hive/internal/colony/runtime_options.go | 10 ++++\n 7 files changed, 262 insertions(+), 52 deletions(-)\n=== 我新建的文件 ===\n-rw-r--r--@ 1 mac  staff  2382 Nov 25 01:03 go-hive/internal/cli/tool_surface_queen_mail_test.go\n-rw-r--r--@ 1 mac  staff  2753 Nov 25 00:54 go-hive/internal/colony/overseer_extra_tools_test.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

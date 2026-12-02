@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 16942,
+  "runtime_ms": 62,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python 路由注册文件 ===\ncore/framework/server/routes_tasks.py\ncore/framework/server/routes_colony_tools.py\ncore/framework/server/routes_credentials.py\ncore/framework/server/routes_queen_tools.py\ncore/framework/server/routes_colonies.py\ncore/framework/server/routes_prompts.py\ncore/framework/server/routes_colony_workers.py\ncore/framework/server/routes_mcp.py\ncore/framework/server/routes_messages.py\ncore/framework/server/routes_sentinel.py\n=== 计数 ===\n     197\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

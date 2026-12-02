@@ -1,0 +1,1 @@
+{"content":"","role":"assistant","seq":631,"tool_calls":[{"function":{"arguments":"{\"command\": \"cd /Users/mac/hive/go_hive/go-hive \u0026\u0026 sed -n '245,300p' internal/cli/tool_surface_flat.go\"}","name":"terminal_exec"},"id":"call_ebe35a5903c14d258ee5036f","type":"function"}]}

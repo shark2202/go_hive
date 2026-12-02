@@ -1,0 +1,36 @@
+{
+  "columns": [
+    "pkg",
+    "go_loc",
+    "verdict",
+    "pe",
+    "done_at"
+  ],
+  "kind": "rows",
+  "rowcount": 3,
+  "rows": [
+    [
+      "claudecode",
+      1627,
+      "合理新增",
+      "有 —— 不是新 pro",
+      "2026-11-25T12:10:34Z"
+    ],
+    [
+      "mcpregistry",
+      8630,
+      "合理新增",
+      "有 —— Python ",
+      "2026-11-25T12:10:34Z"
+    ],
+    [
+      "senders",
+      2843,
+      "合理新增",
+      "有 —— 不是新抽的一层",
+      "2026-11-25T12:10:34Z"
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

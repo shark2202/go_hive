@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 41685,
+  "runtime_ms": 199,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== tests mentioning message_queen/list_queens ===\n./internal/queenmail/mcp_stdio_test.go\n./internal/queenmail/mail_test.go\n./internal/server/adapters_qmail_test.go\n./internal/cli/queen_mail_mcp_test.go\n./internal/cli/session_tools_queen_mail_test.go\n=== colony-phase mail tests ===\ninternal/cli/queen_mail_mcp_test.go:15:// —— `hive queen-mail-mcp` 必须真的把 stdio JSON-RPC 接到 queenmail.ServeQueenMailMCP。\ninternal/cli/queen_mail_mcp_test.go:16:func TestQueenMailMCPCommandServesJSONRPC(t *testing.T) {\ninternal/cli/session_tools_queen_mail_test.go:23:\tqueenMailAva = \"queen_ava\"\ninternal/cli/session_tools_queen_mail_test.go:24:\tqueenMailIvy = \"queen_ivy\"\ninternal/cli/session_tools_queen_mail_test.go:25:\tqueenMailZed = \"queen_zed\"\ninternal/cli/session_tools_queen_mail_test.go:28:// queenMailDeliverer stands in for the server adapter: a letter is \"delivered\"\ninternal/cli/session_tools_queen_mail_test.go:30:type queenMailDeliverer struct {\ninternal/cli/session_tools_queen_mail_test.go:34:func (d *queenMailDeliverer) Deliver(_ context.Context, _, _, _ string, _ queenmail.Letter) (string, error) {\ninternal/cli/session_tools_queen_mail_test.go:41:func (d *queenMailDeliverer) DeliverReply(_ context.Context, replyTo, _, _ string, _ queenmail.Letter) (string, error) {\ninternal/cli/session_tools_queen_mail_test.go:45:func writeQueenMailTestFile(t *testing.T, path, body string) {\ninternal/cli/session_tools_queen_mail_test.go:55:// queenMailTestHome is a temp HIVE_HOME with two profile queens and a\ninternal/cli/session_tools_queen_mail_test.go:57:func queenMailTestHome(t *testing.T, config string) hivehome.Home {\ninternal/cli/session_tools_queen_mail_test.go:63:\twriteQueenMailTestFile(t, filepath.Join(home.QueensDir(), queenMailAva, \"profile.yaml\"), \"name: Ava\\ntitle: Navigator\\n\")\ninternal/cli/session_tools_queen_mail_test.go:64:\twriteQueenMailTestFile(t, filepath.Join(home.QueensDir(), queenMailIvy, \"profile.yaml\"), \"name: Ivy\\ntitle: Cartographer\\n\")\ninternal/cli/session_tools_queen_mail_test.go:65:\twriteQueenMailTestFile(t, home.ConfigurationFile(), config)\ninternal/cli/session_tools_queen_mail_test.go:69:func queenMailConfig(t *testing.T, body string) string {\ninternal/cli/session_tools_queen_mail_test.go:74:// queenMailCatalogue builds a session catalogue with queen mail enabled, the\ninternal/cli/session_tools_queen_mail_test.go:76:func queenMailCatalogue(t *testing.T, home hivehome.Home, queenName, sessionID string) (*sessionToolCatalogue, *queenmail.Mail) {\ninternal/cli/session_tools_queen_mail_test.go:78:\tdeliverer := &queenMailDeliverer{toRef: \"session_thread_\" + queenName}\ninternal/cli/session_tools_queen_mail_test.go:82:\tcatalogue.enableQueenMail(mail, sessionID, queenName)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

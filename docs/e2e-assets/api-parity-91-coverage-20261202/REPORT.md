@@ -1,5 +1,7 @@
 # Go hive vs Python hive — API 行为对比报告
 
+> **Update（2026-12-02）**：随后 `lane/health-sampled` 修复了本页登记的 health/resources 采样态形状缺口；当前状态为 **122/122 PASS、2 条登记缺口**（queen/colony `csv_sql`）。本页保留 122/3 的 lane 快照，最新以 `go_hive/API_PARITY_REPORT.md` 为准。
+
 - 生成时间：2026-12-02T21:01:00+08:00
 - 仓库：`/Users/mac/hive/.wt/lane-api-coverage-91`
 - 分支 / 提交：`lane/api-coverage-91` / `ab12d36d3`
@@ -228,7 +230,7 @@
 
 - 状态码：Python `200` / Go `200`
 - ✓ skill 数量相同 — python=195 go=195
-- ✓ skill 名称集合相同 — python 独有 ｜go 独有 
+- ✓ skill 名称集合相同 — python 独有 ｜go 独有
 
 ### 10. GET `/api/mcp/servers` — PASS
 

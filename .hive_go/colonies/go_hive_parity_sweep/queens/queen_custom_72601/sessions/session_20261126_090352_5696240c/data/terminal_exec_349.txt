@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 90957,
+  "runtime_ms": 186,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== uiembed 与其它无注解的: 谁 import 它们 ===\natomicfs         45\nruntimehealth    2\nattachments      3\nlogging          2\nhivehome         150\ntoolgolden       0\nsessionreport    1\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 41871,
+  "runtime_ms": 72,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== queen-mail API ===\n401\n{\"error\":\"unauthorized\"}\n\n=== configuration.json queen_mail ===\n/Users/mac/.hive-go/configuration.json\n{\n  \"enabled\": true,\n  \"queens\": [\n    \"queen_brand_design\",\n    \"queen_content_creation\",\n    \"queen_custom_37908\",\n    \"queen_finance_fundraising\",\n    \"queen_growth\",\n    \"queen_lead_gen\",\n    \"queen_legal\",\n    \"queen_market_research\",\n    \"queen_operations\",\n    \"queen_outbound\",\n    \"queen_product_strategy\",\n    \"queen_sales\",\n    \"queen_talent\",\n    \"queen_technology\"\n  ],\n  \"daily_limit\": 100,\n  \"max_depth\": 8,\n  \"max_parallel_turns\": 2\n}\n/Users/mac/.hive/configuration.json ERR [Errno 2] No such file or directory: '/Users/mac/.hive/configuration.json'\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

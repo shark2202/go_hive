@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 71990,
+  "runtime_ms": 83,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "--- L42 def _credential\n--- L57 def telegram_token\n--- L61 def slack_bot_token\n--- L65 def slack_app_token\n--- L70 def hive_backend_base\n--- L75 def hive_jwt\n--- L80 def hive_connected\n--- L86 async def send\n--- L114 async def _send_hive\n--- L150 async def resolve_hive_session\n--- L174 async def _send_telegram\n--- L199 async def _send_slack\nasync def _send_telegram(target: dict[str, Any], text: str, thread_ref: dict[str, Any] | None) -> NotifierResult:\n    token = telegram_token()\n    if not token:\n        return NotifierResult(ok=False, error=\"telegram token not configured\")\n    chat_id = target.get(\"chat_id\")\n    if not chat_id:\n        return NotifierResult(ok=False, error=\"telegram target missing chat_id\")\n    payload: dict[str, Any] = {\"chat_id\": chat_id, \"text\": text}\n    if thread_ref and thread_ref.get(\"message_id\"):\n        payload[\"reply_to_message_id\"] = thread_ref[\"message_id\"]\n    try:\n        import httpx\n\n        async with httpx.AsyncClient(timeout=30.0) as client:\n            resp = await client.post(f\"{_TELEGRAM_API}/bot{token}/sendMessage\", json=payload)\n        data = resp.json()\n        if not data.get(\"ok\"):\n            return NotifierResult(ok=False, error=str(data.get(\"description\", \"telegram error\")))\n        mid = data.get(\"result\", {}).get(\"message_id\")\n        return NotifierResult(ok=True, message_id=str(mid) if mid is not None else None)\n    except Exception as e:\n        logger.warning(\"sentinel: telegram send failed: %s\", e)\n        return NotifierResult(ok=False, error=str(e))\n\nasync def _send_slack(target: dict[str, Any], text: str, thread_ref: dict[str, Any] | None) -> NotifierResult:\n    token = slack_bot_token()\n    if not token:\n        return NotifierResult(ok=False, error=\"slack token not configured\")\n    channel = target.get(\"channel\")\n    if not channel:\n        return NotifierResult(ok=False, error=\"slack target missing channel\")\n    payload: dict[str, Any] = {\"channel\": channel, \"text\": text}\n    if thread_ref and thread_ref.get(\"ts\"):\n        payload[\"thread_ts\"] = thread_ref[\"ts\"]\n    try:\n        import httpx\n\n        async with httpx.AsyncClient(timeout=30.0) as client:\n            resp = await client.post(\n                f\"{_SLACK_API}/chat.postMessage\",\n                json=payload,\n                headers={\"Authorization\": f\"Bearer {token}\", \"Content-Type\": \"application/json; charset=utf-8\"},\n            )\n        data = resp.json()\n        if not data.get(\"ok\"):\n            return NotifierResult(ok=False, error=str(data.get(\"error\", \"slack error\")))\n        return NotifierResult(ok=True, message_id=data.get(\"ts\"))\n    except Exception as e:\n        logger.warning(\"sentinel: slack send failed: %s\", e)\n        return NotifierResult(ok=False, error=str(e))\n\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

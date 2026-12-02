@@ -1,0 +1,19 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "medium",
+    "evidence_strength": "C",
+    "status": "done",
+    "top_gap": "无真实缺口 — 4 个候选符号全部落在「纯测试门禁包」假阳性类别(均为 def test_* 或 _ 前缀私有 fixture), 单元无生产代码; 残留未复核项 = Go internal/ 未跑 rg 全仓零命中核实",
+    "unit_id": "py:runtime",
+    "verdict": "可接受差异"
+  },
+  "duration_seconds": 18.860649084,
+  "error": null,
+  "status": "partial",
+  "summary": "Scope owned: audit unit py:runtime (Python side, pkg=runtime) under the go-py-package-parity skill, read-only. I read the brief in one call: the unit is a single 180-line Python file with 0 parity links, 0 Go importers, and 4 unlinked gap candidates — _build_stream:22, _install_blocking_executor:59, test_forced_cancel_timeout_keeps_stream_locked_until_task_exit:77, test_repeated_forced_restarts_do_not_accumulate_parallel_tasks:136. Every one of the four is either a `def test_*` test function or an underscore-prefixed private helper, which falls squarely into the skill's disqualifying category \"纯测试门禁包\" (pure test-gate package): the whole unit contains no production code, so there is no library-level API surface for Go to mirror. Verdict therefore 可接受差异 (acceptable difference), not a real gap; Go organizing its concurrency/cancel test fixtures differently is not a parity defect. My iteration budget ran out before I could run the round-2 batch `rg` over go-hive/internal/ to confirm the two test-name identifiers have zero repo-wide hits, and before reading the Python file body, so evidence_strength is C (brief only) rather than A. Tracker row written for py:runtime with status=done. Recommended follow-up for the next pass: one `rg -n 'keeps_stream_locked|do_not_accumulate_parallel' --glob '*.go' internal/` in go-hive to close the residual uncertainty; note this is a test-only unit and likely needs no code change on either side.",
+  "tokens_used": 63010,
+  "tool_calls_used": 5,
+  "worker_id": "worker_288"
+}

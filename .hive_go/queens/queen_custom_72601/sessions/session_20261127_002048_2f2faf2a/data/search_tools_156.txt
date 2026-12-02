@@ -1,0 +1,13 @@
+{
+  "already_loaded": [],
+  "loaded": [
+    "lsp"
+  ],
+  "note": "Loaded. These tools are callable from your next step and stay loaded for the rest of this session.",
+  "tools": [
+    {
+      "description": "Semantic code intelligence through a language server installed for this project (read-only v1). Use action=status to see which servers are configured and avail…",
+      "name": "lsp"
+    }
+  ]
+}

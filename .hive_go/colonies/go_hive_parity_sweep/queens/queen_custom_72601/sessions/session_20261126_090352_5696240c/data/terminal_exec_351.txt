@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 91177,
+  "runtime_ms": 50,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 各功能在 Python 侧的落点 ===\n--- atomic write\n./testing/approval_cli.py\n./utils/io.py\n./server/routes_colonies.py\n--- rotating log\n./sentinel/manager.py\n./observability/logging.py\n--- attachment basename\n./orchestrator/prompting.py\n./host/worker.py\n./tools/playbook_tools.py\n./server/routes_sessions.py\n--- session report\n./server/_session_report.py\n./server/routes_sessions.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

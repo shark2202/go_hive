@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 95125,
+  "runtime_ms": 541,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== ledger ===\nTraceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nFileNotFoundError: [Errno 2] No such file or directory: 'docs/package-parity.json'\n=== go list importers ===\ngithub.com/shark2202/go_hive/go-hive/hive context errors github.com/shark2202/go_hive/go-hive/internal/agentloop github.com/shark2202/go_hive/go-hive/internal/c\ngithub.com/shark2202/go_hive/go-hive/internal/cli bufio bytes context crypto/rand crypto/sha1 embed encoding/base64 encoding/binary encoding/csv encoding/json e\ngithub.com/shark2202/go_hive/go-hive/internal/longmemeval bufio bytes context crypto/sha256 encoding/hex encoding/json errors fmt github.com/shark2202/go_hive/g\ngithub.com/shark2202/go_hive/ bufio bytes context crypto/sha256 encoding/hex encoding/json errors fmt github.com/shark2202/go_hive/go-hive/internal/atomicfs git\ngithub.com/shark2202/go_hive/go-hive/internal/server archive/tar archive/zip bufio bytes compress/bzip2 compress/gzip context crypto/hmac crypto/rand crypto/sha\ngithub.com/shark2202/go_hive/go-hive/internal/session crypto/rand encoding/hex encoding/json errors fmt github.com/shark2202/go_hive/go-hive/internal/atomicfs g\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

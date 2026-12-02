@@ -1,0 +1,28 @@
+{
+  "columns": [
+    "lvl",
+    "units",
+    "loc"
+  ],
+  "kind": "rows",
+  "rowcount": 3,
+  "rows": [
+    [
+      "A",
+      121,
+      438877
+    ],
+    [
+      "B",
+      6,
+      45460
+    ],
+    [
+      "C",
+      35,
+      70788
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

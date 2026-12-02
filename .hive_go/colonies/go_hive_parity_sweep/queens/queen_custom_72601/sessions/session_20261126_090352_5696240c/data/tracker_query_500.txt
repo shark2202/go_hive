@@ -1,0 +1,80 @@
+{
+  "columns": [
+    "side",
+    "st",
+    "verdict",
+    "n"
+  ],
+  "kind": "rows",
+  "rowcount": 11,
+  "rows": [
+    [
+      "go",
+      "pending",
+      null,
+      70
+    ],
+    [
+      "go",
+      "done",
+      "合理新增",
+      4
+    ],
+    [
+      "go",
+      "done",
+      "部分一致",
+      4
+    ],
+    [
+      "go",
+      "done",
+      "功能一致",
+      2
+    ],
+    [
+      "go",
+      "done",
+      "可接受差异",
+      2
+    ],
+    [
+      "py",
+      "done",
+      "功能一致",
+      15
+    ],
+    [
+      "py",
+      "done",
+      "部分一致",
+      5
+    ],
+    [
+      "py",
+      "done",
+      "可接受差异",
+      1
+    ],
+    [
+      "py",
+      "done",
+      "合理新增",
+      1
+    ],
+    [
+      "py",
+      "done",
+      "应删",
+      1
+    ],
+    [
+      "py",
+      "pending",
+      null,
+      1
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

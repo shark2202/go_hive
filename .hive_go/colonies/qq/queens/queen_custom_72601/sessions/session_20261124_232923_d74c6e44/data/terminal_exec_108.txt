@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42269,
+  "runtime_ms": 3,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== colony_pivot_lean.go 55-120 ===\n     1\t\t// task_create(new_colony=true) call is what this fork unblocks, and a\n     2\t\t// torn-down executor cannot be woken.\n     3\t\tif err := validateSiblingSourceQueen(source); err != nil {\n     4\t\t\treturn nil, err\n     5\t\t}\n     6\t\n     7\t\t// The pivot is queen-authored JSON; normalize and validate it before\n     8\t\t// touching the colony directory.\n     9\t\tgoal, handoff, taskSpecs, err := parseSiblingPivot(pivot)\n    10\t\tif err != nil {\n    11\t\t\treturn nil, err\n    12\t\t}\n    13\t\n    14\t\tcolonyID := strings.TrimSpace(params.ColonyID)\n    15\t\tqueenName := siblingColonyQueenName(source, pivot)\n    16\t\n    17\t\tcolonyPath, err := reserveSiblingColonyDir(l.home, colonyID)\n    18\t\tif err != nil {\n    19\t\t\treturn nil, err\n    20\t\t}\n    21\t\t// A failure before the session goes live tears the half-colony down again,\n    22\t\t// exactly like the DM fork path: a 5xx never leaves a colony on disk that\n    23\t\t// the user cannot open.\n    24\t\tcommitted := false\n    25\t\tdefer func() {\n    26\t\t\tif !committed {\n    27\t\t\t\t_ = os.RemoveAll(colonyPath)\n    28\t\t\t}\n    29\t\t}()\n    30\t\n    31\t\t// 1. tracker.db before worker.json, so its absolute path can be threaded\n    32\t\t//    into the worker's input_data binding.\n    33\t\tbinding, bindingErr := tracker.BindingForColonyDir(colonyPath, colonyID)\n    34\t\tif bindingErr != nil {\n    35\t\t\treturn nil, colonySiblingForkError(http.StatusInternalServerError, \"failed to create colony: \"+bindingErr.Error())\n    36\t\t}\n    37\t\n    38\t\tworkerPath := filepath.Join(colonyPath, \"worker.json\")\n    39\t\n    40\t\t// 2. worker.json inherits the source queen's live surface.\n    41\t\tif err := writeSiblingWorkerDefinition(workerPath, source, binding); err != nil {\n    42\t\t\treturn nil, err\n    43\t\t}\n    44\t\n    45\t\t// 3. A fresh queen session dir — no copytree — seeded with the handoff\n    46\t\t//    brief alone.\n    47\t\tcolonySessionID, err := seedSiblingColonySession(l.home, source, queenName, colonyID, colonyPath, handoff)\n    48\t\tif err != nil {\n    49\t\t\treturn nil, err\n    50\t\t}\n    51\t\n    52\t\t// 4. Seed the plan into the new queen's list before the session is live:\n    53\t\t//    the records are written straight to tasks.json, so no events fire yet.\n    54\t\trecords, err := seedSiblingTaskPlan(l.home, colonySessionID, taskSpecs, goal)\n    55\t\tif err != nil {\n    56\t\t\treturn nil, err\n    57\t\t}\n    58\t\n    59\t\t// 5. Colony metadata.json — provenance only. The new colony is a fresh\n    60\t\t//    root, not lineage-linked to the source.\n    61\t\tif err := writeSiblingColonyMetadata(colonyPath, colonyID, queenName, colonySessionID, source.ID); err != nil {\n    62\t\t\treturn nil, err\n    63\t\t}\n    64\t\n    65\t\t// 6. Inherit the source queen's MCP allowlist, best-effort: an allow-all\n    66\t\t//    source (None) leaves the new colony on the default.\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

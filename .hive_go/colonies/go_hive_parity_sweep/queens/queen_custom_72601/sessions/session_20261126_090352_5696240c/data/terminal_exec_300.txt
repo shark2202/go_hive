@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84418,
+  "runtime_ms": 23,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== tracker 文件与公开面 ===\n__init__.py\n__pycache__\ndecision_tracker.py\nllm_debug_logger.py\nruntime_log_schemas.py\nruntime_log_store.py\nruntime_logger.py\nruntime_log_store.py:43:class RuntimeLogStore:\nruntime_log_store.py:276:def _read_jsonl_as_models(path: Path, model_cls: type) -> list:\nruntime_log_store.py:301:def _infer_started_at(run_id: str) -> str:\nruntime_log_schemas.py:19:class ToolCallLog(BaseModel):\nruntime_log_schemas.py:31:class NodeStepLog(BaseModel):\nruntime_log_schemas.py:68:class NodeDetail(BaseModel):\nruntime_log_schemas.py:104:class RunSummaryLog(BaseModel):\nruntime_log_schemas.py:133:class RunDetailsLog(BaseModel):\nruntime_log_schemas.py:140:class RunToolLogs(BaseModel):\nllm_debug_logger.py:34:def _llm_debug_dir() -> Path:\nllm_debug_logger.py:53:def _open_log() -> IO[str] | None:\nllm_debug_logger.py:63:def _serialize_tools(tools: Any) -> list[dict[str, Any]]:\nllm_debug_logger.py:85:def _content_hash(payload: Any) -> str:\nllm_debug_logger.py:90:def _write_line(record: dict[str, Any]) -> None:\nllm_debug_logger.py:96:def log_llm_turn(\nruntime_logger.py:41:class RuntimeLogger:\ndecision_tracker.py:24:class DecisionTracker:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

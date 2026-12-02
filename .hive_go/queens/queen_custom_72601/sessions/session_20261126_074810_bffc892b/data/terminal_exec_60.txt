@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 71857,
+  "runtime_ms": 10,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== routes_runtime_logs.go 头部 import ===\npackage server\n\n// Parity: framework/server/routes_logs.py::handle_runtime_logs\n//\n// GET /api/runtime-logs feeds the dashboard's Runtime logs drawer. The Go\n// server keeps the last lines in a bounded in-memory ring; the handler never\n// touches the filesystem, so no query value can become a path. `after` is a\n// cursor, not an offset: a boot id that does not match this process starts\n// the reader at zero because the old sequence numbers no longer apply.\n\nimport (\n\t\"crypto/rand\"\n\t\"encoding/hex\"\n\t\"errors\"\n\t\"math\"\n\t\"net/http\"\n\t\"regexp\"\n\t\"strconv\"\n\t\"strings\"\n\t\"sync\"\n)\n\nconst (\n\t// RuntimeLogCapacity is the number of lines kept for the drawer.\n\tRuntimeLogCapacity = 500\n\t// maxRuntimeLogTextRunes caps one line so a single huge log record cannot\n\t// force an unbounded JSON response.\n\tmaxRuntimeLogTextRunes = 4000\n\t// maxRuntimeLogPayloadBytes is the whole-response budget. Older entries\n\t// are dropped first; the newest lines are the ones a reader needs.\n\tmaxRuntimeLogPayloadBytes = 512 << 10\n)\n\nvar ansiEscapePattern = regexp.MustCompile(\"\\x1b\\\\[[0-9;]*m\")\n\ntype RuntimeLogEntry struct {\n\tSeq    int64  `json:\"seq\"`\n\tStream string `json:\"stream\"`\n\tText   string `json:\"text\"`\n}\n...\n=== buffer 变量来源 ===\n63:// buffer is supplied; a host wires its logger to the same instance.\n173:func (rt *RuntimeLogRoutes) buffer() *RuntimeLogBuffer {\n181:// back to 0; a stale or missing `boot` replays the whole buffer.\n185:\tbuffer := rt.buffer()\n200:\tif query.Get(\"boot\") != buffer.Boot() {\n204:\tentries := trimRuntimeLogPayload(buffer.Since(after))\n206:\t\t\"boot\":    buffer.Boot(),\n213:// lines still in the buffer.\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

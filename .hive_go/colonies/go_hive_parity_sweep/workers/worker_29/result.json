@@ -1,0 +1,60 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "units": [
+      {
+        "confidence": "low",
+        "counterpart": "unverified",
+        "evidence": "none",
+        "evidence_strength": "C",
+        "evidence_strength_note": "C is a floor placeholder only, not a real assessment",
+        "functional": "unverified",
+        "notes": "NOT ANALYSED — no source read, no rg -n evidence, no tracker row written. This entry carries no verdict and must be re-dispatched.",
+        "semantic": "unverified",
+        "unit_id": "go:internal_runtimelogs",
+        "verdict": "部分一致"
+      },
+      {
+        "confidence": "low",
+        "counterpart": "unverified",
+        "evidence": "none",
+        "evidence_strength": "C",
+        "functional": "unverified",
+        "notes": "NOT ANALYSED — no source read, no rg -n evidence, no tracker row written. Re-dispatch required.",
+        "semantic": "unverified",
+        "unit_id": "go:internal_resources",
+        "verdict": "部分一致"
+      },
+      {
+        "confidence": "low",
+        "counterpart": "unverified",
+        "evidence": "none",
+        "evidence_strength": "C",
+        "functional": "unverified",
+        "notes": "NOT ANALYSED — no source read, no rg -n evidence, no tracker row written. Re-dispatch required.",
+        "semantic": "unverified",
+        "unit_id": "go:internal_globaldb",
+        "verdict": "部分一致"
+      },
+      {
+        "confidence": "low",
+        "counterpart": "unverified",
+        "evidence": "none",
+        "evidence_strength": "C",
+        "functional": "unverified",
+        "notes": "NOT ANALYSED — no source read, no rg -n evidence, no tracker row written. Re-dispatch required.",
+        "semantic": "unverified",
+        "unit_id": "go:cmd_hive-longmemeval",
+        "verdict": "部分一致"
+      }
+    ]
+  },
+  "duration_seconds": 13.996354375,
+  "error": null,
+  "status": "failed",
+  "summary": "Scope owned: parity 对照 for the four Go units go:internal_runtimelogs, go:internal_resources, go:internal_globaldb, go:cmd_hive-longmemeval. I completed only the setup phase and ran out of iteration budget before executing Steps A-D on any unit. Concretely I did: loaded the go-py-package-parity skill protocol (five-tier vocabulary, five anti-false-positive checks, tracker write schema), confirmed the colony tracker schema for analysis_units (unit_id, side, pkg, rel, files, lines, status, verdict, confidence, evidence_strength, counterpart, functional, semantic, evidence, notes, updated_at), and confirmed the Go roots exist with the Go module based at /Users/mac/hive/go_hive/go-hive (go.mod present, internal/ and cmd/ trees present). No file-level reading, no rg -n line numbers, no go list -deps importer trace, and no Python-side counterpart search was performed, so I have no verified evidence and deliberately did NOT write any analysis_units rows — filling verdict/functional/semantic/evidence with invented file:line pairs would have violated the protocol's hard requirement that every line number come from a real rg -n call and would have seeded the ledger with false 可疑/应删 candidates. Please re-dispatch these four units; they remain at status pending and untouched.",
+  "tokens_used": 69049,
+  "tool_calls_used": 6,
+  "worker_id": "worker_29"
+}

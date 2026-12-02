@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 73256,
+  "runtime_ms": 71,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\n### notifier.py\n  L86 async def send(channel:str, target:dict[str, Any], text:str, thread_ref:dict[str, Any] | None=None) -> NotifierResult\n  L114 async def _send_hive(body:str, meta:dict[str, Any]) -> NotifierResult\n  L174 async def _send_telegram(target:dict[str, Any], text:str, thread_ref:dict[str, Any] | None) -> NotifierResult\n  L199 async def _send_slack(target:dict[str, Any], text:str, thread_ref:dict[str, Any] | None) -> NotifierResult\n\n### manager.py\n  L353 async def on_inbound(self:, channel:str, sender_id:str, text:str, thread_ref:dict[str, Any] | None=None, source:str | None=None) -> None\n  L406 async def _resume(self:, rec:store.EscalationRecord, reply:str) -> bool\n\n### store.py\n  class NotificationsConfig:\n    L93 sentinel_enabled: bool = True\n    L94 channel: str | None = DEFAULT_CHANNEL\n    L95 target: dict[str, Any] = field(default_factory=dict)\n    L96 allowlist: list[str] = field(default_factory=list)\n    L97 thread: dict[str, Any] = field(default_factory=dict)\n    L98 classify_after_seconds: float | None = None\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

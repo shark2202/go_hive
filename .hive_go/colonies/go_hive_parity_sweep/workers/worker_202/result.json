@@ -1,0 +1,18 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "medium",
+    "evidence_strength": "B",
+    "top_gap": "本包与 Python 侧的对应关系只存在于 main.go:3-7 的文档注释、未使用 // Parity: 注解，故简报无法自动建链；且实体职能全在 internal/cli/browser_cli_client.go，本单元无法判断 RunBrowserCLI 相对 Python gcu 子命令（interact/tab/script）是否缺功能",
+    "unit_id": "go:cmd_hive-browser",
+    "verdict": "可接受差异"
+  },
+  "duration_seconds": 27.036198792,
+  "error": null,
+  "status": "success",
+  "summary": "我负责的单元是 go:cmd_hive-browser（side=go, pkg=cmd/hive-browser）。该包只有 1 个生产文件 21 行（cmd/hive-browser/main.go），0 测试文件，0 importer，内嵌 0 条 // Parity: 注解，简报将其标为\"可能是真 Go 独有\"。逐行读完 main.go 后确认：整个包体就是 func main(){ os.Exit(cli.GuardMain(func() int { return cli.RunBrowserCLI(os.Args[1:], os.Stdout, os.Stderr) })) }，导入仅有 os 与 internal/cli，实体职能（原始 HTTP 客户端、JSON 输出、0/2/3/4/6/7/8 退出码阶梯）全在 internal/cli/browser_cli_client.go，属另一审计单元。按技能 Step 1 判定不适用\"Go 独有\"档：Python 侧同名主题确存在（core/framework/tools/browser_tools.py 的 browser_* MCP 工具层，以及 tools/src/gcu/browser/ 与 tools/src/gcu/cli_commands/{interact,tab,script}.py 所构成的浏览器命令行），因此改用五档并给出\"可接受差异\"：Go 必须用独立 main 包产出可执行文件，Python 用 console_script 分发，缺同名 Python 文件是语言惯例而非缺口。五类假阳性逐一排除（改名→gcu CLI 与 browser_tools.py 命中；职责搬包→internal/cli；压成常量→退出码阶梯；仅注释→main:19 已实证为真实 func 声明；测试门禁包→importer_count=0 对 cmd/ 入口是常态）。此包唯一可议之处是它的 Python 对应关系只写在文档注释里、没有用 // Parity: 注解声明，导致简报无法自动建链。tracker 行已写回，status=done，confidence=medium，evidence_strength=B。范围外提醒：internal/cli 的 RunBrowserCLI 实际实现与 Python gcu 子命令的功能覆盖面（是否少子命令）未被本单元覆盖。",
+  "tokens_used": 68614,
+  "tool_calls_used": 6,
+  "worker_id": "worker_202"
+}

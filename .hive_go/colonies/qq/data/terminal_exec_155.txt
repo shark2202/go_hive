@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 24829,
+  "runtime_ms": 7,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "// Parity: framework/host/colony_runtime.py::ColonyRuntime (spawn_tools +\n// _apply_tool_allowlist resolution for a colony worker)\nfunc colonyWorkerToolSurface(colonyPath string, toolbox *builtin.Toolbox, home hivehome.Home) ([]llm.ToolDef, []llm.ToolDef, func(agentloop.ToolCallRequest) (agentloop.ToolResult, error)) {\n\tbaseTools, declaredTools, execute, _ := colonyWorkerToolSurfaceWithLiveness(colonyPath, toolbox, home)\n\treturn baseTools, declaredTools, execute\n}\n\n// colonyWorkerToolSurfaceWithLiveness is colonyWorkerToolSurface plus the\n// catalogue's registry executor. The tool-timeout recovery needs a\n// probe_for_tool / kill_for_tool pair on the loop, and the executor closure\n// above cannot carry methods, so the registry executor travels separately and\n// the colony runtime hands it to every worker/overseer loop.\n//\n// Parity: framework/loader/tool_registry.py (executor.probe_for_tool /\n// executor.kill_for_tool)\nfunc colonyWorkerToolSurfaceWithLiveness(colonyPath string, toolbox *builtin.Toolbox, home hivehome.Home) ([]llm.ToolDef, []llm.ToolDef, func(agentloop.ToolCallRequest) (agentloop.ToolResult, error), *tools.RegistryExecutor) {\n\tcatalogue := newSessionToolCatalogue(colonyPath, toolbox, home)\n\t// The agent package this worker runs is the colony directory, so its base\n\t// name is the agent name upstream gives every MCP subprocess of the agent\n\t// (agent_loader uses agent_path.name). Injected into the worker catalogue's\n\t// MCP env and the subprocess-spawning tools' env input.\n\tif name := filepath.Base(filepath.Clean(colonyPath)); name != \"\" && name != \".\" && name != string(filepath.Separator) {\n\t\tcatalogue.SetAgentName(name)\n\t}\n\texecute := func(request agentloop.ToolCallRequest) (agentloop.ToolResult, error) {\n\t\tcontent, isError, imageContent, execErr := catalogue.ExecuteBlocks(context.Background(), request.Name, request.Input)\n\t\tif execErr != nil {\n\t\t\treturn agentloop.ToolResult{}, execErr\n\t\t}\n\t\treturn agentloop.ToolResult{Content: content, IsError: isError, ImageContent: imageContent}, nil\n\t}\n\tliveness := catalogue.Registry().GetExecutor()\n\treturn toolbox.Defs(), catalogue.Defs(), execute, liveness\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,30 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "command_verified": false,
+    "commands_run": [],
+    "confidence": "low",
+    "evidence_strength": "C",
+    "importer_count": 14,
+    "importers_sample": [
+      "internal/cli",
+      "internal/colony",
+      "internal/server"
+    ],
+    "pkg": "internal/tasks",
+    "scale": "five-tier (18 parity annotations -\u003e core/framework/tasks/*)",
+    "side": "go",
+    "top_gap": "Brief truncated at 40/212 Go declarations and iteration budget expired before any rg verification: zero symbol-level gap analysis completed, no analysis_units row written. Re-dispatch with the full gap-candidate list inlined in the brief.",
+    "tracker_row_written": false,
+    "unit_id": "go:internal_tasks",
+    "verdict": "未定 (unestablished — five-tier scale applies; no verdict written to tracker)"
+  },
+  "duration_seconds": 18.648410625,
+  "error": null,
+  "status": "partial",
+  "summary": "Scope owned: unit go:internal_tasks (Go package internal/tasks, 14 production files / 3654 LOC, 10 test files, importer_count=14). I loaded the go-py-package-parity skill and read the brief at /tmp/parity_scratch/briefs/go__internal_tasks.md, but the brief is only 8 lines and its \"Go 公开声明\" section truncated at the first 40 of 212 symbols, so I never obtained the \"无 parity 链接的缺口候选(带行号)\" list the task told me to select from. My iteration budget expired before I could run a single `rg -n` verification, so I have zero command-verified evidence and did not write the analysis_units row — the skill's explicit rule is \"if you genuinely cannot finish, write nothing\", and writing status='done' with a verdict I never proved would be fabrication that the queen would then validate as fact. What the brief does establish (bundle metadata only, evidence_strength C): the package is NOT Go-only — it carries 18 `// Parity:` annotations all pointing into Python `core/framework/tasks/*` (events, hooks, models, reminders, scoping, store, tools/*, plus framework/utils/task_registry), so the five-tier scale applies, and it has 14 production importers (internal/cli, internal/colony, internal/server), so it is neither dead code nor a test-gate package. Verdict is therefore unestablished; the honest top_gap is that no symbol-level gap analysis was performed.",
+  "tokens_used": 68690,
+  "tool_calls_used": 5,
+  "worker_id": "worker_99"
+}

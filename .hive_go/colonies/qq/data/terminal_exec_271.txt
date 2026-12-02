@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 73027,
+  "runtime_ms": 93,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/cli/tool_surface_flat.go:148:func flatToolSurfaceEnabled() bool { return toolSurfaceMode() == ToolSurfaceFlat }\ninternal/cli/tool_surface_flat.go-149-\ninternal/cli/tool_surface_flat.go-150-// flatSurfaceDefaultNames returns the frozen default set in canonical order.\ninternal/cli/tool_surface_flat.go-151-func flatSurfaceDefaultNames() []string {\ninternal/cli/tool_surface_flat.go-152-\tmanifest := flatSurfaceManifest()\ninternal/cli/tool_surface_flat.go-153-\tnames := make([]string, 0, len(manifest.Tools))\ninternal/cli/tool_surface_flat.go-154-\tfor _, entry := range manifest.Tools {\ninternal/cli/tool_surface_flat.go-155-\t\tnames = append(names, entry.Name)\ninternal/cli/tool_surface_flat.go-156-\t}\ninternal/cli/tool_surface_flat.go-157-\treturn names\ninternal/cli/tool_surface_flat.go-158-}\ninternal/cli/tool_surface_flat.go-159-\ninternal/cli/tool_surface_flat.go-160-// flatSurfaceStandaloneTools are default-set names this build advertises\ninternal/cli/tool_surface_flat.go-161-// without a live catalogue definition: ask_user is synthetic (the chat runtime\ninternal/cli/tool_surface_flat.go-162-// appends it; the loop executes it), search_tools answers with the inventory\ninternal/cli/tool_surface_flat.go-163-// fallback, sentinel_setup executes through the session catalogue's own route\ninternal/cli/tool_surface_flat.go-164-// (internal/sentinel — it stays out of the live defs so the colony worker pool\ninternal/cli/tool_surface_flat.go-165-// never sees it, as upstream gives the tool to the queen's loop only), and the\ninternal/cli/tool_surface_flat.go-166-// remaining three are Python-only tools whose Go port has no executor yet —\ninternal/cli/tool_surface_flat.go-167-// they stay advertised for name parity and answer with an explicit\ninternal/cli/tool_surface_flat.go-168-// not_implemented envelope.\n=== env 名 ===\ninternal/cli/session_tools_code_intel_test.go:47:\tt.Setenv(ToolSurfaceEnvVar, \"\")\ninternal/cli/session_tools_code_intel_test.go:113:\tt.Setenv(ToolSurfaceEnvVar, \"\")\ninternal/cli/tool_surface_flat_test.go:302:// TestFlatSurfaceGroupedSwitch checks the fallback: HIVE_TOOL_SURFACE=grouped\ninternal/cli/tool_surface_flat_test.go:311:\tt.Setenv(ToolSurfaceEnvVar, ToolSurfaceGrouped)\ninternal/cli/tool_surface_flat_test.go:320:\tt.Setenv(ToolSurfaceEnvVar, \"definitely-not-grouped\")\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

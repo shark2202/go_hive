@@ -1,0 +1,1 @@
+{"content":"我先读一下那份简报。","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"path\": \"/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/sweep/briefs/py__tracker.md\"}","name":"read_file"},"id":"call_00_zinjedqtr63uxhk1auufuw40","type":"function"}]}

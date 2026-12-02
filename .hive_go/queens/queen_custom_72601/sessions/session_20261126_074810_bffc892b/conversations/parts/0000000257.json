@@ -1,0 +1,1 @@
+{"content":"{\"error\":\"No colony is bound to this session. run_worker needs a live colony runtime — create a colony (or load one) before dispatching workers.\"}","is_error":true,"role":"tool","seq":257,"tool_use_id":"call_00_3t8hjljpfjsnnieq604x8yse"}

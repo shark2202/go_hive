@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 70904,
+  "runtime_ms": 11,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Route 类 / add_route 用法 ===\n\n=== app.py 结构概览 ===\n38:def get_request_executor() -> ThreadPoolExecutor:\n66:def _has_encrypted_credentials() -> bool:\n74:def _wipe_unreadable_credentials() -> None:\n110:def _get_allowed_agent_roots() -> tuple[Path, ...]:\n131:def validate_agent_path(agent_path: str | Path) -> Path:\n150:def safe_path_segment(value: str) -> str:\n162:def resolve_session(request: web.Request):\n175:def sessions_dir(session: Session) -> Path:\n193:def _is_cors_allowed(origin: str) -> bool:\n204:async def cors_middleware(request: web.Request, handler):\n227:async def no_cache_api_middleware(request: web.Request, handler):\n258:async def desktop_auth_middleware(request: web.Request, handler):\n270:async def error_middleware(request: web.Request, handler):\n307:async def access_log_middleware(request: web.Request, handler):\n321:    def _line(status: int) -> None:\n345:def _is_pid_alive(pid: int) -> bool:\n373:async def _parent_watchdog(parent_pid: int) -> None:\n390:async def _start_parent_watchdog(app: web.Application) -> None:\n409:async def _reap_browser_contexts() -> None:\n463:def _atexit_reap_browsers() -> None:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

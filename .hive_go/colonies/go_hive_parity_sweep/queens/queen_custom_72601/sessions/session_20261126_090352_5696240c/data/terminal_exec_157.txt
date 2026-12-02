@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 92667,
+  "runtime_ms": 101,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\n    \"unit_id\": \"py:observability\",\n    \"side\": \"py\",\n    \"pkg\": \"observability\",\n    \"rel\": \"core/framework/observability\",\n    \"py_files\": [\n        {\n            \"path\": \"core/framework/observability/__init__.py\",\n            \"loc\": 23,\n            \"syms\": []\n        },\n        {\n            \"path\": \"core/framework/observability/logging.py\",\n            \"loc\": 409,\n            \"syms\": [\n                [\n                    \"def\",\n                    \"strip_ansi_codes\",\n                    42\n                ],\n                [\n                    \"class\",\n                    \"StructuredFormatter\",\n                    47\n                ],\n                [\n                    \"  method\",\n                    \"format\",\n                    57\n                ],\n                [\n                    \"class\",\n                    \"HumanReadableFormatter\",\n                    116\n                ],\n                [\n                    \"  method\",\n                    \"format\",\n                    134\n                ],\n                [\n                    \"class\",\n                    \"RecentLogs\",\n                    164\n                ],\n                [\n                    \"  method\",\n                    \"__init__\",\n                    172\n                ],\n                [\n                    \"  method\",\n                    \"emit\",\n                    180\n                ],\n                [\n                    \"  method\",\n                    \"since\",\n                    191\n                ],\n                [\n                    \"def\",\n                    \"configure_logging\",\n                    200\n                ],\n                [\n                    \"def\",\n                    \"_disable_third_party_colors\",\n                    336\n                ],\n                [\n                    \"def\",\n                    \"set_trace_context\",\n                    353\n                ],\n                [\n                    \"def\",\n                    \"get_trace_context\",\n                    385\n                ],\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

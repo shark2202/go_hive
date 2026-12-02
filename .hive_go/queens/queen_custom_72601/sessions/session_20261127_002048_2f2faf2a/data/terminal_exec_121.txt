@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 13352,
+  "runtime_ms": 44,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 目录计数 ===\n      25\n__pycache__/\nagent_loop/\nagents/\ncredentials/\ndebugger/\nglobal_db/\nhost/\nllm/\nloader/\nmaintenance/\nobservability/\norchestrator/\npipeline/\nruntime/\nschemas/\nsentinel/\nserver/\nskills/\nstorage/\ntasks/\ntesting/\ntools/\ntracker/\ntrackerdb/\nutils/\n=== 有 __init__ 的 ===\n      23\n=== runtime ===\nruntime/tests/test_forced_cancel_dual_execution.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 41785,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "package cli\n\n// Queen mail tools: list_queens / message_queen, the two tools a queen writes\n// to another queen with. Registered per session from the shared queen-mail\n// service the HTTP routes use, so a letter sent here is delivered (and answered)\n// by the same runtime as one sent through /api/queen-mail/letters.\n//\n// Parity: framework/tools/queen_mail_tools.py::register_queen_mail_tools\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"strings\"\n\n\t\"github.com/shark2202/go_hive/go-hive/internal/llm\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/queenmail\"\n\thiveserver \"github.com/shark2202/go_hive/go-hive/internal/server\"\n)\n\nconst (\n\t// ListQueensToolName names the queens this queen can write to.\n\tListQueensToolName = \"list_queens\"\n\t// MessageQueenToolName sends one letter to another queen.\n\tMessageQueenToolName = \"message_queen\"\n)\n\n// queenMailToolBinding is the queen-mail slice of one session's catalogue: the\n// shared service (also behind the routes) and the caller a letter is\n// attributed to.\ntype queenMailToolBinding struct {\n\tmail      *queenmail.Mail\n\tsessionID string\n\tqueenID   string\n}\n\n// enableQueenMail registers list_queens/message_queen on this session's\n// catalogue when queen_mail is on and the session's queen takes part. It is\n// called only for queen chat sessions: a colony worker's catalogue never\n// enables them, matching upstream, where the tools are the queens' alone.\nfunc (c *sessionToolCatalogue) enableQueenMail(mail *queenmail.Mail, sessionID, queenName string) {\n\tif c == nil || c.queenMail != nil {\n\t\treturn\n\t}\n\tconfig := queenmail.DefaultConfig()\n\tif mail != nil {\n\t\tconfig = mail.Config()\n\t} else if c.home.Root != \"\" {\n\t\t// A server whose queen mail isn't running still advertises the tools\n\t\t// when configuration.json turns the feature on; each call then says so\n\t\t// instead of the queen silently losing the capability.\n\t\tconfig = queenmail.ConfigFromHive(hiveserver.HiveConfig(c.home))\n\t}\n\tqueenID := strings.TrimSpace(queenName)\n\t// A session whose queen is picked later (no queen_name yet) is checked\n\t// when she writes; an unbound session is refused there too.\n\tif !config.Enabled || (queenID != \"\" && !config.Includes(queenID)) {\n\t\treturn\n\t}\n\tbinding := &queenMailToolBinding{mail: mail, sessionID: sessionID, queenID: queenID}\n\tdefs := []llm.ToolDef{\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

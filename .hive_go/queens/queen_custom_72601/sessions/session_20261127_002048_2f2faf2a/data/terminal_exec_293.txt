@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 22385,
+  "runtime_ms": 88,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "./__init__.py                                          13\n./discovery.py                                        297\n./queen/__init__.py                                    15\n./queen/agent.py                                       38\n./queen/config.py                                      51\n./queen/memory_log.py                                 207\n./queen/nodes/__init__.py                             793\n./queen/queen_memory_v2.py                            235\n./queen/queen_profiles.py                             923\n./queen/queen_tools_config.py                         314\n./queen/queen_tools_defaults.py                       703\n./queen/recall_selector.py                            273\n./queen/reflection_agent.py                          1035\n./queen/soul_probes.py                                114\n./queen/soul_reflection.py                            683\n./queen/soul.py                                       326\n./queen/timeline.py                                   431\n./queen/tools_ga_migration.py                         178\n./queen/worker_definition.py                          364\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

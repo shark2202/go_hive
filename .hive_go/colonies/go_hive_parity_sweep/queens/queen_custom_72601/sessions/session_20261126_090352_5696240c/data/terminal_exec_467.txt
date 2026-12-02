@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 79805,
+  "runtime_ms": 14,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== internal/memory ===\nmemory_log.go\nmemory.go\nnotes.go\npast_conversations.go\nrecall_config.go\nrecall_counts.go\nrecall_index.go\nrecall.go\nreflection.go\nsearch_timeline.go\nsearch.go\ntestdata\ntimeline.go\n\n=== internal/soul ===\nconfig.go\nprobes.go\nreflection_run.go\nreflection.go\nsediment.go\nsoul.go\nstore.go\n\n=== memory recall 相关 ===\ninternal/memory/recall_counts_test.go:19:func referenceRecall(homeRoot string, ref ScopeRef, text, exclude string, topK int) []PastTurn {\ninternal/memory/recall_counts_test.go:41:func recallCacheSessionsForTest(homeRoot string, ref ScopeRef) map[string]bool {\ninternal/memory/recall_counts_test.go:59:func pastRecallFrequencyMap(counts map[string]int, term string) int {\ninternal/memory/recall_counts_test.go:74:func TestRecallTermFreqsMatchMapFrequency(t *testing.T) {\ninternal/memory/recall_counts_test.go:102:func TestRecallDocumentLengthMatchesUpstreamCharacters(t *testing.T) {\ninternal/memory/recall_counts_test.go:135:func TestRecallTurnFreqsCacheMatchesRecompute(t *testing.T) {\ninternal/memory/recall_counts_test.go:178:func TestRecallCachedResultsEqualUncachedReference(t *testing.T) {\ninternal/memory/recall_counts_test.go:220:func TestRecallCacheTracksIndexChanges(t *testing.T) {\ninternal/memory/recall_counts_test.go:281:func TestRecallCountsCacheIsolatedPerHome(t *testing.T) {\ninternal/memory/recall_config.go:44:func DefaultMemoryRecallConfig() MemoryRecallConfig {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

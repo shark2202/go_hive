@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "Audit Go package internal/tools for parity with Python counterpart and write verdict row",
+    "created_at": 1795655975.85081,
+    "schema_version": 1
+  },
+  "highwatermark": 4,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "Determine Python counterpart package for internal/tools",
+      "description": "",
+      "active_form": "Determining Python counterpart",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655975.8508108,
+      "updated_at": 1795655975.8508108
+    },
+    {
+      "id": 2,
+      "subject": "Pick 3-5 gap candidates and verify with rg on Go side",
+      "description": "",
+      "active_form": "Verifying gap candidates with rg",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655975.8508108,
+      "updated_at": 1795655975.8508108
+    },
+    {
+      "id": 3,
+      "subject": "Write verdict row to analysis_units tracker",
+      "description": "",
+      "active_form": "Writing tracker row",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655975.8508108,
+      "updated_at": 1795655975.8508108
+    },
+    {
+      "id": 4,
+      "subject": "Report to parent",
+      "description": "",
+      "active_form": "Reporting to parent",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655975.8508108,
+      "updated_at": 1795655975.8508108
+    }
+  ]
+}

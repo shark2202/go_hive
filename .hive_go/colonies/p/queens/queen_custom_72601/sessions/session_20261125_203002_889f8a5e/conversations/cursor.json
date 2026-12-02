@@ -1,0 +1,1 @@
+{"next_seq":5,"park_reason":"turn_done","parked_at":"2026-11-25T12:30:11.996946Z","pending_input":{"colony_pivot":null,"colony_suggestion":null,"credential_form":null,"emit_client_request":true,"questions":null,"reason":"turn_done"},"recent_responses":["","现在是 20:30，2026 年 11 月 25 号，周三（CST，北京时间）。"],"recent_tool_fingerprints":[],"tool_calls_used":1,"user_stopped":false}

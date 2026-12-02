@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23722,
+  "runtime_ms": 7,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "func EmitTriggerFired(session *Session, triggerID, triggerType string) {\n\tif session == nil {\n\t\treturn\n\t}\n\tnowWall := session.NowWall()\n\tlastFiredAt := int64(nowWall * 1000)\n\tstat := session.BumpTriggerFire(triggerID, lastFiredAt)\n\n\tif session.EventBus == nil {\n\t\treturn\n\t}\n\n\ttaskStr := \"\"\n\tnameStr := triggerID\n\tif def, ok := session.LookupTrigger(triggerID); ok {\n\t\ttaskStr = def.Task\n\t\tif def.Description != \"\" {\n\t\t\tnameStr = def.Description\n\t\t}\n\t}\n\n\tdata := map[string]any{\n\t\t\"trigger_id\":    triggerID,\n\t\t\"trigger_type\":  triggerType,\n\t\t\"name\":          nameStr,\n\t\t\"task\":          taskStr,\n\t\t\"last_fired_at\": lastFiredAt,\n\t\t\"fire_count\":    stat.FireCount,\n\t}\n\tif mono, ok := session.TriggerNextFire()[triggerID]; ok {\n\t\tremaining := math.Max(0, mono-session.NowMonotonic())\n\t\tdata[\"next_fire_in\"] = remaining\n\t\tdata[\"next_fire_at\"] = int64((nowWall + remaining) * 1000)\n\t}\n\n\tevent := eventbus.NewAgentEvent(eventbus.EventTriggerFired, \"queen\")\n\tevent.Data = data\n\tsession.EventBus.Publish(event)\n}\n\n// Parity: framework/tools/queen_lifecycle_tools.py::_persist_active_triggers\nfunc PersistActiveTriggers(session *Session, sessionID string) {\n\t_ = sessionID\n\tif session == nil || session.WorkerPath == \"\" {\n\t\treturn\n\t}\n\tentries := triggers.ReadAgentTriggersJSON(session.WorkerPath)\n\tif len(entries) == 0 {\n\t\treturn\n\t}\n\tactive := session.ActiveTriggerIDs()\n\tfor _, entry := range entries {\n\t\ttid, _ := entry[\"id\"].(string)\n\t\t_, enabled := active[tid]\n\t\tentry[\"enabled\"] = enabled\n\t\tif def, ok := session.LookupTrigger(tid); ok && def.Task != \"\" {\n\t\t\tentry[\"task\"] = def.Task\n\t\t}\n\t}\n\tif err := triggers.WriteAgentTriggersJSON(session.WorkerPath, entries); err != nil {\n\t\tlog.Printf(\"Failed to persist active triggers to %s: %v\", session.WorkerPath, err)\n\t}\n}\n\n=== 消息拼装 386-410 ===\n\n// formatTriggerBlock renders one trigger event as the block the queen reads:\n// the [TRIGGER: type/id] header, the optional Task line, then the payload as\n// JSON on its own line. It carries no timestamp — the batch header owns the\n// single stamp every block in a drain shares.\n//\n// Parity: framework/agent_loop/internals/cursor_persistence.py::drain_trigger_queue\nfunc formatTriggerBlock(event agentloop.TriggerEvent) string {\n\ttask := stringValue(event.Payload[\"task\"])\n\ttaskLine := \"\"\n\tif strings.TrimSpace(task) != \"\" {\n\t\ttaskLine = \"\\nTask: \" + task\n\t}\n\tpayload := \"{}\"\n\tif event.Payload != nil {\n\t\tvar buffer bytes.Buffer\n\t\tencoder := json.NewEncoder(&buffer)\n\t\tencoder.SetEscapeHTML(false)\n\t\tif err := encoder.Encode(event.Payload); err == nil {\n\t\t\tpayload = strings.TrimSuffix(buffer.String(), \"\\n\")\n\t\t}\n\t}\n\treturn fmt.Sprintf(\"[TRIGGER: %s/%s]\", event.TriggerType, event.SourceID) + taskLine + \"\\n\" + payload\n}\n\n// formatTriggerBatch renders every trigger event drained at one wake as the\n// single user message the queen reads: one shared [stamp] header, then the\n// per-event blocks joined by a blank line. Upstream merges the whole queue\n// into one message so the model reasons about all pending triggers atomically.\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 79682,
+  "runtime_ms": 20,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== internal/queen 文件 ===\nidentity.go\nprofiles.go\nprompt_sections.go\nqueen_defaults\nstatic_prompt.go\ntestdata\n\n=== recall / profiles 符号 ===\ninternal/queen/profiles.go:53:func DefaultQueenProfile(id string) map[string]any {\ninternal/queen/profiles.go:317:func LoadQueenProfile(queensDir, queenID string) (map[string]any, error) {\ninternal/queen/profiles_test.go:70:// the queens root when LoadQueenProfile builds profile.yaml's path.\ninternal/queen/profiles_test.go:71:func TestLoadQueenProfileRejectsTraversalID(t *testing.T) {\ninternal/queen/profiles_test.go:81:\tif _, err := LoadQueenProfile(queensDir, \"../outside\"); err == nil {\ninternal/queen/profiles_test.go:82:\t\tt.Fatal(\"LoadQueenProfile accepted a traversal id\")\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

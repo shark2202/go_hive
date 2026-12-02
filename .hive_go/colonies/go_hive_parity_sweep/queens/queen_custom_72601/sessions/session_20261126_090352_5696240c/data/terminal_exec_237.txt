@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 53270,
+  "runtime_ms": 41,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 全树 add_parser 分布 ===\n./framework/loader/mcp_registry_cli.py:15\n./framework/loader/cli.py:14\n./framework/skills/cli.py:13\n./framework/global_db/cli.py:6\n./antigravity_auth.py:6\n./framework/maintenance/cli.py:3\n./framework/credentials/cli.py:3\n./tests/e2e/longmemeval.py:2\n./framework/debugger/cli.py:1\n\n=== 找 test-run / test-debug 字面量 ===\n./framework/testing/__init__.py:29:    uv run python -m framework test-run <agent_path> --goal <goal_id>\n./framework/testing/__init__.py:30:    uv run python -m framework test-debug <agent_path> <test_name>\n./framework/testing/__init__.py:31:    uv run python -m framework test-list <agent_path> --goal <goal_id>\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

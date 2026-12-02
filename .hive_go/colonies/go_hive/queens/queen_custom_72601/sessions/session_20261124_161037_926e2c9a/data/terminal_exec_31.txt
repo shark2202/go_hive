@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 74603,
+  "runtime_ms": 12,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== hiveclock files ===\ntotal 8\ndrwxr-xr-x@  3 mac  staff    96 Nov 22 20:48 .\ndrwxr-xr-x@ 58 mac  staff  1856 Nov 24 00:38 ..\n-rw-r--r--@  1 mac  staff  1140 Nov 22 20:48 clock.go\n\n=== public surface ===\n19:const FrozenEnv = \"HIVE_FAKE_NOW\"\n24:func Now() time.Time {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 70037,
+  "runtime_ms": 5,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "package colony\n\nimport (\n\t\"testing\"\n\n\t\"github.com/shark2202/go_hive/go-hive/internal/llm\"\n)\n\n// Parity-exempt: Go-side worker tool pool. With the MCP name set populated the\n// worker surface drops MCP tools the colony allowlist did not enable, while\n// non-MCP tools keep their previous visibility.\nfunc TestWorkerToolPoolHonoursMCPAllowlist(t *testing.T) {\n\tspec := testAgentSpec()\n\t// The worker definition explicitly asks for the blocked MCP tool: the\n\t// allowlist must also filter the declared pool, not only the base list.\n\tspec.Tools = []string{\"mcp__files__write\"}\n\tcolony := NewColonyRuntime(RuntimeOptions{\n\t\tAgentSpec:   spec,\n\t\tStoragePath: t.TempDir(),\n\t\tStreamID:    \"colony_worker_allowlist\",\n\t\tTools: []llm.ToolDef{\n\t\t\t{Name: \"mcp__files__read\"},\n\t\t\t{Name: \"mcp__files__write\"},\n\t\t\t{Name: \"read_file\"},\n\t\t},\n\t\tDeclaredTools: []llm.ToolDef{\n\t\t\t{Name: \"mcp__files__read\"},\n\t\t\t{Name: \"mcp__files__write\"},\n\t\t},\n\t\tMCPToolNames: map[string]struct{}{\n\t\t\t\"mcp__files__read\":  {},\n\t\t\t\"mcp__files__write\": {},\n\t\t},\n\t})\n\tcolony.SetToolAllowlist([]string{\"mcp__files__read\"}, nil)\n\n\tworker := NewWorker(\"w1\", \"inspect\", \"worker:w1\")\n\tnames := toolDefNameSet(colony.workerTools(worker))\n\tif _, ok := names[\"mcp__files__read\"]; !ok {\n\t\tt.Fatalf(\"worker tools = %v, want the enabled MCP tool\", names)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

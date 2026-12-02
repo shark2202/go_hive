@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 65526,
+  "runtime_ms": 82,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "count: 7\nkeys sample:\n0 'MZX4jXSApO8iBs5v3dmf3pWQ2K4de%2B%2FbdPqPwHMKPtPfX9JtedUronpPpmdAT1qz6q7v1nVFZwjz%0AjRZ5BXsFygsXxlqQdhW4kWk1LRHOsr2r%2BFXOOfoRD7PivPG6eXZJeKU6%2FFxUC6m39Kh22ioBhopY%0ACDJZ2PV9bwQqR7WfBs9L1Mox%2F2Zd6LBHj0qxbda4uNjbuYjUiqtuvWodX%2B4lsln3D5QCkIk71Li2%0AXrqZIrYcELYLjVDedJqJhV5VXQCUDuN%2Fx7kBIWgiDUWYYl%2B4%2FzlWLBhajZeZCDLvqoKK%2FrL6cZt0%0AJVm0Ia6HfhSVe9PR6D18h4WvE6zaPnZkVq89GYWGjV8221coxaHEQVaZUrz5Ud6e'\n1 '预订'\n2 '710000G31000'\n3 'G310'\n4 'NFZ'\n5 'BXP'\n6 'NFZ'\n7 'BXP'\n8 '10:42'\n9 '20:49'\n10 '10:07'\n11 'Y'\n12 'GSdFmQFOlmyZyY%2FQiP29NeSvwuj8QWIL0VRz8f2A2nvNEBoOlVX3z6iEifY%3D'\n13 '20261126'\n14 '3'\n15 'Z1'\n16 '01'\n17 '09'\n18 '1'\n19 '0'\n20 ''\n21 ''\n22 ''\n23 ''\n24 ''\n25 ''\n26 '有'\n27 ''\n28 ''\n29 ''\n30 '有'\n31 '13'\n32 '13'\n33 ''\n34 '90M0O0W0'\n35 '9MOO'\n36 '0'\n37 '0'\n38 ''\n39 '9318800013M175000013O109350021O109353070'\n40 '0'\n41 ''\n42 ''\n43 ''\n44 ''\n45 '1'\n46 '5#1#Q0210#0#z#0#z#z#102'\n47 'O109350021'\n48 '7'\n49 'CHN,CHN'\n50 ''\n51 ''\n52 'N#N#'\n53 ''\n54 '90085'\n55 '202611121515'\n56 'Y'\n57 'Q0210#Z#1#1'\n58 ''\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

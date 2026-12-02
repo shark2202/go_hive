@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42614,
+  "runtime_ms": 4,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\t\t}\n\t\treturn fmt.Errorf(\"colony not found: %s: %w\", colonyID, statErr)\n\t}\n\tqueenName := strings.TrimSpace(session.QueenName)\n\tif queenName == \"\" {\n\t\tqueenName = colonyQueenName(l.home, colonyID)\n\t}\n\tbuilt, buildErr := l.build(colonyPath, colonyID, model)\n\tif buildErr != nil {\n\t\treturn fmt.Errorf(\"colony runtime unavailable for %s: %w\", colonyID, buildErr)\n\t}\n\tif startErr := startColonyHost(context.Background(), built, l.home, queenName, colonyID); startErr != nil {\n\t\treturn startErr\n\t}\n\tstopColonyRuntime(session.Colony)\n\tsession.Colony = built\n\tsession.ColonyID = colonyID\n\tsession.WorkerPath = colonyPath\n\t// The bindings now say colony, so the phase follows: the session was\n\t// independent (or had no phase yet) and load_colony is the transition.\n\thiveserver.ApplyQueenPhase(session, hiveserver.QueenPhaseColony)\n\tl.persistAgentMeta(session, colonyID, colonyPath)\n\tif loaded, started := hiveserver.RestoreSessionTriggers(session); loaded > 0 {\n\t\tfmt.Fprintf(l.out, \"Restored %d trigger(s) (%d running) for %s\\n\", loaded, started, colonyID)\n\t}\n\treturn nil\n}\n\n// publishColonyCreated publishes the COLONY_CREATED frame a fork leaves on the\n// source session's bus. Best-effort: a missing bus only costs the source\n// conversation its system-message link. sourcePhase is the colony-phase\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

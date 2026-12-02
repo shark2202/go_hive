@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 28423,
+  "runtime_ms": 881,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 核实1: testing 的 CLI 子命令确实未注册 ===\n0\n(0 = 未注册)\n\n=== 核实2: get_timer_next_fire_in 在 Go 侧确实无对应 ===\n(空 = 无)\n\n=== 核实3: Python 侧 get_timer_next_fire_in 确有实现 ===\ncore/framework/host/agent_host.py:1698:    def get_timer_next_fire_in(self, entry_point_id: str) -> float | None:\ncore/framework/host/colony_runtime.py:2730:    def get_timer_next_fire_in(self, trigger_id: str) -> float | None:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 39178,
+  "runtime_ms": 12,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "175:    def get_credential(\n219:    def get_key(\n268:    def resolve(self, template: str) -> str:\n284:    def resolve_headers(self, headers: dict[str, str]) -> dict[str, str]:\n302:    def resolve_params(self, params: dict[str, str]) -> dict[str, str]:\n314:    def resolve_for_usage(self, credential_id: str) -> dict[str, Any]:\n346:    def save_credential(self, credential: CredentialObject) -> None:\n518:    def _should_refresh(self, credential: CredentialObject) -> bool:\n532:    def _refresh_credential(\n573:    def refresh_credential(self, credential_id: str) -> CredentialObject | None:\n594:    def _get_from_cache(self, credential_id: str) -> CredentialObject | None:\n616:    def clear_cache(self) -> None:\n662:    def with_encrypted_storage(\n688:    def with_env_storage(\n712:    def with_aden_sync(\n780:    def _build_aden_backend(\n827:    def enable_aden_sync(\n---provider ABC---\nclass CredentialProvider(ABC):\n    \"\"\"\n    Abstract base class for credential providers.\n\n    Providers handle credential lifecycle operations:\n    - refresh(): Obtain new tokens when expired\n    - validate(): Check if credentials are still working\n    - should_refresh(): Determine if a credential needs refresh\n    - revoke(): Invalidate credentials (optional)\n\n    Example custom provider:\n        class MyCustomProvider(CredentialProvider):\n            @property\n            def provider_id(self) -> str:\n                return \"my_custom\"\n\n            @property\n            def supported_types(self) -> List[CredentialType]:\n                return [CredentialType.CUSTOM]\n\n            def refresh(self, credential: CredentialObject) -> CredentialObject:\n                # Custom refresh logic\n                new_token = my_api.refresh(credential.get_key(\"api_key\"))\n                credential.set_key(\"access_token\", new_token)\n                return credential\n\n            def validate(self, credential: CredentialObject) -> bool:\n                token = credential.get_key(\"access_token\")\n                return my_api.validate(token)\n    \"\"\"\n\n    @property\n    @abstractmethod\n    def provider_id(self) -> str:\n        \"\"\"\n        Unique identifier for this provider.\n\n        Examples: 'static', 'oauth2', 'my_custom_auth'\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

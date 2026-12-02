@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23759,
+  "runtime_ms": 105,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "47:\t// QueenSetTriggerToolName activates (or creates) a trigger.\n48:\tQueenSetTriggerToolName = \"set_trigger\"\n49-\t// QueenListTriggersToolName lists the session's triggers.\n50-\tQueenListTriggersToolName = \"list_triggers\"\n51-\t// QueenRemoveTriggerToolName deactivates an active trigger.\n--\n95:\t\tQueenSetTriggerToolName,\n96-\t\tQueenRemoveTriggerToolName,\n97-\t\tQueenListTriggersToolName,\n98-\t}\n--\n135:\tcase QueenSetTriggerToolName:\n136-\t\treturn b.setTrigger(input)\n137-\tcase QueenListTriggersToolName:\n138-\t\treturn b.listTriggers(), false\n--\n281:\t\t\tName: QueenSetTriggerToolName,\n282-\t\t\tDescription: \"Activate a trigger (timer) so it fires periodically. \" +\n283-\t\t\t\t\"Use trigger_id of an available trigger, or provide trigger_type + trigger_config\" +\n284-\t\t\t\t\" to create a custom one. \" +\n=== defs 定义处 ===\ninternal/server/queen_lifecycle_tools.go:48:\tQueenSetTriggerToolName = \"set_trigger\"\ninternal/server/queen_lifecycle_triggers.go:3:// Trigger lifecycle tools: set_trigger / list_triggers / remove_trigger.\ninternal/server/queen_lifecycle_triggers.go:11:// Parity: framework/tools/queen_lifecycle_tools.py::set_trigger\ninternal/server/queen_lifecycle_triggers.go:36:// Parity: framework/tools/queen_lifecycle_tools.py::set_trigger\ninternal/server/queen_lifecycle_triggers.go:282:// Parity: framework/tools/queen_lifecycle_tools.py::set_trigger\ninternal/server/queen_lifecycle_triggers.go:333:// Parity: framework/tools/queen_lifecycle_tools.py::set_trigger\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

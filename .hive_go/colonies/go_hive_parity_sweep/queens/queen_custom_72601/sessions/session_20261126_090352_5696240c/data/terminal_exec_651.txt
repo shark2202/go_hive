@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 17911,
+  "runtime_ms": 32,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python 谁调 set_trace_context ===\ncore/tests/test_runtime_logger.py:14:from framework.observability import clear_trace_context, set_trace_context\ncore/tests/test_runtime_logger.py:499:        set_trace_context(\ncore/framework/tracker/decision_tracker.py:16:from framework.observability import set_trace_context\ncore/framework/tracker/decision_tracker.py:96:        set_trace_context(\ncore/framework/tracker/runtime_log_schemas.py:57:    trace_id: str = \"\"  # OTel trace id (e.g. from set_trace_context)\ncore/framework/host/stream_runtime.py:15:from framework.observability import set_trace_context\ncore/framework/host/stream_runtime.py:120:        set_trace_context(\ncore/framework/observability/__init__.py:15:    set_trace_context,\ncore/framework/observability/__init__.py:21:    \"set_trace_context\",\ncore/framework/observability/logging.py:353:def set_trace_context(**kwargs: Any) -> None:\n=== 计数(非测试) ===\ncore/framework/host/stream_runtime.py:2\ncore/framework/observability/__init__.py:2\ncore/framework/observability/logging.py:2\ncore/framework/tracker/decision_tracker.py:2\ncore/framework/tracker/runtime_log_schemas.py:1\ncore/framework/orchestrator/orchestrator.py:2\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 72832,
+  "runtime_ms": 10,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== PY loader ===\n       4 core/framework/loader/__init__.py\n      97 core/framework/loader/mcp_errors.py\n     151 core/framework/loader/mcp_cli.py\n     188 core/framework/loader/preload_validation.py\n     401 core/framework/loader/mcp_connection_manager.py\n     982 core/framework/loader/mcp_registry_cli.py\n    1050 core/framework/loader/cli.py\n    1063 core/framework/loader/mcp_registry.py\n    1140 core/framework/loader/mcp_client.py\n    1720 core/framework/loader/tool_registry.py\n    2082 core/framework/loader/agent_loader.py\n    8878 total\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

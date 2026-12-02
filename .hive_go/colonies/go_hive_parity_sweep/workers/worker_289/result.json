@@ -1,0 +1,17 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "low",
+    "top_gap": "no verdict produced: brief unreachable from worker sandbox root (read_file refused absolute path outside workspace; terminal_glob found 0 matches for py__utils.md); iteration budget expired before shell-level cat retry. Tracker row intentionally not written to avoid a false status='done'.",
+    "unit_id": "py:utils",
+    "verdict": "未判定"
+  },
+  "duration_seconds": 13.840257667,
+  "error": null,
+  "status": "failed",
+  "summary": "Scope owned: unit_id=py:utils (side=py, pkg=utils) read-only parity audit per go-py-package-parity. I did not reach a verdict and wrote no tracker row, deliberately, because the skill forbids writing anything other than status='done' and I have no verified evidence to support a verdict — fabricating one would have injected a false 'done' row into the sweep queue. What blocked me: the brief path given in the task (/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/sweep/briefs/py__utils.md) is outside this worker's sandbox root (/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/workers/worker_289), so read_file refused it; my fallback terminal_glob for py__utils.md over /Users/mac/hive/go_hive returned 0 matches even though the sweep/briefs directory does exist (verified by ls), and my iteration budget expired before I could retry with a shell-level cat via terminal_exec. Net state: the three rg verification targets were never selected, the five anti-false-positive checks were never run, so functional/semantic/evidence fields would all have been guesses. Re-dispatch is cheap: the queen should either re-run this unit with the brief contents inlined into the task string, or with instructions to read the brief via `cat` in terminal_exec (which is not sandbox-restricted) rather than read_file.",
+  "tokens_used": 64612,
+  "tool_calls_used": 6,
+  "worker_id": "worker_289"
+}

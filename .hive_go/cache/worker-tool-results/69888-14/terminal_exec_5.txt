@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 90708,
+  "runtime_ms": 32,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "   20421 total\n    2523 specs_gen.go\n    1056 health_check.go\n     948 oauth2_provider_test.go\n     942 aden_client_test.go\n     844 storage.go\n     833 tool_provider_map_gen.go\n     715 aden_sync.go\n     709 aden_client.go\n     661 store.go\n     597 aden_sync_test.go\n     564 agent_validation.go\n     460 oauth2_provider.go\n     450 catalog.go\n     437 models.go\n     402 local.go\n     371 storage_test.go\n     360 store_test.go\n     353 oauth2_hubspot_zoho_test.go\n     325 adapter.go\n     316 aden_presync_test.go\n     314 oauth2_lifecycle_test.go\n     309 validate_agent_credentials_test.go\n     255 bootstrap_test.go\n     243 health_check_test.go\n     238 oauth2_lifecycle.go\n     231 agent_nodes.go\n     203 oauth2_zoho.go\n     201 models_test.go\n     200 shell.go\n     194 oauth2.go\n     193 resolve.go\n     193 oauth2_defaults_test.go\n     185 oauth2_lifecycle_store_test.go\n     182 keys.go\n     179 local_health_test.go\n     176 specs_gen_test.go\n     174 envsync.go\n     166 storage_a15_test.go\n     162 aden_presync.go\n=== py ===\n__init__.py\n__pycache__\naden\ncatalog.py\ncli.py\nkey_storage.py\nlocal\nmodels.py\noauth2\nprovider.py\nresolve.py\nsetup.py\nstorage.py\nstore.py\ntemplate.py\ntests\nvalidation.py\n    4642 total\n     872 store.py\n     651 setup.py\n     636 storage.py\n     623 validation.py\n     397 models.py\n     286 key_storage.py\n     280 provider.py\n     219 cli.py\n     215 template.py\n     175 __init__.py\n     166 catalog.py\n     122 resolve.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

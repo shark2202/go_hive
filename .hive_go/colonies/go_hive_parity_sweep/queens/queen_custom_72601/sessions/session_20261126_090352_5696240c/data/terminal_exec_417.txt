@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 77335,
+  "runtime_ms": 21,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python mcp CLI 注册点 ===\nloader/mcp_registry_cli.py:290:    mcp_parser = subparsers.add_parser(\"mcp\", help=\"Manage MCP servers\")\nloader/mcp_registry_cli.py:298:    install_p.set_defaults(func=cmd_mcp_install)\nloader/mcp_registry_cli.py:328:    add_p.set_defaults(func=cmd_mcp_add)\nloader/mcp_registry_cli.py:397:    health_p.set_defaults(func=cmd_mcp_health)\nloader/mcp_registry_cli.py:420:def cmd_mcp_install(args) -> int:\nloader/mcp_registry_cli.py:453:def cmd_mcp_add(args) -> int:\nloader/mcp_registry_cli.py:459:        return _cmd_mcp_add_from_manifest(registry, args.from_manifest)\nloader/mcp_registry_cli.py:508:def _cmd_mcp_add_from_manifest(registry, manifest_path: str) -> int:\nloader/mcp_registry_cli.py:817:def cmd_mcp_health(args) -> int:\n\n=== Python mcp 子命令 parser ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

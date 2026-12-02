@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 16940,
+  "runtime_ms": 10,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 有哪些 cleanup 函数 ===\n484:def prune_aged_dir(\n816:def rewrite_events_jsonl(\n956:def prune_queen_session(\n=== run_once 的步骤 ===\n179:    path = maintenance_dir() / f\"prune_manifest-{stamp}.jsonl\"\n180-    path.parent.mkdir(parents=True, exist_ok=True)\n181-    try:\n182-        with open(path, \"w\", encoding=\"utf-8\") as f:\n--\n203:def run_once(\n204-    safety: SafetyContext,\n205-    cfg=None,\n206-    *,\n--\n286:                    retention.prune_aged_dir(\n287-                        hive_home / name,\n288-                        target=name,\n289-                        max_age_days=days,\n--\n334:                sub = retention.prune_queen_session(session_dir, cfg=cfg, safety=safety, disposer=disposer, manifest=manifest)\n335-                tier3.files += sub.files\n336-                tier3.bytes_freed += sub.bytes_freed\n337-                tier3.skipped += sub.skipped\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

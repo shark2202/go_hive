@@ -1,0 +1,65 @@
+{
+  "message": "Created 4 task(s): #1-#4. Mark #1 in_progress before starting it.",
+  "session_id": "worker_7",
+  "success": true,
+  "task_ids": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "tasks": [
+    {
+      "active_form": "审计 py:sentinel",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655452.098315,
+      "description": "core/framework/sentinel ↔ go-hive/internal/*，四步 A/B/C/D + tracker_upsert",
+      "id": 1,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "审计 py:sentinel 包",
+      "updated_at": 1795655452.098315
+    },
+    {
+      "active_form": "审计 py:maintenance",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655452.098315,
+      "description": "core/framework/maintenance ↔ go-hive/internal/*，四步 A/B/C/D + tracker_upsert",
+      "id": 2,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "审计 py:maintenance 包",
+      "updated_at": 1795655452.098315
+    },
+    {
+      "active_form": "审计 py:testing",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655452.098315,
+      "description": "core/framework/testing ↔ go-hive/internal/*，四步 A/B/C/D + tracker_upsert",
+      "id": 3,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "审计 py:testing 包",
+      "updated_at": 1795655452.098315
+    },
+    {
+      "active_form": "审计 py:tracker",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655452.098315,
+      "description": "core/framework/tracker ↔ go-hive/internal/*，四步 A/B/C/D + tracker_upsert",
+      "id": 4,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "审计 py:tracker 包",
+      "updated_at": 1795655452.098315
+    }
+  ]
+}

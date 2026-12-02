@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 47536,
+  "runtime_ms": 18,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "package cli\n\nimport (\ninternal/queenmail/mail.go:65:func New(home hivehome.Home, config Config, deliverer HiveDeliverer) *Mail {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": "may force-remove files"
+}

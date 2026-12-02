@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 14134,
+  "runtime_ms": 32,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total 130 ledger 164 new 9\nsimon | Three LLM inflection points in twelve months | https://simonwillison.net/2026/Nov/24/llm-inflection-points\ntechcrunch | OpenAI says heavy ChatGPT users may hit limits sooner as it merges Chat and Work | https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work\ntechcrunch | Anthropic’s Dario Amodei calls accusations of surrendering human control to AI ‘absurd’ | https://techcrunch.com/2026/11/25/anthropics-dario-amodei-calls-accusations-of-surrendering-human-control-to-ai-absurd\ntechcrunch | Amazon and Meta reportedly in talks to lift blockade on AI agent Muse | https://techcrunch.com/2026/11/25/amazon-and-meta-reportedly-in-talks-to-lift-blockade-on-ai-agent-muse\ntechcrunch | Even the best AI agents struggle with everyday life | https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life\ntechcrunch | Walmart teams up with Meta to bring Black Friday deals to AI agent Muse | https://techcrunch.com/2026/11/24/walmart-teams-up-with-meta-to-bring-black-friday-deals-to-ai-agent-muse\ntechcrunch | Maple raises $5.3M to build AI products that protect your data, even from itself | https://techcrunch.com/2026/11/24/maple-raises-5-3m-to-build-ai-products-that-protect-your-data-even-from-itself\ntechcrunch | Amazon’s Decart acquisition is a bet on using software to narrow the silicon gap with Nvidia | https://techcrunch.com/2026/11/24/amazons-decart-acquisition-is-a-bet-on-using-software-to-narrow-the-gap-with-nvidia-in-the-ai-chip-race\ntechcrunch | Supertake raises $20M to let AI agents turn your market predictions into stock portfolios | https://techcrunch.com/2026/11/23/supertake-raises-20m-to-let-ai-agents-turn-your-market-predictions-into-stock-portfolios\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

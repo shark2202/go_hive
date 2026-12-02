@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 67381,
+  "runtime_ms": 34,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "_tracker_changes\n\n\n_tracker_registry\n\ngo_only_packages\n\n_tracker_meta\n\n\n\n\n\nanalysis_units\n\n\n\n\nu16_findings\n\n\n\n\n\n--- analysis_units ---\n19\n--- go_only_packages ---\n15\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

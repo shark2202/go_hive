@@ -96,11 +96,27 @@ func vmStatPages(re *regexp.Regexp, text string) (int64, bool) {
 }
 
 // darwinTotalBytes reads hw.memsize through syscall.Sysctl, which returns the
-// raw 8-byte integer as a string (SysctlUint64 was removed from the package).
+// raw integer as a string (SysctlUint64 was removed from the package).
 func darwinTotalBytes() (uint64, bool) {
 	raw, err := syscall.Sysctl("hw.memsize")
-	if err != nil || len(raw) < 8 {
+	if err != nil {
 		return 0, false
 	}
-	return binary.LittleEndian.Uint64([]byte(raw)[:8]), true
+	return parseDarwinTotalBytes(raw)
+}
+
+// parseDarwinTotalBytes decodes the sysctl payload into hw.memsize.
+//
+// syscall.Sysctl unconditionally strips a terminating NUL byte from its
+// result, which for a binary integer is real data: 16 GiB (0x400000000) comes
+// back as 7 bytes ending in 0x00. Padding the missing high bytes with zeros
+// restores the little-endian value; without this the probe treated every
+// hw.memsize read as unusable and published an all-null system block.
+func parseDarwinTotalBytes(raw string) (uint64, bool) {
+	if len(raw) == 0 || len(raw) > 8 {
+		return 0, false
+	}
+	var padded [8]byte
+	copy(padded[:], raw)
+	return binary.LittleEndian.Uint64(padded[:]), true
 }

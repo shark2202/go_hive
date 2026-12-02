@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 76769,
+  "runtime_ms": 236,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "待补: 86\n\n-- go:internal_agentloop/misc \n   44 个非测试 go 文件；Parity 注解 51 个去重符号；命中 ActiveWorkersReminderSource→internal/agentloop/active_workers_reminder.go:19；AgentLoop→internal/colony/worker.go:464；PivotHandler→internal/tasks/session_tools.go:15；ColonyWorkerSnapshotReminderSource→internal/agentloop/colony_worker_snapshot_reminder.go:34；compact→internal/agentloop/conversati\n\n-- go:internal_server/chat \n   27 个非测试 go 文件；Parity 注解 48 个去重符号；命中 compact→internal/agentloop/conversation.go:925；emit_credential_form_requested→internal/eventbus/emit.go:311；execute→internal/playbook/runner.go:645；subscribe_stall_check→internal/server/stall_check.go:79；PastConversationsReminderSource→internal/agentloop/past_conversations_reminder.go:65；subsc\n\n-- go:internal_server/misc \n   35 个非测试 go 文件；Parity 注解 54 个去重符号；命中 load_colony_tools_config→internal/server/e2e_compat_exports.go:28；update_colony_tools_config→internal/server/e2e_compat_exports.go:34；handle_global_insert_row→internal/server/routes_colony_workers_global.go:447；handle_global_changes→internal/server/routes_colony_workers_global.go:205；ask→inter\n\n-- go:internal_sentinel \n   13 个非测试 go 文件；Parity 注解 5 个去重符号；命中 SlackSocketListener→internal/sentinel/listeners.go:230；render_help→internal/mcpregistry/nativecli/help.go:25；未见同名 SentinelManager(注解在 internal/sentinel/manager.go:47)；build_sentinel_setup_tool(注解在 internal/sentinel/sentinel_tool.go:72)；handle(注解在 internal/sentinel/sentinel_tool.go:184)；声明工具名 1 \n\n-- go:internal_mcpregistry_nativecli \n   0 个非测试 go 文件；0 条 Parity 注解（Go 侧重组切块）\n\n-- go:internal_cli/misc \n   17 个非测试 go 文件；Parity 注解 18 个去重符号；命中 main→cmd/hive-longmemeval/main.go:81；cmd_debugger→internal/cli/debugger.go:44；cmd_janitor_run→internal/cli/janitor.go:60；cmd_janitor_status→internal/cli/janitor.go:156；register_task_tools→internal/tasks/register.go:10；interactive_approval→internal/testframework/approval_cli.go:30…；未见同名 registe\n\n-- go:internal_cli/loader \n   21 个非测试 go 文件；Parity 注解 28 个去重符号；命中 cmd_serve→internal/cli/loader.go:236；cmd_open→internal/cli/loader.go:241；SessionManager→internal/server/session.go:476；persist_colony_spawn_lock→internal/server/routes_execution.go:373；cmd_queen_list→internal/cli/loader.go:1121；cmd_queen_show→internal/cli/loader.go:1147…；未见同名 register_commands\n\n-- go:internal_tasks \n   14 个非测试 go 文件；Parity 注解 3 个去重符号；命中 TaskStatus→internal/tasks/models.go:10；TaskReminderSource→internal/tasks/reminders.go:458；未见同名 TaskRegistry(注解在 internal/tasks/task_registry.go:3)；导出符号 129，例 TaskStatus@internal/tasks/models.go:10；ValidTaskStatus@internal/tasks/models.go:23；InvalidTaskStatusMessage@internal/tasks/models.go:33\n\n合计: 86 条；仍为0文件的: 2\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

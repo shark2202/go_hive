@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 3045,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "apify.go\napollo.go\ncommon.go\ndigest_test.go\ndoc.go\nexa.go\nkit.go\nlusha.go\nregister.go\nserpapi.go\n--- PY framework dirs matching enrich/integrat/apify/apollo ---\n__init__.py\n__main__.py\n__pycache__\nagent_loop\nagents\ncli.py\ncloud_sync_hooks.py\nconfig.py\ncredentials\ndebugger\nglobal_db\nhost\nllm\nloader\nmaintenance\nobservability\norchestrator\npipeline\npy.typed\nrate_limiter.py\nruntime\nschemas\nsentinel\nserver\nskills\nstorage\ntasks\ntesting\ntools\ntracker\ntrackerdb\nutils\n--- grep ---\ntools\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

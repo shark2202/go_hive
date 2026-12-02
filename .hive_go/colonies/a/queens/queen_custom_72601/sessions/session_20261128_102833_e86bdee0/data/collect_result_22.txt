@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": true,
+  "auto_shell": true,
+  "exit_code": null,
+  "job_id": "job_c20d8b1a407c",
+  "output_handle": null,
+  "pid": 78151,
+  "runtime_ms": 30000,
+  "semantic_message": "Still running",
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "patched\nsyntax ok\n=== 第二遍（验证去重）===\nfetched=1690 new=10 errors=1 ledger=77\nERR: Simon Willison(https://simonwillison.net/atom/everything/): ConnectionResetError\n=== 第三遍（确认稳定为 0）===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

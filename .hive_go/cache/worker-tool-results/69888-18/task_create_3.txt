@@ -1,0 +1,79 @@
+{
+  "message": "Created 5 task(s): #1-#5. Mark #1 in_progress before starting it.",
+  "session_id": "worker_18",
+  "success": true,
+  "task_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "tasks": [
+    {
+      "active_form": "Auditing internal/lsp",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655486.0721128,
+      "description": "",
+      "id": 1,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Audit unit go:internal_lsp (A/B/C/D + tracker row)",
+      "updated_at": 1795655486.0721128
+    },
+    {
+      "active_form": "Auditing internal/memory",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655486.0721128,
+      "description": "",
+      "id": 2,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Audit unit go:internal_memory (A/B/C/D + tracker row)",
+      "updated_at": 1795655486.0721128
+    },
+    {
+      "active_form": "Auditing internal/skills",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655486.0721128,
+      "description": "",
+      "id": 3,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Audit unit go:internal_skills (A/B/C/D + tracker row)",
+      "updated_at": 1795655486.0721128
+    },
+    {
+      "active_form": "Auditing internal/sentinel",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655486.0721128,
+      "description": "",
+      "id": 4,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Audit unit go:internal_sentinel (A/B/C/D + tracker row)",
+      "updated_at": 1795655486.0721128
+    },
+    {
+      "active_form": "Reporting to parent",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795655486.0721128,
+      "description": "",
+      "id": 5,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "Report all units via report_to_parent",
+      "updated_at": 1795655486.0721128
+    }
+  ]
+}

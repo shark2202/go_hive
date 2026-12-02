@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 24084,
+  "runtime_ms": 7,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "517:\t\trecord.QueenName = queenScope\n581:\tif err := r.bindSessionColony(record, home, requestedModel, params.QueenName, prebuilt, prebuiltPath); err != nil {\n642:\t\tif startErr := startColonyHost(context.Background(), built, home, record.QueenName, record.ColonyID); startErr != nil {\n778:\tqueenName := strings.TrimSpace(session.QueenName)\n780:\t\tqueenName = colonyQueenName(l.home, colonyID)\n889:// colonyQueenName reads the queen bound to a colony from its metadata, falling\n891:func colonyQueenName(home hivehome.Home, colonyID string) string {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

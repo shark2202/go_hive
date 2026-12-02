@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 19758,
+  "runtime_ms": 6,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "    async def sweep_idle_tasks(self, session_id: str) -> list[TaskRecord]:\n        \"\"\"Flip stale `in_progress` tasks to `abandoned` and persist.\n\n        Returns the records that changed (empty if nothing was stale). The\n        caller is responsible for emitting `task_updated` events for each\n        — the store itself stays event-free by design (see events.py).\n\n        Idempotent: a task already in `abandoned` is left alone, and a\n        sweep that finds nothing skips the disk write.\n        \"\"\"\n        return await asyncio.to_thread(self._sweep_idle_tasks_sync, session_id)\n\n    async def delete_task(self, session_id: str, task_id: int) -> tuple[bool, list[int]]:\n        \"\"\"Delete a task; returns (was_deleted, cascaded_ids).\n\n        ``cascaded_ids`` are the ids of other tasks whose blocks/blocked_by\n        referenced the deleted id and were stripped.\n        \"\"\"\n        return await asyncio.to_thread(self._delete_task_sync, session_id, task_id)\n\n    async def claim_task_with_busy_check(\n=== reminders policy ===\n46:def _env_int(name: str, default: int) -> int:\n85:def is_task_turn(tool_names: Iterable[str]) -> bool:\n99:def fingerprint_tasks(records: list[TaskRecord]) -> str:\n110:class ReminderState:\n131:    def on_turn(self, *, is_task_turn: bool, touched_tasks: bool = False) -> None:\n157:    def drift_trigger(self, open_task_count: int, completed_task_count: int = 0) -> str | None:\n200:    def snapshot_due(self, fingerprint: str, *, has_tasks: bool, ignore_fingerprint: bool = False) -> bool:\n218:    def note_drift_sent(self) -> None:\n222:    def note_snapshot_shown(self, fingerprint: str) -> None:\n227:    def to_dict(self) -> dict:\n231:    def from_dict(cls, d: dict) -> ReminderState:\n237:def _snapshot_lines(records: list[TaskRecord], *, goal: str | None = None) -> list[str]:\n259:def _drift_lines(kind: str, records: list[TaskRecord]) -> list[str]:\n305:def render_block(\n345:async def _read_records(session_id: str) -> list[TaskRecord] | None:\n364:async def _read_goal(session_id: str) -> str | None:\n376:def _state_path(session_id: str) -> Path | None:\n386:def _load_state(session_id: str) -> ReminderState | None:\n398:def _save_state(session_id: str, state: ReminderState) -> None:\n411:class TaskReminderSource(ReminderSource):\n428:    def __init__(self) -> None:\n435:    def points(self) -> set[ReminderPoint]:\n444:    def applies_to(self, agent_ctx: Any) -> bool:\n454:    def observe_turn(self, tool_names: list[str]) -> None:\n463:    async def _ensure_loaded(self, session_id: str) -> None:\n478:    async def render(self, rctx: ReminderContext) -> str | None:\n504:    def _drift_kind(self, open_count: int, completed_count: int) -> str | None:\n511:    def _render_drift_or_snapshot(\n560:    def _render_stop(self, records: list[TaskRecord], *, goal: str | None = None) -> str | None:\n579:    def _render_snapshot(\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

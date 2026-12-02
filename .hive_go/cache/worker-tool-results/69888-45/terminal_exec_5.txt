@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 94698,
+  "runtime_ms": 36,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "   38634 py__agents.json\n['unit_id', 'side', 'pkg', 'rel', 'py_files', 'py_total_files', 'py_total_loc', 'parity_links', 'parity_link_count']\n== unit_id str 9\n== side str 2\n== pkg str 6\n== rel str 21\n== py_files list 23\n== py_total_files int \n== py_total_loc int \n== parity_links list 17\n== parity_link_count int \n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 68354,
+  "runtime_ms": 61,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "OK 01_architecture.svg root= {http://www.w3.org/2000/svg}svg text_nodes= 127\nOK 02_lifecycle.svg root= {http://www.w3.org/2000/svg}svg text_nodes= 98\nOK 03_sequence.svg root= {http://www.w3.org/2000/svg}svg text_nodes= 51\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 31648,
+  "runtime_ms": 82,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\n \"count\": 10,\n \"items\": [\n  {\n   \"title\": \"Anthropic launches Claude Ship, letting AI agents review, fix, and approve code changes\",\n   \"link\": \"https://techcrunch.com/2026/11/25/anthropic-launches-claude-ship/\",\n   \"source\": \"TechCrunch\",\n   \"first_seen\": \"2026-11-28T04:01:53+00:00\"\n  },\n  {\n   \"title\": \"Amazon and Meta reportedly in talks to lift blockade on AI agent Muse\",\n   \"link\": \"https://techcrunch.com/2026/11/25/amazon-and-meta-reportedly-in-talks-to-lift-blockade-on-ai-agent-muse/\",\n   \"source\": \"TechCrunch\",\n   \"first_seen\": \"2026-11-28T04:01:53+00:00\"\n  },\n  {\n   \"title\": \"Walmart teams up with Meta to bring Black Friday deals to AI agent Muse\",\n   \"link\": \"https://techcrunch.com/2026/11/24/walmart-teams-up-with-meta-to-bring-black-friday-deals-to-ai-agent-muse/\",\n   \"source\": \"TechCrunch\",\n   \"first_seen\": \"2026-11-28T04:01:53+00:00\"\n  },\n  {\n   \"title\": \"Even the best AI agents struggle with everyday life\",\n   \"link\": \"https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/\",\n   \"source\": \"TechCrunch\",\n   \"first_seen\": \"2026-11-28T04:01:53+00:00\"\n  },\n  {\n   \"title\": \"Google Search's AI Mode can now tap into Drive and Wallet for more personalized responses\",\n   \"link\": \"https://techcrunch.com/2026/11/24/google-searchs-ai-mode-can-now-tap-into-drive-and-wallet/\",\n   \"source\": \"TechCrunch\",\n   \"first_seen\": \"2026-11-28T04:01:53+00:00\"\n  },\n  {\n   \"title\": \"OpenAI says heavy ChatGPT users may hit limits sooner as it merges Chat and Work\",\n   \"link\": \"https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/\",\n   \"source\": \"TechCrunch\",\n   \"first_seen\": \"2026-11-28T04:01:53+00:00\"\n  },\n  {\n   \"title\": \"Meta brings its Muse AI assistant directly into Instagram DMs\",\n   \"link\": \"https://techcrunch.com/2026/11/24/meta-brings-its-muse-ai-assistant-directly-into-instagram-dms/\",\n   \"source\": \"TechCrunch\",\n   \"first_seen\": \"2026-11-28T04:01:53+00:00\"\n  },\n  {\n   \"title\": \"OpenAI 开测私有推理，目标打造“零窥探 AI”\",\n   \"link\": \"\",\n   \"source\": \"IT之家\",\n   \"first_seen\": \"2026-11-28T04:01:53+00:00\"\n  },\n  {\n   \"title\": \"Canto-2 语音 AI 模型发布，让你的语音输入“零修改”直出\",\n   \"link\": \"\",\n   \"source\": \"IT之家\",\n   \"first_seen\": \"2026-11-28T04:01:53+00:00\"\n  },\n  {\n   \"title\": \"腾讯用 AI 挑战药物研发领域前沿难题：成果登 Nature\",\n   \"link\": \"\",\n   \"source\": \"IT之家\",\n   \"first_seen\": \"2026-11-28T04:01:53+00:00\"\n  }\n ]\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

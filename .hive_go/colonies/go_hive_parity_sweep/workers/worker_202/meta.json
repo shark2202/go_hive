@@ -1,0 +1,14 @@
+{
+  "batch_id": "pb_ff265c25807d",
+  "batch_index": 1,
+  "batch_size": 1,
+  "colony_id": "go_hive_parity_sweep",
+  "goal": "审计 cmd/hive-browser 与 Python 原版的一致性",
+  "profile_name": "",
+  "queen_name": "queen_custom_72601",
+  "queen_session_id": "go_hive_parity_sweep",
+  "spawned_at": 1795656325.108164,
+  "task": "审计单元 unit_id=go:cmd_hive-browser  side=go  pkg=cmd/hive-browser\n\n严格按 go-py-package-parity 技能执行。只读，禁止改动两侧仓库。\n\n【第 1 轮】读简报（一次调用）：\n  cat /Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/sweep/briefs/go__cmd_hive-browser.md\n简报已算好 parity 注解链接、无链接的缺口候选符号(带行号)、Go importer 数。不要扫目录，不要读 bundle。\n\n【第 2 轮】从「无 parity 链接的缺口候选」里挑 3~5 个最像真缺口的，用一次 rg 批量核实：\n  cd /Users/mac/hive/go_hive/go-hive \u0026\u0026 rg -n 'Sym1|Sym2|Sym3' --glob '*.go' -g '!*_test.go' internal/\n判据：只有全仓零命中才算缺失。必须排除五类假阳性：改名、职责搬到别的包、类层次压成 Code* 常量、符号只在注释里出现、纯测试门禁包。\n\n【第 3 轮】先看简报里「本包内 // Parity: 注解指向的 Python 包」。\n  非空 -\u003e 有 Python 对应，用五档：功能一致 / 部分一致 / 可接受差异 / 可疑 / 应删\n  为空 -\u003e Go 独有，用：合理新增 / 可疑 / 应删\n\n【第 4 轮】tracker_upsert 写回 analysis_units，然后 report_to_parent。\n可写列：status, verdict, confidence, evidence_strength, counterpart, functional, semantic, evidence, notes, updated_at。\nstatus 必须写 'done'。evidence_strength：A=跑过命令验证 / B=两侧实现都读过 / C=只读简报。\nfunctional/semantic 每条带 file:line；evidence 用 'py: ... | go: ...'；notes 写检查项与 未复核 项。",
+  "worker_id": "worker_202",
+  "worker_seq": 94
+}

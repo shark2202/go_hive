@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 17242,
+  "runtime_ms": 43,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Go 的 SSE / events 路由 ===\ninternal/server/chat_routes.go:70:\tmux.HandleFunc(\"GET /api/sessions/{session_id}/events\", func(w http.ResponseWriter, r *http.Request) {\n=== Go 的 chat 路由 ===\ninternal/server/chat_routes.go:67:\tmux.HandleFunc(\"POST /api/sessions/{session_id}/chat\", func(w http.ResponseWriter, r *http.Request) {\n=== Python 这两条 ===\n/Users/mac/hive/core/framework/server/routes_events.py:604:    app.router.add_get(\"/api/sessions/{session_id}/events\", handle_events)\n/Users/mac/hive/core/framework/server/routes_execution.py:2338:    app.router.add_post(\"/api/sessions/{session_id}/chat\", handle_chat)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

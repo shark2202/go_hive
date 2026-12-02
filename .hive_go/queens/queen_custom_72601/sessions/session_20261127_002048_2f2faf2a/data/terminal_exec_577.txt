@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 82461,
+  "runtime_ms": 35,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== sentinel_setup 的 configure 校验 ===\n./skills/catalog.py:88:    def allowlisted_dirs(self) -> list[str]:\n./skills/catalog.py:89:        \"\"\"All skill base directories for file access allowlisting.\"\"\"\n./skills/manager.py:96:        self._allowlisted_dirs: list[str] = []\n./skills/manager.py:129:        mgr._allowlisted_dirs = []\n./skills/manager.py:191:        self._allowlisted_dirs = catalog.allowlisted_dirs\n./skills/manager.py:432:    def allowlisted_dirs(self) -> list[str]:\n./skills/manager.py:434:        return self._allowlisted_dirs\n./agents/queen/queen_tools_config.py:5:stays human-authored and lean, while the machine-managed tool allowlist\n./agents/queen/queen_tools_config.py:172:    \"\"\"Apply the \"default-on for OAuth\" policy to a role-default allowlist.\n./agents/queen/queen_tools_config.py:184:    queen's registry actually knows about — keeps allowlist entries from\n./agents/queen/queen_tools_config.py:234:    \"\"\"Return the queen's MCP tool allowlist, or ``None`` for default-allow.\n./agents/queen/queen_tools_config.py:259:            # this allowlist was last saved. Prefer the deterministic\n./agents/queen/queen_tools_config.py:288:    # integration shows up in the queen's allowlist without requiring an\n./agents/queen/queen_tools_config.py:301:    \"\"\"Persist the queen's MCP allowlist to ``tools.json``.\n./loader/tool_registry.py:907:            # lands here, so configs, allowlists and @server refs stay valid.\n./loader/tool_registry.py:976:                # rows/categories because allowlists and executors are keyed\n./loader/tool_registry.py:1171:        name — that bookkeeping is what allowlists, ``@server:`` refs,\n./skills/_default_skills/telegram-notifications-setup/SKILL.md:109:allowlist so only that user can drive the colony.\n./skills/_default_skills/telegram-notifications-setup/SKILL.md:128:                \"allowlist\": [\"123456789\"], \"enabled\": true})\n./host/agent_host.py:213:        self.skill_dirs: list[str] = self._skills_manager.allowlisted_dirs\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

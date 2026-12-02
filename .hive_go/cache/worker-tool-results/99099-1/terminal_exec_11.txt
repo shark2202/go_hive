@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 88689,
+  "runtime_ms": 8,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "### mcp2cli.go head\npackage mcpregistry\n\nimport (\n\t\"crypto/sha256\"\n\t\"encoding/hex\"\n\t\"errors\"\n\t\"fmt\"\n\t\"os\"\n\t\"os/exec\"\n\t\"path/filepath\"\n\t\"sort\"\n\t\"strings\"\n\n\t\"github.com/shark2202/go_hive/go-hive/internal/hivehome\"\n\t\"github.com/shark2202/go_hive/go-hive/internal/mcpregistry/nativecli\"\n)\n\nfunc MCP2CLIInvocation(config *ServerConfig) ([]string, map[string]string, *string, error) {\n\tenv := map[string]string{}\n\n\tswitch config.Transport {\n\tcase \"stdio\":\n\t\tcommand := []string{\"\"}\n\t\tif config.Command != nil {\n\t\t\tcommand[0] = *config.Command\n\t\t}\n\t\tcommand = append(command, config.Args...)\n\t\targv := []string{\"--mcp-stdio\", ShellJoin(command)}\n\t\tfor key, value := range config.Env {\n\t\t\tenv[key] = value\n\n### nativecli\ncache_test.go\ncache.go\nfixture_test.go\nhelp.go\nhttp_test.go\njsonrpc.go\noptions_test.go\noptions.go\nparity_test.go\nprocsys_unix.go\nprocsys_windows.go\npyjson_test.go\npyjson.go\nrun_test.go\nrun.go\nschema_test.go\nschema.go\nstdio_test.go\ntransport_http.go\ntransport_stdio.go\n==> internal/mcpregistry/nativecli/cache_test.go <==\npackage nativecli\n\nimport (\n\t\"os\"\n\t\"path/filepath\"\n\t\"testing\"\n\t\"time\"\n)\n\n// Parity-exempt: direct port of mcp2cli's cache_key_for / load_cached / save_cache.\nfunc TestCacheKeyAndRoundTrip(t *testing.T) {\n\tfirst := cacheKeyFor(\"srv --x\", nil, \"auto\", nil, true)\n\tsecond := cacheKeyFor(\"srv --x\", nil, \"auto\", nil, true)\n\tif first != second {\n\t\tt.Fatalf(\"cache key is not stable: %q vs %q\", first, second)\n\t}\n\tif len(first) != 16 {\n\t\tt.Fatalf(\"cache key length = %d, want 16\", len(first))\n\t}\n\tif other := cacheKeyFor(\"srv --y\", nil, \"auto\", nil, true); other == first {\n\t\tt.Fatal(\"different sources share a cache key\")\n\t}\n\tif other := cacheKeyFor(\"srv --x\", []Field{{Key: \"Authorization\", Value: \"t\"}}, \"auto\", nil, true); other == first {\n\t\tt.Fatal(\"auth headers do not affect the cache key\")\n\t}\n\n==> internal/mcpregistry/nativecli/cache.go <==\npackage nativecli\n\nimport (\n\t\"crypto/sha256\"\n\t\"encoding/hex\"\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"sort\"\n\t\"strings\"\n\t\"time\"\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": true,
+  "auto_shell": true,
+  "exit_code": null,
+  "job_id": "job_b515d781b0c7",
+  "output_handle": null,
+  "pid": 77572,
+  "runtime_ms": 30001,
+  "semantic_message": "Still running",
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "--- 英文 ---\narXiv https cs.AI                  200 5901\nHuggingFace daily papers           000 0\nTechCrunch AI feed                 200 18314\nVentureBeat AI feed                429 25122\nReddit LocalLLaMA                  000 0\nGitHub API search agent            200 13056\n--- 中文 ---\n机器之心 rss                   200 3375\n36氪 feed                         200 25361\nInfoQ 中文 AI                    200 13790\nGoogle News zh (UA)                000 0\nHN 中文? 少数派               200 5784\n--- 判定内容 ---\narXiv:\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><channel><title>少数派</title><link>https://sspai.com<\n<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"UTF-8\"/>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>\n<title>机器之心·数据服务</title>\n<link href=\"https://fo\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

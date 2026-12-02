@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 76356,
+  "runtime_ms": 7,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "    def _resolve_record(self, channel: str, text: str, thread_ref: dict[str, Any] | None) -> store.EscalationRecord | None:\n        # Primary: the (ref: …) token.\n        tok = token.extract_token(text)\n        if tok and tok in self._by_token:\n            colony_id, esc_id = self._by_token[tok]\n            rec = store.load_escalation(colony_id, esc_id)\n            if rec is not None and token.verify_token(tok, rec.escalation_id):\n                return rec\n        # Fallback: a unique open escalation on this channel (threaded reply\n        # without a quoted token). Token is required when ambiguous.\n        candidates = [r for r in store.list_all_open() if r.channel == channel]\n        if len(candidates) == 1:\n            return candidates[0]\n        if thread_ref:\n            matched = [r for r in candidates if self._thread_matches(r, thread_ref)]\n            if len(matched) == 1:\n                return matched[0]\n        return None\n\n    @staticmethod\n    def _thread_matches(rec: store.EscalationRecord, thread_ref: dict[str, Any]) -> bool:\n        anchor = rec.thread_ref or {}\n        if \"message_id\" in thread_ref and \"message_id\" in anchor:\n            return str(thread_ref[\"message_id\"]) == str(anchor[\"message_id\"])\n        if \"ts\" in thread_ref and \"ts\" in anchor:\n            return str(thread_ref[\"ts\"]) == str(anchor[\"ts\"])\n        return False\n\n    async def _resume(self, rec: store.EscalationRecord, reply: str) -> bool:\n        session = self._get_live_session(rec.session_id)\n        if session is None:\n            session = await self._cold_restore(rec)\n        if session is None:\n            logger.warning(\"[sentinel] could not reach session %s to resume\", rec.session_id)\n            return False\n        executor = getattr(session, \"queen_executor\", None)\n        node = executor.node_registry.get(\"queen\") if executor is not None else None\n        if node is None or not hasattr(node, \"inject_event\"):\n            logger.warning(\"[sentinel] no queen node for session %s\", rec.session_id)\n            return False\n        await node.inject_event(reply, is_client_input=True)\n        return True\n\n    async def _cold_restore(self, rec: store.EscalationRecord) -> Any | None:\n        try:\n            return await self._session_manager.create_session(\n                colony_id=rec.colony_id,\n                queen_resume_from=rec.session_id,\n            )\n        except Exception:\n            logger.warning(\"[sentinel] cold-restore failed for %s\", rec.session_id, exc_info=True)\n            return None\n\n    def _get_live_session(self, session_id: str) -> Any | None:\n        sm = self._session_manager\n        getter = getattr(sm, \"get_live_session\", None)\n        if callable(getter):\n            return getter(session_id)\n        # Fallback to the internal map if the accessor isn't present.\n        return getattr(sm, \"_sessions\", {}).get(session_id)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

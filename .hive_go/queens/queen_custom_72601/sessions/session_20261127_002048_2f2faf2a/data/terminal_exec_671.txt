@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 38292,
+  "runtime_ms": 42,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "rewritten\n     261 feishu_sentinel_feasibility.md\n   18471 feishu_sentinel_feasibility.md\n=== 新结构 ===\n116:## 4. 飞书侧能力核实\n118:### 4.1 SDK 实体证据\n132:### 4.2 对 Hive 进程模型的适配性\n144:## 5. 契约对照矩阵\n163:## 6. 与 Telegram / Slack 的接入成本对比\n180:## 7. 落地路径（不含代码改动，交决策）\n192:## 8. 调研方法附录\n204:## 9. 接入飞书必须守住的 10 条不变量\n225:## 10. 待确认事项（其中一项已结案）\n227:### 10.1 已结案：长连接重连参数的真实语义\n251:### 10.2 仍未确认：飞书 reply 事件的 `parent_id` / `root_id` 语义\n259:### 10.3 对总判定的影响\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

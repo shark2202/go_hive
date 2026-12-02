@@ -1,0 +1,52 @@
+references [pyright] 129 result(s)
+  core/framework/agent_loop/agent_loop.py:99:5  ParkReason,
+  core/framework/agent_loop/agent_loop.py:798:28  self._park_reason: ParkReason | None = None
+  core/framework/agent_loop/agent_loop.py:1167:22  park_reason: ParkReason | None = None,
+  core/framework/agent_loop/agent_loop.py:1973:35  "reason": ParkReason.COLD_INTERRUPTED.value,
+  core/framework/agent_loop/agent_loop.py:1987:32  reason=ParkReason.COLD_INTERRUPTED,
+  core/framework/agent_loop/agent_loop.py:2363:66  await self._await_user_input(ctx, reason=ParkReason.LLM_ERROR)
+  core/framework/agent_loop/agent_loop.py:2427:39  "reason": ParkReason.USER_STOPPED.value,
+  core/framework/agent_loop/agent_loop.py:2431:62  await self._await_user_input(ctx, reason=ParkReason.USER_STOPPED)
+  core/framework/agent_loop/agent_loop.py:2562:66  await self._await_user_input(ctx, reason=ParkReason.EMPTY_RESPONSES)
+  core/framework/agent_loop/agent_loop.py:2680:66  await self._await_user_input(ctx, reason=ParkReason.DOOM_LOOP)
+  core/framework/agent_loop/agent_loop.py:3020:35  _ask_reason = ParkReason.COLONY_SUGGESTION
+  core/framework/agent_loop/agent_loop.py:3022:35  _ask_reason = ParkReason.CREDENTIAL_FORM
+  core/framework/agent_loop/agent_loop.py:3024:35  _ask_reason = ParkReason.TURN_DONE
+  core/framework/agent_loop/agent_loop.py:3026:35  _ask_reason = ParkReason.ASK_USER
+  core/framework/agent_loop/agent_loop.py:3214:31  "reason": ParkReason.AWAITING_QUEEN.value,
+  core/framework/agent_loop/agent_loop.py:3225:70  got_input = await self._await_user_input(ctx, reason=ParkReason.AWAITING_QUEEN, emit_client_request=False)
+  core/framework/agent_loop/agent_loop.py:3726:62  def _park_reason_from_cursor(pending: dict[str, Any]) -> ParkReason:
+  core/framework/agent_loop/agent_loop.py:3735:24  return ParkReason(raw)
+  core/framework/agent_loop/agent_loop.py:3738:16  return ParkReason.ASK_USER if pending.get("questions") else ParkReason.TURN_DONE
+  core/framework/agent_loop/agent_loop.py:3738:69  return ParkReason.ASK_USER if pending.get("questions") else ParkReason.TURN_DONE
+  core/framework/agent_loop/agent_loop.py:3744:17  reason: ParkReason = ParkReason.UNKNOWN,
+  core/framework/agent_loop/agent_loop.py:3744:30  reason: ParkReason = ParkReason.UNKNOWN,
+  core/framework/agent_loop/agent_loop.py:6519:50  await self._await_user_input(ctx, reason=ParkReason.DOOM_LOOP)
+  core/framework/agent_loop/idle_nudge.py:47:5  ParkReason,
+  core/framework/agent_loop/idle_nudge.py:180:47  def _cap_for(self, substate: str, reason: ParkReason | None) -> int:
+  core/framework/agent_loop/idle_nudge.py:195:58  if substate == "parked_open_tasks" and reason == ParkReason.TURN_DONE:
+  core/framework/agent_loop/idle_nudge.py:263:17  reason: ParkReason | None = sig.park_reason
+  core/framework/agent_loop/idle_nudge.py:265:41  reason = sig.park_reason or ParkReason.UNKNOWN
+  core/framework/agent_loop/idle_nudge.py:365:28  elif reason == ParkReason.TURN_DONE:
+  core/framework/agent_loop/idle_nudge.py:429:22  park_reason: ParkReason | None,
+  core/framework/agent_loop/idle_nudge.py:434:37  reason = park_reason or ParkReason.UNKNOWN
+  core/framework/agent_loop/idle_nudge.py:435:26  if reason == ParkReason.DOOM_LOOP:
+  core/framework/agent_loop/reminders.py:113:7  class ParkReason(StrEnum):
+  core/framework/agent_loop/reminders.py:146:13  ParkReason.ASK_USER,
+  core/framework/agent_loop/reminders.py:147:13  ParkReason.CREDENTIAL_FORM,
+  core/framework/agent_loop/reminders.py:148:13  ParkReason.COLONY_SUGGESTION,
+  core/framework/agent_loop/reminders.py:149:13  ParkReason.AWAITING_QUEEN,
+  core/framework/agent_loop/reminders.py:166:13  ParkReason.TURN_DONE,
+  core/framework/agent_loop/reminders.py:167:13  ParkReason.USER_STOPPED,
+  core/framework/agent_loop/reminders.py:168:13  ParkReason.COLD_INTERRUPTED,
+  core/framework/agent_loop/reminders.py:176:13  ParkReason.LLM_ERROR,
+  core/framework/agent_loop/reminders.py:177:13  ParkReason.EMPTY_RESPONSES,
+  core/framework/agent_loop/reminders.py:178:13  ParkReason.DOOM_LOOP,
+  core/framework/agent_loop/reminders.py:193:13  ParkReason.ASK_USER,
+  core/framework/agent_loop/reminders.py:194:13  ParkReason.CREDENTIAL_FORM,
+  core/framework/agent_loop/reminders.py:195:13  ParkReason.COLONY_SUGGESTION,
+  core/framework/agent_loop/reminders.py:196:13  ParkReason.TURN_DONE,
+  core/framework/agent_loop/reminders.py:197:13  ParkReason.AWAITING_QUEEN,
+  core/framework/agent_loop/reminders.py:198:13  ParkReason.COLD_INTERRUPTED,
+  core/framework/agent_loop/reminders.py:224:18  park_reason: ParkReason | None = None
+  ... 79 more result(s) omitted (cap 50)

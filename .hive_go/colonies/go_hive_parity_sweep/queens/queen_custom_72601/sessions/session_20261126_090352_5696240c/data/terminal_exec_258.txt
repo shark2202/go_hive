@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 82444,
+  "runtime_ms": 14,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== runtime 全树 ===\nruntime/tests/test_forced_cancel_dual_execution.py\n--- 行数 ---\n     180 runtime/tests/test_forced_cancel_dual_execution.py\n\n=== 是否有 __init__ 或包标记 ===\ntotal 16\ndrwxr-xr-x@ 3 mac  staff    96 Nov 13 11:38 .\ndrwxr-xr-x@ 3 mac  staff    96 Nov 13 11:38 ..\n-rw-r--r--@ 1 mac  staff  6050 Nov 13 11:38 test_forced_cancel_dual_execution.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

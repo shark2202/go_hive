@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #22 updated. Fields changed: status. Next pending: #23 — \"画生命周期图：agent_loop 主循环 + ParkReason 状态机 + Session/Worker/Task 状态\". Mark it in_progress before starting.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "画架构图",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795714669.576436,
+    "description": "",
+    "id": 22,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "画架构图：24 包五层分层 + 依赖走向 + 进程/端口边界",
+    "updated_at": 1795714856.3780742
+  },
+  "task_id": 22
+}

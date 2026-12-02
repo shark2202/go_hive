@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 31848,
+  "runtime_ms": 64,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "done 100603\n# Hive 源码调研报告（全量 24 包）\n\n调研对象：`/Users/mac/hive/core/framework`\n调研口径：逐包读源码，产出「职责与源码结构 / 核心概念与对象 / 特性 / 生命周期 / 状态机 / 并发模型 / 异常与降级路径」，附 `file:line` 证据。\n交付范围：总纲 + 23 个有源码的包逐包成节（`runtime/` 为空包，见 0.4）。\n\n---\n\n## 0 总纲\n\n### 0.1 调研对象与两个行数口径\n\n`core/framework` 下共 24 个包目录。**先统一口径，否则数字会对不上**：\n\n- **生产源码**（排除 `*/tests/*`）：**292 个文件，121,790 行**。\n- **含测试**：344 个文件，**134,079 行**（测试约 12,289 行）。\n    1904 hive_framework_pilot.md\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

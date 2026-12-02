@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 54723,
+  "runtime_ms": 617,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== LOC charts non-test ===\n    2204\ninternal/charts/assets.go       29\ninternal/charts/charts.go      604\ninternal/charts/chrome.go      248\ninternal/charts/html.go      205\ninternal/charts/theme.go      210\n=== LSPEnabled ===\n167:func LSPEnabled(cwd, home string) bool {\n168-\tcfg, err := lsp.LoadConfig(cwd, home)\n169-\tif err != nil {\n170-\t\treturn false\n171-\t}\n172-\treturn cfg.Settings.Enabled\n173-}\n174-\n175-// lspRunner is the slice of lsp.Service the adapter needs. It is an interface\n176-// so adapter tests can assert request mapping and timeouts without a server.\n177-type lspRunner interface {\n178-\tExecute(ctx context.Context, req lsp.Request) (lsp.Result, error)\n179-\tClose() error\n180-}\n181-\n182-// LSPToolbox executes the lsp tool for one workspace.\n183-type LSPToolbox struct {\n184-\tRoot string\n185-\tHome string\n186-\n187-\tmu      sync.Mutex\n=== py Grep tool (ripgrep baseline) ===\n/Users/mac/hive/core/framework/tools/harness_tools.py\n/Users/mac/hive/core/framework/agents/queen/queen_tools_defaults.py\n/Users/mac/hive/core/framework/server/routes_execution.py\n/Users/mac/hive/core/framework/agent_loop/internals/compaction.py\n/Users/mac/hive/core/tests/test_node_conversation.py\n/Users/mac/hive/tools/tests/tools/test_file_ops.py\n/Users/mac/hive/tools/tests/test_terminal_tools_ripgrep.py\n/Users/mac/hive/tools/tests/test_terminal_tools_search.py\n/Users/mac/hive/tools/src/aden_tools/file_ops.py\n/Users/mac/hive/tools/src/terminal_tools/server.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

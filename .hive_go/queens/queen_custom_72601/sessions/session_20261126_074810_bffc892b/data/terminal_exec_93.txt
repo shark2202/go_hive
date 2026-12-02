@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 74788,
+  "runtime_ms": 1148,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python MCP 错误层次 ===\n30:class MCPServerConfig:\n53:class MCPTool:\n142:class MCPClient:\n\n=== 这些错误类别被谁消费（决定是否影响行为）===\ncore/framework/loader/mcp_registry.py:22:    MCPInstallError,\ncore/framework/loader/mcp_registry.py:340:            raise MCPInstallError(\ncore/framework/loader/mcp_registry.py:349:            raise MCPInstallError(\ncore/framework/loader/mcp_errors.py:40:class MCPConnectTimeoutError(MCPError):\ncore/framework/loader/mcp_errors.py:50:class MCPAuthError(MCPError):\ncore/framework/loader/mcp_errors.py:60:class MCPInstallError(MCPError):\ncore/framework/loader/mcp_errors.py:70:class MCPProtocolMismatchError(MCPError):\ncore/framework/loader/mcp_errors.py:80:class MCPVersionConflictError(MCPError):\ncore/framework/loader/mcp_errors.py:90:class MCPHealthCheckError(MCPError):\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

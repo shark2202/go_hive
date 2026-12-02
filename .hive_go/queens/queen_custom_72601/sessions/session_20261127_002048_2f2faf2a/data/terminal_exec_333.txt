@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 25114,
+  "runtime_ms": 4,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "    def _should_refresh(self, credential: CredentialObject) -> bool:\n        \"\"\"Check if credential should be refreshed.\"\"\"\n        if not self._auto_refresh:\n            return False\n\n        if not credential.auto_refresh:\n            return False\n\n        provider = self.get_provider_for_credential(credential)\n        if provider is None:\n            return False\n\n        return provider.should_refresh(credential)\n\n    def _refresh_credential(\n        self,\n        credential: CredentialObject,\n        *,\n        raise_on_failure: bool = False,\n    ) -> CredentialObject:\n        \"\"\"Refresh a credential using its provider.\n\n        When ``raise_on_failure`` is True, a refresh failure raises\n        ``CredentialExpiredError`` carrying provider/alias/help_url metadata\n        for the caller (typically the tool runner) to surface a reauth\n        request. Otherwise, the stale credential is returned to preserve\n        legacy best-effort behavior.\n        \"\"\"\n        provider = self.get_provider_for_credential(credential)\n        if provider is None:\n            logger.warning(f\"No provider found for credential '{credential.id}'\")\n            return credential\n\n        try:\n            refreshed = provider.refresh(credential)\n            refreshed.last_refreshed = datetime.now(UTC)\n\n            # Persist the refreshed credential\n            self._storage.save(refreshed)\n            self._add_to_cache(refreshed)\n\n            logger.info(f\"Refreshed credential '{credential.id}'\")\n            return refreshed\n\n        except CredentialRefreshError as e:\n            logger.error(f\"Failed to refresh credential '{credential.id}': {e}\")\n            if raise_on_failure:\n                raise CredentialExpiredError(\n                    credential_id=credential.id,\n                    message=(f\"OAuth token for '{credential.id}' is expired and refresh failed: {e}. Reauthorization required.\"),\n                    provider=credential.provider_type,\n                    alias=credential.alias,\n                ) from e\n            return credential\n\n    def refresh_credential(self, credential_id: str) -> CredentialObject | None:\n        \"\"\"\n        Manually refresh a credential.\n\n        Args:\n            credential_id: The credential identifier\n\n        Returns:\n            The refreshed credential, or None if not found\n\n        Raises:\n            CredentialRefreshError: If refresh fails\n        \"\"\"\n        credential = self.get_credential(credential_id, refresh_if_needed=False)\n        if credential is None:\n            return None\n\n        return self._refresh_credential(credential)\n\n    # --- Caching ---\n\n    def _get_from_cache(self, credential_id: str) -> CredentialObject | None:\n        \"\"\"Get credential from cache if not expired.\"\"\"\n        if credential_id not in self._cache:\n            return None\n\n        credential, cached_at = self._cache[credential_id]\n        age = (datetime.now(UTC) - cached_at).total_seconds()\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

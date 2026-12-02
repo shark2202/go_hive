@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 24248,
+  "runtime_ms": 55,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== .hive_go/configuration.json\n enabled= True  n= 14\n has72601= True\n queens= ['queen_custom_72601', 'queen_brand_design', 'queen_content_creation', 'queen_finance_fundraising', 'queen_growth', 'queen_lead_gen', 'queen_legal', 'queen_market_research', 'queen_operations', 'queen_outbound', 'queen_product_strategy', 'queen_sales', 'queen_talent', 'queen_technology']\n=== /Users/mac/.hive-go/configuration.json\n enabled= True  n= 14\n has72601= False\n queens= ['queen_brand_design', 'queen_content_creation', 'queen_custom_37908', 'queen_finance_fundraising', 'queen_growth', 'queen_lead_gen', 'queen_legal', 'queen_market_research', 'queen_operations', 'queen_outbound', 'queen_product_strategy', 'queen_sales', 'queen_talent', 'queen_technology']\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

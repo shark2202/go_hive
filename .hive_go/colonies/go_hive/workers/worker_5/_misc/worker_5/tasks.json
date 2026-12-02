@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "对 internal/platform 和 internal/release 两个 Go-only 包做三分类判定并写入 go_only_packages",
+    "created_at": 1795509070.7437818,
+    "schema_version": 1
+  },
+  "highwatermark": 8,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "Trace git history of internal/orchestrator files",
+      "description": "",
+      "active_form": "Tracing git history of internal/orchestrator",
+      "owner": "worker_5",
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795509070.7437818,
+      "updated_at": 1795509096.1381938
+    },
+    {
+      "id": 2,
+      "subject": "Map Python safe_eval/validator call chain in core/framework",
+      "description": "",
+      "active_form": "Mapping Python safe_eval/validator call chain",
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795509070.7437818,
+      "updated_at": 1795509188.149385
+    },
+    {
+      "id": 3,
+      "subject": "Find candidate wiring points in Go (hand-rolled evaluators)",
+      "description": "",
+      "active_form": "Hunting Go-side wiring points",
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795509070.7437818,
+      "updated_at": 1795509188.153753
+    },
+    {
+      "id": 4,
+      "subject": "Assess deletion cost (e2e/cmd refs, module-inventory.json)",
+      "description": "",
+      "active_form": "Assessing deletion cost",
+      "owner": "worker_5",
+      "status": "in_progress",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795509070.7437818,
+      "updated_at": 1795509192.317208
+    },
+    {
+      "id": 5,
+      "subject": "Write report with conclusion and confidence",
+      "description": "",
+      "active_form": "Writing final report",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795509070.7437818,
+      "updated_at": 1795509070.7437818
+    },
+    {
+      "id": 6,
+      "subject": "研判 internal/platform 并落库",
+      "description": "四步：用途/Go 导出符号 → Python 等价能力搜索 → 生产调用方死码判定 → 定性并 tracker_upsert",
+      "active_form": null,
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795608673.862897,
+      "updated_at": 1795608772.906531
+    },
+    {
+      "id": 7,
+      "subject": "研判 internal/release 并落库",
+      "description": "四步同上，重点区分构建分发侧 vs 运行时，确认 Python 发布流程位置",
+      "active_form": null,
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795608673.862897,
+      "updated_at": 1795608772.918539
+    },
+    {
+      "id": 8,
+      "subject": "核验 tracker 两行写入正确",
+      "description": "tracker_query 确认 verdict/rationale/file:line 齐全",
+      "active_form": null,
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795608673.862897,
+      "updated_at": 1795608777.0156748
+    }
+  ]
+}

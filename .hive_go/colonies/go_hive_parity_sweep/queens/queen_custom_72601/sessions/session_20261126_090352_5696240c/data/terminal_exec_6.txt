@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 65494,
+  "runtime_ms": 309,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "__pycache__/ files=0 lines=0\nagent_loop/ files=32 lines=17690\nagents/ files=23 lines=7230\ncredentials/ files=29 lines=9473\ndebugger/ files=2 lines=98\nglobal_db/ files=7 lines=902\nhost/ files=24 lines=13272\nllm/ files=12 lines=6146\nloader/ files=11 lines=8878\nmaintenance/ files=5 lines=1834\nobservability/ files=2 lines=432\norchestrator/ files=13 lines=5751\npipeline/ files=12 lines=787\nruntime/ files=1 lines=180\nschemas/ files=7 lines=1281\nsentinel/ files=9 lines=2090\nserver/ files=74 lines=34672\nskills/ files=19 lines=5004\nstorage/ files=9 lines=2279\ntasks/ files=20 lines=5672\ntesting/ files=9 lines=1677\ntools/ files=12 lines=7213\ntracker/ files=6 lines=1368\ntrackerdb/ files=2 lines=151\nutils/ files=5 lines=179\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,51 @@
+{
+  "message": "Created 3 task(s): #1-#3. Mark #1 in_progress before starting it.",
+  "session_id": "overseer",
+  "success": true,
+  "task_ids": [
+    1,
+    2,
+    3
+  ],
+  "tasks": [
+    {
+      "active_form": "追 colony queen catalogue 装配路径",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795534267.419625,
+      "description": "读 loader_colony_fork.go / loader_preloaded_session.go，找出 fork 后 queen 会话用了哪个 catalogue builder，确认 queenColonyPhaseTools 是否真的被用于装配",
+      "id": 1,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "确认 colony queen 会话的 catalogue 装配路径",
+      "updated_at": 1795534267.419625
+    },
+    {
+      "active_form": "核对 queen_mail 白名单闸门",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795534267.419625,
+      "description": "queen_custom_72601 不在 queen_mail.queens 白名单，enableQueenMail 直接 return。确认这是不是独立的第二个原因",
+      "id": 2,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "确认 queen_mail 闸门对 colony queen 的判定",
+      "updated_at": 1795534267.419625
+    },
+    {
+      "active_form": "修方案并验证",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795534267.419625,
+      "description": "改完后重建二进制、重启、在新 colony 会话里验证 list_queens 出现在工具面",
+      "id": 3,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "给出修复方案并验证",
+      "updated_at": 1795534267.419625
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #2 updated. Fields changed: status. Next pending: #3 — \"给出修复方案并验证\". Mark it in_progress before starting.",
+  "session_id": "overseer",
+  "success": true,
+  "task": {
+    "active_form": "核对 queen_mail 白名单闸门",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795534267.419625,
+    "description": "queen_custom_72601 不在 queen_mail.queens 白名单，enableQueenMail 直接 return。确认这是不是独立的第二个原因",
+    "id": 2,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "确认 queen_mail 闸门对 colony queen 的判定",
+    "updated_at": 1795534371.664454
+  },
+  "task_id": 2
+}

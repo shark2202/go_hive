@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 91335,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python atomic_write ===\n8:def atomic_write(path: Path, mode: str = \"w\", encoding: str = \"utf-8\"):\n9-    \"\"\"tempfile + os.replace so readers never observe a half-written file.\n10-\n11-    The temp name comes from ``tempfile.mkstemp`` — UNIQUE per writer. The\n12-    previous fixed ``<name>.tmp`` scheme made concurrent writers of the same\n13-    file (two coroutines, or two processes sharing a HIVE_HOME) truncate\n14-    each other's temp file mid-write, and the loser's cleanup could delete\n15-    the winner's temp before its rename — corrupting cursor.json /\n16-    summary.json / reminder_state.json under load.\n17-    \"\"\"\n18-    fd, tmp_name = tempfile.mkstemp(\n19-        prefix=f\".{path.name}.\",\n20-        suffix=\".tmp\",\n21-        dir=str(path.parent),\n22-    )\n23-    tmp_path = Path(tmp_name)\n24-    try:\n25-        if \"b\" in mode:\n26-            f = os.fdopen(fd, mode)\n27-        else:\n28-            f = os.fdopen(fd, mode, encoding=encoding)\n29-        with f:\n30-            yield f\n31-            f.flush()\n32-            os.fsync(f.fileno())\n33-        tmp_path.replace(path)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 77435,
+  "runtime_ms": 20,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "/Users/mac/hive/go_hive/.hive_go/colonies/a/queens/queen_custom_72601/sessions/session_20261128_102833_e86bdee0\n---COLONY_DIR---\nORCA_WORKTREE_ID=6bf34266-be60-4929-b5fd-7aa486a0049f::/Users/mac/hive\nHIVE_DESKTOP_PARENT_PID=4174\nHIVE_CREDENTIAL_KEY=7XeVs9PeUp8qM0dL9B47-VIL8Z7d3YG3NIByHSgBsY4=\nHERMES_TUI_CWD=/Users/mac/hive\nHIVE_HOME=./.hive_go\nPWD=/Users/mac/hive/go_hive/.hive_go/colonies/a/queens/queen_custom_72601/sessions/session_20261128_102833_e86bdee0\nHERMES_CWD=/Users/mac/hive\nHIVE_RUNTIME_PORT=8787\nORCA_WORKSPACE_ID=6bf34266-be60-4929-b5fd-7aa486a0049f::/Users/mac/hive\nTERMINAL_CWD=/Users/mac/hive\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

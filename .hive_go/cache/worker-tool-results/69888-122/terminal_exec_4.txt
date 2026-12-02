@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 2322,
+  "runtime_ms": 65,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/memory/reflection.go:152:\t\t\tbody = FormatMemoryManifest(files)\ninternal/memory/reflection.go:266:\t\t\treturn FormatMemoryManifest(files)\ninternal/memory/reflection.go:878:\t\tlen(files), FormatMemoryManifest(files), ReflectionTimestamp())\ninternal/memory/notes.go:48:\t\t\t\tLine: FormatMemoryManifest([]MemoryFile{file}),\ninternal/memory/recall.go:59:\tmanifest := FormatMemoryManifest(files)\ninternal/memory/recall.go:156:func FormatRecallInjection(filenames []string, dir string, label string) string {\ninternal/memory/recall.go:235:\tglobalBlock := FormatRecallInjection(globalSelected, globalDir, \"Global Memories\")\ninternal/memory/recall.go:243:\t\tqueenBlock = FormatRecallInjection(queenSelected, queenDir, queenLabel)\ninternal/memory/memory.go:64:func ParseGlobalMemoryCategory(raw *string) *string {\ninternal/memory/memory.go:119:\t\tmemType = ParseGlobalMemoryCategory(&raw)\ninternal/memory/memory.go:196:func SlugifyMemoryName(raw string) string {\ninternal/memory/memory.go:204:func AllocateMemoryFilename(dir, name, suffix string) string {\ninternal/memory/memory.go:208:\tbase := SlugifyMemoryName(name)\ninternal/memory/memory.go:232:func BuildMemoryDocument(name, description, memType, body string) string {\ninternal/memory/memory.go:239:func FormatMemoryManifest(files []MemoryFile) string {\ninternal/server/chat_runtime_recall.go:153:\t// Upstream assigns whatever format_recall_injection returned, \"\" included.\ninternal/server/chat_runtime_recall.go:154:\tblock := memory.FormatRecallInjection(selected, r.globalMemoryDir, \"Global Memories\")\ninternal/server/routes_memories_extra.go:314:\tcontent := memory.BuildMemoryDocument(name, description, memType, memoryBody)\ninternal/server/profile.go:272:\tcontent := memory.BuildMemoryDocument(\"User Profile\", description, \"profile\", body)\n=== EXIT 0 ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

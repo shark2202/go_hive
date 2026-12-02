@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 92012,
+  "runtime_ms": 66,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\"date\": \"2026-11-28\", \"keeps\": 10, \"path\": \"/Users/mac/hive/go_hive/.hive_go/colonies/a/queens/queen_custom_72601/ai-agent-watch/reports/2026-11-28.md\"}\n=== file ===\n# AI Agent 资讯日报 · 2026-11-28\n\n> 判定口径：只列当日判定为 AI Agent 实质进展的条目 —— 模型发布与能力跃升、agent 框架与协议、产品与工具发布、开源项目、重要研究结论、关键行业事件。手机/汽车/影视/人事/股价/算力软文等按口径剔除，不计入。\n\n共 10 条。\n\n1. **自变量发布 WALL-API-1.0，主流榜单超越 Astra，扛起具身智能「预训练」的大旗**\n   爱范儿 · 11:00\n   <https://www.ifanr.com/1691043>\n\n2. **Claude 的黎曼猜想证明获 Lean 官方认证，马斯克直呼惊人成就**\n   爱范儿 · 11:00\n   <https://www.ifanr.com/1690820>\n\n3. **GPT-6.2 Astra 刚发布即遭大量差评，实测后我觉得它有点冤**\n   爱范儿 · 11:00\n   <https://www.ifanr.com/1690103>\n\n4. **刚刚，Gemini 4 新模型叒来了，终于人人可用**\n   爱范儿 · 11:00\n   <https://www.ifanr.com/1689267>\n\n5. **刚刚，Claude Fable 5.2 登顶世界第一，一夜斩杀 Opus 5.5**\n   爱范儿 · 11:00\n   <https://www.ifanr.com/1688605>\n\n6. **英伟达开放 Nemotron-Labs-Image-30B-A3B 生图 AI 模型权重：某些跑分超 GPT Image 2**\n   IT之家 · 11:00\n   <https://www.ithome.com/1/032/444.htm>\n\n7. **Uber 推出安全 AI 框架：对 AI 智能体进行全生命周期治理**\n   InfoQ 中文 · 11:02\n   <https://www.infoq.cn/article/xA3g2i0VtTZIOVePMedY>\n\n8. **GLM-5.4 编程能力暴涨、3D惊艳，但推理变久了？智谱押注双路线：首发Loop架构**\n   InfoQ 中文 · 11:02\n   <https://www.infoq.cn/article/gXU31yBa9HMEe19PxHVB>\n\n9. **蚂蚁灵波发布两大模型，补齐机器人空间导航能力**\n   InfoQ 中文 · 11:02\n   <https://www.infoq.cn/article/zRubhYcrBMTrOvzjlPQN>\n\n10. **Anthropic launches Claude Ship, letting AI agents review, fix, and approve code changes**\n   TechCrunch · 12:01\n   <https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes>\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

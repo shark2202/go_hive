@@ -1,0 +1,16 @@
+{
+  "columns": [
+    "st",
+    "COUNT(*)"
+  ],
+  "kind": "rows",
+  "rowcount": 1,
+  "rows": [
+    [
+      "done",
+      162
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

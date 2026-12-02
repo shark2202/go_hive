@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 43109,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 闸门原文 ===\n52-\t}\n53-\tqueenID := strings.TrimSpace(queenName)\n54-\t// A session whose queen is picked later (no queen_name yet) is checked\n55-\t// when she writes; an unbound session is refused there too.\n56:\tif !config.Enabled || (queenID != \"\" && !config.Includes(queenID)) {\n57-\t\treturn\n58-\t}\n59-\tbinding := &queenMailToolBinding{mail: mail, sessionID: sessionID, queenID: queenID}\n60-\tdefs := []llm.ToolDef{\n61-\t\t{\n62-\t\t\tName:        ListQueensToolName,\n63-\t\t\tDescription: \"The other queens you can write to with message_queen: each one's id, name and title.\",\n64-\t\t\tParameters:  map[string]any{\"type\": \"object\", \"properties\": map[string]any{}},\n65-\t\t},\n66-\t\t{\n67-\t\t\tName:        MessageQueenToolName,\n68-\t\t\tDescription: messageQueenDescription(mail, queenID),\n\n=== enableQueenMailTools 原文 ===\n     1\tfunc enableQueenMailTools(tools *sessionToolCatalogue, manager *hiveserver.SessionManager, sessionID, queenName string) func() {\n     2\t\tadapter := manager.QueenMail()\n     3\t\tif adapter == nil {\n     4\t\t\treturn nil\n     5\t\t}\n     6\t\ttools.enableQueenMail(adapter.Mail(), sessionID, queenName)\n     7\t\treturn func() { adapter.Mail().ForgetCause(sessionID) }\n     8\t}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

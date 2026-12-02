@@ -1,0 +1,1 @@
+{"content":"no colony context — this tool only works inside a colony. The queen reaches colony mode by calling suggest_colony and waiting for the user to confirm the Create Colony popup; workers receive the binding via input_data automatically.","is_error":true,"role":"tool","seq":249,"tool_use_id":"call_00_bxxjgm1evzbwwvn52rdqgin6"}

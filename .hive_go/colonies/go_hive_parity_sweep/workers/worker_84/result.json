@@ -1,0 +1,17 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "low",
+    "top_gap": "Brief /tmp/parity_scratch/briefs/go__internal_credentials.md is missing the 'no-parity-link gap candidates' section (8 lines only: counts, importer_count=22, 27 parity-linked Python counterparts, truncated first-40 Go declarations). Needs regeneration before this unit can be audited. Known from brief alone: five-tier scale applies (non-empty Python counterpart set), importer_count=22 so 'dead code' verdicts are unlikely.",
+    "unit_id": "go:internal_credentials",
+    "verdict": "unverified"
+  },
+  "duration_seconds": 16.746516166,
+  "error": null,
+  "status": "failed",
+  "summary": "Scope owned: read-only parity audit of unit_id=go:internal_credentials (side=go, pkg=internal/credentials), following skill go-py-package-parity. I loaded the skill and read /tmp/parity_scratch/briefs/go__internal_credentials.md, but that brief is only 8 lines and does NOT contain the promised \"无 parity 链接的缺口候选符号（带行号）\" section — it has only (a) file/test counts, (b) importer_count=22 with sample importers (internal/cli, colony, llm, pipeline, server, streamtoken, tools), (c) the 27 // Parity: annotated Python counterparts (framework/credentials/{aden/*, catalog, local/registry, oauth2/*, resolve, setup, storage, store, validation}, tools/src/aden_tools/credentials/*, plus tests), and (d) a truncated \"Go 公开声明 前 40\". With no candidate gap list and an exhausted iteration budget before I could run the required rg verification passes, I did not produce a verified file:line pair on either side. Per the skill's rule that a low-confidence honest row beats a confident guess, and per the spawn rule that status must be 'done' to remain in the queue (which I cannot honestly assert without verification), I deliberately left the analysis_units row UNWRITTEN rather than poison it with a C-strength guess. Nothing in either repo was modified; no scratch files were created.",
+  "tokens_used": 67606,
+  "tool_calls_used": 6,
+  "worker_id": "worker_84"
+}

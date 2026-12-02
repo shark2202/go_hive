@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 24072,
+  "runtime_ms": 4997,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "./core/framework/host/webhook_server.py\n./.wt/w166-image-parity/core/framework/host/webhook_server.py\n./.wt/w171-app-split/core/framework/host/webhook_server.py\n./.wt/w168-streamtoken/core/framework/host/webhook_server.py\n./.wt/w169-stream-runtime/core/framework/host/webhook_server.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

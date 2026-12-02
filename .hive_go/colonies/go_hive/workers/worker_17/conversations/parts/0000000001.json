@@ -1,0 +1,1 @@
+{"content":"I'll start by reading the skill protocol.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"skill_name\": \"go-hive-parity-audit\"}","name":"skill_view"},"id":"call_00_v8orimiabxgjhmocabcddx33","type":"function"}]}

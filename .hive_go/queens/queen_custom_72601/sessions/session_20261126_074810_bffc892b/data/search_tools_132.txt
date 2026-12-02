@@ -1,0 +1,58 @@
+{
+  "already_loaded": [],
+  "loaded": [
+    "tracker_sql",
+    "tracker_upsert",
+    "run_playbook",
+    "get_playbook_status",
+    "list_playbook_runs",
+    "get_worker_status",
+    "run_worker",
+    "stop_playbook",
+    "list_queens",
+    "get_worker_health_summary"
+  ],
+  "note": "Loaded. These tools are callable from your next step and stay loaded for the rest of this session.",
+  "tools": [
+    {
+      "description": "Run raw SQL against this colony's tracker.db. The tracker is your queen-owned domain model — design the table(s) that describe progress toward the goal, then v…",
+      "name": "tracker_sql"
+    },
+    {
+      "description": "Write a row to a tracker table the queen has registered for worker writes. This is your channel for reporting findings — prefer it over embedding structured da…",
+      "name": "tracker_upsert"
+    },
+    {
+      "description": "Run a colony playbook — a deterministic Python script that drives a tracker table to convergence: query the undone work, dispatch workers on it, re-query, repe…",
+      "name": "run_playbook"
+    },
+    {
+      "description": "Check a playbook run by its run_id (the handle run_playbook returned). If still running, returns live progress (dispatched count, dead-lettered, phase, recent…",
+      "name": "get_playbook_status"
+    },
+    {
+      "description": "Read the playbook run-log for this colony (from colony.db, the colony bookkeeping store — separate from the domain tracker). Returns recent runs most-recent-fi…",
+      "name": "list_playbook_runs"
+    },
+    {
+      "description": "Check on the loaded graph. Returns a brief prose summary by default. Use 'focus' to drill into specifics:",
+      "name": "get_worker_status"
+    },
+    {
+      "description": "Lower-level fan-out — PREFER run_playbook for row-shaped work. For N units of the same job over a tracker table, run_playbook converges the table deterministic…",
+      "name": "run_worker"
+    },
+    {
+      "description": "Kill a RUNNING playbook by its run_id: stops the convergence loop (no more rows dispatched) and stops its in-flight workers. Use it to halt a run that's going…",
+      "name": "stop_playbook"
+    },
+    {
+      "description": "The other queens you can write to with message_queen: each one's id, name and title.",
+      "name": "list_queens"
+    },
+    {
+      "description": "Read the worker agent's execution logs and return a compact health snapshot. Returns worker_agent_id and worker_graph_id (use these for ticket identity fields)…",
+      "name": "get_worker_health_summary"
+    }
+  ]
+}

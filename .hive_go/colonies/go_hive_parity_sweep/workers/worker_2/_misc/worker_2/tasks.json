@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "Parity audit of py:agent_loop against Go go_hive counterpart, per go-py-package-parity protocol",
+    "created_at": 1795655440.84189,
+    "schema_version": 1
+  },
+  "highwatermark": 5,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "Step A: map py:agent_loop to Go counterpart via // Parity: and go list -deps",
+      "description": "",
+      "active_form": "Mapping counterpart",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655440.84189,
+      "updated_at": 1795655440.84189
+    },
+    {
+      "id": 2,
+      "subject": "Step B: functional symbol coverage sampling both sides",
+      "description": "",
+      "active_form": "Sampling symbols",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655440.84189,
+      "updated_at": 1795655440.84189
+    },
+    {
+      "id": 3,
+      "subject": "Step C: semantic comparison of 3-8 core functions",
+      "description": "",
+      "active_form": "Comparing semantics",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655440.84189,
+      "updated_at": 1795655440.84189
+    },
+    {
+      "id": 4,
+      "subject": "Step D: verdict + rg -n file:line evidence + tracker_upsert",
+      "description": "",
+      "active_form": "Writing verdict+tracker",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655440.84189,
+      "updated_at": 1795655440.84189
+    },
+    {
+      "id": 5,
+      "subject": "report_to_parent with RECEIPT units array",
+      "description": "",
+      "active_form": "Reporting",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655440.84189,
+      "updated_at": 1795655440.84189
+    }
+  ]
+}

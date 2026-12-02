@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #3 updated. Fields changed: status. Next pending: #4 — \"用运行时实测验证两边真实工具面\". Mark it in_progress before starting.",
+  "session_id": "session_20261124_231551_257da967",
+  "success": true,
+  "task": {
+    "active_form": "确认 colony 相位装配情况",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795533420.7952719,
+    "description": "",
+    "id": 3,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "确认 colony 相位是否装配 queen_mail",
+    "updated_at": 1795533755.6539688
+  },
+  "task_id": 3
+}

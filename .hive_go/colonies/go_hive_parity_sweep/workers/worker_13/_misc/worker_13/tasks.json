@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "对照 Go internal/agentloop 与 Python hive 对应包，输出五档 parity 判定并写回 tracker",
+    "created_at": 1795655466.2115421,
+    "schema_version": 1
+  },
+  "highwatermark": 4,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "读取账本与 Go agentloop 包结构 (Step A)",
+      "description": "",
+      "active_form": "读取权威账本与包结构",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655466.2115421,
+      "updated_at": 1795655466.2115421
+    },
+    {
+      "id": 2,
+      "subject": "Python 侧定位对应关系 + 符号覆盖 (Step B)",
+      "description": "",
+      "active_form": "比对功能维度符号",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655466.2115421,
+      "updated_at": 1795655466.2115421
+    },
+    {
+      "id": 3,
+      "subject": "语义维度逐对比较 3~8 核心函数 (Step C)",
+      "description": "",
+      "active_form": "比对各核心函数语义",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655466.2115421,
+      "updated_at": 1795655466.2115421
+    },
+    {
+      "id": 4,
+      "subject": "五档判定 + file:line 双证据 + tracker_upsert (Step D)",
+      "description": "",
+      "active_form": "写下判定与证据",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795655466.2115421,
+      "updated_at": 1795655466.2115421
+    }
+  ]
+}

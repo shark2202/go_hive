@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 73377,
+  "runtime_ms": 33,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 工具事件 ===\ninternal/eventbus/event_type_lookup.go:26:\t{\"TOOL_CALL_STARTED\", EventToolCallStarted},\ninternal/eventbus/event_type_lookup.go:27:\t{\"TOOL_CALL_COMPLETED\", EventToolCallCompleted},\ninternal/eventbus/bus.go:201:\tif event.Type == EventToolCallStarted && event.ExecutionID != nil && *event.ExecutionID != \"\" {\ninternal/eventbus/bus.go:209:\t} else if event.Type == EventToolCallCompleted {\ninternal/eventbus/event_type.go:45:\tEventToolCallStarted   EventType = \"tool_call_started\"\ninternal/eventbus/event_type.go:46:\tEventToolCallCompleted EventType = \"tool_call_completed\"\n=== soul 全部文件 ===\nconfig.go probes.go reflection_run.go reflection.go sediment.go soul.go store.go \n=== soul 调度/状态 ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

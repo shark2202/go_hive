@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 34028,
+  "runtime_ms": 60,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "cost_guard.py:10:class CostGuardStage(PipelineStage):\ncost_guard.py:18:    order = 300\ncredential_resolver.py:20:class CredentialResolverStage(PipelineStage):\ncredential_resolver.py:23:    order = 40\ninput_validation.py:15:class InputValidationStage(PipelineStage):\ninput_validation.py:22:    order = 100\nllm_provider.py:19:class LlmProviderStage(PipelineStage):\nllm_provider.py:22:    order = 10\nmcp_registry.py:21:class McpRegistryStage(PipelineStage):\nmcp_registry.py:24:    order = 50\nrate_limit.py:13:class RateLimitStage(PipelineStage):\nrate_limit.py:20:    order = 200\nskill_registry.py:19:class SkillRegistryStage(PipelineStage):\nskill_registry.py:22:    order = 60\n=== testing ===\n--- __init__.py (      94)\n--- approval_cli.py (     284)\n24:def interactive_approval(\n68:def batch_approval(\n146:def _display_test(test: Test, index: int, total: int) -> None:\n175:def _get_user_action() -> ApprovalAction:\n192:def _process_action(\n239:def _edit_test_code(code: str) -> str:\n280:def _command_exists(cmd: str) -> bool:\n--- approval_types.py (     125)\n15:class ApprovalAction(StrEnum):\n24:class ApprovalRequest(BaseModel):\n51:class ApprovalResult(BaseModel):\n84:class BatchApprovalRequest(BaseModel):\n102:class BatchApprovalResult(BaseModel):\n--- categorizer.py (     238)\n16:class ErrorCategorizer:\n--- debug_tool.py (     278)\n22:class DebugInfo(BaseModel):\n56:class DebugTool:\n--- llm_judge.py (     140)\n18:class LLMJudge:\n--- test_case.py (     124)\n15:class ApprovalStatus(StrEnum):\n24:class TestType(StrEnum):\n33:class Test(BaseModel):\n--- test_result.py (     135)\n15:class ErrorCategory(StrEnum):\n30:class TestResult(BaseModel):\n78:class TestSuiteResult(BaseModel):\n--- test_storage.py (     259)\n16:class TestStorage:\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

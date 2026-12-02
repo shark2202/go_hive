@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 34872,
+  "runtime_ms": 76,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "1\n{\n \"count\": 1,\n \"items\": [\n  {\n   \"title\": \"消息称华为 Mate 90 系列手机实时激活销量已破 100 万\",\n   \"link\": \"https://www.ithome.com/1/033/849.htm\",\n   \"source\": \"ithome\",\n   \"first_seen\": \"2026-11-28T10:00:47+00:00\"\n  }\n ]\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

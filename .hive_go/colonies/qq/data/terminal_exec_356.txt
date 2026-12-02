@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 43035,
+  "runtime_ms": 176,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/server/queen_phase_state.go:361:func ApplyQueenPhase(session *Session, phase string) bool {\ninternal/server/queen_phase_state.go-362-\tif session == nil {\ninternal/server/queen_phase_state.go-363-\t\treturn false\ninternal/server/queen_phase_state.go-364-\t}\ninternal/server/queen_phase_state.go-365-\tstate, ok := session.PhaseState.(*QueenPhaseState)\ninternal/server/queen_phase_state.go-366-\tif !ok || state == nil {\ninternal/server/queen_phase_state.go-367-\t\treturn false\ninternal/server/queen_phase_state.go-368-\t}\ninternal/server/queen_phase_state.go-369-\tif err := state.SetPhase(phase); err != nil {\ninternal/server/queen_phase_state.go-370-\t\tlog.Printf(\"session %s: switching queen phase to %q failed: %v\", session.ID, phase, err)\ninternal/server/queen_phase_state.go-371-\t\treturn false\ninternal/server/queen_phase_state.go-372-\t}\ninternal/server/queen_phase_state.go-373-\treturn true\ninternal/server/queen_phase_state.go-374-}\ninternal/server/queen_phase_state.go-375-\ninternal/server/queen_phase_state.go-376-// sessionQueenPhaseID is the queen identity stamped on the phase state. A\ninternal/server/queen_phase_state.go-377-// session created under a named queen carries that id; the shared default\ninternal/server/queen_phase_state.go-378-// queen keeps \"\" (the upstream getattr default when the identity hook has not\ninternal/server/queen_phase_state.go-379-// run).\ninternal/server/queen_phase_state.go-380-func sessionQueenPhaseID(session *Session) string {\ninternal/server/queen_phase_state.go-381-\tname := strings.TrimSpace(session.QueenName)\ninternal/server/queen_phase_state.go-382-\tif name == \"default\" {\ninternal/server/queen_phase_state.go-383-\t\treturn \"\"\ninternal/server/queen_phase_state.go-384-\t}\ninternal/server/queen_phase_state.go-385-\treturn name\ninternal/server/queen_phase_state.go-386-}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

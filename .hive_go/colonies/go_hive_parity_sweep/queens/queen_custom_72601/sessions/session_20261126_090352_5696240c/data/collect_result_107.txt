@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 76124,
+  "runtime_ms": 6827,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Go 顶层包清单 + 是否有 Python 同名/近名包 ===\nagents                   7 go files   py_pkg=agents\ncredentials             34 go files   py_pkg=credentials\nhost                     3 go files   py_pkg=host\nllm                     27 go files   py_pkg=llm\nmaintenance              8 go files   py_pkg=maintenance\nagentloop               69 go files   py_pkg=NONE\narghelp                  3 go files   py_pkg=NONE\nastgrep                 10 go files   py_pkg=NONE\natomicfs                 1 go files   py_pkg=NONE\nattachments              1 go files   py_pkg=NONE\nchannels                 8 go files   py_pkg=NONE\ncharts                   5 go files   py_pkg=NONE\nclaudecode               8 go files   py_pkg=NONE\ncli                     67 go files   py_pkg=NONE\ncolony                  52 go files   py_pkg=NONE\nenvcontract              1 go files   py_pkg=NONE\neventbus                 9 go files   py_pkg=NONE\nglobaldb                 3 go files   py_pkg=NONE\nhiveclock                1 go files   py_pkg=NONE\nhiveconf                 3 go files   py_pkg=NONE\nhivehome                 1 go files   py_pkg=NONE\nllmjudge                 1 go files   py_pkg=NONE\nlogging                  1 go files   py_pkg=NONE\nlongmemeval              9 go files   py_pkg=NONE\nlsp                     18 go files   py_pkg=NONE\nmcpregistry             11 go files   py_pkg=NONE\nmemory                  12 go files   py_pkg=NONE\nplatform                 1 go files   py_pkg=NONE\nplaybook                 7 go files   py_pkg=NONE\npyenv                    1 go files   py_pkg=NONE\nquality                  1 go files   py_pkg=NONE\nqueen                    4 go files   py_pkg=NONE\nqueenmail                8 go files   py_pkg=NONE\nratelimit                2 go files   py_pkg=NONE\nresources                4 go files   py_pkg=NONE\nruntimehealth            1 go files   py_pkg=NONE\nruntimelogs              3 go files   py_pkg=NONE\nsenders                 14 go files   py_pkg=NONE\nsession                  3 go files   py_pkg=NONE\nsessionreport            1 go files   py_pkg=NONE\nsoul                     7 go files   py_pkg=NONE\nstreamtoken              3 go files   py_pkg=NONE\ntoolgolden               2 go files   py_pkg=NONE\ntriggers                 3 go files   py_pkg=NONE\nversion                  1 go files   py_pkg=NONE\nvisionfallback           1 go files   py_pkg=NONE\norchestrator             3 go files   py_pkg=orchestrator\npipeline                15 go files   py_pkg=pipeline\nschemas                  8 go files   py_pkg=schemas\nsentinel                13 go files   py_pkg=sentinel\nserver                 142 go files   py_pkg=server\nskills                  21 go files   py_pkg=skills\nstorage                  8 go files   py_pkg=storage\ntasks                   14 go files   py_pkg=tasks\ntools                   21 go files   py_pkg=tools\ntracker                  7 go files   py_pkg=tracker\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

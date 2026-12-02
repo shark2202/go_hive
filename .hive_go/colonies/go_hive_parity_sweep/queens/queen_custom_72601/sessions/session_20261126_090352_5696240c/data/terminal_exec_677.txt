@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 73228,
+  "runtime_ms": 15,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== soul 调度 ===\ninternal/soul/config.go:12:type SoulSection struct {\ninternal/soul/config.go:20:type SoulConfig struct {\ninternal/soul/config.go:41:func DefaultSoulSections() []SoulSection {\ninternal/soul/config.go:52:func PyString(value any) string {\ninternal/soul/config.go:73:func OrString(value any) string {\ninternal/soul/config.go:106:func AsInt(value any) (int, bool) {\ninternal/soul/config.go:154:func GetSoulConfig(config map[string]any, queenID string) *SoulConfig {\ninternal/soul/config.go:268:func SoulQueens(config map[string]any) []string {\ninternal/soul/probes.go:19:type ProbeQuestion struct {\ninternal/soul/probes.go:26:type ProbeAnswerFunc func(system, question string) (string, error)\ninternal/soul/probes.go:30:type ProbeOptions struct {\ninternal/soul/probes.go:52:func IsProbing(queenID string) bool {\n=== agent loader ===\ninternal/cli/loader_colony_lifecycle_test.go:450:func (c *colonyTriggerCapture) removedByID() map[string]*eventbus.AgentEvent {\ninternal/cli/loader.go:861:func (l *colonyLifecycle) persistAgentMeta(session *hiveserver.Session, colonyID, colonyPath string) {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 47320,
+  "runtime_ms": 6,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\tOnTurnStart func()\n\t// VisionCaptioner captions tool-result images when the main model cannot\n\t// accept image blocks (vision_fallback). Nil leaves images to the media\n\t// gate, which tells the model an attachment was not delivered.\n\tVisionCaptioner agentloop.VisionCaptioner\n\t// AlwaysOnToolNames is the ordered always-on model surface of the flat\n\t// lazy layer (Python's first-request tools[] order). Empty keeps the\n\t// pre-lazy behavior: the whole catalogue is advertised, with only MCP\n\t// tools deferred.\n\t//\n\t// Parity: framework/agents/queen/queen_tools_defaults.py::always_enabled_tool_names\n\tAlwaysOnToolNames []string\n\t// DeferredTools are the flat definitions search_tools can load for this\n\t// session. They are announced by name only (searchable-tools reminder)\n\t// until loaded; grouped integration modules are not part of this layer.\n\t//\n\t// Parity: framework/tools/tool_tiers.py::ToolTierState.get_searchable_tools\n\tDeferredTools []llm.ToolDef\n\t// ManifestToolNames is the Python reference's per-queen allowlist, which\n\t// bounds what the searchable-tools manifest may announce (upstream\n\t// announces allowed − eager; for queen_growth that is chart_render and\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

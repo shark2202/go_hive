@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "status"
+  ],
+  "message": "Task #12 updated. Fields changed: status. Next pending: #13 — \"批次G：server（最大包）\". Mark it in_progress before starting.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task": {
+    "active_form": "深挖凭证包",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795710968.271499,
+    "description": "credentials(9473)，OAuth 与凭证表单",
+    "id": 12,
+    "metadata": {},
+    "owner": null,
+    "status": "completed",
+    "subject": "批次F：credentials",
+    "updated_at": 1795711739.731776
+  },
+  "task_id": 12
+}

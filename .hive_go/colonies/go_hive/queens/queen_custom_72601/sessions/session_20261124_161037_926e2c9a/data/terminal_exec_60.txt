@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 88897,
+  "runtime_ms": 5,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "// SkipJudge and missing criteria with no output keys disable evaluation.\nfunc (l *AgentLoop) shouldJudge(agentCtx *AgentContext, iteration int, naturalStop, toolFailure bool) bool {\n\tif l == nil || agentCtx == nil {\n\t\treturn false\n\t}\n\tif agentCtx.AgentSpec.SkipJudge {\n\t\treturn false\n\t}\n\thasOutputKeys := len(agentCtx.AgentSpec.OutputKeys) > 0\n\thasCriteria := hasSuccessCriteria(agentCtx.AgentSpec)\n\tif !hasOutputKeys && (!hasCriteria || l.Judge == nil) {\n\t\treturn false\n\t}\n\tif naturalStop || toolFailure {\n\t\treturn true\n\t}\n\tevery := l.Config.JudgeEveryNTurns\n\tif every <= 0 {\n\t\treturn false\n\t}\n\treturn (iteration+1)%every == 0\n}\n\n// evaluateJudge calls the configured judge and applies the _judge_turn\n// retry/fallback contract: a transient evaluator failure is retried, an\n// exhausted transient budget accepts the turn with the upstream\n// unavailability feedback, and any other failure is returned so the caller\n// ends the turn, mirroring the upstream re-raise.\n//\n// Before any configured judge runs, a spec that declares output keys passes\n// through upstream's implicit Level 2 gate: a turn that produced tool calls\n// keeps working silently, a natural stop with missing keys gets the\n// \"Task incomplete\" RETRY feedback, and a fully-nullable spec with nothing set\n// gets the set_output hint. The gate is local — it never spends an LLM call.\n//\n// Parity: framework/agent_loop/internals/judge_pipeline.py::judge_turn\n// Parity: framework/agent_loop/agent_loop.py::_judge_turn\nfunc (l *AgentLoop) evaluateJudge(ctx context.Context, agentCtx *AgentContext, conv *NodeConversation, completion string, records []ToolCallRecord, iteration int) (JudgeVerdict, error) {\n\taccumulator := conv.OutputAccumulator(agentCtx.AgentSpec.OutputKeys)\n\tmissing := missingOutputKeys(accumulator, agentCtx.AgentSpec.OutputKeys, agentCtx.AgentSpec.NullableOutputKeys)\n\tif verdict, ok := implicitOutputKeyVerdict(agentCtx.AgentSpec, accumulator, missing, records, l.Judge); ok {\n\t\tl.bumpBy(\"judge_\"+strings.ToLower(string(verdict.Action)), 1)\n\t\tl.emitJudgeVerdict(agentCtx, verdict, iteration)\n\t\tif l.OnJudgeVerdict != nil {\n\t\t\tl.OnJudgeVerdict(verdict, iteration)\n\t\t}\n\t\treturn verdict, nil\n\t}\n\trequest := JudgeRequest{\n\t\tAgentSpec:           agentCtx.AgentSpec,\n\t\tCriteria:            successCriteria(agentCtx.AgentSpec),\n\t\tAssistantText:       completion,\n\t\tToolResults:         append([]ToolCallRecord(nil), records...),\n\t\tConversationSummary: conv.ExportSummary(),\n\t\tIteration:           iteration,\n\t\tOutputAccumulator:   accumulator,\n\t\tOutputKeys:          append([]string(nil), agentCtx.AgentSpec.OutputKeys...),\n\t\tNullableKeys:        append([]string(nil), agentCtx.AgentSpec.NullableOutputKeys...),\n\t\tMissingOutputKeys:   append([]string(nil), missing...),\n\t}\n\tverdict, err := l.evaluateJudgeWithRetry(ctx, request)\n\tif err != nil {\n\t\treturn JudgeVerdict{}, err\n\t}\n\tl.bumpBy(\"judge_\"+strings.ToLower(string(verdict.Action)), 1)\n\tl.emitJudgeVerdict(agentCtx, verdict, iteration)\n\tif l.OnJudgeVerdict != nil {\n\t\tl.OnJudgeVerdict(verdict, iteration)\n\t}\n\treturn verdict, nil\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,4 @@
+references [pyright] 3 result(s)
+  core/framework/storage/concurrent.py:475:9  def save_run_sync(self, run: Run) -> None:
+  core/framework/tracker/decision_tracker.py:136:22  self.storage.save_run_sync(self._current_run)
+  core/tests/test_path_traversal_fix.py:216:17  storage.save_run_sync(run)

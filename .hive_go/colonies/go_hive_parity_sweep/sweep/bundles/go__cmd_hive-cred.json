@@ -1,0 +1,1 @@
+{"unit_id": "go:cmd_hive-cred", "side": "go", "pkg": "cmd/hive-cred", "rel": "go-hive/cmd/hive-cred", "go_files": [{"path": "cmd/hive-cred/main.go", "loc": 12, "decls": [["main", 10]]}], "go_prod_files": 1, "go_test_files": 0, "go_prod_loc": 12, "importers": [], "importer_count": 0, "py_refs_seen_here": ["framework/credentials/cli.py"]}

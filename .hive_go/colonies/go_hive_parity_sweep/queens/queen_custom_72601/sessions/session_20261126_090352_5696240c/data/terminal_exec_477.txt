@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 4735,
+  "runtime_ms": 29,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== routes_skills.py 注册 ===\n146:        for qid in sorted(p.name for p in QUEENS_DIR.glob(\"*\") if (p / \"profile.yaml\").exists()):\n149:        for cn in sorted(p.name for p in COLONIES_DIR.iterdir() if p.is_dir()):\n295:    skills = [_serialize_skill(s, queen_store=scope.store) for s in mgr.enumerate_skills_with_source()]\n315:    queen_ids = sorted(p.name for p in QUEENS_DIR.glob(\"*\") if (p / \"profile.yaml\").exists()) if QUEENS_DIR.is_dir() else []\n318:        colony_ids = sorted(p.name for p in COLONIES_DIR.iterdir() if p.is_dir())\n323:    for qid in queen_ids:\n331:    for cn in colony_ids:\n359:        qid: SkillOverrideStore.load(QUEENS_DIR / qid / \"skills_overrides.json\", scope_label=f\"queen:{qid}\") for qid in queen_ids\n362:    for cn in colony_ids:\n393:    for skill in sorted(discovered, key=lambda s: s.name):\n396:        for qid, qstore in queen_stores.items():\n400:        for cn, qid in colony_queens.items():\n431:            \"queens\": [{\"id\": q, \"name\": q} for q in queen_ids],\n432:            \"colonies\": [{\"name\": c, \"queen_id\": colony_queens.get(c)} for c in colony_ids],\n447:    for s in manager.enumerate_skills_with_source():\n474:        for p in sorted(QUEENS_DIR.glob(\"*/profile.yaml\")):\n478:        for p in sorted(x for x in COLONIES_DIR.iterdir() if x.is_dir()):\n627:    for s in scope.manager.enumerate_skills_with_source():\n940:    for rt in affected_runtimes:\n996:    skill_mds = [n for n in names if n == \"SKILL.md\" or n.endswith(\"/SKILL.md\")]\n\n=== 行数 ===\n    1208 routes_skills.py\n\n=== 谁包含 skills ===\nroutes_skills.py:16:   GET   /api/skills           -- full catalog + inversion (visible_to.*)\nroutes_skills.py:17:   GET   /api/skills/{name}    -- full body + file listing for drawer view\nroutes_skills.py:18:   GET   /api/skills/scopes    -- {queens: [...], colonies: [...]}\nroutes_skills.py:19:   POST  /api/skills/upload    -- multipart (.md or .zip) into a named scope\nroutes_skills.py:438:    \"\"\"GET /api/skills/{skill_name} — full body for the detail drawer.\"\"\"\nroutes_skills.py:470:    \"\"\"GET /api/skills/scopes — enumerate queens and colonies for the UI picker.\"\"\"\nroutes_skills.py:833:    \"\"\"POST /api/skills/upload — accept a single SKILL.md or a .zip bundle.\nroutes_skills.py:1205:    r.add_get(\"/api/skills\", handle_list_all_skills)\nroutes_skills.py:1206:    r.add_get(\"/api/skills/scopes\", handle_list_scopes)\nroutes_skills.py:1207:    r.add_post(\"/api/skills/upload\", handle_upload_skill)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,1 @@
+{"content":"","role":"assistant","seq":1179,"tool_calls":[{"function":{"arguments":"{\"paths\": \"/Users/mac/hive/go_hive/.hive_go/queens/queen_custom_72601/sessions/session_20261127_002048_2f2faf2a/feishu_sentinel_feasibility.md\"}","name":"attach_file"},"id":"call_00_0tisz7zk5yq3xb1xfybith0k","type":"function"}]}

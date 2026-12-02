@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 90887,
+  "runtime_ms": 47,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total 153\nby source {'爱范儿': 20, 'IT之家': 27, 'Simon Willison': 1, 'InfoQ 中文': 19, 'TechCrunch': 16, 'InfoQ': 10, 'ithome': 31, 'infoq': 4, 'simon': 2, 'techcrunch': 23}\nby utc day {'2026-11-28': 153}\nrange 2026-11-28T03:00:51+00:00 2026-11-28T13:00:37+00:00\n2026-11-28T03:00:51+00:00 | 爱范儿 | Claude Code 灵魂人物，开始反思 Vibe Coding 的未来了\n2026-11-28T03:00:51+00:00 | 爱范儿 | ChatGPT即将到来的大更新，为何让老用户集体破防\n2026-11-28T03:00:51+00:00 | 爱范儿 | 实测小豆：主动办事的背后，AI 正在走向每一个人\n2026-11-28T03:00:51+00:00 | 爱范儿 | 突发！黄仁勋恢复英伟达 CEO 职位，董事会全票通过\n2026-11-28T03:00:51+00:00 | 爱范儿 | 自变量发布 WALL-API-1.0，主流榜单超越 Astra，扛起具身智能「预训练」的大旗\n2026-11-28T03:00:51+00:00 | 爱范儿 | 华为OSTA星芒 O1 Pro 评测：一台真正为 AI 而生的鸿蒙手机\n2026-11-28T03:00:51+00:00 | 爱范儿 | Claude 的黎曼猜想证明获 Lean 官方认证，马斯克直呼惊人成就\n2026-11-28T03:00:51+00:00 | 爱范儿 | 美股一夜崩盘，AI 泡沫真要破了？\n2026-11-28T03:00:51+00:00 | 爱范儿 | 刚刚，曝黎曼猜想被证明，Claude 立大功\n2026-11-28T03:00:51+00:00 | 爱范儿 | 刚拒绝黄仁勋回归，英伟达官宣全员加薪，热门接班人曝光\n2026-11-28T03:00:51+00:00 | 爱范儿 | GPT-6.2 Astra 刚发布即遭大量差评，实测后我觉得它有点冤\n2026-11-28T03:00:51+00:00 | 爱范儿 | 苹果智能眼镜细节曝光，居然是戴在脸上的 AirPods\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

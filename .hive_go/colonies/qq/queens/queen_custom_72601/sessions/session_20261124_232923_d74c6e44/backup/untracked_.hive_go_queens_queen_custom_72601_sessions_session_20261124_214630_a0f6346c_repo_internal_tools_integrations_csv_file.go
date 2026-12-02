@@ -1,0 +1,125 @@
+package integrations
+
+import (
+	"encoding/csv"
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+
+	"github.com/shark2202/go_hive/go-hive/internal/tools/integrationkit"
+)
+
+// csvTable is the parsed shape shared by read/append/info.
+type csvTable struct {
+	columns   []string
+	rows      []map[string]any
+	totalRows int
+}
+
+// readCSV mirrors Python's csv.DictReader: the first record is the header,
+// missing trailing fields become empty strings, and total_rows counts
+// non-empty records minus the header.
+func readCSV(path string) (*csvTable, error) {
+	file, err := os.Open(path)
+	if err != nil {
+		if errors.Is(err, os.ErrNotExist) {
+			return nil, fmt.Errorf("File not found: %s", filepath.Base(path))
+		}
+		return nil, fmt.Errorf("Failed to read CSV: %w", err)
+	}
+	defer file.Close()
+
+	reader := csv.NewReader(file)
+	reader.FieldsPerRecord = -1
+	records, err := reader.ReadAll()
+	if err != nil {
+		return nil, fmt.Errorf("CSV parsing error: %w", err)
+	}
+	if len(records) == 0 || len(records[0]) == 0 {
+		return nil, errors.New("CSV file is empty or has no headers")
+	}
+	columns := append([]string(nil), records[0]...)
+	table := &csvTable{columns: columns}
+	for _, record := range records[1:] {
+		if !anyField(record) {
+			continue
+		}
+		table.totalRows++
+		row := make(map[string]any, len(columns))
+		for index, column := range columns {
+			if index < len(record) {
+				row[column] = record[index]
+			} else {
+				row[column] = ""
+			}
+		}
+		table.rows = append(table.rows, row)
+	}
+	return table, nil
+}
+
+// writeCSV writes only the declared columns, in order, filling missing values
+// with empty strings (DictWriter's default restval).
+func writeCSV(path string, columns []string, rows []map[string]any, appendMode bool) error {
+	if dir := filepath.Dir(path); dir != "" {
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			return err
+		}
+	}
+	flags := os.O_CREATE | os.O_WRONLY
+	if appendMode {
+		flags |= os.O_APPEND
+	} else {
+		flags |= os.O_TRUNC
+	}
+	file, err := os.OpenFile(path, flags, 0o644)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+
+	writer := csv.NewWriter(file)
+	if !appendMode {
+		if err := writer.Write(columns); err != nil {
+			return err
+		}
+	}
+	record := make([]string, len(columns))
+	for _, row := range rows {
+		for index, column := range columns {
+			record[index] = scalarString(row[column])
+		}
+		if err := writer.Write(record); err != nil {
+			return err
+		}
+	}
+	writer.Flush()
+	return writer.Error()
+}
+
+func anyField(record []string) bool {
+	for _, field := range record {
+		if field != "" {
+			return true
+		}
+	}
+	return false
+}
+
+// mapRows accepts the shapes JSON and Go callers produce for a list of objects.
+func mapRows(value any) []map[string]any { return integrationkit.MapRows(value) }
+
+func fileExists(path string) bool { return integrationkit.FileExists(path) }
+
+func fileSize(path string) (int64, error) { return integrationkit.FileSize(path) }
+
+func hasSuffixFold(value, suffix string) bool {
+	return integrationkit.HasSuffixFold(value, suffix)
+}
+
+// defaultRoots keeps the historical package helper as a thin alias for the
+// sandbox defaults now owned by integrationkit.
+func defaultRoots() []string {
+	return integrationkit.DefaultRoots()
+}

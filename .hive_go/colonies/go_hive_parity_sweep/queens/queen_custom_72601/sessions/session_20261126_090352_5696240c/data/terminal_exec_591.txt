@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 14070,
+  "runtime_ms": 36,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "类目               provider数     工具数  缺\ncrm                     10     109  0  attio_tool, freshdesk_tool, greenhouse_tool, hubspot_tool, intercom_tool, obsidi\nintegrations_root        22      70  1  arxiv_tool, attach_file_tool, cloudinary_tool, dns_security_scanner, duckduckgo_\ndata                    11      65  0  azure_sql_tool, bigquery_tool, databricks_tool, mongodb_tool, postgres_tool, pow\ncollab                   5      60  0  asana_tool, confluence_tool, jira_tool, linear_tool, notion_tool\ncloudflare               1      54  0  cloudflare_tool\nschedchat                5      40  0  brevo_tool, calcom_tool, calendly_tool, discord_tool, mattermost_tool\ngworkspace               4      39  0  calendar_tool, gmail_tool, google_docs_tool, google_sheets_tool\nai                       5      39  0  huggingface_tool, langfuse_tool, pinecone_tool, vision_tool, wandb_tool\nenrichment               5      36  0  apify_tool, apollo_tool, exa_search_tool, lusha_tool, serpapi_tool\nsocial                   5      36  0  pushover_tool, reddit_tool, twilio_tool, twitter_tool, youtube_tool\ninfra                    6      32  0  kafka_tool, n8n_tool, pagerduty_tool, prometheus_tool, terraform_tool, tines_too\ndevops                   4      31  0  aws_s3_tool, docker_hub_tool, gitlab_tool, vercel_tool\ncommerce                 4      29  0  plaid_tool, quickbooks_tool, razorpay_tool, shopify_tool\nwebintel                 3      18  24  google_maps_tool, news_tool, similarweb_tool\nexcel                    1       6  1  excel_tool\npdf                      1       1  0  pdf_read_tool\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

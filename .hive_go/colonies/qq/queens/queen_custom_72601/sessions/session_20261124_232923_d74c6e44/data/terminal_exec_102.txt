@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42070,
+  "runtime_ms": 29,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== POST /api/sessions handler 分支 ===\ninternal/server/routes_session_create.go:45:\tColonyID        *string\ninternal/server/routes_session_create.go:58:\tColonyID        string\ninternal/server/routes_session_create.go:232:\t\t\tcolonyValue = deduplicateColonyID(deps.Home, colonyValue)\ninternal/server/routes_session_create.go:248:\t\t\tColonyID:        strings.TrimSpace(colonyValue),\ninternal/server/routes_session_create.go:287:\t\tColonyID:        colonyID,\ninternal/server/routes_session_create.go:340:func deduplicateColonyID(home interface{ ColoniesDir() string }, colonyID string) string {\n--- cli side: create with colony ---\ninternal/cli/loader_session_resume.go:78:\t\t\tif dir := colonyResumableSessionDir(home, *params.ColonyID, queenScope, resumeFrom); dir != \"\" {\ninternal/cli/loader_session_resume.go:121:\treturn params.ColonyID != nil && strings.TrimSpace(*params.ColonyID) != \"\"\ninternal/cli/colony_pivot_lean.go:68:\tcolonyID := strings.TrimSpace(params.ColonyID)\ninternal/cli/loader.go:513:\tif params.ColonyID != nil {\ninternal/cli/loader.go:514:\t\trecord.ColonyID = *params.ColonyID\ninternal/cli/loader_colony_lifecycle_test.go:325:\tsession, err := runner.createChatSession(hiveserver.CreateSessionParams{ColonyID: &colonyID}, manager, &liveMu, &live, home, \"\")\ninternal/cli/loader_colony_fork.go:30:\tcolonyID := strings.TrimSpace(params.ColonyID)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

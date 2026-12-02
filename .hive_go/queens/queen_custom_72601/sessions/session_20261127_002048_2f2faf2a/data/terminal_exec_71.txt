@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 10008,
+  "runtime_ms": 37,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== internals 文件与行数 ===\n   17690 total\n    7501 ./agent_loop.py\n    1873 ./conversation.py\n    1014 ./internals/compaction.py\n     597 ./internals/tool_result_handler.py\n     568 ./reminders.py\n     545 ./internals/synthetic_tools.py\n     501 ./internals/sentinel_tool.py\n     486 ./idle_nudge.py\n     471 ./internals/types.py\n     466 ./internals/vision_fallback.py\n     408 ./internals/event_publishing.py\n     404 ./types.py\n     379 ./internals/credential_tool.py\n     350 ./internals/cursor_persistence.py\n     312 ./tracker_snapshot_reminder.py\n     291 ./internals/tool_input_coercer.py\n     227 ./prompting.py\n=== LoopActivity / ParkReason / InterruptCause 定义位置 ===\n./types.py:333:class AgentResult:\n./internals/types.py:49:class LoopConfig:\n./reminders.py:80:class LoopActivity(StrEnum):\n./reminders.py:100:class InterruptCause(StrEnum):\n./reminders.py:113:class ParkReason(StrEnum):\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

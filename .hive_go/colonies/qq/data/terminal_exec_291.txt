@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 44651,
+  "runtime_ms": 82,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/server/stall_check.go:171:\t\t\tturn.tools = nil\ninternal/server/stall_check.go:178:\t\t\tturn.tools = append(turn.tools, pyStrOr(event.Data[\"tool_name\"], \"\"))\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

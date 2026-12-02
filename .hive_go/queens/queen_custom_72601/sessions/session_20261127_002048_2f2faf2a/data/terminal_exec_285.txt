@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 21515,
+  "runtime_ms": 54,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "grep: retry.py: No such file or directory\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "__init__.py                      49\nanthropic.py                    102\nantigravity.py                  740\ncapabilities.py                  85\nendpoints.py                    177\nkey_check.py                    367\nkey_pool.py                     101\nlitellm.py                     3678\nmock.py                         199\nmodel_catalog.py                291\nprovider.py                     225\nstream_events.py                132\n=== retry.py ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 33890,
+  "runtime_ms": 69,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== global_db ===\n--- global_db/__init__.py (      34)\n--- global_db/cli.py (     154)\n34:def _run(coro: Any) -> Any:\n45:def _dump(obj: Any) -> None:\n49:def cmd_tables(args: argparse.Namespace) -> None:\n53:def cmd_query(args: argparse.Namespace) -> None:\n57:def cmd_sql(args: argparse.Namespace) -> None:\n61:def cmd_upsert(args: argparse.Namespace) -> None:\n70:def _read_rows(path: str) -> list[dict[str, Any]]:\n81:def cmd_import(args: argparse.Namespace) -> None:\n92:def cmd_export(args: argparse.Namespace) -> None:\n115:def main(argv: list[str] | None = None) -> None:\n--- global_db/client.py (     154)\n28:class NotSignedInError(Exception):\n32:class GlobalDbError(Exception):\n40:def _cloud_config() -> tuple[str, str]:\n49:def _extract_error(resp: httpx.Response) -> str:\n63:async def request(\n95:async def sql(sql_text: str, *, row_cap: int | None = None) -> Any:\n102:async def query(sql_text: str, *, row_cap: int | None = None) -> Any:\n109:async def upsert(\n127:async def import_rows(table: str, rows: list[dict[str, Any]], *, source_colony: str | None = None) -> Any:\n134:async def list_tables() -> Any:\n138:async def list_changes(since: str | None = None) -> Any:\n145:async def list_rows(table: str, *, params: dict[str, Any] | None = None) -> Any:\n--- global_db/count_cache.py (     154)\n37:class CountSnapshot:\n45:class TableCountCache:\n109:async def _fetch_global_counts() -> list[tuple[str, int]]:\n131:def note_global_used() -> None:\n137:def global_was_used() -> bool:\n141:def record_global_tables(tables: list[dict]) -> None:\n--- global_db/grid_query.py (     217)\n50:class SqlBuildError(ValueError):\n54:def quote_ident(name: str, allowed: set[str] | None = None) -> str:\n68:def sql_literal(value: Any) -> str:\n86:def _like_escape(value: Any) -> str:\n92:def _as_text(ident: str) -> str:\n97:def _condition(f: dict[str, Any], allowed: set[str]) -> str:\n120:def build_filter_clause(filters: Iterable[dict[str, Any]] | None, allowed: set[str]) -> str:\n128:def build_search_clause(search: Any, allowed: set[str]) -> str:\n141:def _combine_where(*clauses: str) -> str:\n148:def build_select(\n172:def build_count(\n187:def build_group_counts(\n=== pipeline ===\n--- pipeline/__init__.py (      32)\n--- pipeline/registry.py (     104)\n33:def register(name: str):\n50:def get_registered_stages() -> dict[str, type[PipelineStage]]:\n55:def build_stage(spec: dict[str, Any]) -> PipelineStage:\n77:def build_pipeline_from_config(\n91:def _ensure_builtins_registered() -> None:\n--- pipeline/runner.py (     115)\n17:class PipelineRunner:\n--- pipeline/stage.py (      77)\n10:class PipelineRejectedError(Exception):\n20:class PipelineContext:\n31:class PipelineResult:\n39:class PipelineStage(ABC):\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

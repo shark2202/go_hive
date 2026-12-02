@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 1,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 82375,
+  "runtime_ms": 14,
+  "semantic_message": "Command failed with exit code 1",
+  "semantic_status": "error",
+  "shell_kind": "bash",
+  "stderr": "wc: runtime/*.py: open: No such file or directory\ncat: runtime/*.py: No such file or directory\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== runtime 目录实况 ===\ntotal 0\ndrwxr-xr-x@  3 mac  staff    96 Nov 13 11:38 .\ndrwxr-xr-x@ 34 mac  staff  1088 Nov 22 08:17 ..\ndrwxr-xr-x@  3 mac  staff    96 Nov 13 11:38 tests\n\n=== runtime 内容 ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 42965,
+  "runtime_ms": 108,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== allowlist routes ===\ninternal/server/queen_phase_state_test.go:180:// Parity-exempt: Go allowlist wiring. The queen tool-library PATCH route only\ninternal/server/routes_colony_tools_test.go:124:\t\tt.Fatalf(\"metadata should not carry the allowlist: %v\", metadata)\ninternal/server/routes_colony_tools_test.go:150:\tallowlist []string\ninternal/server/routes_colony_tools_test.go:163:\tf.allowlist = enabled\ninternal/server/routes_colony_tools_test.go:183:\tif len(runtime.allowlist) != 1 || runtime.allowlist[0] != \"read_file\" || runtime.calls != 1 {\ninternal/server/routes_colony_tools_test.go:184:\t\tt.Fatalf(\"runtime allowlist = %v calls %d\", runtime.allowlist, runtime.calls)\ninternal/server/routes_colony_tools_test.go:216:\t\t\tif colony[\"queen_name\"] != \"queen_technology\" || colony[\"has_allowlist\"] != false {\ninternal/server/routes_colony_tools_test.go:226:// Parity: framework/server/tests/test_colony_tools.py::test_queen_allowlist_inherits_into_new_colony\ninternal/server/routes_colony_tools_test.go:280:// Parity-exempt: 上游把该语义放在 ColonyRuntime._apply_tool_allowlist 单测；\ninternal/server/routes_colony_tools_test.go:311:\t\t\tt.Fatalf(\"empty allowlist enabled a tool: %v\", tool)\ninternal/server/routes_colony_tools_test.go:316:// Parity-exempt: 上游 tools-index 未覆盖空 allowlist / 无 metadata 目录的分支。\ninternal/server/routes_colony_tools_test.go:332:\tif entry[\"name\"] != \"explicit_none\" || entry[\"has_allowlist\"] != true || entry[\"enabled_count\"] != float64(0) {\ninternal/server/routes_colony_tools.go:407:\t\t\tallowlist := loadColonyToolsConfig(deps.Home, name)\ninternal/server/routes_colony_tools.go:409:\t\t\tif allowlist != nil {\ninternal/server/routes_colony_tools.go:410:\t\t\t\tenabledCount = len(allowlist)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

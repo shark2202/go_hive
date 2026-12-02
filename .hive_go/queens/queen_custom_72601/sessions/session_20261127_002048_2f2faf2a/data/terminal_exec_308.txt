@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23206,
+  "runtime_ms": 180,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "### orchestrator\n__init__.py                              39\ncheckpoint_config.py                     81\ncontext.py                              350\nconversation_judge.py                   201\nedge.py                                 564\nfiles.py                                 23\ngoal.py                                 189\nnode_worker.py                          812\nnode.py                                 675\norchestrator.py                        1740\nprompting.py                            473\nsafe_eval.py                            361\nvalidator.py                            243\n### agents\n__init__.py                                        13\ndiscovery.py                                      297\nqueen/__init__.py                                  15\nqueen/agent.py                                     38\nqueen/config.py                                    51\nqueen/memory_log.py                               207\nqueen/nodes/__init__.py                           793\nqueen/queen_memory_v2.py                          235\nqueen/queen_profiles.py                           923\nqueen/queen_tools_config.py                       314\nqueen/queen_tools_defaults.py                     703\nqueen/recall_selector.py                          273\nqueen/reflection_agent.py                        1035\nqueen/soul_probes.py                              114\nqueen/soul_reflection.py                          683\nqueen/soul.py                                     326\nqueen/timeline.py                                 431\nqueen/tools_ga_migration.py                       178\nqueen/worker_definition.py                        364\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,23 @@
+{
+  "fields": [
+    "owner",
+    "status"
+  ],
+  "message": "Task #1 updated. Fields changed: owner, status.",
+  "session_id": "session_20261128_102833_e86bdee0",
+  "success": true,
+  "task": {
+    "active_form": "探测网络与信息源可用性",
+    "blocked_by": [],
+    "blocks": [],
+    "created_at": 1795832987.897814,
+    "description": "实测 curl 能否取到 Hacker News、arXiv、GitHub trending、国内源等 AI Agent 相关 RSS/接口",
+    "id": 1,
+    "metadata": {},
+    "owner": "queen",
+    "status": "in_progress",
+    "subject": "探测网络与信息源可用性",
+    "updated_at": 1795832992.88146
+  },
+  "task_id": 1
+}

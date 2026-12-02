@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84876,
+  "runtime_ms": 26,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "total 176\ndrwxr-xr-x@ 11 mac  staff    352 Nov 26 07:57 .\ndrwxr-xr-x@ 59 mac  staff   1888 Nov 25 20:29 ..\n-rw-r--r--@  1 mac  staff   1779 Nov 22 20:48 doc.go\n-rw-r--r--@  1 mac  staff   3264 Nov 22 20:48 generated_test.go\n-rw-r--r--@  1 mac  staff   6607 Nov 23 00:17 imports_test.go\n-rw-r--r--@  1 mac  staff   6814 Nov 22 20:48 lane_prefix_test.go\n-rw-r--r--@  1 mac  staff   2936 Nov 22 22:38 lane_prefix_waiver.json\n-rw-r--r--@  1 mac  staff   6507 Nov 22 20:48 package_doc_test.go\n-rw-r--r--@  1 mac  staff    708 Nov 22 20:48 package_doc_waiver.json\n-rw-r--r--@  1 mac  staff  14110 Nov 22 20:48 size_test.go\n-rw-r--r--@  1 mac  staff  30038 Nov 26 07:57 staticcheck_baseline.json\n=== production files ===\n      29 internal/quality/doc.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

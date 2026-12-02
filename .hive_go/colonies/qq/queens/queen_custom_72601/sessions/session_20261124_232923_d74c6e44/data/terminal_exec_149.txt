@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 26375,
+  "runtime_ms": 5,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 04-colony-runtime.md 中 overseer 定义 ===\n10:> `core/framework/tools/queen_lifecycle_tools.py`（4,000 行）\n17:> Each worker is an exact copy of the queen's AgentLoop — same tools, same prompt, same LLM.\n18:> Workers run independently and report results back to the queen via the event bus.\n40:| **Persistent** | 启动后常驻，通过 `inject(message)` 把消息注入已运行的循环。用于长期面向用户的 Overseer。 |\n44:`agents/queen/worker_definition.py` 中的 worker profile：\n68:- 通过 `escalate` 向 Queen 升级，而不是直接找用户。\n70:这些限制是刻意的：Worker 是「窄而可靠的工作单元」，不是「小号 Queen」。\n74:定义在 `tools/queen_lifecycle_tools.py:1379`。\n82:1. **立即返回**。Worker 在后台运行，Queen 可以继续和用户对话或继续派活。\n84:3. **报告作为新回合回到 Queen**：Worker 结束时发 `SUBAGENT_REPORT`，Queen 收到 `[WORKER_REPORT]` 消息（状态、摘要、可选结构化 payload）。\n90:实现细节：`_compute_hard_timeout()`（`queen_lifecycle_tools.py:1368`）与 `watch_batch_timeouts()`（`colony_runtime.py:2627`）。\n99:Queen: tracker_sql(DDL)                # 建表\n100:Queen: tracker_register_writable(...)  # 声明 Worker 可写列\n102:Queen: tracker_query(SQL)              # 只读验收\n108:- Binding 通过 Queen 的工具上下文、Worker 的任务输入传播，确保双方打开同一个库。\n110:- Worker 只能写 Queen 声明的列；其余列受保护。\n111:- Queen 的查询是只读 SQL。\n116:- WAL 模式支持一写多读，契合「Worker 写、Queen 读」的模式。\n121:## 5. Task Plan：Queen 的持久脊椎\n132:| 粒度 | Queen 的执行步骤 | 业务数据行 |\n133:| 写入者 | Queen | Worker（+ Queen） |\n169:`TriggerDefinition` 记录触发器元数据；`compute_missed()` 在 Colony 重新加载时计算「离线期间错过了多少次」，并把错过的 tick 报告给 Queen。\n171:`set_trigger` 工具（`queen_lifecycle_tools.py:3732`）由 Queen 调用，写入 `triggers.json`。\n179:| `SUBAGENT_REPORT` | Queen（作为新回合） |\n196:- `active_workers_reminder`：告诉 Queen 哪些 Worker 在跑，避免重复派活。\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

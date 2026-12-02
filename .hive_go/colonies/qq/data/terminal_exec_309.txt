@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 46910,
+  "runtime_ms": 11,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "37:func (r *Runner) loadPreloadedColonySession(\n119:func resolvePreloadedColonySession(home hivehome.Home, colonyID, queenScope string) (sessionID, sessionDir string, resumed bool) {\n145:func preloadedColonySessionID(home hivehome.Home, colonyID string) string {\n157:func persistPreloadedColonySessionID(home hivehome.Home, colonyID, queenScope, sessionID string) {\n179:func (r *Runner) attachPreloadedChatRuntime(record *hiveserver.Session, manager *hiveserver.SessionManager, home hivehome.Home, model, sessionDir string) {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

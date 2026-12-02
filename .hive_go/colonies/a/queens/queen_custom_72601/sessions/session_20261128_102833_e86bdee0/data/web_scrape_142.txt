@@ -1,0 +1,150 @@
+{
+  "description": "",
+  "final_url": "https://simonwillison.net/",
+  "headings": [
+    {
+      "level": 1,
+      "text": "Simon Willison’s Weblog"
+    },
+    {
+      "level": 2,
+      "text": "Entries Links Quotes Notes Guides Elsewhere"
+    },
+    {
+      "level": 3,
+      "text": "Friday, 27th November 2026"
+    },
+    {
+      "level": 3,
+      "text": "Thursday, 26th November 2026"
+    },
+    {
+      "level": 3,
+      "text": "Wednesday, 25th November 2026"
+    },
+    {
+      "level": 3,
+      "text": "Tuesday, 24th November 2026"
+    },
+    {
+      "level": 3,
+      "text": "Three LLM inflection points in twelve months"
+    },
+    {
+      "level": 3,
+      "text": "Monday, 23rd November 2026"
+    },
+    {
+      "level": 3,
+      "text": "Ladybird’s first alpha release"
+    },
+    {
+      "level": 3,
+      "text": "Sunday, 22nd November 2026"
+    },
+    {
+      "level": 3,
+      "text": "Saturday, 21st November 2026"
+    },
+    {
+      "level": 3,
+      "text": "Friday, 20th November 2026"
+    },
+    {
+      "level": 3,
+      "text": "Thursday, 19th November 2026"
+    },
+    {
+      "level": 3,
+      "text": "Wednesday, 18th November 2026"
+    },
+    {
+      "level": 3,
+      "text": "Tuesday, 17th November 2026"
+    },
+    {
+      "level": 3,
+      "text": "Running the full server-side Datasette Python app in the browser with service workers and Pyodide"
+    },
+    {
+      "level": 3,
+      "text": "Monday, 16th November 2026"
+    },
+    {
+      "level": 2,
+      "text": "Highlights"
+    },
+    {
+      "level": 3,
+      "text": "Monthly briefing"
+    }
+  ],
+  "links": [
+    {
+      "href": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+      "text": "Three LLM inflection points in twelve months"
+    },
+    {
+      "href": "https://ai.engineer/code/2026",
+      "text": "AI Engineer Code Summit"
+    },
+    {
+      "href": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+      "text": "1,344 words"
+    },
+    {
+      "href": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+      "text": "11:02 pm"
+    },
+    {
+      "href": "https://simonwillison.net/tags/game-design/",
+      "text": "game-design"
+    },
+    {
+      "href": "https://simonwillison.net/tags/my-talks/",
+      "text": "my-talks"
+    },
+    {
+      "href": "https://simonwillison.net/tags/ai/",
+      "text": "ai"
+    },
+    {
+      "href": "https://simonwillison.net/tags/generative-ai/",
+      "text": "generative-ai"
+    },
+    {
+      "href": "https://simonwillison.net/tags/llms/",
+      "text": "llms"
+    },
+    {
+      "href": "https://simonwillison.net/tags/annotated-talks/",
+      "text": "annotated-talks"
+    },
+    {
+      "href": "https://simonwillison.net/tags/coding-agents/",
+      "text": "coding-agents"
+    },
+    {
+      "href": "https://simonwillison.net/tags/claude-code/",
+      "text": "claude-code"
+    },
+    {
+      "href": "https://simonwillison.net/tags/codex/",
+      "text": "codex"
+    },
+    {
+      "href": "https://simonwillison.net/tags/claude-mythos-fable/",
+      "text": "claude-mythos-fable"
+    }
+  ],
+  "page_type": "page",
+  "saved_to": "/Users/mac/hive/go_hive/.hive_go/tool-artifacts/web_scrape_1795840217188_simonwillison.net.txt",
+  "structured_data": {
+    "open_graph": {
+      "site_name": "Simon Willison’s Weblog"
+    }
+  },
+  "title": "Simon Willison’s Weblog",
+  "total_length": 1108,
+  "url": "https://simonwillison.net/"
+}

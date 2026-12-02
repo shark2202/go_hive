@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 96668,
+  "runtime_ms": 15,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "-rw-r--r--@   1 mac  wheel  140167 Nov 26 09:17 py__agent_loop.json\n-rw-r--r--@   1 mac  wheel   38634 Nov 26 09:17 py__agents.json\n-rw-r--r--@   1 mac  wheel   53529 Nov 26 09:17 py__credentials.json\n-rw-r--r--@   1 mac  wheel     767 Nov 26 09:17 py__debugger.json\n-rw-r--r--@   1 mac  wheel    9058 Nov 26 09:17 py__global_db.json\n-rw-r--r--@   1 mac  wheel   54868 Nov 26 09:17 py__host.json\n-rw-r--r--@   1 mac  wheel   27592 Nov 26 09:17 py__llm.json\n-rw-r--r--@   1 mac  wheel   25549 Nov 26 09:17 py__loader.json\n-rw-r--r--@   1 mac  wheel   11701 Nov 26 09:17 py__maintenance.json\n-rw-r--r--@   1 mac  wheel    1879 Nov 26 09:17 py__observability.json\n-rw-r--r--@   1 mac  wheel    9170 Nov 26 09:17 py__orchestrator.json\n-rw-r--r--@   1 mac  wheel    8274 Nov 26 09:17 py__pipeline.json\n-rw-r--r--@   1 mac  wheel     523 Nov 26 09:17 py__runtime.json\n-rw-r--r--@   1 mac  wheel    4038 Nov 26 09:17 py__schemas.json\n-rw-r--r--@   1 mac  wheel   17457 Nov 26 09:17 py__sentinel.json\n-rw-r--r--@   1 mac  wheel  238453 Nov 26 09:17 py__server.json\n-rw-r--r--@   1 mac  wheel   12317 Nov 26 09:17 py__skills.json\n-rw-r--r--@   1 mac  wheel    4420 Nov 26 09:17 py__storage.json\n-rw-r--r--@   1 mac  wheel   39416 Nov 26 09:17 py__tasks.json\n-rw-r--r--@   1 mac  wheel    4834 Nov 26 09:17 py__testing.json\n-rw-r--r--@   1 mac  wheel   29602 Nov 26 09:17 py__tools.json\n-rw-r--r--@   1 mac  wheel    7718 Nov 26 09:17 py__tracker.json\n-rw-r--r--@   1 mac  wheel     955 Nov 26 09:17 py__trackerdb.json\n-rw-r--r--@   1 mac  wheel    1301 Nov 26 09:17 py__utils.json\n---\n   27592 /tmp/parity_scratch/bundles/py__llm.json\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

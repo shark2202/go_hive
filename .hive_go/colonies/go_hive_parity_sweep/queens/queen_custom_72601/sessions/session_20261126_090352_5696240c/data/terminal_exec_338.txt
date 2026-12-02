@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 89793,
+  "runtime_ms": 39,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python 顶层 __version__ ===\n\"\"\"Hive's primitives, for projects built on Hive.\n\n    from hive import AgentLoop, AgentContext, AgentSpec, LiteLLMProvider, Tool, ToolResult\n\n    loop = AgentLoop(tool_executor=run_tool, on_report=keep)\n    result = await loop.execute(AgentContext(runtime=None, agent_id=\"a1\", agent_spec=spec, llm=llm))\n\nEach name is imported when first used, so ``import hive`` is cheap and a project pays only for\nthe parts it touches. ``SSEResponse`` needs the ``server`` extra (aiohttp), so ``from hive import *``\nleaves it out; colonies and Hive's own tools need the ``tools`` extra. Everything else in Hive stays importable under ``framework``.\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom importlib import import_module\nfrom importlib.metadata import PackageNotFoundError, version\nfrom typing import TYPE_CHECKING, Any\n\nif TYPE_CHECKING:\n    from framework.agent_loop.agent_loop import AgentLoop\n--- 或 core/__init__.py ---\ncore/hive/__init__.py:58:    __version__ = version(\"aden-hive\")\ncore/hive/__init__.py:60:    __version__ = \"0+unknown\"\ncore/hive/__init__.py:124:    \"__version__\",\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

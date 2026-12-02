@@ -1,0 +1,13 @@
+capabilities [pyright]
+  textDocumentSync: incremental
+  definition: yes
+  typeDefinition: yes
+  implementation: no
+  references: yes
+  hover: yes
+  documentSymbol: yes
+  workspaceSymbol: yes
+  diagnosticPull: no
+  rename: yes
+  codeAction: yes
+  fileTypes: .py, .pyi

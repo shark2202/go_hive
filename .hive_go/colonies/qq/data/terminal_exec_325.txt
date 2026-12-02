@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 47595,
+  "runtime_ms": 585,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "# github.com/shark2202/go_hive/go-hive/internal/cli [github.com/shark2202/go_hive/go-hive/internal/cli.test]\ninternal/cli/tool_surface_queen_mail_test.go:4:2: \"os\" imported and not used\ninternal/cli/tool_surface_queen_mail_test.go:36:7: undefined: probeHas\ninternal/cli/tool_surface_queen_mail_test.go:46:6: undefined: probeHas\nFAIL\tgithub.com/shark2202/go_hive/go-hive/internal/cli [build failed]\nFAIL\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

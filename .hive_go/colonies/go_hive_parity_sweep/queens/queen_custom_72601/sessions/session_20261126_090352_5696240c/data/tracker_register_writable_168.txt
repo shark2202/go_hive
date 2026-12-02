@@ -1,0 +1,26 @@
+{
+  "key_columns": [
+    "unit_id"
+  ],
+  "message": "Registered 'analysis_units' for worker writes (mode=upsert, key_columns=['unit_id']).",
+  "mode": "upsert",
+  "success": true,
+  "table": "analysis_units",
+  "write_columns": [
+    "side",
+    "pkg",
+    "rel",
+    "files",
+    "lines",
+    "status",
+    "verdict",
+    "confidence",
+    "evidence_strength",
+    "counterpart",
+    "functional",
+    "semantic",
+    "evidence",
+    "notes",
+    "updated_at"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 41275,
+  "runtime_ms": 11,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "     1\t// it builds a live queen session with a real provider, tool box, agent loop and\n     2\t// on-disk transcript. The session is registered before the initial prompt is\n     3\t// delivered so a slow first turn never blocks the create response.\n     4\t//\n     5\t// Parity: framework/server/session_manager.py::SessionManager.create_session\n     6\tfunc (r *Runner) createChatSession(\n     7\t\tparams hiveserver.CreateSessionParams,\n     8\t\tmanager *hiveserver.SessionManager,\n     9\t\tliveMu *sync.Mutex,\n    10\t\tlive *[]*hiveserver.Session,\n    11\t\thome hivehome.Home,\n    12\t\tdefaultModel string,\n    13\t) (*hiveserver.Session, error) {\n    14\t\treturn r.createSessionWithRuntime(params, manager, liveMu, live, home, defaultModel, nil, \"\")\n    15\t}\n    16\t\n    17\t// createSessionWithRuntime is createChatSession with an optional colony\n    18\t// runtime already built by the caller. The colony fork path builds and arms the\n    19\t// runtime before the session exists (so a start failure is a clean 503 with no\n    20\t// half-created session), then hands it here to avoid building it twice.\n    21\tfunc (r *Runner) createSessionWithRuntime(\n    22\t\tparams hiveserver.CreateSessionParams,\n    23\t\tmanager *hiveserver.SessionManager,\n    24\t\tliveMu *sync.Mutex,\n    25\t\tlive *[]*hiveserver.Session,\n    26\t\thome hivehome.Home,\n    27\t\tdefaultModel string,\n    28\t\tprebuilt *colonyhost.Host,\n    29\t\tprebuiltPath string,\n    30\t) (*hiveserver.Session, error) {\n    31\t\t// Resolve the id, queen scope and any resume target together: a resume is\n    32\t\t// only valid inside the queen it would write under, and the id it adopts\n    33\t\t// is the one /events and /chat already address.\n    34\t\tidentity, err := planChatSession(params, home)\n    35\t\tif err != nil {\n    36\t\t\treturn nil, err\n    37\t\t}\n    38\t\tsessionID := identity.SessionID\n    39\t\tqueenScope, requestedModel := r.resolveCreateIdentity(params, identity, home, defaultModel)\n    40\t\thiveserver.ReportBootStage(\"Preparing queen session\", sessionID)\n    41\t\n    42\t\trecord := hiveserver.NewSession(sessionID, eventbus.NewEventBus())\n    43\t\trecord.LoadedAt = float64(time.Now().UnixNano()) / 1e9\n    44\t\tif params.ColonyID != nil {\n    45\t\t\trecord.ColonyID = *params.ColonyID\n    46\t\t}\n    47\t\tif queenScope != \"default\" {\n    48\t\t\trecord.QueenName = queenScope\n    49\t\t}\n    50\t\t// The persisted session a resume reopened; empty for a fresh create.\n    51\t\trecord.QueenResumeFrom = identity.ResumeFrom\n    52\t\t// The session's on-disk root: the phase state stamps meta.json here and\n    53\t\t// the colony lifecycle (spawn lock, agent path) writes the same file.\n    54\t\t// Without it those writes silently degraded to an in-memory flag.\n    55\t\tsessionDir := chatSessionDir(home, queenScope, sessionID)\n    56\t\tif identity.ResumedDir != \"\" {\n    57\t\t\tsessionDir = identity.ResumedDir\n    58\t\t}\n    59\t\trecord.QueenDir = sessionDir\n    60\t\t// Phase cascade (initial_phase > meta.json[\"phase\"] > bindings >\n    61\t\t// independent) is resolved and stamped before any runtime is built, so a\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

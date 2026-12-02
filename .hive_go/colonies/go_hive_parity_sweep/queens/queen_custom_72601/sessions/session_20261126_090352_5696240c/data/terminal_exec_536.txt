@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 10699,
+  "runtime_ms": 90,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "cloudflare   internal/tools/integrations/cloudflare_install.go internal/tools/integrations/cloudflare/analytics.go internal/tools/integrations/pdf/doc.go \ngithub       internal/tools/credentials_tool.go internal/tools/schema_test.go internal/tools/credentials_tool_test.go \nsimilarweb   internal/tools/integrations/webintel_install.go internal/tools/integrations/webintel/similarweb.go internal/tools/integrations/webintel/doc.go \ntelegram     internal/tools/integrations/shapes_telegram.go internal/tools/integrations/module_configs.go internal/cli/tool_surface_flat_test.go \nslack        internal/cli/cred_test.go internal/cli/tool_surface_flat_test.go internal/tools/integrationkit/rest.go \nstripe       internal/cli/cred_test.go internal/tools/integrationkit/rest_pagination_test.go internal/cli/tool_surface_flat_test.go \nasana        internal/tools/integrations/p3_installs.go internal/tools/integrations/collab/doc.go internal/tools/integrations/collab/confluence.go \nairtable     internal/tools/credentials_tool_test.go internal/tools/integrationkit/rest.go internal/cli/session_tools_credentials_test.go \n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

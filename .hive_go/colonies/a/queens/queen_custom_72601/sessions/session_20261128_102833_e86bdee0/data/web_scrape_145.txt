@@ -1,0 +1,309 @@
+{
+  "description": "Content tagged with AI.",
+  "final_url": "https://www.ifanr.com/tags/ai",
+  "headings": [
+    {
+      "level": 1,
+      "text": "AI"
+    },
+    {
+      "level": 3,
+      "text": "Claude Code 灵魂人物，开始反思 Vibe Coding 的未来了"
+    },
+    {
+      "level": 3,
+      "text": "ChatGPT即将到来的大更新，为何让老用户集体破防"
+    },
+    {
+      "level": 3,
+      "text": "实测小豆：主动办事的背后，AI 正在走向每一个人"
+    },
+    {
+      "level": 3,
+      "text": "突发！黄仁勋恢复英伟达 CEO 职位，董事会全票通过"
+    },
+    {
+      "level": 3,
+      "text": "自变量发布 WALL-API-1.0，主流榜单超越 Astra，扛起具身智能「预训练」的大旗"
+    },
+    {
+      "level": 3,
+      "text": "华为OSTA星芒 O1 Pro 评测：一台真正为 AI 而生的鸿蒙手机"
+    },
+    {
+      "level": 3,
+      "text": "Claude 的黎曼猜想证明获 Lean 官方认证，马斯克直呼惊人成就"
+    },
+    {
+      "level": 3,
+      "text": "美股一夜崩盘，AI 泡沫真要破了？"
+    },
+    {
+      "level": 3,
+      "text": "刚刚，曝黎曼猜想被证明，Claude 立大功"
+    },
+    {
+      "level": 3,
+      "text": "刚拒绝黄仁勋回归，英伟达官宣全员加薪，热门接班人曝光"
+    },
+    {
+      "level": 3,
+      "text": "GPT-6.2 Astra 刚发布即遭大量差评，实测后我觉得它有点冤"
+    },
+    {
+      "level": 3,
+      "text": "苹果智能眼镜细节曝光，居然是戴在脸上的 AirPods"
+    },
+    {
+      "level": 3,
+      "text": "反转！黄仁勋考虑重返英伟达，科技大佬连夜组建「作战室」"
+    },
+    {
+      "level": 3,
+      "text": "黄仁勋自嘲是「人渣」，英伟达员工集体喊话求回归"
+    },
+    {
+      "level": 3,
+      "text": "刚刚，Gemini 4 新模型叒来了，终于人人可用"
+    },
+    {
+      "level": 3,
+      "text": "刚刚，豆包工作官宣接入 Kimi、DeepSeek，AI 模型自由来了"
+    },
+    {
+      "level": 3,
+      "text": "今天起，Gemini 4 Carbon 正式上线，但不是所有人都用得上"
+    },
+    {
+      "level": 3,
+      "text": "Codex 游戏掌机突然开卖，网友却在催更 GPT-6.2"
+    },
+    {
+      "level": 3,
+      "text": "刚刚，Claude Fable 5.2 登顶世界第一，一夜斩杀 Opus 5.5"
+    },
+    {
+      "level": 3,
+      "text": "谁家 AI 这么听劝？Seedream 5.5 爆改 iPhone Duo 界面，精准到像素级"
+    }
+  ],
+  "links": [
+    {
+      "href": "https://www.ifanr.com/category/aigc",
+      "text": "AIGC"
+    },
+    {
+      "href": "https://www.ifanr.com/1695671",
+      "text": "Claude Code 灵魂人物，开始反思 Vibe Coding 的未来了"
+    },
+    {
+      "href": "https://www.ifanr.com/1695671#article-comments",
+      "text": "0"
+    },
+    {
+      "href": "https://www.ifanr.com/category/aigc",
+      "text": "AIGC"
+    },
+    {
+      "href": "https://www.ifanr.com/1695589",
+      "text": "ChatGPT即将到来的大更新，为何让老用户集体破防"
+    },
+    {
+      "href": "https://www.ifanr.com/1695589#article-comments",
+      "text": "0"
+    },
+    {
+      "href": "https://www.ifanr.com/category/business",
+      "text": "公司"
+    },
+    {
+      "href": "https://www.ifanr.com/1691355",
+      "text": "实测小豆：主动办事的背后，AI 正在走向每一个人"
+    },
+    {
+      "href": "https://www.ifanr.com/1691355#article-comments",
+      "text": "0"
+    },
+    {
+      "href": "https://www.ifanr.com/category/business",
+      "text": "公司"
+    },
+    {
+      "href": "https://www.ifanr.com/1691096",
+      "text": "突发！黄仁勋恢复英伟达 CEO 职位，董事会全票通过"
+    },
+    {
+      "href": "https://www.ifanr.com/1691096#article-comments",
+      "text": "0"
+    },
+    {
+      "href": "https://www.ifanr.com/category/business",
+      "text": "公司"
+    },
+    {
+      "href": "https://www.ifanr.com/1691043",
+      "text": "自变量发布 WALL-API-1.0，主流榜单超越 Astra，扛起具身智能「预训练」的大旗"
+    },
+    {
+      "href": "https://www.ifanr.com/1691043#article-comments",
+      "text": "0"
+    },
+    {
+      "href": "https://www.ifanr.com/category/product",
+      "text": "产品"
+    },
+    {
+      "href": "https://www.ifanr.com/1690613",
+      "text": "华为OSTA星芒 O1 Pro 评测：一台真正为 AI 而生的鸿蒙手机"
+    },
+    {
+      "href": "https://www.ifanr.com/1690613#article-comments",
+      "text": "0"
+    },
+    {
+      "href": "https://www.ifanr.com/category/business",
+      "text": "公司"
+    },
+    {
+      "href": "https://www.ifanr.com/1690820",
+      "text": "Claude 的黎曼猜想证明获 Lean 官方认证，马斯克直呼惊人成就"
+    },
+    {
+      "href": "https://www.ifanr.com/1690820#article-comments",
+      "text": "0"
+    },
+    {
+      "href": "https://www.ifanr.com/category/product",
+      "text": "产品"
+    },
+    {
+      "href": "https://www.ifanr.com/1690789",
+      "text": "美股一夜崩盘，AI 泡沫真要破了？"
+    },
+    {
+      "href": "https://www.ifanr.com/1690789#article-comments",
+      "text": "0"
+    },
+    {
+      "href": "https://www.ifanr.com/category/business",
+      "text": "公司"
+    },
+    {
+      "href": "https://www.ifanr.com/1690750",
+      "text": "刚刚，曝黎曼猜想被证明，Claude 立大功"
+    },
+    {
+      "href": "https://www.ifanr.com/1690750#article-comments",
+      "text": "0"
+    },
+    {
+      "href": "https://www.ifanr.com/category/business",
+      "text": "公司"
+    },
+    {
+      "href": "https://www.ifanr.com/1690288",
+      "text": "刚拒绝黄仁勋回归，英伟达官宣全员加薪，热门接班人曝光"
+    },
+    {
+      "href": "https://www.ifanr.com/1690288#article-comments",
+      "text": "0"
+    },
+    {
+      "href": "https://www.ifanr.com/category/product",
+      "text": "产品"
+    },
+    {
+      "href": "https://www.ifanr.com/1690103",
+      "text": "GPT-6.2 Astra 刚发布即遭大量差评，实测后我觉得它有点冤"
+    },
+    {
+      "href": "https://www.ifanr.com/1690103#article-comments",
+      "text": "0"
+    },
+    {
+      "href": "https://www.ifanr.com/category/product",
+      "text": "产品"
+    },
+    {
+      "href": "https://www.ifanr.com/1689616",
+      "text": "苹果智能眼镜细节曝光，居然是戴在脸上的 AirPods"
+    },
+    {
+      "href": "https://www.ifanr.com/1689616#article-comments",
+      "text": "0"
+    },
+    {
+      "href": "https://www.ifanr.com/category/business",
+      "text": "公司"
+    },
+    {
+      "href": "https://www.ifanr.com/1689549",
+      "text": "反转！黄仁勋考虑重返英伟达，科技大佬连夜组建「作战室」"
+    },
+    {
+      "href": "https://www.ifanr.com/1689549#article-comments",
+      "text": "0"
+    },
+    {
+      "href": "https://www.ifanr.com/category/product",
+      "text": "产品"
+    },
+    {
+      "href": "https://www.ifanr.com/1689360",
+      "text": "黄仁勋自嘲是「人渣」，英伟达员工集体喊话求回归"
+    },
+    {
+      "href": "https://www.ifanr.com/1689360#article-comments",
+      "text": "0"
+    },
+    {
+      "href": "https://www.ifanr.com/category/product",
+      "text": "产品"
+    },
+    {
+      "href": "https://www.ifanr.com/1689267",
+      "text": "刚刚，Gemini 4 新模型叒来了，终于人人可用"
+    },
+    {
+      "href": "https://www.ifanr.com/1689267#article-comments",
+      "text": "0"
+    },
+    {
+      "href": "https://www.ifanr.com/category/product",
+      "text": "产品"
+    },
+    {
+      "href": "https://www.ifanr.com/1689176",
+      "text": "刚刚，豆包工作官宣接入 Kimi、DeepSeek，AI 模型自由来了"
+    },
+    {
+      "href": "https://www.ifanr.com/1689176#article-comments",
+      "text": "0"
+    },
+    {
+      "href": "https://www.ifanr.com/category/product",
+      "text": "产品"
+    },
+    {
+      "href": "https://www.ifanr.com/1688883",
+      "text": "今天起，Gemini 4 Carbon 正式上线，但不是所有人都用得上"
+    }
+  ],
+  "page_type": "page",
+  "saved_to": "/Users/mac/hive/go_hive/.hive_go/tool-artifacts/web_scrape_1795841407018_www.ifanr.com.txt",
+  "structured_data": {
+    "open_graph": {
+      "description": "Content tagged with AI.",
+      "image": "https://images.ifanr.cn/wp-content/themes/ifanr-5.0-pc/static/images/ifanr/ifanr-logo.svg",
+      "image:secure_url": "https://images.ifanr.cn/wp-content/themes/ifanr-5.0-pc/static/images/ifanr/ifanr-logo.svg",
+      "locale": "zh_CN",
+      "site_name": "爱范儿",
+      "title": "AI",
+      "type": "website",
+      "url": "https://www.ifanr.com/tags/ai"
+    }
+  },
+  "title": "AI | 爱范儿",
+  "total_length": 6657,
+  "url": "https://www.ifanr.com/tags/ai"
+}

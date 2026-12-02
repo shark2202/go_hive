@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 92677,
+  "runtime_ms": 4,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "\t}\n\tsession.SetTriggerNextFire(triggerID, session.NowMonotonic()+firstDelay)\n\n\tctx, cancel := context.WithCancel(context.Background())\n\ttimer := &TriggerTimer{cancel: cancel, done: make(chan struct{})}\n\tinitial := *def\n\tgo runTimerLoop(ctx, timer, session, triggerID, cronExpr, interval, hasIntervalValue, initial)\n\tsession.SetActiveTimer(triggerID, timer)\n\treturn nil\n}\n\nfunc runTimerLoop(\n\tctx context.Context,\n\ttimer *TriggerTimer,\n\tsession *Session,\n\ttriggerID, cronExpr string,\n\tinterval float64,\n\thasInterval bool,\n\tdef triggers.TriggerDefinition,\n) {\n\tdefer close(timer.done)\n\n\tcursor := time.Now().UTC()\n\tfor {\n\t\tvar sleepFor time.Duration\n\t\tif cronExpr != \"\" {\n\t\t\tnext, ok := triggers.NextCronMatch(cronExpr, cursor)\n\t\t\tif !ok {\n\t\t\t\tlog.Printf(\"Timer trigger '%s' has no next cron match for %q\", triggerID, cronExpr)\n\t\t\t\tsleepFor = time.Minute\n\t\t\t} else {\n\t\t\t\tcursor = next\n\t\t\t\tsleepFor = time.Duration(math.Max(0, next.Sub(time.Now().UTC()).Seconds()) * float64(time.Second))\n\t\t\t}\n\t\t} else {\n\t\t\tseconds := 60.0\n\t\t\tif hasInterval && interval != 0 {\n\t\t\t\tseconds = interval * 60\n\t\t\t}\n\t\t\tsleepFor = time.Duration(seconds * float64(time.Second))\n\t\t}\n\n\t\tselect {\n\t\tcase <-ctx.Done():\n\t\t\treturn\n\t\tcase <-time.After(sleepFor):\n\t\t}\n\n\t\tif cronExpr != \"\" {\n\t\t\tnow := time.Now().UTC()\n\t\t\tnextDelay := 60.0\n\t\t\tif peek, ok := triggers.NextCronMatch(cronExpr, now); ok {\n\t\t\t\tnextDelay = math.Max(0, peek.Sub(now).Seconds())\n\t\t\t}\n\t\t\tsession.SetTriggerNextFire(triggerID, session.NowMonotonic()+nextDelay)\n\t\t} else if hasInterval && interval != 0 {\n\t\t\tsession.SetTriggerNextFire(triggerID, session.NowMonotonic()+interval*60)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 28835,
+  "runtime_ms": 10,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/workers/worker_163\n报销\n住房补贴\n曲尺\n4g\n6.29 软件工厂3份软著材料\na-game\nai-2080ti22g\nai-native\nai-native-engineering-achievement\nApplications\n---\n元原则.md\n00-product-goals.md\n01-project-overview.md\n02-architecture.md\n03-agent-loop.md\n04-colony-runtime.md\n05-tools-and-integrations.md\n06-server-and-frontend.md\n07-memory-and-skills.md\n08-storage-and-data.md\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

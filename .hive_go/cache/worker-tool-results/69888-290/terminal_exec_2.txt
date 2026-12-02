@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": false,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84758,
+  "runtime_ms": 11,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "direct",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "## internal/attachments (Go 侧: 1 生产文件 / 159 行, 1 测试文件)\nimporter 数: 3\nimporter 示例: internal/server, internal/tools/integrations\n\n### 本包内 // Parity: 注解指向的 Python 包 (1 个)\n  tools/src/aden_tools/utils/attachments.py\n\n### Go 公开声明: 共 11 个, 前 40\n  baseName:125, bytesContainsNUL:145, DisambiguateFilename:111, invalidCharsRe:15, LooksLikeText:69, MaxBasenameLen:19, pathExists:154, SanitizeBasename:77, splitExt:132, TextExtToMIME:21, whitespaceRe:17",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

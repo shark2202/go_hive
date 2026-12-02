@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 37899,
+  "runtime_ms": 33,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== loader.go 540-600 ===\n\t\tif queenScope != \"\" && queenScope != \"default\" {\n\t\t\tif profile, profileErr := queen.LoadQueenProfile(home.QueensDir(), queenScope); profileErr == nil {\n\t\t\t\tphaseState.SetQueenIdentity(queenScope, profile)\n\t\t\t}\n\t\t}\n\t}\n\t// _start_queen also records the bound queen (and the create time on a new\n\t// root) in meta.json, which resume resolution and queen mail read back.\n\tr.stampSessionQueenMeta(sessionDir, queenScope)\n\t// A resume retry must reuse the runtime already holding the session\n\t// instead of building a second one on the same transcript.\n\tif existing, resumeErr := resumeLiveSession(manager, identity, params.InitialPrompt, params.InitialPhase); resumeErr != nil || existing != nil {\n\t\treturn existing, resumeErr\n\t}\n\n\tvar runtime *hiveserver.ChatRuntime\n\tprovider, providerErr := queenAwareChatProvider(home, requestedModel, queenScope)\n\tif providerErr != nil {\n\t\t// Credentials are missing for a remote model: keep the session\n\t\t// listable but leave Chat nil so POST /chat answers 503 rather than\n\t\t// faking delivery against an endpoint that would 401.\n\t\tfmt.Fprintf(r.Stdout, \"Warning: chat runtime unavailable for %s: %v\\n\", sessionID, providerErr)\n\t} else {\n\t\ttoolbox := builtin.New(\"\")\n\t\ttools := newSessionToolCatalogue(sessionDir, toolbox, home)\n\t\trecord.QueenToolRegistry = tools.Registry()\n\t\tonTurnStart := r.enableQueenTools(tools, manager, sessionID, record, home, liveMu, live, defaultModel)\n\t\t// The lazy surface, runtime deps and title/trigger wiring live in\n\t\t// loader_session_runtime.go to keep this function within the frozen\n\t\t// function-size budget.\n\t\truntime = r.attachCreatedChatRuntime(record, sessionID, sessionDir, queenScope, home, tools, provider, onTurnStart,\n\t\t\tparams.InitialPrompt != nil && strings.TrimSpace(*params.InitialPrompt) != \"\")\n\t}\n\n\t// A session bound to a colony carries that colony's live runtime, not\n\t// just its id: arm the host (overseer included) before the session is\n\t// registered. The fork path hands in a runtime it already started; a\n\t// plain create-session with colony_id bootstraps a fresh colony first and\n\t// builds its runtime here. A runtime that cannot start is a 500, so the\n\t// create route reports the failure instead of returning a session\n\t// that silently has no colony behind it.\n\tif err := r.bindSessionColony(record, home, requestedModel, params.QueenName, prebuilt, prebuiltPath); err != nil {\n\t\treturn nil, err\n\t}\n\n\t// A colony-bound session rebuilds its triggers.json runtime before it is\n\t// registered: enabled timers and webhook routes survive a restart, and the\n\t// queen executor above is already in place for the first fire.\n\tif record.WorkerPath != \"\" {\n\t\tif loaded, started := hiveserver.RestoreSessionTriggers(record); loaded > 0 {\n\t\t\tfmt.Fprintf(r.Stdout, \"Restored %d trigger(s) (%d running) for %s\\n\", loaded, started, record.ID)\n\t\t}\n\t}\n\n\tmanager.AddSession(record)\n\tliveMu.Lock()\n\t*live = append(*live, record)\n\tliveMu.Unlock()\n\n\tif err := startSessionTurns(record, runtime, params.InitialPrompt); err != nil {\n\t\treturn nil, err\n=== 8787 alive? ===\n200\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

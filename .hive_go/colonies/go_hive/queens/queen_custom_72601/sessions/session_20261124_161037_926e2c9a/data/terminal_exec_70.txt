@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 64511,
+  "runtime_ms": 5,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python providers 支持的通道 ===\n29:def _mime_raw(to: str, subject: str, html: str, from_header: str, text: str = \"\") -> str:\n46:def _from_header(from_email: str, from_name: str | None) -> str:\n50:def send_via_gmail(\n73:def send_via_sendgrid(\n108:def send_via_mailjet(\n148:def send_via_hubspot_marketing(\n183:def send_via_smtp(\n267:def send_one(\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

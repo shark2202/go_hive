@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 91590,
+  "runtime_ms": 34,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== routes_sessions.py 2810-2825 ===\n\n    # Preserve the user's filename + force the content-type-derived\n    # extension (defends against \".jpg\" sniff-tricks) + disambiguate\n    # against existing files in the attachments dir. Same helper is\n    # reused by `attach_file_tool` so user-uploads and assistant-attaches\n    # produce identical on-disk shapes.\n    from aden_tools.utils.attachments import (\n        TEXT_EXT_TO_MIME,\n        disambiguate_attachment_filename,\n        sanitize_attachment_basename,\n    )\n\n    base = sanitize_attachment_basename(original_name, force_ext=ext)\n    filename = disambiguate_attachment_filename(attachments_dir, base)\n    filepath = attachments_dir / filename\n\n\n=== 该模块定义处 ===\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

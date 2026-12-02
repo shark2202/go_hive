@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-24T17:51:23+08:00",
+  "sections": {
+    "now": [
+      {
+        "text": "In this Hive codebase, treat a feature as existing only after tracing route → API wrapper → UI entry point → test",
+        "date": "2026-11-24"
+      }
+    ]
+  }
+}

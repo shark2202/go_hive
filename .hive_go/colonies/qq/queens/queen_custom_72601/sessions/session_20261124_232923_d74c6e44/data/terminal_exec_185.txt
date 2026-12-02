@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23710,
+  "runtime_ms": 357,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== StartTriggerTimer ===\ninternal/server/trigger_runtime.go:512:func StartTriggerTimer(session *Session, triggerID string, def *triggers.TriggerDefinition) error {\n\n=== 触发时做什么：搜 fire/handler ===\n137:func EmitTriggerFired(session *Session, triggerID, triggerType string) {\n142:\tlastFiredAt := int64(nowWall * 1000)\n143:\tstat := session.BumpTriggerFire(triggerID, lastFiredAt)\n152:\t\ttaskStr = def.Task\n162:\t\t\"task\":          taskStr,\n163:\t\t\"last_fired_at\": lastFiredAt,\n164:\t\t\"fire_count\":    stat.FireCount,\n166:\tif mono, ok := session.TriggerNextFire()[triggerID]; ok {\n172:\tevent := eventbus.NewAgentEvent(eventbus.EventTriggerFired, \"queen\")\n192:\t\tif def, ok := session.LookupTrigger(tid); ok && def.Task != \"\" {\n193:\t\t\tentry[\"task\"] = def.Task\n231:\tnextFire := s.TriggerNextFire()\n232:\tfireStats := s.TriggerFireStats()\n234:\ts.publishTriggersRemoved(defs, nextFire, fireStats)\n246:func (s *Session) publishTriggersRemoved(defs []triggers.TriggerDefinition, nextFire map[string]float64, fireStats map[string]triggers.TriggerFireStat) {\n254:\t\tif monotonic, ok := nextFire[def.ID]; ok {\n260:\t\t\tconfigOut[\"fire_count\"] = stat.FireCount\n261:\t\t\tif stat.LastFiredAt != nil {\n262:\t\t\t\tconfigOut[\"last_fired_at\"] = *stat.LastFiredAt\n323:\t\t\tTask:          stringValue(entry[\"task\"]),\n330:\t\t\tdef.LastFiredAt = &last\n351:\t\t\tdef.LastFiredAt = &stamp\n386:// the [TRIGGER: type/id] header, the optional Task line, then the payload as\n392:\ttask := stringValue(event.Payload[\"task\"])\n394:\tif strings.TrimSpace(task) != \"\" {\n395:\t\ttaskLine = \"\\nTask: \" + task\n474:\t\tdef.LastFiredAt = &stamp\n482:\t\t\tEmitTriggerFired(session, tid, def.TriggerType)\n504:\t\t\"task\":           def.Task,\n541:\tsession.SetTriggerNextFire(triggerID, session.NowMonotonic()+firstDelay)\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

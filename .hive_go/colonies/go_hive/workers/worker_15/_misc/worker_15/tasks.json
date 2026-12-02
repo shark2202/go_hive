@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "审计 U08_agents_orch：Go 侧 subagents/orchestrator/queen/soul 与 Python 侧 agents + orchestrator 的语义一致性",
+    "created_at": 1795510795.414953,
+    "schema_version": 1
+  },
+  "highwatermark": 5,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "摸两侧公开面（agents/orchestrator/queen/soul）",
+      "description": "",
+      "active_form": "摸两侧公开面",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510795.414953,
+      "updated_at": 1795510795.414953
+    },
+    {
+      "id": 2,
+      "subject": "验证 safe_eval.go 是否零调用方",
+      "description": "",
+      "active_form": "验证 safe_eval.go 调用方",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510795.414953,
+      "updated_at": 1795510795.414953
+    },
+    {
+      "id": 3,
+      "subject": "判定 orchestrator 死码 vs 替代架构",
+      "description": "",
+      "active_form": "判定 orchestrator 归属",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510795.414953,
+      "updated_at": 1795510795.414953
+    },
+    {
+      "id": 4,
+      "subject": "比子代理生命周期/queen 启停/soul 归属",
+      "description": "",
+      "active_form": "比生命周期与概念归属",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510795.414953,
+      "updated_at": 1795510795.414953
+    },
+    {
+      "id": 5,
+      "subject": "落库 analysis_units + report_to_parent",
+      "description": "",
+      "active_form": "落库与报告",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510795.414953,
+      "updated_at": 1795510795.414953
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 41553,
+  "runtime_ms": 100,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== live_tools handler ===\ninternal/server/phase_tool_surface_test.go:7:// /api/sessions/{id}/live_tools answers with the phase's eager/searchable\ninternal/server/phase_tool_surface_test.go:12:// Parity: framework/server/routes_sessions.py::handle_session_live_tools\ninternal/server/phase_tool_surface_test.go:65:// /live_tools with the phase's real tool surface — no manual attach — and the\ninternal/server/phase_tool_surface_test.go:68:// Parity: tests/test_live_tools_endpoint.py::test_actual_is_eager_plus_ask_user_not_the_registry,\ninternal/server/phase_tool_surface_test.go:69:// Parity: tests/test_live_tools_endpoint.py::test_expected_surface_is_status_tagged\ninternal/server/phase_tool_surface_test.go:235:// empty, and /live_tools reports ready with no surface rather than crashing or\ninternal/server/routes_sessions.go:96:\tmux.HandleFunc(\"GET /api/sessions/{session_id}/live_tools\", func(w http.ResponseWriter, r *http.Request) {\ninternal/server/routes_session_live_tools.go:3:// Parity: framework/server/routes_sessions.py::handle_session_live_tools\ninternal/server/session.go:561:\t// once per registration so /live_tools and the phase-aware routes read the\ninternal/server/routes_session_live_tools_test.go:3:// Parity: tests/test_live_tools_endpoint.py::test_actual_is_eager_plus_ask_user_not_the_registry\n---\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

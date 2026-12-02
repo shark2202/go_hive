@@ -1,0 +1,14 @@
+{
+  "attached": [
+    {
+      "bytes": 231833,
+      "filename": "02_lifecycle.png",
+      "hive_attachment_url": "hive-attachment://data/attachments/02_lifecycle (3).png",
+      "kind": "image",
+      "mime": "image/png",
+      "path": "/Users/mac/hive/go_hive/.hive_go/queens/queen_custom_72601/sessions/session_20261127_002048_2f2faf2a/diagrams/02_lifecycle.png",
+      "resolved": "/Users/mac/hive/go_hive/.hive_go/queens/queen_custom_72601/sessions/session_20261127_002048_2f2faf2a/data/attachments/02_lifecycle (3).png"
+    }
+  ],
+  "errors": []
+}

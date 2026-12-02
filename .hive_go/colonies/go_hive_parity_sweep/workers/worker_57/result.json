@@ -1,0 +1,18 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "confidence": "medium",
+    "evidence_strength": "B",
+    "top_gap": "bundle 的 importer_count=0 / importers=[] 是误报：go list 实测 internal/cli、internal/claudecode、internal/pipeline、internal/server、internal/mcpregistry/nativecli 均 import internal/mcpregistry",
+    "unit_id": "go:internal_mcpregistry",
+    "verdict": "可接受差异（实质=合理新增 / Go 独有）"
+  },
+  "duration_seconds": 34.202838375,
+  "error": null,
+  "status": "success",
+  "summary": "审计单元 go:internal_mcpregistry（go-hive/internal/mcpregistry，22 个生产文件 / 8630 行 + 20 个测试文件），判定 可接受差异（实质为「合理新增 / Go 独有」，confidence=medium，evidence_strength=B）。关键发现：bundle 给出的 importer_count=0、importers=[] 是误报 —— 用 go list -f '{{.ImportPath}} {{join .Imports \" \"}}' ./... 实测有 5 个生产 importer（internal/cli、internal/claudecode、internal/pipeline、internal/server、internal/mcpregistry/nativecli），因此按反假阳性检查 #3/#5，本包绝不能判「可疑/应删」；它服务的是 Go 侧独有职责：MCP 服务器注册表索引与安装生命周期（registry.go:69 NewAtHome、:477 Install、:547 Remove、:569 SetMode、:824 IsIndexStale）、凭据解析（resolve.go:58 ResolveForAgent）、健康探测（health.go:44 HealthCheckAll、:63 HealthCheck）、CLI 子命令族（cli.go:976 ParseMCPArgs、:1513 Main）以及 MCP→CLI 桥（mcp2cli.go:245 RunMCP2CLI、nativecli/run.go:48 Run）。Python 侧无对应包（bundle py_refs_seen_here=[]，无 // Parity: 指向本包），语义差异均为语言惯用（error 值/Code 常量替代异常类层次 errors.go:15、nativecli/options.go:61 usageError；结构体+ToDict 替代 dict resolve.go:26；时间戳轮询替代 watchfiles registry.go:824；Transport 接口替代 asyncio transport_http.go:32 / transport_stdio.go:17），并内嵌 pyStr/truthyValue/MarshalPy 等 Python 语义复刻（values.go:267、nativecli/pyjson.go:110），进一步佐证这是 py 侧 mcp2cli 行为的 Go 重写。已写入 analysis_units（status=done）。注意：任务字符串给的三档「合理新增/可疑/应删」不在 go-py-package-parity 技能的五档枚举内，我用了技能档位「可接受差异」并在 notes 标注实质为合理新增，以免自造档位被下游校验拒绝。未复核项：未逐对阅读实现体（行号取自 bundle 符号索引的 decl 行）、Python 侧 mcp2cli 归属模块未定位、未核对其余 3 条抽样结论。",
+  "tokens_used": 83028,
+  "tool_calls_used": 7,
+  "worker_id": "worker_57"
+}

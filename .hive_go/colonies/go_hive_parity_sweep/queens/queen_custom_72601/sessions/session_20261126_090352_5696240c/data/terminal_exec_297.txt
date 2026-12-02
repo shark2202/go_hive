@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 84314,
+  "runtime_ms": 15,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python stages/ ===\n__init__.py\ncost_guard.py\ncredential_resolver.py\ninput_validation.py\nllm_provider.py\nmcp_registry.py\nrate_limit.py\nskill_registry.py\n--- 各 stage 类 ---\nmcp_registry.py:21:class McpRegistryStage(PipelineStage):\ninput_validation.py:15:class InputValidationStage(PipelineStage):\nrate_limit.py:13:class RateLimitStage(PipelineStage):\ncredential_resolver.py:20:class CredentialResolverStage(PipelineStage):\nllm_provider.py:19:class LlmProviderStage(PipelineStage):\nskill_registry.py:19:class SkillRegistryStage(PipelineStage):\ncost_guard.py:10:class CostGuardStage(PipelineStage):\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

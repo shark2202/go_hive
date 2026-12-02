@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 65886,
+  "runtime_ms": 400,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "--- N6 raw field check\n'71000000N600' 'N6' 15:38 18:09 26:31\n--- 车次查询\n{\"data\":[{\"date\":\"20261126\",\"from_station\":\"南宁\",\"station_train_code\":\"N6\",\"to_station\":\"北京西\",\"total_num\":\"13\",\"train_no\":\"71000000N600\"},{\"date\":\"20261126\",\"from_station\":\"南昌\",\"station_train_code\":\"N67\",\"to_station\":\"广州白云\",\"total_num\":\"11\",\"train_no\":\"5700000N6700\"},{\"date\":\"20261126\",\"from_station\":\"广州白云\",\"station_train_code\":\"N68\",\"to_station\":\"南昌\",\"total_num\":\"10\",\"train_no\":\"6500000N6800\"}],\"status\":true,\"errorMsg\":\"\"}\n--- 站名\nNNZ ('南宁', '1607')\nNFZ ('南宁东', '1607')\nBJP ('北京', '0357')\nBXP ('北京西', '0357')\nVNP ('北京南', '0357')\nIPP ('北京大兴', '0357')\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

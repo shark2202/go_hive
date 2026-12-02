@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 41524,
+  "runtime_ms": 6,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "/Users/mac/hive/go_hive/.hive_go/colonies/qq\ntotal 128\ndrwxr-xr-x@ 3 mac  staff     96 Nov 24 23:29 _misc\ndrwxr-xr-x@ 9 mac  staff    288 Nov 24 23:29 .\ndrwxr-xr-x@ 7 mac  staff    224 Nov 24 23:29 ..\ndrwxr-xr-x@ 5 mac  staff    160 Nov 24 23:29 conversations\n-rw-r--r--@ 1 mac  staff    424 Nov 24 23:29 metadata.json\ndrwxr-xr-x@ 3 mac  staff     96 Nov 24 23:29 queens\ndrwxr-xr-x@ 5 mac  staff    160 Nov 24 23:29 seed_conversation\ndrwxr-xr-x@ 3 mac  staff     96 Nov 24 23:29 tracker\n-rw-r--r--@ 1 mac  staff  60757 Nov 24 23:29 worker.json\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

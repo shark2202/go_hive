@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 1,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 50323,
+  "runtime_ms": 159,
+  "semantic_message": "Command failed with exit code 1",
+  "semantic_status": "error",
+  "shell_kind": "bash",
+  "stderr": "PageBudgetError: Page budget reached (8/8) in space \"ai-agent news watch\".\n\n  p1     \"AI | 爱范儿\"\n  p2     \"AI_AI最新动态_IT之家\"\n  p3     \"AI&大模型 - InfoQ\"\n  p4     \"Simon Willison’s Weblog\"\n  p5     \"AI News & Artificial Intelligence | TechCrunch\"\n  p6     \"Simon Willison’s Weblog\"\n  p7     \"AI News & Artificial Intelligence | TechCrunch\"\n  p8     \"AI | 爱范儿\" active\n\nClose: await task.page('p1').close()\nReuse: await task.page('p1').goto(url)\n    at pageBudgetError (file:////[eval1]:21559:12)\n    at file:////[eval1]:19556:23\n    at async file:////[eval1]:17798:28\n\nego's nodejs process exited with code 1.\n",
+  "stderr_truncated_bytes": 0,
+  "stdout": "",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

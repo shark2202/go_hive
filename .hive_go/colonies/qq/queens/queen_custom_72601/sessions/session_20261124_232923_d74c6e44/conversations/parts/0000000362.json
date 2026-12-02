@@ -1,0 +1,1 @@
+{"content":"","reasoning_content":"I have everything. Let me also check live state with list_triggers — a quick real read. Let me do that then answer.\n\nActually let me just call list_triggers (it's a declared tool).","role":"assistant","seq":362,"tool_calls":[{"function":{"arguments":"{}","name":"list_triggers"},"id":"call_00_lza3hyvzn74wi66m3cjzv6nw","type":"function"}]}

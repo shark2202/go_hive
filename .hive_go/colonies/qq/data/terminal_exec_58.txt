@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 43026,
+  "runtime_ms": 34,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "/actual_tools = list len 38\n    sample {'description': \"Check a playbook run by its run_id (the handle run_playbook returned). If still running, returns live progress (dispatched count, dead-lettered, phase, recent log lines). If finished,\n/connected_providers = list len 0\n/diagnostic/dropped_by_provider/airtable_pat/count = 9\n/diagnostic/dropped_by_provider/airtable_pat/sample = list len 5\n    ['airtable_create_records', 'airtable_delete_records', 'airtable_get_base_schema', 'airtable_get_record', 'airtable_list_bases']\n/diagnostic/dropped_by_provider/apify/count = 6\n/diagnostic/dropped_by_provider/apify/sample = list len 5\n    ['apify_get_dataset_items', 'apify_get_kv_store_record', 'apify_get_run', 'apify_list_actors', 'apify_list_runs']\n/diagnostic/dropped_by_provider/apollo/count = 7\n/diagnostic/dropped_by_provider/apollo/sample = list len 5\n    ['apollo_bulk_enrich_people', 'apollo_enrich_company', 'apollo_enrich_person', 'apollo_get_person_activities', 'apollo_list_email_accounts']\n/diagnostic/dropped_by_provider/asana/count = 9\n/diagnostic/dropped_by_provider/asana/sample = list len 5\n    ['asana_add_comment', 'asana_create_subtask', 'asana_create_task', 'asana_get_task', 'asana_list_projects']\n/diagnostic/dropped_by_provider/attio/count = 15\n/diagnostic/dropped_by_provider/attio/sample = list len 5\n    ['attio_list_entries_get', 'attio_list_entry_create', 'attio_list_entry_delete', 'attio_list_lists', 'attio_member_get']\n/diagnostic/dropped_by_provider/aws_secret_key/count = 8\n/diagnostic/dropped_by_provider/aws_secret_key/sample = list len 5\n    ['s3_copy_object', 's3_delete_object', 's3_generate_presigned_url', 's3_get_object', 's3_get_object_metadata']\n/diagnostic/dropped_by_provider/azure_subscription_id/count = 5\n/diagnostic/dropped_by_provider/azure_subscription_id/sample = list len 5\n    ['azure_sql_get_database', 'azure_sql_get_server', 'azure_sql_list_databases', 'azure_sql_list_firewall_rules', 'azure_sql_list_servers']\n/diagnostic/dropped_by_provider/bigquery_project/count = 2\n/diagnostic/dropped_by_provider/bigquery_project/sample = list len 2\n    ['describe_dataset', 'run_bigquery_query']\n/diagnostic/dropped_by_provider/brave_search/count = 1\n/diagnostic/dropped_by_provider/brave_search/sample = list len 1\n    ['web_search']\n/diagnostic/dropped_by_provider/brevo/count = 9\n/diagnostic/dropped_by_provider/brevo/sample = list len 5\n    ['brevo_create_contact', 'brevo_delete_contact', 'brevo_get_contact', 'brevo_get_email_stats', 'brevo_list_contacts']\n/diagnostic/dropped_by_provider/calcom/count = 9\n/diagnostic/dropped_by_provider/calcom/sample = list len 5\n    ['calcom_cancel_booking', 'calcom_create_booking', 'calcom_get_availability', 'calcom_get_booking', 'calcom_get_event_type']\n/diagnostic/dropped_by_provider/calendly_pat/count = 8\n/diagnostic/dropped_by_provider/calendly_pat/sample = list len 5\n    ['calendly_cancel_event', 'calendly_get_current_user', 'calendly_get_event_type', 'calendly_get_scheduled_event', 'calendly_list_event_types']\n/diagnostic/dropped_by_provider/cloudflare/count = 54\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

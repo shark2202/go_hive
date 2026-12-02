@@ -1,0 +1,65 @@
+{
+  "message": "Created 4 task(s): #29-#32. Mark #29 in_progress before starting it.",
+  "session_id": "session_20261127_002048_2f2faf2a",
+  "success": true,
+  "task_ids": [
+    29,
+    30,
+    31,
+    32
+  ],
+  "tasks": [
+    {
+      "active_form": "用 AST 抽取 Sentinel 通道契约",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795759457.912589,
+      "description": "Python ast 解析 sentinel 包，机器枚举通道常量、分发分支、listener 类、入站回调签名",
+      "id": 29,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "用 AST 抽取 Sentinel 通道契约",
+      "updated_at": 1795759457.912589
+    },
+    {
+      "active_form": "用 AST 抽取 Python/Go 两侧通道硬编码点",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795759457.912589,
+      "description": "全仓扫描 _VALID_CHANNELS 类集合字面量与实例化点，确认改动面",
+      "id": 30,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "扫描全仓通道硬编码点（Py+Go）",
+      "updated_at": 1795759457.912589
+    },
+    {
+      "active_form": "核飞书机器人能力与约束",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795759457.912589,
+      "description": "查开放平台文档与 SDK：出站发消息、事件订阅、长连接模式、thread 回复",
+      "id": 31,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "核飞书机器人四项能力",
+      "updated_at": 1795759457.912589
+    },
+    {
+      "active_form": "出契约对照矩阵与结论报告",
+      "blocked_by": [],
+      "blocks": [],
+      "created_at": 1795759457.912589,
+      "description": "逐项对齐 Sentinel 需求 vs 飞书能力，标出可行/不可行/需改造点",
+      "id": 32,
+      "metadata": {},
+      "owner": null,
+      "status": "pending",
+      "subject": "出契约对照矩阵并写报告",
+      "updated_at": 1795759457.912589
+    }
+  ]
+}

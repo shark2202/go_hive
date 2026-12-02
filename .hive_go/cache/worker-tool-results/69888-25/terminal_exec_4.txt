@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 91085,
+  "runtime_ms": 9,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "module github.com/shark2202/go_hive/go-hive\n\ngo 1.26.11\ninternal/channels:\nbackend.go\nbridge.py\nconfig.go\ndoc.go\nhost_test.go\nhost.go\nprocess_test.go\nprocess.go\nprotocol.go\npython_test.go\npython.go\nsubscription.go\ntestplugin_test.go\n\ninternal/queenmail:\nclaude_config_test.go\nclaude_side.go\nconfig_order_test.go\nconfig_test.go\nconfig.go\nletter.go\nmail_reply_audit_test.go\nmail_test.go\nmail.go\nmcp_stdio_test.go\nmcp_stdio.go\nqueue.go\nref.go\nstore_test.go\nstore.go\ntestdata\n\ninternal/storage:\ncheckpoint_store.go\nconcurrent_test.go\nconcurrent.go\nconversation_store.go\nconversation_test.go\nmigrate_colony_sessions.go\nmigrate_v2.go\nmigrate_v3.go\npath_traversal_test.go\npermissions_test.go\nreliability_test.go\nsession_store.go\nsession_summary_test.go\nsession_summary.go\n\ninternal/tools/integrations/cloudflare:\naccessors.go\naccounts.go\nanalytics.go\ncatalog_accounts.go\ncatalog_analytics.go\ncatalog_dns.go\ncatalog_performance.go\ncatalog_security.go\ncatalog_services.go\ncatalog_zones.go\ncatalog.go\ndigest_test.go\ndispatch.go\ndns.go\ndoc.go\nkit.go\nregister.go\nsecurity.go\nsettings.go\nwire.go\nworkers.go\nzones.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

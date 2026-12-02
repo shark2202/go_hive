@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 64712,
+  "runtime_ms": 7,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python send_one 分发 ===\ndef send_one(\n    registry: SenderRegistry,\n    sender: SenderConfig,\n    to_email: str,\n    subject: str,\n    html: str,\n    text: str = \"\",\n    *,\n    hubspot_email_id: int | None = None,\n    custom_properties: dict[str, Any] | None = None,\n    message_id: str | None = None,\n    in_reply_to: str | None = None,\n    references: str | None = None,\n) -> dict[str, Any]:\n    \"\"\"Dispatch one send to the sender's provider. Returns a normalized dict.\n\n    ``html`` and ``text`` are the two alternatives of one message; ``text`` is\n    optional but should almost always be set (the tool layer derives it), since\n    text-only clients and spam filters read it.\n    \"\"\"\n    try:\n        if sender.provider == \"smtp\":\n            return send_via_smtp(\n                sender.secret or {},\n                sender.from_email,\n                sender.from_name,\n                to_email,\n                subject,\n                html,\n                text,\n                message_id=message_id,\n                in_reply_to=in_reply_to,\n                references=references,\n            )\n\n        if sender.provider == \"google\":\n            token = registry.resolve_oauth_token(sender)\n            if not token:\n                return {\"error\": f\"Could not resolve Google token for sender '{sender.name}'\"}\n            return send_via_gmail(token, sender.from_email, sender.from_name, to_email, subject, html, text)\n\n        if sender.provider == \"sendgrid\":\n            secret = sender.secret or {}\n            if not secret.get(\"api_key\"):\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

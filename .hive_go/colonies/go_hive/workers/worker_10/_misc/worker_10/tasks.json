@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "审计 go_hive U02_server_ws（WebSocket 与事件通道）与 Python hive 的语义等价性",
+    "created_at": 1795510766.336737,
+    "schema_version": 1
+  },
+  "highwatermark": 4,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "摸两侧公开面（grep 骨架 + 事件类型枚举）",
+      "description": "",
+      "active_form": "摸两侧公开面",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510766.336737,
+      "updated_at": 1795510766.336737
+    },
+    {
+      "id": 2,
+      "subject": "逐项语义对照（帧格式/重连/背压/订阅过滤）",
+      "description": "",
+      "active_form": "对照语义差异点",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510766.336737,
+      "updated_at": 1795510766.336737
+    },
+    {
+      "id": 3,
+      "subject": "全仓确认差集 + 死码判定",
+      "description": "",
+      "active_form": "全仓确认差集",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510766.336737,
+      "updated_at": 1795510766.336737
+    },
+    {
+      "id": 4,
+      "subject": "落库 tracker_upsert + report_to_parent",
+      "description": "",
+      "active_form": "落库并上报",
+      "owner": null,
+      "status": "pending",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795510766.336737,
+      "updated_at": 1795510766.336737
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": false,
+  "error": "terminal_exec: command is required",
+  "exit_code": null,
+  "job_id": null,
+  "output_handle": null,
+  "pid": null,
+  "runtime_ms": 0,
+  "semantic_message": "terminal_exec: command is required",
+  "semantic_status": "error",
+  "shell_kind": null,
+  "stderr": "terminal_exec: command is required",
+  "stderr_truncated_bytes": 0,
+  "stdout": "",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

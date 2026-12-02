@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 96699,
+  "runtime_ms": 25,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "agentloop\nagents\narghelp\nastgrep\natomicfs\nattachments\nchannels\ncharts\nclaudecode\ncli\ncolony\ncredentials\nenvcontract\neventbus\nglobaldb\nhiveclock\nhiveconf\nhivehome\nhost\nllm\nllmjudge\nlogging\nlongmemeval\nlsp\nmaintenance\nmcpregistry\nmemory\norchestrator\npipeline\nplatform\nplaybook\npyenv\nquality\nqueen\nqueenmail\nratelimit\nrelease\nresources\nruntimehealth\nruntimelogs\nschemas\nsenders\nsentinel\nserver\nsession\nsessionreport\nskills\nsoul\nstorage\nstreamtoken\n--- tools ---\ninternal/tools/capabilities.go\ninternal/tools/category_additions.go\ninternal/tools/coerce.go\ninternal/tools/credentials_tool.go\ninternal/tools/difflib.go\ninternal/tools/execute.go\ninternal/tools/mcp_bootstrap.go\ninternal/tools/mcp_client.go\ninternal/tools/mcp_connection_manager.go\ninternal/tools/mcp_content_order.go\ninternal/tools/mcp_pagination.go\ninternal/tools/mcp_registry.go\ninternal/tools/mcp_sse.go\ninternal/tools/mcp_transport_support.go\ninternal/tools/mcp.go\ninternal/tools/pyjson.go\ninternal/tools/registry.go\ninternal/tools/schema.go\ninternal/tools/tier_defaults.go\ninternal/tools/tiers.go\ninternal/tools/tool.go\n--- mcpregistry ---\ninternal/mcpregistry/cli_render.go\ninternal/mcpregistry/cli_usage.go\ninternal/mcpregistry/cli.go\ninternal/mcpregistry/errors.go\ninternal/mcpregistry/health.go\ninternal/mcpregistry/help.go\ninternal/mcpregistry/mcp2cli.go\ninternal/mcpregistry/registry.go\ninternal/mcpregistry/resolve.go\ninternal/mcpregistry/values.go\ninternal/mcpregistry/version.go\n--- hiveconf ---\ninternal/hiveconf/hiveconf.go\ninternal/hiveconf/subscription_refresh.go\ninternal/hiveconf/subscription.go\n--- agents ---\ninternal/agents/agent_spec.go\ninternal/agents/birthtime_darwin.go\ninternal/agents/birthtime_other.go\ninternal/agents/birthtime_windows.go\ninternal/agents/discovery.go\ninternal/agents/pathname.go\ninternal/agents/validate.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

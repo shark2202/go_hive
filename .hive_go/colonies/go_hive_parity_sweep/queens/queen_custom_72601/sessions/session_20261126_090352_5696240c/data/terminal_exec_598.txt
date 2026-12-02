@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 14636,
+  "runtime_ms": 13,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 文件清单 ===\nargs.go\nast_grep.go\nbuiltin.go\ndiff.go\nedit_patch.go\nedit.go\nexec_command.go\nexec_unix.go\nexec_windows.go\nexec.go\nfile_state.go\nlsp.go\npaths.go\nread.go\nsearch.go\nterminal_exec_envelope.go\nterminal_guard.go\nterminal_jobs.go\nterminal_json.go\nterminal_output.go\nterminal_paths.go\nterminal_process_unix.go\nterminal_process_windows.go\nterminal_pty_darwin.go\nterminal_pty_linux.go\nterminal_pty_windows.go\nterminal_pty.go\nterminal_ring.go\nterminal_search.go\nterminal_semantics.go\nterminal_tool_descriptions.go\nterminal_tools.go\nwrite.go\n=== 工具名如何声明 ===\nbuiltin.go:2:// write_file, edit_file, search_files, terminal_exec and the terminal tool\nbuiltin.go:26:\tToolTerminalExec = \"terminal_exec\"\nbuiltin.go:40:\t// MaxCommandOutputBytes caps each captured stream of terminal_exec.\nbuiltin.go:107:// edit_file, search_files, terminal_exec and the terminal tool family, in a\nbuiltin.go:317:// terminalExecToolDef is terminal_exec's definition. session_cwd is declared\nlsp.go:166:// unregistered instead of exposing a broken surface.\nterminal_json.go:36:// primitive type). The Python loop surfaces those as tool errors, so the\nexec_windows.go:11:// terminal_exec reports the start failure to the model.\nexec.go:35:// terminalExecArgs is one validated terminal_exec call.\nexec.go:50:// terminalExecProcess is a spawned terminal_exec command plus the pieces\nexec.go:66:// terminalExec implements terminal_exec: direct-exec with automatic shell\nexec.go:125:\t\t\treturn Result{}, fmt.Errorf(\"terminal_exec: command timed out after %s and could not be killed\", time.Duration(args.timeoutSec*float64(time.Second)))\nexec.go:132:\t\t\treturn Result{}, fmt.Errorf(\"terminal_exec: cancelled and could not kill command: %w\", ctx.Err())\nexec.go:147:\t\tfailed := terminalExecErrorEnvelope(\"terminal_exec: command is required\")\nexec.go:192:\t\tfailed := terminalExecErrorEnvelope(\"terminal_exec: env must map names to strings\")\nexec.go:208:\t\t\tfailed := terminalExecErrorEnvelope(\"terminal_exec: stdin must be a string\")\nexec.go:221:\t\t\tfailed := terminalExecErrorEnvelope(\"terminal_exec: max_output_kb must be an integer\")\nterminal_exec_envelope.go:3:// The terminal_exec result envelope. The Python reference builds it in\nterminal_guard.go:40:// checks, so the terminal surface is bash-only on POSIX.\nterminal_jobs.go:341:// transfer ownership; terminal_exec keeps none of them.\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

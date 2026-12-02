@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 82641,
+  "runtime_ms": 14,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== utils/__init__.py ===\n\"\"\"Utility functions for the Hive framework.\"\"\"\n\nfrom framework.utils.io import atomic_write\nfrom framework.utils.task_registry import TaskRegistry\nfrom framework.utils.text import humanize_slug\n\n__all__ = [\"atomic_write\", \"TaskRegistry\", \"humanize_slug\"]\n=== utils/task_registry.py 公开面 ===\n29:class TaskRegistry:\n40:    def __init__(self, owner: str = \"\") -> None:\n44:    def spawn(\n56:    def _on_done(self, task: asyncio.Task[Any]) -> None:\n91:    def __len__(self) -> int:\n\n=== utils/io.py 公开面 ===\n8:def atomic_write(path: Path, mode: str = \"w\", encoding: str = \"utf-8\"):\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

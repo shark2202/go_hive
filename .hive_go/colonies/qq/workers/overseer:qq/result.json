@@ -1,0 +1,12 @@
+{
+  "budget_limited": false,
+  "colony_id": "qq",
+  "data": {},
+  "duration_seconds": 0.071843833,
+  "error": null,
+  "status": "stopped",
+  "summary": "Overseer stopped with the colony.",
+  "tokens_used": 0,
+  "tool_calls_used": 0,
+  "worker_id": "overseer:qq"
+}

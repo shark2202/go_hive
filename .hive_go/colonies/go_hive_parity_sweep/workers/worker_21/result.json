@@ -1,0 +1,14 @@
+{
+  "budget_limited": false,
+  "colony_id": "go_hive_parity_sweep",
+  "data": {
+    "units": []
+  },
+  "duration_seconds": 15.072502042,
+  "error": null,
+  "status": "failed",
+  "summary": "Scope owned: 4 Go package parity units (go:internal_tracker, go:internal_soul, go:internal_tools_integrations_ai, go:internal_schemas). I was unable to complete the parity analysis — my iteration budget was exhausted before I could run the read-only inspection steps (rg -n for `// Parity:` annotations, `go list -deps` importer reverse-lookup, and per-function semantic comparison). The only work completed was loading the go-py-package-parity skill protocol and confirming the two-side roots (Python /Users/mac/hive/core/framework, Go /Users/mac/hive/go_hive/go-hive). No verdicts are backed by real file:line evidence, so I am not writing any rows to analysis_units rather than fabricate findings. All 4 units remain unanalyzed and need re-dispatch.",
+  "tokens_used": 72158,
+  "tool_calls_used": 6,
+  "worker_id": "worker_21"
+}

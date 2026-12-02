@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 11036,
+  "runtime_ms": 5,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "    5277 total\n    1014 internals/compaction.py\n     597 internals/tool_result_handler.py\n     545 internals/synthetic_tools.py\n     501 internals/sentinel_tool.py\n     471 internals/types.py\n     466 internals/vision_fallback.py\n     408 internals/event_publishing.py\n     379 internals/credential_tool.py\n     350 internals/cursor_persistence.py\n     291 internals/tool_input_coercer.py\n     145 internals/judge_pipeline.py\n     103 internals/stall_detector.py\n       7 internals/__init__.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

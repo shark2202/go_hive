@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 17940,
+  "runtime_ms": 152,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== storage ===\n       6 storage/__init__.py\n     323 storage/checkpoint_store.py\n     493 storage/concurrent.py\n     192 storage/conversation_store.py\n     304 storage/migrate_colony_sessions.py\n     142 storage/migrate_v2.py\n     352 storage/migrate_v3.py\n     219 storage/session_store.py\n     248 storage/session_summary.py\n=== skills ===\n      50 skills/__init__.py\n     158 skills/catalog.py\n    1447 skills/cli.py\n      90 skills/config.py\n     212 skills/defaults.py\n     272 skills/discovery.py\n     104 skills/install_requests.py\n     362 skills/installer.py\n      74 skills/live_reload.py\n     438 skills/manager.py\n      52 skills/models.py\n     254 skills/overrides.py\n     252 skills/parser.py\n     215 skills/registry.py\n      68 skills/skill_errors.py\n     201 skills/skill_writer.py\n     109 skills/tool_gating.py\n     483 skills/trust.py\n     163 skills/validator.py\n=== tasks ===\n      30 tasks/__init__.py\n     154 tasks/events.py\n     103 tasks/hooks.py\n     138 tasks/models.py\n     604 tasks/reminders.py\n      78 tasks/scoping.py\n     859 tasks/store.py\n       0 tasks/tests/__init__.py\n     344 tasks/tests/test_e2e.py\n      99 tasks/tests/test_integration.py\n     754 tasks/tests/test_reminders.py\n      65 tasks/tests/test_scoping.py\n     550 tasks/tests/test_store.py\n     739 tasks/tests/test_tools.py\n       7 tasks/tools/__init__.py\n      35 tasks/tools/_context.py\n     249 tasks/tools/colony_tools.py\n      22 tasks/tools/names.py\n      65 tasks/tools/register.py\n     777 tasks/tools/session_tools.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

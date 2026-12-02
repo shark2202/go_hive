@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 20159,
+  "runtime_ms": 24,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Go history 路由 ===\nroutes_memories_extra.go:44:\tmux.HandleFunc(\"GET /api/memories/history\", func(w http.ResponseWriter, r *http.Request) {\nroutes_sessions.go:58:\tmux.HandleFunc(\"GET /api/sessions/history\", func(w http.ResponseWriter, r *http.Request) {\nroutes_sessions.go:138:\tmux.HandleFunc(\"GET /api/sessions/{session_id}/events/history\", func(w http.ResponseWriter, r *http.Request) {\n\n=== Go 里 history session 删除 ===\nroutes_sessions.go:\t\thandlen(w, r, deps)\nroutes_session_history.go:func handlen(w http.ResponseWriter, r *http.Request, deps SessionRouteDeps) {\nroutes_session_colony.go:\t\thandlen(w, r, deps)\nroutes_session_history_test.go:func TestnRemovesDirAndStopsLiveSession(t *testing.T) {\nroutes_session_history_test.go:func TestnRejectsTraversalID(t *testing.T) {\nroutes_session_history_test.go:\thandlen(recorder, request, SessionRouteDeps{Home: home})\nroutes_session_history_test.go:func TestnRefusesASymlinkedDir(t *testing.T) {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

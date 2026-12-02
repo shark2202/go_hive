@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 80675,
+  "runtime_ms": 67,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "internal/server/chat_routes.go:424:\t\"trigger_fired\":                    {},\ninternal/server/trigger_runtime.go:5:// Parity: framework/tools/queen_lifecycle_tools.py::_emit_trigger_fired\ninternal/server/trigger_runtime.go:136:// Parity: framework/tools/queen_lifecycle_tools.py::_emit_trigger_fired\ninternal/server/trigger_runtime.go:169:\t\tdata[\"next_fire_at\"] = int64((nowWall + remaining) * 1000)\ninternal/server/trigger_runtime.go:241:// live countdown (next_fire_in / next_fire_at) and fire badge (fire_count /\ninternal/server/trigger_runtime.go:257:\t\t\tconfigOut[\"next_fire_at\"] = int64((nowWall + remaining) * 1000)\ninternal/server/routes_session_detail.go:172:\t\t\tentry[\"next_fire_at\"] = int64((nowWall + remaining) * 1000)\ninternal/server/routes_session_triggers.go:79:\t\tout[\"next_fire_at\"] = int64((session.NowWall() + remaining) * 1000)\ninternal/eventbus/event_type.go:121:\tEventTriggerFired       EventType = \"trigger_fired\"\ninternal/triggers/triggers.go:279:\t\t\tconfigOut[\"next_fire_at\"] = int64((nowWall + remaining) * 1000)\n=== Timer 启动点 ===\ninternal/agentloop/streaming_completer.go:109:\tif w.timer != nil {\ninternal/agentloop/streaming_completer.go:110:\t\tw.timer.Stop()\ninternal/agentloop/streaming_completer.go:111:\t\tw.timer = nil\ninternal/agentloop/streaming_completer.go:129:\tif w.timer != nil {\ninternal/agentloop/streaming_completer.go:130:\t\tw.timer.Stop()\ninternal/agentloop/streaming_completer.go:135:\tw.timer = time.AfterFunc(limit, func() {\ninternal/server/trigger_runtime.go:544:\ttimer := &TriggerTimer{cancel: cancel, done: make(chan struct{})}\ninternal/server/trigger_runtime.go:546:\tgo runTimerLoop(ctx, timer, session, triggerID, cronExpr, interval, hasIntervalValue, initial)\ninternal/server/session.go:305:// go through StopAllTriggers first (RemoveAllTriggers), so no timer can keep\ninternal/server/session.go:348:\t\ts.ActiveTimerTasks = map[string]*TriggerTimer{}\ninternal/server/session.go:708:\t// Triggers go first: a timer that fires mid-teardown would otherwise try\ninternal/server/chat_stream.go:62:\tif w.timer != nil {\ninternal/server/chat_stream.go:63:\t\tw.timer.Stop()\ninternal/server/chat_stream.go:64:\t\tw.timer = nil\ninternal/server/chat_stream.go:82:\tif w.timer != nil {\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

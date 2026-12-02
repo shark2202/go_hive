@@ -1,0 +1,11 @@
+{
+  "data": "closed 1\n\nifanr 20 \nithome 40 \ninfoq 28 \nsimon 3 \ntechcrunch 38 navErr\n\n",
+  "eof": true,
+  "exit_code": 0,
+  "next_offset": 72,
+  "offset": 0,
+  "runtime_ms": 36250,
+  "status": "exited",
+  "timed_out": false,
+  "truncated_bytes_dropped": 0
+}

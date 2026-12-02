@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 97848,
+  "runtime_ms": 20,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "__init__.py\n__main__.py\n__pycache__\nagent_loop\nagents\ncli.py\ncloud_sync_hooks.py\nconfig.py\ncredentials\ndebugger\nglobal_db\nhost\nllm\nloader\nmaintenance\nobservability\norchestrator\npipeline\npy.typed\nrate_limiter.py\nruntime\nschemas\nsentinel\nserver\nskills\nstorage\ntasks\ntesting\ntools\ntracker\ntrackerdb\nutils\n----\n__init__.py\n__pycache__\nagent_host.py\ncolony_binding.py\ncolony_db.py\ncolony_metadata.py\ncolony_runtime.py\ncolony_tools_config.py\nevent_bus.py\nevent_log.py\nevents_policy.py\nexecution_manager.py\nisolation.py\noutcome_aggregator.py\nplaybook\nruntime_health.py\nruntime_resources.py\nshared_state.py\nstream_runtime.py\ntracker_db.py\ntriggers.py\nwebhook_server.py\nworker_profiles.py\nworker.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

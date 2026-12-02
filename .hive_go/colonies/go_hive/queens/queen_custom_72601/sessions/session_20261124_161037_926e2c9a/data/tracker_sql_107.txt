@@ -1,0 +1,18 @@
+{
+  "columns": [
+    "total",
+    "unfinished",
+    "no_verdict"
+  ],
+  "kind": "rows",
+  "rowcount": 1,
+  "rows": [
+    [
+      15,
+      0,
+      0
+    ]
+  ],
+  "success": true,
+  "truncated": false
+}

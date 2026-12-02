@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 23936,
+  "runtime_ms": 4,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== 150-235 ===\n\t}\n\tctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)\n\tdefer cancel()\n\treturn server.Shutdown(ctx)\n}\n\nfunc (s *webhookServer) Port() int {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\treturn s.actualPort\n}\n\nfunc (s *webhookServer) handleRequest(w http.ResponseWriter, r *http.Request) {\n\tpath := r.URL.Path\n\n\ts.mu.Lock()\n\troute := s.routes[path]\n\ts.mu.Unlock()\n\n\tif route == nil {\n\t\twriteWebhookJSON(w, http.StatusNotFound, webhookJSONNotFound)\n\t\treturn\n\t}\n\t// Parity: upstream registers one aiohttp route per configured method\n\t// (framework/host/webhook_server.py::WebhookServer.start), so methods: []\n\t// leaves the path with no HTTP route and aiohttp answers 404. The route\n\t// stays in this table so Start()/replacement semantics do not move.\n\tif len(route.methods) == 0 {\n\t\twriteWebhookJSON(w, http.StatusNotFound, webhookJSONNotFound)\n\t\treturn\n\t}\n\tif !route.allowsMethod(r.Method) {\n\t\t// Parity: aiohttp's HTTPMethodNotAllowed sets\n\t\t// Allow: \",\".join(sorted(allowed_methods)) — upper-cased, sorted,\n\t\t// comma-separated with no spaces. Measured against real aiohttp\n\t\t// 3.13.5: methods [\"PUT\",\"POST\",\"GET\"] -> `Allow: GET,POST,PUT`.\n\t\t// The 405 body bytes stay exactly as before.\n\t\tw.Header().Set(\"Allow\", route.allowedMethodsHeader())\n\t\tw.Header().Set(\"Content-Type\", \"text/plain; charset=utf-8\")\n\t\tw.WriteHeader(http.StatusMethodNotAllowed)\n\t\t_, _ = io.WriteString(w, \"405: Method Not Allowed\")\n\t\treturn\n\t}\n\n\tbody, err := readWebhookBody(r, webhookBodyLimitBytes)\n\tif err != nil {\n\t\t// Parity: upstream catches the aiohttp HTTPRequestEntityTooLarge raised\n\t\t// by request.read() with a bare `except Exception` and answers 400 with\n\t\t// this exact message — oversized bodies never surface as 413.\n\t\twriteWebhookJSON(w, http.StatusBadRequest, webhookJSONReadFailed)\n\t\treturn\n\t}\n\n\tif route.secret != \"\" && !verifyWebhookSignature(r.Header.Get(\"X-Hub-Signature-256\"), route.secret, body) {\n\t\twriteWebhookJSON(w, http.StatusUnauthorized, webhookJSONBadSignature)\n\t\treturn\n\t}\n\n\tpayload := parseWebhookBody(body)\n\n\ts.bus.EmitWebhookReceived(\n\t\troute.sourceID,\n\t\tpath,\n\t\tr.Method,\n\t\twebhookHeaders(r),\n\t\tpayload,\n\t\twebhookQueryParams(r),\n\t)\n\n\twriteWebhookJSON(w, http.StatusAccepted, webhookJSONAccepted)\n}\n\n// writeWebhookJSON emits one fixed webhook response with aiohttp's exact body\n// bytes and content type. It is webhook-local on purpose: the shared writeJSON\n// appends a newline and omits the charset, and unrelated endpoints must not\n// move.\nfunc writeWebhookJSON(w http.ResponseWriter, status int, body string) {\n\tw.Header().Set(\"Content-Type\", \"application/json; charset=utf-8\")\n\tw.WriteHeader(status)\n\t_, _ = io.WriteString(w, body)\n}\n\nfunc (r *webhookRoute) allowsMethod(method string) bool {\n\tfor _, candidate := range r.methods {\n\t\tif strings.EqualFold(candidate, method) {\n\t\t\treturn true\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

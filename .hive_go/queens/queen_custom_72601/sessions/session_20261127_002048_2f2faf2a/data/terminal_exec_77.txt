@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 10247,
+  "runtime_ms": 339,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "PKG               FILES  TESTS   LINES\nagent_loop           32      1   17690\nagents               23      2    7230\ncredentials          29      2    9473\ndebugger              2      0      98\nglobal_db             7      1     902\nhost                 24      0   13272\nllm                  12      0    6146\nloader               11      0    8878\nmaintenance           5      0    1834\nobservability         2      0     432\norchestrator         13      0    5751\npipeline             12      0     787\nschemas               7      0    1281\nsentinel              9      0    2090\nserver               74     30   34672\nskills               19      0    5004\nstorage               9      0    2279\ntasks                20      6    5672\ntesting               9      3    1677\ntools                12      0    7213\ntracker               6      0    1368\ntrackerdb             2      0     151\nutils                 5      0     179\n--- root modules ---\n    2110 total\n    1546 config.py\n     361 rate_limiter.py\n     102 cli.py\n      49 __init__.py\n      46 cloud_sync_hooks.py\n       6 __main__.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

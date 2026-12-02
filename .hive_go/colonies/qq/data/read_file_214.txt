@@ -1,0 +1,46 @@
+   100			// (colony_runtime.py::_build_default_skills_config). A colony with no
+   101			// recorded queen inherits the shared "default" queen, the same scope
+   102			// its session tree uses.
+   103			QueenDir: home.QueenDir(chatSessionQueenScope(queenID)),
+   104		})
+   105	}
+   106	
+   107	// startColonyHost arms a colony host and starts its client-facing overseer.
+   108	// Every failure is returned to the caller: the colony lifecycle turns a nil
+   109	// return into an HTTP 500/503 instead of leaving a session that looks loaded
+   110	// but can never answer.
+   111	func startColonyHost(ctx context.Context, built *colonyhost.Host, home hivehome.Home, queenName, colonyID string) error {
+   112		if err := built.Start(ctx); err != nil {
+   113			return fmt.Errorf("start colony runtime for %s: %w", colonyID, err)
+   114		}
+   115		if _, err := built.StartOverseer(ctx, queenOverseerSpec(home, queenName), nil); err != nil {
+   116			built.Stop()
+   117			return fmt.Errorf("start colony overseer for %s: %w", colonyID, err)
+   118		}
+   119		return nil
+   120	}
+   121	
+   122	// queenOverseerSpec is the identity the colony's persistent overseer runs
+   123	// under: the bound queen's persona when a profile is readable, otherwise a
+   124	// plain queen prompt so a colony without a materialised profile still has a
+   125	// client-facing overseer.
+   126	func queenOverseerSpec(home hivehome.Home, queenName string) agentloop.AgentSpec {
+   127		prompt := "You are the queen of this colony. Coordinate its workers and report progress to the user."
+   128		name := "Queen"
+   129		if queenID := strings.TrimSpace(queenName); queenID != "" {
+   130			name = queenID
+   131			if profile, err := queen.LoadQueenProfile(home.QueensDir(), queenID); err == nil {
+   132				if identity := strings.TrimSpace(queen.FormatQueenIdentityPrompt(profile, nil)); identity != "" {
+   133					prompt = identity
+   134				}
+   135			}
+   136		}
+   137		return agentloop.AgentSpec{
+   138			ID:               "queen",
+   139			Name:             name,
+   140			AgentType:        "event_loop",
+   141			ToolAccessPolicy: "explicit",
+   142			MaxRetries:       3,
+   143			SystemPrompt:     &prompt,
+   144		}
+   145	}

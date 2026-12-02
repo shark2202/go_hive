@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 14206,
+  "runtime_ms": 26,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== Python pdf_read_tool ===\n       5 tools/src/aden_tools/tools/pdf_read_tool/__init__.py\n     510 tools/src/aden_tools/tools/pdf_read_tool/pdf_read_tool.py\n     515 total\ntools/src/aden_tools/tools/pdf_read_tool/pdf_read_tool.py:57:def _terminal_next_step(reason: str, path: Path | str) -> str:\ntools/src/aden_tools/tools/pdf_read_tool/pdf_read_tool.py:72:def _yield_to_terminal(\ntools/src/aden_tools/tools/pdf_read_tool/pdf_read_tool.py:111:def _is_private_url(url: str) -> bool:\ntools/src/aden_tools/tools/pdf_read_tool/pdf_read_tool.py:125:def parse_page_range(\ntools/src/aden_tools/tools/pdf_read_tool/pdf_read_tool.py:186:def _download_pdf(url: str, max_bytes: int) -> tuple[Path | None, dict | None]:\ntools/src/aden_tools/tools/pdf_read_tool/pdf_read_tool.py:238:def _resolve_local_path(file_path: str) -> tuple[Path | None, dict | None]:\ntools/src/aden_tools/tools/pdf_read_tool/pdf_read_tool.py:250:def _read_single_pdf(\ntools/src/aden_tools/tools/pdf_read_tool/pdf_read_tool.py:339:def _extract_with_pdfplumber(\ntools/src/aden_tools/tools/pdf_read_tool/pdf_read_tool.py:435:def register_tools(mcp: FastMCP) -> None:\ntools/src/aden_tools/tools/pdf_read_tool/pdf_read_tool.py:439:    def pdf_read(\n=== Go pdf 包 ===\n    3285 total\n     608 go_hive/go-hive/internal/tools/integrations/pdf/crypt.go\n     484 go_hive/go-hive/internal/tools/integrations/pdf/parse.go\n     306 go_hive/go-hive/internal/tools/integrations/pdf/crypt_test.go\n     290 go_hive/go-hive/internal/tools/integrations/pdf/fonts.go\n     289 go_hive/go-hive/internal/tools/integrations/pdf/pdf_read.go\n     280 go_hive/go-hive/internal/tools/integrations/pdf/lexer.go\n     188 go_hive/go-hive/internal/tools/integrations/pdf/streams.go\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

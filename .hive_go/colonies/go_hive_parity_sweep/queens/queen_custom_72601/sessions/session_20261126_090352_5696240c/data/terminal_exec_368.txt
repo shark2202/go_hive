@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 3186,
+  "runtime_ms": 37,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== integrations 顶层散文件的 Parity ===\nParity: core/tests/test_attach_file_publish.py\nParity: tools/src/aden_tools/tools/attach_file_tool/attach_file_tool.py\nParity: tools/src/aden_tools/tools/subdomain_enumerator/subdomain_enumerator.py\nParity: tools/src/aden_tools/tools/tech_stack_detector/tech_stack_detector.py\nParity: tools/src/aden_tools/utils/attachments.py\nParity: tools/src/gcu/browser/session.py\nParity: tools/src/gcu/browser/tools/__init__.py\nParity: tools/src/gcu/browser/tools/advanced.py\nParity: tools/src/gcu/browser/tools/inspection.py\nParity: tools/src/gcu/browser/tools/interact.py\nParity: tools/src/gcu/browser/tools/lifecycle.py\nParity: tools/src/gcu/browser/tools/navigation.py\nParity: tools/src/gcu/browser/tools/script.py\nParity: tools/src/gcu/browser/tools/tabs.py\nParity: tools/src/gcu/cli.py\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

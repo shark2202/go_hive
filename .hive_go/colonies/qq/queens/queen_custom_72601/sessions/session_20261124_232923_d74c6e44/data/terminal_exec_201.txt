@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 30098,
+  "runtime_ms": 30,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "{\n  \"colony_id\": null,\n  \"correlation_id\": null,\n  \"data\": {\n    \"fire_count\": 1,\n    \"last_fired_at\": 1795613040673,\n    \"name\": \"webhook-demo\",\n    \"task\": \"收到 webhook 请求后，读取 payload，在会话里报告三件事：请求来自哪个来源、是什么事件、需要我做什么。\",\n    \"trigger_id\": \"webhook-demo\",\n    \"trigger_type\": \"webhook\"\n  },\n  \"execution_id\": null,\n  \"node_id\": null,\n  \"seq\": 677,\n  \"stream_id\": \"queen\",\n  \"timestamp\": \"2026-11-25T21:24:00.673347\",\n  \"type\": \"trigger_fired\"\n}\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

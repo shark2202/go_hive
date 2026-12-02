@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 96426,
+  "runtime_ms": 12,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "=== aden_tools/credentials 服务清单(与 Go 对比) ===\n__init__ airtable apify apollo asana attio aws_s3 azure_sql base bigquery brevo browser calcom calendly cloudflare cloudinary confluence databricks discord docker_hub email freshdesk gcp_vision github gitlab google_analytics google_maps google_search_console greenhouse health_check hubspot huggingface integrations intercom jira kafka langfuse linear lusha mattermost microsoft_graph mongodb n8n news notion obsidian pagerduty pinecone pipedrive plaid postgres powerbi prometheus pushover quickbooks razorpay reddit redis redshift salesforce sap search serpapi shell_config shopify similarweb slack snowflake store_adapter stripe supabase telegram terraform tines trello twilio twitter vercel wandb x youtube zendesk zoho_crm zoho zoom \n--- 计数 ---\n      85\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

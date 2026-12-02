@@ -1,0 +1,18 @@
+{
+  "auto_backgrounded": false,
+  "auto_shell": true,
+  "exit_code": 0,
+  "job_id": null,
+  "output_handle": null,
+  "pid": 43493,
+  "runtime_ms": 24,
+  "semantic_message": null,
+  "semantic_status": "ok",
+  "shell_kind": "bash",
+  "stderr": "",
+  "stderr_truncated_bytes": 0,
+  "stdout": "     1\t\n     2\t// Correspondents lists the queens queenID may write to: every queen taking\n     3\t// part but her.\n     4\tfunc (m *Mail) Correspondents(queenID string) []map[string]any {\n     5\t\tout := []map[string]any{}\n     6\t\tif !m.config.Enabled {\n     7\t\t\treturn out\n     8\t\t}\n     9\t\tfor _, entry := range queen.ListQueens(m.home.QueensDir()) {\n    10\t\t\tid, _ := entry[\"id\"].(string)\n    11\t\t\tif id == \"\" || id == queenID {\n    12\t\t\t\tcontinue\n    13\t\t\t}\n    14\t\t\tif _, claude := m.config.Claude(id); claude {\n    15\t\t\t\tcontinue\n    16\t\t\t}\n    17\t\t\tif !m.config.Includes(id) {\n    18\t\t\t\tcontinue\n    19\t\t\t}\n    20\t\t\tname, _ := entry[\"name\"].(string)\n    21\t\t\tif name == \"\" {\n    22\t\t\t\tname = id\n    23\t\t\t}\n    24\t\t\ttitle, _ := entry[\"title\"].(string)\n    25\t\t\tout = append(out, map[string]any{\"id\": id, \"name\": name, \"title\": title})\n    26\t\t}\n    27\t\t// Claude Code queens take part whatever `queens` says. Upstream renders\n    28\t\t// config.claude_code.values(), i.e. the order the configuration lists\n    29\t\t// them; Config preserves that order (ConfigFromHive falls back to sorted\n    30\t\t// ids when it only has the decoded map).\n    31\t\tfor _, entry := range m.config.ClaudeQueens() {\n    32\t\t\tif entry.ID == queenID {\n    33\t\t\t\tcontinue\n    34\t\t\t}\n    35\t\t\tout = append(out, map[string]any{\"id\": entry.ID, \"name\": entry.Name, \"title\": entry.Title})\n    36\t\t}\n    37\t\treturn out\n    38\t}\n    39\t\n    40\t// NameOf is queenID's name, as letters and replies show it.\n    41\tfunc (m *Mail) NameOf(queenID string) string {\n    42\t\tif entry, ok := m.config.Claude(queenID); ok {\n    43\t\t\treturn entry.Name\n=== catalog removed 标记 ===\n{\n  \"removed\": [\n    \"queen_technology\"\n  ]\n}\n=== 实际 queen 目录数（排除 catalog.json）===\n14\n",
+  "stdout_truncated_bytes": 0,
+  "timed_out": false,
+  "warning": null
+}

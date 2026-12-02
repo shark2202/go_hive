@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "role": "session",
+    "creator_agent_id": null,
+    "goal": "查清 colony 阶段 queen_mail（list_queens/message_queen）以及 colony 工具集为什么没挂到 colony queen 会话上，并给出可验证的修复。",
+    "created_at": 1795534267.419625,
+    "schema_version": 1
+  },
+  "highwatermark": 3,
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "确认 colony queen 会话的 catalogue 装配路径",
+      "description": "读 loader_colony_fork.go / loader_preloaded_session.go，找出 fork 后 queen 会话用了哪个 catalogue builder，确认 queenColonyPhaseTools 是否真的被用于装配",
+      "active_form": "追 colony queen catalogue 装配路径",
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795534267.419625,
+      "updated_at": 1795534298.8480241
+    },
+    {
+      "id": 2,
+      "subject": "确认 queen_mail 闸门对 colony queen 的判定",
+      "description": "queen_custom_72601 不在 queen_mail.queens 白名单，enableQueenMail 直接 return。确认这是不是独立的第二个原因",
+      "active_form": "核对 queen_mail 白名单闸门",
+      "owner": null,
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795534267.419625,
+      "updated_at": 1795534371.664454
+    },
+    {
+      "id": 3,
+      "subject": "给出修复方案并验证",
+      "description": "改完后重建二进制、重启、在新 colony 会话里验证 list_queens 出现在工具面",
+      "active_form": "修方案并验证",
+      "owner": "queen",
+      "status": "completed",
+      "blocks": [],
+      "blocked_by": [],
+      "metadata": {},
+      "created_at": 1795534267.419625,
+      "updated_at": 1795539864.460723
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "batch_id": "pb_87cd703a5d98",
+  "batch_index": 0,
+  "batch_size": 1,
+  "colony_id": "go_hive",
+  "goal": "Auditing HTTP 服务与路由 for Go/Python parity",
+  "profile_name": "",
+  "task": "Follow the 'go-hive-parity-audit' skill protocol exactly. Read it first.\n\nYOUR UNIT: U01_server_http\nSCOPE: HTTP 服务与路由\nPYTHON SIDE: /Users/mac/hive/core/framework/server (app.py, routes_*.py)  (34672 LOC)\nGO SIDE: /Users/mac/hive/go_hive/go-hive/internal/server  (45551 LOC)\n\nFOCUS (what matters most for this unit):\n路由清单之外做行为对照：取调用频次最高的 30 条路由，逐条比请求体校验、状态码、错误结构、鉴权、分页/流式差异。指出 Go 侧语义退化或新增的路由并给 file:line。\n\nBUDGET DISCIPLINE: you have roughly 50 tool calls total. Skim the public surface with grep first, then read only the files where you suspect a divergence. Do not read whole packages end to end.\n\nWHEN DONE, do BOTH of these:\n1. tracker_upsert into table 'analysis_units' with row keys unit='U01_server_http', verdict, confidence, summary, gaps, done_at (ISO timestamp). 'gaps' must be a JSON STRING of objects with keys severity/what/python/go/impact.\n2. report_to_parent with data containing unit, verdict, confidence, summary, and gaps (same content), so the result survives even if the tracker write fails.\nEvery claim needs file:line on both sides. If you cannot verify something, say 'unverified' in gaps instead of guessing.",
+  "worker_id": "worker_8"
+}
