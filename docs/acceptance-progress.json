@@ -1,7 +1,7 @@
 {
   "schema": "hive-acceptance-progress/1",
   "as_of": "2026-12-02",
-  "code_point": "09b83602e",
+  "code_point": "5c000c0bf",
   "source": "go_hive/docs/acceptance-checklists-20261202.md",
   "status_legend": {
     "A": "已对齐",
@@ -28,7 +28,7 @@
           "label": "Chat turn / SSE",
           "status_raw": "P",
           "status": "P",
-          "next": "Go per-turn lifecycle 扩展已登记（`contracts/event-taxonomy/extensions.json`）"
+          "next": "Go per-turn lifecycle 扩展已登记；stop 尾 1 条 Python-only `loop_state_changed`、keepalive 注释文本/相位差异已记录"
         },
         {
           "id": "F-03",
@@ -56,7 +56,7 @@
           "label": "Memory / notes / recall",
           "status_raw": "P",
           "status": "P",
-          "next": "云同步/长尾未验证；119 端点矩阵未覆盖全部 memory 路由"
+          "next": "云同步/长尾未验证；122 端点矩阵未覆盖全部 memory 路由"
         },
         {
           "id": "F-07",
@@ -77,7 +77,7 @@
           "label": "Tools / MCP",
           "status_raw": "P/R",
           "status": "R",
-          "next": "queen tools schema 已对齐（0 shape diff）；colony tools 52/53，仅剩 `csv_sql`（DuckDB 未移植，upstream 仅目录展示）登记"
+          "next": "queen tools 28/28 成员匹配但 `csv_sql` 描述不同；colony tools 52/53；同一个 DuckDB 未移植根因，upstream 仅目录展示"
         },
         {
           "id": "F-10",
@@ -165,7 +165,7 @@
           "label": "DM / Queen 对话",
           "status_raw": "P",
           "status": "P",
-          "next": "Go lifecycle 事件登记；SSE 帧级 golden 未跑"
+          "next": "Go lifecycle 事件登记；stop 尾 1 条 Python-only `loop_state_changed`；SSE keepalive 文本/相位差异已记录"
         },
         {
           "id": "B-02",
@@ -200,7 +200,7 @@
           "label": "工具与 MCP",
           "status_raw": "P/R",
           "status": "R",
-          "next": "queen tools schema 已对齐；colony tools 52/53，仅 `csv_sql`（DuckDB）登记"
+          "next": "queen tools 28/28 成员匹配但描述不同；colony tools 52/53；同一 DuckDB 根因"
         },
         {
           "id": "B-07",
@@ -221,7 +221,7 @@
           "label": "管理与运维",
           "status_raw": "P",
           "status": "P",
-          "next": "config MCP Go-only；health 长尾"
+          "next": "config MCP Go-only；health 采样/日志长尾"
         },
         {
           "id": "B-10",
@@ -267,7 +267,7 @@
           "label": "WS/SSE",
           "status_raw": "P",
           "status": "P",
-          "next": "4 个 Go lifecycle 扩展已登记；SSE 帧级 golden 未跑"
+          "next": "4 个 Go lifecycle 扩展已登记；stop 尾 1 条 Python-only `loop_state_changed`；keepalive `: keepalive` vs `: heartbeat`、相位差异；9 条已声明值异常"
         },
         {
           "id": "S-03",
@@ -281,7 +281,7 @@
           "label": "Tool definitions",
           "status_raw": "P",
           "status": "P",
-          "next": "1 条 catalog 缺口（`csv_sql`）；desc/schema 长尾"
+          "next": "2 条 csv_sql 相关（queen 描述/colony 数量）；desc/schema 长尾"
         },
         {
           "id": "S-05",
@@ -351,14 +351,14 @@
           "label": "MCP",
           "status_raw": "P/R",
           "status": "R",
-          "next": "`csv_sql`（DuckDB）仍登记；真实第三方 MCP server 未全面验证"
+          "next": "queen/colony 的 `csv_sql`（DuckDB）仍登记；真实第三方 MCP server 未全面验证"
         },
         {
           "id": "S-15",
           "label": "Observability/logging",
           "status_raw": "P",
           "status": "P",
-          "next": "未做全量日志/指标双跑"
+          "next": "采样后 11 处：4 个 Python-only `context.*` 字段 + 7 个 `system.*`/`history[0].*` 类型差异；日志/指标未全量双跑"
         },
         {
           "id": "S-16",

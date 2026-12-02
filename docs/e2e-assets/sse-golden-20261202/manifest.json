@@ -1,0 +1,85 @@
+{
+  "build": {
+    "cgo_enabled": "0",
+    "embed_ui": false,
+    "go_binary": "go_hive/go-hive/dist/hive-sse-parity",
+    "go_version": "go version go1.26.11 darwin/arm64"
+  },
+  "captures": {
+    "reference": {
+      "file": "go_hive/docs/e2e-assets/sse-golden-20261202/captures/capture-reference.json",
+      "sha256": "3d4e8081b44cc445a41f89e9db0aecefef043a0bbef27f8dbf969bff1c9c04ab"
+    },
+    "target": {
+      "file": "go_hive/docs/e2e-assets/sse-golden-20261202/captures/capture-target.json",
+      "sha256": "1da2848ff08b1103da45b7b2532e31f38f907dc12f2052047b4c319e8822bd29"
+    }
+  },
+  "commands": [
+    "uv run --offline python go_hive/scripts/sse_golden_20261202.py --refresh",
+    "uv run --offline python go_hive/scripts/sse_golden_20261202.py --check"
+  ],
+  "counts": {
+    "core_frames_reference": 111,
+    "core_frames_target": 110,
+    "dropped_go_envelope": 36,
+    "frames_reference": 113,
+    "frames_target": 148,
+    "missing_total": 0,
+    "payload_mismatch_total": 0,
+    "registered_extension_occurrences": {
+      "execution_completed": 12,
+      "execution_started": 12,
+      "node_loop_completed": 6,
+      "node_loop_started": 7
+    },
+    "unregistered_extra_total": 0
+  },
+  "flow": {
+    "name": "session-sse-frame-golden",
+    "steps": [
+      "POST /api/sessions (queen_growth)",
+      "opening turn settles",
+      "GET /api/sessions/{id}/events (live subscription)",
+      "POST /api/sessions/{id}/chat text turn",
+      "POST /api/sessions/{id}/chat ASK_ME turn",
+      "POST /api/sessions/{id}/chat answer turn",
+      "idle keepalive hold (36.0s)",
+      "reconnect replay subscription",
+      "GET /api/sessions/{id}/events/history",
+      "DELETE /api/sessions/{id} (stop tail)"
+    ],
+    "stub_llm": "127.0.0.1, deterministic PAYLOAD_PARITY_OK / ask_user"
+  },
+  "generated_at": "2026-12-02T21:03:18+08:00",
+  "git": {
+    "branch": "lane/sse-golden",
+    "commit": "f6429aca0c5923148a90996a95f1731a256649e7"
+  },
+  "golden": {
+    "go_hive/docs/e2e-assets/sse-golden-20261202/golden/diff.json": "b276b9c2af4b4df3ad64e41d281c914f329e14a50b561ef95bf6b0693d9e978b",
+    "go_hive/docs/e2e-assets/sse-golden-20261202/golden/index.json": "66869dd567e5eaf62329f37f1d2e15d9c3d5c7549c1fe5dc3cb8c15c0dd4826e",
+    "go_hive/docs/e2e-assets/sse-golden-20261202/golden/reference/history.json": "b6c6068cd572de019dc73fb41c5a8d7aa27b64b7cd51f9dfbe2ac4a55114b6c4",
+    "go_hive/docs/e2e-assets/sse-golden-20261202/golden/reference/live.json": "171e3bf0e3acadbdb348938febe9c5d67df80edd00dfe0dcefe31a990952a5a5",
+    "go_hive/docs/e2e-assets/sse-golden-20261202/golden/reference/replay.json": "ab96830a757fec5f2535ce2a08efe4f6d63ec672cdb17701150c20df1bd4a7e0",
+    "go_hive/docs/e2e-assets/sse-golden-20261202/golden/reference/stop.json": "b137d08f6217923caf826e377d6ac2f3c96fbc3c405759930f09b7f456112ff6",
+    "go_hive/docs/e2e-assets/sse-golden-20261202/golden/target/history.json": "f3b16df3471e21d76e835bc95104eca22041fe033a650016a7bdf65a919adccc",
+    "go_hive/docs/e2e-assets/sse-golden-20261202/golden/target/live.json": "78eda089872e846dced6097829554b51c76163018be00d85a6ea3e70538e8713",
+    "go_hive/docs/e2e-assets/sse-golden-20261202/golden/target/replay.json": "5f8cba14e185ff1feaf09ad3f445119e96403014e30306a47e1f75657a5f5801",
+    "go_hive/docs/e2e-assets/sse-golden-20261202/golden/target/stop.json": "786c52b106db70b4b94da4588aa7e91af665f625f8be7092a79fd9500adba684"
+  },
+  "registry": {
+    "file": "go_hive/contracts/event-taxonomy/extensions.json",
+    "sha256": "d161747bff5af8be43158930dd5ec5b2855258c7a13bbf20fc39052633d3e0d9"
+  },
+  "schema": "hive.sse-golden.evidence/v1",
+  "verdicts": {
+    "classification": "PASS",
+    "frames": "PASS",
+    "heartbeat": "PASS_WITH_OBSERVED_TEXT_DIFFERENCE"
+  },
+  "versions": {
+    "reference": "hive 1.0.15",
+    "target": "hive 1.0.27-go.1"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "comparison": {
+    "both_emit_comment_keepalives": true,
+    "both_idle_during_hold": true,
+    "cadence_within_13_17s": true,
+    "classification": "comment-text-difference-non-blocking",
+    "comment_text_equal": false,
+    "first_comment_after_last_frame_s": {
+      "reference": 15.002,
+      "target": 11.89
+    },
+    "phase_behavior": "Python resets its 15s wait on every data frame, so the first keepalive lands ~15s after the last frame. Go uses a fixed 15s ticker, so its first keepalive can land anywhere in the first 15s window.",
+    "reason": "Both sides emit SSE comment keepalives at the 15s cadence and send no data frame while idle. The comment text differs (: keepalive vs : heartbeat); SSE comments are ignored by EventSource and carry no frame/event name, so this is an observable wire-text difference, not a frame-shape failure.",
+    "reference_cadence_s": 15.002,
+    "reference_text": ": keepalive",
+    "target_cadence_s": 15.0,
+    "target_text": ": heartbeat"
+  },
+  "generated_at": "2026-12-02T21:03:18+08:00",
+  "heartbeat_hold_s": 36.0,
+  "route": "GET /api/sessions/{session_id}/events",
+  "schema": "hive.sse-heartbeat/1",
+  "sides": {
+    "reference": {
+      "cadence_s": 15.002,
+      "comment_count": 2,
+      "comment_intervals_s": [
+        15.002
+      ],
+      "comment_texts": [
+        ": keepalive"
+      ],
+      "comments": [
+        {
+          "offset_from_hold_s": 8.901,
+          "offset_from_last_frame_s": 15.002,
+          "offset_s": 18.124,
+          "text": ": keepalive"
+        },
+        {
+          "offset_from_hold_s": 23.903,
+          "offset_from_last_frame_s": 30.004,
+          "offset_s": 33.126,
+          "text": ": keepalive"
+        }
+      ],
+      "content_type": "text/event-stream",
+      "data_frames_during_hold": 0,
+      "error": "",
+      "hold_started_s": 9.223,
+      "keepalive_text": ": keepalive",
+      "last_frame_s": 3.122,
+      "status": 200,
+      "subscription_frames": 35
+    },
+    "target": {
+      "cadence_s": 15.0,
+      "comment_count": 3,
+      "comment_intervals_s": [
+        15.0,
+        15.0
+      ],
+      "comment_texts": [
+        ": heartbeat"
+      ],
+      "comments": [
+        {
+          "offset_from_hold_s": 5.828,
+          "offset_from_last_frame_s": 11.89,
+          "offset_s": 15.001,
+          "text": ": heartbeat"
+        },
+        {
+          "offset_from_hold_s": 20.828,
+          "offset_from_last_frame_s": 26.89,
+          "offset_s": 30.001,
+          "text": ": heartbeat"
+        },
+        {
+          "offset_from_hold_s": 35.828,
+          "offset_from_last_frame_s": 41.89,
+          "offset_s": 45.001,
+          "text": ": heartbeat"
+        }
+      ],
+      "content_type": "text/event-stream",
+      "data_frames_during_hold": 0,
+      "error": "",
+      "hold_started_s": 9.173,
+      "keepalive_text": ": heartbeat",
+      "last_frame_s": 3.111,
+      "status": 200,
+      "subscription_frames": 47
+    }
+  },
+  "verdict": "PASS_WITH_OBSERVED_TEXT_DIFFERENCE"
+}

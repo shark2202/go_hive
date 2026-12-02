@@ -1,0 +1,4065 @@
+{
+  "side": "target",
+  "implementation": "go_hive",
+  "version": "hive 1.0.27-go.1",
+  "session_id": "<session_id>",
+  "captured_at": "2026-12-02T20:58:19+08:00",
+  "responses": {
+    "session_create": {
+      "status": 201,
+      "payload": {
+        "agent_path": "",
+        "colony_id": null,
+        "colony_spawned": false,
+        "description": "",
+        "goal": "",
+        "has_worker": false,
+        "loaded_at": 1796216192.452422,
+        "node_count": 0,
+        "queen_id": "queen_growth",
+        "queen_name": "Steve Jobs",
+        "queen_phase": "independent",
+        "queen_supports_images": true,
+        "session_id": "session_20261202_205632_e686113a",
+        "spawned_colony_id": null,
+        "uptime_seconds": 0
+      },
+      "error": ""
+    },
+    "chat_text": {
+      "status": 200,
+      "payload": {
+        "delivered": true,
+        "status": "queen"
+      },
+      "error": ""
+    },
+    "chat_ask": {
+      "status": 200,
+      "payload": {
+        "delivered": true,
+        "status": "queen"
+      },
+      "error": ""
+    },
+    "chat_answer": {
+      "status": 200,
+      "payload": {
+        "delivered": true,
+        "status": "queen"
+      },
+      "error": ""
+    },
+    "session_stop": {
+      "status": 200,
+      "payload": {
+        "session_id": "session_20261202_205632_e686113a",
+        "stopped": true
+      },
+      "error": ""
+    }
+  },
+  "captures": {
+    "live": {
+      "status": 200,
+      "content_type": "text/event-stream",
+      "frame_count": 47,
+      "frames": [
+        {
+          "event": null,
+          "type": "session_snapshot",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": null,
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "activity": "awaiting_user",
+            "awaiting_input": true,
+            "current_execution_id": null,
+            "current_tool_calls": [],
+            "interrupt_cause": null,
+            "interrupted": false,
+            "is_executing": false,
+            "last_event_at": "2026-12-02T20:56:32.555952",
+            "last_event_seq": 8,
+            "last_queen_event_at": "2026-12-02T20:56:32.555952",
+            "park_reason": "turn_done",
+            "pending_questions": null,
+            "queen_busy_reason": "awaiting_input",
+            "snapshot_seq": 9
+          }
+        },
+        {
+          "event": null,
+          "type": "client_output_delta",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "PAYLOAD_PARITY_OK",
+            "inner_turn": 0,
+            "iteration": 0,
+            "snapshot": "PAYLOAD_PARITY_OK"
+          }
+        },
+        {
+          "event": null,
+          "type": "llm_turn_complete",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "cache_creation_tokens": 0,
+            "cached_tokens": 0,
+            "cost_usd": 0.0,
+            "history_anchor_idx": -1,
+            "input_tokens": 0,
+            "iteration": 0,
+            "message_count": 1,
+            "model": "sse-parity-probe-model",
+            "output_tokens": 0,
+            "stop_reason": "stop",
+            "system_prefix_sha": "692b774c98c7",
+            "system_suffix_sha": "e3b0c44298fc"
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_requested",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "park_reason": "turn_done"
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_received",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "payload parity probe",
+            "image_count": 0
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_started",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "input": {
+              "message": "payload parity probe"
+            }
+          }
+        },
+        {
+          "event": null,
+          "type": "loop_state_changed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "activity": "executing",
+            "interrupt_cause": null,
+            "park_reason": null,
+            "questions": null
+          }
+        },
+        {
+          "event": null,
+          "type": "node_loop_started",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "max_iterations": 999999
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_committed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "seq": "<seq>"
+          }
+        },
+        {
+          "event": null,
+          "type": "node_loop_iteration",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "iteration": 2,
+            "phase": "independent"
+          }
+        },
+        {
+          "event": null,
+          "type": "context_usage_updated",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": null,
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "breakdown": {
+              "conversation_chars": 28488,
+              "image_blocks": 0,
+              "image_tokens": 0,
+              "system_chars": 21692,
+              "tool_defs_chars": 53945
+            },
+            "estimated_tokens": 34708,
+            "max_context_tokens": 180000,
+            "message_count": 3,
+            "trigger": "iteration_start",
+            "usage_pct": 19,
+            "usage_ratio": 0.1928
+          }
+        },
+        {
+          "event": null,
+          "type": "client_output_delta",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "PAYLOAD_PARITY_OK",
+            "inner_turn": 0,
+            "iteration": 2,
+            "snapshot": "PAYLOAD_PARITY_OK"
+          }
+        },
+        {
+          "event": null,
+          "type": "llm_turn_complete",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "cache_creation_tokens": 0,
+            "cached_tokens": 0,
+            "cost_usd": 0.0,
+            "history_anchor_idx": -1,
+            "input_tokens": 0,
+            "iteration": 2,
+            "message_count": 3,
+            "model": "sse-parity-probe-model",
+            "output_tokens": 0,
+            "stop_reason": "stop",
+            "system_prefix_sha": "692b774c98c7",
+            "system_suffix_sha": "e3b0c44298fc"
+          }
+        },
+        {
+          "event": null,
+          "type": "node_loop_completed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "iterations": 2
+          }
+        },
+        {
+          "event": null,
+          "type": "session_title_updated",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": null,
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "session_id": "<session_id>",
+            "title": "PAYLOAD_PARITY_OK"
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_requested",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "park_reason": "turn_done"
+          }
+        },
+        {
+          "event": null,
+          "type": "loop_state_changed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "activity": "awaiting_user",
+            "interrupt_cause": null,
+            "park_reason": "turn_done",
+            "questions": null
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_completed",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "output": {
+              "status": "completed"
+            }
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_received",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "ASK_ME payload parity question",
+            "image_count": 0
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_started",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "input": {
+              "message": "ASK_ME payload parity question"
+            }
+          }
+        },
+        {
+          "event": null,
+          "type": "loop_state_changed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "activity": "executing",
+            "interrupt_cause": null,
+            "park_reason": null,
+            "questions": null
+          }
+        },
+        {
+          "event": null,
+          "type": "node_loop_started",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "max_iterations": 999999
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_committed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "seq": "<seq>"
+          }
+        },
+        {
+          "event": null,
+          "type": "node_loop_iteration",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "iteration": 3,
+            "phase": "independent"
+          }
+        },
+        {
+          "event": null,
+          "type": "context_usage_updated",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": null,
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "breakdown": {
+              "conversation_chars": 28558,
+              "image_blocks": 0,
+              "image_tokens": 0,
+              "system_chars": 21692,
+              "tool_defs_chars": 53945
+            },
+            "estimated_tokens": 34731,
+            "max_context_tokens": 180000,
+            "message_count": 5,
+            "trigger": "iteration_start",
+            "usage_pct": 19,
+            "usage_ratio": 0.193
+          }
+        },
+        {
+          "event": null,
+          "type": "tool_call_started",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "tool_index": 1,
+            "tool_input": {
+              "questions": [
+                {
+                  "id": "<id>",
+                  "options": [
+                    "blue",
+                    "green"
+                  ],
+                  "prompt": "Which color should the probe use?"
+                }
+              ]
+            },
+            "tool_name": "ask_user",
+            "tool_use_id": "<tool_use_id>"
+          }
+        },
+        {
+          "event": null,
+          "type": "tool_call_completed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "is_error": false,
+            "result": "Waiting for user input...",
+            "tool_index": 1,
+            "tool_name": "ask_user",
+            "tool_use_id": "<tool_use_id>"
+          }
+        },
+        {
+          "event": null,
+          "type": "context_usage_updated",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": null,
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "breakdown": {
+              "conversation_chars": 28700,
+              "image_blocks": 0,
+              "image_tokens": 0,
+              "system_chars": 21692,
+              "tool_defs_chars": 53945
+            },
+            "estimated_tokens": 34779,
+            "max_context_tokens": 180000,
+            "message_count": 7,
+            "trigger": "post_tool_call",
+            "usage_pct": 19,
+            "usage_ratio": 0.1932
+          }
+        },
+        {
+          "event": null,
+          "type": "context_usage_updated",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": null,
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "breakdown": {
+              "conversation_chars": 28700,
+              "image_blocks": 0,
+              "image_tokens": 0,
+              "system_chars": 21692,
+              "tool_defs_chars": 53945
+            },
+            "estimated_tokens": 34779,
+            "max_context_tokens": 180000,
+            "message_count": 7,
+            "trigger": "post_tool_results",
+            "usage_pct": 19,
+            "usage_ratio": 0.1932
+          }
+        },
+        {
+          "event": null,
+          "type": "llm_turn_complete",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "cache_creation_tokens": 0,
+            "cached_tokens": 0,
+            "cost_usd": 0.0,
+            "history_anchor_idx": -1,
+            "input_tokens": 0,
+            "iteration": 3,
+            "message_count": 5,
+            "model": "sse-parity-probe-model",
+            "output_tokens": 0,
+            "stop_reason": "tool_calls",
+            "system_prefix_sha": "692b774c98c7",
+            "system_suffix_sha": "e3b0c44298fc"
+          }
+        },
+        {
+          "event": null,
+          "type": "node_loop_completed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "iterations": 3
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_requested",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "park_reason": "ask_user",
+            "questions": [
+              {
+                "id": "<id>",
+                "options": [
+                  "blue",
+                  "green"
+                ],
+                "prompt": "Which color should the probe use?"
+              }
+            ]
+          }
+        },
+        {
+          "event": null,
+          "type": "loop_state_changed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "activity": "awaiting_user",
+            "interrupt_cause": null,
+            "park_reason": "ask_user",
+            "questions": null
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_completed",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "output": {
+              "status": "completed"
+            }
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_received",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "blue",
+            "image_count": 0
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_started",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "input": {
+              "message": "blue"
+            }
+          }
+        },
+        {
+          "event": null,
+          "type": "loop_state_changed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "activity": "executing",
+            "interrupt_cause": null,
+            "park_reason": null,
+            "questions": null
+          }
+        },
+        {
+          "event": null,
+          "type": "node_loop_started",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "max_iterations": 999999
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_committed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "seq": "<seq>"
+          }
+        },
+        {
+          "event": null,
+          "type": "node_loop_iteration",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "iteration": 4,
+            "phase": "independent"
+          }
+        },
+        {
+          "event": null,
+          "type": "context_usage_updated",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": null,
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "breakdown": {
+              "conversation_chars": 28727,
+              "image_blocks": 0,
+              "image_tokens": 0,
+              "system_chars": 21692,
+              "tool_defs_chars": 53945
+            },
+            "estimated_tokens": 34788,
+            "max_context_tokens": 180000,
+            "message_count": 8,
+            "trigger": "iteration_start",
+            "usage_pct": 19,
+            "usage_ratio": 0.1933
+          }
+        },
+        {
+          "event": null,
+          "type": "client_output_delta",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "PAYLOAD_PARITY_OK",
+            "inner_turn": 0,
+            "iteration": 4,
+            "snapshot": "PAYLOAD_PARITY_OK"
+          }
+        },
+        {
+          "event": null,
+          "type": "llm_turn_complete",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "cache_creation_tokens": 0,
+            "cached_tokens": 0,
+            "cost_usd": 0.0,
+            "history_anchor_idx": -1,
+            "input_tokens": 0,
+            "iteration": 4,
+            "message_count": 8,
+            "model": "sse-parity-probe-model",
+            "output_tokens": 0,
+            "stop_reason": "stop",
+            "system_prefix_sha": "692b774c98c7",
+            "system_suffix_sha": "e3b0c44298fc"
+          }
+        },
+        {
+          "event": null,
+          "type": "node_loop_completed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "iterations": 4
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_requested",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "park_reason": "turn_done"
+          }
+        },
+        {
+          "event": null,
+          "type": "loop_state_changed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "activity": "awaiting_user",
+            "interrupt_cause": null,
+            "park_reason": "turn_done",
+            "questions": null
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_completed",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "output": {
+              "status": "completed"
+            }
+          }
+        }
+      ],
+      "frame_offsets_s": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.07,
+        0.09,
+        0.098,
+        0.104,
+        0.166,
+        0.184,
+        0.192,
+        0.193,
+        0.239,
+        0.259,
+        0.268,
+        0.277,
+        0.287,
+        0.29,
+        2.19,
+        2.2,
+        2.204,
+        2.208,
+        2.233,
+        2.24,
+        2.244,
+        2.262,
+        2.292,
+        2.297,
+        2.301,
+        2.305,
+        2.315,
+        2.321,
+        2.324,
+        2.328,
+        2.97,
+        2.988,
+        2.996,
+        3.006,
+        3.051,
+        3.059,
+        3.064,
+        3.065,
+        3.092,
+        3.101,
+        3.105,
+        3.108,
+        3.111
+      ],
+      "comments": [
+        ": heartbeat",
+        ": heartbeat",
+        ": heartbeat"
+      ],
+      "comment_offsets_s": [
+        15.001,
+        30.001,
+        45.001
+      ],
+      "hold_started_s": 9.173,
+      "error": ""
+    },
+    "replay": {
+      "status": 200,
+      "content_type": "text/event-stream",
+      "frame_count": 23,
+      "frames": [
+        {
+          "event": null,
+          "type": "session_snapshot",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": null,
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "activity": "awaiting_user",
+            "awaiting_input": true,
+            "current_execution_id": null,
+            "current_tool_calls": [],
+            "interrupt_cause": null,
+            "interrupted": false,
+            "is_executing": false,
+            "last_event_at": "2026-12-02T20:56:37.829268",
+            "last_event_seq": 53,
+            "last_queen_event_at": "2026-12-02T20:56:37.829268",
+            "park_reason": "turn_done",
+            "pending_questions": null,
+            "queen_busy_reason": "awaiting_input",
+            "snapshot_seq": 55
+          }
+        },
+        {
+          "event": null,
+          "type": "client_output_delta",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "PAYLOAD_PARITY_OK",
+            "inner_turn": 0,
+            "iteration": 0,
+            "snapshot": "PAYLOAD_PARITY_OK"
+          }
+        },
+        {
+          "event": null,
+          "type": "llm_turn_complete",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "cache_creation_tokens": 0,
+            "cached_tokens": 0,
+            "cost_usd": 0.0,
+            "history_anchor_idx": -1,
+            "input_tokens": 0,
+            "iteration": 0,
+            "message_count": 1,
+            "model": "sse-parity-probe-model",
+            "output_tokens": 0,
+            "stop_reason": "stop",
+            "system_prefix_sha": "692b774c98c7",
+            "system_suffix_sha": "e3b0c44298fc"
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_received",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "payload parity probe",
+            "image_count": 0
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_started",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "input": {
+              "message": "payload parity probe"
+            }
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_committed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "seq": "<seq>"
+          }
+        },
+        {
+          "event": null,
+          "type": "client_output_delta",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "PAYLOAD_PARITY_OK",
+            "inner_turn": 0,
+            "iteration": 2,
+            "snapshot": "PAYLOAD_PARITY_OK"
+          }
+        },
+        {
+          "event": null,
+          "type": "llm_turn_complete",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "cache_creation_tokens": 0,
+            "cached_tokens": 0,
+            "cost_usd": 0.0,
+            "history_anchor_idx": -1,
+            "input_tokens": 0,
+            "iteration": 2,
+            "message_count": 3,
+            "model": "sse-parity-probe-model",
+            "output_tokens": 0,
+            "stop_reason": "stop",
+            "system_prefix_sha": "692b774c98c7",
+            "system_suffix_sha": "e3b0c44298fc"
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_completed",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "output": {
+              "status": "completed"
+            }
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_received",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "ASK_ME payload parity question",
+            "image_count": 0
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_started",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "input": {
+              "message": "ASK_ME payload parity question"
+            }
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_committed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "seq": "<seq>"
+          }
+        },
+        {
+          "event": null,
+          "type": "tool_call_started",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "tool_index": 1,
+            "tool_input": {
+              "questions": [
+                {
+                  "id": "<id>",
+                  "options": [
+                    "blue",
+                    "green"
+                  ],
+                  "prompt": "Which color should the probe use?"
+                }
+              ]
+            },
+            "tool_name": "ask_user",
+            "tool_use_id": "<tool_use_id>"
+          }
+        },
+        {
+          "event": null,
+          "type": "tool_call_completed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "is_error": false,
+            "result": "Waiting for user input...",
+            "tool_index": 1,
+            "tool_name": "ask_user",
+            "tool_use_id": "<tool_use_id>"
+          }
+        },
+        {
+          "event": null,
+          "type": "llm_turn_complete",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "cache_creation_tokens": 0,
+            "cached_tokens": 0,
+            "cost_usd": 0.0,
+            "history_anchor_idx": -1,
+            "input_tokens": 0,
+            "iteration": 3,
+            "message_count": 5,
+            "model": "sse-parity-probe-model",
+            "output_tokens": 0,
+            "stop_reason": "tool_calls",
+            "system_prefix_sha": "692b774c98c7",
+            "system_suffix_sha": "e3b0c44298fc"
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_completed",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "output": {
+              "status": "completed"
+            }
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_received",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "blue",
+            "image_count": 0
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_started",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "input": {
+              "message": "blue"
+            }
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_committed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "seq": "<seq>"
+          }
+        },
+        {
+          "event": null,
+          "type": "client_output_delta",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "PAYLOAD_PARITY_OK",
+            "inner_turn": 0,
+            "iteration": 4,
+            "snapshot": "PAYLOAD_PARITY_OK"
+          }
+        },
+        {
+          "event": null,
+          "type": "llm_turn_complete",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "cache_creation_tokens": 0,
+            "cached_tokens": 0,
+            "cost_usd": 0.0,
+            "history_anchor_idx": -1,
+            "input_tokens": 0,
+            "iteration": 4,
+            "message_count": 8,
+            "model": "sse-parity-probe-model",
+            "output_tokens": 0,
+            "stop_reason": "stop",
+            "system_prefix_sha": "692b774c98c7",
+            "system_suffix_sha": "e3b0c44298fc"
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_requested",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "park_reason": "turn_done"
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_completed",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "output": {
+              "status": "completed"
+            }
+          }
+        }
+      ],
+      "frame_offsets_s": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "comments": [],
+      "comment_offsets_s": [],
+      "hold_started_s": null,
+      "error": ""
+    },
+    "stop": {
+      "status": 200,
+      "content_type": "text/event-stream",
+      "frame_count": 23,
+      "frames": [
+        {
+          "event": null,
+          "type": "session_snapshot",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": null,
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "activity": "awaiting_user",
+            "awaiting_input": true,
+            "current_execution_id": null,
+            "current_tool_calls": [],
+            "interrupt_cause": null,
+            "interrupted": false,
+            "is_executing": false,
+            "last_event_at": "2026-12-02T20:56:37.829268",
+            "last_event_seq": 53,
+            "last_queen_event_at": "2026-12-02T20:56:37.829268",
+            "park_reason": "turn_done",
+            "pending_questions": null,
+            "queen_busy_reason": "awaiting_input",
+            "snapshot_seq": 55
+          }
+        },
+        {
+          "event": null,
+          "type": "client_output_delta",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "PAYLOAD_PARITY_OK",
+            "inner_turn": 0,
+            "iteration": 0,
+            "snapshot": "PAYLOAD_PARITY_OK"
+          }
+        },
+        {
+          "event": null,
+          "type": "llm_turn_complete",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "cache_creation_tokens": 0,
+            "cached_tokens": 0,
+            "cost_usd": 0.0,
+            "history_anchor_idx": -1,
+            "input_tokens": 0,
+            "iteration": 0,
+            "message_count": 1,
+            "model": "sse-parity-probe-model",
+            "output_tokens": 0,
+            "stop_reason": "stop",
+            "system_prefix_sha": "692b774c98c7",
+            "system_suffix_sha": "e3b0c44298fc"
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_received",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "payload parity probe",
+            "image_count": 0
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_started",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "input": {
+              "message": "payload parity probe"
+            }
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_committed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "seq": "<seq>"
+          }
+        },
+        {
+          "event": null,
+          "type": "client_output_delta",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "PAYLOAD_PARITY_OK",
+            "inner_turn": 0,
+            "iteration": 2,
+            "snapshot": "PAYLOAD_PARITY_OK"
+          }
+        },
+        {
+          "event": null,
+          "type": "llm_turn_complete",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "cache_creation_tokens": 0,
+            "cached_tokens": 0,
+            "cost_usd": 0.0,
+            "history_anchor_idx": -1,
+            "input_tokens": 0,
+            "iteration": 2,
+            "message_count": 3,
+            "model": "sse-parity-probe-model",
+            "output_tokens": 0,
+            "stop_reason": "stop",
+            "system_prefix_sha": "692b774c98c7",
+            "system_suffix_sha": "e3b0c44298fc"
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_completed",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "output": {
+              "status": "completed"
+            }
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_received",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "ASK_ME payload parity question",
+            "image_count": 0
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_started",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "input": {
+              "message": "ASK_ME payload parity question"
+            }
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_committed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "seq": "<seq>"
+          }
+        },
+        {
+          "event": null,
+          "type": "tool_call_started",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "tool_index": 1,
+            "tool_input": {
+              "questions": [
+                {
+                  "id": "<id>",
+                  "options": [
+                    "blue",
+                    "green"
+                  ],
+                  "prompt": "Which color should the probe use?"
+                }
+              ]
+            },
+            "tool_name": "ask_user",
+            "tool_use_id": "<tool_use_id>"
+          }
+        },
+        {
+          "event": null,
+          "type": "tool_call_completed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "is_error": false,
+            "result": "Waiting for user input...",
+            "tool_index": 1,
+            "tool_name": "ask_user",
+            "tool_use_id": "<tool_use_id>"
+          }
+        },
+        {
+          "event": null,
+          "type": "llm_turn_complete",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "cache_creation_tokens": 0,
+            "cached_tokens": 0,
+            "cost_usd": 0.0,
+            "history_anchor_idx": -1,
+            "input_tokens": 0,
+            "iteration": 3,
+            "message_count": 5,
+            "model": "sse-parity-probe-model",
+            "output_tokens": 0,
+            "stop_reason": "tool_calls",
+            "system_prefix_sha": "692b774c98c7",
+            "system_suffix_sha": "e3b0c44298fc"
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_completed",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "output": {
+              "status": "completed"
+            }
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_received",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "blue",
+            "image_count": 0
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_started",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "input": {
+              "message": "blue"
+            }
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_committed",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": "<correlation_id>",
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "seq": "<seq>"
+          }
+        },
+        {
+          "event": null,
+          "type": "client_output_delta",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "content": "PAYLOAD_PARITY_OK",
+            "inner_turn": 0,
+            "iteration": 4,
+            "snapshot": "PAYLOAD_PARITY_OK"
+          }
+        },
+        {
+          "event": null,
+          "type": "llm_turn_complete",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "cache_creation_tokens": 0,
+            "cached_tokens": 0,
+            "cost_usd": 0.0,
+            "history_anchor_idx": -1,
+            "input_tokens": 0,
+            "iteration": 4,
+            "message_count": 8,
+            "model": "sse-parity-probe-model",
+            "output_tokens": 0,
+            "stop_reason": "stop",
+            "system_prefix_sha": "692b774c98c7",
+            "system_suffix_sha": "e3b0c44298fc"
+          }
+        },
+        {
+          "event": null,
+          "type": "client_input_requested",
+          "stream_id": "queen",
+          "node_id": "queen",
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "park_reason": "turn_done"
+          }
+        },
+        {
+          "event": null,
+          "type": "execution_completed",
+          "stream_id": "queen",
+          "node_id": null,
+          "execution_id": "<execution_id>",
+          "correlation_id": null,
+          "colony_id": null,
+          "run_id": "<absent>",
+          "seq": "<seq>",
+          "timestamp": "<timestamp>",
+          "data": {
+            "output": {
+              "status": "completed"
+            }
+          }
+        }
+      ],
+      "frame_offsets_s": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "comments": [
+        ": heartbeat"
+      ],
+      "comment_offsets_s": [
+        15.002
+      ],
+      "hold_started_s": null,
+      "error": ""
+    }
+  },
+  "history": [
+    {
+      "event": null,
+      "type": "queen_identity_selected",
+      "stream_id": "queen",
+      "node_id": null,
+      "execution_id": null,
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "name": "Steve Jobs",
+        "queen_id": "queen_growth",
+        "title": "Head of Growth"
+      }
+    },
+    {
+      "event": null,
+      "type": "reminder_injected",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "detail": "session_start",
+        "meta": {
+          "point": "session_start"
+        },
+        "source": "point:session_start"
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_started",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "max_iterations": 999999
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_iteration",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "iteration": 0,
+        "phase": "independent"
+      }
+    },
+    {
+      "event": null,
+      "type": "context_usage_updated",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": null,
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "breakdown": {
+          "conversation_chars": 0,
+          "image_blocks": 0,
+          "image_tokens": 0,
+          "system_chars": 21692,
+          "tool_defs_chars": 53945
+        },
+        "estimated_tokens": 25212,
+        "max_context_tokens": 180000,
+        "message_count": 0,
+        "trigger": "iteration_start",
+        "usage_pct": 14,
+        "usage_ratio": 0.1401
+      }
+    },
+    {
+      "event": null,
+      "type": "client_output_delta",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "content": "PAYLOAD_PARITY_OK",
+        "inner_turn": 0,
+        "iteration": 0,
+        "snapshot": "PAYLOAD_PARITY_OK"
+      }
+    },
+    {
+      "event": null,
+      "type": "llm_turn_complete",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "cache_creation_tokens": 0,
+        "cached_tokens": 0,
+        "cost_usd": 0.0,
+        "history_anchor_idx": -1,
+        "input_tokens": 0,
+        "iteration": 0,
+        "message_count": 1,
+        "model": "sse-parity-probe-model",
+        "output_tokens": 0,
+        "stop_reason": "stop",
+        "system_prefix_sha": "692b774c98c7",
+        "system_suffix_sha": "e3b0c44298fc"
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_requested",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "park_reason": "turn_done"
+      }
+    },
+    {
+      "event": null,
+      "type": "loop_state_changed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "activity": "awaiting_user",
+        "interrupt_cause": null,
+        "park_reason": "turn_done",
+        "questions": null
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_received",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": "<correlation_id>",
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "content": "payload parity probe",
+        "image_count": 0
+      }
+    },
+    {
+      "event": null,
+      "type": "execution_started",
+      "stream_id": "queen",
+      "node_id": null,
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "input": {
+          "message": "payload parity probe"
+        }
+      }
+    },
+    {
+      "event": null,
+      "type": "loop_state_changed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "activity": "executing",
+        "interrupt_cause": null,
+        "park_reason": null,
+        "questions": null
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_started",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "max_iterations": 999999
+      }
+    },
+    {
+      "event": null,
+      "type": "judge_verdict",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "action": "RETRY",
+        "feedback": "",
+        "iteration": 0,
+        "judge_type": "implicit"
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_committed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": "<correlation_id>",
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "seq": "<seq>"
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_iteration",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "iteration": 2,
+        "phase": "independent"
+      }
+    },
+    {
+      "event": null,
+      "type": "context_usage_updated",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": null,
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "breakdown": {
+          "conversation_chars": 28488,
+          "image_blocks": 0,
+          "image_tokens": 0,
+          "system_chars": 21692,
+          "tool_defs_chars": 53945
+        },
+        "estimated_tokens": 34708,
+        "max_context_tokens": 180000,
+        "message_count": 3,
+        "trigger": "iteration_start",
+        "usage_pct": 19,
+        "usage_ratio": 0.1928
+      }
+    },
+    {
+      "event": null,
+      "type": "client_output_delta",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "content": "PAYLOAD_PARITY_OK",
+        "inner_turn": 0,
+        "iteration": 2,
+        "snapshot": "PAYLOAD_PARITY_OK"
+      }
+    },
+    {
+      "event": null,
+      "type": "llm_turn_complete",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "cache_creation_tokens": 0,
+        "cached_tokens": 0,
+        "cost_usd": 0.0,
+        "history_anchor_idx": -1,
+        "input_tokens": 0,
+        "iteration": 2,
+        "message_count": 3,
+        "model": "sse-parity-probe-model",
+        "output_tokens": 0,
+        "stop_reason": "stop",
+        "system_prefix_sha": "692b774c98c7",
+        "system_suffix_sha": "e3b0c44298fc"
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_completed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "iterations": 2
+      }
+    },
+    {
+      "event": null,
+      "type": "session_title_updated",
+      "stream_id": "queen",
+      "node_id": null,
+      "execution_id": null,
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "session_id": "<session_id>",
+        "title": "PAYLOAD_PARITY_OK"
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_requested",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "park_reason": "turn_done"
+      }
+    },
+    {
+      "event": null,
+      "type": "loop_state_changed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "activity": "awaiting_user",
+        "interrupt_cause": null,
+        "park_reason": "turn_done",
+        "questions": null
+      }
+    },
+    {
+      "event": null,
+      "type": "execution_completed",
+      "stream_id": "queen",
+      "node_id": null,
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "output": {
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_received",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": "<correlation_id>",
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "content": "ASK_ME payload parity question",
+        "image_count": 0
+      }
+    },
+    {
+      "event": null,
+      "type": "execution_started",
+      "stream_id": "queen",
+      "node_id": null,
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "input": {
+          "message": "ASK_ME payload parity question"
+        }
+      }
+    },
+    {
+      "event": null,
+      "type": "loop_state_changed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "activity": "executing",
+        "interrupt_cause": null,
+        "park_reason": null,
+        "questions": null
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_started",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "max_iterations": 999999
+      }
+    },
+    {
+      "event": null,
+      "type": "judge_verdict",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "action": "RETRY",
+        "feedback": "",
+        "iteration": 1,
+        "judge_type": "implicit"
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_committed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": "<correlation_id>",
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "seq": "<seq>"
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_iteration",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "iteration": 3,
+        "phase": "independent"
+      }
+    },
+    {
+      "event": null,
+      "type": "context_usage_updated",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": null,
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "breakdown": {
+          "conversation_chars": 28558,
+          "image_blocks": 0,
+          "image_tokens": 0,
+          "system_chars": 21692,
+          "tool_defs_chars": 53945
+        },
+        "estimated_tokens": 34731,
+        "max_context_tokens": 180000,
+        "message_count": 5,
+        "trigger": "iteration_start",
+        "usage_pct": 19,
+        "usage_ratio": 0.193
+      }
+    },
+    {
+      "event": null,
+      "type": "tool_call_started",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "tool_index": 1,
+        "tool_input": {
+          "questions": [
+            {
+              "id": "<id>",
+              "options": [
+                "blue",
+                "green"
+              ],
+              "prompt": "Which color should the probe use?"
+            }
+          ]
+        },
+        "tool_name": "ask_user",
+        "tool_use_id": "<tool_use_id>"
+      }
+    },
+    {
+      "event": null,
+      "type": "tool_call_completed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "is_error": false,
+        "result": "Waiting for user input...",
+        "tool_index": 1,
+        "tool_name": "ask_user",
+        "tool_use_id": "<tool_use_id>"
+      }
+    },
+    {
+      "event": null,
+      "type": "context_usage_updated",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": null,
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "breakdown": {
+          "conversation_chars": 28700,
+          "image_blocks": 0,
+          "image_tokens": 0,
+          "system_chars": 21692,
+          "tool_defs_chars": 53945
+        },
+        "estimated_tokens": 34779,
+        "max_context_tokens": 180000,
+        "message_count": 7,
+        "trigger": "post_tool_call",
+        "usage_pct": 19,
+        "usage_ratio": 0.1932
+      }
+    },
+    {
+      "event": null,
+      "type": "context_usage_updated",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": null,
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "breakdown": {
+          "conversation_chars": 28700,
+          "image_blocks": 0,
+          "image_tokens": 0,
+          "system_chars": 21692,
+          "tool_defs_chars": 53945
+        },
+        "estimated_tokens": 34779,
+        "max_context_tokens": 180000,
+        "message_count": 7,
+        "trigger": "post_tool_results",
+        "usage_pct": 19,
+        "usage_ratio": 0.1932
+      }
+    },
+    {
+      "event": null,
+      "type": "llm_turn_complete",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "cache_creation_tokens": 0,
+        "cached_tokens": 0,
+        "cost_usd": 0.0,
+        "history_anchor_idx": -1,
+        "input_tokens": 0,
+        "iteration": 3,
+        "message_count": 5,
+        "model": "sse-parity-probe-model",
+        "output_tokens": 0,
+        "stop_reason": "tool_calls",
+        "system_prefix_sha": "692b774c98c7",
+        "system_suffix_sha": "e3b0c44298fc"
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_completed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "iterations": 3
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_requested",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "park_reason": "ask_user",
+        "questions": [
+          {
+            "id": "<id>",
+            "options": [
+              "blue",
+              "green"
+            ],
+            "prompt": "Which color should the probe use?"
+          }
+        ]
+      }
+    },
+    {
+      "event": null,
+      "type": "loop_state_changed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "activity": "awaiting_user",
+        "interrupt_cause": null,
+        "park_reason": "ask_user",
+        "questions": null
+      }
+    },
+    {
+      "event": null,
+      "type": "execution_completed",
+      "stream_id": "queen",
+      "node_id": null,
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "output": {
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_received",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": "<correlation_id>",
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "content": "blue",
+        "image_count": 0
+      }
+    },
+    {
+      "event": null,
+      "type": "execution_started",
+      "stream_id": "queen",
+      "node_id": null,
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "input": {
+          "message": "blue"
+        }
+      }
+    },
+    {
+      "event": null,
+      "type": "loop_state_changed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "activity": "executing",
+        "interrupt_cause": null,
+        "park_reason": null,
+        "questions": null
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_started",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "max_iterations": 999999
+      }
+    },
+    {
+      "event": null,
+      "type": "judge_verdict",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "action": "RETRY",
+        "feedback": "",
+        "iteration": 2,
+        "judge_type": "implicit"
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_committed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": "<correlation_id>",
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "seq": "<seq>"
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_iteration",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "iteration": 4,
+        "phase": "independent"
+      }
+    },
+    {
+      "event": null,
+      "type": "context_usage_updated",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": null,
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "breakdown": {
+          "conversation_chars": 28727,
+          "image_blocks": 0,
+          "image_tokens": 0,
+          "system_chars": 21692,
+          "tool_defs_chars": 53945
+        },
+        "estimated_tokens": 34788,
+        "max_context_tokens": 180000,
+        "message_count": 8,
+        "trigger": "iteration_start",
+        "usage_pct": 19,
+        "usage_ratio": 0.1933
+      }
+    },
+    {
+      "event": null,
+      "type": "client_output_delta",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "content": "PAYLOAD_PARITY_OK",
+        "inner_turn": 0,
+        "iteration": 4,
+        "snapshot": "PAYLOAD_PARITY_OK"
+      }
+    },
+    {
+      "event": null,
+      "type": "llm_turn_complete",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "cache_creation_tokens": 0,
+        "cached_tokens": 0,
+        "cost_usd": 0.0,
+        "history_anchor_idx": -1,
+        "input_tokens": 0,
+        "iteration": 4,
+        "message_count": 8,
+        "model": "sse-parity-probe-model",
+        "output_tokens": 0,
+        "stop_reason": "stop",
+        "system_prefix_sha": "692b774c98c7",
+        "system_suffix_sha": "e3b0c44298fc"
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_completed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "iterations": 4
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_requested",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "park_reason": "turn_done"
+      }
+    },
+    {
+      "event": null,
+      "type": "loop_state_changed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "activity": "awaiting_user",
+        "interrupt_cause": null,
+        "park_reason": "turn_done",
+        "questions": null
+      }
+    },
+    {
+      "event": null,
+      "type": "execution_completed",
+      "stream_id": "queen",
+      "node_id": null,
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "output": {
+          "status": "completed"
+        }
+      }
+    }
+  ],
+  "history_after_stop": [
+    {
+      "event": null,
+      "type": "queen_identity_selected",
+      "stream_id": "queen",
+      "node_id": null,
+      "execution_id": null,
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "name": "Steve Jobs",
+        "queen_id": "queen_growth",
+        "title": "Head of Growth"
+      }
+    },
+    {
+      "event": null,
+      "type": "reminder_injected",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "detail": "session_start",
+        "meta": {
+          "point": "session_start"
+        },
+        "source": "point:session_start"
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_started",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "max_iterations": 999999
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_iteration",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "iteration": 0,
+        "phase": "independent"
+      }
+    },
+    {
+      "event": null,
+      "type": "context_usage_updated",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": null,
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "breakdown": {
+          "conversation_chars": 0,
+          "image_blocks": 0,
+          "image_tokens": 0,
+          "system_chars": 21692,
+          "tool_defs_chars": 53945
+        },
+        "estimated_tokens": 25212,
+        "max_context_tokens": 180000,
+        "message_count": 0,
+        "trigger": "iteration_start",
+        "usage_pct": 14,
+        "usage_ratio": 0.1401
+      }
+    },
+    {
+      "event": null,
+      "type": "client_output_delta",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "content": "PAYLOAD_PARITY_OK",
+        "inner_turn": 0,
+        "iteration": 0,
+        "snapshot": "PAYLOAD_PARITY_OK"
+      }
+    },
+    {
+      "event": null,
+      "type": "llm_turn_complete",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "cache_creation_tokens": 0,
+        "cached_tokens": 0,
+        "cost_usd": 0.0,
+        "history_anchor_idx": -1,
+        "input_tokens": 0,
+        "iteration": 0,
+        "message_count": 1,
+        "model": "sse-parity-probe-model",
+        "output_tokens": 0,
+        "stop_reason": "stop",
+        "system_prefix_sha": "692b774c98c7",
+        "system_suffix_sha": "e3b0c44298fc"
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_requested",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "park_reason": "turn_done"
+      }
+    },
+    {
+      "event": null,
+      "type": "loop_state_changed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "activity": "awaiting_user",
+        "interrupt_cause": null,
+        "park_reason": "turn_done",
+        "questions": null
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_received",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": "<correlation_id>",
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "content": "payload parity probe",
+        "image_count": 0
+      }
+    },
+    {
+      "event": null,
+      "type": "execution_started",
+      "stream_id": "queen",
+      "node_id": null,
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "input": {
+          "message": "payload parity probe"
+        }
+      }
+    },
+    {
+      "event": null,
+      "type": "loop_state_changed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "activity": "executing",
+        "interrupt_cause": null,
+        "park_reason": null,
+        "questions": null
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_started",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "max_iterations": 999999
+      }
+    },
+    {
+      "event": null,
+      "type": "judge_verdict",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "action": "RETRY",
+        "feedback": "",
+        "iteration": 0,
+        "judge_type": "implicit"
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_committed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": "<correlation_id>",
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "seq": "<seq>"
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_iteration",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "iteration": 2,
+        "phase": "independent"
+      }
+    },
+    {
+      "event": null,
+      "type": "context_usage_updated",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": null,
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "breakdown": {
+          "conversation_chars": 28488,
+          "image_blocks": 0,
+          "image_tokens": 0,
+          "system_chars": 21692,
+          "tool_defs_chars": 53945
+        },
+        "estimated_tokens": 34708,
+        "max_context_tokens": 180000,
+        "message_count": 3,
+        "trigger": "iteration_start",
+        "usage_pct": 19,
+        "usage_ratio": 0.1928
+      }
+    },
+    {
+      "event": null,
+      "type": "client_output_delta",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "content": "PAYLOAD_PARITY_OK",
+        "inner_turn": 0,
+        "iteration": 2,
+        "snapshot": "PAYLOAD_PARITY_OK"
+      }
+    },
+    {
+      "event": null,
+      "type": "llm_turn_complete",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "cache_creation_tokens": 0,
+        "cached_tokens": 0,
+        "cost_usd": 0.0,
+        "history_anchor_idx": -1,
+        "input_tokens": 0,
+        "iteration": 2,
+        "message_count": 3,
+        "model": "sse-parity-probe-model",
+        "output_tokens": 0,
+        "stop_reason": "stop",
+        "system_prefix_sha": "692b774c98c7",
+        "system_suffix_sha": "e3b0c44298fc"
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_completed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "iterations": 2
+      }
+    },
+    {
+      "event": null,
+      "type": "session_title_updated",
+      "stream_id": "queen",
+      "node_id": null,
+      "execution_id": null,
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "session_id": "<session_id>",
+        "title": "PAYLOAD_PARITY_OK"
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_requested",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "park_reason": "turn_done"
+      }
+    },
+    {
+      "event": null,
+      "type": "loop_state_changed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "activity": "awaiting_user",
+        "interrupt_cause": null,
+        "park_reason": "turn_done",
+        "questions": null
+      }
+    },
+    {
+      "event": null,
+      "type": "execution_completed",
+      "stream_id": "queen",
+      "node_id": null,
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "output": {
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_received",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": "<correlation_id>",
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "content": "ASK_ME payload parity question",
+        "image_count": 0
+      }
+    },
+    {
+      "event": null,
+      "type": "execution_started",
+      "stream_id": "queen",
+      "node_id": null,
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "input": {
+          "message": "ASK_ME payload parity question"
+        }
+      }
+    },
+    {
+      "event": null,
+      "type": "loop_state_changed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "activity": "executing",
+        "interrupt_cause": null,
+        "park_reason": null,
+        "questions": null
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_started",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "max_iterations": 999999
+      }
+    },
+    {
+      "event": null,
+      "type": "judge_verdict",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "action": "RETRY",
+        "feedback": "",
+        "iteration": 1,
+        "judge_type": "implicit"
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_committed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": "<correlation_id>",
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "seq": "<seq>"
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_iteration",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "iteration": 3,
+        "phase": "independent"
+      }
+    },
+    {
+      "event": null,
+      "type": "context_usage_updated",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": null,
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "breakdown": {
+          "conversation_chars": 28558,
+          "image_blocks": 0,
+          "image_tokens": 0,
+          "system_chars": 21692,
+          "tool_defs_chars": 53945
+        },
+        "estimated_tokens": 34731,
+        "max_context_tokens": 180000,
+        "message_count": 5,
+        "trigger": "iteration_start",
+        "usage_pct": 19,
+        "usage_ratio": 0.193
+      }
+    },
+    {
+      "event": null,
+      "type": "tool_call_started",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "tool_index": 1,
+        "tool_input": {
+          "questions": [
+            {
+              "id": "<id>",
+              "options": [
+                "blue",
+                "green"
+              ],
+              "prompt": "Which color should the probe use?"
+            }
+          ]
+        },
+        "tool_name": "ask_user",
+        "tool_use_id": "<tool_use_id>"
+      }
+    },
+    {
+      "event": null,
+      "type": "tool_call_completed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "is_error": false,
+        "result": "Waiting for user input...",
+        "tool_index": 1,
+        "tool_name": "ask_user",
+        "tool_use_id": "<tool_use_id>"
+      }
+    },
+    {
+      "event": null,
+      "type": "context_usage_updated",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": null,
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "breakdown": {
+          "conversation_chars": 28700,
+          "image_blocks": 0,
+          "image_tokens": 0,
+          "system_chars": 21692,
+          "tool_defs_chars": 53945
+        },
+        "estimated_tokens": 34779,
+        "max_context_tokens": 180000,
+        "message_count": 7,
+        "trigger": "post_tool_call",
+        "usage_pct": 19,
+        "usage_ratio": 0.1932
+      }
+    },
+    {
+      "event": null,
+      "type": "context_usage_updated",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": null,
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "breakdown": {
+          "conversation_chars": 28700,
+          "image_blocks": 0,
+          "image_tokens": 0,
+          "system_chars": 21692,
+          "tool_defs_chars": 53945
+        },
+        "estimated_tokens": 34779,
+        "max_context_tokens": 180000,
+        "message_count": 7,
+        "trigger": "post_tool_results",
+        "usage_pct": 19,
+        "usage_ratio": 0.1932
+      }
+    },
+    {
+      "event": null,
+      "type": "llm_turn_complete",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "cache_creation_tokens": 0,
+        "cached_tokens": 0,
+        "cost_usd": 0.0,
+        "history_anchor_idx": -1,
+        "input_tokens": 0,
+        "iteration": 3,
+        "message_count": 5,
+        "model": "sse-parity-probe-model",
+        "output_tokens": 0,
+        "stop_reason": "tool_calls",
+        "system_prefix_sha": "692b774c98c7",
+        "system_suffix_sha": "e3b0c44298fc"
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_completed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "iterations": 3
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_requested",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "park_reason": "ask_user",
+        "questions": [
+          {
+            "id": "<id>",
+            "options": [
+              "blue",
+              "green"
+            ],
+            "prompt": "Which color should the probe use?"
+          }
+        ]
+      }
+    },
+    {
+      "event": null,
+      "type": "loop_state_changed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "activity": "awaiting_user",
+        "interrupt_cause": null,
+        "park_reason": "ask_user",
+        "questions": null
+      }
+    },
+    {
+      "event": null,
+      "type": "execution_completed",
+      "stream_id": "queen",
+      "node_id": null,
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "output": {
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_received",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": "<correlation_id>",
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "content": "blue",
+        "image_count": 0
+      }
+    },
+    {
+      "event": null,
+      "type": "execution_started",
+      "stream_id": "queen",
+      "node_id": null,
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "input": {
+          "message": "blue"
+        }
+      }
+    },
+    {
+      "event": null,
+      "type": "loop_state_changed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "activity": "executing",
+        "interrupt_cause": null,
+        "park_reason": null,
+        "questions": null
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_started",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "max_iterations": 999999
+      }
+    },
+    {
+      "event": null,
+      "type": "judge_verdict",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "action": "RETRY",
+        "feedback": "",
+        "iteration": 2,
+        "judge_type": "implicit"
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_committed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": "<correlation_id>",
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "seq": "<seq>"
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_iteration",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "iteration": 4,
+        "phase": "independent"
+      }
+    },
+    {
+      "event": null,
+      "type": "context_usage_updated",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": null,
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "breakdown": {
+          "conversation_chars": 28727,
+          "image_blocks": 0,
+          "image_tokens": 0,
+          "system_chars": 21692,
+          "tool_defs_chars": 53945
+        },
+        "estimated_tokens": 34788,
+        "max_context_tokens": 180000,
+        "message_count": 8,
+        "trigger": "iteration_start",
+        "usage_pct": 19,
+        "usage_ratio": 0.1933
+      }
+    },
+    {
+      "event": null,
+      "type": "client_output_delta",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "content": "PAYLOAD_PARITY_OK",
+        "inner_turn": 0,
+        "iteration": 4,
+        "snapshot": "PAYLOAD_PARITY_OK"
+      }
+    },
+    {
+      "event": null,
+      "type": "llm_turn_complete",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "cache_creation_tokens": 0,
+        "cached_tokens": 0,
+        "cost_usd": 0.0,
+        "history_anchor_idx": -1,
+        "input_tokens": 0,
+        "iteration": 4,
+        "message_count": 8,
+        "model": "sse-parity-probe-model",
+        "output_tokens": 0,
+        "stop_reason": "stop",
+        "system_prefix_sha": "692b774c98c7",
+        "system_suffix_sha": "e3b0c44298fc"
+      }
+    },
+    {
+      "event": null,
+      "type": "node_loop_completed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "iterations": 4
+      }
+    },
+    {
+      "event": null,
+      "type": "client_input_requested",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "park_reason": "turn_done"
+      }
+    },
+    {
+      "event": null,
+      "type": "loop_state_changed",
+      "stream_id": "queen",
+      "node_id": "queen",
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "activity": "awaiting_user",
+        "interrupt_cause": null,
+        "park_reason": "turn_done",
+        "questions": null
+      }
+    },
+    {
+      "event": null,
+      "type": "execution_completed",
+      "stream_id": "queen",
+      "node_id": null,
+      "execution_id": "<execution_id>",
+      "correlation_id": null,
+      "colony_id": null,
+      "run_id": "<absent>",
+      "seq": "<seq>",
+      "timestamp": "<timestamp>",
+      "data": {
+        "output": {
+          "status": "completed"
+        }
+      }
+    }
+  ],
+  "heartbeat_hold_s": 36.0
+}

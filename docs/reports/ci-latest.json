@@ -1,9 +1,9 @@
 {
- "wave": 157,
- "at": "2026-12-02 20:44",
- "head": "22deb88c8",
+ "wave": 158,
+ "at": "2026-12-02 21:14",
+ "head": "3e7d375a7",
  "ci": 0,
  "qc": -1,
  "publish": 0,
- "note": "full make ci RC=0 on integration/tool-surface fd5aea594 (main 09b83602e); 7093 tests all parity-annotated; compat 14/14; queen and colony tool surfaces merged; api_parity 119/119 flow PASS, 1 registered gap (csv_sql); C6/C13/C12/consistency/coverage regenerated; QC pending"
+ "note": "full make ci RC=0 on main 3e7d375a7; 7093 tests all parity-annotated; compat 14/14; SSE golden 113/148 raw (111/110 core), api_parity 122/122 + flow PASS, 3 registered read gaps (queen/colony csv_sql, health/resources sampled); verification-only lanes, no product code change; QC pending"
 }

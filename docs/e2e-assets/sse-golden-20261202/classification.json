@@ -1,0 +1,1869 @@
+{
+  "documented_shutdown_tail_total": 1,
+  "expected_chat_events_not_observed": [],
+  "generated_at": "2026-12-02T21:03:18+08:00",
+  "missing_total": 0,
+  "payload_mismatch_total": 0,
+  "registered_extension_occurrences": {
+    "execution_completed": 12,
+    "execution_started": 12,
+    "node_loop_completed": 6,
+    "node_loop_started": 7
+  },
+  "registered_not_expected_observed": [],
+  "registry": {
+    "expected_chat_events": [
+      "execution_completed",
+      "execution_started",
+      "node_loop_completed",
+      "node_loop_started"
+    ],
+    "path": "go_hive/contracts/event-taxonomy/extensions.json",
+    "sha256": "d161747bff5af8be43158930dd5ec5b2855258c7a13bbf20fc39052633d3e0d9",
+    "sse_extension_names": [
+      "execution_completed",
+      "execution_failed",
+      "execution_started",
+      "node_loop_completed",
+      "node_loop_started"
+    ]
+  },
+  "schema": "hive.sse-frame-classification/1",
+  "streams": {
+    "history": {
+      "documented_shutdown_tail": [],
+      "equal_after_documented_transforms": true,
+      "event_names": [
+        null
+      ],
+      "field_shape": {
+        "client_input_committed": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 3,
+          "reference_data_keys": [
+            "seq"
+          ],
+          "registered_extension_type": false,
+          "target_count": 3,
+          "target_data_keys": [
+            "seq"
+          ],
+          "type_mismatch": []
+        },
+        "client_input_received": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 3,
+          "reference_data_keys": [
+            "content",
+            "image_count"
+          ],
+          "registered_extension_type": false,
+          "target_count": 3,
+          "target_data_keys": [
+            "content",
+            "image_count"
+          ],
+          "type_mismatch": []
+        },
+        "client_input_requested": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 4,
+          "reference_data_keys": [
+            "park_reason",
+            "questions",
+            "questions[]",
+            "questions[].id",
+            "questions[].options",
+            "questions[].options[]",
+            "questions[].prompt"
+          ],
+          "registered_extension_type": false,
+          "target_count": 4,
+          "target_data_keys": [
+            "park_reason",
+            "questions",
+            "questions[]",
+            "questions[].id",
+            "questions[].options",
+            "questions[].options[]",
+            "questions[].prompt"
+          ],
+          "type_mismatch": []
+        },
+        "client_output_delta": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 3,
+          "reference_data_keys": [
+            "content",
+            "inner_turn",
+            "iteration",
+            "snapshot"
+          ],
+          "registered_extension_type": false,
+          "target_count": 3,
+          "target_data_keys": [
+            "content",
+            "inner_turn",
+            "iteration",
+            "snapshot"
+          ],
+          "type_mismatch": []
+        },
+        "context_usage_updated": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 6,
+          "reference_data_keys": [
+            "breakdown",
+            "breakdown.conversation_chars",
+            "breakdown.image_blocks",
+            "breakdown.image_tokens",
+            "breakdown.system_chars",
+            "breakdown.tool_defs_chars",
+            "estimated_tokens",
+            "max_context_tokens",
+            "message_count",
+            "trigger",
+            "usage_pct",
+            "usage_ratio"
+          ],
+          "registered_extension_type": false,
+          "target_count": 6,
+          "target_data_keys": [
+            "breakdown",
+            "breakdown.conversation_chars",
+            "breakdown.image_blocks",
+            "breakdown.image_tokens",
+            "breakdown.system_chars",
+            "breakdown.tool_defs_chars",
+            "estimated_tokens",
+            "max_context_tokens",
+            "message_count",
+            "trigger",
+            "usage_pct",
+            "usage_ratio"
+          ],
+          "type_mismatch": []
+        },
+        "execution_completed": {
+          "expected_extension_shape": true,
+          "extra_keys_in_target": [
+            "output",
+            "output.status"
+          ],
+          "missing_keys_in_target": [],
+          "reference_count": 0,
+          "reference_data_keys": [],
+          "registered_extension_type": true,
+          "target_count": 3,
+          "target_data_keys": [
+            "output",
+            "output.status"
+          ],
+          "type_mismatch": []
+        },
+        "execution_started": {
+          "expected_extension_shape": true,
+          "extra_keys_in_target": [
+            "input",
+            "input.message"
+          ],
+          "missing_keys_in_target": [],
+          "reference_count": 0,
+          "reference_data_keys": [],
+          "registered_extension_type": true,
+          "target_count": 3,
+          "target_data_keys": [
+            "input",
+            "input.message"
+          ],
+          "type_mismatch": []
+        },
+        "judge_verdict": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 3,
+          "reference_data_keys": [
+            "action",
+            "feedback",
+            "iteration",
+            "judge_type"
+          ],
+          "registered_extension_type": false,
+          "target_count": 3,
+          "target_data_keys": [
+            "action",
+            "feedback",
+            "iteration",
+            "judge_type"
+          ],
+          "type_mismatch": []
+        },
+        "llm_turn_complete": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 4,
+          "reference_data_keys": [
+            "cache_creation_tokens",
+            "cached_tokens",
+            "cost_usd",
+            "history_anchor_idx",
+            "input_tokens",
+            "iteration",
+            "message_count",
+            "model",
+            "output_tokens",
+            "stop_reason",
+            "system_prefix_sha",
+            "system_suffix_sha"
+          ],
+          "registered_extension_type": false,
+          "target_count": 4,
+          "target_data_keys": [
+            "cache_creation_tokens",
+            "cached_tokens",
+            "cost_usd",
+            "history_anchor_idx",
+            "input_tokens",
+            "iteration",
+            "message_count",
+            "model",
+            "output_tokens",
+            "stop_reason",
+            "system_prefix_sha",
+            "system_suffix_sha"
+          ],
+          "type_mismatch": []
+        },
+        "loop_state_changed": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 7,
+          "reference_data_keys": [
+            "activity",
+            "interrupt_cause",
+            "park_reason",
+            "questions"
+          ],
+          "registered_extension_type": false,
+          "target_count": 7,
+          "target_data_keys": [
+            "activity",
+            "interrupt_cause",
+            "park_reason",
+            "questions"
+          ],
+          "type_mismatch": []
+        },
+        "node_loop_completed": {
+          "expected_extension_shape": true,
+          "extra_keys_in_target": [
+            "iterations"
+          ],
+          "missing_keys_in_target": [],
+          "reference_count": 0,
+          "reference_data_keys": [],
+          "registered_extension_type": true,
+          "target_count": 3,
+          "target_data_keys": [
+            "iterations"
+          ],
+          "type_mismatch": []
+        },
+        "node_loop_iteration": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 4,
+          "reference_data_keys": [
+            "iteration",
+            "phase"
+          ],
+          "registered_extension_type": false,
+          "target_count": 4,
+          "target_data_keys": [
+            "iteration",
+            "phase"
+          ],
+          "type_mismatch": []
+        },
+        "node_loop_started": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "max_iterations"
+          ],
+          "registered_extension_type": true,
+          "target_count": 4,
+          "target_data_keys": [
+            "max_iterations"
+          ],
+          "type_mismatch": []
+        },
+        "queen_identity_selected": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "name",
+            "queen_id",
+            "title"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "name",
+            "queen_id",
+            "title"
+          ],
+          "type_mismatch": []
+        },
+        "reminder_injected": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "detail",
+            "meta",
+            "meta.point",
+            "source"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "detail",
+            "meta",
+            "meta.point",
+            "source"
+          ],
+          "type_mismatch": []
+        },
+        "session_title_updated": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "session_id",
+            "title"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "session_id",
+            "title"
+          ],
+          "type_mismatch": []
+        },
+        "tool_call_completed": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "is_error",
+            "result",
+            "tool_index",
+            "tool_name",
+            "tool_use_id"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "is_error",
+            "result",
+            "tool_index",
+            "tool_name",
+            "tool_use_id"
+          ],
+          "type_mismatch": []
+        },
+        "tool_call_started": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "tool_index",
+            "tool_input",
+            "tool_input.questions",
+            "tool_input.questions[]",
+            "tool_input.questions[].id",
+            "tool_input.questions[].options",
+            "tool_input.questions[].options[]",
+            "tool_input.questions[].prompt",
+            "tool_name",
+            "tool_use_id"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "tool_index",
+            "tool_input",
+            "tool_input.questions",
+            "tool_input.questions[]",
+            "tool_input.questions[].id",
+            "tool_input.questions[].options",
+            "tool_input.questions[].options[]",
+            "tool_input.questions[].prompt",
+            "tool_name",
+            "tool_use_id"
+          ],
+          "type_mismatch": []
+        }
+      },
+      "missing_frames": [],
+      "payload_mismatches": [],
+      "reference_core_frames": 42,
+      "reference_frames": 43,
+      "registered_extension_frames": [
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 10,
+          "occurrence": "registered-envelope",
+          "reason": "Go runs one bounded agent loop per chat turn, so each turn opens an execution envelope. The frontend consumes it to mark the queen ready, light the typing indicator, and advance the replay turn counter used for stable message ids.",
+          "registered": true,
+          "stream": "history",
+          "type": "execution_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 12,
+          "occurrence": "registered-envelope",
+          "reason": "The per-turn boundary is the frontend's fallback streaming signal when an auto-park turn never emits execution_started, and it is in the server's critical-event set so backpressure cannot silently drop a turn start. The session-start occurrence is shared with Python; only the per-turn recurrence is Go-specific.",
+          "registered": true,
+          "stream": "history",
+          "type": "node_loop_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 19,
+          "occurrence": "registered-envelope",
+          "reason": "It closes the per-turn loop envelope opened by node_loop_started and carries the iteration count Go's chat tests pin. Colony chat consumes node_loop_completed for a node's log, and the server's SSE contract includes it in the default feed.",
+          "registered": true,
+          "stream": "history",
+          "type": "node_loop_completed"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 23,
+          "occurrence": "registered-envelope",
+          "reason": "Go's bounded turn must announce its terminal boundary on the session bus. The frontend clears the typing indicator on it, the history bootstrap uses it to decide whether a restored transcript has finished processing, and the overseer transcript recorder folds a turn's deltas into one assistant row at this boundary.",
+          "registered": true,
+          "stream": "history",
+          "type": "execution_completed"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 25,
+          "occurrence": "registered-envelope",
+          "reason": "Go runs one bounded agent loop per chat turn, so each turn opens an execution envelope. The frontend consumes it to mark the queen ready, light the typing indicator, and advance the replay turn counter used for stable message ids.",
+          "registered": true,
+          "stream": "history",
+          "type": "execution_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 27,
+          "occurrence": "registered-envelope",
+          "reason": "The per-turn boundary is the frontend's fallback streaming signal when an auto-park turn never emits execution_started, and it is in the server's critical-event set so backpressure cannot silently drop a turn start. The session-start occurrence is shared with Python; only the per-turn recurrence is Go-specific.",
+          "registered": true,
+          "stream": "history",
+          "type": "node_loop_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 37,
+          "occurrence": "registered-envelope",
+          "reason": "It closes the per-turn loop envelope opened by node_loop_started and carries the iteration count Go's chat tests pin. Colony chat consumes node_loop_completed for a node's log, and the server's SSE contract includes it in the default feed.",
+          "registered": true,
+          "stream": "history",
+          "type": "node_loop_completed"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 40,
+          "occurrence": "registered-envelope",
+          "reason": "Go's bounded turn must announce its terminal boundary on the session bus. The frontend clears the typing indicator on it, the history bootstrap uses it to decide whether a restored transcript has finished processing, and the overseer transcript recorder folds a turn's deltas into one assistant row at this boundary.",
+          "registered": true,
+          "stream": "history",
+          "type": "execution_completed"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 42,
+          "occurrence": "registered-envelope",
+          "reason": "Go runs one bounded agent loop per chat turn, so each turn opens an execution envelope. The frontend consumes it to mark the queen ready, light the typing indicator, and advance the replay turn counter used for stable message ids.",
+          "registered": true,
+          "stream": "history",
+          "type": "execution_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 44,
+          "occurrence": "registered-envelope",
+          "reason": "The per-turn boundary is the frontend's fallback streaming signal when an auto-park turn never emits execution_started, and it is in the server's critical-event set so backpressure cannot silently drop a turn start. The session-start occurrence is shared with Python; only the per-turn recurrence is Go-specific.",
+          "registered": true,
+          "stream": "history",
+          "type": "node_loop_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 51,
+          "occurrence": "registered-envelope",
+          "reason": "It closes the per-turn loop envelope opened by node_loop_started and carries the iteration count Go's chat tests pin. Colony chat consumes node_loop_completed for a node's log, and the server's SSE contract includes it in the default feed.",
+          "registered": true,
+          "stream": "history",
+          "type": "node_loop_completed"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 54,
+          "occurrence": "registered-envelope",
+          "reason": "Go's bounded turn must announce its terminal boundary on the session bus. The frontend clears the typing indicator on it, the history bootstrap uses it to decide whether a restored transcript has finished processing, and the overseer transcript recorder folds a turn's deltas into one assistant row at this boundary.",
+          "registered": true,
+          "stream": "history",
+          "type": "execution_completed"
+        }
+      ],
+      "shape_mismatches": [],
+      "target_core_frames": 42,
+      "target_frames": 55,
+      "type_count_delta": {
+        "execution_completed": {
+          "delta": 3,
+          "documented_shutdown_tail": false,
+          "reference": 0,
+          "registered_extension_type": true,
+          "target": 3
+        },
+        "execution_started": {
+          "delta": 3,
+          "documented_shutdown_tail": false,
+          "reference": 0,
+          "registered_extension_type": true,
+          "target": 3
+        },
+        "node_loop_completed": {
+          "delta": 3,
+          "documented_shutdown_tail": false,
+          "reference": 0,
+          "registered_extension_type": true,
+          "target": 3
+        },
+        "node_loop_started": {
+          "delta": 3,
+          "documented_shutdown_tail": false,
+          "reference": 1,
+          "registered_extension_type": true,
+          "target": 4
+        }
+      },
+      "unregistered_extra_frames": []
+    },
+    "live": {
+      "documented_shutdown_tail": [],
+      "equal_after_documented_transforms": true,
+      "event_names": [
+        null
+      ],
+      "field_shape": {
+        "client_input_committed": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 3,
+          "reference_data_keys": [
+            "seq"
+          ],
+          "registered_extension_type": false,
+          "target_count": 3,
+          "target_data_keys": [
+            "seq"
+          ],
+          "type_mismatch": []
+        },
+        "client_input_received": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 3,
+          "reference_data_keys": [
+            "content",
+            "image_count"
+          ],
+          "registered_extension_type": false,
+          "target_count": 3,
+          "target_data_keys": [
+            "content",
+            "image_count"
+          ],
+          "type_mismatch": []
+        },
+        "client_input_requested": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 4,
+          "reference_data_keys": [
+            "park_reason",
+            "questions",
+            "questions[]",
+            "questions[].id",
+            "questions[].options",
+            "questions[].options[]",
+            "questions[].prompt"
+          ],
+          "registered_extension_type": false,
+          "target_count": 4,
+          "target_data_keys": [
+            "park_reason",
+            "questions",
+            "questions[]",
+            "questions[].id",
+            "questions[].options",
+            "questions[].options[]",
+            "questions[].prompt"
+          ],
+          "type_mismatch": []
+        },
+        "client_output_delta": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 3,
+          "reference_data_keys": [
+            "content",
+            "inner_turn",
+            "iteration",
+            "snapshot"
+          ],
+          "registered_extension_type": false,
+          "target_count": 3,
+          "target_data_keys": [
+            "content",
+            "inner_turn",
+            "iteration",
+            "snapshot"
+          ],
+          "type_mismatch": []
+        },
+        "context_usage_updated": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 5,
+          "reference_data_keys": [
+            "breakdown",
+            "breakdown.conversation_chars",
+            "breakdown.image_blocks",
+            "breakdown.image_tokens",
+            "breakdown.system_chars",
+            "breakdown.tool_defs_chars",
+            "estimated_tokens",
+            "max_context_tokens",
+            "message_count",
+            "trigger",
+            "usage_pct",
+            "usage_ratio"
+          ],
+          "registered_extension_type": false,
+          "target_count": 5,
+          "target_data_keys": [
+            "breakdown",
+            "breakdown.conversation_chars",
+            "breakdown.image_blocks",
+            "breakdown.image_tokens",
+            "breakdown.system_chars",
+            "breakdown.tool_defs_chars",
+            "estimated_tokens",
+            "max_context_tokens",
+            "message_count",
+            "trigger",
+            "usage_pct",
+            "usage_ratio"
+          ],
+          "type_mismatch": []
+        },
+        "execution_completed": {
+          "expected_extension_shape": true,
+          "extra_keys_in_target": [
+            "output",
+            "output.status"
+          ],
+          "missing_keys_in_target": [],
+          "reference_count": 0,
+          "reference_data_keys": [],
+          "registered_extension_type": true,
+          "target_count": 3,
+          "target_data_keys": [
+            "output",
+            "output.status"
+          ],
+          "type_mismatch": []
+        },
+        "execution_started": {
+          "expected_extension_shape": true,
+          "extra_keys_in_target": [
+            "input",
+            "input.message"
+          ],
+          "missing_keys_in_target": [],
+          "reference_count": 0,
+          "reference_data_keys": [],
+          "registered_extension_type": true,
+          "target_count": 3,
+          "target_data_keys": [
+            "input",
+            "input.message"
+          ],
+          "type_mismatch": []
+        },
+        "llm_turn_complete": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 4,
+          "reference_data_keys": [
+            "cache_creation_tokens",
+            "cached_tokens",
+            "cost_usd",
+            "history_anchor_idx",
+            "input_tokens",
+            "iteration",
+            "message_count",
+            "model",
+            "output_tokens",
+            "stop_reason",
+            "system_prefix_sha",
+            "system_suffix_sha"
+          ],
+          "registered_extension_type": false,
+          "target_count": 4,
+          "target_data_keys": [
+            "cache_creation_tokens",
+            "cached_tokens",
+            "cost_usd",
+            "history_anchor_idx",
+            "input_tokens",
+            "iteration",
+            "message_count",
+            "model",
+            "output_tokens",
+            "stop_reason",
+            "system_prefix_sha",
+            "system_suffix_sha"
+          ],
+          "type_mismatch": []
+        },
+        "loop_state_changed": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 6,
+          "reference_data_keys": [
+            "activity",
+            "interrupt_cause",
+            "park_reason",
+            "questions"
+          ],
+          "registered_extension_type": false,
+          "target_count": 6,
+          "target_data_keys": [
+            "activity",
+            "interrupt_cause",
+            "park_reason",
+            "questions"
+          ],
+          "type_mismatch": []
+        },
+        "node_loop_completed": {
+          "expected_extension_shape": true,
+          "extra_keys_in_target": [
+            "iterations"
+          ],
+          "missing_keys_in_target": [],
+          "reference_count": 0,
+          "reference_data_keys": [],
+          "registered_extension_type": true,
+          "target_count": 3,
+          "target_data_keys": [
+            "iterations"
+          ],
+          "type_mismatch": []
+        },
+        "node_loop_iteration": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 3,
+          "reference_data_keys": [
+            "iteration",
+            "phase"
+          ],
+          "registered_extension_type": false,
+          "target_count": 3,
+          "target_data_keys": [
+            "iteration",
+            "phase"
+          ],
+          "type_mismatch": []
+        },
+        "node_loop_started": {
+          "expected_extension_shape": true,
+          "extra_keys_in_target": [
+            "max_iterations"
+          ],
+          "missing_keys_in_target": [],
+          "reference_count": 0,
+          "reference_data_keys": [],
+          "registered_extension_type": true,
+          "target_count": 3,
+          "target_data_keys": [
+            "max_iterations"
+          ],
+          "type_mismatch": []
+        },
+        "session_snapshot": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "activity",
+            "awaiting_input",
+            "current_execution_id",
+            "current_tool_calls",
+            "interrupt_cause",
+            "interrupted",
+            "is_executing",
+            "last_event_at",
+            "last_event_seq",
+            "last_queen_event_at",
+            "park_reason",
+            "pending_questions",
+            "queen_busy_reason",
+            "snapshot_seq"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "activity",
+            "awaiting_input",
+            "current_execution_id",
+            "current_tool_calls",
+            "interrupt_cause",
+            "interrupted",
+            "is_executing",
+            "last_event_at",
+            "last_event_seq",
+            "last_queen_event_at",
+            "park_reason",
+            "pending_questions",
+            "queen_busy_reason",
+            "snapshot_seq"
+          ],
+          "type_mismatch": []
+        },
+        "session_title_updated": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "session_id",
+            "title"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "session_id",
+            "title"
+          ],
+          "type_mismatch": []
+        },
+        "tool_call_completed": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "is_error",
+            "result",
+            "tool_index",
+            "tool_name",
+            "tool_use_id"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "is_error",
+            "result",
+            "tool_index",
+            "tool_name",
+            "tool_use_id"
+          ],
+          "type_mismatch": []
+        },
+        "tool_call_started": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "tool_index",
+            "tool_input",
+            "tool_input.questions",
+            "tool_input.questions[]",
+            "tool_input.questions[].id",
+            "tool_input.questions[].options",
+            "tool_input.questions[].options[]",
+            "tool_input.questions[].prompt",
+            "tool_name",
+            "tool_use_id"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "tool_index",
+            "tool_input",
+            "tool_input.questions",
+            "tool_input.questions[]",
+            "tool_input.questions[].id",
+            "tool_input.questions[].options",
+            "tool_input.questions[].options[]",
+            "tool_input.questions[].prompt",
+            "tool_name",
+            "tool_use_id"
+          ],
+          "type_mismatch": []
+        }
+      },
+      "missing_frames": [],
+      "payload_mismatches": [],
+      "reference_core_frames": 34,
+      "reference_frames": 35,
+      "registered_extension_frames": [
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 5,
+          "occurrence": "registered-envelope",
+          "reason": "Go runs one bounded agent loop per chat turn, so each turn opens an execution envelope. The frontend consumes it to mark the queen ready, light the typing indicator, and advance the replay turn counter used for stable message ids.",
+          "registered": true,
+          "stream": "live",
+          "type": "execution_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 7,
+          "occurrence": "registered-envelope",
+          "reason": "The per-turn boundary is the frontend's fallback streaming signal when an auto-park turn never emits execution_started, and it is in the server's critical-event set so backpressure cannot silently drop a turn start. The session-start occurrence is shared with Python; only the per-turn recurrence is Go-specific.",
+          "registered": true,
+          "stream": "live",
+          "type": "node_loop_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 13,
+          "occurrence": "registered-envelope",
+          "reason": "It closes the per-turn loop envelope opened by node_loop_started and carries the iteration count Go's chat tests pin. Colony chat consumes node_loop_completed for a node's log, and the server's SSE contract includes it in the default feed.",
+          "registered": true,
+          "stream": "live",
+          "type": "node_loop_completed"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 17,
+          "occurrence": "registered-envelope",
+          "reason": "Go's bounded turn must announce its terminal boundary on the session bus. The frontend clears the typing indicator on it, the history bootstrap uses it to decide whether a restored transcript has finished processing, and the overseer transcript recorder folds a turn's deltas into one assistant row at this boundary.",
+          "registered": true,
+          "stream": "live",
+          "type": "execution_completed"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 19,
+          "occurrence": "registered-envelope",
+          "reason": "Go runs one bounded agent loop per chat turn, so each turn opens an execution envelope. The frontend consumes it to mark the queen ready, light the typing indicator, and advance the replay turn counter used for stable message ids.",
+          "registered": true,
+          "stream": "live",
+          "type": "execution_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 21,
+          "occurrence": "registered-envelope",
+          "reason": "The per-turn boundary is the frontend's fallback streaming signal when an auto-park turn never emits execution_started, and it is in the server's critical-event set so backpressure cannot silently drop a turn start. The session-start occurrence is shared with Python; only the per-turn recurrence is Go-specific.",
+          "registered": true,
+          "stream": "live",
+          "type": "node_loop_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 30,
+          "occurrence": "registered-envelope",
+          "reason": "It closes the per-turn loop envelope opened by node_loop_started and carries the iteration count Go's chat tests pin. Colony chat consumes node_loop_completed for a node's log, and the server's SSE contract includes it in the default feed.",
+          "registered": true,
+          "stream": "live",
+          "type": "node_loop_completed"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 33,
+          "occurrence": "registered-envelope",
+          "reason": "Go's bounded turn must announce its terminal boundary on the session bus. The frontend clears the typing indicator on it, the history bootstrap uses it to decide whether a restored transcript has finished processing, and the overseer transcript recorder folds a turn's deltas into one assistant row at this boundary.",
+          "registered": true,
+          "stream": "live",
+          "type": "execution_completed"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 35,
+          "occurrence": "registered-envelope",
+          "reason": "Go runs one bounded agent loop per chat turn, so each turn opens an execution envelope. The frontend consumes it to mark the queen ready, light the typing indicator, and advance the replay turn counter used for stable message ids.",
+          "registered": true,
+          "stream": "live",
+          "type": "execution_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 37,
+          "occurrence": "registered-envelope",
+          "reason": "The per-turn boundary is the frontend's fallback streaming signal when an auto-park turn never emits execution_started, and it is in the server's critical-event set so backpressure cannot silently drop a turn start. The session-start occurrence is shared with Python; only the per-turn recurrence is Go-specific.",
+          "registered": true,
+          "stream": "live",
+          "type": "node_loop_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 43,
+          "occurrence": "registered-envelope",
+          "reason": "It closes the per-turn loop envelope opened by node_loop_started and carries the iteration count Go's chat tests pin. Colony chat consumes node_loop_completed for a node's log, and the server's SSE contract includes it in the default feed.",
+          "registered": true,
+          "stream": "live",
+          "type": "node_loop_completed"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 46,
+          "occurrence": "registered-envelope",
+          "reason": "Go's bounded turn must announce its terminal boundary on the session bus. The frontend clears the typing indicator on it, the history bootstrap uses it to decide whether a restored transcript has finished processing, and the overseer transcript recorder folds a turn's deltas into one assistant row at this boundary.",
+          "registered": true,
+          "stream": "live",
+          "type": "execution_completed"
+        }
+      ],
+      "shape_mismatches": [],
+      "target_core_frames": 34,
+      "target_frames": 47,
+      "type_count_delta": {
+        "execution_completed": {
+          "delta": 3,
+          "documented_shutdown_tail": false,
+          "reference": 0,
+          "registered_extension_type": true,
+          "target": 3
+        },
+        "execution_started": {
+          "delta": 3,
+          "documented_shutdown_tail": false,
+          "reference": 0,
+          "registered_extension_type": true,
+          "target": 3
+        },
+        "node_loop_completed": {
+          "delta": 3,
+          "documented_shutdown_tail": false,
+          "reference": 0,
+          "registered_extension_type": true,
+          "target": 3
+        },
+        "node_loop_started": {
+          "delta": 3,
+          "documented_shutdown_tail": false,
+          "reference": 0,
+          "registered_extension_type": true,
+          "target": 3
+        }
+      },
+      "unregistered_extra_frames": []
+    },
+    "replay": {
+      "documented_shutdown_tail": [],
+      "equal_after_documented_transforms": true,
+      "event_names": [
+        null
+      ],
+      "field_shape": {
+        "client_input_committed": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 3,
+          "reference_data_keys": [
+            "seq"
+          ],
+          "registered_extension_type": false,
+          "target_count": 3,
+          "target_data_keys": [
+            "seq"
+          ],
+          "type_mismatch": []
+        },
+        "client_input_received": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 3,
+          "reference_data_keys": [
+            "content",
+            "image_count"
+          ],
+          "registered_extension_type": false,
+          "target_count": 3,
+          "target_data_keys": [
+            "content",
+            "image_count"
+          ],
+          "type_mismatch": []
+        },
+        "client_input_requested": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "park_reason"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "park_reason"
+          ],
+          "type_mismatch": []
+        },
+        "client_output_delta": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 3,
+          "reference_data_keys": [
+            "content",
+            "inner_turn",
+            "iteration",
+            "snapshot"
+          ],
+          "registered_extension_type": false,
+          "target_count": 3,
+          "target_data_keys": [
+            "content",
+            "inner_turn",
+            "iteration",
+            "snapshot"
+          ],
+          "type_mismatch": []
+        },
+        "execution_completed": {
+          "expected_extension_shape": true,
+          "extra_keys_in_target": [
+            "output",
+            "output.status"
+          ],
+          "missing_keys_in_target": [],
+          "reference_count": 0,
+          "reference_data_keys": [],
+          "registered_extension_type": true,
+          "target_count": 3,
+          "target_data_keys": [
+            "output",
+            "output.status"
+          ],
+          "type_mismatch": []
+        },
+        "execution_started": {
+          "expected_extension_shape": true,
+          "extra_keys_in_target": [
+            "input",
+            "input.message"
+          ],
+          "missing_keys_in_target": [],
+          "reference_count": 0,
+          "reference_data_keys": [],
+          "registered_extension_type": true,
+          "target_count": 3,
+          "target_data_keys": [
+            "input",
+            "input.message"
+          ],
+          "type_mismatch": []
+        },
+        "llm_turn_complete": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 4,
+          "reference_data_keys": [
+            "cache_creation_tokens",
+            "cached_tokens",
+            "cost_usd",
+            "history_anchor_idx",
+            "input_tokens",
+            "iteration",
+            "message_count",
+            "model",
+            "output_tokens",
+            "stop_reason",
+            "system_prefix_sha",
+            "system_suffix_sha"
+          ],
+          "registered_extension_type": false,
+          "target_count": 4,
+          "target_data_keys": [
+            "cache_creation_tokens",
+            "cached_tokens",
+            "cost_usd",
+            "history_anchor_idx",
+            "input_tokens",
+            "iteration",
+            "message_count",
+            "model",
+            "output_tokens",
+            "stop_reason",
+            "system_prefix_sha",
+            "system_suffix_sha"
+          ],
+          "type_mismatch": []
+        },
+        "session_snapshot": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "activity",
+            "awaiting_input",
+            "current_execution_id",
+            "current_tool_calls",
+            "interrupt_cause",
+            "interrupted",
+            "is_executing",
+            "last_event_at",
+            "last_event_seq",
+            "last_queen_event_at",
+            "park_reason",
+            "pending_questions",
+            "queen_busy_reason",
+            "snapshot_seq"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "activity",
+            "awaiting_input",
+            "current_execution_id",
+            "current_tool_calls",
+            "interrupt_cause",
+            "interrupted",
+            "is_executing",
+            "last_event_at",
+            "last_event_seq",
+            "last_queen_event_at",
+            "park_reason",
+            "pending_questions",
+            "queen_busy_reason",
+            "snapshot_seq"
+          ],
+          "type_mismatch": []
+        },
+        "tool_call_completed": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "is_error",
+            "result",
+            "tool_index",
+            "tool_name",
+            "tool_use_id"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "is_error",
+            "result",
+            "tool_index",
+            "tool_name",
+            "tool_use_id"
+          ],
+          "type_mismatch": []
+        },
+        "tool_call_started": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "tool_index",
+            "tool_input",
+            "tool_input.questions",
+            "tool_input.questions[]",
+            "tool_input.questions[].id",
+            "tool_input.questions[].options",
+            "tool_input.questions[].options[]",
+            "tool_input.questions[].prompt",
+            "tool_name",
+            "tool_use_id"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "tool_index",
+            "tool_input",
+            "tool_input.questions",
+            "tool_input.questions[]",
+            "tool_input.questions[].id",
+            "tool_input.questions[].options",
+            "tool_input.questions[].options[]",
+            "tool_input.questions[].prompt",
+            "tool_name",
+            "tool_use_id"
+          ],
+          "type_mismatch": []
+        }
+      },
+      "missing_frames": [],
+      "payload_mismatches": [],
+      "reference_core_frames": 17,
+      "reference_frames": 17,
+      "registered_extension_frames": [
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 4,
+          "occurrence": "registered-envelope",
+          "reason": "Go runs one bounded agent loop per chat turn, so each turn opens an execution envelope. The frontend consumes it to mark the queen ready, light the typing indicator, and advance the replay turn counter used for stable message ids.",
+          "registered": true,
+          "stream": "replay",
+          "type": "execution_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 8,
+          "occurrence": "registered-envelope",
+          "reason": "Go's bounded turn must announce its terminal boundary on the session bus. The frontend clears the typing indicator on it, the history bootstrap uses it to decide whether a restored transcript has finished processing, and the overseer transcript recorder folds a turn's deltas into one assistant row at this boundary.",
+          "registered": true,
+          "stream": "replay",
+          "type": "execution_completed"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 10,
+          "occurrence": "registered-envelope",
+          "reason": "Go runs one bounded agent loop per chat turn, so each turn opens an execution envelope. The frontend consumes it to mark the queen ready, light the typing indicator, and advance the replay turn counter used for stable message ids.",
+          "registered": true,
+          "stream": "replay",
+          "type": "execution_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 15,
+          "occurrence": "registered-envelope",
+          "reason": "Go's bounded turn must announce its terminal boundary on the session bus. The frontend clears the typing indicator on it, the history bootstrap uses it to decide whether a restored transcript has finished processing, and the overseer transcript recorder folds a turn's deltas into one assistant row at this boundary.",
+          "registered": true,
+          "stream": "replay",
+          "type": "execution_completed"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 17,
+          "occurrence": "registered-envelope",
+          "reason": "Go runs one bounded agent loop per chat turn, so each turn opens an execution envelope. The frontend consumes it to mark the queen ready, light the typing indicator, and advance the replay turn counter used for stable message ids.",
+          "registered": true,
+          "stream": "replay",
+          "type": "execution_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 22,
+          "occurrence": "registered-envelope",
+          "reason": "Go's bounded turn must announce its terminal boundary on the session bus. The frontend clears the typing indicator on it, the history bootstrap uses it to decide whether a restored transcript has finished processing, and the overseer transcript recorder folds a turn's deltas into one assistant row at this boundary.",
+          "registered": true,
+          "stream": "replay",
+          "type": "execution_completed"
+        }
+      ],
+      "shape_mismatches": [],
+      "target_core_frames": 17,
+      "target_frames": 23,
+      "type_count_delta": {
+        "execution_completed": {
+          "delta": 3,
+          "documented_shutdown_tail": false,
+          "reference": 0,
+          "registered_extension_type": true,
+          "target": 3
+        },
+        "execution_started": {
+          "delta": 3,
+          "documented_shutdown_tail": false,
+          "reference": 0,
+          "registered_extension_type": true,
+          "target": 3
+        }
+      },
+      "unregistered_extra_frames": []
+    },
+    "stop": {
+      "documented_shutdown_tail": [
+        {
+          "allowed": true,
+          "classification": "documented-shutdown-tail",
+          "index": 17,
+          "reason": "Python's permanent queen loop may publish one final loop_state_changed after the last parked state; Go's bounded turn is already closed. Recorded, not contractual.",
+          "stream": "stop",
+          "type": "loop_state_changed"
+        }
+      ],
+      "equal_after_documented_transforms": false,
+      "event_names": [
+        null
+      ],
+      "field_shape": {
+        "client_input_committed": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 3,
+          "reference_data_keys": [
+            "seq"
+          ],
+          "registered_extension_type": false,
+          "target_count": 3,
+          "target_data_keys": [
+            "seq"
+          ],
+          "type_mismatch": []
+        },
+        "client_input_received": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 3,
+          "reference_data_keys": [
+            "content",
+            "image_count"
+          ],
+          "registered_extension_type": false,
+          "target_count": 3,
+          "target_data_keys": [
+            "content",
+            "image_count"
+          ],
+          "type_mismatch": []
+        },
+        "client_input_requested": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "park_reason"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "park_reason"
+          ],
+          "type_mismatch": []
+        },
+        "client_output_delta": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 3,
+          "reference_data_keys": [
+            "content",
+            "inner_turn",
+            "iteration",
+            "snapshot"
+          ],
+          "registered_extension_type": false,
+          "target_count": 3,
+          "target_data_keys": [
+            "content",
+            "inner_turn",
+            "iteration",
+            "snapshot"
+          ],
+          "type_mismatch": []
+        },
+        "execution_completed": {
+          "expected_extension_shape": true,
+          "extra_keys_in_target": [
+            "output",
+            "output.status"
+          ],
+          "missing_keys_in_target": [],
+          "reference_count": 0,
+          "reference_data_keys": [],
+          "registered_extension_type": true,
+          "target_count": 3,
+          "target_data_keys": [
+            "output",
+            "output.status"
+          ],
+          "type_mismatch": []
+        },
+        "execution_started": {
+          "expected_extension_shape": true,
+          "extra_keys_in_target": [
+            "input",
+            "input.message"
+          ],
+          "missing_keys_in_target": [],
+          "reference_count": 0,
+          "reference_data_keys": [],
+          "registered_extension_type": true,
+          "target_count": 3,
+          "target_data_keys": [
+            "input",
+            "input.message"
+          ],
+          "type_mismatch": []
+        },
+        "llm_turn_complete": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 4,
+          "reference_data_keys": [
+            "cache_creation_tokens",
+            "cached_tokens",
+            "cost_usd",
+            "history_anchor_idx",
+            "input_tokens",
+            "iteration",
+            "message_count",
+            "model",
+            "output_tokens",
+            "stop_reason",
+            "system_prefix_sha",
+            "system_suffix_sha"
+          ],
+          "registered_extension_type": false,
+          "target_count": 4,
+          "target_data_keys": [
+            "cache_creation_tokens",
+            "cached_tokens",
+            "cost_usd",
+            "history_anchor_idx",
+            "input_tokens",
+            "iteration",
+            "message_count",
+            "model",
+            "output_tokens",
+            "stop_reason",
+            "system_prefix_sha",
+            "system_suffix_sha"
+          ],
+          "type_mismatch": []
+        },
+        "loop_state_changed": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [
+            "activity",
+            "interrupt_cause",
+            "park_reason",
+            "questions"
+          ],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "activity",
+            "interrupt_cause",
+            "park_reason",
+            "questions"
+          ],
+          "registered_extension_type": false,
+          "target_count": 0,
+          "target_data_keys": [],
+          "type_mismatch": []
+        },
+        "session_snapshot": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "activity",
+            "awaiting_input",
+            "current_execution_id",
+            "current_tool_calls",
+            "interrupt_cause",
+            "interrupted",
+            "is_executing",
+            "last_event_at",
+            "last_event_seq",
+            "last_queen_event_at",
+            "park_reason",
+            "pending_questions",
+            "queen_busy_reason",
+            "snapshot_seq"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "activity",
+            "awaiting_input",
+            "current_execution_id",
+            "current_tool_calls",
+            "interrupt_cause",
+            "interrupted",
+            "is_executing",
+            "last_event_at",
+            "last_event_seq",
+            "last_queen_event_at",
+            "park_reason",
+            "pending_questions",
+            "queen_busy_reason",
+            "snapshot_seq"
+          ],
+          "type_mismatch": []
+        },
+        "tool_call_completed": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "is_error",
+            "result",
+            "tool_index",
+            "tool_name",
+            "tool_use_id"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "is_error",
+            "result",
+            "tool_index",
+            "tool_name",
+            "tool_use_id"
+          ],
+          "type_mismatch": []
+        },
+        "tool_call_started": {
+          "expected_extension_shape": false,
+          "extra_keys_in_target": [],
+          "missing_keys_in_target": [],
+          "reference_count": 1,
+          "reference_data_keys": [
+            "tool_index",
+            "tool_input",
+            "tool_input.questions",
+            "tool_input.questions[]",
+            "tool_input.questions[].id",
+            "tool_input.questions[].options",
+            "tool_input.questions[].options[]",
+            "tool_input.questions[].prompt",
+            "tool_name",
+            "tool_use_id"
+          ],
+          "registered_extension_type": false,
+          "target_count": 1,
+          "target_data_keys": [
+            "tool_index",
+            "tool_input",
+            "tool_input.questions",
+            "tool_input.questions[]",
+            "tool_input.questions[].id",
+            "tool_input.questions[].options",
+            "tool_input.questions[].options[]",
+            "tool_input.questions[].prompt",
+            "tool_name",
+            "tool_use_id"
+          ],
+          "type_mismatch": []
+        }
+      },
+      "missing_frames": [],
+      "payload_mismatches": [],
+      "reference_core_frames": 18,
+      "reference_frames": 18,
+      "registered_extension_frames": [
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 4,
+          "occurrence": "registered-envelope",
+          "reason": "Go runs one bounded agent loop per chat turn, so each turn opens an execution envelope. The frontend consumes it to mark the queen ready, light the typing indicator, and advance the replay turn counter used for stable message ids.",
+          "registered": true,
+          "stream": "stop",
+          "type": "execution_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 8,
+          "occurrence": "registered-envelope",
+          "reason": "Go's bounded turn must announce its terminal boundary on the session bus. The frontend clears the typing indicator on it, the history bootstrap uses it to decide whether a restored transcript has finished processing, and the overseer transcript recorder folds a turn's deltas into one assistant row at this boundary.",
+          "registered": true,
+          "stream": "stop",
+          "type": "execution_completed"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 10,
+          "occurrence": "registered-envelope",
+          "reason": "Go runs one bounded agent loop per chat turn, so each turn opens an execution envelope. The frontend consumes it to mark the queen ready, light the typing indicator, and advance the replay turn counter used for stable message ids.",
+          "registered": true,
+          "stream": "stop",
+          "type": "execution_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 15,
+          "occurrence": "registered-envelope",
+          "reason": "Go's bounded turn must announce its terminal boundary on the session bus. The frontend clears the typing indicator on it, the history bootstrap uses it to decide whether a restored transcript has finished processing, and the overseer transcript recorder folds a turn's deltas into one assistant row at this boundary.",
+          "registered": true,
+          "stream": "stop",
+          "type": "execution_completed"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 17,
+          "occurrence": "registered-envelope",
+          "reason": "Go runs one bounded agent loop per chat turn, so each turn opens an execution envelope. The frontend consumes it to mark the queen ready, light the typing indicator, and advance the replay turn counter used for stable message ids.",
+          "registered": true,
+          "stream": "stop",
+          "type": "execution_started"
+        },
+        {
+          "allowed": true,
+          "classification": "required-go-extension",
+          "expected_in_chat_flow": true,
+          "index": 22,
+          "occurrence": "registered-envelope",
+          "reason": "Go's bounded turn must announce its terminal boundary on the session bus. The frontend clears the typing indicator on it, the history bootstrap uses it to decide whether a restored transcript has finished processing, and the overseer transcript recorder folds a turn's deltas into one assistant row at this boundary.",
+          "registered": true,
+          "stream": "stop",
+          "type": "execution_completed"
+        }
+      ],
+      "shape_mismatches": [],
+      "target_core_frames": 17,
+      "target_frames": 23,
+      "type_count_delta": {
+        "execution_completed": {
+          "delta": 3,
+          "documented_shutdown_tail": false,
+          "reference": 0,
+          "registered_extension_type": true,
+          "target": 3
+        },
+        "execution_started": {
+          "delta": 3,
+          "documented_shutdown_tail": false,
+          "reference": 0,
+          "registered_extension_type": true,
+          "target": 3
+        },
+        "loop_state_changed": {
+          "delta": -1,
+          "documented_shutdown_tail": true,
+          "reference": 1,
+          "registered_extension_type": false,
+          "target": 0
+        }
+      },
+      "unregistered_extra_frames": []
+    }
+  },
+  "unregistered_extra_total": 0,
+  "verdict": "PASS"
+}

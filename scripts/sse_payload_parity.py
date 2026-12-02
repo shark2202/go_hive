@@ -35,6 +35,12 @@ network beyond 127.0.0.1. Run it by hand:
     uv run python go_hive/scripts/sse_payload_parity.py
     uv run python go_hive/scripts/sse_payload_parity.py --no-build
     uv run python go_hive/scripts/sse_payload_parity.py --keep --workdir /tmp/sse-parity
+    uv run python go_hive/scripts/sse_payload_parity.py --heartbeat-hold 36
+
+``--heartbeat-hold`` keeps both live subscriptions attached, with no producer
+activity, for that many seconds after the last turn settles. The resulting
+``comments`` / ``comment_offsets_s`` fields capture the SSE keepalive comment
+text and cadence; the frame capture itself is unaffected.
 
 Standard library only; no third-party imports.
 """
@@ -323,6 +329,13 @@ class SseCapture:
     content_type: str = ""
     frames: list[dict[str, Any]] = field(default_factory=list)
     comments: list[str] = field(default_factory=list)
+    # Wall-clock offsets from subscription start, aligned with frames/comments.
+    # They make the heartbeat cadence observable without making the frames
+    # themselves time-dependent.
+    frame_offsets_s: list[float] = field(default_factory=list)
+    comment_offsets_s: list[float] = field(default_factory=list)
+    hold_started_s: float | None = None
+    started_monotonic: float = 0.0
     error: str = ""
 
     def snapshot(self) -> list[dict[str, Any]]:
@@ -348,8 +361,13 @@ class SseCollector:
         self._thread = threading.Thread(target=self._run, daemon=True)
 
     def start(self) -> "SseCollector":
+        self.capture.started_monotonic = time.monotonic()
         self._thread.start()
         return self
+
+    def mark_hold_start(self) -> None:
+        """Record when the deliberate idle window begins, for heartbeat evidence."""
+        self.capture.hold_started_s = round(time.monotonic() - self.capture.started_monotonic, 3)
 
     def stop(self) -> SseCapture:
         self._stop.set()
@@ -411,6 +429,9 @@ class SseCollector:
                     if line.startswith(":"):
                         with self._lock:
                             self.capture.comments.append(line)
+                            self.capture.comment_offsets_s.append(
+                                round(time.monotonic() - self.capture.started_monotonic, 3)
+                            )
                         continue
                     if line.startswith("event:"):
                         event_name = line[len("event:") :].strip()
@@ -421,19 +442,23 @@ class SseCollector:
                 self.capture.error = str(exc)
 
     def _record(self, event_name: str | None, data: str) -> None:
+        offset = round(time.monotonic() - self.capture.started_monotonic, 3)
         try:
             decoded = json.loads(data)
         except json.JSONDecodeError:
             with self._lock:
                 self.capture.frames.append({"event": event_name, "raw_data": data[:500]})
+                self.capture.frame_offsets_s.append(offset)
             return
         if not isinstance(decoded, dict):
             with self._lock:
                 self.capture.frames.append({"event": event_name, "raw_data": json.dumps(decoded)[:500]})
+                self.capture.frame_offsets_s.append(offset)
             return
         frame = normalise_envelope(decoded, event_name)
         with self._lock:
             self.capture.frames.append(frame)
+            self.capture.frame_offsets_s.append(offset)
 
 
 _VOLATILE_KEYS = {
@@ -643,6 +668,7 @@ class Probe:
         self.stub_server: ThreadingHTTPServer | None = None
         self.llm_api_base = ""
         self.scenario: dict[str, Any] = {}
+        self.heartbeat_hold_s = float(getattr(args, "heartbeat_hold", 0) or 0)
 
     # -- setup -------------------------------------------------------------
 
@@ -821,9 +847,18 @@ class Probe:
             self._post(side, "chat_answer", f"/api/sessions/{side.session_id}/chat", {"message": "blue"})
         self.wait_for_events("answer turn")
         for side in sides:
-            collector = live[side.key]
-            collector.wait_settle(quiet_s=2.0, timeout=15)
-            side.captures["live"] = collector.stop()
+            live[side.key].wait_settle(quiet_s=2.0, timeout=15)
+        if self.heartbeat_hold_s > 0:
+            # Deliberate idle window: both subscriptions stay attached with no
+            # producer activity, so every comment observed here is a keepalive.
+            # It runs after the scenario settles and before DELETE, so the
+            # frame capture itself stays deterministic.
+            print(f"[sse-parity] idle hold for keepalive capture: {self.heartbeat_hold_s:.1f}s")
+            for side in sides:
+                live[side.key].mark_hold_start()
+            time.sleep(self.heartbeat_hold_s)
+        for side in sides:
+            side.captures["live"] = live[side.key].stop()
             print(f"[sse-parity] {side.label}: live frames={len(side.captures['live'].frames)}")
 
         # 5. replay capture: a fresh subscriber on the settled session must
@@ -889,7 +924,10 @@ class Probe:
                     "content_type": capture.content_type,
                     "frame_count": len(capture.frames),
                     "frames": capture.frames,
+                    "frame_offsets_s": capture.frame_offsets_s,
                     "comments": capture.comments,
+                    "comment_offsets_s": capture.comment_offsets_s,
+                    "hold_started_s": capture.hold_started_s,
                     "error": capture.error,
                 }
                 for name, capture in side.captures.items()
@@ -897,6 +935,7 @@ class Probe:
             },
             "history": side.captures.get("history", []),
             "history_after_stop": side.captures.get("history_after_stop", []),
+            "heartbeat_hold_s": self.heartbeat_hold_s,
         }
         path = self.out_dir / f"capture-{side.key}.json"
         path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -1305,7 +1344,7 @@ def write_summary(diff: dict[str, Any], path: Path) -> None:
                 parts.append("extra_in_target=" + ",".join(gap["extra_in_target"]))
             if gap["type_mismatch"]:
                 parts.append("type_mismatch=" + ",".join(gap["type_mismatch"]))
-            lines.append(f"    {stream_name}: " + "; ".join(parts))
+            lines.append((f"    {stream_name}: " + "; ".join(parts)).rstrip())
             for data_path, detail in sorted(gap.get("type_details", {}).items()):
                 lines.append(f"      {data_path}: reference={detail['reference']} target={detail['target']}")
     lines.append("")
@@ -1373,6 +1412,12 @@ def main() -> int:
     parser.add_argument("--out", help=f"evidence directory (default: {EVIDENCE_DIR})")
     parser.add_argument("--no-build", action="store_true", help="reuse the existing Go binary")
     parser.add_argument("--keep", action="store_true", help="keep HOME/logs after the run")
+    parser.add_argument(
+        "--heartbeat-hold",
+        type=float,
+        default=0.0,
+        help="idle seconds to hold the live subscriptions open after the last turn (captures keepalives; 0 disables)",
+    )
     parser.add_argument("--port-reference", type=int, default=0)
     parser.add_argument("--port-target", type=int, default=0)
     args = parser.parse_args()

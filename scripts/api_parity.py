@@ -15,7 +15,9 @@ the session SSE stream for ten seconds, and compares:
     HEAD support on core routes.  Read routes that still differ are measured
     and reported as registered gaps; routes that need a parameter or desktop
     state a fresh home cannot provide are listed as unsupported instead of
-    being given a fabricated fixture.
+    being given a fabricated fixture.  Contract GET coverage counts a shape
+    when a real probe reached both sides, so a registered gap still counts as
+    measured while never counting as PASS.
   * the assistant turn persisted under ``conversations/parts/``
   * the SSE event-type sequence published while the turn runs
   * the frontend's stale-session recovery loop after a restart, once with a
@@ -711,6 +713,12 @@ def _same_field(label: str, py: object, go: object, dotted: str) -> SemanticChec
     return SemanticCheck(label, pv == gv, f"python={pv!r} go={gv!r}")
 
 
+def _same_nullability(label: str, py: object, go: object, dotted: str) -> SemanticCheck:
+    """For live values: both null or both present; shape comparison checks type."""
+    pv, gv = values_at(py, dotted), values_at(go, dotted)
+    return SemanticCheck(label, (pv is None) == (gv is None), f"python={pv!r} go={gv!r}")
+
+
 def _same_count(label: str, py: object, go: object, dotted: str) -> SemanticCheck:
     pv, gv = _len(py, dotted), _len(go, dotted)
     return SemanticCheck(label, pv is not None and pv == gv, f"python={pv} go={gv}")
@@ -783,6 +791,74 @@ def _empty_checks(*paths: str) -> Callable[[object, object], list[SemanticCheck]
 
 def _error_checks() -> Callable[[object, object], list[SemanticCheck]]:
     return lambda py, go: [_same_error(py, go)]
+
+
+def _browser_status_checks(py: object, go: object) -> list[SemanticCheck]:
+    """Stable bridge fields; ``uptime_ms`` is a per-process clock."""
+    return [
+        _same_field("bridge 相同", py, go, "bridge"),
+        _same_field("connected 相同", py, go, "connected"),
+        _same_count("connections 数量相同", py, go, "connections"),
+        _same_nullability("extension_version 同时存在或同时为 null", py, go, "extension_version"),
+        _same_nullability("last_pong_age_ms 同时存在或同时为 null", py, go, "last_pong_age_ms"),
+        _same_field("health 相同", py, go, "health"),
+        _is_number("uptime_ms 两边都是数字", py, go, "uptime_ms"),
+    ]
+
+
+def _colony_skills_checks(py: object, go: object) -> list[SemanticCheck]:
+    """Catalog membership, not the per-home ``base_dir``/``location`` paths."""
+    p_names = _ids(values_at(py, "skills"), "name")
+    g_names = _ids(values_at(go, "skills"), "name")
+    missing = sorted(set(p_names) - set(g_names))
+    extra = sorted(set(g_names) - set(p_names))
+    detail = f"python={len(p_names)} go={len(g_names)}"
+    if missing or extra:
+        detail += f"；python 独有 {missing[:6]}；go 独有 {extra[:6]}"
+    return [
+        _same_count("skills 数量相同", py, go, "skills"),
+        SemanticCheck("skills 名称集合相同", set(p_names) == set(g_names), detail),
+        SemanticCheck("skills 排序相同", p_names == g_names, f"python={p_names[:6]} go={g_names[:6]}"),
+    ]
+
+
+def _tool_catalog(payload: object) -> tuple[dict[str, str], dict[str, list[str]]]:
+    """Flatten ``mcp_servers[].tools[]`` into server/tool -> description."""
+    descriptions: dict[str, str] = {}
+    servers: dict[str, list[str]] = {}
+    raw = values_at(payload, "mcp_servers")
+    if isinstance(raw, list):
+        for server in raw:
+            if not isinstance(server, dict):
+                continue
+            server_name = str(server.get("name") or "")
+            tools_raw = server.get("tools")
+            tools = tools_raw if isinstance(tools_raw, list) else []
+            names: list[str] = []
+            for tool in tools:
+                if not isinstance(tool, dict):
+                    continue
+                tool_name = str(tool.get("name") or "")
+                if not tool_name:
+                    continue
+                names.append(tool_name)
+                descriptions[f"{server_name}/{tool_name}"] = str(tool.get("description") or "")
+            servers[server_name] = names
+    return descriptions, servers
+
+
+def _tool_names(payload: object, key: str) -> list[str]:
+    return _ids(values_at(payload, key), "name")
+
+
+def _tool_descriptions(payload: object, key: str = "tools") -> dict[str, str]:
+    items = values_at(payload, key)
+    out: dict[str, str] = {}
+    if isinstance(items, list):
+        for item in items:
+            if isinstance(item, dict) and isinstance(item.get("name"), str):
+                out[item["name"]] = str(item.get("description") or "")
+    return out
 
 
 def _startup_status_checks(py: object, go: object) -> list[SemanticCheck]:
@@ -1404,6 +1480,14 @@ class Harness:
         go_env["HIVE_HOME"] = str(go_home)
         go_env["HIVE_CREDENTIAL_KEY"] = go_key
 
+        # /api/health/resources moves from its pre-sample shape to the sampled
+        # contract on the first tick.  The default 15 s cadence made the read
+        # probe compare pre-sample vs sampled depending on startup timing, so
+        # both sides use a short fixed cadence and the probe waits for
+        # available=true before comparing the sampled shape.
+        py_env["HIVE_RESOURCE_INTERVAL_S"] = "0.5"
+        go_env["HIVE_RESOURCE_INTERVAL_S"] = "0.5"
+
         uv = shutil.which("uv")
         if uv is None:
             raise ParityError("uv is not on PATH; the Python side is started with `uv run --offline hive`")
@@ -1622,14 +1706,32 @@ class Harness:
         ]
         self.results.append(evaluate("模型总览", "GET", "/api/models/overview", p, g, checks))
 
-        # 8. /api/org-chart (no JSON implementation on either side; SPA fallback)
+        # 8. /api/org-chart (no JSON implementation on either side; this read
+        # exercises the contract's SPA catch-all path shape "<spa>")
         p, g = self.get(py, "/api/org-chart"), self.get(go, "/api/org-chart")
         self.results.append(
             evaluate(
-                "组织架构图（占位）", "GET", "/api/org-chart", p, g,
-                [SemanticCheck("两边对 /api/org-chart 的状态一致", p.status == g.status, f"python={p.status} go={g.status}")],
+                "组织架构图（SPA fallback）", "GET", "/api/org-chart", p, g,
+                [
+                    SemanticCheck(
+                        "SPA fallback 两侧都返回 200",
+                        p.status == 200 and g.status == 200,
+                        f"python={p.status} go={g.status}",
+                    ),
+                    SemanticCheck(
+                        "SPA fallback 两侧都是 HTML 文档",
+                        "<html" in p.raw.lower() and "<html" in g.raw.lower(),
+                        f"python={len(p.raw)}B go={len(g.raw)}B",
+                    ),
+                    SemanticCheck(
+                        "SPA fallback index 内容相同",
+                        bool(p.raw) and p.raw == g.raw,
+                        f"python={len(p.raw)}B go={len(g.raw)}B",
+                    ),
+                ],
                 requires_json=False,
-                notes=["未注册路径由 SPA fallback 返回 index.html 200"],
+                route="<spa>",
+                notes=["未注册路径由 SPA fallback 返回 index.html 200；两侧 index 逐字节相同"],
             )
         )
 
@@ -1786,6 +1888,22 @@ class Harness:
             ReadProbe("Colony 活动会话", "/api/colonies/{colony}/active-session", checks=_active_session_checks),
             ReadProbe("Colony 数据表", "/api/colonies/{colony}/data/tables", checks=_empty_checks("tables")),
             ReadProbe("Colony 数据变更", "/api/colonies/{colony}/data/changes?since=0", checks=lambda py, go: [_empty_list("covered 为空", py, go, "covered"), _keys_equal("tables 为空", py, go, "tables"), _same_field("truncated 相同", py, go, "truncated")]),
+            # Read routes whose registered-gap probes measured equal: they move
+            # into the PASS matrix with value-level checks instead of staying
+            # outside it as "closed" evidence.
+            ReadProbe("浏览器桥状态", "/api/browser/status", checks=_browser_status_checks),
+            ReadProbe(
+                "会话 Colony 技能目录",
+                "/api/sessions/{session}/colony/skills",
+                checks=_colony_skills_checks,
+            ),
+            ReadProbe(
+                "Worker reap 时间线-不存在",
+                "/api/sessions/{session}/workers/probe-missing/reap-timeline",
+                expect_status=404,
+                checks=_error_checks(),
+                route="/api/sessions/{}/workers/{}/reap-timeline",
+            ),
             # Read-only coverage added on lane/api-read-expand: runtime log
             # reads, history pagination/cursor branches, path-boundary
             # envelopes, and the remaining fixed-input error envelopes.
@@ -2050,60 +2168,58 @@ class Harness:
         self.probe_read_gaps(py_ctx, go_ctx)
         self.probe_unsupported_reads(py_ctx, go_ctx)
 
+    def _wait_resource_samples(self, timeout: float = 30.0) -> tuple[HttpResult, HttpResult]:
+        """Poll ``/api/health/resources`` until both sides recorded a sample."""
+        assert self.py and self.go
+        deadline = time.time() + timeout
+        p = self.get(self.py, "/api/health/resources")
+        g = self.get(self.go, "/api/health/resources")
+        while time.time() < deadline:
+            if (
+                isinstance(p.payload, dict)
+                and isinstance(g.payload, dict)
+                and p.payload.get("available") is True
+                and g.payload.get("available") is True
+            ):
+                return p, g
+            time.sleep(1.0)
+            p = self.get(self.py, "/api/health/resources")
+            g = self.get(self.go, "/api/health/resources")
+        return p, g
+
     def probe_read_gaps(self, py_ctx: dict[str, str], go_ctx: dict[str, str]) -> None:
         """Measure read routes that are real gaps, with the observed evidence.
 
         These are not PASS results and they are not skipped: each is called on
-        both sides and its status/shape/count difference is recorded. A case
-        that now measures equal moves to ``closed_read_gaps`` (still reported,
-        still probed every run) while a difference stays a registered gap with
-        the observed evidence.
+        both sides and its status/shape/count/catalog/toolset difference is
+        recorded.  A case that now measures equal moves to ``closed_read_gaps``
+        (still reported, still probed every run) while a difference stays a
+        registered gap with the observed evidence.
         """
         assert self.py and self.go
         gap_cases: list[tuple[str, str, str, str, str]] = [
             (
-                "Queen 工具库（MCP schema）",
+                "Queen 工具库（csv_sql 描述）",
                 "/api/queen/{queen}/tools",
-                "shape",
-                "Go 的 MCP 工具目录比 Python 宽（browser tools 22 vs 1、hive_tools 18 vs 11），"
-                "且 input_schema 参数用 anyOf/default 包装；逐字段对齐属于工具镜像改造，不是路由层单点修复",
+                "catalog",
+                "Go 的 queen 工具目录成员/顺序与 Python 一致；唯一值差异是 csv_sql 的描述："
+                "Python 宣称可用 DuckDB 执行 SQL，Go 标注该工具未在本构建移植"
+                "（与 colony/tools 同一根因）",
                 "/api/queen/{}/tools",
             ),
             (
-                "浏览器桥状态",
-                "/api/browser/status",
-                "shape",
-                "Python 在 bridge 可达时总是带 extension_version/last_pong_age_ms（无连接时为 null）；Go 必须保持同形",
-                "/api/browser/status",
-            ),
-            (
-                "健康资源采样",
+                "健康资源采样（采样后契约）",
                 "/api/health/resources",
-                "shape",
-                "Python 采样器启动时只 prime 不 record，首个 tick 前返回未采样快照；"
-                "Go 必须同样在首个 tick 前返回 available=false/verdict=unknown",
+                "resource",
+                "两侧在首 tick 后都进入采样态；本构建 Go 的 macOS system 字段为 null、"
+                "context 为空对象，Python 返回 psutil system/context 数值与扁平化历史字段。"
+                "脚本以 HIVE_RESOURCE_INTERVAL_S=0.5 固定节奏并等待 available=true 后比较",
                 "/api/health/resources",
             ),
             (
-                "Worker reap 时间线-不存在",
-                "/api/sessions/{session}/workers/probe-missing/reap-timeline",
-                "status",
-                "Python 的独立 queen 会话总有统一 ColonyRuntime，缺失 worker 为 404；"
-                "只有 colony 绑定会话运行时缺失才是 503",
-                "/api/sessions/{}/workers/{}/reap-timeline",
-            ),
-            (
-                "会话 Colony 技能目录",
-                "/api/sessions/{session}/colony/skills",
-                "count",
-                "Python 的独立 queen 会话从统一 ColonyRuntime 的 SkillsManager 读取；"
-                "Go 由 SessionSkills fallback 复现同一目录（含 queen 角色默认 preset 过滤）",
-                "/api/sessions/{}/colony/skills",
-            ),
-            (
-                "会话 Colony 工具目录",
+                "会话 Colony 工具目录（csv_sql）",
                 "/api/sessions/{session}/colony/tools",
-                "count",
+                "toolset",
                 "Go 会话无 colony 运行时，路由改读会话目录的 queen 运行时投影（凭据门控 + "
                 "参考 MCP 目录成员裁剪）；参考面 53 条中仅剩 csv_sql 未移植（DuckDB 依赖，"
                 "upstream 仅目录展示），本构建实测返回 52 条可执行工具",
@@ -2111,8 +2227,11 @@ class Harness:
             ),
         ]
         for name, path, kind, reason, route in gap_cases:
-            p = self.get(self.py, path.format(**py_ctx))
-            g = self.get(self.go, path.format(**go_ctx))
+            if kind == "resource":
+                p, g = self._wait_resource_samples()
+            else:
+                p = self.get(self.py, path.format(**py_ctx))
+                g = self.get(self.go, path.format(**go_ctx))
             observed = ""
             is_gap = True
             if kind == "shape":
@@ -2128,6 +2247,58 @@ class Harness:
                 if parts:
                     observed += "：" + "；".join(parts)
                 is_gap = diff.count > 0
+            elif kind == "catalog":
+                p_desc, p_servers = _tool_catalog(p.payload)
+                g_desc, g_servers = _tool_catalog(g.payload)
+                missing = sorted(set(p_desc) - set(g_desc))
+                extra = sorted(set(g_desc) - set(p_desc))
+                desc_diff = sorted(k for k in set(p_desc) & set(g_desc) if p_desc[k] != g_desc[k])
+                structural: list[str] = []
+                if p_servers != g_servers:
+                    structural.append("mcp_servers 成员/顺序不同")
+                for field_name in (
+                    "enabled_mcp_tools",
+                    "categories",
+                    "lifecycle",
+                    "synthetic",
+                    "connected_providers",
+                    "is_role_default",
+                    "stale",
+                ):
+                    if values_at(p.payload, field_name) != values_at(g.payload, field_name):
+                        structural.append(f"{field_name} 不同")
+                observed = f"工具 {len(p_desc)}/{len(g_desc)} 个"
+                if missing:
+                    observed += f"；仅 Python {missing[:4]}"
+                if extra:
+                    observed += f"；仅 Go {extra[:4]}"
+                if desc_diff:
+                    observed += f"；描述差异 {desc_diff[:4]}"
+                if structural:
+                    observed += "；" + "、".join(structural[:4])
+                is_gap = bool(missing or extra or desc_diff or structural)
+            elif kind == "resource":
+                p_available = values_at(p.payload, "available")
+                g_available = values_at(g.payload, "available")
+                if p_available is not True or g_available is not True:
+                    observed = (
+                        f"30s 内未进入采样态：Python available={p_available!r} / "
+                        f"Go available={g_available!r}"
+                    )
+                    is_gap = True
+                else:
+                    diff = compare_shapes(p.payload, g.payload)
+                    observed = f"采样后形状差异 {diff.count} 处"
+                    parts = []
+                    if diff.missing_in_go:
+                        parts.append(f"仅 Python 有 {len(diff.missing_in_go)} 个字段（{', '.join(diff.missing_in_go[:3])}）")
+                    if diff.extra_in_go:
+                        parts.append(f"仅 Go 有 {len(diff.extra_in_go)} 个字段（{', '.join(diff.extra_in_go[:3])}）")
+                    if diff.type_mismatch:
+                        parts.append(f"类型不一致 {len(diff.type_mismatch)} 处")
+                    if parts:
+                        observed += "：" + "；".join(parts)
+                    is_gap = diff.count > 0
             elif kind == "status":
                 observed = f"状态码 Python {p.status} / Go {g.status}"
                 is_gap = p.status != g.status
@@ -2144,6 +2315,26 @@ class Harness:
                     and isinstance(g_items, list)
                     and len(p_items) == len(g_items)
                 )
+            elif kind == "toolset":
+                p_names = _tool_names(p.payload, "tools")
+                g_names = _tool_names(g.payload, "tools")
+                missing = sorted(set(p_names) - set(g_names))
+                extra = sorted(set(g_names) - set(p_names))
+                p_desc = _tool_descriptions(p.payload)
+                g_desc = _tool_descriptions(g.payload)
+                desc_diff = sorted(n for n in set(p_desc) & set(g_desc) if p_desc[n] != g_desc[n])
+                common_p = [n for n in p_names if n in set(g_names)]
+                common_g = [n for n in g_names if n in set(p_names)]
+                observed = f"Python {len(p_names)} / Go {len(g_names)} 条"
+                if missing:
+                    observed += f"；仅 Python {missing[:4]}"
+                if extra:
+                    observed += f"；仅 Go {extra[:4]}"
+                if desc_diff:
+                    observed += f"；同名工具描述差异 {desc_diff[:4]}"
+                if common_p != common_g:
+                    observed += "；同名工具顺序不同"
+                is_gap = bool(missing or extra or desc_diff or common_p != common_g)
             record = {
                 "name": name,
                 "method": "GET",
@@ -2190,7 +2381,7 @@ class Harness:
             )
 
     def contract_get_shapes(self) -> set[str]:
-        """Path shapes of the Python contract's GET routes (SPA fallback excluded)."""
+        """Path shapes of the Python contract's GET routes (``<spa>`` included)."""
         contract = REPO_ROOT / "go_hive" / "contracts" / "api-routes.json"
         try:
             data = json.loads(contract.read_text(encoding="utf-8"))
@@ -2206,16 +2397,42 @@ class Harness:
                 shapes.add(shape)
         return shapes
 
+    @staticmethod
+    def _normalized_route(route: str) -> str:
+        return re.sub(r"\{[^}]+\}", "{}", (route or "").split("?", 1)[0])
+
+    def route_coverage_sets(self) -> tuple[set[str], set[str], set[str]]:
+        """(PASS matrix routes, registered-gap routes, closed-gap routes)."""
+        matrix = {
+            self._normalized_route(result.route or result.path)
+            for result in self.results
+            if result.method in ("GET", "HEAD")
+            and result.py_status > 0
+            and result.go_status > 0
+        }
+        gaps = {
+            self._normalized_route(str(gap.get("route") or gap.get("path") or ""))
+            for gap in self.read_gaps
+            if int(gap.get("py_status") or 0) > 0 and int(gap.get("go_status") or 0) > 0
+        }
+        closed = {
+            self._normalized_route(str(gap.get("route") or gap.get("path") or ""))
+            for gap in self.closed_read_gaps
+            if int(gap.get("py_status") or 0) > 0 and int(gap.get("go_status") or 0) > 0
+        }
+        return matrix, gaps, closed
+
     def read_route_coverage(self) -> tuple[int, int, list[str]]:
-        """(covered, contract_total, remaining shapes) for side-effect-free GETs."""
+        """(covered, contract_total, remaining shapes) for measured GETs.
+
+        Covered means "has a real probe on both sides", including a registered
+        read gap measured unequal.  Parity is the PASS count, not this metric.
+        """
         shapes = self.contract_get_shapes()
         if not shapes:
             return 0, 0, []
-        covered = {
-            re.sub(r"\{[^}]+\}", "{}", (result.route or result.path).split("?", 1)[0])
-            for result in self.results
-            if result.method in ("GET", "HEAD")
-        }
+        matrix, gaps, closed = self.route_coverage_sets()
+        covered = matrix | gaps | closed
         remaining = sorted(shapes - covered)
         return len(covered & shapes), len(shapes), remaining
 
@@ -2893,6 +3110,8 @@ class Harness:
 
         if self.read_gaps or self.unsupported_reads or self.closed_read_gaps:
             covered, contract_total, remaining = self.read_route_coverage()
+            matrix_routes, gap_routes, closed_routes = self.route_coverage_sets()
+            contract_shapes = self.contract_get_shapes()
             lines.append("## 扩展读取覆盖（P3-BEHAV）")
             lines.append("")
             lines.append(
@@ -2902,16 +3121,21 @@ class Harness:
             )
             lines.append("")
             lines.append(
-                "本轮扩容新增：运行日志（含 boot/after 游标分支）、事件历史分页与游标分支、"
-                "记忆历史/记忆文件路径边界、Colony 增量变更与非法游标、会话 Worker 列表分页、"
-                "技能作用域 queen 过滤、Claude Code 缺失会话，以及 "
-                "`/api/events/global`、`/api/browser/status/stream` 两条 SSE 握手；"
-                "另对 11 条核心读取路由抽样验证 HTTP HEAD。"
+                "本轮补齐契约中最后 7 个 GET path shape：浏览器桥状态、健康资源采样、"
+                "Queen 工具库、会话 Colony 技能/工具目录、Worker reap 时间线、SPA fallback。"
+                "原“已一致”的浏览器状态、reap 时间线、Colony 技能目录升级为端点矩阵内的"
+                "值级探针；Queen 工具库与 Colony 工具目录登记同一 csv_sql 根因；"
+                "健康资源改为等待两侧进入采样态后比较（`HIVE_RESOURCE_INTERVAL_S=0.5`）。"
             )
             lines.append("")
             lines.append(
-                f"- 契约 GET 路由：{covered}/{contract_total} 条已有通过探针"
+                f"- 契约 GET 路由：{covered}/{contract_total} 条已有实测探针"
                 + ("（按 path shape 去重；HEAD 视作同一路由）" if contract_total else "")
+            )
+            lines.append(
+                f"- 覆盖构成：端点矩阵 PASS {len(matrix_routes & contract_shapes)} 条；"
+                f"登记读取缺口 {len(gap_routes & contract_shapes)} 条；"
+                f"已一致缺口 {len(closed_routes & contract_shapes)} 条"
             )
             lines.append(f"- 已登记读取缺口：{len(self.read_gaps)} 条（下表的差异均为实测，不是推测）")
             lines.append(f"- 本次实测已一致：{len(self.closed_read_gaps)} 条（同一探针，仍不计入 PASS）")
@@ -2959,7 +3183,7 @@ class Harness:
                     )
                 lines.append("")
             if remaining:
-                lines.append("### 契约中仍无通过探针的 GET 路由")
+                lines.append("### 契约中仍无实测探针的 GET 路由")
                 lines.append("")
                 reasons = {
                     re.sub(r"\{[^}]+\}", "{}", (gap["route"] or gap["path"]).split("?", 1)[0]): gap["reason"]
@@ -2979,6 +3203,11 @@ class Harness:
                 )
                 for shape in remaining:
                     lines.append(f"- `{shape}` — {reasons.get(shape, '未配置探针（需补探针或登记原因）')}")
+                lines.append("")
+            elif contract_total:
+                lines.append(
+                    f"- 无未覆盖 shape：{contract_total}/{contract_total} 个契约 GET path shape 均有实测探针。"
+                )
                 lines.append("")
 
         if self.crashes:

@@ -1,6 +1,6 @@
 # go_hive 验收清单矩阵（2026-12-02）
 
-> 参考：Python Hive（`hive 1.0.15`）；目标：go_hive。产品代码点：`09b83602e`；最新全量 CI：**wave-157 rc=0**（7,093 tests）。
+> 参考：Python Hive（`hive 1.0.15`）；目标：go_hive。产品代码点：`5c000c0bf`；最新全量 CI：**wave-158 rc=0**（7,093 tests）。
 > 口径：**只有契约 check + 当前产品代码的真实 E2E 同时通过，才可写“对齐”；登记差异、未验证、外部阻塞都不算 PASS。** 细粒度数据以生成物为准，本文是三张验收清单的汇总入口。
 > 交付进度看板（独立统计）：`acceptance-progress.html`，由 `scripts/gen_acceptance_progress.py` 从本页生成，`--check` 防漂移；JSON 见 `acceptance-progress.json`。
 
@@ -17,15 +17,15 @@
 
 | ID | 功能点 | Python 参考 | Go 实现/证据 | 状态 | 剩余 |
 |---|---|---|---|---|---|
-| F-01 | 会话 REST：create/list/detail/stats/history | `routes_sessions.py` | `internal/server/routes_session_detail.go`、`session_stats.go`；api_parity 119/119、stats 非空、flow PASS | A（主路径） | 无未登记会话端点差异 |
-| F-02 | Chat turn / SSE | `agent_loop.py`、`routes_sessions.py` | `internal/server/chat_*`、`eventbus`；reasoning 事件已补；api_parity flow PASS | P | Go per-turn lifecycle 扩展已登记（`contracts/event-taxonomy/extensions.json`） |
+| F-01 | 会话 REST：create/list/detail/stats/history | `routes_sessions.py` | `internal/server/routes_session_detail.go`、`session_stats.go`；api_parity 122/122、stats 非空、flow PASS | A（主路径） | 无未登记会话端点差异 |
+| F-02 | Chat turn / SSE | `agent_loop.py`、`routes_sessions.py` | `internal/server/chat_*`、`eventbus`；reasoning 事件已补；api_parity flow PASS；SSE golden 已有界跑 | P | Go per-turn lifecycle 扩展已登记；stop 尾 1 条 Python-only `loop_state_changed`、keepalive 注释文本/相位差异已记录 |
 | F-03 | Queen profile/overlay/prompt/soul | `agents/queen/**`、`prompts/**` | `internal/queen`、prompt freeze；INV-PROMPT-01/02 aligned | A | 无冻结文本差异 |
 | F-04 | Colony/worker 装配与生命周期 | `host/colony_runtime.py`、`worker*` | `internal/colony`、`internal/server`；phase 25 条 disposition（7/17/1），port_ungated=0、missing=0 | P | 17 条 phase `go_extension` 是可见性差异；worker 工具目录仍不齐 |
 | F-05 | Tasks / tracker | `framework/tasks/**`、`tracker/**` | `internal/tasks`、`internal/tracker`；C12 ported + P2 residual | P | P2 tracker/storage 残余；未做全量 API 双跑 |
-| F-06 | Memory / notes / recall | `queen/memory_log.py`、`memory*` | `internal/queen`、`internal/memory`；记忆 notes 已移植 | P | 云同步/长尾未验证；119 端点矩阵未覆盖全部 memory 路由 |
+| F-06 | Memory / notes / recall | `queen/memory_log.py`、`memory*` | `internal/queen`、`internal/memory`；记忆 notes 已移植 | P | 云同步/长尾未验证；122 端点矩阵未覆盖全部 memory 路由 |
 | F-07 | Playbooks / triggers | `playbook*`、`triggers*` | `internal/playbook`、`internal/triggers`；pipeline reachability 已登记 | P | phase 17 中包含 playbook/trigger 可见性差异 |
 | F-08 | Skills 扫描/安装/作用域 | `skills/**` | `internal/skills`；INV-SKILL-01 aligned；skills/scopes 已修 | A | 无当前未解释差异 |
-| F-09 | Tools / MCP | `agent_loop/tools`、`loader/mcp*` | `internal/tools`、`internal/toolregistry`；api_parity 119/119，1 条 catalog 缺口 | P/R | queen tools schema 已对齐（0 shape diff）；colony tools 52/53，仅剩 `csv_sql`（DuckDB 未移植，upstream 仅目录展示）登记 |
+| F-09 | Tools / MCP | `agent_loop/tools`、`loader/mcp*` | `internal/tools`、`internal/toolregistry`；api_parity 122/122，2 条 csv_sql 相关登记 | P/R | queen tools 28/28 成员匹配但 `csv_sql` 描述不同；colony tools 52/53；同一个 DuckDB 未移植根因，upstream 仅目录展示 |
 | F-10 | Channels / Queen Mail | `framework/server/channels.py`、queen mail | `internal/channels`；section-name entry point 自动发现已实现 | P | 子进程边界、configured-only state；mail MCP 面单独登记 |
 | F-11 | Browser Bridge | browser bridge Python | `internal/browserbridge`；22/22 tool surface sha 历史证据 | P | 行为层非逐字残差（R01–R20 已登记） |
 | F-12 | Credentials / provider | `credentials/**`、provider clients | `internal/credentials`、`internal/llm`；G2 凭据互读通过 | P | Aden 云端 token/真实第三方 OAuth 未验证 |
@@ -42,15 +42,15 @@
 
 | ID | 业务线 | 端到端场景 | 状态 | 关键证据 | 阻塞/剩余 |
 |---|---|---|---|---|---|
-| B-01 | DM / Queen 对话 | 建会话→发消息→流式回复→历史/统计 | P | api_parity 119/119 + flow PASS；stats/SSE 修复 | Go lifecycle 事件登记；SSE 帧级 golden 未跑 |
+| B-01 | DM / Queen 对话 | 建会话→发消息→流式回复→历史/统计 | P | api_parity 122/122 + flow PASS；stats/SSE 修复；SSE golden 已有界跑 | Go lifecycle 事件登记；stop 尾 1 条 Python-only `loop_state_changed`；SSE keepalive 文本/相位差异已记录 |
 | B-02 | Colony 编排 | 建 colony→绑定 queen→worker 分派→汇报 | P | phase disposition 完成；worker/colony 测试 | 17 个 phase go_extension；worker 工具目录不齐 |
 | B-03 | Worker 执行 | spawn→工具调用→task/report→回收 | P | C12 worker 模块 ported；G2 worker sidecar 双跑 | 工具目录/凭据门控差异 |
 | B-04 | 知识与记忆 | notes 注入→recall→reflection→历史 | P | memory notes/recall 已移植（历史 lane） | 云同步/长尾未验证 |
 | B-05 | 自动化 | triggers/playbooks/timer→执行 | P | pipeline reachability 登记；triggers phase 测试 | phase 可见性差异；全链 E2E 未全覆盖 |
-| B-06 | 工具与 MCP | 搜索工具→MCP server→调用→结果 | P/R | tool/MCP invariants partial；1 catalog gap（`csv_sql`） | queen tools schema 已对齐；colony tools 52/53，仅 `csv_sql`（DuckDB）登记 |
+| B-06 | 工具与 MCP | 搜索工具→MCP server→调用→结果 | P/R | tool/MCP invariants partial；2 条 csv_sql 相关登记 | queen tools 28/28 成员匹配但描述不同；colony tools 52/53；同一 DuckDB 根因 |
 | B-07 | Channels / Mail | 配置 channel→收消息→queen 回复→mail | P | section-name discovery 已实现；channels tests | 子进程边界；真实第三方渠道未验证 |
 | B-08 | Browser / Desktop | 启动 bridge→tab/context→截图/动作 | P | browser 22/22 tool surface sha；bridge 13/13 | 行为层 R01–R20 残差；真实页面回归未全跑 |
-| B-09 | 管理与运维 | 配置/健康/日志/凭据管理 | P | health resources 修复；config/env 契约 | config MCP Go-only；health 长尾 |
+| B-09 | 管理与运维 | 配置/健康/日志/凭据管理 | P | health/resources 首样本已对齐，采样态仍有 11 处 shape 差异；config/env 契约 | config MCP Go-only；health 采样/日志长尾 |
 | B-10 | 迁移与升级 | 旧 HIVE_HOME→Go→Python 回滚→升级 | A（数据级） | G2 recheck v1/v2 + rollback/upgrade | Windows/Linux、真实凭据未验证 |
 | B-11 | 安装与发布 | slot 构建→archive→install.sh→版本 | P | slot 18 `ok/compat=ok`；archive 13/13 | G3 Windows/Actions release 阻塞 |
 
@@ -60,10 +60,10 @@
 
 | ID | 产品面 | 契约/证据 | 状态 | 残差 |
 |---|---|---|---|---|
-| S-01 | HTTP API | `contracts/api-routes.json`（Python 222/Go 226，缺口 0）；api_parity 119/119 | P | HTTP invariant partial；5 Go 扩展 + 1 alias 已登记 |
-| S-02 | WS/SSE | `contracts/sse-frames/*`、event taxonomy registry；flow PASS | P | 4 个 Go lifecycle 扩展已登记；SSE 帧级 golden 未跑 |
+| S-01 | HTTP API | `contracts/api-routes.json`（Python 222/Go 226，缺口 0）；api_parity 122/122（契约 GET 91/91） | P | HTTP invariant partial；5 Go 扩展 + 1 alias 已登记 |
+| S-02 | WS/SSE | `contracts/sse-frames/*`、event taxonomy registry；flow PASS；SSE golden `sse-golden-20261202`（113/148 raw，111/110 core） | P | 4 个 Go lifecycle 扩展已登记；stop 尾 1 条 Python-only `loop_state_changed`；keepalive `: keepalive` vs `: heartbeat`、相位差异；9 条已声明值异常 |
 | S-03 | CLI | `docs/appearance-master-matrix.html`、C11；INV-CLI-01 aligned | A | 无当前未解释差异 |
-| S-04 | Tool definitions | `contracts/tool-definitions.json`（59 reference/103 go-only）；INV-TOOL-01 partial | P | 1 条 catalog 缺口（`csv_sql`）；desc/schema 长尾 |
+| S-04 | Tool definitions | `contracts/tool-definitions.json`（59 reference/103 go-only）；INV-TOOL-01 partial | P | 2 条 csv_sql 相关（queen 描述/colony 数量）；desc/schema 长尾 |
 | S-05 | Skills | `INV-SKILL-01` aligned；skills/scopes 已修 | A | 无当前未解释差异 |
 | S-06 | Prompts | `INV-PROMPT-01/02` aligned；prompt freeze | A | 无冻结文本差异 |
 | S-07 | Config | `contracts/config-keys.json` 137 keys；INV-CONFIG-01 partial | P | 4 go_only MCP、1 unread、1 go_partial |
@@ -73,13 +73,13 @@
 | S-11 | Errors/formats | `docs/formats-parity.md`、error shape 契约 | P | 长尾错误文案未全量重放 |
 | S-12 | Auth/credentials | `contracts/*`、G2 credentials；Aden/第三方未验证 | P | 真实 OAuth/provider token 未验证 |
 | S-13 | Assets/release | slot 18；archive verify；release scripts | P | G3 Windows/Actions 阻塞 |
-| S-14 | MCP | `contracts/mcp*`、INV-MCP-01 partial；1 catalog gap | P/R | `csv_sql`（DuckDB）仍登记；真实第三方 MCP server 未全面验证 |
-| S-15 | Observability/logging | health/resources 修复；日志面 | P | 未做全量日志/指标双跑 |
+| S-14 | MCP | `contracts/mcp*`、INV-MCP-01 partial；2 条 csv_sql 相关 gap | P/R | queen/colony 的 `csv_sql`（DuckDB）仍登记；真实第三方 MCP server 未全面验证 |
+| S-15 | Observability/logging | health/resources 首样本已对齐；采样态仍有形状差异；日志面未全量双跑 | P | 采样后 11 处：4 个 Python-only `context.*` 字段 + 7 个 `system.*`/`history[0].*` 类型差异；日志/指标未全量双跑 |
 | S-16 | 文档/账本 | 本页 + `alignment-gaps` + matrices | A（账本自洽） | 文档不等于实现；见各面证据 |
 
 ## 4. 验收判定
 
-- **不能把“门禁绿”当成“完全一致”**：wave-157 只证明账本/契约/测试自洽；api_parity 覆盖 119/222（119/119 PASS；契约 GET 84/91），且 1 条工具目录缺口（`csv_sql`）已登记。
+- **不能把“门禁绿”当成“完全一致”**：wave-158 只证明账本/契约/测试自洽；api_parity 覆盖 122/222（122/122 PASS；契约 GET 91/91），且 3 条读取缺口（queen/colony 的 `csv_sql`、health/resources 采样态）已登记。
 - **不能把“已登记”当成“已对齐”**：4 env parse、4 MCP 配置键、17 phase go_extension、4 lifecycle SSE 事件、5 Go-only 路由都是已登记差异。
 - **不能把 CFG/DFG 当成全库证明**：当前仅 `GET /api/sessions/{id}` 一组有界 Python↔Go 证据（`docs/e2e-assets/cfg-dfg-20261202/REPORT.md`）；全库/过程间/动态派发未证明。
 - **不能把 G2 当成无条件无损**：G2 是 macOS arm64 + 合成 fixture + 假凭据的数据级复验；Windows/Linux、真实第三方 token 未验证。
