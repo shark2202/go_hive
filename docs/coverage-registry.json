@@ -1767,7 +1767,7 @@
       "events": "30a7ef9f8b59cec03bd5a3d8b3afe9d3c0c5f5556b2f042293cabad46caf3e26",
       "phase": "8b3b20225a9b2818dd02f03f6bcb384b7e4b57c657ad5984756591ada1ac879b",
       "synthetic": "e5295c5906ffb92f4391da2250be3bdd24457d3e3a83109cdffb33a1ac7e2537",
-      "tests": "11ddd332c101270b27461a8126c2b43ec3b58fbe9376c297f4ab0595408204f1"
+      "tests": "7d074aae6da9ed9d8b7ceeee2fcdc707f7c187fd9510822699b4fafe7fe32c54"
     },
     "note": "No wall-clock timestamp is emitted; reruns are byte-identical for identical inputs.",
     "upstream": [
@@ -2296,11 +2296,11 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7110,
+      "go_tests": 7111,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7802,
+      "parity_refs": 7803,
       "python_tests": 6218
     }
   },
@@ -2524,7 +2524,7 @@
       "id": "tests:core/framework/credentials/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 214,
+      "parity_refs": 215,
       "path": "core/framework/credentials/tests",
       "python_tests": 63,
       "status": "mapped",
@@ -2610,7 +2610,7 @@
       "go_packages": [
         "e2e"
       ],
-      "go_tests": 8,
+      "go_tests": 9,
       "id": "tests:core/tests/e2e",
       "notes": "",
       "owner": "qa",
@@ -2625,7 +2625,7 @@
       "go_packages": [
         "e2e"
       ],
-      "go_tests": 8,
+      "go_tests": 9,
       "id": "tests:core/tests/live",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",

@@ -9,11 +9,11 @@ $ git rev-parse HEAD
 759c4bb39...                     # baseline before this lane's implementation commit
 
 $ git log --oneline -1
-031a10d2c storage: close SC-05/SC-07 residuals; register SC-02/03/04
+986f530bf storage: close SC-05/SC-07 residuals; register SC-02/03/04
 
-$ git show --stat --oneline 031a10d2c
-031a10d2c storage: close SC-05/SC-07 residuals; register SC-02/03/04
- 12 files changed, 1022 insertions(+), 40 deletions(-)
+$ git show --stat --oneline 986f530bf
+986f530bf storage: close SC-05/SC-07 residuals; register SC-02/03/04
+ 12 files changed, 1075 insertions(+), 40 deletions(-)
 ```
 
 ## Full evidence run
@@ -152,9 +152,11 @@ $ GOFLAGS=-mod=mod GOPROXY=off go test -count=1 -run TestProviderIDNullRoundTrip
 PASS
 ok  github.com/shark2202/go_hive/go-hive/internal/credentials
 
-$ GOFLAGS=-mod=mod GOPROXY=off go test -count=1 -run TestCredentialDetailProbeNormalizesUnsetProviderID -v ./e2e/cmd/storagecompat
+$ GOFLAGS=-mod=mod GOPROXY=off go test -count=1 -run 'TestCredentialDetailProbeNormalizesUnsetProviderID|TestReadCredentialCommandPrintsNullProviderID' -v ./e2e/cmd/storagecompat
 === RUN   TestCredentialDetailProbeNormalizesUnsetProviderID
 --- PASS: TestCredentialDetailProbeNormalizesUnsetProviderID (0.02s)
+=== RUN   TestReadCredentialCommandPrintsNullProviderID
+--- PASS: TestReadCredentialCommandPrintsNullProviderID (0.01s)
 PASS
 ok  github.com/shark2202/go_hive/go-hive/e2e/cmd/storagecompat
 

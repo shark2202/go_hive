@@ -1,4 +1,6 @@
 === RUN   TestCredentialDetailProbeNormalizesUnsetProviderID
---- PASS: TestCredentialDetailProbeNormalizesUnsetProviderID (0.02s)
+--- PASS: TestCredentialDetailProbeNormalizesUnsetProviderID (0.04s)
+=== RUN   TestReadCredentialCommandPrintsNullProviderID
+--- PASS: TestReadCredentialCommandPrintsNullProviderID (0.01s)
 PASS
-ok  	github.com/shark2202/go_hive/go-hive/e2e/cmd/storagecompat	0.302s
+ok  	github.com/shark2202/go_hive/go-hive/e2e/cmd/storagecompat	0.301s

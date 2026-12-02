@@ -1,7 +1,7 @@
 {
   "task": "storage-residual-20261203",
   "baseline": "759c4bb39",
-  "implementation_commit": "031a10d2c",
+  "implementation_commit": "986f530bf",
   "evidence_date": "2026-12-03",
   "status": "SC-05/SC-07 closed; SC-02/SC-03 accepted-text-level; SC-04 accepted-security-posture",
   "residuals": {
@@ -67,7 +67,8 @@
       },
       "tests": [
         "TestProviderIDNullRoundTrip",
-        "TestCredentialDetailProbeNormalizesUnsetProviderID"
+        "TestCredentialDetailProbeNormalizesUnsetProviderID",
+        "TestReadCredentialCommandPrintsNullProviderID"
       ]
     },
     "SC-07": {

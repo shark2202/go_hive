@@ -3,7 +3,7 @@
 - Date: 2026-12-03 (CST)
 - Worktree: `/Users/mac/hive/.wt/lane-storage-residual` (`lane/storage-residual`)
 - Baseline: `759c4bb39`
-- Implementation/tests commit: `031a10d2c`
+- Implementation/tests commit: `986f530bf`
 - Evidence commit: the commit that adds this directory
 - Source of truth: `docs/storage-contract-diff.md` §5/§10, `go_hive/docs/storage-compat.html` §08
 - Constraints honoured: no Python reference changes, no new dependencies, no loosening of Go credential permissions, no Go formatting rewrite solely to match Python.
@@ -38,7 +38,7 @@ Python writes an explicit `null` for the same credential, so the cross-read look
 {"id": "demo_api_key", ..., "provider_id": null}
 ```
 
-**After** (`031a10d2c`), both the single-id path and `--all` use `credentialDetailProbe` / `nilIfEmpty`:
+**After** (`986f530bf`), both the single-id path and `--all` use `credentialDetailProbe` / `nilIfEmpty`:
 
 ```text
 $ go run ./e2e/cmd/storagecompat read-credential ... --id demo_api_key
@@ -124,13 +124,13 @@ All run with `go test -count=1`; logs are in `sc05/` and `sc07/`.
 | Command | Result |
 | --- | --- |
 | `go test -run TestProviderIDNullRoundTrip -v ./internal/credentials` | PASS |
-| `go test -run TestCredentialDetailProbeNormalizesUnsetProviderID -v ./e2e/cmd/storagecompat` | PASS |
+| `go test -run 'TestCredentialDetailProbeNormalizesUnsetProviderID|TestReadCredentialCommandPrintsNullProviderID' -v ./e2e/cmd/storagecompat` | PASS |
 | `go test -run 'TestScaffoldColonyCreatesMinimalLayoutOnly|TestEnsureMinimalColonyWritesOnlyMetadataAndWorker' -v ./internal/server/routescolonies` | PASS |
 | `go test ./internal/credentials ./internal/server/routescolonies ./e2e/cmd/storagecompat` | PASS (3 packages) |
 
 ## Files changed
 
-Implementation/tests (`031a10d2c`):
+Implementation/tests (`986f530bf`):
 
 - `go_hive/go-hive/e2e/cmd/storagecompat/main.go` — single-id output uses `credentialDetailProbe`; add `scaffold-probe`
 - `go_hive/go-hive/e2e/cmd/storagecompat/main_test.go` — SC-05 display regression
