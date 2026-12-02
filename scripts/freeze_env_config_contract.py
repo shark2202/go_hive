@@ -1039,7 +1039,7 @@ def build_doc(env: dict, cfg: dict) -> str:
         "- 模型槽位状态收敛：`queen_llm.*`（8）、`worker_llm.*`（10）、`vision_fallback.*`（7）全部转 `aligned`（逐键读取点与热切换矩阵见 §2 与 `docs/configuration.md` §3.8）；"
         "`worker_llm.max_tokens` 增加读取点 `WorkerMaxTokens`（与上游 `get_worker_max_tokens` 同为无调用点）；"
         "`channels.<name>.enabled` 由 `python_only` 变为 `go_partial`：字段按上游形状读取、写入时保留、GET /api/channels 形状不变；Go 以子进程承载渠道（Go stdio 插件，或经内嵌 bridge 运行的 Python `hive.channels` entry point），进程边界差异见 §2.1。",
-        "- configuration 残余逐项分类：`channels.<name>.enabled` 为 `go_partial`（Go 按上游字段形状读取并以子进程承载：Go stdio 插件，或由 `entry_point` 显式命名的 Python `hive.channels` 插件经内嵌 bridge 运行；Python 按 section 名自动发现 entry point 的行为未实现，同时进程边界无法完全复刻 in-process ChannelHost：subscribe/set_title 的拒绝只记录日志、未在 configuration.json 出现的已安装 entry point 不列为 off）；"
+        "- configuration 残余逐项分类：`channels.<name>.enabled` 为 `go_partial`（Go 按上游字段形状读取并以子进程承载：Go stdio 插件，或 Python `hive.channels` 插件经内嵌 bridge 运行；enabled 且无 `command`/`entry_point` 时按 section 名惰性发现同名已安装 entry point（bridge `--list`，按 interpreter/python_path/env 缓存），显式 `entry_point` 优先；同时进程边界无法完全复刻 in-process ChannelHost：subscribe/set_title 的拒绝只记录日志、未在 configuration.json 出现的已安装 entry point 不列为 off）；"
         "`mcp.enabled`、`mcp.namespace`、`mcp.timeout_seconds`、`mcp.servers` 4 键为已登记的 `go_only` Go 扩展"
         "（上游 MCP 来自 installed registry / `mcp_registry.json` / `mcp_servers.json`，从不读 configuration.json 的 `mcp` 块），不删除；"
         "逐键 Go reader anchor、Python 对应机制 anchor 与生效测试见 `contracts/config-support-ledger.json`，"

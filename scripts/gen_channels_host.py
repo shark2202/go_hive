@@ -531,7 +531,7 @@ BOUNDARY = [
 ]
 
 PARITY = [
-    ("安装发现", "importlib.metadata entry_points(group=\"hive.channels\")", "配置 channels.<name>.command", "internal/channels/config.go: Plugins；无 entry point", "go_only"),
+    ("安装发现", "importlib.metadata entry_points(group=\"hive.channels\")", "配置 channels.<name>.command；无 command/entry_point 时按 section 名经内嵌 bridge 惰性发现同名 entry point", "internal/channels/discovery.go: entryPointDiscovery；host.go: startOne", "partial"),
     ("启用门控", "channels.<name>.enabled 真值", "Plugins 的 truthy 判定", "已合并；配置段每个对象通道都列入 states", "aligned"),
     ("工厂调用", "entry_point.load()(host)", "hello → welcome", "已合并；宿主先说 hello", "go_only"),
     ("启动超时", "asyncio.wait_for(start(), 30s)", "start timeout 30s", "DefaultStartTimeout = 30s", "aligned"),
@@ -958,7 +958,7 @@ _Subscription._queue  →  单独 worker  →  handler(output)
     ["starting", "已 spawn，hello/start 未完成", "否（内部态）"],
     ["running", "start 已返回", "是"],
     ["stopping", "已发 stop，尚未退出", "否（内部态）"],
-    ["failed", "无 command、spawn/hello/start 失败、运行期崩溃", "是（带 error）"],
+    ["failed", "无 command 且无同名 entry point、spawn/hello/start 失败、运行期崩溃", "是（带 error）"],
 ], ["18%", "56%", "26%"])}
 
 <h3>4.3 方法表（由 contract JSON 渲染）</h3>
@@ -1074,7 +1074,7 @@ _Subscription._queue  →  单独 worker  →  handler(output)
     ["C. embed CPython", "用 cgo 在 Go 进程里跑 Python", "看似无进程边界", "违反 CGO_ENABLED=0；GIL/崩溃/部署都更糟", "拒绝"],
 ], ["16%", "34%", "20%", "22%", "8%"])}
 
-<p>lane 的 <code>Host.startOne</code> 对 enabled 但没有 command 的通道直接记 failed，错误文本就是：<code>no command configured (Go host uses stdio plugins; Python hive.channels entry points need the Python adapter)</code>。这不是文档建议，而是当前 Go 代码的明确边界。</p>
+<p>lane 的 <code>Host.startOne</code> 对 enabled 且无 <code>command</code>/<code>entry_point</code> 的通道，先按 section 名经内嵌 bridge 惰性发现同名已安装 entry point；找不到才记 failed，错误文本会明确列出 command、entry_point 与安装同名包三条路径。这不是文档建议，而是当前 Go 代码的明确边界。</p>
 
 <h3>7.3 Python adapter 桥怎么工作</h3>
 <figure class="diagram"><pre>Go channel host
@@ -1134,8 +1134,8 @@ Python adapter（一个通道一个进程）
              {{"name":"idle","state":"off"}}]}}</pre>
 <h3>8.4 失败排查</h3>
 {table(["现象", "最可能原因", "检查/处置"], [
-    ["enabled=true 但状态 off", "名字不在配置对象里、enabled 不是真值，或该通道没有配置 command（Go 用 stdio 插件）", "看 serve 日志/本页状态；确认 channels 段是对象、enabled 真值、command 已配置"],
-    ["failed: no command configured", "enabled 真但没有 command", "给 stdio 插件配 command；Python entry point 需要 adapter"],
+    ["enabled=true 但状态 off", "名字不在配置对象里、enabled 不是真值，或该通道既没有 command 也没有同名 entry point", "看 serve 日志/本页状态；确认 channels 段是对象、enabled 真值、command 或同名 entry point 可用"],
+    ["failed: no command or entry_point configured", "enabled 真但没有 command，且没有同名已安装 entry point", "给 stdio 插件配 command，或安装同名 hive.channels 包，或显式配 entry_point"],
     ["failed: spawn", "command 不存在/不可执行/cwd 错", "手动执行同一 argv；检查 PATH 与权限"],
     ["failed: hello timeout", "插件没读 stdin 或启动太慢", "先跑协议探针；确认 stdout 没有被日志污染"],
     ["failed: handshake", "welcome 没有非空 plugin_version", "让插件返回 plugin_version；不是回读 protocol"],
@@ -1146,7 +1146,7 @@ Python adapter（一个通道一个进程）
     ["图片被跳过", "base64 非法/超过 4 MiB/非 image/*", "检查 data: 前缀、padding 与图片大小"],
 ], ["26%", "34%", "40%"])}
 <p class="sub"><code>go_hive/contracts/config-keys.json</code> 把 <code>channels.&lt;name&gt;.enabled</code> 标为 <code>go_partial</code>：字段读取/写回/路由 shape 对等；lane 合入后应重新冻结为 aligned。</p>
-<div class="callout info"><b>当前运维事实：</b>host 已合并后，enabled 且带 <code>command</code> 的通道会 spawn 插件；<code>GET /api/channels</code> 返回 running/off/failed。enabled 但没有 command 的项是 <code>failed</code>（错误明确提示需 stdio command 或 Python adapter），不会再静默 warning。</div>"""
+<div class="callout info"><b>当前运维事实：</b>host 已合并后，enabled 且带 <code>command</code> 的通道会 spawn 插件；enabled 且无 <code>command</code>/<code>entry_point</code> 的通道按 section 名经内嵌 bridge 惰性发现同名已安装 entry point；<code>GET /api/channels</code> 返回 running/off/failed。找不到同名 entry point 的项是 <code>failed</code>（错误明确列出 command、entry_point 与安装同名包三条路径），不会再静默 warning。</div>"""
 
     risk_rows = [[r[0], r[1], r[2], status_pill(r[3]) if r[3] in STATUS_LABEL else ESC(r[3])] for r in RISKS]
     risks = f"""

@@ -74,10 +74,10 @@ DATA = {
     "status": "reference",
     "title": "Channel 插件语义：Python entry points vs Go stdio",
     "scope": "Python Hive ChannelHost / hive.channels vs go_hive hive-channel/1",
-    "verdict": "词汇与对象模型对齐；发现、加载、传输、错误、订阅和交付契约不完全一致。",
+    "verdict": "词汇与对象模型对齐；同名自动发现已对齐（桥接扫描），加载、传输、错误、订阅和交付契约不完全一致。",
     "summary": [
         "Python Hive 通过 importlib.metadata.entry_points(group=\"hive.channels\") 发现插件，在同一进程内导入并实例化 Channel。",
-        "go_hive 通过 configuration.json 的 channels.<name>.command 启动子进程，通过逐行 JSON-RPC 说话；不扫描 Python 包。",
+        "go_hive 通过 configuration.json 的 channels.<name>.command 启动子进程，通过逐行 JSON-RPC 说话；enabled 且无 command/entry_point 时按 section 名经内嵌 bridge 惰性发现同名已安装 hive.channels entry point（按 interpreter/python_path/env 缓存），纯 command 配置不启动 Python。",
         "方法名、部分参数和 QueenOutput.kind 是有意对齐的；但 unsubscribe 参数、subscribe 返回、输出 seq/背压、files 类型和错误模型不同。",
         "因此 Python 插件不能原样在 Go 端口运行；要复用必须有一个 Python 适配器，或把渠道按 Go 协议重写。",
         "S-3 是已登记的已知差异，不是当前路由或配置错误。",
@@ -89,13 +89,13 @@ DATA = {
         "explanation": "前者是 entry-point group 名，后者是 stdio 协议版本；不是别名，也不是逐字对应。",
     },
     "at_a_glance": [
-        {"dimension": "发现", "python": "importlib.metadata.entry_points(group=\"hive.channels\") 扫描已安装包", "go": "读 channels.<name>.enabled；不扫描包", "same": "否"},
+        {"dimension": "发现", "python": "importlib.metadata.entry_points(group=\"hive.channels\") 扫描已安装包", "go": "读 channels.<name>.enabled；无显式 command/entry_point 时按 section 名经 bridge --list 惰性发现同名 entry point", "same": "部分（发现语义对齐，进程边界不同）"},
         {"dimension": "加载", "python": "导入 factory，在 Hive 进程内实例化 Channel", "go": "exec.Command 起一个子进程", "same": "否"},
         {"dimension": "生命周期", "python": "Channel.start() / stop() 协程", "go": "hello -> start -> stop 的 JSON-RPC 请求", "same": "概念对齐，机制不同"},
         {"dimension": "传输", "python": "直接 await ChannelHost 方法", "go": "stdin/stdout 一行一个 JSON 对象，JSON-RPC 2.0 形状", "same": "否"},
         {"dimension": "隔离", "python": "插件崩溃可能影响 Hive 进程", "go": "插件崩溃只影响子进程", "same": "否"},
         {"dimension": "语言", "python": "Python 包", "go": "任何能执行并说协议的进程", "same": "否"},
-        {"dimension": "配置", "python": "channels.<name> section + entry point", "go": "channels.<name> section + command/args/cwd/env", "same": "section 语义接近"},
+        {"dimension": "配置", "python": "channels.<name> section + entry point", "go": "channels.<name> section + command/args 或同名 entry point", "same": "section 语义接近；同名发现已对齐"},
         {"dimension": "状态目录", "python": "$HIVE_HOME/channels/<name>", "go": "StateRoot/<name>（serve 时即 $HIVE_HOME/channels/<name>）", "same": "路径语义接近，类型不同"},
     ],
     "methods": [
@@ -445,7 +445,7 @@ ul,ol{{margin:7px 0 7px 20px;padding:0}} li{{margin:4px 0;color:#c6d2df}} footer
 </header>
 
 <section id="summary"><h2><span class="num">00</span>一句话结论</h2>
-<div class="grid g2"><div class="card"><div class="k">Python</div><p><code>hive.channels</code> + <code>importlib.metadata.entry_points</code>；进程内 <code>ChannelHost</code> 对象；直接 await 方法。</p></div><div class="card"><div class="k">Go</div><p><code>channels.&lt;name&gt;.command</code> + <code>exec.Command</code>；子进程；<code>hive-channel/1</code> 逐行 JSON-RPC；<b>不扫描 entry points</b>。</p></div></div>
+<div class="grid g2"><div class="card"><div class="k">Python</div><p><code>hive.channels</code> + <code>importlib.metadata.entry_points</code>；进程内 <code>ChannelHost</code> 对象；直接 await 方法。</p></div><div class="card"><div class="k">Go</div><p><code>channels.&lt;name&gt;.command</code> + <code>exec.Command</code>；子进程；<code>hive-channel/1</code> 逐行 JSON-RPC；无显式 command/entry_point 时按 section 名经内嵌 bridge 惰性发现已安装 entry point（按 interpreter/python_path/env 缓存）。</p></div></div>
 <div class="callout info"><b>字面：</b><code>{ESC(data['literal']['python'])}</code> 与 <code>{ESC(data['literal']['go'])}</code> 只共享 <code>{ESC(data['literal']['shared'])}</code>；前者是发现组名，后者是协议版本，不是别名。</div>
 <div class="callout info"><b>配套文档：</b>宿主设计、完整链路/协议和一致性矩阵见 <a href="channels-host.html">channels-host.html</a>；本页只做 Python/Go 语义对照，不重复宿主实现方案。</div>
 <ul>{lis(data['summary'])}</ul></section>

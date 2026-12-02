@@ -244,7 +244,7 @@
     }
   ],
   "baseline": {
-    "go_head": "b4a90e2a",
+    "go_head": "694730961",
     "protocol": "hive-channel/1",
     "upstream": "1.0.15 · 6703b434"
   },
@@ -390,7 +390,7 @@
       "tradeoff": "大图直接进模型，成本和上下文占用高于上游；需要后续补缩放。"
     }
   ],
-  "generated_at": "2026-11-23T12:39:56+08:00",
+  "generated_at": "2026-12-02T09:23:19+08:00",
   "headline": {
     "call_timeout_ms": 60000,
     "current_go_state": "host merged: configured stdio plugins start, GET /api/channels reports running/off/failed; Python entry-point adapter not implemented",
@@ -502,11 +502,11 @@
   ],
   "parity_matrix": [
     {
-      "go": "internal/channels/config.go: Plugins；无 entry point",
+      "go": "internal/channels/discovery.go: entryPointDiscovery；host.go: startOne",
       "python": "importlib.metadata entry_points(group=\"hive.channels\")",
       "semantic": "安装发现",
-      "status": "go_only",
-      "wire": "配置 channels.<name>.command"
+      "status": "partial",
+      "wire": "配置 channels.<name>.command；无 command/entry_point 时按 section 名经内嵌 bridge 惰性发现同名 entry point"
     },
     {
       "go": "已合并；配置段每个对象通道都列入 states",
