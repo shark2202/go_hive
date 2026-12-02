@@ -1,0 +1,2711 @@
+[
+  {
+    "url": "http://127.0.0.1:18787/",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/html",
+    "timestamp": 1796217484952
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/index-C0kktE5o.js",
+    "method": "GET",
+    "status": 304,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217484952
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/index-C2h229g6.css",
+    "method": "GET",
+    "status": 304,
+    "mimeType": "text/css",
+    "timestamp": 1796217484952
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/geist-latin-wght-normal-BgDaEnEv.woff2",
+    "method": "GET",
+    "status": 304,
+    "mimeType": "font/woff2",
+    "timestamp": 1796217485051
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2",
+    "method": "GET",
+    "status": 304,
+    "mimeType": "font/woff2",
+    "timestamp": 1796217485051
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/skills",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217485051
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/prompts",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217485051
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/events/global",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217485051
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/credentials/specs",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217485051
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/discover",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217485051
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217485051
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/profiles",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217485051
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/history",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217485051
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/config/profile",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217485051
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/config/llm",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217485051
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/config/models",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217485051
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/live",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217485051
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/config/llm",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217499185
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/config/models",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217499185
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/config/llm",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217499185
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/config/models",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217499185
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217515051
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217545118
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/colony-chat-5AlStDXI.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217574619
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/shield-DXPVq7QZ.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217574619
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/use-pending-queue-DJ8kTbYI.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217574619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217574619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/events/history?limit=500",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217574619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/skill-installs",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217574619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/events",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217574619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/triggers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217574619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217574619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_92c01e29",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217574619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217574619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/changes?since=-1",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217574619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217575120
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217576620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217578621
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217579619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/changes?since=0",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217579619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217580620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217582621
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217584620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217584620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/changes?since=0",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217584620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217586620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217588620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217589620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_92c01e29",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217589620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/changes?since=0",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217589620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217590619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217592619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217594620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217594620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/changes?since=0",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217594621
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217596619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217598619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217599621
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/changes?since=0",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217599621
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217600620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217602619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217604619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_92c01e29",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217604619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217604619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/changes?since=0",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217604619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217605119
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217606621
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217608621
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217609620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/changes?since=0",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217609620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217610620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217612619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217614618
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217614618
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/changes?since=0",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217614618
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217616620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217618619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217619619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_92c01e29",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217619619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/changes?since=0",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217619619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217620620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217622621
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217624620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217624620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_main/data/changes?since=0",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217624620
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217626319
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217626618
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217628319
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217628619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217630320
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217630619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217632321
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217632619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217634319
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_92c01e29",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217634621
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217634621
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217635121
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217636319
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217636619
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217638320
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217638621
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217640321
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217640621
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/tasks",
+    "method": "GET",
+    "status": 404,
+    "mimeType": "application/json",
+    "timestamp": 1796217641634
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/events?types=task_created%2Ctask_updated%2Ctask_deleted%2Ctask_list_reset",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217641634
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/tasks",
+    "method": "GET",
+    "status": 404,
+    "mimeType": "application/json",
+    "timestamp": 1796217641634
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/events?types=task_created%2Ctask_updated%2Ctask_deleted%2Ctask_list_reset",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217641634
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217643453
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colony/ui_e2e_main/notifications",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217643521
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217644621
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217646621
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217648621
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_92c01e29",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217649893
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/queen-dm-Bsu-0mAH.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217650019
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/startup-status",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217650019
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/queen_growth/session",
+    "method": "POST",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217650020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/history",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217650020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events/history?limit=500",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217650020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/skill-installs",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217650020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/presence",
+    "method": "POST",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217650020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/tasks",
+    "method": "GET",
+    "status": 404,
+    "mimeType": "application/json",
+    "timestamp": 1796217650020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/history",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217650020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217650020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/tasks",
+    "method": "GET",
+    "status": 404,
+    "mimeType": "application/json",
+    "timestamp": 1796217650020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217650020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217650020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/discover",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217650020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217650020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/profiles",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217650020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/history",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217650020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217652021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/tasks",
+    "method": "GET",
+    "status": 404,
+    "mimeType": "application/json",
+    "timestamp": 1796217653021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217654021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/tasks",
+    "method": "GET",
+    "status": 404,
+    "mimeType": "application/json",
+    "timestamp": 1796217656021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217656021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217658020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/tasks",
+    "method": "GET",
+    "status": 404,
+    "mimeType": "application/json",
+    "timestamp": 1796217659019
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217660019
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/tasks",
+    "method": "GET",
+    "status": 404,
+    "mimeType": "application/json",
+    "timestamp": 1796217662021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217662021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217664019
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/tasks",
+    "method": "GET",
+    "status": 404,
+    "mimeType": "application/json",
+    "timestamp": 1796217665020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217665119
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217666020
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/queen-profile-DA074IPD.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217666222
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/ModelPicker-AJG0frov.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217666222
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/SearchInput-CJoILUQe.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217666222
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/search-T-Gbs9Ir.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217666222
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/server-DFsP_AQ1.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217666222
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/eye-X1Bmitnq.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217666222
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/message-square-uOsFqqTM.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217666222
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/eye-off-qk4C5LZN.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217666222
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/queen_growth/persona",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217666222
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/queen_growth/overview",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217666222
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/queen_growth/soul",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217666321
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/queen_growth/llm",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217666321
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/config/provider-library",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217666321
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/models/overview",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217666321
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217695121
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217725121
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217755120
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/startup-status",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768820
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/queen_growth/session/select",
+    "method": "POST",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/history",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events/history?limit=500",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/skill-installs",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217768821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/triggers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_b52284b5",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/changes?since=-1",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/startup-status",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/queen_growth/session/select",
+    "method": "POST",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/history",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events/history?limit=500",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/skill-installs",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217768919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/triggers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_b52284b5",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/changes?since=-1",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217768920
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217770920
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217772920
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217773919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/changes?since=0",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217774021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217774919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217776919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217778919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217778919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/changes?since=0",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217779021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217780919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217782919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217783919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_b52284b5",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217783919
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/changes?since=0",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217784021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217784920
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217785120
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217786920
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217789020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217789020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/changes?since=0",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217789020
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/prompts",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217790120
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217815121
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217845122
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/org-chart--DKwYPxl.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217858622
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/claudeCodeQueens-Bjg2ak_X.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217858622
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/square-terminal-6lYsMZCm.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217858622
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/claude-code-queens",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217858622
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217875122
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217876422
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events/history?limit=500",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217876422
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/skill-installs",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217876422
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217876422
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/triggers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217876422
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217876422
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_b52284b5",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217876422
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217876422
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/changes?since=-1",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217876422
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217878422
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/claude-code-queens",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217879564
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217887821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events/history?limit=500",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217887821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/skill-installs",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217887821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217887821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/triggers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217887821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217887821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_b52284b5",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217887821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217887821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/changes?since=-1",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217887821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217889822
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217891821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217892822
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/changes?since=0",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217892822
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217893821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217895822
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217897823
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217897823
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/changes?since=0",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217897823
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217899822
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217900821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/events/history?limit=500",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217900821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/skill-installs",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217900821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/events",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217900821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/triggers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217900821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colony/ui_e2e_main/notifications",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217900821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_92c01e29",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217900821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217900821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217902821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217904821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217905120
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217906821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217908823
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217910821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217912822
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217914822
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_92c01e29",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217915820
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217916821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217918821
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217920823
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217922822
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217924823
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217926822
+  },
+  {
+    "url": "http://127.0.0.1:18787/",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/html",
+    "timestamp": 1796217927920
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/index-C0kktE5o.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/index-C2h229g6.css",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/css",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/colony-chat-5AlStDXI.js",
+    "method": "GET",
+    "status": 304,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/shield-DXPVq7QZ.js",
+    "method": "GET",
+    "status": 304,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/use-pending-queue-DJ8kTbYI.js",
+    "method": "GET",
+    "status": 304,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/events/global",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/credentials/specs",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/discover",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/profiles",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/history",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/config/profile",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/config/llm",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/config/models",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/live",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/geist-latin-wght-normal-BgDaEnEv.woff2",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "font/woff2",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "font/woff2",
+    "timestamp": 1796217928021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/skills",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928022
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/discover",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928022
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928022
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/profiles",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928022
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/history",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928022
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928022
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/events/history?limit=500",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928022
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/skill-installs",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928022
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/events",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217928121
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/triggers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928121
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colony/ui_e2e_main/notifications",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928121
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_92c01e29",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928121
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217928121
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217930122
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217932122
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217934122
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217936122
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217938123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217940122
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217942123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_92c01e29",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217943123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217944121
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217946122
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217948123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217950123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217952123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217954122
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217956122
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217958021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_92c01e29",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217958123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217958123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217960123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217962123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217964123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217966121
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217968123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217970121
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217972123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_92c01e29",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217973022
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217974123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217976123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217978122
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217980123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217982123
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217984122
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/prompts",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217985622
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217987622
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/events/history?limit=500",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217987622
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/skill-installs",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217987622
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/events",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217987622
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/triggers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217987622
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colony/ui_e2e_main/notifications",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217987622
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_92c01e29",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217987622
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217987622
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217988021
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217989621
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217990623
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events/history?limit=500",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217990623
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/skill-installs",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217990623
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217990623
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/triggers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217990623
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/tables",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217990623
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_b52284b5",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217990623
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217990623
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/changes?since=-1",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217990623
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217992623
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/queen-dm-Bsu-0mAH.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/startup-status",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/queen_growth/session",
+    "method": "POST",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/history",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events/history?limit=500",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/skill-installs",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/presence",
+    "method": "POST",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/tasks",
+    "method": "GET",
+    "status": 404,
+    "mimeType": "application/json",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/history",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/tasks",
+    "method": "GET",
+    "status": 404,
+    "mimeType": "application/json",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/event-stream",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/discover",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/profiles",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/history",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217993523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217995523
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/queen-profile-DA074IPD.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217996421
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/ModelPicker-AJG0frov.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217996421
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/SearchInput-CJoILUQe.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217996421
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/search-T-Gbs9Ir.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217996421
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/server-DFsP_AQ1.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217996421
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/eye-X1Bmitnq.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217996421
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/message-square-uOsFqqTM.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217996421
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/eye-off-qk4C5LZN.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217996421
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/queen_growth/persona",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217996523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/queen_growth/overview",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217996523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/queen_growth/soul",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217996523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/queen/queen_growth/llm",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217996523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/config/provider-library",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217996523
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/models/overview",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217996523
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/org-chart--DKwYPxl.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217999422
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/claudeCodeQueens-Bjg2ak_X.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217999422
+  },
+  {
+    "url": "http://127.0.0.1:18787/assets/square-terminal-6lYsMZCm.js",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "text/javascript",
+    "timestamp": 1796217999422
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/claude-code-queens",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796217999422
+  },
+  {
+    "url": "http://127.0.0.1:18787/api/prompts",
+    "method": "GET",
+    "status": 200,
+    "mimeType": "application/json",
+    "timestamp": 1796218002522
+  }
+]

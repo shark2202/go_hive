@@ -1,0 +1,426 @@
+[
+  {
+    "level": "log",
+    "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_main session_20261202_211731_92c01e29"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_main session_20261202_211731_92c01e29"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #1] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] ENTER {queenId: \"queen_growth\", selectedSessionParam: null, newSessionFlag: null, llmReady: true}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] checked readLastSession {stored: null}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] resetViewState + setLoading(true) "
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] starting async block {isBootstrap: false}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] BRANCH no-URL-param {has_bootstrap_sid: false}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] calling getOrCreateSession "
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:writeLastSession] SKIP {queenId: \"queen_growth\", sessionId: null}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #2] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #3] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #4] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #5] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] getOrCreateSession resolved {cancelled: false, session_id: \"session_20261202_211731_b52284b5\", status: \"resumed\"}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] setSessionId (no-URL-param) {sid: \"session_20261202_211731_b52284b5\"}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] about to restoreMessages {sid: \"session_20261202_211731_b52284b5\", cancelled: false}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #6] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=true queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:writeLastSession] WRITE {queenId: \"queen_growth\", sessionId: \"session_20261202_211731_b52284b5\"}"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] opening: queen-dm session_20261202_211731_b52284b5"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #7] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=true queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] restore done or overlay budget elapsed; calling refresh "
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] FINALLY {cancelled: false}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #8] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #9] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] connected: queen-dm session_20261202_211731_b52284b5"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #10] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #11] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #12] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #13] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #14] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #15] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #16] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #17] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #18] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] CLEANUP firing → cancelled=true "
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #1] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=session_20261202_211731_b52284b5 newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] ENTER {queenId: \"queen_growth\", selectedSessionParam: \"session_20261202_211731_b52284b5\", newSessionFlag: null, llmReady: true}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] resetViewState + setLoading(true) "
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] starting async block {isBootstrap: false}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] calling selectSession (preflight) {selectedSessionParam: \"session_20261202_211731_b52284b5\"}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:writeLastSession] SKIP {queenId: \"queen_growth\", sessionId: null}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #2] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=session_20261202_211731_b52284b5 newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #3] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=session_20261202_211731_b52284b5 newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] REDIRECT colony session → colony page {sessionId: \"session_20261202_211731_b52284b5\", colonyId: \"ui_e2e_side\"}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] FINALLY {cancelled: false}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #4] queenId=queen_growth sessionId=null loading=false queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=session_20261202_211731_b52284b5 newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #5] queenId=queen_growth sessionId=null loading=false queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=session_20261202_211731_b52284b5 newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] CLEANUP firing → cancelled=true "
+  },
+  {
+    "level": "log",
+    "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_side session_20261202_211731_b52284b5"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_side session_20261202_211731_b52284b5"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #1] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=session_20261202_211731_b52284b5 newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] ENTER {queenId: \"queen_growth\", selectedSessionParam: \"session_20261202_211731_b52284b5\", newSessionFlag: null, llmReady: true}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] resetViewState + setLoading(true) "
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] starting async block {isBootstrap: false}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] calling selectSession (preflight) {selectedSessionParam: \"session_20261202_211731_b52284b5\"}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:writeLastSession] SKIP {queenId: \"queen_growth\", sessionId: null}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #2] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=session_20261202_211731_b52284b5 newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #3] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=session_20261202_211731_b52284b5 newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] REDIRECT colony session → colony page {sessionId: \"session_20261202_211731_b52284b5\", colonyId: \"ui_e2e_side\"}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] FINALLY {cancelled: false}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #4] queenId=queen_growth sessionId=null loading=false queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=session_20261202_211731_b52284b5 newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #5] queenId=queen_growth sessionId=null loading=false queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=session_20261202_211731_b52284b5 newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] CLEANUP firing → cancelled=true "
+  },
+  {
+    "level": "log",
+    "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_side session_20261202_211731_b52284b5"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_side session_20261202_211731_b52284b5"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_side session_20261202_211731_b52284b5"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_side session_20261202_211731_b52284b5"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_side session_20261202_211731_b52284b5"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_side session_20261202_211731_b52284b5"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_main session_20261202_211731_92c01e29"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_main session_20261202_211731_92c01e29"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_main session_20261202_211731_92c01e29"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_main session_20261202_211731_92c01e29"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_main session_20261202_211731_92c01e29"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_main session_20261202_211731_92c01e29"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_side session_20261202_211731_b52284b5"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_side session_20261202_211731_b52284b5"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #1] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] ENTER {queenId: \"queen_growth\", selectedSessionParam: null, newSessionFlag: null, llmReady: true}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] checked readLastSession {stored: null}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] resetViewState + setLoading(true) "
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] starting async block {isBootstrap: false}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] BRANCH no-URL-param {has_bootstrap_sid: false}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] calling getOrCreateSession "
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:writeLastSession] SKIP {queenId: \"queen_growth\", sessionId: null}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #2] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #3] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] getOrCreateSession resolved {cancelled: false, session_id: \"session_20261202_211731_b52284b5\", status: \"resumed\"}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] setSessionId (no-URL-param) {sid: \"session_20261202_211731_b52284b5\"}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] about to restoreMessages {sid: \"session_20261202_211731_b52284b5\", cancelled: false}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #4] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=true queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:writeLastSession] WRITE {queenId: \"queen_growth\", sessionId: \"session_20261202_211731_b52284b5\"}"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] opening: queen-dm session_20261202_211731_b52284b5"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #5] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=true queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] restore done or overlay budget elapsed; calling refresh "
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] FINALLY {cancelled: false}"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #6] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #7] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #8] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[SSE] connected: queen-dm session_20261202_211731_b52284b5"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #9] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #10] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #11] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:render #12] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+  },
+  {
+    "level": "log",
+    "text": "[queen-dm:bootstrap #1] CLEANUP firing → cancelled=true "
+  }
+]

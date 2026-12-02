@@ -1,7 +1,7 @@
 {
   "schema": "hive-acceptance-progress/1",
   "as_of": "2026-12-02",
-  "code_point": "f968df2df",
+  "code_point": "83055d4ed",
   "source": "go_hive/docs/acceptance-checklists-20261202.md",
   "status_legend": {
     "A": "已对齐",
@@ -131,9 +131,9 @@
         {
           "id": "F-17",
           "label": "UI/frontend",
-          "status_raw": "U/P",
-          "status": "U",
-          "next": "未做全量 UI E2E/视觉回归"
+          "status_raw": "P",
+          "status": "P",
+          "next": "移动端仍是 desktop-first（240px sidebar）；英文 UI 日期仍中文；`queen-dm` verbose debug logs；无 LLM 凭据，模型回复/任务/worker 执行未 E2E；未做像素级视觉回归"
         },
         {
           "id": "F-18",
@@ -147,13 +147,13 @@
         "total": 18,
         "counts": {
           "A": 5,
-          "P": 10,
+          "P": 11,
           "R": 1,
-          "U": 1,
+          "U": 0,
           "B": 1
         },
         "strict_pass_pct": 27.8,
-        "weighted_pct": 56.9
+        "weighted_pct": 59.7
       }
     },
     {
@@ -321,9 +321,9 @@
         {
           "id": "S-10",
           "label": "UI/frontend",
-          "status_raw": "U/P",
-          "status": "U",
-          "next": "未做全量 UI E2E/视觉回归"
+          "status_raw": "P",
+          "status": "P",
+          "next": "移动端 desktop-first、英文日期 locale、debug log 噪音；无 LLM 凭据；未做像素级回归"
         },
         {
           "id": "S-11",
@@ -372,13 +372,13 @@
         "total": 16,
         "counts": {
           "A": 4,
-          "P": 10,
+          "P": 11,
           "R": 1,
-          "U": 1,
+          "U": 0,
           "B": 0
         },
         "strict_pass_pct": 25.0,
-        "weighted_pct": 57.8
+        "weighted_pct": 60.9
       }
     }
   ],
@@ -386,12 +386,12 @@
     "total": 45,
     "counts": {
       "A": 10,
-      "P": 29,
+      "P": 31,
       "R": 3,
-      "U": 2,
+      "U": 0,
       "B": 1
     },
     "strict_pass_pct": 22.2,
-    "weighted_pct": 56.1
+    "weighted_pct": 58.3
   }
 }

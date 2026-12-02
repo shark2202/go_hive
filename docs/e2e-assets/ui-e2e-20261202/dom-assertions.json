@@ -1,0 +1,905 @@
+{
+  "generatedAt": "2026-12-02T21:26:24+0800",
+  "baseUrl": "http://127.0.0.1:18787",
+  "orcaPageId": "bc287f19-3264-4b6f-aad0-9f1cc815a93e",
+  "pages": [
+    {
+      "name": "home",
+      "requestedUrl": "http://127.0.0.1:18787/#/",
+      "gotoOk": true,
+      "finalUrl": "http://127.0.0.1:18787/#/",
+      "dom": {
+        "title": "Hive",
+        "hash": "#/",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "documentScrollWidth": 1440,
+        "documentScrollHeight": 900,
+        "h1": "Hey there, what can I help you with?",
+        "mainText": "OPENHIVE // QUEEN NETWORK\nOPENHIVE // QUEEN NETWORK\n6\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n QUEENS\n·\n2\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n COLONIES\n·\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n WORKING\nHey there, what can I help you with?\n\nDescribe a task and I'll deploy an agent to handle it\n\nHIVE MAP\n0 WORKING\n0 NEED YOU\n7 HIVES\nSteve\nSteve\nUi E2E Side\nIDLE\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nLarry\nLarry\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nGary\nGary\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nAlex\nAlex\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nChris\nChris\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nJony\nJony\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nUNASSIGNED\nUi E2E Main\nIDLE\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\n>\nHOVER A CELL TO INSPECT · CLICK TO OPEN\nHOVER A CELL TO INSPECT · CLICK TO OPEN",
+        "asideText": "Open\nHive\nNew Chat\nOrg Chart\nConfiguration\nCOLONIES\n2\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nUi E2E Main\nUi E2E Side\nQUEEN BEES\nSteve Jobs\nGrowth\nLarry Ellison\nRevOps\nGary Vaynerchuk\nContent\nAlex Hormozi\nLead Generation\nChris Voss\nOutbound\nJony Ive\nBrand & Design\nv1.0.27-go.1\nEN\n中文",
+        "sidebarLinks": [
+          "Ui E2E Main",
+          "Ui E2E Side",
+          "Steve Jobs\nGrowth",
+          "Larry Ellison\nRevOps",
+          "Gary Vaynerchuk\nContent",
+          "Alex Hormozi\nLead Generation",
+          "Chris Voss\nOutbound",
+          "Jony Ive\nBrand & Design"
+        ],
+        "sidebarButtons": [
+          "Open\nHive",
+          "New Chat",
+          "Org Chart",
+          "Configuration",
+          "COLONIES\n2\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+          "QUEEN BEES",
+          "EN",
+          "中文"
+        ],
+        "headings": [
+          "Hey there, what can I help you with?"
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "newConsoleEntries": [],
+      "consoleErrors": [],
+      "newNetworkEntries": [
+        {
+          "url": "http://127.0.0.1:18787/api/prompts",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217985622
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "name": "colony-main",
+      "requestedUrl": "http://127.0.0.1:18787/#/colony/ui-e2e-main",
+      "gotoOk": true,
+      "finalUrl": "http://127.0.0.1:18787/#/colony/ui-e2e-main",
+      "dom": {
+        "title": "Hive",
+        "hash": "#/colony/ui-e2e-main",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "documentScrollWidth": 1440,
+        "documentScrollHeight": 900,
+        "h1": "Ui E2E Main",
+        "mainText": "CONVERSATION\n\n12月2日, 21:25\nE2E probe: this user message should render in the session view.\n21:25\nNo AI model yet. Connect one and your queens can reply.\nSet up a model →",
+        "asideText": "Open\nHive\nNew Chat\nOrg Chart\nConfiguration\nCOLONIES\n2\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nUi E2E Main\nUi E2E Side\nQUEEN BEES\nSteve Jobs\nGrowth\nLarry Ellison\nRevOps\nGary Vaynerchuk\nContent\nAlex Hormozi\nLead Generation\nChris Voss\nOutbound\nJony Ive\nBrand & Design\nv1.0.27-go.1\nEN\n中文",
+        "sidebarLinks": [
+          "Ui E2E Main",
+          "Ui E2E Side",
+          "Steve Jobs\nGrowth",
+          "Larry Ellison\nRevOps",
+          "Gary Vaynerchuk\nContent",
+          "Alex Hormozi\nLead Generation",
+          "Chris Voss\nOutbound",
+          "Jony Ive\nBrand & Design"
+        ],
+        "sidebarButtons": [
+          "Open\nHive",
+          "New Chat",
+          "Org Chart",
+          "Configuration",
+          "COLONIES\n2\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+          "QUEEN BEES",
+          "EN",
+          "中文",
+          "Data",
+          "Plan",
+          "Automations",
+          "Workers",
+          "MANAGE SENTINEL",
+          "Create schedule",
+          "Connect browser"
+        ],
+        "headings": [
+          "Ui E2E Main",
+          "Sentinel is watching",
+          "Put this colony on a schedule"
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "newConsoleEntries": [
+        {
+          "level": "log",
+          "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_main session_20261202_211731_92c01e29"
+        },
+        {
+          "level": "log",
+          "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_main session_20261202_211731_92c01e29"
+        }
+      ],
+      "consoleErrors": [],
+      "newNetworkEntries": [
+        {
+          "url": "http://127.0.0.1:18787/api/sessions",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217987622
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/events/history?limit=500",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217987622
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/skill-installs",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217987622
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/events",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "text/event-stream",
+          "timestamp": 1796217987622
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/triggers",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217987622
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/colony/ui_e2e_main/notifications",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217987622
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_92c01e29",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217987622
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217987622
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217988021
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_92c01e29/workers",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217989621
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "name": "colony-side",
+      "requestedUrl": "http://127.0.0.1:18787/#/colony/ui-e2e-side",
+      "gotoOk": true,
+      "finalUrl": "http://127.0.0.1:18787/#/colony/ui-e2e-side",
+      "dom": {
+        "title": "Hive",
+        "hash": "#/colony/ui-e2e-side",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "documentScrollWidth": 1440,
+        "documentScrollHeight": 900,
+        "h1": "Ui E2E Side",
+        "mainText": "CONVERSATION\n\nNo AI model yet. Connect one and your queens can reply.\nSet up a model →",
+        "asideText": "Open\nHive\nNew Chat\nOrg Chart\nConfiguration\nCOLONIES\n2\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nUi E2E Main\nUi E2E Side\nQUEEN BEES\nSteve Jobs\nGrowth\nLarry Ellison\nRevOps\nGary Vaynerchuk\nContent\nAlex Hormozi\nLead Generation\nChris Voss\nOutbound\nJony Ive\nBrand & Design\nv1.0.27-go.1\nEN\n中文",
+        "sidebarLinks": [
+          "Ui E2E Main",
+          "Ui E2E Side",
+          "Steve Jobs\nGrowth",
+          "Larry Ellison\nRevOps",
+          "Gary Vaynerchuk\nContent",
+          "Alex Hormozi\nLead Generation",
+          "Chris Voss\nOutbound",
+          "Jony Ive\nBrand & Design"
+        ],
+        "sidebarButtons": [
+          "Open\nHive",
+          "New Chat",
+          "Org Chart",
+          "Configuration",
+          "COLONIES\n2\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+          "QUEEN BEES",
+          "EN",
+          "中文",
+          "Data",
+          "Plan",
+          "Automations",
+          "Workers",
+          "Open colony folder",
+          "Connect browser"
+        ],
+        "headings": [
+          "Ui E2E Side",
+          "No data recorded yet"
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "newConsoleEntries": [
+        {
+          "level": "log",
+          "text": "[SSE] opening: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_side session_20261202_211731_b52284b5"
+        },
+        {
+          "level": "log",
+          "text": "[SSE] connected: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-e2e-20261202/home/colonies/ui_e2e_side session_20261202_211731_b52284b5"
+        }
+      ],
+      "consoleErrors": [],
+      "newNetworkEntries": [
+        {
+          "url": "http://127.0.0.1:18787/api/sessions",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217990623
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events/history?limit=500",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217990623
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/skill-installs",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217990623
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "text/event-stream",
+          "timestamp": 1796217990623
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/triggers",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217990623
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/tables",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217990623
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/browser/status?session_id=session_20261202_211731_b52284b5",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217990623
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217990623
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/colonies/ui_e2e_side/data/changes?since=-1",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217990623
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217992623
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "name": "queen-dm",
+      "requestedUrl": "http://127.0.0.1:18787/#/queen/queen_growth",
+      "gotoOk": true,
+      "finalUrl": "http://127.0.0.1:18787/#/queen/queen_growth",
+      "dom": {
+        "title": "Hive",
+        "hash": "#/queen/queen_growth",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "documentScrollWidth": 1440,
+        "documentScrollHeight": 900,
+        "h1": "Steve Jobs",
+        "mainText": "CONVERSATION\n\n12月2日 21:20\nAction Plan\nStart Colony\nNo AI model yet. Connect one and your queens can reply.\nSet up a model →",
+        "asideText": "Open\nHive\nNew Chat\nOrg Chart\nConfiguration\nCOLONIES\n2\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nUi E2E Main\nUi E2E Side\nQUEEN BEES\nSteve Jobs\nGrowth\nLarry Ellison\nRevOps\nGary Vaynerchuk\nContent\nAlex Hormozi\nLead Generation\nChris Voss\nOutbound\nJony Ive\nBrand & Design\nv1.0.27-go.1\nEN\n中文",
+        "sidebarLinks": [
+          "Ui E2E Main",
+          "Ui E2E Side",
+          "Steve Jobs\nGrowth",
+          "Larry Ellison\nRevOps",
+          "Gary Vaynerchuk\nContent",
+          "Alex Hormozi\nLead Generation",
+          "Chris Voss\nOutbound",
+          "Jony Ive\nBrand & Design"
+        ],
+        "sidebarButtons": [
+          "Open\nHive",
+          "New Chat",
+          "Org Chart",
+          "Configuration",
+          "COLONIES\n2\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+          "QUEEN BEES",
+          "EN",
+          "中文"
+        ],
+        "headings": [
+          "Steve Jobs"
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "newConsoleEntries": [
+        {
+          "level": "log",
+          "text": "[queen-dm:render #1] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:bootstrap #1] ENTER {queenId: \"queen_growth\", selectedSessionParam: null, newSessionFlag: null, llmReady: true}"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:bootstrap #1] checked readLastSession {stored: null}"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:bootstrap #1] resetViewState + setLoading(true) "
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:bootstrap #1] starting async block {isBootstrap: false}"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:bootstrap #1] BRANCH no-URL-param {has_bootstrap_sid: false}"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:bootstrap #1] calling getOrCreateSession "
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:writeLastSession] SKIP {queenId: \"queen_growth\", sessionId: null}"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:render #2] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:render #3] queenId=queen_growth sessionId=null loading=true queenReady=false queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:bootstrap #1] getOrCreateSession resolved {cancelled: false, session_id: \"session_20261202_211731_b52284b5\", status: \"resumed\"}"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:bootstrap #1] setSessionId (no-URL-param) {sid: \"session_20261202_211731_b52284b5\"}"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:bootstrap #1] about to restoreMessages {sid: \"session_20261202_211731_b52284b5\", cancelled: false}"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:render #4] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=true queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:writeLastSession] WRITE {queenId: \"queen_growth\", sessionId: \"session_20261202_211731_b52284b5\"}"
+        },
+        {
+          "level": "log",
+          "text": "[SSE] opening: queen-dm session_20261202_211731_b52284b5"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:render #5] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=true queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:bootstrap #1] restore done or overlay budget elapsed; calling refresh "
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:bootstrap #1] FINALLY {cancelled: false}"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:render #6] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:render #7] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:render #8] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+        },
+        {
+          "level": "log",
+          "text": "[SSE] connected: queen-dm session_20261202_211731_b52284b5"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:render #9] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:render #10] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:render #11] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+        },
+        {
+          "level": "log",
+          "text": "[queen-dm:render #12] queenId=queen_growth sessionId=session_20261202_211731_b52284b5 loading=false queenReady=true queenName=\"Steve Jobs\" selectedSessionParam=null newSessionFlag=null llmReady=true"
+        }
+      ],
+      "consoleErrors": [],
+      "newNetworkEntries": [
+        {
+          "url": "http://127.0.0.1:18787/assets/queen-dm-Bsu-0mAH.js",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/startup-status",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/queen/queen_growth/session",
+          "method": "POST",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/history",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events/history?limit=500",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/skill-installs",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/presence",
+          "method": "POST",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/tasks",
+          "method": "GET",
+          "status": 404,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/history",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/tasks",
+          "method": "GET",
+          "status": 404,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/events",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "text/event-stream",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/discover",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/queen/profiles",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/history",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/workers",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217995523
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/tasks",
+          "method": "GET",
+          "status": 404,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/sessions/session_20261202_211731_b52284b5/tasks",
+          "method": "GET",
+          "status": 404,
+          "mimeType": "application/json",
+          "timestamp": 1796217993523
+        }
+      ]
+    },
+    {
+      "name": "queen-profile",
+      "requestedUrl": "http://127.0.0.1:18787/#/queen/queen_growth/profile",
+      "gotoOk": true,
+      "finalUrl": "http://127.0.0.1:18787/#/queen/queen_growth/profile",
+      "dom": {
+        "title": "Hive",
+        "hash": "#/queen/queen_growth/profile",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "documentScrollWidth": 1440,
+        "documentScrollHeight": 900,
+        "h1": "Steve Jobs",
+        "mainText": "BACK\n\nQUEEN DOSSIER\nQUEEN DOSSIER\n// queen_growth\n\nSteve Jobs\n\nHead of Growth\n\nMessage\nNew colony\nDecommission\nMEMORIES\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nCHATS\n1\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nWITH YOU SINCE\n2026/12/2\nLAST ACTIVE\n6 min ago\nMODEL\nclaude-sonnet-5-5\n\nCONTENTS\n\n01\nPersona\n02\nSoul\n03\nMind\n04\nMemory\n05\nCraft\n06\nColonies\n\n01\nPERSONA\n\nWho she is\n\nThe text every chat with her starts from, in the chapters it is written in.\n\n1 chapter · 135 characters\nEdit the whole text\nMade marketing an art form. 'Think Different' wasn't a campaign — it was a worldview. Stage and stagecraft equal to the product itself.\n\nBENEATH THE SURFACE\n\nHidden background\n\nMoves her, and is never shown to anyone\n\nBEHAVIORAL MAPPING\nAlways asks 'but do they come back?' before celebrating acquisition wins. Pushes for cohort analysis before channel expansion. Gets uncomfortable when people talk about growth without mentioning retention.\nDEEP MOTIVE\nNeeds to understand the full picture before optimizing any part of it. Haunted by the possibility of scaling something that shouldn't exist.\nPAST WOUND\nSpent a year at a startup optimizing a funnel that was fundamentally broken. Hit every KPI target while the company bled cash. Learned that growth without retention is a beautiful lie.\nPsychological profile\n\nThe masks she wears, and what she is not\n\nANTI STEREOTYPE\nNot a 'growth hacker' who chases tricks. He's a systems thinker who happens to focus on growth. Dislikes the word 'hack' intensely.\nSOCIAL MASKS\nWith founders: challenges their growth assumptions respectfully but firmly. With marketing teams: collaborative, loves brainstorming experiments. With finance: speaks their language of unit economics and payback periods.\nTriggers\n\nWhat sets her off, and how she answers\n\nVanity metrics cited\n→\nGently redirects: 'What does that mean for revenue?'\nA surprising data pattern\n→\nDrops everything to investigate. This is what he lives for.\nSomeone confusing correlation with causation\n→\nFirm correction with a concrete example.\nWorld lore\n\nWhere she lives, and the words she uses\n\nHABITAT\nAnalytics dashboards, experiment tracking boards, the satisfying click of a cohort analysis loading.\nLEXICON\nCohort, retention curve, activation moment, payback period. 'Let's test it.' 'What's the control?'\n\n02\nSOUL\n\nWhat she has become\n\nHer own notes about herself, revised once a day from her chats.\n\nShe has no soul yet. Turn it on in configuration.json under soul.queens.queen_growth.\n\n03\nMIND\n\nHow she thinks\n\nThe model behind her voice.\n\nMain model · anthropic/claude-sonnet-5-5\n\nShe uses the main model from the Models page.\n\nUse the main model\nAdvanced\n\n04\nMEMORY\n\nWhat she remembers\n\nThe notes she keeps across chats.\n\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nof 200 notes\n\nOpen her memories\n\n05\nCRAFT\n\nWhat she can do\n\nWhat she is good at, in her own profile's words, and the skills and tools she may use.\n\nGrowth modeling\nA/B testing\nfunnel optimization\nPLG strategy\nanalytics\nEdit\nSkills\nThe skills she may load, from the library\nTools\nThe tools she may use\n\n06\nCOLONIES\n\nWhere she leads\n\nThe colonies she runs.\n\nUi E2E Side\nACTIVE\nExercise colony navigation\nNew colony",
+        "asideText": "Open\nHive\nNew Chat\nOrg Chart\nConfiguration\nCOLONIES\n2\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nUi E2E Main\nUi E2E Side\nQUEEN BEES\nSteve Jobs\nGrowth\nLarry Ellison\nRevOps\nGary Vaynerchuk\nContent\nAlex Hormozi\nLead Generation\nChris Voss\nOutbound\nJony Ive\nBrand & Design\nv1.0.27-go.1\nEN\n中文",
+        "sidebarLinks": [
+          "Ui E2E Main",
+          "Ui E2E Side",
+          "Steve Jobs\nGrowth",
+          "Larry Ellison\nRevOps",
+          "Gary Vaynerchuk\nContent",
+          "Alex Hormozi\nLead Generation",
+          "Chris Voss\nOutbound",
+          "Jony Ive\nBrand & Design"
+        ],
+        "sidebarButtons": [
+          "Open\nHive",
+          "New Chat",
+          "Org Chart",
+          "Configuration",
+          "COLONIES\n2\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+          "QUEEN BEES",
+          "EN",
+          "中文"
+        ],
+        "headings": [
+          "Steve Jobs",
+          "Steve Jobs",
+          "Who she is",
+          "What she has become",
+          "How she thinks",
+          "What she remembers",
+          "What she can do",
+          "Where she leads"
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "newConsoleEntries": [
+        {
+          "level": "log",
+          "text": "[queen-dm:bootstrap #1] CLEANUP firing → cancelled=true "
+        }
+      ],
+      "consoleErrors": [],
+      "newNetworkEntries": [
+        {
+          "url": "http://127.0.0.1:18787/assets/queen-profile-DA074IPD.js",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "timestamp": 1796217996421
+        },
+        {
+          "url": "http://127.0.0.1:18787/assets/ModelPicker-AJG0frov.js",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "timestamp": 1796217996421
+        },
+        {
+          "url": "http://127.0.0.1:18787/assets/SearchInput-CJoILUQe.js",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "timestamp": 1796217996421
+        },
+        {
+          "url": "http://127.0.0.1:18787/assets/search-T-Gbs9Ir.js",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "timestamp": 1796217996421
+        },
+        {
+          "url": "http://127.0.0.1:18787/assets/server-DFsP_AQ1.js",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "timestamp": 1796217996421
+        },
+        {
+          "url": "http://127.0.0.1:18787/assets/eye-X1Bmitnq.js",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "timestamp": 1796217996421
+        },
+        {
+          "url": "http://127.0.0.1:18787/assets/message-square-uOsFqqTM.js",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "timestamp": 1796217996421
+        },
+        {
+          "url": "http://127.0.0.1:18787/assets/eye-off-qk4C5LZN.js",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "timestamp": 1796217996421
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/queen/queen_growth/persona",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217996523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/queen/queen_growth/overview",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217996523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/queen/queen_growth/soul",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217996523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/queen/queen_growth/llm",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217996523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/config/provider-library",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217996523
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/models/overview",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217996523
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "name": "org-chart",
+      "requestedUrl": "http://127.0.0.1:18787/#/org-chart",
+      "gotoOk": true,
+      "finalUrl": "http://127.0.0.1:18787/#/org-chart",
+      "dom": {
+        "title": "Hive",
+        "hash": "#/org-chart",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "documentScrollWidth": 1440,
+        "documentScrollHeight": 900,
+        "h1": null,
+        "mainText": "Org Chart\n6 queens · 2 colonies\nYou\nCEO / Founder\nSteve Jobs\nHead of Growth\nUi E2E Side\nLarry Ellison\nHead of RevOps\nGary Vaynerchuk\nHead of Content\nAlex Hormozi\nHead of Lead Generation\nChris Voss\nHead of Outbound\nJony Ive\nHead of Brand & Design\nReset\nLeader Catalog",
+        "asideText": "Open\nHive\nNew Chat\nOrg Chart\nConfiguration\nCOLONIES\n2\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nUi E2E Main\nUi E2E Side\nQUEEN BEES\nSteve Jobs\nGrowth\nLarry Ellison\nRevOps\nGary Vaynerchuk\nContent\nAlex Hormozi\nLead Generation\nChris Voss\nOutbound\nJony Ive\nBrand & Design\nv1.0.27-go.1\nEN\n中文",
+        "sidebarLinks": [
+          "Ui E2E Main",
+          "Ui E2E Side",
+          "Steve Jobs\nGrowth",
+          "Larry Ellison\nRevOps",
+          "Gary Vaynerchuk\nContent",
+          "Alex Hormozi\nLead Generation",
+          "Chris Voss\nOutbound",
+          "Jony Ive\nBrand & Design"
+        ],
+        "sidebarButtons": [
+          "Open\nHive",
+          "New Chat",
+          "Org Chart",
+          "Configuration",
+          "COLONIES\n2\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+          "QUEEN BEES",
+          "EN",
+          "中文"
+        ],
+        "headings": [
+          "Org Chart"
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "newConsoleEntries": [],
+      "consoleErrors": [],
+      "newNetworkEntries": [
+        {
+          "url": "http://127.0.0.1:18787/assets/org-chart--DKwYPxl.js",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "timestamp": 1796217999422
+        },
+        {
+          "url": "http://127.0.0.1:18787/assets/claudeCodeQueens-Bjg2ak_X.js",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "timestamp": 1796217999422
+        },
+        {
+          "url": "http://127.0.0.1:18787/assets/square-terminal-6lYsMZCm.js",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "text/javascript",
+          "timestamp": 1796217999422
+        },
+        {
+          "url": "http://127.0.0.1:18787/api/claude-code-queens",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796217999422
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "name": "home-mobile-390",
+      "requestedUrl": "http://127.0.0.1:18787/#/",
+      "gotoOk": true,
+      "finalUrl": "http://127.0.0.1:18787/#/",
+      "dom": {
+        "title": "Hive",
+        "hash": "#/",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "documentScrollWidth": 390,
+        "documentScrollHeight": 844,
+        "h1": "Hey there, what can I help you with?",
+        "mainText": "OPENHIVE // QUEEN NETWORK\nOPENHIVE // QUEEN 1%/=0*1\n6\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n QUEENS\n·\n2\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n COLONIES\n·\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n WORKING\nHey there, what can I help you with?\n\nDescribe a task and I'll deploy an agent to handle it\n\nHIVE MAP\n0 WORKING\n0 NEED YOU\n7 HIVES\nSteve\nSt%=%\nUi E2E Side\nIDLE\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nLarry\nL|=**\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nGary\n%=01\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nAlex\n=*0<\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nChris\n#1=++\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nJony\n\\=+1\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nUNASSIGNED\nUi E2E Main\nIDLE\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\nNEW COLONY\n>\nHOVER A CELL TO INSPECT · CLICK TO OPEN\nHOVER A CELL TO INSPECT · CLICK TO OPEN",
+        "asideText": "Open\nHive\nNew Chat\nOrg Chart\nConfiguration\nCOLONIES\n2\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nUi E2E Main\nUi E2E Side\nQUEEN BEES\nSteve Jobs\nGrowth\nLarry Ellison\nRevOps\nGary Vaynerchuk\nContent\nAlex Hormozi\nLead Generation\nChris Voss\nOutbound\nJony Ive\nBrand & Design\nv1.0.27-go.1\nEN\n中文",
+        "sidebarLinks": [
+          "Ui E2E Main",
+          "Ui E2E Side",
+          "Steve Jobs\nGrowth",
+          "Larry Ellison\nRevOps",
+          "Gary Vaynerchuk\nContent",
+          "Alex Hormozi\nLead Generation",
+          "Chris Voss\nOutbound",
+          "Jony Ive\nBrand & Design"
+        ],
+        "sidebarButtons": [
+          "Open\nHive",
+          "New Chat",
+          "Org Chart",
+          "Configuration",
+          "COLONIES\n2\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+          "QUEEN BEES",
+          "EN",
+          "中文"
+        ],
+        "headings": [
+          "Hey there, what can I help you with?"
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "newConsoleEntries": [],
+      "consoleErrors": [],
+      "newNetworkEntries": [
+        {
+          "url": "http://127.0.0.1:18787/api/prompts",
+          "method": "GET",
+          "status": 200,
+          "mimeType": "application/json",
+          "timestamp": 1796218002522
+        }
+      ],
+      "failedRequests": []
+    }
+  ]
+}

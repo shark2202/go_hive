@@ -1,6 +1,6 @@
 # go_hive 验收清单矩阵（2026-12-02）
 
-> 参考：Python Hive（`hive 1.0.15`）；目标：go_hive。产品代码点：`5c000c0bf`；最新全量 CI：**wave-159 rc=0**（7,096 tests）。
+> 参考：Python Hive（`hive 1.0.15`）；目标：go_hive。产品代码点：`83055d4ed`；最新全量 CI：**wave-159 rc=0**（7,096 tests）。
 > 口径：**只有契约 check + 当前产品代码的真实 E2E 同时通过，才可写“对齐”；登记差异、未验证、外部阻塞都不算 PASS。** 细粒度数据以生成物为准，本文是三张验收清单的汇总入口。
 > 交付进度看板（独立统计）：`acceptance-progress.html`，由 `scripts/gen_acceptance_progress.py` 从本页生成，`--check` 防漂移；JSON 见 `acceptance-progress.json`。
 
@@ -33,7 +33,7 @@
 | F-14 | Storage / migration | `host/storage*`、collections | G2 recheck at `c46f5ebe8`：v1 50/50、v2 99/99、semantic 0；rollback/upgrade exit 0、archive 13/13 | A（数据级，macOS） | SC-02…SC-07；Windows/Linux 未实机 |
 | F-15 | CLI | `cli/**` | `internal/cli`；INV-CLI-01 aligned；C11 CLI 外观 0 漂移 | A | 无当前未解释差异 |
 | F-16 | HTTP API 路由面 | Python 222 routes | Go 226，有效缺失 0；5 扩展 + 1 alias 已登记 | P | HTTP invariant 仍 partial（形状/WS/错误长尾） |
-| F-17 | UI/frontend | Hive React app | `frontend/`；event extensions 已接；frontend missing 2 product 0 | U/P | 未做全量 UI E2E/视觉回归 |
+| F-17 | UI/frontend | Hive React app | `frontend/`；event extensions 已接；Orca UI E2E（15 screenshots，1440/390，0 console error） | P | 移动端仍是 desktop-first（240px sidebar）；英文 UI 日期仍中文；`queen-dm` verbose debug logs；无 LLM 凭据，模型回复/任务/worker 执行未 E2E；未做像素级视觉回归 |
 | F-18 | Release / install / upgrade | release scripts | slot 18 `ok/compat=ok`；G2 archive 13/13 | P/B | G3 Windows 实机、Actions release 阻塞 |
 
 ## 2. 业务线清单矩阵
@@ -69,7 +69,7 @@
 | S-07 | Config | `contracts/config-keys.json` 137 keys；INV-CONFIG-01 partial | P | 4 go_only MCP、1 unread、1 go_partial |
 | S-08 | Env | `contracts/env-vars.json` 90/127；INV-ENV-01 partial | P | 4 parse_differs、6 Python-only、43 literal/go-only |
 | S-09 | Storage | `contracts/storage-fields.json`；G2 recheck | P/A | SC-02…SC-07；Windows/Linux 未实机 |
-| S-10 | UI/frontend | frontend/；frontend missing 2 product 0 | U/P | 未做全量 UI E2E/视觉回归 |
+| S-10 | UI/frontend | frontend/；Orca UI E2E 15 screenshots，0 console/5xx/asset failures；387 requests（11 个 tasks 404 已按 null 处理） | P | 移动端 desktop-first、英文日期 locale、debug log 噪音；无 LLM 凭据；未做像素级回归 |
 | S-11 | Errors/formats | `docs/formats-parity.md`、error shape 契约 | P | 长尾错误文案未全量重放 |
 | S-12 | Auth/credentials | `contracts/*`、G2 credentials；Aden/第三方未验证 | P | 真实 OAuth/provider token 未验证 |
 | S-13 | Assets/release | slot 18；archive verify；release scripts | P | G3 Windows/Actions 阻塞 |
