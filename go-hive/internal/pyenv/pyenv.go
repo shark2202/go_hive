@@ -221,7 +221,13 @@ func parseInt(raw string) (int, bool) {
 }
 
 // parseFloat reproduces the accepted subset of Python float(): ints, decimals,
-// exponents, "inf"/"nan" with an optional sign, and underscores between digits.
+// exponents, "inf"/"infinity"/"nan" with an optional sign, and underscores
+// between digits. Two strconv differences are screened explicitly:
+//
+//   - strconv.ParseFloat accepts hexadecimal spellings ("0x1p-2") that
+//     Python's float() rejects;
+//   - strconv.ParseFloat accepts a sign on infinity but not on "nan", while
+//     Python accepts "+nan"/"-nan" (the sign does not change the NaN value).
 func parseFloat(raw string) (float64, bool) {
 	s := strings.TrimSpace(raw)
 	if s == "" {
@@ -232,6 +238,16 @@ func parseFloat(raw string) (float64, bool) {
 			return 0, false
 		}
 		s = strings.ReplaceAll(s, "_", "")
+	}
+	unsigned := s
+	if unsigned != "" && (unsigned[0] == '+' || unsigned[0] == '-') {
+		unsigned = unsigned[1:]
+	}
+	if len(unsigned) >= 2 && unsigned[0] == '0' && (unsigned[1] == 'x' || unsigned[1] == 'X') {
+		return 0, false
+	}
+	if strings.EqualFold(unsigned, "nan") {
+		return math.NaN(), true
 	}
 	value, err := strconv.ParseFloat(s, 64)
 	if err != nil {

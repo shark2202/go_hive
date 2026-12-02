@@ -29,15 +29,18 @@ var pastConversationsRecallTimeout = pastConversationsRecallTimeoutFromEnv()
 // pastConversationsRecallTimeoutFromEnv reads HIVE_PAST_RECALL_TIMEOUT with
 // upstream's `float(os.environ.get(name, "3"))` semantics for every value that
 // parses: surrounding whitespace, a sign, a decimal point, an exponent,
-// underscores and zero/negative values all settle exactly as Python's float()
-// does. Unset, empty and malformed values keep the 3s default; upstream raises
-// ValueError at import for empty/malformed input instead, which is the
-// registered reliability difference (contracts/env-vars.json p0_residuals).
+// underscores, nan and the infinities all settle exactly as Python's float()
+// does. pyenv.DurationFromSeconds then applies asyncio.wait_for's timeout
+// behaviour (nan/negative infinity expire immediately, positive infinity waits
+// forever), while unset, empty and malformed values keep the 3s default.
+// Upstream raises ValueError at import for empty/malformed input instead, which
+// is the registered reliability difference (contracts/env-vars.json
+// p0_residuals).
 //
 // Parity: core/framework/agent_loop/past_conversations_reminder.py::RECALL_TIMEOUT_S
 func pastConversationsRecallTimeoutFromEnv() time.Duration {
 	seconds := pyenv.Float("HIVE_PAST_RECALL_TIMEOUT", 3)
-	return time.Duration(seconds * float64(time.Second))
+	return pyenv.DurationFromSeconds(seconds)
 }
 
 // pastConversationRecallProviderFrom adapts AgentContext's dynamic provider

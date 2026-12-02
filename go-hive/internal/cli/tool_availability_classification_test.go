@@ -76,7 +76,7 @@ func TestPythonOnlyAndLiveUncapturedToolAvailability(t *testing.T) {
 	if _, ok := registered["csv_sql"]; ok {
 		t.Error("csv_sql must not be registered as an executable tool")
 	}
-	library := toolcatalog.NewQueenToolLibrary(nil, nil)
+	library := toolcatalog.NewQueenToolLibrary(nil, nil, nil)
 	found := false
 	for _, row := range library.Catalog("", nil)["hive_tools"] {
 		if row["name"] != "csv_sql" {

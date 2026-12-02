@@ -608,7 +608,7 @@
         "TestSessionStartMaxIterationsFollowsQueenLoopBound",
         "TestDigitsIntMirrorsPythonIsdigitGate"
       ],
-      "reason": "Wired cap: a non-empty all-ASCII-digit value settles without whitespace trim or sign, matching upstream's isdigit gate; a positive value caps the queen loop and anything else keeps the 999_999 default. Registered residual: Python's gate accepts \"0\" literally (zero-iteration loop) while the Go LoopConfig treats <=0 as unset, and non-ASCII decimal digits are not transliterated. See env-vars.json:p0_residuals."
+      "reason": "Registered Go-only effect: upstream parses HIVE_MAX_ITER with the isdigit gate but the value is unreachable — queen_loop_config/queen_colony_loop_config always carry max_iterations=999_999, so `lc.get(\"max_iterations\", _default_max_iter)` always returns the profile value (measured in docs/limits-surface.md §2.3 D2). Go deliberately honors the cap as an operator extension: a non-empty all-ASCII-digit value settles without whitespace trim or sign, a positive value caps the queen loop, and <=0 keeps the autonomous default because Go's LoopConfig treats non-positive as unset. Go does not transliterate non-ASCII digit spellings. See env-vars.json:p0_residuals."
     },
     {
       "names": [
@@ -660,7 +660,7 @@
         "TestQueenBrowserBridgeStatusAddrsHonoursBridgePort",
         "TestConnectedBrowserProfileLabelsHonoursBridgePort"
       ],
-      "reason": "Registered per-site default + reliability difference: all four Go readers use pyenv.Int (Python int() grammar: whitespace/sign/underscores) with the per-site base range guard. Python has three identical app.py probes (base 9229, i.e. legacy 9230) and four base-14829 readers (worker, queen lifecycle, GCU bridge_host, GCU server) and raises at the probe call site on garbage; Go probes the bridge it ships (HIVE_BRIDGE_PORT+1, default 14830) with the legacy 9230 fallback where applicable, and ignores malformed/non-positive/out-of-range values. See env-vars.json:p0_residuals."
+      "reason": "Registered per-site default + reliability difference: all four Go readers use pyenv.Int (Python int() ASCII grammar: whitespace/sign/underscores) with the per-site base range guard. Python has three identical app.py probes (base 9229, i.e. legacy 9230) and four base-14829 readers (worker, queen lifecycle, GCU bridge_host, GCU server; the GCU process binds the raw value rather than probing +1) and raises at the probe call site on garbage; Go probes the bridge it ships (HIVE_BRIDGE_PORT+1, default 14830) with the legacy 9230 fallback where applicable, and ignores malformed/non-positive/out-of-range values. Non-ASCII digit spellings are not transliterated by the ASCII helper. See env-vars.json:p0_residuals."
     },
     {
       "names": [
@@ -729,14 +729,23 @@
           "contains": "func pastConversationsRecallTimeoutFromEnv() time.Duration {"
         },
         {
+          "file": "go_hive/go-hive/internal/agentloop/past_conversations_reminder.go",
+          "contains": "return pyenv.DurationFromSeconds(seconds)"
+        },
+        {
           "file": "go_hive/go-hive/internal/memory/past_conversations.go",
-          "contains": "var PastRecallTimeout = time.Duration(envFloat(\"HIVE_PAST_RECALL_TIMEOUT\", 3) * float64(time.Second))"
+          "contains": "var PastRecallTimeout = pastRecallTimeoutFromEnv()"
+        },
+        {
+          "file": "go_hive/go-hive/internal/memory/past_conversations.go",
+          "contains": "return pyenv.DurationFromSeconds(envFloat(\"HIVE_PAST_RECALL_TIMEOUT\", 3))"
         }
       ],
       "tests": [
-        "TestPastConversationsRecallTimeoutDefaultAndOverride"
+        "TestPastConversationsRecallTimeoutDefaultAndOverride",
+        "TestPastRecallTimeoutFromEnv"
       ],
-      "reason": "Registered reliability difference: valid values use pyenv.Float with Python's float() grammar (whitespace/sign/exponent/underscores) and keep zero/negative, matching asyncio.wait_for; unset defaults to 3s on both sides. Empty or malformed input falls back to 3s in Go while Python's import-time float() raises ValueError. See env-vars.json:p0_residuals."
+      "reason": "Registered reliability difference: both Go readers use pyenv.Float with Python's float() grammar (whitespace/sign/exponent/underscores/signed nan/infinity) and pyenv.DurationFromSeconds applies asyncio.wait_for's timeout semantics (nan and -Inf expire immediately, +Inf waits effectively forever), keeping zero/negative finite values; unset defaults to 3s on both sides. Empty or malformed input falls back to 3s in Go while Python's import-time float() raises ValueError. Non-ASCII digit spellings are not transliterated by the ASCII helper. See env-vars.json:p0_residuals."
     },
     {
       "names": [

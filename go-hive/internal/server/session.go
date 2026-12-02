@@ -55,6 +55,13 @@ type Session struct {
 	// live-tools diagnostic reads an admission-gate snapshot off it when the
 	// concrete value implements the snapshotter interface.
 	QueenToolRegistry any
+	// QueenToolSurface is the tool list upstream's unified ColonyRuntime
+	// carries for this session (the queen's MCP catalog plus her local
+	// lifecycle/task/tracker tools, credential-gated). Go gives DM sessions
+	// no ColonyRuntime, so GET /api/sessions/{id}/colony/tools reads this
+	// projection instead. Nil when the session was built without a
+	// catalogue; the route then keeps the empty-list fallback.
+	QueenToolSurface QueenRuntimeToolSurface
 
 	EntryNode string
 

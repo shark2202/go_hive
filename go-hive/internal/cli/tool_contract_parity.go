@@ -112,23 +112,41 @@ func applyToolContractParity(defs []llm.ToolDef) []llm.ToolDef {
 // plain map[string]any decode collapses both into float64, which then marshals
 // back as an int literal. Number keeps the source spelling.
 func toolContractRawParameters(name string) (map[string]any, bool) {
-	var manifest struct {
-		Tools map[string]struct {
-			Parameters json.RawMessage `json:"parameters"`
-		} `json:"tools"`
-	}
-	if err := json.Unmarshal(toolContractParityJSON, &manifest); err != nil {
+	manifest, ok := toolContractManifestEntry(name)
+	if !ok || len(manifest.Parameters) == 0 {
 		return nil, false
 	}
-	entry, ok := manifest.Tools[name]
-	if !ok || len(entry.Parameters) == 0 {
-		return nil, false
-	}
-	decoder := json.NewDecoder(bytes.NewReader(entry.Parameters))
+	decoder := json.NewDecoder(bytes.NewReader(manifest.Parameters))
 	decoder.UseNumber()
 	var params map[string]any
 	if err := decoder.Decode(&params); err != nil {
 		return nil, false
 	}
 	return params, true
+}
+
+// toolContractRawDescription returns the manifest's Python description for a
+// tool, the text the Tool Library must serve in place of the Go harness copy.
+func toolContractRawDescription(name string) (string, bool) {
+	manifest, ok := toolContractManifestEntry(name)
+	if !ok || manifest.Description == "" {
+		return "", false
+	}
+	return manifest.Description, true
+}
+
+type toolContractManifestTool struct {
+	Description string          `json:"description"`
+	Parameters  json.RawMessage `json:"parameters"`
+}
+
+func toolContractManifestEntry(name string) (toolContractManifestTool, bool) {
+	var manifest struct {
+		Tools map[string]toolContractManifestTool `json:"tools"`
+	}
+	if err := json.Unmarshal(toolContractParityJSON, &manifest); err != nil {
+		return toolContractManifestTool{}, false
+	}
+	entry, ok := manifest.Tools[name]
+	return entry, ok
 }

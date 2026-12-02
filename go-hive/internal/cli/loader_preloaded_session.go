@@ -187,6 +187,7 @@ func (r *Runner) attachPreloadedChatRuntime(record *hiveserver.Session, manager 
 	// Same live registry handle a created session carries, so the diagnosis
 	// endpoints and the Tool Library see this session's MCP bookkeeping.
 	record.QueenToolRegistry = tools.Registry()
+	record.QueenToolSurface = tools
 	skillsCatalog := liveSkillsCatalog(record, home, chatSessionQueenScope(record.QueenName))
 	// A preloaded colony session is still a queen chat session: it gets the
 	// same queen-mail and session-bound lifecycle tools a created one does.

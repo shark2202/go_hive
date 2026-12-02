@@ -1741,7 +1741,7 @@
     },
     {
       "commit": "abd646b7 (merge bb1bf6b1)",
-      "go_anchor": "go_hive/contracts/config-support-ledger.json:818",
+      "go_anchor": "go_hive/contracts/config-support-ledger.json:827",
       "id": "gap:env_ledger_anchor",
       "lane": "wave83-fix",
       "notes": "The hand-maintained config-support-ledger anchor now points at writeCompactionReport(agentCtx, ratioBefore, ratioAfter, preInventory).",
@@ -1767,7 +1767,7 @@
       "events": "30a7ef9f8b59cec03bd5a3d8b3afe9d3c0c5f5556b2f042293cabad46caf3e26",
       "phase": "8b3b20225a9b2818dd02f03f6bcb384b7e4b57c657ad5984756591ada1ac879b",
       "synthetic": "e5295c5906ffb92f4391da2250be3bdd24457d3e3a83109cdffb33a1ac7e2537",
-      "tests": "8ee8c82c77f297f783d473f80bffe92c5deec263c6272d04b045c62ae4172479"
+      "tests": "6b4711eabcb2bde05a6aaf05cdd781e799d7e2b41165b764b73022fa410c65cd"
     },
     "note": "No wall-clock timestamp is emitted; reruns are byte-identical for identical inputs.",
     "upstream": [
@@ -2296,17 +2296,17 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7082,
+      "go_tests": 7093,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7766,
+      "parity_refs": 7782,
       "python_tests": 6218
     }
   },
   "synthetic_dispatch": [
     {
-      "go_anchor": "go_hive/go-hive/internal/agentloop/loop.go:1182 (dispatch); go_hive/go-hive/internal/agentloop/tool_batch_store.go:51 (dispatch); go_hive/go-hive/internal/colony/overseer_tools.go:151 (dispatch); go_hive/go-hive/internal/server/chat_runtime.go:1349 (dispatch)",
+      "go_anchor": "go_hive/go-hive/internal/agentloop/loop.go:1182 (dispatch); go_hive/go-hive/internal/agentloop/tool_batch_store.go:51 (dispatch); go_hive/go-hive/internal/cli/toolcatalog/library.go:177 (dispatch); go_hive/go-hive/internal/colony/overseer_tools.go:151 (dispatch)",
       "id": "synthetic:ask_user",
       "notes": "",
       "owner": "agentloop",
@@ -2479,7 +2479,7 @@
       "id": "tests:core/framework/agent_loop/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 916,
+      "parity_refs": 920,
       "path": "core/framework/agent_loop/tests",
       "python_tests": 5,
       "status": "mapped",
@@ -2494,7 +2494,7 @@
       "id": "tests:core/framework/agents/queen/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 195,
+      "parity_refs": 197,
       "path": "core/framework/agents/queen/tests",
       "python_tests": 13,
       "status": "mapped",
@@ -2565,11 +2565,11 @@
       "go_packages": [
         "internal/server"
       ],
-      "go_tests": 942,
+      "go_tests": 944,
       "id": "tests:core/framework/server/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 1335,
+      "parity_refs": 1342,
       "path": "core/framework/server/tests",
       "python_tests": 293,
       "status": "mapped",
@@ -2595,7 +2595,7 @@
       "go_packages": [
         "internal"
       ],
-      "go_tests": 7051,
+      "go_tests": 7062,
       "id": "tests:core/tests",
       "notes": "cross-cutting aggregate; overlaps package rows",
       "owner": "qa",

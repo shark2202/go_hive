@@ -21,6 +21,7 @@ import (
 	"github.com/shark2202/go_hive/go-hive/internal/atomicfs"
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 	"github.com/shark2202/go_hive/go-hive/internal/llm"
+	"github.com/shark2202/go_hive/go-hive/internal/pyenv"
 )
 
 const (
@@ -36,7 +37,7 @@ var TimelineKinds = []string{"event", "fact", "plan"}
 
 var (
 	TimelineLiveBatchMessages = envInt("HIVE_TIMELINE_BATCH", 3)
-	TimelineLiveCooldown      = time.Duration(envFloat("HIVE_TIMELINE_COOLDOWN", 300) * float64(time.Second))
+	TimelineLiveCooldown      = pyenv.DurationFromSeconds(envFloat("HIVE_TIMELINE_COOLDOWN", 300))
 )
 
 const TimelineSystemPrompt = `You build a dated timeline of what a user has told an assistant about their life.
@@ -842,14 +843,13 @@ func envInt(name string, fallback int) int {
 	return n
 }
 
+// envFloat mirrors upstream's `float(os.environ.get(name, str(fallback)))`
+// through the shared Python-semantics helper: whitespace, signs, exponents,
+// underscores and non-finite spellings settle exactly as Python's float()
+// does, while unset/invalid values keep the fallback.
+//
+// Parity: core/framework/agents/queen/timeline.py::LIVE_COOLDOWN_S
+// Parity: core/framework/agent_loop/past_conversations_reminder.py::RECALL_TIMEOUT_S
 func envFloat(name string, fallback float64) float64 {
-	raw, ok := os.LookupEnv(name)
-	if !ok || strings.TrimSpace(raw) == "" {
-		return fallback
-	}
-	f, err := strconv.ParseFloat(strings.TrimSpace(raw), 64)
-	if err != nil {
-		return fallback
-	}
-	return f
+	return pyenv.Float(name, fallback)
 }

@@ -12,6 +12,7 @@ import (
 	"sort"
 	"time"
 
+	"github.com/shark2202/go_hive/go-hive/internal/agentloop"
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 	"github.com/shark2202/go_hive/go-hive/internal/queen"
 	"github.com/shark2202/go_hive/go-hive/internal/tools"
@@ -84,9 +85,10 @@ func queenSyntheticTools(deps QueenToolRouteDeps) []map[string]any {
 	if deps.SyntheticTools != nil {
 		return deps.SyntheticTools()
 	}
+	tool := agentloop.BuildAskUserTool()
 	return []map[string]any{{
-		"name":        "ask_user",
-		"description": "Pause and ask the user a structured question.",
+		"name":        tool.Name,
+		"description": tool.Description,
 		"editable":    false,
 	}}
 }
@@ -484,6 +486,10 @@ func renderQueenCategories(deps QueenToolRouteDeps, queenID string, catalog map[
 	if !deps.EmailSendersEnabled && !EmailSendersEnabled(deps.Home) {
 		hidden["email_senders"] = struct{}{}
 	}
+	// http_core is this port's native HTTP family (tier_defaults.go); the
+	// Python category table has no such entry, so the Tool Library must not
+	// invent a category upstream does not serve.
+	hidden["http_core"] = struct{}{}
 	alwaysEnabled := configuredQueenAlwaysEnabledCategories(deps)
 	applied := map[string]struct{}{}
 	if categories := queen.DefaultToolsFor(queenID); categories != nil {

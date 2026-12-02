@@ -9,6 +9,7 @@ import (
 	"sort"
 	"testing"
 
+	"github.com/shark2202/go_hive/go-hive/internal/agentloop"
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 	"gopkg.in/yaml.v3"
 )
@@ -115,6 +116,25 @@ func containsStringValue(values []string, want string) bool {
 	return false
 }
 
+// Parity: framework/server/routes_queen_tools.py::_synthetic_entries
+func TestGetToolsServesAgentLoopSyntheticDescription(t *testing.T) {
+	home := queenTestHome(t)
+	mux := queenToolTestMux(home, nil, nil)
+	recorder, body := doSessionJSON(t, mux, http.MethodGet, "/api/queen/queen_growth/tools", "")
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("status = %d, body = %s", recorder.Code, recorder.Body.String())
+	}
+	synthetic, _ := body["synthetic"].([]any)
+	if len(synthetic) != 1 {
+		t.Fatalf("synthetic = %#v, want one ask_user entry", body["synthetic"])
+	}
+	entry, _ := synthetic[0].(map[string]any)
+	want := agentloop.BuildAskUserTool()
+	if entry["name"] != want.Name || entry["description"] != want.Description || entry["editable"] != false {
+		t.Fatalf("synthetic entry = %#v, want name=%q editable=false and the agent-loop description", entry, want.Name)
+	}
+}
+
 // Parity: framework/server/tests/test_queen_tools.py::test_get_tools_applies_role_default
 func TestGetToolsAppliesRoleDefault(t *testing.T) {
 	home := queenTestHome(t)
@@ -178,6 +198,9 @@ func TestGetToolsExposesCategories(t *testing.T) {
 	}
 	if _, ok := categories["security"]; ok {
 		t.Fatalf("security category must not exist: %#v", categories)
+	}
+	if _, ok := categories["http_core"]; ok {
+		t.Fatalf("http_core is a Go-only tier; upstream has no such category: %#v", categories)
 	}
 	members := categories["file_ops"]["tools"].([]any)
 	names := []string{}

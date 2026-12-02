@@ -26,6 +26,14 @@ the session SSE stream for ten seconds, and compares:
 It writes ``go_hive/API_PARITY_REPORT.md`` and exits 0 when every probe passes,
 1 otherwise.  Standard library only (urllib), no third-party imports.
 
+Build note: when the Go binary is built with ``-tags embed_ui`` (the shipped
+single binary), the Python checkout must also have a built dashboard
+(``core/frontend/dist`` or the wheel's ``framework/server/frontend``).  Both
+sides then answer an unregistered ``/api/*`` path with the SPA shell (200);
+without the Python dist the same probe compares a UI-enabled Go against a
+UI-less Python and reports a status diff that is an environment asymmetry, not
+an API difference.
+
 The restart scenario really creates sessions (that is the behaviour under
 test), and on the Python side every creation starts a queen turn, so a run
 costs LLM calls; ``--stale-post-cap`` bounds them and ``--skip-restart`` skips
@@ -692,6 +700,10 @@ class ReadProbe:
     notes: list[str] = field(default_factory=list)
     method: str = "GET"
     route: str = ""
+    # Shape prefixes excluded from the recursive comparison for this probe
+    # only (e.g. an events[] page whose contents move between two live
+    # event streams; the pagination envelope is still compared in full).
+    ignore_prefixes: set[str] = field(default_factory=set)
 
 
 def _same_field(label: str, py: object, go: object, dotted: str) -> SemanticCheck:
@@ -1117,6 +1129,133 @@ def _tasks_missing_checks(py: object, go: object) -> list[SemanticCheck]:
     ]
 
 
+def _runtime_logs_checks(py: object, go: object) -> list[SemanticCheck]:
+    """``/api/runtime-logs`` envelope: boot id string + entries array."""
+    p_boot, g_boot = values_at(py, "boot"), values_at(go, "boot")
+    p_entries, g_entries = values_at(py, "entries"), values_at(go, "entries")
+    return [
+        SemanticCheck(
+            "boot 是非空字符串",
+            isinstance(p_boot, str) and bool(p_boot) and isinstance(g_boot, str) and bool(g_boot),
+            f"python={typename(p_boot)} go={typename(g_boot)}",
+        ),
+        SemanticCheck(
+            "entries 都是数组",
+            isinstance(p_entries, list) and isinstance(g_entries, list),
+            f"python={_len(py, 'entries')} go={_len(go, 'entries')}",
+        ),
+    ]
+
+
+def _events_history_checks(limit: int, cursor: bool = False) -> Callable[[object, object], list[SemanticCheck]]:
+    """Pagination envelope for ``/api/sessions/{id}/events/history``.
+
+    Tail pages only assert the envelope: event counts and byte offsets move
+    with each side's own event stream, so comparing their values would report
+    a timing artifact instead of a contract difference.  Cursor pages read the
+    same ``before_offset=0`` boundary on both sides, so there the empty-page
+    semantics are asserted exactly.
+    """
+
+    def checks(py: object, go: object) -> list[SemanticCheck]:
+        p_events, g_events = values_at(py, "events"), values_at(go, "events")
+        p_returned, g_returned = values_at(py, "returned"), values_at(go, "returned")
+        p_total, g_total = values_at(py, "total"), values_at(go, "total")
+        out = [
+            _same_field(f"limit 为 {limit}", py, go, "limit"),
+            SemanticCheck(
+                "events 都是数组",
+                isinstance(p_events, list) and isinstance(g_events, list),
+                f"python={typename(p_events)} go={typename(g_events)}",
+            ),
+            SemanticCheck(
+                "returned 都是数字",
+                isinstance(p_returned, int) and isinstance(g_returned, int),
+                f"python={p_returned!r} go={g_returned!r}",
+            ),
+            SemanticCheck(
+                "start_offset / start_index 都是数字",
+                isinstance(values_at(py, "start_offset"), int)
+                and isinstance(values_at(go, "start_offset"), int)
+                and isinstance(values_at(py, "start_index"), int)
+                and isinstance(values_at(go, "start_index"), int),
+            ),
+            _same_field("has_more_older 相同", py, go, "has_more_older"),
+            _same_field("truncated 相同", py, go, "truncated"),
+        ]
+        if cursor:
+            out.extend(
+                [
+                    _same_field("游标页 total 为 -1", py, go, "total"),
+                    _same_field("游标页 returned 为 0", py, go, "returned"),
+                    _empty_list("游标页 events 为空", py, go, "events"),
+                ]
+            )
+        else:
+            out.extend(
+                [
+                    SemanticCheck(
+                        "0 <= returned <= limit",
+                        isinstance(p_returned, int)
+                        and isinstance(g_returned, int)
+                        and 0 <= p_returned <= limit
+                        and 0 <= g_returned <= limit,
+                        f"python={p_returned} go={g_returned}",
+                    ),
+                    SemanticCheck(
+                        "total 都是数字",
+                        isinstance(p_total, int) and isinstance(g_total, int),
+                        f"python={p_total!r} go={g_total!r}",
+                    ),
+                ]
+            )
+        return out
+
+    return checks
+
+
+def _memory_history_checks(path: str) -> Callable[[object, object], list[SemanticCheck]]:
+    def checks(py: object, go: object) -> list[SemanticCheck]:
+        return [
+            SemanticCheck(
+                "path 回显正确",
+                values_at(py, "path") == path and values_at(go, "path") == path,
+                f"python={values_at(py, 'path')!r} go={values_at(go, 'path')!r}",
+            ),
+            _empty_list("changes 为空", py, go, "changes"),
+        ]
+
+    return checks
+
+
+def _skill_scopes_queen_checks(queen: str) -> Callable[[object, object], list[SemanticCheck]]:
+    def checks(py: object, go: object) -> list[SemanticCheck]:
+        pq = _ids(values_at(py, "queens"), "id")
+        gq = _ids(values_at(go, "queens"), "id")
+        return [
+            SemanticCheck(
+                "queens 含请求的 queen",
+                queen in pq and queen in gq,
+                f"python={pq} go={gq}",
+            ),
+            _empty_list("colonies 为空", py, go, "colonies"),
+        ]
+
+    return checks
+
+
+def _workers_page_checks(py: object, go: object) -> list[SemanticCheck]:
+    return [_empty_list("workers 为空", py, go, "workers")]
+
+
+def _colony_changes_checks(py: object, go: object) -> list[SemanticCheck]:
+    return [
+        _empty_list("covered 为空", py, go, "covered"),
+        _keys_equal("tables 为空", py, go, "tables"),
+        _same_field("truncated 相同", py, go, "truncated"),
+    ]
+
+
 # ---------------------------------------------------------------------------
 # parts on disk
 # ---------------------------------------------------------------------------
@@ -1458,14 +1597,16 @@ class Harness:
             )
         )
 
-        # 6. /api/models  (documented as absent on both sides today)
+        # 6. /api/models  (no JSON implementation on either side; unknown
+        # /api/* paths fall through to the SPA handler when a frontend dist is
+        # present — Python serves it from disk, Go from the embedded stage)
         p, g = self.get(py, "/api/models"), self.get(go, "/api/models")
         self.results.append(
             evaluate(
                 "模型列表（占位）", "GET", "/api/models", p, g,
-                [SemanticCheck("两边都未实现 /api/models", p.status == g.status, f"python={p.status} go={g.status}")],
+                [SemanticCheck("两边对 /api/models 的状态一致", p.status == g.status, f"python={p.status} go={g.status}")],
                 requires_json=False,
-                notes=["两边都没有 /api/models，真实端点名为 /api/models/overview"],
+                notes=["两边都没有 /api/models 的 JSON 实现；未注册路径由 SPA fallback 返回 index.html 200，真实端点名为 /api/models/overview"],
             )
         )
 
@@ -1481,13 +1622,14 @@ class Harness:
         ]
         self.results.append(evaluate("模型总览", "GET", "/api/models/overview", p, g, checks))
 
-        # 8. /api/org-chart (documented as absent on both sides today)
+        # 8. /api/org-chart (no JSON implementation on either side; SPA fallback)
         p, g = self.get(py, "/api/org-chart"), self.get(go, "/api/org-chart")
         self.results.append(
             evaluate(
                 "组织架构图（占位）", "GET", "/api/org-chart", p, g,
-                [SemanticCheck("两边都未实现 /api/org-chart", p.status == g.status, f"python={p.status} go={g.status}")],
+                [SemanticCheck("两边对 /api/org-chart 的状态一致", p.status == g.status, f"python={p.status} go={g.status}")],
                 requires_json=False,
+                notes=["未注册路径由 SPA fallback 返回 index.html 200"],
             )
         )
 
@@ -1644,6 +1786,112 @@ class Harness:
             ReadProbe("Colony 活动会话", "/api/colonies/{colony}/active-session", checks=_active_session_checks),
             ReadProbe("Colony 数据表", "/api/colonies/{colony}/data/tables", checks=_empty_checks("tables")),
             ReadProbe("Colony 数据变更", "/api/colonies/{colony}/data/changes?since=0", checks=lambda py, go: [_empty_list("covered 为空", py, go, "covered"), _keys_equal("tables 为空", py, go, "tables"), _same_field("truncated 相同", py, go, "truncated")]),
+            # Read-only coverage added on lane/api-read-expand: runtime log
+            # reads, history pagination/cursor branches, path-boundary
+            # envelopes, and the remaining fixed-input error envelopes.
+            ReadProbe("运行日志", "/api/runtime-logs", checks=_runtime_logs_checks),
+            ReadProbe(
+                "运行日志-游标重置",
+                "/api/runtime-logs?after=0&boot=probe-boot",
+                checks=_runtime_logs_checks,
+                route="/api/runtime-logs",
+                notes=["boot 不匹配时两侧都把 after 重置为 0，再返回本次启动的日志"],
+            ),
+            ReadProbe(
+                "运行日志-非法游标",
+                "/api/runtime-logs?after=notanint",
+                checks=_runtime_logs_checks,
+                route="/api/runtime-logs",
+                notes=["非法 after 解析失败时回落为 0"],
+            ),
+            ReadProbe(
+                "事件历史-尾页",
+                "/api/sessions/{session}/events/history?limit=5",
+                checks=_events_history_checks(5),
+                route="/api/sessions/{}/events/history",
+                ignore_prefixes={"events[]"},
+                notes=["只断言分页 envelope；events[] 条数与字节偏移随各自事件流变化，不比较数值"],
+            ),
+            ReadProbe(
+                "事件历史-limit 零值",
+                "/api/sessions/{session}/events/history?limit=0",
+                checks=_events_history_checks(500),
+                route="/api/sessions/{}/events/history",
+                ignore_prefixes={"events[]"},
+                notes=["limit=0 按默认值 500 处理"],
+            ),
+            ReadProbe(
+                "事件历史-limit 超上限",
+                "/api/sessions/{session}/events/history?limit=99999",
+                checks=_events_history_checks(10000),
+                route="/api/sessions/{}/events/history",
+                ignore_prefixes={"events[]"},
+                notes=["limit 上限 10000"],
+            ),
+            ReadProbe(
+                "事件历史-limit 非法",
+                "/api/sessions/{session}/events/history?limit=notanint",
+                checks=_events_history_checks(500),
+                route="/api/sessions/{}/events/history",
+                ignore_prefixes={"events[]"},
+                notes=["非法 limit 回落到默认值 500"],
+            ),
+            ReadProbe(
+                "事件历史-游标页",
+                "/api/sessions/{session}/events/history?limit=5&before_offset=0",
+                checks=_events_history_checks(5, cursor=True),
+                route="/api/sessions/{}/events/history",
+                notes=["before_offset=0 是文件起点，两侧都返回空页且 total=-1"],
+            ),
+            ReadProbe(
+                "事件历史-游标页默认 limit",
+                "/api/sessions/{session}/events/history?before_offset=0&before_index=1",
+                checks=_events_history_checks(500, cursor=True),
+                route="/api/sessions/{}/events/history",
+            ),
+            ReadProbe(
+                "记忆历史-缺失路径",
+                "/api/memories/history?path=probe-missing.md",
+                checks=_memory_history_checks("probe-missing.md"),
+                route="/api/memories/history",
+            ),
+            ReadProbe(
+                "记忆历史-子路径缺失",
+                "/api/memories/history?path=sub/probe-missing.md",
+                checks=_memory_history_checks("sub/probe-missing.md"),
+                route="/api/memories/history",
+            ),
+            ReadProbe(
+                "Colony 数据变更-增量游标",
+                "/api/colonies/{colony}/data/changes?since=1",
+                checks=_colony_changes_checks,
+                route="/api/colonies/{}/data/changes",
+            ),
+            ReadProbe(
+                "Colony 数据变更-非法游标",
+                "/api/colonies/{colony}/data/changes?since=notanint",
+                expect_status=400,
+                checks=_error_checks(),
+                route="/api/colonies/{}/data/changes",
+            ),
+            ReadProbe(
+                "会话 Worker 列表-limit",
+                "/api/sessions/{session}/workers?limit=1",
+                checks=_workers_page_checks,
+                route="/api/sessions/{}/workers",
+            ),
+            ReadProbe(
+                "会话 Worker 列表-offset",
+                "/api/sessions/{session}/workers?offset=999",
+                checks=_workers_page_checks,
+                route="/api/sessions/{}/workers",
+            ),
+            ReadProbe(
+                "技能作用域-queen 过滤",
+                "/api/skills/scopes?queen_id={queen}",
+                checks=_skill_scopes_queen_checks(getattr(self, "_read_queen", "")),
+                route="/api/skills/scopes",
+            ),
             # Fixed failure envelopes: status + error text, no fixture writes.
             ReadProbe("记忆历史-缺路径", "/api/memories/history", expect_status=400, checks=_error_checks()),
             ReadProbe("Colony Worker 档案-不存在", "/api/colonies/{colony}/worker_profiles", expect_status=404, checks=_error_checks(), route="/api/colonies/{}/worker_profiles"),
@@ -1671,6 +1919,15 @@ class Harness:
             ReadProbe("全局表行-未登录", "/api/global/data/tables/probe_missing/rows", expect_status=401, checks=_error_checks(), route="/api/global/data/tables/{}/rows"),
             ReadProbe("CRM 网格 schema-未登录", "/api/crm/grid/schema", expect_status=401, checks=_error_checks()),
             ReadProbe("CRM 实体-未登录", "/api/crm/grid/account/probe-missing", expect_status=401, checks=_error_checks(), route="/api/crm/grid/{}/{}"),
+            ReadProbe("记忆文件-路径穿越", "/api/memories/file?path=../../etc/passwd", expect_status=400, checks=_error_checks(), route="/api/memories/file"),
+            ReadProbe("记忆文件-子路径缺失", "/api/memories/file?path=sub/probe-missing.md", expect_status=404, checks=_error_checks(), route="/api/memories/file"),
+            ReadProbe(
+                "Claude Code 会话-不存在",
+                "/api/claude-code-queens/{queen}/conversations/probe-missing",
+                expect_status=404,
+                checks=_error_checks(),
+                route="/api/claude-code-queens/{}/conversations/{}",
+            ),
         ]
         if skill:
             cases.extend(
@@ -1711,6 +1968,7 @@ class Harness:
                 checks,
                 requires_json=case.requires_json,
                 notes=list(case.notes),
+                ignore_prefixes=case.ignore_prefixes or None,
                 route=case.route or case.path,
             )
         )
@@ -1770,8 +2028,25 @@ class Harness:
             self._probe_read(case, py_ctx, go_ctx)
         self._probe_stream_read("会话列表事件流", "/api/sessions/live", py_ctx, go_ctx)
         self._probe_stream_read("会话 Worker 事件流", "/api/sessions/{session}/workers/stream", py_ctx, go_ctx)
-        for path in ("/api/health", "/api/queen/profiles", "/api/sessions"):
-            self._probe_head_read(path)
+        # These two handshakes were previously listed as unsupported; a live
+        # probe shows both sides answer 200 + text/event-stream on a fresh
+        # home, so they are measured like the other SSE routes instead.
+        self._probe_stream_read("全局事件流", "/api/events/global", py_ctx, go_ctx)
+        self._probe_stream_read("浏览器状态流", "/api/browser/status/stream", py_ctx, go_ctx)
+        for path in (
+            "/api/health",
+            "/api/queen/profiles",
+            "/api/sessions",
+            "/api/skills",
+            "/api/config/llm",
+            "/api/models/overview",
+            "/api/credentials",
+            "/api/mcp/servers",
+            "/api/startup-status",
+            "/api/queen/{queen}/profile",
+            "/api/browser/tabs",
+        ):
+            self._probe_head_read(path.format(**py_ctx))
         self.probe_read_gaps(py_ctx, go_ctx)
         self.probe_unsupported_reads(py_ctx, go_ctx)
 
@@ -1829,8 +2104,9 @@ class Harness:
                 "会话 Colony 工具目录",
                 "/api/sessions/{session}/colony/tools",
                 "count",
-                "Go 会话工具注册表有 163 个工具（含需凭据的集成），Python 的 queen 运行时只加载 "
-                "53 个本地/免凭据工具，且两边 MCP 目录不同（28 vs 54）；对齐需要移植工具目录与凭据门控",
+                "Go 会话无 colony 运行时，路由改读会话目录的 queen 运行时投影（凭据门控 + "
+                "参考 MCP 目录成员裁剪）；参考面 53 条中仅剩 csv_sql 未移植（DuckDB 依赖，"
+                "upstream 仅目录展示），本构建实测返回 52 条可执行工具",
                 "/api/sessions/{}/colony/tools",
             ),
         ]
@@ -1888,22 +2164,17 @@ class Harness:
                 self.closed_read_gaps.append(record)
 
     def probe_unsupported_reads(self, py_ctx: dict[str, str], go_ctx: dict[str, str]) -> None:
-        """Read routes that a fresh headless home cannot exercise honestly."""
+        """Read routes that a fresh headless home cannot exercise honestly.
+
+        Empty today: the two SSE handshakes that used to live here
+        (``/api/events/global`` and ``/api/browser/status/stream``) are now
+        measured by ``probe_extended_reads`` — both sides answer 200 with
+        ``text/event-stream``, so an unsupported entry would understate real
+        coverage.  The mechanism stays for future routes that need a fixture
+        this home cannot provide.
+        """
         assert self.py and self.go
-        cases = [
-            (
-                "全局事件流",
-                "/api/events/global",
-                "/api/events/global",
-                "需要 query 参数（契约未定义具体 fixture 值）；两侧在空 home 上同为 404，不伪造参数",
-            ),
-            (
-                "浏览器状态流",
-                "/api/browser/status/stream",
-                "/api/browser/status/stream",
-                "浏览器桥未连接时两侧同为 404；桌面态事件流不在本 harness 的 headless 启动条件内",
-            ),
-        ]
+        cases: list[tuple[str, str, str, str]] = []
         for name, path, route, reason in cases:
             ps, pc = self.probe_stream_status(self.py, path.format(**py_ctx))
             gs, gc = self.probe_stream_status(self.go, path.format(**go_ctx))
@@ -2631,6 +2902,14 @@ class Harness:
             )
             lines.append("")
             lines.append(
+                "本轮扩容新增：运行日志（含 boot/after 游标分支）、事件历史分页与游标分支、"
+                "记忆历史/记忆文件路径边界、Colony 增量变更与非法游标、会话 Worker 列表分页、"
+                "技能作用域 queen 过滤、Claude Code 缺失会话，以及 "
+                "`/api/events/global`、`/api/browser/status/stream` 两条 SSE 握手；"
+                "另对 11 条核心读取路由抽样验证 HTTP HEAD。"
+            )
+            lines.append("")
+            lines.append(
                 f"- 契约 GET 路由：{covered}/{contract_total} 条已有通过探针"
                 + ("（按 path shape 去重；HEAD 视作同一路由）" if contract_total else "")
             )
@@ -2967,11 +3246,16 @@ class Harness:
         lines.append("## 复现")
         lines.append("")
         lines.append("```bash")
+        lines.append("cd go_hive/go-hive && CGO_ENABLED=0 go build -trimpath -tags embed_ui -o dist/hive-embed ./cmd/hive")
         lines.append("uv run python go_hive/scripts/api_parity.py")
         lines.append("```")
         lines.append("")
         lines.append(
             "脚本每次自行挑选空闲端口、创建临时 HIVE_HOME、拉起两侧 serve，结束后清理（`--keep` 可保留）。"
+        )
+        lines.append(
+            "Go 以 `-tags embed_ui` 构建时，Python 侧需存在已构建的 `core/frontend/dist`（或 wheel 内的 "
+            "`framework/server/frontend`），否则未注册 `/api/*` 的 SPA fallback 探针会因两侧前端可用性不同而误报。"
         )
         lines.append("")
         return "\n".join(lines)

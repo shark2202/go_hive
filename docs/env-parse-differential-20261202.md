@@ -56,11 +56,11 @@
 
 | 变量 | Go 行为（本次基线后） | 处置 |
 |---|---|---|
-| `HIVE_MAX_ITER` | `pyenv.DigitsInt`：只接受非空 ASCII 数字串，不 trim、不接受符号/下划线；调用方再要求 `>0`。unset/empty/`"7"`/padded/signed/negative/garbage 均与 Python 同值；`"0"` 回 999999（Python 为 0），非 ASCII 数字回默认（Python 为 3） | `registered`：零值与非 ASCII 数字是 Go `LoopConfig` 的 `<=0 == unset` 约定与 `int64` 表示边界，已在 `p0_residuals` 与 support ledger 登记 |
+| `HIVE_MAX_ITER` | `pyenv.DigitsInt`：只接受非空 ASCII 数字串，不 trim、不接受符号/下划线；调用方再要求 `>0`。unset/empty/`"7"`/padded/signed/negative/garbage 均与 Python 的解析值同值；`"0"` 回 999999，非 ASCII 数字回默认。**实际运行（`limits-surface.md` §2.3 D2 实测）**：Python 的 `_default_max_iter` 被 `_queen_loop_config` 携带的 `max_iterations: 999_999` 遮蔽，`HIVE_MAX_ITER` 在 Python **不生效**；Go 保留生效语义是登记的有意扩展 | `registered`：Go-only effect（不是 parse parity 声明）；零值与非 ASCII 数字的解析边界一并登记 |
 | `HIVE_BRIDGE_PORT` | 四个 reader 统一 `pyenv.Int`（Python `int()` 的空白/符号/下划线规则），再按站点取 `HIVE_BRIDGE_PORT+1`（默认 14830）；非法/非正/越界回站点默认。unset 探测 14830（legacy 9230 兜底），Python worker 为 14829+1、app 为 9229+1；`"17829"`/padded/signed/underscored 探测 17830；`"0"`/`"-1"`/`"70000"`/`"abc"` 回默认 | `registered`：Python 自身 9229/14829 默认不一致且非法值抛错；Go 按实际 bridge 端口探测并保留 legacy 兜底，属于逐站点默认 + 可靠性差异 |
 | `HIVE_DESKTOP_MODE` | 唯一生产 gate 是 `credentials/keys.go` 的 `== "1"`；Go 没有读取 `config.DESKTOP_MODE` 的消费方 | `registered`：Python `config.DESKTOP_MODE = bool(env)` 是死常量（`"0"` 也为 True），活跃 gate 两侧完全一致 |
 | `HIVE_STORAGE_PATH` | image/scrape/CLI/attach_file 四个 Go reader 全部保留原值：不 trim、不 expand `~`；空白值 truthy；`HIVE_HOME` 仍按 Python 的 expanduser 处理 | **`aligned`**：本次把 image/scrape/CLI 的 trim/expand 删除，行为与 Python 表格逐行一致 |
-| `HIVE_PAST_RECALL_TIMEOUT` | `pyenv.Float`：与 Python `float()` 相同的空白/符号/指数/下划线语法；`0`/`-1` 保留；unset 3s；empty/garbage 回 3s | `registered`：有效值解析与默认值已对齐；仅保留“empty/garbage 在 Python 是 import 期 ValueError，Go 回退 3s”的可靠性差异 |
+| `HIVE_PAST_RECALL_TIMEOUT` | 两个 Go reader（agentloop 提醒 + memory recall）统一走 `pyenv.Float`：与 Python `float()` 相同的空白/符号/指数/下划线/带符号 nan/infinity 语法；`pyenv.DurationFromSeconds` 复刻 `asyncio.wait_for` 的超时语义（nan/-Inf 立即、+Inf 等效永久），`0`/负数保留；unset 3s；empty/garbage 回 3s | `registered`：有效值解析与默认值已对齐；仅保留“empty/garbage 在 Python 是 import 期 ValueError，Go 回退 3s”的可靠性差异，以及 ASCII 助手不接受非 ASCII 数字的边界 |
 | `HIVE_SPLIT_WORKER_EVENTS` | `strings.ToLower(os.Getenv(...))`，只接受 `1/true/yes`，不 trim | **`aligned`**：`" true "` 两侧都为 False |
 
 ## 3. 复现与测试
@@ -115,7 +115,7 @@ PY
 ```bash
 cd go_hive/go-hive
 go test ./internal/pyenv \
-  -run 'TestDigitsIntMirrorsPythonIsdigitGate' -count=1
+  -run 'TestDigitsIntMirrorsPythonIsdigitGate|TestFloatMirrorsPythonFloat|TestFloatSpecialValuesMirrorPythonFloat|TestDurationFromSecondsMatchesWaitFor' -count=1
 
 go test ./internal/colony \
   -run 'TestOverseerLoopConfigHonorsHiveMaxIterCap|TestConnectedBrowserProfileLabelsHonoursBridgePort|TestSplitWorkerEventsAllowList' -count=1
@@ -131,6 +131,9 @@ go test ./internal/tools/integrations/image ./internal/tools/integrations/scrape
 
 go test ./internal/agentloop \
   -run 'TestPastConversationsRecallTimeoutDefaultAndOverride' -count=1
+
+go test ./internal/memory \
+  -run 'TestPastRecallTimeoutFromEnv|TestEnvFloatMirrorsPythonFloatGrammar' -count=1
 ```
 
 ### 3.3 契约生成与门禁
@@ -155,3 +158,23 @@ uv run --no-project python3 go_hive/scripts/check_env_config_contract.py --check
 `parse_differs` 剩 4 项均为已登记差异：`HIVE_MAX_ITER`、`HIVE_BRIDGE_PORT`、
 `HIVE_DESKTOP_MODE`、`HIVE_PAST_RECALL_TIMEOUT`。`HIVE_STORAGE_PATH` 与
 `HIVE_SPLIT_WORKER_EVENTS` 已 aligned。
+
+### 4.1 2026-12-02 复核（lane/env-residual）
+
+本次复核没有把任何一项从 `parse_differs` 改写成 `aligned`：四项的剩余差异都是**有意的
+Go-only 行为或参考侧可靠性缺陷**，不是可以安全“改报告”收口的解析问题。实际代码改动是：
+
+- `HIVE_PAST_RECALL_TIMEOUT`：memory 包的 `PastRecallTimeout` 此前用本地
+  `strconv.ParseFloat` 包装；两个 Go reader 现在统一走 `pyenv.Float` +
+  `pyenv.DurationFromSeconds`。`pyenv.Float` 同时补上 Python `float()` 的
+  两个语法边界（拒绝 `0x…` 十六进制、接受 `+nan`/`-nan`），有效值与非有限值的
+  `wait_for` 行为与 Python 实测一致。
+- `HIVE_MAX_ITER`：确认 Python 的 `_default_max_iter` 被
+  `_queen_loop_config["max_iterations"]=999_999` 遮蔽（`limits-surface.md` §2.3
+  实测），Go 的 cap 是**有意扩展**；登记理由与双侧锚点已按这个事实修正。
+- `HIVE_BRIDGE_PORT`、`HIVE_DESKTOP_MODE`：复核无新的可对齐点；理由/锚点保持，
+  仅补充 ASCII 数字助手与 Python `int()` 非 ASCII 数字的边界说明。
+
+计数保持：`aligned 70` / `parse_differs 4`。四项继续由
+`contracts/env-vars.json:p0_residuals` 与 `contracts/config-support-ledger.json`
+机器校验（锚点、理由、测试名单）。

@@ -578,6 +578,9 @@ func (r *Runner) createSessionWithRuntime(
 		toolbox := builtin.New(sessionDir)
 		tools := newSessionToolCatalogue(sessionDir, toolbox, home)
 		record.QueenToolRegistry = tools.Registry()
+		// The DM session has no bound ColonyRuntime in Go; keep the catalogue
+		// projection the colony/tools read serves in its place.
+		record.QueenToolSurface = tools
 		onTurnStart := r.enableQueenTools(tools, manager, sessionID, record, home, liveMu, live, defaultModel)
 		// The lazy surface, runtime deps and title/trigger wiring live in
 		// loader_session_runtime.go to keep this function within the frozen

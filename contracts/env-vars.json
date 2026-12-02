@@ -906,7 +906,7 @@
           },
           {
             "file": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go",
-            "line": 506,
+            "line": 505,
             "symbol": "defaultBridgeStatusAddrs",
             "parse": "int",
             "helper": "pyenv.Int",
@@ -1012,7 +1012,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go",
-            "line": 502,
+            "line": 501,
             "symbol": "defaultBridgeStatusAddrs",
             "parse": "string",
             "snippet": "if raw := strings.TrimSpace(os.Getenv(\"HIVE_BROWSERBRIDGE_HTTP\")); raw != \"\" {",
@@ -1052,7 +1052,7 @@
         "dev_reads": [],
         "test_reads": 6,
         "writes": [],
-        "mentions": 20,
+        "mentions": 21,
         "comments": 3
       }
     },
@@ -2646,7 +2646,7 @@
             "scope": "test"
           }
         ],
-        "mentions": 410,
+        "mentions": 419,
         "comments": 178
       },
       "notes": "fallback ~/.hive on both; Go converts to an absolute path."
@@ -3759,10 +3759,10 @@
         "dev_reads": [],
         "test_reads": 16,
         "writes": [],
-        "mentions": 34,
+        "mentions": 35,
         "comments": 24
       },
-      "notes": "digits-only, no trim/sign on both sides; zero remains a registered residual because Go's LoopConfig treats <=0 as unset and keeps 999_999 while Python's isdigit gate configures a zero-iteration loop."
+      "notes": "registered Go-only effect: Python's read is shadowed by the queen profile's max_iterations=999_999 (no runtime effect); Go deliberately honors the cap as an operator extension. See limits-surface.md §2.3 D2."
     },
     {
       "name": "HIVE_MAX_PLAYBOOK_CONCURRENCY",
@@ -4011,7 +4011,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/memory/timeline.go",
-            "line": 617,
+            "line": 618,
             "symbol": "MemoryTimelineEnabled",
             "parse": "string",
             "snippet": "if raw, ok := os.LookupEnv(\"HIVE_MEMORY_TIMELINE\"); ok && strings.TrimSpace(raw) != \"\" {",
@@ -4164,7 +4164,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/agentloop/past_conversations_reminder.go",
-            "line": 39,
+            "line": 42,
             "symbol": "pastConversationsRecallTimeoutFromEnv",
             "parse": "float",
             "helper": "pyenv.Float",
@@ -4172,21 +4172,21 @@
           },
           {
             "file": "go_hive/go-hive/internal/memory/past_conversations.go",
-            "line": 20,
-            "symbol": null,
+            "line": 30,
+            "symbol": "pastRecallTimeoutFromEnv",
             "parse": "float",
             "helper": "envFloat",
             "default": "3",
-            "snippet": "var PastRecallTimeout = time.Duration(envFloat(\"HIVE_PAST_RECALL_TIMEOUT\", 3) * float64(time.Second))"
+            "snippet": "return pyenv.DurationFromSeconds(envFloat(\"HIVE_PAST_RECALL_TIMEOUT\", 3))"
           }
         ],
         "dev_reads": [],
-        "test_reads": 3,
+        "test_reads": 6,
         "writes": [],
-        "mentions": 13,
-        "comments": 2
+        "mentions": 14,
+        "comments": 4
       },
-      "notes": "registered reliability difference: valid values use pyenv.Float with Python's float() grammar and keep zero/negative; unset defaults to 3s on both sides, while empty/malformed falls back to 3s in Go but raises ValueError at import in Python."
+      "notes": "registered reliability difference: both Go readers use pyenv.Float + pyenv.DurationFromSeconds, so valid float() spellings (whitespace/sign/exponent/underscores/signed nan/infinity) settle with asyncio.wait_for semantics (nan/-Inf immediate, +Inf effectively forever), and zero/negative are kept; unset defaults to 3s on both sides. Empty/malformed falls back to 3s in Go while Python raises ValueError at import."
     },
     {
       "name": "HIVE_PLAYBOOK_FAST_GRACE",
@@ -4508,7 +4508,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/app.go",
-            "line": 622,
+            "line": 635,
             "symbol": "requestExecutorMax",
             "parse": "string",
             "snippet": "if value := os.Getenv(\"HIVE_REQUEST_EXECUTOR_MAX\"); value != \"\" {",
@@ -5674,7 +5674,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/memory/timeline.go",
-            "line": 38,
+            "line": 39,
             "symbol": null,
             "parse": "int",
             "helper": "envInt",
@@ -5715,19 +5715,19 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/memory/timeline.go",
-            "line": 39,
+            "line": 40,
             "symbol": null,
             "parse": "float",
             "helper": "envFloat",
             "default": "300",
-            "snippet": "TimelineLiveCooldown      = time.Duration(envFloat(\"HIVE_TIMELINE_COOLDOWN\", 300) * float64(time.Second))"
+            "snippet": "TimelineLiveCooldown      = pyenv.DurationFromSeconds(envFloat(\"HIVE_TIMELINE_COOLDOWN\", 300))"
           }
         ],
         "dev_reads": [],
         "test_reads": 0,
         "writes": [],
         "mentions": 3,
-        "comments": 0
+        "comments": 1
       }
     },
     {
@@ -6029,6 +6029,21 @@
           "file": "core/framework/server/queen_orchestrator.py",
           "line": 1619,
           "snippet": "_default_max_iter = int(_iter_cap) if (_iter_cap and _iter_cap.isdigit()) else 999_999"
+        },
+        {
+          "file": "core/framework/server/queen_orchestrator.py",
+          "line": 1509,
+          "snippet": "_queen_loop_config = {**(_colony_loop_config if effective_phase == \"colony\" else _base_loop_config)}"
+        },
+        {
+          "file": "core/framework/agents/queen/agent.py",
+          "line": 21,
+          "snippet": "\"max_iterations\": 999_999,"
+        },
+        {
+          "file": "core/framework/agents/queen/agent.py",
+          "line": 31,
+          "snippet": "queen_colony_loop_config = {"
         }
       ],
       "go": [
@@ -6043,7 +6058,7 @@
           "snippet": "func hiveMaxIterCap() (int, bool) {"
         }
       ],
-      "reason": "Parser aligned: only a non-empty ASCII-digit string settles, without whitespace trim or sign, so padded/signed/garbage values now keep the 999_999 queen default like Python. Registered residual: Python's isdigit gate accepts a literal \"0\" and configures a zero-iteration loop; the Go LoopConfig treats <=0 as \"unset\" and keeps the autonomous default, and the documented contract is a positive integer cap (go_hive/scripts/gen_session_limits.py). Non-ASCII decimal digits also report absent in Go while Python int() accepts them; operator values are ASCII. Pinned by TestHiveMaxIterCapsTheQueenLoop / TestOverseerLoopConfigHonorsHiveMaxIterCap / TestSessionStartMaxIterationsFollowsQueenLoopBound / TestDigitsIntMirrorsPythonIsdigitGate.",
+      "reason": "Go-only effect, registered rather than claimed aligned: Python's read is unreachable in practice. queen_loop_config/queen_colony_loop_config always carry max_iterations=999_999, and queen_orchestrator copies one of them into _queen_loop_config, so `lc.get(\"max_iterations\", _default_max_iter)` always returns the profile value; HIVE_MAX_ITER cannot change the Python loop (measured in go_hive/docs/limits-surface.md §2.3 D2). Go deliberately honors the cap as an operator extension, with a parser matching Python's isdigit gate for ASCII values: no whitespace trim, no sign, no underscores; <=0 keeps the autonomous default because Go's LoopConfig treats non-positive as unset. Remaining parse boundary: Go does not transliterate non-ASCII digit spellings (Python's int() would parse but then discard them), and a Python literal \"0\" is parsed but has no effect. Pinned by TestHiveMaxIterCapsTheQueenLoop / TestOverseerLoopConfigHonorsHiveMaxIterCap / TestSessionStartMaxIterationsFollowsQueenLoopBound / TestDigitsIntMirrorsPythonIsdigitGate.",
       "tests": [
         "TestHiveMaxIterCapsTheQueenLoop",
         "TestOverseerLoopConfigHonorsHiveMaxIterCap",
@@ -6085,7 +6100,7 @@
       "go": [
         {
           "file": "go_hive/go-hive/internal/server/routesapp/routes_app_extra.go",
-          "line": 500,
+          "line": 499,
           "snippet": "func defaultBridgeStatusAddrs() []string {"
         },
         {
@@ -6104,7 +6119,7 @@
           "snippet": "func defaultBaseURL() string {"
         }
       ],
-      "reason": "Parser grammar aligned: all four Go readers now use pyenv.Int, which mirrors Python's int() accept rule for a present value (surrounding whitespace, a sign, underscores), then keep the per-site range guard (base 1..65534). Registered residuals: the reference is internally inconsistent (three app.py probes default to 9229+1=9230, while worker, queen-lifecycle and the GCU bridge default to 14829+1=14830), so Go resolves the bridge it ships (14830) with the legacy 9230 fallback where applicable; and a malformed, non-positive or out-of-range value raises at the Python probe call site while Go ignores it and keeps the per-site default. Pinned by TestBrowserStatusProbeTargetsBridgePort / TestDefaultBrowserPanelBaseHonoursEnvironment / TestQueenBrowserBridgeStatusAddrsHonoursBridgePort / TestConnectedBrowserProfileLabelsHonoursBridgePort.",
+      "reason": "Parser grammar aligned for ASCII values: all four Go readers use pyenv.Int, which mirrors Python's int() accept rule for a present value (surrounding whitespace, a sign, underscores), then keep the per-site range guard (base 1..65534). Registered residuals: the reference is internally inconsistent (three app.py probes default to 9229+1=9230, while worker, queen-lifecycle and the GCU bridge default to 14829+1=14830, and the GCU process binds the raw value rather than probing +1), so Go resolves the bridge it ships (14830) with the legacy 9230 fallback where applicable; Go ignores a malformed, non-positive or out-of-range value and keeps the per-site default while Python raises at the probe call site; and Python's int() accepts non-ASCII decimal digits, which the ASCII Go helper does not transliterate. Pinned by TestBrowserStatusProbeTargetsBridgePort / TestDefaultBrowserPanelBaseHonoursEnvironment / TestQueenBrowserBridgeStatusAddrsHonoursBridgePort / TestConnectedBrowserProfileLabelsHonoursBridgePort.",
       "tests": [
         "TestBrowserStatusProbeTargetsBridgePort",
         "TestDefaultBrowserPanelBaseHonoursEnvironment",
@@ -6226,23 +6241,29 @@
       "go": [
         {
           "file": "go_hive/go-hive/internal/agentloop/past_conversations_reminder.go",
-          "line": 38,
+          "line": 41,
           "snippet": "func pastConversationsRecallTimeoutFromEnv() time.Duration {"
         },
         {
           "file": "go_hive/go-hive/internal/agentloop/past_conversations_reminder.go",
-          "line": 39,
-          "snippet": "seconds := pyenv.Float(\"HIVE_PAST_RECALL_TIMEOUT\", 3)"
+          "line": 43,
+          "snippet": "return pyenv.DurationFromSeconds(seconds)"
         },
         {
           "file": "go_hive/go-hive/internal/memory/past_conversations.go",
-          "line": 20,
-          "snippet": "var PastRecallTimeout = time.Duration(envFloat(\"HIVE_PAST_RECALL_TIMEOUT\", 3) * float64(time.Second))"
+          "line": 22,
+          "snippet": "var PastRecallTimeout = pastRecallTimeoutFromEnv()"
+        },
+        {
+          "file": "go_hive/go-hive/internal/memory/past_conversations.go",
+          "line": 30,
+          "snippet": "return pyenv.DurationFromSeconds(envFloat(\"HIVE_PAST_RECALL_TIMEOUT\", 3))"
         }
       ],
-      "reason": "Valid-value parsing and defaults are aligned: pyenv.Float mirrors Python's float() grammar (surrounding whitespace, sign, exponent, underscores) and keeps zero/negative values, exactly as Python passes them to asyncio.wait_for; unset is 3s on both sides. Registered reliability difference: empty or malformed input falls back to 3s in Go while Python's import-time float() raises ValueError and aborts the process. Pinned by TestPastConversationsRecallTimeoutDefaultAndOverride.",
+      "reason": "Valid-value parsing and defaults are aligned: both Go readers now go through pyenv.Float (Python float() grammar: surrounding whitespace, sign, exponent, underscores, signed nan, infinity) and pyenv.DurationFromSeconds applies asyncio.wait_for's timeout semantics (nan and -Inf expire immediately, +Inf waits effectively forever, finite zero/negative values are kept). Unset defaults to 3s on both sides. Registered reliability difference: empty or malformed input falls back to 3s in Go while Python's import-time float() raises ValueError and aborts the process; non-ASCII decimal digit spellings accepted by Python's float() are not transliterated by the ASCII helpers. Pinned by TestPastConversationsRecallTimeoutDefaultAndOverride and TestPastRecallTimeoutFromEnv.",
       "tests": [
-        "TestPastConversationsRecallTimeoutDefaultAndOverride"
+        "TestPastConversationsRecallTimeoutDefaultAndOverride",
+        "TestPastRecallTimeoutFromEnv"
       ]
     }
   ]

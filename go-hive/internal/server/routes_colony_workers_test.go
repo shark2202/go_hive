@@ -599,6 +599,79 @@ func TestColonySkillsRouteFallsBackToSessionCatalog(t *testing.T) {
 	}
 }
 
+// Parity: framework/server/routes_colony_workers.py::handle_list_colony_tools
+// — a DM session has no Go colony runtime, so the route reads the session
+// catalogue projection upstream's unified runtime would expose.
+func TestColonyToolsRouteFallsBackToQueenRuntimeSurface(t *testing.T) {
+	surface := &fakeQueenRuntimeSurface{
+		tools: []ColonyTool{
+			{Name: "read_file", Description: "read"},
+			{Name: "run_worker", Description: "fan out"},
+		},
+		providers: map[string]string{"read_file": "files"},
+	}
+
+	deps, manager, _ := colonyWorkerTestDeps(t, nil)
+	session := NewSession("s1", nil)
+	session.QueenToolSurface = surface
+	manager.AddSession(session)
+
+	recorder, raw := colonyWorkerDo(t, deps, http.MethodGet, "/api/sessions/s1/colony/tools", nil)
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200 (%s)", recorder.Code, string(raw))
+	}
+	var payload struct {
+		Tools []struct {
+			Name     string  `json:"name"`
+			Provider *string `json:"provider"`
+		} `json:"tools"`
+	}
+	decodeColonyWorkerBody(t, raw, &payload)
+	if len(payload.Tools) != 2 || payload.Tools[0].Name != "read_file" || payload.Tools[1].Name != "run_worker" {
+		t.Fatalf("tools = %#v, want the queen runtime projection", payload.Tools)
+	}
+	if payload.Tools[0].Provider == nil || *payload.Tools[0].Provider != "files" {
+		t.Fatalf("read_file provider = %#v, want files", payload.Tools[0].Provider)
+	}
+	if surface.calls != 1 {
+		t.Fatalf("fallback calls = %d, want 1", surface.calls)
+	}
+
+	// A live colony runtime wins over the projection, matching upstream's
+	// runtime-first read.
+	runtimeSurface := &fakeColonyWorkerSurface{tools: []ColonyTool{{Name: "worker_only", Description: "w"}}}
+	deps, manager, _ = colonyWorkerTestDeps(t, runtimeSurface)
+	bound := NewSession("s2", nil)
+	bound.ColonyID = "colony_a"
+	bound.QueenToolSurface = surface
+	manager.AddSession(bound)
+	surface.calls = 0
+
+	recorder, raw = colonyWorkerDo(t, deps, http.MethodGet, "/api/sessions/s2/colony/tools", nil)
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("bound status = %d, want 200 (%s)", recorder.Code, string(raw))
+	}
+	payload.Tools = nil
+	decodeColonyWorkerBody(t, raw, &payload)
+	if len(payload.Tools) != 1 || payload.Tools[0].Name != "worker_only" {
+		t.Fatalf("bound tools = %#v, want the runtime surface", payload.Tools)
+	}
+	if surface.calls != 0 {
+		t.Fatalf("projection ran for a runtime-backed session (calls=%d)", surface.calls)
+	}
+}
+
+type fakeQueenRuntimeSurface struct {
+	tools     []ColonyTool
+	providers map[string]string
+	calls     int
+}
+
+func (f *fakeQueenRuntimeSurface) QueenRuntimeTools() ([]ColonyTool, map[string]string) {
+	f.calls++
+	return f.tools, f.providers
+}
+
 // Parity-exempt: no upstream test drives GET /colony/tools; pins the
 // credential-provider mapping and the system-tool tag.
 func TestColonyToolsRouteMapsProviders(t *testing.T) {

@@ -38,6 +38,17 @@ type ColonyTool struct {
 	Description string
 }
 
+// QueenRuntimeToolSurface is the session catalogue's projection of the tool
+// list upstream's unified ColonyRuntime would carry: the queen's MCP catalog
+// membership plus her local lifecycle/task/tracker tools, with credentialed
+// tools admitted only while their provider has a live account. The colony/tools
+// read uses it when a DM session has no bound colony runtime.
+//
+// Parity: framework/host/colony_runtime.py (the unified runtime's _tools)
+type QueenRuntimeToolSurface interface {
+	QueenRuntimeTools() ([]ColonyTool, map[string]string)
+}
+
 // Parity: framework/server/routes_colony_workers.py::_resolve_colony_runtime
 type ColonyWorkerReadSurface interface {
 	ListWorkers() []WorkerInfoView
@@ -649,6 +660,12 @@ func handleListColonyTools(w http.ResponseWriter, r *http.Request, deps ColonyWo
 	var providerMap map[string]string
 	if runtime := deps.runtimeFor(session); runtime != nil {
 		tools, providerMap = runtime.Tools()
+	} else if surface := session.QueenToolSurface; surface != nil {
+		// Upstream starts a unified ColonyRuntime for every queen session, so
+		// even a DM session has a populated _tools list. Go keeps the DM
+		// session runtime-free; read the catalogue projection that mirrors the
+		// same surface instead of returning an empty list.
+		tools, providerMap = surface.QueenRuntimeTools()
 	}
 
 	toolsOut := make([]colonyToolDict, 0, len(tools))

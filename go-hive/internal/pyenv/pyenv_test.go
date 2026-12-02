@@ -1,8 +1,10 @@
 package pyenv
 
 import (
+	"math"
 	"os"
 	"testing"
+	"time"
 )
 
 // Parser tables for the Python-semantics env helpers: the accepted and
@@ -50,8 +52,8 @@ func TestIntMirrorsPythonInt(t *testing.T) {
 	}
 }
 
-// Parity-exempt: CPython float() itself (exponents, underscores, whitespace);
-// upstream's _env_num wrapper is pinned by
+// Parity-exempt: CPython float() itself (exponents, underscores, whitespace,
+// hexadecimal rejection, signed nan); upstream's _env_num wrapper is pinned by
 // core/tests/test_runtime_resources.py::test_env_num_falls_back_on_garbage.
 func TestFloatMirrorsPythonFloat(t *testing.T) {
 	cases := []struct {
@@ -66,6 +68,8 @@ func TestFloatMirrorsPythonFloat(t *testing.T) {
 		{"spaces", " 2.5 ", true, 2.5},
 		{"exponent", "1e3", true, 1000},
 		{"underscore", "1_0.5", true, 10.5},
+		{"hexadecimal rejected", "0x1p-2", true, 1.5},
+		{"hexadecimal integer rejected", "0x10", true, 1.5},
 		{"garbage", "fast", true, 1.5},
 	}
 	for _, testCase := range cases {
@@ -80,6 +84,66 @@ func TestFloatMirrorsPythonFloat(t *testing.T) {
 			}
 			if got := Float("HIVE_TEST_FLOAT", 1.5); got != testCase.want {
 				t.Fatalf("Float = %v, want %v", got, testCase.want)
+			}
+		})
+	}
+}
+
+// TestFloatSpecialValuesMirrorPythonFloat pins the spellings strconv parses
+// differently from Python's float(): a sign on nan and the infinities whose
+// value must not be confused with a fallback.
+//
+// Parity-exempt: CPython float() itself; upstream reads these values inline
+// (core/framework/agent_loop/past_conversations_reminder.py::RECALL_TIMEOUT_S).
+func TestFloatSpecialValuesMirrorPythonFloat(t *testing.T) {
+	cases := []struct {
+		name  string
+		value string
+		check func(float64) bool
+	}{
+		{"nan", "nan", math.IsNaN},
+		{"signed nan", "+nan", math.IsNaN},
+		{"negative nan", "-nan", math.IsNaN},
+		{"inf", "inf", func(v float64) bool { return math.IsInf(v, 1) }},
+		{"positive sign inf", "+inf", func(v float64) bool { return math.IsInf(v, 1) }},
+		{"infinity", "infinity", func(v float64) bool { return math.IsInf(v, 1) }},
+		{"negative infinity", "-infinity", func(v float64) bool { return math.IsInf(v, -1) }},
+	}
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
+			t.Setenv("HIVE_TEST_FLOAT", testCase.value)
+			if got := Float("HIVE_TEST_FLOAT", 1.5); !testCase.check(got) {
+				t.Fatalf("Float(%q) = %v, want the Python float() value", testCase.value, got)
+			}
+		})
+	}
+}
+
+// TestDurationFromSecondsMatchesWaitFor pins asyncio.wait_for's timeout
+// semantics for every float() result: nan and negative infinity expire
+// immediately, positive infinity waits (saturated rather than overflowing to
+// an implementation-defined duration), and finite values keep their conversion.
+//
+// Parity: core/framework/agent_loop/past_conversations_reminder.py::RECALL_TIMEOUT_S
+func TestDurationFromSecondsMatchesWaitFor(t *testing.T) {
+	cases := []struct {
+		name    string
+		seconds float64
+		want    time.Duration
+	}{
+		{"finite", 2.5, 2500 * time.Millisecond},
+		{"zero", 0, 0},
+		{"negative", -1, -time.Second},
+		{"nan", math.NaN(), 0},
+		{"positive infinity", math.Inf(1), time.Duration(math.MaxInt64)},
+		{"negative infinity", math.Inf(-1), 0},
+		{"huge positive", 1e300, time.Duration(math.MaxInt64)},
+		{"huge negative", -1e300, 0},
+	}
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
+			if got := DurationFromSeconds(testCase.seconds); got != testCase.want {
+				t.Fatalf("DurationFromSeconds(%v) = %v, want %v", testCase.seconds, got, testCase.want)
 			}
 		})
 	}

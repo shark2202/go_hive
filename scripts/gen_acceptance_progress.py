@@ -30,7 +30,7 @@ SOURCE = GO / "docs" / "acceptance-checklists-20261202.md"
 OUT_HTML = GO / "docs" / "acceptance-progress.html"
 OUT_JSON = GO / "docs" / "acceptance-progress.json"
 AS_OF = "2026-12-02"
-CODE_POINT = "d46930e6c"
+CODE_POINT = "09b83602e"
 
 MATRICES = (
     {

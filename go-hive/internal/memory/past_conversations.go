@@ -7,6 +7,8 @@ import (
 	"strings"
 	"time"
 	"unicode/utf8"
+
+	"github.com/shark2202/go_hive/go-hive/internal/pyenv"
 )
 
 const (
@@ -17,7 +19,16 @@ const (
 	PastRecallReplyChars      = 500
 )
 
-var PastRecallTimeout = time.Duration(envFloat("HIVE_PAST_RECALL_TIMEOUT", 3) * float64(time.Second))
+var PastRecallTimeout = pastRecallTimeoutFromEnv()
+
+// pastRecallTimeoutFromEnv mirrors upstream's import-time
+// `float(os.environ.get("HIVE_PAST_RECALL_TIMEOUT", "3"))` and
+// asyncio.wait_for's timeout behaviour through the shared helpers.
+//
+// Parity: core/framework/agent_loop/past_conversations_reminder.py::RECALL_TIMEOUT_S
+func pastRecallTimeoutFromEnv() time.Duration {
+	return pyenv.DurationFromSeconds(envFloat("HIVE_PAST_RECALL_TIMEOUT", 3))
+}
 
 var (
 	pastRecallStampRe  = regexp.MustCompile(`\[\d{4}-\d{2}-\d{2} \d{2}:\d{2}[^\]\n]*\]\s*`)

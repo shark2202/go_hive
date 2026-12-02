@@ -1,6 +1,7 @@
 package agentloop
 
 import (
+	"math"
 	"os"
 	"strings"
 	"testing"
@@ -58,6 +59,16 @@ func TestPastConversationsRecallTimeoutDefaultAndOverride(t *testing.T) {
 		{name: "zero", set: true, value: "0", want: 0},
 		{name: "negative", set: true, value: "-1", want: -time.Second},
 		{name: "tiny exponent", set: true, value: "1e-3", want: time.Millisecond},
+		// Python's float() accepts signed nan and the infinities; wait_for
+		// times out immediately for nan/-inf and waits forever for +inf.
+		{name: "nan", set: true, value: "nan", want: 0},
+		{name: "signed nan", set: true, value: "+nan", want: 0},
+		{name: "positive infinity", set: true, value: "inf", want: time.Duration(math.MaxInt64)},
+		{name: "negative infinity", set: true, value: "-inf", want: 0},
+		{name: "infinity word", set: true, value: "infinity", want: time.Duration(math.MaxInt64)},
+		// Python's float() rejects hexadecimal spellings at import, which is
+		// the registered fail-fast difference; Go keeps the 3s fallback.
+		{name: "hexadecimal fallback", set: true, value: "0x10", want: 3 * time.Second},
 		{name: "malformed fallback", set: true, value: "abc", want: 3 * time.Second},
 	}
 	for _, testCase := range cases {

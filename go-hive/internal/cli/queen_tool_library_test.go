@@ -14,6 +14,7 @@ import (
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 	hiveserver "github.com/shark2202/go_hive/go-hive/internal/server"
 	"github.com/shark2202/go_hive/go-hive/internal/skills"
+	"github.com/shark2202/go_hive/go-hive/internal/tools"
 )
 
 type fakeToolRegistryCatalog struct {
@@ -191,15 +192,133 @@ func TestQueenToolLibraryLifecycleHasSixteenEntries(t *testing.T) {
 }
 
 // Parity: framework/server/routes_queen_tools.py::_catalog_from_live_session
-func TestQueenToolLibraryPrefersLiveRegistryCatalog(t *testing.T) {
+func TestQueenToolLibraryMergesLiveRegistryExtras(t *testing.T) {
 	library := newTestLibrary(t)
-	live := map[string][]map[string]any{"live-tools": {{"name": "live_tool"}}}
-	session := &hiveserver.Session{}
-	session.QueenToolRegistry = fakeToolRegistryCatalog{catalog: live}
-	catalog := library.Catalog("queen_growth", session)
-	if _, ok := catalog["live-tools"]; !ok {
-		t.Fatalf("live catalog not preferred: %#v", catalog)
+	live := map[string][]map[string]any{
+		"browser": {
+			{"name": "browser_setup", "description": "setup", "input_schema": map[string]any{"type": "object", "properties": map[string]any{}, "required": []any{}}},
+			{"name": "browser_navigate", "description": "legacy navigate", "input_schema": map[string]any{}},
+		},
+		"hive_tools": {
+			{"name": "read_file", "description": "duplicate", "input_schema": map[string]any{}},
+			{"name": "excel_read", "description": "excel", "input_schema": map[string]any{}},
+			{"name": "attach_file", "description": "duplicate", "input_schema": map[string]any{}},
+		},
+		"memory-tools": {
+			{"name": "search_messages", "description": "recall", "input_schema": map[string]any{"type": "object", "properties": map[string]any{}}},
+		},
 	}
+	session := &hiveserver.Session{QueenToolRegistry: fakeToolRegistryCatalog{catalog: live}}
+	catalog := library.Catalog("queen_growth", session)
+
+	groups := make([]string, 0, len(catalog))
+	for group := range catalog {
+		groups = append(groups, group)
+	}
+	sort.Strings(groups)
+	wantGroups := []string{"browser", "chart-tools", "files-tools", "hive_tools", "memory-tools", "terminal-tools"}
+	if !equalStrings(groups, wantGroups) {
+		t.Fatalf("groups = %v, want %v", groups, wantGroups)
+	}
+
+	// The four boot groups keep their projection membership: the live
+	// registry's duplicate read_file/edit_file and excel_* rows stay out.
+	wantHive := []string{
+		"attach_file", "csv_append", "csv_info", "csv_read", "csv_sql", "csv_write",
+		"get_account_info", "get_current_time", "image_generate", "pdf_read", "web_scrape",
+	}
+	if got := catalogEntryNames(catalog["hive_tools"]); !equalStrings(got, wantHive) {
+		t.Fatalf("hive_tools = %v, want %v", got, wantHive)
+	}
+	if got := catalogEntryNames(catalog["browser"]); !equalStrings(got, []string{"browser_setup"}) {
+		t.Fatalf("browser = %v, want only browser_setup", got)
+	}
+	if got := catalogEntryNames(catalog["memory-tools"]); !equalStrings(got, []string{"search_messages"}) {
+		t.Fatalf("memory-tools = %v", got)
+	}
+
+	entry := findCatalogEntry(catalog["browser"], "browser_setup")
+	schema, _ := entry["input_schema"].(map[string]any)
+	if schema["type"] != "object" || schema["additionalProperties"] != false {
+		t.Fatalf("browser_setup schema = %#v", schema)
+	}
+	if _, present := schema["required"]; present {
+		t.Fatalf("browser_setup schema must omit empty required: %#v", schema)
+	}
+	if properties, _ := schema["properties"].(map[string]any); len(properties) != 0 {
+		t.Fatalf("browser_setup properties = %#v, want none", properties)
+	}
+
+	// Boot schema projection survives a live session: session_cwd is still
+	// present, and Python's omitted required key is not reintroduced.
+	exec := findCatalogEntry(catalog["terminal-tools"], "terminal_exec")
+	execSchema, _ := exec["input_schema"].(map[string]any)
+	execProps, _ := execSchema["properties"].(map[string]any)
+	if _, present := execProps["session_cwd"]; !present {
+		t.Fatalf("terminal_exec lost session_cwd under a live session: %#v", execProps)
+	}
+	account := findCatalogEntry(catalog["hive_tools"], "get_account_info")
+	accountSchema, _ := account["input_schema"].(map[string]any)
+	if _, present := accountSchema["required"]; present {
+		t.Fatalf("get_account_info schema must omit empty required: %#v", accountSchema)
+	}
+}
+
+// Parity: framework/server/routes_queen_tools.py::_render_mcp_servers
+func TestQueenToolLibraryServesContractDescriptions(t *testing.T) {
+	library := newTestLibrary(t)
+	entry := findCatalogEntry(library.Catalog("queen_growth", nil)["hive_tools"], "csv_read")
+	description, _ := entry["description"].(string)
+	want, ok := toolContractRawDescription("csv_read")
+	if !ok {
+		t.Fatal("csv_read missing from the contract manifest")
+	}
+	if description != want {
+		t.Fatalf("csv_read description = %q, want %q", description, want)
+	}
+}
+
+type fakeLivePhaseState struct {
+	current []tools.Tool
+}
+
+func (f fakeLivePhaseState) GetCurrentTools() []tools.Tool { return f.current }
+
+// Parity: framework/server/routes_queen_tools.py::_lifecycle_entries
+func TestQueenToolLibraryLifecycleUsesLivePhaseTools(t *testing.T) {
+	library := newTestLibrary(t)
+	session := &hiveserver.Session{PhaseState: fakeLivePhaseState{current: []tools.Tool{
+		{Name: "search_tools", Description: "search the tool registry"},
+		{Name: "terminal_exec", Description: "run a command"},
+		{Name: "attach_file", Description: "attach a file"},
+		{Name: "ask_user", Description: "ask the user"},
+	}}}
+	lifecycle := library.Lifecycle("queen_growth", session)
+	if len(lifecycle) != 1 || lifecycle[0]["name"] != "search_tools" {
+		t.Fatalf("lifecycle = %#v, want only search_tools", lifecycle)
+	}
+	if lifecycle[0]["description"] != "search the tool registry" || lifecycle[0]["editable"] != false {
+		t.Fatalf("lifecycle entry = %#v", lifecycle[0])
+	}
+}
+
+func findCatalogEntry(entries []map[string]any, name string) map[string]any {
+	for _, entry := range entries {
+		if entry["name"] == name {
+			return entry
+		}
+	}
+	return map[string]any{}
+}
+
+func catalogEntryNames(entries []map[string]any) []string {
+	names := make([]string, 0, len(entries))
+	for _, entry := range entries {
+		name, _ := entry["name"].(string)
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	return names
 }
 
 func equalStrings(left, right []string) bool {

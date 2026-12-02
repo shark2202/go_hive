@@ -1,18 +1,18 @@
 # Go hive vs Python hive — API 行为对比报告
 
-- 生成时间：2026-12-02T19:13:17+08:00
-- 仓库：`/Users/mac/hive`（lane/read-gaps 快照，已合并）
-- 分支 / 提交：`lane/read-gaps` / `9fefcd7cd`（main `d46930e6c`）
-- Python hive：`hive 1.0.15`，端口 `53461`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-92673/python-home`
-- Go hive：`hive 1.0.27-go.1`，端口 `53462`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-92673/go-home`
+- 生成时间：2026-12-02T20:29:28+08:00
+- 仓库：`/Users/mac/hive`（tool-surface lane 快照，已合并）
+- 分支 / 提交：`main` / `09b83602e`
+- Python hive：`hive 1.0.15`，端口 `55218`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-53578/python-home`
+- Go hive：`hive 1.0.27-go.1`，端口 `55219`，HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-parity-53578/go-home`
 - LLM：provider=`openai` model=`deepseek-flash-1017` api_base=`https://token.tokenbroad.com/v1` key_env=`BROADTOKEN_API_KEY`
-- 启动耗时：Python 2.56s / Go 0.77s
-- 阶段耗时：静态端点 0.19s → 创建会话 0.93s → 扩展读取 0.63s → 对话流程 30.01s → 会话端点 0.01s
+- 启动耗时：Python 2.31s / Go 1.03s
+- 阶段耗时：静态端点 0.15s → 创建会话 0.65s → 扩展读取 0.77s → 对话流程 30.02s → 会话端点 0.02s
 - 进程存活：Python 正常 / Go 正常
 
-**端点对比：90/90 PASS，0 FAIL。**
-**扩展读取：另有 2 条真实读取缺口已登记（不计入 PASS，明细见下）。**
-**扩展读取：4 条原登记缺口本次实测已一致（保持同一探针，不计入 PASS，明细见下）。**
+**端点对比：119/119 PASS，0 FAIL。**
+**扩展读取：另有 1 条真实读取缺口已登记（不计入 PASS，明细见下）。**
+**扩展读取：5 条原登记缺口本次实测已一致（保持同一探针，不计入 PASS，明细见下）。**
 **流程对比：PASS**（5/5 项通过）
 
 > 对比规则：状态码必须相同；JSON 键集合与类型（递归，数组取前 3 个元素）必须相同；
@@ -21,8 +21,8 @@
 
 ## 结论
 
-- 端点契约 90/90 全部通过：状态码相同，JSON 键集合与类型一致，端点级语义检查全部成立。
-- 另有 4 条原登记读取缺口本次实测一致（同一探针保持校验）。
+- 端点契约 119/119 全部通过：状态码相同，JSON 键集合与类型一致，端点级语义检查全部成立。
+- 另有 5 条原登记读取缺口本次实测一致（同一探针保持校验）。
 
 ## 汇总
 
@@ -33,9 +33,9 @@
 | 3 | `/api/credentials` | GET | 200/200 | **PASS** | 0 |
 | 4 | `/api/credentials/specs` | GET | 200/200 | **PASS** | 0 |
 | 5 | `/api/queen/profiles` | GET | 200/200 | **PASS** | 0 |
-| 6 | `/api/models` | GET | 404/404 | **PASS** | 0 |
+| 6 | `/api/models` | GET | 200/200 | **PASS** | 0 |
 | 7 | `/api/models/overview` | GET | 200/200 | **PASS** | 0 |
-| 8 | `/api/org-chart` | GET | 404/404 | **PASS** | 0 |
+| 8 | `/api/org-chart` | GET | 200/200 | **PASS** | 0 |
 | 9 | `/api/skills` | GET | 200/200 | **PASS** | 0 |
 | 10 | `/api/mcp/servers` | GET | 200/200 | **PASS** | 0 |
 | 11 | `/api/sessions` | POST | 201/201 | **PASS** | 0 |
@@ -78,62 +78,92 @@
 | 48 | `/api/colonies/{colony}/active-session` | GET | 200/200 | **PASS** | 0 |
 | 49 | `/api/colonies/{colony}/data/tables` | GET | 200/200 | **PASS** | 0 |
 | 50 | `/api/colonies/{colony}/data/changes?since=0` | GET | 200/200 | **PASS** | 0 |
-| 51 | `/api/memories/history` | GET | 400/400 | **PASS** | 0 |
-| 52 | `/api/colonies/{colony}/worker_profiles` | GET | 404/404 | **PASS** | 0 |
-| 53 | `/api/colony/{colony}/notifications` | GET | 404/404 | **PASS** | 0 |
-| 54 | `/api/colony/{colony}/tools` | GET | 404/404 | **PASS** | 0 |
-| 55 | `/api/queen-mail/queens` | GET | 401/401 | **PASS** | 0 |
-| 56 | `/api/memories/file?path=probe-missing.md` | GET | 404/404 | **PASS** | 0 |
-| 57 | `/api/models/endpoints/probe-missing/models` | GET | 404/404 | **PASS** | 0 |
-| 58 | `/api/config/profile/avatar` | GET | 404/404 | **PASS** | 0 |
-| 59 | `/api/queen/{queen}/avatar` | GET | 404/404 | **PASS** | 0 |
-| 60 | `/api/credentials/nope_probe` | GET | 404/404 | **PASS** | 0 |
-| 61 | `/api/skills/does-not-exist-probe` | GET | 404/404 | **PASS** | 0 |
-| 62 | `/api/sessions/session_20990101_000000_deadbeef` | GET | 404/404 | **PASS** | 0 |
-| 63 | `/api/sessions/session_20990101_000000_deadbeef/tasks` | GET | 404/404 | **PASS** | 0 |
-| 64 | `/api/sessions/{session}/attachment/nope.txt` | GET | 404/404 | **PASS** | 0 |
-| 65 | `/api/sessions/{session}/workers/probe-missing` | GET | 404/404 | **PASS** | 0 |
-| 66 | `/api/sessions/{session}/workers/probe-missing/conversation` | GET | 404/404 | **PASS** | 0 |
-| 67 | `/api/queen/{queen}/skills/nope-skill/body` | GET | 404/404 | **PASS** | 0 |
-| 68 | `/api/colonies/{colony}/data/tables/probe_missing/rows` | GET | 404/404 | **PASS** | 0 |
-| 69 | `/api/colonies/import/status/probe-missing` | GET | 400/400 | **PASS** | 0 |
-| 70 | `/api/global/crm/status` | GET | 501/501 | **PASS** | 0 |
-| 71 | `/api/global/data/tables` | GET | 401/401 | **PASS** | 0 |
-| 72 | `/api/global/data/changes` | GET | 401/401 | **PASS** | 0 |
-| 73 | `/api/global/data/foreign-keys` | GET | 401/401 | **PASS** | 0 |
-| 74 | `/api/global/data/tables/probe_missing/rows` | GET | 401/401 | **PASS** | 0 |
-| 75 | `/api/crm/grid/schema` | GET | 401/401 | **PASS** | 0 |
-| 76 | `/api/crm/grid/account/probe-missing` | GET | 401/401 | **PASS** | 0 |
-| 77 | `/api/skills/administrative-behavior-skill` | GET | 200/200 | **PASS** | 0 |
-| 78 | `/api/queen/{queen}/skills/administrative-behavior-skill/body` | GET | 200/200 | **PASS** | 0 |
-| 79 | `/api/sessions/live` | GET | 200/200 | **PASS** | 0 |
-| 80 | `/api/sessions/{session}/workers/stream` | GET | 200/200 | **PASS** | 0 |
-| 81 | `/api/health` | HEAD | 200/200 | **PASS** | 0 |
-| 82 | `/api/queen/profiles` | HEAD | 200/200 | **PASS** | 0 |
-| 83 | `/api/sessions` | HEAD | 200/200 | **PASS** | 0 |
-| 84 | `/api/sessions` | GET | 200/200 | **PASS** | 0 |
-| 85 | `/api/sessions/{id}` | GET | 200/200 | **PASS** | 0 |
-| 86 | `/api/sessions/{id}/events` | GET | 200/200 | **PASS** | 0 |
-| 87 | `/api/sessions/{id}/events/history` | GET | 200/200 | **PASS** | 0 |
-| 88 | `/api/sessions/{id}/snapshot` | GET | 200/200 | **PASS** | 0 |
-| 89 | `/api/sessions/{id}/stats` | GET | 200/200 | **PASS** | 0 |
-| 90 | `/api/sessions/{id}/tasks` | GET | 404/404 | **PASS** | 0 |
+| 51 | `/api/runtime-logs` | GET | 200/200 | **PASS** | 0 |
+| 52 | `/api/runtime-logs?after=0&boot=probe-boot` | GET | 200/200 | **PASS** | 0 |
+| 53 | `/api/runtime-logs?after=notanint` | GET | 200/200 | **PASS** | 0 |
+| 54 | `/api/sessions/{session}/events/history?limit=5` | GET | 200/200 | **PASS** | 0 |
+| 55 | `/api/sessions/{session}/events/history?limit=0` | GET | 200/200 | **PASS** | 0 |
+| 56 | `/api/sessions/{session}/events/history?limit=99999` | GET | 200/200 | **PASS** | 0 |
+| 57 | `/api/sessions/{session}/events/history?limit=notanint` | GET | 200/200 | **PASS** | 0 |
+| 58 | `/api/sessions/{session}/events/history?limit=5&before_offset=0` | GET | 200/200 | **PASS** | 0 |
+| 59 | `/api/sessions/{session}/events/history?before_offset=0&before_index=1` | GET | 200/200 | **PASS** | 0 |
+| 60 | `/api/memories/history?path=probe-missing.md` | GET | 200/200 | **PASS** | 0 |
+| 61 | `/api/memories/history?path=sub/probe-missing.md` | GET | 200/200 | **PASS** | 0 |
+| 62 | `/api/colonies/{colony}/data/changes?since=1` | GET | 200/200 | **PASS** | 0 |
+| 63 | `/api/colonies/{colony}/data/changes?since=notanint` | GET | 400/400 | **PASS** | 0 |
+| 64 | `/api/sessions/{session}/workers?limit=1` | GET | 200/200 | **PASS** | 0 |
+| 65 | `/api/sessions/{session}/workers?offset=999` | GET | 200/200 | **PASS** | 0 |
+| 66 | `/api/skills/scopes?queen_id={queen}` | GET | 200/200 | **PASS** | 0 |
+| 67 | `/api/memories/history` | GET | 400/400 | **PASS** | 0 |
+| 68 | `/api/colonies/{colony}/worker_profiles` | GET | 404/404 | **PASS** | 0 |
+| 69 | `/api/colony/{colony}/notifications` | GET | 404/404 | **PASS** | 0 |
+| 70 | `/api/colony/{colony}/tools` | GET | 404/404 | **PASS** | 0 |
+| 71 | `/api/queen-mail/queens` | GET | 401/401 | **PASS** | 0 |
+| 72 | `/api/memories/file?path=probe-missing.md` | GET | 404/404 | **PASS** | 0 |
+| 73 | `/api/models/endpoints/probe-missing/models` | GET | 404/404 | **PASS** | 0 |
+| 74 | `/api/config/profile/avatar` | GET | 404/404 | **PASS** | 0 |
+| 75 | `/api/queen/{queen}/avatar` | GET | 404/404 | **PASS** | 0 |
+| 76 | `/api/credentials/nope_probe` | GET | 404/404 | **PASS** | 0 |
+| 77 | `/api/skills/does-not-exist-probe` | GET | 404/404 | **PASS** | 0 |
+| 78 | `/api/sessions/session_20990101_000000_deadbeef` | GET | 404/404 | **PASS** | 0 |
+| 79 | `/api/sessions/session_20990101_000000_deadbeef/tasks` | GET | 404/404 | **PASS** | 0 |
+| 80 | `/api/sessions/{session}/attachment/nope.txt` | GET | 404/404 | **PASS** | 0 |
+| 81 | `/api/sessions/{session}/workers/probe-missing` | GET | 404/404 | **PASS** | 0 |
+| 82 | `/api/sessions/{session}/workers/probe-missing/conversation` | GET | 404/404 | **PASS** | 0 |
+| 83 | `/api/queen/{queen}/skills/nope-skill/body` | GET | 404/404 | **PASS** | 0 |
+| 84 | `/api/colonies/{colony}/data/tables/probe_missing/rows` | GET | 404/404 | **PASS** | 0 |
+| 85 | `/api/colonies/import/status/probe-missing` | GET | 400/400 | **PASS** | 0 |
+| 86 | `/api/global/crm/status` | GET | 501/501 | **PASS** | 0 |
+| 87 | `/api/global/data/tables` | GET | 401/401 | **PASS** | 0 |
+| 88 | `/api/global/data/changes` | GET | 401/401 | **PASS** | 0 |
+| 89 | `/api/global/data/foreign-keys` | GET | 401/401 | **PASS** | 0 |
+| 90 | `/api/global/data/tables/probe_missing/rows` | GET | 401/401 | **PASS** | 0 |
+| 91 | `/api/crm/grid/schema` | GET | 401/401 | **PASS** | 0 |
+| 92 | `/api/crm/grid/account/probe-missing` | GET | 401/401 | **PASS** | 0 |
+| 93 | `/api/memories/file?path=../../etc/passwd` | GET | 400/400 | **PASS** | 0 |
+| 94 | `/api/memories/file?path=sub/probe-missing.md` | GET | 404/404 | **PASS** | 0 |
+| 95 | `/api/claude-code-queens/{queen}/conversations/probe-missing` | GET | 404/404 | **PASS** | 0 |
+| 96 | `/api/skills/administrative-behavior-skill` | GET | 200/200 | **PASS** | 0 |
+| 97 | `/api/queen/{queen}/skills/administrative-behavior-skill/body` | GET | 200/200 | **PASS** | 0 |
+| 98 | `/api/sessions/live` | GET | 200/200 | **PASS** | 0 |
+| 99 | `/api/sessions/{session}/workers/stream` | GET | 200/200 | **PASS** | 0 |
+| 100 | `/api/events/global` | GET | 200/200 | **PASS** | 0 |
+| 101 | `/api/browser/status/stream` | GET | 200/200 | **PASS** | 0 |
+| 102 | `/api/health` | HEAD | 200/200 | **PASS** | 0 |
+| 103 | `/api/queen/profiles` | HEAD | 200/200 | **PASS** | 0 |
+| 104 | `/api/sessions` | HEAD | 200/200 | **PASS** | 0 |
+| 105 | `/api/skills` | HEAD | 200/200 | **PASS** | 0 |
+| 106 | `/api/config/llm` | HEAD | 200/200 | **PASS** | 0 |
+| 107 | `/api/models/overview` | HEAD | 200/200 | **PASS** | 0 |
+| 108 | `/api/credentials` | HEAD | 200/200 | **PASS** | 0 |
+| 109 | `/api/mcp/servers` | HEAD | 200/200 | **PASS** | 0 |
+| 110 | `/api/startup-status` | HEAD | 200/200 | **PASS** | 0 |
+| 111 | `/api/queen/queen_growth/profile` | HEAD | 200/200 | **PASS** | 0 |
+| 112 | `/api/browser/tabs` | HEAD | 200/200 | **PASS** | 0 |
+| 113 | `/api/sessions` | GET | 200/200 | **PASS** | 0 |
+| 114 | `/api/sessions/{id}` | GET | 200/200 | **PASS** | 0 |
+| 115 | `/api/sessions/{id}/events` | GET | 200/200 | **PASS** | 0 |
+| 116 | `/api/sessions/{id}/events/history` | GET | 200/200 | **PASS** | 0 |
+| 117 | `/api/sessions/{id}/snapshot` | GET | 200/200 | **PASS** | 0 |
+| 118 | `/api/sessions/{id}/stats` | GET | 200/200 | **PASS** | 0 |
+| 119 | `/api/sessions/{id}/tasks` | GET | 404/404 | **PASS** | 0 |
 
 ## 扩展读取覆盖（P3-BEHAV）
 
 上一节只统计两侧一致（PASS）的探针；本节列出**实测但不一致**的读取路由、**本次实测已一致**的原登记缺口，以及**当前 home 无法诚实构造输入**的路由，三者都不计入 PASS。
 
-- 契约 GET 路由：80/91 条已有通过探针（按 path shape 去重；HEAD 视作同一路由）
-- 已登记读取缺口：2 条（下表的差异均为实测，不是推测）
-- 本次实测已一致：4 条（同一探针，仍不计入 PASS）
-- 未纳入：2 条（需要参数/桌面态，未伪造输入）
+本轮扩容新增：运行日志（含 boot/after 游标分支）、事件历史分页与游标分支、记忆历史/记忆文件路径边界、Colony 增量变更与非法游标、会话 Worker 列表分页、技能作用域 queen 过滤、Claude Code 缺失会话，以及 `/api/events/global`、`/api/browser/status/stream` 两条 SSE 握手；另对 11 条核心读取路由抽样验证 HTTP HEAD。
+
+- 契约 GET 路由：84/91 条已有通过探针（按 path shape 去重；HEAD 视作同一路由）
+- 已登记读取缺口：1 条（下表的差异均为实测，不是推测）
+- 本次实测已一致：5 条（同一探针，仍不计入 PASS）
+- 未纳入：0 条（需要参数/桌面态，未伪造输入）
 
 ### 已登记读取缺口
 
 | 端点 | 方法 | 状态码 (Py/Go) | 实测差异 | 原因 |
 |------|------|----------------|----------|------|
-| `/api/queen/{queen}/tools` | GET | 200/200 | 形状差异 39 处：仅 Python 有 19 个字段（mcp_servers[].tools[].input_schema.additionalProperties (bool), mcp_servers[].tools[].input_schema.properties.context.default (number), mcp_servers[].tools[].input_schema.properties.file_glob.default (string)）；仅 Go 有 20 个字段（mcp_servers[].tools[].input_schema.properties.level (object), mcp_servers[].tools[].input_schema.properties.level.anyOf (array), mcp_servers[].tools[].input_schema.properties.level.anyOf[].type (string)） | Go 的 MCP 工具目录比 Python 宽（browser tools 22 vs 1、hive_tools 18 vs 11），且 input_schema 参数用 anyOf/default 包装；逐字段对齐属于工具镜像改造，不是路由层单点修复 |
-| `/api/sessions/{session}/colony/tools` | GET | 200/200 | Python 53 / Go 0 条 | Go 会话工具注册表有 163 个工具（含需凭据的集成），Python 的 queen 运行时只加载 53 个本地/免凭据工具，且两边 MCP 目录不同（28 vs 54）；对齐需要移植工具目录与凭据门控 |
+| `/api/sessions/{session}/colony/tools` | GET | 200/200 | Python 53 / Go 52 条 | Go 会话无 colony 运行时，路由改读会话目录的 queen 运行时投影（凭据门控 + 参考 MCP 目录成员裁剪）；参考面 53 条中仅剩 csv_sql 未移植（DuckDB 依赖，upstream 仅目录展示），本构建实测返回 52 条可执行工具 |
 
 > 这些是读路由的真实行为缺口：Go 侧缺少字段/数据或状态码不同。在修复前它们保持登记状态，不用“两边都 404”或空数组把差异藏进 PASS。
 
@@ -141,6 +171,7 @@
 
 | 端点 | 方法 | 状态码 (Py/Go) | 实测结果 | 校验含义 |
 |------|------|----------------|----------|----------|
+| `/api/queen/{queen}/tools` | GET | 200/200 | 形状差异 0 处 | Go 的 MCP 工具目录比 Python 宽（browser tools 22 vs 1、hive_tools 18 vs 11），且 input_schema 参数用 anyOf/default 包装；逐字段对齐属于工具镜像改造，不是路由层单点修复 |
 | `/api/browser/status` | GET | 200/200 | 形状差异 0 处 | Python 在 bridge 可达时总是带 extension_version/last_pong_age_ms（无连接时为 null）；Go 必须保持同形 |
 | `/api/health/resources` | GET | 200/200 | 形状差异 0 处 | Python 采样器启动时只 prime 不 record，首个 tick 前返回未采样快照；Go 必须同样在首个 tick 前返回 available=false/verdict=unknown |
 | `/api/sessions/{session}/workers/probe-missing/reap-timeline` | GET | 404/404 | 状态码 Python 404 / Go 404 | Python 的独立 queen 会话总有统一 ColonyRuntime，缺失 worker 为 404；只有 colony 绑定会话运行时缺失才是 503 |
@@ -148,24 +179,13 @@
 
 > 这些探针仍每次运行都比对；一旦再次不一致，会自动回到上面的“已登记读取缺口”。
 
-### 未纳入的读取路由
-
-| 端点 | 方法 | 观测状态 | 原因 |
-|------|------|----------|------|
-| `/api/events/global` | GET | Python 200 / Go 200 | 需要 query 参数（契约未定义具体 fixture 值）；两侧在空 home 上同为 404，不伪造参数 |
-| `/api/browser/status/stream` | GET | Python 200 / Go 200 | 浏览器桥未连接时两侧同为 404；桌面态事件流不在本 harness 的 headless 启动条件内 |
-
 ### 契约中仍无通过探针的 GET 路由
 
 - `/api/browser/status` — Python 在 bridge 可达时总是带 extension_version/last_pong_age_ms（无连接时为 null）；Go 必须保持同形
-- `/api/browser/status/stream` — 浏览器桥未连接时两侧同为 404；桌面态事件流不在本 harness 的 headless 启动条件内
-- `/api/claude-code-queens/{}/conversations/{}` — 未配置探针（需补探针或登记原因）
-- `/api/events/global` — 需要 query 参数（契约未定义具体 fixture 值）；两侧在空 home 上同为 404，不伪造参数
 - `/api/health/resources` — Python 采样器启动时只 prime 不 record，首个 tick 前返回未采样快照；Go 必须同样在首个 tick 前返回 available=false/verdict=unknown
 - `/api/queen/{}/tools` — Go 的 MCP 工具目录比 Python 宽（browser tools 22 vs 1、hive_tools 18 vs 11），且 input_schema 参数用 anyOf/default 包装；逐字段对齐属于工具镜像改造，不是路由层单点修复
-- `/api/runtime-logs` — 未配置探针（需补探针或登记原因）
 - `/api/sessions/{}/colony/skills` — Python 的独立 queen 会话从统一 ColonyRuntime 的 SkillsManager 读取；Go 由 SessionSkills fallback 复现同一目录（含 queen 角色默认 preset 过滤）
-- `/api/sessions/{}/colony/tools` — Go 会话工具注册表有 163 个工具（含需凭据的集成），Python 的 queen 运行时只加载 53 个本地/免凭据工具，且两边 MCP 目录不同（28 vs 54）；对齐需要移植工具目录与凭据门控
+- `/api/sessions/{}/colony/tools` — Go 会话无 colony 运行时，路由改读会话目录的 queen 运行时投影（凭据门控 + 参考 MCP 目录成员裁剪）；参考面 53 条中仅剩 csv_sql 未移植（DuckDB 依赖，upstream 仅目录展示），本构建实测返回 52 条可执行工具
 - `/api/sessions/{}/workers/{}/reap-timeline` — Python 的独立 queen 会话总有统一 ColonyRuntime，缺失 worker 为 404；只有 colony 绑定会话运行时缺失才是 503
 - `<spa>` — 未配置探针（需补探针或登记原因）
 
@@ -203,9 +223,9 @@
 
 ### 6. GET `/api/models` — PASS
 
-- 状态码：Python `404` / Go `404`
-- 备注：两边都没有 /api/models，真实端点名为 /api/models/overview
-- ✓ 两边都未实现 /api/models — python=404 go=404
+- 状态码：Python `200` / Go `200`
+- 备注：两边都没有 /api/models 的 JSON 实现；未注册路径由 SPA fallback 返回 index.html 200，真实端点名为 /api/models/overview
+- ✓ 两边对 /api/models 的状态一致 — python=200 go=200
 
 ### 7. GET `/api/models/overview` — PASS
 
@@ -214,8 +234,9 @@
 
 ### 8. GET `/api/org-chart` — PASS
 
-- 状态码：Python `404` / Go `404`
-- ✓ 两边都未实现 /api/org-chart — python=404 go=404
+- 状态码：Python `200` / Go `200`
+- 备注：未注册路径由 SPA fallback 返回 index.html 200
+- ✓ 两边对 /api/org-chart 的状态一致 — python=200 go=200
 
 ### 9. GET `/api/skills` — PASS
 
@@ -232,7 +253,7 @@
 
 - 状态码：Python `201` / Go `201`
 - ✓ 两边都创建成功 (201) — python=201 go=201
-- ✓ 响应都带 session_id — python='session_20261202_191245_a25412c0' go='session_20261202_191246_02c4455d'
+- ✓ 响应都带 session_id — python='session_20261202_202857_129345a5' go='session_20261202_202857_044bfcb0'
 - ✓ queen 身份已绑定 (queen_id 非空) — python='queen_growth' go='queen_growth'
 - ✓ queen_id 相同 — python='queen_growth' go='queen_growth'
 - ✓ queen_phase 相同 — python='independent' go='independent'
@@ -481,7 +502,7 @@
 - ✓ actual_tools 非空 — python=21 go=21
 - ✓ 工具名称集合相同 — python=21 go=21
 - ✓ phase 相同 — python='independent' go='independent'
-- ✓ session_id 各自回显 — python='session_20261202_191245_a25412c0' go='session_20261202_191246_02c4455d'
+- ✓ session_id 各自回显 — python='session_20261202_202857_129345a5' go='session_20261202_202857_044bfcb0'
 
 ### 44. GET `/api/sessions/{session}/triggers` — PASS
 
@@ -527,245 +548,478 @@
 - ✓ tables 为空 — python=[] go=[]
 - ✓ truncated 相同 — python=False go=False
 
-### 51. GET `/api/memories/history` — PASS
+### 51. GET `/api/runtime-logs` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ boot 是非空字符串 — python=string go=string
+- ✓ entries 都是数组 — python=125 go=78
+
+### 52. GET `/api/runtime-logs?after=0&boot=probe-boot` — PASS
+
+- 状态码：Python `200` / Go `200`
+- 备注：boot 不匹配时两侧都把 after 重置为 0，再返回本次启动的日志
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ boot 是非空字符串 — python=string go=string
+- ✓ entries 都是数组 — python=125 go=78
+
+### 53. GET `/api/runtime-logs?after=notanint` — PASS
+
+- 状态码：Python `200` / Go `200`
+- 备注：非法 after 解析失败时回落为 0
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ boot 是非空字符串 — python=string go=string
+- ✓ entries 都是数组 — python=125 go=78
+
+### 54. GET `/api/sessions/{session}/events/history?limit=5` — PASS
+
+- 状态码：Python `200` / Go `200`
+- 备注：只断言分页 envelope；events[] 条数与字节偏移随各自事件流变化，不比较数值
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ limit 为 5 — python=5 go=5
+- ✓ events 都是数组 — python=array go=array
+- ✓ returned 都是数字 — python=5 go=5
+- ✓ start_offset / start_index 都是数字
+- ✓ has_more_older 相同 — python=False go=False
+- ✓ truncated 相同 — python=False go=False
+- ✓ 0 <= returned <= limit — python=5 go=5
+- ✓ total 都是数字 — python=5 go=5
+
+### 55. GET `/api/sessions/{session}/events/history?limit=0` — PASS
+
+- 状态码：Python `200` / Go `200`
+- 备注：limit=0 按默认值 500 处理
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ limit 为 500 — python=500 go=500
+- ✓ events 都是数组 — python=array go=array
+- ✓ returned 都是数字 — python=5 go=5
+- ✓ start_offset / start_index 都是数字
+- ✓ has_more_older 相同 — python=False go=False
+- ✓ truncated 相同 — python=False go=False
+- ✓ 0 <= returned <= limit — python=5 go=5
+- ✓ total 都是数字 — python=5 go=5
+
+### 56. GET `/api/sessions/{session}/events/history?limit=99999` — PASS
+
+- 状态码：Python `200` / Go `200`
+- 备注：limit 上限 10000
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ limit 为 10000 — python=10000 go=10000
+- ✓ events 都是数组 — python=array go=array
+- ✓ returned 都是数字 — python=5 go=5
+- ✓ start_offset / start_index 都是数字
+- ✓ has_more_older 相同 — python=False go=False
+- ✓ truncated 相同 — python=False go=False
+- ✓ 0 <= returned <= limit — python=5 go=5
+- ✓ total 都是数字 — python=5 go=5
+
+### 57. GET `/api/sessions/{session}/events/history?limit=notanint` — PASS
+
+- 状态码：Python `200` / Go `200`
+- 备注：非法 limit 回落到默认值 500
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ limit 为 500 — python=500 go=500
+- ✓ events 都是数组 — python=array go=array
+- ✓ returned 都是数字 — python=5 go=5
+- ✓ start_offset / start_index 都是数字
+- ✓ has_more_older 相同 — python=False go=False
+- ✓ truncated 相同 — python=False go=False
+- ✓ 0 <= returned <= limit — python=5 go=5
+- ✓ total 都是数字 — python=5 go=5
+
+### 58. GET `/api/sessions/{session}/events/history?limit=5&before_offset=0` — PASS
+
+- 状态码：Python `200` / Go `200`
+- 备注：before_offset=0 是文件起点，两侧都返回空页且 total=-1
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ limit 为 5 — python=5 go=5
+- ✓ events 都是数组 — python=array go=array
+- ✓ returned 都是数字 — python=0 go=0
+- ✓ start_offset / start_index 都是数字
+- ✓ has_more_older 相同 — python=False go=False
+- ✓ truncated 相同 — python=False go=False
+- ✓ 游标页 total 为 -1 — python=-1 go=-1
+- ✓ 游标页 returned 为 0 — python=0 go=0
+- ✓ 游标页 events 为空 — python=0 go=0
+
+### 59. GET `/api/sessions/{session}/events/history?before_offset=0&before_index=1` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ limit 为 500 — python=500 go=500
+- ✓ events 都是数组 — python=array go=array
+- ✓ returned 都是数字 — python=0 go=0
+- ✓ start_offset / start_index 都是数字
+- ✓ has_more_older 相同 — python=False go=False
+- ✓ truncated 相同 — python=False go=False
+- ✓ 游标页 total 为 -1 — python=-1 go=-1
+- ✓ 游标页 returned 为 0 — python=0 go=0
+- ✓ 游标页 events 为空 — python=0 go=0
+
+### 60. GET `/api/memories/history?path=probe-missing.md` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ path 回显正确 — python='probe-missing.md' go='probe-missing.md'
+- ✓ changes 为空 — python=0 go=0
+
+### 61. GET `/api/memories/history?path=sub/probe-missing.md` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ path 回显正确 — python='sub/probe-missing.md' go='sub/probe-missing.md'
+- ✓ changes 为空 — python=0 go=0
+
+### 62. GET `/api/colonies/{colony}/data/changes?since=1` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ covered 为空 — python=0 go=0
+- ✓ tables 为空 — python=[] go=[]
+- ✓ truncated 相同 — python=False go=False
+
+### 63. GET `/api/colonies/{colony}/data/changes?since=notanint` — PASS
+
+- 状态码：Python `400` / Go `400`
+- ✓ 状态码为 400 — python=400 go=400
+- ✓ error 相同 — python='invalid since' go='invalid since'
+
+### 64. GET `/api/sessions/{session}/workers?limit=1` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ workers 为空 — python=0 go=0
+
+### 65. GET `/api/sessions/{session}/workers?offset=999` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ workers 为空 — python=0 go=0
+
+### 66. GET `/api/skills/scopes?queen_id={queen}` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ queens 含请求的 queen — python=['queen_growth'] go=['queen_growth']
+- ✓ colonies 为空 — python=0 go=0
+
+### 67. GET `/api/memories/history` — PASS
 
 - 状态码：Python `400` / Go `400`
 - ✓ 状态码为 400 — python=400 go=400
 - ✓ error 相同 — python='Invalid path' go='Invalid path'
 
-### 52. GET `/api/colonies/{colony}/worker_profiles` — PASS
+### 68. GET `/api/colonies/{colony}/worker_profiles` — PASS
 
 - 状态码：Python `404` / Go `404`
 - ✓ 状态码为 404 — python=404 go=404
 - ✓ error 相同 — python="colony 'queen_growth' not found" go="colony 'queen_growth' not found"
 
-### 53. GET `/api/colony/{colony}/notifications` — PASS
+### 69. GET `/api/colony/{colony}/notifications` — PASS
 
 - 状态码：Python `404` / Go `404`
 - ✓ 状态码为 404 — python=404 go=404
 - ✓ error 相同 — python="Colony 'queen_growth' not found" go="Colony 'queen_growth' not found"
 
-### 54. GET `/api/colony/{colony}/tools` — PASS
+### 70. GET `/api/colony/{colony}/tools` — PASS
 
 - 状态码：Python `404` / Go `404`
 - ✓ 状态码为 404 — python=404 go=404
 - ✓ error 相同 — python="Colony 'queen_growth' not found" go="Colony 'queen_growth' not found"
 
-### 55. GET `/api/queen-mail/queens` — PASS
+### 71. GET `/api/queen-mail/queens` — PASS
 
 - 状态码：Python `401` / Go `401`
 - ✓ 状态码为 401 — python=401 go=401
 - ✓ error 相同 — python='unauthorized' go='unauthorized'
 
-### 56. GET `/api/memories/file?path=probe-missing.md` — PASS
+### 72. GET `/api/memories/file?path=probe-missing.md` — PASS
 
 - 状态码：Python `404` / Go `404`
 - ✓ 状态码为 404 — python=404 go=404
 - ✓ error 相同 — python='Memory not found' go='Memory not found'
 
-### 57. GET `/api/models/endpoints/probe-missing/models` — PASS
+### 73. GET `/api/models/endpoints/probe-missing/models` — PASS
 
 - 状态码：Python `404` / Go `404`
 - ✓ 状态码为 404 — python=404 go=404
 - ✓ error 相同 — python="There's no endpoint 'probe-missing'" go="There's no endpoint 'probe-missing'"
 
-### 58. GET `/api/config/profile/avatar` — PASS
+### 74. GET `/api/config/profile/avatar` — PASS
 
 - 状态码：Python `404` / Go `404`
 - ✓ 状态码为 404 — python=404 go=404
 - ✓ error 相同 — python='No avatar found' go='No avatar found'
 
-### 59. GET `/api/queen/{queen}/avatar` — PASS
+### 75. GET `/api/queen/{queen}/avatar` — PASS
 
 - 状态码：Python `404` / Go `404`
 - ✓ 状态码为 404 — python=404 go=404
 - ✓ error 相同 — python='No avatar found' go='No avatar found'
 
-### 60. GET `/api/credentials/nope_probe` — PASS
+### 76. GET `/api/credentials/nope_probe` — PASS
 
 - 状态码：Python `404` / Go `404`
 - ✓ 状态码为 404 — python=404 go=404
 - ✓ error 相同 — python="Credential 'nope_probe' not found" go="Credential 'nope_probe' not found"
 
-### 61. GET `/api/skills/does-not-exist-probe` — PASS
+### 77. GET `/api/skills/does-not-exist-probe` — PASS
 
 - 状态码：Python `404` / Go `404`
 - ✓ 状态码为 404 — python=404 go=404
 - ✓ error 相同 — python="skill 'does-not-exist-probe' not found" go="skill 'does-not-exist-probe' not found"
 
-### 62. GET `/api/sessions/session_20990101_000000_deadbeef` — PASS
+### 78. GET `/api/sessions/session_20990101_000000_deadbeef` — PASS
 
 - 状态码：Python `404` / Go `404`
 - ✓ 状态码为 404 — python=404 go=404
 - ✓ error 相同 — python="Session 'session_20990101_000000_deadbeef' not found" go="Session 'session_20990101_000000_deadbeef' not found"
 
-### 63. GET `/api/sessions/session_20990101_000000_deadbeef/tasks` — PASS
+### 79. GET `/api/sessions/session_20990101_000000_deadbeef/tasks` — PASS
 
 - 状态码：Python `404` / Go `404`
 - ✓ 状态码为 404 — python=404 go=404
 - ✓ error 相同 — python="Task list for session 'session_20990101_000000_deadbeef' not found" go="Task list for session 'session_20990101_000000_deadbeef' not found"
 - ✓ tasks 为空 — python=0 go=0
 
-### 64. GET `/api/sessions/{session}/attachment/nope.txt` — PASS
+### 80. GET `/api/sessions/{session}/attachment/nope.txt` — PASS
 
 - 状态码：Python `404` / Go `404`
 - 备注：两侧均为 404 且无 JSON 错误体
 - ✓ 状态码为 404 — python=404 go=404
 
-### 65. GET `/api/sessions/{session}/workers/probe-missing` — PASS
+### 81. GET `/api/sessions/{session}/workers/probe-missing` — PASS
 
 - 状态码：Python `404` / Go `404`
 - ✓ 状态码为 404 — python=404 go=404
 - ✓ error 相同 — python='unknown worker: probe-missing' go='unknown worker: probe-missing'
 
-### 66. GET `/api/sessions/{session}/workers/probe-missing/conversation` — PASS
+### 82. GET `/api/sessions/{session}/workers/probe-missing/conversation` — PASS
 
 - 状态码：Python `404` / Go `404`
 - ✓ 状态码为 404 — python=404 go=404
 - ✓ error 相同 — python='unknown worker: probe-missing' go='unknown worker: probe-missing'
 
-### 67. GET `/api/queen/{queen}/skills/nope-skill/body` — PASS
+### 83. GET `/api/queen/{queen}/skills/nope-skill/body` — PASS
 
 - 状态码：Python `404` / Go `404`
 - ✓ 状态码为 404 — python=404 go=404
 - ✓ error 相同 — python="skill 'nope-skill' not found" go="skill 'nope-skill' not found"
 
-### 68. GET `/api/colonies/{colony}/data/tables/probe_missing/rows` — PASS
+### 84. GET `/api/colonies/{colony}/data/tables/probe_missing/rows` — PASS
 
 - 状态码：Python `404` / Go `404`
 - ✓ 状态码为 404 — python=404 go=404
 - ✓ error 相同 — python='no tracker.db' go='no tracker.db'
 
-### 69. GET `/api/colonies/import/status/probe-missing` — PASS
+### 85. GET `/api/colonies/import/status/probe-missing` — PASS
 
 - 状态码：Python `400` / Go `400`
 - ✓ 状态码为 400 — python=400 go=400
 - ✓ error 相同 — python='invalid upload_id' go='invalid upload_id'
 
-### 70. GET `/api/global/crm/status` — PASS
+### 86. GET `/api/global/crm/status` — PASS
 
 - 状态码：Python `501` / Go `501`
 - ✓ 状态码为 501 — python=501 go=501
 - ✓ error 相同 — python='CRM is not available in this build' go='CRM is not available in this build'
 
-### 71. GET `/api/global/data/tables` — PASS
+### 87. GET `/api/global/data/tables` — PASS
 
 - 状态码：Python `401` / Go `401`
 - ✓ 状态码为 401 — python=401 go=401
 - ✓ error 相同 — python='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).' go='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).'
 
-### 72. GET `/api/global/data/changes` — PASS
+### 88. GET `/api/global/data/changes` — PASS
 
 - 状态码：Python `401` / Go `401`
 - ✓ 状态码为 401 — python=401 go=401
 - ✓ error 相同 — python='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).' go='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).'
 
-### 73. GET `/api/global/data/foreign-keys` — PASS
+### 89. GET `/api/global/data/foreign-keys` — PASS
 
 - 状态码：Python `401` / Go `401`
 - ✓ 状态码为 401 — python=401 go=401
 - ✓ error 相同 — python='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).' go='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).'
 
-### 74. GET `/api/global/data/tables/probe_missing/rows` — PASS
+### 90. GET `/api/global/data/tables/probe_missing/rows` — PASS
 
 - 状态码：Python `401` / Go `401`
 - ✓ 状态码为 401 — python=401 go=401
 - ✓ error 相同 — python='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).' go='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).'
 
-### 75. GET `/api/crm/grid/schema` — PASS
+### 91. GET `/api/crm/grid/schema` — PASS
 
 - 状态码：Python `401` / Go `401`
 - ✓ 状态码为 401 — python=401 go=401
 - ✓ error 相同 — python='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).' go='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).'
 
-### 76. GET `/api/crm/grid/account/probe-missing` — PASS
+### 92. GET `/api/crm/grid/account/probe-missing` — PASS
 
 - 状态码：Python `401` / Go `401`
 - ✓ 状态码为 401 — python=401 go=401
 - ✓ error 相同 — python='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).' go='Sign in to use the shared global DB — no cloud session (HIVE_CLOUD_JWT / HIVE_CLOUD_BASE unset).'
 
-### 77. GET `/api/skills/administrative-behavior-skill` — PASS
+### 93. GET `/api/memories/file?path=../../etc/passwd` — PASS
+
+- 状态码：Python `400` / Go `400`
+- ✓ 状态码为 400 — python=400 go=400
+- ✓ error 相同 — python='Invalid path' go='Invalid path'
+
+### 94. GET `/api/memories/file?path=sub/probe-missing.md` — PASS
+
+- 状态码：Python `404` / Go `404`
+- ✓ 状态码为 404 — python=404 go=404
+- ✓ error 相同 — python='Memory not found' go='Memory not found'
+
+### 95. GET `/api/claude-code-queens/{queen}/conversations/probe-missing` — PASS
+
+- 状态码：Python `404` / Go `404`
+- ✓ 状态码为 404 — python=404 go=404
+- ✓ error 相同 — python="No conversation 'probe-missing' of 'queen_growth'" go="No conversation 'probe-missing' of 'queen_growth'"
+
+### 96. GET `/api/skills/administrative-behavior-skill` — PASS
 
 - 状态码：Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
 - ✓ name 回显正确 — python='administrative-behavior-skill' go='administrative-behavior-skill'
 - ✓ body 非空且长度相同 — python=2337 go=2337
 
-### 78. GET `/api/queen/{queen}/skills/administrative-behavior-skill/body` — PASS
+### 97. GET `/api/queen/{queen}/skills/administrative-behavior-skill/body` — PASS
 
 - 状态码：Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
 - ✓ body 非空且长度相同 — python=1793 go=1793
 - ✓ base_dir 指向该 skill — python='/Users/mac/.agents/skills/administrative-behavior-skill' go='/Users/mac/.agents/skills/administrative-behavior-skill'
 
-### 79. GET `/api/sessions/live` — PASS
+### 98. GET `/api/sessions/live` — PASS
 
 - 状态码：Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
 - ✓ Content-Type 都声明 text/event-stream — python='text/event-stream' go='text/event-stream'
 
-### 80. GET `/api/sessions/{session}/workers/stream` — PASS
+### 99. GET `/api/sessions/{session}/workers/stream` — PASS
 
 - 状态码：Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
 - ✓ Content-Type 都声明 text/event-stream — python='text/event-stream' go='text/event-stream'
 
-### 81. HEAD `/api/health` — PASS
+### 100. GET `/api/events/global` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ Content-Type 都声明 text/event-stream — python='text/event-stream' go='text/event-stream'
+
+### 101. GET `/api/browser/status/stream` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ Content-Type 都声明 text/event-stream — python='text/event-stream' go='text/event-stream'
+
+### 102. HEAD `/api/health` — PASS
 
 - 状态码：Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
 - ✓ HEAD 响应体为空 — python=0B go=0B
 
-### 82. HEAD `/api/queen/profiles` — PASS
+### 103. HEAD `/api/queen/profiles` — PASS
 
 - 状态码：Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
 - ✓ HEAD 响应体为空 — python=0B go=0B
 
-### 83. HEAD `/api/sessions` — PASS
+### 104. HEAD `/api/sessions` — PASS
 
 - 状态码：Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
 - ✓ HEAD 响应体为空 — python=0B go=0B
 
-### 84. GET `/api/sessions` — PASS
+### 105. HEAD `/api/skills` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ HEAD 响应体为空 — python=0B go=0B
+
+### 106. HEAD `/api/config/llm` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ HEAD 响应体为空 — python=0B go=0B
+
+### 107. HEAD `/api/models/overview` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ HEAD 响应体为空 — python=0B go=0B
+
+### 108. HEAD `/api/credentials` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ HEAD 响应体为空 — python=0B go=0B
+
+### 109. HEAD `/api/mcp/servers` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ HEAD 响应体为空 — python=0B go=0B
+
+### 110. HEAD `/api/startup-status` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ HEAD 响应体为空 — python=0B go=0B
+
+### 111. HEAD `/api/queen/queen_growth/profile` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ HEAD 响应体为空 — python=0B go=0B
+
+### 112. HEAD `/api/browser/tabs` — PASS
+
+- 状态码：Python `200` / Go `200`
+- ✓ 状态码为 200 — python=200 go=200
+- ✓ HEAD 响应体为空 — python=0B go=0B
+
+### 113. GET `/api/sessions` — PASS
 
 - 状态码：Python `200` / Go `200`
 - ✓ 两边列表都包含刚建的会话 — python=1 go=1
 
-### 85. GET `/api/sessions/{id}` — PASS
+### 114. GET `/api/sessions/{id}` — PASS
 
 - 状态码：Python `200` / Go `200`
-- ✓ session_id 回显正确 — python='session_20261202_191245_a25412c0' go='session_20261202_191246_02c4455d'
+- ✓ session_id 回显正确 — python='session_20261202_202857_129345a5' go='session_20261202_202857_044bfcb0'
 - ✓ queen_phase 相同 — python='independent' go='independent'
 - ✓ queen_id 相同 — python='queen_growth' go='queen_growth'
 
-### 86. GET `/api/sessions/{id}/events` — PASS
+### 115. GET `/api/sessions/{id}/events` — PASS
 
 - 状态码：Python `200` / Go `200`
 - ✓ 都返回 200 — python=200 go=200
 - ✓ Content-Type 都声明 text/event-stream — python='text/event-stream' go='text/event-stream'
 
-### 87. GET `/api/sessions/{id}/events/history` — PASS
+### 116. GET `/api/sessions/{id}/events/history` — PASS
 
 - 状态码：Python `200` / Go `200`
-- ✓ 历史事件非空（turn 之后） — python total=19 go total=26
+- ✓ 历史事件非空（turn 之后） — python total=19 go total=25
 - ✓ events 都是数组
 
-### 88. GET `/api/sessions/{id}/snapshot` — PASS
+### 117. GET `/api/sessions/{id}/snapshot` — PASS
 
 - 状态码：Python `200` / Go `200`
 - ✓ activity 相同 — python='awaiting_user' go='awaiting_user'
 - ✓ awaiting_input 相同 — python=True go=True
 
-### 89. GET `/api/sessions/{id}/stats` — PASS
+### 118. GET `/api/sessions/{id}/stats` — PASS
 
 - 状态码：Python `200` / Go `200`
 - 备注：已登记 Go 扩展事件（计数键不参与形状比较）：execution_completed, execution_started, node_loop_completed，登记表 go_hive/contracts/event-taxonomy/extensions.json
 - ✓ stats 都非空 — python keys=['active_workers', 'adaptive_tool_budget', 'colony_id', 'event_bus', 'running', 'total_workers'] go keys=['active_workers', 'adaptive_tool_budget', 'colony_id', 'event_bus', 'running', 'total_workers']
 - ✓ event_bus.events_by_type 的 Go 扩展事件均已登记 — 已登记并从形状对比中扣除=['execution_completed', 'execution_started', 'node_loop_completed']；未登记=[]
 
-### 90. GET `/api/sessions/{id}/tasks` — PASS
+### 119. GET `/api/sessions/{id}/tasks` — PASS
 
 - 状态码：Python `404` / Go `404`
 - 备注：状态码 Python 404 / Go 404（该会话尚无任务列表，两边同为 404，属预期一致）
@@ -801,11 +1055,11 @@
 
 **Python 事件 type 序列（去重保序）：** `session_snapshot → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → llm_turn_complete → client_input_committed → node_loop_iteration → context_usage_updated → client_input_requested → loop_state_changed → session_title_updated`
 
-**Go 事件 type 序列（去重保序）：** `session_snapshot → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → execution_started → node_loop_started → client_input_committed → node_loop_iteration → context_usage_updated → node_loop_completed → execution_completed → session_title_updated`
+**Go 事件 type 序列（去重保序）：** `session_snapshot → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → execution_started → node_loop_started → client_input_committed → node_loop_iteration → context_usage_updated → session_title_updated → node_loop_completed → execution_completed`
 
-- 帧数：Python 57 / Go 52
-- 完整事件 type 序列（按到达顺序，最多 80 帧）：Python `session_snapshot → client_input_received → llm_reasoning_delta → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_committed → node_loop_iteration → context_usage_updated → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → session_title_updated`
-- 完整事件 type 序列（按到达顺序，最多 80 帧）：Go `session_snapshot → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → execution_started → loop_state_changed → node_loop_started → client_input_committed → node_loop_iteration → context_usage_updated → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → node_loop_completed → client_input_requested → loop_state_changed → execution_completed → session_title_updated`
+- 帧数：Python 53 / Go 67
+- 完整事件 type 序列（按到达顺序，最多 80 帧）：Python `session_snapshot → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_committed → node_loop_iteration → context_usage_updated → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → session_title_updated`
+- 完整事件 type 序列（按到达顺序，最多 80 帧）：Go `session_snapshot → client_input_received → llm_reasoning_delta → client_reasoning → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → client_input_requested → loop_state_changed → execution_started → loop_state_changed → node_loop_started → client_input_committed → node_loop_iteration → context_usage_updated → session_title_updated → client_output_delta → client_output_delta → client_output_delta → llm_turn_complete → node_loop_completed → client_input_requested → loop_state_changed → execution_completed`
 - SSE `event:` 名称：Python `[]` / Go `[]`
 - 仅 Python 有的事件类型：`[]`
 - 仅 Go 有的事件类型：`['execution_completed', 'execution_started', 'node_loop_completed', 'node_loop_started']`
@@ -815,7 +1069,7 @@
 | 证据 | Python | Go |
 |------|--------|----|
 | `events.jsonl` 文件数 | 1 | 1 |
-| `events.jsonl` 总行数（前 50 个文件） | 19 | 26 |
+| `events.jsonl` 总行数（前 50 个文件） | 19 | 25 |
 | `queens/` 下的身份目录 | `['queen_growth']` | `['queen_growth']` |
 | 会话目录数 | 1 | 1 |
 
@@ -823,13 +1077,14 @@
 
 ## 最重要的 5 个差异
 
-1. 已登记读取差异 GET /api/queen/{queen}/tools — 形状差异 39 处：仅 Python 有 19 个字段（mcp_servers[].tools[].input_schema.additionalProperties (bool), mcp_servers[].tools[].input_schema.properties.context.default (number), mcp_servers[].tools[].input_schema.properties.file_glob.default (string)）；仅 Go 有 20 个字段（mcp_servers[].tools[].input_schema.properties.level (object), mcp_servers[].tools[].input_schema.properties.level.anyOf (array), mcp_servers[].tools[].input_schema.properties.level.anyOf[].type (string)）；Go 的 MCP 工具目录比 Python 宽（browser tools 22 vs 1、hive_tools 18 vs 11），且 input_schema 参数用 anyOf/default 包装；逐字段对齐属于工具镜像改造，不是路由层单点修复
-2. 已登记读取差异 GET /api/sessions/{session}/colony/tools — Python 53 / Go 0 条；Go 会话工具注册表有 163 个工具（含需凭据的集成），Python 的 queen 运行时只加载 53 个本地/免凭据工具，且两边 MCP 目录不同（28 vs 54）；对齐需要移植工具目录与凭据门控
+1. 已登记读取差异 GET /api/sessions/{session}/colony/tools — Python 53 / Go 52 条；Go 会话无 colony 运行时，路由改读会话目录的 queen 运行时投影（凭据门控 + 参考 MCP 目录成员裁剪）；参考面 53 条中仅剩 csv_sql 未移植（DuckDB 依赖，upstream 仅目录展示），本构建实测返回 52 条可执行工具
 
 ## 复现
 
 ```bash
+cd go_hive/go-hive && CGO_ENABLED=0 go build -trimpath -tags embed_ui -o dist/hive-embed ./cmd/hive
 uv run python go_hive/scripts/api_parity.py
 ```
 
 脚本每次自行挑选空闲端口、创建临时 HIVE_HOME、拉起两侧 serve，结束后清理（`--keep` 可保留）。
+Go 以 `-tags embed_ui` 构建时，Python 侧需存在已构建的 `core/frontend/dist`（或 wheel 内的 `framework/server/frontend`），否则未注册 `/api/*` 的 SPA fallback 探针会因两侧前端可用性不同而误报。

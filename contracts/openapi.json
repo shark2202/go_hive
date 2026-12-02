@@ -20551,7 +20551,7 @@
     },
     "/api/queen/{queen_id}/tools": {
       "delete": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens_tools.go:735.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens_tools.go:741.",
         "operationId": "deleteApiQueenByQueenIdTools",
         "parameters": [
           {
@@ -20577,10 +20577,10 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_queens_tools.go:735"
+        "x-source": "go_hive/go-hive/internal/server/routes_queens_tools.go:741"
       },
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens_tools.go:729.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens_tools.go:735.",
         "operationId": "getApiQueenByQueenIdTools",
         "parameters": [
           {
@@ -22141,10 +22141,10 @@
         "x-snapshot-endpoints": [
           "queen_tools"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_queens_tools.go:729"
+        "x-source": "go_hive/go-hive/internal/server/routes_queens_tools.go:735"
       },
       "patch": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens_tools.go:732.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_queens_tools.go:738.",
         "operationId": "patchApiQueenByQueenIdTools",
         "parameters": [
           {
@@ -22170,7 +22170,7 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routes_queens_tools.go:732"
+        "x-source": "go_hive/go-hive/internal/server/routes_queens_tools.go:738"
       }
     },
     "/api/runtime-logs": {
@@ -22992,7 +22992,7 @@
     },
     "/api/sessions/{session_id}/colony/skills": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_workers.go:673.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_workers.go:690.",
         "operationId": "getApiSessionsBySessionIdColonySkills",
         "parameters": [
           {
@@ -23020,12 +23020,12 @@
         "x-route-kind": "api",
         "x-skip-class": "runtime-state-gap",
         "x-skip-reason": "Same colony-runtime binding gap as /colony/tools: Python returns the bound colony's skills, Go returns an empty list.",
-        "x-source": "go_hive/go-hive/internal/server/routes_colony_workers.go:673"
+        "x-source": "go_hive/go-hive/internal/server/routes_colony_workers.go:690"
       }
     },
     "/api/sessions/{session_id}/colony/tools": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_workers.go:676.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_workers.go:693.",
         "operationId": "getApiSessionsBySessionIdColonyTools",
         "parameters": [
           {
@@ -23053,7 +23053,7 @@
         "x-route-kind": "api",
         "x-skip-class": "runtime-state-gap",
         "x-skip-reason": "Python's REST session binds an eager ColonyRuntime and answers the full tool catalog; the Go REST session has no colony runtime (same root cause as config_llm_put.sessions_swapped). Add the probe once the colony-binding lane lands.",
-        "x-source": "go_hive/go-hive/internal/server/routes_colony_workers.go:676"
+        "x-source": "go_hive/go-hive/internal/server/routes_colony_workers.go:693"
       }
     },
     "/api/sessions/{session_id}/compact-and-fork": {
@@ -25767,7 +25767,7 @@
     },
     "/api/sessions/{session_id}/workers": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_workers.go:664.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_workers.go:681.",
         "operationId": "getApiSessionsBySessionIdWorkers",
         "parameters": [
           {
@@ -25829,7 +25829,7 @@
           "session_workers",
           "session_workers_missing"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_colony_workers.go:664"
+        "x-source": "go_hive/go-hive/internal/server/routes_colony_workers.go:681"
       }
     },
     "/api/sessions/{session_id}/workers/stop-all": {
@@ -25898,7 +25898,7 @@
     },
     "/api/sessions/{session_id}/workers/{worker_id}": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_workers.go:667.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_workers.go:684.",
         "operationId": "getApiSessionsBySessionIdWorkersByWorkerId",
         "parameters": [
           {
@@ -25950,12 +25950,12 @@
         "x-snapshot-endpoints": [
           "session_worker_detail_missing"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_colony_workers.go:667"
+        "x-source": "go_hive/go-hive/internal/server/routes_colony_workers.go:684"
       }
     },
     "/api/sessions/{session_id}/workers/{worker_id}/conversation": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_workers.go:670.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routes_colony_workers.go:687.",
         "operationId": "getApiSessionsBySessionIdWorkersByWorkerIdConversation",
         "parameters": [
           {
@@ -26007,7 +26007,7 @@
         "x-snapshot-endpoints": [
           "session_worker_conversation_missing"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routes_colony_workers.go:670"
+        "x-source": "go_hive/go-hive/internal/server/routes_colony_workers.go:687"
       }
     },
     "/api/sessions/{session_id}/workers/{worker_id}/reap-timeline": {
@@ -29992,7 +29992,7 @@
     "sources": [
       {
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "4eccddb573d8cbf13142f10c677697cb14c5e509a2baebd5bce913a06e9869f1"
+        "sha256": "66eba035f0bfa6736ec2a5cdf1f4f0dfb3db89df7c732e39b2e2096813c2669d"
       },
       {
         "path": "go_hive/contracts/api-responses/index.json",

@@ -36,5 +36,9 @@ func newServeAppDeps(home hivehome.Home, deps hiveserver.AppDeps) hiveserver.App
 // while building.
 func NewQueenToolLibrary(home hivehome.Home) *QueenToolLibrary {
 	catalogue := newSessionToolCatalogue(home.Root, builtin.New(""), home)
-	return toolcatalog.NewQueenToolLibrary(catalogue.registry.GetFullMCPCatalog(), toolContractRawParameters)
+	return toolcatalog.NewQueenToolLibrary(
+		catalogue.registry.GetFullMCPCatalog(),
+		toolContractRawParameters,
+		toolContractRawDescription,
+	)
 }

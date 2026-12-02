@@ -25,6 +25,7 @@ import (
 	"github.com/shark2202/go_hive/go-hive/internal/colony"
 	hiveserver "github.com/shark2202/go_hive/go-hive/internal/server"
 	"github.com/shark2202/go_hive/go-hive/internal/skills"
+	"github.com/shark2202/go_hive/go-hive/internal/tools"
 )
 
 // toolLibraryHarnessGroups is the upstream bare registry's harness set, in the
@@ -69,21 +70,31 @@ var toolLibrarySessionCwdTools = map[string]struct{}{
 // internal/cli).
 type ContractSchemaFunc func(name string) (map[string]any, bool)
 
+// ContractDescriptionFunc resolves the frozen Python Tool Library description
+// for one tool name. Descriptions are served from the same manifest as the
+// schema so the Tool Library text matches the Python MCP catalog.
+type ContractDescriptionFunc func(name string) (string, bool)
+
 // QueenToolLibrary is the process-wide Tool Library snapshot. Its hooks match
 // server.AppDeps.QueenToolCatalog / QueenLifecycleTools.
 type QueenToolLibrary struct {
-	catalog   map[string][]map[string]any
-	lifecycle []map[string]any
+	catalog             map[string][]map[string]any
+	lifecycle           []map[string]any
+	contractSchema      ContractSchemaFunc
+	contractDescription ContractDescriptionFunc
 }
 
 // NewQueenToolLibrary builds the catalog from the full harness catalogue the
 // composition root supplies (the integrations' sandbox roots matter only while
 // that catalogue is built; nothing is executed here). contractSchema resolves
-// a tool's frozen contract parameters, if any.
-func NewQueenToolLibrary(fullCatalog map[string][]map[string]any, contractSchema ContractSchemaFunc) *QueenToolLibrary {
+// a tool's frozen contract parameters, if any; contractDescription resolves
+// its frozen contract text.
+func NewQueenToolLibrary(fullCatalog map[string][]map[string]any, contractSchema ContractSchemaFunc, contractDescription ContractDescriptionFunc) *QueenToolLibrary {
 	library := &QueenToolLibrary{
-		catalog:   map[string][]map[string]any{},
-		lifecycle: toolLibraryLifecycle(),
+		catalog:             map[string][]map[string]any{},
+		lifecycle:           toolLibraryLifecycle(),
+		contractSchema:      contractSchema,
+		contractDescription: contractDescription,
 	}
 	for _, group := range toolLibraryHarnessGroups {
 		entries := fullCatalog[group]
@@ -100,8 +111,8 @@ func NewQueenToolLibrary(fullCatalog map[string][]map[string]any, contractSchema
 			}
 			projected = append(projected, map[string]any{
 				"name":         name,
-				"description":  entry["description"],
-				"input_schema": toolLibrarySchema(name, entry["input_schema"], contractSchema),
+				"description":  library.toolDescription(name, entry["description"]),
+				"input_schema": library.toolSchema(name, entry["input_schema"]),
 				"provider":     nil,
 			})
 		}
@@ -114,31 +125,96 @@ func NewQueenToolLibrary(fullCatalog map[string][]map[string]any, contractSchema
 }
 
 // Catalog projects the per-server MCP catalog for the route. A live session's
-// registry is authoritative when it exposes one; otherwise the boot snapshot is
-// served.
+// registry is authoritative for the groups the boot snapshot does not carry
+// (memory-tools and the browser tool), but the four harness groups keep the
+// boot projection: upstream's live registry serves those with the same
+// membership and schemas, and the projection is what fixes the session_cwd
+// context parameter and the Python contract text.
 func (l *QueenToolLibrary) Catalog(queenID string, session *hiveserver.Session) map[string][]map[string]any {
-	if session != nil && session.QueenToolRegistry != nil {
-		if source, ok := session.QueenToolRegistry.(interface {
-			GetFullMCPCatalog() map[string][]map[string]any
-		}); ok {
-			if catalog := source.GetFullMCPCatalog(); len(catalog) > 0 {
-				return catalog
+	source := liveToolCatalog(session)
+	if len(source) == 0 {
+		return l.catalog
+	}
+	out := make(map[string][]map[string]any, len(l.catalog)+2)
+	for server, entries := range l.catalog {
+		out[server] = entries
+	}
+	for server, entries := range source {
+		if _, known := out[server]; known {
+			continue
+		}
+		if server == "browser" {
+			out[server] = projectBrowserTools(entries)
+			continue
+		}
+		out[server] = l.projectLiveEntries(entries)
+	}
+	return out
+}
+
+// Lifecycle projects the queen lifecycle tools for the route. A live session
+// reports the tools of its current phase (minus MCP-origin and synthetic
+// names), matching _lifecycle_entries; the boot snapshot is the
+// session-less view.
+func (l *QueenToolLibrary) Lifecycle(queenID string, session *hiveserver.Session) []map[string]any {
+	if session == nil {
+		return l.lifecycle
+	}
+	provider, ok := session.PhaseState.(interface{ GetCurrentTools() []tools.Tool })
+	if !ok {
+		return []map[string]any{}
+	}
+	mcpNames := map[string]struct{}{}
+	for _, entries := range l.Catalog(queenID, session) {
+		for _, entry := range entries {
+			if name, _ := entry["name"].(string); name != "" {
+				mcpNames[name] = struct{}{}
 			}
 		}
 	}
-	return l.catalog
+	out := make([]map[string]any, 0, len(l.lifecycle))
+	for _, tool := range provider.GetCurrentTools() {
+		if tool.Name == "" || tool.Name == "ask_user" {
+			continue
+		}
+		if _, isMCP := mcpNames[tool.Name]; isMCP {
+			continue
+		}
+		out = append(out, map[string]any{
+			"name":        tool.Name,
+			"description": tool.Description,
+			"editable":    false,
+		})
+	}
+	sort.SliceStable(out, func(i, j int) bool {
+		left, _ := out[i]["name"].(string)
+		right, _ := out[j]["name"].(string)
+		return left < right
+	})
+	return out
 }
 
-// Lifecycle projects the queen lifecycle tools for the route.
-func (l *QueenToolLibrary) Lifecycle(queenID string, session *hiveserver.Session) []map[string]any {
-	return l.lifecycle
+// toolDescription returns the frozen contract text for a tool when the
+// manifest carries it, else the catalog's own description. Python serves the
+// MCP server description; the manifest was frozen from the same source.
+func (l *QueenToolLibrary) toolDescription(name string, live any) any {
+	if l.contractDescription != nil {
+		if text, ok := l.contractDescription(name); ok {
+			return text
+		}
+	}
+	return live
 }
 
-// toolLibrarySchema returns the contract schema for one tool: the frozen
-// Python Tool Library schema where the parity manifest carries it (the eight
-// tools with session_cwd get that context parameter added back), else the
-// catalog's own schema. Numbers keep the manifest's JSON literals so a float
-// default stays a float.
+// toolSchema returns the contract schema for one tool: the frozen Python Tool
+// Library schema where the parity manifest carries it (the eight tools with
+// session_cwd get that context parameter added back), else the catalog's own
+// schema. Numbers keep the manifest's JSON literals so a float default stays a
+// float.
+func (l *QueenToolLibrary) toolSchema(name string, live any) map[string]any {
+	return toolLibrarySchema(name, live, l.contractSchema)
+}
+
 func toolLibrarySchema(name string, live any, contractSchema ContractSchemaFunc) map[string]any {
 	schema, _ := live.(map[string]any)
 	if contractSchema == nil {
@@ -149,6 +225,7 @@ func toolLibrarySchema(name string, live any, contractSchema ContractSchemaFunc)
 		return schema
 	}
 	projected := cloneToolSchema(raw)
+	dropEmptyRequired(projected)
 	if _, needsCwd := toolLibrarySessionCwdTools[name]; needsCwd {
 		properties, _ := projected["properties"].(map[string]any)
 		if properties == nil {
@@ -161,6 +238,94 @@ func toolLibrarySchema(name string, live any, contractSchema ContractSchemaFunc)
 		}
 	}
 	return projected
+}
+
+// dropEmptyRequired removes an empty required array. Python omits the key when
+// a tool takes no required argument; the frozen manifest spells it as [].
+func dropEmptyRequired(schema map[string]any) {
+	switch required := schema["required"].(type) {
+	case []any:
+		if len(required) == 0 {
+			delete(schema, "required")
+		}
+	case []string:
+		if len(required) == 0 {
+			delete(schema, "required")
+		}
+	}
+}
+
+// liveToolCatalog returns the catalog a live session's registry exposes.
+func liveToolCatalog(session *hiveserver.Session) map[string][]map[string]any {
+	if session == nil || session.QueenToolRegistry == nil {
+		return nil
+	}
+	source, ok := session.QueenToolRegistry.(interface {
+		GetFullMCPCatalog() map[string][]map[string]any
+	})
+	if !ok {
+		return nil
+	}
+	return source.GetFullMCPCatalog()
+}
+
+// projectLiveEntries shapes catalog entries the boot snapshot does not carry
+// (memory-tools and any user-configured MCP server) through the same contract
+// projection as the boot groups.
+func (l *QueenToolLibrary) projectLiveEntries(entries []map[string]any) []map[string]any {
+	out := make([]map[string]any, 0, len(entries))
+	for _, entry := range entries {
+		name, _ := entry["name"].(string)
+		if name == "" {
+			continue
+		}
+		provider := entry["provider"]
+		out = append(out, map[string]any{
+			"name":         name,
+			"description":  l.toolDescription(name, entry["description"]),
+			"input_schema": l.toolSchema(name, entry["input_schema"]),
+			"provider":     provider,
+		})
+	}
+	return out
+}
+
+// browserToolLibraryAllowlist is what upstream's live suite exposes in the
+// browser group. framework/tools/browser_tools.py replaced the browser_* MCP
+// tools with the terminal-driven hive-browser CLI in 0.3.0; browser_setup is
+// the sole in-process tool left. The legacy handlers still exist here, but the
+// Tool Library must list the same one-tool surface Python does.
+var browserToolLibraryAllowlist = map[string]struct{}{
+	"browser_setup": {},
+}
+
+// browserSetupSchema is framework/tools/browser_tools.py::build_browser_tools'
+// browser_setup contract: no arguments, additionalProperties false.
+func browserSetupSchema() map[string]any {
+	return map[string]any{
+		"type":                 "object",
+		"properties":           map[string]any{},
+		"additionalProperties": false,
+	}
+}
+
+// projectBrowserTools filters the live browser group down to the Python
+// surface and serves its explicit no-argument schema.
+func projectBrowserTools(entries []map[string]any) []map[string]any {
+	out := make([]map[string]any, 0, len(browserToolLibraryAllowlist))
+	for _, entry := range entries {
+		name, _ := entry["name"].(string)
+		if _, ok := browserToolLibraryAllowlist[name]; !ok {
+			continue
+		}
+		out = append(out, map[string]any{
+			"name":         name,
+			"description":  entry["description"],
+			"input_schema": browserSetupSchema(),
+			"provider":     nil,
+		})
+	}
+	return out
 }
 
 // cloneToolSchema deep-copies a JSON schema so the served schema never aliases
