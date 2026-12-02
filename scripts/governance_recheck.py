@@ -149,7 +149,7 @@ def update_governance_html(dates: dict[str, str]) -> None:
     except (OSError, subprocess.CalledProcessError):
         head = ""
     if head:
-        html = re.sub(r"当前 HEAD <code>[a-f0-9]+</code>", f"当前 HEAD <code>{head}</code>", html)
+        html = re.sub(r"(?:当前|页面生成) HEAD <code>[a-f0-9]+</code>", f"页面生成 HEAD <code>{head}</code>", html)
     # 只更新仍是“目标 MM-DD”形式的门槛卡；G1/G2 卡已改为“已验收…”，
     # 不能再用顺序匹配（否则会把 G1 的日期写到 G3 卡上，2026-12-01 实测踩中）。
     labels = {"G1": "字段级逐字一致", "G2": "老用户无损替换 RC", "G3": "商业外发布"}
