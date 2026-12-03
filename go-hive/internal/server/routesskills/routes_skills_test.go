@@ -1137,12 +1137,8 @@ func TestReloadQueenSkillsRouteReportsLiveFanOut(t *testing.T) {
 	if body["ok"] != true || body["kind"] != "queen" || body["target"] != "ops" {
 		t.Fatalf("body = %v", body)
 	}
-	live, ok := body["live"].(map[string]any)
-	if !ok {
-		t.Fatalf("live = %#v", body["live"])
-	}
-	if live["runtimes"] != float64(1) || live["reloaded"] != float64(1) || live["failed"] != float64(0) {
-		t.Fatalf("live = %v, want the ops session counted", live)
+	if _, ok := body["live"]; ok {
+		t.Fatalf("live telemetry leaked into the parity response: %v", body["live"])
 	}
 	if liveSkills.count() != 1 || otherSkills.count() != 0 {
 		t.Fatalf("reloads = (%d, %d), want (1, 0)", liveSkills.count(), otherSkills.count())

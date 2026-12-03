@@ -761,12 +761,14 @@ func (d Deps) handleReloadQueenSkills(w http.ResponseWriter, r *http.Request) {
 		skillsRouteError(w, http.StatusNotFound, "queen not found")
 		return
 	}
-	report := d.reloadQueenSkills(scope)
+	// The Python reference returns only ok/target/kind. The Go live fan-out
+	// report is useful internally, but including it here changes the frozen
+	// response shape; keep the wire contract exact.
+	d.reloadQueenSkills(scope)
 	routeutil.WriteJSON(w, http.StatusOK, map[string]any{
 		"ok":     true,
 		"target": scope.queenID,
 		"kind":   "queen",
-		"live":   report.Dict(),
 	})
 }
 

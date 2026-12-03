@@ -204,3 +204,4 @@
 - slot-20261203-14.md — 2026-12-03 14:04  · 1.0.27-go.1 · HEAD 2cef1a3c2 · compat=ok
 - slot-20261203-16.md — 2026-12-03 16:03  · 1.0.27-go.1 · HEAD 168d6e991 · compat=compat_failed
 - governance-20261203-1819.md — 2026-12-03 18:19  · 6h 治理汇报
+- slot-20261203-18.md — 2026-12-03 18:28  · 1.0.27-go.1 · HEAD 72ae8abdc · compat=compat_failed
