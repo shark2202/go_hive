@@ -28,7 +28,7 @@
           "label": "Chat turn / SSE",
           "status_raw": "P",
           "status": "P",
-          "next": "Go per-turn lifecycle 扩展已登记；stop 尾 1 条 Python-only `loop_state_changed`、keepalive 注释文本/相位差异已记录"
+          "next": "Go per-turn lifecycle 扩展已登记；stop 尾 1 条 Python-only `loop_state_changed`、keepalive 相位差异已记录"
         },
         {
           "id": "F-03",
@@ -165,7 +165,7 @@
           "label": "DM / Queen 对话",
           "status_raw": "P",
           "status": "P",
-          "next": "Go lifecycle 事件登记；stop 尾 1 条 Python-only `loop_state_changed`；SSE keepalive 文本/相位差异已记录"
+          "next": "Go lifecycle 事件登记；stop 尾 1 条 Python-only `loop_state_changed`；keepalive 相位差异已记录"
         },
         {
           "id": "B-02",
