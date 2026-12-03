@@ -1,0 +1,41 @@
+{
+ "added": [],
+ "added_count": 0,
+ "after": "inventory-copy-after-stale.json",
+ "after_counts": {
+  "dir_count": 4429,
+  "file_count": 8423,
+  "other_count": 0,
+  "symlink_count": 0,
+  "total_bytes": 2318402
+ },
+ "before": "inventory-copy-before.json",
+ "before_counts": {
+  "dir_count": 4429,
+  "file_count": 8423,
+  "other_count": 0,
+  "symlink_count": 0,
+  "total_bytes": 2310461
+ },
+ "modified": [
+  {
+   "fields": {
+    "sha256": [
+     "ee94655c1756398f1e43349afa2b04b91361b4c2966381d9acc46bc252bfe845",
+     "c1061befcb5f5c6551545f1916924d19e1d0ce97053d82dbcf6bc79e2a805166"
+    ],
+    "size": [
+     23083,
+     31024
+    ]
+   },
+   "path": "logs/hive-server.log"
+  }
+ ],
+ "modified_count": 1,
+ "mtime_only_count": 0,
+ "mtime_only_sample": [],
+ "removed": [],
+ "removed_count": 0,
+ "unchanged_count": 12851
+}

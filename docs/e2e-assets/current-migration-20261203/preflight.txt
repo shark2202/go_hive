@@ -1,0 +1,40 @@
+# Preflight — current-latest migration acceptance
+
+Date: 2026-12-03 (CST, UTC+08:00)
+Worktree: /Users/mac/hive/.wt/lane-current-migration
+Branch: lane/current-migration
+HEAD: 5c692ba1016b90137811b4d07fc40d1bb0ddd94c
+Baseline: 5c692ba10
+
+## Fixture
+
+Frozen Python home copy: /Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-migration-20261203/hive-home
+- 8423 files, 4429 directories, 0 symlinks, 0 special files, 2310461 bytes at copy time
+- copy fidelity: inventory-source-before.json vs inventory-copy-before.json = 0 added / 0 removed / 0 modified
+- source: /Users/mac/.hive (read-only source; never modified by this run)
+
+Source drift after the copy (live processes writing to /Users/mac/.hive):
+- 8 later additions, all runtime state: _misc/session_20261203_093451_6bb872a6 (+ reminder_state.json)
+  and cache/worker-tool-results/65755-{1,2,4}/report_to_parent_1.txt.
+- No pre-existing file changed and no file was removed; the frozen copy remains a valid
+  current-format Python home snapshot.
+
+## Previous interrupted child's Go serve
+
+- PID 16826, command: ./hive serve --host 127.0.0.1 --port 18920 --verbose
+- cwd: scratch/current-migration-20261203
+- HIVE_HOME: scratch/current-migration-20261203/hive-home
+- Port 18920 was LISTEN (outside the allowed 18930-18939 range).
+- Action: SIGTERM; process exited; port 18920 verified free; log ends with
+  "Received SIGTERM, shutting down gracefully".
+- The global 8787 listener (PID 18237) was not touched.
+
+## Current-build serve
+
+- Binary: scratch/current-migration-20261203/hive-current
+- Build: CGO_ENABLED=0 GOPROXY=off GOSUMDB=off GOFLAGS=-mod=mod go build -trimpath ./cmd/hive
+- Version: hive 1.0.27-go.1; sha256 42b8701dc90f73c465214306e55c2e5bf9ab5358c99ca5702e18f763cd9a1bf1
+- Port: 18932 (inside 18930-18939); PID 55261.
+- Health 200 after 1s; all 41 acceptance checks 200.
+- SIGTERM: exited in 2s; port 18932 free; maintenance/server.lock present while serving,
+  absent after exit.

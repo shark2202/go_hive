@@ -1,0 +1,176 @@
+{
+ "api": {
+  "checks": 41,
+  "failed": 0,
+  "passed": 41,
+  "verdict": "pass"
+ },
+ "artifacts": {
+  "COMMANDS.md": "7d7d5d66ea38c5914035239dccce3ec18d65f7c19bd38dcad139d5b5d0e10c90",
+  "REPORT.md": "92b2594e7e026fa10775f87f99581e1262e99904b5cab1b94cb34fd27e30b9de",
+  "api-probes.json": "848f4e65cfb5ef9fe19bec3fd46e8fbd18c53b67078255c0cb65fb0d7ca28f5d",
+  "build-info.txt": "e113d159c104f50d095a8cd610623a28c7a46b94efa9058a7e1f2399adbaae5e",
+  "build.json": "441fcc4b378f0307353a3a9442b85b7dac6514de476935984d68bd85241ec419",
+  "compare-pristine.json": "ff88dd79982c151a99e088fdeb97c62d8437f8c2a577e74e6df3ecffad15a396",
+  "compare-run.json": "9bcf1252802065278dc4deb63deb6f6d06b902d304570c1b80a40fe7779a395c",
+  "compare-source-copy-before.json": "1e070f092acb9bdf6636d087716f01b4f584b05ed487cae5176e723c2c7cdb64",
+  "compare-stale.json": "c63376b2f7efab36361191e127de4ef021cdd44addd2c4b1afa380a412ff9390",
+  "compare_inventory.py": "eb3792c1435b561c12912bc16b937d0b3f0b9a4148466dfa94c90fbde3f2b3c5",
+  "health-current.json": "af4be7323d0d6701f58925458f97d1e4c7650a6a3f5fff3e271ef435056fbd2f",
+  "health-initial.json": "af4be7323d0d6701f58925458f97d1e4c7650a6a3f5fff3e271ef435056fbd2f",
+  "inventory-after-run.json.gz": "b828718cad44cc9ebeb3d561d621ce09539f626b59ac57c0040c2eb45e3af951",
+  "inventory-before-run2.json.gz": "158e757dea47c4d4f4df3431f67cb953fd84536c9371273e6c967f1d8a0d6e8c",
+  "inventory-copy-after-stale.json.gz": "06c4b45a85f18bcb4bb8b9a6115a66d48bff07a37c058d4f41f47f076bb66256",
+  "inventory-copy-before.json.gz": "9bedbbdf4533af59f8045f014ab0f4936a33d4329c1e9142fddf100f2e32c426",
+  "inventory-source-before.json.gz": "4166e771abd37f4112eda1ca0e47868e7982589f4bab5a9b944ad7f942d398ee",
+  "inventory.py": "224e4828b4afe26842d8bc102f327557ca34c71865483d07b30f803658d6a238",
+  "preflight.txt": "bd43a0e49f0a4eecdd573838057e0f2779d20443e4fc1479a3347739d1c9ae0b",
+  "probe_api.py": "119d92ed46839d5220d10d3bd4210149c4a69cb92c5d335628b76995eb4f9f14",
+  "semantic_compare.py": "b4273664a902d2fbe93beec1698ff8c4317a68f8dee2d32c91094e82e9a36b53",
+  "serve-current.log": "2168348ccb07bbb443d0ed24cc8ca1b93399a397e0ee408ca54ac73260e98b52"
+ },
+ "baseline": "5c692ba1016b90137811b4d07fc40d1bb0ddd94c",
+ "blockers": [],
+ "branch": "lane/current-migration",
+ "build": {
+  "baseline": "5c692ba1016b90137811b4d07fc40d1bb0ddd94c",
+  "binary": "<scratch>/current-migration-20261203/hive-current",
+  "binary_bytes": 62189346,
+  "binary_sha256": "42b8701dc90f73c465214306e55c2e5bf9ab5358c99ca5702e18f763cd9a1bf1",
+  "branch": "lane/current-migration",
+  "build_command": "cd go_hive/go-hive && CGO_ENABLED=0 GOPROXY=off GOSUMDB=off GOFLAGS=-mod=mod go build -trimpath -o <scratch>/hive-current ./cmd/hive",
+  "build_exit_code": 0,
+  "build_finished_at": "2026-12-03T09:36:13+08:00",
+  "build_seconds": 2.78,
+  "build_tags": [],
+  "cgo_enabled": false,
+  "go_platform": "darwin/arm64",
+  "go_version": "go1.26.11",
+  "notes": "Plain API build (no embed_ui tag). UI/dashboard rendering is outside this API acceptance; the frontend dist is not built in the worktree.",
+  "version": "hive 1.0.27-go.1"
+ },
+ "commit": "HEAD",
+ "counts": "build 1/1; serve 1/1; health 200; api 41/41; queens 13/13; config 10/10; credential specs 115; inventory 8423->8425 (+2 sqlite sidecars, -0, 1 log ignored, 0 semantic)",
+ "home": {
+  "colony_entries": [
+   ".migrations"
+  ],
+  "configuration_json_present": false,
+  "credential_key_present": true,
+  "credentials_count": 0,
+  "credentials_metadata_version": "2.0",
+  "markers": {
+   ".migrated-v2": true,
+   ".migrated-v3": false,
+   "colony_sessions_v1": true
+  },
+  "misc_session_dirs": 2155,
+  "queen_dirs": [
+   "queen_brand_design",
+   "queen_content_creation",
+   "queen_finance_fundraising",
+   "queen_growth",
+   "queen_lead_gen",
+   "queen_legal",
+   "queen_market_research",
+   "queen_operations",
+   "queen_outbound",
+   "queen_product_strategy",
+   "queen_sales",
+   "queen_talent",
+   "queen_technology"
+  ],
+  "queen_profile_count": 13,
+  "queen_session_dirs": 0,
+  "root": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-migration-20261203/hive-home",
+  "tracker": {
+   "exists": true,
+   "path": "colonies/.migrations/tracker/tracker.db",
+   "tables": {
+    "_tracker_changes": 0,
+    "_tracker_meta": 1,
+    "_tracker_registry": 0
+   },
+   "user_version": 3
+  },
+  "visible_colonies": []
+ },
+ "inventory": {
+  "added": [
+   "colonies/.migrations/tracker/tracker.db-shm",
+   "colonies/.migrations/tracker/tracker.db-wal"
+  ],
+  "added_count": 2,
+  "after": {
+   "dir_count": 4429,
+   "file_count": 8425,
+   "other_count": 0,
+   "symlink_count": 0,
+   "total_bytes": 2370386
+  },
+  "before": {
+   "dir_count": 4429,
+   "file_count": 8423,
+   "other_count": 0,
+   "symlink_count": 0,
+   "total_bytes": 2310461
+  },
+  "db_logical_equal_count": 0,
+  "format_only_count": 0,
+  "incremental_run2_mtime_only": [
+   "colonies/.migrations/tracker/tracker.db-shm",
+   "colonies/.migrations/tracker/tracker.db-wal"
+  ],
+  "log_ignored_count": 1,
+  "modified": [
+   {
+    "classification": "log_ignored",
+    "fields": {
+     "sha256": [
+      "ee94655c1756398f1e43349afa2b04b91361b4c2966381d9acc46bc252bfe845",
+      "9eb4a6dd129a0446dd43c7602e373b0777e7dac6629faf4a904a3a251680ed25"
+     ],
+     "size": [
+      23083,
+      50240
+     ]
+    },
+    "path": "logs/hive-server.log"
+   }
+  ],
+  "modified_count": 1,
+  "removed": [],
+  "removed_count": 0,
+  "removed_unexpected_count": 0,
+  "semantic_change_count": 0,
+  "tracker_db_sha256_after": "905ac831a3846d1ac610e3e60406f021f8712bc3d083ad5ea13491ad4b4583ae",
+  "tracker_db_sha256_before": "905ac831a3846d1ac610e3e60406f021f8712bc3d083ad5ea13491ad4b4583ae",
+  "verdict": "pass"
+ },
+ "observations": [
+  ".migrations appears as one colony in /api/skills and /api/skills/scopes; Python routes_skills.py enumerates every directory (no dot filter), so this matches reference behavior; /api/discover correctly returns {}.",
+  "Two SQLite sidecars (tracker.db-wal 0 bytes, tracker.db-shm 32768 bytes) remain after shutdown; tracker.db is byte-identical and logically unchanged (schema 3, 3 tables); a second start left the sidecars byte-identical.",
+  ".migrated-v3 is absent by design: the home has no v2-exclusive artifacts (agents/queens or colonies/*/data/tracker.db), matching Python needs_migration() for a fresh current-layout install.",
+  "The live source /Users/mac/.hive gained 8 runtime files after the frozen copy; no pre-existing file changed or was removed. Copy fidelity at copy time is 0/0/0.",
+  "Two external /Users/mac/.agents/skills name-mismatch warnings are user-skill configuration warnings, not home semantics; the skill catalog still reads 195 skills.",
+  "Acceptance binary is the plain API build (no embed_ui tag); dashboard UI is outside this API/migration scope."
+ ],
+ "scope": "current latest Python HIVE_HOME only; old-version compatibility out of scope",
+ "serve": {
+  "global_8787_untouched": true,
+  "graceful_exit_seconds": 2,
+  "health": {
+   "sessions": 0,
+   "status": "ok"
+  },
+  "health_status": 200,
+  "pid": 55261,
+  "port": 18932,
+  "port_free_after_exit": true,
+  "server_lock_absent_after_exit": true,
+  "server_lock_present_while_serving": true,
+  "startup_ready": true
+ },
+ "status": "pass",
+ "worktree": "/Users/mac/hive/.wt/lane-current-migration"
+}

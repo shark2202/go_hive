@@ -1,9 +1,9 @@
 {
- "wave": 170,
- "at": "2026-12-03 09:45",
- "head": "402ca3272",
+ "wave": 171,
+ "at": "2026-12-03 09:52",
+ "head": "2f670d5cc",
  "ci": 0,
  "qc": -1,
  "publish": 0,
- "note": "full make ci RC=0 on main @402ca3272; 7112 + A43 rename contract test (7113); compat 14/14; coverage 141/11; consistency 322/34; colony rename Go repoint accepted A43"
+ "note": "full make ci RC=0 on main @2f670d5cc; 7113 tests; compat 14/14; coverage 141/11; consistency 322/34; current-latest real home migration 41/41 API, inventory 8423->8425 semantic 0"
 }

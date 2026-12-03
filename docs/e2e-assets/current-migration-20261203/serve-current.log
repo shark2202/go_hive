@@ -1,0 +1,67 @@
+tracker_db: ensured 1 colony tracker DB(s) at startup
+2026-12-03 09:41:59 [sentinel] manager starting (0 open escalations)
+Browser bridge: reusing the instance on 127.0.0.1:14830
+2026-12-03 09:41:59 turn context "probe" is installed but off: set turn_context.probe.enabled in configuration.json
+2026-12-03 09:41:59 streamtoken: disabled (no HIVE_CLOUD_BASE — runtime not in cloud mode)
+Browser bridge: control connected on 127.0.0.1:14831
+
+Hive API server running on http://127.0.0.1:18932
+Health:     http://127.0.0.1:18932/api/health
+Sessions:   0 colony, 0 queen-only
+
+Press Ctrl+C to stop
+2026-12-03 09:42:06 [access] GET /api/health -> 200 (0ms)
+2026-12-03 09:42:06 [access] GET /api/health -> 200 (0ms)
+2026-12-03 09:42:06 [access] GET /api/startup-status -> 200 (0ms)
+2026-12-03 09:42:06 [access] GET /api/queen/profiles -> 200 (6ms)
+2026-12-03 09:42:06 [access] GET /api/queen/removed -> 200 (4ms)
+2026-12-03 09:42:07 [access] GET /api/queen/queen_technology/profile -> 200 (1ms)
+2026-12-03 09:42:07 [access] GET /api/queen/queen_technology/persona -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/queen/queen_technology/soul -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/queen/queen_technology/llm -> 200 (0ms)
+2026-12-03 09:42:07 [SKILL_NAME_MISMATCH] What failed: Name mismatch in '/Users/mac/.agents/skills/industry-quick-scan-skill/SKILL.md' | Why: Skill name 'industry-quick-scan' doesn't match directory 'industry-quick-scan-skill'. | Fix: Rename the directory to 'industry-quick-scan' or set name to 'industry-quick-scan-skill'.
+2026-12-03 09:42:07 [SKILL_NAME_MISMATCH] What failed: Name mismatch in '/Users/mac/.agents/skills/nuwa-skill/SKILL.md' | Why: Skill name 'huashu-nuwa' doesn't match directory 'nuwa-skill'. | Fix: Rename the directory to 'huashu-nuwa' or set name to 'nuwa-skill'.
+2026-12-03 09:42:07 skill_startup name=hive.writing-hive-skills scope=framework status=loaded
+2026-12-03 09:42:07 skill_startup name=hive.browser-automation scope=framework status=loaded
+2026-12-03 09:42:07 skill_startup name=hive.pdf scope=framework status=loaded
+2026-12-03 09:42:07 Default skills active: hive.writing-hive-skills, hive.browser-automation, hive.pdf
+2026-12-03 09:42:07 Skills: 3 default (3 active, 0 disabled, 0 error)
+2026-12-03 09:42:07 Skill system ready: catalog=29462 chars
+2026-12-03 09:42:07 [access] GET /api/queen/queen_technology/skills -> 200 (31ms)
+2026-12-03 09:42:07 [access] GET /api/queen/queen_technology/tools -> 200 (1ms)
+2026-12-03 09:42:07 [access] GET /api/queen/queen_technology/overview -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/discover -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/colonies/tools-index -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/colonies/.migrations/sessions -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/colonies/.migrations/active-session -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/colonies/.migrations/data/tables -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/sessions/history -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/config/llm -> 200 (3ms)
+2026-12-03 09:42:07 [access] GET /api/config/models -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/config/profile -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/config/features -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/config/memory -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/config/sentinel -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/config/rate-limits -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/config/provider-library -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/config/external-skills -> 200 (16ms)
+2026-12-03 09:42:07 [access] GET /api/config/llm-sections -> 200 (0ms)
+2026-12-03 09:42:07 ADEN_API_KEY not set, using local-only credential storage
+2026-12-03 09:42:07 [access] GET /api/credentials -> 200 (1ms)
+2026-12-03 09:42:07 [access] GET /api/credentials/specs -> 200 (5ms)
+2026-12-03 09:42:07 [access] GET /api/credentials/oauth-status -> 200 (2ms)
+2026-12-03 09:42:07 [SKILL_NAME_MISMATCH] What failed: Name mismatch in '/Users/mac/.agents/skills/industry-quick-scan-skill/SKILL.md' | Why: Skill name 'industry-quick-scan' doesn't match directory 'industry-quick-scan-skill'. | Fix: Rename the directory to 'industry-quick-scan' or set name to 'industry-quick-scan-skill'.
+2026-12-03 09:42:07 [SKILL_NAME_MISMATCH] What failed: Name mismatch in '/Users/mac/.agents/skills/nuwa-skill/SKILL.md' | Why: Skill name 'huashu-nuwa' doesn't match directory 'nuwa-skill'. | Fix: Rename the directory to 'huashu-nuwa' or set name to 'nuwa-skill'.
+2026-12-03 09:42:07 [access] GET /api/skills -> 200 (19ms)
+2026-12-03 09:42:07 [access] GET /api/skills/scopes -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/models/overview -> 200 (2ms)
+2026-12-03 09:42:07 [access] GET /api/mcp/servers -> 200 (1ms)
+2026-12-03 09:42:07 [access] GET /api/memories -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/memories/retired -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/prompts -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/channels -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/health/resources -> 200 (0ms)
+2026-12-03 09:42:07 [access] GET /api/maintenance/janitor/report -> 200 (0ms)
+
+Received SIGTERM, shutting down gracefully… (press Ctrl+C again to force quit)

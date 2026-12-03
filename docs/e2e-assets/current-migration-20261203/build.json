@@ -1,0 +1,17 @@
+{
+  "baseline": "5c692ba1016b90137811b4d07fc40d1bb0ddd94c",
+  "branch": "lane/current-migration",
+  "build_command": "cd go_hive/go-hive && CGO_ENABLED=0 GOPROXY=off GOSUMDB=off GOFLAGS=-mod=mod go build -trimpath -o <scratch>/hive-current ./cmd/hive",
+  "build_exit_code": 0,
+  "build_finished_at": "2026-12-03T09:36:13+08:00",
+  "build_seconds": 2.78,
+  "binary": "<scratch>/current-migration-20261203/hive-current",
+  "binary_bytes": 62189346,
+  "binary_sha256": "42b8701dc90f73c465214306e55c2e5bf9ab5358c99ca5702e18f763cd9a1bf1",
+  "version": "hive 1.0.27-go.1",
+  "go_version": "go1.26.11",
+  "go_platform": "darwin/arm64",
+  "cgo_enabled": false,
+  "build_tags": [],
+  "notes": "Plain API build (no embed_ui tag). UI/dashboard rendering is outside this API acceptance; the frontend dist is not built in the worktree."
+}

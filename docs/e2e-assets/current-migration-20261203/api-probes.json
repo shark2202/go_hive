@@ -1,0 +1,1098 @@
+{
+ "base_url": "http://127.0.0.1:18932",
+ "checks": [
+  {
+   "body_sha256": "af4be7323d0d6701f58925458f97d1e4c7650a6a3f5fff3e271ef435056fbd2f",
+   "bytes": 141,
+   "content_type": "application/json",
+   "detail": "health status ok, sessions=0",
+   "id": "health",
+   "ok": true,
+   "path": "/api/health",
+   "status": 200,
+   "summary": {
+    "sessions": 0,
+    "status": "ok"
+   }
+  },
+  {
+   "body_sha256": "1a87e90071d1f9754747bc6d24733a3f702e5be73f1eb13fab699e9d57b389ab",
+   "bytes": 153,
+   "content_type": "application/json",
+   "detail": "startup ready",
+   "id": "startup_status",
+   "ok": true,
+   "path": "/api/startup-status",
+   "status": 200,
+   "summary": {
+    "ready": true,
+    "stage": "Server ready"
+   }
+  },
+  {
+   "body_sha256": "07227ad15f07f81fbe27c4eaa6777ed5b301f91ea3c3dc779d8807e9db6a869c",
+   "bytes": 3278,
+   "content_type": "application/json",
+   "detail": "expected 13 home queen profiles",
+   "id": "queen_profiles",
+   "ok": true,
+   "path": "/api/queen/profiles",
+   "status": 200,
+   "summary": {
+    "count": 13,
+    "ids": [
+     "queen_brand_design",
+     "queen_content_creation",
+     "queen_finance_fundraising",
+     "queen_growth",
+     "queen_lead_gen",
+     "queen_legal",
+     "queen_market_research",
+     "queen_operations",
+     "queen_outbound",
+     "queen_product_strategy",
+     "queen_sales",
+     "queen_talent",
+     "queen_technology"
+    ]
+   }
+  },
+  {
+   "body_sha256": "c2337991d3500158a1be4650ca36a166227099467c5c00c8a926acbfaa3e1ff7",
+   "bytes": 14,
+   "content_type": "application/json",
+   "detail": "no removed queens",
+   "id": "queen_removed",
+   "ok": true,
+   "path": "/api/queen/removed",
+   "status": 200,
+   "summary": {
+    "count": 0
+   }
+  },
+  {
+   "body_sha256": "6ec581b903920836ff5a9faf0453eef67125949234605dbe478af2881446dda5",
+   "bytes": 1475,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "queen_profile",
+   "ok": true,
+   "path": "/api/queen/queen_technology/profile",
+   "status": 200,
+   "summary": {
+    "experience": [
+     1,
+     {
+      "details": [
+       3,
+       "str"
+      ],
+      "role": "str"
+     }
+    ],
+    "has_avatar": "bool",
+    "id": "str",
+    "name": "str",
+    "portrait": {
+     "brow": "str",
+     "cut": "str",
+     "eyes": "str",
+     "face": "str",
+     "hair": "str",
+     "mouth": "str",
+     "shirt": "str",
+     "skin": "str"
+    },
+    "signature_achievement": "str",
+    "skills": "str",
+    "summary": "str",
+    "title": "str"
+   }
+  },
+  {
+   "body_sha256": "cd662735c4c4a0b3513f2947da967511dce8d86e6a08ed77c4c20ef2475a6aa6",
+   "bytes": 1973,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "queen_persona",
+   "ok": true,
+   "path": "/api/queen/queen_technology/persona",
+   "status": 200,
+   "summary": {
+    "persona": {
+     "behavior_triggers": [
+      3,
+      {
+       "reaction": "str",
+       "trigger": "str"
+      }
+     ],
+     "core_traits": "str",
+     "hidden_background": {
+      "behavioral_mapping": "str",
+      "deep_motive": "str",
+      "past_wound": "str"
+     },
+     "name": "str",
+     "psychological_profile": {
+      "anti_stereotype": "str",
+      "social_masks": "str"
+     },
+     "skills": "str",
+     "title": "str",
+     "world_lore": {
+      "habitat": "str",
+      "lexicon": "str"
+     }
+    },
+    "queen_id": "str"
+   }
+  },
+  {
+   "body_sha256": "414cd018f649b0188f855bb9a34a3026fddb9976f3afdc1c62bcb34706489bce",
+   "bytes": 48,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "queen_soul",
+   "ok": true,
+   "path": "/api/queen/queen_technology/soul",
+   "status": 200,
+   "summary": {
+    "enabled": "bool",
+    "queen_id": "str"
+   }
+  },
+  {
+   "body_sha256": "93c7e64af49c4c54a3b8851eec7cf24a9f655ef4f0dc686b2cb3e0926ca8874b",
+   "bytes": 93,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "queen_llm",
+   "ok": true,
+   "path": "/api/queen/queen_technology/llm",
+   "status": 200,
+   "summary": {
+    "default_model": "str",
+    "queen_id": "str",
+    "section": "NoneType"
+   }
+  },
+  {
+   "body_sha256": "f6472f8af086a7c3a91fda81510ab3f598616fab7b0e981f3bd4d65333a6e56d",
+   "bytes": 160606,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "queen_skills",
+   "ok": true,
+   "path": "/api/queen/queen_technology/skills",
+   "status": 200,
+   "summary": {
+    "all_defaults_disabled": "bool",
+    "queen_id": "str",
+    "skills": [
+     195,
+     {
+      "base_dir": "str",
+      "created_at": "NoneType",
+      "created_by": "NoneType",
+      "deletable": "bool",
+      "description": "str",
+      "editable": "bool",
+      "enabled": "bool",
+      "location": "str",
+      "name": "str",
+      "notes": "NoneType",
+      "param_overrides": {},
+      "provenance": "str",
+      "source_scope": "str",
+      "trust": "NoneType",
+      "visibility": "NoneType"
+     }
+    ]
+   }
+  },
+  {
+   "body_sha256": "aea11e5d87a397aac1e106f9e3f9d6210736d84253ba7f68cbf1e4714219f7de",
+   "bytes": 58730,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "queen_tools",
+   "ok": true,
+   "path": "/api/queen/queen_technology/tools",
+   "status": 200,
+   "summary": {
+    "categories": [
+     18,
+     {
+      "always_enabled": "bool",
+      "in_role_default": "bool",
+      "name": "str",
+      "tools": [
+       2,
+       "str"
+      ]
+     }
+    ],
+    "connected_providers": [
+     0,
+     null
+    ],
+    "enabled_mcp_tools": [
+     27,
+     "str"
+    ],
+    "is_role_default": "bool",
+    "lifecycle": [
+     16,
+     {
+      "description": "str",
+      "editable": "bool",
+      "name": "str"
+     }
+    ],
+    "mcp_servers": [
+     4,
+     {
+      "name": "str",
+      "tools": [
+       1,
+       {
+        "description": "str",
+        "enabled": "bool",
+        "input_schema": {
+         "properties": {
+          "dpi": {
+           "default": "int",
+           "type": "str"
+          },
+          "height": {
+           "default": "int",
+           "type": "str"
+          },
+          "kind": {
+           "type": "str"
+          },
+          "output_path": {
+           "anyOf": [
+            2,
+            {
+             "type": "str"
+            }
+           ],
+           "default": "NoneType"
+          },
+          "spec": {},
+          "title": {
+           "default": "str",
+           "type": "str"
+          },
+          "width": {
+           "default": "int",
+           "type": "str"
+          }
+         },
+         "required": [
+          2,
+          "str"
+         ],
+         "type": "str"
+        },
+        "name": "str",
+        "provider": "NoneType",
+        "provider_connected": "bool"
+       }
+      ]
+     }
+    ],
+    "queen_id": "str",
+    "stale": "bool",
+    "synthetic": [
+     1,
+     {
+      "description": "str",
+      "editable": "bool",
+      "name": "str"
+     }
+    ]
+   }
+  },
+  {
+   "body_sha256": "4851d4daa9b15eaa6dd44b74bd1df5a4b8b9f6e274766eeec1faf590cf34c4ae",
+   "bytes": 133,
+   "content_type": "application/json",
+   "detail": "queen session count matches home",
+   "id": "queen_overview",
+   "ok": true,
+   "path": "/api/queen/queen_technology/overview",
+   "status": 200,
+   "summary": {
+    "queen_id": "queen_technology",
+    "sessions_count": 0
+   }
+  },
+  {
+   "body_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+   "bytes": 3,
+   "content_type": "application/json",
+   "detail": "expected 0 visible colonies",
+   "id": "discover",
+   "ok": true,
+   "path": "/api/discover",
+   "status": 200,
+   "summary": {
+    "categories": {},
+    "entries": 0
+   }
+  },
+  {
+   "body_sha256": "57c5eabe351007f19476eadaffae63a8e7392ddcd99a806b1f2102d4a1508249",
+   "bytes": 16,
+   "content_type": "application/json",
+   "detail": "expected 0 visible colonies",
+   "id": "colonies_tools_index",
+   "ok": true,
+   "path": "/api/colonies/tools-index",
+   "status": 200,
+   "summary": {
+    "count": 0
+   }
+  },
+  {
+   "body_sha256": "f8d76a4cc63ce0e3154262d8f555de7415e14ea6b7d03e9fec4fb5d8fbee2cef",
+   "bytes": 16,
+   "content_type": "application/json",
+   "detail": "no colony sessions in home",
+   "id": "colony_sessions",
+   "ok": true,
+   "path": "/api/colonies/.migrations/sessions",
+   "status": 200,
+   "summary": {
+    "count": 0
+   }
+  },
+  {
+   "body_sha256": "ddf0820cdc1fd79dfaebe0eac3b9997006c6bb787046537236e770fecb81c3d3",
+   "bytes": 17,
+   "content_type": "application/json",
+   "detail": "no active colony session",
+   "id": "colony_active_session",
+   "ok": true,
+   "path": "/api/colonies/.migrations/active-session",
+   "status": 200,
+   "summary": {
+    "session": null
+   }
+  },
+  {
+   "body_sha256": "77f6a79ddb3abf3cd5fba8419a2516194199f331808b0bbc0689ae54063746b7",
+   "bytes": 14,
+   "content_type": "application/json",
+   "detail": "colony data surface readable",
+   "id": "colony_data_tables",
+   "ok": true,
+   "path": "/api/colonies/.migrations/data/tables",
+   "status": 200,
+   "summary": {
+    "tables": 0
+   }
+  },
+  {
+   "body_sha256": "f8d76a4cc63ce0e3154262d8f555de7415e14ea6b7d03e9fec4fb5d8fbee2cef",
+   "bytes": 16,
+   "content_type": "application/json",
+   "detail": "no live sessions at startup",
+   "id": "sessions_live",
+   "ok": true,
+   "path": "/api/sessions",
+   "status": 200,
+   "summary": {
+    "count": 0
+   }
+  },
+  {
+   "body_sha256": "f8d76a4cc63ce0e3154262d8f555de7415e14ea6b7d03e9fec4fb5d8fbee2cef",
+   "bytes": 16,
+   "content_type": "application/json",
+   "detail": "expected 0 cold queen sessions",
+   "id": "sessions_history",
+   "ok": true,
+   "path": "/api/sessions/history",
+   "status": 200,
+   "summary": {
+    "count": 0
+   }
+  },
+  {
+   "body_sha256": "5a2b80779727de4737d00702bfbcf72d0fd2fb4aa7639f41f6c3d7b1323e57a8",
+   "bytes": 1690,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "config_llm",
+   "ok": true,
+   "path": "/api/config/llm",
+   "status": 200,
+   "summary": {
+    "active_subscription": "NoneType",
+    "api_base": "NoneType",
+    "api_key_env_var": "NoneType",
+    "connected_providers": [
+     0,
+     null
+    ],
+    "detected_subscriptions": [
+     0,
+     null
+    ],
+    "has_api_key": "bool",
+    "max_context_tokens": "NoneType",
+    "max_tokens": "NoneType",
+    "model": "str",
+    "provider": "str",
+    "subscriptions": [
+     7,
+     {
+      "default_model": "str",
+      "description": "str",
+      "flag": "str",
+      "id": "str",
+      "name": "str",
+      "provider": "str"
+     }
+    ]
+   }
+  },
+  {
+   "body_sha256": "51bc71747a5e86c784cd79ea6cae32b7f167210a5ffa96fbd362cf133415fcb1",
+   "bytes": 7274,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "config_models",
+   "ok": true,
+   "path": "/api/config/models",
+   "status": 200,
+   "summary": {
+    "models": {
+     "anthropic": [
+      3,
+      {
+       "id": "str",
+       "label": "str",
+       "max_context_tokens": "int",
+       "max_tokens": "int",
+       "recommended": "bool",
+       "supports_vision": "bool"
+      }
+     ],
+     "cerebras": [
+      3,
+      {
+       "id": "str",
+       "label": "str",
+       "max_context_tokens": "int",
+       "max_tokens": "int",
+       "recommended": "bool",
+       "supports_vision": "bool"
+      }
+     ],
+     "deepseek": [
+      3,
+      {
+       "id": "str",
+       "label": "str",
+       "max_context_tokens": "int",
+       "max_tokens": "int",
+       "pricing_usd_per_mtok": {
+        "cache_read": "float",
+        "input": "float",
+        "output": "float"
+       },
+       "recommended": "bool",
+       "supports_vision": "bool"
+      }
+     ],
+     "gemini": [
+      3,
+      {
+       "id": "str",
+       "label": "str",
+       "max_context_tokens": "int",
+       "max_tokens": "int",
+       "recommended": "bool",
+       "supports_vision": "bool"
+      }
+     ],
+     "groq": [
+      4,
+      {
+       "id": "str",
+       "label": "str",
+       "max_context_tokens": "int",
+       "max_tokens": "int",
+       "recommended": "bool",
+       "supports_vision": "bool"
+      }
+     ],
+     "kimi": [
+      2,
+      {
+       "id": "str",
+       "label": "str",
+       "max_context_tokens": "int",
+       "max_tokens": "int",
+       "pricing_usd_per_mtok": {
+        "cache_read": "float",
+        "input": "float",
+        "output": "int"
+       },
+       "recommended": "bool",
+       "supports_vision": "bool"
+      }
+     ],
+     "minimax": [
+      2,
+      {
+       "id": "str",
+       "label": "str",
+       "max_context_tokens": "int",
+       "max_tokens": "int",
+       "pricing_usd_per_mtok": {
+        "input": "float",
+        "output": "float"
+       },
+       "recommended": "bool",
+       "supports_vision": "bool"
+      }
+     ],
+     "mistral": [
+      4,
+      {
+       "id": "str",
+       "label": "str",
+       "max_context_tokens": "int",
+       "max_tokens": "int",
+       "recommended": "bool",
+       "supports_vision": "bool"
+      }
+     ],
+     "openai": [
+      4,
+      {
+       "id": "str",
+       "label": "str",
+       "max_context_tokens": "int",
+       "max_tokens": "int",
+       "pricing_usd_per_mtok": {
+        "input": "int",
+        "output": "int"
+       },
+       "recommended": "bool",
+       "supports_vision": "bool"
+      }
+     ],
+     "openrouter": [
+      9,
+      {
+       "id": "str",
+       "label": "str",
+       "max_context_tokens": "int",
+       "max_tokens": "int",
+       "recommended": "bool",
+       "supports_vision": "bool"
+      }
+     ],
+     "together": [
+      4,
+      {
+       "id": "str",
+       "label": "str",
+       "max_context_tokens": "int",
+       "max_tokens": "int",
+       "recommended": "bool",
+       "supports_vision": "bool"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "body_sha256": "fb742b59eb4692445ecf8104075d497e2bbb4b11360f7447e5661d6f130b6ad9",
+   "bytes": 81,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "config_profile",
+   "ok": true,
+   "path": "/api/config/profile",
+   "status": 200,
+   "summary": {
+    "about": "str",
+    "density": "str",
+    "displayName": "str",
+    "prompt_library_sort": "NoneType",
+    "theme": "str"
+   }
+  },
+  {
+   "body_sha256": "3b91015666806496e5aabf6fac0cdf9b3fa05899b1ed4754e6c3b2fd5286e66f",
+   "bytes": 109,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "config_features",
+   "ok": true,
+   "path": "/api/config/features",
+   "status": 200,
+   "summary": {
+    "features": {
+     "adaptive_tool_budget": "bool",
+     "email_senders": "bool",
+     "memory_timeline": "bool",
+     "stall_check": "bool"
+    }
+   }
+  },
+  {
+   "body_sha256": "c41f6d366759d1b55648517e0939bcc5662bd1a5ff4d4a9bbacc438400c1805b",
+   "bytes": 169,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "config_memory",
+   "ok": true,
+   "path": "/api/config/memory",
+   "status": 200,
+   "summary": {
+    "memory": {
+     "recall_mode": "str",
+     "recall_mode_env": "NoneType",
+     "recall_modes": [
+      3,
+      "str"
+     ],
+     "reflection_model": "str",
+     "reflection_models": [
+      2,
+      "str"
+     ]
+    }
+   }
+  },
+  {
+   "body_sha256": "41251d122af8a0b5699f8444accabadb83a694192cf8c2c0a1e29b83a66594bd",
+   "bytes": 16,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "config_sentinel",
+   "ok": true,
+   "path": "/api/config/sentinel",
+   "status": 200,
+   "summary": {
+    "sentinel": {}
+   }
+  },
+  {
+   "body_sha256": "4458c0e46755d80ea5f724bae659b7d0aa0552902b7b299b44edf6171a94616b",
+   "bytes": 1354,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "config_rate_limits",
+   "ok": true,
+   "path": "/api/config/rate-limits",
+   "status": 200,
+   "summary": {
+    "limits": [
+     8,
+     {
+      "action_type": "str",
+      "daily": "int",
+      "daily_default": "int",
+      "daily_max": "int",
+      "hourly": "int",
+      "hourly_default": "int",
+      "hourly_max": "int",
+      "min_delay_s": "int",
+      "platform": "str"
+     }
+    ]
+   }
+  },
+  {
+   "body_sha256": "71eeb655571ed136457d4fcdeee51cdb5987e760da8a8751b9c6948c6f4a5dae",
+   "bytes": 15,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "config_provider_library",
+   "ok": true,
+   "path": "/api/config/provider-library",
+   "status": 200,
+   "summary": {
+    "library": {}
+   }
+  },
+  {
+   "body_sha256": "d1a2769008713fb2eae728783fff706e1ffb0c9f06c574f2264ae4093b9e5d0b",
+   "bytes": 227,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "config_external_skills",
+   "ok": true,
+   "path": "/api/config/external-skills",
+   "status": 200,
+   "summary": {
+    "paths": [
+     0,
+     null
+    ],
+    "resolved": [
+     0,
+     null
+    ],
+    "suggestions": [
+     2,
+     {
+      "exists": "bool",
+      "path": "str",
+      "resolved": "str",
+      "skills": "int"
+     }
+    ]
+   }
+  },
+  {
+   "body_sha256": "906adbc64850cd25fcb91aa7a480058d3d86312b973eb57c01a2e30dcb82e93e",
+   "bytes": 67,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "config_llm_sections",
+   "ok": true,
+   "path": "/api/config/llm-sections",
+   "status": 200,
+   "summary": {
+    "judge": "NoneType",
+    "llm": "NoneType",
+    "vision_fallback": "NoneType",
+    "worker_llm": "NoneType"
+   }
+  },
+  {
+   "body_sha256": "fb94de7d083d6f0ad38a2635af9fcd948e560278c8dddbac2b1cf13e81a1912e",
+   "bytes": 47,
+   "content_type": "application/json",
+   "detail": "expected 0 credentials from metadata index",
+   "id": "credentials",
+   "ok": true,
+   "path": "/api/credentials",
+   "status": 200,
+   "summary": {
+    "count": 0,
+    "ids": [],
+    "unreadable": 0
+   }
+  },
+  {
+   "body_sha256": "e4dd1512b606204b37f2c6d30ced9ba8c316cadbd6e9e8f822bf3b3c979a0e4c",
+   "bytes": 100350,
+   "content_type": "application/json",
+   "detail": "credential spec catalog readable",
+   "id": "credential_specs",
+   "ok": true,
+   "path": "/api/credentials/specs",
+   "status": 200,
+   "summary": {
+    "has_aden_key": false,
+    "specs": 115
+   }
+  },
+  {
+   "body_sha256": "f004b778d70ad4ee3ca0409fb963d5af392dfe111c724e00eebd652ce86ad6f8",
+   "bytes": 76,
+   "content_type": "application/json",
+   "detail": "oauth status readable",
+   "id": "credential_oauth_status",
+   "ok": true,
+   "path": "/api/credentials/oauth-status",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "accounts_by_provider",
+     "fetched_at",
+     "has_aden_key"
+    ]
+   }
+  },
+  {
+   "body_sha256": "536e328e0f0e0e3c1a1487c17fb4f0b5641ce7225b7214c09b2702af1c451820",
+   "bytes": 192298,
+   "content_type": "application/json",
+   "detail": "skill catalog and queen scopes readable",
+   "id": "skills",
+   "ok": true,
+   "path": "/api/skills",
+   "status": 200,
+   "summary": {
+    "colonies": 1,
+    "queens": 13,
+    "skills": 195
+   }
+  },
+  {
+   "body_sha256": "2ae6b70fe17cc7829f5ebe2ca09c7e8bdf6173d7efcb3f1b03a57ad33d3d62ac",
+   "bytes": 753,
+   "content_type": "application/json",
+   "detail": "skill scopes match home queens",
+   "id": "skill_scopes",
+   "ok": true,
+   "path": "/api/skills/scopes",
+   "status": 200,
+   "summary": {
+    "colonies": 1,
+    "queens": 13
+   }
+  },
+  {
+   "body_sha256": "6554a5b32aa7cda55103af11217edd202dfbdb4f5d15b1dca298233e961fdb84",
+   "bytes": 7751,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "models_overview",
+   "ok": true,
+   "path": "/api/models/overview",
+   "status": 200,
+   "summary": {
+    "endpoints": [
+     1,
+     {
+      "api_base": "str",
+      "builtin": "bool",
+      "has_key": "bool",
+      "name": "str",
+      "running": "bool"
+     }
+    ],
+    "judge": {
+     "api_base": "NoneType",
+     "configured": "bool",
+     "model": "NoneType"
+    },
+    "providers": [
+     11,
+     {
+      "connected": "bool",
+      "id": "str",
+      "models": [
+       3,
+       {
+        "id": "str",
+        "label": "str",
+        "max_context_tokens": "int",
+        "recommended": "bool",
+        "supports_vision": "bool"
+       }
+      ]
+     }
+    ],
+    "queens": [
+     0,
+     null
+    ],
+    "slots": {
+     "llm": "NoneType",
+     "vision_fallback": "NoneType",
+     "worker_llm": "NoneType"
+    },
+    "subscriptions": [
+     7,
+     {
+      "active": "bool",
+      "description": "str",
+      "detected": "bool",
+      "id": "str",
+      "model": "str",
+      "name": "str",
+      "own_risk": "bool"
+     }
+    ]
+   }
+  },
+  {
+   "body_sha256": "dfd24b5db457fb83e56012f4aaef5914ac95aec210573060665c318ca926e100",
+   "bytes": 1364,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "mcp_servers",
+   "ok": true,
+   "path": "/api/mcp/servers",
+   "status": 200,
+   "summary": {
+    "servers": [
+     5,
+     {
+      "description": "str",
+      "enabled": "bool",
+      "last_error": "NoneType",
+      "last_health_check_at": "NoneType",
+      "last_health_status": "NoneType",
+      "name": "str",
+      "removable": "bool",
+      "source": "str",
+      "tool_count": "NoneType",
+      "transport": "str"
+     }
+    ]
+   }
+  },
+  {
+   "body_sha256": "86b4d08a491be2fef05ab64006a0347c7eeae49e297bc1e0368016b2531151b8",
+   "bytes": 16,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "memories",
+   "ok": true,
+   "path": "/api/memories",
+   "status": 200,
+   "summary": {
+    "memories": [
+     0,
+     null
+    ]
+   }
+  },
+  {
+   "body_sha256": "89d5c81df17a0606f609d3e51c3c818a9457d49e886fce6b4d78a7a95452154f",
+   "bytes": 15,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "memories_retired",
+   "ok": true,
+   "path": "/api/memories/retired",
+   "status": 200,
+   "summary": {
+    "retired": [
+     0,
+     null
+    ]
+   }
+  },
+  {
+   "body_sha256": "5a737bc4e3e9912af2eb979811df3a99710d0c329d01a21cbd21d61de4af03e5",
+   "bytes": 15,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "prompts",
+   "ok": true,
+   "path": "/api/prompts",
+   "status": 200,
+   "summary": {
+    "prompts": [
+     0,
+     null
+    ]
+   }
+  },
+  {
+   "body_sha256": "d19385b6e0e60867f9a1a607a9b71ae0efe9dcb642b72e1d9bb803c75df3abe3",
+   "bytes": 16,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "channels",
+   "ok": true,
+   "path": "/api/channels",
+   "status": 200,
+   "summary": {
+    "channels": [
+     0,
+     null
+    ]
+   }
+  },
+  {
+   "body_sha256": "b8508f62b155fadf3459de0e2090bd4d93db34b92ec6686b11e42cc64604d662",
+   "bytes": 212,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "health_resources",
+   "ok": true,
+   "path": "/api/health/resources",
+   "status": 200,
+   "summary": {
+    "available": "bool",
+    "history": [
+     0,
+     null
+    ],
+    "interval_s": "int",
+    "thresholds": {
+     "crit_avail_frac": "float",
+     "crit_avail_mb": "float",
+     "crit_renderers": "int",
+     "warn_avail_frac": "float",
+     "warn_avail_mb": "float",
+     "warn_renderers": "int"
+    },
+    "verdict": "str"
+   }
+  },
+  {
+   "body_sha256": "f34cdc7b5eaa952ac5d61e53e75f4b9b48723d39e9bb9171a5a4ceb282431b6c",
+   "bytes": 16,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "janitor_report",
+   "ok": true,
+   "path": "/api/maintenance/janitor/report",
+   "status": 200,
+   "summary": {
+    "report": "NoneType"
+   }
+  }
+ ],
+ "failures": [],
+ "generated_at": "2026-12-03T01:42:07Z",
+ "home": {
+  "colony_entries": [
+   ".migrations"
+  ],
+  "configuration_json_present": false,
+  "credential_key_present": true,
+  "credentials_count": 0,
+  "credentials_metadata_version": "2.0",
+  "markers": {
+   ".migrated-v2": true,
+   ".migrated-v3": false,
+   "colony_sessions_v1": true
+  },
+  "misc_session_dirs": 2155,
+  "queen_dirs": [
+   "queen_brand_design",
+   "queen_content_creation",
+   "queen_finance_fundraising",
+   "queen_growth",
+   "queen_lead_gen",
+   "queen_legal",
+   "queen_market_research",
+   "queen_operations",
+   "queen_outbound",
+   "queen_product_strategy",
+   "queen_sales",
+   "queen_talent",
+   "queen_technology"
+  ],
+  "queen_profile_count": 13,
+  "queen_session_dirs": 0,
+  "root": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-migration-20261203/hive-home",
+  "tracker": {
+   "exists": true,
+   "path": "colonies/.migrations/tracker/tracker.db",
+   "tables": {
+    "_tracker_changes": 0,
+    "_tracker_meta": 1,
+    "_tracker_registry": 0
+   },
+   "user_version": 3
+  },
+  "visible_colonies": []
+ },
+ "totals": {
+  "checks": 41,
+  "failed": 0,
+  "passed": 41
+ },
+ "verdict": "pass"
+}

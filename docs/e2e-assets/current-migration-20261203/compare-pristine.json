@@ -1,0 +1,54 @@
+{
+ "added": [
+  "colonies/.migrations/tracker/tracker.db-shm",
+  "colonies/.migrations/tracker/tracker.db-wal"
+ ],
+ "added_count": 2,
+ "added_unexpected_count": 2,
+ "after": "inventory-after-run.json",
+ "after_counts": {
+  "dir_count": 4429,
+  "file_count": 8425,
+  "other_count": 0,
+  "symlink_count": 0,
+  "total_bytes": 2370386
+ },
+ "after_root": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-migration-20261203/hive-home",
+ "before": "inventory-copy-before.json",
+ "before_counts": {
+  "dir_count": 4429,
+  "file_count": 8423,
+  "other_count": 0,
+  "symlink_count": 0,
+  "total_bytes": 2310461
+ },
+ "before_root": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-migration-20261203/hive-home",
+ "db_logical_equal_count": 0,
+ "format_only_count": 0,
+ "log_ignored_count": 1,
+ "modified": [
+  {
+   "classification": "log_ignored",
+   "fields": {
+    "sha256": [
+     "ee94655c1756398f1e43349afa2b04b91361b4c2966381d9acc46bc252bfe845",
+     "9eb4a6dd129a0446dd43c7602e373b0777e7dac6629faf4a904a3a251680ed25"
+    ],
+    "size": [
+     23083,
+     50240
+    ]
+   },
+   "path": "logs/hive-server.log"
+  }
+ ],
+ "modified_count": 1,
+ "mtime_only_count": 0,
+ "mtime_only_sample": [],
+ "removed": [],
+ "removed_count": 0,
+ "removed_unexpected_count": 0,
+ "semantic_change_count": 0,
+ "unchanged_count": 12851,
+ "verdict": "pass"
+}
