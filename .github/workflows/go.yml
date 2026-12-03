@@ -72,10 +72,10 @@ jobs:
           go install github.com/securego/gosec/v2/cmd/gosec@latest
 
       - name: Prime module cache (online, once)
-        run: go mod download
+        run: go mod download all
 
       - name: Prime tools module cache (online, once)
-        run: cd tools && go mod download
+        run: cd tools && go mod download all
 
       - name: make ci (offline, CGO_ENABLED=0)
         run: make ci
