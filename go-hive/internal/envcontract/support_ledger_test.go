@@ -51,6 +51,11 @@ func readLedger(t *testing.T) (supportLedger, string) {
 	t.Helper()
 	root := repoRoot(t)
 	path := filepath.Join(root, "go_hive", "contracts", "config-support-ledger.json")
+	if _, err := os.Stat(path); err != nil {
+		// The public mirror keeps go_hive at the repository root and ships the
+		// root contracts alongside it; only the monorepo has go_hive/contracts.
+		path = filepath.Join(root, "contracts", "config-support-ledger.json")
+	}
 	raw, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatalf("read %s: %v", path, err)
@@ -215,10 +220,19 @@ func TestSupportLedgerCoversEveryGap(t *testing.T) {
 // Parity-exempt: Go-side governance artifact; see TestSupportLedgerCoversEveryGap.
 func TestSupportLedgerWiredEntriesResolve(t *testing.T) {
 	ledger, root := readLedger(t)
-	tests := collectTestFuncs(t, filepath.Join(root, "go_hive", "go-hive"))
+	contractsRoot := filepath.Join(root, "go_hive", "contracts")
+	moduleRoot := filepath.Join(root, "go_hive", "go-hive")
+	mirrorLayout := false
+	if _, err := os.Stat(contractsRoot); err != nil {
+		// Public mirror: go-hive/ and contracts/ are repository-root siblings.
+		contractsRoot = filepath.Join(root, "contracts")
+		moduleRoot = filepath.Join(root, "go-hive")
+		mirrorLayout = true
+	}
+	tests := collectTestFuncs(t, moduleRoot)
 
 	contractStatus := map[string]string{}
-	cfgRaw, err := os.ReadFile(filepath.Join(root, "go_hive", "contracts", "config-keys.json"))
+	cfgRaw, err := os.ReadFile(filepath.Join(contractsRoot, "config-keys.json"))
 	if err != nil {
 		t.Fatalf("read config-keys.json: %v", err)
 	}
@@ -296,6 +310,12 @@ func TestSupportLedgerWiredEntriesResolve(t *testing.T) {
 			path := filepath.Join(root, filepath.FromSlash(anchor.File))
 			raw, err := os.ReadFile(path)
 			if err != nil {
+				if mirrorLayout {
+					// The public mirror intentionally ships only the Go port and
+					// root contracts; Python reference anchors are not present.
+					t.Logf("mirror layout: cannot resolve reference anchor %s", anchor.File)
+					continue
+				}
 				t.Errorf("%s anchor %s: %v", label, anchor.File, err)
 				continue
 			}
