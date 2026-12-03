@@ -343,7 +343,9 @@ func handleSessionEventsStream(w http.ResponseWriter, r *http.Request, deps Chat
 		case payload := <-queue:
 			writeSSEData(w, flusher, payload)
 		case <-heartbeat.C:
-			fmt.Fprint(w, ": heartbeat\n\n")
+			// Python's SSE heartbeat comment is ": keepalive" on every stream;
+			// keep the chat stream byte-compatible too.
+			fmt.Fprint(w, ": keepalive\n\n")
 			flusher.Flush()
 		}
 	}

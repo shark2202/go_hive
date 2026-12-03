@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "f8e507ebb7f4",
+  "generated_at_commit": "e49dcddb98d3",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
     "packages": 119,
@@ -5286,7 +5286,7 @@
         "ext:frontend"
       ],
       "definition": "internal/server/chat_routes.go:handleSessionEventsStream（GET /api/sessions/{session_id}/events）",
-      "guarantee": "每帧 event: <EventType> + data: <AgentEvent.ToDict()>；订阅时先发 event: session_snapshot；空闲发 ': heartbeat' 注释；?types=a,b 可过滤。",
+      "guarantee": "每帧 event: <EventType> + data: <AgentEvent.ToDict()>；订阅时先发 event: session_snapshot；空闲发 ': keepalive' 注释；?types=a,b 可过滤。",
       "failure_behavior": "非 Flusher 500；会话不存在 404；队列满时非阻塞丢帧，客户端靠 snapshot 与重连恢复。",
       "compatibility": "additive",
       "enforcement": [

@@ -147,7 +147,7 @@ Go 的模型是：
 |---|---|---|
 | **主动不移植** | 图执行引擎、checkpoint、node retry、EntryPoint 热替换 | 与 colony+agentloop 路线冲突；10 个 out_of_scope |
 | **验证边界** | Windows 实机、Actions release、真实第三方 OAuth、真实第三方 MCP、UI 像素回归 | 本机没有 Windows/凭据/像素基线；只能登记 |
-| **表示差异** | raw tool schema 7 条、env 4 parse_differs、config Go-only/unread、SSE keepalive/尾部事件 | 语言/格式/版本差异；语义已归一化或已登记 |
+| **表示差异** | raw tool schema 7 条、env 4 parse_differs、config Go-only/unread、SSE keepalive 相位/尾部事件 | 语言/格式/版本差异；语义已归一化或已登记 |
 | **少量产品长尾** | `csv_sql`（upstream disabled）、MCP reload 额外 `live` 对象、colony rename 的 Go 重指向 A43、UI 移动端/locale/404 轮询 | 上游禁用或 Go 有意的安全/一致性改进；UI 仍在收口 |
 
 `acceptance-progress.json` 的 P/R 很多是“证据边界未闭合”，不是“功能完全不可用”。严格率 22.2% 只统计 A，因此不能当成 78% 失败率。

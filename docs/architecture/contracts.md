@@ -1,6 +1,6 @@
 # 接口与契约（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `f8e507ebb7f4`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `e49dcddb98d3`
 > 契约是模块之间「靠什么约束交互」的清单：谁提供、谁消费、定义在哪、保证什么、失败怎么表现、变更属于加法还是破坏、由什么机制强制。
 > `providers` / `consumers` 里的 `ext:` 前缀表示外部消费面（前端、运维、MCP server、外部调用方），不是仓库内的包。
 
@@ -240,7 +240,7 @@
 - **定义**：`internal/server/chat_routes.go:handleSessionEventsStream（GET /api/sessions/{session_id}/events）`
 - **提供方**：`internal/server`、`internal/eventbus`
 - **消费方**：`ext:frontend`
-- **保证**：每帧 event: <EventType> + data: <AgentEvent.ToDict()>；订阅时先发 event: session_snapshot；空闲发 ': heartbeat' 注释；?types=a,b 可过滤。
+- **保证**：每帧 event: <EventType> + data: <AgentEvent.ToDict()>；订阅时先发 event: session_snapshot；空闲发 ': keepalive' 注释；?types=a,b 可过滤。
 - **失败行为**：非 Flusher 500；会话不存在 404；队列满时非阻塞丢帧，客户端靠 snapshot 与重连恢复。
 - **兼容规则**：`additive`
 - **强制手段**：单元、集成或 e2e 测试、gen_arch --check 防漂移

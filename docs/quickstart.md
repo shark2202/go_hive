@@ -330,7 +330,7 @@ data: {"colony_id":null,"correlation_id":"…","data":{"content":"third turn","i
 说明：
 
 - 事件名是小写；`?types=` 按事件名精确过滤，写 `CLIENT_INPUT_RECEIVED` 过滤不到。
-- 每 20 秒发一行注释心跳 `: heartbeat`。
+- 每 15 秒发一行注释心跳 `: keepalive`。
 - 这里只有会话事件总线事件（如 `client_input_received`），**没有**逐 token 的模型流。
 
 ## 10. 停止会话与服务

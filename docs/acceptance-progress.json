@@ -267,7 +267,7 @@
           "label": "WS/SSE",
           "status_raw": "P",
           "status": "P",
-          "next": "4 个 Go lifecycle 扩展已登记；stop 尾 1 条 Python-only `loop_state_changed`；keepalive `: keepalive` vs `: heartbeat`、相位差异；9 条已声明值异常"
+          "next": "4 个 Go lifecycle 扩展已登记；stop 尾 1 条 Python-only `loop_state_changed`；keepalive 相位差异；9 条已声明值异常"
         },
         {
           "id": "S-03",

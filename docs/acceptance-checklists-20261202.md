@@ -61,7 +61,7 @@
 | ID | 产品面 | 契约/证据 | 状态 | 残差 |
 |---|---|---|---|---|
 | S-01 | HTTP API | `contracts/api-routes.json`（Python 222/Go 226，缺口 0）；api_parity 176/176（契约 GET 91/91；路由覆盖 222 分类）；写矩阵 148 probes（100 mutating calls，81/131 routes） | P | HTTP invariant partial；5 Go 扩展 + 1 alias 已登记 |
-| S-02 | WS/SSE | `contracts/sse-frames/*`、event taxonomy registry；flow PASS；SSE golden `sse-golden-20261202`（113/148 raw，111/110 core） | P | 4 个 Go lifecycle 扩展已登记；stop 尾 1 条 Python-only `loop_state_changed`；keepalive `: keepalive` vs `: heartbeat`、相位差异；9 条已声明值异常 |
+| S-02 | WS/SSE | `contracts/sse-frames/*`、event taxonomy registry；flow PASS；SSE golden `sse-golden-20261202`（113/148 raw，111/110 core） | P | 4 个 Go lifecycle 扩展已登记；stop 尾 1 条 Python-only `loop_state_changed`；keepalive 相位差异；9 条已声明值异常 |
 | S-03 | CLI | `docs/appearance-master-matrix.html`、C11；INV-CLI-01 aligned | A | 无当前未解释差异 |
 | S-04 | Tool definitions | `contracts/tool-definitions.json`（59 reference/103 go-only）；live audit 53 shared / 53 desc / 53 normalized schema / 0 true gaps | P | 7 条 representation-only；`csv_sql` upstream-disabled |
 | S-05 | Skills | `INV-SKILL-01` aligned；skills/scopes 已修 | A | 无当前未解释差异 |
