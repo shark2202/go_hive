@@ -37,7 +37,7 @@ go_hive 没有对齐，不是“某几个函数没写完”，而是三个结构
 | Go package | 119 | 393 条内部 import 边 |
 | Python 参考文件 / 行数 | 544 / 190,483 | `core`（含测试） |
 | C12 模块账本 | 273 files | 241 ported / 21 partial / 11 out_of_scope |
-| 当前 CI | wave-172 rc=0 | 7,113 tests |
+| 当前 CI | wave-172 rc=0 | 7,105 tests |
 
 ### 1.2 并行 lane 的规模
 
@@ -246,6 +246,8 @@ Go 的模型是：
 
 ### R4（中置信，逐 symbol）：图时代 Go-only 死 helper
 
+**执行状态（2026-12-03）**：已由 `5c17c8b37` 删除 10 个零生产调用符号；deadcode `427→417`（0 new），targeted tests/build/parity/wiring/module-inventory/consistency 均 PASS。
+
 `deadcode_baseline.json` 中可定位的例子：
 
 - `internal/storage/checkpoint_store.go` 的 `LoadCheckpoint` / `DeleteCheckpoint` / `PruneCheckpoints` / `CheckpointExists`（图 checkpoint 语义）；
@@ -310,7 +312,7 @@ Go 的模型是：
 | 迁移 | clean home 41/41、rich home 76/76、0 missing/added/changed；tracker 预期迁移 | 数据语义级通过；跨平台/真实 OAuth 未验证 |
 | 工具面 | 53 shared、53/53 desc、53/53 normalized schema、0 true gap、7 representation-only | 语义通过；raw schema 是表示差异 |
 | graph 能力 | 10 out_of_scope + 15 graph_era partial | **主动不移植**；不是待补 bug |
-| env/config | env 4 parse_differs（machine-checked）、Python-only 6、Go-only 43；config 4 Go-only / 1 partial / 1 unread | 多为平台/额外面/未读；不是未解释漂移 |
+| env/config | env 4 parse_differs（machine-checked）、Python-only 7、Go-only 43；config 4 Go-only / 1 partial / 1 unread | 多为平台/额外面/未读；不是未解释漂移 |
 | UI | 移动端 desktop-first、EN 中文日期、`queen-dm` debug 日志、task-list 404 轮询；无像素回归 | 当前 `lane/ui-residual` 正在收口 |
 | Windows/Actions | 无 Windows 主机；token 无 workflow scope | 外部阻塞；代码存在不等于实机通过 |
 | 真实 OAuth/MCP/第三方 | 仅 fake/fixture 或可读性验证 | 验证边界，不是已证明的代码缺口 |

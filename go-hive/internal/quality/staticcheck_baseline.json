@@ -2,8 +2,8 @@
   "schema": 1,
   "tool": "staticcheck",
   "version": "staticcheck 2026.2.2 (0.8.2)",
-  "issue_count": 365,
-  "unique_findings": 310,
+  "issue_count": 364,
+  "unique_findings": 309,
   "policy": "frozen legacy findings; new findings fail the gate. Keyed by code|module-relative file|message so line movement is ignored. Use --update only when intentionally accepting the current state.",
   "issues": {
     "S1000|internal/colony/reap_test.go|should use a simple channel send/receive instead of select with a single case": 1,
@@ -73,7 +73,6 @@
     "ST1005|internal/tools/mcp_connection_manager.go|error strings should not be capitalized": 1,
     "ST1005|internal/tools/mcp_sse.go|error strings should not be capitalized": 4,
     "ST1005|internal/tracker/tracker.go|error strings should not end with punctuation or newlines": 1,
-    "U1000|internal/agentloop/compaction_debug.go|func compactionLogDir is unused": 1,
     "U1000|internal/agentloop/conversation.go|var errNotImplemented is unused": 1,
     "U1000|internal/agentloop/loop.go|field correlation is unused": 1,
     "U1000|internal/agentloop/message.go|func strPtr is unused": 1,

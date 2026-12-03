@@ -129,7 +129,7 @@
       "observable": ["env", "config", "client"],
       "rule": "上游读取的 env 名、默认值、空值/布尔/数值解析、与 configuration.json 的覆盖优先级必须一致。",
       "status": "partial",
-      "current": "Python 90 / Go 127；common 84；py-only 6（均为 HIVE_GCU_MEMTRACE*）；go-only 43；parse differs 4（均已登记）；default+parse differ 0；aligned 70；HIVE_STORAGE_PATH 与 HIVE_SPLIT_WORKER_EVENTS 已对齐。",
+      "current": "Python 90 / Go 126；common 83；py-only 7（GCU 平台）；go-only 43；parse differs 4（均已登记）；default+parse differ 0；aligned 69；HIVE_STORAGE_PATH 与 HIVE_SPLIT_WORKER_EVENTS 已对齐。",
       "evidence": [
         {"path": "go_hive/contracts/env-vars.json", "kind": "contract", "selector": "summary"},
         {"path": "go_hive/docs/env-parse-differential-20261202.md", "kind": "report"},

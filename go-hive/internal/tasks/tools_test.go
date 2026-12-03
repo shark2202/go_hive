@@ -12,8 +12,20 @@ import (
 
 func newTestToolRegistry(store *TaskStore, pivot *PivotHandler) *Registry {
 	reg := NewRegistry()
-	RegisterTaskTools(reg, store, pivot)
+	registerTaskToolsForTest(reg, store, pivot)
 	return reg
+}
+
+// registerTaskToolsForTest mirrors the deleted test-only RegisterTaskTools
+// helper: production callers register BuildSessionTools through the
+// toolcatalog/colony bindings.
+func registerTaskToolsForTest(reg *Registry, store *TaskStore, pivot *PivotHandler) {
+	if store == nil {
+		store = GetTaskStore()
+	}
+	for _, tool := range BuildSessionTools(store, pivot) {
+		reg.Register(tool)
+	}
 }
 
 func invokeTool(t *testing.T, reg *Registry, name string, inputs map[string]any) map[string]any {

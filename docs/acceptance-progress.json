@@ -309,7 +309,7 @@
           "label": "Env",
           "status_raw": "P",
           "status": "P",
-          "next": "4 parse_differs（machine-checked）、6 Python-only、43 literal/go-only；Unicode Nd 数字解析已对齐"
+          "next": "4 parse_differs（machine-checked）、7 Python-only、43 literal/go-only；Unicode Nd 数字解析已对齐"
         },
         {
           "id": "S-09",

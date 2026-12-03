@@ -1,0 +1,34 @@
+# git grep in the worktree after removal
+# Only documentation comments remain; no Go code references the removed symbols.
+
+=== LoadCheckpoint ===
+(no hits)
+=== DeleteCheckpoint ===
+(no hits)
+=== PruneCheckpoints ===
+(no hits)
+=== CheckpointExists ===
+(no hits)
+=== updateIndexRemove ===
+(no hits)
+=== parsePythonDatetime ===
+(no hits)
+=== SessionStateFromLegacyRun ===
+(no hits)
+=== DeprecatedClientFacingWarning ===
+(no hits)
+=== WarnIfDeprecatedClientFacing ===
+(no hits)
+=== compactionLogDir ===
+(no hits)
+=== RegisterTaskTools ===
+go_hive/go-hive/internal/tasks/register.go:5:// RegisterTaskTools was test-only plumbing: it copied BuildSessionTools into an
+go_hive/go-hive/internal/tasks/tools_test.go:19:// registerTaskToolsForTest mirrors the deleted test-only RegisterTaskTools
+=== SessionTaskListID ===
+go_hive/go-hive/internal/tasks/scoping.go:5:// The graph-era scoping helpers (SessionTaskListID, ColonyTaskListID,
+=== ColonyTaskListID ===
+go_hive/go-hive/internal/tasks/scoping.go:5:// The graph-era scoping helpers (SessionTaskListID, ColonyTaskListID,
+=== ParseTaskListID ===
+go_hive/go-hive/internal/tasks/scoping.go:6:// ParseTaskListID, ResolveTaskListID) were test-only: after the unregistered
+=== ResolveTaskListID ===
+go_hive/go-hive/internal/tasks/scoping.go:6:// ParseTaskListID, ResolveTaskListID) were test-only: after the unregistered

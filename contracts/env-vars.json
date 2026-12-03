@@ -18,16 +18,16 @@
     },
     "expected": {
       "python": 90,
-      "go": 127,
-      "common": 84,
-      "python_only": 6,
+      "go": 126,
+      "common": 83,
+      "python_only": 7,
       "go_only": 43
     },
     "reproduced": {
       "python": 90,
-      "go": 127,
-      "common": 84,
-      "python_only": 6,
+      "go": 126,
+      "common": 83,
+      "python_only": 7,
       "go_only": 43
     },
     "counts_match": true,
@@ -67,7 +67,9 @@
         "HIVE_SPLIT_WORKER_EVENTS",
         "HIVE_TRACKER_WORKER_TOOL_CALLS"
       ],
-      "common_lost": [],
+      "common_lost": [
+        "HIVE_TASK_LIST_ID"
+      ],
       "python_only_dropped": [
         "HIVE_AGENT_NAME",
         "HIVE_COMPACTION_DEBUG",
@@ -86,25 +88,27 @@
         "HIVE_SPLIT_WORKER_EVENTS",
         "HIVE_TRACKER_WORKER_TOOL_CALLS"
       ],
-      "python_only_added": [],
+      "python_only_added": [
+        "HIVE_TASK_LIST_ID"
+      ],
       "normalization": "published 'HIVE_RETENTION_' (trailing underscore) maps to 'HIVE_RETENTION_*'"
     }
   },
   "summary": {
     "python": 90,
-    "go": 127,
-    "common": 84,
-    "python_only": 6,
+    "go": 126,
+    "common": 83,
+    "python_only": 7,
     "go_only": 43,
     "status_counts": {
-      "aligned": 70,
+      "aligned": 69,
       "go_only": 10,
       "literal_only": 43,
       "parse_differs": 4,
-      "python_only": 6
+      "python_only": 7
     },
     "python_read_sites": 139,
-    "go_read_sites": 116
+    "go_read_sites": 115
   },
   "inventory": {
     "common": [
@@ -174,7 +178,6 @@
       "HIVE_STALL_CHECK",
       "HIVE_STORAGE_PATH",
       "HIVE_TASK_COMPLETED_CLEANUP",
-      "HIVE_TASK_LIST_ID",
       "HIVE_TASK_REMINDER_BACKOFF",
       "HIVE_TASK_REMINDER_COOLDOWN",
       "HIVE_TASK_REMINDER_SOFT_CAP",
@@ -199,7 +202,8 @@
       "HIVE_GCU_MEMTRACE_FRAMES",
       "HIVE_GCU_MEMTRACE_INTERVAL_S",
       "HIVE_GCU_MEMTRACE_TOP",
-      "HIVE_GCU_SCREENSHOT_CONCURRENCY"
+      "HIVE_GCU_SCREENSHOT_CONCURRENCY",
+      "HIVE_TASK_LIST_ID"
     ],
     "go_only": [
       "HIVE_AST_ANALYZE",
@@ -1399,7 +1403,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/agentloop/compaction_debug.go",
-            "line": 32,
+            "line": 31,
             "symbol": "compactionDebugEnabled",
             "parse": "helper",
             "helper": "envNonEmpty",
@@ -1972,7 +1976,7 @@
           },
           {
             "file": "go_hive/go-hive/internal/cli/loader.go",
-            "line": 989,
+            "line": 979,
             "symbol": "runtimeOwnerPID",
             "parse": "string",
             "snippet": "owner := os.Getenv(\"HIVE_DESKTOP_PARENT_PID\")",
@@ -1984,7 +1988,7 @@
         "writes": [
           {
             "file": "go_hive/go-hive/internal/cli/loader.go",
-            "line": 992,
+            "line": 982,
             "scope": "runtime"
           }
         ],
@@ -2646,8 +2650,8 @@
             "scope": "test"
           }
         ],
-        "mentions": 438,
-        "comments": 178
+        "mentions": 414,
+        "comments": 175
       },
       "notes": "fallback ~/.hive on both; Go converts to an absolute path."
     },
@@ -4111,7 +4115,7 @@
         "dev_reads": [],
         "test_reads": 2,
         "writes": [],
-        "mentions": 11,
+        "mentions": 10,
         "comments": 7
       },
       "notes": "py: `if not os.getenv(...)` — any non-empty value (incl. \"0\") turns the $HIVE_HOME/logs/hive-server.log handler off (20MB×3); go: same gate in internal/logging, wired into the serve logger by installRuntimeLogBuffer."
@@ -5232,9 +5236,9 @@
     },
     {
       "name": "HIVE_TASK_LIST_ID",
-      "audit_membership": "common",
-      "status": "aligned",
-      "status_basis": "defaults=(none) parse=['string']",
+      "audit_membership": "python_only",
+      "status": "python_only",
+      "status_basis": "python has a read site, go has none",
       "python": {
         "prod_reads": [
           {
@@ -5252,18 +5256,9 @@
         "comments": 0
       },
       "go": {
-        "prod_reads": [
-          {
-            "file": "go_hive/go-hive/internal/tasks/scoping.go",
-            "line": 50,
-            "symbol": "ResolveTaskListID",
-            "parse": "string",
-            "snippet": "if override := os.Getenv(\"HIVE_TASK_LIST_ID\"); override != \"\" {",
-            "default": ""
-          }
-        ],
+        "prod_reads": [],
         "dev_reads": [],
-        "test_reads": 4,
+        "test_reads": 0,
         "writes": [],
         "mentions": 1,
         "comments": 0

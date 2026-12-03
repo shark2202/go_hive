@@ -211,14 +211,14 @@ Go-only 行为或参考侧可靠性缺陷**，不是可以安全“改报告”�
 - `HIVE_BRIDGE_PORT`、`HIVE_DESKTOP_MODE`：复核无新的可对齐点；理由/锚点保持，
   仅补充 ASCII 数字助手与 Python `int()` 非 ASCII 数字的边界说明。
 
-计数保持：`aligned 70` / `parse_differs 4`。四项继续由
+计数保持：`aligned 69` / `parse_differs 4`。四项继续由
 `contracts/env-vars.json:p0_residuals` 与 `contracts/config-support-ledger.json`
 机器校验（锚点、理由、测试名单）。
 
 ### 4.2 2026-12-02 收口（lane/env-parse-residual）
 
 本车道把“剩余差异”从散文登记升级为**机器可复算的登记类型**，并补掉最后一个真实的
-解析器缺口。计数保持 `aligned 70` / `parse_differs 4`（`python_only 6`、`go_only 43`
+解析器缺口。计数保持 `aligned 69` / `parse_differs 4`（`python_only 7`、`go_only 43`
 不变）：四项没有一项可以诚实地改成 `aligned`，因为差异分别是 Go-only 生效语义、参考侧
 逐站点默认不一致、死常量、参考侧 import 期崩溃，而不是 Go 解析不到 Python 的值。
 

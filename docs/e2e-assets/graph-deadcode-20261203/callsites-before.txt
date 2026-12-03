@@ -1,0 +1,61 @@
+# git grep at baseline commit 4e409ad5f (before removal)
+# Every hit is either the definition itself, a self-call inside the same file,
+# or a _test.go caller. No non-test production caller exists.
+
+=== LoadCheckpoint ===
+go_hive/go-hive/internal/storage/checkpoint_store.go:49:func (s *CheckpointStore) LoadCheckpoint(checkpointID string) *schemas.Checkpoint {
+=== DeleteCheckpoint ===
+go_hive/go-hive/internal/storage/checkpoint_store.go:147:func (s *CheckpointStore) DeleteCheckpoint(checkpointID string) bool {
+go_hive/go-hive/internal/storage/checkpoint_store.go:179:		if s.DeleteCheckpoint(id) {
+=== PruneCheckpoints ===
+go_hive/go-hive/internal/storage/checkpoint_store.go:161:func (s *CheckpointStore) PruneCheckpoints(maxAgeDays int) int {
+=== CheckpointExists ===
+go_hive/go-hive/internal/storage/checkpoint_store.go:186:func (s *CheckpointStore) CheckpointExists(checkpointID string) bool {
+=== updateIndexRemove ===
+go_hive/go-hive/internal/storage/checkpoint_store.go:157:	s.updateIndexRemove(checkpointID)
+go_hive/go-hive/internal/storage/checkpoint_store.go:203:func (s *CheckpointStore) updateIndexRemove(checkpointID string) {
+=== parsePythonDatetime ===
+go_hive/go-hive/internal/storage/checkpoint_store.go:169:		created, err := parsePythonDatetime(cp.CreatedAt)
+go_hive/go-hive/internal/storage/checkpoint_store.go:235:func parsePythonDatetime(s string) (time.Time, error) {
+=== SessionStateFromLegacyRun ===
+go_hive/go-hive/internal/schemas/session_state.go:454:func SessionStateFromLegacyRun(run *Run, sessionID, streamID string) *SessionState {
+=== DeprecatedClientFacingWarning ===
+go_hive/go-hive/internal/agentloop/types.go:77:func DeprecatedClientFacingWarning(spec AgentSpec) string {
+go_hive/go-hive/internal/agentloop/types.go:90:	if warning := DeprecatedClientFacingWarning(spec); warning != "" {
+=== WarnIfDeprecatedClientFacing ===
+go_hive/go-hive/internal/agentloop/types.go:89:func WarnIfDeprecatedClientFacing(spec AgentSpec) {
+=== compactionLogDir ===
+go_hive/go-hive/internal/agentloop/compaction_debug.go:171:// compactionLogDir is $HIVE_HOME/compaction_log (hivehome already knows it).
+go_hive/go-hive/internal/agentloop/compaction_debug.go:172:func compactionLogDir(home hivehome.Home) string { return home.CompactionLogDir() }
+=== RegisterTaskTools ===
+go_hive/go-hive/internal/tasks/colony_tools.go:8:// RegisterTaskTools in register.go from session_tools.go; nothing here is
+go_hive/go-hive/internal/tasks/integration_test.go:22:	RegisterTaskTools(reg, store, nil)
+go_hive/go-hive/internal/tasks/integration_test.go:43:		RegisterTaskTools(workerReg, store, nil)
+go_hive/go-hive/internal/tasks/register.go:5:// RegisterTaskTools registers the four session task tools.
+go_hive/go-hive/internal/tasks/register.go:6:func RegisterTaskTools(registry *Registry, store *TaskStore, pivotHandler *PivotHandler) {
+go_hive/go-hive/internal/tasks/tools_test.go:15:	RegisterTaskTools(reg, store, pivot)
+=== SessionTaskListID ===
+go_hive/go-hive/internal/tasks/scoping.go:10:func SessionTaskListID(agentID, sessionID string) string {
+go_hive/go-hive/internal/tasks/scoping.go:64:		return SessionTaskListID(ctx.AgentID, sessionID)
+go_hive/go-hive/internal/tasks/scoping_test.go:9:	if got := SessionTaskListID("a", "b"); got != "session:a:b" {
+go_hive/go-hive/internal/tasks/scoping_test.go:10:		t.Fatalf("SessionTaskListID(a, b) = %q, want %q", got, "session:a:b")
+=== ColonyTaskListID ===
+go_hive/go-hive/internal/tasks/scoping.go:14:func ColonyTaskListID(colonyID string) string {
+go_hive/go-hive/internal/tasks/scoping_test.go:16:	if got := ColonyTaskListID("c"); got != "colony:c" {
+go_hive/go-hive/internal/tasks/scoping_test.go:17:		t.Fatalf("ColonyTaskListID(c) = %q, want %q", got, "colony:c")
+=== ParseTaskListID ===
+go_hive/go-hive/internal/tasks/scoping.go:26:func ParseTaskListID(taskListID string) ParsedTaskListID {
+go_hive/go-hive/internal/tasks/scoping_test.go:23:	parts := ParseTaskListID("session:agent:sess")
+go_hive/go-hive/internal/tasks/scoping_test.go:25:		t.Fatalf("ParseTaskListID(session:agent:sess) = %+v", parts)
+go_hive/go-hive/internal/tasks/scoping_test.go:31:	parts := ParseTaskListID("colony:abc")
+go_hive/go-hive/internal/tasks/scoping_test.go:33:		t.Fatalf("ParseTaskListID(colony:abc) = %+v", parts)
+=== ResolveTaskListID ===
+go_hive/go-hive/internal/tasks/scoping.go:49:func ResolveTaskListID(ctx TaskContext) string {
+go_hive/go-hive/internal/tasks/scoping_test.go:41:	if got := ResolveTaskListID(ctx); got != "session:x:r1" {
+go_hive/go-hive/internal/tasks/scoping_test.go:42:		t.Fatalf("ResolveTaskListID = %q, want %q", got, "session:x:r1")
+go_hive/go-hive/internal/tasks/scoping_test.go:50:	if got := ResolveTaskListID(ctx); got != "forced" {
+go_hive/go-hive/internal/tasks/scoping_test.go:51:		t.Fatalf("ResolveTaskListID = %q, want %q", got, "forced")
+go_hive/go-hive/internal/tasks/scoping_test.go:59:	if got := ResolveTaskListID(ctx); got != "session:alice:r123" {
+go_hive/go-hive/internal/tasks/scoping_test.go:60:		t.Fatalf("ResolveTaskListID = %q, want %q", got, "session:alice:r123")
+go_hive/go-hive/internal/tasks/scoping_test.go:68:	got := ResolveTaskListID(ctx)
+go_hive/go-hive/internal/tasks/scoping_test.go:70:		t.Fatalf("ResolveTaskListID = %q, want prefix %q", got, "unscoped:")

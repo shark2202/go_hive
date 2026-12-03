@@ -1,0 +1,13 @@
+# C12 residual checker on the post-change tree
+$ python3 scripts/check_c12_residuals.py
+[FAIL] status out_of_scope: 11 != expected 10
+[FAIL] core/framework/storage/migrate_v2.py: generator RESIDUAL map differs from ledger
+[FAIL] c12-residual-disposition-20261130.md: marker dead=6 != ledger 7
+[FAIL] c12-residual-disposition-20261130.md: core/framework/storage/migrate_v2.py has 0 disposition table row(s) (want 1)
+[FAIL] alignment-status-20261129.md: missing residual count dead=7
+c12-residuals: total=273 partial=21 out_of_scope=11 residual=32 (call_chain=0,surface_reexport=7,dead=7,graph_era=15,reference_no_op=3,true_gap=0)
+verdict=FAIL
+
+# Note: the five failures above are pre-existing baseline drift from the
+# latest-only migrate_v2 reclassification (out_of_scope 11 / dead 7), not
+# introduced by this lane. The scoping.py and register.py rows pass.

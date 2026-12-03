@@ -50,10 +50,10 @@
 | 内置 Skill | 25 文件逐字节一致（229,354 B） | **aligned** |
 | SSE / WS 事件 | 事件名 77/77；ported 65、partial 11；emitter missing 11（全部有分类，product 0）；frontend missing 2（frontend_noop 1 / out_of_scope 1，product 0） | **partial** |
 | 工具定义 | Python 59 / Go 149；shared 46；Python-only 13；Go-only 103 | **partial** |
-| env | Python 90 / Go 127；common 84；Python-only 6；Go-only 43；parse 差异 6 | **partial** |
+| env | Python 90 / Go 126；common 83；Python-only 7；Go-only 43；parse 差异 4 | **partial** |
 | configuration.json | 137 键 / 22 sections；aligned 131、go_only 4、go_partial 1、unread 1 | **partial** |
 | 存储 / 生命周期 | storage-verbatim v1 20/20、v2 59/59、colony-fork 32/32、probes 14/14（2026-11-30 lane 树复跑）；G2 v1-rich 50/50、v2-rich 99/99；F1–F8 已收口 | **partial**（SC-02..07 残余） |
-| C12 模块账本 | 273 = 242 ported / 21 partial / 10 out_of_scope | **partial** |
+| C12 模块账本 | 273 = 241 ported / 21 partial / 11 out_of_scope | **partial** |
 | Prompt / Skill 扫描面 | worker 动态装配 not_frozen；skill 扫描规则已由 `contracts/skill-discovery.json` 冻结 | **partial** |
 | MCP | 默认裸名、握手、tools/list/call、schema 透传已双跑；第三方 server 未全面验证 | **partial** |
 
@@ -113,21 +113,22 @@
 
 ### 3.4 环境变量
 
-Python 90 / Go 127；common 84；aligned 68。差异分三类：
+Python 90 / Go 126；common 83；aligned 69。差异分三类：
 
-**(a) Python-only 6 个**（GCU 平台，无 Go 读取点）：
+**(a) Python-only 7 个**（GCU 平台，无 Go 读取点）：
 
 `HIVE_GCU_MEMTRACE`、`HIVE_GCU_MEMTRACE_FILE`、`HIVE_GCU_MEMTRACE_FRAMES`、`HIVE_GCU_MEMTRACE_INTERVAL_S`、`HIVE_GCU_MEMTRACE_TOP`、`HIVE_GCU_SCREENSHOT_CONCURRENCY`
 
 **(b) Go-only 43 个**，例如：`HIVE_AST_ANALYZE`、`HIVE_HTTP_TOOLS`、`HIVE_BROWSERBRIDGE_HTTP`、`HIVE_MCP2CLI`、`HIVE_PYTHON`、`HIVE_CONTINUE_NUDGE_*`、`HIVE_LLM_STREAM_*`、浏览器与验证脚本开关等。必须逐项登记为扩展，不能整体算对齐。
 
-**(c) 6 个真实解析差异**：
+**(c) 4 个真实解析差异**：
 
 | 变量 | Python | Go | 可观察后果 |
 |---|---|---|---|
 | `HIVE_BRIDGE_PORT` | `int()` | string | 非数字输入的失败方式不同 |
 | `HIVE_DESKTOP_MODE` | 任意非空字符串为真（`"0"` 也 True） | 仅 `"1"` 为真 | 设为 `0` 时两侧行为相反 |
 | `HIVE_MAX_ITER` | string | int | 非法值处理不同 |
+| `HIVE_PAST_RECALL_TIMEOUT` | 空/坏值抛 `ValueError` | 3s fallback | 非法值回退不同（已登记） |
 | `HIVE_SPLIT_WORKER_EVENTS` | bool deny-list（0/false/no/off） | string switch | 大小写/未知值处理不同 |
 | `HIVE_STORAGE_PATH` | string | helper/string | 空值/空白处理可能不同 |
 | `HIVE_PAST_RECALL_TIMEOUT` | 默认 `"3"`、float | 默认 `""`/`"3"`、float+string | 缺省与非法值路径不同 |
@@ -155,11 +156,11 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 
 ### 3.7 C12 模块账本
 
-273 个上游单元 = **242 ported / 21 partial / 10 out_of_scope / 0 unported**（`contracts/module-inventory.json`，C12 `--check` PASS）。
+273 个上游单元 = **241 ported / 21 partial / 11 out_of_scope / 0 unported**（`contracts/module-inventory.json`，C12 `--check` PASS）。
 
-**31 条残余已全部给出唯一处置**（每条账本 entry 带 `residual{kind,python_anchor,go_anchor,reason}`；逐条锚点见 `go_hive/docs/reports/c12-residual-disposition-20261130.md`）：
+**32 条残余已全部给出唯一处置**（每条账本 entry 带 `residual{kind,python_anchor,go_anchor,reason}`；逐条锚点见 `go_hive/docs/reports/c12-residual-disposition-20261130.md`）：
 
-- 31 条残余全部有唯一 verdict：`call_chain` 0、`surface_reexport` 7、`dead` 6、`graph_era` 15、`reference_no_op` 3、`true_gap` 0。
+- 32 条残余全部有唯一 verdict：`call_chain` 0、`surface_reexport` 7、`dead` 7、`graph_era` 15、`reference_no_op` 3、`true_gap` 0。
 
 | verdict | 数量 | 含义 | 动作 |
 |---|---:|---|---|
@@ -198,7 +199,7 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 
 **10 个 out_of_scope 全部为 `graph_era`**：`agent_host.py`、`shared_state.py`、`preload_validation.py`、`checkpoint_config.py`、`context.py`、`edge.py`、`node_worker.py`、`orchestrator.py`、`safe_eval.py`、`validator.py`；Go 锚点统一为 `go_hive/go-hive/internal/agents/agent_spec.go:9`（loader 自述停在构造 AgentLoader/GraphSpec 之前）。
 
-- 证据：`contracts/module-inventory.json`（31/31 条 residual）；`go_hive/docs/reports/c12-residual-disposition-20261130.md`；`scripts/check_c12_residuals.py`。
+- 证据：`contracts/module-inventory.json`（32/32 条 residual）；`go_hive/docs/reports/c12-residual-disposition-20261130.md`；`scripts/check_c12_residuals.py`。
 
 ### 3.8 Prompt / Skill 扫描面
 
@@ -222,7 +223,7 @@ Python 90 / Go 127；common 84；aligned 68。差异分三类：
 | configuration（6） | 4 个 `mcp.*` 是 Go-only 扩展；`channels.<name>.enabled` 是 go_partial；`created_at` unread | **已逐项固定**：mcp 4 键 = `go_only`/`go_extension`（保留，不删除）；channels = `go_partial`/`partial`；created_at = `unread`，不计为读取成功；`check_env_config_contract.py --check` 拒绝分类漂移 |
 | tools（13+7） | 13 个 Python-only 含生命周期/动作分组；7 个工具未进 live 捕获 | 已按模型可见面 1:1 归类：13 ported + `csv_sql` out_of_scope，true gap 0；Go-only 集成目录单独登记（`docs/tool-p0-classification.md`、§20） |
 | storage F1–F8 | F1–F8 已逐条判定：fixed ×6、intentional ×1（F3 启动引导文件）、reference-no-op ×2（F4 helper、runs.jsonl）；P0-G2-1 已按决策 A 关闭 | 已收口；逐条锚点见 `go_hive/docs/reports/storage-lifecycle-closure-20261130.md`；不宣称整棵 `HIVE_HOME` 逐字节等价 |
-| C12（21+10） | 31 条残余全部逐条分类：`graph_era` 15（含 10 条 out_of_scope）、`surface_reexport` 7、`dead` 6、`call_chain` 0、`reference_no_op` 3、`true_gap` 0；无未分类 `partial` | 账本每条带 `residual{kind,python_anchor,go_anchor,reason}`；`check_module_inventory.py --check` PASS（residual=31）；逐条锚点与命令见 `docs/reports/c12-residual-disposition-20261130.md` |
+| C12（21+11） | 32 条残余全部逐条分类：`graph_era` 15（含 10 条 out_of_scope）、`surface_reexport` 7、`dead` 7、`call_chain` 0、`reference_no_op` 3、`true_gap` 0；无未分类 `partial` | 账本每条带 `residual{kind,python_anchor,go_anchor,reason}`；`check_module_inventory.py --check` PASS（residual=32）；逐条锚点与命令见 `docs/reports/c12-residual-disposition-20261130.md` |
 | prompt / skill | worker 动态装配已收口（INV-PROMPT-02 aligned）；skill 扫描规则已按 `contracts/skill-discovery.json` 冻结 | worker 装配 + 每轮刷新有真实 LLM 消息测试，queen static 路径 golden 不变；skill 扫描新增 scope 必须同改契约与两侧测试 |
 | integration（866） | 866 个 MCP tool 已按源码枚举（866/866 个 `file:line` 锚点；865 provider tools + 1 manifest sentinel） | surface 已计算：`docs/integration-surface.json`、`gen_integration_surface.py --check`；逐 provider Python↔Go 行为等价仍未建立，不列入 ported/unported |
 | API（5 extra） | 5 条 Go 额外路由已登记，1 条 DELETE 由 alias 服务 | 保留支持口径，不按缺失处理 |
@@ -302,7 +303,7 @@ uv run --no-project python3 go_hive/scripts/verify_consistency_evidence.py --che
 | `go_hive/contracts/invariants.json` | 12 条对外不变量 |
 | `go_hive/contracts/api-routes.json` | 222/226 路由对照 |
 | `go_hive/contracts/tool-definitions.json` | 59/149 工具对照 + live recheck |
-| `go_hive/contracts/env-vars.json` | 90/127 env 对照 |
+| `go_hive/contracts/env-vars.json` | 90/126 env 对照 |
 | `go_hive/contracts/config-keys.json` | 137 键 / 22 sections |
 | `contracts/module-inventory.json` | 273 条 C12 账本 |
 | `go_hive/docs/coverage-registry.json` | 77 事件、phase gates、known gaps |

@@ -1,0 +1,6 @@
+$ make deadcode-check   # run at baseline 4e409ad5f, before any edit
+deadcode: 427 findings (baseline 427, new 0, retired 0)
+
+Baseline: go_hive/go-hive/internal/quality/deadcode_baseline.json
+  issue_count: 427
+  unique_findings: 427

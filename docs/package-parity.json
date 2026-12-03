@@ -406,7 +406,7 @@
   }
  ],
  "inputs": {
-  "c12_module_inventory": "da0e623e598bbd61",
+  "c12_module_inventory": "80d96038718a6007",
   "coverage_registry": "8cc09f4f725dc1a9",
   "dimension_statuses": "f167a650572660d8",
   "integration_scope": "18433171aa0412d6",
@@ -718,7 +718,7 @@
     {
      "files": 70,
      "importers": 69,
-     "loc": 17652,
+     "loc": 17629,
      "name": "agentloop",
      "package": "internal/agentloop",
      "parity_refs": 551,
@@ -738,7 +738,7 @@
    ],
    "go_totals": {
     "files": 71,
-    "loc": 17811,
+    "loc": 17788,
     "parity_refs": 551,
     "test_funcs": 618
    },
@@ -1586,7 +1586,7 @@
     {
      "files": 8,
      "importers": 12,
-     "loc": 2991,
+     "loc": 2919,
      "name": "schemas",
      "package": "internal/schemas",
      "parity_refs": 20,
@@ -1596,12 +1596,12 @@
    ],
    "go_totals": {
     "files": 8,
-    "loc": 2991,
+    "loc": 2919,
     "parity_refs": 20,
     "test_funcs": 20
    },
    "importers_min": 12,
-   "loc_ratio": 2.33,
+   "loc_ratio": 2.28,
    "note": "formats 已实测；wire-proto 仍 partial（60 端点未映射）",
    "open_gaps": [],
    "py": "schemas",
@@ -1882,7 +1882,7 @@
     {
      "files": 8,
      "importers": 6,
-     "loc": 1995,
+     "loc": 1886,
      "name": "storage",
      "package": "internal/storage",
      "parity_refs": 55,
@@ -1891,7 +1891,7 @@
     },
     {
      "files": 1,
-     "importers": 166,
+     "importers": 165,
      "loc": 199,
      "name": "hivehome",
      "package": "internal/hivehome",
@@ -1902,12 +1902,12 @@
    ],
    "go_totals": {
     "files": 9,
-    "loc": 2194,
+    "loc": 2085,
     "parity_refs": 57,
     "test_funcs": 67
    },
    "importers_min": 6,
-   "loc_ratio": 0.96,
+   "loc_ratio": 0.91,
    "note": "disk-contract 仍 partial（SC-02/03/04/06）",
    "open_gaps": [],
    "py": "storage",
@@ -1946,22 +1946,22 @@
     {
      "files": 14,
      "importers": 16,
-     "loc": 3378,
+     "loc": 3317,
      "name": "tasks",
      "package": "internal/tasks",
-     "parity_refs": 135,
-     "test_files": 9,
-     "test_funcs": 136
+     "parity_refs": 126,
+     "test_files": 8,
+     "test_funcs": 128
     }
    ],
    "go_totals": {
     "files": 14,
-    "loc": 3378,
-    "parity_refs": 135,
-    "test_funcs": 136
+    "loc": 3317,
+    "parity_refs": 126,
+    "test_funcs": 128
    },
    "importers_min": 16,
-   "loc_ratio": 1.09,
+   "loc_ratio": 1.07,
    "note": "tasks 提醒源在 worker/overseer 的注册仍有残余",
    "open_gaps": [],
    "py": "tasks",
@@ -2351,10 +2351,10 @@
   "dims": 24,
   "fixed_gaps": 11,
   "go_files": 1109,
-  "go_loc": 298892,
+  "go_loc": 298627,
   "go_only": 10,
   "go_packages": 60,
-  "go_test_funcs": 7080,
+  "go_test_funcs": 7072,
   "integration_coverage": "surface_enumerated",
   "integration_mcp_anchors_ok": 866,
   "integration_mcp_duplicate_names": 0,

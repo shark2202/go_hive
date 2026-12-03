@@ -1,0 +1,28 @@
+$ CGO_ENABLED=0 GOFLAGS=-mod=mod go build ./...
+PASS: go build ./...
+
+$ go test -count=1 ./internal/storage ./internal/schemas ./internal/agentloop ./internal/tasks ./internal/quality
+ok  	github.com/shark2202/go_hive/go-hive/internal/storage	0.534s
+ok  	github.com/shark2202/go_hive/go-hive/internal/schemas	0.360s
+ok  	github.com/shark2202/go_hive/go-hive/internal/agentloop	8.193s
+ok  	github.com/shark2202/go_hive/go-hive/internal/tasks	2.486s
+ok  	github.com/shark2202/go_hive/go-hive/internal/quality	1.547s
+
+$ make parity
+TOTAL                                       7105       7105        0
+
+check_parity: OK — 7105 个测试全部带有 parity 注解或豁免说明。
+
+$ make wiring-check
+wiring_check: OK —— 23 个接线文件、66 项要求全部命中（root=/Users/mac/hive/.wt/lane-graph-deadcode/go_hive/go-hive）
+
+$ make module-inventory-check
+module-inventory: total=273 registered=273 unregistered=0 ported=241 partial=21 out_of_scope=11 unported=0 residual=32 (call_chain=0,surface_reexport=7,dead=7,graph_era=15,reference_no_op=3,true_gap=0)
+verdict=PASS
+
+$ make consistency-matrix-check
+consistency-matrix: OK (25 packages / C12 {'out_of_scope': 11, 'partial': 21, 'ported': 241})
+consistency-evidence: OK — 322 entries ({'ok': 322}), 34 rows, 0 dangling refs
+
+$ make deadcode-check
+deadcode: 417 findings (baseline 417, new 0, retired 0)

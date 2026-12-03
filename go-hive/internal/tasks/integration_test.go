@@ -19,7 +19,7 @@ func TestSessionToolsWriteToOwnSessionList(t *testing.T) {
 	clearTestHooks(t)
 	store := NewTaskStore(t.TempDir())
 	reg := NewRegistry()
-	RegisterTaskTools(reg, store, nil)
+	registerTaskToolsForTest(reg, store, nil)
 
 	withTestContext(t, "alice", "sess1")
 	integrationCreate(t, reg, "test goal", "my work")
@@ -40,7 +40,7 @@ func TestWorkersHaveIndependentSessionLists(t *testing.T) {
 	workerIDs := []string{"w1", "w2", "w3"}
 	for _, wid := range workerIDs {
 		workerReg := NewRegistry()
-		RegisterTaskTools(workerReg, store, nil)
+		registerTaskToolsForTest(workerReg, store, nil)
 		restore := SetExecContext(ExecContext{AgentID: wid, SessionID: wid})
 		integrationCreate(t, workerReg, "goal for "+wid, "setup for "+wid)
 		invokeTool(t, workerReg, TaskUpdate, map[string]any{

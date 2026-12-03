@@ -1,0 +1,16 @@
+Retired deadcode baseline entries (10), all graph-era Go-only helpers with no
+production caller. Keys are module-relative file|symbol from
+internal/quality/deadcode_baseline.json (schema 1).
+
+internal/agentloop/compaction_debug.go|func compactionLogDir
+internal/agentloop/types.go|func DeprecatedClientFacingWarning
+internal/agentloop/types.go|func WarnIfDeprecatedClientFacing
+internal/schemas/session_state.go|func SessionStateFromLegacyRun
+internal/storage/checkpoint_store.go|func CheckpointStore.CheckpointExists
+internal/storage/checkpoint_store.go|func CheckpointStore.DeleteCheckpoint
+internal/storage/checkpoint_store.go|func CheckpointStore.LoadCheckpoint
+internal/storage/checkpoint_store.go|func CheckpointStore.PruneCheckpoints
+internal/storage/checkpoint_store.go|func CheckpointStore.updateIndexRemove
+internal/storage/checkpoint_store.go|func parsePythonDatetime
+
+After ratchet: 427 -> 417 findings (10 retired, 0 new).

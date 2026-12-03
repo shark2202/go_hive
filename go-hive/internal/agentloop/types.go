@@ -3,7 +3,6 @@ package agentloop
 import (
 	"context"
 	"fmt"
-	"log"
 	"strings"
 	"time"
 
@@ -73,24 +72,6 @@ func NewAgentSpec(id, name, description string) AgentSpec {
 func (s AgentSpec) IsQueen() bool { return s.ID == "queen" }
 
 func (s AgentSpec) SupportsDirectUserIO() bool { return s.IsQueen() }
-
-func DeprecatedClientFacingWarning(spec AgentSpec) string {
-	if spec.ClientFacing && !spec.IsQueen() {
-		return fmt.Sprintf(
-			"Agent '%s' sets deprecated client_facing=True. "+
-				"Non-queen direct human I/O is no longer supported; route worker "+
-				"questions and approvals through queen escalation instead.",
-			spec.ID,
-		)
-	}
-	return ""
-}
-
-func WarnIfDeprecatedClientFacing(spec AgentSpec) {
-	if warning := DeprecatedClientFacingWarning(spec); warning != "" {
-		log.Printf("%s", warning)
-	}
-}
 
 type ColonyBinding struct {
 	TrackerDB string

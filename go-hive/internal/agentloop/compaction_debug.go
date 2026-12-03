@@ -19,7 +19,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 	"github.com/shark2202/go_hive/go-hive/internal/pyenv"
 )
 
@@ -167,6 +166,3 @@ func withThousands(value int) string {
 	}
 	return out
 }
-
-// compactionLogDir is $HIVE_HOME/compaction_log (hivehome already knows it).
-func compactionLogDir(home hivehome.Home) string { return home.CompactionLogDir() }
