@@ -1,9 +1,9 @@
 {
- "wave": 171,
- "at": "2026-12-03 09:52",
- "head": "2f670d5cc",
+ "wave": 172,
+ "at": "2026-12-03 10:26",
+ "head": "b093b6638",
  "ci": 0,
  "qc": -1,
  "publish": 0,
- "note": "full make ci RC=0 on main @2f670d5cc; 7113 tests; compat 14/14; coverage 141/11; consistency 322/34; current-latest real home migration 41/41 API, inventory 8423->8425 semantic 0"
+ "note": "full make ci RC=0 on main @b093b6638; 7113 tests; compat 14/14; coverage 141/11; consistency 322/34; rich current migration 76/76 API / semantic 0; live tool surface 53/53 desc normalized, 0 true gaps"
 }

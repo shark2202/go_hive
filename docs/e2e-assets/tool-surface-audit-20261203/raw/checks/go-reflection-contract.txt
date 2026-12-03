@@ -1,0 +1,10 @@
+$ go test ./internal/memory -run TestReflectionToolDefinitionsMatchUpstreamContract
+=== RUN   TestReflectionToolDefinitionsMatchUpstreamContract
+    reflection_tools_contract_test.go:89: list_memory_files: description 117 bytes, sha256 3033426117f6c88e
+    reflection_tools_contract_test.go:89: read_memory_file: description 64 bytes, sha256 924811bea909667e
+    reflection_tools_contract_test.go:89: write_memory_file: description 175 bytes, sha256 e7e6b34d1870f463
+    reflection_tools_contract_test.go:89: delete_memory_file: description 99 bytes, sha256 fd645a2670acb9d4
+--- PASS: TestReflectionToolDefinitionsMatchUpstreamContract (0.00s)
+PASS
+ok  	github.com/shark2202/go_hive/go-hive/internal/memory	0.190s
+EXIT=0

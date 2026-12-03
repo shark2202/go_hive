@@ -1,0 +1,1404 @@
+{
+ "base_url": "http://127.0.0.1:18945",
+ "checks": [
+  {
+   "body_sha256": "af4be7323d0d6701f58925458f97d1e4c7650a6a3f5fff3e271ef435056fbd2f",
+   "bytes": 141,
+   "content_type": "application/json",
+   "detail": "health ok; no live sessions at startup",
+   "id": "health",
+   "ok": true,
+   "path": "/api/health",
+   "status": 200,
+   "summary": {
+    "sessions": 0,
+    "status": "ok"
+   }
+  },
+  {
+   "body_sha256": "35e773f37cc35a09b53d7c4fb23aec5deeab6872442b815e9a8d263b402a49ee",
+   "bytes": 153,
+   "content_type": "application/json",
+   "detail": "startup ready",
+   "id": "startup_status",
+   "ok": true,
+   "path": "/api/startup-status",
+   "status": 200,
+   "summary": {
+    "ready": true,
+    "stage": "Server ready"
+   }
+  },
+  {
+   "body_sha256": "68ce538c78a29b7c6f07adc73688421a6a16c4ad5d9f210efc4b0b55ea2c3aad",
+   "bytes": 2958,
+   "content_type": "application/json",
+   "detail": "expected 13 home queen profiles",
+   "id": "queen_profiles",
+   "ok": true,
+   "path": "/api/queen/profiles",
+   "status": 200,
+   "summary": {
+    "count": 13,
+    "ids": [
+     "queen_brand_design",
+     "queen_content_creation",
+     "queen_finance_fundraising",
+     "queen_growth",
+     "queen_lead_gen",
+     "queen_legal",
+     "queen_market_research",
+     "queen_operations",
+     "queen_outbound",
+     "queen_product_strategy",
+     "queen_sales",
+     "queen_talent",
+     "queen_technology"
+    ]
+   }
+  },
+  {
+   "body_sha256": "c2337991d3500158a1be4650ca36a166227099467c5c00c8a926acbfaa3e1ff7",
+   "bytes": 14,
+   "content_type": "application/json",
+   "detail": "no removed queens",
+   "id": "queen_removed",
+   "ok": true,
+   "path": "/api/queen/removed",
+   "status": 200,
+   "summary": {
+    "count": 0
+   }
+  },
+  {
+   "body_sha256": "d4719e78395e278c610c01497a3f6e42c55f040559bb599a07cafcb4194a3b38",
+   "bytes": 1436,
+   "content_type": "application/json",
+   "detail": "profile JSON object",
+   "id": "queen_profile:queen_brand_design",
+   "ok": true,
+   "path": "/api/queen/queen_brand_design/profile",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "experience",
+     "has_avatar",
+     "id",
+     "name",
+     "portrait",
+     "signature_achievement",
+     "skills",
+     "summary",
+     "title"
+    ]
+   }
+  },
+  {
+   "body_sha256": "8d42c16753cf33273ccde16afcf51de037d86a9feb4e096591d5c6fa033031c9",
+   "bytes": 135,
+   "content_type": "application/json",
+   "detail": "queen overview session count",
+   "id": "queen_overview:queen_brand_design",
+   "ok": true,
+   "path": "/api/queen/queen_brand_design/overview",
+   "status": 200,
+   "summary": {
+    "queen_id": "queen_brand_design",
+    "sessions": 0
+   }
+  },
+  {
+   "body_sha256": "ccf29dfa0e319b7fa176017cde4fb091ddf3ae0e71d3faad4b378d74f09fa985",
+   "bytes": 1549,
+   "content_type": "application/json",
+   "detail": "profile JSON object",
+   "id": "queen_profile:queen_content_creation",
+   "ok": true,
+   "path": "/api/queen/queen_content_creation/profile",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "experience",
+     "has_avatar",
+     "id",
+     "name",
+     "portrait",
+     "signature_achievement",
+     "skills",
+     "summary",
+     "title"
+    ]
+   }
+  },
+  {
+   "body_sha256": "e416249589dfeca87983885e100e401d5ad80ebcdcc0ed2d83448ac70bed8803",
+   "bytes": 139,
+   "content_type": "application/json",
+   "detail": "queen overview session count",
+   "id": "queen_overview:queen_content_creation",
+   "ok": true,
+   "path": "/api/queen/queen_content_creation/overview",
+   "status": 200,
+   "summary": {
+    "queen_id": "queen_content_creation",
+    "sessions": 0
+   }
+  },
+  {
+   "body_sha256": "0f319a307f5f21f18281dbcab05808ee77cf737bc907a6f32f56124460d347cc",
+   "bytes": 1427,
+   "content_type": "application/json",
+   "detail": "profile JSON object",
+   "id": "queen_profile:queen_finance_fundraising",
+   "ok": true,
+   "path": "/api/queen/queen_finance_fundraising/profile",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "experience",
+     "has_avatar",
+     "id",
+     "name",
+     "portrait",
+     "signature_achievement",
+     "skills",
+     "summary",
+     "title"
+    ]
+   }
+  },
+  {
+   "body_sha256": "0f2452ef3e97a269029279005f8d1dfdc88f1b07942ee1a3dfd6c9ee5dd7ea7f",
+   "bytes": 142,
+   "content_type": "application/json",
+   "detail": "queen overview session count",
+   "id": "queen_overview:queen_finance_fundraising",
+   "ok": true,
+   "path": "/api/queen/queen_finance_fundraising/overview",
+   "status": 200,
+   "summary": {
+    "queen_id": "queen_finance_fundraising",
+    "sessions": 0
+   }
+  },
+  {
+   "body_sha256": "da5cc9f6da4216a2daf2292c295bf87ce70a42120da724f5323c218db7ae4939",
+   "bytes": 74,
+   "content_type": "application/json",
+   "detail": "profile JSON object",
+   "id": "queen_profile:queen_growth",
+   "ok": true,
+   "path": "/api/queen/queen_growth/profile",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "has_avatar",
+     "id",
+     "name",
+     "title"
+    ]
+   }
+  },
+  {
+   "body_sha256": "0c43682c0b336d51953a53b966a5ee6982d1049a7ac806133092d68c876b8985",
+   "bytes": 166,
+   "content_type": "application/json",
+   "detail": "queen overview session count",
+   "id": "queen_overview:queen_growth",
+   "ok": true,
+   "path": "/api/queen/queen_growth/overview",
+   "status": 200,
+   "summary": {
+    "queen_id": "queen_growth",
+    "sessions": 2
+   }
+  },
+  {
+   "body_sha256": "2926cfe52fb9e62c198dd64bf7747053fa2d030a77d344715ba19756276d0088",
+   "bytes": 1518,
+   "content_type": "application/json",
+   "detail": "profile JSON object",
+   "id": "queen_profile:queen_lead_gen",
+   "ok": true,
+   "path": "/api/queen/queen_lead_gen/profile",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "experience",
+     "has_avatar",
+     "id",
+     "name",
+     "portrait",
+     "signature_achievement",
+     "skills",
+     "summary",
+     "title"
+    ]
+   }
+  },
+  {
+   "body_sha256": "f2c5e1a18762a66a1672dc66487442bf6c44061cad062f3a889fb395ea2def5e",
+   "bytes": 131,
+   "content_type": "application/json",
+   "detail": "queen overview session count",
+   "id": "queen_overview:queen_lead_gen",
+   "ok": true,
+   "path": "/api/queen/queen_lead_gen/overview",
+   "status": 200,
+   "summary": {
+    "queen_id": "queen_lead_gen",
+    "sessions": 0
+   }
+  },
+  {
+   "body_sha256": "6e0400a210a48ca1ea3f0733c5d747d753de808cfd085698004d73c8cc750ef8",
+   "bytes": 1408,
+   "content_type": "application/json",
+   "detail": "profile JSON object",
+   "id": "queen_profile:queen_legal",
+   "ok": true,
+   "path": "/api/queen/queen_legal/profile",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "experience",
+     "has_avatar",
+     "id",
+     "name",
+     "portrait",
+     "signature_achievement",
+     "skills",
+     "summary",
+     "title"
+    ]
+   }
+  },
+  {
+   "body_sha256": "eab6c3f2bb0d56100044d06c8f8c1418b642ef770566f336a8f083ca47b72fae",
+   "bytes": 128,
+   "content_type": "application/json",
+   "detail": "queen overview session count",
+   "id": "queen_overview:queen_legal",
+   "ok": true,
+   "path": "/api/queen/queen_legal/overview",
+   "status": 200,
+   "summary": {
+    "queen_id": "queen_legal",
+    "sessions": 0
+   }
+  },
+  {
+   "body_sha256": "772a1d67d8a893c3c90086862d7ecf80bd8c510395a84b6fbefa6e9286e45c83",
+   "bytes": 1496,
+   "content_type": "application/json",
+   "detail": "profile JSON object",
+   "id": "queen_profile:queen_market_research",
+   "ok": true,
+   "path": "/api/queen/queen_market_research/profile",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "experience",
+     "has_avatar",
+     "id",
+     "name",
+     "portrait",
+     "signature_achievement",
+     "skills",
+     "summary",
+     "title"
+    ]
+   }
+  },
+  {
+   "body_sha256": "2e65a51bed8b5999e4b7c8b8b37e91224390e684deb00fc9386c2e3a5b058082",
+   "bytes": 138,
+   "content_type": "application/json",
+   "detail": "queen overview session count",
+   "id": "queen_overview:queen_market_research",
+   "ok": true,
+   "path": "/api/queen/queen_market_research/overview",
+   "status": 200,
+   "summary": {
+    "queen_id": "queen_market_research",
+    "sessions": 0
+   }
+  },
+  {
+   "body_sha256": "f55494709b326ac9603ded00f268fcb8292114751126ec4dcee2b636267738a0",
+   "bytes": 82,
+   "content_type": "application/json",
+   "detail": "profile JSON object",
+   "id": "queen_profile:queen_operations",
+   "ok": true,
+   "path": "/api/queen/queen_operations/profile",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "has_avatar",
+     "id",
+     "name",
+     "title"
+    ]
+   }
+  },
+  {
+   "body_sha256": "cb81c05155252059da20f3835a570f3b57f9479e6a45c2dc8a7097eb030252f3",
+   "bytes": 141,
+   "content_type": "application/json",
+   "detail": "queen overview session count",
+   "id": "queen_overview:queen_operations",
+   "ok": true,
+   "path": "/api/queen/queen_operations/overview",
+   "status": 200,
+   "summary": {
+    "queen_id": "queen_operations",
+    "sessions": 1
+   }
+  },
+  {
+   "body_sha256": "746ebc7e2da562af4476537c75e8d0045fd497f5783abb9b3125c6b2adc90562",
+   "bytes": 1390,
+   "content_type": "application/json",
+   "detail": "profile JSON object",
+   "id": "queen_profile:queen_outbound",
+   "ok": true,
+   "path": "/api/queen/queen_outbound/profile",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "experience",
+     "has_avatar",
+     "id",
+     "name",
+     "portrait",
+     "signature_achievement",
+     "skills",
+     "summary",
+     "title"
+    ]
+   }
+  },
+  {
+   "body_sha256": "09bb8a64a1c0d62fb1a4b653ccc11fceac16c9b68a8bf39d71afc9542ebf2fb7",
+   "bytes": 131,
+   "content_type": "application/json",
+   "detail": "queen overview session count",
+   "id": "queen_overview:queen_outbound",
+   "ok": true,
+   "path": "/api/queen/queen_outbound/overview",
+   "status": 200,
+   "summary": {
+    "queen_id": "queen_outbound",
+    "sessions": 0
+   }
+  },
+  {
+   "body_sha256": "10427480c98157b35e951b256d227822ff8aee8c9247fc99e716822511562663",
+   "bytes": 1506,
+   "content_type": "application/json",
+   "detail": "profile JSON object",
+   "id": "queen_profile:queen_product_strategy",
+   "ok": true,
+   "path": "/api/queen/queen_product_strategy/profile",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "experience",
+     "has_avatar",
+     "id",
+     "name",
+     "portrait",
+     "signature_achievement",
+     "skills",
+     "summary",
+     "title"
+    ]
+   }
+  },
+  {
+   "body_sha256": "4fe02b6240bc9bc48b434e9c9cde22ad0a8dc9d6cc7b1a54210c9836b9be1f7c",
+   "bytes": 139,
+   "content_type": "application/json",
+   "detail": "queen overview session count",
+   "id": "queen_overview:queen_product_strategy",
+   "ok": true,
+   "path": "/api/queen/queen_product_strategy/overview",
+   "status": 200,
+   "summary": {
+    "queen_id": "queen_product_strategy",
+    "sessions": 0
+   }
+  },
+  {
+   "body_sha256": "f0340ee300ba26953233b6833b04fa983f4675aca4a54c4aeb4edf0b9e847d99",
+   "bytes": 2142,
+   "content_type": "application/json",
+   "detail": "profile JSON object",
+   "id": "queen_profile:queen_sales",
+   "ok": true,
+   "path": "/api/queen/queen_sales/profile",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "experience",
+     "has_avatar",
+     "id",
+     "name",
+     "portrait",
+     "signature_achievement",
+     "skills",
+     "summary",
+     "title"
+    ]
+   }
+  },
+  {
+   "body_sha256": "fefee858bff18cb4e62f95814a3c2308ff90b14826257b9d8d30b6b3a9ab1475",
+   "bytes": 128,
+   "content_type": "application/json",
+   "detail": "queen overview session count",
+   "id": "queen_overview:queen_sales",
+   "ok": true,
+   "path": "/api/queen/queen_sales/overview",
+   "status": 200,
+   "summary": {
+    "queen_id": "queen_sales",
+    "sessions": 0
+   }
+  },
+  {
+   "body_sha256": "863de5b08ee8473f130fc9fcff09741842c0b5de31eaa122e219a14793ffd1b9",
+   "bytes": 1383,
+   "content_type": "application/json",
+   "detail": "profile JSON object",
+   "id": "queen_profile:queen_talent",
+   "ok": true,
+   "path": "/api/queen/queen_talent/profile",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "experience",
+     "has_avatar",
+     "id",
+     "name",
+     "portrait",
+     "signature_achievement",
+     "skills",
+     "summary",
+     "title"
+    ]
+   }
+  },
+  {
+   "body_sha256": "91663d1d53581cd5e83dd56494a83571c0044be718438ee72044d19e45e0385b",
+   "bytes": 129,
+   "content_type": "application/json",
+   "detail": "queen overview session count",
+   "id": "queen_overview:queen_talent",
+   "ok": true,
+   "path": "/api/queen/queen_talent/overview",
+   "status": 200,
+   "summary": {
+    "queen_id": "queen_talent",
+    "sessions": 0
+   }
+  },
+  {
+   "body_sha256": "6ec581b903920836ff5a9faf0453eef67125949234605dbe478af2881446dda5",
+   "bytes": 1475,
+   "content_type": "application/json",
+   "detail": "profile JSON object",
+   "id": "queen_profile:queen_technology",
+   "ok": true,
+   "path": "/api/queen/queen_technology/profile",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "experience",
+     "has_avatar",
+     "id",
+     "name",
+     "portrait",
+     "signature_achievement",
+     "skills",
+     "summary",
+     "title"
+    ]
+   }
+  },
+  {
+   "body_sha256": "4851d4daa9b15eaa6dd44b74bd1df5a4b8b9f6e274766eeec1faf590cf34c4ae",
+   "bytes": 133,
+   "content_type": "application/json",
+   "detail": "queen overview session count",
+   "id": "queen_overview:queen_technology",
+   "ok": true,
+   "path": "/api/queen/queen_technology/overview",
+   "status": 200,
+   "summary": {
+    "queen_id": "queen_technology",
+    "sessions": 0
+   }
+  },
+  {
+   "body_sha256": "7fc5abb5860199fba4983355426ed457cc0317f58dddd2ecc74a5aacb4e32f5c",
+   "bytes": 62,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "queen_growth_persona",
+   "ok": true,
+   "path": "/api/queen/queen_growth/persona",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "persona",
+     "queen_id"
+    ]
+   }
+  },
+  {
+   "body_sha256": "f45e0dd62e76d0f99087e8bf2f7b6f852a7fe4500aa5bb466353a2f05aa3ef51",
+   "bytes": 44,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "queen_growth_soul",
+   "ok": true,
+   "path": "/api/queen/queen_growth/soul",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "enabled",
+     "queen_id"
+    ]
+   }
+  },
+  {
+   "body_sha256": "961eba9b3cc4d2d54dcc56cc82bcdefac9c38822e329ffe6d9d3dccea8cb1a96",
+   "bytes": 96,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "queen_growth_llm",
+   "ok": true,
+   "path": "/api/queen/queen_growth/llm",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "default_model",
+     "queen_id",
+     "section"
+    ]
+   }
+  },
+  {
+   "body_sha256": "e2b26c9f9d421335fb445f8f93fc575b56dbfa03a030b11e6f26da0a6d886eb7",
+   "bytes": 162744,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "queen_growth_skills",
+   "ok": true,
+   "path": "/api/queen/queen_growth/skills",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "all_defaults_disabled",
+     "queen_id",
+     "skills"
+    ]
+   }
+  },
+  {
+   "body_sha256": "c0aa74dbf6f928ba4eb9b6bb0e95772a17128b3738fb6f3fff65f344a972a470",
+   "bytes": 58269,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "queen_growth_tools",
+   "ok": true,
+   "path": "/api/queen/queen_growth/tools",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "categories",
+     "connected_providers",
+     "enabled_mcp_tools",
+     "is_role_default",
+     "lifecycle",
+     "mcp_servers",
+     "queen_id",
+     "stale",
+     "synthetic"
+    ]
+   }
+  },
+  {
+   "body_sha256": "c05af7eefb1dd0b1378e94a024e309b9c61cfd9ac3b45cfe5adcaa02cad3a6fc",
+   "bytes": 70,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "queen_operations_persona",
+   "ok": true,
+   "path": "/api/queen/queen_operations/persona",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "persona",
+     "queen_id"
+    ]
+   }
+  },
+  {
+   "body_sha256": "67b053dbe09df97f8dced2ef98df5e338228169738e30618df5a13caedbb0673",
+   "bytes": 48,
+   "content_type": "application/json",
+   "detail": "JSON object",
+   "id": "queen_operations_soul",
+   "ok": true,
+   "path": "/api/queen/queen_operations/soul",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "enabled",
+     "queen_id"
+    ]
+   }
+  },
+  {
+   "body_sha256": "fd1063332f2b832312cd71fb0c61ce506bad4ccc80cb507339a0bd90134e1715",
+   "bytes": 1662,
+   "content_type": "application/json",
+   "detail": "expected 2 visible colonies",
+   "id": "discover",
+   "ok": true,
+   "path": "/api/discover",
+   "status": 200,
+   "summary": {
+    "colonies": [
+     "alpha",
+     "beta"
+    ],
+    "count": 2
+   }
+  },
+  {
+   "body_sha256": "9333c5434e7852750af332969dcdf64a3ab5683962a0222882b9451e5089b190",
+   "bytes": 1291,
+   "content_type": "application/json",
+   "detail": "expected 3 alpha sessions",
+   "id": "colony_sessions:alpha",
+   "ok": true,
+   "path": "/api/colonies/alpha/sessions",
+   "status": 200,
+   "summary": {
+    "count": 3,
+    "ids": [
+     "session_20260201_000003_ccc33333",
+     "session_20260202_000001_hhh88888",
+     "session_20260202_000010_fff66666"
+    ]
+   }
+  },
+  {
+   "body_sha256": "5a73d663bcf46df6e3c04d397e96a0ecdca6e5b2e164aef0a16eeba42ca2aec7",
+   "bytes": 151,
+   "content_type": "application/json",
+   "detail": "expected 2 worker profiles",
+   "id": "colony_worker_profiles:alpha",
+   "ok": true,
+   "path": "/api/colonies/alpha/worker_profiles",
+   "status": 200,
+   "summary": {
+    "count": 2,
+    "names": [
+     "default",
+     "researcher"
+    ]
+   }
+  },
+  {
+   "body_sha256": "1538554a04f033a13297468f41b30db2e935519fe25fb084c605297672f127a2",
+   "bytes": 348,
+   "content_type": "application/json",
+   "detail": "expected 1 beta sessions",
+   "id": "colony_sessions:beta",
+   "ok": true,
+   "path": "/api/colonies/beta/sessions",
+   "status": 200,
+   "summary": {
+    "count": 1,
+    "ids": [
+     "session_20260203_000001_ggg77777"
+    ]
+   }
+  },
+  {
+   "body_sha256": "08efb308965a2951dad71c7c976329c69e4db6670f23fcbd5f01d80fc3181e21",
+   "bytes": 85,
+   "content_type": "application/json",
+   "detail": "expected 1 worker profiles",
+   "id": "colony_worker_profiles:beta",
+   "ok": true,
+   "path": "/api/colonies/beta/worker_profiles",
+   "status": 200,
+   "summary": {
+    "count": 1,
+    "names": [
+     "default"
+    ]
+   }
+  },
+  {
+   "body_sha256": "e1e03f5ff85871cdb3ab625d806610bb980b473a6936495190ea517ce80913b2",
+   "bytes": 422,
+   "content_type": "application/json",
+   "detail": "colony active session readable",
+   "id": "colony_alpha_active_session",
+   "ok": true,
+   "path": "/api/colonies/alpha/active-session",
+   "status": 200,
+   "summary": {
+    "session_id": "session_20260202_000010_fff66666"
+   }
+  },
+  {
+   "body_sha256": "62879effc1bdf7f5d22c7bf42270ed4dba9674f6bc0b95470fc9bf285b80d4ae",
+   "bytes": 1104,
+   "content_type": "application/json",
+   "detail": "expected 3 cold root queen sessions",
+   "id": "sessions_history",
+   "ok": true,
+   "path": "/api/sessions/history",
+   "status": 200,
+   "summary": {
+    "count": 3,
+    "ids": [
+     "session_20260201_000001_aaa11111",
+     "session_20260201_000002_bbb22222",
+     "session_20260201_000004_ddd44444"
+    ]
+   }
+  },
+  {
+   "body_sha256": "f8d76a4cc63ce0e3154262d8f555de7415e14ea6b7d03e9fec4fb5d8fbee2cef",
+   "bytes": 16,
+   "content_type": "application/json",
+   "detail": "no live sessions at startup",
+   "id": "sessions_live",
+   "ok": true,
+   "path": "/api/sessions",
+   "status": 200,
+   "summary": {
+    "count": 0
+   }
+  },
+  {
+   "body_sha256": "e04d12f6a7f9b3bbe8aef660111edbc6c8fc9ae27d9a1592b7e8664be1064929",
+   "bytes": 220,
+   "content_type": "application/json",
+   "detail": "cold session detail",
+   "id": "session_cold_detail",
+   "ok": true,
+   "path": "/api/sessions/session_20260201_000001_aaa11111",
+   "status": 200,
+   "summary": {
+    "cold": true,
+    "has_messages": true,
+    "session_id": "session_20260201_000001_aaa11111"
+   }
+  },
+  {
+   "body_sha256": "46c3949430cd4b79af096d9126dfdfce60c692524ceaef292decf67cd0a3b5ce",
+   "bytes": 736,
+   "content_type": "application/json",
+   "detail": "session task snapshot",
+   "id": "session_tasks",
+   "ok": true,
+   "path": "/api/sessions/session_20260201_000001_aaa11111/tasks",
+   "status": 200,
+   "summary": {
+    "count": 2,
+    "subjects": [
+     "Pull the pipeline",
+     "Draft the Acme follow-up"
+    ]
+   }
+  },
+  {
+   "body_sha256": "b3afc8bd4798393fa41ec2934072a0bf84a413131b9b423f6a49c9103cc1c0bf",
+   "bytes": 734,
+   "content_type": "application/json",
+   "detail": "operations session tasks",
+   "id": "operations_tasks",
+   "ok": true,
+   "path": "/api/sessions/session_20260201_000004_ddd44444/tasks",
+   "status": 200,
+   "summary": {
+    "count": 2,
+    "subjects": [
+     "Review draft invoices",
+     "Flag Globex invoice"
+    ]
+   }
+  },
+  {
+   "body_sha256": "e4d73c6628fa150f74c21a7475b6cae582a7922b967d07bbe65fd37fc4092aaa",
+   "bytes": 717,
+   "content_type": "application/json",
+   "detail": "worker task snapshot",
+   "id": "worker_tasks",
+   "ok": true,
+   "path": "/api/sessions/scout/tasks",
+   "status": 200,
+   "summary": {
+    "count": 2,
+    "subjects": [
+     "Collect competitor pricing",
+     "Summarise price deltas"
+    ]
+   }
+  },
+  {
+   "body_sha256": "7b32e0013a299b8449c5d673f247e23155f0a06261d6a40577f24a7fd8732019",
+   "bytes": 1082,
+   "content_type": "application/json",
+   "detail": "tracker table list and row counts match SQLite",
+   "id": "colony_alpha_data_tables",
+   "ok": true,
+   "path": "/api/colonies/alpha/data/tables",
+   "status": 200,
+   "summary": {
+    "row_counts": {
+     "activity": 2,
+     "invoices": 2,
+     "leads": 3
+    },
+    "tables": [
+     "activity",
+     "invoices",
+     "leads"
+    ]
+   }
+  },
+  {
+   "body_sha256": "5c03ca45eac502079cfc607e24412cdd5f0f1aa4606ccfa0f13208f5a75f740b",
+   "bytes": 74,
+   "content_type": "application/json",
+   "detail": "tracker change feed readable",
+   "id": "colony_alpha_data_changes",
+   "ok": true,
+   "path": "/api/colonies/alpha/data/changes",
+   "status": 200,
+   "summary": {
+    "cursor": 3,
+    "tables": []
+   }
+  },
+  {
+   "body_sha256": "4deb675fd03b44def7c0a1eebfa9e1866e7effc0f853496bc67dd8b9fff029d5",
+   "bytes": 559,
+   "content_type": "application/json",
+   "detail": "tracker rows endpoint returns the 3 fixture leads",
+   "id": "colony_alpha_leads_rows",
+   "ok": true,
+   "path": "/api/colonies/alpha/data/tables/leads/rows",
+   "status": 200,
+   "summary": {
+    "names": [
+     "Acme",
+     "Globex",
+     "Initech"
+    ],
+    "rows": 3,
+    "total": 3
+   }
+  },
+  {
+   "body_sha256": "0d18ced0bb6bbfe24f5765b6a1bcedf3210569c34ad15bae29d66bde0fca3740",
+   "bytes": 1723,
+   "content_type": "application/json",
+   "detail": "config JSON object",
+   "id": "config_llm",
+   "ok": true,
+   "path": "/api/config/llm",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "active_subscription",
+     "api_base",
+     "api_key_env_var",
+     "connected_providers",
+     "detected_subscriptions",
+     "has_api_key",
+     "max_context_tokens",
+     "max_tokens",
+     "model",
+     "provider",
+     "subscriptions"
+    ]
+   }
+  },
+  {
+   "body_sha256": "51bc71747a5e86c784cd79ea6cae32b7f167210a5ffa96fbd362cf133415fcb1",
+   "bytes": 7274,
+   "content_type": "application/json",
+   "detail": "config JSON object",
+   "id": "config_models",
+   "ok": true,
+   "path": "/api/config/models",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "models"
+    ]
+   }
+  },
+  {
+   "body_sha256": "fb742b59eb4692445ecf8104075d497e2bbb4b11360f7447e5661d6f130b6ad9",
+   "bytes": 81,
+   "content_type": "application/json",
+   "detail": "config JSON object",
+   "id": "config_profile",
+   "ok": true,
+   "path": "/api/config/profile",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "about",
+     "density",
+     "displayName",
+     "prompt_library_sort",
+     "theme"
+    ]
+   }
+  },
+  {
+   "body_sha256": "3b91015666806496e5aabf6fac0cdf9b3fa05899b1ed4754e6c3b2fd5286e66f",
+   "bytes": 109,
+   "content_type": "application/json",
+   "detail": "config JSON object",
+   "id": "config_features",
+   "ok": true,
+   "path": "/api/config/features",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "features"
+    ]
+   }
+  },
+  {
+   "body_sha256": "c41f6d366759d1b55648517e0939bcc5662bd1a5ff4d4a9bbacc438400c1805b",
+   "bytes": 169,
+   "content_type": "application/json",
+   "detail": "config JSON object",
+   "id": "config_memory",
+   "ok": true,
+   "path": "/api/config/memory",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "memory"
+    ]
+   }
+  },
+  {
+   "body_sha256": "4458c0e46755d80ea5f724bae659b7d0aa0552902b7b299b44edf6171a94616b",
+   "bytes": 1354,
+   "content_type": "application/json",
+   "detail": "config JSON object",
+   "id": "config_rate_limits",
+   "ok": true,
+   "path": "/api/config/rate-limits",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "limits"
+    ]
+   }
+  },
+  {
+   "body_sha256": "71eeb655571ed136457d4fcdeee51cdb5987e760da8a8751b9c6948c6f4a5dae",
+   "bytes": 15,
+   "content_type": "application/json",
+   "detail": "config JSON object",
+   "id": "config_provider_library",
+   "ok": true,
+   "path": "/api/config/provider-library",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "library"
+    ]
+   }
+  },
+  {
+   "body_sha256": "d1a2769008713fb2eae728783fff706e1ffb0c9f06c574f2264ae4093b9e5d0b",
+   "bytes": 227,
+   "content_type": "application/json",
+   "detail": "config JSON object",
+   "id": "config_external_skills",
+   "ok": true,
+   "path": "/api/config/external-skills",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "paths",
+     "resolved",
+     "suggestions"
+    ]
+   }
+  },
+  {
+   "body_sha256": "25b6132339e85c4c77e6e99045e3ae814b7c533b31a80d96e5ec291d4c6e0911",
+   "bytes": 122,
+   "content_type": "application/json",
+   "detail": "config JSON object",
+   "id": "config_llm_sections",
+   "ok": true,
+   "path": "/api/config/llm-sections",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "judge",
+     "llm",
+     "vision_fallback",
+     "worker_llm"
+    ]
+   }
+  },
+  {
+   "body_sha256": "41251d122af8a0b5699f8444accabadb83a694192cf8c2c0a1e29b83a66594bd",
+   "bytes": 16,
+   "content_type": "application/json",
+   "detail": "sentinel config JSON object",
+   "id": "config_sentinel",
+   "ok": true,
+   "path": "/api/config/sentinel",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "sentinel"
+    ]
+   }
+  },
+  {
+   "body_sha256": "b381eb76f1efd4cce341ad0899cccb9135ca307af5ac4e97d93f9f8a27dc9e23",
+   "bytes": 453,
+   "content_type": "application/json",
+   "detail": "expected 2 metadata-only credentials",
+   "id": "credentials",
+   "ok": true,
+   "path": "/api/credentials",
+   "status": 200,
+   "summary": {
+    "count": 2,
+    "ids": [
+     "demo_api_key",
+     "demo_oauth"
+    ],
+    "secret_fields": [],
+    "unreadable": 0
+   }
+  },
+  {
+   "body_sha256": "6438ce0092926c481902820bcf9fa5df11c2f9125ff707d6cd68e8d0f342f867",
+   "bytes": 171,
+   "content_type": "application/json",
+   "detail": "credential metadata; no secret material",
+   "id": "credential_detail",
+   "ok": true,
+   "path": "/api/credentials/demo_api_key",
+   "status": 200,
+   "summary": {
+    "credential_id": "demo_api_key",
+    "key_names": [
+     "api_key"
+    ]
+   }
+  },
+  {
+   "body_sha256": "e4dd1512b606204b37f2c6d30ced9ba8c316cadbd6e9e8f822bf3b3c979a0e4c",
+   "bytes": 100350,
+   "content_type": "application/json",
+   "detail": "credential spec catalog",
+   "id": "credential_specs",
+   "ok": true,
+   "path": "/api/credentials/specs",
+   "status": 200,
+   "summary": {
+    "has_aden_key": false,
+    "specs": 115
+   }
+  },
+  {
+   "body_sha256": "39c39d2c24c8fbd7f10271f204681c7de57dd9079a0a8526372bab8b851e66bc",
+   "bytes": 76,
+   "content_type": "application/json",
+   "detail": "oauth status JSON object",
+   "id": "credential_oauth_status",
+   "ok": true,
+   "path": "/api/credentials/oauth-status",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "accounts_by_provider",
+     "fetched_at",
+     "has_aden_key"
+    ]
+   }
+  },
+  {
+   "body_sha256": "76021d6bb2286805dda84e54aa0e7b5cfd1b05cd8dd4b5932e2d6de061812a3f",
+   "bytes": 198010,
+   "content_type": "application/json",
+   "detail": "skill catalog and queen scopes",
+   "id": "skills",
+   "ok": true,
+   "path": "/api/skills",
+   "status": 200,
+   "summary": {
+    "colonies": 3,
+    "queens": 13,
+    "skills": 199
+   }
+  },
+  {
+   "body_sha256": "9627a5981439695aa09c1280d6eb8a7e68f04148325ef73b3b6cf46018bb0e54",
+   "bytes": 842,
+   "content_type": "application/json",
+   "detail": "skill scopes",
+   "id": "skill_scopes",
+   "ok": true,
+   "path": "/api/skills/scopes",
+   "status": 200,
+   "summary": {
+    "colonies": 3,
+    "queens": 13
+   }
+  },
+  {
+   "body_sha256": "2b287cb51edfece6093b03b39dc3105861cf37843d3cb4c536e2adc4a5f5468e",
+   "bytes": 1308,
+   "content_type": "application/json",
+   "detail": "expected 6 memory files",
+   "id": "memories",
+   "ok": true,
+   "path": "/api/memories",
+   "status": 200,
+   "summary": {
+    "count": 6,
+    "paths": [
+     "agents/queens/queen_growth/preferences.md",
+     "agents/queens/queen_growth/profile.md",
+     "agents/scout/notes.md",
+     "colonies/alpha/context.md",
+     "global/global.md",
+     "global/work.md"
+    ]
+   }
+  },
+  {
+   "body_sha256": "89d5c81df17a0606f609d3e51c3c818a9457d49e886fce6b4d78a7a95452154f",
+   "bytes": 15,
+   "content_type": "application/json",
+   "detail": "retired memories JSON object",
+   "id": "memories_retired",
+   "ok": true,
+   "path": "/api/memories/retired",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "retired"
+    ]
+   }
+  },
+  {
+   "body_sha256": "9c17b50e86a5d4de7030d4dfcb6d8ee7d5d3579dfe9352d30ee2f690b15df209",
+   "bytes": 585,
+   "content_type": "application/json",
+   "detail": "expected 2 custom prompts",
+   "id": "prompts",
+   "ok": true,
+   "path": "/api/prompts",
+   "status": 200,
+   "summary": {
+    "count": 2,
+    "titles": [
+     "Incident note",
+     "Pipeline recap"
+    ]
+   }
+  },
+  {
+   "body_sha256": "dfd24b5db457fb83e56012f4aaef5914ac95aec210573060665c318ca926e100",
+   "bytes": 1364,
+   "content_type": "application/json",
+   "detail": "built-in MCP server registry readable",
+   "id": "mcp_servers",
+   "ok": true,
+   "path": "/api/mcp/servers",
+   "status": 200,
+   "summary": {
+    "count": 5,
+    "names": [
+     "chart-tools",
+     "files-tools",
+     "hive_tools",
+     "memory-tools",
+     "terminal-tools"
+    ]
+   }
+  },
+  {
+   "body_sha256": "10006248e1dcd6a5907b4c2c6c7e733696cb6715414e870765ac0e80d8ab5237",
+   "bytes": 7926,
+   "content_type": "application/json",
+   "detail": "models overview",
+   "id": "models_overview",
+   "ok": true,
+   "path": "/api/models/overview",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "endpoints",
+     "judge",
+     "providers",
+     "queens",
+     "slots",
+     "subscriptions"
+    ]
+   }
+  },
+  {
+   "body_sha256": "d19385b6e0e60867f9a1a607a9b71ae0efe9dcb642b72e1d9bb803c75df3abe3",
+   "bytes": 16,
+   "content_type": "application/json",
+   "detail": "channels JSON object",
+   "id": "channels",
+   "ok": true,
+   "path": "/api/channels",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "channels"
+    ]
+   }
+  },
+  {
+   "body_sha256": "b8508f62b155fadf3459de0e2090bd4d93db34b92ec6686b11e42cc64604d662",
+   "bytes": 212,
+   "content_type": "application/json",
+   "detail": "resource snapshot JSON object",
+   "id": "health_resources",
+   "ok": true,
+   "path": "/api/health/resources",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "available",
+     "history",
+     "interval_s",
+     "thresholds",
+     "verdict"
+    ]
+   }
+  },
+  {
+   "body_sha256": "f34cdc7b5eaa952ac5d61e53e75f4b9b48723d39e9bb9171a5a4ceb282431b6c",
+   "bytes": 16,
+   "content_type": "application/json",
+   "detail": "janitor report JSON object",
+   "id": "janitor_report",
+   "ok": true,
+   "path": "/api/maintenance/janitor/report",
+   "status": 200,
+   "summary": {
+    "keys": [
+     "report"
+    ]
+   }
+  }
+ ],
+ "failures": [],
+ "generated_at": "2026-12-03T02:14:49Z",
+ "home": {
+  "colony_sessions": {
+   "alpha": [
+    "session_20260201_000003_ccc33333",
+    "session_20260202_000001_hhh88888",
+    "session_20260202_000010_fff66666"
+   ],
+   "beta": [
+    "session_20260203_000001_ggg77777"
+   ]
+  },
+  "colony_worker_profiles": {
+   "alpha": [
+    "default",
+    "researcher"
+   ],
+   "beta": [
+    "default"
+   ]
+  },
+  "credential_ids": [
+   "demo_api_key",
+   "demo_oauth"
+  ],
+  "credentials_metadata_version": "2.0",
+  "memories": [
+   "agents/queens/queen_growth/preferences.md",
+   "agents/queens/queen_growth/profile.md",
+   "agents/scout/notes.md",
+   "colonies/alpha/context.md",
+   "global/global.md",
+   "global/work.md"
+  ],
+  "prompt_titles": [
+   "Incident note",
+   "Pipeline recap"
+  ],
+  "queen_ids": [
+   "queen_brand_design",
+   "queen_content_creation",
+   "queen_finance_fundraising",
+   "queen_growth",
+   "queen_lead_gen",
+   "queen_legal",
+   "queen_market_research",
+   "queen_operations",
+   "queen_outbound",
+   "queen_product_strategy",
+   "queen_sales",
+   "queen_talent",
+   "queen_technology"
+  ],
+  "queen_profile_count": 13,
+  "root": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203/home",
+  "root_all_sessions": [
+   "session_20260201_000001_aaa11111",
+   "session_20260201_000002_bbb22222",
+   "session_20260201_000004_ddd44444"
+  ],
+  "root_history_sessions": [
+   "session_20260201_000001_aaa11111",
+   "session_20260201_000002_bbb22222",
+   "session_20260201_000004_ddd44444"
+  ],
+  "tracker_changes_rows": 3,
+  "tracker_tables": {
+   "activity": 2,
+   "invoices": 2,
+   "leads": 3
+  },
+  "visible_colonies": [
+   "alpha",
+   "beta"
+  ]
+ },
+ "totals": {
+  "checks": 76,
+  "failed": 0,
+  "passed": 76
+ },
+ "verdict": "pass"
+}

@@ -1,0 +1,3 @@
+$ make tool-surface-check
+/Users/mac/hive/.wt/lane-tool-surface-audit/go_hive/go-hive/internal/cli/tool_surface_flat.json is up to date ({'llm_request': 24, 'lifecycle': 16, 'synthetic': 1, 'unique': 39})
+EXIT=0

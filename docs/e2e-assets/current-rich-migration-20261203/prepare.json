@@ -1,0 +1,36 @@
+{
+  "added_queen_profiles": [
+    "queen_brand_design",
+    "queen_content_creation",
+    "queen_finance_fundraising",
+    "queen_lead_gen",
+    "queen_legal",
+    "queen_market_research",
+    "queen_outbound",
+    "queen_product_strategy",
+    "queen_sales",
+    "queen_talent",
+    "queen_technology"
+  ],
+  "credential_store_path_fixed": true,
+  "dest": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203/home",
+  "files": 119,
+  "fixed_paths": 4,
+  "ops_rename_files": 6,
+  "queen_ids": [
+    "queen_brand_design",
+    "queen_content_creation",
+    "queen_finance_fundraising",
+    "queen_growth",
+    "queen_lead_gen",
+    "queen_legal",
+    "queen_market_research",
+    "queen_operations",
+    "queen_outbound",
+    "queen_product_strategy",
+    "queen_sales",
+    "queen_talent",
+    "queen_technology"
+  ],
+  "queens": 13
+}

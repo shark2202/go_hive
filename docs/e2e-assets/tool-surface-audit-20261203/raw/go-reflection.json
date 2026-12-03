@@ -1,0 +1,90 @@
+{
+ "reflection": [
+  {
+   "name": "delete_memory_file",
+   "description": "Delete a memory file by filename.  Use during long reflection to prune stale or redundant memories.",
+   "parameters": {
+    "additionalProperties": false,
+    "properties": {
+     "filename": {
+      "description": "The filename to delete.",
+      "type": "string"
+     },
+     "reason": {
+      "description": "Why it goes, e.g. 'merged into user-diet.md' or 'the user said it no longer holds'.",
+      "type": "string"
+     },
+     "scope": {
+      "description": "Memory scope: 'global' or 'queen'. Defaults to 'global'.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "filename"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "list_memory_files",
+   "description": "List memory files with their type, name, and description. When scope is omitted, returns all scopes grouped by scope.",
+   "parameters": {
+    "additionalProperties": false,
+    "properties": {
+     "scope": {
+      "description": "Optional scope to inspect: 'global' or 'queen'.",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   }
+  },
+  {
+   "name": "read_memory_file",
+   "description": "Read the full content of a memory file by filename from a scope.",
+   "parameters": {
+    "additionalProperties": false,
+    "properties": {
+     "filename": {
+      "description": "The filename (e.g. 'user-prefers-dark-mode.md').",
+      "type": "string"
+     },
+     "scope": {
+      "description": "Memory scope: 'global' or 'queen'. Defaults to 'global'.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "filename"
+    ],
+    "type": "object"
+   }
+  },
+  {
+   "name": "write_memory_file",
+   "description": "Create or overwrite a memory file.  Content should include YAML frontmatter (name, description, type) followed by the memory body.  Max file size: 4096 bytes.  Max files: 200.",
+   "parameters": {
+    "additionalProperties": false,
+    "properties": {
+     "content": {
+      "description": "Full file content including frontmatter.",
+      "type": "string"
+     },
+     "filename": {
+      "description": "Filename ending in .md (e.g. 'user-prefers-dark-mode.md').",
+      "type": "string"
+     },
+     "scope": {
+      "description": "Memory scope: 'global' or 'queen'. Defaults to 'global'.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "filename",
+     "content"
+    ],
+    "type": "object"
+   }
+  }
+ ]
+}

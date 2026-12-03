@@ -1,0 +1,67 @@
+== prepare rich home ==
+{"built": "v2-rich", "dest": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203/raw-v2", "files": 94}
+{
+  "saved": [
+    "demo_api_key",
+    "demo_oauth"
+  ],
+  "key_path": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203/raw-v2/secrets/credential_key"
+}
+{
+  "added_queen_profiles": [
+    "queen_brand_design",
+    "queen_content_creation",
+    "queen_finance_fundraising",
+    "queen_lead_gen",
+    "queen_legal",
+    "queen_market_research",
+    "queen_outbound",
+    "queen_product_strategy",
+    "queen_sales",
+    "queen_talent",
+    "queen_technology"
+  ],
+  "credential_store_path_fixed": true,
+  "dest": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203/home",
+  "files": 119,
+  "fixed_paths": 4,
+  "ops_rename_files": 6,
+  "queen_ids": [
+    "queen_brand_design",
+    "queen_content_creation",
+    "queen_finance_fundraising",
+    "queen_growth",
+    "queen_lead_gen",
+    "queen_legal",
+    "queen_market_research",
+    "queen_operations",
+    "queen_outbound",
+    "queen_product_strategy",
+    "queen_sales",
+    "queen_talent",
+    "queen_technology"
+  ],
+  "queens": 13
+}
+== inventory before ==
+{"dir_count": 82, "file_count": 119, "other_count": 0, "root": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203/home-before", "symlink_count": 0, "total_bytes": 200402}
+== serve ==
+health 200 after 2s (pid 67244)
+maintenance lock:
+total 8
+drwxr-xr-x@  3 mac  staff   96 Dec  3 10:13 .
+drwxr-xr-x@ 17 mac  staff  544 Dec  3 10:13 ..
+-rw-------@  1 mac  staff   56 Dec  3 10:13 server.lock
+== read-only API probe ==
+{"checks": 76, "failed": 0, "home": {"credential_ids": ["demo_api_key", "demo_oauth"], "memories": ["agents/queens/queen_growth/preferences.md", "agents/queens/queen_growth/profile.md", "agents/scout/notes.md", "colonies/alpha/context.md", "global/global.md", "global/work.md"], "prompt_titles": ["Incident note", "Pipeline recap"], "queen_profile_count": 13, "tracker_tables": {"activity": 2, "invoices": 2, "leads": 3}, "visible_colonies": ["alpha", "beta"]}, "passed": 76, "verdict": "pass"}
+== shutdown ==
+server exited after 2s
+port 18944 free; maintenance:
+total 0
+drwxr-xr-x@  2 mac  staff   64 Dec  3 10:13 .
+drwxr-xr-x@ 18 mac  staff  576 Dec  3 10:13 ..
+== inventory after ==
+{"dir_count": 115, "file_count": 149, "other_count": 0, "root": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203/home", "symlink_count": 0, "total_bytes": 484180}
+== logical compare ==
+{"counts": {"after": {"colonies": 2, "memories": 6, "queens": 13, "sessions": 8, "skills": 3}, "before": {"colonies": 2, "memories": 6, "queens": 13, "sessions": 8, "skills": 3}}, "expected_layout_moves": 7, "failures": 0, "markers_ok": true, "verdict": "pass"}
+done

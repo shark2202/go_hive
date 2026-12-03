@@ -1,0 +1,105 @@
+tracker_db: ensured 3 colony tracker DB(s) at startup
+2026-12-03 10:14:42 [sentinel] manager starting (0 open escalations)
+Browser bridge: reusing the instance on 127.0.0.1:14830
+2026-12-03 10:14:42 turn context "probe" is installed but off: set turn_context.probe.enabled in configuration.json
+2026-12-03 10:14:42 streamtoken: disabled (no HIVE_CLOUD_BASE — runtime not in cloud mode)
+
+Hive API server running on http://127.0.0.1:18945
+Health:     http://127.0.0.1:18945/api/health
+Sessions:   0 colony, 0 queen-only
+
+Press Ctrl+C to stop
+Browser bridge: control connected on 127.0.0.1:14831
+2026-12-03 10:14:49 [access] GET /api/health -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/health -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/startup-status -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/profiles -> 200 (3ms)
+2026-12-03 10:14:49 [access] GET /api/queen/removed -> 200 (1ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_brand_design/profile -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_brand_design/overview -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_content_creation/profile -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_content_creation/overview -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_finance_fundraising/profile -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_finance_fundraising/overview -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_growth/profile -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_growth/overview -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_lead_gen/profile -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_lead_gen/overview -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_legal/profile -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_legal/overview -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_market_research/profile -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_market_research/overview -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_operations/profile -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_operations/overview -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_outbound/profile -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_outbound/overview -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_product_strategy/profile -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_product_strategy/overview -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_sales/profile -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_sales/overview -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_talent/profile -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_talent/overview -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_technology/profile -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_technology/overview -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_growth/persona -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_growth/soul -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_growth/llm -> 200 (0ms)
+2026-12-03 10:14:49 [SKILL_NAME_MISMATCH] What failed: Name mismatch in '/Users/mac/.agents/skills/industry-quick-scan-skill/SKILL.md' | Why: Skill name 'industry-quick-scan' doesn't match directory 'industry-quick-scan-skill'. | Fix: Rename the directory to 'industry-quick-scan' or set name to 'industry-quick-scan-skill'.
+2026-12-03 10:14:49 [SKILL_NAME_MISMATCH] What failed: Name mismatch in '/Users/mac/.agents/skills/nuwa-skill/SKILL.md' | Why: Skill name 'huashu-nuwa' doesn't match directory 'nuwa-skill'. | Fix: Rename the directory to 'huashu-nuwa' or set name to 'nuwa-skill'.
+2026-12-03 10:14:49 skill_startup name=hive.writing-hive-skills scope=framework status=loaded
+2026-12-03 10:14:49 skill_startup name=hive.browser-automation scope=framework status=loaded
+2026-12-03 10:14:49 skill_startup name=hive.pdf scope=framework status=loaded
+2026-12-03 10:14:49 Default skills active: hive.writing-hive-skills, hive.browser-automation, hive.pdf
+2026-12-03 10:14:49 Skills: 3 default (3 active, 0 disabled, 0 error)
+2026-12-03 10:14:49 Skill system ready: catalog=30274 chars
+2026-12-03 10:14:49 [access] GET /api/queen/queen_growth/skills -> 200 (14ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_growth/tools -> 200 (1ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_operations/persona -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/queen/queen_operations/soul -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/discover -> 200 (1ms)
+2026-12-03 10:14:49 [access] GET /api/colonies/alpha/sessions -> 200 (1ms)
+2026-12-03 10:14:49 [access] GET /api/colonies/alpha/worker_profiles -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/colonies/beta/sessions -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/colonies/beta/worker_profiles -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/colonies/alpha/active-session -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/sessions/history -> 200 (1ms)
+2026-12-03 10:14:49 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/sessions/session_20260201_000001_aaa11111 -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/sessions/session_20260201_000001_aaa11111/tasks -> 200 (1ms)
+2026-12-03 10:14:49 [access] GET /api/sessions/session_20260201_000004_ddd44444/tasks -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/sessions/scout/tasks -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/colonies/alpha/data/tables -> 200 (3ms)
+2026-12-03 10:14:49 [access] GET /api/colonies/alpha/data/changes -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/colonies/alpha/data/tables/leads/rows -> 200 (1ms)
+2026-12-03 10:14:49 [access] GET /api/config/llm -> 200 (2ms)
+2026-12-03 10:14:49 [access] GET /api/config/models -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/config/profile -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/config/features -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/config/memory -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/config/rate-limits -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/config/provider-library -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/config/external-skills -> 200 (11ms)
+2026-12-03 10:14:49 [access] GET /api/config/llm-sections -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/config/sentinel -> 200 (0ms)
+2026-12-03 10:14:49 ADEN_API_KEY not set, using local-only credential storage
+2026-12-03 10:14:49 [access] GET /api/credentials -> 200 (1ms)
+2026-12-03 10:14:49 [access] GET /api/credentials/demo_api_key -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/credentials/specs -> 200 (2ms)
+2026-12-03 10:14:49 [access] GET /api/credentials/oauth-status -> 200 (1ms)
+2026-12-03 10:14:49 [SKILL_NAME_MISMATCH] What failed: Name mismatch in '/Users/mac/.agents/skills/industry-quick-scan-skill/SKILL.md' | Why: Skill name 'industry-quick-scan' doesn't match directory 'industry-quick-scan-skill'. | Fix: Rename the directory to 'industry-quick-scan' or set name to 'industry-quick-scan-skill'.
+2026-12-03 10:14:49 [SKILL_NAME_MISMATCH] What failed: Name mismatch in '/Users/mac/.agents/skills/nuwa-skill/SKILL.md' | Why: Skill name 'huashu-nuwa' doesn't match directory 'nuwa-skill'. | Fix: Rename the directory to 'huashu-nuwa' or set name to 'nuwa-skill'.
+2026-12-03 10:14:49 [SKILL_COLLISION] What failed: Skill name collision: 'briefing' | Why: '/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203/home/colonies/alpha/skills/briefing/SKILL.md' overrides '/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203/home/queens/queen_growth/skills/briefing/SKILL.md'. | Fix: Rename one of the conflicting skill directories to use a unique name.
+2026-12-03 10:14:49 [SKILL_COLLISION] What failed: Skill name collision: 'house-style' | Why: '/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203/home/colonies/alpha/skills/house-style/SKILL.md' overrides '/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203/home/skills/house-style/SKILL.md'. | Fix: Rename one of the conflicting skill directories to use a unique name.
+2026-12-03 10:14:49 [access] GET /api/skills -> 200 (12ms)
+2026-12-03 10:14:49 [access] GET /api/skills/scopes -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/memories -> 200 (1ms)
+2026-12-03 10:14:49 [access] GET /api/memories/retired -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/prompts -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/mcp/servers -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/models/overview -> 200 (2ms)
+2026-12-03 10:14:49 [access] GET /api/channels -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/health/resources -> 200 (0ms)
+2026-12-03 10:14:49 [access] GET /api/maintenance/janitor/report -> 200 (0ms)
+2026-12-03 10:14:57 WARNING: runtime-resources verdict init->warn | avail=3089MB renderers=15 chrome_rss=523MB hive_rss=47MB workers=0 | system available 3089MB < 4096 (25% of 16384MB total, warn)
+
+Received SIGTERM, shutting down gracefully… (press Ctrl+C again to force quit)

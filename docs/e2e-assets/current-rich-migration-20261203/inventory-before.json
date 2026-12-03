@@ -1,0 +1,1492 @@
+{
+ "dir_count": 82,
+ "entries": [
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983545136659,
+   "path": ".migrated-v2",
+   "sensitive": false,
+   "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+   "size": 2
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/alpha"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/alpha/scout"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/alpha/scout/conversations"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983509918872,
+   "path": "agents/alpha/scout/conversations/cursor.json",
+   "sensitive": false,
+   "sha256": "8d1ac3253668710ebb75f3ac1a60f27725148fb7b328622dc1cf646470667acc",
+   "size": 19
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983520933204,
+   "path": "agents/alpha/scout/conversations/meta.json",
+   "sensitive": false,
+   "sha256": "7cf3fb03219afc57e38a036d758cd19e326c79a6224e82a4f33c889687bceeb6",
+   "size": 239
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/alpha/scout/conversations/parts"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983517735621,
+   "path": "agents/alpha/scout/conversations/parts/0000000000.json",
+   "sensitive": false,
+   "sha256": "2f3f80d22a21a1ade045bf143a5f3fc7618708dc4b3790955abd68769b2fda6c",
+   "size": 129
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983516869246,
+   "path": "agents/alpha/scout/conversations/parts/0000000001.json",
+   "sensitive": false,
+   "sha256": "8f8b6700293631312c15bfb0bb900bfdc76d3152b9c467399c498475abfec677",
+   "size": 128
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983524932829,
+   "path": "agents/alpha/scout/meta.json",
+   "sensitive": false,
+   "sha256": "3b2997ecfc4ea8679e4f4d4e5bb89ed04d62c816d1266e36868633c7e3e78cff",
+   "size": 388
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/alpha/scout/sessions"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/alpha/scout/sessions/session_20260201_000005_eee55555"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983505586248,
+   "path": "agents/alpha/scout/sessions/session_20260201_000005_eee55555/state.json",
+   "sensitive": false,
+   "sha256": "046365068ce58bcf33b1a30bedf73513822aed2129a68ed70d38e6bcfdd790c5",
+   "size": 1536
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983494846374,
+   "path": "agents/alpha/scout/summary.json",
+   "sensitive": false,
+   "sha256": "50910b907f3af867e42b637d77592e08838c88b28886ffdebc72df5b07cb72e2",
+   "size": 153
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983521874746,
+   "path": "agents/alpha/scout/tasks.json",
+   "sensitive": false,
+   "sha256": "4193386a4e78e1737306c17ebe8554e9ba85f34d398ba13eeaa49c55e4f2e7ae",
+   "size": 986
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983502385748,
+   "path": "agents/alpha/scout/worker.json",
+   "sensitive": false,
+   "sha256": "6bb759f806ed46962ac67d8a4981a73f53d82694e88b8c2df95a1a5c8329b519",
+   "size": 153
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/alpha/scout/workspace"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983498809540,
+   "path": "agents/alpha/scout/workspace/runs.jsonl",
+   "sensitive": false,
+   "sha256": "3f060b6d497673a4b0bada5c202fddab347820557e33a410265faeb753ac1a39",
+   "size": 88
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/alpha/worker"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/alpha/worker/conversations"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983526102287,
+   "path": "agents/alpha/worker/conversations/cursor.json",
+   "sensitive": false,
+   "sha256": "8d1ac3253668710ebb75f3ac1a60f27725148fb7b328622dc1cf646470667acc",
+   "size": 19
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983533640119,
+   "path": "agents/alpha/worker/conversations/meta.json",
+   "sensitive": false,
+   "sha256": "f7fc90b487d18d6140e95d252870a83e21bb497eb27364a9c29b20bd248d099d",
+   "size": 70
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/alpha/worker/conversations/parts"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983533326828,
+   "path": "agents/alpha/worker/conversations/parts/0000000000.json",
+   "sensitive": false,
+   "sha256": "b9386fe93e51b0d9d20cd54ac6b5dd0bf03255be647e5659ffee6c81356937c5",
+   "size": 106
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983529489786,
+   "path": "agents/alpha/worker/conversations/parts/0000000001.json",
+   "sensitive": false,
+   "sha256": "48a4f227fcc26e1c2d17f527c28c73cdf8b37000f57bc69ead4a36143bc157a1",
+   "size": 72
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_brand_design"
+  },
+  {
+   "kind": "file",
+   "mode": "0600",
+   "mtime_ns": 1796263983463966920,
+   "path": "agents/queens/queen_brand_design/profile.yaml",
+   "sensitive": false,
+   "sha256": "1682b789977d0eecba925aacefbfa487476cb01e20c15a377ea18e01f0fd2816",
+   "size": 4919
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_content_creation"
+  },
+  {
+   "kind": "file",
+   "mode": "0600",
+   "mtime_ns": 1796263983432975924,
+   "path": "agents/queens/queen_content_creation/profile.yaml",
+   "sensitive": false,
+   "sha256": "50826984916861b87dbcc0ea84ba035bc6841494b9c1b1349109ec5680b0f0f5",
+   "size": 4480
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_finance_fundraising"
+  },
+  {
+   "kind": "file",
+   "mode": "0600",
+   "mtime_ns": 1796263983441420798,
+   "path": "agents/queens/queen_finance_fundraising/profile.yaml",
+   "sensitive": false,
+   "sha256": "2507a94655ca7ba456f0f24778126a7060fc141f1f2b5b58277157a32190833f",
+   "size": 5023
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983459428795,
+   "path": "agents/queens/queen_growth/profile.yaml",
+   "sensitive": false,
+   "sha256": "01a238177a650897434fb02ee8598a8647c622baf6f4f01f125c276c6902ff59",
+   "size": 46
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/sessions"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/artifacts"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983454221879,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/artifacts/leads.json",
+   "sensitive": false,
+   "sha256": "0c5161e860457c082c2d5e60d0c9a6b6d31764098523a8e3f7bdf4392a5774c0",
+   "size": 125
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983455313921,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/cursor.json",
+   "sensitive": false,
+   "sha256": "842001cd4a7fd64406f5dc7bcad71f36221e815d3a68ab514fda2433f654efb8",
+   "size": 19
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983457422379,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/meta.json",
+   "sensitive": false,
+   "sha256": "7cf3fb03219afc57e38a036d758cd19e326c79a6224e82a4f33c889687bceeb6",
+   "size": 239
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/parts"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983457109129,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/parts/0000000000.json",
+   "sensitive": false,
+   "sha256": "f18aa7a74c1cfe1e441e86302c6b48fb6166dbbfc108b81d2b1f907c95e73391",
+   "size": 133
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983456841171,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/parts/0000000001.json",
+   "sensitive": false,
+   "sha256": "a853cd47937b06a0f6c4e6fcde8415edc9eac04ae5da751f8554b2b5e1d56fb9",
+   "size": 353
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983456067796,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/parts/0000000002.json",
+   "sensitive": false,
+   "sha256": "b3174d6ba8bb41ed8329f252c5ed59897976547835224c39aba756be262d78ad",
+   "size": 521
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983455810087,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/parts/0000000003.json",
+   "sensitive": false,
+   "sha256": "17b4ceed4ca8509360c5abe6c29c7b8bdfcaedf4de8caddea323e74169da1d99",
+   "size": 125
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983456577087,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/parts/0000000004.json",
+   "sensitive": false,
+   "sha256": "3f57093c7225e8f68a6bcba409017cf4759d7deef05e6bee2592986952352939",
+   "size": 124
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983456323712,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/conversations/parts/0000000005.json",
+   "sensitive": false,
+   "sha256": "403c77565549abb173cdc77c2c04c7c83ed09b52b1509d309b12732b4f7caf7c",
+   "size": 129
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983454828046,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/events.jsonl",
+   "sensitive": false,
+   "sha256": "0bd3fea1be270cb745480a59d99c18806a46e73dac2dd985fbd5cdca1651cf5e",
+   "size": 143
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983457968170,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/meta.json",
+   "sensitive": false,
+   "sha256": "fc5219828d81f4c27911ad502594ca65729ea75922f6f13d5a6aa604cb4a3b37",
+   "size": 227
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983454522629,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/state.json",
+   "sensitive": false,
+   "sha256": "152e29fe8624196081ff2dc125d122baf4efdc6708c9f03c78b3c9980834140f",
+   "size": 1515
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983453751838,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/summary.json",
+   "sensitive": false,
+   "sha256": "de5ae4c937738040597a4d77c18e1a64cf77f2f6cec190b989e3be2ee0357694",
+   "size": 154
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983457699296,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111/tasks.json",
+   "sensitive": false,
+   "sha256": "861acda0c85394f88a55db5740b2071112b28fab1761f99a7228218abea87a47",
+   "size": 977
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000002_bbb22222"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000002_bbb22222/conversations"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983443310839,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000002_bbb22222/conversations/cursor.json",
+   "sensitive": false,
+   "sha256": "8d1ac3253668710ebb75f3ac1a60f27725148fb7b328622dc1cf646470667acc",
+   "size": 19
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983444630380,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000002_bbb22222/conversations/meta.json",
+   "sensitive": false,
+   "sha256": "7cf3fb03219afc57e38a036d758cd19e326c79a6224e82a4f33c889687bceeb6",
+   "size": 239
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000002_bbb22222/conversations/parts"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983444242672,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000002_bbb22222/conversations/parts/0000000000.json",
+   "sensitive": false,
+   "sha256": "3fdf23781edbc0015d8af8641c2b11ac0be26051a73197f18e79bb20024f3573",
+   "size": 127
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983443823339,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000002_bbb22222/conversations/parts/0000000001.json",
+   "sensitive": false,
+   "sha256": "29846f66bf000a8765c23164fc31c9a5f506e56cf9a27b217a1f430ee628381a",
+   "size": 123
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983445210130,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000002_bbb22222/meta.json",
+   "sensitive": false,
+   "sha256": "cd4d420cdc39ea288ece9c3cd29d6918980102240d15b8b4a4031eef1cfab390",
+   "size": 174
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983442888631,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000002_bbb22222/state.json",
+   "sensitive": false,
+   "sha256": "d4aa35208a0317b5fb78863df5ef1e042d89542438679ace0437ab9a81d7e1ff",
+   "size": 1542
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983442646381,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000002_bbb22222/summary.json",
+   "sensitive": false,
+   "sha256": "ab97c34a42a3131339a484b86c64362b5d71de32da8b389e158a275e6a12cedd",
+   "size": 148
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000003_ccc33333"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000003_ccc33333/conversations"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983449194463,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000003_ccc33333/conversations/cursor.json",
+   "sensitive": false,
+   "sha256": "8d1ac3253668710ebb75f3ac1a60f27725148fb7b328622dc1cf646470667acc",
+   "size": 19
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983450269755,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000003_ccc33333/conversations/meta.json",
+   "sensitive": false,
+   "sha256": "7cf3fb03219afc57e38a036d758cd19e326c79a6224e82a4f33c889687bceeb6",
+   "size": 239
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000003_ccc33333/conversations/parts"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983449959713,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000003_ccc33333/conversations/parts/0000000000.json",
+   "sensitive": false,
+   "sha256": "0e039726e811c77aa6eae5e71d76323df36ccd499e1a8d60f8c0a65a438c5fc9",
+   "size": 134
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983449678880,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000003_ccc33333/conversations/parts/0000000001.json",
+   "sensitive": false,
+   "sha256": "4f51cc19d717c931b3143de33ab83b236e285c4ff12df3cf9505d7f1d837c4ed",
+   "size": 117
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983450554213,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000003_ccc33333/meta.json",
+   "sensitive": false,
+   "sha256": "2ec76448bb6751476dbf74aa5761fab5970963a1363961616369900419055843",
+   "size": 344
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983448723130,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000003_ccc33333/state.json",
+   "sensitive": false,
+   "sha256": "c1f9774cd6364039fb70ceb99cf172246a7434fe1327ed35f732bafde73b1a24",
+   "size": 1513
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983448475547,
+   "path": "agents/queens/queen_growth/sessions/session_20260201_000003_ccc33333/summary.json",
+   "sensitive": false,
+   "sha256": "395aff1017d34e2d8c837d88064804a4a62f55322cf4c5da160e1158a69a5931",
+   "size": 142
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/sessions/session_20260202_000001_hhh88888"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/sessions/session_20260202_000001_hhh88888/conversations"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983451822505,
+   "path": "agents/queens/queen_growth/sessions/session_20260202_000001_hhh88888/conversations/cursor.json",
+   "sensitive": false,
+   "sha256": "8d1ac3253668710ebb75f3ac1a60f27725148fb7b328622dc1cf646470667acc",
+   "size": 19
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983452948838,
+   "path": "agents/queens/queen_growth/sessions/session_20260202_000001_hhh88888/conversations/meta.json",
+   "sensitive": false,
+   "sha256": "7cf3fb03219afc57e38a036d758cd19e326c79a6224e82a4f33c889687bceeb6",
+   "size": 239
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/sessions/session_20260202_000001_hhh88888/conversations/parts"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983452664421,
+   "path": "agents/queens/queen_growth/sessions/session_20260202_000001_hhh88888/conversations/parts/0000000000.json",
+   "sensitive": false,
+   "sha256": "051aabbc3cde02098393ac529f8d3f6c5ebd6bdf051d08ea9b1ccef7517f9f17",
+   "size": 125
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983452375255,
+   "path": "agents/queens/queen_growth/sessions/session_20260202_000001_hhh88888/conversations/parts/0000000001.json",
+   "sensitive": false,
+   "sha256": "ddc7b4b765751aaf825e950d8b2cbda516887027713b878217f5bc9cfa3a39f0",
+   "size": 84
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983453242504,
+   "path": "agents/queens/queen_growth/sessions/session_20260202_000001_hhh88888/meta.json",
+   "sensitive": false,
+   "sha256": "049a017dcd01ac626d317f90dfee722e488d8948e83af52d2d09b8f98f062231",
+   "size": 342
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983451336421,
+   "path": "agents/queens/queen_growth/sessions/session_20260202_000001_hhh88888/state.json",
+   "sensitive": false,
+   "sha256": "6be14730ca1ebf35a6468878a2bb01148e1341ca479c46c50ceff7a44480d0e9",
+   "size": 1515
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983451067380,
+   "path": "agents/queens/queen_growth/sessions/session_20260202_000001_hhh88888/summary.json",
+   "sensitive": false,
+   "sha256": "2b83d32484b01fe7c97cfca12f587f8a160c1b3a8b361d3ec164c151187a1997",
+   "size": 109
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/skills"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/skills/briefing"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983458689879,
+   "path": "agents/queens/queen_growth/skills/briefing/SKILL.md",
+   "sensitive": false,
+   "sha256": "f5f66341edbb641dd1083fb5e795e799d19dfdaa8aad859e3134926921cb2a62",
+   "size": 103
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_growth/skills/pipeline-review"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983459152879,
+   "path": "agents/queens/queen_growth/skills/pipeline-review/SKILL.md",
+   "sensitive": false,
+   "sha256": "7583f5abd228bff1c7ca141cefad78d19f3bfa36c81e093d01661233636a6fb7",
+   "size": 136
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983441819589,
+   "path": "agents/queens/queen_growth/skills_overrides.json",
+   "sensitive": false,
+   "sha256": "a25d94523daf4b5b327fb42c62a64cf46cd5712323af6541d85bf345aba8c90c",
+   "size": 92
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983442049631,
+   "path": "agents/queens/queen_growth/tools.json",
+   "sensitive": false,
+   "sha256": "688e1f5b74fd923118fe9527bfc892f805e7cd417551d6be3525485b3eaa91e6",
+   "size": 108
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_lead_gen"
+  },
+  {
+   "kind": "file",
+   "mode": "0600",
+   "mtime_ns": 1796263983436903715,
+   "path": "agents/queens/queen_lead_gen/profile.yaml",
+   "sensitive": false,
+   "sha256": "d97d5356b686a30ac305c7ab7b1d2c9b3e38a9c865b156c3bb2b8747805fa2e2",
+   "size": 4386
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_legal"
+  },
+  {
+   "kind": "file",
+   "mode": "0600",
+   "mtime_ns": 1796263983460301879,
+   "path": "agents/queens/queen_legal/profile.yaml",
+   "sensitive": false,
+   "sha256": "e42b9119686d8296945701c0211f31c00ce8dbb424d1f2350ffe50b7cba811e2",
+   "size": 5110
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_market_research"
+  },
+  {
+   "kind": "file",
+   "mode": "0600",
+   "mtime_ns": 1796263983459888254,
+   "path": "agents/queens/queen_market_research/profile.yaml",
+   "sensitive": false,
+   "sha256": "d7da57cde1f8c24889bf750f1d2b017db2b57719a6114ec24e4f4498b123c368",
+   "size": 4668
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_operations"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983490149041,
+   "path": "agents/queens/queen_operations/profile.yaml",
+   "sensitive": false,
+   "sha256": "d897386c23267180f11d14782616a3a1138c4ef1c92f658be373e81351843f4b",
+   "size": 33
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_operations/sessions"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_operations/sessions/session_20260201_000004_ddd44444"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_operations/sessions/session_20260201_000004_ddd44444/conversations"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983481032251,
+   "path": "agents/queens/queen_operations/sessions/session_20260201_000004_ddd44444/conversations/cursor.json",
+   "sensitive": false,
+   "sha256": "8d1ac3253668710ebb75f3ac1a60f27725148fb7b328622dc1cf646470667acc",
+   "size": 19
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983486013084,
+   "path": "agents/queens/queen_operations/sessions/session_20260201_000004_ddd44444/conversations/meta.json",
+   "sensitive": false,
+   "sha256": "7cf3fb03219afc57e38a036d758cd19e326c79a6224e82a4f33c889687bceeb6",
+   "size": 239
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_operations/sessions/session_20260201_000004_ddd44444/conversations/parts"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983485357459,
+   "path": "agents/queens/queen_operations/sessions/session_20260201_000004_ddd44444/conversations/parts/0000000000.json",
+   "sensitive": false,
+   "sha256": "d126dcddb36daf474911b2f649aec30e85735e0280a22e20ad12469ced0673d4",
+   "size": 127
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983481990584,
+   "path": "agents/queens/queen_operations/sessions/session_20260201_000004_ddd44444/conversations/parts/0000000001.json",
+   "sensitive": false,
+   "sha256": "32099683e0cc4a29fa960b6e8fa49390fb0c07dd996d3e222b48a5e80447f2ec",
+   "size": 120
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983489879083,
+   "path": "agents/queens/queen_operations/sessions/session_20260201_000004_ddd44444/meta.json",
+   "sensitive": false,
+   "sha256": "21fa0a5e72f3a60209eec75f77e218adf4ceb5a7d7ba106651dc7ceea7e15abe",
+   "size": 178
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983474105377,
+   "path": "agents/queens/queen_operations/sessions/session_20260201_000004_ddd44444/state.json",
+   "sensitive": false,
+   "sha256": "9f9d44dd3d265b31752591e54b6f74d79e94a299b541c6bcca88642139d7ff72",
+   "size": 1518
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983473848502,
+   "path": "agents/queens/queen_operations/sessions/session_20260201_000004_ddd44444/summary.json",
+   "sensitive": false,
+   "sha256": "d30c9bef317401a4e8eca9200a8228dd47a43bc440459f73f5353b3212c534ff",
+   "size": 145
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983489149500,
+   "path": "agents/queens/queen_operations/sessions/session_20260201_000004_ddd44444/tasks.json",
+   "sensitive": false,
+   "sha256": "b5e6b23b4b1b12f80d4d84cf7c403d2475c1af00d6e5f9b72447402e4cfee28a",
+   "size": 976
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_outbound"
+  },
+  {
+   "kind": "file",
+   "mode": "0600",
+   "mtime_ns": 1796263983460669545,
+   "path": "agents/queens/queen_outbound/profile.yaml",
+   "sensitive": false,
+   "sha256": "406b7e2fe36b8ef27ce502ccbe39230a851593acc44cc884fae94e00d1ae823e",
+   "size": 4388
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_product_strategy"
+  },
+  {
+   "kind": "file",
+   "mode": "0600",
+   "mtime_ns": 1796263983468184919,
+   "path": "agents/queens/queen_product_strategy/profile.yaml",
+   "sensitive": false,
+   "sha256": "1614495fea1896141b98cbd0fcb64f6871ed69fa64d44c9c119a54271a009ae7",
+   "size": 5124
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_sales"
+  },
+  {
+   "kind": "file",
+   "mode": "0600",
+   "mtime_ns": 1796263983437964798,
+   "path": "agents/queens/queen_sales/profile.yaml",
+   "sensitive": false,
+   "sha256": "a43f2efe16f59ff5e3e8f3a2deb26fee9ed344e341316d9df5d1e5c59267a578",
+   "size": 5850
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_talent"
+  },
+  {
+   "kind": "file",
+   "mode": "0600",
+   "mtime_ns": 1796263983426483591,
+   "path": "agents/queens/queen_talent/profile.yaml",
+   "sensitive": false,
+   "sha256": "3942923c196cc4acc7fd2e6a8e89499f9d457149d4d0f4382803c04e6fd61212",
+   "size": 4957
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "agents/queens/queen_technology"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983461045420,
+   "path": "agents/queens/queen_technology/profile.yaml",
+   "sensitive": false,
+   "sha256": "705bdefaf816cd0369b162c7229ff81ecf0a9cf30cee70293f7a68bca834ec62",
+   "size": 5904
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/alpha"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983383861763,
+   "path": "colonies/alpha/colony.db",
+   "sensitive": false,
+   "sha256": "919350b67ea193ff7d9f45ca506406cd0e69a74ab556622682ddb1c827c4908b",
+   "size": 12288
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983372428598,
+   "path": "colonies/alpha/colony.db-shm",
+   "sensitive": false,
+   "sha256": "55f81c8f94260019852d9485851457378434fc1aaba38dbd11cfb1af68764a86",
+   "size": 32768
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983372040431,
+   "path": "colonies/alpha/colony.db-wal",
+   "sensitive": false,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/alpha/data"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983395820345,
+   "path": "colonies/alpha/data/tracker.db",
+   "sensitive": false,
+   "sha256": "eb16096648715bce8150bf84516a4abdcc8544afa0984e38bd9131f2a21a8a89",
+   "size": 49152
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983379094222,
+   "path": "colonies/alpha/metadata.json",
+   "sensitive": false,
+   "sha256": "2c4e17d186969b454f207529f44fb35462cbcaf935259b8e721eedcd8a20c22f",
+   "size": 271
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/alpha/queens"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/alpha/queens/queen_growth"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/alpha/queens/queen_growth/sessions"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/alpha/queens/queen_growth/sessions/session_20260202_000010_fff66666"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/alpha/queens/queen_growth/sessions/session_20260202_000010_fff66666/conversations"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983406757219,
+   "path": "colonies/alpha/queens/queen_growth/sessions/session_20260202_000010_fff66666/conversations/cursor.json",
+   "sensitive": false,
+   "sha256": "60317667196e17e55b377078454c389b812775ee4f220c56325a1c71464358b5",
+   "size": 19
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983414678384,
+   "path": "colonies/alpha/queens/queen_growth/sessions/session_20260202_000010_fff66666/conversations/meta.json",
+   "sensitive": false,
+   "sha256": "7cf3fb03219afc57e38a036d758cd19e326c79a6224e82a4f33c889687bceeb6",
+   "size": 239
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/alpha/queens/queen_growth/sessions/session_20260202_000010_fff66666/conversations/parts"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983413949260,
+   "path": "colonies/alpha/queens/queen_growth/sessions/session_20260202_000010_fff66666/conversations/parts/0000000000.json",
+   "sensitive": false,
+   "sha256": "1028f9119e26a4554c3cc1f28fd0b18e83925efd35038e896c19813848828485",
+   "size": 117
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983403856136,
+   "path": "colonies/alpha/queens/queen_growth/sessions/session_20260202_000010_fff66666/events.jsonl",
+   "sensitive": false,
+   "sha256": "3fa846b8793a8caa2a6872aa7059c3f4949af545b85884c1c1fb8b25e38cbb95",
+   "size": 41
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983414924343,
+   "path": "colonies/alpha/queens/queen_growth/sessions/session_20260202_000010_fff66666/meta.json",
+   "sensitive": false,
+   "sha256": "456d3adf5e1a8eef833f1d279d354cea38fa83aaeaeb5d35cdc1854f5ca103bf",
+   "size": 342
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983403362886,
+   "path": "colonies/alpha/queens/queen_growth/sessions/session_20260202_000010_fff66666/summary.json",
+   "sensitive": false,
+   "sha256": "d960e873a6e3172d309f4df95661f1d665821a5d274578177863612beaec088c",
+   "size": 104
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/alpha/skills"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/alpha/skills/briefing"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983388043221,
+   "path": "colonies/alpha/skills/briefing/SKILL.md",
+   "sensitive": false,
+   "sha256": "7b596cc6757409f6d47b421ba9b543754cb8fa9d9ca847851278135a66a1ecd9",
+   "size": 124
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/alpha/skills/house-style"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983391872512,
+   "path": "colonies/alpha/skills/house-style/SKILL.md",
+   "sensitive": false,
+   "sha256": "4704595d53111a5696e1b7dc32c8a07d1d5657f0d9c175f110c0a477fe6aa2a4",
+   "size": 105
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983376507181,
+   "path": "colonies/alpha/tools.json",
+   "sensitive": false,
+   "sha256": "688e1f5b74fd923118fe9527bfc892f805e7cd417551d6be3525485b3eaa91e6",
+   "size": 108
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983375934514,
+   "path": "colonies/alpha/triggers.json",
+   "sensitive": false,
+   "sha256": "c4143fc8310f27f6306a934f9ffa01033578dc829a244b35b09efa61b130c665",
+   "size": 566
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983382862472,
+   "path": "colonies/alpha/worker.json",
+   "sensitive": false,
+   "sha256": "ee3b6abece0ec1546fb999dc8ad1dbedfe0b78c6e00efd20de7ec7b19cdca286",
+   "size": 375
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/beta"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/beta/data"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983353853267,
+   "path": "colonies/beta/data/tracker.db",
+   "sensitive": false,
+   "sha256": "66e08c54089e392937d43497b88389c2754ca1db5e15c86270a5fcc4a1a49d24",
+   "size": 20480
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983347007476,
+   "path": "colonies/beta/metadata.json",
+   "sensitive": false,
+   "sha256": "07e637fc067a0ee42f81365bb17af7c97c00d674420d4d523c3cb4c4017ee093",
+   "size": 190
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/beta/queen"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/beta/queen/session_20260203_000001_ggg77777"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/beta/queen/session_20260203_000001_ggg77777/conversations"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983366648182,
+   "path": "colonies/beta/queen/session_20260203_000001_ggg77777/conversations/cursor.json",
+   "sensitive": false,
+   "sha256": "8d1ac3253668710ebb75f3ac1a60f27725148fb7b328622dc1cf646470667acc",
+   "size": 19
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983370721890,
+   "path": "colonies/beta/queen/session_20260203_000001_ggg77777/conversations/meta.json",
+   "sensitive": false,
+   "sha256": "7cf3fb03219afc57e38a036d758cd19e326c79a6224e82a4f33c889687bceeb6",
+   "size": 239
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "colonies/beta/queen/session_20260203_000001_ggg77777/conversations/parts"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983370461432,
+   "path": "colonies/beta/queen/session_20260203_000001_ggg77777/conversations/parts/0000000000.json",
+   "sensitive": false,
+   "sha256": "14d3508a0c8744bd848deb1b7dbba1f43e192df5206015d721a5361f952dd7ae",
+   "size": 124
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983370171223,
+   "path": "colonies/beta/queen/session_20260203_000001_ggg77777/conversations/parts/0000000001.json",
+   "sensitive": false,
+   "sha256": "be4c1bbc6318d69c237a97d42e17f3fe03b7acb1a955dd9764d9af84ef727a0c",
+   "size": 97
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983371017015,
+   "path": "colonies/beta/queen/session_20260203_000001_ggg77777/meta.json",
+   "sensitive": false,
+   "sha256": "f3219b01f17bb79fce4eb8df402b5f804d430729a77be1c22a2c818452347ad3",
+   "size": 178
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983362825016,
+   "path": "colonies/beta/queen/session_20260203_000001_ggg77777/state.json",
+   "sensitive": false,
+   "sha256": "82bf67165d5d20ccdc26bf02fae641b995dcf5dd5df77d2a18a469d671f49dc5",
+   "size": 1519
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983362038266,
+   "path": "colonies/beta/queen/session_20260203_000001_ggg77777/summary.json",
+   "sensitive": false,
+   "sha256": "eea12726696def918ecb5978fef80e1ca7c828e02412f646164367aa288091fd",
+   "size": 122
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983347496143,
+   "path": "colonies/beta/worker.json",
+   "sensitive": false,
+   "sha256": "161c2eee71d66a8f2be87474ca33055e6070de01f54b214c356e8b2df77eaf1c",
+   "size": 326
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983544910951,
+   "path": "configuration.json",
+   "sensitive": false,
+   "sha256": "ac81cca5f7fa4b18851d2ece37dd89662959290dea4e675f0ac84d17667c3383",
+   "size": 87
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "credentials"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "credentials/credentials"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983565744615,
+   "path": "credentials/credentials/demo_api_key.enc",
+   "sensitive": true,
+   "sha256": "ddeca51bc605c755f039e62ef1cf939b160298a7a586b3d2e50bae5670fbfe5f",
+   "size": 652
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983565962448,
+   "path": "credentials/credentials/demo_oauth.enc",
+   "sensitive": true,
+   "sha256": "162d8e7546dacd27787d24fe9c47cd62b27b356255312e6e5cd137ff7e82b0c6",
+   "size": 1164
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "credentials/metadata"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983565330990,
+   "path": "credentials/metadata/index.json",
+   "sensitive": true,
+   "sha256": "7c7b270f05a67126a579e9e7482240ecdd3e4742984d394fd2737f11841e60f6",
+   "size": 1144
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983559684533,
+   "path": "custom_prompts.json",
+   "sensitive": false,
+   "sha256": "8161fd3fc513afd3d5b7d75f6a1e42a8ba574d9a1494f9ae79533649fa93b387",
+   "size": 749
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "mcp_registry"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983335587936,
+   "path": "mcp_registry/installed.json",
+   "sensitive": false,
+   "sha256": "d08a0fd1034daf488a3bc39761211d2cf54b52ee822af881923cf6e60b92faf8",
+   "size": 140
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "memories"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "memories/agents"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "memories/agents/queens"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "memories/agents/queens/queen_growth"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983563903282,
+   "path": "memories/agents/queens/queen_growth/preferences.md",
+   "sensitive": false,
+   "sha256": "7e7d838894930954f304fcb2011bc6181d0008c7222c8f135dc001c4595d6c27",
+   "size": 43
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983564150824,
+   "path": "memories/agents/queens/queen_growth/profile.md",
+   "sensitive": false,
+   "sha256": "e1de7fb3e9d4c127af400cbc6887c4832c3dab5bb5ee6be3825f75b4f467af64",
+   "size": 54
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "memories/agents/scout"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983563343657,
+   "path": "memories/agents/scout/notes.md",
+   "sensitive": false,
+   "sha256": "0fe94f33df626baa3bd1430f55ea6c4a82e4021ce7baf6c04755ace9580e8796",
+   "size": 52
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "memories/colonies"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "memories/colonies/alpha"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983562803866,
+   "path": "memories/colonies/alpha/context.md",
+   "sensitive": false,
+   "sha256": "d1c7ab83c854f5c25c36ca46fa09725c65d6af817387bce8e174ec19c1704cd6",
+   "size": 43
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "memories/global"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983564773490,
+   "path": "memories/global/global.md",
+   "sensitive": false,
+   "sha256": "6658b428e662f038d7f848d7dac5ea257e04c6f2943cb2338ce5baa6963a3912",
+   "size": 67
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983564559615,
+   "path": "memories/global/work.md",
+   "sensitive": false,
+   "sha256": "f82f5f7acee63266bc05748011dfd8451419712a3ce354cabaac7176f8740f12",
+   "size": 82
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "secrets"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983421936925,
+   "path": "secrets/credential_key",
+   "sensitive": true,
+   "sha256": "fa948ea79c5d65f7ca0f481cd656f92402e037f66d13d5f9ef789bdf24bc053e",
+   "size": 44
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "senders"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983539965910,
+   "path": "senders/senders.json",
+   "sensitive": false,
+   "sha256": "4492b0d2846bace92229046199b08a8555c4709e6ca82090cdc6d4ebfe243d30",
+   "size": 961
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "skills"
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "skills/house-style"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983559087824,
+   "path": "skills/house-style/SKILL.md",
+   "sensitive": false,
+   "sha256": "a7a67db90c9e7a980f6164a6fb57a848599eaa6ea2c0eb95de778eefe839a826",
+   "size": 125
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "skills/incident-runbook"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983552972992,
+   "path": "skills/incident-runbook/SKILL.md",
+   "sensitive": false,
+   "sha256": "6bd80f48623ae032fcdf944d913157847418f90f46b45171d6d5aedde94071c6",
+   "size": 137
+  },
+  {
+   "kind": "dir",
+   "mode": "0755",
+   "path": "skills/incident-runbook/scripts"
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983552721783,
+   "path": "skills/incident-runbook/scripts/collect.sh",
+   "sensitive": false,
+   "sha256": "202181e0a387c11894ba80e29da4063c65449405e49ffc81ac2119f045faffd4",
+   "size": 51
+  },
+  {
+   "kind": "file",
+   "mode": "0644",
+   "mtime_ns": 1796263983544052701,
+   "path": "trusted_repos.json",
+   "sensitive": false,
+   "sha256": "363e34732c8e438884e9bfddca0dbb87994537ecd5b202384412a8ec46aa6969",
+   "size": 60
+  }
+ ],
+ "file_count": 119,
+ "generated_at": "2026-12-03T02:13:03Z",
+ "other_count": 0,
+ "root": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203/home-before",
+ "symlink_count": 0,
+ "total_bytes": 200402
+}

@@ -1,0 +1,6409 @@
+{
+ "schema_version": "1.0",
+ "kind": "hive-tool-surface-audit",
+ "generated_at_utc": "2026-12-03T02:18:14Z",
+ "normalization": {
+  "description": "verbatim (no normalization claimed)",
+  "schema": "strip pydantic title; strip CONTEXT_PARAMS; empty required == absent; numeric equivalence (25.0 == 25)",
+  "context_params": [
+   "agent_id",
+   "colony_id",
+   "data_dir",
+   "principal",
+   "profile",
+   "profile_display_name",
+   "session_cwd"
+  ],
+  "rule_source": "go_hive/docs/tool-contract-diff.md §14.1/§18.6"
+ },
+ "surfaces": {
+  "python": {
+   "total": 68,
+   "eager": 24,
+   "searchable": 2,
+   "disabled": 13,
+   "unavailable": 10,
+   "lifecycle_catalogue_only": 15,
+   "reflection_side_agent": 4,
+   "callable_session": 26,
+   "first_request_eager_names": [
+    "search_tools",
+    "write_skill",
+    "task_create",
+    "task_update",
+    "task_list",
+    "task_get",
+    "suggest_colony",
+    "pdf_read",
+    "attach_file",
+    "get_current_time",
+    "image_generate",
+    "get_account_info",
+    "terminal_exec",
+    "terminal_job_logs",
+    "terminal_job_manage",
+    "terminal_rg",
+    "terminal_glob",
+    "terminal_output_get",
+    "search_messages",
+    "browser_setup",
+    "collect_result",
+    "ask_user",
+    "credentials",
+    "sentinel_setup"
+   ],
+   "searchable_reminder": [
+    "chart_render",
+    "web_scrape"
+   ]
+  },
+  "go": {
+   "total": 222,
+   "flat_live": 131,
+   "flat_eager": 24,
+   "flat_lazy": 107,
+   "registry_grouped": 87,
+   "model_visible_first_request": 24,
+   "searchable_reminder": [
+    "chart_render",
+    "web_scrape"
+   ],
+   "inventory": {
+    "disabled": [],
+    "loaded": [
+     "ask_user",
+     "attach_file",
+     "browser_setup",
+     "collect_result",
+     "credentials",
+     "get_account_info",
+     "get_current_time",
+     "image_generate",
+     "pdf_read",
+     "search_messages",
+     "search_tools",
+     "sentinel_setup",
+     "suggest_colony",
+     "task_create",
+     "task_get",
+     "task_list",
+     "task_update",
+     "terminal_exec",
+     "terminal_glob",
+     "terminal_job_logs",
+     "terminal_job_manage",
+     "terminal_output_get",
+     "terminal_rg",
+     "write_skill"
+    ],
+    "note": "Current session configuration only. Loaded tools are callable; searchable tools need loading; disabled tools are excluded by the allowlist; unavailable tools are configured but not registered. This does not verify credentials or service connectivity.",
+    "searchable": [
+     "ast_analyze",
+     "browser_activate_tab",
+     "browser_close",
+     "browser_console",
+     "browser_dialog_respond",
+     "browser_evaluate",
+     "browser_get_text",
+     "browser_html",
+     "browser_interact",
+     "browser_navigate",
+     "browser_open",
+     "browser_reload",
+     "browser_resize",
+     "browser_screenshot",
+     "browser_script",
+     "browser_select",
+     "browser_shadow_query",
+     "browser_snapshot",
+     "browser_status",
+     "browser_stop",
+     "browser_tabs",
+     "browser_upload",
+     "chart_render",
+     "credential_status",
+     "csv_append",
+     "csv_info",
+     "csv_read",
+     "csv_write",
+     "dns_security_scan",
+     "edit_file",
+     "excel_append",
+     "excel_info",
+     "excel_read",
+     "excel_search",
+     "excel_sheet_list",
+     "excel_write",
+     "get_playbook_status",
+     "get_worker_health_summary",
+     "get_worker_status",
+     "http_download",
+     "http_headers_scan",
+     "http_request",
+     "http_upload",
+     "inject_message",
+     "list_browser_profiles",
+     "list_playbook_runs",
+     "list_skills",
+     "list_triggers",
+     "list_worker_questions",
+     "lsp",
+     "port_scan",
+     "read_file",
+     "remove_trigger",
+     "reply_to_worker",
+     "risk_score",
+     "run_playbook",
+     "run_worker",
+     "search_files",
+     "search_wikipedia",
+     "set_trigger",
+     "similarweb_v5_ad_networks",
+     "similarweb_v5_audience_interests",
+     "similarweb_v5_audience_overlap",
+     "similarweb_v5_company_info",
+     "similarweb_v5_deduplicated_audience",
+     "similarweb_v5_demographics",
+     "similarweb_v5_demographics_traffic",
+     "similarweb_v5_geography",
+     "similarweb_v5_geography_details",
+     "similarweb_v5_keyword_competitors",
+     "similarweb_v5_keyword_opportunities",
+     "similarweb_v5_leading_folders",
+     "similarweb_v5_organic_keywords",
+     "similarweb_v5_paid_keywords",
+     "similarweb_v5_popular_pages",
+     "similarweb_v5_ppc_spend",
+     "similarweb_v5_referrals",
+     "similarweb_v5_segment_analysis",
+     "similarweb_v5_segments_list",
+     "similarweb_v5_serp_features",
+     "similarweb_v5_serp_players",
+     "similarweb_v5_similar_sites",
+     "similarweb_v5_social_referrals",
+     "similarweb_v5_subdomains",
+     "similarweb_v5_technologies",
+     "similarweb_v5_top_sites_by_category",
+     "similarweb_v5_traffic_and_engagement",
+     "similarweb_v5_traffic_sources",
+     "similarweb_v5_website_rank",
+     "skill_view",
+     "ssl_tls_scan",
+     "stop_playbook",
+     "stop_worker",
+     "subdomain_enumerate",
+     "tech_stack_detect",
+     "terminal_job_start",
+     "terminal_pty_close",
+     "terminal_pty_open",
+     "terminal_pty_run",
+     "tracker_query",
+     "tracker_register_writable",
+     "tracker_sql",
+     "tracker_upsert",
+     "update_worker_profile",
+     "web_scrape",
+     "web_search",
+     "write_file"
+    ],
+    "unavailable": []
+   }
+  }
+ },
+ "counts": {
+  "python_total": 68,
+  "go_total": 222,
+  "go_session_total": 218,
+  "go_outside_session": 4,
+  "shared": 53,
+  "shared_raw": 46,
+  "shared_normalized": 53,
+  "shared_descriptions_verbatim": 53,
+  "session_callable_shared": 26,
+  "session_callable_raw": 26,
+  "session_callable_normalized": 26,
+  "session_callable_descriptions": 26,
+  "go_extension": 165,
+  "upstream_disabled_or_out_of_scope": 11,
+  "outside_session": 4,
+  "true_missing": 0
+ },
+ "classification_counts": {
+  "shared_raw": 46,
+  "shared_normalized": 7,
+  "go_extension": 165,
+  "upstream_disabled_or_out_of_scope": 11,
+  "outside_session": 4,
+  "true_missing": 0
+ },
+ "availability_parity": {
+  "first_request_names_equal": true,
+  "first_request_order_equal": true,
+  "searchable_reminder_equal": true,
+  "python_searchable_count": 2,
+  "go_searchable_count": 107,
+  "python_disabled_count": 13,
+  "go_disabled_count": 0,
+  "python_unavailable_count": 10,
+  "go_unavailable_count": 0
+ },
+ "true_gaps": [],
+ "raw_representation_residuals": [
+  {
+   "tool": "edit_file",
+   "kind": "schema-representation",
+   "reason": "context_param_reference_layer: session_cwd"
+  },
+  {
+   "tool": "list_playbook_runs",
+   "kind": "schema-representation",
+   "reason": "empty_required_materialized"
+  },
+  {
+   "tool": "read_file",
+   "kind": "schema-representation",
+   "reason": "context_param_reference_layer: session_cwd"
+  },
+  {
+   "tool": "run_playbook",
+   "kind": "schema-representation",
+   "reason": "empty_required_materialized"
+  },
+  {
+   "tool": "run_worker",
+   "kind": "schema-representation",
+   "reason": "empty_required_materialized"
+  },
+  {
+   "tool": "terminal_job_start",
+   "kind": "schema-representation",
+   "reason": "context_param_reference_layer: session_cwd"
+  },
+  {
+   "tool": "terminal_pty_open",
+   "kind": "schema-representation",
+   "reason": "context_param_reference_layer: session_cwd"
+  }
+ ],
+ "semantic_residuals": [],
+ "python_only": [
+  {
+   "name": "adjust_sender",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "csv_sql",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "disabled"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-disabled MCP catalogue row; Go keeps the Tool Library row and does not register a DuckDB executor"
+  },
+  {
+   "name": "list_senders",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "list_suppressed",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "pick_sender",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "search_timeline",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "feature-gated off by default (HIVE_MEMORY_TIMELINE unset); Go implements it behind the same gate"
+  },
+  {
+   "name": "send_campaign",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "send_from_sender",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "sender_history",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "setup_email_sender",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "suppress_recipient",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  }
+ ],
+ "go_only": [
+  {
+   "name": "airtable",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "apify",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "apollo",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "arxiv",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "asana",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "ast_analyze",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "attio",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "aws_s3",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "azure_sql",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "bigquery",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "brevo",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "browser_activate_tab",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_close",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_console",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_dialog_respond",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_evaluate",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_get_text",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_html",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_interact",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_navigate",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_open",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_reload",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_resize",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_screenshot",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_script",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_select",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_shadow_query",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_snapshot",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_status",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_stop",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_tabs",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_upload",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "calcom",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "calendar",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "calendly",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "cloudflare",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "cloudinary",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "confluence",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "credential_status",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "csv",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "databricks",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "discord",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "dns_security_scan",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "docker_hub",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "duckduckgo",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "email",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "exa_search",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "excel",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "excel_append",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "excel_info",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "excel_read",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "excel_search",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "excel_sheet_list",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "excel_write",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "freshdesk",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "get_worker_health_summary",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "github",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "gitlab",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "gmail",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "google_analytics",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "google_docs",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "google_maps",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "google_search_console",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "google_sheets",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "greenhouse",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "http_download",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "http_headers_scan",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "http_request",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "http_upload",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "hubspot",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "huggingface",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "intercom",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "jira",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "kafka",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "langfuse",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "linear",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "list_skills",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "lsp",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "lusha",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "mattermost",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "microsoft_graph",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "mongodb",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "n8n",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "news",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "notion",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "obsidian",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "openmeteo",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "pagerduty",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "pinecone",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "pipedrive",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "plaid",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "port_scan",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "postgres",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "powerbi",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "prometheus",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "pushover",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "quickbooks",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "razorpay",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "reddit",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "redis",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "redshift",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "risk_score",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "salesforce",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "sap",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "search_wikipedia",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "serpapi",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "shopify",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "similarweb",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "similarweb_v5_ad_networks",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_audience_interests",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_audience_overlap",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_company_info",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_deduplicated_audience",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_demographics",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_demographics_traffic",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_geography",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_geography_details",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_keyword_competitors",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_keyword_opportunities",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_leading_folders",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_organic_keywords",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_paid_keywords",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_popular_pages",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_ppc_spend",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_referrals",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_segment_analysis",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_segments_list",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_serp_features",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_serp_players",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_similar_sites",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_social_referrals",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_subdomains",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_technologies",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_top_sites_by_category",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_traffic_and_engagement",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_traffic_sources",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_website_rank",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "skill_view",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "slack",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "snowflake",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "ssl_tls_scan",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "stripe",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "subdomain_enumerate",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "supabase",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "tech_stack_detect",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "telegram",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "terraform",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "tines",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "tracker_query",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "tracker_register_writable",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "tracker_sql",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "tracker_upsert",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "trello",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "twilio",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "twitter",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "vercel",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "vision",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "wandb",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "web_search",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "yahoo_finance",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "youtube",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "youtube_transcript",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "zendesk",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "zoho_crm",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "zoom",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  }
+ ],
+ "rows": [
+  {
+   "name": "adjust_sender",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "airtable",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "apify",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "apollo",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "arxiv",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "asana",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "ask_user",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "ast_analyze",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "attach_file",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "attio",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "aws_s3",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "azure_sql",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "bigquery",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "brevo",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "browser_activate_tab",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_close",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_console",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_dialog_respond",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_evaluate",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_get_text",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_html",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_interact",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_navigate",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_open",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_reload",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_resize",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_screenshot",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_script",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_select",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_setup",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "browser_shadow_query",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_snapshot",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_status",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_stop",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_tabs",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "browser_upload",
+   "classification": "go-extension",
+   "extension_kind": "browser-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "calcom",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "calendar",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "calendly",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "chart_render",
+   "classification": "shared-raw",
+   "python_where": [
+    "searchable"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "cloudflare",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "cloudinary",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "collect_result",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "confluence",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "credential_status",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "credentials",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "csv",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "csv_append",
+   "classification": "shared-raw",
+   "python_where": [
+    "disabled"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "csv_info",
+   "classification": "shared-raw",
+   "python_where": [
+    "disabled"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "csv_read",
+   "classification": "shared-raw",
+   "python_where": [
+    "disabled"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "csv_sql",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "disabled"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-disabled MCP catalogue row; Go keeps the Tool Library row and does not register a DuckDB executor"
+  },
+  {
+   "name": "csv_write",
+   "classification": "shared-raw",
+   "python_where": [
+    "disabled"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "databricks",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "delete_memory_file",
+   "classification": "outside-session",
+   "python_where": [
+    "reflection_side_agent"
+   ],
+   "go_where": [
+    "reflection_side_agent"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "discord",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "dns_security_scan",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "docker_hub",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "duckduckgo",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "edit_file",
+   "classification": "shared-normalized",
+   "python_where": [
+    "disabled"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": false,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "email",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "exa_search",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "excel",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "excel_append",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "excel_info",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "excel_read",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "excel_search",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "excel_sheet_list",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "excel_write",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "freshdesk",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "get_account_info",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "get_current_time",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "get_playbook_status",
+   "classification": "shared-raw",
+   "python_where": [
+    "lifecycle_catalogue"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "get_worker_health_summary",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "get_worker_status",
+   "classification": "shared-raw",
+   "python_where": [
+    "lifecycle_catalogue"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "github",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "gitlab",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "gmail",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "google_analytics",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "google_docs",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "google_maps",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "google_search_console",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "google_sheets",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "greenhouse",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "http_download",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "http_headers_scan",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "http_request",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "http_upload",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "hubspot",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "huggingface",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "image_generate",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "inject_message",
+   "classification": "shared-raw",
+   "python_where": [
+    "lifecycle_catalogue"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "intercom",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "jira",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "kafka",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "langfuse",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "linear",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "list_browser_profiles",
+   "classification": "shared-raw",
+   "python_where": [
+    "lifecycle_catalogue"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "list_memory_files",
+   "classification": "outside-session",
+   "python_where": [
+    "reflection_side_agent"
+   ],
+   "go_where": [
+    "reflection_side_agent"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "list_playbook_runs",
+   "classification": "shared-normalized",
+   "python_where": [
+    "lifecycle_catalogue"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": false,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "list_senders",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "list_skills",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "list_suppressed",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "list_triggers",
+   "classification": "shared-raw",
+   "python_where": [
+    "lifecycle_catalogue"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "list_worker_questions",
+   "classification": "shared-raw",
+   "python_where": [
+    "lifecycle_catalogue"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "lsp",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "lusha",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "mattermost",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "microsoft_graph",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "mongodb",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "n8n",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "news",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "notion",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "obsidian",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "openmeteo",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "pagerduty",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "pdf_read",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "pick_sender",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "pinecone",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "pipedrive",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "plaid",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "port_scan",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "postgres",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "powerbi",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "prometheus",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "pushover",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "quickbooks",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "razorpay",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "read_file",
+   "classification": "shared-normalized",
+   "python_where": [
+    "disabled"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": false,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "read_memory_file",
+   "classification": "outside-session",
+   "python_where": [
+    "reflection_side_agent"
+   ],
+   "go_where": [
+    "reflection_side_agent"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "reddit",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "redis",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "redshift",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "remove_trigger",
+   "classification": "shared-raw",
+   "python_where": [
+    "lifecycle_catalogue"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "reply_to_worker",
+   "classification": "shared-raw",
+   "python_where": [
+    "lifecycle_catalogue"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "risk_score",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "run_playbook",
+   "classification": "shared-normalized",
+   "python_where": [
+    "lifecycle_catalogue"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": false,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "run_worker",
+   "classification": "shared-normalized",
+   "python_where": [
+    "lifecycle_catalogue"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": false,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "salesforce",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "sap",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "search_files",
+   "classification": "shared-raw",
+   "python_where": [
+    "disabled"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "search_messages",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "search_timeline",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "feature-gated off by default (HIVE_MEMORY_TIMELINE unset); Go implements it behind the same gate"
+  },
+  {
+   "name": "search_tools",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "search_wikipedia",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "send_campaign",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "send_from_sender",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "sender_history",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "sentinel_setup",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "serpapi",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "set_trigger",
+   "classification": "shared-raw",
+   "python_where": [
+    "lifecycle_catalogue"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "setup_email_sender",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "shopify",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "similarweb",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "similarweb_v5_ad_networks",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_audience_interests",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_audience_overlap",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_company_info",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_deduplicated_audience",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_demographics",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_demographics_traffic",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_geography",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_geography_details",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_keyword_competitors",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_keyword_opportunities",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_leading_folders",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_organic_keywords",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_paid_keywords",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_popular_pages",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_ppc_spend",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_referrals",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_segment_analysis",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_segments_list",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_serp_features",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_serp_players",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_similar_sites",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_social_referrals",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_subdomains",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_technologies",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_top_sites_by_category",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_traffic_and_engagement",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_traffic_sources",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "similarweb_v5_website_rank",
+   "classification": "go-extension",
+   "extension_kind": "similarweb-flat-alias",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "skill_view",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "slack",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "snowflake",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "ssl_tls_scan",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "stop_playbook",
+   "classification": "shared-raw",
+   "python_where": [
+    "lifecycle_catalogue"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "stop_worker",
+   "classification": "shared-raw",
+   "python_where": [
+    "lifecycle_catalogue"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "stripe",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "subdomain_enumerate",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "suggest_colony",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "supabase",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "suppress_recipient",
+   "classification": "upstream-disabled-or-out-of-scope",
+   "python_where": [
+    "unavailable"
+   ],
+   "go_where": [],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "upstream-unavailable: email-sender MCP server not registered in the disposable home; Go gates the grouped sender suite off by default"
+  },
+  {
+   "name": "task_create",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "task_get",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "task_list",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "task_update",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "tech_stack_detect",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "telegram",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "terminal_exec",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "terminal_glob",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "terminal_job_logs",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "terminal_job_manage",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "terminal_job_start",
+   "classification": "shared-normalized",
+   "python_where": [
+    "disabled"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": false,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "terminal_output_get",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "terminal_pty_close",
+   "classification": "shared-raw",
+   "python_where": [
+    "disabled"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "terminal_pty_open",
+   "classification": "shared-normalized",
+   "python_where": [
+    "disabled"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": false,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "terminal_pty_run",
+   "classification": "shared-raw",
+   "python_where": [
+    "disabled"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "terminal_rg",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "terraform",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "tines",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "tracker_query",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "tracker_register_writable",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "tracker_sql",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "tracker_upsert",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "trello",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "twilio",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "twitter",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "update_worker_profile",
+   "classification": "shared-raw",
+   "python_where": [
+    "lifecycle_catalogue"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "vercel",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "vision",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "wandb",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "web_scrape",
+   "classification": "shared-raw",
+   "python_where": [
+    "searchable"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "web_search",
+   "classification": "go-extension",
+   "extension_kind": "flat-catalogue-extension",
+   "python_where": [],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "flat lazy loadable; not in the Python queen_growth surface"
+  },
+  {
+   "name": "write_file",
+   "classification": "shared-raw",
+   "python_where": [
+    "disabled"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": false,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "write_memory_file",
+   "classification": "outside-session",
+   "python_where": [
+    "reflection_side_agent"
+   ],
+   "go_where": [
+    "reflection_side_agent"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "write_skill",
+   "classification": "shared-raw",
+   "python_where": [
+    "eager",
+    "lifecycle_catalogue"
+   ],
+   "go_where": [
+    "flat_live"
+   ],
+   "python_callable": true,
+   "go_model_visible": true,
+   "description_equal": true,
+   "schema_raw_equal": true,
+   "schema_normalized_equal": true
+  },
+  {
+   "name": "yahoo_finance",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "youtube",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "youtube_transcript",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "zendesk",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "zoho_crm",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  },
+  {
+   "name": "zoom",
+   "classification": "go-extension",
+   "extension_kind": "grouped-module",
+   "python_where": [],
+   "go_where": [
+    "registry_grouped"
+   ],
+   "python_callable": false,
+   "go_model_visible": false,
+   "description_equal": null,
+   "schema_raw_equal": null,
+   "schema_normalized_equal": null,
+   "note": "grouped integration module; registry-only, not model-visible in flat mode"
+  }
+ ]
+}

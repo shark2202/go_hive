@@ -1,0 +1,318 @@
+{
+  "api": {
+    "checks": 76,
+    "colony_alpha_sessions": 3,
+    "colony_beta_sessions": 1,
+    "config_checks": 10,
+    "credential_specs": 115,
+    "credentials": {
+      "count": 2,
+      "ids": [
+        "demo_api_key",
+        "demo_oauth"
+      ],
+      "secret_fields": 0,
+      "unreadable": 0
+    },
+    "discover_colonies": 2,
+    "failed": 0,
+    "history_root_sessions": 3,
+    "http_200": 76,
+    "mcp_builtin_servers": 5,
+    "memories": 6,
+    "passed": 76,
+    "prompts": 2,
+    "queen_checks": 35,
+    "queen_profiles": 13,
+    "read_only": "all checks GET; no POST/PATCH/DELETE; credential values never returned or stored",
+    "skills": 199,
+    "task_endpoints": {
+      "session_growth": 2,
+      "session_operations": 2,
+      "worker_scout": 2
+    },
+    "tracker_rows": {
+      "activity": 2,
+      "invoices": 2,
+      "leads": 3
+    },
+    "worker_profiles_alpha": 2,
+    "worker_profiles_beta": 1
+  },
+  "baseline": "818b65d15",
+  "blockers": [],
+  "branch": "lane/current-rich-migration",
+  "build": {
+    "binary": "<scratch>/current-rich-migration-20261203/hive-current",
+    "bytes": 62189346,
+    "command": "CGO_ENABLED=0 GOPROXY=off GOSUMDB=off GOFLAGS=-mod=mod go build -trimpath ./cmd/hive",
+    "go": "go1.26.11 darwin/arm64",
+    "sha256": "e3e5c2ab57ec2e90ff98a884127ae6bfaa39b2abec40c9f948cd554413657b08",
+    "version": "hive 1.0.27-go.1"
+  },
+  "canonical_repo": "/Users/mac/hive",
+  "date": "2026-12-03",
+  "evidence": "go_hive/docs/e2e-assets/current-rich-migration-20261203/",
+  "files": {
+    "after_bytes": 484180,
+    "after_dirs": 115,
+    "after_files": 149,
+    "before_bytes": 200402,
+    "before_dirs": 82,
+    "before_files": 119,
+    "net_new_breakdown": {
+      "bundled_skill_cache": 25,
+      "mcp_registry_config": "mcp_registry/config.json",
+      "migration_markers": [
+        ".migrated-v3",
+        "colonies/.migrations/colony_sessions_v1"
+      ],
+      "migrations_tracker_db": "colonies/.migrations/tracker/tracker.db",
+      "server_log": "logs/hive-server.log"
+    },
+    "net_new_files": 30,
+    "removed_logical_entities": 0,
+    "same_path_changed_files": [
+      "colonies/alpha/worker.json",
+      "colonies/beta/worker.json"
+    ],
+    "same_path_hashes_changed": 2
+  },
+  "fixture": {
+    "colonies_total_entries": 3,
+    "colonies_visible": 2,
+    "credentials": 2,
+    "enrichment": "11 live queen profiles copied read-only from /Users/mac/.hive/queens; queen_ops renamed queen_operations; beta worker.json+worker_profiles; scout meta/tasks/conversation; 2 custom prompts; 2 synthetic Fernet credentials",
+    "memories": 6,
+    "prompts": 2,
+    "queens": 13,
+    "session_breakdown": {
+      "colony_alpha_queen": 3,
+      "colony_alpha_worker": 1,
+      "colony_beta_queen": 1,
+      "root_queen_history": 3
+    },
+    "sessions": 8,
+    "source": "go_hive/scripts/g2_home_fixture.py --version v2-rich (same fixture as g2-recheck-20261202)",
+    "task_documents": 3,
+    "task_rows": 6,
+    "tracker_user_tables": {
+      "activity": 2,
+      "contacts": 2,
+      "invoices": 2,
+      "leads": 3
+    },
+    "worker_profiles": {
+      "alpha": 2,
+      "beta": 1
+    },
+    "workers": 1
+  },
+  "head": "818b65d1514509e30f7596cf29469862f45fcb0f",
+  "logical": {
+    "categories": {
+      "colonies": {
+        "added": 0,
+        "after": 2,
+        "before": 2,
+        "changed": 0,
+        "missing": 0
+      },
+      "colony_db": {
+        "added": 0,
+        "after": 1,
+        "before": 1,
+        "changed": 0,
+        "missing": 0
+      },
+      "credential_ciphertext": {
+        "added": 0,
+        "after": 2,
+        "before": 2,
+        "changed": 0,
+        "missing": 0
+      },
+      "credential_metadata": {
+        "added": 0,
+        "after": 2,
+        "before": 2,
+        "changed": 0,
+        "missing": 0
+      },
+      "memories": {
+        "added": 0,
+        "after": 6,
+        "before": 6,
+        "changed": 0,
+        "missing": 0
+      },
+      "queens": {
+        "added": 0,
+        "after": 13,
+        "before": 13,
+        "changed": 0,
+        "missing": 0
+      },
+      "root_files": {
+        "added": 0,
+        "after": 5,
+        "before": 5,
+        "changed": 0,
+        "missing": 0
+      },
+      "seed_conversation": {
+        "added": 0,
+        "after": 2,
+        "before": 2,
+        "changed": 0,
+        "missing": 0
+      },
+      "sessions": {
+        "added": 0,
+        "after": 8,
+        "before": 8,
+        "changed": 0,
+        "missing": 0
+      },
+      "skills": {
+        "added": 0,
+        "after": 3,
+        "before": 3,
+        "changed": 0,
+        "missing": 0
+      },
+      "workers": {
+        "added": 0,
+        "after": 1,
+        "before": 1,
+        "changed": 0,
+        "missing": 0
+      }
+    },
+    "conflicts": [],
+    "counts": {
+      "after": {
+        "colonies": 2,
+        "memories": 6,
+        "queens": 13,
+        "sessions": 8,
+        "skills": 3
+      },
+      "before": {
+        "colonies": 2,
+        "memories": 6,
+        "queens": 13,
+        "sessions": 8,
+        "skills": 3
+      }
+    },
+    "failures": [],
+    "layout_move_sessions": [
+      "session_20260201_000001_aaa11111",
+      "session_20260201_000002_bbb22222",
+      "session_20260201_000003_ccc33333",
+      "session_20260201_000004_ddd44444",
+      "session_20260201_000005_eee55555",
+      "session_20260202_000001_hhh88888",
+      "session_20260203_000001_ggg77777"
+    ],
+    "layout_moves": 7,
+    "markers_ok": true,
+    "tracker_upgrade": {
+      "alpha": {
+        "after_user_version": 3,
+        "before_user_version": 2,
+        "changes_preserved": true,
+        "custom_meta_preserved": true,
+        "ok": true,
+        "registry_preserved": true,
+        "user_tables_preserved": true
+      },
+      "beta": {
+        "after_user_version": 3,
+        "before_user_version": 0,
+        "changes_preserved": true,
+        "custom_meta_preserved": true,
+        "ok": true,
+        "registry_preserved": true,
+        "user_tables_preserved": true
+      }
+    },
+    "verdict": "pass",
+    "worker_binding_upgrades": [
+      {
+        "binding_name": "alpha",
+        "binding_present": true,
+        "colony": "alpha",
+        "config": "worker.json",
+        "legacy_keys_removed": [
+          "colony_data_dir",
+          "db_path"
+        ],
+        "non_binding_config_unchanged": true
+      },
+      {
+        "binding_name": "beta",
+        "binding_present": true,
+        "colony": "beta",
+        "config": "worker.json",
+        "legacy_keys_removed": [
+          "colony_data_dir"
+        ],
+        "non_binding_config_unchanged": true
+      }
+    ]
+  },
+  "observations": [
+    "worker.json input_data legacy keys (colony_data_dir/db_path) are replaced by a resolved binding object; this matches Python framework/host/tracker_db.py::_patch_worker_configs and leaves every non-input_data field unchanged.",
+    "Tracker DBs are upgraded from user_version 2/0 to 3 and gain change triggers plus _tracker_meta/_tracker_changes tables; user tables, registry, custom meta keys and change rows are preserved.",
+    "GET /api/sessions/{id}/tasks sweeps stale in_progress tasks to abandoned (same as Python routes_tasks); the fixture intentionally uses pending/completed so the read-only probe does not mutate task state.",
+    "GET /api/sessions/{id}/workers needs a live session; cold worker evidence is covered by /api/sessions/scout/tasks, colony worker_profiles and the logical inventory instead of starting a write session.",
+    "/api/skills reports 3 colony scopes (alpha, beta, .migrations) while /api/discover reports the 2 visible colonies; .migrations exposure matches the previously accepted behavior.",
+    "/api/mcp/servers lists the 5 built-in tool servers; the fixture mcp_registry/installed.json (github/notion) is preserved unchanged on disk."
+  ],
+  "residual": [
+    "Synthetic fixture data and synthetic Fernet credentials; not a real third-party token or long-tail user home.",
+    "macOS arm64 only; Windows/Linux real hosts not exercised.",
+    "Cold-session worker detail route requires a live session and was not invoked to keep the run read-only.",
+    "No full make ci (main session owns that); targeted Go packages passed."
+  ],
+  "schema": "hive-current-rich-migration/1",
+  "scope": {
+    "allowed_differences": [
+      "Go/Python log wording",
+      "JSON/SQLite byte layout and formatting"
+    ],
+    "current_latest_only": true,
+    "gate": "semantic no-loss of logical entities + usable read-only current APIs + config/credentials readable",
+    "old_version_compatibility": "out of scope"
+  },
+  "second_start": {
+    "added": 0,
+    "api_checks": 76,
+    "api_passed": 76,
+    "files_after": 149,
+    "files_before": 149,
+    "layout_moves": 0,
+    "logical_verdict": "pass",
+    "modified": 1,
+    "modified_file": "logs/hive-server.log (append only)",
+    "port": 18945,
+    "purpose": "current-format idempotence check after the first migration",
+    "removed": 0
+  },
+  "serve": {
+    "global_8787_untouched": true,
+    "health": "200 in 2s",
+    "health_body": {
+      "sessions": 0,
+      "status": "ok"
+    },
+    "maintenance_lock_gone_after_shutdown": true,
+    "maintenance_lock_present": true,
+    "port": 18944,
+    "shutdown": "SIGTERM, exit in 2s, port free"
+  },
+  "verdict": "PASS",
+  "worktree": "/Users/mac/hive/.wt/lane-current-rich-migration"
+}

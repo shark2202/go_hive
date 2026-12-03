@@ -1,0 +1,10 @@
+$ make browser-tool-check
+Using CPython 3.11.16
+Creating virtual environment at: /Users/mac/hive/.wt/lane-tool-surface-audit/.venv
+   Building aden-hive @ file:///Users/mac/hive/.wt/lane-tool-surface-audit/core
+   Building aden-tools @ file:///Users/mac/hive/.wt/lane-tool-surface-audit/tools
+      Built aden-hive @ file:///Users/mac/hive/.wt/lane-tool-surface-audit/core
+      Built aden-tools @ file:///Users/mac/hive/.wt/lane-tool-surface-audit/tools
+Installed 130 packages in 445ms
+/Users/mac/hive/.wt/lane-tool-surface-audit/go_hive/go-hive/internal/tools/integrations/browser_tool_defs.json is up to date ({'active': 22})
+EXIT=0

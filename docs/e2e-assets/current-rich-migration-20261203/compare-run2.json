@@ -1,0 +1,163 @@
+{
+ "added": [],
+ "after_root": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203/home",
+ "before_root": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203/home-run2-before",
+ "categories": {
+  "colonies": {
+   "added": [],
+   "after": 2,
+   "before": 2,
+   "changed": [],
+   "missing": []
+  },
+  "colony_db": {
+   "added": [],
+   "after": 1,
+   "before": 1,
+   "changed": [],
+   "missing": []
+  },
+  "credential_ciphertext": {
+   "added": [],
+   "after": 2,
+   "before": 2,
+   "changed": [],
+   "missing": []
+  },
+  "credential_metadata": {
+   "added": [],
+   "after": 2,
+   "before": 2,
+   "changed": [],
+   "missing": []
+  },
+  "memories": {
+   "added": [],
+   "after": 6,
+   "before": 6,
+   "changed": [],
+   "missing": []
+  },
+  "queens": {
+   "added": [],
+   "after": 13,
+   "before": 13,
+   "changed": [],
+   "missing": []
+  },
+  "root_files": {
+   "added": [],
+   "after": 5,
+   "before": 5,
+   "changed": [],
+   "missing": []
+  },
+  "seed_conversation": {
+   "added": [],
+   "after": 2,
+   "before": 2,
+   "changed": [],
+   "missing": []
+  },
+  "sessions": {
+   "added": [],
+   "after": 8,
+   "before": 8,
+   "changed": [],
+   "missing": []
+  },
+  "skills": {
+   "added": [],
+   "after": 3,
+   "before": 3,
+   "changed": [],
+   "missing": []
+  },
+  "workers": {
+   "added": [],
+   "after": 1,
+   "before": 1,
+   "changed": [],
+   "missing": []
+  }
+ },
+ "conflicts": [],
+ "counts": {
+  "after": {
+   "colonies": 2,
+   "memories": 6,
+   "queens": 13,
+   "sessions": 8,
+   "skills": 3
+  },
+  "before": {
+   "colonies": 2,
+   "memories": 6,
+   "queens": 13,
+   "sessions": 8,
+   "skills": 3
+  }
+ },
+ "expected_layout_moves": [],
+ "failures": [],
+ "markers": {
+  "after": {
+   ".migrated-v2": true,
+   ".migrated-v3": true,
+   "colony_sessions_v1": true,
+   "tracker_db": true
+  },
+  "before": {
+   ".migrated-v2": true,
+   ".migrated-v3": true,
+   "colony_sessions_v1": true,
+   "tracker_db": true
+  },
+  "expected_after": {
+   ".migrated-v2": true,
+   ".migrated-v3": true,
+   "colony_sessions_v1": true,
+   "tracker_db": true
+  },
+  "ok": true
+ },
+ "tracker_upgrade": {
+  "alpha": {
+   "after_user_version": 3,
+   "before_user_version": 3,
+   "changes_preserved": true,
+   "custom_meta_preserved": true,
+   "ok": true,
+   "registry_preserved": true,
+   "user_tables_preserved": true
+  },
+  "beta": {
+   "after_user_version": 3,
+   "before_user_version": 3,
+   "changes_preserved": true,
+   "custom_meta_preserved": true,
+   "ok": true,
+   "registry_preserved": true,
+   "user_tables_preserved": true
+  }
+ },
+ "verdict": "pass",
+ "worker_binding_upgrades": [
+  {
+   "binding_name": "alpha",
+   "binding_present": true,
+   "colony": "alpha",
+   "config": "worker.json",
+   "legacy_keys_removed": [],
+   "non_binding_config_unchanged": true
+  },
+  {
+   "binding_name": "beta",
+   "binding_present": true,
+   "colony": "beta",
+   "config": "worker.json",
+   "legacy_keys_removed": [],
+   "non_binding_config_unchanged": true
+  }
+ ]
+}

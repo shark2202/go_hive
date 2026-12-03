@@ -1,0 +1,26 @@
+date: 2026-12-03T02:15:25Z
+worktree: /Users/mac/hive/.wt/lane-current-rich-migration
+branch: lane/current-rich-migration
+head: 818b65d1514509e30f7596cf29469862f45fcb0f
+baseline: 818b65d15
+status:
+?? go_hive/docs/e2e-assets/current-rich-migration-20261203/
+
+binary sha256: e3e5c2ab57ec2e90ff98a884127ae6bfaa39b2abec40c9f948cd554413657b08
+binary size: 62189346
+hive 1.0.27-go.1
+
+global 8787:
+COMMAND   PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+hive    18237  mac    5u  IPv6 0x74bdf13b35e952d3      0t0  TCP *:8787 (LISTEN)
+
+ports 18940-18949:
+(none above means free)
+
+source home newer than run start:
+(none above means untouched)
+
+source home .hive mtime: Dec  1 21:14:40 2026
+source home .hive-go mtime: Dec  1 22:39:44 2026
+files under .hive newer than run start:
+files under .hive-go newer than run start:

@@ -1,0 +1,225 @@
+{
+ "added": [],
+ "after_root": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203/home",
+ "before_root": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203/home-before",
+ "categories": {
+  "colonies": {
+   "added": [],
+   "after": 2,
+   "before": 2,
+   "changed": [],
+   "missing": []
+  },
+  "colony_db": {
+   "added": [],
+   "after": 1,
+   "before": 1,
+   "changed": [],
+   "missing": []
+  },
+  "credential_ciphertext": {
+   "added": [],
+   "after": 2,
+   "before": 2,
+   "changed": [],
+   "missing": []
+  },
+  "credential_metadata": {
+   "added": [],
+   "after": 2,
+   "before": 2,
+   "changed": [],
+   "missing": []
+  },
+  "memories": {
+   "added": [],
+   "after": 6,
+   "before": 6,
+   "changed": [],
+   "missing": []
+  },
+  "queens": {
+   "added": [],
+   "after": 13,
+   "before": 13,
+   "changed": [],
+   "missing": []
+  },
+  "root_files": {
+   "added": [],
+   "after": 5,
+   "before": 5,
+   "changed": [],
+   "missing": []
+  },
+  "seed_conversation": {
+   "added": [],
+   "after": 2,
+   "before": 2,
+   "changed": [],
+   "missing": []
+  },
+  "sessions": {
+   "added": [],
+   "after": 8,
+   "before": 8,
+   "changed": [],
+   "missing": []
+  },
+  "skills": {
+   "added": [],
+   "after": 3,
+   "before": 3,
+   "changed": [],
+   "missing": []
+  },
+  "workers": {
+   "added": [],
+   "after": 1,
+   "before": 1,
+   "changed": [],
+   "missing": []
+  }
+ },
+ "conflicts": [],
+ "counts": {
+  "after": {
+   "colonies": 2,
+   "memories": 6,
+   "queens": 13,
+   "sessions": 8,
+   "skills": 3
+  },
+  "before": {
+   "colonies": 2,
+   "memories": 6,
+   "queens": 13,
+   "sessions": 8,
+   "skills": 3
+  }
+ },
+ "expected_layout_moves": [
+  {
+   "colony_after": "",
+   "colony_before": "",
+   "from": "agents/queens/queen_growth/sessions/session_20260201_000001_aaa11111",
+   "meta_colony": null,
+   "session_id": "session_20260201_000001_aaa11111",
+   "to": "queens/queen_growth/sessions/session_20260201_000001_aaa11111"
+  },
+  {
+   "colony_after": "",
+   "colony_before": "",
+   "from": "agents/queens/queen_growth/sessions/session_20260201_000002_bbb22222",
+   "meta_colony": null,
+   "session_id": "session_20260201_000002_bbb22222",
+   "to": "queens/queen_growth/sessions/session_20260201_000002_bbb22222"
+  },
+  {
+   "colony_after": "alpha",
+   "colony_before": "",
+   "from": "agents/queens/queen_growth/sessions/session_20260201_000003_ccc33333",
+   "meta_colony": "alpha",
+   "session_id": "session_20260201_000003_ccc33333",
+   "to": "colonies/alpha/queens/queen_growth/sessions/session_20260201_000003_ccc33333"
+  },
+  {
+   "colony_after": "",
+   "colony_before": "",
+   "from": "agents/queens/queen_operations/sessions/session_20260201_000004_ddd44444",
+   "meta_colony": null,
+   "session_id": "session_20260201_000004_ddd44444",
+   "to": "queens/queen_operations/sessions/session_20260201_000004_ddd44444"
+  },
+  {
+   "colony_after": "",
+   "colony_before": "alpha",
+   "from": "agents/alpha/scout/sessions/session_20260201_000005_eee55555",
+   "meta_colony": null,
+   "session_id": "session_20260201_000005_eee55555",
+   "to": "colonies/alpha/workers/scout/sessions/session_20260201_000005_eee55555"
+  },
+  {
+   "colony_after": "alpha",
+   "colony_before": "",
+   "from": "agents/queens/queen_growth/sessions/session_20260202_000001_hhh88888",
+   "meta_colony": "alpha",
+   "session_id": "session_20260202_000001_hhh88888",
+   "to": "colonies/alpha/queens/queen_growth/sessions/session_20260202_000001_hhh88888"
+  },
+  {
+   "colony_after": "beta",
+   "colony_before": "beta",
+   "from": "colonies/beta/queen/session_20260203_000001_ggg77777",
+   "meta_colony": null,
+   "session_id": "session_20260203_000001_ggg77777",
+   "to": "colonies/beta/queens/queen_operations/sessions/session_20260203_000001_ggg77777"
+  }
+ ],
+ "failures": [],
+ "markers": {
+  "after": {
+   ".migrated-v2": true,
+   ".migrated-v3": true,
+   "colony_sessions_v1": true,
+   "tracker_db": true
+  },
+  "before": {
+   ".migrated-v2": true,
+   ".migrated-v3": false,
+   "colony_sessions_v1": false,
+   "tracker_db": false
+  },
+  "expected_after": {
+   ".migrated-v2": true,
+   ".migrated-v3": true,
+   "colony_sessions_v1": true,
+   "tracker_db": true
+  },
+  "ok": true
+ },
+ "tracker_upgrade": {
+  "alpha": {
+   "after_user_version": 3,
+   "before_user_version": 2,
+   "changes_preserved": true,
+   "custom_meta_preserved": true,
+   "ok": true,
+   "registry_preserved": true,
+   "user_tables_preserved": true
+  },
+  "beta": {
+   "after_user_version": 3,
+   "before_user_version": 0,
+   "changes_preserved": true,
+   "custom_meta_preserved": true,
+   "ok": true,
+   "registry_preserved": true,
+   "user_tables_preserved": true
+  }
+ },
+ "verdict": "pass",
+ "worker_binding_upgrades": [
+  {
+   "binding_name": "alpha",
+   "binding_present": true,
+   "colony": "alpha",
+   "config": "worker.json",
+   "legacy_keys_removed": [
+    "colony_data_dir",
+    "db_path"
+   ],
+   "non_binding_config_unchanged": true
+  },
+  {
+   "binding_name": "beta",
+   "binding_present": true,
+   "colony": "beta",
+   "config": "worker.json",
+   "legacy_keys_removed": [
+    "colony_data_dir"
+   ],
+   "non_binding_config_unchanged": true
+  }
+ ]
+}

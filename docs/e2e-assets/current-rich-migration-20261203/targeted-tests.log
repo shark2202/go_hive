@@ -1,0 +1,26 @@
+# targeted go tests
+date: 2026-12-03T02:15:34Z
+
+ok  	github.com/shark2202/go_hive/go-hive/internal/storage	1.026s
+ok  	github.com/shark2202/go_hive/go-hive/internal/tracker	2.319s
+ok  	github.com/shark2202/go_hive/go-hive/internal/session	1.579s
+ok  	github.com/shark2202/go_hive/go-hive/internal/tasks	2.774s
+ok  	github.com/shark2202/go_hive/go-hive/internal/agents	0.780s
+ok  	github.com/shark2202/go_hive/go-hive/internal/hivehome	1.511s
+
+ok  	github.com/shark2202/go_hive/go-hive/internal/server	2.185s
+ok  	github.com/shark2202/go_hive/go-hive/internal/server/routesagents	0.454s
+ok  	github.com/shark2202/go_hive/go-hive/internal/server/routesapp	1.283s [no tests to run]
+ok  	github.com/shark2202/go_hive/go-hive/internal/server/routesbrowser	0.252s [no tests to run]
+ok  	github.com/shark2202/go_hive/go-hive/internal/server/routescolonies	1.871s
+ok  	github.com/shark2202/go_hive/go-hive/internal/server/routescoloniesimport	1.473s [no tests to run]
+ok  	github.com/shark2202/go_hive/go-hive/internal/server/routescolonytools	0.896s [no tests to run]
+ok  	github.com/shark2202/go_hive/go-hive/internal/server/routescredentials	2.083s
+ok  	github.com/shark2202/go_hive/go-hive/internal/server/routeseventshistory	1.084s [no tests to run]
+ok  	github.com/shark2202/go_hive/go-hive/internal/server/routesexecution	1.729s
+ok  	github.com/shark2202/go_hive/go-hive/internal/server/routesmcp	1.986s [no tests to run]
+ok  	github.com/shark2202/go_hive/go-hive/internal/server/routesmodels	1.983s [no tests to run]
+ok  	github.com/shark2202/go_hive/go-hive/internal/server/routesqueens	1.744s [no tests to run]
+ok  	github.com/shark2202/go_hive/go-hive/internal/server/routesskills	1.769s [no tests to run]
+?   	github.com/shark2202/go_hive/go-hive/internal/server/routeutil	[no test files]
+ok  	github.com/shark2202/go_hive/go-hive/internal/server/uiembed	1.712s [no tests to run]

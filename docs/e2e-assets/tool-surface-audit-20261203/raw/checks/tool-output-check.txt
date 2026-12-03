@@ -1,0 +1,3 @@
+$ make tool-output-check
+tool output golden: OK ({'scenarios': 69, 'aligned': 50, 'recorded': 18, 'shape-aligned': 1, 'exceptions': 18})
+EXIT=0

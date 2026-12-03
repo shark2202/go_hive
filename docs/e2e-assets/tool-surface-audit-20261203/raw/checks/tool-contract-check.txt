@@ -1,0 +1,3 @@
+$ make tool-contract-check
+OK: 59 reference tools, 103 go-only tools, manifest/proto/doc consistent
+EXIT=0
