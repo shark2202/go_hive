@@ -1,0 +1,1111 @@
+{
+  "meta": {
+    "description": "Field-level storage contract for HIVE_HOME, derived from the Python/Go storage-compat double run.",
+    "baseline_commit": "c85d2fee5",
+    "run_artifacts": "docs/storage-compat/",
+    "generator": "go_hive/scripts/gen_storage_contract.py",
+    "presence_values": {
+      "both": "field present on both sides with the same JSON type",
+      "both_type_diff": "field present on both sides, types differ",
+      "python_only": "present only in Python-produced files",
+      "go_only": "present only in Go-produced files"
+    }
+  },
+  "file_inventory": {
+    "method": "quoted filename literals in storage-relevant modules (see module lists in gen_storage_contract.py)",
+    "python_roots": [
+      "core/framework/storage",
+      "core/framework/host",
+      "core/framework/credentials",
+      "core/framework/tasks",
+      "core/framework/agent_loop",
+      "core/framework/memory",
+      "core/framework/server",
+      "core/framework/skills"
+    ],
+    "go_roots": [
+      "go_hive/go-hive/internal/storage",
+      "go_hive/go-hive/internal/colony",
+      "go_hive/go-hive/internal/tracker",
+      "go_hive/go-hive/internal/credentials",
+      "go_hive/go-hive/internal/tasks",
+      "go_hive/go-hive/internal/agentloop",
+      "go_hive/go-hive/internal/session",
+      "go_hive/go-hive/internal/memory",
+      "go_hive/go-hive/internal/server",
+      "go_hive/go-hive/internal/skills",
+      "go_hive/go-hive/internal/mcpregistry"
+    ],
+    "counts": {
+      "python": 39,
+      "go": 42,
+      "both": 29,
+      "python_only": 10,
+      "go_only": 13
+    },
+    "shared": [
+      ".meta.json",
+      "0000000000.json",
+      "agent.json",
+      "colony.db",
+      "compaction_status.json",
+      "configuration.json",
+      "cursor.json",
+      "custom_prompts.json",
+      "events.jsonl",
+      "index.json",
+      "mcp_registry.json",
+      "meta.json",
+      "metadata.json",
+      "reminder_state.json",
+      "result.json",
+      "skill_index.json",
+      "skill_installs.json",
+      "skills_overrides.json",
+      "state.json",
+      "summary.json",
+      "tasks.json",
+      "timeline.jsonl",
+      "timeline_meta.json",
+      "tool_tiers.json",
+      "tools.json",
+      "tracker.db",
+      "triggers.json",
+      "trusted_repos.json",
+      "worker.json"
+    ],
+    "python_only": [
+      ".janitor.lock",
+      "attached_credentials.json",
+      "conversations.json",
+      "mail.jsonl",
+      "mcp_servers.json",
+      "model_catalog.json",
+      "notifications.json",
+      "report_manifest.json",
+      "runs.jsonl",
+      "user_report.json"
+    ],
+    "go_only": [
+      ".play.json",
+      "_tools.json",
+      "antigravity-accounts.json",
+      "auth.json",
+      "catalog.json",
+      "config.json",
+      "installed.json",
+      "last_fetched.json",
+      "log.jsonl",
+      "registry_index.json",
+      "signals.jsonl",
+      "tool_logs.jsonl",
+      "usage.json"
+    ]
+  },
+  "observed_classes": [
+    {
+      "name": "session_state",
+      "path_glob": "queens/<queen>/sessions/<sid>/state.json",
+      "evidence": "observed (probe double run)",
+      "code_refs": [
+        "framework/schemas/session_state.py::SessionState",
+        "internal/schemas/session_state.go::SessionState"
+      ],
+      "fields": {
+        "$": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "active_triggers": {
+          "python": "array",
+          "go": "array",
+          "presence": "both"
+        },
+        "active_triggers[]": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "agent_id": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "checkpoint_enabled": {
+          "python": "bool",
+          "go": "bool",
+          "presence": "both"
+        },
+        "correlation_id": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "current_run_id": {
+          "python": "null",
+          "go": "null",
+          "presence": "both"
+        },
+        "data_buffer": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "decisions": {
+          "python": "array",
+          "go": "array",
+          "presence": "both"
+        },
+        "duration_ms": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        },
+        "entry_point": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "goal_id": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "input_data": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "is_resumable": {
+          "python": "bool",
+          "go": "bool",
+          "presence": "both"
+        },
+        "is_resumable_from_checkpoint": {
+          "python": "bool",
+          "go": "bool",
+          "presence": "both"
+        },
+        "isolation_level": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "latest_checkpoint_id": {
+          "python": "null",
+          "go": "null",
+          "presence": "both"
+        },
+        "metrics": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "metrics.decision_count": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        },
+        "metrics.edges_traversed": {
+          "python": "array",
+          "go": "array",
+          "presence": "both"
+        },
+        "metrics.nodes_executed": {
+          "python": "array",
+          "go": "array",
+          "presence": "both"
+        },
+        "metrics.problem_count": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        },
+        "metrics.total_input_tokens": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        },
+        "metrics.total_output_tokens": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        },
+        "pid": {
+          "python": "null",
+          "go": "null",
+          "presence": "both"
+        },
+        "problems": {
+          "python": "array",
+          "go": "array",
+          "presence": "both"
+        },
+        "progress": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "progress.current_node": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "progress.execution_quality": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "progress.had_partial_failures": {
+          "python": "bool",
+          "go": "bool",
+          "presence": "both"
+        },
+        "progress.node_visit_counts": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "progress.nodes_with_failures": {
+          "python": "array",
+          "go": "array",
+          "presence": "both"
+        },
+        "progress.path": {
+          "python": "array",
+          "go": "array",
+          "presence": "both"
+        },
+        "progress.path[]": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "progress.paused_at": {
+          "python": "null",
+          "go": "null",
+          "presence": "both"
+        },
+        "progress.resume_from": {
+          "python": "null",
+          "go": "null",
+          "presence": "both"
+        },
+        "progress.retry_details": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "progress.steps_executed": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        },
+        "progress.total_latency_ms": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        },
+        "progress.total_retries": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        },
+        "progress.total_tokens": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        },
+        "result": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "result.error": {
+          "python": "null",
+          "go": "null",
+          "presence": "both"
+        },
+        "result.output": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "result.success": {
+          "python": "null",
+          "go": "null",
+          "presence": "both"
+        },
+        "schema_version": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "session_id": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "status": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "stream_id": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "timestamps": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "timestamps.completed_at": {
+          "python": "null",
+          "go": "null",
+          "presence": "both"
+        },
+        "timestamps.paused_at_time": {
+          "python": "null",
+          "go": "null",
+          "presence": "both"
+        },
+        "timestamps.started_at": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "timestamps.updated_at": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "trigger_tasks": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "trigger_tasks.trg-1": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "worker_configured": {
+          "python": "bool",
+          "go": "bool",
+          "presence": "both"
+        }
+      }
+    },
+    {
+      "name": "conversation_meta",
+      "path_glob": ".../conversations/meta.json",
+      "evidence": "observed (probe double run)",
+      "code_refs": [
+        "framework/agent_loop/conversation.py::_persist_meta",
+        "internal/agentloop/conversation.go::persistMeta"
+      ],
+      "fields": {
+        "$": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "compaction_buffer_ratio": {
+          "python": "float",
+          "go": "float",
+          "presence": "both"
+        },
+        "compaction_buffer_tokens": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        },
+        "compaction_threshold": {
+          "python": "float",
+          "go": "float",
+          "presence": "both"
+        },
+        "compaction_warning_buffer_tokens": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        },
+        "max_context_tokens": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        },
+        "output_keys": {
+          "python": "array",
+          "go": "array",
+          "presence": "both"
+        },
+        "output_keys[]": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "system_prompt": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        }
+      }
+    },
+    {
+      "name": "conversation_cursor",
+      "path_glob": ".../conversations/cursor.json",
+      "evidence": "observed (probe double run)",
+      "code_refs": [
+        "framework/agent_loop/conversation.py::_write_next_seq",
+        "framework/agent_loop/internals/cursor_persistence.py (recent_responses/recent_tool_fingerprints/pending_input/user_stopped)",
+        "internal/agentloop/store.go::writeCursorNextSeq",
+        "internal/server/chat_park.go (pending_input)"
+      ],
+      "fields": {
+        "$": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "next_seq": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        }
+      }
+    },
+    {
+      "name": "conversation_part_0000000000",
+      "path_glob": ".../conversations/parts/0000000000.json (user/client-input part)",
+      "evidence": "observed (probe double run)",
+      "code_refs": [
+        "framework/agent_loop/conversation.py::Message.to_storage_dict / from_storage_dict",
+        "internal/agentloop/message.go::ToStorageDict / MessageFromStorageDict"
+      ],
+      "fields": {
+        "$": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "content": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "is_client_input": {
+          "python": "bool",
+          "go": "bool",
+          "presence": "both"
+        },
+        "role": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "seq": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        }
+      }
+    },
+    {
+      "name": "conversation_part_0000000001",
+      "path_glob": ".../conversations/parts/0000000001.json (assistant part with tool_calls)",
+      "evidence": "observed (probe double run)",
+      "code_refs": [
+        "framework/agent_loop/conversation.py::Message.to_storage_dict / from_storage_dict",
+        "internal/agentloop/message.go::ToStorageDict / MessageFromStorageDict"
+      ],
+      "fields": {
+        "$": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "content": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "reasoning_content": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "role": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "seq": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        },
+        "tool_calls": {
+          "python": "array",
+          "go": "array",
+          "presence": "both"
+        },
+        "tool_calls[]": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "tool_calls[].function": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "tool_calls[].function.arguments": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "tool_calls[].function.name": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "tool_calls[].id": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "tool_calls[].type": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        }
+      }
+    },
+    {
+      "name": "conversation_part_0000000002",
+      "path_glob": ".../conversations/parts/0000000002.json (tool result with is_skill_content)",
+      "evidence": "observed (probe double run)",
+      "code_refs": [
+        "framework/agent_loop/conversation.py::Message.to_storage_dict / from_storage_dict",
+        "internal/agentloop/message.go::ToStorageDict / MessageFromStorageDict"
+      ],
+      "fields": {
+        "$": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "content": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "is_skill_content": {
+          "python": "bool",
+          "go": "bool",
+          "presence": "both"
+        },
+        "role": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "seq": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        },
+        "spillover_path": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "tool_use_id": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        }
+      }
+    },
+    {
+      "name": "checkpoint_index",
+      "path_glob": ".../checkpoints/index.json",
+      "evidence": "observed (probe double run)",
+      "code_refs": [
+        "framework/storage/checkpoint_store.py::_update_index_add",
+        "internal/storage/checkpoint_store.go::updateIndexAdd"
+      ],
+      "fields": {
+        "$": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "checkpoints": {
+          "python": "array",
+          "go": "array",
+          "presence": "both"
+        },
+        "checkpoints[]": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "checkpoints[].checkpoint_id": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "checkpoints[].checkpoint_type": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "checkpoints[].created_at": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "checkpoints[].current_node": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "checkpoints[].description": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "checkpoints[].is_clean": {
+          "python": "bool",
+          "go": "bool",
+          "presence": "both"
+        },
+        "checkpoints[].next_node": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "latest_checkpoint_id": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "session_id": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "total_checkpoints": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        }
+      }
+    },
+    {
+      "name": "checkpoint_file",
+      "path_glob": ".../checkpoints/cp_*.json",
+      "evidence": "observed (probe double run)",
+      "code_refs": [
+        "framework/schemas/checkpoint.py::Checkpoint",
+        "internal/schemas/checkpoint.go::Checkpoint"
+      ],
+      "fields": {
+        "$": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "accumulated_outputs": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "accumulated_outputs.answer": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "checkpoint_id": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "checkpoint_type": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "created_at": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "current_node": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "data_buffer": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "data_buffer.k": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "description": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "execution_path": {
+          "python": "array",
+          "go": "array",
+          "presence": "both"
+        },
+        "execution_path[]": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "is_clean": {
+          "python": "bool",
+          "go": "bool",
+          "presence": "both"
+        },
+        "metrics_snapshot": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "metrics_snapshot.total_tokens": {
+          "python": "int",
+          "go": "int",
+          "presence": "both"
+        },
+        "next_node": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "run_id": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "session_id": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        }
+      }
+    },
+    {
+      "name": "colony_metadata",
+      "path_glob": "colonies/<colony>/metadata.json",
+      "evidence": "observed (probe double run)",
+      "code_refs": [
+        "framework/host/colony_metadata.py",
+        "internal/server/routes_colonies.go::ensureMinimalColony"
+      ],
+      "fields": {
+        "$": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "created_at": {
+          "python": "float",
+          "go": "float",
+          "presence": "both"
+        },
+        "name": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        }
+      }
+    },
+    {
+      "name": "credentials_index",
+      "path_glob": "credentials/metadata/index.json",
+      "evidence": "observed (probe double run)",
+      "code_refs": [
+        "framework/credentials/storage.py::_index_entry_for (INDEX_VERSION 2.0)",
+        "internal/credentials/storage.go::indexEntryFor (IndexVersion 2.0)"
+      ],
+      "fields": {
+        "$": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "credentials": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "credentials.demo_api_key": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "credentials.demo_api_key.alias": {
+          "python": "null",
+          "go": "null",
+          "presence": "both"
+        },
+        "credentials.demo_api_key.auto_refresh": {
+          "python": "bool",
+          "go": "bool",
+          "presence": "both"
+        },
+        "credentials.demo_api_key.created_at": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "credentials.demo_api_key.credential_type": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "credentials.demo_api_key.expires_at": {
+          "python": "null",
+          "go": "null",
+          "presence": "both"
+        },
+        "credentials.demo_api_key.identity": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "credentials.demo_api_key.key_names": {
+          "python": "array",
+          "go": "array",
+          "presence": "both"
+        },
+        "credentials.demo_api_key.key_names[]": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "credentials.demo_api_key.last_refreshed": {
+          "python": "null",
+          "go": "null",
+          "presence": "both"
+        },
+        "credentials.demo_api_key.provider": {
+          "python": "null",
+          "go": "null",
+          "presence": "both"
+        },
+        "credentials.demo_api_key.tags": {
+          "python": "array",
+          "go": "array",
+          "presence": "both"
+        },
+        "credentials.demo_api_key.tags[]": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "credentials.demo_api_key.updated_at": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "credentials.demo_oauth": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "credentials.demo_oauth.alias": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "credentials.demo_oauth.auto_refresh": {
+          "python": "bool",
+          "go": "bool",
+          "presence": "both"
+        },
+        "credentials.demo_oauth.created_at": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "credentials.demo_oauth.credential_type": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "credentials.demo_oauth.expires_at": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "credentials.demo_oauth.identity": {
+          "python": "object",
+          "go": "object",
+          "presence": "both"
+        },
+        "credentials.demo_oauth.identity.email": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "credentials.demo_oauth.key_names": {
+          "python": "array",
+          "go": "array",
+          "presence": "both"
+        },
+        "credentials.demo_oauth.key_names[]": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "credentials.demo_oauth.last_refreshed": {
+          "python": "null",
+          "go": "null",
+          "presence": "both"
+        },
+        "credentials.demo_oauth.provider": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "credentials.demo_oauth.tags": {
+          "python": "array",
+          "go": "array",
+          "presence": "both"
+        },
+        "credentials.demo_oauth.updated_at": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "generated_at": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "store_path": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        },
+        "version": {
+          "python": "string",
+          "go": "string",
+          "presence": "both"
+        }
+      }
+    }
+  ],
+  "code_classes": [
+    {
+      "name": "queen_session_meta",
+      "path_glob": "queens/<queen>/sessions/<sid>/meta.json (and colony overseer variants)",
+      "evidence": "fixture-seeded + writer code read",
+      "code_refs": [
+        "framework/server/session_manager.py (session_id/created_at/updated_at/agent_path/colony_id/queen_id/title...)",
+        "internal/server/routes_*.go + internal/session/session.go"
+      ],
+      "fields_note": "Both sides read tolerant dicts; no fixed schema class. Fields observed in the migration fixtures: session_id, created_at, updated_at, agent_path, colony_fork, queen_id, colony_id."
+    },
+    {
+      "name": "colony_worker_json",
+      "path_glob": "colonies/<colony>/worker.json",
+      "evidence": "writer code read",
+      "code_refs": [
+        "framework/server/session_manager.py::_ensure_minimal_colony",
+        "internal/server/routes_colonies.go::ensureMinimalColony"
+      ],
+      "fields_note": "Both writers emit name, description, tools[], goal{description}, optional queen_name \u2014 identical key sets."
+    },
+    {
+      "name": "colony_tools_json",
+      "path_glob": "colonies/<colony>/tools.json",
+      "evidence": "writer code read",
+      "code_refs": [
+        "framework/host/colony_tools_config.py::_make_sidecar_payload",
+        "internal/server/routes_colony_tools.go"
+      ],
+      "fields_note": "enabled_mcp_tools, updated_at, saved_on_version (both sides)."
+    },
+    {
+      "name": "colony_triggers_json",
+      "path_glob": "colonies/<colony>/triggers.json",
+      "evidence": "fixture-seeded (raw list of trigger entries)",
+      "code_refs": [
+        "framework/host/triggers.py::TriggerDefinition",
+        "internal/triggers (TriggerDefinition)"
+      ],
+      "fields_note": "id, trigger_type, trigger_config, description, task, enabled, last_fired_at, next_due_at."
+    },
+    {
+      "name": "tasks_json",
+      "path_glob": "<session>/tasks.json",
+      "evidence": "writer code read (harness does not exercise the task store)",
+      "code_refs": [
+        "framework/tasks/store.py (TaskListDocument: meta + hwm + tasks)",
+        "internal/tasks/store.go"
+      ],
+      "fields_note": "Top level: meta, hwm, tasks. Not mechanically diffed in this run."
+    },
+    {
+      "name": "credential_enc_payload",
+      "path_glob": "credentials/credentials/<credential_id>.enc (Fernet token -> JSON)",
+      "evidence": "observed via cross-read (both directions succeeded)",
+      "code_refs": [
+        "framework/credentials/models.py::CredentialObject/CredentialKey",
+        "internal/credentials/models.go::CredentialObject/CredentialKey"
+      ],
+      "fields_note": "Payload fields: id, credential_type, keys{name:{name,value,expires_at,metadata}}, provider_id, last_refreshed, auto_refresh, last_used, use_count, description, tags, created_at, updated_at. Both sides read each other's files (docs/storage-compat/credentials-crossread.json)."
+    },
+    {
+      "name": "memories",
+      "path_glob": "memories/**/*.md, memories/**/index.json",
+      "evidence": "not part of this harness (covered by the memory double run)",
+      "code_refs": [
+        "framework/agents/queen/memory*",
+        "internal/memory/*"
+      ],
+      "fields_note": "Markdown files; no JSON field contract beyond the memory index (already double-run separately)."
+    },
+    {
+      "name": "mcp_registry_installed",
+      "path_glob": "mcp_registry/installed.json, trusted_repos.json",
+      "evidence": "writer code read",
+      "code_refs": [
+        "framework/server/routes_mcp.py",
+        "internal/mcpregistry"
+      ],
+      "fields_note": "Registry JSON; no schema class on either side beyond dict passthrough."
+    },
+    {
+      "name": "runtime_logs",
+      "path_glob": "<storage_root>/sessions/<session_id>/logs/{summary.json,details.jsonl,tool_logs.jsonl}",
+      "evidence": "dual-run field-level diff, docs/runtime-logs-compat/diff.json (7 documents, 0 differences) + cross-read.json",
+      "code_refs": [
+        "framework/tracker/runtime_log_store.py (RuntimeLogStore: session/legacy dirs, JSONL append, atomic summary)",
+        "framework/tracker/runtime_logger.py (RuntimeLogger: start_run/log_step/log_node_complete/end_run)",
+        "framework/tracker/runtime_log_schemas.py (RunSummaryLog/NodeDetail/NodeStepLog/ToolCallLog)",
+        "internal/runtimelogs/runtime_log_store.go",
+        "internal/runtimelogs/runtime_logger.go",
+        "internal/runtimelogs/runtime_log_schemas.go",
+        "internal/server/chat_runtime.go (host wiring: StartRun at construction, EndRun at Close)"
+      ],
+      "fields_note": "L1 summary.json 15 fields; L2 details.jsonl 21 fields; L3 tool_logs.jsonl 17 fields plus 7-field tool_calls[] entries. Key order = Pydantic declaration order. OTel trace_id/execution_id empty unless a trace context is set; span_id is a random 16-hex id per record. Compared by docs/runtime-logs-compat/diff.json."
+    }
+  ]
+}

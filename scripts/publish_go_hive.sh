@@ -26,11 +26,16 @@ GIT_TERMINAL_PROMPT=0 $GIT pull --rebase --quiet || true
 EXPORT=/tmp/go-hive-publish-export
 rm -rf "$EXPORT"; mkdir -p "$EXPORT"
 git -C "$SRC" archive "$COMMIT" go_hive | tar -x -C "$EXPORT"
+git -C "$SRC" archive "$COMMIT" contracts | tar -x -C "$EXPORT"
 # Keep .github/workflows in the mirror: token now has workflow scope.
+# Mirror tests that resolve contracts/ above go-hive need root contracts too.
 
 # Replace the tree but keep the mirror's git dir.
 find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 rsync -a "$EXPORT/go_hive/" ./
+# Root contracts contain the skill-discovery contract used by go-hive tests;
+# merge them into the mirror's go_hive contracts copy.
+rsync -a "$EXPORT/contracts/" ./contracts/
 
 git add -A
 if git diff --cached --quiet; then

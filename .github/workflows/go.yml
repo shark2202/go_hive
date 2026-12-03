@@ -19,11 +19,13 @@ on:
     paths:
       - 'go-hive/**'
       - 'scripts/**'
+      - 'contracts/**'
       - '.github/workflows/go.yml'
   pull_request:
     paths:
       - 'go-hive/**'
       - 'scripts/**'
+      - 'contracts/**'
       - '.github/workflows/go.yml'
   schedule:
     - cron: '17 3 * * *'
@@ -40,7 +42,10 @@ defaults:
 jobs:
   quality:
     name: quality (CGO_ENABLED=0)
-    runs-on: ubuntu-latest
+    # Build/test on macOS: the suite contains macOS-native golden captures
+    # (ls diagnostics, HFS timestamp precision) and a Darwin-keyed gosec
+    # baseline. Linux cross-compilation is covered by the cross job.
+    runs-on: macos-latest
     timeout-minutes: 45
     env:
       CGO_ENABLED: '0'
@@ -148,7 +153,7 @@ jobs:
   race:
     name: race (nightly)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     timeout-minutes: 45
     env:
       CGO_ENABLED: '1'

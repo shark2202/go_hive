@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "generator": "hand-maintained; validated by go_hive/go-hive/internal/skills/skill_discovery_contract_test.go and core/tests/test_skill_discovery_contract.py",
+  "description": "Machine-readable skill discovery contract shared by the Python reference and the Go port. Both implementations validate this file against their own constants and scan behaviour; a new scope, root, or limit must change this file and both validators in the same change.",
+  "scopes": [
+    {
+      "name": "framework",
+      "priority": 0,
+      "default_enabled": true,
+      "roots": [
+        {
+          "kind": "bundled",
+          "path": "_default_skills",
+          "note": "Python scans core/framework/skills/_default_skills; Go extracts the embedded tree into $HIVE_HOME/cache/skills/bundled-<bundle-id>/_default_skills so the location is stable across starts."
+        }
+      ]
+    },
+    {
+      "name": "preset",
+      "priority": 1,
+      "default_enabled": false,
+      "roots": [
+        {
+          "kind": "bundled",
+          "path": "_preset_skills",
+          "note": "Bundled capability packs; disabled unless the queen profile or colony opts in."
+        }
+      ]
+    },
+    {
+      "name": "user",
+      "priority": 2,
+      "default_enabled": true,
+      "roots": [
+        {
+          "kind": "home",
+          "path": "~/.agents/skills",
+          "note": "Cross-client Agent Skills location."
+        },
+        {
+          "kind": "external_skills",
+          "path": "configuration.json#external_skills[]",
+          "note": "Other agents' skill roots; expanded with ~ and environment variables."
+        },
+        {
+          "kind": "hive_home",
+          "path": "$HIVE_HOME/skills",
+          "note": "Hive-specific user tree; scanned after the cross-client roots so it wins a same-scope collision."
+        }
+      ]
+    },
+    {
+      "name": "queen_ui",
+      "priority": 3,
+      "default_enabled": true,
+      "roots": [
+        {
+          "kind": "extra_scope",
+          "path": "$HIVE_HOME/queens/<queen_id>/skills",
+          "note": "Per-queen skills created through the UI."
+        }
+      ]
+    },
+    {
+      "name": "colony_ui",
+      "priority": 4,
+      "default_enabled": true,
+      "roots": [
+        {
+          "kind": "extra_scope",
+          "path": "$HIVE_HOME/colonies/<colony_id>/skills",
+          "note": "Per-colony skills; override queen_ui."
+        },
+        {
+          "kind": "extra_scope",
+          "path": "$HIVE_HOME/colonies/<colony_id>/.hive/skills",
+          "note": "Legacy colony-local root; same priority as the UI root."
+        }
+      ]
+    },
+    {
+      "name": "project",
+      "priority": 5,
+      "default_enabled": true,
+      "roots": [
+        {
+          "kind": "project",
+          "path": "<project_root>/.agents/skills",
+          "note": "Cross-client project skills."
+        },
+        {
+          "kind": "project",
+          "path": "<project_root>/.hive/skills",
+          "note": "Hive-specific project skills; highest precedence."
+        }
+      ]
+    }
+  ],
+  "scan": {
+    "skill_marker": "SKILL.md",
+    "max_depth": 4,
+    "max_dirs_per_scope": 2000,
+    "entry_order": "name_ascending",
+    "skip_dirs": [
+      ".git",
+      "node_modules",
+      "__pycache__",
+      ".venv",
+      "venv",
+      ".mypy_cache",
+      ".pytest_cache",
+      ".ruff_cache"
+    ],
+    "follow_symlinked_dirs": true,
+    "stop_descend_at_marker": true,
+    "collision": "last_wins",
+    "same_scope_order": "cross_client_before_hive_specific",
+    "overrides_file_is_not_a_root": "skills_overrides.json"
+  }
+}
