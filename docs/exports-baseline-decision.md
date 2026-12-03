@@ -1,8 +1,8 @@
 # exports/ 解析基准决策备忘（P0-G2-1 / blocked #4）
 
-> 状态：**已决策 A（维持 `$HIVE_HOME` 基准，登记 CWD 差异，不改产品行为）**；决策记录见 `pending-decisions.md` §D2。
+> 状态：**已决策 A（维持 `$HIVE_HOME` 基准，登记 CWD 差异，不改产品行为）**；决策记录见 `pending-decisions.md` §D2。自 2026-12-03 起 v1→v2 迁移已从 Go 当前版本移除，本备忘只保留为历史证据。
 > 范围：v1→v2 启动迁移读取 `exports/` 的基准；附 F4（`colonies/.migrations` 被 `hive colony list` 当 colony）的两侧复核。
-> 证据：`go_hive/docs/e2e-assets/exports-baseline/`（本备忘 §2/§7 的每个数字都出自该目录），探针 `go_hive/scripts/emoh_exports_baseline.sh`。
+> 证据：`go_hive/docs/e2e-assets/exports-baseline/`（本备忘 §2/§7 的每个数字都出自该目录）；探针 `go_hive/scripts/emoh_exports_baseline.sh` 已随 v2 迁移退役（运行会明确报错退出）。
 > 既有登记：`docs/g2-lossless-migration.md` §P0-G2-1、`go_hive/docs/g2-lossless-replacement.html`、`docs/support-matrix.md:83`、`go_hive/docs/storage-contract-diff.md:92`。
 
 ## 0. 结论速览

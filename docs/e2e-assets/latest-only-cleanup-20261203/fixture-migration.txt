@@ -1,0 +1,68 @@
+=== v2 before ==
+./.migrated-v2
+files: 54
+
+=== v2 migrate (run 1) ===
+{
+  "home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/latest-only-fixtures/v2",
+  "needs_colony_sessions": true,
+  "needs_v3": true,
+  "post_needs_colony_sessions": false,
+  "post_needs_v3": false,
+  "tracker_dbs_ensured": [
+    "colonies/.migrations/tracker/tracker.db",
+    "colonies/alpha/tracker/tracker.db",
+    "colonies/beta/tracker/tracker.db"
+  ]
+}
+
+=== v2 after ==
+./.migrated-v2
+./.migrated-v3
+./colonies/.migrations/colony_sessions_v1
+files: 57
+
+second migrate: file inventory unchanged
+
+=== v2-rich before ==
+./.migrated-v2
+files: 92
+
+=== v2-rich migrate (run 1) ===
+{
+  "home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/latest-only-fixtures/v2-rich",
+  "needs_colony_sessions": true,
+  "needs_v3": true,
+  "post_needs_colony_sessions": false,
+  "post_needs_v3": false,
+  "tracker_dbs_ensured": [
+    "colonies/.migrations/tracker/tracker.db",
+    "colonies/alpha/tracker/tracker.db",
+    "colonies/beta/tracker/tracker.db"
+  ]
+}
+
+=== v2-rich after ==
+./.migrated-v2
+./.migrated-v3
+./colonies/.migrations/colony_sessions_v1
+files: 95
+
+second migrate: file inventory unchanged
+
+
+=== v1 before (removed v2 path must not run) ===
+files: 13
+
+=== v1 migrate (current chain: v3 + colony only) ===
+{
+  "home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/latest-only-fixtures/v1",
+  "needs_colony_sessions": false,
+  "needs_v3": false,
+  "post_needs_colony_sessions": false,
+  "post_needs_v3": false,
+  "tracker_dbs_ensured": []
+}
+
+=== v1 after ===
+files: 13

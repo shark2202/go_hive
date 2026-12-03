@@ -1,0 +1,50 @@
+# removed v2 migration: call sites before cleanup
+# command: git grep -n -E 'NeedsMigrationV2|RunMigrationV2|migrateV2|migrate_v2' 11a1315b0 -- go_hive/go-hive go_hive/scripts
+
+11a1315b0:go_hive/go-hive/e2e/cmd/storagecompat/main.go:12://	migrate --home <dir>     run RunMigrationV2 -> V3 -> ColonySessions +
+11a1315b0:go_hive/go-hive/e2e/cmd/storagecompat/main.go:96:		"needs_v2":              storage.NeedsMigrationV2(h.Root),
+11a1315b0:go_hive/go-hive/e2e/cmd/storagecompat/main.go:100:	fail(storage.RunMigrationV2(h.Root, filepath.Join(h.Root, "exports")))
+11a1315b0:go_hive/go-hive/e2e/cmd/storagecompat/main.go:112:	report["post_needs_v2"] = storage.NeedsMigrationV2(h.Root)
+11a1315b0:go_hive/go-hive/internal/quality/gosec_baseline.json:52:    "G104|internal/storage/migrate_v2.go": 1,
+11a1315b0:go_hive/go-hive/internal/quality/gosec_baseline.json:195:    "G301|internal/storage/migrate_v2.go": 5,
+11a1315b0:go_hive/go-hive/internal/quality/gosec_baseline.json:361:    "G304|internal/storage/migrate_v2.go": 2,
+11a1315b0:go_hive/go-hive/internal/quality/gosec_baseline.json:420:    "G306|internal/storage/migrate_v2.go": 1,
+11a1315b0:go_hive/go-hive/internal/server/storage_startup.go:16:	migrateV2       func(homeRoot, exportsDir string) error
+11a1315b0:go_hive/go-hive/internal/server/storage_startup.go:23:	migrateV2:       storage.RunMigrationV2,
+11a1315b0:go_hive/go-hive/internal/server/storage_startup.go:32://  1. migrate_v2 — v1 home → v2 layout, marker $HIVE_HOME/.migrated-v2
+11a1315b0:go_hive/go-hive/internal/server/storage_startup.go:45:// exportsDir is $HIVE_HOME/exports. Upstream's migrate_v2 defaults to the
+11a1315b0:go_hive/go-hive/internal/server/storage_startup.go:63:	if err := steps.migrateV2(home.Root, filepath.Join(home.Root, "exports")); err != nil {
+11a1315b0:go_hive/go-hive/internal/server/storage_startup_test.go:5:// migrate_v2/migrate_v3/migrate_colony_sessions finds only module imports);
+11a1315b0:go_hive/go-hive/internal/server/storage_startup_test.go:243:	// migrate_v2's predicate is "marker absent", so a fresh home gets the v2
+11a1315b0:go_hive/go-hive/internal/server/storage_startup_test.go:414:		migrateV2: func(homeRoot, exportsDir string) error {
+11a1315b0:go_hive/go-hive/internal/server/storage_startup_test.go:464:	// A read-only home makes migrate_v2 fail at its marker write (the real
+11a1315b0:go_hive/go-hive/internal/server/storage_startup_test.go:504:	if storage.NeedsMigrationV2(home) {
+11a1315b0:go_hive/go-hive/internal/server/storage_startup_test.go:505:		t.Error("NeedsMigrationV2 is still true after startup")
+11a1315b0:go_hive/go-hive/internal/storage/migrate_v2.go:12:func NeedsMigrationV2(homeRoot string) bool {
+11a1315b0:go_hive/go-hive/internal/storage/migrate_v2.go:16:func RunMigrationV2(homeRoot string, exportsDir string) error {
+11a1315b0:go_hive/go-hive/internal/storage/migrate_v2.go:17:	if !NeedsMigrationV2(homeRoot) {
+11a1315b0:go_hive/go-hive/internal/storage/migrate_v2.go:27:	migrateV2Colonies(h, exportsDir)
+11a1315b0:go_hive/go-hive/internal/storage/migrate_v2.go:28:	migrateV2QueenSessions(h)
+11a1315b0:go_hive/go-hive/internal/storage/migrate_v2.go:29:	migrateV2Memories(h)
+11a1315b0:go_hive/go-hive/internal/storage/migrate_v2.go:38:func migrateV2Colonies(h hivehome.Home, exportsDir string) {
+11a1315b0:go_hive/go-hive/internal/storage/migrate_v2.go:61:func migrateV2QueenSessions(h hivehome.Home) {
+11a1315b0:go_hive/go-hive/internal/storage/migrate_v2.go:84:func migrateV2Memories(h hivehome.Home) {
+11a1315b0:go_hive/scripts/emoh_exports_baseline.sh:7:# (core/framework/storage/migrate_v2.py:37); the Go port anchors the lookup
+11a1315b0:go_hive/scripts/emoh_exports_baseline.sh:208:    "$PY_PYTHON" -c 'import sys; from pathlib import Path; from framework.storage.migrate_v2 import run_migration; run_migration(exports_dir=Path(sys.argv[1]))' "$sc/abs_exports"
+11a1315b0:go_hive/scripts/emoh_exports_baseline.sh:233://	abs <home> <exports>      RunMigrationV2 with an explicit exports dir
+11a1315b0:go_hive/scripts/emoh_exports_baseline.sh:234://	default <home> <exports>  RunMigrationV2 with the "" (CWD-relative) default
+11a1315b0:go_hive/scripts/emoh_exports_baseline.sh:262:	if err := storage.RunMigrationV2(home, dir); err != nil {
+11a1315b0:go_hive/scripts/g2_home_e2e_run.sh:464:        "RunMigrationV2 anchors the same lookup to $HIVE_HOME/exports. In the API "
+11a1315b0:go_hive/scripts/g2_home_fixture.py:411:    # exports/<colony> -> colonies/<name> (migrate_v2 copytree). The source
+11a1315b0:go_hive/scripts/g2_home_fixture.py:434:    # queen/session/<sid> -> agents/queens/default/sessions/<sid> (migrate_v2),
+11a1315b0:go_hive/scripts/g2_home_fixture.py:486:    # queen/global_memory -> memories/global (migrate_v2 copies).
+11a1315b0:go_hive/scripts/storage_compat_gen_fixture.py:11:              queen/global_memory/. Exercises migrate_v2 -> migrate_v3 -> colony_sessions.
+11a1315b0:go_hive/scripts/storage_compat_gen_fixture.py:258:    # exports/<colony> — copied to colonies/<name> by migrate_v2.
+11a1315b0:go_hive/scripts/storage_compat_probes.py:7:            migrate_v2 -> migrate_v3 -> migrate_colony_sessions ->
+11a1315b0:go_hive/scripts/storage_compat_probes.py:61:    from framework.storage import migrate_colony_sessions, migrate_v2, migrate_v3
+11a1315b0:go_hive/scripts/storage_compat_probes.py:66:        "needs_v2": migrate_v2.needs_migration(),
+11a1315b0:go_hive/scripts/storage_compat_probes.py:71:        migrate_v2.run_migration(exports_dir=home / "exports")
+11a1315b0:go_hive/scripts/storage_compat_probes.py:76:    report["post_needs_v2"] = migrate_v2.needs_migration()
+11a1315b0:go_hive/scripts/storage_compat_run.sh:144:# (migrate_v2 -> migrate_v3 -> migrate_colony_sessions -> ensure all tracker
+11a1315b0:go_hive/scripts/storage_compat_run.sh:207:# Failure injection: a read-only home makes migrate_v2 fail at its marker
+11a1315b0:go_hive/scripts/storage_compat_run.sh:290:    "note": "Read-only home: migrate_v2 fails at its marker write; serve still reaches /api/health 200.",

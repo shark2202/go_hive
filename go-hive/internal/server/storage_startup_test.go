@@ -2,8 +2,8 @@ package server
 
 // Storage-startup wiring tests. Upstream has no unit test for the storage prep
 // that SessionManager.__init__ runs (grep core/tests core/framework for
-// migrate_v2/migrate_v3/migrate_colony_sessions finds only module imports);
-// the reference behavior is the storage-verbatim double run
+// migrate_v3/migrate_colony_sessions finds only module imports); the reference
+// behavior is the storage-verbatim double run
 // (`go_hive/scripts/storage_compat_run.sh`), whose post-migration inventory is
 // committed under docs/storage-compat/*-tree-diff.json. These tests drive the
 // same generated fixtures through the startup wiring and assert the resulting
@@ -240,30 +240,26 @@ func TestStorageStartupMigrationsEmptyHome(t *testing.T) {
 	if len(ensured) != 0 {
 		t.Fatalf("empty home ensured trackers = %v, want none", ensured)
 	}
-	// migrate_v2's predicate is "marker absent", so a fresh home gets the v2
-	// marker; v3 and colony_sessions detect nothing to migrate and stay quiet
-	// (their markers appear only when a real migration ran).
+	// Current startup only runs v3 and colony_sessions; both detect nothing to
+	// migrate on a fresh home, so no marker or runtime file is written.
 	tree := walkStorageHome(t, home)
-	if got, want := tree.fileNames(), []string{".migrated-v2"}; !reflect.DeepEqual(got, want) {
-		t.Fatalf("empty-home files = %v, want %v", got, want)
+	if got := tree.fileNames(); len(got) != 0 {
+		t.Fatalf("empty-home files = %v, want none", got)
 	}
 	if len(tree.dirs) != 0 {
 		t.Fatalf("empty-home dirs = %v, want none", tree.dirs)
 	}
-	raw, err := os.ReadFile(filepath.Join(home, ".migrated-v2"))
-	if err != nil {
-		t.Fatalf("read .migrated-v2: %v", err)
-	}
-	if string(raw) != "1\n" {
-		t.Fatalf(".migrated-v2 = %q, want %q", raw, "1\n")
+	if _, err := os.Stat(filepath.Join(home, ".migrated-v2")); !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("removed v2 migration wrote .migrated-v2: %v", err)
 	}
 }
 
 // Parity-exempt: no upstream unit test covers SessionManager's startup storage
-// prep; the storage-compat double run is the reference behavior.
-func TestStorageStartupMigrationsV1Home(t *testing.T) {
+// prep; the storage-compat double run is the reference behavior. The v1 layout
+// is retained here only as a negative fixture: current-latest startup no longer
+// performs the v1 → v2 migration, so the pre-v2 tree must stay untouched.
+func TestStorageStartupMigrationsLeavesV1HomeUntouched(t *testing.T) {
 	home := buildStorageFixture(t, "v1")
-	golden := loadStorageTreeGolden(t, "v1")
 	before := walkStorageHome(t, home)
 
 	var warnings []string
@@ -271,40 +267,28 @@ func TestStorageStartupMigrationsV1Home(t *testing.T) {
 		warnings = append(warnings, msg)
 	})
 	if len(warnings) != 0 {
-		t.Fatalf("v1 migration warnings = %v, want none", warnings)
+		t.Fatalf("v1 home warnings = %v, want none", warnings)
 	}
-	if len(ensured) != 2 {
-		t.Fatalf("v1 ensured trackers = %v, want 2 (colony + .migrations)", ensured)
+	if len(ensured) != 0 {
+		t.Fatalf("v1 ensured trackers = %v, want none", ensured)
 	}
 	tree := walkStorageHome(t, home)
-	assertStorageTreeMatchesGolden(t, tree, golden)
-	// Moves preserve bytes, so every migrated JSON/Markdown field survives.
-	assertStorageContentPreserved(t, before, tree, map[string]string{
-		"exports/legacy_colony/metadata.json":                                    "colonies/legacy_colony/metadata.json",
-		"exports/legacy_colony/worker.json":                                      "colonies/legacy_colony/worker.json",
-		"queen/session/session_20260101_000001_aaaaaaaa/state.json":              "queens/default/sessions/session_20260101_000001_aaaaaaaa/state.json",
-		"queen/session/session_20260101_000001_aaaaaaaa/conversations/meta.json": "queens/default/sessions/session_20260101_000001_aaaaaaaa/conversations/meta.json",
-		"queen/global_memory/global.md":                                          "memories/global/global.md",
-	})
-
+	if got, want := tree.fileNames(), before.fileNames(); !reflect.DeepEqual(got, want) {
+		t.Fatalf("v1 home files changed on current startup\nbefore: %v\nafter:  %v", want, got)
+	}
 	for _, rel := range []string{
 		".migrated-v2",
 		".migrated-v3",
 		"colonies/.migrations/colony_sessions_v1",
 		"colonies/legacy_colony/metadata.json",
-		"colonies/legacy_colony/tracker/tracker.db",
-		"memories/global/global.md",
-		"memories/global/work.md",
-		"queens/default/sessions/session_20260101_000001_aaaaaaaa/state.json",
 	} {
-		if _, ok := tree.files[rel]; !ok {
-			t.Errorf("v1 migration missing %s", rel)
+		if _, ok := tree.files[rel]; ok {
+			t.Errorf("removed v2 migration or later step ran on a v1 home: %s exists", rel)
 		}
 	}
-	if _, ok := tree.files["queen/session/session_20260101_000001_aaaaaaaa/state.json"]; ok {
-		t.Error("v1 migration left the old queen/ tree in place")
+	if _, ok := tree.files["queen/session/session_20260101_000001_aaaaaaaa/state.json"]; !ok {
+		t.Error("v1 home lost its pre-v2 session tree")
 	}
-	assertNoPendingMigrations(t, home)
 }
 
 // Parity-exempt: no upstream unit test covers SessionManager's startup storage
@@ -411,10 +395,6 @@ func TestStorageStartupMigrationsFailuresAreNonFatal(t *testing.T) {
 	var calls []string
 	var warnings []string
 	steps := storageMigrationSteps{
-		migrateV2: func(homeRoot, exportsDir string) error {
-			calls = append(calls, "v2:"+exportsDir)
-			return injected
-		},
 		migrateV3: func(homeRoot string) error {
 			calls = append(calls, "v3")
 			return injected
@@ -433,12 +413,11 @@ func TestStorageStartupMigrationsFailuresAreNonFatal(t *testing.T) {
 		warnings = append(warnings, msg)
 	}, steps)
 
-	wantCalls := []string{"v2:" + filepath.Join(home, "exports"), "v3", "colony_sessions", "tracker"}
+	wantCalls := []string{"v3", "colony_sessions", "tracker"}
 	if !reflect.DeepEqual(calls, wantCalls) {
 		t.Fatalf("step order = %v, want %v", calls, wantCalls)
 	}
 	wantWarnings := []string{
-		"v2 migration failed (non-fatal): injected failure",
 		"v3 migration failed (non-fatal): injected failure",
 		"colony_sessions migration failed (non-fatal): injected failure",
 		"tracker_db: backfill at startup failed (non-fatal): injected failure",
@@ -458,52 +437,37 @@ func TestStorageStartupMigrationsFailuresAreNonFatal(t *testing.T) {
 
 // Parity-exempt: failure injection around the startup migration sequence is a
 // Go-side wiring invariant (upstream only has the try/except warning blocks).
-func TestStorageStartupMigrationsRealFailureIsNonFatal(t *testing.T) {
-	home := buildStorageFixture(t, "v1")
-	before := walkStorageHome(t, home)
-	// A read-only home makes migrate_v2 fail at its marker write (the real
-	// error path: the data moves cannot create their targets either); serve
-	// must warn and keep going instead of aborting startup.
+func TestStorageStartupMigrationsV3FailureIsNonFatal(t *testing.T) {
+	home := buildStorageFixture(t, "v2")
+	// A read-only home root makes v3 fail at its marker write (the v3 data
+	// moves cannot write their home-root targets either); serve must warn and
+	// keep going instead of aborting startup.
 	if err := os.Chmod(home, 0o555); err != nil {
 		t.Fatalf("chmod home read-only: %v", err)
 	}
 	t.Cleanup(func() { _ = os.Chmod(home, 0o755) })
 
 	var warnings []string
-	ensured := RunStorageStartupMigrations(hivehome.Home{Root: home}, func(msg string) {
+	RunStorageStartupMigrations(hivehome.Home{Root: home}, func(msg string) {
 		warnings = append(warnings, msg)
 	})
-	if len(ensured) != 0 {
-		t.Fatalf("ensured = %v, want none", ensured)
-	}
-	if len(warnings) != 1 || !strings.Contains(warnings[0], "v2 migration failed (non-fatal)") {
-		t.Fatalf("warnings = %v, want exactly the non-fatal v2 warning", warnings)
+	if len(warnings) != 1 || !strings.HasPrefix(warnings[0], "v3 migration failed (non-fatal)") {
+		t.Fatalf("warnings = %v, want exactly the non-fatal v3 warning", warnings)
 	}
 	after := walkStorageHome(t, home)
-	// The failed run must not have "completed" any migration: no v2 marker,
-	// no v3/colony markers, and the exports source is still intact. (A
-	// mid-failure cleanup can drop files it manages to reach — upstream's
-	// shutil.rmtree behaves the same — so only the source is asserted.)
-	for _, marker := range []string{".migrated-v2", ".migrated-v3"} {
+	// The failed run must not have "completed" the v3 migration: its marker is
+	// absent. (A mid-failure move can relocate files it manages to reach —
+	// upstream's shutil.rmtree behaves the same — so the tree itself is not
+	// asserted here.)
+	for _, marker := range []string{".migrated-v3"} {
 		if _, ok := after.files[marker]; ok {
 			t.Errorf("%s written despite the failure", marker)
-		}
-	}
-	for rel := range before.files {
-		if !strings.HasPrefix(rel, "exports/") {
-			continue
-		}
-		if _, ok := after.files[rel]; !ok {
-			t.Errorf("exports source %s vanished despite the failed migration", rel)
 		}
 	}
 }
 
 func assertNoPendingMigrations(t *testing.T, home string) {
 	t.Helper()
-	if storage.NeedsMigrationV2(home) {
-		t.Error("NeedsMigrationV2 is still true after startup")
-	}
 	if storage.NeedsMigrationV3(home) {
 		t.Error("NeedsMigrationV3 is still true after startup")
 	}

@@ -15,7 +15,7 @@
 
 | 面 | 当前契约 | 冻结产物 / 校验入口 | 兼容承诺 |
 | --- | --- | --- | --- |
-| `HIVE_HOME` 布局 | **v3**（`queens/`、`colonies/<c>/{tracker,queens,workers}`、`memories/`、`credentials/`、`secrets/credential_key`） | 启动迁移链（`internal/storage/migrate_v2.go`、`migrate_v3.go`、`migrate_colony_sessions.go`）+ 标记文件 | 旧布局 **v1/v2 永久可升级**（链式迁移，幂等、只搬移/复制、内容守恒）；不接受“新版本只能从 v2 起”的简化 |
+| `HIVE_HOME` 布局 | **v3**（`queens/`、`colonies/<c>/{tracker,queens,workers}`、`memories/`、`credentials/`、`secrets/credential_key`） | 启动迁移链（`internal/storage/migrate_v3.go`、`migrate_colony_sessions.go`）+ 标记文件 | 当前版本只要求 v2 home（已有 `.migrated-v2`）升级到 v3/当前布局；v1→v2 迁移已移除，v1 原始布局不再直接升级（latest-only 口径） |
 | 存储字段 | `contracts/storage-fields.json`（18 个文件类：10 观测类 + 8 代码类） | `gen_storage_contract.py`（车道内重生成）；`check_compat_contracts.py` C4 自洽 | 已有字段只增不改语义；删字段/改类型 = 破坏性 |
 | DB schema | tracker `PRAGMA user_version` / `_tracker_meta.schema_version` = **3**（两侧常数一致：Python `SCHEMA_VERSION`、Go `SchemaVersion`）；session `state.json` `schema_version` = **1.1** | `check_compat_contracts.py` C5（版本常数 + bootstrap DDL 表集） | schema 升级必须**两侧同时**推进并带迁移；单侧先行 = 破坏性 |
 | `configuration.json` | 135 个键（`contracts/config-keys.json`） | `freeze_env_config_contract.py`（重生成）；C1/C3（清单、锚点） | 新键必须带默认值、旧文件缺键可用；删键/改名/改默认语义 = 破坏性 |

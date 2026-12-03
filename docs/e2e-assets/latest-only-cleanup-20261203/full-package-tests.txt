@@ -1,0 +1,6 @@
+$ go test ./internal/storage ./internal/cli ./internal/server ./internal/quality ./e2e/cmd/storagecompat -count=1
+ok  	github.com/shark2202/go_hive/go-hive/internal/storage	1.125s
+ok  	github.com/shark2202/go_hive/go-hive/internal/cli	25.118s
+ok  	github.com/shark2202/go_hive/go-hive/internal/server	31.429s
+ok  	github.com/shark2202/go_hive/go-hive/internal/quality	4.343s
+ok  	github.com/shark2202/go_hive/go-hive/e2e/cmd/storagecompat	4.121s

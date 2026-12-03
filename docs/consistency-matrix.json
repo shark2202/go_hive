@@ -14,8 +14,8 @@
       {
         "id": "artifact:package-parity",
         "path": "go_hive/docs/package-parity.json",
-        "sha256": "61f37e7504f3829a027bd410a0a11ba4c4fa44c0a6c13a470372582bf9291e5c",
-        "bytes": 59030
+        "sha256": "212f15b53a4780fc41f46498143ae02a02fd5635431d3148981c0b558ad5ff3c",
+        "bytes": 59032
       },
       {
         "id": "artifact:function-parity",
@@ -26,8 +26,8 @@
       {
         "id": "artifact:c12-module-inventory",
         "path": "contracts/module-inventory.json",
-        "sha256": "c39d70d5c43244d4215c743bedb1ece60e7e5819421a51cb4bb202d76136c184",
-        "bytes": 242603
+        "sha256": "9a3742476276ca110130777c3b0fb183a3ee34f6dee96452f3d769ea3433ca48",
+        "bytes": 243063
       },
       {
         "id": "artifact:api-routes",
@@ -68,7 +68,7 @@
       {
         "id": "artifact:coverage-registry",
         "path": "go_hive/docs/coverage-registry.json",
-        "sha256": "55ae053ded1e00dbba316d22746c9d9b27709114571aac8d3346a446c09e4aec",
+        "sha256": "4835afd305825af60aa9b979f162f65ed8f848b1ebafddc3465f6dec34dd7a47",
         "bytes": 135682
       },
       {
@@ -103,7 +103,7 @@
     "python_files": 351,
     "python_loc": 123363,
     "go_files": 1109,
-    "go_loc": 298910,
+    "go_loc": 298892,
     "python_functions": 3501,
     "go_functions": 11175,
     "python_ast_matched": 2034,
@@ -112,9 +112,9 @@
     "go_ast_coverage_pct": 18.8,
     "c12_total": 273,
     "c12_by_status": {
-      "out_of_scope": 10,
+      "out_of_scope": 11,
       "partial": 21,
-      "ported": 242
+      "ported": 241
     },
     "package_verdicts": {
       "aligned": 2,
@@ -201,7 +201,7 @@
         "go_tests_no_parity_ref": 11,
         "mapped": 11,
         "missing": 0,
-        "parity_refs": 7804,
+        "parity_refs": 7803,
         "python_tests": 6218
       }
     }
@@ -215,8 +215,8 @@
           "package": "internal/cli",
           "files": 87,
           "importers": 4,
-          "loc": 19566,
-          "parity_refs": 296
+          "loc": 19569,
+          "parity_refs": 297
         },
         {
           "name": "hiveconf",
@@ -231,8 +231,8 @@
           "package": "internal/pyenv",
           "files": 2,
           "importers": 20,
-          "loc": 310,
-          "parity_refs": 4
+          "loc": 382,
+          "parity_refs": 6
         },
         {
           "name": "envcontract",
@@ -313,9 +313,9 @@
         "python_loc": 2110,
         "python_test_files": 0,
         "go_files": 95,
-        "go_loc": 21835,
-        "go_parity_refs": 336,
-        "go_test_funcs": 497,
+        "go_loc": 21910,
+        "go_parity_refs": 339,
+        "go_test_funcs": 502,
         "python_functions": 85,
         "go_functions": 86,
         "python_ast_matched": 12,
@@ -358,8 +358,8 @@
           "ported": 4,
           "unported": 0
         },
-        "go_test_funcs": 497,
-        "go_parity_refs": 336,
+        "go_test_funcs": 502,
+        "go_parity_refs": 339,
         "registry_rows": 10,
         "registry_bad_rows": 0
       }
@@ -931,7 +931,7 @@
           "files": 34,
           "importers": 26,
           "loc": 12620,
-          "parity_refs": 147
+          "parity_refs": 148
         }
       ],
       "verdict": "struct_only",
@@ -1125,8 +1125,8 @@
         "python_test_files": 4,
         "go_files": 34,
         "go_loc": 12620,
-        "go_parity_refs": 147,
-        "go_test_funcs": 193,
+        "go_parity_refs": 148,
+        "go_test_funcs": 194,
         "python_functions": 305,
         "go_functions": 459,
         "python_ast_matched": 248,
@@ -1156,8 +1156,8 @@
           "ported": 19,
           "unported": 0
         },
-        "go_test_funcs": 193,
-        "go_parity_refs": 147,
+        "go_test_funcs": 194,
+        "go_parity_refs": 148,
         "registry_rows": 0,
         "registry_bad_rows": 0
       }
@@ -1170,8 +1170,8 @@
           "package": "internal/cli",
           "files": 87,
           "importers": 4,
-          "loc": 19566,
-          "parity_refs": 296
+          "loc": 19569,
+          "parity_refs": 297
         }
       ],
       "verdict": "partial_dim",
@@ -1196,9 +1196,9 @@
         "python_loc": 98,
         "python_test_files": 0,
         "go_files": 87,
-        "go_loc": 19566,
-        "go_parity_refs": 296,
-        "go_test_funcs": 440,
+        "go_loc": 19569,
+        "go_parity_refs": 297,
+        "go_test_funcs": 443,
         "python_functions": 2,
         "go_functions": 697,
         "python_ast_matched": 2,
@@ -1233,8 +1233,8 @@
           "ported": 1,
           "unported": 0
         },
-        "go_test_funcs": 440,
-        "go_parity_refs": 296,
+        "go_test_funcs": 443,
+        "go_parity_refs": 297,
         "registry_rows": 0,
         "registry_bad_rows": 0
       }
@@ -1351,8 +1351,8 @@
           "package": "internal/colony",
           "files": 52,
           "importers": 25,
-          "loc": 12300,
-          "parity_refs": 240
+          "loc": 12314,
+          "parity_refs": 246
         },
         {
           "name": "eventbus",
@@ -1415,8 +1415,8 @@
           "package": "internal/server",
           "files": 175,
           "importers": 38,
-          "loc": 50142,
-          "parity_refs": 852
+          "loc": 50144,
+          "parity_refs": 854
         }
       ],
       "verdict": "partial_registry",
@@ -1617,9 +1617,9 @@
         "python_loc": 13272,
         "python_test_files": 0,
         "go_files": 264,
-        "go_loc": 74382,
-        "go_parity_refs": 1389,
-        "go_test_funcs": 1844,
+        "go_loc": 74398,
+        "go_parity_refs": 1397,
+        "go_test_funcs": 1853,
         "python_functions": 424,
         "go_functions": 722,
         "python_ast_matched": 167,
@@ -1675,8 +1675,8 @@
           "ported": 18,
           "unported": 0
         },
-        "go_test_funcs": 1844,
-        "go_parity_refs": 1389,
+        "go_test_funcs": 1853,
+        "go_parity_refs": 1397,
         "registry_rows": 82,
         "registry_bad_rows": 12
       }
@@ -2836,8 +2836,8 @@
           "package": "internal/server",
           "files": 175,
           "importers": 38,
-          "loc": 50142,
-          "parity_refs": 852
+          "loc": 50144,
+          "parity_refs": 854
         },
         {
           "name": "session",
@@ -3230,9 +3230,9 @@
         "python_loc": 26985,
         "python_test_files": 32,
         "go_files": 207,
-        "go_loc": 58208,
-        "go_parity_refs": 946,
-        "go_test_funcs": 1372,
+        "go_loc": 58210,
+        "go_parity_refs": 948,
+        "go_test_funcs": 1378,
         "python_functions": 702,
         "go_functions": 2109,
         "python_ast_matched": 497,
@@ -3287,8 +3287,8 @@
           "ported": 41,
           "unported": 0
         },
-        "go_test_funcs": 1372,
-        "go_parity_refs": 946,
+        "go_test_funcs": 1378,
+        "go_parity_refs": 948,
         "registry_rows": 8,
         "registry_bad_rows": 0
       }
@@ -3514,14 +3514,14 @@
           "package": "internal/storage",
           "files": 8,
           "importers": 6,
-          "loc": 2104,
+          "loc": 1995,
           "parity_refs": 55
         },
         {
           "name": "hivehome",
           "package": "internal/hivehome",
           "files": 1,
-          "importers": 167,
+          "importers": 166,
           "loc": 199,
           "parity_refs": 2
         }
@@ -3572,10 +3572,10 @@
         },
         {
           "python_path": "core/framework/storage/migrate_v2.py",
-          "status": "ported",
-          "go_counterpart": "go_hive/go-hive/internal/storage/migrate_v2.go",
-          "basis": "go_hive/go-hive/internal/storage/migrate_v2.go:1 (同域同名对应); caller go_hive/go-hive/e2e/cmd/storagecompat/main.go:93",
-          "evidence": "go_hive/go-hive/internal/storage/concurrent_test.go"
+          "status": "out_of_scope",
+          "go_counterpart": null,
+          "basis": "python call chain: core/framework/storage/migrate_v2.py:30 (run_migration v1 -> v2); current-latest Go intentionally does not port it: go_hive/go-hive/internal/server/storage_startup.go:19 production step list starts at RunMigrationV3",
+          "evidence": "go_hive/go-hive/internal/server/storage_startup_test.go"
         },
         {
           "python_path": "core/framework/storage/migrate_v3.py",
@@ -3604,7 +3604,7 @@
         "python_loc": 2279,
         "python_test_files": 0,
         "go_files": 9,
-        "go_loc": 2303,
+        "go_loc": 2194,
         "go_parity_refs": 57,
         "go_test_funcs": 67,
         "python_functions": 91,
@@ -3617,9 +3617,9 @@
       },
       "contract": {
         "c12": {
-          "out_of_scope": 0,
+          "out_of_scope": 1,
           "partial": 0,
-          "ported": 8,
+          "ported": 7,
           "unported": 0
         },
         "dimensions": [
@@ -3636,9 +3636,9 @@
       },
       "behavior": {
         "c12": {
-          "out_of_scope": 0,
+          "out_of_scope": 1,
           "partial": 0,
-          "ported": 8,
+          "ported": 7,
           "unported": 0
         },
         "go_test_funcs": 67,
@@ -4334,8 +4334,8 @@
           "package": "internal/pyenv",
           "files": 2,
           "importers": 20,
-          "loc": 310,
-          "parity_refs": 4
+          "loc": 382,
+          "parity_refs": 6
         },
         {
           "name": "arghelp",
@@ -4392,9 +4392,9 @@
         "python_loc": 179,
         "python_test_files": 0,
         "go_files": 8,
-        "go_loc": 1000,
-        "go_parity_refs": 8,
-        "go_test_funcs": 19,
+        "go_loc": 1072,
+        "go_parity_refs": 10,
+        "go_test_funcs": 20,
         "python_functions": 8,
         "go_functions": 45,
         "python_ast_matched": 1,
@@ -4424,8 +4424,8 @@
           "ported": 4,
           "unported": 0
         },
-        "go_test_funcs": 19,
-        "go_parity_refs": 8,
+        "go_test_funcs": 20,
+        "go_parity_refs": 10,
         "registry_rows": 0,
         "registry_bad_rows": 0
       }
@@ -4529,7 +4529,7 @@
       "reference": 273,
       "target": 273,
       "status": "partial",
-      "detail": "out_of_scope 10 · partial 21 · ported 242",
+      "detail": "out_of_scope 11 · partial 21 · ported 241",
       "source": "contracts/module-inventory.json",
       "trace_id": "contract:c12",
       "evidence_refs": [
@@ -4546,9 +4546,9 @@
       "behavior:test-mapping"
     ],
     "c12_by_status": {
-      "out_of_scope": 10,
+      "out_of_scope": 11,
       "partial": 21,
-      "ported": 242
+      "ported": 241
     },
     "events": {
       "emitter_gap_categories": {
@@ -4613,7 +4613,7 @@
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7804,
+      "parity_refs": 7803,
       "python_tests": 6218
     },
     "coverage_registry_known_gaps": [
@@ -4891,7 +4891,7 @@
         "upstream_anchor": "core/framework/server/routes_memories.py:42"
       },
       {
-        "go_anchor": "go_hive/contracts/config-support-ledger.json:827",
+        "go_anchor": "go_hive/contracts/config-support-ledger.json:878",
         "id": "gap:env_ledger_anchor",
         "notes": "The hand-maintained config-support-ledger anchor now points at writeCompactionReport(agentCtx, ratioBefore, ratioAfter, preInventory).",
         "owner": "governance",
@@ -5042,8 +5042,8 @@
       "id": "artifact:package-parity",
       "kind": "artifact",
       "path": "go_hive/docs/package-parity.json",
-      "sha256": "61f37e7504f3829a027bd410a0a11ba4c4fa44c0a6c13a470372582bf9291e5c",
-      "bytes": 59030
+      "sha256": "212f15b53a4780fc41f46498143ae02a02fd5635431d3148981c0b558ad5ff3c",
+      "bytes": 59032
     },
     {
       "id": "artifact:function-parity",
@@ -5056,8 +5056,8 @@
       "id": "artifact:c12-module-inventory",
       "kind": "artifact",
       "path": "contracts/module-inventory.json",
-      "sha256": "c39d70d5c43244d4215c743bedb1ece60e7e5819421a51cb4bb202d76136c184",
-      "bytes": 242603
+      "sha256": "9a3742476276ca110130777c3b0fb183a3ee34f6dee96452f3d769ea3433ca48",
+      "bytes": 243063
     },
     {
       "id": "artifact:api-routes",
@@ -5105,7 +5105,7 @@
       "id": "artifact:coverage-registry",
       "kind": "artifact",
       "path": "go_hive/docs/coverage-registry.json",
-      "sha256": "55ae053ded1e00dbba316d22746c9d9b27709114571aac8d3346a446c09e4aec",
+      "sha256": "4835afd305825af60aa9b979f162f65ed8f848b1ebafddc3465f6dec34dd7a47",
       "bytes": 135682
     },
     {
@@ -7125,8 +7125,8 @@
       "kind": "c12-module",
       "source": "artifact:c12-module-inventory",
       "selector": "files[python_path=core/framework/storage/migrate_v2.py]",
-      "status": "ported",
-      "go_counterpart": "go_hive/go-hive/internal/storage/migrate_v2.go"
+      "status": "out_of_scope",
+      "go_counterpart": null
     },
     {
       "id": "c12:core/framework/storage/migrate_v3.py",

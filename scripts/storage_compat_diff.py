@@ -292,7 +292,7 @@ def diff_sqlite(py_root: Path, go_root: Path, rename: dict[str, str]) -> dict:
 # summary
 # ---------------------------------------------------------------------------
 
-RUNS = ["v1", "v2", "colony-fork", "probes"]
+RUNS = ["v2", "colony-fork", "probes"]
 
 
 def write_summary(out_dir: Path) -> None:

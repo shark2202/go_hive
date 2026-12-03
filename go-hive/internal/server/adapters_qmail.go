@@ -342,8 +342,9 @@ func (a *QueenMailAdapter) threadOf(toQueen, writer string) (string, bool) {
 
 func (a *QueenMailAdapter) threadDirs(toQueen string) []string {
 	dirs := []string{a.home.QueenSessionsDir(toQueen)}
-	// The Go session factory keeps queen sessions under queens/default today;
-	// thread meta records queen_id so those can still be recognised.
+	// Older Go session factories wrote some queen sessions under
+	// queens/default; thread meta records queen_id so those can still be
+	// recognised.
 	if toQueen != "default" {
 		dirs = append(dirs, a.home.QueenSessionsDir("default"))
 	}

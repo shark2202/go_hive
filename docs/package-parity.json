@@ -105,9 +105,9 @@
     "unported": 0
    },
    "storage": {
-    "out_of_scope": 0,
+    "out_of_scope": 1,
     "partial": 0,
-    "ported": 8,
+    "ported": 7,
     "unported": 0
    },
    "tasks": {
@@ -148,9 +148,9 @@
    }
   },
   "totals": {
-   "out_of_scope": 10,
+   "out_of_scope": 11,
    "partial": 21,
-   "ported": 242,
+   "ported": 241,
    "unported": 0
   },
   "unported": []
@@ -283,7 +283,7 @@
    "upstream_anchor": "core/framework/server/routes_memories.py:42"
   },
   {
-   "go_anchor": "go_hive/contracts/config-support-ledger.json:827",
+   "go_anchor": "go_hive/contracts/config-support-ledger.json:878",
    "id": "gap:env_ledger_anchor",
    "notes": "The hand-maintained config-support-ledger anchor now points at writeCompactionReport(agentCtx, ratioBefore, ratioAfter, preInventory).",
    "owner": "governance",
@@ -406,8 +406,8 @@
   }
  ],
  "inputs": {
-  "c12_module_inventory": "25b5e53b3f0bc624",
-  "coverage_registry": "a7f3dab8118bb942",
+  "c12_module_inventory": "da0e623e598bbd61",
+  "coverage_registry": "8cc09f4f725dc1a9",
   "dimension_statuses": "f167a650572660d8",
   "integration_scope": "18433171aa0412d6",
   "python_package_graph": "cc325e8d96e3e704"
@@ -622,12 +622,12 @@
     {
      "files": 87,
      "importers": 4,
-     "loc": 19566,
+     "loc": 19569,
      "name": "cli",
      "package": "internal/cli",
-     "parity_refs": 296,
-     "test_files": 102,
-     "test_funcs": 440
+     "parity_refs": 297,
+     "test_files": 103,
+     "test_funcs": 443
     },
     {
      "files": 3,
@@ -642,12 +642,12 @@
     {
      "files": 2,
      "importers": 20,
-     "loc": 310,
+     "loc": 382,
      "name": "pyenv",
      "package": "internal/pyenv",
-     "parity_refs": 4,
+     "parity_refs": 6,
      "test_files": 1,
-     "test_funcs": 8
+     "test_funcs": 9
     },
     {
      "files": 1,
@@ -657,7 +657,7 @@
      "package": "internal/envcontract",
      "parity_refs": 0,
      "test_files": 2,
-     "test_funcs": 3
+     "test_funcs": 4
     },
     {
      "files": 2,
@@ -672,12 +672,12 @@
    ],
    "go_totals": {
     "files": 95,
-    "loc": 21835,
-    "parity_refs": 336,
-    "test_funcs": 497
+    "loc": 21910,
+    "parity_refs": 339,
+    "test_funcs": 502
    },
    "importers_min": 4,
-   "loc_ratio": 10.35,
+   "loc_ratio": 10.38,
    "note": "根模块按文件拆分映射，不是一个 Go 包",
    "open_gaps": [],
    "py": "(root)",
@@ -868,16 +868,16 @@
      "loc": 12620,
      "name": "credentials",
      "package": "internal/credentials",
-     "parity_refs": 147,
+     "parity_refs": 148,
      "test_files": 32,
-     "test_funcs": 193
+     "test_funcs": 194
     }
    ],
    "go_totals": {
     "files": 34,
     "loc": 12620,
-    "parity_refs": 147,
-    "test_funcs": 193
+    "parity_refs": 148,
+    "test_funcs": 194
    },
    "importers_min": 26,
    "loc_ratio": 1.59,
@@ -919,22 +919,22 @@
     {
      "files": 87,
      "importers": 4,
-     "loc": 19566,
+     "loc": 19569,
      "name": "cli",
      "package": "internal/cli",
-     "parity_refs": 296,
-     "test_files": 102,
-     "test_funcs": 440
+     "parity_refs": 297,
+     "test_files": 103,
+     "test_funcs": 443
     }
    ],
    "go_totals": {
     "files": 87,
-    "loc": 19566,
-    "parity_refs": 296,
-    "test_funcs": 440
+    "loc": 19569,
+    "parity_refs": 297,
+    "test_funcs": 443
    },
    "importers_min": 4,
-   "loc_ratio": 199.65,
+   "loc_ratio": 199.68,
    "note": "Go 不单独建包，落在 cli 内",
    "open_gaps": [],
    "py": "debugger",
@@ -1040,12 +1040,12 @@
     {
      "files": 52,
      "importers": 25,
-     "loc": 12300,
+     "loc": 12314,
      "name": "colony",
      "package": "internal/colony",
-     "parity_refs": 240,
-     "test_files": 62,
-     "test_funcs": 284
+     "parity_refs": 246,
+     "test_files": 63,
+     "test_funcs": 287
     },
     {
      "files": 9,
@@ -1120,22 +1120,22 @@
     {
      "files": 175,
      "importers": 38,
-     "loc": 50142,
+     "loc": 50144,
      "name": "server",
      "package": "internal/server",
-     "parity_refs": 852,
-     "test_files": 207,
-     "test_funcs": 1214
+     "parity_refs": 854,
+     "test_files": 210,
+     "test_funcs": 1220
     }
    ],
    "go_totals": {
     "files": 264,
-    "loc": 74382,
-    "parity_refs": 1389,
-    "test_funcs": 1844
+    "loc": 74398,
+    "parity_refs": 1397,
+    "test_funcs": 1853
    },
    "importers_min": 2,
-   "loc_ratio": 5.6,
+   "loc_ratio": 5.61,
    "note": "1:N 拆分最重的一行（10 个 Go 包）",
    "open_gaps": [],
    "py": "host",
@@ -1714,12 +1714,12 @@
     {
      "files": 175,
      "importers": 38,
-     "loc": 50142,
+     "loc": 50144,
      "name": "server",
      "package": "internal/server",
-     "parity_refs": 852,
-     "test_files": 207,
-     "test_funcs": 1214
+     "parity_refs": 854,
+     "test_files": 210,
+     "test_funcs": 1220
     },
     {
      "files": 3,
@@ -1784,9 +1784,9 @@
    ],
    "go_totals": {
     "files": 207,
-    "loc": 58208,
-    "parity_refs": 946,
-    "test_funcs": 1372
+    "loc": 58210,
+    "parity_refs": 948,
+    "test_funcs": 1378
    },
    "importers_min": 1,
    "loc_ratio": 2.16,
@@ -1867,9 +1867,9 @@
   {
    "basis": "storage/*→storage；HIVE_HOME 布局/ensure→hivehome",
    "c12": {
-    "out_of_scope": 0,
+    "out_of_scope": 1,
     "partial": 0,
-    "ported": 8,
+    "ported": 7,
     "unported": 0
    },
    "dims": [
@@ -1882,7 +1882,7 @@
     {
      "files": 8,
      "importers": 6,
-     "loc": 2104,
+     "loc": 1995,
      "name": "storage",
      "package": "internal/storage",
      "parity_refs": 55,
@@ -1891,7 +1891,7 @@
     },
     {
      "files": 1,
-     "importers": 167,
+     "importers": 166,
      "loc": 199,
      "name": "hivehome",
      "package": "internal/hivehome",
@@ -1902,12 +1902,12 @@
    ],
    "go_totals": {
     "files": 9,
-    "loc": 2303,
+    "loc": 2194,
     "parity_refs": 57,
     "test_funcs": 67
    },
    "importers_min": 6,
-   "loc_ratio": 1.01,
+   "loc_ratio": 0.96,
    "note": "disk-contract 仍 partial（SC-02/03/04/06）",
    "open_gaps": [],
    "py": "storage",
@@ -2291,12 +2291,12 @@
     {
      "files": 2,
      "importers": 20,
-     "loc": 310,
+     "loc": 382,
      "name": "pyenv",
      "package": "internal/pyenv",
-     "parity_refs": 4,
+     "parity_refs": 6,
      "test_files": 1,
-     "test_funcs": 8
+     "test_funcs": 9
     },
     {
      "files": 3,
@@ -2311,12 +2311,12 @@
    ],
    "go_totals": {
     "files": 8,
-    "loc": 1000,
-    "parity_refs": 8,
-    "test_funcs": 19
+    "loc": 1072,
+    "parity_refs": 10,
+    "test_funcs": 20
    },
    "importers_min": 2,
-   "loc_ratio": 5.59,
+   "loc_ratio": 5.99,
    "note": "io/text 有对应实现；python_env.py（UV_INTERNAL 处理）与 task_registry.py 仍是 unported（P3，后者建议 wontfix）",
    "open_gaps": [],
    "py": "utils",
@@ -2342,19 +2342,19 @@
  "summary": {
   "c12_baseline": "00eeecc8",
   "c12_totals": {
-   "out_of_scope": 10,
+   "out_of_scope": 11,
    "partial": 21,
-   "ported": 242,
+   "ported": 241,
    "unported": 0
   },
   "core_tests_files": 182,
   "dims": 24,
   "fixed_gaps": 11,
   "go_files": 1109,
-  "go_loc": 298910,
+  "go_loc": 298892,
   "go_only": 10,
   "go_packages": 60,
-  "go_test_funcs": 7065,
+  "go_test_funcs": 7080,
   "integration_coverage": "surface_enumerated",
   "integration_mcp_anchors_ok": 866,
   "integration_mcp_duplicate_names": 0,

@@ -8,7 +8,8 @@ migration pipelines can be pointed at an identical starting tree.
 
 Versions:
   v1          pre-v2 layout: exports/<colony>/, queen/session/<sid>/,
-              queen/global_memory/. Exercises migrate_v2 -> migrate_v3 -> colony_sessions.
+              queen/global_memory/. Historical negative fixture: current-latest
+              Go startup does not run the removed v1 -> v2 migration.
   v2          pre-v3 layout: agents/queens/<q>/{profile,sessions}, agents/<colony>/,
               colonies/<c>/data/tracker.db, plus post-v3 leftovers (queens/ fork
               sessions, colonies/<c>/queen/<sid> legacy dirs) for the

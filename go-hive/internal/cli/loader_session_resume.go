@@ -123,9 +123,9 @@ func chatSessionColonyBound(params hiveserver.CreateSessionParams) bool {
 
 // resumableSessionDir returns the on-disk session directory queen_resume_from
 // names, or "" when no such session exists under the requested queen. The
-// lookup is queen-scoped — queens/<queen>/sessions/<id>, plus the legacy shared
-// queens/default tree for sessions written before the queen-scoped layout — so
-// a resume never adopts another queen's history.
+// lookup is queen-scoped — queens/<queen>/sessions/<id>, plus a meta-verified
+// queens/default tree for sessions whose meta.json records no queen — so a
+// resume never adopts another queen's history.
 //
 // Parity: framework/server/session_manager.py::_find_queen_session_dir
 func resumableSessionDir(home hivehome.Home, queenName, sessionID string) string {
@@ -194,11 +194,10 @@ func persistedSessionQueen(home hivehome.Home, sessionID string) (string, string
 	return "", ""
 }
 
-// sessionDirQueenMatches is the cross-queen guard for the legacy tree: when
-// meta.json records the queen that wrote the session, a resume for a different
-// queen must not adopt it. A session without a recorded queen_id predates the
-// queen-scoped layout and stays readable by any queen, as chatSessionDir
-// already treats the legacy tree.
+// sessionDirQueenMatches is the cross-queen guard for the resume-only legacy
+// tree: when meta.json records the queen that wrote the session, a resume for a
+// different queen must not adopt it. A session without a recorded queen_id is
+// treated as pre-queen-scoped and stays readable by the resuming queen.
 func sessionDirQueenMatches(dir, queenName string) bool {
 	meta, ok := readJSONObject(filepath.Join(dir, "meta.json"))
 	if !ok {

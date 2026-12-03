@@ -84,7 +84,7 @@
 
 | 编号 | 例外 | 性质 / 影响 | 状态 |
 | --- | --- | --- | --- |
-| **P0-G2-1** | v1 `exports/` 解析基准：Python `migrate_v2` 用 CWD 相对 `exports/`，Go 锚定 `$HIVE_HOME/exports` | 行为差异：Python 从 `core/` 启动时会给旧 v1 home 写 `.migrated-v2` 但不搬 colony（数据滞留风险）；Go 无此问题，替换方向更安全 | **已决策 A**：保持 Go `$HIVE_HOME/exports`，登记与 Python CWD 的差异；不改 exports 行为，发布说明注明 v1 用户先把 `exports/` 放到 `$HIVE_HOME/exports` |
+| **P0-G2-1** | v1 `exports/` 解析基准：Python `migrate_v2` 用 CWD 相对 `exports/`，Go 锚定 `$HIVE_HOME/exports` | 历史差异：Python 从 `core/` 启动时会给旧 v1 home 写 `.migrated-v2` 但不搬 colony（数据滞留风险）；Go 曾无此问题 | **已决策 A（历史）**：Go 的 v1→v2 迁移已于 2026-12-03 latest-only 清理移除；本条只保留为历史决策记录，当前版本不再支持 v1 原始布局升级 |
 | F4 | `colonies/.migrations/` 被 `hive colony list` 当作 colony（Python 同行为） | 展示层；存在误 `colony delete .migrations` 的风险 | **已登记**：两侧行为对齐、无需修；若未来产品决定过滤点目录，两侧联合改 |
 | F5 | 迁移前旧二进制看不到 v2 布局会话 | 用户感知；非数据损坏。新版本启动迁移后可读，且迁移后旧二进制仍可读 | 文档化前提（升级即迁移） |
 | F6 | CLI JSON 数字序列化：Python `1767225600.0` vs Go `1767225600` | 值级；严格字符串比对会差，读取无影响 | 归 value-parity lane（未修） |

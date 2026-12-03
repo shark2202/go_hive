@@ -42,7 +42,7 @@ diffy() { python3 "$PY_SCRIPTS/storage_compat_diff.py" "$@"; }
 # 1. migration fixtures, one double run per legacy layout
 # ---------------------------------------------------------------------------
 
-for label in v1 v2 colony-fork; do
+for label in v2 colony-fork; do
   template="$WORK/fx-$label-template"
   if [[ ! -d "$template" ]]; then
     python3 "$PY_SCRIPTS/storage_compat_gen_fixture.py" --dest "$template" --version "$label" >/dev/null
@@ -140,12 +140,12 @@ PYEOF
 # ---------------------------------------------------------------------------
 # 4. real `hive serve` startup migration check (SC-01)
 # ---------------------------------------------------------------------------
-# The real binary must run the SessionManager.__init__ storage prep chain
-# (migrate_v2 -> migrate_v3 -> migrate_colony_sessions -> ensure all tracker
-# DBs) on startup. This drives the built binary against the same fixture
-# templates section 1 uses and compares the post-start tree with the
-# double-run reference (the Python-equivalent migrated tree). Only the files
-# `serve` always writes at runtime are allowed on top of that reference.
+# The real binary must run the current SessionManager.__init__ storage prep
+# chain (migrate_v3 -> migrate_colony_sessions -> ensure all tracker DBs) on
+# startup. This drives the built binary against the same fixture templates
+# section 1 uses and compares the post-start tree with the double-run reference
+# (the Python-equivalent migrated tree). Only the files `serve` always writes at
+# runtime are allowed on top of that reference.
 
 log "serve startup: building the real hive binary"
 SERVE_BIN="$WORK/hive-serve"
@@ -188,7 +188,7 @@ PY
   fi
 }
 
-for label in v1 v2; do
+for label in v2; do
   serve_home="$WORK/serve-$label"
   rm -rf "$serve_home"
   cp -R "$WORK/fx-$label-template" "$serve_home"
@@ -204,12 +204,12 @@ for label in v1 v2; do
   python3 "$PY_SCRIPTS/storage_compat_gen_fixture.py" --manifest "$serve_home" > "$WORK/serve-$label-second.json"
 done
 
-# Failure injection: a read-only home makes migrate_v2 fail at its marker
+# Failure injection: a read-only home root makes migrate_v3 fail at its marker
 # write. serve must still come up (non-fatal warning only).
 log "serve startup: failure injection (read-only home)"
 fail_home="$WORK/serve-fail"
 rm -rf "$fail_home"
-cp -R "$WORK/fx-v1-template" "$fail_home"
+cp -R "$WORK/fx-v2-template" "$fail_home"
 python3 "$PY_SCRIPTS/storage_compat_gen_fixture.py" --fix-paths "$fail_home" >/dev/null
 chmod 0555 "$fail_home"
 serve_home_run "fail" "$fail_home"
@@ -229,11 +229,11 @@ work, out = Path(sys.argv[1]), Path(sys.argv[2])
 # the MCP registry bootstrap); anything else on top of the reference is a
 # failure.
 ALLOWED_RUNTIME = {"logs/hive-server.log", "mcp_registry/config.json", "mcp_registry/installed.json"}
-EXPECTED_ENSURED = {"v1": 2, "v2": 3}  # colony(s) + the colonies/.migrations pseudo-colony
+EXPECTED_ENSURED = {"v2": 3}  # colony(s) + the colonies/.migrations pseudo-colony
 
 report = {}
 problems = []
-for label in ("v1", "v2"):
+for label in ("v2",):
     before = json.loads((work / f"serve-{label}-before.json").read_text())["files"]
     after = json.loads((work / f"serve-{label}-after.json").read_text())["files"]
     second = json.loads((work / f"serve-{label}-second.json").read_text())["files"]
@@ -278,16 +278,16 @@ for label in ("v1", "v2"):
     }
 
 fail_log = (work / "serve-fail.log").read_text(errors="replace")
-fail_marker = (work / "serve-fail" / ".migrated-v2").exists()
-if "v2 migration failed (non-fatal)" not in fail_log:
-    problems.append("failure injection: serve did not report the non-fatal v2 migration warning")
+fail_marker = (work / "serve-fail" / ".migrated-v3").exists()
+if "v3 migration failed (non-fatal)" not in fail_log:
+    problems.append("failure injection: serve did not report the non-fatal v3 migration warning")
 if fail_marker:
-    problems.append("failure injection: .migrated-v2 was written despite the injected failure")
+    problems.append("failure injection: .migrated-v3 was written despite the injected failure")
 failure_injection = {
     "health": 200,
-    "warning_logged": "v2 migration failed (non-fatal)" in fail_log,
+    "warning_logged": "v3 migration failed (non-fatal)" in fail_log,
     "marker_written": fail_marker,
-    "note": "Read-only home: migrate_v2 fails at its marker write; serve still reaches /api/health 200.",
+    "note": "Read-only home root: migrate_v3 fails at its marker write; serve still reaches /api/health 200.",
 }
 
 (out / "serve-startup-go.json").write_text(json.dumps({

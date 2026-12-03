@@ -1,0 +1,17 @@
+# removed v2 migration: call sites after cleanup
+# command: rg -n 'NeedsMigrationV2|RunMigrationV2|migrateV2' go_hive/go-hive --glob '!internal/quality/*' --glob '!**/*_test.go'
+
+(no matches)
+
+# full Go + scripts scan, including tests, baseline and the Python-reference harness
+# command: rg -n 'NeedsMigrationV2|RunMigrationV2|migrateV2|migrate_v2' go_hive/go-hive go_hive/scripts
+
+go_hive/scripts/storage_compat_gen_fixture.py:259:    # exports/<colony> — copied to colonies/<name> by migrate_v2.
+go_hive/scripts/g2_home_fixture.py:411:    # exports/<colony> -> colonies/<name> (migrate_v2 copytree). The source
+go_hive/scripts/g2_home_fixture.py:434:    # queen/session/<sid> -> agents/queens/default/sessions/<sid> (migrate_v2),
+go_hive/scripts/g2_home_fixture.py:486:    # queen/global_memory -> memories/global (migrate_v2 copies).
+go_hive/scripts/storage_compat_probes.py:7:            migrate_v2 -> migrate_v3 -> migrate_colony_sessions ->
+go_hive/scripts/storage_compat_probes.py:61:    from framework.storage import migrate_colony_sessions, migrate_v2, migrate_v3
+go_hive/scripts/storage_compat_probes.py:66:        "needs_v2": migrate_v2.needs_migration(),
+go_hive/scripts/storage_compat_probes.py:71:        migrate_v2.run_migration(exports_dir=home / "exports")
+go_hive/scripts/storage_compat_probes.py:76:    report["post_needs_v2"] = migrate_v2.needs_migration()

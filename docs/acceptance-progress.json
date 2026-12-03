@@ -112,7 +112,7 @@
           "label": "Storage / migration",
           "status_raw": "A（数据级，macOS）",
           "status": "A",
-          "next": "SC-02/03/04 accepted（text-level/security-posture）；SC-05/07 fixed；SC-06 closed；Windows/Linux 未实机"
+          "next": "v1 home 有意不再迁移；C12 有 2 个 resume-only `queens/default` 查找；Windows/Linux 未实机"
         },
         {
           "id": "F-15",
@@ -316,7 +316,7 @@
           "label": "Storage",
           "status_raw": "P/A",
           "status": "P",
-          "next": "SC-02/03/04 accepted（text-level/security-posture）；SC-05/07 fixed；SC-06 closed；Windows/Linux 未实机"
+          "next": "v1 旧 home 不支持；resume-only legacy lookup 2 处；Windows/Linux 未实机"
         },
         {
           "id": "S-10",

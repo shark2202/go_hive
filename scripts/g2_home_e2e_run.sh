@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # G2 lossless-migration double run on *non-empty* legacy HIVE_HOMEs.
 #
-# For each rich fixture (v1-rich = pre-v2 layout, v2-rich = pre-v3 layout):
+# The current-latest fixture is v2-rich (pre-v3 layout). Older v1-rich layouts
+# and the removed v1 -> v2 migration are out of scope.
 #   1. build the fixture once (sessions / colonies / tracker / memories /
 #      senders / skills + real Fernet credentials with a fixed key)
 #   2. copy it twice, migrate one copy with the Python implementation and one
@@ -153,7 +154,7 @@ PY
 
 log "building rich fixtures"
 mkdir -p "$WORK/templates"
-for label in v1-rich v2-rich; do
+for label in v2-rich; do
   if [[ -d "$WORK/templates/$label" ]]; then
     log "reusing existing $label fixture at $WORK/templates/$label"
   else
@@ -168,7 +169,7 @@ done
 # 2. migrate + diff + read probes, one double run per fixture
 # ---------------------------------------------------------------------------
 
-for label in v1-rich v2-rich; do
+for label in v2-rich; do
   py_home="$WORK/$label-py"
   go_home="$WORK/$label-go"
   rm -rf "$py_home" "$go_home"
@@ -255,7 +256,7 @@ done
 # Replacement direction 2: the Go-migrated home is read by the Python
 # implementation.
 
-for label in v1-rich v2-rich; do
+for label in v2-rich; do
   py_home="$WORK/$label-py"
   go_home="$WORK/$label-go"
 
@@ -318,28 +319,18 @@ if [[ ! -x "$PY_HIVE" ]]; then
   exit 1
 fi
 
-for label in v1-rich v2-rich; do
-  # The two fixtures carry different colonies; query the same data surface on
-  # both sides (discover + tracker tables/rows/changes per colony).
-  if [[ "$label" == "v1-rich" ]]; then
-    api_specs=(
-      "discover=/api/discover"
-      "legacy_tables=/api/colonies/legacy_colony/data/tables"
-      "legacy_deals_rows=/api/colonies/legacy_colony/data/tables/deals/rows"
-      "legacy_changes=/api/colonies/legacy_colony/data/changes"
-      "ops_tables=/api/colonies/ops_colony/data/tables"
-    )
-  else
-    api_specs=(
-      "discover=/api/discover"
-      "alpha_tables=/api/colonies/alpha/data/tables"
-      "alpha_leads_rows=/api/colonies/alpha/data/tables/leads/rows"
-      "alpha_invoices_rows=/api/colonies/alpha/data/tables/invoices/rows"
-      "alpha_changes=/api/colonies/alpha/data/changes"
-      "beta_tables=/api/colonies/beta/data/tables"
-      "beta_contacts_rows=/api/colonies/beta/data/tables/contacts/rows"
-    )
-  fi
+for label in v2-rich; do
+  # v2-rich carries alpha/beta colonies; query the same data surface on both
+  # sides (discover + tracker tables/rows/changes per colony).
+  api_specs=(
+    "discover=/api/discover"
+    "alpha_tables=/api/colonies/alpha/data/tables"
+    "alpha_leads_rows=/api/colonies/alpha/data/tables/leads/rows"
+    "alpha_invoices_rows=/api/colonies/alpha/data/tables/invoices/rows"
+    "alpha_changes=/api/colonies/alpha/data/changes"
+    "beta_tables=/api/colonies/beta/data/tables"
+    "beta_contacts_rows=/api/colonies/beta/data/tables/contacts/rows"
+  )
 
   for side in py go; do
     api_home="$WORK/$label-api-$side"
@@ -354,10 +345,9 @@ for label in v1-rich v2-rich; do
   log "serve $label (python) on port $port"
   printf '\n### serve %s (python) on an unmigrated fixture copy\n\n```bash\ncd %s && HIVE_HOME=%s PYTHONPATH=%s/core %s serve --host 127.0.0.1 --port %s\n```\n\n' \
     "$label" "$WORK/$label-api-py" "$WORK/$label-api-py" "$ROOT" "$PY_HIVE" "$port" >> "$LOG"
-  # CWD is the home: the Python v2 migration resolves its v1 exports/ source
-  # relative to the process CWD, while Go anchors it to $HIVE_HOME. Giving
-  # both the same effective input keeps the API check apples-to-apples; the
-  # residual difference is documented in docs/g2-lossless-migration.md.
+  # CWD is the home so the Python side resolves relative paths exactly as the
+  # Go side does. The v2-rich fixture already carries .migrated-v2, so no v2
+  # migration runs on either side.
   (
     cd "$WORK/$label-api-py"
     HIVE_HOME="$WORK/$label-api-py" PYTHONPATH="$ROOT/core" exec "$PY_HIVE" serve --host 127.0.0.1 --port "$port"
@@ -419,58 +409,6 @@ PY
 done
 
 # ---------------------------------------------------------------------------
-# 4b. behavior-difference evidence: Python serve resolves the v1 `exports/`
-# source relative to the process CWD; Go anchors it to $HIVE_HOME.
-# ---------------------------------------------------------------------------
-
-cwd_home="$WORK/v1-rich-serve-cwd"
-rm -rf "$cwd_home"
-cp -R "$WORK/templates/v1-rich" "$cwd_home"
-python3 "$PY_SCRIPTS/g2_home_fixture.py" --fix-paths "$cwd_home" >> "$LOG" 2>&1
-port="$(free_port)"
-cwd_log="$OUT/v1-rich-serve-py-cwd.log.txt"
-log "serve v1-rich (python, cwd=$ROOT/core) to record the exports lookup"
-printf '\n### serve v1-rich (python, CWD=core) to record the exports lookup\n\n```bash\ncd %s/core && HIVE_HOME=%s PYTHONPATH=%s/core %s serve --host 127.0.0.1 --port %s\n```\n\n' \
-  "$ROOT" "$cwd_home" "$ROOT" "$PY_HIVE" "$port" >> "$LOG"
-(
-  cd "$ROOT/core"
-  HIVE_HOME="$cwd_home" PYTHONPATH="$ROOT/core" exec "$PY_HIVE" serve --host 127.0.0.1 --port "$port"
-) > "$cwd_log" 2>&1 &
-cwd_pid=$!
-wait_health "$port" "$cwd_pid" "$cwd_log"
-stop_server "$cwd_pid"
-python3 - "$cwd_home" "$OUT/v1-rich-serve-cwd.json" <<'PY' >> "$LOG" 2>&1
-import json
-import sys
-from pathlib import Path
-
-home, out = Path(sys.argv[1]), Path(sys.argv[2])
-colonies = sorted(p.name for p in (home / "colonies").iterdir() if p.is_dir()) if (home / "colonies").is_dir() else []
-data_colonies = [name for name in colonies if name != ".migrations"]
-exports = sorted(p.name for p in (home / "exports").iterdir() if p.is_dir()) if (home / "exports").is_dir() else []
-markers = sorted(p.name for p in home.iterdir() if p.name.startswith(".migrated-")) if home.is_dir() else []
-report = {
-    "home": str(home),
-    "python_cwd": "core/ (repository module dir)",
-    "colonies": colonies,
-    "data_colonies_migrated": data_colonies,
-    "exports_still_present": exports,
-    "markers": markers,
-    "exports_migrated": bool(data_colonies),
-    "note": (
-        "Python `serve` ran its v2 migration but resolved the legacy `exports/` "
-        "source relative to the process CWD (core/), so the home's exports/ were "
-        "NOT copied into colonies/ while .migrated-v2 was still written. Go's "
-        "RunMigrationV2 anchors the same lookup to $HIVE_HOME/exports. In the API "
-        "section above, the Python server was started with CWD=home so both "
-        "implementations received the same effective input."
-    ),
-}
-out.write_text(json.dumps(report, indent=2, sort_keys=True), encoding="utf-8")
-print(json.dumps({"exports_migrated": report["exports_migrated"], "markers": markers}))
-PY
-
-# ---------------------------------------------------------------------------
 # 5. machine summary
 # ---------------------------------------------------------------------------
 
@@ -484,7 +422,7 @@ sys.path.insert(0, sys.argv[2])
 from g2_home_read_diff import normalise, walk  # noqa: E402
 
 out = Path(sys.argv[1])
-labels = ["v1-rich", "v2-rich"]
+labels = ["v2-rich"]
 summary = {"runs": {}}
 
 

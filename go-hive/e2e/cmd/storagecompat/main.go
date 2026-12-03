@@ -4,13 +4,13 @@
 // sides are driven by go_hive/scripts/{storage_compat,g2_home_e2e}_run.sh.
 //
 // Go migration functions are invoked explicitly here with the same sequence
-// production `hive serve` runs at startup (SC-01: v2 -> v3 -> colony_sessions
+// production `hive serve` runs at startup (SC-01: v3 -> colony_sessions
 // -> EnsureAllColonyTrackerDBs; see internal/server/storage_startup.go).
 //
 // Subcommands:
 //
-//	migrate --home <dir>     run RunMigrationV2 -> V3 -> ColonySessions +
-//	                         EnsureAllColonyTrackerDBs (mirrors the Python
+//	migrate --home <dir>     run RunMigrationV3 -> RunMigrationColonySessions +
+//	                         EnsureAllColonyTrackerDBs (mirrors the current
 //	                         SessionManager.__init__ storage-prep sequence)
 //	write-probes --home <d>  write state.json / conversations / checkpoints /
 //	                         credentials / fresh tracker.db through the real
@@ -93,11 +93,9 @@ func cmdMigrate(args []string) {
 
 	report := map[string]any{
 		"home":                  h.Root,
-		"needs_v2":              storage.NeedsMigrationV2(h.Root),
 		"needs_v3":              storage.NeedsMigrationV3(h.Root),
 		"needs_colony_sessions": storage.NeedsMigrationColonySessions(h.Root),
 	}
-	fail(storage.RunMigrationV2(h.Root, filepath.Join(h.Root, "exports")))
 	fail(storage.RunMigrationV3(h.Root))
 	fail(storage.RunMigrationColonySessions(h.Root))
 	ensured, err := tracker.EnsureAllColonyTrackerDBs(h.ColoniesDir())
@@ -109,7 +107,6 @@ func cmdMigrate(args []string) {
 		}
 	}
 	report["tracker_dbs_ensured"] = rel
-	report["post_needs_v2"] = storage.NeedsMigrationV2(h.Root)
 	report["post_needs_v3"] = storage.NeedsMigrationV3(h.Root)
 	report["post_needs_colony_sessions"] = storage.NeedsMigrationColonySessions(h.Root)
 	out(report)

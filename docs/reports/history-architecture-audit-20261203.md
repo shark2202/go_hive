@@ -36,7 +36,7 @@ go_hive 没有对齐，不是“某几个函数没写完”，而是三个结构
 | Go 测试文件 / 行数 | 940 / 267,692 | 测试约占 Go 代码 46% |
 | Go package | 119 | 393 条内部 import 边 |
 | Python 参考文件 / 行数 | 544 / 190,483 | `core`（含测试） |
-| C12 模块账本 | 273 files | 242 ported / 21 partial / 10 out_of_scope |
+| C12 模块账本 | 273 files | 241 ported / 21 partial / 11 out_of_scope |
 | 当前 CI | wave-172 rc=0 | 7,113 tests |
 
 ### 1.2 并行 lane 的规模
@@ -229,12 +229,16 @@ Go 的模型是：
 
 ### R2（中置信）：删除 v2 旧迁移，保留 v3/colony
 
+**执行状态（2026-12-03）**：已由 `974a38894` 执行；C12 由 242/21/10 变为 241/21/11（Python migrate_v2 标为 out_of_scope/dead）；v2 54→57、v2-rich 92→95、v1 13 不变。
+
 - `migrate_v2.go:16` 只在没有 `.migrated-v2` 时运行；当前 `~/.hive` 与 rich fixture 都已有 `.migrated-v2`。
 - rich fixture 运行时新增的是 `.migrated-v3` 与 `colonies/.migrations/colony_sessions_v1`，说明 **v3 / colony sessions 是当前路径**，不能删。
 - 动作：移除 `migrate_v2.go`（190 行）、`storage_startup.go:63-65` 的 v2 step 和相关测试；保留 `migrate_v3.go` 与 `migrate_colony_sessions.go`。
 - 风险：v1 旧 home 不再自动迁移；这正是“只兼容当前最新版”的明确代价。
 
 ### R3（中置信，需先扫真实 home）：旧 default session fallback
+
+**执行状态（2026-12-03）**：`chatSessionDir` 的 3 行 blanket fallback 已删除；`loader_session_resume.go:139` 与 `adapters_channels.go:311` 的 2 个 meta-verified resume-only lookup 保留并登记。
 
 - `loader.go:937-949` 只在 `queens/default/sessions/<id>` 存在时采用旧路径；当前 real `~/.hive`、rich fixture、tracked `.hive_go` 都没有 `queens/default`。
 - 动作：先用 inventory 扫描所有目标 home 确认无 `queens/default`；再删除 fallback 及 `loader_session_resume_test.go` 中对应断言。

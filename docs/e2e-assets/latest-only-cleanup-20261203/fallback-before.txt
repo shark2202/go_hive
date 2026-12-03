@@ -1,0 +1,58 @@
+# default-queen fallback: before cleanup
+# command: git grep -n -E 'queens/default|QueenSessionDir\("default"' 11a1315b0 -- go_hive/go-hive/internal
+
+11a1315b0:go_hive/go-hive/internal/cli/loader.go:937:// legacy queens/default/sessions/<session_id> tree (written before sessions
+11a1315b0:go_hive/go-hive/internal/cli/loader.go:947:	legacy := home.QueenSessionDir("default", sessionID)
+11a1315b0:go_hive/go-hive/internal/cli/loader_session_queen.go:20:// queens/default tree) while Python bound queens/queen_growth — the strict
+11a1315b0:go_hive/go-hive/internal/cli/loader_session_resume.go:100:			// out of queens/default.
+11a1315b0:go_hive/go-hive/internal/cli/loader_session_resume.go:127:// queens/default tree for sessions written before the queen-scoped layout — so
+11a1315b0:go_hive/go-hive/internal/cli/loader_session_resume.go:139:	legacy := home.QueenSessionDir("default", sessionID)
+11a1315b0:go_hive/go-hive/internal/server/adapters_channels.go:311:	legacy := b.home.QueenSessionDir("default", sessionID)
+11a1315b0:go_hive/go-hive/internal/server/adapters_qmail.go:345:	// The Go session factory keeps queen sessions under queens/default today;
+
+# test-only hits (excluded from production count)
+11a1315b0:go_hive/go-hive/internal/cli/colony_pivot_accept_test.go:35:	root := home.QueenSessionDir("default", "colony-session")
+11a1315b0:go_hive/go-hive/internal/cli/loader_session_layout_test.go:5:// history and a pre-w5 session under queens/default stays readable.
+11a1315b0:go_hive/go-hive/internal/cli/loader_session_layout_test.go:112:	if _, err := os.Stat(home.QueenSessionDir("default", layoutSession)); !errors.Is(err, os.ErrNotExist) {
+11a1315b0:go_hive/go-hive/internal/cli/loader_session_layout_test.go:120:	legacyDir := home.QueenSessionDir("default", layoutSession)
+11a1315b0:go_hive/go-hive/internal/cli/loader_session_layout_test.go:183:	if _, err := os.Stat(home.QueenSessionDir("default", layoutSession)); !errors.Is(err, os.ErrNotExist) {
+11a1315b0:go_hive/go-hive/internal/cli/loader_session_queen_test.go:137:	if _, err := os.Stat(home.QueenSessionDir("default", layoutSession)); !errors.Is(err, os.ErrNotExist) {
+11a1315b0:go_hive/go-hive/internal/cli/loader_session_resume_test.go:341:	legacyDir := home.QueenSessionDir("default", legacyID)
+11a1315b0:go_hive/go-hive/internal/cli/session_tools_task_pivot_test.go:120:	oldDir := home.QueenSessionDir("default", "session-1")
+11a1315b0:go_hive/go-hive/internal/cli/session_tools_task_pivot_test.go:141:			record.QueenDir = home.QueenSessionDir("default", id)
+11a1315b0:go_hive/go-hive/internal/cli/session_tools_task_pivot_test.go:194:	if _, statErr := os.Stat(filepath.Join(home.QueenSessionDir("default", session.SupersededBy), "tasks.json")); statErr != nil {
+11a1315b0:go_hive/go-hive/internal/server/routes_session_report_test.go:53:	sessionDir := home.QueenSessionDir("default", sessID)
+11a1315b0:go_hive/go-hive/internal/server/routes_session_report_test.go:186:	os.MkdirAll(home.QueenSessionDir("default", sessID), 0o755)
+11a1315b0:go_hive/go-hive/internal/server/routesexecution/routes_execution_test.go:139:	return home.QueenSessionDir("default", sessionID)
+11a1315b0:go_hive/go-hive/internal/server/routesexecution/routes_execution_test.go:352:	sessionDir := env.Home.QueenSessionDir("default", sessionID)
+11a1315b0:go_hive/go-hive/internal/server/routesexecution/routes_execution_test.go:648:	if err := os.MkdirAll(env.Home.QueenSessionDir("default", sessionID), 0o755); err != nil {
+11a1315b0:go_hive/go-hive/internal/server/routesexecution/routes_execution_test.go:719:	if err := os.MkdirAll(env.Home.QueenSessionDir("default", forkID), 0o755); err != nil {
+11a1315b0:go_hive/go-hive/internal/server/session_fork_handoff_test.go:37:	oldDir := home.QueenSessionDir("default", "old-session")
+11a1315b0:go_hive/go-hive/internal/server/session_fork_handoff_test.go:65:			created.QueenDir = f.home.QueenSessionDir("default", id)
+11a1315b0:go_hive/go-hive/internal/server/session_fork_handoff_test.go:108:	newDir := fixture.home.QueenSessionDir("default", "new-session")
+11a1315b0:go_hive/go-hive/internal/server/session_fork_handoff_test.go:245:	newDir := fixture.home.QueenSessionDir("default", "new-session")
+11a1315b0:go_hive/go-hive/internal/server/storage_startup_test.go:285:		"queen/session/session_20260101_000001_aaaaaaaa/state.json":              "queens/default/sessions/session_20260101_000001_aaaaaaaa/state.json",
+11a1315b0:go_hive/go-hive/internal/server/storage_startup_test.go:286:		"queen/session/session_20260101_000001_aaaaaaaa/conversations/meta.json": "queens/default/sessions/session_20260101_000001_aaaaaaaa/conversations/meta.json",
+11a1315b0:go_hive/go-hive/internal/server/storage_startup_test.go:298:		"queens/default/sessions/session_20260101_000001_aaaaaaaa/state.json",
+
+# chatSessionDir body at 11a1315b0
+# command: git show 11a1315b0:go_hive/go-hive/internal/cli/loader.go | sed -n 935,950p
+
+// chatSessionDir resolves a session's on-disk tree as
+// queens/<queen>/sessions/<session_id>. A session that only exists under the
+// legacy queens/default/sessions/<session_id> tree (written before sessions
+// were queen-scoped) keeps that location, so resuming an old session reads its
+// transcript instead of starting a blank copy under the queen that now owns it.
+//
+// Parity: framework/server/session_manager.py::_find_queen_session_dir
+func chatSessionDir(home hivehome.Home, queenName, sessionID string) string {
+	target := home.QueenSessionDir(queenName, sessionID)
+	if isSessionDir(target) {
+		return target
+	}
+	legacy := home.QueenSessionDir("default", sessionID)
+	if queenName != "default" && isSessionDir(legacy) {
+		return legacy
+	}
+
+# count: 8 production lines (comments included), including the 3-line blanket fallback in chatSessionDir

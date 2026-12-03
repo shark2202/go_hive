@@ -1,9 +1,9 @@
 {
- "wave": 174,
- "at": "2026-12-03 12:21",
- "head": "704cff2e6",
+ "wave": 178,
+ "at": "2026-12-03 14:50",
+ "head": "ea2c3172d",
  "ci": 0,
  "qc": -1,
  "publish": 0,
- "note": "full make ci RC=0 after .hive_go untrack; main @11a1315b0; 7113 tests; C12 242/21/10, compat 14/14, consistency 322/34, coverage 141/11"
+ "note": "full make ci RC=0 after latest-only v2/fallback cleanup; C12 241/21/11 residual 32; 7113 tests; compat 14/14; consistency 322/34; coverage 141/11"
 }

@@ -1,0 +1,3 @@
+$ make module-inventory-check   # in go_hive/go-hive
+module-inventory: total=273 registered=273 unregistered=0 ported=241 partial=21 out_of_scope=11 unported=0 residual=32 (call_chain=0,surface_reexport=7,dead=7,graph_era=15,reference_no_op=3,true_gap=0)
+verdict=PASS

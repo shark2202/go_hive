@@ -2,7 +2,8 @@ package cli
 
 // Session layout: a chat session's transcript tree and its memory scope must
 // resolve from the same queen identifier, so queens never read each other's
-// history and a pre-w5 session under queens/default stays readable.
+// history. Sessions are queen-scoped only; the legacy shared queens/default
+// tree is not a fallback.
 
 import (
 	"bytes"
@@ -114,22 +115,24 @@ func TestCreateChatSessionUsesQueenSessionsLayout(t *testing.T) {
 	}
 }
 
-// Parity: framework/server/tests/test_session_dir_resolution.py::test_first_match_lookup_still_prefers_the_dm_tree
-func TestCreateChatSessionResumesLegacyDefaultSession(t *testing.T) {
+// Parity-exempt: current-latest Go removes the blanket default-queen session
+// fallback, so a queen-scoped create must not adopt a transcript found only
+// under the legacy shared queens/default tree.
+func TestCreateChatSessionIgnoresLegacyDefaultSession(t *testing.T) {
 	home := writeSessionLayoutHome(t)
 	legacyDir := home.QueenSessionDir("default", layoutSession)
 	seedSessionTranscript(t, legacyDir, "legacy transcript marker")
 
 	record := createLayoutSession(t, home, layoutSession, layoutQueen)
 
-	if !transcriptContains(t, record, "legacy transcript marker") {
-		t.Fatal("legacy default transcript was not restored")
+	if transcriptContains(t, record, "legacy transcript marker") {
+		t.Fatal("queen-scoped session adopted the legacy default transcript")
 	}
-	if _, err := os.Stat(filepath.Join(legacyDir, "events.jsonl")); err != nil {
-		t.Fatalf("legacy session tree not reused: %v", err)
+	if _, err := os.Stat(filepath.Join(legacyDir, "events.jsonl")); !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("legacy default tree was written: %v", err)
 	}
-	if _, err := os.Stat(home.QueenSessionDir(layoutQueen, layoutSession)); !errors.Is(err, os.ErrNotExist) {
-		t.Fatalf("queen tree created instead of reusing the legacy tree: %v", err)
+	if _, err := os.Stat(filepath.Join(home.QueenSessionDir(layoutQueen, layoutSession), "events.jsonl")); err != nil {
+		t.Fatalf("queen transcript tree missing: %v", err)
 	}
 }
 

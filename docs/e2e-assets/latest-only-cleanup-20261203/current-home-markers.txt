@@ -1,0 +1,10 @@
+# read-only marker check of the operator homes (no writes)
+
+home: /Users/mac/.hive
+  present: .migrated-v2
+  absent:  .migrated-v3
+  present: colonies/.migrations/colony_sessions_v1
+home: /Users/mac/.hive-go
+  present: .migrated-v2
+  absent:  .migrated-v3
+  present: colonies/.migrations/colony_sessions_v1

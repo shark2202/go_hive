@@ -1,0 +1,76 @@
+{
+  "schema": "hive-latest-only-cleanup/1",
+  "date": "2026-12-03",
+  "baseline": "11a1315b01553cbbea4bd564d2e32201cb054ba2",
+  "worktree": "/Users/mac/hive/.wt/lane-latest-only",
+  "scope": {
+    "current_latest_only": true,
+    "old_version_compatibility": "not required"
+  },
+  "removed": {
+    "v2_migration_file": "go_hive/go-hive/internal/storage/migrate_v2.go",
+    "v2_migration_lines": 190,
+    "startup_step": "storageMigrationSteps.migrateV2",
+    "default_queen_fallback": "go_hive/go-hive/internal/cli/loader.go::chatSessionDir"
+  },
+  "kept": [
+    "migrate_v3",
+    "migrate_colony_sessions",
+    "tracker backfill"
+  ],
+  "call_sites": {
+    "v2_production_go_before": 16,
+    "v2_production_go_after": 0,
+    "v2_all_go_scripts_before": 47,
+    "v2_all_go_scripts_after": 9,
+    "default_queen_production_lines_before": 8,
+    "default_queen_production_lines_after": 7
+  },
+  "fixtures": {
+    "v2": {
+      "files_before": 54,
+      "files_after": 57,
+      "markers_after": [
+        ".migrated-v2",
+        ".migrated-v3",
+        "colonies/.migrations/colony_sessions_v1"
+      ]
+    },
+    "v2-rich": {
+      "files_before": 92,
+      "files_after": 95,
+      "markers_after": [
+        ".migrated-v2",
+        ".migrated-v3",
+        "colonies/.migrations/colony_sessions_v1"
+      ]
+    },
+    "v1": {
+      "files_before": 13,
+      "files_after": 13,
+      "markers_after": []
+    }
+  },
+  "tests": {
+    "targeted": "PASS (6 storage-startup, 5 chat-session layout/resume)",
+    "packages": [
+      "internal/storage",
+      "internal/cli",
+      "internal/server",
+      "internal/quality",
+      "e2e/cmd/storagecompat"
+    ],
+    "module_inventory": "PASS 273 = 241 ported / 21 partial / 11 out_of_scope / 0 unported",
+    "consistency_matrix": "PASS",
+    "ci": "not run"
+  },
+  "residual": [
+    "C12 colony_tools.go comment-only anchor retained (ledger reclassification would be ambiguous)",
+    "guarded meta-verified resume lookups under queens/default remain in loader_session_resume.go and adapters_channels.go",
+    "historical generated docs/function-parity-matrix.json still lists deleted migrate_v2.go functions; not regenerated",
+    "Python reference harness storage_compat_probes.py still calls framework.storage.migrate_v2",
+    "gosec baseline keys moved/decremented by inspection; gosec binary unavailable, rerun where installed",
+    "make ci not run; Windows/Linux and frontend not exercised"
+  ],
+  "implementation_commit": "974a38894def489972694a0b2766be47e8c2d940"
+}

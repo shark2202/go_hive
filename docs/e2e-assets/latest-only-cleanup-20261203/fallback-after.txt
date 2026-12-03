@@ -1,0 +1,26 @@
+# default-queen fallback: after cleanup
+# command: rg -n 'queens/default|QueenSessionDir\("default"' go_hive/go-hive/internal --glob '!**/*_test.go'
+
+go_hive/go-hive/internal/cli/loader_session_resume.go:100:			// out of queens/default.
+go_hive/go-hive/internal/cli/loader_session_resume.go:127:// queens/default tree for sessions whose meta.json records no queen — so a
+go_hive/go-hive/internal/cli/loader_session_resume.go:139:	legacy := home.QueenSessionDir("default", sessionID)
+go_hive/go-hive/internal/cli/loader.go:937:// there is no fallback to the legacy shared queens/default tree.
+go_hive/go-hive/internal/cli/loader_session_queen.go:20:// queens/default tree) while Python bound queens/queen_growth — the strict
+go_hive/go-hive/internal/server/adapters_qmail.go:346:	// queens/default; thread meta records queen_id so those can still be
+go_hive/go-hive/internal/server/adapters_channels.go:311:	legacy := b.home.QueenSessionDir("default", sessionID)
+
+# count: before=8 production lines, after=7 (loader.go fallback removed; remaining are comments and two guarded resume lookups)
+
+# chatSessionDir body at worktree HEAD
+# command: sed -n '935,944p' go_hive/go-hive/internal/cli/loader.go
+
+// chatSessionDir resolves a session's on-disk tree as
+// queens/<queen>/sessions/<session_id>. Sessions are always queen-scoped;
+// there is no fallback to the legacy shared queens/default tree.
+//
+// Parity: framework/server/session_manager.py::_queen_session_dir
+func chatSessionDir(home hivehome.Home, queenName, sessionID string) string {
+	return home.QueenSessionDir(queenName, sessionID)
+}
+
+func isSessionDir(path string) bool {

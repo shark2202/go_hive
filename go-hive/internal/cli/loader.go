@@ -933,22 +933,12 @@ func chatSessionQueenScope(queenName string) string {
 }
 
 // chatSessionDir resolves a session's on-disk tree as
-// queens/<queen>/sessions/<session_id>. A session that only exists under the
-// legacy queens/default/sessions/<session_id> tree (written before sessions
-// were queen-scoped) keeps that location, so resuming an old session reads its
-// transcript instead of starting a blank copy under the queen that now owns it.
+// queens/<queen>/sessions/<session_id>. Sessions are always queen-scoped;
+// there is no fallback to the legacy shared queens/default tree.
 //
-// Parity: framework/server/session_manager.py::_find_queen_session_dir
+// Parity: framework/server/session_manager.py::_queen_session_dir
 func chatSessionDir(home hivehome.Home, queenName, sessionID string) string {
-	target := home.QueenSessionDir(queenName, sessionID)
-	if isSessionDir(target) {
-		return target
-	}
-	legacy := home.QueenSessionDir("default", sessionID)
-	if queenName != "default" && isSessionDir(legacy) {
-		return legacy
-	}
-	return target
+	return home.QueenSessionDir(queenName, sessionID)
 }
 
 func isSessionDir(path string) bool {

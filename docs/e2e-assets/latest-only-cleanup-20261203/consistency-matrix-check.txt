@@ -1,0 +1,5 @@
+$ uv run --no-project python3 go_hive/scripts/gen_consistency_matrix.py --check
+consistency-matrix: OK (25 packages / C12 {'out_of_scope': 11, 'partial': 21, 'ported': 241})
+
+$ uv run --no-project python3 go_hive/scripts/verify_consistency_evidence.py --check
+consistency-evidence: OK — 322 entries ({'ok': 322}), 34 rows, 0 dangling refs

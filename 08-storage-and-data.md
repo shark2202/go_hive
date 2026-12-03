@@ -208,7 +208,7 @@ sessions/session_YYYYMMDD_HHMMSS_{uuid}/
 
 迁移在启动时自动执行，这是「升级不破坏用户数据」的关键。
 
-> **Go 侧现状（2026-11-21 复核）**：`storage.RunMigrationV2/V3/RunMigrationColonySessions` 已移植且与 Python 逐项等价（`.wt/storage-verbatim` 双跑，见 `docs/storage-contract-diff.md`），并已接到 `hive serve` 启动链：`defaultServe` → `internal/server/storage_startup.go::RunStorageStartupMigrations`，顺序同 Python（v2 → v3 → colony_sessions → tracker ensure），任一步失败只告警、不阻断启动。真实二进制实测旧 home 迁移与二次启动幂等见 `docs/storage-compat/serve-startup-go.json`。
+> **Go 侧现状（2026-12-03 复核）**：当前版本只保留 `storage.RunMigrationV3/RunMigrationColonySessions`（`migrate_v2.go` 与启动链的 v2 步骤已按 latest-only 口径移除）；已接到 `hive serve` 启动链：`defaultServe` → `internal/server/storage_startup.go::RunStorageStartupMigrations`，顺序为 v3 → colony_sessions → tracker ensure，任一步失败只告警、不阻断启动。当前 rich fixture（已有 `.migrated-v2`）迁移与二次启动幂等见 `docs/e2e-assets/current-rich-migration-20261203/` 与 `docs/storage-compat/serve-startup-go.json`。
 
 ## 7. 保留与清理
 

@@ -1,0 +1,12 @@
+{
+  "home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/latest-only-fixtures/v2-rich",
+  "needs_colony_sessions": true,
+  "needs_v3": true,
+  "post_needs_colony_sessions": false,
+  "post_needs_v3": false,
+  "tracker_dbs_ensured": [
+    "colonies/.migrations/tracker/tracker.db",
+    "colonies/alpha/tracker/tracker.db",
+    "colonies/beta/tracker/tracker.db"
+  ]
+}
