@@ -1,9 +1,9 @@
 {
- "wave": 169,
- "at": "2026-12-03 07:57",
- "head": "02b4f4739",
+ "wave": 170,
+ "at": "2026-12-03 09:45",
+ "head": "402ca3272",
  "ci": 0,
  "qc": -1,
  "publish": 0,
- "note": "full make ci RC=0 on main @02b4f4739; 7112 tests; compat 14/14; coverage 141/11; consistency 322/34; API write full 147/148 PASS (1 registered skills/reload live gap; colony rename disk divergence registered), 100 mutating calls, 81/131 non-GET routes"
+ "note": "full make ci RC=0 on main @402ca3272; 7112 + A43 rename contract test (7113); compat 14/14; coverage 141/11; consistency 322/34; colony rename Go repoint accepted A43"
 }

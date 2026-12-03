@@ -1767,7 +1767,7 @@
       "events": "30a7ef9f8b59cec03bd5a3d8b3afe9d3c0c5f5556b2f042293cabad46caf3e26",
       "phase": "8b3b20225a9b2818dd02f03f6bcb384b7e4b57c657ad5984756591ada1ac879b",
       "synthetic": "e5295c5906ffb92f4391da2250be3bdd24457d3e3a83109cdffb33a1ac7e2537",
-      "tests": "f61de9473a0bf3ea0a74522371ed76db3aeebe7ddf8503d09e68c340259fa518"
+      "tests": "d893a05264089679c91959b3190f7a14815c51841bc95c665dc8157a90dc04da"
     },
     "note": "No wall-clock timestamp is emitted; reruns are byte-identical for identical inputs.",
     "upstream": [
@@ -2296,7 +2296,7 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7112,
+      "go_tests": 7113,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
@@ -2595,7 +2595,7 @@
       "go_packages": [
         "internal"
       ],
-      "go_tests": 7079,
+      "go_tests": 7080,
       "id": "tests:core/tests",
       "notes": "cross-cutting aggregate; overlaps package rows",
       "owner": "qa",

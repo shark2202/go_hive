@@ -1,0 +1,343 @@
+{
+  "generated_at": "2026-12-03T01:18:27.569202+00:00",
+  "scope": "current-version POST /api/colonies/{colony_id}/rename disk state",
+  "fixture": "disposable HOME; old_colony -> renamed_colony; metadata + queen session + worker meta/state + run + source session",
+  "decision": {
+    "id": "A43",
+    "status": "accepted difference (Go-only consistency repair)",
+    "statement": "Python leaves metadata/session/worker/run/source self-references at the old id; Go rewrites them to the new id. Go is kept because its cold-resume/discovery readers consume agent_path and worker colony_id; Python's old values are an incidental directory-identity artifact with no reader or test contract."
+  },
+  "python": {
+    "side": "python",
+    "status": 200,
+    "body": {
+      "renamed": true,
+      "old_name": "old_colony",
+      "new_name": "renamed_colony"
+    },
+    "before": {
+      "metadata": {
+        "colony_id": "old_colony",
+        "name": "old_colony",
+        "id": "immutable-id",
+        "queen_name": "queen_x",
+        "queen_session_id": "session_queen",
+        "source_session_id": "session_source",
+        "created_at": "2026-01-02T03:04:05+00:00",
+        "updated_at": "2026-01-02T03:04:06+00:00",
+        "worker_profiles": [
+          {
+            "name": "default",
+            "task": "",
+            "skill_name": "",
+            "integrations": {}
+          }
+        ],
+        "custom_field": {
+          "nested": [
+            1,
+            2,
+            3
+          ],
+          "keep": true
+        }
+      },
+      "session": {
+        "agent_path": "<home>/colonies/old_colony",
+        "queen_id": "queen_x",
+        "title": "history"
+      },
+      "worker_meta": {
+        "worker_id": "worker_1",
+        "colony_id": "old_colony",
+        "task": "collect",
+        "profile": "default",
+        "created_at": "2026-01-02T03:05:00+00:00"
+      },
+      "worker_state": {
+        "worker_id": "worker_1",
+        "colony_id": "old_colony",
+        "status": "paused",
+        "resume_count": 2
+      },
+      "run": {
+        "id": "run_1",
+        "colony_id": "old_colony",
+        "status": "running"
+      },
+      "source": {
+        "agent_path": "<home>/colonies/old_colony",
+        "spawned_colony_id": "old_colony",
+        "colony_spawned": true,
+        "queen_id": "queen_x"
+      }
+    },
+    "after": {
+      "metadata": {
+        "colony_id": "old_colony",
+        "name": "old_colony",
+        "id": "immutable-id",
+        "queen_name": "queen_x",
+        "queen_session_id": "session_queen",
+        "source_session_id": "session_source",
+        "created_at": "2026-01-02T03:04:05+00:00",
+        "updated_at": "2026-01-02T03:04:06+00:00",
+        "worker_profiles": [
+          {
+            "name": "default",
+            "task": "",
+            "skill_name": "",
+            "integrations": {}
+          }
+        ],
+        "custom_field": {
+          "nested": [
+            1,
+            2,
+            3
+          ],
+          "keep": true
+        }
+      },
+      "session": {
+        "agent_path": "<home>/colonies/old_colony",
+        "queen_id": "queen_x",
+        "title": "history"
+      },
+      "worker_meta": {
+        "worker_id": "worker_1",
+        "colony_id": "old_colony",
+        "task": "collect",
+        "profile": "default",
+        "created_at": "2026-01-02T03:05:00+00:00"
+      },
+      "worker_state": {
+        "worker_id": "worker_1",
+        "colony_id": "old_colony",
+        "status": "paused",
+        "resume_count": 2
+      },
+      "run": {
+        "id": "run_1",
+        "colony_id": "old_colony",
+        "status": "running"
+      },
+      "source": {
+        "agent_path": "<home>/colonies/old_colony",
+        "spawned_colony_id": "old_colony",
+        "colony_spawned": true,
+        "queen_id": "queen_x"
+      }
+    },
+    "old_exists": false,
+    "new_exists": true,
+    "after_api_list_colony_sessions": [
+      {
+        "session_id": "session_queen",
+        "title": "history",
+        "channel": null,
+        "forked_from": null,
+        "cold": true,
+        "live": false,
+        "has_messages": false,
+        "created_at": 1796260706.3681555,
+        "last_active_at": 1796260706.3681555,
+        "agent_name": null,
+        "agent_path": "<home>/colonies/old_colony",
+        "last_message": null,
+        "message_count": 0,
+        "queen_id": "queen_x"
+      }
+    ]
+  },
+  "go": {
+    "side": "go",
+    "status": 200,
+    "body": {
+      "new_name": "renamed_colony",
+      "old_name": "old_colony",
+      "renamed": true
+    },
+    "before": {
+      "metadata": {
+        "colony_id": "old_colony",
+        "created_at": "2026-01-02T03:04:05+00:00",
+        "custom_field": {
+          "keep": true,
+          "nested": [
+            1,
+            2,
+            3
+          ]
+        },
+        "id": "immutable-id",
+        "name": "old_colony",
+        "queen_name": "queen_x",
+        "queen_session_id": "session_queen",
+        "source_session_id": "session_source",
+        "updated_at": "2026-01-02T03:04:06+00:00",
+        "worker_profiles": [
+          {
+            "integrations": {},
+            "name": "default",
+            "skill_name": "",
+            "task": ""
+          }
+        ]
+      },
+      "run": {
+        "colony_id": "old_colony",
+        "id": "run_1",
+        "status": "running"
+      },
+      "session": {
+        "agent_path": "<home>/colonies/old_colony",
+        "queen_id": "queen_x",
+        "title": "history"
+      },
+      "source": {
+        "agent_path": "<home>/colonies/old_colony",
+        "colony_spawned": true,
+        "queen_id": "queen_x",
+        "spawned_colony_id": "old_colony"
+      },
+      "worker_meta": {
+        "colony_id": "old_colony",
+        "created_at": "2026-01-02T03:05:00+00:00",
+        "profile": "default",
+        "task": "collect",
+        "worker_id": "worker_1"
+      },
+      "worker_state": {
+        "colony_id": "old_colony",
+        "resume_count": 2,
+        "status": "paused",
+        "worker_id": "worker_1"
+      }
+    },
+    "after": {
+      "metadata": {
+        "colony_id": "renamed_colony",
+        "created_at": "2026-01-02T03:04:05+00:00",
+        "custom_field": {
+          "keep": true,
+          "nested": [
+            1,
+            2,
+            3
+          ]
+        },
+        "id": "immutable-id",
+        "name": "renamed_colony",
+        "queen_name": "queen_x",
+        "queen_session_id": "session_queen",
+        "source_session_id": "session_source",
+        "updated_at": "2026-01-02T03:04:06+00:00",
+        "worker_profiles": [
+          {
+            "integrations": {},
+            "name": "default",
+            "skill_name": "",
+            "task": ""
+          }
+        ]
+      },
+      "run": {
+        "colony_id": "renamed_colony",
+        "id": "run_1",
+        "status": "running"
+      },
+      "session": {
+        "agent_path": "<home>/colonies/renamed_colony",
+        "queen_id": "queen_x",
+        "title": "history"
+      },
+      "source": {
+        "agent_path": "<home>/colonies/renamed_colony",
+        "colony_spawned": true,
+        "queen_id": "queen_x",
+        "spawned_colony_id": "renamed_colony"
+      },
+      "worker_meta": {
+        "colony_id": "renamed_colony",
+        "created_at": "2026-01-02T03:05:00+00:00",
+        "profile": "default",
+        "task": "collect",
+        "worker_id": "worker_1"
+      },
+      "worker_state": {
+        "colony_id": "renamed_colony",
+        "resume_count": 2,
+        "status": "paused",
+        "worker_id": "worker_1"
+      }
+    },
+    "old_exists": false,
+    "new_exists": true,
+    "after_api_list_colony_sessions": null
+  },
+  "comparison": {
+    "before_equal": true,
+    "python_after_equals_before": true,
+    "difference_count": 8,
+    "differences": [
+      {
+        "path": "metadata.colony_id",
+        "python": "old_colony",
+        "go": "renamed_colony"
+      },
+      {
+        "path": "metadata.name",
+        "python": "old_colony",
+        "go": "renamed_colony"
+      },
+      {
+        "path": "run.colony_id",
+        "python": "old_colony",
+        "go": "renamed_colony"
+      },
+      {
+        "path": "session.agent_path",
+        "python": "<home>/colonies/old_colony",
+        "go": "<home>/colonies/renamed_colony"
+      },
+      {
+        "path": "source.agent_path",
+        "python": "<home>/colonies/old_colony",
+        "go": "<home>/colonies/renamed_colony"
+      },
+      {
+        "path": "source.spawned_colony_id",
+        "python": "old_colony",
+        "go": "renamed_colony"
+      },
+      {
+        "path": "worker_meta.colony_id",
+        "python": "old_colony",
+        "go": "renamed_colony"
+      },
+      {
+        "path": "worker_state.colony_id",
+        "python": "old_colony",
+        "go": "renamed_colony"
+      }
+    ],
+    "go_after_matches_lossless_expected": true,
+    "python_after_history_view_agent_path": "<home>/colonies/old_colony"
+  },
+  "source_anchors": [
+    "core/framework/server/routes_colonies.py::handle_rename_colony (1300-1404)",
+    "core/framework/host/colony_metadata.py::list_colony_ids (85-95)",
+    "core/framework/agents/discovery.py (218-239)",
+    "core/framework/server/session_manager.py::_summarize_session_dir (2081-2173)",
+    "go_hive/go-hive/internal/server/routescolonies/colony_lifecycle.go (70-151)",
+    "go_hive/go-hive/internal/server/routescolonies/colony_rename_repoint.go (246-298)",
+    "go_hive/go-hive/internal/colony/resume_workers.go (100)",
+    "go_hive/go-hive/internal/session/cold.go (85)",
+    "go_hive/go-hive/internal/server/routescolonies/colony_rename_identity_contract_test.go::TestRenamePersistsNewIdentityAndRepointsReferences"
+  ],
+  "verification": {
+    "python_probe": "uv run --offline python go_hive/docs/e2e-assets/colony-rename-parity-20261203/probe_colony_rename.py",
+    "go_test": "cd go_hive/go-hive && go test ./internal/server/routescolonies -run '^TestRenamePersistsNewIdentityAndRepointsReferences$' -count=1 -v"
+  }
+}

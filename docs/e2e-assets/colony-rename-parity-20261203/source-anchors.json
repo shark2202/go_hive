@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-12-03",
+  "scope": "current-version colony rename disk state",
+  "python": [
+    {
+      "anchor": "core/framework/server/routes_colonies.py::handle_rename_colony",
+      "lines": "1300-1404",
+      "role": "Reference rename handler: renames colonies/<old> and agents/<old>; performs no metadata/session/worker/run writes."
+    },
+    {
+      "anchor": "core/framework/host/colony_metadata.py::load_colony_metadata",
+      "lines": "29-43",
+      "role": "Metadata is loaded by the new directory id; fields are treated as optional provenance."
+    },
+    {
+      "anchor": "core/framework/host/colony_metadata.py::list_colony_ids",
+      "lines": "85-95",
+      "role": "Colony identity is the directory name, not metadata.name/colony_id."
+    },
+    {
+      "anchor": "core/framework/agents/discovery.py",
+      "lines": "218-239",
+      "role": "Display name comes from path.name; metadata reader only uses queen_name/created_at/icon/deleted."
+    },
+    {
+      "anchor": "core/framework/server/session_manager.py::_summarize_session_dir",
+      "lines": "2081-2173",
+      "role": "History entry reads and returns meta.json agent_path (line 2112); after rename it returns the dead old path."
+    },
+    {
+      "anchor": "core/framework/server/routes_sessions.py::handle_list_colony_sessions",
+      "lines": "2333-2365",
+      "role": "HTTP surface for colony session history; exposes the stale agent_path."
+    }
+  ],
+  "go": [
+    {
+      "anchor": "go_hive/go-hive/internal/server/routescolonies/colony_lifecycle.go::handleRenameColony",
+      "lines": "70-151",
+      "role": "Route handler: preflights documents before the move, moves dirs, applies repoints after."
+    },
+    {
+      "anchor": "go_hive/go-hive/internal/server/routescolonies/colony_rename_repoint.go",
+      "lines": "1-27",
+      "role": "Package comment declares the Go-only consistency repair and decision A43."
+    },
+    {
+      "anchor": "go_hive/go-hive/internal/server/routescolonies/colony_rename_repoint.go::colonySessionRepoints",
+      "lines": "88-134",
+      "role": "Repoints colony queen session meta agent_path."
+    },
+    {
+      "anchor": "go_hive/go-hive/internal/server/routescolonies/colony_rename_repoint.go::colonyRunRepoints",
+      "lines": "138-160",
+      "role": "Repoints run record colony_id."
+    },
+    {
+      "anchor": "go_hive/go-hive/internal/server/routescolonies/colony_rename_repoint.go::colonyWorkerRepoints",
+      "lines": "167-199",
+      "role": "Repoints worker meta.json and state.json colony_id."
+    },
+    {
+      "anchor": "go_hive/go-hive/internal/server/routescolonies/colony_rename_repoint.go::sourceSessionRepoints",
+      "lines": "205-247",
+      "role": "Repoints the source DM session agent_path/spawned_colony_id."
+    },
+    {
+      "anchor": "go_hive/go-hive/internal/server/routescolonies/colony_rename_repoint.go::preflightColonyRenameRepoints",
+      "lines": "249-301",
+      "role": "Reads and rewrites metadata.json name/colony_id plus all other documents before moving."
+    },
+    {
+      "anchor": "go_hive/go-hive/internal/server/routescolonies/colony_rename_repoint.go::applyColonyRenameRepoints",
+      "lines": "306-315",
+      "role": "Persists rewritten documents atomically after the move."
+    },
+    {
+      "anchor": "go_hive/go-hive/internal/session/cold.go",
+      "lines": "85",
+      "role": "Cold restore consumes meta.json agent_path; stale path would resolve the wrong tree."
+    },
+    {
+      "anchor": "go_hive/go-hive/internal/colony/resume_workers.go",
+      "lines": "100",
+      "role": "Worker resume rejects a meta.json colony_id that does not match the running colony."
+    },
+    {
+      "anchor": "go_hive/go-hive/internal/server/routes_session_history.go",
+      "lines": "54",
+      "role": "History API surfaces agent_path to clients."
+    },
+    {
+      "anchor": "go_hive/go-hive/internal/server/routes_session_detail.go",
+      "lines": "66-87",
+      "role": "Session detail surfaces agent_path and spawned_colony_id."
+    }
+  ],
+  "tests": [
+    {
+      "anchor": "go_hive/go-hive/internal/server/routescolonies/colony_rename_identity_contract_test.go::TestRenamePersistsNewIdentityAndRepointsReferences",
+      "lines": "33-189",
+      "role": "Focused temp-home regression: exact before/after metadata, session, run, worker and source references; preserves id and unrelated fields."
+    },
+    {
+      "anchor": "go_hive/go-hive/internal/server/routescolonies/routes_colonies_repoint_test.go",
+      "lines": "39-167",
+      "role": "Existing metadata/session/run/source coverage."
+    },
+    {
+      "anchor": "go_hive/go-hive/internal/server/routescolonies/routes_colonies_repoint_workers_test.go",
+      "lines": "16-98",
+      "role": "Existing worker meta/state coverage."
+    }
+  ]
+}

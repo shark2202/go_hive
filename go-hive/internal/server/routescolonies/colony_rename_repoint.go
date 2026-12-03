@@ -20,8 +20,11 @@ package routescolonies
 // and persist them after it. Only the new colony's own session tree plus the
 // one source DM session are walked, never the whole HIVE_HOME.
 //
-// Parity-exempt: upstream handle_rename_colony leaves these pointers stale;
-// this is a Go-only consistency repair for the reported chat-history loss.
+// Parity-exempt: upstream handle_rename_colony only moves the two
+// directories and leaves these pointers stale; this is Go's registered
+// consistency repair (decision A43) so cold resume and discovery keep
+// resolving the renamed colony. Evidence:
+// docs/e2e-assets/colony-rename-parity-20261203/REPORT.md.
 
 import (
 	"errors"
