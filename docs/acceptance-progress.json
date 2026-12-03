@@ -133,7 +133,7 @@
           "label": "UI/frontend",
           "status_raw": "P",
           "status": "P",
-          "next": "空会话仍有 2 次 one-shot 404（page-load + Action Plan mount，间隔 67.5s，非轮询）；worker detail 未复测；390 仅 52px icon rail，非完整移动端；无像素基线"
+          "next": "空会话仍有 2 次 one-shot 404（page-load + Action Plan mount，间隔 67.5s，非轮询）；390 仅 52px icon rail，非完整移动端；无像素基线"
         },
         {
           "id": "F-18",
@@ -323,7 +323,7 @@
           "label": "UI/frontend",
           "status_raw": "P",
           "status": "P",
-          "next": "2 次 one-shot 空列表 404 仍在；worker detail 未复测；非完整移动端；无像素回归基线"
+          "next": "2 次 one-shot 空列表 404 仍在；非完整移动端；无像素回归基线"
         },
         {
           "id": "S-11",
