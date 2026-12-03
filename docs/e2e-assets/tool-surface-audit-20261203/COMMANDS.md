@@ -3,7 +3,7 @@
 All commands were run from the worktree:
 
 ```sh
-cd /Users/mac/hive/.wt/lane-tool-surface-audit
+cd /Users/mac/hive
 ```
 
 Paths below are canonical for this repository. Scratch homes are disposable and
@@ -32,14 +32,14 @@ The interpreter is the repo venv; `PYTHONPATH` forces the worktree `core/` and
 `tools/src/` (the editable install otherwise resolves to the main checkout).
 
 ```sh
-cd /Users/mac/hive/.wt/lane-tool-surface-audit
+cd /Users/mac/hive
 rm -rf /Users/mac/.hermes/profiles/omh-tui/cache/scratch/tool-surface-audit-py
 
 python3 go_hive/docs/e2e-assets/tool-surface-audit-20261203/scripts/audit_capture.py \
   --side python \
   --label "core 1.0.15" \
   --binary /Users/mac/hive/.venv/bin/hive \
-  --pythonpath /Users/mac/hive/.wt/lane-tool-surface-audit/core:/Users/mac/hive/.wt/lane-tool-surface-audit/tools/src \
+  --pythonpath /Users/mac/hive/core:/Users/mac/hive/tools/src \
   --out go_hive/docs/e2e-assets/tool-surface-audit-20261203/raw \
   --scratch /Users/mac/.hermes/profiles/omh-tui/cache/scratch/tool-surface-audit-py
 ```
@@ -60,13 +60,13 @@ then returns text. The gateway records each request's `tools[]` and tool results
 ## 2. Live capture — Go 1.0.27-go.1
 
 ```sh
-cd /Users/mac/hive/.wt/lane-tool-surface-audit
+cd /Users/mac/hive
 rm -rf /Users/mac/.hermes/profiles/omh-tui/cache/scratch/tool-surface-audit-go
 
 python3 go_hive/docs/e2e-assets/tool-surface-audit-20261203/scripts/audit_capture.py \
   --side go \
   --label "go_hive current" \
-  --binary /Users/mac/hive/.wt/lane-tool-surface-audit/go_hive/go-hive/dist/hive \
+  --binary /Users/mac/hive/go_hive/go-hive/dist/hive \
   --out go_hive/docs/e2e-assets/tool-surface-audit-20261203/raw \
   --scratch /Users/mac/.hermes/profiles/omh-tui/cache/scratch/tool-surface-audit-go
 ```
@@ -82,7 +82,7 @@ wrote .../raw/go-session.json: initial 24, loaded 131, searchable 107, disabled 
 ### 3.1 Python lifecycle + reflection Tool objects
 
 ```sh
-cd /Users/mac/hive/.wt/lane-tool-surface-audit
+cd /Users/mac/hive
 PYTHONPATH=$PWD/core:$PWD/tools/src \
   /Users/mac/hive/.venv/bin/python \
   go_hive/docs/e2e-assets/tool-surface-audit-20261203/scripts/py_registry_probe.py \
@@ -93,12 +93,12 @@ PYTHONPATH=$PWD/core:$PWD/tools/src \
 ### 3.2 Go full registry (flat + grouped + lifecycle)
 
 ```sh
-cd /Users/mac/hive/.wt/lane-tool-surface-audit
+cd /Users/mac/hive
 cp go_hive/docs/e2e-assets/tool-surface-audit-20261203/scripts/go_audit_dump_test.go.txt \
    go_hive/go-hive/internal/cli/audit_dump_test.go
 
 cd go_hive/go-hive
-AUDIT_DUMP_PATH=/Users/mac/hive/.wt/lane-tool-surface-audit/go_hive/docs/e2e-assets/tool-surface-audit-20261203/raw/go-registry.json \
+AUDIT_DUMP_PATH=/Users/mac/hive/go_hive/docs/e2e-assets/tool-surface-audit-20261203/raw/go-registry.json \
   go test ./internal/cli -run TestAuditDumpToolCatalogue -count=1 -v
 # registry 211, model 29, eager 24, lazy 96
 
@@ -108,12 +108,12 @@ rm -f internal/cli/audit_dump_test.go
 ### 3.3 Go reflection definitions
 
 ```sh
-cd /Users/mac/hive/.wt/lane-tool-surface-audit
+cd /Users/mac/hive
 cp go_hive/docs/e2e-assets/tool-surface-audit-20261203/scripts/go_reflection_dump_test.go.txt \
    go_hive/go-hive/internal/memory/audit_reflection_dump_test.go
 
 cd go_hive/go-hive
-AUDIT_DUMP_PATH=/Users/mac/hive/.wt/lane-tool-surface-audit/go_hive/docs/e2e-assets/tool-surface-audit-20261203/raw/go-reflection.json \
+AUDIT_DUMP_PATH=/Users/mac/hive/go_hive/docs/e2e-assets/tool-surface-audit-20261203/raw/go-reflection.json \
   go test ./internal/memory -run TestAuditDumpReflectionTools -count=1 -v
 # 4 reflection tools
 
@@ -123,7 +123,7 @@ rm -f internal/memory/audit_reflection_dump_test.go
 ## 4. Build the matrix
 
 ```sh
-cd /Users/mac/hive/.wt/lane-tool-surface-audit
+cd /Users/mac/hive
 python3 go_hive/docs/e2e-assets/tool-surface-audit-20261203/scripts/compare_surfaces.py \
   --raw go_hive/docs/e2e-assets/tool-surface-audit-20261203/raw \
   --out go_hive/docs/e2e-assets/tool-surface-audit-20261203/matrix.json
@@ -144,7 +144,7 @@ Observed summary:
 ## 5. Existing checks (transcripts under `raw/checks/`)
 
 ```sh
-cd /Users/mac/hive/.wt/lane-tool-surface-audit/go_hive/go-hive
+cd /Users/mac/hive/go_hive/go-hive
 
 make tool-contract-check
 make tool-contract-report
@@ -156,7 +156,7 @@ go test ./internal/cli -run 'TestFlatSurface|TestQueenLifecycleRuntimeSchemasMat
 go test ./internal/memory -run TestReflectionToolDefinitionsMatchUpstreamContract -count=1 -v
 go test ./internal/cli ./internal/memory ./internal/server ./internal/tools ./internal/tools/integrations ./internal/agentloop -count=1
 
-cd /Users/mac/hive/.wt/lane-tool-surface-audit
+cd /Users/mac/hive
 PYTHONPATH=$PWD/core:$PWD/tools/src \
   /Users/mac/hive/.venv/bin/python \
   go_hive/docs/e2e-assets/tool-p0-classification/py_standalone_tools_probe.py --check

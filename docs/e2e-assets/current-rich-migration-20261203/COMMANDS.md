@@ -5,7 +5,7 @@ workspace; `E` is this evidence directory. No command writes to `/Users/mac/.hiv
 `/Users/mac/.hive-go`.
 
 ```bash
-cd /Users/mac/hive/.wt/lane-current-rich-migration
+cd /Users/mac/hive
 S=/Users/mac/.hermes/profiles/omh-tui/cache/scratch/current-rich-migration-20261203
 E=go_hive/docs/e2e-assets/current-rich-migration-20261203
 git rev-parse HEAD   # 818b65d1514509e30f7596cf29469862f45fcb0f
@@ -14,7 +14,7 @@ git rev-parse HEAD   # 818b65d1514509e30f7596cf29469862f45fcb0f
 ## 1. Build the current worktree
 
 ```bash
-cd /Users/mac/hive/.wt/lane-current-rich-migration/go_hive/go-hive
+cd /Users/mac/hive/go_hive/go-hive
 CGO_ENABLED=0 GOPROXY=off GOSUMDB=off GOFLAGS=-mod=mod \
   go build -trimpath -o "$S/hive-current" ./cmd/hive
 "$S/hive-current" --version                 # hive 1.0.27-go.1
@@ -109,7 +109,7 @@ Observed: `equal: true`; no credential values in stdout or artifacts.
 ## 6. Targeted Go tests (no full make ci)
 
 ```bash
-cd /Users/mac/hive/.wt/lane-current-rich-migration/go_hive/go-hive
+cd /Users/mac/hive/go_hive/go-hive
 CGO_ENABLED=0 GOPROXY=off GOSUMDB=off GOFLAGS=-mod=mod \
   go test ./internal/storage/... ./internal/tracker/... ./internal/session/... \
           ./internal/tasks/... ./internal/agents/... ./internal/hivehome/... -count=1

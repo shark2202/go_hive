@@ -77,7 +77,7 @@
           "label": "Tools / MCP",
           "status_raw": "P/R",
           "status": "R",
-          "next": "queen tools 28/28 成员匹配但 `csv_sql` 描述不同；colony tools 52/53；同一个 DuckDB 未移植根因，upstream 仅目录展示"
+          "next": "`csv_sql` upstream-disabled/out-of-scope；MCP 长尾仍 partial"
         },
         {
           "id": "F-10",
@@ -200,7 +200,7 @@
           "label": "工具与 MCP",
           "status_raw": "P/R",
           "status": "R",
-          "next": "queen tools 28/28 成员匹配但描述不同；colony tools 52/53；同一 DuckDB 根因"
+          "next": "`csv_sql` upstream-disabled；7 representation-only；MCP 长尾"
         },
         {
           "id": "B-07",
@@ -281,7 +281,7 @@
           "label": "Tool definitions",
           "status_raw": "P",
           "status": "P",
-          "next": "2 条 csv_sql 相关（queen 描述/colony 数量）；desc/schema 长尾"
+          "next": "7 条 representation-only；`csv_sql` upstream-disabled"
         },
         {
           "id": "S-05",

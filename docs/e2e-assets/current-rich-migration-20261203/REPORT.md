@@ -4,9 +4,9 @@
 the current layout, exposes the expected read-only API surface, and loses no logical
 session, queen, colony, worker, task, prompt, memory, config or credential data.
 
-- Worktree: `/Users/mac/hive/.wt/lane-current-rich-migration`
+- Worktree: `/Users/mac/hive`
 - Canonical repo: `/Users/mac/hive`
-- Branch: `lane/current-rich-migration`
+- Branch: `main` (lane `lane/current-rich-migration`, merged at `2771d978d`)
 - Baseline: `818b65d15` (`818b65d1514509e30f7596cf29469862f45fcb0f`)
 - Scope: current latest only. Older Python layouts and old Go binaries were not run;
   old-version compatibility is out of scope. Go/Python log wording and JSON/SQLite

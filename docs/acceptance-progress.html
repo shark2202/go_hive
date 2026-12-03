@@ -35,7 +35,7 @@ footer{color:var(--muted);font-size:11.5px;border-top:1px solid var(--line);padd
 <tr><td><code>F-06</code></td><td>Memory / notes / recall</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>云同步/长尾未验证；176 端点矩阵未覆盖全部 memory 路由</td></tr>
 <tr><td><code>F-07</code></td><td>Playbooks / triggers</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>phase 17 中包含 playbook/trigger 可见性差异</td></tr>
 <tr><td><code>F-08</code></td><td>Skills 扫描/安装/作用域</td><td><span class="chip a">A</span><div class="raw">A</div></td><td>无当前未解释差异</td></tr>
-<tr><td><code>F-09</code></td><td>Tools / MCP</td><td><span class="chip r">R</span><div class="raw">P/R</div></td><td>queen tools 28/28 成员匹配但 `csv_sql` 描述不同；colony tools 52/53；同一个 DuckDB 未移植根因，upstream 仅目录展示</td></tr>
+<tr><td><code>F-09</code></td><td>Tools / MCP</td><td><span class="chip r">R</span><div class="raw">P/R</div></td><td>`csv_sql` upstream-disabled/out-of-scope；MCP 长尾仍 partial</td></tr>
 <tr><td><code>F-10</code></td><td>Channels / Queen Mail</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>子进程边界、configured-only state；mail MCP 面单独登记</td></tr>
 <tr><td><code>F-11</code></td><td>Browser Bridge</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>行为层非逐字残差（R01–R20 已登记）</td></tr>
 <tr><td><code>F-12</code></td><td>Credentials / provider</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>Aden 云端 token/真实第三方 OAuth 未验证</td></tr>
@@ -49,7 +49,7 @@ footer{color:var(--muted);font-size:11.5px;border-top:1px solid var(--line);padd
 <tr><td><code>B-03</code></td><td>Worker 执行</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>工具目录/凭据门控差异；failed seed path 无 loop 计数（0 准确）；force-stop 无 result.json by design；历史缺字段保持 null</td></tr>
 <tr><td><code>B-04</code></td><td>知识与记忆</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>云同步/长尾未验证</td></tr>
 <tr><td><code>B-05</code></td><td>自动化</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>phase 可见性差异；全链 E2E 未全覆盖</td></tr>
-<tr><td><code>B-06</code></td><td>工具与 MCP</td><td><span class="chip r">R</span><div class="raw">P/R</div></td><td>queen tools 28/28 成员匹配但描述不同；colony tools 52/53；同一 DuckDB 根因</td></tr>
+<tr><td><code>B-06</code></td><td>工具与 MCP</td><td><span class="chip r">R</span><div class="raw">P/R</div></td><td>`csv_sql` upstream-disabled；7 representation-only；MCP 长尾</td></tr>
 <tr><td><code>B-07</code></td><td>Channels / Mail</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>子进程边界；真实第三方渠道未验证</td></tr>
 <tr><td><code>B-08</code></td><td>Browser / Desktop</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>行为层 R01–R20 残差；真实页面回归未全跑</td></tr>
 <tr><td><code>B-09</code></td><td>管理与运维</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>config MCP Go-only；日志/指标长尾</td></tr>
@@ -57,7 +57,7 @@ footer{color:var(--muted);font-size:11.5px;border-top:1px solid var(--line);padd
 <tr><td><code>B-11</code></td><td>安装与发布</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>G3 Windows/Actions release 阻塞</td></tr></tbody></table></div></section><section id="surface"><h2>产品面清单矩阵<span class="sub">严格对齐 4/16 · 加权 60.9%</span></h2><div class="counts"><span class="pill a">A 已对齐 4</span><span class="pill p">P 部分 11</span><span class="pill r">R 已登记 1</span><span class="pill u">U 未验证 0</span><span class="pill b">B 阻塞 0</span></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>条目</th><th>状态</th><th>下一步 / 剩余</th></tr></thead><tbody><tr><td><code>S-01</code></td><td>HTTP API</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>HTTP invariant partial；5 Go 扩展 + 1 alias 已登记</td></tr>
 <tr><td><code>S-02</code></td><td>WS/SSE</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>4 个 Go lifecycle 扩展已登记；stop 尾 1 条 Python-only `loop_state_changed`；keepalive `: keepalive` vs `: heartbeat`、相位差异；9 条已声明值异常</td></tr>
 <tr><td><code>S-03</code></td><td>CLI</td><td><span class="chip a">A</span><div class="raw">A</div></td><td>无当前未解释差异</td></tr>
-<tr><td><code>S-04</code></td><td>Tool definitions</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>2 条 csv_sql 相关（queen 描述/colony 数量）；desc/schema 长尾</td></tr>
+<tr><td><code>S-04</code></td><td>Tool definitions</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>7 条 representation-only；`csv_sql` upstream-disabled</td></tr>
 <tr><td><code>S-05</code></td><td>Skills</td><td><span class="chip a">A</span><div class="raw">A</div></td><td>无当前未解释差异</td></tr>
 <tr><td><code>S-06</code></td><td>Prompts</td><td><span class="chip a">A</span><div class="raw">A</div></td><td>无冻结文本差异</td></tr>
 <tr><td><code>S-07</code></td><td>Config</td><td><span class="chip p">P</span><div class="raw">P</div></td><td>4 go_only MCP、1 unread、1 go_partial</td></tr>
