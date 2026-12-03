@@ -4,12 +4,12 @@
 
 **GitHub Actions 已真实运行并通过。** 镜像仓库
 [`shark2202/go_hive`](https://github.com/shark2202/go_hive) 的 `go-hive` workflow
-在提交 `72ae8abdc` 上完成：
+在提交 `9e920929a` 上完成：
 
-- run: <https://github.com/shark2202/go_hive/actions/runs/47078560968>
+- run: <https://github.com/shark2202/go_hive/actions/runs/47105353983>
 - `quality (CGO_ENABLED=0)`：**success**
 - `cross`：**6/6 success**（darwin/linux/windows × amd64/arm64）
-- `make ci-mirror`：`TOTAL 7105 7105 0`；`check_parity: OK — 7105 个测试全部带有 parity 注解或豁免说明`
+- `make ci-mirror`：通过；镜像测试总数 7,105，parity 注解齐全
 - workflow 文件：[`go_hive/.github/workflows/go.yml`](../../../.github/workflows/go.yml)
 - 原始运行记录：[`run.json`](run.json)、[`run-list.txt`](run-list.txt)
 
@@ -20,7 +20,7 @@
    （fmt/vet/staticcheck/deadcode/gosec/deps/test/cross/parity/wiring/arch），
    但明确不跑 `compat-check` / `consistency-matrix-check` / `coverage-registry-check`
    ——这些需要 Python 参考树，镜像不存在，不能伪造通过。
-2. **quality 跑 macOS**：测试套件含 macOS 原生 golden（`ls` 诊断文案、HFS
+2. **quality 跑 macOS（`macos-15-intel`）**：测试套件含 macOS 原生 golden（`ls` 诊断文案、HFS
    时间戳精度）以及按 Darwin 冻结的 gosec 基线；Linux 交叉编译由 `cross` job
    覆盖。`gosec` 通过 `scripts/gosec_darwin.sh` 固定到同一文件集，避免 Linux
    构建标签造成基线误报。
