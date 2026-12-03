@@ -36,11 +36,13 @@ func terminalOpenPTY() (*os.File, *os.File, error) {
 		_ = syscall.Close(masterFD)
 	}
 	var unlock int32
+	// #nosec G103 -- ioctl requires unsafe.Pointer to the kernel ABI struct.
 	if err := terminalLinuxIoctl(masterFD, terminalLinuxTIOCSPTLCK, uintptr(unsafe.Pointer(&unlock))); err != nil {
 		cleanup()
 		return nil, nil, fmt.Errorf("unlockpt: %w", err)
 	}
 	var number uint32
+	// #nosec G103 -- ioctl requires unsafe.Pointer to the kernel ABI struct.
 	if err := terminalLinuxIoctl(masterFD, terminalLinuxTIOCGPTN, uintptr(unsafe.Pointer(&number))); err != nil {
 		cleanup()
 		return nil, nil, fmt.Errorf("ptsname: %w", err)
@@ -57,7 +59,10 @@ func terminalOpenPTY() (*os.File, *os.File, error) {
 // terminalSetWinsize applies the requested rows/cols to the terminal.
 func terminalSetWinsize(fd uintptr, rows, cols int) {
 	var size [4]uint16
+	// #nosec G115 -- terminal dimensions are bounded by the caller; the ioctl ABI is uint16.
 	size[0] = uint16(rows)
+	// #nosec G115 -- terminal dimensions are bounded by the caller; the ioctl ABI is uint16.
 	size[1] = uint16(cols)
+	// #nosec G103 -- ioctl requires unsafe.Pointer to the kernel ABI struct.
 	_, _, _ = syscall.Syscall(syscall.SYS_IOCTL, fd, terminalLinuxTIOCSWINSZ, uintptr(unsafe.Pointer(&size[0])))
 }
