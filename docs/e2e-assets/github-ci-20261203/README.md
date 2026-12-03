@@ -4,9 +4,9 @@
 
 **GitHub Actions 已真实运行并通过。** 镜像仓库
 [`shark2202/go_hive`](https://github.com/shark2202/go_hive) 的 `go-hive` workflow
-在提交 `9e920929a` 上完成：
+在提交 `44722bce0` 上完成：
 
-- run: <https://github.com/shark2202/go_hive/actions/runs/47105353983>
+- run: <https://github.com/shark2202/go_hive/actions/runs/47117035220>
 - `quality (CGO_ENABLED=0)`：**success**
 - `cross`：**6/6 success**（darwin/linux/windows × amd64/arm64）
 - `make ci-mirror`：通过；镜像测试总数 7,105，parity 注解齐全
