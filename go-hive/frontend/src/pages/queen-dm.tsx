@@ -48,7 +48,7 @@ import { useMe, canMakeLLMCalls } from "@/lib/me";
 import { useSessionUsage } from "@/context/SessionUsageContext";
 import { getQueenForAgent, slugToColonyId } from "@/lib/colony-registry";
 import { userStorage } from "@/lib/userStorage";
-import { useI18n } from "@/i18n";
+import { useI18n, intlLocale } from "@/i18n";
 import {
   clearComposerHandoff,
   peekComposerHandoff,
@@ -99,7 +99,7 @@ const clearNoCreditMsgs = (queenId: string): void =>
   userStorage.remove(noCreditMsgsKey(queenId));
 
 export default function QueenDM() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { queenId } = useParams<{ queenId: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -353,16 +353,8 @@ export default function QueenDM() {
   const queenNameRef = useRef(queenName);
   queenNameRef.current = queenName;
 
-  // ----- DEBUG INSTRUMENTATION (remove after first-visit-hang is fixed) -----
+  // ----- DEBUG INSTRUMENTATION (file trace only; no console chatter) -----
   const bootstrapRunRef = useRef(0);
-  const renderCountRef = useRef(0);
-  renderCountRef.current += 1;
-  console.log(
-    `[queen-dm:render #${renderCountRef.current}] queenId=${queenId} sessionId=${sessionId} ` +
-      `loading=${loading} queenReady=${queenReady} queenName="${queenName}" ` +
-      `selectedSessionParam=${selectedSessionParam} newSessionFlag=${newSessionFlag} ` +
-      `llmReady=${llmReady}`,
-  );
   // -------------------------------------------------------------------------
   // Snapshot fields captured from the latest session_snapshot SSE
   // frame so the debug panel can display server-side state.
@@ -919,50 +911,6 @@ export default function QueenDM() {
     [],
   );
 
-  // ----- DEBUG INSTRUMENTATION: track which bootstrap-effect dep flipped --
-  const depsTrackerRef = useRef<{
-    queenId: string | undefined;
-    selectedSessionParam: string | null;
-    newSessionFlag: string | null;
-    llmReady: boolean;
-    restoreMessages: unknown;
-    refresh: unknown;
-    resetViewState: unknown;
-    setSearchParams: unknown;
-    triggerNoCreditPreview: unknown;
-  } | null>(null);
-  {
-    const prev = depsTrackerRef.current;
-    const next = {
-      queenId,
-      selectedSessionParam,
-      newSessionFlag,
-      llmReady,
-      restoreMessages,
-      refresh,
-      resetViewState,
-      setSearchParams,
-      triggerNoCreditPreview,
-    };
-    if (prev) {
-      const changed: string[] = [];
-      if (prev.queenId !== next.queenId) changed.push("queenId");
-      if (prev.selectedSessionParam !== next.selectedSessionParam) changed.push("selectedSessionParam");
-      if (prev.newSessionFlag !== next.newSessionFlag) changed.push("newSessionFlag");
-      if (prev.llmReady !== next.llmReady) changed.push("llmReady");
-      if (prev.restoreMessages !== next.restoreMessages) changed.push("restoreMessages");
-      if (prev.refresh !== next.refresh) changed.push("refresh");
-      if (prev.resetViewState !== next.resetViewState) changed.push("resetViewState");
-      if (prev.setSearchParams !== next.setSearchParams) changed.push("setSearchParams");
-      if (prev.triggerNoCreditPreview !== next.triggerNoCreditPreview) changed.push("triggerNoCreditPreview");
-      if (changed.length) {
-        console.log(`[queen-dm:deps] changed=${changed.join(",")}`);
-      }
-    }
-    depsTrackerRef.current = next;
-  }
-  // -----------------------------------------------------------------------
-
   useEffect(() => {
     const runId = ++bootstrapRunRef.current;
     // Open a fresh trace-log file for this resume flow. Every `log()` call
@@ -975,10 +923,6 @@ export default function QueenDM() {
       llmReady,
     });
     const log = (msg: string, extra?: Record<string, unknown>) => {
-      console.log(
-        `[queen-dm:bootstrap #${runId}] ${msg}`,
-        extra ?? "",
-      );
       traceLoad("bootstrap", msg, extra, loadId);
     };
 
@@ -1343,11 +1287,7 @@ export default function QueenDM() {
   // Remember the session the user is currently viewing so switching queens
   // and coming back lands on it instead of whatever the server picks.
   useEffect(() => {
-    if (!queenId || !sessionId) {
-      console.log("[queen-dm:writeLastSession] SKIP", { queenId, sessionId });
-      return;
-    }
-    console.log("[queen-dm:writeLastSession] WRITE", { queenId, sessionId });
+    if (!queenId || !sessionId) return;
     writeLastSession(queenId, sessionId);
   }, [queenId, sessionId]);
 
@@ -2294,10 +2234,12 @@ export default function QueenDM() {
   );
 
   // ---- Debug state mirroring -----------------------------------------
-  // Poll the queen's task list for the debug panel. Light (one localhost
-  // GET) and only meaningfully consumed when the panel is open.
+  // Poll the queen's task list for the debug panel. One localhost GET every
+  // 3s, but ONLY while the Ctrl+Shift+D panel is mounted — an idle session
+  // with no task list used to emit a handled 404 every 3s forever, filling
+  // the browser console/network with noise the user never asked for.
   useEffect(() => {
-    if (!sessionId) {
+    if (!sessionId || !debug.active) {
       setDebugTasks([]);
       return;
     }
@@ -2318,7 +2260,7 @@ export default function QueenDM() {
       cancelled = true;
       clearInterval(iv);
     };
-  }, [sessionId]);
+  }, [sessionId, debug.active]);
 
   // Sync queen state into window.__hive_debug_state so the DebugPanel
   // overlay can display all UI-affecting state in real time.  Replay
@@ -2756,11 +2698,11 @@ export default function QueenDM() {
           const yest = new Date(now.getTime() - 86400000).toISOString().slice(0, 10);
           if (dk === today) return "Today";
           if (dk === yest) return "Yesterday";
-          return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+          return d.toLocaleDateString(intlLocale(locale), { weekday: "short", month: "short", day: "numeric" });
         })(),
         sessions: sessions.sort((a, b) => a.created_at - b.created_at),
       }));
-  }, [historySessions, sessionId]);
+  }, [historySessions, sessionId, locale]);
 
   // Sessions are PARALLEL conversations — one queen can serve several
   // concurrent chats (different counterparts, long-lived threads) — not a

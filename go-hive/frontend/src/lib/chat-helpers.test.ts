@@ -3,6 +3,8 @@ import {
   extractLastPhase,
   sseEventToChatMessage,
   formatAgentDisplayName,
+  formatDayDividerLabel,
+  formatMessageTime,
   replayEventsToMessages,
 } from "./chat-helpers";
 import type { AgentEvent } from "@/api/types";
@@ -825,6 +827,35 @@ describe("replayEventsToMessages", () => {
     const reasoning = restored.filter((m) => m.type === "reasoning");
     expect(reasoning).toHaveLength(1);
     expect(reasoning[0].content).toBe("Let me plan. Done.");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Locale-aware date formatting
+// ---------------------------------------------------------------------------
+
+describe("date formatting follows the active app locale", () => {
+  // Old enough to never be "today", so both helpers take the date+time branch.
+  const createdAt = Date.UTC(2020, 0, 15, 15, 30);
+
+  it("formats message times in English for en-US", () => {
+    const out = formatMessageTime(createdAt, "en-US");
+    expect(out).toContain("Jan");
+    expect(out).not.toContain("月");
+  });
+
+  it("formats message times in Chinese for zh-CN", () => {
+    expect(formatMessageTime(createdAt, "zh-CN")).toContain("月");
+  });
+
+  it("formats day dividers in English for en-US", () => {
+    const out = formatDayDividerLabel(createdAt, "en-US");
+    expect(out).toContain("January");
+    expect(out).not.toContain("月");
+  });
+
+  it("formats day dividers in Chinese for zh-CN", () => {
+    expect(formatDayDividerLabel(createdAt, "zh-CN")).toContain("月");
   });
 });
 

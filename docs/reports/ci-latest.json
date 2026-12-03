@@ -1,9 +1,9 @@
 {
- "wave": 172,
- "at": "2026-12-03 10:26",
- "head": "b093b6638",
+ "wave": 173,
+ "at": "2026-12-03 11:53",
+ "head": "a5f0ba94d",
  "ci": 0,
  "qc": -1,
  "publish": 0,
- "note": "full make ci RC=0 on main @b093b6638; 7113 tests; compat 14/14; coverage 141/11; consistency 322/34; rich current migration 76/76 API / semantic 0; live tool surface 53/53 desc normalized, 0 true gaps"
+ "note": "full make ci RC=0 on main @be2e515de; 7113 tests; UI residual 244c1543a: 0 console error/warning, 92→1 task request idle, 45→1 handled 404, EN dates, 390 52px rail; residual 2 one-shot 404"
 }

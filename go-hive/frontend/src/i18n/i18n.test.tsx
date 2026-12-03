@@ -4,6 +4,7 @@ import {
   I18nProvider,
   LOCALE_STORAGE_KEY,
   detectLocale,
+  intlLocale,
   translate,
   useI18n,
 } from "./index";
@@ -181,5 +182,12 @@ describe("LocaleSwitcher", () => {
     fireEvent.click(enButton);
     expect(screen.getByTestId("text").textContent).toBe("New Chat");
     expect(localStorage.getItem(LOCALE_STORAGE_KEY)).toBe("en");
+  });
+});
+
+describe("intlLocale", () => {
+  it("maps the app locale to an explicit Intl tag", () => {
+    expect(intlLocale("en")).toBe("en-US");
+    expect(intlLocale("zh-CN")).toBe("zh-CN");
   });
 });

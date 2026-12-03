@@ -1,0 +1,11 @@
+{
+  "id": "30776fac-760b-469c-99f7-53a2e04f8df2",
+  "ok": true,
+  "result": {
+    "result": "{\"viewport\":[1440,900],\"lang\":\"en\",\"sidebarWidth\":240,\"mainWidth\":1200,\"hasChineseDate\":false,\"dates\":[\"Dec 3, 1:03 AM\",\"DECEMBER 3, 1:03 AM\"]}",
+    "origin": "http://127.0.0.1:18951/#/queen/queen_growth?session=session_20261203_010300_40117fa9"
+  },
+  "_meta": {
+    "runtimeId": "f6ab1b05-4581-4a57-84ca-ad0d7353c854"
+  }
+}

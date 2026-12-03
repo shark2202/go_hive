@@ -27,6 +27,10 @@ export interface DebugState {
   /** Current replay state snapshot (updated after each event). */
   replay: DebugReplaySnapshot | null;
   setReplay: (r: DebugReplaySnapshot | null) => void;
+  /** True while a DebugPanel is mounted. Consumers gated on it (e.g. the
+   *  queen-DM task-list poll) can avoid doing work while the panel is
+   *  closed. */
+  active: boolean;
   /** Panel visibility gate — the DebugPanel flips this on mount/unmount. */
   setActive: (active: boolean) => void;
 }
@@ -36,6 +40,7 @@ const DebugStateContext = createContext<DebugState>({
   pushEvent: () => {},
   replay: null,
   setReplay: () => {},
+  active: false,
   setActive: () => {},
 });
 
@@ -44,6 +49,7 @@ export function DebugStateProvider({ children }: { children: ReactNode }) {
   const eventsRef = useRef<AgentEvent[]>([]);
   const [replay, setReplayState] = useState<DebugReplaySnapshot | null>(null);
   const replayRef = useRef<DebugReplaySnapshot | null>(null);
+  const [active, setActiveState] = useState(false);
   // Context re-renders only while the debug panel is OPEN. Every SSE
   // event used to setState here unconditionally — an app-wide context
   // update per delta, re-rendering every consumer even with the panel
@@ -62,17 +68,18 @@ export function DebugStateProvider({ children }: { children: ReactNode }) {
     if (activeRef.current) setReplayState(r);
   }, []);
 
-  const setActive = useCallback((active: boolean) => {
-    activeRef.current = active;
-    if (active) {
+  const setActive = useCallback((next: boolean) => {
+    activeRef.current = next;
+    setActiveState(next);
+    if (next) {
       setEvents(eventsRef.current);
       setReplayState(replayRef.current);
     }
   }, []);
 
   const value = useMemo(
-    () => ({ events, pushEvent, replay, setReplay, setActive }),
-    [events, replay, pushEvent, setReplay, setActive],
+    () => ({ events, pushEvent, replay, setReplay, active, setActive }),
+    [events, pushEvent, replay, setReplay, active, setActive],
   );
 
   return (

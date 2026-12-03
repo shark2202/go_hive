@@ -154,6 +154,25 @@ export default function Sidebar() {
   const { t } = useI18n();
   const { colonies, queens, queenProfiles, sidebarCollapsed, setSidebarCollapsed, refresh, loading } = useColony();
   const { me } = useMe();
+
+  // Desktop-first layout: below 768px the expanded 240px sidebar leaves too
+  // little room for the chat, so render the existing 52px icon rail instead.
+  // This is viewport-only (it never overwrites the user's persisted collapse
+  // preference) and restores the full sidebar when the window widens again.
+  const NARROW_QUERY = "(max-width: 767px)";
+  const [narrow, setNarrow] = useState(() =>
+    typeof window !== "undefined" && typeof window.matchMedia === "function"
+      ? window.matchMedia(NARROW_QUERY).matches
+      : false,
+  );
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia(NARROW_QUERY);
+    const sync = () => setNarrow(mq.matches);
+    sync();
+    mq.addEventListener?.("change", sync);
+    return () => mq.removeEventListener?.("change", sync);
+  }, []);
   // Decommissioned queens vanish from the sidebar entirely; users
   // re-hire them from the org chart, not from here.
   const visibleQueenProfiles = useMemo(
@@ -298,7 +317,7 @@ export default function Sidebar() {
     document.body.style.userSelect = "none";
   }, [width]);
 
-  if (sidebarCollapsed) {
+  if (sidebarCollapsed || narrow) {
     return (
       <aside className="w-[52px] flex-shrink-0 flex flex-col bg-sidebar-bg border-r border-sidebar-border h-full">
         {/* Header — logo + expand toggle on the border line */}
@@ -310,13 +329,15 @@ export default function Sidebar() {
           >
             <HiveLogo size={21} className="text-primary" />
           </button>
-          <button
-            onClick={() => setSidebarCollapsed(false)}
-            title={t("Expand sidebar")}
-            className="absolute -right-2.5 top-1/2 -translate-y-1/2 z-40 w-5 h-5 rounded-full bg-background border border-border shadow-sm flex items-center justify-center text-sidebar-muted hover:text-foreground hover:bg-sidebar-item-hover transition-colors"
-          >
-            <ChevronRight className="w-3 h-3" />
-          </button>
+          {!narrow && (
+            <button
+              onClick={() => setSidebarCollapsed(false)}
+              title={t("Expand sidebar")}
+              className="absolute -right-2.5 top-1/2 -translate-y-1/2 z-40 w-5 h-5 rounded-full bg-background border border-border shadow-sm flex items-center justify-center text-sidebar-muted hover:text-foreground hover:bg-sidebar-item-hover transition-colors"
+            >
+              <ChevronRight className="w-3 h-3" />
+            </button>
+          )}
         </div>
 
         {/* Nav icons */}

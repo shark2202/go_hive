@@ -162,6 +162,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.clearAllMocks();
+  vi.unstubAllGlobals();
 });
 
 describe("sidebar — a freshly created colony is navigable", () => {
@@ -197,5 +198,26 @@ describe("sidebar — a freshly created colony is navigable", () => {
     // filtered. If the filter regresses, every user sees internal agents.
     expect(screen.queryByRole("link", { name: "Framework Agent" })).toBeNull();
     expect(screen.queryByText("Framework Agent")).toBeNull();
+  });
+
+  it("collapses to the 52px icon rail on a narrow viewport", async () => {
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn().mockReturnValue({
+        matches: true,
+        media: "(max-width: 767px)",
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      }),
+    );
+
+    const { container } = renderSidebar();
+    await screen.findByRole("link", { name: FRESH_DISPLAY });
+
+    // The expanded labels and the expand control are gone; the icon rail
+    // still renders the colony link so navigation survives.
+    expect(screen.queryByText("New Chat")).toBeNull();
+    expect(screen.queryByTitle("Expand sidebar")).toBeNull();
+    expect(container.querySelector("aside")?.className).toContain("w-[52px]");
   });
 });

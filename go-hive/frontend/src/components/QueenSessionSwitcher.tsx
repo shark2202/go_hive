@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, ChevronDown, ChevronLeft, ChevronRight, GitBranch, Loader2, Pencil } from "lucide-react";
 import type { HistorySession } from "@/api/types";
+import { useI18n, intlLocale } from "@/i18n";
 
 interface QueenSessionSwitcherProps {
   sessions: HistorySession[];
@@ -16,11 +17,11 @@ interface QueenSessionSwitcherProps {
 
 const PAGE_SIZE = 5;
 
-function formatSessionDate(createdAt: number): string {
+function formatSessionDate(createdAt: number, locale: string): string {
   if (!createdAt) return "Unknown date";
   const date = new Date(createdAt * 1000);
   if (Number.isNaN(date.getTime())) return "Unknown date";
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat(locale, {
     month: "short",
     day: "numeric",
     hour: "numeric",
@@ -38,6 +39,7 @@ export default function QueenSessionSwitcher({
   onCreateNew,
   onRename,
 }: QueenSessionSwitcherProps) {
+  const { locale } = useI18n();
   const [open, setOpen] = useState(false);
   const [page, setPage] = useState(0);
   const [renaming, setRenaming] = useState<{ sessionId: string; text: string } | null>(null);
@@ -99,7 +101,7 @@ export default function QueenSessionSwitcher({
         {currentSession?.forked_from && <GitBranch className="w-3 h-3 flex-shrink-0" />}
         <span className="max-w-[220px] truncate" title={currentSession?.title ?? undefined}>
           {currentSession
-            ? currentSession.title || formatSessionDate(currentSession.created_at)
+            ? currentSession.title || formatSessionDate(currentSession.created_at, intlLocale(locale))
             : "Sessions"}
         </span>
         {loading ? <Loader2 className="w-3 h-3 animate-spin" /> : <ChevronDown className={`w-3 h-3 transition-transform ${open ? "rotate-180" : ""}`} />}
@@ -165,7 +167,7 @@ export default function QueenSessionSwitcher({
                       autoFocus
                       value={renaming.text}
                       maxLength={60}
-                      placeholder={formatSessionDate(session.created_at)}
+                      placeholder={formatSessionDate(session.created_at, intlLocale(locale))}
                       onClick={(e) => e.stopPropagation()}
                       onChange={(e) => setRenaming({ sessionId: session.session_id, text: e.target.value })}
                       onKeyDown={(e) => {
@@ -181,7 +183,7 @@ export default function QueenSessionSwitcher({
                   ) : (
                     <>
                       <span className="font-medium truncate" title={session.title ?? undefined}>
-                        {session.title || formatSessionDate(session.created_at)}
+                        {session.title || formatSessionDate(session.created_at, intlLocale(locale))}
                       </span>
                       {session.forked_from && (
                         <GitBranch
@@ -216,7 +218,7 @@ export default function QueenSessionSwitcher({
                 </div>
                 <div className="mt-1 pl-5 text-[11px] text-muted-foreground truncate">
                   {session.title && (
-                    <span className="mr-1.5 tabular-nums">{formatSessionDate(session.created_at)} ·</span>
+                    <span className="mr-1.5 tabular-nums">{formatSessionDate(session.created_at, intlLocale(locale))} ·</span>
                   )}
                   {session.last_message || "No assistant reply yet"}
                 </div>

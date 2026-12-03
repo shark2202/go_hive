@@ -1,0 +1,135 @@
+{
+  "prior_run": {
+    "source": "/Users/mac/hive/.wt/lane-ui-residual/go_hive/docs/e2e-assets/ui-llm-e2e-20261203",
+    "console": {
+      "entries": 234,
+      "levels": {
+        "log": 234
+      },
+      "errors": 0,
+      "warnings": 0,
+      "queen_dm_logs": 218
+    },
+    "network": {
+      "entries": 1154,
+      "status_counts": {
+        "200": 1105,
+        "404": 45,
+        "201": 1,
+        "304": 3
+      },
+      "errors_404": 45,
+      "task_requests": 92,
+      "task_404": 45,
+      "task_404_by_session": {
+        "session_20261203_004957_1327865f": 37,
+        "worker_1": 2,
+        "session_20261203_010300_40117fa9": 6
+      },
+      "task_request_count": 92,
+      "task_request_gaps": {
+        "min_ms": 0,
+        "max_ms": 339199,
+        "under_3100ms": 76
+      }
+    }
+  },
+  "after": {
+    "idle_1440": {
+      "console": {
+        "entries": 2,
+        "levels": {
+          "log": 2
+        },
+        "errors": 0,
+        "warnings": 0,
+        "queen_dm_logs": 0
+      },
+      "network": {
+        "entries": 57,
+        "status_counts": {
+          "200": 56,
+          "404": 1
+        },
+        "errors_404": 1,
+        "task_requests": 1,
+        "task_404": 1,
+        "task_404_by_session": {
+          "session_20261203_010300_40117fa9": 1
+        },
+        "task_request_count": 1,
+        "task_request_gaps": {
+          "min_ms": null,
+          "max_ms": null,
+          "under_3100ms": 0
+        }
+      }
+    },
+    "action_plan_open_1440": {
+      "console": {
+        "entries": 2,
+        "levels": {
+          "log": 2
+        },
+        "errors": 0,
+        "warnings": 0,
+        "queen_dm_logs": 0
+      },
+      "network": {
+        "entries": 87,
+        "status_counts": {
+          "200": 85,
+          "404": 2
+        },
+        "errors_404": 2,
+        "task_requests": 2,
+        "task_404": 2,
+        "task_404_by_session": {
+          "session_20261203_010300_40117fa9": 2
+        },
+        "task_request_count": 2,
+        "task_request_gaps": {
+          "min_ms": 67502,
+          "max_ms": 67502,
+          "under_3100ms": 0
+        }
+      }
+    },
+    "narrow_390": {
+      "console": {
+        "entries": 2,
+        "levels": {
+          "log": 2
+        },
+        "errors": 0,
+        "warnings": 0,
+        "queen_dm_logs": 0
+      },
+      "network": {
+        "entries": 125,
+        "status_counts": {
+          "200": 123,
+          "404": 2
+        },
+        "errors_404": 2,
+        "task_requests": 2,
+        "task_404": 2,
+        "task_404_by_session": {
+          "session_20261203_010300_40117fa9": 2
+        },
+        "task_request_count": 2,
+        "task_request_gaps": {
+          "min_ms": 67502,
+          "max_ms": 67502,
+          "under_3100ms": 0
+        }
+      }
+    }
+  },
+  "delta": {
+    "console_entries": -232,
+    "network_404": -44,
+    "task_requests": -91,
+    "note": "After counts are for one fresh page load plus 10s idle. The remaining task requests are one-shot empty-state probes (page load auto-open check, then Action Plan mount), not a poll: see task_request_gaps_ms >= 60000 for action_plan_open_1440."
+  }
+}

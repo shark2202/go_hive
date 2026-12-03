@@ -1,0 +1,11 @@
+{
+  "id": "77d45690-c765-4705-8401-3d63fe6d5e40",
+  "ok": true,
+  "result": {
+    "result": "{\"viewport\":[390,844],\"lang\":\"en\",\"sidebarWidth\":52,\"mainWidth\":338,\"hasChineseDate\":false,\"dates\":[\"Dec 3, 1:03 AM\",\"DECEMBER 3, 1:03 AM\"],\"bodyTail\":\"\\nAction Plan\\nStart Colony\\nDECEMBER 3, 1:03 AM\\nThought\\nSteve Jobs\\nHead of Growth\\n1:03 AM\\n\\nI'm here. What are we working on?\\n\\nIf it's growth, give me the shape of it: what you're selling, who's buying, and the numbers you're looking at right now. Acquisition, activation, or retention. I'll tell you which one I'd pull on first.\\n\\nNo AI model yet. Connect one and your queens can reply.\\nSet up a model →\"}",
+    "origin": "http://127.0.0.1:18951/#/queen/queen_growth?session=session_20261203_010300_40117fa9"
+  },
+  "_meta": {
+    "runtimeId": "f6ab1b05-4581-4a57-84ca-ad0d7353c854"
+  }
+}

@@ -35,7 +35,7 @@ import {
   Brain,
 } from "lucide-react";
 import { ReportModal } from "@/components/SessionReportAction";
-import { useI18n } from "@/i18n";
+import { useI18n, intlLocale } from "@/i18n";
 import MessageAttachments from "@/components/MessageAttachments";
 import {
   attachmentLabel,
@@ -2176,7 +2176,7 @@ const MessageBubble = memo(
     /** Pre-loaded vote for this message; hydrates FeedbackBtns. */
     initialVote?: Vote | null;
   }) {
-    const { t } = useI18n();
+    const { t, locale } = useI18n();
     const isUser = msg.type === "user";
     const isQueen = msg.role === "queen";
     const color = getColor(msg.agent, msg.role);
@@ -2401,7 +2401,7 @@ const MessageBubble = memo(
                     {t("queued")}
                   </span>
                 )}
-                {msg.createdAt && <span>{formatMessageTime(msg.createdAt)}</span>}
+                {msg.createdAt && <span>{formatMessageTime(msg.createdAt, intlLocale(locale))}</span>}
               </div>
             )}
           </div>
@@ -2524,7 +2524,7 @@ const MessageBubble = memo(
             )}
             {msg.createdAt && (
               <span className="text-[10px] text-muted-foreground">
-                {formatMessageTime(msg.createdAt)}
+                {formatMessageTime(msg.createdAt, intlLocale(locale))}
               </span>
             )}
           </div>
@@ -2578,7 +2578,7 @@ const MessageBubble = memo(
                           user lingers >0.75s. */}
                       {msg.innerTurnTimes?.[i] != null && (
                         <span className="pointer-events-none absolute bottom-full left-0 z-20 mb-1.5 whitespace-nowrap rounded-md bg-foreground px-1.5 py-0.5 text-[10px] font-medium text-background opacity-0 shadow-sm transition-opacity duration-100 group-hover/tlnode:opacity-100 group-hover/tlnode:delay-[750ms]">
-                          {formatMessageTime(msg.innerTurnTimes[i])}
+                          {formatMessageTime(msg.innerTurnTimes[i], intlLocale(locale))}
                         </span>
                       )}
                       <svg
@@ -2697,7 +2697,7 @@ export default function ChatPanel({
   sseState = "live",
   lastEventAt,
 }: ChatPanelProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   // Unique per chat: agentPath already distinguishes colonies, while every
   // queen DM shares the constant activeThread "queen-dm" so the queen id
   // disambiguates those. Drives the per-thread draft store below.
@@ -4302,7 +4302,7 @@ export default function ChatPanel({
               >
                 <div className="flex-1 h-px bg-border/60" />
                 <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">
-                  {formatDayDividerLabel(item.createdAt)}
+                  {formatDayDividerLabel(item.createdAt, intlLocale(locale))}
                 </span>
                 <div className="flex-1 h-px bg-border/60" />
               </div>

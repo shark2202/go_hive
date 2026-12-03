@@ -1,0 +1,411 @@
+{
+  "id": "aeeb3dac-8df1-464d-b450-ae24d2463793",
+  "ok": true,
+  "result": {
+    "entries": [
+      {
+        "url": "http://127.0.0.1:18951/",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/html",
+        "timestamp": 1796268542395
+      },
+      {
+        "url": "http://127.0.0.1:18951/assets/index-B8V9m2Nt.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1796268542395
+      },
+      {
+        "url": "http://127.0.0.1:18951/assets/index-BYO1UOK8.css",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/css",
+        "timestamp": 1796268542395
+      },
+      {
+        "url": "http://127.0.0.1:18951/assets/queen-dm-Bigj9x_r.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/assets/use-pending-queue-C6hhYPaY.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/assets/shield-Bz6-OdN3.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/events/global",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/event-stream",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/credentials/specs",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/discover",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/queen/profiles",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/history",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/config/profile",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/config/llm",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/config/models",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/live",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/event-stream",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/assets/geist-latin-wght-normal-BgDaEnEv.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/colonies/ui_llm_e2e/sessions",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/skills",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/startup-status",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/queen/queen_growth/session/select",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/history",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/events/history?limit=500",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/skill-installs",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/presence",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/tasks",
+        "method": "GET",
+        "status": 404,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/history",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/events",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/event-stream",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/discover",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542496
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542496
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/queen/profiles",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542496
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/history",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542496
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/colonies/ui_llm_e2e/sessions",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268542496
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268544497
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268546496
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268548496
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268550496
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268552497
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268554497
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268556496
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268558395
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268560497
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268562497
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268564396
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268566497
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268568497
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268570497
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268572397
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268572397
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268574497
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268576497
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268578497
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268580497
+      },
+      {
+        "url": "http://127.0.0.1:18951/api/sessions/session_20261203_010300_40117fa9/workers",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1796268582498
+      }
+    ],
+    "truncated": false
+  },
+  "_meta": {
+    "runtimeId": "f6ab1b05-4581-4a57-84ca-ad0d7353c854"
+  }
+}

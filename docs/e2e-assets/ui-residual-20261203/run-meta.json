@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-03",
+  "repository": "/Users/mac/hive",
+  "worktree": "/Users/mac/hive/.wt/lane-ui-residual",
+  "branch": "lane/ui-residual",
+  "baseline_commit": "796cb83de",
+  "implementation_commit": "244c1543a",
+  "binary": {
+    "path": "/Users/mac/hive/.wt/lane-ui-residual/go_hive/go-hive/dist/hive-embed",
+    "version": "hive 1.0.27-go.1",
+    "sha256": "a84507bef91c45f75923ae113d6d5286ee31b1a7e4a38d2080972c84f9aabc36"
+  },
+  "frontend": {
+    "path": "/Users/mac/hive/.wt/lane-ui-residual/go_hive/go-hive/frontend",
+    "build": "npm run build",
+    "tests": "NODE_ENV=test ./node_modules/.bin/vitest run",
+    "test_result": "52 files passed; 334 passed, 7 skipped"
+  },
+  "server": {
+    "command": "HIVE_HOME=<temp>/home hive-embed serve --host 127.0.0.1 --port 18951 --model deepseek-flash-1017",
+    "home": "/Users/mac/.hermes/profiles/omh-tui/cache/scratch/hive-ui-residual-20261203/home",
+    "llm_calls": 0
+  },
+  "session_under_test": "session_20261203_010300_40117fa9 (queen_growth, no task list on disk)",
+  "browser": {
+    "tool": "Orca 1.4.285 built-in browser",
+    "page_id": "ae2474a4-44ce-4052-b7e5-251938f358de",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "locale": "en (localStorage hive.locale=en; navigator language is zh-CN, which is what exposed the date bug)"
+  }
+}

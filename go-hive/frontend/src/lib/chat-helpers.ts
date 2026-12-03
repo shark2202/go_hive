@@ -47,21 +47,25 @@ export function formatAgentDisplayName(raw: string): string {
 /**
  * Format a message timestamp Slack-style: time-of-day for messages from today,
  * date + time for older messages.
+ *
+ * `locale` must be the active app locale (`intlLocale(locale)`), not
+ * `undefined`: Intl falls back to the host machine's locale otherwise, which
+ * prints Chinese dates in an English UI on a zh-locale browser.
  */
-export function formatMessageTime(createdAt: number): string {
+export function formatMessageTime(createdAt: number, locale?: string): string {
   const d = new Date(createdAt);
   const now = new Date();
   const sameDay =
     d.getFullYear() === now.getFullYear() &&
     d.getMonth() === now.getMonth() &&
     d.getDate() === now.getDate();
-  const time = d.toLocaleTimeString(undefined, {
+  const time = d.toLocaleTimeString(locale, {
     hour: "numeric",
     minute: "2-digit",
   });
   if (sameDay) return time;
   const sameYear = d.getFullYear() === now.getFullYear();
-  const date = d.toLocaleDateString(undefined, {
+  const date = d.toLocaleDateString(locale, {
     month: "short",
     day: "numeric",
     ...(sameYear ? {} : { year: "numeric" }),
@@ -72,17 +76,18 @@ export function formatMessageTime(createdAt: number): string {
 /**
  * Format the label shown on a day-separator divider. Always absolute date + time
  * (no "Today" / "Yesterday") so the user can see exactly when activity resumed.
+ * See {@link formatMessageTime} for why `locale` is explicit.
  */
-export function formatDayDividerLabel(createdAt: number): string {
+export function formatDayDividerLabel(createdAt: number, locale?: string): string {
   const d = new Date(createdAt);
   const now = new Date();
   const sameYear = d.getFullYear() === now.getFullYear();
-  const date = d.toLocaleDateString(undefined, {
+  const date = d.toLocaleDateString(locale, {
     month: "long",
     day: "numeric",
     ...(sameYear ? {} : { year: "numeric" }),
   });
-  const time = d.toLocaleTimeString(undefined, {
+  const time = d.toLocaleTimeString(locale, {
     hour: "numeric",
     minute: "2-digit",
   });

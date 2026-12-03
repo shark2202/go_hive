@@ -1,0 +1,459 @@
+tracker_db: ensured 2 colony tracker DB(s) at startup
+2026-12-03 11:27:21 [sentinel] manager starting (0 open escalations)
+Browser bridge: reusing the instance on 127.0.0.1:14830
+2026-12-03 11:27:22 turn context "probe" is installed but off: set turn_context.probe.enabled in configuration.json
+2026-12-03 11:27:22 streamtoken: disabled (no HIVE_CLOUD_BASE — runtime not in cloud mode)
+
+Hive API server running on http://127.0.0.1:18951
+Dashboard:  http://127.0.0.1:18951
+Health:     http://127.0.0.1:18951/api/health
+Sessions:   0 colony, 0 queen-only
+
+Press Ctrl+C to stop
+Browser bridge: control connected on 127.0.0.1:14831
+2026-12-03 11:27:27 [access] GET /api/health -> 200 (0ms)
+2026-12-03 11:27:32 [access] GET /api/queen/profiles -> 200 (1ms)
+2026-12-03 11:27:32 [access] GET /api/sessions/history -> 200 (11ms)
+2026-12-03 11:27:37 ERROR: runtime-resources verdict init->critical | avail=2367MB renderers=14 chrome_rss=368MB hive_rss=26MB workers=0 | system available 2367MB < 2458 (15% of 16384MB total, critical)
+2026-12-03 11:27:38 [access] GET / -> 200 (18ms)
+2026-12-03 11:27:38 [access] GET /assets/index-BYO1UOK8.css -> 200 (1ms)
+2026-12-03 11:27:39 [access] GET /assets/index-B8V9m2Nt.js -> 200 (3ms)
+2026-12-03 11:27:39 [access] GET /favicon.png -> 200 (1ms)
+2026-12-03 11:27:39 [access] GET /api/prompts -> 200 (0ms)
+2026-12-03 11:27:39 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 11:27:39 [access] GET /api/queen/profiles -> 200 (3ms)
+2026-12-03 11:27:39 [access] GET /api/sessions/history -> 200 (2ms)
+2026-12-03 11:27:39 [access] GET /assets/geist-latin-wght-normal-BgDaEnEv.woff2 -> 200 (0ms)
+2026-12-03 11:27:39 [access] GET /assets/geist-mono-latin-wght-normal-XN7g48iV.woff2 -> 200 (1ms)
+2026-12-03 11:27:39 [access] GET /api/discover -> 200 (5ms)
+2026-12-03 11:27:39 [access] GET /api/config/profile -> 200 (1ms)
+2026-12-03 11:27:39 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:27:39 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:27:39 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:27:39 [access] GET /api/config/models -> 200 (2ms)
+2026-12-03 11:27:39 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:27:39 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:27:39 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:27:39 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:27:39 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:27:39 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:27:39 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:27:39 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:27:39 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:27:39 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:27:39 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:27:39 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:27:39 [access] GET /api/config/llm -> 200 (5ms)
+2026-12-03 11:27:39 [access] GET /api/credentials/specs -> 200 (12ms)
+2026-12-03 11:27:39 [SKILL_NAME_MISMATCH] What failed: Name mismatch in '/Users/mac/.agents/skills/industry-quick-scan-skill/SKILL.md' | Why: Skill name 'industry-quick-scan' doesn't match directory 'industry-quick-scan-skill'. | Fix: Rename the directory to 'industry-quick-scan' or set name to 'industry-quick-scan-skill'.
+2026-12-03 11:27:39 [SKILL_NAME_MISMATCH] What failed: Name mismatch in '/Users/mac/.agents/skills/nuwa-skill/SKILL.md' | Why: Skill name 'huashu-nuwa' doesn't match directory 'nuwa-skill'. | Fix: Rename the directory to 'huashu-nuwa' or set name to 'nuwa-skill'.
+2026-12-03 11:27:39 [access] GET /api/colonies/ui_llm_e2e/sessions -> 200 (14ms)
+2026-12-03 11:27:39 [access] GET /api/skills -> 200 (63ms)
+2026-12-03 11:28:09 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 11:28:11 [access] GET /assets/shield-Bz6-OdN3.js -> 200 (1ms)
+2026-12-03 11:28:11 [access] GET /assets/use-pending-queue-C6hhYPaY.js -> 200 (1ms)
+2026-12-03 11:28:11 [access] GET /assets/queen-dm-Bigj9x_r.js -> 200 (1ms)
+2026-12-03 11:28:11 [access] GET /api/sessions/history -> 200 (1ms)
+2026-12-03 11:28:11 [access] GET /api/startup-status -> 200 (7ms)
+Warning: chat runtime unavailable for session_20261203_010300_40117fa9: no API key configured for model "deepseek-flash-1017" (set BROADTOKEN_API_KEY or configure the LLM in hive settings)
+2026-12-03 11:28:11 [access] POST /api/queen/queen_growth/session/select -> 200 (19ms)
+2026-12-03 11:28:11 [access] POST /api/sessions/session_20261203_010300_40117fa9/presence -> 200 (0ms)
+2026-12-03 11:28:11 [access] GET /api/sessions/session_20261203_010300_40117fa9/tasks -> 404 (1ms)
+2026-12-03 11:28:11 [access] GET /api/sessions/session_20261203_010300_40117fa9/skill-installs -> 200 (1ms)
+2026-12-03 11:28:11 [access] GET /api/sessions/history -> 200 (1ms)
+2026-12-03 11:28:11 [access] GET /api/sessions/session_20261203_010300_40117fa9 -> 200 (0ms)
+2026-12-03 11:28:11 [access] GET /api/sessions/session_20261203_010300_40117fa9/events/history?limit=500 -> 200 (4ms)
+2026-12-03 11:28:11 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (1ms)
+2026-12-03 11:28:11 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 11:28:11 [access] GET /api/queen/profiles -> 200 (1ms)
+2026-12-03 11:28:11 [access] GET /api/sessions/history -> 200 (0ms)
+2026-12-03 11:28:11 [access] GET /api/discover -> 200 (2ms)
+2026-12-03 11:28:11 [access] GET /api/colonies/ui_llm_e2e/sessions -> 200 (1ms)
+2026-12-03 11:28:13 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:15 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:17 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:19 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:21 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:22 WARNING: runtime-resources verdict critical->warn | avail=2484MB renderers=14 chrome_rss=506MB hive_rss=33MB workers=0 | system available 2484MB < 4096 (25% of 16384MB total, warn)
+2026-12-03 11:28:23 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:25 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:27 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:29 [access] GET / -> 304 (0ms)
+2026-12-03 11:28:29 [access] GET /api/events/global -> 200 (49999ms) SLOW
+2026-12-03 11:28:29 [access] GET /api/sessions/session_20261203_010300_40117fa9/events -> 200 (17406ms) SLOW
+2026-12-03 11:28:29 [access] GET /api/sessions/live -> 200 (49992ms) SLOW
+2026-12-03 11:28:29 [access] GET /assets/index-B8V9m2Nt.js -> 304 (0ms)
+2026-12-03 11:28:29 [access] GET /assets/index-BYO1UOK8.css -> 304 (0ms)
+2026-12-03 11:28:29 [access] GET /assets/queen-dm-Bigj9x_r.js -> 304 (0ms)
+2026-12-03 11:28:29 [access] GET /assets/use-pending-queue-C6hhYPaY.js -> 304 (0ms)
+2026-12-03 11:28:29 [access] GET /assets/shield-Bz6-OdN3.js -> 304 (0ms)
+2026-12-03 11:28:29 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:29 [access] GET /api/discover -> 200 (2ms)
+2026-12-03 11:28:29 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 11:28:29 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:29 [access] GET /api/queen/profiles -> 200 (1ms)
+2026-12-03 11:28:29 [access] GET /api/credentials/specs -> 200 (6ms)
+2026-12-03 11:28:29 [access] GET /api/config/models -> 200 (0ms)
+2026-12-03 11:28:29 [access] GET /api/config/profile -> 200 (0ms)
+2026-12-03 11:28:29 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:29 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:29 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:29 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:29 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:29 [access] GET /api/sessions/history -> 200 (3ms)
+2026-12-03 11:28:29 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:29 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:29 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:29 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:29 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:29 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:29 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:29 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:29 [access] GET /api/config/llm -> 200 (6ms)
+2026-12-03 11:28:29 [access] GET /assets/geist-latin-wght-normal-BgDaEnEv.woff2 -> 304 (0ms)
+2026-12-03 11:28:29 [access] GET /assets/geist-mono-latin-wght-normal-XN7g48iV.woff2 -> 304 (0ms)
+2026-12-03 11:28:29 [access] GET /api/startup-status -> 200 (1ms)
+2026-12-03 11:28:29 [access] GET /api/colonies/ui_llm_e2e/sessions -> 200 (6ms)
+2026-12-03 11:28:29 [access] GET /api/sessions/history -> 200 (8ms)
+2026-12-03 11:28:29 [access] POST /api/queen/queen_growth/session/select -> 200 (6ms)
+2026-12-03 11:28:29 [access] GET /api/sessions/session_20261203_010300_40117fa9/events/history?limit=500 -> 200 (1ms)
+2026-12-03 11:28:29 [access] POST /api/sessions/session_20261203_010300_40117fa9/presence -> 200 (0ms)
+2026-12-03 11:28:29 [access] GET /api/sessions/session_20261203_010300_40117fa9/skill-installs -> 200 (0ms)
+2026-12-03 11:28:29 [access] GET /api/sessions/session_20261203_010300_40117fa9/tasks -> 404 (0ms)
+2026-12-03 11:28:29 [access] GET /api/sessions/session_20261203_010300_40117fa9 -> 200 (0ms)
+2026-12-03 11:28:29 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:29 [access] GET /api/sessions/history -> 200 (3ms)
+2026-12-03 11:28:29 [access] GET /api/discover -> 200 (6ms)
+2026-12-03 11:28:29 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 11:28:29 [access] GET /api/queen/profiles -> 200 (3ms)
+2026-12-03 11:28:29 [access] GET /api/sessions/history -> 200 (1ms)
+2026-12-03 11:28:29 [access] GET /api/colonies/ui_llm_e2e/sessions -> 200 (3ms)
+2026-12-03 11:28:29 [SKILL_NAME_MISMATCH] What failed: Name mismatch in '/Users/mac/.agents/skills/industry-quick-scan-skill/SKILL.md' | Why: Skill name 'industry-quick-scan' doesn't match directory 'industry-quick-scan-skill'. | Fix: Rename the directory to 'industry-quick-scan' or set name to 'industry-quick-scan-skill'.
+2026-12-03 11:28:29 [SKILL_NAME_MISMATCH] What failed: Name mismatch in '/Users/mac/.agents/skills/nuwa-skill/SKILL.md' | Why: Skill name 'huashu-nuwa' doesn't match directory 'nuwa-skill'. | Fix: Rename the directory to 'huashu-nuwa' or set name to 'nuwa-skill'.
+2026-12-03 11:28:29 [access] GET /api/skills -> 200 (213ms)
+2026-12-03 11:28:31 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:33 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:35 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:37 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:39 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:41 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:43 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:45 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:47 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 [access] GET /api/config/models -> 200 (11ms)
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 [access] GET /api/config/models -> 200 (9ms)
+2026-12-03 11:28:48 [access] GET /api/config/llm -> 200 (30ms)
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:48 [access] GET /api/config/llm -> 200 (7ms)
+2026-12-03 11:28:49 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:51 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:53 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:54 [access] GET /api/events/global -> 200 (25131ms) SLOW
+2026-12-03 11:28:54 [access] GET /api/sessions/live -> 200 (25121ms) SLOW
+2026-12-03 11:28:54 [access] GET /api/sessions/session_20261203_010300_40117fa9/events -> 200 (25049ms) SLOW
+2026-12-03 11:28:54 [access] GET / -> 304 (0ms)
+2026-12-03 11:28:54 [access] GET /assets/index-BYO1UOK8.css -> 304 (0ms)
+2026-12-03 11:28:54 [access] GET /assets/index-B8V9m2Nt.js -> 304 (0ms)
+2026-12-03 11:28:54 [access] GET /assets/use-pending-queue-C6hhYPaY.js -> 304 (0ms)
+2026-12-03 11:28:54 [access] GET /assets/shield-Bz6-OdN3.js -> 304 (0ms)
+2026-12-03 11:28:54 [access] GET /assets/queen-dm-Bigj9x_r.js -> 304 (0ms)
+2026-12-03 11:28:54 [access] GET /assets/geist-latin-wght-normal-BgDaEnEv.woff2 -> 304 (0ms)
+2026-12-03 11:28:54 [access] GET /assets/geist-mono-latin-wght-normal-XN7g48iV.woff2 -> 304 (0ms)
+2026-12-03 11:28:54 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:54 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 11:28:54 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:54 [access] GET /api/config/profile -> 200 (0ms)
+2026-12-03 11:28:54 [access] GET /api/queen/profiles -> 200 (2ms)
+2026-12-03 11:28:54 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:54 [access] GET /api/config/models -> 200 (0ms)
+2026-12-03 11:28:54 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:54 [access] GET /api/discover -> 200 (4ms)
+2026-12-03 11:28:54 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:54 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:54 [access] GET /api/sessions/history -> 200 (5ms)
+2026-12-03 11:28:54 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:54 [access] GET /api/credentials/specs -> 200 (8ms)
+2026-12-03 11:28:54 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:54 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:54 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:54 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:54 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:54 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:54 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:54 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:28:54 [access] GET /api/config/llm -> 200 (8ms)
+2026-12-03 11:28:54 [access] GET /api/startup-status -> 200 (0ms)
+2026-12-03 11:28:54 [access] POST /api/queen/queen_growth/session/select -> 200 (1ms)
+2026-12-03 11:28:54 [access] GET /api/sessions/history -> 200 (1ms)
+2026-12-03 11:28:54 [access] GET /api/colonies/ui_llm_e2e/sessions -> 200 (0ms)
+2026-12-03 11:28:54 [access] GET /api/sessions/session_20261203_010300_40117fa9/events/history?limit=500 -> 200 (1ms)
+2026-12-03 11:28:54 [access] GET /api/sessions/session_20261203_010300_40117fa9/skill-installs -> 200 (0ms)
+2026-12-03 11:28:54 [access] POST /api/sessions/session_20261203_010300_40117fa9/presence -> 200 (0ms)
+2026-12-03 11:28:54 [access] GET /api/sessions/session_20261203_010300_40117fa9/tasks -> 404 (0ms)
+2026-12-03 11:28:54 [access] GET /api/sessions/session_20261203_010300_40117fa9 -> 200 (0ms)
+2026-12-03 11:28:54 [access] GET /api/sessions/history -> 200 (1ms)
+2026-12-03 11:28:54 [SKILL_NAME_MISMATCH] What failed: Name mismatch in '/Users/mac/.agents/skills/industry-quick-scan-skill/SKILL.md' | Why: Skill name 'industry-quick-scan' doesn't match directory 'industry-quick-scan-skill'. | Fix: Rename the directory to 'industry-quick-scan' or set name to 'industry-quick-scan-skill'.
+2026-12-03 11:28:54 [SKILL_NAME_MISMATCH] What failed: Name mismatch in '/Users/mac/.agents/skills/nuwa-skill/SKILL.md' | Why: Skill name 'huashu-nuwa' doesn't match directory 'nuwa-skill'. | Fix: Rename the directory to 'huashu-nuwa' or set name to 'nuwa-skill'.
+2026-12-03 11:28:54 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:54 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 11:28:54 [access] GET /api/queen/profiles -> 200 (1ms)
+2026-12-03 11:28:54 [access] GET /api/discover -> 200 (1ms)
+2026-12-03 11:28:54 [access] GET /api/sessions/history -> 200 (0ms)
+2026-12-03 11:28:54 [access] GET /api/skills -> 200 (23ms)
+2026-12-03 11:28:54 [access] GET /api/colonies/ui_llm_e2e/sessions -> 200 (0ms)
+2026-12-03 11:28:56 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:28:58 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:00 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:02 [access] GET / -> 304 (0ms)
+2026-12-03 11:29:02 [access] GET /api/events/global -> 200 (7456ms) SLOW
+2026-12-03 11:29:02 [access] GET /api/sessions/live -> 200 (7450ms) SLOW
+2026-12-03 11:29:02 [access] GET /api/sessions/session_20261203_010300_40117fa9/events -> 200 (7424ms) SLOW
+2026-12-03 11:29:02 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:02 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 11:29:02 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:02 [access] GET /api/sessions/history -> 200 (1ms)
+2026-12-03 11:29:02 [access] GET /api/queen/profiles -> 200 (1ms)
+2026-12-03 11:29:02 [access] GET /api/config/profile -> 200 (0ms)
+2026-12-03 11:29:02 [access] GET /api/discover -> 200 (2ms)
+2026-12-03 11:29:02 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:02 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:02 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:02 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:02 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:02 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:02 [access] GET /api/config/models -> 200 (0ms)
+2026-12-03 11:29:02 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:02 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:02 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:02 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:02 [access] GET /api/credentials/specs -> 200 (5ms)
+2026-12-03 11:29:02 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:02 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:02 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:02 [access] GET /api/config/llm -> 200 (2ms)
+2026-12-03 11:29:02 [access] GET /api/colonies/ui_llm_e2e/sessions -> 200 (1ms)
+2026-12-03 11:29:02 [access] GET /api/startup-status -> 200 (0ms)
+2026-12-03 11:29:02 [access] POST /api/queen/queen_growth/session/select -> 200 (1ms)
+2026-12-03 11:29:02 [access] GET /api/sessions/history -> 200 (1ms)
+2026-12-03 11:29:02 [access] GET /api/sessions/session_20261203_010300_40117fa9/events/history?limit=500 -> 200 (1ms)
+2026-12-03 11:29:02 [access] GET /api/sessions/session_20261203_010300_40117fa9/skill-installs -> 200 (0ms)
+2026-12-03 11:29:02 [access] POST /api/sessions/session_20261203_010300_40117fa9/presence -> 200 (0ms)
+2026-12-03 11:29:02 [access] GET /api/sessions/session_20261203_010300_40117fa9/tasks -> 404 (0ms)
+2026-12-03 11:29:02 [access] GET /api/sessions/session_20261203_010300_40117fa9 -> 200 (0ms)
+2026-12-03 11:29:02 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:02 [access] GET /api/sessions/history -> 200 (2ms)
+2026-12-03 11:29:02 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 11:29:02 [access] GET /api/queen/profiles -> 200 (1ms)
+2026-12-03 11:29:02 [access] GET /api/sessions/history -> 200 (1ms)
+2026-12-03 11:29:02 [access] GET /api/discover -> 200 (4ms)
+2026-12-03 11:29:02 [access] GET /api/colonies/ui_llm_e2e/sessions -> 200 (0ms)
+2026-12-03 11:29:02 [SKILL_NAME_MISMATCH] What failed: Name mismatch in '/Users/mac/.agents/skills/industry-quick-scan-skill/SKILL.md' | Why: Skill name 'industry-quick-scan' doesn't match directory 'industry-quick-scan-skill'. | Fix: Rename the directory to 'industry-quick-scan' or set name to 'industry-quick-scan-skill'.
+2026-12-03 11:29:02 [SKILL_NAME_MISMATCH] What failed: Name mismatch in '/Users/mac/.agents/skills/nuwa-skill/SKILL.md' | Why: Skill name 'huashu-nuwa' doesn't match directory 'nuwa-skill'. | Fix: Rename the directory to 'huashu-nuwa' or set name to 'nuwa-skill'.
+2026-12-03 11:29:02 [access] GET /api/skills -> 200 (31ms)
+2026-12-03 11:29:04 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:06 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:07 ERROR: runtime-resources verdict warn->critical | avail=2085MB renderers=14 chrome_rss=427MB hive_rss=24MB workers=0 | system available 2085MB < 2458 (15% of 16384MB total, critical)
+2026-12-03 11:29:08 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:10 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:12 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:14 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:16 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:18 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:20 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:22 WARNING: runtime-resources verdict critical->warn | avail=2682MB renderers=14 chrome_rss=387MB hive_rss=35MB workers=0 | system available 2682MB < 4096 (25% of 16384MB total, warn)
+2026-12-03 11:29:22 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:24 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:26 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:28 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:30 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:32 [access] GET /api/sessions -> 200 (1ms)
+2026-12-03 11:29:32 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:34 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:36 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:37 ERROR: runtime-resources verdict warn->critical | avail=2376MB renderers=14 chrome_rss=322MB hive_rss=21MB workers=0 | system available 2376MB < 2458 (15% of 16384MB total, critical)
+2026-12-03 11:29:38 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:40 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:42 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (2ms)
+2026-12-03 11:29:44 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:46 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (1ms)
+2026-12-03 11:29:48 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:50 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:52 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:54 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:56 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:58 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:29:58 [access] GET /api/config/models -> 200 (1ms)
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 [access] GET /api/config/models -> 200 (0ms)
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 [access] GET /api/config/llm -> 200 (5ms)
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 credentials: Generated new encryption key. To persist credentials across restarts, set HIVE_CREDENTIAL_KEY
+2026-12-03 11:29:58 [access] GET /api/config/llm -> 200 (3ms)
+2026-12-03 11:30:00 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:02 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 11:30:02 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:04 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:06 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:07 WARNING: runtime-resources verdict critical->warn | avail=2855MB renderers=12 chrome_rss=240MB hive_rss=23MB workers=0 | system available 2855MB < 4096 (25% of 16384MB total, warn)
+2026-12-03 11:30:08 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:09 [access] GET /api/sessions/session_20261203_010300_40117fa9/tasks -> 404 (0ms)
+2026-12-03 11:30:10 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:12 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:14 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:16 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:18 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:20 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:22 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:24 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:26 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:28 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:30 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:32 [access] GET /api/sessions -> 200 (3ms)
+2026-12-03 11:30:32 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:34 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (1ms)
+2026-12-03 11:30:36 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:37 ERROR: runtime-resources verdict warn->critical | avail=2432MB renderers=14 chrome_rss=371MB hive_rss=31MB workers=0 | system available 2432MB < 2458 (15% of 16384MB total, critical)
+2026-12-03 11:30:38 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:39 [access] GET /api/sessions/session_20261203_010300_40117fa9/events?types=task_created%2Ctask_updated%2Ctask_deleted%2Ctask_list_reset -> 200 (29199ms) SLOW
+2026-12-03 11:30:40 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:42 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:44 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:46 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:48 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:50 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:52 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:54 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:56 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:30:58 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:00 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:02 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 11:31:02 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:04 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (1ms)
+2026-12-03 11:31:06 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:07 WARNING: runtime-resources verdict critical->warn | avail=2545MB renderers=14 chrome_rss=326MB hive_rss=31MB workers=0 | system available 2545MB < 4096 (25% of 16384MB total, warn)
+2026-12-03 11:31:08 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:10 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:12 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (12ms)
+2026-12-03 11:31:14 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:16 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (1ms)
+2026-12-03 11:31:18 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:20 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (1ms)
+2026-12-03 11:31:22 ERROR: runtime-resources verdict warn->critical | avail=2434MB renderers=14 chrome_rss=304MB hive_rss=20MB workers=0 | system available 2434MB < 2458 (15% of 16384MB total, critical)
+2026-12-03 11:31:22 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:24 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:26 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:28 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (2ms)
+2026-12-03 11:31:30 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:32 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 11:31:32 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:34 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:36 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:38 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:40 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:42 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (2ms)
+2026-12-03 11:31:44 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:46 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:48 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:50 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (1ms)
+2026-12-03 11:31:52 WARNING: runtime-resources verdict critical->warn | avail=2668MB renderers=15 chrome_rss=620MB hive_rss=32MB workers=0 | system available 2668MB < 4096 (25% of 16384MB total, warn)
+2026-12-03 11:31:52 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:54 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:56 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:31:58 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:00 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:02 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 11:32:02 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:04 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:06 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:08 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:10 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:12 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:14 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:16 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:18 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:20 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:22 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:24 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:26 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:28 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:30 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:32 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 11:32:32 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:34 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:36 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:38 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:40 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:42 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:44 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:46 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:48 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:50 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:52 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:54 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:56 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:32:58 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:33:00 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:33:02 [access] GET /api/sessions -> 200 (0ms)
+2026-12-03 11:33:02 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:33:04 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:33:06 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:33:08 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:33:10 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:33:12 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (3ms)
+2026-12-03 11:33:14 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:33:16 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:33:18 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:33:20 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:33:22 ERROR: runtime-resources verdict warn->critical | avail=2306MB renderers=14 chrome_rss=529MB hive_rss=22MB workers=0 | system available 2306MB < 2458 (15% of 16384MB total, critical)
+2026-12-03 11:33:22 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:33:24 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:33:26 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)
+2026-12-03 11:33:28 [access] GET /api/sessions/session_20261203_010300_40117fa9/workers -> 200 (0ms)

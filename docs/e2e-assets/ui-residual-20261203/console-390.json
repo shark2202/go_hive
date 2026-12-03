@@ -1,0 +1,20 @@
+{
+  "id": "0a386b81-3f54-46a8-9dcb-ec2379bfc418",
+  "ok": true,
+  "result": {
+    "entries": [
+      {
+        "level": "log",
+        "text": "[SSE] opening: queen-dm session_20261203_010300_40117fa9"
+      },
+      {
+        "level": "log",
+        "text": "[SSE] connected: queen-dm session_20261203_010300_40117fa9"
+      }
+    ],
+    "truncated": false
+  },
+  "_meta": {
+    "runtimeId": "f6ab1b05-4581-4a57-84ca-ad0d7353c854"
+  }
+}

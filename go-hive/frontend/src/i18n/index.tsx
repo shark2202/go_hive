@@ -30,6 +30,15 @@ export type Locale = "en" | "zh-CN";
 
 export type TranslateVars = Record<string, string | number>;
 
+/**
+ * BCP-47 tag for Intl date/time formatting. Never pass `undefined` to Intl —
+ * that silently follows the host machine's locale, so an English UI on a
+ * Chinese-locale browser renders `12月3日`. Map the app locale explicitly.
+ */
+export function intlLocale(locale: Locale): string {
+  return locale === "zh-CN" ? "zh-CN" : "en-US";
+}
+
 /** localStorage key holding the user's locale choice. */
 export const LOCALE_STORAGE_KEY = "hive.locale";
 

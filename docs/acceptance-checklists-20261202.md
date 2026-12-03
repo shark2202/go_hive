@@ -1,6 +1,6 @@
 # go_hive 验收清单矩阵（2026-12-02）
 
-> 参考：Python Hive（`hive 1.0.15`）；目标：go_hive。产品代码点：`cfd2c87dd`；最新全量 CI：**wave-172 rc=0**（7,113 tests）。
+> 参考：Python Hive（`hive 1.0.15`）；目标：go_hive。产品代码点：`244c1543a`；最新全量 CI：**wave-173 rc=0**（7,113 tests）。
 > 口径：**只有契约 check + 当前产品代码的真实 E2E 同时通过，才可写“对齐”；登记差异、未验证、外部阻塞都不算 PASS。** 细粒度数据以生成物为准，本文是三张验收清单的汇总入口。
 > 交付进度看板（独立统计）：`acceptance-progress.html`，由 `scripts/gen_acceptance_progress.py` 从本页生成，`--check` 防漂移；JSON 见 `acceptance-progress.json`。
 
@@ -33,7 +33,7 @@
 | F-14 | Storage / migration | `host/storage*`、collections | G2 recheck at `c46f5ebe8`：v1 50/50、v2 99/99、semantic 0；rollback/upgrade exit 0、archive 13/13；storage residual `986f530bf`/`2b977f8e7`；current-latest migration `454060563`：41/41 API、inventory 8423→8425 semantic 0；rich current home `de6e43373`：8 sessions/2 colonies/1 worker/3 tasks/2 creds、76/76 API、0 semantic changes | A（数据级，macOS） | SC-02/03/04 accepted（text-level/security-posture）；SC-05/07 fixed；SC-06 closed；Windows/Linux 未实机 |
 | F-15 | CLI | `cli/**` | `internal/cli`；INV-CLI-01 aligned；C11 CLI 外观 0 漂移 | A | 无当前未解释差异 |
 | F-16 | HTTP API 路由面 | Python 222 routes | Go 226，有效缺失 0；5 扩展 + 1 alias 已登记 | P | HTTP invariant 仍 partial（形状/WS/错误长尾） |
-| F-17 | UI/frontend | Hive React app | `frontend/`；event extensions 已接；Orca 真模型 UI E2E（21 screenshots，chat/stream/task/colony/worker，0 console error/5xx；worker tokens 已修 `b1e6fa5ea`/`747c49171`/`cfd2c87dd`） | P | 移动端仍是 desktop-first（240px sidebar）；英文 UI 日期仍中文；`queen-dm` verbose debug logs；task-list 404 轮询噪音；未做像素级视觉回归 |
+| F-17 | UI/frontend | Hive React app | `frontend/`；event extensions 已接；Orca 真模型 UI E2E（21 screenshots，chat/stream/task/colony/worker，0 console error/5xx；worker tokens 已修 `b1e6fa5ea`/`747c49171`/`cfd2c87dd`）；ui-residual `244c1543a`：234→2 console entries、218→0 queen-dm logs、45→1 handled 404 idle、92→1 task request；EN dates、1440/390 真实截图，0 console error/warning | P | 空会话仍有 2 次 one-shot 404（page-load + Action Plan mount，间隔 67.5s，非轮询）；worker detail 未复测；390 仅 52px icon rail，非完整移动端；无像素基线 |
 | F-18 | Release / install / upgrade | release scripts | slot 18 `ok/compat=ok`；G2 archive 13/13 | P/B | G3 Windows 实机、Actions release 阻塞 |
 
 ## 2. 业务线清单矩阵
@@ -69,7 +69,7 @@
 | S-07 | Config | `contracts/config-keys.json` 137 keys；INV-CONFIG-01 partial | P | 4 go_only MCP、1 unread、1 go_partial |
 | S-08 | Env | `contracts/env-vars.json` 90/127；INV-ENV-01 partial；4 项 machine-checked | P | 4 parse_differs（machine-checked）、6 Python-only、43 literal/go-only；Unicode Nd 数字解析已对齐 |
 | S-09 | Storage | `contracts/storage-fields.json`；G2 recheck；storage residual `986f530bf`/`2b977f8e7`；current-latest migration `454060563`：41/41 API、inventory 8423→8425 semantic 0；rich current home `de6e43373`：8 sessions/2 colonies/1 worker/3 tasks/2 creds、76/76 API、0 semantic changes | P/A | SC-02/03/04 accepted（text-level/security-posture）；SC-05/07 fixed；SC-06 closed；Windows/Linux 未实机 |
-| S-10 | UI/frontend | frontend/；Orca 真模型 UI E2E 21 screenshots，0 console/5xx/asset failures；1154 requests（45 个 tasks 404 已按 null 处理）；worker tokens 已修 `b1e6fa5ea`/`747c49171` | P | 移动端 desktop-first、英文日期 locale、debug log 噪音、404 轮询；未做像素级回归 |
+| S-10 | UI/frontend | frontend/；Orca 真模型 UI E2E 21 screenshots，0 console/5xx/asset failures；1154 requests；ui-residual `244c1543a`：task 404 轮询移除（92→1 idle）、日志 234→2、EN 日期 `Dec 3, 1:03 AM`、390 52px rail，0 console error/warning | P | 2 次 one-shot 空列表 404 仍在；worker detail 未复测；非完整移动端；无像素回归基线 |
 | S-11 | Errors/formats | `docs/formats-parity.md`、error shape 契约 | P | 长尾错误文案未全量重放 |
 | S-12 | Auth/credentials | `contracts/*`、G2 credentials；Aden/第三方未验证 | P | 真实 OAuth/provider token 未验证 |
 | S-13 | Assets/release | slot 18；archive verify；release scripts | P | G3 Windows/Actions 阻塞 |
@@ -79,7 +79,7 @@
 
 ## 4. 验收判定
 
-- **不能把“门禁绿”当成“完全一致”**：wave-172 只证明账本/契约/测试自洽；api_parity 为 **176 条探针 / 222 条契约路由（176/176 PASS、flow PASS、契约 GET 91/91、路由覆盖 222 分类）**，且 2 条读取缺口（queen/colony 的 `csv_sql`）已登记；真实模型 UI E2E 已补 chat/stream/task/colony/worker 证据。
+- **不能把“门禁绿”当成“完全一致”**：wave-173 只证明账本/契约/测试自洽；api_parity 为 **176 条探针 / 222 条契约路由（176/176 PASS、flow PASS、契约 GET 91/91、路由覆盖 222 分类）**，且 2 条读取缺口（queen/colony 的 `csv_sql`）已登记；真实模型 UI E2E 已补 chat/stream/task/colony/worker 证据。
 - **不能把“已登记”当成“已对齐”**：4 env parse、4 MCP 配置键、17 phase go_extension、4 lifecycle SSE 事件、5 Go-only 路由都是已登记差异。
 - **不能把 CFG/DFG 当成全库证明**：当前仅 `GET /api/sessions/{id}` 一组有界 Python↔Go 证据（`docs/e2e-assets/cfg-dfg-20261202/REPORT.md`）；全库/过程间/动态派发未证明。
 - **不能把 G2 当成无条件无损**：G2 是 macOS arm64 + 合成 fixture + 假凭据的数据级复验；Windows/Linux、真实第三方 token 未验证。
