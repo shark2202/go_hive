@@ -3,7 +3,7 @@
 # Usage: publish_go_hive.sh [source_commit]
 #   - pulls the mirror first (HTTP/1.1: this host's HTTP/2 git transport is flaky)
 #   - exports tracked go_hive files at the source commit
-#   - drops .github/workflows (the token has no workflow scope)
+#   - keeps .github/workflows (token now has workflow scope; mirror CI runs)
 #   - commits the snapshot and pushes
 # The mirror is a snapshot repo: each run adds one commit unless nothing changed.
 set -eu
@@ -26,7 +26,7 @@ GIT_TERMINAL_PROMPT=0 $GIT pull --rebase --quiet || true
 EXPORT=/tmp/go-hive-publish-export
 rm -rf "$EXPORT"; mkdir -p "$EXPORT"
 git -C "$SRC" archive "$COMMIT" go_hive | tar -x -C "$EXPORT"
-rm -rf "$EXPORT/go_hive/.github/workflows"
+# Keep .github/workflows in the mirror: token now has workflow scope.
 
 # Replace the tree but keep the mirror's git dir.
 find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
