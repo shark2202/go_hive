@@ -44,6 +44,9 @@ jobs:
     timeout-minutes: 45
     env:
       CGO_ENABLED: '0'
+      # The frozen gosec baseline is keyed to Darwin build-tagged files; use
+      # the CI wrapper so this gate is comparable to the development host.
+      GOSEC: ${{ github.workspace }}/scripts/gosec_darwin.sh
       # mirror 没有 core/；显式指向不存在的路径让 parity-targets 走 SKIP，
       # 而不是误用宿主目录或静默伪造参考证据。
       PY_ROOT: ${{ github.workspace }}/core
