@@ -43,8 +43,24 @@ func repoRoot(t *testing.T) string {
 	if !ok {
 		t.Fatal("cannot locate the test source file")
 	}
-	// <repo>/go_hive/go-hive/internal/envcontract -> <repo>
-	return filepath.Join(filepath.Dir(src), "..", "..", "..", "..")
+	// Walk up to the repository root. The monorepo has go_hive/go-hive;
+	// the public mirror has go-hive and contracts/ at its root.
+	dir := filepath.Dir(src)
+	for {
+		if _, err := os.Stat(filepath.Join(dir, "go_hive", "go-hive")); err == nil {
+			return dir
+		}
+		if _, err := os.Stat(filepath.Join(dir, "go-hive")); err == nil {
+			if _, err := os.Stat(filepath.Join(dir, "contracts", "skill-discovery.json")); err == nil {
+				return dir
+			}
+		}
+		parent := filepath.Dir(dir)
+		if parent == dir {
+			t.Fatalf("cannot locate repository root above %s", src)
+		}
+		dir = parent
+	}
 }
 
 func readLedger(t *testing.T) (supportLedger, string) {
@@ -223,7 +239,7 @@ func TestSupportLedgerWiredEntriesResolve(t *testing.T) {
 	contractsRoot := filepath.Join(root, "go_hive", "contracts")
 	moduleRoot := filepath.Join(root, "go_hive", "go-hive")
 	mirrorLayout := false
-	if _, err := os.Stat(contractsRoot); err != nil {
+	if _, err := os.Stat(filepath.Join(root, "go-hive")); err == nil {
 		// Public mirror: go-hive/ and contracts/ are repository-root siblings.
 		contractsRoot = filepath.Join(root, "contracts")
 		moduleRoot = filepath.Join(root, "go-hive")
