@@ -1,1 +1,0 @@
-{"content":"","reasoning_content":"Now attach the file and write summary.","role":"assistant","seq":290,"tool_calls":[{"function":{"arguments":"{\"paths\": \"/Users/mac/hive/go_hive/docs/queen-tools-and-colony-import-export.md\"}","name":"attach_file"},"id":"call_00_esftnjdv9z9yurvnk1f4a1pi","type":"function"}]}

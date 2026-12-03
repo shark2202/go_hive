@@ -1,1 +1,0 @@
-{"content":"{\"error\":\"columns not in write/key list: ['go_loc_note', 'pkg_note']. Allowed: ['done_at', 'go_callers', 'go_loc', 'pkg', 'py_equiv', 'py_evidence', 'rationale', 'verdict']\",\"success\":false}","is_error":true,"role":"tool","seq":61,"tool_use_id":"call_00_fvn84sjkybsoaa5gkxlp960m"}

@@ -1,4 +1,0 @@
-{
-  "error": "No search credentials configured",
-  "help": "Set either GOOGLE_API_KEY+GOOGLE_CSE_ID or BRAVE_SEARCH_API_KEY"
-}

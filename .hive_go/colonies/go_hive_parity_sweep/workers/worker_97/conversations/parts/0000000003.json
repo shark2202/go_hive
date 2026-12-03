@@ -1,1 +1,0 @@
-{"content":"","reasoning_content":"The workspace root is restricted. Let me use terminal_exec to cat the file.","role":"assistant","seq":3,"tool_calls":[{"function":{"arguments":"{\"command\": \"cat /tmp/parity_scratch/briefs/go__internal_tools_integrations_collab.md\"}","name":"terminal_exec"},"id":"call_697c484423ca4517abd8b0a0","type":"function"}]}

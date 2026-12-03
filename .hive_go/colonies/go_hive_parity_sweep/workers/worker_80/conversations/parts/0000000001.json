@@ -1,1 +1,0 @@
-{"content":"I'll start by reading the brief for this audit unit.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"path\": \"/tmp/parity_scratch/briefs/py__agent_loop.md\"}","name":"read_file"},"id":"call_2833911ad7d54807ac6c7790","type":"function"}]}

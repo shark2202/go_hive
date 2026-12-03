@@ -1,1 +1,0 @@
-{"content":"","role":"assistant","seq":343,"tool_calls":[{"function":{"arguments":"{\"command\": \"cd /Users/mac/hive/go_hive/go-hive \u0026\u0026 grep -rn 'func .*setTrigger' --include=*.go internal | head\", \"max_output_kb\": 2}","name":"terminal_exec"},"id":"call_00_82uelpintqywiyp40e62vg03","type":"function"}]}

@@ -1,1 +1,0 @@
-{"content":"我先读取简报。","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"path\": \"/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/sweep/briefs/py__schemas.md\"}","name":"read_file"},"id":"call_00_u8eveaokz0tvhs1d0l2tg67l","type":"function"}]}

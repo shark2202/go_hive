@@ -1,1 +1,0 @@
-{"content":"I'll start by reading the brief and the skill.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"path\": \"/tmp/parity_scratch/briefs/py__llm.md\"}","name":"read_file"},"id":"call_00_1txoenp0u24mrd8pya91xa32","type":"function"},{"function":{"arguments":"{}","name":"list_skills"},"id":"call_01_s69k38zwlaxodlohsr7k8ae9","type":"function"}]}

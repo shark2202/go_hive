@@ -1,1 +1,0 @@
-{"content":"I'll start by reading the brief for this audit unit.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"path\": \"/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/sweep/briefs/go__internal_tools_integrations_commerce.md\"}","name":"read_file"},"id":"call_c6d97b5a367748dc916ecbef","type":"function"}]}

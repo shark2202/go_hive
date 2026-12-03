@@ -1,1 +1,0 @@
-Error: path escapes the sandbox root: /Users/mac/hive/go_hive/go-hive/internal/tracker/errors.go

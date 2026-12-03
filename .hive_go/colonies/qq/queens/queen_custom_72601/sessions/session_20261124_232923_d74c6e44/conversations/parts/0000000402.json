@@ -1,1 +1,0 @@
-{"content":"[2026-11-25 21:25 CST]\n[TRIGGER: webhook/webhook-demo]\nTask: 收到 webhook 请求后，读取 payload，在会话里报告三件事：请求来自哪个来源、是什么事件、需要我做什么。\n{\"forced\":true,\"task\":\"收到 webhook 请求后，读取 payload，在会话里报告三件事：请求来自哪个来源、是什么事件、需要我做什么。\",\"trigger_config\":{\"methods\":[\"POST\"],\"path\":\"/hooks/demo\",\"port\":8090}}","is_trigger":true,"role":"user","seq":402}

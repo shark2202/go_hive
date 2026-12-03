@@ -1,5 +1,0 @@
-{
-  "error": "No elements found matching selector: .article-list, .c-list, main",
-  "hint": "Try a broader selector or omit selector to use auto-detection.",
-  "url": "https://www.ifanr.com/tags/ai"
-}

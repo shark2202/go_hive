@@ -1,1 +1,0 @@
-{"content":"","role":"assistant","seq":3,"tool_calls":[{"function":{"arguments":"{\"skill_name\": \"go-hive-parity-audit\"}","name":"skill_view"},"id":"call_00_9omcyymxzwv9z09972g742fj","type":"function"}]}

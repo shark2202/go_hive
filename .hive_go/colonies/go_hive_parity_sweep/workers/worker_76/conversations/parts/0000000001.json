@@ -1,1 +1,0 @@
-{"content":"I'll start by reading the brief.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"command\": \"cat /tmp/parity_scratch/briefs/py__server.md\"}","name":"terminal_exec"},"id":"call_00_r1lqnmq7p7du77rjf3pc3hxg","type":"function"}]}

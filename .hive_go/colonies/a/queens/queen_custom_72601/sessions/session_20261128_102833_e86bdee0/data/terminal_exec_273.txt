@@ -1,6 +1,0 @@
-{
-  "handle": "bg_123",
-  "note": "'terminal_exec' is running in the background (can take a few minutes). Call collect_result(handle=\"bg_123\") to fetch it: it waits for the work and returns the real result, or {\"status\":\"pending\"} if a new message for you arrives first.",
-  "status": "started",
-  "tool": "terminal_exec"
-}

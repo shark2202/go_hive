@@ -1,1 +1,0 @@
-{"content":"I'll start by reading the bundle.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"path\": \"/tmp/parity_scratch/bundles/py__agent_loop.json\"}","name":"read_file"},"id":"call_c7108c6042e942439c584cb7","type":"function"}]}

@@ -1,1 +1,0 @@
-{"content":"{\"error\":\"tracker_upsert sqlite error: constraint failed: NOT NULL constraint failed: analysis_units.side (1299)\",\"success\":false}","is_error":true,"role":"tool","seq":12,"tool_use_id":"call_00_2fb0dmv3cex45xo7ijmayl05"}

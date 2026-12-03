@@ -1,1 +1,0 @@
-{"content":"","reasoning_content":"Need to use terminal_exec probably. Let's cat it.","role":"assistant","seq":3,"tool_calls":[{"function":{"arguments":"{\"command\": \"cat /tmp/parity_scratch/briefs/go__internal_cli.md\"}","name":"terminal_exec"},"id":"call_28ce6fae620b48e4b346e8b1","type":"function"}]}

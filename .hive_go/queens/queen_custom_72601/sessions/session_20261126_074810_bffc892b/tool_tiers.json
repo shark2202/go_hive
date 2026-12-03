@@ -1,1 +1,0 @@
-{"loaded_tools":["tracker_sql","tracker_upsert","run_playbook","get_playbook_status","list_playbook_runs","get_worker_status","run_worker","stop_playbook","list_queens","get_worker_health_summary","tracker_register_writable"]}

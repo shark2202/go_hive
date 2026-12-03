@@ -1,5 +1,0 @@
-----------------------------------------
-test parity refs: 4980 checked, 0 missing files, 0 missing tests, 1014 shorthand/prose
-prod parity refs: 2073 checked, 0 missing files, 0 missing symbols, 129 shorthand/prose
-parity refs checked: 7053  missing: 0
-check_parity_targets: OK

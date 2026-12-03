@@ -1,6 +1,0 @@
-{
-  "status": "activated",
-  "trigger_id": "webhook-demo",
-  "trigger_type": "webhook",
-  "webhook_url": "http://127.0.0.1:8090/hooks/demo"
-}

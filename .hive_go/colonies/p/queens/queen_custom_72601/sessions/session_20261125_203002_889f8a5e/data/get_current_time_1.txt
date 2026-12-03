@@ -1,8 +1,0 @@
-{
-  "date": "2026-11-25",
-  "datetime": "2026-11-25T20:30:09.424475+08:00",
-  "day_of_week": "Wednesday",
-  "time": "20:30:09",
-  "timezone": "Asia/Shanghai",
-  "unix_timestamp": 1795609809
-}

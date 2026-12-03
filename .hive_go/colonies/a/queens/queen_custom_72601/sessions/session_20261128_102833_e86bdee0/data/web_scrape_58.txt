@@ -1,5 +1,0 @@
-{
-  "error": "Skipping non-HTML content (Content-Type: application/json)",
-  "skipped": true,
-  "url": "https://hn.algolia.com/api/v1/search_by_date?query=ai%20agent&tags=story&hitsPerPage=5"
-}

@@ -1,1 +1,0 @@
-Error: path escapes the sandbox root: /tmp/parity_scratch/bundles/go__internal_credentials.json

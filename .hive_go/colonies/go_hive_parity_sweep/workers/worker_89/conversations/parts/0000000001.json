@@ -1,1 +1,0 @@
-{"content":"I'll start by reading the brief file.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"command\": \"cat /tmp/parity_scratch/briefs/py__agents.md\"}","name":"terminal_exec"},"id":"call_00_bo6dty2r2w0uwyact30jl32d","type":"function"}]}

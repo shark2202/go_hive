@@ -1,8 +1,0 @@
-{
-  "count": 0,
-  "goal": null,
-  "lines": [],
-  "session_id": "worker_16",
-  "success": true,
-  "tasks": []
-}

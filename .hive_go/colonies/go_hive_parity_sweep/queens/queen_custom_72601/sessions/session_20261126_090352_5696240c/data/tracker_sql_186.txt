@@ -1,6 +1,0 @@
-{
-  "kind": "exec",
-  "last_insert_rowid": 0,
-  "rowcount": 2,
-  "success": true
-}

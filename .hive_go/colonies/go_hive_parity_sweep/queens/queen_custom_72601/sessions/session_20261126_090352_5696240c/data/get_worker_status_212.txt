@@ -1,2 +1,0 @@
-No active executions.
-Current node: queen (iteration 93)

@@ -1,9 +1,0 @@
-## internal/tools/integrations/data (Go 侧: 21 生产文件 / 6512 行, 15 测试文件)
-importer 数: 1
-importer 示例: internal/tools/integrations
-
-### 本包内 // Parity: 注解指向的 Python 包 (15 个)
-  tools/src/aden_tools/tools/mongodb_tool/mongodb_tool.py, tools/src/aden_tools/tools/postgres_tool/postgres_tool.py, tools/src/aden_tools/tools/redis_tool/redis_tool.py, tools/src/aden_tools/tools/supabase_tool/supabase_tool.py, tools/tests/tools/test_azure_sql_tool.py, tools/tests/tools/test_bigquery_tool.py, tools/tests/tools/test_databricks_tool.py, tools/tests/tools/test_mongodb_tool.py, tools/tests/tools/test_postgres_tool.py, tools/tests/tools/test_powerbi_tool.py, tools/tests/tools/test_redis_tool.py, tools/tests/tools/test_redshift_tool.py, tools/tests/tools/test_sap_tool.py, tools/tests/tools/test_snowflake_tool.py, tools/tests/tools/test_supabase_tool.py
-
-### Go 公开声明: 共 296 个, 前 40
-  allModules:73, applyDefaults:173, applyParams:141, asBool:24, asMap:18, asSlice:20, asString:22, azureAPIVersion:15, azureDatabase:138, azureServer:122, azureSQLConfig:85, azureSQLGet:101, azureSQLGetDatabase:234, azureSQLGetServer:186, azureSQLImpls:75, azureSQLListDatabases:206, azureSQLListFirewallRules:256, azureSQLListServers:157, azureSQLTool:17, basicAuth:78, bearerJSONHeaders:88, bigQueryAuthError:102, bigQueryBase:88, bigQueryBlockComment:79, bigQueryCredentials:97, bigQueryDescribeDataset:539, bigQueryError:245, bigQueryGetResults:519, bigQueryImpls:68, bigQueryJWT:204, bigQueryLineComment:78, bigQueryReadOnly:82, bigQueryRecord:366, bigQueryResolveCredentials:118, bigQueryRows:383, bigQueryRunQuery:416, bigQueryScalar:291, bigQuerySchema:403, bigQueryServiceAccountToken:151, bigQueryTool:38

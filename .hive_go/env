@@ -1,3 +1,0 @@
-# Hive Go 本地密钥文件（不要提交到仓库，权限 600）
-# 把下面这行补全成真实 key 后保存：
-export BROADTOKEN_API_KEY=M2h3jMuhZ3wkZjVAFZaZaeWQ2COnrmRLLmmeJxH1PHyru9Uk

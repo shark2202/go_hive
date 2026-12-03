@@ -1,1 +1,0 @@
-{"content":"I'll start by reading the brief.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"path\": \"/tmp/parity_scratch/briefs/go__internal_soul.md\"}","name":"read_file"},"id":"call_02c7f4cf4470409497a4c83b","type":"function"}]}

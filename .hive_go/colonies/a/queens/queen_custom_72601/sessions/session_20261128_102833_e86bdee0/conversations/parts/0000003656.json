@@ -1,1 +1,0 @@
-{"content":"","reasoning_content":"Let me make the tool call.","role":"assistant","seq":3656,"tool_calls":[{"function":{"arguments":"{\"job_id\": \"job_2732560dbe61\", \"wait_until_exit\": true, \"wait_timeout_sec\": 120}","name":"terminal_job_logs"},"id":"call_961c56070c684c9c900a8f85","type":"function"}]}

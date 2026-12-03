@@ -1,1 +1,0 @@
-{"content":"I'll start by loading the required skill to understand the protocol.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{}","name":"list_skills"},"id":"call_00_2a7ptm2xb1bouucm9ly98p6b","type":"function"}]}

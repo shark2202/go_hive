@@ -1,1 +1,0 @@
-{"content":"","role":"assistant","seq":5,"tool_calls":[{"function":{"arguments":"{\"command\": \"cd /Users/mac/hive/go_hive \u0026\u0026 ls \u0026\u0026 find . -name 'errors.py' -path '*tracker*' 2\u003e/dev/null | head\"}","name":"terminal_exec"},"id":"call_09d29d7084a44d82a56a68bc","type":"function"}]}

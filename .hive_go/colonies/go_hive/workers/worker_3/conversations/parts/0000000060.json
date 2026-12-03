@@ -1,1 +1,0 @@
-{"content":"","reasoning_content":"Verify rows written correctly.","role":"assistant","seq":60,"tool_calls":[{"function":{"arguments":"{\"sql\": \"SELECT pkg, go_loc, verdict, py_equiv, go_callers, done_at FROM go_only_packages WHERE pkg IN ('attachments','logging','visionfallback')\"}","name":"tracker_query"},"id":"call_00_jzqv6xann3lnpu2msg80ijfb","type":"function"}]}

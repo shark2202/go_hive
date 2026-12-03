@@ -1,1 +1,0 @@
-{"content":"","role":"assistant","seq":47,"tool_calls":[{"function":{"arguments":"{\"id\": 6, \"status\": \"completed\"}","name":"task_update"},"id":"call_00_qll2v6ro7xfow3txa51xhm7j","type":"function"},{"function":{"arguments":"{\"id\": 7, \"status\": \"completed\"}","name":"task_update"},"id":"call_01_t4t6y5d8osa93e72vsku5oo3","type":"function"}]}

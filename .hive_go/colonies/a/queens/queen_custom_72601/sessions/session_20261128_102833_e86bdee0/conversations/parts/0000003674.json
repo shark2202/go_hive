@@ -1,1 +1,0 @@
-{"content":"","reasoning_content":"Let me collect the result.","role":"assistant","seq":3674,"tool_calls":[{"function":{"arguments":"{\"handle\": \"bg_985\"}","name":"collect_result"},"id":"call_c9b739136e954f4b863ef5e7","type":"function"}]}

@@ -1,1 +1,0 @@
-{"unit_id": "go:internal_quality", "side": "go", "pkg": "internal/quality", "rel": "go-hive/internal/quality", "go_files": [{"path": "internal/quality/doc.go", "loc": 29, "decls": []}], "go_prod_files": 1, "go_test_files": 5, "go_prod_loc": 29, "importers": [], "importer_count": 0, "py_refs_seen_here": []}

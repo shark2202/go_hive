@@ -1,1 +1,0 @@
-{"content":"","role":"assistant","seq":21,"tool_calls":[{"function":{"arguments":"{\"path\": \"/Users/mac/hive/go_hive/go-hive/internal/astanalyze/paths.go\", \"limit\": 160}","name":"read_file"},"id":"call_824b0012781d4b449d32bb1f","type":"function"}]}

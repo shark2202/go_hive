@@ -1,1 +1,0 @@
-{"content":"I'll start by loading the skill protocol.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{}","name":"list_skills"},"id":"call_00_bpzgx0v3pyw4nzf4p7olqcgi","type":"function"},{"function":{"arguments":"{\"skill_name\": \"go-py-package-parity\"}","name":"skill_view"},"id":"call_01_io45c83ekn7hao6nids6yiih","type":"function"}]}

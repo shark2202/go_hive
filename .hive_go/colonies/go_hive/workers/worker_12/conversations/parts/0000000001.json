@@ -1,1 +1,0 @@
-{"content":"I'll start by reading the skill protocol.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{}","name":"list_skills"},"id":"call_d629081fac7a4d59a0c23d4d","type":"function"}]}

@@ -1,1 +1,0 @@
-{"content":"","role":"assistant","seq":5,"tool_calls":[{"function":{"arguments":"{\"command\": \"cat /Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/sweep/briefs/go__internal_envcontract.md\"}","name":"terminal_exec"},"id":"call_00_4vrtazt2a4jtt8360bebzqgg","type":"function"}]}

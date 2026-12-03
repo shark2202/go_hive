@@ -1,1 +1,0 @@
-Error: path escapes the sandbox root: /tmp/parity_scratch/briefs/go__internal_tracker.md

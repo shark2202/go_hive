@@ -7,3 +7,6 @@ WATCHDOG_REPORT.md
 
 # cli-surface 契约采集的临时目录（二进制 + 隔离 HIVE_HOME）
 .cli-surface-scratch/
+
+# Local Go runtime home (generated; never commit sessions/credentials)
+.hive_go/

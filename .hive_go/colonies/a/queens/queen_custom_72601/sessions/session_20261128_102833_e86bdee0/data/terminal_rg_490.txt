@@ -1,8 +1,0 @@
-{
-  "context": [],
-  "exit_code": 1,
-  "matches": [],
-  "stderr": "",
-  "total": 0,
-  "truncated": false
-}

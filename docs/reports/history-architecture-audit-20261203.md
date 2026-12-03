@@ -210,6 +210,8 @@ Go 的模型是：
 
 ### R1（高置信，建议先做）：把 `.hive_go` 从 Git 索引移除
 
+**执行状态（2026-12-03）**：已执行 `11a1315b0`。`git ls-files go_hive/.hive_go` 从 31,273 降为 0；新增 `go_hive/.gitignore` 的 `.hive_go/`；本地 331MB 运行 home 保留、服务继续使用；历史对象未重写（`.git` 仍含旧 pack，需单独批准 `filter-repo`）。commit 为 31,274 files changed / 2,421,068 deletions。
+
 **证据**
 
 - `git show --stat d7abd894d`：31,298 files changed，2,421,364 insertions，146 deletions；提交标题却是 “chore(contracts): regenerate after health/resources parity”。

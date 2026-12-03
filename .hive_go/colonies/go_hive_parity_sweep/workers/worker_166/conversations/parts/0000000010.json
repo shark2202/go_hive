@@ -1,1 +1,0 @@
-{"content":"{\"error\":\"columns not in write/key list: ['pkg', 'side']. Allowed: ['confidence', 'counterpart', 'evidence', 'evidence_strength', 'functional', 'notes', 'semantic', 'status', 'unit_id', 'updated_at', 'verdict']\",\"success\":false}","is_error":true,"role":"tool","seq":10,"tool_use_id":"call_00_j68ctyjrt7hmo88t2g5biryu"}

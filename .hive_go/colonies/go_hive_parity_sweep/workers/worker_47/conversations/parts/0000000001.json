@@ -1,1 +1,0 @@
-{"content":"I'll start by reading the audit bundle.","role":"assistant","seq":1,"tool_calls":[{"function":{"arguments":"{\"path\": \"/tmp/parity_scratch/bundles/go__internal_tools_integrations_crm.json\"}","name":"read_file"},"id":"call_d3a613d0636f40f2903498be","type":"function"}]}

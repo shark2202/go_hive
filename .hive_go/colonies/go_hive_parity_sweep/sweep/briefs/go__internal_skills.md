@@ -1,9 +1,0 @@
-## internal/skills (Go 侧: 21 生产文件 / 5273 行, 21 测试文件)
-importer 数: 23
-importer 示例: internal/agentloop, internal/cli, internal/colony, internal/host, internal/pipeline, internal/server
-
-### 本包内 // Parity: 注解指向的 Python 包 (19 个)
-  framework/skills/discovery.py, framework/skills/manager.py, framework/skills/overrides.py, framework/tools/queen_lifecycle_tools.py, tests/test_default_skills.py, tests/test_skill_catalog.py, tests/test_skill_discovery.py, tests/test_skill_errors.py, tests/test_skill_install_requests.py, tests/test_skill_installer.py, tests/test_skill_integration.py, tests/test_skill_live_reload.py, tests/test_skill_overrides.py, tests/test_skill_parser.py, tests/test_skill_registry.py, tests/test_skill_trust.py, tests/test_skill_validator.py, tests/test_worker_tool_tiers.py, tests/test_write_skill_tool.py
-
-### Go 公开声明: 共 305 个, 前 40
-  ActiveSkillNames:255, ActiveSkills:261, Add:65, AddRequest:57, AgentToolDefs:54, AllowlistedDirs:81, AllowlistedDirs:253, anyToolHasPrefix:118, ApplyManagerOverrides:147, applyPlaceholderOverrides:109, asMap:234, asSkillError:296, AugmentCatalogForTools:84, availableSkillNames:532, BuildProtocolsPrompt:181, BuildSkillDraft:173, bundledSkillDirs:11, bundledSkillsCacheBase:132, bundledSkillsComplete:234, bundledSkillsContentID:152, bundledSkillsFS:62, bundledSkillsIDBytes:150, bundledSkillsRoot:95, bundledTarget:201, CacheTTLSeconds:18, CapDescription:140, Catalog:267, Classify:197, Clone:51, cloneInstallTimeout:19, CompactThresholdChars:10, containsString:109, copyIgnoreNames:382, copySkillDir:397, CountExternalSkills:95, DataBufferKeys:31, decodeYAML:202, defaultInstallNoticeSentinel:53, DefaultManager:273, defaultNoticeSentinelPath:534

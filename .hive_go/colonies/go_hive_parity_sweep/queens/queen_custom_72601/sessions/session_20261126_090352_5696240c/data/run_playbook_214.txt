@@ -1,9 +1,0 @@
-{
-  "concurrency": 8,
-  "log_db": "/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/colony.db",
-  "message": "Playbook is dispatching workers in the background, 8 at a time (your meta['concurrency']). Routine outcomes (retry, dead-letter) are handled by the convergence loop; you'll receive a [PLAYBOOK_COMPLETE] notification when it finishes (status=done or error). Check progress anytime with get_playbook_status(run_id='pb_ff265c25807d') or kill it with stop_playbook(run_id='pb_ff265c25807d'). Saved to the colony library as 'parity-sweep-v5' — TO RESUME (after a stop, or after editing /Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/playbooks/parity-sweep-v5.play.py), call run_playbook(playbook_name='parity-sweep-v5'); done rows are skipped.",
-  "playbook_name": "parity-sweep-v5",
-  "playbook_path": "/Users/mac/hive/go_hive/.hive_go/colonies/go_hive_parity_sweep/playbooks/parity-sweep-v5.play.py",
-  "run_id": "pb_ff265c25807d",
-  "status": "started"
-}
