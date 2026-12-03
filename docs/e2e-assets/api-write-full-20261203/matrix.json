@@ -1,22 +1,22 @@
 {
-  "generated": "2026-12-03T07:51:11+08:00",
-  "branch": "lane/api-write-full",
-  "commit": "97f6d8093",
-  "baseline": "cfc8a0999",
+  "generated": "2026-12-03T19:34:39+08:00",
+  "branch": "main",
+  "commit": "59e6b222f",
+  "baseline": "59e6b222f",
   "python": {
     "version": "hive 1.0.15",
     "port": 18900,
-    "home": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home"
+    "home": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home"
   },
   "go": {
     "version": "hive 1.0.27-go.1",
     "port": 18901,
-    "home": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home"
+    "home": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home"
   },
   "summary": {
     "total": 148,
-    "passed": 147,
-    "failed": 1,
+    "passed": 148,
+    "failed": 0,
     "mutating_calls": 100,
     "unique_mutating_routes": 81,
     "write_path_shapes": 74,
@@ -24,13 +24,7 @@
     "non_get_contract_routes": 131,
     "non_get_probed": 81,
     "non_get_not_probed": 50,
-    "registered_gaps": [
-      {
-        "name": "女王技能-重载",
-        "route": "/api/queen/{}/skills/reload",
-        "reason": "Go returns an extra `live` object (`live.reloaded/runtimes/targets/errors/failed`) that the Python reference does not return; the shared fields match. The Go payload exposes useful reload telemetry, so this is registered as a shape gap rather than silently trimmed."
-      }
-    ],
+    "registered_gaps": [],
     "unregistered_failures": []
   },
   "coverage_summary": {
@@ -2325,17 +2319,17 @@
         {
           "label": "paths 回显请求路径",
           "ok": true,
-          "detail": "python=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/external-skills'] go=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/external-skills']"
+          "detail": "python=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/external-skills'] go=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/external-skills']"
         },
         {
           "label": "resolved 存在且发现 1 个技能",
           "ok": true,
-          "detail": "python=[{'path': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/external-skills', 'resolved': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/external-skills', 'exists': True, 'skills': 1}] go=[{'exists': True, 'path': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/external-skills', 'resolved': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/external-skills', 'skills': 1}]"
+          "detail": "python=[{'path': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/external-skills', 'resolved': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/external-skills', 'exists': True, 'skills': 1}] go=[{'exists': True, 'path': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/external-skills', 'resolved': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/external-skills', 'skills': 1}]"
         }
       ],
       "notes": [],
-      "py_preview": "{\"paths\": [\"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/external-skills\"], \"resolved\": [{\"exists\": true, \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matri…",
-      "go_preview": "{\"paths\": [\"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/external-skills\"], \"resolved\": [{\"exists\": true, \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77…"
+      "py_preview": "{\"paths\": [\"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/external-skills\"], \"resolved\": [{\"exists\": true, \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matri…",
+      "go_preview": "{\"paths\": [\"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/external-skills\"], \"resolved\": [{\"exists\": true, \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61…"
     },
     {
       "name": "外部技能源-读回",
@@ -2359,12 +2353,12 @@
         {
           "label": "paths 读回请求路径",
           "ok": true,
-          "detail": "python=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/external-skills'] go=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/external-skills']"
+          "detail": "python=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/external-skills'] go=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/external-skills']"
         }
       ],
       "notes": [],
-      "py_preview": "{\"paths\": [\"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/external-skills\"], \"resolved\": [{\"exists\": true, \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matri…",
-      "go_preview": "{\"paths\": [\"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/external-skills\"], \"resolved\": [{\"exists\": true, \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77…"
+      "py_preview": "{\"paths\": [\"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/external-skills\"], \"resolved\": [{\"exists\": true, \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matri…",
+      "go_preview": "{\"paths\": [\"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/external-skills\"], \"resolved\": [{\"exists\": true, \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61…"
     },
     {
       "name": "外部技能源-重置",
@@ -3077,12 +3071,12 @@
         {
           "label": "created_at 非空",
           "ok": true,
-          "detail": "python='2026-12-02T23:51:06.119794+00:00' go='2026-12-02T23:51:06.126186Z'"
+          "detail": "python='2026-12-03T11:34:23.997330+00:00' go='2026-12-03T11:34:24.016009Z'"
         }
       ],
       "notes": [],
-      "py_preview": "{\"created_at\": \"2026-12-02T23:51:06.119794+00:00\", \"credential_id\": \"write_matrix_dummy\", \"credential_type\": \"api_key\", \"key_names\": [\"api_key\"], \"updated_at\": \"2026-12-02T23:51:06.119799+00:00\"}",
-      "go_preview": "{\"created_at\": \"2026-12-02T23:51:06.126186Z\", \"credential_id\": \"write_matrix_dummy\", \"credential_type\": \"api_key\", \"key_names\": [\"api_key\"], \"updated_at\": \"2026-12-02T23:51:06.126186Z\"}"
+      "py_preview": "{\"created_at\": \"2026-12-03T11:34:23.997330+00:00\", \"credential_id\": \"write_matrix_dummy\", \"credential_type\": \"api_key\", \"key_names\": [\"api_key\"], \"updated_at\": \"2026-12-03T11:34:23.997337+00:00\"}",
+      "go_preview": "{\"created_at\": \"2026-12-03T11:34:24.016009Z\", \"credential_id\": \"write_matrix_dummy\", \"credential_type\": \"api_key\", \"key_names\": [\"api_key\"], \"updated_at\": \"2026-12-03T11:34:24.016009Z\"}"
     },
     {
       "name": "凭据-删除",
@@ -3621,7 +3615,7 @@
         {
           "label": "deleted 指向 matrix_agent",
           "ok": true,
-          "detail": "python='/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/colonies/matrix_agent' go='/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/colonies/matrix_agent'"
+          "detail": "python='/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/colonies/matrix_agent' go='/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/colonies/matrix_agent'"
         },
         {
           "label": "purged 为 false",
@@ -3630,8 +3624,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"deleted\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/colonies/matrix_agent\", \"purged\": false}",
-      "go_preview": "{\"deleted\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/colonies/matrix_agent\", \"purged\": false}"
+      "py_preview": "{\"deleted\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/colonies/matrix_agent\", \"purged\": false}",
+      "go_preview": "{\"deleted\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/colonies/matrix_agent\", \"purged\": false}"
     },
     {
       "name": "提示词-创建",
@@ -3655,7 +3649,7 @@
         {
           "label": "id 非空",
           "ok": true,
-          "detail": "python='custom_1796255466195' go='custom_1796255466196'"
+          "detail": "python='custom_1796297664128' go='custom_1796297664128'"
         },
         {
           "label": "title 相同",
@@ -3689,8 +3683,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796255466195\", \"skills\": [], \"tags\": [\"probe\"], \"title\": \"Write Matrix Prompt\"}",
-      "go_preview": "{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796255466196\", \"skills\": [], \"tags\": [\"probe\"], \"title\": \"Write Matrix Prompt\"}"
+      "py_preview": "{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796297664128\", \"skills\": [], \"tags\": [\"probe\"], \"title\": \"Write Matrix Prompt\"}",
+      "go_preview": "{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796297664128\", \"skills\": [], \"tags\": [\"probe\"], \"title\": \"Write Matrix Prompt\"}"
     },
     {
       "name": "提示词-创建后读回",
@@ -3723,8 +3717,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"prompts\": [{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796255466195\", \"skills\": [], \"tags\": [\"probe\"], \"title\": \"Write Matrix Prompt\"}]}",
-      "go_preview": "{\"prompts\": [{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796255466196\", \"skills\": [], \"tags\": [\"probe\"], \"title\": \"Write Matrix Prompt\"}]}"
+      "py_preview": "{\"prompts\": [{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796297664128\", \"skills\": [], \"tags\": [\"probe\"], \"title\": \"Write Matrix Prompt\"}]}",
+      "go_preview": "{\"prompts\": [{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796297664128\", \"skills\": [], \"tags\": [\"probe\"], \"title\": \"Write Matrix Prompt\"}]}"
     },
     {
       "name": "提示词-更新",
@@ -3748,7 +3742,7 @@
         {
           "label": "id 回显",
           "ok": true,
-          "detail": "python='custom_1796255466195' go='custom_1796255466196'"
+          "detail": "python='custom_1796297664128' go='custom_1796297664128'"
         },
         {
           "label": "title 更新相同",
@@ -3762,8 +3756,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796255466195\", \"skills\": [], \"tags\": [\"probe\", \"updated\"], \"title\": \"Write Matrix Prompt v2\"}",
-      "go_preview": "{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796255466196\", \"skills\": [], \"tags\": [\"probe\", \"updated\"], \"title\": \"Write Matrix Prompt v2\"}"
+      "py_preview": "{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796297664128\", \"skills\": [], \"tags\": [\"probe\", \"updated\"], \"title\": \"Write Matrix Prompt v2\"}",
+      "go_preview": "{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796297664128\", \"skills\": [], \"tags\": [\"probe\", \"updated\"], \"title\": \"Write Matrix Prompt v2\"}"
     },
     {
       "name": "提示词-更新后读回",
@@ -3796,8 +3790,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"prompts\": [{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796255466195\", \"skills\": [], \"tags\": [\"probe\", \"updated\"], \"title\": \"Write Matrix Prompt v2\"}]}",
-      "go_preview": "{\"prompts\": [{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796255466196\", \"skills\": [], \"tags\": [\"probe\", \"updated\"], \"title\": \"Write Matrix Prompt v2\"}]}"
+      "py_preview": "{\"prompts\": [{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796297664128\", \"skills\": [], \"tags\": [\"probe\", \"updated\"], \"title\": \"Write Matrix Prompt v2\"}]}",
+      "go_preview": "{\"prompts\": [{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796297664128\", \"skills\": [], \"tags\": [\"probe\", \"updated\"], \"title\": \"Write Matrix Prompt v2\"}]}"
     },
     {
       "name": "提示词-删除",
@@ -3821,12 +3815,12 @@
         {
           "label": "deleted 回显",
           "ok": true,
-          "detail": "python='custom_1796255466195' go='custom_1796255466196'"
+          "detail": "python='custom_1796297664128' go='custom_1796297664128'"
         }
       ],
       "notes": [],
-      "py_preview": "{\"deleted\": \"custom_1796255466195\"}",
-      "go_preview": "{\"deleted\": \"custom_1796255466196\"}"
+      "py_preview": "{\"deleted\": \"custom_1796297664128\"}",
+      "go_preview": "{\"deleted\": \"custom_1796297664128\"}"
     },
     {
       "name": "提示词-删除后读回",
@@ -4069,12 +4063,12 @@
         {
           "label": "changes 非空",
           "ok": true,
-          "detail": "python=[{'n': 2, 'at': '2026-12-03T07:51:06+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'seeded', 'sources': [], 'before': None, 'after': '---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n'}, {'n': 3, 'at': '2026-12-03T07:51:06+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'edited on the Memory page', 'sources': [], 'before': '---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n', 'after': '---\\nauthor: owner\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body updated\\n'}] go=[{'n': 2, 'at': '2026-12-03T07:51:06+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'seeded', 'sources': [], 'before': None, 'after': '---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n'}, {'n': 3, 'at': '2026-12-03T07:51:06+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'edited on the Memory page', 'sources': [], 'before': '---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n', 'after': '---\\nauthor: owner\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body updated\\n'}]"
+          "detail": "python=[{'n': 2, 'at': '2026-12-03T19:34:24+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'seeded', 'sources': [], 'before': None, 'after': '---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n'}, {'n': 3, 'at': '2026-12-03T19:34:24+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'edited on the Memory page', 'sources': [], 'before': '---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n', 'after': '---\\nauthor: owner\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body updated\\n'}] go=[{'n': 2, 'at': '2026-12-03T19:34:24+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'seeded', 'sources': [], 'before': None, 'after': '---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n'}, {'n': 3, 'at': '2026-12-03T19:34:24+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'edited on the Memory page', 'sources': [], 'before': '---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n', 'after': '---\\nauthor: owner\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body updated\\n'}]"
         }
       ],
       "notes": [],
-      "py_preview": "{\"changes\": [{\"after\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n\", \"at\": \"2026-12-03T07:51:06+08:00\", \"…",
-      "go_preview": "{\"changes\": [{\"after\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n\", \"at\": \"2026-12-03T07:51:06+08:00\", \"…"
+      "py_preview": "{\"changes\": [{\"after\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n\", \"at\": \"2026-12-03T19:34:24+08:00\", \"…",
+      "go_preview": "{\"changes\": [{\"after\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n\", \"at\": \"2026-12-03T19:34:24+08:00\", \"…"
     },
     {
       "name": "记忆文件-恢复到创建版本",
@@ -4185,7 +4179,7 @@
         {
           "label": "session_id 非空",
           "ok": true,
-          "detail": "python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'"
+          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
         },
         {
           "label": "queen_id 非空",
@@ -4209,8 +4203,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"agent_path\": \"\", \"colony_id\": null, \"colony_spawned\": false, \"description\": \"\", \"goal\": \"\", \"has_worker\": false, \"loaded_at\": 1796255466.232675, \"node_count\": 0, \"queen_id\": \"queen_growth\", \"queen_name\": \"Steve Jobs\", …",
-      "go_preview": "{\"agent_path\": \"\", \"colony_id\": null, \"colony_spawned\": false, \"description\": \"\", \"goal\": \"\", \"has_worker\": false, \"loaded_at\": 1796255466.836044, \"node_count\": 0, \"queen_id\": \"queen_growth\", \"queen_name\": \"Steve Jobs\", …"
+      "py_preview": "{\"agent_path\": \"\", \"colony_id\": null, \"colony_spawned\": false, \"description\": \"\", \"goal\": \"\", \"has_worker\": false, \"loaded_at\": 1796297664.19617, \"node_count\": 0, \"queen_id\": \"queen_growth\", \"queen_name\": \"Steve Jobs\", \"…",
+      "go_preview": "{\"agent_path\": \"\", \"colony_id\": null, \"colony_spawned\": false, \"description\": \"\", \"goal\": \"\", \"has_worker\": false, \"loaded_at\": 1796297668.257812, \"node_count\": 0, \"queen_id\": \"queen_growth\", \"queen_name\": \"Steve Jobs\", …"
     },
     {
       "name": "会话-创建后详情",
@@ -4234,7 +4228,7 @@
         {
           "label": "session_id 回显",
           "ok": true,
-          "detail": "python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'"
+          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
         },
         {
           "label": "queen_id 相同",
@@ -4248,8 +4242,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"agent_path\": \"\", \"colony_id\": null, \"colony_spawned\": false, \"description\": \"\", \"entry_points\": [], \"goal\": \"\", \"has_worker\": false, \"loaded_at\": 1796255466.232675, \"node_count\": 0, \"queen_id\": \"queen_growth\", \"queen_n…",
-      "go_preview": "{\"agent_path\": \"\", \"colony_id\": null, \"colony_spawned\": false, \"description\": \"\", \"entry_points\": [], \"goal\": \"\", \"has_worker\": false, \"loaded_at\": 1796255466.836044, \"node_count\": 0, \"queen_id\": \"queen_growth\", \"queen_n…"
+      "py_preview": "{\"agent_path\": \"\", \"colony_id\": null, \"colony_spawned\": false, \"description\": \"\", \"entry_points\": [], \"goal\": \"\", \"has_worker\": false, \"loaded_at\": 1796297664.19617, \"node_count\": 0, \"queen_id\": \"queen_growth\", \"queen_na…",
+      "go_preview": "{\"agent_path\": \"\", \"colony_id\": null, \"colony_spawned\": false, \"description\": \"\", \"entry_points\": [], \"goal\": \"\", \"has_worker\": false, \"loaded_at\": 1796297668.257812, \"node_count\": 0, \"queen_id\": \"queen_growth\", \"queen_n…"
     },
     {
       "name": "会话-记录消息",
@@ -4404,7 +4398,7 @@
         {
           "label": "session_id 回显",
           "ok": true,
-          "detail": "python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'"
+          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
         },
         {
           "label": "archived 为空",
@@ -4413,8 +4407,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"archived\": [], \"session_id\": \"session_20261203_075106_b347b6f4\"}",
-      "go_preview": "{\"archived\": [], \"session_id\": \"session_20261203_075106_2f7eb28d\"}"
+      "py_preview": "{\"archived\": [], \"session_id\": \"session_20261203_193424_2a0d05d1\"}",
+      "go_preview": "{\"archived\": [], \"session_id\": \"session_20261203_193428_20506a60\"}"
     },
     {
       "name": "会话-恢复归档任务",
@@ -4438,7 +4432,7 @@
         {
           "label": "session_id 回显",
           "ok": true,
-          "detail": "python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'"
+          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
         },
         {
           "label": "restored 为空",
@@ -4447,8 +4441,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"restored\": [], \"session_id\": \"session_20261203_075106_b347b6f4\"}",
-      "go_preview": "{\"restored\": [], \"session_id\": \"session_20261203_075106_2f7eb28d\"}"
+      "py_preview": "{\"restored\": [], \"session_id\": \"session_20261203_193424_2a0d05d1\"}",
+      "go_preview": "{\"restored\": [], \"session_id\": \"session_20261203_193428_20506a60\"}"
     },
     {
       "name": "会话-标记 colony 已生成",
@@ -4472,7 +4466,7 @@
         {
           "label": "session_id 回显",
           "ok": true,
-          "detail": "python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'"
+          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
         },
         {
           "label": "colony_spawned 为 true",
@@ -4486,8 +4480,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"colony_spawned\": true, \"session_id\": \"session_20261203_075106_b347b6f4\", \"spawned_colony_id\": \"write-matrix-colony\"}",
-      "go_preview": "{\"colony_spawned\": true, \"session_id\": \"session_20261203_075106_2f7eb28d\", \"spawned_colony_id\": \"write-matrix-colony\"}"
+      "py_preview": "{\"colony_spawned\": true, \"session_id\": \"session_20261203_193424_2a0d05d1\", \"spawned_colony_id\": \"write-matrix-colony\"}",
+      "go_preview": "{\"colony_spawned\": true, \"session_id\": \"session_20261203_193428_20506a60\", \"spawned_colony_id\": \"write-matrix-colony\"}"
     },
     {
       "name": "会话-上传附件",
@@ -4511,7 +4505,7 @@
         {
           "label": "session_id 回显",
           "ok": true,
-          "detail": "python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'"
+          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
         },
         {
           "label": "filename 相同",
@@ -4590,12 +4584,12 @@
         {
           "label": "size 是数字",
           "ok": true,
-          "detail": "python=27132 go=14720"
+          "detail": "python=27148 go=14717"
         },
         {
           "label": "sha256 非空",
           "ok": true,
-          "detail": "python='c89aa08d8f1c8643b48bd7fef55672c3427e090de933e746b9fbecae15247909' go='05b7623d98d4186f2fd5db01bd2c326bed3e3768c7a0e0d1d00c09999879adc8'"
+          "detail": "python='e8aaa32f73c21ef443ab377826f81ddaafb34e2d052ab646a62b91e6418e2e17' go='2e111631521510569267930c80f4c623706e288651247f74134ca42b659dda46'"
         },
         {
           "label": "stats.files 是数字",
@@ -4604,8 +4598,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"bundle_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/tmp-python/hive-session-reports/report_20261203_075107_session_20261203_075106_b347b6f4.tar.gz\", \"content_type\": \"application/gzip…",
-      "go_preview": "{\"bundle_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/tmp-go/hive-session-reports-2905588086/report_20261203_075107_session_20261203_075106_2f7eb28d.tar.gz\", \"content_type\": \"applicati…"
+      "py_preview": "{\"bundle_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/tmp-python/hive-session-reports/report_20261203_193428_session_20261203_193424_2a0d05d1.tar.gz\", \"content_type\": \"application/gzip…",
+      "go_preview": "{\"bundle_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/tmp-go/hive-session-reports-1936890177/report_20261203_193428_session_20261203_193428_20506a60.tar.gz\", \"content_type\": \"applicati…"
     },
     {
       "name": "会话-分叉",
@@ -4629,7 +4623,7 @@
         {
           "label": "fork session_id 非空",
           "ok": true,
-          "detail": "python='session_20261203_075107_f3eedd6c' go='session_20261203_075107_05070233'"
+          "detail": "python='session_20261203_193428_137bf81f' go='session_20261203_193428_1943e560'"
         },
         {
           "label": "fork queen_id 非空",
@@ -4638,8 +4632,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"queen_id\": \"queen_growth\", \"session_id\": \"session_20261203_075107_f3eedd6c\"}",
-      "go_preview": "{\"queen_id\": \"queen_growth\", \"session_id\": \"session_20261203_075107_05070233\"}"
+      "py_preview": "{\"queen_id\": \"queen_growth\", \"session_id\": \"session_20261203_193428_137bf81f\"}",
+      "go_preview": "{\"queen_id\": \"queen_growth\", \"session_id\": \"session_20261203_193428_1943e560\"}"
     },
     {
       "name": "会话-分叉后历史",
@@ -4672,8 +4666,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796255467.126501, \"forked_from\": \"session_20261203_075106_b347b6f4\", \"has_messages\": true, \"last_active_at\": 1796255467…",
-      "go_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796255467.150301, \"forked_from\": \"session_20261203_075106_2f7eb28d\", \"has_messages\": true, \"last_active_at\": 1796255467…"
+      "py_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796297668.93617, \"forked_from\": \"session_20261203_193424_2a0d05d1\", \"has_messages\": true, \"last_active_at\": 1796297668.…",
+      "go_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": false, \"created_at\": 1796297668.285911, \"forked_from\": null, \"has_messages\": true, \"last_active_at\": 1796297668.539812, \"last_message\": null…"
     },
     {
       "name": "会话-标题更新",
@@ -4697,7 +4691,7 @@
         {
           "label": "session_id 回显",
           "ok": true,
-          "detail": "python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'"
+          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
         },
         {
           "label": "title 相同",
@@ -4706,8 +4700,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"session_id\": \"session_20261203_075106_b347b6f4\", \"title\": \"Write Matrix Session\"}",
-      "go_preview": "{\"session_id\": \"session_20261203_075106_2f7eb28d\", \"title\": \"Write Matrix Session\"}"
+      "py_preview": "{\"session_id\": \"session_20261203_193424_2a0d05d1\", \"title\": \"Write Matrix Session\"}",
+      "go_preview": "{\"session_id\": \"session_20261203_193428_20506a60\", \"title\": \"Write Matrix Session\"}"
     },
     {
       "name": "会话-标题读回",
@@ -4740,8 +4734,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796255467.126501, \"forked_from\": \"session_20261203_075106_b347b6f4\", \"has_messages\": true, \"last_active_at\": 1796255467…",
-      "go_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796255467.150301, \"forked_from\": \"session_20261203_075106_2f7eb28d\", \"has_messages\": true, \"last_active_at\": 1796255467…"
+      "py_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796297668.93617, \"forked_from\": \"session_20261203_193424_2a0d05d1\", \"has_messages\": true, \"last_active_at\": 1796297668.…",
+      "go_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": false, \"created_at\": 1796297668.285911, \"forked_from\": null, \"has_messages\": true, \"last_active_at\": 1796297668.539812, \"last_message\": null…"
     },
     {
       "name": "触发器-创建",
@@ -4823,8 +4817,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe\", \"trigger_config\": {\"interval_minutes\": 60, \"next_fire_at\": 1796259067176, \"next_fire…",
-      "go_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe\", \"trigger_config\": {\"interval_minutes\": 60, \"next_fire_at\": 1796259067176, \"next_fire…"
+      "py_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe\", \"trigger_config\": {\"interval_minutes\": 60, \"next_fire_at\": 1796301269210, \"next_fire…",
+      "go_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe\", \"trigger_config\": {\"interval_minutes\": 60, \"next_fire_at\": 1796301269212, \"next_fire…"
     },
     {
       "name": "触发器-更新",
@@ -4896,8 +4890,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe updated\", \"trigger_config\": {\"interval_minutes\": 90, \"next_fire_at\": 1796260867183, \"n…",
-      "go_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe updated\", \"trigger_config\": {\"interval_minutes\": 90, \"next_fire_at\": 1796260867183, \"n…"
+      "py_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe updated\", \"trigger_config\": {\"interval_minutes\": 90, \"next_fire_at\": 1796303069274, \"n…",
+      "go_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe updated\", \"trigger_config\": {\"interval_minutes\": 90, \"next_fire_at\": 1796303069275, \"n…"
     },
     {
       "name": "触发器-停用",
@@ -5056,8 +5050,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe updated\", \"trigger_config\": {\"interval_minutes\": 90, \"next_fire_at\": 1796260867192, \"n…",
-      "go_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe updated\", \"trigger_config\": {\"interval_minutes\": 90, \"next_fire_at\": 1796260867192, \"n…"
+      "py_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe updated\", \"trigger_config\": {\"interval_minutes\": 90, \"next_fire_at\": 1796303069362, \"n…",
+      "go_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe updated\", \"trigger_config\": {\"interval_minutes\": 90, \"next_fire_at\": 1796303069363, \"n…"
     },
     {
       "name": "触发器-重复启用幂等",
@@ -5110,7 +5104,7 @@
         {
           "label": "session_id 回显",
           "ok": true,
-          "detail": "python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'"
+          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
         },
         {
           "label": "stopped 为 true",
@@ -5119,8 +5113,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"session_id\": \"session_20261203_075106_b347b6f4\", \"stopped\": true}",
-      "go_preview": "{\"session_id\": \"session_20261203_075106_2f7eb28d\", \"stopped\": true}"
+      "py_preview": "{\"session_id\": \"session_20261203_193424_2a0d05d1\", \"stopped\": true}",
+      "go_preview": "{\"session_id\": \"session_20261203_193428_20506a60\", \"stopped\": true}"
     },
     {
       "name": "会话-删除后 live 列表不再包含",
@@ -5173,7 +5167,7 @@
         {
           "label": "session_id 回显",
           "ok": true,
-          "detail": "python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'"
+          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
         },
         {
           "label": "live 为 false",
@@ -5192,8 +5186,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"agent_name\": null, \"agent_path\": null, \"cold\": true, \"colony_spawned\": true, \"created_at\": 1796255466.236953, \"has_messages\": true, \"live\": false, \"session_id\": \"session_20261203_075106_b347b6f4\", \"spawned_colony_id\": …",
-      "go_preview": "{\"agent_name\": null, \"agent_path\": null, \"cold\": true, \"colony_spawned\": true, \"created_at\": 1796255466.8465788, \"has_messages\": true, \"live\": false, \"session_id\": \"session_20261203_075106_2f7eb28d\", \"spawned_colony_id\":…"
+      "py_preview": "{\"agent_name\": null, \"agent_path\": null, \"cold\": true, \"colony_spawned\": true, \"created_at\": 1796297664.205361, \"has_messages\": true, \"live\": false, \"session_id\": \"session_20261203_193424_2a0d05d1\", \"spawned_colony_id\": …",
+      "go_preview": "{\"agent_name\": null, \"agent_path\": null, \"cold\": true, \"colony_spawned\": true, \"created_at\": 1796297668.285911, \"has_messages\": true, \"live\": false, \"session_id\": \"session_20261203_193428_20506a60\", \"spawned_colony_id\": …"
     },
     {
       "name": "会话-重复删除为 404",
@@ -5221,8 +5215,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"error\": \"Session 'session_20261203_075106_b347b6f4' not found\"}",
-      "go_preview": "{\"error\": \"Session 'session_20261203_075106_2f7eb28d' not found\"}"
+      "py_preview": "{\"error\": \"Session 'session_20261203_193424_2a0d05d1' not found\"}",
+      "go_preview": "{\"error\": \"Session 'session_20261203_193428_20506a60' not found\"}"
     },
     {
       "name": "会话-从历史删除",
@@ -5246,12 +5240,12 @@
         {
           "label": "deleted 回显",
           "ok": true,
-          "detail": "python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'"
+          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
         }
       ],
       "notes": [],
-      "py_preview": "{\"deleted\": \"session_20261203_075106_b347b6f4\"}",
-      "go_preview": "{\"deleted\": \"session_20261203_075106_2f7eb28d\"}"
+      "py_preview": "{\"deleted\": \"session_20261203_193424_2a0d05d1\"}",
+      "go_preview": "{\"deleted\": \"session_20261203_193428_20506a60\"}"
     },
     {
       "name": "会话-历史删除后读回",
@@ -5279,8 +5273,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796255467.126501, \"forked_from\": \"session_20261203_075106_b347b6f4\", \"has_messages\": true, \"last_active_at\": 1796255467…",
-      "go_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796255467.150301, \"forked_from\": \"session_20261203_075106_2f7eb28d\", \"has_messages\": true, \"last_active_at\": 1796255467…"
+      "py_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796297668.93617, \"forked_from\": \"session_20261203_193424_2a0d05d1\", \"has_messages\": true, \"last_active_at\": 1796297668.…",
+      "go_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796297668.9949708, \"forked_from\": \"session_20261203_193428_20506a60\", \"has_messages\": true, \"last_active_at\": 179629766…"
     },
     {
       "name": "会话-删除 fork 历史",
@@ -5304,12 +5298,12 @@
         {
           "label": "deleted 回显 fork",
           "ok": true,
-          "detail": "python='session_20261203_075107_f3eedd6c' go='session_20261203_075107_05070233'"
+          "detail": "python='session_20261203_193428_137bf81f' go='session_20261203_193428_1943e560'"
         }
       ],
       "notes": [],
-      "py_preview": "{\"deleted\": \"session_20261203_075107_f3eedd6c\"}",
-      "go_preview": "{\"deleted\": \"session_20261203_075107_05070233\"}"
+      "py_preview": "{\"deleted\": \"session_20261203_193428_137bf81f\"}",
+      "go_preview": "{\"deleted\": \"session_20261203_193428_1943e560\"}"
     },
     {
       "name": "会话-fork 历史删除后读回",
@@ -5803,18 +5797,11 @@
       "route": "/api/queen/{}/skills/reload",
       "py_status": 200,
       "go_status": 200,
-      "ok": false,
-      "diff_count": 6,
+      "ok": true,
+      "diff_count": 0,
       "shape_diff": {
         "missing_in_go": [],
-        "extra_in_go": [
-          "live (object)",
-          "live.errors (array)",
-          "live.failed (number)",
-          "live.reloaded (number)",
-          "live.runtimes (number)",
-          "live.targets (array)"
-        ],
+        "extra_in_go": [],
         "type_mismatch": []
       },
       "checks": [
@@ -5836,7 +5823,7 @@
       ],
       "notes": [],
       "py_preview": "{\"kind\": \"queen\", \"ok\": true, \"target\": \"queen_growth\"}",
-      "go_preview": "{\"kind\": \"queen\", \"live\": {\"errors\": [], \"failed\": 0, \"reloaded\": 0, \"runtimes\": 0, \"targets\": []}, \"ok\": true, \"target\": \"queen_growth\"}"
+      "go_preview": "{\"kind\": \"queen\", \"ok\": true, \"target\": \"queen_growth\"}"
     },
     {
       "name": "女王-灵魂配置读回",
@@ -5943,7 +5930,7 @@
         {
           "label": "installed_path 非空",
           "ok": true,
-          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/queens/matrix_queen/skills/matrix-custom-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/queens/matrix_queen/skills/matrix-custom-skill'"
+          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/queens/matrix_queen/skills/matrix-custom-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/queens/matrix_queen/skills/matrix-custom-skill'"
         },
         {
           "label": "replaced 为 false",
@@ -5962,8 +5949,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"enabled\": true, \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/queens/matrix_queen/skills/matrix-custom-skill\", \"name\": \"matrix-custom-skill\", \"provenance\": \"use…",
-      "go_preview": "{\"enabled\": true, \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/queens/matrix_queen/skills/matrix-custom-skill\", \"name\": \"matrix-custom-skill\", \"provenance\": \"user_ui…"
+      "py_preview": "{\"enabled\": true, \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/queens/matrix_queen/skills/matrix-custom-skill\", \"name\": \"matrix-custom-skill\", \"provenance\": \"use…",
+      "go_preview": "{\"enabled\": true, \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/queens/matrix_queen/skills/matrix-custom-skill\", \"name\": \"matrix-custom-skill\", \"provenance\": \"user_ui…"
     },
     {
       "name": "女王技能-正文读回",
@@ -6006,8 +5993,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"base_dir\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/queens/matrix_queen/skills/matrix-custom-skill\", \"body\": \"# Write Matrix Skill\\n\\nBody.\", \"description\": \"write m…",
-      "go_preview": "{\"base_dir\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/queens/matrix_queen/skills/matrix-custom-skill\", \"body\": \"# Write Matrix Skill\\n\\nBody.\", \"description\": \"write matri…"
+      "py_preview": "{\"base_dir\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/queens/matrix_queen/skills/matrix-custom-skill\", \"body\": \"# Write Matrix Skill\\n\\nBody.\", \"description\": \"write m…",
+      "go_preview": "{\"base_dir\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/queens/matrix_queen/skills/matrix-custom-skill\", \"body\": \"# Write Matrix Skill\\n\\nBody.\", \"description\": \"write matri…"
     },
     {
       "name": "女王技能-更新开关",
@@ -6075,12 +6062,12 @@
         {
           "label": "installed_path 非空",
           "ok": true,
-          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/queens/matrix_queen/skills/matrix-custom-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/queens/matrix_queen/skills/matrix-custom-skill'"
+          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/queens/matrix_queen/skills/matrix-custom-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/queens/matrix_queen/skills/matrix-custom-skill'"
         }
       ],
       "notes": [],
-      "py_preview": "{\"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/queens/matrix_queen/skills/matrix-custom-skill\", \"name\": \"matrix-custom-skill\"}",
-      "go_preview": "{\"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/queens/matrix_queen/skills/matrix-custom-skill\", \"name\": \"matrix-custom-skill\"}"
+      "py_preview": "{\"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/queens/matrix_queen/skills/matrix-custom-skill\", \"name\": \"matrix-custom-skill\"}",
+      "go_preview": "{\"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/queens/matrix_queen/skills/matrix-custom-skill\", \"name\": \"matrix-custom-skill\"}"
     },
     {
       "name": "女王技能-重命名",
@@ -6245,7 +6232,7 @@
         {
           "label": "upload_id 非空",
           "ok": true,
-          "detail": "python='f6a5ad2203f14c81' go='0563380cc6830375'"
+          "detail": "python='97ac9ec88c1e2de2' go='6d03c34942a422b0'"
         },
         {
           "label": "received 为 0",
@@ -6254,8 +6241,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"received\": 0, \"upload_id\": \"f6a5ad2203f14c81\"}",
-      "go_preview": "{\"received\": 0, \"upload_id\": \"0563380cc6830375\"}"
+      "py_preview": "{\"received\": 0, \"upload_id\": \"97ac9ec88c1e2de2\"}",
+      "go_preview": "{\"received\": 0, \"upload_id\": \"6d03c34942a422b0\"}"
     },
     {
       "name": "Colony 导入-初始化回显",
@@ -6279,12 +6266,12 @@
         {
           "label": "upload_id 非空",
           "ok": true,
-          "detail": "python='95d107e759b204c9' go='3b6a4706d60f2e73'"
+          "detail": "python='f492ba64d933c036' go='32a98fb48aad8093'"
         }
       ],
       "notes": [],
-      "py_preview": "{\"received\": 0, \"upload_id\": \"95d107e759b204c9\"}",
-      "go_preview": "{\"received\": 0, \"upload_id\": \"3b6a4706d60f2e73\"}"
+      "py_preview": "{\"received\": 0, \"upload_id\": \"f492ba64d933c036\"}",
+      "go_preview": "{\"received\": 0, \"upload_id\": \"32a98fb48aad8093\"}"
     },
     {
       "name": "Colony 导入-分块",
@@ -6342,7 +6329,7 @@
         {
           "label": "path 非空",
           "ok": true,
-          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/colonies/matrix_colony' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/colonies/matrix_colony'"
+          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/colonies/matrix_colony' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/colonies/matrix_colony'"
         },
         {
           "label": "files_imported 为 3",
@@ -6356,8 +6343,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"files_imported\": 3, \"name\": \"matrix_colony\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/colonies/matrix_colony\", \"replaced\": false}",
-      "go_preview": "{\"files_imported\": 3, \"name\": \"matrix_colony\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/colonies/matrix_colony\", \"replaced\": false}"
+      "py_preview": "{\"files_imported\": 3, \"name\": \"matrix_colony\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/colonies/matrix_colony\", \"replaced\": false}",
+      "go_preview": "{\"files_imported\": 3, \"name\": \"matrix_colony\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/colonies/matrix_colony\", \"replaced\": false}"
     },
     {
       "name": "Colony 数据表-更新行",
@@ -6692,7 +6679,7 @@
         {
           "label": "path 非空",
           "ok": true,
-          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/colonies/matrix_legacy' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/colonies/matrix_legacy'"
+          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/colonies/matrix_legacy' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/colonies/matrix_legacy'"
         },
         {
           "label": "files_imported 为 3",
@@ -6706,8 +6693,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"files_imported\": 3, \"name\": \"matrix_legacy\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/colonies/matrix_legacy\", \"replaced\": false}",
-      "go_preview": "{\"files_imported\": 3, \"name\": \"matrix_legacy\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/colonies/matrix_legacy\", \"replaced\": false}"
+      "py_preview": "{\"files_imported\": 3, \"name\": \"matrix_legacy\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/colonies/matrix_legacy\", \"replaced\": false}",
+      "go_preview": "{\"files_imported\": 3, \"name\": \"matrix_legacy\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/colonies/matrix_legacy\", \"replaced\": false}"
     },
     {
       "name": "Colony 旧版导入-软删除",
@@ -6833,12 +6820,12 @@
         {
           "label": "upload_id 非空",
           "ok": true,
-          "detail": "python='122e7a757d097ee0' go='8c29a28992e359c0'"
+          "detail": "python='94f57dac577e369d' go='39d2be1687de227c'"
         }
       ],
       "notes": [],
-      "py_preview": "{\"received\": 0, \"upload_id\": \"122e7a757d097ee0\"}",
-      "go_preview": "{\"received\": 0, \"upload_id\": \"8c29a28992e359c0\"}"
+      "py_preview": "{\"received\": 0, \"upload_id\": \"94f57dac577e369d\"}",
+      "go_preview": "{\"received\": 0, \"upload_id\": \"39d2be1687de227c\"}"
     },
     {
       "name": "Colony 导入-取消",
@@ -6891,7 +6878,7 @@
         {
           "label": "installed_path 非空",
           "ok": true,
-          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/skills/matrix-upload-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/skills/matrix-upload-skill'"
+          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/skills/matrix-upload-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/skills/matrix-upload-skill'"
         },
         {
           "label": "replaced 为 false",
@@ -6915,8 +6902,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"enabled\": true, \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/skills/matrix-upload-skill\", \"name\": \"matrix-upload-skill\", \"replaced\": false, \"scope\": \"user\", \"t…",
-      "go_preview": "{\"enabled\": true, \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/skills/matrix-upload-skill\", \"name\": \"matrix-upload-skill\", \"replaced\": false, \"scope\": \"user\", \"targe…"
+      "py_preview": "{\"enabled\": true, \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/skills/matrix-upload-skill\", \"name\": \"matrix-upload-skill\", \"replaced\": false, \"scope\": \"user\", \"t…",
+      "go_preview": "{\"enabled\": true, \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/skills/matrix-upload-skill\", \"name\": \"matrix-upload-skill\", \"replaced\": false, \"scope\": \"user\", \"targe…"
     },
     {
       "name": "技能上传-详情读回",
@@ -6954,8 +6941,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"base_dir\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/skills/matrix-upload-skill\", \"body\": \"---\\nname: matrix-upload-skill\\ndescription: write matrix uploaded skill\\n-…",
-      "go_preview": "{\"base_dir\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/skills/matrix-upload-skill\", \"body\": \"---\\nname: matrix-upload-skill\\ndescription: write matrix uploaded skill\\n---\\n…"
+      "py_preview": "{\"base_dir\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/skills/matrix-upload-skill\", \"body\": \"---\\nname: matrix-upload-skill\\ndescription: write matrix uploaded skill\\n-…",
+      "go_preview": "{\"base_dir\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/skills/matrix-upload-skill\", \"body\": \"---\\nname: matrix-upload-skill\\ndescription: write matrix uploaded skill\\n---\\n…"
     }
   ],
   "state": {
@@ -7051,7 +7038,7 @@
     },
     "prompt_created": {
       "python": {
-        "id": "custom_1796255466195",
+        "id": "custom_1796297664128",
         "title": "Write Matrix Prompt",
         "category": "custom",
         "content": "write matrix probe content",
@@ -7065,7 +7052,7 @@
         "category": "custom",
         "content": "write matrix probe content",
         "custom": true,
-        "id": "custom_1796255466196",
+        "id": "custom_1796297664128",
         "skills": [],
         "tags": [
           "probe"
@@ -7091,7 +7078,7 @@
         "author": null,
         "learned": "2026-12-03",
         "confirmed": "2026-12-03",
-        "mtime": 1796255466.2110174,
+        "mtime": 1796297664.1555734,
         "scope": "global",
         "scope_name": "",
         "content": "---\nname: Write Matrix Memory\ndescription: write matrix probe\ntype: profile\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body\n",
@@ -7105,7 +7092,7 @@
         "description": "write matrix probe",
         "filename": "write-matrix-probe.md",
         "learned": "2026-12-03",
-        "mtime": 1796255466.2115192,
+        "mtime": 1796297664.1574392,
         "name": "Write Matrix Memory",
         "path": "global/write-matrix-probe.md",
         "scope": "global",
@@ -7123,7 +7110,7 @@
         "author": "owner",
         "learned": "2026-12-03",
         "confirmed": "2026-12-03",
-        "mtime": 1796255466.2169714,
+        "mtime": 1796297664.1645012,
         "scope": "global",
         "scope_name": "",
         "content": "---\nauthor: owner\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body updated\n"
@@ -7135,7 +7122,7 @@
         "description": null,
         "filename": "write-matrix-probe.md",
         "learned": "2026-12-03",
-        "mtime": 1796255466.2174344,
+        "mtime": 1796297664.1658053,
         "name": null,
         "path": "global/write-matrix-probe.md",
         "scope": "global",
@@ -7153,15 +7140,15 @@
     },
     "session_created": {
       "python": {
-        "session_id": "session_20261203_075106_b347b6f4",
+        "session_id": "session_20261203_193424_2a0d05d1",
         "colony_id": null,
         "has_worker": false,
         "agent_path": "",
         "description": "",
         "goal": "",
         "node_count": 0,
-        "loaded_at": 1796255466.232675,
-        "uptime_seconds": 0.6,
+        "loaded_at": 1796297664.19617,
+        "uptime_seconds": 4.1,
         "queen_phase": "independent",
         "queen_supports_images": true,
         "queen_id": "queen_growth",
@@ -7176,22 +7163,22 @@
         "description": "",
         "goal": "",
         "has_worker": false,
-        "loaded_at": 1796255466.836044,
+        "loaded_at": 1796297668.257812,
         "node_count": 0,
         "queen_id": "queen_growth",
         "queen_name": "Steve Jobs",
         "queen_phase": "independent",
         "queen_supports_images": true,
-        "session_id": "session_20261203_075106_2f7eb28d",
+        "session_id": "session_20261203_193428_20506a60",
         "spawned_colony_id": null,
-        "uptime_seconds": 0
+        "uptime_seconds": 0.1
       }
     },
     "attachment_uploaded": {
       "python": {
         "filename": "matrix-note.txt",
         "path": "data/attachments/matrix-note.txt",
-        "session_id": "session_20261203_075106_b347b6f4",
+        "session_id": "session_20261203_193424_2a0d05d1",
         "content_type": "text/plain",
         "original_name": "matrix-note.txt",
         "extracted_text": "matrix attachment body",
@@ -7204,23 +7191,23 @@
         "original_name": "matrix-note.txt",
         "page_images": [],
         "path": "data/attachments/matrix-note.txt",
-        "session_id": "session_20261203_075106_2f7eb28d"
+        "session_id": "session_20261203_193428_20506a60"
       }
     },
     "report_bundle": {
       "python": {
         "ok": true,
-        "filename": "report_20261203_075107_session_20261203_075106_b347b6f4.tar.gz",
-        "bundle_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/tmp-python/hive-session-reports/report_20261203_075107_session_20261203_075106_b347b6f4.tar.gz",
-        "size": 27132,
-        "sha256": "c89aa08d8f1c8643b48bd7fef55672c3427e090de933e746b9fbecae15247909",
+        "filename": "report_20261203_193428_session_20261203_193424_2a0d05d1.tar.gz",
+        "bundle_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/tmp-python/hive-session-reports/report_20261203_193428_session_20261203_193424_2a0d05d1.tar.gz",
+        "size": 27148,
+        "sha256": "e8aaa32f73c21ef443ab377826f81ddaafb34e2d052ab646a62b91e6418e2e17",
         "content_type": "application/gzip",
         "marker": {
           "label": "bad",
           "label_source": "user_reported",
           "description": "write matrix probe",
           "severity": "low",
-          "reported_at": "2026-12-02T23:51:07Z",
+          "reported_at": "2026-12-03T11:34:28Z",
           "reporter": "desktop"
         },
         "stats": {
@@ -7232,20 +7219,20 @@
         }
       },
       "go": {
-        "bundle_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/tmp-go/hive-session-reports-2905588086/report_20261203_075107_session_20261203_075106_2f7eb28d.tar.gz",
+        "bundle_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/tmp-go/hive-session-reports-1936890177/report_20261203_193428_session_20261203_193428_20506a60.tar.gz",
         "content_type": "application/gzip",
-        "filename": "report_20261203_075107_session_20261203_075106_2f7eb28d.tar.gz",
+        "filename": "report_20261203_193428_session_20261203_193428_20506a60.tar.gz",
         "marker": {
           "label": "bad",
           "label_source": "user_reported",
           "description": "write matrix probe",
           "severity": "low",
-          "reported_at": "2026-12-02T23:51:07Z",
+          "reported_at": "2026-12-03T11:34:28Z",
           "reporter": "desktop"
         },
         "ok": true,
-        "sha256": "05b7623d98d4186f2fd5db01bd2c326bed3e3768c7a0e0d1d00c09999879adc8",
-        "size": 14720,
+        "sha256": "2e111631521510569267930c80f4c623706e288651247f74134ca42b659dda46",
+        "size": 14717,
         "stats": {
           "binary_files": 0,
           "binary_omitted": 0,
@@ -7257,12 +7244,12 @@
     },
     "session_forked": {
       "python": {
-        "session_id": "session_20261203_075107_f3eedd6c",
+        "session_id": "session_20261203_193428_137bf81f",
         "queen_id": "queen_growth"
       },
       "go": {
         "queen_id": "queen_growth",
-        "session_id": "session_20261203_075107_05070233"
+        "session_id": "session_20261203_193428_1943e560"
       }
     },
     "trigger_after_deactivate": {
@@ -7307,8 +7294,8 @@
             "trigger_type": "timer",
             "trigger_config": {
               "interval_minutes": 90,
-              "next_fire_in": 5399.995888125006,
-              "next_fire_at": 1796260867192
+              "next_fire_in": 5399.994823959001,
+              "next_fire_at": 1796303069362
             },
             "name": "Write Matrix Timer",
             "task": "write matrix probe updated",
@@ -7325,8 +7312,8 @@
             "trigger_type": "timer",
             "trigger_config": {
               "interval_minutes": 90,
-              "next_fire_at": 1796260867192,
-              "next_fire_in": 5399.995886087418
+              "next_fire_at": 1796303069363,
+              "next_fire_in": 5399.994610071182
             },
             "name": "Write Matrix Timer",
             "task": "write matrix probe updated",
@@ -7339,11 +7326,11 @@
     },
     "session_after_delete": {
       "python": {
-        "session_id": "session_20261203_075106_b347b6f4",
+        "session_id": "session_20261203_193424_2a0d05d1",
         "cold": true,
         "live": false,
         "has_messages": true,
-        "created_at": 1796255466.236953,
+        "created_at": 1796297664.205361,
         "agent_name": null,
         "agent_path": null,
         "colony_spawned": true,
@@ -7354,10 +7341,10 @@
         "agent_path": null,
         "cold": true,
         "colony_spawned": true,
-        "created_at": 1796255466.8465788,
+        "created_at": 1796297668.285911,
         "has_messages": true,
         "live": false,
-        "session_id": "session_20261203_075106_2f7eb28d",
+        "session_id": "session_20261203_193428_20506a60",
         "spawned_colony_id": "write-matrix-colony"
       }
     },
@@ -7365,11 +7352,11 @@
       "python": {
         "meta": {
           "queen_id": "queen_growth",
-          "created_at": 1796255466.236953,
+          "created_at": 1796297664.205361,
           "phase": "independent",
           "colony_spawned": true,
           "spawned_colony_id": "write-matrix-colony",
-          "spawned_colony_at": "2026-12-02T23:51:07.087599+00:00",
+          "spawned_colony_at": "2026-12-03T11:34:28.835635+00:00",
           "title": "Write Matrix Session",
           "title_source": "user"
         },
@@ -7379,10 +7366,10 @@
       "go": {
         "meta": {
           "colony_spawned": true,
-          "created_at": 1796255466.8465788,
+          "created_at": 1796297668.285911,
           "phase": "independent",
           "queen_id": "queen_growth",
-          "spawned_colony_at": "2026-12-02T23:51:07.090838+00:00",
+          "spawned_colony_at": "2026-12-03T11:34:28.837857+00:00",
           "spawned_colony_id": "write-matrix-colony",
           "title": "Write Matrix Session",
           "title_source": "user"
@@ -7393,12 +7380,12 @@
     },
     "colony_import_init": {
       "python": {
-        "upload_id": "95d107e759b204c9",
+        "upload_id": "f492ba64d933c036",
         "received": 0
       },
       "go": {
         "received": 0,
-        "upload_id": "3b6a4706d60f2e73"
+        "upload_id": "32a98fb48aad8093"
       }
     },
     "colony_metadata_after_rename": {

@@ -1,5 +1,5 @@
-[write-matrix] python home: /var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home
-[write-matrix] go home:     /var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home
+[write-matrix] python home: /var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home
+[write-matrix] go home:     /var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home
 [write-matrix] ports: python=18900 go=18901
 [write-matrix] PASS 配置功能开关-基线: python=200 go=200
 [write-matrix] PASS 配置功能开关-写入: python=200 go=200
@@ -117,7 +117,7 @@
 [write-matrix] PASS 女王-头像删除后读回: python=200 go=200
 [write-matrix] PASS 女王-工具白名单写入: python=200 go=200
 [write-matrix] PASS 女王-工具白名单重置: python=200 go=200
-[write-matrix] FAIL 女王技能-重载: python=200 go=200
+[write-matrix] PASS 女王技能-重载: python=200 go=200
 [write-matrix] PASS 女王-灵魂配置读回: python=200 go=200
 [write-matrix] PASS 自定义女王-创建: python=201 go=201
 [write-matrix] PASS 女王技能-创建: python=201 go=201
@@ -150,10 +150,9 @@
 [write-matrix] PASS 技能上传-用户作用域: python=201 go=201
 [write-matrix] PASS 技能上传-详情读回: python=200 go=200
 
-[write-matrix] report: /Users/mac/hive/.wt/lane-api-write-full/go_hive/docs/e2e-assets/api-write-full-20261203/REPORT.md
-[write-matrix] json:   /Users/mac/hive/.wt/lane-api-write-full/go_hive/docs/e2e-assets/api-write-full-20261203/matrix.json
-[write-matrix] coverage: /Users/mac/hive/.wt/lane-api-write-full/go_hive/docs/e2e-assets/api-write-full-20261203/route-coverage.json
-[write-matrix] write probes: 147/148 PASS, 1 failed
+[write-matrix] report: /tmp/reload-report2.md
+[write-matrix] json:   /tmp/reload-matrix2.json
+[write-matrix] coverage: /Users/mac/hive/go_hive/docs/e2e-assets/api-write-full-20261203/route-coverage.json
+[write-matrix] write probes: 148/148 PASS, 0 failed
 [write-matrix] mutating comparisons: 100 calls, 81 unique method+route, 74 shapes
 [write-matrix] non-GET coverage: 81/131 probed, 50 classified
-[write-matrix] registered gap: 女王技能-重载 — Go returns an extra `live` object (`live.reloaded/runtimes/targets/errors/failed`) that the Python reference does not return; the shared fields match. The Go payload exposes useful reload telemetry, so this is registered as a shape gap rather than silently trimmed.

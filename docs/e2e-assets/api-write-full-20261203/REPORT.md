@@ -1,15 +1,15 @@
 # Go hive vs Python hive — bounded API write/state matrix
 
-- Generated: `2026-12-03T07:51:11+08:00`
-- Repository: `/Users/mac/hive` (original lane worktree removed after merge)
-- Branch: `main` (lane `lane/api-write-full`, merged at `02b4f4739`)
-- Commit: `97f6d8093`
-- Baseline (main): `cfc8a0999`
-- Python hive: `hive 1.0.15`, port `18900`, HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home`
-- Go hive: `hive 1.0.27-go.1`, port `18901`, HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home`
-- Phases: 配置功能开关 0.01s → 记忆设置 0.0s → 用户档案 0.03s → 扩展配置 0.1s → 凭据/模型/MCP/Agent 0.08s → 提示词 CRUD 0.02s → 记忆文件 CRUD 0.02s → 会话与触发器 4.16s → 女王写面 1.12s → Colony 写面 0.2s → 技能上传 0.13s
+- Generated: `2026-12-03T19:34:38+08:00`
+- Repository: `/Users/mac/hive`
+- Branch: `main`
+- Commit: `59e6b222f`
+- Baseline (main): `59e6b222f`
+- Python hive: `hive 1.0.15`, port `18900`, HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home`
+- Go hive: `hive 1.0.27-go.1`, port `18901`, HIVE_HOME `/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home`
+- Phases: 配置功能开关 0.03s → 记忆设置 0.01s → 用户档案 0.02s → 扩展配置 0.57s → 凭据/模型/MCP/Agent 0.13s → 提示词 CRUD 0.03s → 记忆文件 CRUD 0.03s → 会话与触发器 11.24s → 女王写面 2.41s → Colony 写面 0.65s → 技能上传 0.44s
 
-**Write probes: 147/148 PASS, 1 FAIL (1 registered gaps, 0 unregistered).**
+**Write probes: 148/148 PASS, 0 FAIL (0 registered gaps, 0 unregistered).**
 
 **Mutating comparisons: 100 mutating HTTP calls, 81 unique method+route, 74 write path shapes; 48 follow-up/read probes.**
 
@@ -140,7 +140,7 @@
 | 114 | 女王-头像删除后读回 | GET | `/api/queen/{}/profile` | 200/200 | **PASS** | 0 |
 | 115 | 女王-工具白名单写入 | PATCH | `/api/queen/{}/tools` | 200/200 | **PASS** | 0 |
 | 116 | 女王-工具白名单重置 | DELETE | `/api/queen/{}/tools` | 200/200 | **PASS** | 0 |
-| 117 | 女王技能-重载 | POST | `/api/queen/{}/skills/reload` | 200/200 | registered gap | 6 |
+| 117 | 女王技能-重载 | POST | `/api/queen/{}/skills/reload` | 200/200 | **PASS** | 0 |
 | 118 | 女王-灵魂配置读回 | GET | `/api/queen/{}/soul` | 200/200 | **PASS** | 0 |
 | 119 | 自定义女王-创建 | POST | `/api/queen/create` | 201/201 | **PASS** | 0 |
 | 120 | 女王技能-创建 | POST | `/api/queen/{}/skills` | 201/201 | **PASS** | 0 |
@@ -472,7 +472,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
     "category": "custom",
     "content": "write matrix probe content",
     "custom": true,
-    "id": "custom_1796255466196",
+    "id": "custom_1796297664128",
     "skills": [],
     "tags": [
       "probe"
@@ -483,7 +483,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
     "category": "custom",
     "content": "write matrix probe content",
     "custom": true,
-    "id": "custom_1796255466195",
+    "id": "custom_1796297664128",
     "skills": [],
     "tags": [
       "probe"
@@ -518,7 +518,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
     "description": "write matrix probe",
     "filename": "write-matrix-probe.md",
     "learned": "2026-12-03",
-    "mtime": 1796255466.2115192,
+    "mtime": 1796297664.1574392,
     "name": "Write Matrix Memory",
     "path": "global/write-matrix-probe.md",
     "scope": "global",
@@ -533,7 +533,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
     "description": "write matrix probe",
     "filename": "write-matrix-probe.md",
     "learned": "2026-12-03",
-    "mtime": 1796255466.2110174,
+    "mtime": 1796297664.1555734,
     "name": "Write Matrix Memory",
     "path": "global/write-matrix-probe.md",
     "scope": "global",
@@ -554,7 +554,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
     "description": null,
     "filename": "write-matrix-probe.md",
     "learned": "2026-12-03",
-    "mtime": 1796255466.2174344,
+    "mtime": 1796297664.1658053,
     "name": null,
     "path": "global/write-matrix-probe.md",
     "scope": "global",
@@ -568,7 +568,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
     "description": null,
     "filename": "write-matrix-probe.md",
     "learned": "2026-12-03",
-    "mtime": 1796255466.2169714,
+    "mtime": 1796297664.1645012,
     "name": null,
     "path": "global/write-matrix-probe.md",
     "scope": "global",
@@ -602,15 +602,15 @@ a disk-state divergence, not silently counted as a passing state comparison.
     "description": "",
     "goal": "",
     "has_worker": false,
-    "loaded_at": 1796255466.836044,
+    "loaded_at": 1796297668.257812,
     "node_count": 0,
     "queen_id": "queen_growth",
     "queen_name": "Steve Jobs",
     "queen_phase": "independent",
     "queen_supports_images": true,
-    "session_id": "session_20261203_075106_2f7eb28d",
+    "session_id": "session_20261203_193428_20506a60",
     "spawned_colony_id": null,
-    "uptime_seconds": 0
+    "uptime_seconds": 0.1
   },
   "python": {
     "agent_path": "",
@@ -619,15 +619,15 @@ a disk-state divergence, not silently counted as a passing state comparison.
     "description": "",
     "goal": "",
     "has_worker": false,
-    "loaded_at": 1796255466.232675,
+    "loaded_at": 1796297664.19617,
     "node_count": 0,
     "queen_id": "queen_growth",
     "queen_name": "Steve Jobs",
     "queen_phase": "independent",
     "queen_supports_images": true,
-    "session_id": "session_20261203_075106_b347b6f4",
+    "session_id": "session_20261203_193424_2a0d05d1",
     "spawned_colony_id": null,
-    "uptime_seconds": 0.6
+    "uptime_seconds": 4.1
   }
 }
 ```
@@ -643,7 +643,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
     "original_name": "matrix-note.txt",
     "page_images": [],
     "path": "data/attachments/matrix-note.txt",
-    "session_id": "session_20261203_075106_2f7eb28d"
+    "session_id": "session_20261203_193428_20506a60"
   },
   "python": {
     "content_type": "text/plain",
@@ -652,7 +652,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
     "original_name": "matrix-note.txt",
     "page_images": [],
     "path": "data/attachments/matrix-note.txt",
-    "session_id": "session_20261203_075106_b347b6f4"
+    "session_id": "session_20261203_193424_2a0d05d1"
   }
 }
 ```
@@ -662,20 +662,20 @@ a disk-state divergence, not silently counted as a passing state comparison.
 ```json
 {
   "go": {
-    "bundle_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/tmp-go/hive-session-reports-2905588086/report_20261203_075107_session_20261203_075106_2f7eb28d.tar.gz",
+    "bundle_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/tmp-go/hive-session-reports-1936890177/report_20261203_193428_session_20261203_193428_20506a60.tar.gz",
     "content_type": "application/gzip",
-    "filename": "report_20261203_075107_session_20261203_075106_2f7eb28d.tar.gz",
+    "filename": "report_20261203_193428_session_20261203_193428_20506a60.tar.gz",
     "marker": {
       "description": "write matrix probe",
       "label": "bad",
       "label_source": "user_reported",
-      "reported_at": "2026-12-02T23:51:07Z",
+      "reported_at": "2026-12-03T11:34:28Z",
       "reporter": "desktop",
       "severity": "low"
     },
     "ok": true,
-    "sha256": "05b7623d98d4186f2fd5db01bd2c326bed3e3768c7a0e0d1d00c09999879adc8",
-    "size": 14720,
+    "sha256": "2e111631521510569267930c80f4c623706e288651247f74134ca42b659dda46",
+    "size": 14717,
     "stats": {
       "binary_files": 0,
       "binary_omitted": 0,
@@ -685,20 +685,20 @@ a disk-state divergence, not silently counted as a passing state comparison.
     }
   },
   "python": {
-    "bundle_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/tmp-python/hive-session-reports/report_20261203_075107_session_20261203_075106_b347b6f4.tar.gz",
+    "bundle_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/tmp-python/hive-session-reports/report_20261203_193428_session_20261203_193424_2a0d05d1.tar.gz",
     "content_type": "application/gzip",
-    "filename": "report_20261203_075107_session_20261203_075106_b347b6f4.tar.gz",
+    "filename": "report_20261203_193428_session_20261203_193424_2a0d05d1.tar.gz",
     "marker": {
       "description": "write matrix probe",
       "label": "bad",
       "label_source": "user_reported",
-      "reported_at": "2026-12-02T23:51:07Z",
+      "reported_at": "2026-12-03T11:34:28Z",
       "reporter": "desktop",
       "severity": "low"
     },
     "ok": true,
-    "sha256": "c89aa08d8f1c8643b48bd7fef55672c3427e090de933e746b9fbecae15247909",
-    "size": 27132,
+    "sha256": "e8aaa32f73c21ef443ab377826f81ddaafb34e2d052ab646a62b91e6418e2e17",
+    "size": 27148,
     "stats": {
       "binary_files": 0,
       "binary_omitted": 0,
@@ -716,11 +716,11 @@ a disk-state divergence, not silently counted as a passing state comparison.
 {
   "go": {
     "queen_id": "queen_growth",
-    "session_id": "session_20261203_075107_05070233"
+    "session_id": "session_20261203_193428_1943e560"
   },
   "python": {
     "queen_id": "queen_growth",
-    "session_id": "session_20261203_075107_f3eedd6c"
+    "session_id": "session_20261203_193428_137bf81f"
   }
 }
 ```
@@ -778,8 +778,8 @@ a disk-state divergence, not silently counted as a passing state comparison.
         "task": "write matrix probe updated",
         "trigger_config": {
           "interval_minutes": 90,
-          "next_fire_at": 1796260867192,
-          "next_fire_in": 5399.995886087418
+          "next_fire_at": 1796303069363,
+          "next_fire_in": 5399.994610071182
         },
         "trigger_id": "user-write-matrix-timer",
         "trigger_type": "timer"
@@ -796,8 +796,8 @@ a disk-state divergence, not silently counted as a passing state comparison.
         "task": "write matrix probe updated",
         "trigger_config": {
           "interval_minutes": 90,
-          "next_fire_at": 1796260867192,
-          "next_fire_in": 5399.995888125006
+          "next_fire_at": 1796303069362,
+          "next_fire_in": 5399.994823959001
         },
         "trigger_id": "user-write-matrix-timer",
         "trigger_type": "timer"
@@ -816,10 +816,10 @@ a disk-state divergence, not silently counted as a passing state comparison.
     "agent_path": null,
     "cold": true,
     "colony_spawned": true,
-    "created_at": 1796255466.8465788,
+    "created_at": 1796297668.285911,
     "has_messages": true,
     "live": false,
-    "session_id": "session_20261203_075106_2f7eb28d",
+    "session_id": "session_20261203_193428_20506a60",
     "spawned_colony_id": "write-matrix-colony"
   },
   "python": {
@@ -827,10 +827,10 @@ a disk-state divergence, not silently counted as a passing state comparison.
     "agent_path": null,
     "cold": true,
     "colony_spawned": true,
-    "created_at": 1796255466.236953,
+    "created_at": 1796297664.205361,
     "has_messages": true,
     "live": false,
-    "session_id": "session_20261203_075106_b347b6f4",
+    "session_id": "session_20261203_193424_2a0d05d1",
     "spawned_colony_id": "write-matrix-colony"
   }
 }
@@ -844,10 +844,10 @@ a disk-state divergence, not silently counted as a passing state comparison.
     "attachment": true,
     "meta": {
       "colony_spawned": true,
-      "created_at": 1796255466.8465788,
+      "created_at": 1796297668.285911,
       "phase": "independent",
       "queen_id": "queen_growth",
-      "spawned_colony_at": "2026-12-02T23:51:07.090838+00:00",
+      "spawned_colony_at": "2026-12-03T11:34:28.837857+00:00",
       "spawned_colony_id": "write-matrix-colony",
       "title": "Write Matrix Session",
       "title_source": "user"
@@ -858,10 +858,10 @@ a disk-state divergence, not silently counted as a passing state comparison.
     "attachment": true,
     "meta": {
       "colony_spawned": true,
-      "created_at": 1796255466.236953,
+      "created_at": 1796297664.205361,
       "phase": "independent",
       "queen_id": "queen_growth",
-      "spawned_colony_at": "2026-12-02T23:51:07.087599+00:00",
+      "spawned_colony_at": "2026-12-03T11:34:28.835635+00:00",
       "spawned_colony_id": "write-matrix-colony",
       "title": "Write Matrix Session",
       "title_source": "user"
@@ -877,11 +877,11 @@ a disk-state divergence, not silently counted as a passing state comparison.
 {
   "go": {
     "received": 0,
-    "upload_id": "3b6a4706d60f2e73"
+    "upload_id": "32a98fb48aad8093"
   },
   "python": {
     "received": 0,
-    "upload_id": "95d107e759b204c9"
+    "upload_id": "f492ba64d933c036"
   }
 }
 ```
@@ -1043,14 +1043,14 @@ a disk-state divergence, not silently counted as a passing state comparison.
 
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
-- ✓ paths 回显请求路径 — python=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/external-skills'] go=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/external-skills']
-- ✓ resolved 存在且发现 1 个技能 — python=[{'path': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/external-skills', 'resolved': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/external-skills', 'exists': True, 'skills': 1}] go=[{'exists': True, 'path': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/external-skills', 'resolved': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/external-skills', 'skills': 1}]
+- ✓ paths 回显请求路径 — python=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/external-skills'] go=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/external-skills']
+- ✓ resolved 存在且发现 1 个技能 — python=[{'path': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/external-skills', 'resolved': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/external-skills', 'exists': True, 'skills': 1}] go=[{'exists': True, 'path': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/external-skills', 'resolved': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/external-skills', 'skills': 1}]
 
 ### 17. GET `/api/config/external-skills` — 外部技能源-读回
 
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
-- ✓ paths 读回请求路径 — python=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/external-skills'] go=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/external-skills']
+- ✓ paths 读回请求路径 — python=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/external-skills'] go=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/external-skills']
 
 ### 18. PUT `/api/config/external-skills` — 外部技能源-重置
 
@@ -1198,7 +1198,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 - ✓ credential_id 回显 — python='write_matrix_dummy' go='write_matrix_dummy'
 - ✓ credential_type 相同 — python='api_key' go='api_key'
 - ✓ key_names 相同 — python=['api_key'] go=['api_key']
-- ✓ created_at 非空 — python='2026-12-02T23:51:06.119794+00:00' go='2026-12-02T23:51:06.126186Z'
+- ✓ created_at 非空 — python='2026-12-03T11:34:23.997330+00:00' go='2026-12-03T11:34:24.016009Z'
 
 ### 40. DELETE `/api/credentials/{}` — 凭据-删除
 
@@ -1310,14 +1310,14 @@ a disk-state divergence, not silently counted as a passing state comparison.
 
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
-- ✓ deleted 指向 matrix_agent — python='/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/colonies/matrix_agent' go='/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/colonies/matrix_agent'
+- ✓ deleted 指向 matrix_agent — python='/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/colonies/matrix_agent' go='/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/colonies/matrix_agent'
 - ✓ purged 为 false — python=False go=False
 
 ### 56. POST `/api/prompts` — 提示词-创建
 
 - Status: Python `201` / Go `201`
 - ✓ 状态码为 201 — python=201 go=201
-- ✓ id 非空 — python='custom_1796255466195' go='custom_1796255466196'
+- ✓ id 非空 — python='custom_1796297664128' go='custom_1796297664128'
 - ✓ title 相同 — python='Write Matrix Prompt' go='Write Matrix Prompt'
 - ✓ content 相同 — python='write matrix probe content' go='write matrix probe content'
 - ✓ category 相同 — python='custom' go='custom'
@@ -1336,7 +1336,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
-- ✓ id 回显 — python='custom_1796255466195' go='custom_1796255466196'
+- ✓ id 回显 — python='custom_1796297664128' go='custom_1796297664128'
 - ✓ title 更新相同 — python='Write Matrix Prompt v2' go='Write Matrix Prompt v2'
 - ✓ tags 更新相同 — python=['probe', 'updated'] go=['probe', 'updated']
 
@@ -1351,7 +1351,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
-- ✓ deleted 回显 — python='custom_1796255466195' go='custom_1796255466196'
+- ✓ deleted 回显 — python='custom_1796297664128' go='custom_1796297664128'
 
 ### 61. GET `/api/prompts` — 提示词-删除后读回
 
@@ -1402,7 +1402,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
-- ✓ changes 非空 — python=[{'n': 2, 'at': '2026-12-03T07:51:06+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'seeded', 'sources': [], 'before': None, 'after': '---\nname: Write Matrix Memory\ndescription: write matrix probe\ntype: profile\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body\n'}, {'n': 3, 'at': '2026-12-03T07:51:06+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'edited on the Memory page', 'sources': [], 'before': '---\nname: Write Matrix Memory\ndescription: write matrix probe\ntype: profile\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body\n', 'after': '---\nauthor: owner\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body updated\n'}] go=[{'n': 2, 'at': '2026-12-03T07:51:06+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'seeded', 'sources': [], 'before': None, 'after': '---\nname: Write Matrix Memory\ndescription: write matrix probe\ntype: profile\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body\n'}, {'n': 3, 'at': '2026-12-03T07:51:06+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'edited on the Memory page', 'sources': [], 'before': '---\nname: Write Matrix Memory\ndescription: write matrix probe\ntype: profile\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body\n', 'after': '---\nauthor: owner\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body updated\n'}]
+- ✓ changes 非空 — python=[{'n': 2, 'at': '2026-12-03T19:34:24+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'seeded', 'sources': [], 'before': None, 'after': '---\nname: Write Matrix Memory\ndescription: write matrix probe\ntype: profile\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body\n'}, {'n': 3, 'at': '2026-12-03T19:34:24+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'edited on the Memory page', 'sources': [], 'before': '---\nname: Write Matrix Memory\ndescription: write matrix probe\ntype: profile\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body\n', 'after': '---\nauthor: owner\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body updated\n'}] go=[{'n': 2, 'at': '2026-12-03T19:34:24+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'seeded', 'sources': [], 'before': None, 'after': '---\nname: Write Matrix Memory\ndescription: write matrix probe\ntype: profile\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body\n'}, {'n': 3, 'at': '2026-12-03T19:34:24+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'edited on the Memory page', 'sources': [], 'before': '---\nname: Write Matrix Memory\ndescription: write matrix probe\ntype: profile\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body\n', 'after': '---\nauthor: owner\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body updated\n'}]
 
 ### 68. POST `/api/memories/restore` — 记忆文件-恢复到创建版本
 
@@ -1426,7 +1426,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 
 - Status: Python `201` / Go `201`
 - ✓ 状态码为 201 — python=201 go=201
-- ✓ session_id 非空 — python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'
+- ✓ session_id 非空 — python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'
 - ✓ queen_id 非空 — python='queen_growth' go='queen_growth'
 - ✓ queen_phase 相同 — python='independent' go='independent'
 - ✓ colony_id 同为 null — python=None go=None
@@ -1436,7 +1436,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
-- ✓ session_id 回显 — python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'
+- ✓ session_id 回显 — python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'
 - ✓ queen_id 相同 — python='queen_growth' go='queen_growth'
 - ✓ queen_phase 相同 — python='independent' go='independent'
 
@@ -1471,21 +1471,21 @@ a disk-state divergence, not silently counted as a passing state comparison.
 
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
-- ✓ session_id 回显 — python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'
+- ✓ session_id 回显 — python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'
 - ✓ archived 为空 — python=[] go=[]
 
 ### 78. POST `/api/sessions/{}/tasks/unarchive` — 会话-恢复归档任务
 
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
-- ✓ session_id 回显 — python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'
+- ✓ session_id 回显 — python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'
 - ✓ restored 为空 — python=[] go=[]
 
 ### 79. POST `/api/sessions/{}/mark-colony-spawned` — 会话-标记 colony 已生成
 
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
-- ✓ session_id 回显 — python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'
+- ✓ session_id 回显 — python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'
 - ✓ colony_spawned 为 true — python=True go=True
 - ✓ spawned_colony_id 回显 — python='write-matrix-colony' go='write-matrix-colony'
 
@@ -1493,7 +1493,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
-- ✓ session_id 回显 — python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'
+- ✓ session_id 回显 — python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'
 - ✓ filename 相同 — python='matrix-note.txt' go='matrix-note.txt'
 - ✓ path 相同 — python='data/attachments/matrix-note.txt' go='data/attachments/matrix-note.txt'
 - ✓ content_type 相同 — python='text/plain' go='text/plain'
@@ -1509,15 +1509,15 @@ a disk-state divergence, not silently counted as a passing state comparison.
 - ✓ content_type 相同 — python='application/gzip' go='application/gzip'
 - ✓ marker.description 相同 — python='write matrix probe' go='write matrix probe'
 - ✓ marker.severity 为 low — python='low' go='low'
-- ✓ size 是数字 — python=27132 go=14720
-- ✓ sha256 非空 — python='c89aa08d8f1c8643b48bd7fef55672c3427e090de933e746b9fbecae15247909' go='05b7623d98d4186f2fd5db01bd2c326bed3e3768c7a0e0d1d00c09999879adc8'
+- ✓ size 是数字 — python=27148 go=14717
+- ✓ sha256 非空 — python='e8aaa32f73c21ef443ab377826f81ddaafb34e2d052ab646a62b91e6418e2e17' go='2e111631521510569267930c80f4c623706e288651247f74134ca42b659dda46'
 - ✓ stats.files 是数字 — python=8 go=9
 
 ### 82. POST `/api/sessions/{}/fork` — 会话-分叉
 
 - Status: Python `201` / Go `201`
 - ✓ 状态码为 201 — python=201 go=201
-- ✓ fork session_id 非空 — python='session_20261203_075107_f3eedd6c' go='session_20261203_075107_05070233'
+- ✓ fork session_id 非空 — python='session_20261203_193428_137bf81f' go='session_20261203_193428_1943e560'
 - ✓ fork queen_id 非空 — python='queen_growth' go='queen_growth'
 
 ### 83. GET `/api/sessions/history` — 会话-分叉后历史
@@ -1531,7 +1531,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
-- ✓ session_id 回显 — python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'
+- ✓ session_id 回显 — python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'
 - ✓ title 相同 — python='Write Matrix Session' go='Write Matrix Session'
 
 ### 85. GET `/api/sessions/history` — 会话-标题读回
@@ -1616,7 +1616,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
-- ✓ session_id 回显 — python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'
+- ✓ session_id 回显 — python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'
 - ✓ stopped 为 true — python=True go=True
 
 ### 97. GET `/api/sessions` — 会话-删除后 live 列表不再包含
@@ -1629,7 +1629,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
-- ✓ session_id 回显 — python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'
+- ✓ session_id 回显 — python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'
 - ✓ live 为 false — python=False go=False
 - ✓ cold 为 true — python=True go=True
 - ✓ has_messages 为 true — python=True go=True
@@ -1644,7 +1644,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
-- ✓ deleted 回显 — python='session_20261203_075106_b347b6f4' go='session_20261203_075106_2f7eb28d'
+- ✓ deleted 回显 — python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'
 
 ### 101. GET `/api/sessions/history` — 会话-历史删除后读回
 
@@ -1656,7 +1656,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
-- ✓ deleted 回显 fork — python='session_20261203_075107_f3eedd6c' go='session_20261203_075107_05070233'
+- ✓ deleted 回显 fork — python='session_20261203_193428_137bf81f' go='session_20261203_193428_1943e560'
 
 ### 103. GET `/api/sessions/history` — 会话-fork 历史删除后读回
 
@@ -1764,7 +1764,6 @@ a disk-state divergence, not silently counted as a passing state comparison.
 - ✓ 状态码为 200 — python=200 go=200
 - ✓ ok 为 true — python=True go=True
 - ✓ kind 为 queen — python='queen' go='queen'
-- Shape: Go extra 6 fields: live (object), live.errors (array), live.failed (number), live.reloaded (number), live.runtimes (number), live.targets (array)
 
 ### 118. GET `/api/queen/{}/soul` — 女王-灵魂配置读回
 
@@ -1787,7 +1786,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 - Status: Python `201` / Go `201`
 - ✓ 状态码为 201 — python=201 go=201
 - ✓ name 回显 — python='matrix-custom-skill' go='matrix-custom-skill'
-- ✓ installed_path 非空 — python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/queens/matrix_queen/skills/matrix-custom-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/queens/matrix_queen/skills/matrix-custom-skill'
+- ✓ installed_path 非空 — python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/queens/matrix_queen/skills/matrix-custom-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/queens/matrix_queen/skills/matrix-custom-skill'
 - ✓ replaced 为 false — python=False go=False
 - ✓ enabled 为 true — python=True go=True
 - ✓ provenance 相同 — python='user_ui_created' go='user_ui_created'
@@ -1814,7 +1813,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 - Status: Python `200` / Go `200`
 - ✓ 状态码为 200 — python=200 go=200
 - ✓ name 回显 — python='matrix-custom-skill' go='matrix-custom-skill'
-- ✓ installed_path 非空 — python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/queens/matrix_queen/skills/matrix-custom-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/queens/matrix_queen/skills/matrix-custom-skill'
+- ✓ installed_path 非空 — python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/queens/matrix_queen/skills/matrix-custom-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/queens/matrix_queen/skills/matrix-custom-skill'
 
 ### 124. POST `/api/queen/{}/skills/{}/rename` — 女王技能-重命名
 
@@ -1849,14 +1848,14 @@ a disk-state divergence, not silently counted as a passing state comparison.
 
 - Status: Python `201` / Go `201`
 - ✓ 状态码为 201 — python=201 go=201
-- ✓ upload_id 非空 — python='f6a5ad2203f14c81' go='0563380cc6830375'
+- ✓ upload_id 非空 — python='97ac9ec88c1e2de2' go='6d03c34942a422b0'
 - ✓ received 为 0 — python=0 go=0
 
 ### 129. POST `/api/colonies/import/init` — Colony 导入-初始化回显
 
 - Status: Python `201` / Go `201`
 - ✓ 状态码为 201 — python=201 go=201
-- ✓ upload_id 非空 — python='95d107e759b204c9' go='3b6a4706d60f2e73'
+- ✓ upload_id 非空 — python='f492ba64d933c036' go='32a98fb48aad8093'
 
 ### 130. PUT `/api/colonies/import/chunk/{}` — Colony 导入-分块
 
@@ -1869,7 +1868,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 - Status: Python `201` / Go `201`
 - ✓ 状态码为 201 — python=201 go=201
 - ✓ name 回显 — python='matrix_colony' go='matrix_colony'
-- ✓ path 非空 — python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/colonies/matrix_colony' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/colonies/matrix_colony'
+- ✓ path 非空 — python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/colonies/matrix_colony' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/colonies/matrix_colony'
 - ✓ files_imported 为 3 — python=3 go=3
 - ✓ replaced 为 false — python=False go=False
 
@@ -1941,7 +1940,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 - Status: Python `201` / Go `201`
 - ✓ 状态码为 201 — python=201 go=201
 - ✓ name 回显 — python='matrix_legacy' go='matrix_legacy'
-- ✓ path 非空 — python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/colonies/matrix_legacy' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/colonies/matrix_legacy'
+- ✓ path 非空 — python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/colonies/matrix_legacy' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/colonies/matrix_legacy'
 - ✓ files_imported 为 3 — python=3 go=3
 - ✓ replaced 为 false — python=False go=False
 
@@ -1970,7 +1969,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 
 - Status: Python `201` / Go `201`
 - ✓ 状态码为 201 — python=201 go=201
-- ✓ upload_id 非空 — python='122e7a757d097ee0' go='8c29a28992e359c0'
+- ✓ upload_id 非空 — python='94f57dac577e369d' go='39d2be1687de227c'
 
 ### 146. DELETE `/api/colonies/import/{}` — Colony 导入-取消
 
@@ -1982,7 +1981,7 @@ a disk-state divergence, not silently counted as a passing state comparison.
 - Status: Python `201` / Go `201`
 - ✓ 状态码为 201 — python=201 go=201
 - ✓ name 回显 — python='matrix-upload-skill' go='matrix-upload-skill'
-- ✓ installed_path 非空 — python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/python-home/skills/matrix-upload-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77940/go-home/skills/matrix-upload-skill'
+- ✓ installed_path 非空 — python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/skills/matrix-upload-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/skills/matrix-upload-skill'
 - ✓ replaced 为 false — python=False go=False
 - ✓ scope 为 user — python='user' go='user'
 - ✓ target_id 为 null — python=None go=None
@@ -1999,13 +1998,13 @@ a disk-state divergence, not silently counted as a passing state comparison.
 ## Reproduce
 
 ```bash
-cd /Users/mac/hive
+cd /Users/mac/hive/.wt/lane-api-write-full
 mkdir -p core/frontend/dist go_hive/go-hive/internal/server/uiembed
 cp -R /Users/mac/hive/core/frontend/dist core/frontend/dist
 cp -R /Users/mac/hive/go_hive/go-hive/internal/server/uiembed/dist go_hive/go-hive/internal/server/uiembed/dist
 cd go_hive/go-hive
-FRONTEND_DIR=/Users/mac/hive/core/frontend \
-FRONTEND_DIST=/Users/mac/hive/core/frontend/dist \
+FRONTEND_DIR=/Users/mac/hive/.wt/lane-api-write-full/core/frontend \
+FRONTEND_DIST=/Users/mac/hive/.wt/lane-api-write-full/core/frontend/dist \
 SKIP_FRONTEND_BUILD=1 OUT=dist/hive-embed bash ../scripts/embed_ui.sh
 cd ../..
 uv run python go_hive/scripts/api_write_matrix.py --no-build --port-python 18900 --port-go 18901
@@ -2016,9 +2015,3 @@ The script starts both servers on the given local ports with throwaway
 logs for inspection. Existing read checks live in `go_hive/scripts/api_parity.py`
 and were not changed by this matrix. Machine-readable artifacts:
 `matrix.json` and `route-coverage.json` in this directory.
-
-## Registered gaps
-
-| Probe | Route | Reason |
-|-------|-------|--------|
-| 女王技能-重载 | `/api/queen/{}/skills/reload` | Go returns an extra `live` object (`live.reloaded/runtimes/targets/errors/failed`) that the Python reference does not return; the shared fields match. The Go payload exposes useful reload telemetry, so this is registered as a shape gap rather than silently trimmed. |

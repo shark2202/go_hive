@@ -17,7 +17,7 @@
 
 | ID | 功能点 | Python 参考 | Go 实现/证据 | 状态 | 剩余 |
 |---|---|---|---|---|---|
-| F-01 | 会话 REST：create/list/detail/stats/history | `routes_sessions.py` | `internal/server/routes_session_detail.go`、`session_stats.go`；api_parity 176/176、写矩阵 148 probes/147 PASS+1 gap、stats 非空、flow PASS | A（主路径） | 无未登记会话端点差异 |
+| F-01 | 会话 REST：create/list/detail/stats/history | `routes_sessions.py` | `internal/server/routes_session_detail.go`、`session_stats.go`；api_parity 176/176、写矩阵 148 probes/148 PASS、stats 非空、flow PASS | A（主路径） | 无未登记会话端点差异 |
 | F-02 | Chat turn / SSE | `agent_loop.py`、`routes_sessions.py` | `internal/server/chat_*`、`eventbus`；reasoning 事件已补；api_parity flow PASS；SSE golden 已有界跑 | P | Go per-turn lifecycle 扩展已登记；stop 尾 1 条 Python-only `loop_state_changed`、keepalive 注释文本/相位差异已记录 |
 | F-03 | Queen profile/overlay/prompt/soul | `agents/queen/**`、`prompts/**` | `internal/queen`、prompt freeze；INV-PROMPT-01/02 aligned | A | 无冻结文本差异 |
 | F-04 | Colony/worker 装配与生命周期 | `host/colony_runtime.py`、`worker*` | `internal/colony`、`internal/server`；phase 25 条 disposition（7/17/1），port_ungated=0、missing=0 | P | 17 条 phase `go_extension` 是可见性差异；worker 工具目录仍不齐 |
@@ -42,7 +42,7 @@
 
 | ID | 业务线 | 端到端场景 | 状态 | 关键证据 | 阻塞/剩余 |
 |---|---|---|---|---|---|
-| B-01 | DM / Queen 对话 | 建会话→发消息→流式回复→历史/统计 | P | api_parity 176/176 + 写矩阵 148 probes/147 PASS+1 gap + flow PASS；真模型 UI chat/stream/task PASS；stats/SSE 修复；SSE golden 已有界跑 | Go lifecycle 事件登记；stop 尾 1 条 Python-only `loop_state_changed`；SSE keepalive 文本/相位差异已记录 |
+| B-01 | DM / Queen 对话 | 建会话→发消息→流式回复→历史/统计 | P | api_parity 176/176 + 写矩阵 148 probes/148 PASS + flow PASS；真模型 UI chat/stream/task PASS；stats/SSE 修复；SSE golden 已有界跑 | Go lifecycle 事件登记；stop 尾 1 条 Python-only `loop_state_changed`；SSE keepalive 文本/相位差异已记录 |
 | B-02 | Colony 编排 | 建 colony→绑定 queen→worker 分派→汇报 | P | phase disposition 完成；真模型 UI 从 DM 创建 colony、worker 完成并汇报 PASS | 17 个 phase go_extension；worker 工具目录不齐 |
 | B-03 | Worker 执行 | spawn→工具调用→task/report→回收 | P | C12 worker 模块 ported；G2 worker sidecar 双跑；真模型 worker_1 完成（38539 tokens/真实 report）；HTTP `tokens_used` 修复 `b1e6fa5ea`；stop/forced-stop `747c49171`；overseer-stop `cfd2c87dd` | 工具目录/凭据门控差异；failed seed path 无 loop 计数（0 准确）；force-stop 无 result.json by design；历史缺字段保持 null |
 | B-04 | 知识与记忆 | notes 注入→recall→reflection→历史 | P | memory notes/recall 已移植（历史 lane） | 云同步/长尾未验证 |

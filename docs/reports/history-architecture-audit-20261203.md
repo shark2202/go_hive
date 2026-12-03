@@ -15,7 +15,7 @@ go_hive 没有对齐，不是“某几个函数没写完”，而是三个结构
 2. **移植是广度优先、并发 lane 驱动的**：2026-11-18 的 P0 基线后，16 天产生 2,770 个 go_hive 提交、94 个 lane 分支、2,085 个 Go 文件 / 574,881 行 Go；没有单一 conformance oracle，跨 lane 语义只能在后续 API/迁移/工具面 E2E 中逐步发现。
 3. **历史施工留下的包袱仍在**：lane 前缀标识符、兼容 alias、超大包、v2 旧迁移、旧 session 布局 fallback、旧浏览器端口、以及一次把 31,273 个运行时文件提交进 Git 的事故。
 
-当前已不是“主路径没跑通”：API 读矩阵 **176/176**、写矩阵 **147 PASS + 1 登记**、rich current-home 迁移 **76/76 且 0 missing/added/changed**、live tool surface **0 true gap**。剩下的差距主要集中在 **图时代能力（主动不移植）**、**验证边界（Windows/真实 OAuth/真实第三方）**、**表示差异（语言/格式/raw schema）** 和 **少量 UI/HTTP 长尾**。
+当前已不是“主路径没跑通”：API 读矩阵 **176/176**、写矩阵 **148 PASS + 0 登记**、rich current-home 迁移 **76/76 且 0 missing/added/changed**、live tool surface **0 true gap**。剩下的差距主要集中在 **图时代能力（主动不移植）**、**验证边界（Windows/真实 OAuth/真实第三方）**、**表示差异（语言/格式/raw schema）** 和 **少量 UI/HTTP 长尾**。
 
 ---
 
@@ -308,7 +308,7 @@ Go 的模型是：
 | 组 | 现状 | 结论 |
 |---|---|---|
 | API 读 | 176/176 probes；flow PASS；91/91 contract GET | 主路径已过；不是“没对齐”的主要部分 |
-| API 写 | 148 probes：147 PASS + 1 登记（`skills/reload` 多 `live` 对象；`colonies/rename` 已由 A43 解释） | 边界已收，A43 是 Go 有意的引用重指向 |
+| API 写 | 148 probes：148 PASS + 0 登记（`skills/reload` 响应形状已对齐；`colonies/rename` 已由 A43 解释） | 边界已收，A43 是 Go 有意的引用重指向 |
 | 迁移 | clean home 41/41、rich home 76/76、0 missing/added/changed；tracker 预期迁移 | 数据语义级通过；跨平台/真实 OAuth 未验证 |
 | 工具面 | 53 shared、53/53 desc、53/53 normalized schema、0 true gap、7 representation-only | 语义通过；raw schema 是表示差异 |
 | graph 能力 | 10 out_of_scope + 15 graph_era partial | **主动不移植**；不是待补 bug |
