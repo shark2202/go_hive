@@ -851,7 +851,7 @@ ul{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin
 <div class="tablewrap"><table><thead><tr><th style="width:22%">机制</th><th style="width:16%">Python 上游</th><th style="width:16%">go_hive</th><th>说明</th></tr></thead><tbody>
 <tr><td>启动/显式发现</td><td><span class="pill ok">支持</span></td><td><span class="pill ok">支持</span></td><td>框架、preset、user、queen_ui、colony_ui、project、external roots；每个 manager 加载时扫描</td></tr>
 <tr><td>文件系统 watcher</td><td><span class="pill warn">依赖 watchfiles</span></td><td><span class="pill bad">未实现</span></td><td>Python 有 <code>start_watching()</code>，但当前 venv <b>没装 watchfiles</b>，因此实际不启用；Go 只保存 watchedDirs，没有 watcher</td></tr>
-<tr><td>UI/API 显式 reload</td><td><span class="pill ok">支持</span></td><td><span class="pill ok">支持</span></td><td>Go 的 <code>POST /api/queen/{id}/skills/reload</code> / <code>POST /api/skills/reload</code> 扇出到 live 会话与 colony，并返回 <code>live</code> 统计；实测 catalog 28894→29084 chars</td></tr>
+<tr><td>UI/API 显式 reload</td><td><span class="pill ok">支持</span></td><td><span class="pill ok">支持</span></td><td>Go 的 <code>POST /api/queen/{id}/skills/reload</code> 与 <code>POST /api/skills/reload</code> 扇出到 live 会话与 colony；queen 端点保持上游 <code>ok/target/kind</code> 形状，Go-only 全量端点返回 <code>live</code> 统计；实测 catalog 28894→29084 chars</td></tr>
 <tr><td>写入后可见</td><td><span class="pill ok">下一回合</span></td><td><span class="pill ok">reload 后下一回合</span></td><td>运行中会话/colony 经显式 reload 后重建目录，下一回合生效；无 watcher（上游当前部署未装 watchfiles）</td></tr>
 </tbody></table></div>
 <div class="callout info"><b>结论：</b>Hive 支持 Skill，也有动态发现/热重载代码；但当前环境没有安装 <code>watchfiles</code>，所以“丢一个 SKILL.md 自动出现”在这种部署下不成立。go_hive 的 watcher 未实现，但 REST 显式 reload 已完整扇出到 live 会话/colony。</div>

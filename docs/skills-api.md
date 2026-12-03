@@ -218,8 +218,9 @@ server.RegisterSkillsRoutes(mux, server.SkillsRouteDeps{
 ## 实时 reload（端点 8 / 15）
 
 技能目录没有任何 watcher：Skills 页、queen 的 `write_skill`、共享库安装都靠一次显式
-reload 让运行中的 catalog 跟上磁盘。两条 reload 端点都返回一个 `live` 块，描述真正
-被重建的 runtime：
+reload 让运行中的 catalog 跟上磁盘。`POST /api/queen/{queen_id}/skills/reload` 返回
+Python 同形的 `ok/target/kind`；仅 Go 扩展的 `POST /api/skills/reload` 额外返回一个
+`live` 块，描述真正被重建的 runtime：
 
 ```json
 {
@@ -259,7 +260,7 @@ reload 让运行中的 catalog 跟上磁盘。两条 reload 端点都返回一�
    `[]LiveQueenSession` 签名冲突），因此由 `SessionManager.LiveSkills()` 返回
    `internal/server/live_skills.go` 里的适配器。语义与上游一致：queen 作用域只重载
    该 queen 的会话与 colony，不带 queen 时重载全部；单个 runtime 失败只记录并继续，
-   不阻断 HTTP 响应。Go 侧额外返回 `live` 统计（见下），并跳过已关闭的会话。
+   不阻断 HTTP 响应。Go 侧的 `POST /api/skills/reload` 额外返回 `live` 统计（见下），并跳过已关闭的会话。
 2. **queen_id 路径约束**：Go 侧额外校验 queen id 不能逃出 `<HIVE_HOME>/queens`
    （`..`、绝对路径等返回 404）；上游直接拼接路径。
 3. **聚合行的字段集合**：严格按上游只下发 `name/description/source_scope/provenance/
@@ -282,10 +283,9 @@ reload 让运行中的 catalog 跟上磁盘。两条 reload 端点都返回一�
 9. **framework / preset 技能的 `location`**：Go 构建把这两个内置包释放到进程级临时
    目录后再扫描，因此 `location` / `base_dir` 指向该临时目录；上游指向包内源目录。
    内容与 `source_scope` 不受影响。
-10. **reload 的结果字段与全量入口**：端点 8 在上游的 `ok/target/kind` 之外多一个
-    `live` 块（前端 `skills.ts` 只读 `ok`，多余字段无影响）；`POST /api/skills/reload`
-    是 Go 独有入口（上游只有 queen 作用域的重载），用于共享库变更后的一次全量扇出，
-    响应为 `{"ok":true,"kind":"library","live":{...}}`。
+10. **reload 的结果字段与全量入口**：端点 8 已与上游一致，只返回 `ok/target/kind`；
+    `POST /api/skills/reload` 是 Go 独有入口（上游只有 queen 作用域的重载），用于共享库
+    变更后的一次全量扇出，响应为 `{"ok":true,"kind":"library","live":{...}}`。
 
 ## catalog 渲染逐字对照（prompt-parity）
 
