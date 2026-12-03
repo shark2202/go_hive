@@ -86,10 +86,20 @@ func (deps Deps) allowedRoots() *agents.AllowedRoots {
 // Parity: framework/server/app.py::_REPO_ROOT
 func repositoryRoot() string {
 	here := packageSourceDir()
-	if here == "" {
-		return ""
+	for here != "" {
+		if _, err := os.Stat(filepath.Join(here, "go_hive", "go-hive", "go.mod")); err == nil {
+			return here
+		}
+		if _, err := os.Stat(filepath.Join(here, "go-hive", "go.mod")); err == nil {
+			return here
+		}
+		parent := filepath.Dir(here)
+		if parent == here {
+			break
+		}
+		here = parent
 	}
-	return filepath.Join(here, "..", "..", "..", "..", "..")
+	return ""
 }
 
 func packageSourceDir() string {

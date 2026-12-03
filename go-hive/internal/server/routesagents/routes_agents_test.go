@@ -548,6 +548,8 @@ func TestRepositoryRootMatchesModuleCheckout(t *testing.T) {
 		t.Fatal("repositoryRoot() = empty")
 	}
 	if _, err := os.Stat(filepath.Join(root, "go_hive", "go-hive", "go.mod")); err != nil {
-		t.Fatalf("repositoryRoot() = %q, expected the checkout root: %v", root, err)
+		if _, mirrorErr := os.Stat(filepath.Join(root, "go-hive", "go.mod")); mirrorErr != nil {
+			t.Fatalf("repositoryRoot() = %q, expected the checkout root: %v", root, err)
+		}
 	}
 }
