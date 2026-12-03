@@ -63,15 +63,18 @@ func repoRoot(t *testing.T) string {
 	}
 }
 
+func contractsDir(root string) string {
+	// Monorepo: <root>/go_hive/contracts. Public mirror: <root>/contracts.
+	if _, err := os.Stat(filepath.Join(root, "go_hive", "contracts", "config-keys.json")); err == nil {
+		return filepath.Join(root, "go_hive", "contracts")
+	}
+	return filepath.Join(root, "contracts")
+}
+
 func readLedger(t *testing.T) (supportLedger, string) {
 	t.Helper()
 	root := repoRoot(t)
-	path := filepath.Join(root, "go_hive", "contracts", "config-support-ledger.json")
-	if _, err := os.Stat(path); err != nil {
-		// The public mirror keeps go_hive at the repository root and ships the
-		// root contracts alongside it; only the monorepo has go_hive/contracts.
-		path = filepath.Join(root, "contracts", "config-support-ledger.json")
-	}
+	path := filepath.Join(contractsDir(root), "config-support-ledger.json")
 	raw, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatalf("read %s: %v", path, err)
@@ -142,7 +145,7 @@ func TestSupportLedgerCoversEveryGap(t *testing.T) {
 		}
 	}
 
-	cfgRaw, err := os.ReadFile(filepath.Join(root, "go_hive", "contracts", "config-keys.json"))
+	cfgRaw, err := os.ReadFile(filepath.Join(contractsDir(root), "config-keys.json"))
 	if err != nil {
 		t.Fatalf("read config-keys.json: %v", err)
 	}
@@ -195,7 +198,7 @@ func TestSupportLedgerCoversEveryGap(t *testing.T) {
 		t.Fatal("no go_partial/python_only keys found; the manifest no longer measures the gap")
 	}
 
-	envRaw, err := os.ReadFile(filepath.Join(root, "go_hive", "contracts", "env-vars.json"))
+	envRaw, err := os.ReadFile(filepath.Join(contractsDir(root), "env-vars.json"))
 	if err != nil {
 		t.Fatalf("read env-vars.json: %v", err)
 	}
