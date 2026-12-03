@@ -2,8 +2,8 @@
 
 Repository: `/Users/mac/hive` (original lane worktree removed after merge)
 Branch: `main` (lane `lane/api-write-full`, merged at `02b4f4739`)
-Commit: `97f6d8093`
-Baseline: `cfc8a0999`
+Commit: `59e6b222f`
+Baseline: `59e6b222f`
 Generated: `2026-12-03T07:51:12+08:00`
 
 ## Build the embedded binary

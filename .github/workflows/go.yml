@@ -45,7 +45,8 @@ jobs:
     # Build/test on macOS: the suite contains macOS-native golden captures
     # (ls diagnostics, HFS timestamp precision) and a Darwin-keyed gosec
     # baseline. Linux cross-compilation is covered by the cross job.
-    runs-on: macos-latest
+    # macos-13 is x64 and has much less queue pressure than the arm64 pool.
+    runs-on: macos-13
     timeout-minutes: 45
     env:
       CGO_ENABLED: '0'
@@ -153,7 +154,7 @@ jobs:
   race:
     name: race (nightly)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: macos-latest
+    runs-on: macos-13
     timeout-minutes: 45
     env:
       CGO_ENABLED: '1'
