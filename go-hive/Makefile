@@ -101,6 +101,7 @@ help:
 	@echo "  make install-verify     安装/升级端到端复验（SLOT_DIR=<slot 目录> [OLD_DIR=...]）"
 	@echo "  make refactor-freeze  结构重构的行为冻结验收（compare wave15-base；不进 ci）"
 	@echo "  make ci          fmt-check + vet + staticcheck-check + test + cross + parity + parity-targets + wiring + compat-check + consistency-matrix-check + coverage-registry-check + consistency-evidence-test + arch-check"
+	@echo "  make ci-mirror   go_hive mirror CI: same Go gates without Python-reference compat/consistency"
 
 test:
 	$(OFFLINE) $(GO) test $(TEST_FLAGS) ./...
@@ -432,6 +433,11 @@ refactor-freeze:
 	@bash ../scripts/refactor_freeze.sh compare wave15-base
 
 ci: fmt-check gofumpt-check vet staticcheck-check deadcode-check gosec-check deps-check test cross parity parity-targets wiring-check compat-check consistency-matrix-check coverage-registry-check consistency-evidence-test arch-check
+
+# ci-mirror is for the public go_hive mirror, which intentionally has no Python
+# core/ reference tree. It runs every gate that is meaningful for the Go port
+# without claiming Python cross-compatibility evidence that cannot exist there.
+ci-mirror: fmt-check gofumpt-check vet staticcheck-check deadcode-check gosec-check deps-check test cross parity parity-targets wiring-check arch-check
 
 clean:
 	rm -rf $(DIST) internal/server/uiembed/dist
