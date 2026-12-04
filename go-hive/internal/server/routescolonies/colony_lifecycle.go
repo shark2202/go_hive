@@ -6,7 +6,6 @@ package routescolonies
 // Parity: framework/server/routes_colonies.py::handle_scaffold_colony
 
 import (
-	"log"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -115,16 +114,9 @@ func handleRenameColony(w http.ResponseWriter, r *http.Request, deps Deps) {
 
 	stopSessionsUnderPaths(deps, oldColonyDir, oldAgentDir)
 
-	// Capture every document that still names the old colony before the move,
-	// so a malformed one fails the request while the colony is intact.
-	repoints, err := preflightColonyRenameRepoints(deps.Home, oldName, newName)
-	if err != nil {
-		routeutil.WriteJSON(w, http.StatusInternalServerError, map[string]any{
-			"error": "failed to preflight colony rename: " + err.Error(),
-		})
-		return
-	}
-
+	// Parity: Python only moves the two directories. It deliberately leaves
+	// metadata/session/run/worker self-references untouched; do not repair
+	// them here or rename becomes a non-upstream disk-state transform.
 	if err := os.Rename(oldColonyDir, newColonyDir); err != nil {
 		routeutil.WriteJSON(w, http.StatusInternalServerError, map[string]any{
 			"error": "failed to rename colony directory: " + err.Error(),
@@ -139,13 +131,6 @@ func handleRenameColony(w http.ResponseWriter, r *http.Request, deps Deps) {
 			})
 			return
 		}
-	}
-	if err := applyColonyRenameRepoints(repoints); err != nil {
-		log.Printf("colony rename %s -> %s: failed to repoint references: %v", oldName, newName, err)
-		routeutil.WriteJSON(w, http.StatusInternalServerError, map[string]any{
-			"error": "failed to repoint colony references after rename: " + err.Error(),
-		})
-		return
 	}
 	routeutil.WriteJSON(w, http.StatusOK, map[string]any{"renamed": true, "old_name": oldName, "new_name": newName})
 }

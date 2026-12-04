@@ -148,7 +148,7 @@ Go 的模型是：
 | **主动不移植** | 图执行引擎、checkpoint、node retry、EntryPoint 热替换 | 与 colony+agentloop 路线冲突；10 个 out_of_scope |
 | **验证边界** | Windows 实机、Actions release、真实第三方 OAuth、真实第三方 MCP、UI 像素回归 | 本机没有 Windows/凭据/像素基线；只能登记 |
 | **表示差异** | raw tool schema 7 条、env 4 parse_differs、config Go-only/unread、SSE keepalive 相位/尾部事件 | 语言/格式/版本差异；语义已归一化或已登记 |
-| **少量产品长尾** | `csv_sql`（upstream disabled）、MCP reload 额外 `live` 对象、colony rename 的 Go 重指向 A43、UI 移动端/locale/404 轮询 | 上游禁用或 Go 有意的安全/一致性改进；UI 仍在收口 |
+| **少量产品长尾** | `csv_sql`（upstream disabled）、MCP reload 额外 `live` 对象、UI 移动端/locale/404 轮询 | 上游禁用或 Go 有意的安全/一致性改进；UI 仍在收口 |
 
 `acceptance-progress.json` 的 P/R 很多是“证据边界未闭合”，不是“功能完全不可用”。严格率 22.2% 只统计 A，因此不能当成 78% 失败率。
 
@@ -171,7 +171,7 @@ Go 的模型是：
 |---|---|---|
 | Graph 引擎不移植，改用 colony + agentloop | `migration-known-gaps.md:23`, `:248-283`；10 个 out_of_scope | 产品架构选择；除非重新定义产品，否则不补 |
 | Go-only 安全强化（0700/0600、并发保护、原子写） | storage-residual SC-04；`internal/atomicfs` | 有意改进，不是偏差 |
-| Go-only 扩展面（hidden CLI、extra routes、MCP reload、tool surface extras） | `alignment-differences.md` A39/A43；`browser_cli_commands.go:44-48` | 已登记；默认面与 Python 对齐，扩展面保留 |
+| Go-only 扩展面（hidden CLI、extra routes、MCP reload、tool surface extras） | `alignment-differences.md` A39；`browser_cli_commands.go:44-48` | 已登记；默认面与 Python 对齐，扩展面保留；A43 rename 已按上游目录-only 语义收口 |
 | surface re-export / reference no-op | C12 residual：7 `surface_reexport`、3 `reference_no_op` | Python 包初始化/cloud no-op/重复 goal 没有独立行为；Go 不需要机械复制 |
 | 当前数据迁移 v3 + colony sessions | `migrate_v3.go`、`migrate_colony_sessions.go`；rich fixture 新增 `.migrated-v3`、`colonies/.migrations/colony_sessions_v1` | 这是当前 home 的数据形态，不是旧版本兼容 |
 | 表示差异（raw schema、日志、keepalive、数字字面量） | live tool audit 7 representation-only；SSE 已登记 | 用户口径允许语言/格式差异；语义已覆盖 |
@@ -308,7 +308,7 @@ Go 的模型是：
 | 组 | 现状 | 结论 |
 |---|---|---|
 | API 读 | 176/176 probes；flow PASS；91/91 contract GET | 主路径已过；不是“没对齐”的主要部分 |
-| API 写 | 148 probes：148 PASS + 0 登记（`skills/reload` 响应形状已对齐；`colonies/rename` 已由 A43 解释） | 边界已收，A43 是 Go 有意的引用重指向 |
+| API 写 | 148 probes：148 PASS + 0 登记（`skills/reload` 响应形状已对齐；`colonies/rename` 已按上游目录-only 语义对齐） | 边界已收，A43 已收口 |
 | 迁移 | clean home 41/41、rich home 76/76、0 missing/added/changed；tracker 预期迁移 | 数据语义级通过；跨平台/真实 OAuth 未验证 |
 | 工具面 | 53 shared、53/53 desc、53/53 normalized schema、0 true gap、7 representation-only | 语义通过；raw schema 是表示差异 |
 | graph 能力 | 10 out_of_scope + 15 graph_era partial | **主动不移植**；不是待补 bug |

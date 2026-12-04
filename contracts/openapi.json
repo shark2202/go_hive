@@ -8203,7 +8203,7 @@
     },
     "/api/colonies/{colony_id}": {
       "delete": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:64.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:65.",
         "operationId": "deleteApiColoniesByColonyId",
         "parameters": [
           {
@@ -8229,7 +8229,7 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:64"
+        "x-source": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:65"
       }
     },
     "/api/colonies/{colony_id}/active-session": {
@@ -8486,7 +8486,7 @@
     },
     "/api/colonies/{colony_id}/rename": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:70.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:71.",
         "operationId": "postApiColoniesByColonyIdRename",
         "parameters": [
           {
@@ -8512,12 +8512,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:70"
+        "x-source": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:71"
       }
     },
     "/api/colonies/{colony_id}/reveal": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:67.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:68.",
         "operationId": "postApiColoniesByColonyIdReveal",
         "parameters": [
           {
@@ -8543,12 +8543,12 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:67"
+        "x-source": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:68"
       }
     },
     "/api/colonies/{colony_id}/scaffold": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:61.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:62.",
         "operationId": "postApiColoniesByColonyIdScaffold",
         "parameters": [
           {
@@ -8574,7 +8574,7 @@
         "x-contract-status": "partial",
         "x-handler": "func(w http.ResponseWriter",
         "x-route-kind": "api",
-        "x-source": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:61"
+        "x-source": "go_hive/go-hive/internal/server/routescolonies/routes_colonies.go:62"
       }
     },
     "/api/colonies/{colony_id}/sessions": {
@@ -29992,7 +29992,7 @@
     "sources": [
       {
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "9115c9907cc0a7371ddb410f1535a7d63e63fdc8cc800e35eb3adb687185bcee"
+        "sha256": "6a6e5e27321b6db65418b21e062e27f8dbbcfb00ec440b74ff730c981545f6ed"
       },
       {
         "path": "go_hive/contracts/api-responses/index.json",

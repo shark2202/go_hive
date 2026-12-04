@@ -1,5 +1,7 @@
 // Package routescolonies serves the colony lifecycle routes: scaffold, soft
-// delete/purge, reveal and rename (including the Go-only reference repoint).
+// delete/purge, reveal and rename. Rename follows the Python reference by
+// moving only the colony and agent directories; it deliberately leaves
+// persisted self-references untouched.
 // It depends on routeutil, hivehome and the routescoloniesimport validators,
 // never on the parent server package.
 package routescolonies
@@ -17,10 +19,9 @@ package routescolonies
 //
 // HTTP routes for the colony lifecycle. The delete route soft-deletes by
 // writing metadata.json unless the caller purges, rename moves the colony and
-// agent directories after preflighting every document that names the old
-// colony, reveal opens the colony folder in the OS file manager, and scaffold
-// materialises metadata.json + worker.json only. Paths, payload shapes,
-// status codes and error strings mirror the aiohttp originals.
+// agent directories only, reveal opens the colony folder in the OS file
+// manager, and scaffold materialises metadata.json + worker.json only. Paths,
+// payload shapes, status codes and error strings mirror the aiohttp originals.
 
 import (
 	"net/http"

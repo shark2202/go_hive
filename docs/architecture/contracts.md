@@ -1,6 +1,6 @@
 # 接口与契约（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `e49dcddb98d3`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `579f7236931a`
 > 契约是模块之间「靠什么约束交互」的清单：谁提供、谁消费、定义在哪、保证什么、失败怎么表现、变更属于加法还是破坏、由什么机制强制。
 > `providers` / `consumers` 里的 `ext:` 前缀表示外部消费面（前端、运维、MCP server、外部调用方），不是仓库内的包。
 
@@ -457,15 +457,15 @@
 | GET | `/api/colonies/import/status/{upload_id}` | `handleUploadStatus` | `internal/server/routescoloniesimport/routes_colonies_import.go:79` |
 | DELETE | `/api/colonies/import/{upload_id}` | `handleCancelUpload` | `internal/server/routescoloniesimport/routes_colonies_import.go:85` |
 | GET | `/api/colonies/tools-index` | `handleListColoniesToolsIndex` | `internal/server/routescolonytools/routes_colony_tools.go:76` |
-| DELETE | `/api/colonies/{colony_id}` | `handleDeleteColony` | `internal/server/routescolonies/routes_colonies.go:64` |
+| DELETE | `/api/colonies/{colony_id}` | `handleDeleteColony` | `internal/server/routescolonies/routes_colonies.go:65` |
 | GET | `/api/colonies/{colony_id}/active-session` | `handleActiveColonySession` | `internal/server/routes_sessions.go:156` |
 | GET | `/api/colonies/{colony_id}/data/changes` | `handleColonyTableChanges` | `internal/server/routes_colony_workers_data.go:915` |
 | GET | `/api/colonies/{colony_id}/data/tables` | `handleColonyListTables` | `internal/server/routes_colony_workers_data.go:912` |
 | GET | `/api/colonies/{colony_id}/data/tables/{table}/rows` | `handleColonyTableRows` | `internal/server/routes_colony_workers_data.go:918` |
 | PATCH | `/api/colonies/{colony_id}/data/tables/{table}/rows` | `handleColonyUpdateRow` | `internal/server/routes_colony_workers_data.go:921` |
-| POST | `/api/colonies/{colony_id}/rename` | `handleRenameColony` | `internal/server/routescolonies/routes_colonies.go:70` |
-| POST | `/api/colonies/{colony_id}/reveal` | `handleRevealColonyFolder` | `internal/server/routescolonies/routes_colonies.go:67` |
-| POST | `/api/colonies/{colony_id}/scaffold` | `handleScaffoldColony` | `internal/server/routescolonies/routes_colonies.go:61` |
+| POST | `/api/colonies/{colony_id}/rename` | `handleRenameColony` | `internal/server/routescolonies/routes_colonies.go:71` |
+| POST | `/api/colonies/{colony_id}/reveal` | `handleRevealColonyFolder` | `internal/server/routescolonies/routes_colonies.go:68` |
+| POST | `/api/colonies/{colony_id}/scaffold` | `handleScaffoldColony` | `internal/server/routescolonies/routes_colonies.go:62` |
 | GET | `/api/colonies/{colony_id}/sessions` | `handleListColonySessions` | `internal/server/routes_sessions.go:153` |
 | GET | `/api/colonies/{colony_id}/worker_profiles` | `handleListWorkerProfiles` | `internal/server/routes_colonies.go:76` |
 | POST | `/api/colonies/{colony_id}/worker_profiles` | `handleUpsertWorkerProfile` | `internal/server/routes_colonies.go:79` |

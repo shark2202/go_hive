@@ -1,5 +1,10 @@
 # Colony rename disk-state probe — current version
 
+> **Superseded 2026-12-03:** A43 was removed. `POST /api/colonies/{id}/rename`
+> now follows Python's directory-only semantics and leaves self-references
+> stale; see `internal/server/routescolonies/colony_rename_parity_test.go`.
+> The A43 observations below are historical.
+
 - **Date:** 2026-12-03
 - **Worktree:** `/Users/mac/hive/.wt/lane-colony-rename`
 - **Branch:** `lane/colony-rename`

@@ -1,6 +1,6 @@
 # 模块清单（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `e49dcddb98d3`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `579f7236931a`
 > 修改分层或职责请改 `architecture/model.yaml`，不要编辑本文件。
 
 ## 分层统计
@@ -17,7 +17,7 @@
 | 基础层（`foundation`） | 17 | 无业务语义的底座：事件总线、文件存储、schema、原子写、目录布局、限速、质量门禁。 |
 | 未映射层（`unmapped`） | 5 | 生成器为 model.yaml 尚未登记的包临时创建的层；补齐后应消失。 |
 
-共 119 个包、393 条包间 import 边。
+共 119 个包、392 条包间 import 边。
 
 ## 模块表
 
@@ -53,7 +53,7 @@
 | `internal/server/routesagents` | transport | Agent 路由子包：discover、delete、metadata 更新与 check-agent；通过回调注入 session 与凭据校验，不依赖父 server 包。 | 3 | 1 |  |
 | `internal/server/routesapp` | transport | App-extra HTTP 路由子包：资源健康、browser status/stream 与 tab reveal；通过 Deps 注入资源快照，不依赖父 server 包。 | 3 | 1 |  |
 | `internal/server/routesbrowser` | transport | Browser panel HTTP 路由子包：contexts/tabs/close 三端点；通过 Deps 注入 bridge URL 与 client，不依赖父 server 包。 | 2 | 1 |  |
-| `internal/server/routescolonies` | transport | Colony 生命周期路由子包：scaffold、软删除/彻底删除、reveal、rename（含 Go 侧引用重指向）与 colony metadata 助手；通过 Deps 注入 home、live session 投影与 reveal 回调，不依赖父 server 包。 | 5 | 1 |  |
+| `internal/server/routescolonies` | transport | Colony 生命周期路由子包：scaffold、软删除/彻底删除、reveal、rename（目录-only，按上游保留自引用）与 colony metadata 助手；通过 Deps 注入 home、live session 投影与 reveal 回调，不依赖父 server 包。 | 4 | 1 |  |
 | `internal/server/routescoloniesimport` | transport | Colony 导入路由子包：一次性 multipart 上传、分片上传生命周期（init/chunk/status/finalize/cancel）与 tar 安全解包（单根/多根布局）；通过 Deps 注入 home、staging/限额/时钟，不依赖父 server 包。 | 2 | 3 |  |
 | `internal/server/routescolonytools` | transport | Colony Tool Library 路由子包：colonies/tools-index 索引、per-colony 工具目录读取与 enabled_mcp_tools PATCH（tools.json sidecar 写入与 legacy metadata 字段迁移）；通过 Deps 注入 home、live session 投影与事件广播回调，不依赖父 server 包。 | 3 | 1 |  |
 | `internal/server/routescredentials` | transport | Credential 与 Queen Soul 路由子包：/api/credentials CRUD、specs、oauth-status、resync、validate-key、session credential-form 提交，以及 /api/queen/{queen_id}/soul 的读取、编辑、提案决定、回滚与反思；通过 Deps 注入 credential store、specs/accounts 投影、live session 与 soul 反思回调，不依赖父 server 包。 | 8 | 1 |  |
@@ -74,7 +74,7 @@
 | `internal/queen` | orchestration | Queen 档案与身份定义（queen_profiles 的 Go 移植）。 | 1 | 8 |  |
 | `internal/queenmail` | orchestration | Queen 之间的信件引擎：信件存储、待投递队列、queens/mail.jsonl 审计日志与 hive MCP stdio 面。 | 3 | 3 |  |
 | `internal/sentinel` | orchestration | Queen 停泊期的自治监督：nudge / escalate 判定、升级投递、入站回复路由与恢复。 | 6 | 2 |  |
-| `internal/session` | orchestration | 会话记录与磁盘布局：状态、transcript、游标、fork 与冷恢复。 | 3 | 8 |  |
+| `internal/session` | orchestration | 会话记录与磁盘布局：状态、transcript、游标、fork 与冷恢复。 | 3 | 7 |  |
 | `internal/sessionreport` | orchestration | 会话报告打包（report-bundle）：把会话、worker 与证据汇总成一份可交付摘要。 | 0 | 1 |  |
 | `internal/tasks` | orchestration | 任务计划存储：tasks.json 的增删改查、归档与提醒状态。 | 4 | 6 |  |
 | `internal/tracker` | orchestration | 共享结果账本：SQLite(WAL) tracker.db 的表注册、行写入与查询。 | 3 | 7 |  |

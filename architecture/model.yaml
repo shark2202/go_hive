@@ -141,7 +141,7 @@ packages:
     stability: stable
   - package: internal/server/routescolonies
     layer: transport
-    responsibility: "Colony 生命周期路由子包：scaffold、软删除/彻底删除、reveal、rename（含 Go 侧引用重指向）与 colony metadata 助手；通过 Deps 注入 home、live session 投影与 reveal 回调，不依赖父 server 包。"
+    responsibility: "Colony 生命周期路由子包：scaffold、软删除/彻底删除、reveal、rename（目录-only，按上游保留自引用）与 colony metadata 助手；通过 Deps 注入 home、live session 投影与 reveal 回调，不依赖父 server 包。"
     stability: stable
   - package: internal/server/routescolonytools
     layer: transport

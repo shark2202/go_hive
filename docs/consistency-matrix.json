@@ -20,8 +20,8 @@
       {
         "id": "artifact:function-parity",
         "path": "go_hive/docs/function-parity-matrix.json",
-        "sha256": "ca28fb91b7ab78145f89306c2b2a038db426a34b3a6c3d68d73e9edeeaeb7cfe",
-        "bytes": 6048845
+        "sha256": "3986ae8bb112b34240ea506233962ec9ada50e17501a9720848c6c4a68408a99",
+        "bytes": 6046918
       },
       {
         "id": "artifact:c12-module-inventory",
@@ -32,7 +32,7 @@
       {
         "id": "artifact:api-routes",
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "9115c9907cc0a7371ddb410f1535a7d63e63fdc8cc800e35eb3adb687185bcee",
+        "sha256": "6a6e5e27321b6db65418b21e062e27f8dbbcfb00ec440b74ff730c981545f6ed",
         "bytes": 136298
       },
       {
@@ -68,7 +68,7 @@
       {
         "id": "artifact:coverage-registry",
         "path": "go_hive/docs/coverage-registry.json",
-        "sha256": "678834623c7f72f5ba3f589f06c4ddb60223930afdffe2b48c58364472e2169d",
+        "sha256": "8c02431e25ee5c1c9af3bc561e44d01b6b2160e981fc6d6cdfd0364bb26cbe16",
         "bytes": 135682
       },
       {
@@ -87,13 +87,13 @@
     "package_parity_baseline": "00eeecc8",
     "function_matrix_totals": {
       "python_functions": 3501,
-      "go_functions": 11175,
-      "python_matched": 2034,
-      "go_matched": 2099,
-      "python_only": 1467,
-      "go_only": 9076,
-      "python_coverage_pct": 58.1,
-      "go_coverage_pct": 18.8,
+      "go_functions": 11178,
+      "python_matched": 2023,
+      "go_matched": 2090,
+      "python_only": 1478,
+      "go_only": 9088,
+      "python_coverage_pct": 57.8,
+      "go_coverage_pct": 18.7,
       "python_parse_errors": 0
     }
   },
@@ -105,11 +105,11 @@
     "go_files": 1109,
     "go_loc": 298627,
     "python_functions": 3501,
-    "go_functions": 11175,
-    "python_ast_matched": 2034,
-    "go_ast_matched": 2099,
-    "python_ast_coverage_pct": 58.1,
-    "go_ast_coverage_pct": 18.8,
+    "go_functions": 11178,
+    "python_ast_matched": 2023,
+    "go_ast_matched": 2090,
+    "python_ast_coverage_pct": 57.8,
+    "go_ast_coverage_pct": 18.7,
     "c12_total": 273,
     "c12_by_status": {
       "out_of_scope": 11,
@@ -197,11 +197,11 @@
       },
       "test_mapping": {
         "directories": 22,
-        "go_tests": 7105,
+        "go_tests": 7099,
         "go_tests_no_parity_ref": 11,
         "mapped": 11,
         "missing": 0,
-        "parity_refs": 7794,
+        "parity_refs": 7797,
         "python_tests": 6218
       }
     }
@@ -634,12 +634,12 @@
         "go_parity_refs": 551,
         "go_test_funcs": 618,
         "python_functions": 395,
-        "go_functions": 735,
-        "python_ast_matched": 252,
-        "python_ast_coverage_pct": 63.8,
-        "go_ast_coverage_pct": 36.1,
+        "go_functions": 732,
+        "python_ast_matched": 250,
+        "python_ast_coverage_pct": 63.3,
+        "go_ast_coverage_pct": 35.9,
         "python_annotation_matches": 64,
-        "python_name_matches": 188
+        "python_name_matches": 186
       },
       "contract": {
         "c12": {
@@ -879,10 +879,10 @@
         "go_parity_refs": 197,
         "go_test_funcs": 269,
         "python_functions": 210,
-        "go_functions": 351,
+        "go_functions": 352,
         "python_ast_matched": 113,
         "python_ast_coverage_pct": 53.8,
-        "go_ast_coverage_pct": 31.9,
+        "go_ast_coverage_pct": 31.8,
         "python_annotation_matches": 36,
         "python_name_matches": 77
       },
@@ -1200,7 +1200,7 @@
         "go_parity_refs": 297,
         "go_test_funcs": 443,
         "python_functions": 2,
-        "go_functions": 697,
+        "go_functions": 707,
         "python_ast_matched": 2,
         "python_ast_coverage_pct": 100.0,
         "go_ast_coverage_pct": 0.3,
@@ -1621,10 +1621,10 @@
         "go_parity_refs": 1397,
         "go_test_funcs": 1853,
         "python_functions": 424,
-        "go_functions": 722,
+        "go_functions": 726,
         "python_ast_matched": 167,
         "python_ast_coverage_pct": 39.4,
-        "go_ast_coverage_pct": 24.1,
+        "go_ast_coverage_pct": 24.0,
         "python_annotation_matches": 30,
         "python_name_matches": 137
       },
@@ -2652,10 +2652,10 @@
         "go_parity_refs": 20,
         "go_test_funcs": 20,
         "python_functions": 31,
-        "go_functions": 132,
+        "go_functions": 131,
         "python_ast_matched": 25,
         "python_ast_coverage_pct": 80.6,
-        "go_ast_coverage_pct": 18.2,
+        "go_ast_coverage_pct": 18.3,
         "python_annotation_matches": 0,
         "python_name_matches": 25
       },
@@ -3234,12 +3234,12 @@
         "go_parity_refs": 948,
         "go_test_funcs": 1378,
         "python_functions": 702,
-        "go_functions": 2109,
-        "python_ast_matched": 497,
-        "python_ast_coverage_pct": 70.8,
-        "go_ast_coverage_pct": 26.5,
+        "go_functions": 2112,
+        "python_ast_matched": 498,
+        "python_ast_coverage_pct": 70.9,
+        "go_ast_coverage_pct": 26.6,
         "python_annotation_matches": 308,
-        "python_name_matches": 189
+        "python_name_matches": 190
       },
       "contract": {
         "c12": {
@@ -3608,12 +3608,12 @@
         "go_parity_refs": 57,
         "go_test_funcs": 67,
         "python_functions": 91,
-        "go_functions": 151,
-        "python_ast_matched": 69,
-        "python_ast_coverage_pct": 75.8,
-        "go_ast_coverage_pct": 45.7,
+        "go_functions": 139,
+        "python_ast_matched": 64,
+        "python_ast_coverage_pct": 70.3,
+        "go_ast_coverage_pct": 46.0,
         "python_annotation_matches": 0,
-        "python_name_matches": 69
+        "python_name_matches": 64
       },
       "contract": {
         "c12": {
@@ -3765,12 +3765,12 @@
         "go_parity_refs": 126,
         "go_test_funcs": 128,
         "python_functions": 113,
-        "go_functions": 158,
-        "python_ast_matched": 79,
-        "python_ast_coverage_pct": 69.9,
-        "go_ast_coverage_pct": 47.5,
+        "go_functions": 153,
+        "python_ast_matched": 74,
+        "python_ast_coverage_pct": 65.5,
+        "go_ast_coverage_pct": 45.8,
         "python_annotation_matches": 0,
-        "python_name_matches": 79
+        "python_name_matches": 74
       },
       "contract": {
         "c12": {
@@ -4079,7 +4079,7 @@
         "go_parity_refs": 1370,
         "go_test_funcs": 1945,
         "python_functions": 121,
-        "go_functions": 3810,
+        "go_functions": 3812,
         "python_ast_matched": 38,
         "python_ast_coverage_pct": 31.4,
         "go_ast_coverage_pct": 0.9,
@@ -4396,10 +4396,10 @@
         "go_parity_refs": 10,
         "go_test_funcs": 20,
         "python_functions": 8,
-        "go_functions": 45,
+        "go_functions": 49,
         "python_ast_matched": 1,
         "python_ast_coverage_pct": 12.5,
-        "go_ast_coverage_pct": 2.2,
+        "go_ast_coverage_pct": 2.0,
         "python_annotation_matches": 1,
         "python_name_matches": 0
       },
@@ -4609,11 +4609,11 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7105,
+      "go_tests": 7099,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7794,
+      "parity_refs": 7797,
       "python_tests": 6218
     },
     "coverage_registry_known_gaps": [
@@ -5049,8 +5049,8 @@
       "id": "artifact:function-parity",
       "kind": "artifact",
       "path": "go_hive/docs/function-parity-matrix.json",
-      "sha256": "ca28fb91b7ab78145f89306c2b2a038db426a34b3a6c3d68d73e9edeeaeb7cfe",
-      "bytes": 6048845
+      "sha256": "3986ae8bb112b34240ea506233962ec9ada50e17501a9720848c6c4a68408a99",
+      "bytes": 6046918
     },
     {
       "id": "artifact:c12-module-inventory",
@@ -5063,7 +5063,7 @@
       "id": "artifact:api-routes",
       "kind": "artifact",
       "path": "go_hive/contracts/api-routes.json",
-      "sha256": "9115c9907cc0a7371ddb410f1535a7d63e63fdc8cc800e35eb3adb687185bcee",
+      "sha256": "6a6e5e27321b6db65418b21e062e27f8dbbcfb00ec440b74ff730c981545f6ed",
       "bytes": 136298
     },
     {
@@ -5105,7 +5105,7 @@
       "id": "artifact:coverage-registry",
       "kind": "artifact",
       "path": "go_hive/docs/coverage-registry.json",
-      "sha256": "678834623c7f72f5ba3f589f06c4ddb60223930afdffe2b48c58364472e2169d",
+      "sha256": "8c02431e25ee5c1c9af3bc561e44d01b6b2160e981fc6d6cdfd0364bb26cbe16",
       "bytes": 135682
     },
     {

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "e49dcddb98d3",
+  "generated_at_commit": "579f7236931a",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
     "packages": 119,
-    "package_edges": 393,
+    "package_edges": 392,
     "capabilities": 12,
     "capability_edges": 88,
     "layers": 9,
@@ -582,11 +582,11 @@
       "kind": "technical",
       "package": "internal/server/routescolonies",
       "layer": "transport",
-      "responsibility": "Colony 生命周期路由子包：scaffold、软删除/彻底删除、reveal、rename（含 Go 侧引用重指向）与 colony metadata 助手；通过 Deps 注入 home、live session 投影与 reveal 回调，不依赖父 server 包。",
+      "responsibility": "Colony 生命周期路由子包：scaffold、软删除/彻底删除、reveal、rename（目录-only，按上游保留自引用）与 colony metadata 助手；通过 Deps 注入 home、live session 投影与 reveal 回调，不依赖父 server 包。",
       "stability": "stable",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 5,
+      "direct_dependencies": 4,
       "dependents": 1
     },
     {
@@ -839,7 +839,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 3,
-      "dependents": 8
+      "dependents": 7
     },
     {
       "id": "pkg:internal/sessionreport",
@@ -3476,11 +3476,6 @@
     {
       "from": "pkg:internal/server/routescolonies",
       "to": "pkg:internal/server/routeutil",
-      "kind": "depends"
-    },
-    {
-      "from": "pkg:internal/server/routescolonies",
-      "to": "pkg:internal/session",
       "kind": "depends"
     },
     {
