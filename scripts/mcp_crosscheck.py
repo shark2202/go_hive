@@ -4,10 +4,10 @@
     cd /Users/mac/hive && uv run python go_hive/scripts/mcp_crosscheck.py
 
 Steps:
-  1. Write one shared `mcp_servers.json` fixture entry (the same JSON object is
-     embedded in the Python `mcp_servers.json` and the Go `configuration.json`
-     `mcp.servers` list — only the envelope differs because that is each file's
-     grammar).
+  1. Write one shared fixture entry (the same JSON object is embedded in the
+     Python `mcp_servers.json` and the Go home's
+     `mcp_registry/installed.json` — only the envelope differs because that is
+     each file's grammar).
   2. Run the Python probe (`mcp_crosscheck_python.py`, core venv) twice: once
      plain, once with HIVE_MCP_CALL_RESULT_TIMEOUT=37 to measure env precedence.
      Each run loads the fixture into a real ToolRegistry with the built-in
@@ -65,16 +65,6 @@ def sha256_text(text: str) -> str:
 
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def namespaced(server: str, tool: str, namespace: str = "mcp") -> str:
-    """Mirror tools.NamespacedMCPToolName: [^A-Za-z0-9_]+ folds to _, then trim."""
-
-    def clean(value: str, fallback: str) -> str:
-        folded = re.sub(r"[^A-Za-z0-9_]+", "_", value.strip()).strip("_")
-        return folded or fallback
-
-    return f"{clean(namespace, 'mcp')}__{clean(server, 'server')}__{clean(tool, 'tool')}"
 
 
 def run(cmd: list[str], *, cwd: Path, env: dict[str, str] | None = None) -> subprocess.CompletedProcess:
@@ -168,7 +158,7 @@ def compare_tools(python_dump: dict, go_dump: dict, fixture_tools: list[dict], s
         mapping = python_dump.get("name_mapping", {}).get(remote, {})
         python_name = mapping.get("registered_name")
         python_record = tool_by_name(python_dump, python_name) if python_name else None
-        go_name = namespaced(server_name, remote)
+        go_name = remote
         go_record = tool_by_name(go_dump, go_name)
         expected = expected_schema(tool)
 
@@ -203,8 +193,8 @@ def main() -> int:
     tmp = Path(tempfile.mkdtemp(prefix="mcp-crosscheck-"))
     python_home = tmp / "python-home"
     python_home.mkdir()
-    # A configuration.json is present with a file-level timeout. Python has no
-    # reader for it; the dump records that it stays at the env/default value.
+    # A configuration.json is present with a file-level timeout. Neither
+    # runtime has a reader for it; both dumps record the env/default value.
     (python_home / "configuration.json").write_text(
         json.dumps({"mcp": {"timeout_seconds": 12}}), encoding="utf-8"
     )
@@ -273,8 +263,6 @@ def main() -> int:
     comparisons = compare_tools(python_dump, go_dump, fixture_tools, SERVER_NAME)
 
     # ── dimension verdicts ───────────────────────────────────────────────
-    sample_name = namespaced(SERVER_NAME, "echo_text")
-    go_prefix = sample_name[: len(sample_name) - len("echo_text")]
     naming = {
         "python": {
             "prefix": python_dump.get("namespace_prefix"),
@@ -282,24 +270,17 @@ def main() -> int:
             "registered": python_dump.get("server_tool_names"),
         },
         "go": {
-            "prefix": go_prefix,
-            "strategy": "mcp__<namespace-server-tool> with [^A-Za-z0-9_]+ folded to _",
-            "registered": [
-                namespaced(SERVER_NAME, tool["name"]) for tool in fixture_tools
-                if tool_by_name(go_dump, namespaced(SERVER_NAME, tool["name"]))
-            ],
-            "server_name_folding": {
-                "configured": SERVER_NAME,
-                "folded": namespaced(SERVER_NAME, "x").split("__")[1],
-                "rule": "[^A-Za-z0-9_]+ -> _",
-            },
+            "prefix": go_dump.get("namespace"),
+            "strategy": "bare MCP tool name (server name not part of the registry key)",
+            "registered": go_dump.get("registered_mcp_names"),
         },
-        "verdict": "deliberate-divergence",
-        "why": "Python registers MCP tools by their server-side name; Go prefixes them so a remote tool can never shadow a built-in (documented Go contract: docs/architecture/contracts.md).",
+        "verdict": "identical",
+        "why": "Both runtimes key MCP tools by the server-side name, with no namespace prefix and no folding.",
     }
 
     python_collision = python_dump.get("collision", {})
     go_bare = go_dump.get("bare_registered_names", {})
+    go_registered = set(go_dump.get("registered_mcp_names") or [])
     collision = {
         "python": {
             "fixture_tool": "read_file",
@@ -309,11 +290,12 @@ def main() -> int:
         },
         "go": {
             "fixture_tool": "read_file",
-            "outcome": "both registered: built-in read_file and the namespaced fixture tool",
+            "outcome": "shadowed by the built-in read_file (first-wins)",
             "builtin_present": go_bare.get("read_file"),
-            "namespaced_present": bool(tool_by_name(go_dump, namespaced(SERVER_NAME, "read_file"))),
+            "fixture_registered": "read_file" in go_registered,
+            "fixture_registered_tools": go_dump.get("registered_mcp_names"),
         },
-        "verdict": "deliberate-divergence",
+        "verdict": "identical",
     }
 
     schema_counts = {"python": {"checked": 0, "matched": 0}, "go": {"checked": 0, "matched": 0}}
@@ -375,15 +357,13 @@ def main() -> int:
             "surface": "MCPRegistry.enable/disable + resolve_for_agent(enabled)",
         },
         "go": {
-            "config_enabled_status_count": go_lifecycle.get("config_reenabled_status_count"),
-            "config_disabled_status_count": go_lifecycle.get("config_disabled_status_count"),
             "registry_enabled_status_count": len(go_dump.get("registry_enabled_status", [])),
             "registry_disabled_status_count": go_lifecycle.get("registry_disabled_status_count"),
             "registry_reenabled_status_count": go_lifecycle.get("registry_reenabled_status_count"),
-            "surface": "installed.json enabled + configuration.json enabled; POST /api/mcp/servers/{name}/disable",
+            "surface": "installed.json enabled; POST /api/mcp/servers/{name}/disable",
         },
         "verdict": "equivalent",
-        "why": "Both surfaces honour the stored enable flag and serve zero servers when disabled; Go additionally accepts enabled:false inside configuration.json (operator override).",
+        "why": "Both surfaces honour the stored enable flag and serve zero servers when disabled.",
     }
 
     reload = {
@@ -396,8 +376,8 @@ def main() -> int:
         "go": {
             "reload_route_present": any("reload" in route for route in go_routes(root)),
             "apply_point": "POST /api/mcp/reload reconnects the pool and bumps a generation; new catalogues attach it, live ones re-attach on their next tool call",
-            "renamed_stale_tools_present": go_lifecycle.get("renamed_stale_tools_present"),
-            "renamed_new_tools_present": go_lifecycle.get("renamed_new_tools_present"),
+            "cleared_stale_tools_present": go_lifecycle.get("cleared_stale_tools_present"),
+            "restored_new_tools_present": go_lifecycle.get("restored_new_tools_present"),
         },
         "verdict": "go-extension",
     }
@@ -412,13 +392,12 @@ def main() -> int:
         },
         "go": {
             "default_seconds": go_dump.get("timeout", {}).get("default_seconds"),
-            "configuration_file_seconds": go_dump.get("timeout", {}).get("configuration_file_seconds"),
             "env_seconds": go_dump.get("timeout", {}).get("env_seconds"),
-            "precedence": "env > configuration.json mcp.timeout_seconds > 240s",
-            "file_reader": True,
+            "precedence": "HIVE_MCP_CALL_RESULT_TIMEOUT > 240s; configuration.json is not read",
+            "file_reader": False,
         },
-        "verdict": "go-extension",
-        "why": "Python reads HIVE_MCP_CALL_RESULT_TIMEOUT once at import and has no configuration.json reader; Go reads the env per call and supports mcp.timeout_seconds as the file fallback (the documented env > file > default rule).",
+        "verdict": "aligned",
+        "why": "Both runtimes override the 240s ceiling only through HIVE_MCP_CALL_RESULT_TIMEOUT; a configuration.json mcp block is ignored on both sides.",
     }
 
     py_transports = python_transports(root)
@@ -461,8 +440,10 @@ def main() -> int:
         unexpected.append("fixture tool descriptions are not verbatim across sides")
     if schema_passthrough["verdict"] != "identical":
         unexpected.append("schema passthrough failed")
-    if go_lifecycle.get("renamed_stale_tools_present") or not go_lifecycle.get("renamed_new_tools_present"):
+    if go_lifecycle.get("cleared_stale_tools_present") or not go_lifecycle.get("restored_new_tools_present"):
         unexpected.append("Go reload did not replace the server set cleanly")
+    if go_lifecycle.get("config_block_ignored_status_count") != len(go_dump.get("registry_enabled_status", [])):
+        unexpected.append("Go configuration.json mcp block changed the registry-loaded set")
 
     evidence = {
         "schema": "mcp-crosscheck/v1",
@@ -488,7 +469,7 @@ def main() -> int:
                 for tool in fixture_tools
             ],
             "python_config_surface": "mcp_servers.json {\"servers\": [entry]}",
-            "go_config_surface": "configuration.json mcp.servers [entry]",
+            "go_config_surface": "mcp_registry/installed.json {\"servers\": {name: entry}}",
         },
         "sides": {
             "python": {
@@ -521,10 +502,7 @@ def main() -> int:
         "verdict": {
             "unexpected_differences": unexpected,
             "documented_exceptions": [
-                "tool naming: Python bare vs Go mcp__<namespace>__<server>__<tool> with name folding",
-                "same-name collision: Python first-wins (built-in beats the server tool) vs Go namespace (both survive)",
                 "reload: Python applies on the next session, no reload route; Go adds POST /api/mcp/reload and a generation-based re-attach",
-                "timeout: Python env-only (read at import); Go env > configuration.json mcp.timeout_seconds > 240s",
                 "transports: Python's `harness` literal is Go's HarnessGroupNames dispatch",
             ],
             "status": "partial" if unexpected == [] else "difference",
@@ -563,15 +541,15 @@ def main() -> int:
         lines.append(f"{entry_cmp['remote_name']:<12} {py_name:<28} {go_name:<44} {desc:<5} {schema}")
     lines += [
         "",
-        f"namespace:   python=bare, go={go_prefix} (server folding {SERVER_NAME} -> {naming['go']['server_name_folding']['folded']})",
-        f"collision:   python drops the fixture read_file (origin={python_collision.get('read_file_origin_server')}); go keeps built-in + namespaced fixture tool",
+        f"namespace:   python=bare, go=bare (registry keys by the server-side tool name)",
+        f"collision:   python drops the fixture read_file (origin={python_collision.get('read_file_origin_server')}); go drops it too (bare first-wins)",
         f"enable:      python resolve enabled={python_lifecycle.get('registry_enabled_resolves')} disabled={python_lifecycle.get('registry_disabled_resolves')}; "
-        f"go config={go_lifecycle.get('config_disabled_status_count')}/{go_lifecycle.get('config_reenabled_status_count')} "
-        f"registry={go_lifecycle.get('registry_disabled_status_count')}/{go_lifecycle.get('registry_reenabled_status_count')} (disabled/enabled count)",
+        f"go registry={go_lifecycle.get('registry_disabled_status_count')}/{go_lifecycle.get('registry_reenabled_status_count')} (disabled/enabled count), "
+        f"configuration block ignored={go_lifecycle.get('config_block_ignored_status_count')}",
         f"reload:      python route={reload['python']['reload_route_present']} next-session tools={reload['python']['fresh_session_tools']}; "
-        f"go route={reload['go']['reload_route_present']} stale={reload['go']['renamed_stale_tools_present']} new={reload['go']['renamed_new_tools_present']}",
+        f"go route={reload['go']['reload_route_present']} stale={reload['go']['cleared_stale_tools_present']} restored={reload['go']['restored_new_tools_present']}",
         f"timeout:     python default={timeout['python']['default_seconds']}s env={timeout['python']['env_seconds']}s file-ignored "
-        f"(file={timeout['python']['configuration_json_seconds']}s); go file={timeout['go']['configuration_file_seconds']}s env={timeout['go']['env_seconds']}s",
+        f"(file={timeout['python']['configuration_json_seconds']}s); go default={timeout['go']['default_seconds']}s env={timeout['go']['env_seconds']}s file-ignored",
         f"transports:  python={py_transports} go={go_transport_list}",
         f"routes:      python={len(py_routes)} go={len(go_route_list)} go-only={routes['go_only']}",
         "",

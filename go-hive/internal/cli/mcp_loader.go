@@ -28,18 +28,16 @@ import (
 
 // mcpRuntime owns the process-wide MCP pool and the last load's status snapshot.
 type mcpRuntime struct {
-	home       hivehome.Home
-	configPath string
-	out        io.Writer
-	budget     time.Duration
+	home   hivehome.Home
+	out    io.Writer
+	budget time.Duration
 
 	pool *tools.MCPClientPool
 	gen  atomic.Int64
 
-	mu        sync.Mutex
-	namespace string
-	specs     []tools.MCPServerSpec
-	statuses  []tools.MCPServerStatus
+	mu       sync.Mutex
+	specs    []tools.MCPServerSpec
+	statuses []tools.MCPServerStatus
 }
 
 // mcpRuntime is the serve-owned loader installed through tools.SetProcessMCP.
@@ -50,13 +48,10 @@ func newMCPRuntime(home hivehome.Home, out io.Writer) *mcpRuntime {
 		out = io.Discard
 	}
 	return &mcpRuntime{
-		home:       home,
-		configPath: home.ConfigurationFile(),
-		out:        out,
-		budget:     mcpStartupBudget,
-		pool:       tools.NewMCPClientPool(),
-		// Empty namespace = the default bare-name registration, matching the
-		// Python registry. A configured mcp.namespace opts into prefix mode.
+		home:   home,
+		out:    out,
+		budget: mcpStartupBudget,
+		pool:   tools.NewMCPClientPool(),
 	}
 }
 
@@ -66,7 +61,7 @@ func newMCPRuntime(home hivehome.Home, out io.Writer) *mcpRuntime {
 // processes too.
 func (r *Runner) startMCPRuntime(home hivehome.Home) func() {
 	if strings.TrimSpace(home.Root) == "" {
-		// Without a resolvable HIVE_HOME there is no configuration to read;
+		// Without a resolvable HIVE_HOME there is no registry to read;
 		// the serve path already warned about that.
 		return func() {}
 	}
@@ -103,7 +98,6 @@ func (m *mcpRuntime) Status() []tools.MCPServerStatus {
 func (m *mcpRuntime) Attach(registry *tools.ToolRegistry) []tools.ServerResolution {
 	m.mu.Lock()
 	specs := append([]tools.MCPServerSpec(nil), m.specs...)
-	namespace := m.namespace
 	m.mu.Unlock()
 	if len(specs) == 0 {
 		return nil
@@ -111,11 +105,12 @@ func (m *mcpRuntime) Attach(registry *tools.ToolRegistry) []tools.ServerResoluti
 	registry.SetMCPConnectionManager(m.pool)
 	logSummary := true
 	preserve := true
+	// No namespace: tools register under the server's own names, exactly like
+	// the Python reference.
 	return registry.LoadRegistryServers(specs, tools.LoadRegistryOptions{
 		LogSummary:            &logSummary,
 		PreserveExistingTools: &preserve,
 		LogCollisions:         true,
-		ToolNamespace:         namespace,
 	})
 }
 
@@ -125,34 +120,12 @@ func (m *mcpRuntime) Close() {
 	m.pool.CleanupAll()
 }
 
-// Reload re-reads the MCP configuration from disk, reconnects the pool and
-// rebuilds the status snapshot. It never fails the caller: a configuration that
-// cannot be read degrades to "no MCP servers", which is what an unconfigured
-// home looks like.
+// Reload re-reads the MCP registry from disk, reconnects the pool and rebuilds
+// the status snapshot. It never fails the caller: a registry that cannot be
+// read degrades to "no MCP servers", which is what an unconfigured home looks
+// like. configuration.json is not consulted; the registry is the only source.
 func (m *mcpRuntime) Reload() error {
-	settings := readMCPFileSettings(m.configPath)
-	if !settings.Enabled {
-		m.pool.CleanupAll()
-		m.mu.Lock()
-		m.specs = nil
-		m.statuses = nil
-		m.mu.Unlock()
-		m.gen.Add(1)
-		fmt.Fprintln(m.out, "MCP: disabled in configuration.json")
-		return nil
-	}
-
-	m.mu.Lock()
-	m.namespace = settings.Namespace
-	m.mu.Unlock()
-	if settings.Timeout != nil {
-		// configuration.json is the fallback for HIVE_MCP_CALL_RESULT_TIMEOUT:
-		// the environment wins, the file value next, then the built-in 240s
-		// ceiling (the general env > file > default rule).
-		tools.SetMCPCallResultTimeout(*settings.Timeout)
-	}
-
-	specs := configuredMCPServers(m.home, settings)
+	specs := registryMCPSpecs(m.home)
 	// Drop the previous pool entries first: a reload must not keep serving a
 	// removed server or a stale command line.
 	m.pool.CleanupAll()
@@ -181,7 +154,7 @@ func (m *mcpRuntime) connectAll(specs []tools.MCPServerSpec) ([]tools.MCPServerS
 	results := make(chan outcome, len(specs))
 	for _, spec := range specs {
 		go func(spec tools.MCPServerSpec) {
-			status := tools.MCPServerStatus{Name: spec.Name, Transport: spec.Transport, Enabled: true, Namespace: m.namespace}
+			status := tools.MCPServerStatus{Name: spec.Name, Transport: spec.Transport, Enabled: true}
 			client, err := m.pool.Acquire(mcpServerConfig(spec))
 			if err != nil {
 				status.Error = err.Error()
@@ -222,7 +195,6 @@ func (m *mcpRuntime) connectAll(specs []tools.MCPServerSpec) ([]tools.MCPServerS
 					Name:      spec.Name,
 					Transport: spec.Transport,
 					Enabled:   true,
-					Namespace: m.namespace,
 					Error:     fmt.Sprintf("connect timed out after %s", m.budget),
 				})
 			}

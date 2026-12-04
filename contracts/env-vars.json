@@ -2651,7 +2651,7 @@
           }
         ],
         "mentions": 414,
-        "comments": 175
+        "comments": 173
       },
       "notes": "fallback ~/.hive on both; Go converts to an absolute path."
     },
@@ -3909,7 +3909,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/tools/mcp_client.go",
-            "line": 57,
+            "line": 38,
             "symbol": "mcpTimeoutFromEnv",
             "parse": "string",
             "snippet": "raw := strings.TrimSpace(os.Getenv(\"HIVE_MCP_CALL_RESULT_TIMEOUT\"))",
@@ -3917,21 +3917,21 @@
           }
         ],
         "dev_reads": [],
-        "test_reads": 4,
+        "test_reads": 6,
         "writes": [
           {
             "file": "go_hive/go-hive/internal/cli/mcp_crosscheck_dump_test.go",
-            "line": 303,
+            "line": 300,
             "scope": "test"
           },
           {
             "file": "go_hive/go-hive/internal/cli/mcp_crosscheck_dump_test.go",
-            "line": 308,
+            "line": 307,
             "scope": "test"
           }
         ],
-        "mentions": 14,
-        "comments": 4
+        "mentions": 11,
+        "comments": 5
       },
       "notes": "both default 240s; garbage/<=0 -> 240s."
     },

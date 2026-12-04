@@ -1,5 +1,11 @@
 # MCP 跨实现双跑核对（Python ↔ Go）
 
+> **2026-12-04 注（config-mcp-parity）**：`configuration.json` 的 `mcp` 块已整体移除，
+> MCP 服务器只来自 `mcp_registry/installed.json`；调用超时只由
+> `HIVE_MCP_CALL_RESULT_TIMEOUT` 覆盖。本页 §3.1 的 `mcp.namespace`、§3.4 的
+> `mcp.timeout_seconds` 与 §1 的 Go 配置语法是**历史基线**，现行行为见
+> `docs/configuration.md` 与 `docs/mcp-registry/README.md`。
+
 基线：`85595e30`（worktree `.wt/mcp-crosscheck`）。
 方法：**同一个 stdio MCP server 进程、同一份 server 条目 JSON，分别喂给 Python hive 与 Go hive 的真实装载路径，抓两边实际注册给模型的工具定义后逐字段对照。**
 证据：`go_hive/docs/e2e-assets/mcp-crosscheck/{evidence.json,python-side.json,go-side.json,summary.txt}`，可重放命令见文末。

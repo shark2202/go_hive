@@ -1,5 +1,10 @@
 # MCP 命名空间折叠 / 长名 / 多 content 块：Python ↔ Go 实测残余
 
+> **2026-12-04 注（config-mcp-parity）**：`configuration.json` 的 `mcp` 块已移除，
+> 运行时只注册 server 侧裸名（与 Python 完全一致）；以下“可选前缀模式”仅作为
+> `tools.LoadRegistryOptions.ToolNamespace` 的内部能力保留，不再有配置开关。
+> 现行契约见 `docs/configuration.md` 与 `docs/mcp-registry/README.md`。
+
 基线 `247c10da`（worktree `.wt/mcp-ns`，分支 `mcp-ns`）首次完成本页的 Python ↔ Go
 对照。**D3 终选 B′（2026-11-23，worktree `.wt/mcp-bare-default`，分支
 `mcp-bare-default`）后，默认注册改为 server 侧裸名：R1/R2 在默认模式下不再成立，

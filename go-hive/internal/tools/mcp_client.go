@@ -19,36 +19,17 @@ import (
 
 var mcpConnectReadyTimeout = 10 * time.Second
 
-// mcpCallResultTimeoutOverride carries the serve-owned config value
-// (configuration.json mcp.timeout_seconds). Zero means "no file value".
-var mcpCallResultTimeoutOverride atomic.Int64
-
-// mcpCallResultTimeoutDefault is the built-in ceiling used when neither the
-// environment nor configuration.json states a timeout.
+// mcpCallResultTimeoutDefault is the built-in ceiling used when
+// HIVE_MCP_CALL_RESULT_TIMEOUT does not state a timeout.
 const mcpCallResultTimeoutDefault = 240 * time.Second
 
-// SetMCPCallResultTimeout records the configuration.json mcp.timeout_seconds
-// value for the whole process. serve calls it once while reading the MCP config,
-// before any client connects; a non-positive duration is ignored so a bad config
-// cannot make MCP calls fail instantly. The environment still outranks this
-// value: the precedence is env > file > 240s default.
-func SetMCPCallResultTimeout(timeout time.Duration) {
-	if timeout <= 0 {
-		return
-	}
-	mcpCallResultTimeoutOverride.Store(int64(timeout))
-}
-
-// MCPCallResultTimeout resolves the tools/call timeout with the general
-// configuration rule — env > configuration.json > built-in default. Python reads
-// HIVE_MCP_CALL_RESULT_TIMEOUT once at import; reading it per call here keeps a
+// MCPCallResultTimeout resolves the tools/call timeout from
+// HIVE_MCP_CALL_RESULT_TIMEOUT, falling back to the built-in 240s ceiling.
+// Python reads the variable once at import; reading it per call here keeps a
 // long-lived process honest after an operator edits the environment of a reload.
 func MCPCallResultTimeout() time.Duration {
 	if timeout, ok := mcpTimeoutFromEnv(); ok {
 		return timeout
-	}
-	if override := mcpCallResultTimeoutOverride.Load(); override > 0 {
-		return time.Duration(override)
 	}
 	return mcpCallResultTimeoutDefault
 }

@@ -193,7 +193,7 @@ func TestChatSessionSSEForwardsReasoningEvents(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	request, err := http.NewRequestWithContext(ctx, http.MethodGet,
-		server.URL+"/api/sessions/"+sessionID+"/events?types=llm_reasoning_delta,client_reasoning,client_output_delta,execution_completed", nil)
+		server.URL+"/api/sessions/"+sessionID+"/events?types=llm_reasoning_delta,client_reasoning,client_output_delta,client_input_requested", nil)
 	if err != nil {
 		t.Fatalf("build events request: %v", err)
 	}
@@ -216,7 +216,7 @@ func TestChatSessionSSEForwardsReasoningEvents(t *testing.T) {
 		t.Fatalf("chat status = %d body = %#v, want delivered", status, body)
 	}
 
-	frames := readSSEFramesUntil(t, reader, "execution_completed")
+	frames := readSSEFramesUntil(t, reader, "client_input_requested")
 
 	reasoningDeltas := framesOfType(frames, "llm_reasoning_delta")
 	if len(reasoningDeltas) != 1 {

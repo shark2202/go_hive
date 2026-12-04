@@ -207,11 +207,15 @@ func answerMCPRequest(request mcpRequest, getenv func(string) string) mcpRespons
 // and the outputSchema is the wrapper FastMCP derives from the `-> str`
 // return annotation. Measured copy:
 // docs/e2e-assets/queen-mail-mcp/handshake.json (probe.py).
+//
+// Parity-exempt: queen mail groups (gohive extension) — list_queens's
+// description appends the groups sentence, so that one is not upstream's raw
+// __doc__; message_queen's description is still byte-for-byte upstream's.
 func queenMailMCPTools() []map[string]any {
 	return []map[string]any{
 		{
 			"name":        "list_queens",
-			"description": "The other queens you can write to with message_queen: each one's id, name and title.",
+			"description": "The other queens you can write to with message_queen: each one's id, name and title. Groups are listed separately; address one as group:<name>.",
 			"inputSchema": map[string]any{
 				"type":       "object",
 				"properties": map[string]any{},

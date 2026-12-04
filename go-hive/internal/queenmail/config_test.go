@@ -101,3 +101,65 @@ func TestAClaudeCodeQueenTakesPartWhateverQueensSays(t *testing.T) {
 		t.Fatal("queen_ava is listed")
 	}
 }
+
+// Parity-exempt: queen mail groups (gohive extension)
+func TestConfigReadsGroupsAndLimitMode(t *testing.T) {
+	config := ConfigFromHive(map[string]any{
+		"queen_mail": map[string]any{
+			"enabled": true,
+			"queens":  []any{"queen_ava", "queen_ivy"},
+			"groups": map[string]any{
+				"research": []any{"queen_ava", "queen_ivy", "queen_ava"},
+				"ops":      []any{"queen_zed"},
+			},
+			"group_limit_mode": "per_recipient",
+		},
+	})
+	if config.GroupLimitMode != GroupLimitPerRecipient {
+		t.Fatalf("mode = %q", config.GroupLimitMode)
+	}
+	got := config.Groups["research"]
+	want := []string{"queen_ava", "queen_ivy"}
+	if len(got) != len(want) || got[0] != want[0] || got[1] != want[1] {
+		t.Fatalf("research = %#v", got)
+	}
+	if len(config.Groups["ops"]) != 1 || config.Groups["ops"][0] != "queen_zed" {
+		t.Fatalf("ops = %#v", config.Groups["ops"])
+	}
+}
+
+// Parity-exempt: queen mail groups (gohive extension)
+func TestConfigGroupLimitModeDefaultsToPerSend(t *testing.T) {
+	config := DefaultConfig()
+	if config.GroupLimitMode != GroupLimitPerSend {
+		t.Fatalf("default mode = %q", config.GroupLimitMode)
+	}
+	parsed := ConfigFromHive(map[string]any{"queen_mail": map[string]any{"enabled": true}})
+	if parsed.GroupLimitMode != GroupLimitPerSend {
+		t.Fatalf("parsed default = %q", parsed.GroupLimitMode)
+	}
+	invalid := ConfigFromHive(map[string]any{"queen_mail": map[string]any{
+		"enabled":          true,
+		"group_limit_mode": "nonsense",
+	}})
+	if invalid.GroupLimitMode != GroupLimitPerSend {
+		t.Fatalf("invalid mode = %q", invalid.GroupLimitMode)
+	}
+}
+
+// Parity-exempt: queen mail groups (gohive extension)
+func TestConfigRejectsInvalidGroupNames(t *testing.T) {
+	config := ConfigFromHive(map[string]any{"queen_mail": map[string]any{
+		"enabled": true,
+		"groups": map[string]any{
+			"Bad Name!": []any{"queen_ava"},
+			"ok-name_1": []any{"queen_ava"},
+		},
+	}})
+	if _, present := config.Groups["Bad Name!"]; present {
+		t.Fatalf("invalid group name kept: %#v", config.Groups)
+	}
+	if _, present := config.Groups["ok-name_1"]; !present {
+		t.Fatalf("valid group name dropped: %#v", config.Groups)
+	}
+}

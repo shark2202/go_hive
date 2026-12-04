@@ -16,7 +16,7 @@ type SessionRouteDeps struct {
 	LiveSessions      func() []*Session
 	Manager           *SessionManager
 	Home              hivehome.Home
-	EventsReadPage    func(path string, limit int, beforeOffset *int64) ([]map[string]any, int64, int, error)
+	EventsReadPage    func(path string, limit int, beforeOffset *int64, sessionID string) ([]map[string]any, int64, int, error)
 	EventsReadTimeout time.Duration
 	Reveal            func(path string) error
 	LivePollInterval  time.Duration

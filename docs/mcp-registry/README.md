@@ -17,18 +17,15 @@
 **真实第三方 server**（基线 `c4eb266d`，§8；`server-everything` 2.3.1 / `mcp-server-time`
 2026.11.18，stdio + HTTP+SSE + streamable-HTTP 三条传输）。
 
-- **enabled**：`enabled:false` 的 registry 条目不装载（两侧都遵守）。Go 额外允许
-  `configuration.json` 的 `mcp.servers[]` 条目写 `enabled:false`，用来覆盖/剔除同名 registry 条目
-  （操作者的显式声明优先于 UI 状态）。
+- **enabled**：`enabled:false` 的 registry 条目不装载（两侧都遵守）。服务器只来自 registry；
+  `configuration.json` 没有 `mcp` 块，也不能覆盖/剔除 registry 条目。
 - **mode**：`mode:"cli"` 的 server 不进工具目录，只能通过 `hive mcp run` 从终端调用（两侧一致）。
-- **工具命名**：默认注册 server 侧裸名（不折叠、不消毒，与 Python 参考一致，D3 终选 B′，2026-11-23）；
-  仅当 `configuration.json mcp.namespace` 显式非空时启用 Go-only 前缀模式
-  `mcp__<namespace>__<server>__<tool>`，server/tool 中 `[^A-Za-z0-9_]` 折叠为 `_`。
-  `installed.json` 的 `manifest.tools[].name` 始终写 **server 侧原名**；Python 不前缀，直接用原名。
+- **工具命名**：注册 server 侧裸名（不折叠、不消毒，与 Python 参考一致，D3 终选 B′，2026-11-23）。
+  `installed.json` 的 `manifest.tools[].name` 始终写 **server 侧原名**；两侧都不前缀、直接用原名。
 - **reload**：Python 没有 reload 路由，新 server 在下一个 queen 会话生效；Go 有
   `POST /api/mcp/reload`，重连连接池并 bump generation。
-- **超时**：Go 解析顺序 `HIVE_MCP_CALL_RESULT_TIMEOUT`（env）> `configuration.json mcp.timeout_seconds`
-  > 240s；Python 只有 env（import 时读一次），没有 `configuration.json` 的 MCP 块。
+- **超时**：两侧都只由 `HIVE_MCP_CALL_RESULT_TIMEOUT` 覆盖，默认 240s；`configuration.json`
+  没有 MCP 块（Go 早期版本的 `mcp.timeout_seconds` 文件兜底已移除）。
 - **transport**：两侧共有 `stdio` / `http` / `unix` / `sse`；`harness` 是 Python 的进程内组表示，
   Go 侧由 `HarnessGroupNames` 按 server 名分派，不写进 `transport` 字段。
   **`http` 指的是 Hive 自家 `/mcp/v1` JSON-RPC 桥，不是 MCP 的 streamable HTTP**：两侧 tools 路径

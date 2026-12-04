@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "579f7236931a",
+  "generated_at_commit": "4f94a28dfeee",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
     "packages": 119,
@@ -5533,7 +5533,7 @@
         "internal/colony"
       ],
       "definition": "internal/tools/mcp_registry.go:MCPRegistryToolName（+ NamespacedMCPToolName）",
-      "guarantee": "MCP 工具默认注册为 server 侧裸名（不折叠、不消毒，与 Python 参考一致，D3 终选 B'）；仅当配置 mcp.namespace 非空时启用前缀模式 mcp__<namespace>__<server>__<tool>，其中非 [A-Za-z0-9_] 字符折叠为 _，前缀/服务器名阻止远端 read_file 覆盖内置工具。",
+      "guarantee": "MCP 工具注册为 server 侧裸名（不折叠、不消毒，与 Python 参考一致，D3 终选 B'）；mcp__<namespace>__<server>__<tool> 前缀模式只保留在 tools.LoadRegistryOptions.ToolNamespace 内部能力，configuration.json 不再暴露 mcp.namespace 开关。",
       "failure_behavior": "前缀模式清洗后为空回退 namespace/server/tool；同名冲突（裸名或折叠键）按加载顺序 shadow 并记日志（preserve 模式跳过）；裸名模式下 mcpAliases 恒等；调用失败归一为 is_error 工具结果。",
       "compatibility": "additive",
       "enforcement": [

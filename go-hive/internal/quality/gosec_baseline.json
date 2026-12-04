@@ -2,8 +2,8 @@
   "schema": 1,
   "tool": "gosec",
   "version": "dev",
-  "issue_count": 765,
-  "unique_findings": 440,
+  "issue_count": 764,
+  "unique_findings": 439,
   "policy": "frozen legacy findings; new findings fail the gate. Keyed by rule|module-relative file so line movement is ignored. Taint rules G703, G706 are excluded because gosec's taint analysis is nondeterministic; see `make gosec-report`. Use --update only when intentionally accepting the current state.",
   "issues": {
     "G101|internal/agentloop/park_reason.go": 1,
@@ -265,7 +265,6 @@
     "G304|internal/cli/janitor.go": 1,
     "G304|internal/cli/loader.go": 3,
     "G304|internal/cli/longmemeval.go": 1,
-    "G304|internal/cli/mcp_config.go": 1,
     "G304|internal/cli/skill.go": 2,
     "G304|internal/cli/test_approval.go": 1,
     "G304|internal/colony/improvement.go": 2,

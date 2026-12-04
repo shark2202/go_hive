@@ -659,3 +659,275 @@ func TestASuccessfulSendRetriesTheWaitingLetters(t *testing.T) {
 		t.Fatalf("delivered = %#v", deliverer.injected())
 	}
 }
+
+// Parity-exempt: queen mail groups (gohive extension)
+func TestFlushRefreshesBatchCount(t *testing.T) {
+	home := newMailHome(t)
+	deliverer := &fakeDeliverer{}
+	mail := New(home, testConfig(), deliverer)
+	letter := Letter{
+		ID: NewHopID(), At: Stamp(mail.now()), Kind: KindMessage,
+		From: ava, To: ivy, Text: "x", Batch: "hop_batch", Group: "research",
+		State: StatePending,
+	}
+	if err := mail.queue.Enqueue(letter); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := mail.Flush(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if got := mail.sent[ava]; got != 1 {
+		t.Fatalf("sent = %d, want 1", got)
+	}
+}
+
+// Parity-exempt: queen mail groups (gohive extension)
+func groupConfig(groups map[string][]string, mode string) Config {
+	config := testConfig()
+	config.Groups = groups
+	config.GroupLimitMode = mode
+	return config
+}
+
+// Parity-exempt: queen mail groups (gohive extension)
+func TestGroupSendDeliversToEveryMember(t *testing.T) {
+	home := newMailHome(t)
+	deliverer := &fakeDeliverer{}
+	mail := New(home, groupConfig(map[string][]string{
+		"research": {ava, ivy},
+	}, GroupLimitPerSend), deliverer)
+
+	result, err := mail.Send(ava, "session_ava", "group:research", "Team update", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result["group"] != "research" {
+		t.Fatalf("result = %#v", result)
+	}
+	delivered := deliverer.injected()
+	if len(delivered) != 1 || delivered[0].To != ivy || delivered[0].Group != "research" {
+		t.Fatalf("delivered = %#v", delivered)
+	}
+	if delivered[0].Batch == "" {
+		t.Fatal("batch empty")
+	}
+}
+
+// Parity-exempt: queen mail groups (gohive extension)
+func TestGroupSendSkipsSender(t *testing.T) {
+	home := newMailHome(t)
+	deliverer := &fakeDeliverer{}
+	mail := New(home, groupConfig(map[string][]string{
+		"research": {ava, ivy},
+	}, GroupLimitPerSend), deliverer)
+	if _, err := mail.Send(ava, "session_ava", "group:research", "Hi", nil); err != nil {
+		t.Fatal(err)
+	}
+	for _, letter := range deliverer.injected() {
+		if letter.To == ava {
+			t.Fatalf("sender received own letter: %#v", letter)
+		}
+	}
+}
+
+// Parity-exempt: queen mail groups (gohive extension)
+func TestGroupSendFiltersUnknownMembers(t *testing.T) {
+	home := newMailHome(t)
+	deliverer := &fakeDeliverer{}
+	mail := New(home, groupConfig(map[string][]string{
+		"research": {ivy, zed},
+	}, GroupLimitPerSend), deliverer)
+	if _, err := mail.Send(ava, "session_ava", "group:research", "Hi", nil); err != nil {
+		t.Fatal(err)
+	}
+	for _, letter := range deliverer.injected() {
+		if letter.To == zed {
+			t.Fatalf("non-participant received letter: %#v", letter)
+		}
+	}
+	if len(deliverer.injected()) != 1 {
+		t.Fatalf("delivered = %#v", deliverer.injected())
+	}
+}
+
+// Parity-exempt: queen mail groups (gohive extension)
+func TestGroupSendUnknownGroup(t *testing.T) {
+	home := newMailHome(t)
+	mail := New(home, groupConfig(map[string][]string{}, GroupLimitPerSend), &fakeDeliverer{})
+	if _, err := mail.Send(ava, "session_ava", "group:missing", "Hi", nil); err == nil ||
+		!strings.Contains(err.Error(), "no group") {
+		t.Fatalf("err = %v", err)
+	}
+}
+
+// Parity-exempt: queen mail groups (gohive extension)
+func TestGroupSendEmptyGroup(t *testing.T) {
+	home := newMailHome(t)
+	mail := New(home, groupConfig(map[string][]string{
+		"empty": {zed},
+	}, GroupLimitPerSend), &fakeDeliverer{})
+	if _, err := mail.Send(ava, "session_ava", "group:empty", "Hi", nil); err == nil ||
+		!strings.Contains(err.Error(), "no reachable members") {
+		t.Fatalf("err = %v", err)
+	}
+}
+
+// Parity-exempt: queen mail groups (gohive extension)
+func TestGroupReplyAll(t *testing.T) {
+	home := newMailHome(t)
+	deliverer := &fakeDeliverer{}
+	mail := New(home, groupConfig(map[string][]string{
+		"research": {ava, ivy},
+	}, GroupLimitPerSend), deliverer)
+	// ivy replies to everyone.
+	if _, err := mail.Send(ivy, "session_ivy", "group:research", "Reply", nil); err != nil {
+		t.Fatal(err)
+	}
+	var toAva bool
+	for _, letter := range deliverer.injected() {
+		if letter.To == ava {
+			toAva = true
+		}
+		if letter.To == ivy {
+			t.Fatalf("replier received own reply: %#v", letter)
+		}
+	}
+	if !toAva {
+		t.Fatalf("reply-all missed ava: %#v", deliverer.injected())
+	}
+}
+
+// Parity-exempt: queen mail groups (gohive extension)
+func TestGroupLimitPerSendChargesOnce(t *testing.T) {
+	home := newMailHome(t)
+	config := groupConfig(map[string][]string{"research": {ivy, claude}}, GroupLimitPerSend)
+	config.DailyLimit = 1
+	mail := New(home, config, &fakeDeliverer{})
+	result, err := mail.Send(ava, "session_ava", "group:research", "Hi", nil)
+	if err != nil {
+		t.Fatalf("per_send over-charged: %v", err)
+	}
+	delivered, _ := result["delivered"].([]map[string]any)
+	failed, _ := result["failed"].([]map[string]any)
+	if len(delivered) != 1 || delivered[0]["to"] != ivy {
+		t.Fatalf("delivered = %#v", delivered)
+	}
+	if len(failed) != 1 || failed[0]["to"] != claude {
+		t.Fatalf("failed = %#v", failed)
+	}
+	if mail.queue.Len() != 1 {
+		t.Fatalf("queue len = %d, want 1 (failed letter stays queued)", mail.queue.Len())
+	}
+}
+
+// Parity-exempt: queen mail groups (gohive extension)
+func TestGroupLimitPerRecipientChargesEachMember(t *testing.T) {
+	home := newMailHome(t)
+	config := groupConfig(map[string][]string{"research": {ivy, claude}}, GroupLimitPerRecipient)
+	config.DailyLimit = 1
+	mail := New(home, config, &fakeDeliverer{})
+	if _, err := mail.Send(ava, "session_ava", "group:research", "Hi", nil); err == nil ||
+		!strings.Contains(err.Error(), "1 letters today") {
+		t.Fatalf("per_recipient did not reject: %v", err)
+	}
+}
+
+// Parity-exempt: queen mail groups (gohive extension)
+func TestGroupSendFansOutToEachMember(t *testing.T) {
+	home := newMailHome(t)
+	deliverer := &fakeDeliverer{}
+	config := testConfig()
+	config.Queens = []string{ava, ivy, zed}
+	config.Groups = map[string][]string{"research": {ava, ivy, zed}}
+	config.GroupLimitMode = GroupLimitPerSend
+	mail := New(home, config, deliverer)
+
+	result, err := mail.Send(ava, "session_ava", "group:research", "Team update", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result["group"] != "research" || result["depth"] != 1 {
+		t.Fatalf("result = %#v", result)
+	}
+	delivered := deliverer.injected()
+	if len(delivered) != 2 {
+		t.Fatalf("delivered = %#v", delivered)
+	}
+	if delivered[0].ID == delivered[1].ID {
+		t.Fatalf("letters share an id: %q", delivered[0].ID)
+	}
+	batch := delivered[0].Batch
+	if batch == "" {
+		t.Fatal("batch empty")
+	}
+	for _, letter := range delivered {
+		if letter.Group != "research" || letter.Batch != batch {
+			t.Fatalf("letter = %#v", letter)
+		}
+	}
+	records := mail.Store().ReadAudit()
+	if len(records) != 2 {
+		t.Fatalf("audit = %#v", records)
+	}
+	for _, record := range records {
+		if record.Group != "research" || record.Batch != batch {
+			t.Fatalf("record = %#v", record)
+		}
+	}
+	if mail.queue.Len() != 0 {
+		t.Fatalf("queue left = %d", mail.queue.Len())
+	}
+}
+
+// Parity-exempt: queen mail groups (gohive extension)
+func TestGroupSendRejectsAtMaxDepth(t *testing.T) {
+	home := newMailHome(t)
+	config := groupConfig(map[string][]string{"research": {ivy}}, GroupLimitPerSend)
+	config.MaxDepth = 2
+	mail := New(home, config, &fakeDeliverer{})
+
+	_, err := mail.Send(ava, "session_ava", "group:research", "Too deep", &Cause{Hop: "hop_inside", Depth: 2})
+	if err == nil || !strings.Contains(err.Error(), "already has 2 hops") {
+		t.Fatalf("err = %v", err)
+	}
+	if mail.queue.Len() != 0 {
+		t.Fatalf("queue left = %d, want 0", mail.queue.Len())
+	}
+}
+
+// Parity-exempt: queen mail groups (gohive extension)
+func TestGroupsListsSortedReachableMembers(t *testing.T) {
+	home := newMailHome(t)
+	config := testConfig()
+	config.Queens = []string{ava, ivy, zed}
+	config.Groups = map[string][]string{
+		"zeta":  {ava, ivy, zed, ivy},
+		"alpha": {ivy, "queen_ghost"},
+	}
+	mail := New(home, config, &fakeDeliverer{})
+
+	got := mail.Groups(ava)
+	if len(got) != 2 {
+		t.Fatalf("groups = %#v", got)
+	}
+	// Sorted by name.
+	if got[0]["name"] != "alpha" || got[1]["name"] != "zeta" {
+		t.Fatalf("order = %#v", got)
+	}
+	// Non-participants are filtered out.
+	alpha := got[0]["members"].([]string)
+	if len(alpha) != 1 || alpha[0] != ivy {
+		t.Fatalf("alpha members = %#v", alpha)
+	}
+	// The caller is excluded and duplicates collapse, order preserved.
+	zeta := got[1]["members"].([]string)
+	if len(zeta) != 2 || zeta[0] != ivy || zeta[1] != zed {
+		t.Fatalf("zeta members = %#v", zeta)
+	}
+
+	config.Enabled = false
+	off := New(home, config, &fakeDeliverer{})
+	if groups := off.Groups(ava); len(groups) != 0 {
+		t.Fatalf("disabled groups = %#v", groups)
+	}
+}

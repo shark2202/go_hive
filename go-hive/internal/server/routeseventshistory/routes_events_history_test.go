@@ -17,6 +17,8 @@ import (
 	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 )
 
+const eventsHistoryTestSession = "session_20260101_history"
+
 func writeEventsJSONL(t *testing.T, path string, count, linePadding int, trailingNewline bool) {
 	t.Helper()
 	lines := make([]string, count)
@@ -39,7 +41,7 @@ func writeEventsJSONL(t *testing.T, path string, count, linePadding int, trailin
 func pageAllEvents(t *testing.T, path string, limit int) (int, [][]int, []int) {
 	t.Helper()
 
-	events, startOffset, total, err := ReadEventsPage(path, limit, nil)
+	events, startOffset, total, err := ReadEventsPage(path, limit, nil, eventsHistoryTestSession)
 	if err != nil {
 		t.Fatalf("tail read: %v", err)
 	}
@@ -57,7 +59,7 @@ func pageAllEvents(t *testing.T, path string, limit int) (int, [][]int, []int) {
 	beforeOffset, beforeIndex := startOffset, startIndex
 	for beforeOffset > 0 {
 		offset := beforeOffset
-		events, startOffset, _, err = ReadEventsPage(path, limit, &offset)
+		events, startOffset, _, err = ReadEventsPage(path, limit, &offset, eventsHistoryTestSession)
 		if err != nil {
 			t.Fatalf("cursor read at %d: %v", offset, err)
 		}
@@ -226,7 +228,7 @@ func TestEventsHistoryFirstPageIsTheTail(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "events.jsonl")
 	writeEventsJSONL(t, path, 100, 0, true)
 
-	events, startOffset, total, err := ReadEventsPage(path, 10, nil)
+	events, startOffset, total, err := ReadEventsPage(path, 10, nil, eventsHistoryTestSession)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -247,7 +249,7 @@ func TestEventsHistoryTotalNotRecomputedOnCursorPages(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "events.jsonl")
 	writeEventsJSONL(t, path, 20, 0, true)
 
-	_, startOffset, total, err := ReadEventsPage(path, 5, nil)
+	_, startOffset, total, err := ReadEventsPage(path, 5, nil, eventsHistoryTestSession)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -256,7 +258,7 @@ func TestEventsHistoryTotalNotRecomputedOnCursorPages(t *testing.T) {
 	}
 
 	offset := startOffset
-	_, _, cursorTotal, err := ReadEventsPage(path, 5, &offset)
+	_, _, cursorTotal, err := ReadEventsPage(path, 5, &offset, eventsHistoryTestSession)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -270,7 +272,7 @@ func TestEventsHistoryFinalPageSignalsNoMore(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "events.jsonl")
 	writeEventsJSONL(t, path, 12, 0, true)
 
-	_, startOffset, _, err := ReadEventsPage(path, 5, nil)
+	_, startOffset, _, err := ReadEventsPage(path, 5, nil, eventsHistoryTestSession)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -278,7 +280,7 @@ func TestEventsHistoryFinalPageSignalsNoMore(t *testing.T) {
 	for startOffset > 0 {
 		lastOffset = startOffset
 		offset := lastOffset
-		_, startOffset, _, err = ReadEventsPage(path, 5, &offset)
+		_, startOffset, _, err = ReadEventsPage(path, 5, &offset, eventsHistoryTestSession)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -294,7 +296,7 @@ func TestEventsHistoryMissingOffsetZeroIsEmpty(t *testing.T) {
 	writeEventsJSONL(t, path, 10, 0, true)
 
 	zero := int64(0)
-	events, startOffset, total, err := ReadEventsPage(path, 5, &zero)
+	events, startOffset, total, err := ReadEventsPage(path, 5, &zero, eventsHistoryTestSession)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -356,7 +358,7 @@ func TestEventsHistoryTimesOutInsteadOfHanging(t *testing.T) {
 	}
 	writeEventsJSONL(t, filepath.Join(queenDir, "events.jsonl"), 1, 0, true)
 
-	slowRead := func(string, int, *int64) ([]map[string]any, int64, int, error) {
+	slowRead := func(string, int, *int64, string) ([]map[string]any, int64, int, error) {
 		time.Sleep(200 * time.Millisecond)
 		return nil, 0, 0, nil
 	}
@@ -511,7 +513,7 @@ func TestEventsHistoryOnlyASCIIBlankLinesAreDropped(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	events, startOffset, total, err := ReadEventsPage(path, 5, nil)
+	events, startOffset, total, err := ReadEventsPage(path, 5, nil, eventsHistoryTestSession)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -526,7 +528,7 @@ func TestEventsHistoryOnlyASCIIBlankLinesAreDropped(t *testing.T) {
 	}
 
 	offset := startOffset
-	events, startOffset, _, err = ReadEventsPage(path, 5, &offset)
+	events, startOffset, _, err = ReadEventsPage(path, 5, &offset, eventsHistoryTestSession)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -538,7 +540,7 @@ func TestEventsHistoryOnlyASCIIBlankLinesAreDropped(t *testing.T) {
 	}
 
 	offset = startOffset
-	events, startOffset, _, err = ReadEventsPage(path, 5, &offset)
+	events, startOffset, _, err = ReadEventsPage(path, 5, &offset, eventsHistoryTestSession)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -577,4 +579,429 @@ func TestPythonJSONLenMatchesPythonDumps(t *testing.T) {
 			t.Fatalf("%s: pythonJSONLen = %d, %v; want %d", tc.name, got, err, tc.want)
 		}
 	}
+}
+
+// projectionRecord builds one events.jsonl record with the fields the runtime
+// persists (AgentEvent.ToDict) plus an "i" identifier for assertions.
+func projectionRecord(id int, eventType, streamID string, executionID any, data map[string]any) map[string]any {
+	return map[string]any{
+		"type":         eventType,
+		"stream_id":    streamID,
+		"execution_id": executionID,
+		"data":         data,
+		"i":            id,
+	}
+}
+
+// turnLifecycleHistoryFixture interleaves the four Go-only per-turn frames with
+// the public frames around them, plus the three boundary cases that must stay
+// public: the session-start node_loop_started (execution id == session id), a
+// worker-stream lifecycle pair, and a colony frame mirrored onto the queen
+// stream with relayed_from.
+func turnLifecycleHistoryFixture(sessionID string) (records []map[string]any, visible []int, hidden map[int]bool) {
+	hidden = map[int]bool{}
+	add := func(id int, eventType, streamID string, executionID any, data map[string]any, public bool) {
+		records = append(records, projectionRecord(id, eventType, streamID, executionID, data))
+		if public {
+			visible = append(visible, id)
+			return
+		}
+		hidden[id] = true
+	}
+
+	// Hidden frames older than every public event: the first public page must
+	// still report has_more_older=false and start_offset=0.
+	add(-2, "execution_started", "queen", "turn_0", nil, false)
+	add(-1, "execution_completed", "queen", "turn_0", nil, false)
+
+	// Session-start loop boundary: execution id == session id, so it passes.
+	add(0, "node_loop_started", "queen", sessionID, nil, true)
+
+	add(1, "execution_started", "queen", "turn_1", nil, false)
+	add(2, "client_input_received", "queen", "turn_1", nil, true)
+	add(3, "node_loop_started", "queen", "turn_1", nil, false)
+	add(4, "client_output_delta", "queen", "turn_1", nil, true)
+	add(5, "node_loop_iteration", "queen", "turn_1", nil, true)
+	add(6, "node_loop_completed", "queen", "turn_1", nil, false)
+	add(7, "execution_completed", "queen", "turn_1", nil, false)
+	add(8, "client_input_requested", "queen", "turn_1", nil, true)
+
+	// Worker lifecycle events keep their worker stream and stay public.
+	add(9, "execution_started", "worker:w1", "w1", nil, true)
+	add(10, "node_loop_started", "worker:w1", "w1", nil, true)
+
+	add(11, "client_input_received", "queen", "turn_2", nil, true)
+	add(12, "execution_started", "queen", "turn_2", nil, false)
+	add(13, "tool_call_started", "queen", "turn_2", nil, true)
+	add(14, "tool_call_completed", "queen", "turn_2", nil, true)
+	add(15, "node_loop_started", "queen", "turn_2", nil, false)
+	add(16, "node_loop_completed", "queen", "turn_2", nil, false)
+	add(17, "execution_completed", "queen", "turn_2", nil, false)
+
+	// Mirrored colony lifecycle on the queen stream is public.
+	add(18, "execution_completed", "queen", "colony_1", map[string]any{"relayed_from": "w2"}, true)
+	// The persistent loop's own exit boundary (execution id == session id).
+	add(19, "node_loop_completed", "queen", sessionID, nil, true)
+
+	// Newest lines are hidden per-turn frames, so the file's tail is not public.
+	add(20, "execution_started", "queen", "turn_3", nil, false)
+	add(21, "execution_completed", "queen", "turn_3", nil, false)
+	return records, visible, hidden
+}
+
+func writeProjectionJSONL(t *testing.T, path string, records []map[string]any) ([]int64, []string) {
+	t.Helper()
+	var builder strings.Builder
+	offsets := make([]int64, len(records))
+	lines := make([]string, len(records))
+	for index, record := range records {
+		data, err := json.Marshal(record)
+		if err != nil {
+			t.Fatalf("marshal fixture record %d: %v", index, err)
+		}
+		offsets[index] = int64(builder.Len())
+		lines[index] = string(data)
+		builder.Write(data)
+		builder.WriteByte('\n')
+	}
+	if err := os.WriteFile(path, []byte(builder.String()), 0o644); err != nil {
+		t.Fatalf("write %s: %v", path, err)
+	}
+	return offsets, lines
+}
+
+func projectionLineOffset(t *testing.T, records []map[string]any, offsets []int64, id int) int64 {
+	t.Helper()
+	for index, record := range records {
+		if record["i"] == id {
+			return offsets[index]
+		}
+	}
+	t.Fatalf("fixture id %d not found", id)
+	return 0
+}
+
+func setupProjectionHistory(t *testing.T, records []map[string]any) (string, Deps) {
+	t.Helper()
+	home, err := hivehome.ResolveAt(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	sid := eventsHistoryTestSession
+	queenDir := filepath.Join(home.QueensDir(), "q", "sessions", sid)
+	if err := os.MkdirAll(queenDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	writeProjectionJSONL(t, filepath.Join(queenDir, "events.jsonl"), records)
+	return sid, Deps{Home: home, FindSessionDir: eventsHistoryTestFindSessionDir}
+}
+
+func eventsHistoryPage(t *testing.T, sid string, deps Deps, query string) (*httptest.ResponseRecorder, map[string]any) {
+	t.Helper()
+	mux := http.NewServeMux()
+	RegisterRoutes(mux, deps)
+	recorder := httptest.NewRecorder()
+	request := httptest.NewRequest(http.MethodGet, "/api/sessions/"+sid+"/events/history"+query, nil)
+	mux.ServeHTTP(recorder, request)
+	var body map[string]any
+	_ = json.Unmarshal(recorder.Body.Bytes(), &body)
+	return recorder, body
+}
+
+func bodyNumber(t *testing.T, body map[string]any, key string) int {
+	t.Helper()
+	value, ok := body[key].(float64)
+	if !ok {
+		t.Fatalf("%s = %#v, want a JSON number", key, body[key])
+	}
+	return int(value)
+}
+
+func bodyFlag(t *testing.T, body map[string]any, key string) bool {
+	t.Helper()
+	value, ok := body[key].(bool)
+	if !ok {
+		t.Fatalf("%s = %#v, want a JSON bool", key, body[key])
+	}
+	return value
+}
+
+func responseEventInts(t *testing.T, body map[string]any, field string) []int {
+	t.Helper()
+	raw, ok := body["events"].([]any)
+	if !ok {
+		t.Fatalf("events = %#v, want a list", body["events"])
+	}
+	values := make([]int, 0, len(raw))
+	for _, item := range raw {
+		event, ok := item.(map[string]any)
+		if !ok {
+			t.Fatalf("event = %#v, want an object", item)
+		}
+		value, ok := event[field].(float64)
+		if !ok {
+			t.Fatalf("event[%q] = %#v, want a number", field, event[field])
+		}
+		values = append(values, int(value))
+	}
+	return values
+}
+
+// Parity-exempt: the Python log never contains the Go-only per-turn frames, so
+// there is no upstream paging test to mirror; this locks the projection onto the
+// persisted history read.
+func TestEventsHistoryHidesGoOnlyTurnLifecycle(t *testing.T) {
+	sid := eventsHistoryTestSession
+	records, visible, hidden := turnLifecycleHistoryFixture(sid)
+	path := filepath.Join(t.TempDir(), "events.jsonl")
+	offsets, _ := writeProjectionJSONL(t, path, records)
+
+	events, startOffset, total, err := ReadEventsPage(path, 3, nil, sid)
+	if err != nil {
+		t.Fatalf("tail read: %v", err)
+	}
+	wantTail := visible[len(visible)-3:]
+	if got := eventIndexes(events); !equalInts(got, wantTail) {
+		t.Fatalf("tail events = %v, want %v", got, wantTail)
+	}
+	if total != len(visible) {
+		t.Fatalf("total = %d, want %d (hidden frames must not count)", total, len(visible))
+	}
+	if want := projectionLineOffset(t, records, offsets, wantTail[0]); startOffset != want {
+		t.Fatalf("start_offset = %d, want %d", startOffset, want)
+	}
+	for _, event := range events {
+		if hidden[eventIndex(event)] {
+			t.Fatalf("hidden frame leaked into the page: %#v", event)
+		}
+	}
+}
+
+// Parity-exempt: no upstream test pages a log that mixes hidden Go-only frames
+// with public events; this locks cursor contiguity across the projection.
+func TestEventsHistoryHandlerProjectionCursorPaging(t *testing.T) {
+	sid := eventsHistoryTestSession
+	records, visible, hidden := turnLifecycleHistoryFixture(sid)
+	_, deps := setupProjectionHistory(t, records)
+
+	const limit = 3
+	query := fmt.Sprintf("?limit=%d", limit)
+	var gotIDs []int
+	var gotSeqs []int
+	first := true
+	for {
+		recorder, body := eventsHistoryPage(t, sid, deps, query)
+		if recorder.Code != http.StatusOK {
+			t.Fatalf("status = %d, want 200", recorder.Code)
+		}
+		if first {
+			if got, want := bodyNumber(t, body, "total"), len(visible); got != want {
+				t.Fatalf("tail total = %d, want %d", got, want)
+			}
+			first = false
+		} else if got := bodyNumber(t, body, "total"); got != -1 {
+			t.Fatalf("cursor total = %d, want -1", got)
+		}
+
+		ids := responseEventInts(t, body, "i")
+		seqs := responseEventInts(t, body, "seq")
+		if bodyNumber(t, body, "returned") != len(ids) {
+			t.Fatalf("returned = %d, want %d", bodyNumber(t, body, "returned"), len(ids))
+		}
+		if len(ids) > limit {
+			t.Fatalf("page size %d exceeds limit %d", len(ids), limit)
+		}
+		startIndex := bodyNumber(t, body, "start_index")
+		for index, seq := range seqs {
+			if seq != startIndex+index {
+				t.Fatalf("seqs = %v, want %d..%d", seqs, startIndex, startIndex+len(seqs)-1)
+			}
+		}
+		for _, id := range ids {
+			if hidden[id] {
+				t.Fatalf("hidden frame id %d leaked into the page", id)
+			}
+		}
+
+		gotIDs = append(append([]int{}, ids...), gotIDs...)
+		gotSeqs = append(append([]int{}, seqs...), gotSeqs...)
+
+		if !bodyFlag(t, body, "has_more_older") {
+			if offset := bodyNumber(t, body, "start_offset"); offset != 0 {
+				t.Fatalf("final start_offset = %d, want 0", offset)
+			}
+			break
+		}
+		startOffset := bodyNumber(t, body, "start_offset")
+		if startOffset <= 0 {
+			t.Fatalf("has_more_older with start_offset = %d", startOffset)
+		}
+		if len(ids) == 0 {
+			t.Fatal("has_more_older with an empty page")
+		}
+		query = fmt.Sprintf("?limit=%d&before_offset=%d&before_index=%d", limit, startOffset, startIndex)
+	}
+
+	if !equalInts(gotIDs, visible) {
+		t.Fatalf("stitched ids = %v, want %v", gotIDs, visible)
+	}
+	if !equalInts(gotSeqs, seqRange(1, len(visible))) {
+		t.Fatalf("stitched seqs = %v, want 1..%d", gotSeqs, len(visible))
+	}
+}
+
+// Parity-exempt: a hidden-only prefix must not create a phantom older page.
+// Python's log never contains hidden frames, so startOffset>0 always means an
+// older public event; the Go projection has to make the same guarantee after
+// hiding frames.
+func TestEventsHistoryHiddenPrefixDoesNotPhantomPage(t *testing.T) {
+	records := []map[string]any{
+		projectionRecord(1, "execution_started", "queen", "turn_1", nil),
+		projectionRecord(2, "client_output_delta", "queen", "turn_1", nil),
+	}
+	sid, deps := setupProjectionHistory(t, records)
+
+	recorder, body := eventsHistoryPage(t, sid, deps, "?limit=1")
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200", recorder.Code)
+	}
+	if got := bodyNumber(t, body, "returned"); got != 1 {
+		t.Fatalf("returned = %d, want 1", got)
+	}
+	if bodyFlag(t, body, "has_more_older") {
+		t.Fatal("has_more_older = true, want false (no older public event)")
+	}
+	if got := bodyNumber(t, body, "start_offset"); got != 0 {
+		t.Fatalf("start_offset = %d, want 0 (no older public event)", got)
+	}
+}
+
+// Parity-exempt: no upstream test covers an events.jsonl made entirely of
+// Go-only per-turn frames; the projection must report an empty public log.
+func TestEventsHistoryAllHiddenFramesAreEmpty(t *testing.T) {
+	records := []map[string]any{
+		projectionRecord(1, "execution_started", "queen", "turn_1", nil),
+		projectionRecord(2, "node_loop_started", "queen", "turn_1", nil),
+		projectionRecord(3, "node_loop_completed", "queen", "turn_1", nil),
+		projectionRecord(4, "execution_completed", "queen", "turn_1", nil),
+	}
+	sid, deps := setupProjectionHistory(t, records)
+
+	recorder, body := eventsHistoryPage(t, sid, deps, "?limit=10")
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200", recorder.Code)
+	}
+	if got := bodyNumber(t, body, "total"); got != 0 {
+		t.Fatalf("total = %d, want 0", got)
+	}
+	if got := bodyNumber(t, body, "returned"); got != 0 {
+		t.Fatalf("returned = %d, want 0", got)
+	}
+	if events, ok := body["events"].([]any); !ok || len(events) != 0 {
+		t.Fatalf("events = %#v, want an empty list", body["events"])
+	}
+	if bodyFlag(t, body, "has_more_older") {
+		t.Fatal("has_more_older = true, want false")
+	}
+	if got := bodyNumber(t, body, "start_offset"); got != 0 {
+		t.Fatalf("start_offset = %d, want 0", got)
+	}
+}
+
+// Parity-exempt: the reverse tail scan must widen when a hidden-only region is
+// larger than one read window; no upstream test has hidden frames at all.
+func TestEventsHistoryProjectionScansPastHiddenTail(t *testing.T) {
+	sid := eventsHistoryTestSession
+	records := []map[string]any{
+		projectionRecord(0, "client_input_received", "queen", "turn_1", nil),
+		projectionRecord(1, "client_output_delta", "queen", "turn_1", nil),
+		projectionRecord(2, "client_input_requested", "queen", "turn_1", nil),
+	}
+	padding := strings.Repeat("x", 64)
+	for index := 0; index < 4000; index++ {
+		records = append(records, projectionRecord(100+index, "execution_started", "queen", "turn_2", map[string]any{"pad": padding}))
+	}
+	path := filepath.Join(t.TempDir(), "events.jsonl")
+	offsets, _ := writeProjectionJSONL(t, path, records)
+	info, err := os.Stat(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if info.Size() <= eventsHistoryReverseTailChunkBytes {
+		t.Fatalf("fixture size %d did not force a widened scan", info.Size())
+	}
+
+	events, startOffset, total, err := ReadEventsPage(path, 2, nil, sid)
+	if err != nil {
+		t.Fatalf("tail read: %v", err)
+	}
+	if got := eventIndexes(events); !equalInts(got, []int{1, 2}) {
+		t.Fatalf("tail events = %v, want [1 2]", got)
+	}
+	if total != 3 {
+		t.Fatalf("total = %d, want 3", total)
+	}
+	if want := offsets[1]; startOffset != want {
+		t.Fatalf("start_offset = %d, want %d", startOffset, want)
+	}
+
+	offset := startOffset
+	events, startOffset, _, err = ReadEventsPage(path, 2, &offset, sid)
+	if err != nil {
+		t.Fatalf("cursor read: %v", err)
+	}
+	if got := eventIndexes(events); !equalInts(got, []int{0}) {
+		t.Fatalf("cursor events = %v, want [0]", got)
+	}
+	if startOffset != 0 {
+		t.Fatalf("cursor start_offset = %d, want 0 (no older public events)", startOffset)
+	}
+}
+
+// Parity-exempt: locks the projection predicate shared by the SSE and history
+// edges, including every boundary the Go chat runtime produces.
+func TestEventsHistoryProjectionBoundary(t *testing.T) {
+	const sid = "session_boundary"
+	record := func(id int, eventType, streamID string, executionID any, data map[string]any) map[string]any {
+		return projectionRecord(id, eventType, streamID, executionID, data)
+	}
+	cases := []struct {
+		name string
+		rec  map[string]any
+		want bool
+	}{
+		{"per-turn execution_started", record(1, "execution_started", "queen", "turn_1", nil), true},
+		{"per-turn execution_completed", record(2, "execution_completed", "queen", "turn_1", nil), true},
+		{"per-turn node_loop_started", record(3, "node_loop_started", "queen", "turn_1", nil), true},
+		{"per-turn node_loop_completed", record(4, "node_loop_completed", "queen", "turn_1", nil), true},
+		{"session-start node_loop_started", record(5, "node_loop_started", "queen", sid, nil), false},
+		{"session-start node_loop_completed", record(6, "node_loop_completed", "queen", sid, nil), false},
+		{"worker lifecycle", record(7, "execution_started", "worker:w1", "w1", nil), false},
+		{"relayed colony frame", record(8, "execution_completed", "queen", "colony_1", map[string]any{"relayed_from": "w2"}), false},
+		{"failed turn error frame", record(9, "execution_failed", "queen", "turn_1", map[string]any{"error": "provider exploded"}), false},
+		{"missing execution id", record(10, "execution_started", "queen", nil, nil), true},
+		{"empty execution id", record(11, "execution_started", "queen", "", nil), true},
+		{"non-queen stream", record(12, "execution_started", "colony:abc", "turn_1", nil), false},
+		{"missing stream", record(13, "execution_started", "", "turn_1", nil), false},
+		// execution_paused has no Go chat producer today, but it is a
+		// user-facing pause frame wherever it appears; keep it public rather
+		// than hiding the reason text type-wide.
+		{"paused execution frame", record(14, "execution_paused", "queen", "turn_1", map[string]any{"reason": "awaiting credentials"}), false},
+	}
+	for _, tc := range cases {
+		if got := isGoOnlyChatTurnLifecycleRecord(tc.rec, sid); got != tc.want {
+			t.Fatalf("%s: hidden = %v, want %v", tc.name, got, tc.want)
+		}
+	}
+}
+
+func eventIndex(event map[string]any) int {
+	switch value := event["i"].(type) {
+	case json.Number:
+		parsed, _ := strconv.Atoi(value.String())
+		return parsed
+	case float64:
+		return int(value)
+	}
+	return 0
 }

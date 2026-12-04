@@ -1,7 +1,7 @@
 # go_hive ↔ Hive 对齐状态报告
 
-- **日期：** 2026-12-04 09:58 CST
-- **代码点：** `754f18c61`
+- **日期：** 2026-12-04 23:20 CST
+- **代码点：** `86b37ac81`
 - **结论：** **主路径高度对齐，但不能宣称“功能完全一致、外观全部逐字一致”。**
 - **性质：** 验收状态报告，不是等价性证明；所有数字以仓库生成物和实测证据为准。
 
@@ -32,9 +32,9 @@
 |---|---|---|---|
 | **CLI** | 主面 aligned | 公开命令树、help、默认值和退出码主路径已对齐；C11 账本 74/74 路径 | 内部扩展需隐藏；长尾解析/错误路径仍按账本登记 |
 | **API** | 主路径通过，整体 partial | 读矩阵 **176/176**；写矩阵 **148/148**；有效缺失 0 | 5 条 Go 额外路由 + 1 条 alias；非 GET 只探测 **81/131**；HTTP invariant 仍 partial |
-| **WS/SSE** | 事件名对齐，整体 partial | 事件类型 **77/77**；reasoning、judge、context usage 等已收口 | 4 个 Go-only lifecycle 信封；stop 尾 1 帧；keepalive 相位；9 条值级异常仍登记 |
+| **WS/SSE** | 事件名对齐，整体 partial | 事件类型 **77/77**；reasoning、judge、context usage 等已收口；公共 session SSE/replay 与 `/events/history` 均已投影掉 4 个 Go-only per-turn lifecycle 帧（`19f2cdaa0`）；`execution_failed` / `execution_paused` 已判定保留 | stop 尾 1 帧、keepalive 相位、9 条值级异常 |
 | **文件存储** | 数据级通过，跨平台 partial | clean/rich home 数据迁移、SQLite/API 双跑、C12 `true_gap 0`；macOS 数据级 A | v1 旧 home 有意不支持；2 处 resume-only `queens/default` 查找；Windows/Linux 未实机；SC 文本/权限差异按接受口径保留 |
-| **配置文件** | partial | 模型槽位、主配置读写路径已对齐；137 键中 aligned **131** | `go_only 4`、`go_partial 1`、`unread 1` |
+| **配置文件** | partial | 模型槽位、主配置读写路径已对齐；键集合 **137 → 133**，aligned **131** | `go_only 0`（4 个 Go-only `mcp.*` 键已删除）；`go_partial 1`、`unread 1` |
 | **环境变量** | partial | Unicode Nd 数字、`HIVE_STORAGE_PATH`、`HIVE_SPLIT_WORKER_EVENTS` 等已对齐；aligned 69 | Python 90 / Go 126，common 83；`parse_differs 4`、Python-only 7、Go-only 43 |
 | **功能** | 主路径可用，不能称完全一致 | C12 **273 = 241 ported / 21 partial / 11 out_of_scope / 0 unported**，`true_gap 0` | 21 个 partial 仍含图时代/表示差异；11 个 out_of_scope 不是已移植功能 |
 | **UI/外观** | 主视图可用，非完整一致性 | 1440/390 真实渲染；worker detail 复测 PASS；空会话 task probe 已确认与 `core/frontend` 同形 | 390px 仅为 52px icon rail，不是完整移动端；无像素回归基线 |
@@ -79,8 +79,8 @@
 
 ### 4.1 真实行为差异
 
-- SSE：Go per-turn lifecycle envelope、stop tail、keepalive 相位、值级异常。
-- 配置：4 个 Go-only MCP 键、1 个 unread、1 个 go_partial。
+- SSE：公共 session SSE/replay 与 `/events/history` 已投影掉 Go per-turn lifecycle 帧，内部 bus/events.jsonl 保留；仍剩 stop 尾 1 帧、keepalive 相位、9 条值级异常。`execution_failed` / `execution_paused` 已判定保留：前者是 Go chat 失败文案的唯一公共载体，后者当前无 Go 生产者。
+- 配置：4 个 Go-only `mcp.*` 键已删除；剩 1 个 go_partial、1 个 unread。
 - 环境变量：4 个已登记 parse 差异、7 个 Python-only、43 个 Go-only。
 - C12：21 个 partial / 11 个 out_of_scope。
 - API：非 GET 覆盖 81/131；Go 额外路由 5 条 + alias 1 条。
@@ -142,7 +142,16 @@ A15（凭证权限/原子写加固）、A30（skill 安装路径校验）、A31�
 
 ## 7. 最近相关提交
 
-- `754f18c61` — docs(consistency): refresh after coverage registry
+- `86b37ac81` — test(sse): pin failure/pause frames outside the public projection
+- `0f1591ce2` — docs(tools): note internal-only MCP namespace seam
+- `b8ed4cc55` — docs(sse): record history projection closure
+- `19f2cdaa0` — docs(sse): refresh coverage after history projection test
+- `f3a596ebf` — fix(sse): avoid phantom history page from hidden prefix
+- `e7f0a9f64` — fix(sse): hide Go-only per-turn lifecycle frames in events history
+- `317891940` — fix(config): remove Go-only configuration.json mcp block
+- `0d16568ea` — docs(report): record SSE public projection
+- `a989cbece` — docs(sse): refresh contracts and projection evidence
+- `972d3d054` — fix(sse): project Go-only per-turn lifecycle frames out of public feed
 - `4a79fad2c` — docs(coverage): refresh registry after contract snapshots
 - `944f3e6f3` — docs(consistency): refresh after API contract snapshot
 - `cf929dfa2` — contracts: refresh API routes and OpenAPI snapshots

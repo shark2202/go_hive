@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/shark2202/go_hive/go-hive/internal/eventbus"
+	"github.com/shark2202/go_hive/go-hive/internal/server/routeseventshistory"
 	"github.com/shark2202/go_hive/go-hive/internal/triggers"
 )
 
@@ -53,6 +54,19 @@ var sessionEventsCriticalTypes = map[eventbus.EventType]struct{}{
 func isCriticalSessionEvent(t eventbus.EventType) bool {
 	_, ok := sessionEventsCriticalTypes[t]
 	return ok
+}
+
+// isGoOnlyChatTurnLifecycle reports whether an event is a per-turn lifecycle
+// frame the public session SSE/replay projection must not deliver.
+//
+// The persisted-history route reads the same events.jsonl lines and applies the
+// same projection, so both public edges share one predicate in
+// routeseventshistory rather than drifting apart.
+func isGoOnlyChatTurnLifecycle(event *eventbus.AgentEvent, sessionID string) bool {
+	if event == nil {
+		return false
+	}
+	return routeseventshistory.IsGoOnlyChatTurnLifecycle(event.StreamID, string(event.Type), event.ExecutionID, event.Data, sessionID)
 }
 
 // ChatRouteDeps resolves the live session a chat message targets. Manager is
@@ -235,6 +249,10 @@ func newChatCorrelationID() string {
 // sessionEventsReplayTypes), oldest first. Frames are data-only: upstream
 // calls SSEResponse.send_event(data) without an event name, so the dashboard
 // consumes them through EventSource.onmessage.
+//
+// Public projection: the chat runtime's per-turn execution/node-loop envelopes
+// are Go-only and are suppressed here and in replay (isGoOnlyChatTurnLifecycle).
+// The internal bus, session snapshot and events.jsonl keep them.
 func handleSessionEventsStream(w http.ResponseWriter, r *http.Request, deps ChatRouteDeps) {
 	session := chatSession(deps, r.PathValue("session_id"))
 	if session == nil || session.EventBus == nil {
@@ -274,6 +292,12 @@ func handleSessionEventsStream(w http.ResponseWriter, r *http.Request, deps Chat
 			if _, wanted := types[string(event.Type)]; !wanted {
 				return
 			}
+		}
+		// The public feed projects out the chat runtime's per-turn
+		// execution/node-loop envelopes; the internal bus and events.jsonl
+		// keep them. See isGoOnlyChatTurnLifecycle.
+		if isGoOnlyChatTurnLifecycle(event, session.ID) {
+			return
 		}
 		payload := event.ToDict()
 		if eventbus.IsSuppressedForClient(payload, watchAll, watched) {
@@ -325,7 +349,7 @@ func handleSessionEventsStream(w http.ResponseWriter, r *http.Request, deps Chat
 	// exceptions are the visible-chat types mirrored in
 	// sessionEventsReplayTypes. An already-answered client_input_requested is
 	// suppressed so a resolved question never re-opens.
-	replaySessionEvents(session.EventBus, queue, types, watchAll, watched)
+	replaySessionEvents(session.EventBus, queue, types, watchAll, watched, session.ID)
 
 	// Rehydrate the FULL trigger set from live session state AFTER the replay:
 	// bounded history can miss triggers whose lifecycle events aged out, and
@@ -355,6 +379,10 @@ func handleSessionEventsStream(w http.ResponseWriter, r *http.Request, deps Chat
 // of buffered history replayed to a (re)connecting client. Lifecycle events
 // are excluded upstream to avoid duplicate state transitions; trigger/task
 // events are included because they are idempotent state setters.
+//
+// This set stays upstream-verbatim. The Go chat runtime's per-turn instances of
+// execution_started / execution_completed are removed by the public projection
+// in replaySessionEvents, not by deleting their types here.
 var sessionEventsReplayTypes = map[eventbus.EventType]struct{}{
 	eventbus.EventClientOutputDelta:    {},
 	eventbus.EventExecutionStarted:     {},
@@ -437,8 +465,11 @@ var defaultSessionEventTypes = map[string]struct{}{
 // replaySessionEvents queues the replayable slice of the bus history onto the
 // subscriber, oldest first. Worker per-turn chatter is suppressed for clients
 // that never asked to watch that worker (upstream's is_suppressed_for_client),
-// exactly as the live handler does.
-func replaySessionEvents(bus *eventbus.EventBus, queue chan map[string]any, types map[string]struct{}, watchAll bool, watched map[string]struct{}) {
+// exactly as the live handler does. The four Go-only per-turn execution /
+// node-loop envelopes are projected out here too: their types remain in the
+// upstream replay set, but the persistent queen loop never publishes per-turn
+// instances, so a replaying client must not receive them either.
+func replaySessionEvents(bus *eventbus.EventBus, queue chan map[string]any, types map[string]struct{}, watchAll bool, watched map[string]struct{}, sessionID string) {
 	if bus == nil {
 		return
 	}
@@ -463,6 +494,9 @@ func replaySessionEvents(bus *eventbus.EventBus, queue chan map[string]any, type
 			if _, wanted := types[string(event.Type)]; !wanted {
 				continue
 			}
+		}
+		if isGoOnlyChatTurnLifecycle(event, sessionID) {
+			continue
 		}
 		payload := event.ToDict()
 		if eventbus.IsSuppressedForClient(payload, watchAll, watched) {

@@ -8,10 +8,11 @@
 ## 0. 结论摘要
 
 - 环境变量清单以已发布的审计（`go_hive/docs/env-surface-audit.json` @ 622cc236）为基线，本次按同一口径独立复算：Python **90** / Go **126** / 共有 **83**；Python 独有 **7**，Go 独有 **43**。复算与「本车道期望」一致。与发布审计基线（Python 89 / Go 96 / 共有 66 / Python 独有 23 / Go 独有 30）相比，差额来自 17 个名字由 Python 独有转为共有：`HIVE_MAX_ITER`、`HIVE_SPLIT_WORKER_EVENTS` 由 config-env-align 车道新增 Go 读取点，`HIVE_AGENT_NAME`、`HIVE_COMPACTION_DEBUG`、`HIVE_ENABLE_LLM_LOGS`、`HIVE_HISTORY_READ_WORKERS`、`HIVE_MEMORY_RECALL`、`HIVE_NO_FILE_LOG`、`HIVE_PLAYBOOK_FAST_GRACE`、`HIVE_RESOURCE_CRIT_AVAIL_FRAC`、`HIVE_RESOURCE_CRIT_RENDERERS`、`HIVE_RESOURCE_HISTORY`、`HIVE_RESOURCE_INTERVAL_S`、`HIVE_RESOURCE_WARN_AVAIL_FRAC`、`HIVE_RESOURCE_WARN_RENDERERS`、`HIVE_SENTINEL_LOG`、`HIVE_TRACKER_WORKER_TOOL_CALLS` 在审计提交之后、本车道之前已进入 Go 树；Go 独有清单 30→43（`HIVE_PYTHON` 新增、`HIVE_NETWORK_SCANNERS` 移除，另有审计后进入 Go 树的开发/评估变量）。
-- configuration.json：**137** 个键 / **22** 个 section；其中 `aligned` 131，`go_partial` 1，`python_only` 0，`go_only` 4，`unread` 1。
+- configuration.json：**133** 个键 / **21** 个 section；其中 `aligned` 131，`go_partial` 1，`python_only` 0，`go_only` 0，`unread` 1。
 - 本车道（config-verbatim）把主槽位 `llm.*` 的消费键接进运行时：会话构建统一走 `MainSlotProvider`（键序 = endpoint → api_keys 池 → literal → claude/codex/kimi/antigravity 订阅 → 凭据库 → `api_key_env_var` → provider env；`MainSlotAPIBase` 复刻订阅端点与 openrouter 默认；`extra_body`/`num_ctx`/订阅请求头随 provider 构建下发），`llm.max_tokens` 预算 queen 回合、`llm.max_context_tokens` 参与 queen 窗口的主槽位回退，`llm.api_keys` 以 `llm.KeyPool` 轮转并在 429 时停键；kimi 订阅运行时接通（`~/.kimi/config.toml` token + `https://api.kimi.com/coding`）。
 - 模型槽位状态收敛：`queen_llm.*`（8）、`worker_llm.*`（10）、`vision_fallback.*`（7）全部转 `aligned`（逐键读取点与热切换矩阵见 §2 与 `docs/configuration.md` §3.8）；`worker_llm.max_tokens` 增加读取点 `WorkerMaxTokens`（与上游 `get_worker_max_tokens` 同为无调用点）；`channels.<name>.enabled` 由 `python_only` 变为 `go_partial`：字段按上游形状读取、写入时保留、GET /api/channels 形状不变；Go 以子进程承载渠道（Go stdio 插件，或经内嵌 bridge 运行的 Python `hive.channels` entry point），进程边界差异见 §2.1。
-- configuration 残余逐项分类：`channels.<name>.enabled` 为 `go_partial`（Go 按上游字段形状读取并以子进程承载：Go stdio 插件，或 Python `hive.channels` 插件经内嵌 bridge 运行；enabled 且无 `command`/`entry_point` 时按 section 名惰性发现同名已安装 entry point（bridge `--list`，按 interpreter/python_path/env 缓存），显式 `entry_point` 优先；同时进程边界无法完全复刻 in-process ChannelHost：subscribe/set_title 的拒绝只记录日志、未在 configuration.json 出现的已安装 entry point 不列为 off）；`mcp.enabled`、`mcp.namespace`、`mcp.timeout_seconds`、`mcp.servers` 4 键为已登记的 `go_only` Go 扩展（上游 MCP 来自 installed registry / `mcp_registry.json` / `mcp_servers.json`，从不读 configuration.json 的 `mcp` 块），不删除；逐键 Go reader anchor、Python 对应机制 anchor 与生效测试见 `contracts/config-support-ledger.json`，并由 `internal/envcontract` 的 disposition/evidence 检查机器校验；
+- configuration 残余逐项分类：`channels.<name>.enabled` 为 `go_partial`（Go 按上游字段形状读取并以子进程承载：Go stdio 插件，或 Python `hive.channels` 插件经内嵌 bridge 运行；enabled 且无 `command`/`entry_point` 时按 section 名惰性发现同名已安装 entry point（bridge `--list`，按 interpreter/python_path/env 缓存），显式 `entry_point` 优先；同时进程边界无法完全复刻 in-process ChannelHost：subscribe/set_title 的拒绝只记录日志、未在 configuration.json 出现的已安装 entry point 不列为 off）；
+MCP 服务器不是 configuration.json 键：两侧都只通过 MCP registry（`mcp_registry/installed.json`、per-agent `mcp_registry.json` / `mcp_servers.json`）配置，`mcp` 块不再属于本契约；调用超时只由 `HIVE_MCP_CALL_RESULT_TIMEOUT` 覆盖（默认 240s）。
 `created_at` 为 `unread`（安装器写入、两侧运行时都不读，不计为读取成功；Go 在配置写入时保留，见测试与 support ledger）。
 - 环境变量侧，env-verbatim-port 车道已把 `HIVE_TRACKER_WORKER_TOOL_CALLS`、`HIVE_HISTORY_READ_WORKERS`、`HIVE_NO_FILE_LOG`、`HIVE_COMPACTION_DEBUG`、`HIVE_ENABLE_LLM_LOGS`、`HIVE_SENTINEL_LOG`、`HIVE_PLAYBOOK_FAST_GRACE`、`HIVE_AGENT_NAME`（注入）与 6 个 `HIVE_RESOURCE_*` 接进 Go 运行时；剩余 Python 独有仅 GCU memtrace / GCU 截图并发（6 个名字），是显式平台差异，逐项理由与替代证据见 `contracts/config-support-ledger.json`。
 - P0 env 六项残余的处置：`HIVE_SPLIT_WORKER_EVENTS`（Go 去掉 trim）与 `HIVE_STORAGE_PATH`（四个 Go reader 全部保留原值，不 trim、不 expand `~`）已对齐；其余四项为书面登记（`HIVE_MAX_ITER` 的 Python 读取被 profile 的 `max_iterations=999_999` 遮蔽、实际不生效，Go 保留生效语义为有意扩展；`HIVE_BRIDGE_PORT` 的逐站点默认与非法值；`HIVE_DESKTOP_MODE` 的死常量；`HIVE_PAST_RECALL_TIMEOUT` 的非法值回退与两个 Go reader 已统一为 `pyenv.Float` + `pyenv.DurationFromSeconds`）。双方锚点与理由见 §1.3 与 `env-vars.json.p0_residuals`；逐输入差分见 `docs/env-parse-differential-20261202.md`。
@@ -79,7 +80,7 @@
 
 ## 2. configuration.json 逐键契约
 
-共 137 个键。状态定义见生成器数据文件头：`aligned` 两侧读取且类型/默认/语义一致；`go_partial` Go 有该键（REST/CRUD 或部分路径）但运行时读取点缺失或未接线；`python_only` Go 无读取；`go_only` Python 无对应键；`unread` 两侧都不读。
+共 133 个键。状态定义见生成器数据文件头：`aligned` 两侧读取且类型/默认/语义一致；`go_partial` Go 有该键（REST/CRUD 或部分路径）但运行时读取点缺失或未接线；`python_only` Go 无读取；`go_only` Python 无对应键；`unread` 两侧都不读。
 
 ### 2.0 读取 / 写入 / 生效速查（逐键明细在各小节）
 
@@ -91,7 +92,6 @@
 | `vision_fallback` | `visionCaptionerFor`（每次 caption 重新解析） | `PUT /api/config/llm-sections`(role=vision_fallback)、`PUT /api/models/slots/vision_fallback` | **下一张工具图片**即用新值，无需重建会话 |
 | `judge` | `server/judge.go`（每次判定新建 client） | `PUT /api/config/llm-sections`(role=judge) | 立即 |
 | `channels.<name>.enabled` | `ChannelSections`（serve 启动装载）→ 子进程宿主 | 无接口（配置文件/安装器写入） | 启动时读取；Go 以子进程承载（Go stdio 插件或 Python entry-point bridge），in-process 对象差异见 §2.1 |
-| `mcp.*` | `readMCPFileSettings`（serve 启动装载） | 无接口（配置文件） | serve 启动；`mcp.timeout_seconds` 还受 `HIVE_MCP_CALL_RESULT_TIMEOUT` 覆盖（env > file） |
 | 顶层开关 / `retention` / `sentinel` / `soul` / `queen_mail` / `turn_context` / `user_profile` / `rate_limits` 等 | 各自模块的读取点（见各小节表格） | `PUT /api/config/features`、按模块接口或配置文件 | 各自模块在“每次读取/启动/判定”时重新解析，详见各小节 notes 与 `docs/configuration.md` §7 |
 
 ### 2.1 `channels`
@@ -168,21 +168,7 @@
 
 - `loop.max_tool_result_chars`：both read the JSON int and fall back to the call site's value (30_000 global default). Wired: hiveconf.MaxToolResultChars applies to the queen chat loop (chatLoopConfig) and to each colony worker loop (BuildWorkerLoopConfig), so a pinned threshold moves the spillover point.
 
-### 2.5 `mcp`
-
-| 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
-|---|---|---|---|---|---|---|
-| `mcp.enabled` | bool | true | — | — | `go_hive/go-hive/internal/cli/mcp_config.go:74` (+1) | go_only |
-| `mcp.namespace` | string |  | — | — | `go_hive/go-hive/internal/cli/mcp_config.go:75` (+1) | go_only |
-| `mcp.timeout_seconds` | number | 240.0 | HIVE_MCP_CALL_RESULT_TIMEOUT | — | `go_hive/go-hive/internal/cli/mcp_config.go:76` (+2) | go_only |
-| `mcp.servers` | list \| object(name->spec) | [] | — | — | `go_hive/go-hive/internal/cli/mcp_config.go:77` (+1) | go_only |
-
-- `mcp.enabled`：go_only, kept as a documented Go extension. Python never reads an `mcp` block from configuration.json: it configures MCP through the installed registry (`hive mcp add` -> the Hive home's mcp_registry/installed.json) and per-agent mcp_registry.json / mcp_servers.json (core/framework/loader/mcp_registry.py), so there is no upstream key to align with. Go reads it as the operator pin: missing block = enabled (registry-only behaviour); false skips every registry and file server for this serve process. Registered in contracts/config-support-ledger.json (go_extension) with a Python-counterpart anchor; effect pinned by TestReadMCPFileSettings and TestMCPRuntimeReloadReachesNewCatalogues.
-- `mcp.namespace`：go_only, kept as a documented Go extension: Python's registry registers MCP tools under the bare mcp_tool.name (core/framework/loader/tool_registry.py::register_mcp_server) and has no namespace knob. Empty (the default here) therefore matches Python; a non-empty value opts into the Go-only prefixed <namespace>__<server>__<tool> form with [^A-Za-z0-9_] folded to _. Registered in contracts/config-support-ledger.json (go_extension) with a Python-counterpart anchor; pinned by TestMCPNamespaceDefaultsToBare and TestMCPRuntimePrefixModeWhenConfigured.
-- `mcp.timeout_seconds`：go_only, kept as a documented Go extension: Python exposes only the HIVE_MCP_CALL_RESULT_TIMEOUT env var and has no file-level timeout key. Go adds the file fallback with the general env > file > 240s default rule: internal/tools.MCPCallResultTimeout resolves the env var first, then this file value. Was file > env until the config-env-align lane; the reversal is fixed and pinned by TestMCPCallResultTimeoutPrecedence (parsing by TestReadMCPFileSettings). Registered in contracts/config-support-ledger.json (go_extension).
-- `mcp.servers`：go_only, kept as a documented Go extension: Python selects servers from the installed registry and per-agent mcp_registry.json / mcp_servers.json (core/framework/loader/mcp_registry.py), never from configuration.json. Go accepts both the list and map shapes; a same-named registry entry is replaced by the file entry and `enabled: false` removes it from the load set. Registered in contracts/config-support-ledger.json (go_extension) with a Python-counterpart anchor; pinned by TestConfiguredMCPServersReadsRegistry and TestReadMCPFileSettings.
-
-### 2.6 `memory_recall`
+### 2.5 `memory_recall`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -192,7 +178,7 @@
 - `memory_recall.mode`：HIVE_MEMORY_RECALL (strip+lower, name must be a known mode) > configuration.json > default(index); an invalid value on either layer keeps index. Read at each message so Settings/ env changes reach running sessions.
 - `memory_recall.wait_seconds`：bool/string/<=0 rejected (falls back to 10.0); ints and floats accepted on both sides.
 
-### 2.7 `memory_reflection`
+### 2.6 `memory_reflection`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -204,7 +190,7 @@
 - `memory_reflection.long_every`：same validation as every_turns.
 - `memory_reflection.model`：other strings keep "main".
 
-### 2.8 `model_endpoints`
+### 2.7 `model_endpoints`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -212,7 +198,7 @@
 
 - `model_endpoints.<name>.api_base`：name must match [a-z0-9_-]+; blank api_base skipped; trailing / trimmed. magpie is built in.
 
-### 2.9 `pipeline`
+### 2.8 `pipeline`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -220,7 +206,7 @@
 
 - `pipeline.stages`：Declarative trigger middleware (upstream framework/pipeline). Stages run in ascending order on every ColonyRuntime.trigger before a worker spawns; a reject short-circuits as PipelineRejectedError and spawns nothing; a missing/empty list is the no-op default (PipelineRunner([])). Go builds the same runner in internal/pipeline from the same type/order/config spec, reads it in NewColonyRuntime, and fails startup on an unknown type (upstream's KeyError). The seven built-in stage semantics and the Go-side applied-output subset are documented in docs/pipeline.md. Production reachability: no production caller on either side — upstream's ColonyRuntime.trigger is only an embedding/timer API (register_trigger has no callers) and the server injects the queen node instead; see docs/pipeline.md §7.
 
-### 2.10 `provider_library`
+### 2.9 `provider_library`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -228,7 +214,7 @@
 
 - `provider_library.<name>`：named saved slots; applying copies the object into a role slot, no indirection. Non-object entries ignored.
 
-### 2.11 `queen_llm`
+### 2.10 `queen_llm`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -250,7 +236,7 @@
 - `queen_llm.<queen_id>.endpoint`：wired at session start and on PUT: queenAwareChatProvider builds her provider from this section (the colony host uses her model for her colony), and a queen_llm write rebuilds the running sessions' transport in place (ProviderSlot → NewHTTPProvider, the constructor the session started on). Hot-swap matrix vs upstream: Python mutates the shared provider and her next model call uses it; Go pins the provider for the turn in flight and the next turn resolves the replacement — a deliberate no-tearing variant, recorded in go_hive/docs/configuration.md §3.8. max_context_tokens budgets her loop; endpoint/api_key_env_var/extra_body resolve through the shared Section* readers.
 - `queen_llm.<queen_id>.extra_body`：wired at session start and on PUT: queenAwareChatProvider builds her provider from this section (the colony host uses her model for her colony), and a queen_llm write rebuilds the running sessions' transport in place (ProviderSlot → NewHTTPProvider, the constructor the session started on). Hot-swap matrix vs upstream: Python mutates the shared provider and her next model call uses it; Go pins the provider for the turn in flight and the next turn resolves the replacement — a deliberate no-tearing variant, recorded in go_hive/docs/configuration.md §3.8. max_context_tokens budgets her loop; endpoint/api_key_env_var/extra_body resolve through the shared Section* readers.
 
-### 2.12 `queen_mail`
+### 2.11 `queen_mail`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -298,7 +284,7 @@
 - `queen_mail.claude_code.<id>.system_prompt`：appended after Hive's note.
 - `queen_mail.claude_code.<id>.env`：non-string keys/values dropped.
 
-### 2.13 `queen_tools`
+### 2.12 `queen_tools`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -306,7 +292,7 @@
 
 - `queen_tools.always_enabled_categories`：list of strings; non-list/entries ignored; applies to the default tool catalogue.
 
-### 2.14 `retention`
+### 2.13 `retention`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -342,7 +328,7 @@
 - `retention.batch_size`：same rule.
 - `retention.junk_min_bytes`：int64 in Go.
 
-### 2.15 `sentinel`
+### 2.14 `sentinel`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -354,7 +340,7 @@
 - `sentinel.max_nudges_before_escalate`：int(); values < 1 clamp to 1; invalid -> 5.
 - `sentinel.escalate_when_ui_attached`：Python bool() admits truthy strings; Go uses PyTruthy to match.
 
-### 2.16 `soul`
+### 2.15 `soul`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -398,7 +384,7 @@
 - `soul.queens.<id>.session_chars`：invalid -> 12000.
 - `soul.queens.<id>.message_chars`：invalid -> 400.
 
-### 2.17 `top-level`
+### 2.16 `top-level`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -422,7 +408,7 @@
 - `external_skills`：non-string entries ignored; paths may be nonexistent and resolve later.
 - `rate_limits`：file values can raise defaults but never past the hard ceiling; env overrides exist on the Python side (HIVE_RATE_...) and are documented in the rate-limiter module.
 
-### 2.18 `turn_context`
+### 2.17 `turn_context`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -430,7 +416,7 @@
 
 - `turn_context.<name>.enabled`：section must be an object; a truthy enabled starts the installed entry point. `{"voice": true}` does not enable anything.
 
-### 2.19 `user_profile`
+### 2.18 `user_profile`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -446,7 +432,7 @@
 - `user_profile.density`：PUT ignores other values.
 - `user_profile.prompt_library_sort`：only known sort keys survive; absent -> null so the UI cache is not clobbered.
 
-### 2.20 `vision_fallback`
+### 2.19 `vision_fallback`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -466,7 +452,7 @@
 - `vision_fallback.max_tokens`：wired: visionCaptionerFor builds a resolver-backed captioner and the slot is re-read on every caption, so a PUT reaches the next tool image without a session rebuild (upstream reads the config per caption_tool_image call); key/base/endpoint resolve through SectionAPIKey/SectionAPIBase and max_tokens falls back to the aux budget. For a text-only main model the agent loop splices the caption (viewport coordinates, crop remapped) into the tool result and drops the image blocks.
 - `vision_fallback.endpoint`：wired: visionCaptionerFor builds a resolver-backed captioner and the slot is re-read on every caption, so a PUT reaches the next tool image without a session rebuild (upstream reads the config per caption_tool_image call); key/base/endpoint resolve through SectionAPIKey/SectionAPIBase and max_tokens falls back to the aux budget. For a text-only main model the agent loop splices the caption (viewport coordinates, crop remapped) into the tool result and drops the image blocks.
 
-### 2.21 `worker_llm`
+### 2.20 `worker_llm`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -492,7 +478,7 @@
 - `worker_llm.extra_body`：wired: workerChatProvider builds the colony's dedicated WorkerLLM and the colony's worker contexts run on it (buildContext → workerCompleter); key/base/endpoint/extra_body/num_ctx resolve through SectionAPIKey/SectionAPIBase/sectionExtraKwargs, max_context_tokens budgets the worker loop, and max_tokens has a reader (WorkerMaxTokens) with no call site on either side — upstream's get_worker_max_tokens has none either. A PUT is new-session effective, matching upstream's _write_role_section (only role=llm hot-swaps running sessions).
 - `worker_llm.num_ctx`：wired: workerChatProvider builds the colony's dedicated WorkerLLM and the colony's worker contexts run on it (buildContext → workerCompleter); key/base/endpoint/extra_body/num_ctx resolve through SectionAPIKey/SectionAPIBase/sectionExtraKwargs, max_context_tokens budgets the worker loop, and max_tokens has a reader (WorkerMaxTokens) with no call site on either side — upstream's get_worker_max_tokens has none either. A PUT is new-session effective, matching upstream's _write_role_section (only role=llm hot-swaps running sessions).
 
-### 2.22 `worker_tools`
+### 2.21 `worker_tools`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
@@ -514,7 +500,6 @@
 | integer fields: invalid value | JSON: non-integer (bool/float/string) is ignored and the default/file value stays; env: invalid integer is ignored (Go) or warned+ignored (Python) | aligned |
 | bounded / non-negative fields | soul hour 0..23, every count >= 1, sentinel seconds >= 1, gcu viewport 0.1..1.0; out-of-range keeps the default (or clamps where the doc says clamp) | aligned |
 | credentials vs env | LLM key resolution: slot literal api_key -> named endpoint key -> subscription token -> credential store -> api_key_env_var -> main key | go_partial |
-| MCP call timeout | env > file > 240s default: HIVE_MCP_CALL_RESULT_TIMEOUT wins over mcp.timeout_seconds (the reversal was fixed in the config-env-align lane) | go_only |
 
 **空串 / 非 bool / 越界 / 坏 JSON 的处理要点**
 
@@ -523,7 +508,8 @@
 - JSON 里类型不对的值：布尔开关要求 JSON bool（`1` 不算 true）；整数要求 JSON integer（`7.0`、`true`、字符串都被忽略）；section 不是对象时按空对象处理。
 - 坏 JSON / 文件不可读：两侧都按 `{}` 处理并走默认值（Python 记 warning）；都接受 UTF-8 BOM。
 - 越界：soul `hour` 0..23、各 count ≥1、sentinel seconds ≥1、`gcu_viewport_scale` 0.1..1.0；越界时 soul/gcu 回默认，sentinel 夹到下限。
-- **MCP 调用超时**：`HIVE_MCP_CALL_RESULT_TIMEOUT` > `mcp.timeout_seconds` > 240s 默认（env > file，符合总体规则）。Go 早期版本这里是 file > env 的反向优先级，已在本车道修复（`TestMCPCallResultTimeoutPrecedence` 钉住）；`mcp.*` 块是 Go 扩展，`config-keys.json` 标 `go_only`。
+- **MCP 调用超时**：`HIVE_MCP_CALL_RESULT_TIMEOUT` 覆盖 240s 默认值，非法/非正值回退默认；两侧一致，
+configuration.json 没有 `mcp` 块（`TestMCPCallResultTimeoutEnv` 钉住解析，`TestMCPConfigurationBlockIsIgnored` 钉住文件块不生效）。
 
 ## 4. 差异清单
 
@@ -531,18 +517,11 @@
 
 - `channels.<name>.enabled` — partial: the key itself is read with upstream's field shape and an enabled section starts the same channel. Like upstream, an enabled section that names neither command nor entry_point binds the installed hive.channels entry point whose name equals the section key; discovery runs lazily through the embedded bridge in the section's interpreter/python_path/env and caches per that triple, so a command-only configuration never starts Python. A Go stdio plugin (command/args) and an explicit entry_point override are Go extensions. go_partial covers only three process-boundary differences, each pinned: (1) host calls are JSON-RPC round trips instead of in-process ChannelHost calls (handlePluginRequest); (2) subscribe/set_title keep upstream's synchronous signatures, so a host refusal is logged by bridge.py instead of raised (TestPythonBridgeLogsRefusedSynchronousCalls); (3) installed entry points without a configuration section are not listed as off because the state map is configured-only (TestDiscoveryRunsOnlyWhenASectionNeedsIt). GET /api/channels reports running/off/failed for configured channels in the upstream shape. Recorded in contracts/config-support-ledger.json.
 
-### go_only（4）
-
-- `mcp.enabled` — go_only, kept as a documented Go extension. Python never reads an `mcp` block from configuration.json: it configures MCP through the installed registry (`hive mcp add` -> the Hive home's mcp_registry/installed.json) and per-agent mcp_registry.json / mcp_servers.json (core/framework/loader/mcp_registry.py), so there is no upstream key to align with. Go reads it as the operator pin: missing block = enabled (registry-only behaviour); false skips every registry and file server for this serve process. Registered in contracts/config-support-ledger.json (go_extension) with a Python-counterpart anchor; effect pinned by TestReadMCPFileSettings and TestMCPRuntimeReloadReachesNewCatalogues.
-- `mcp.namespace` — go_only, kept as a documented Go extension: Python's registry registers MCP tools under the bare mcp_tool.name (core/framework/loader/tool_registry.py::register_mcp_server) and has no namespace knob. Empty (the default here) therefore matches Python; a non-empty value opts into the Go-only prefixed <namespace>__<server>__<tool> form with [^A-Za-z0-9_] folded to _. Registered in contracts/config-support-ledger.json (go_extension) with a Python-counterpart anchor; pinned by TestMCPNamespaceDefaultsToBare and TestMCPRuntimePrefixModeWhenConfigured.
-- `mcp.timeout_seconds` — go_only, kept as a documented Go extension: Python exposes only the HIVE_MCP_CALL_RESULT_TIMEOUT env var and has no file-level timeout key. Go adds the file fallback with the general env > file > 240s default rule: internal/tools.MCPCallResultTimeout resolves the env var first, then this file value. Was file > env until the config-env-align lane; the reversal is fixed and pinned by TestMCPCallResultTimeoutPrecedence (parsing by TestReadMCPFileSettings). Registered in contracts/config-support-ledger.json (go_extension).
-- `mcp.servers` — go_only, kept as a documented Go extension: Python selects servers from the installed registry and per-agent mcp_registry.json / mcp_servers.json (core/framework/loader/mcp_registry.py), never from configuration.json. Go accepts both the list and map shapes; a same-named registry entry is replaced by the file entry and `enabled: false` removes it from the load set. Registered in contracts/config-support-ledger.json (go_extension) with a Python-counterpart anchor; pinned by TestConfiguredMCPServersReadsRegistry and TestReadMCPFileSettings.
-
 ### unread（1）
 
 - `created_at` — unread: written by the installers (quickstart.sh/quickstart.ps1), read by neither runtime — a write-once install timestamp, not a runtime knob, so it is never counted as a successful read. Both write paths preserve it: Python rewrites the document it loaded, and every Go writer loads and mutates the parsed document (MutateHiveConfig; the longmemeval benchmark helper merges into the unmarshalled map). Pinned by TestConfigWritesPreserveChannelsAndCreatedAt, TestCreatedAtSurvivesRepresentativeConfigWriters, TestBenchmarkConfigWritePreservesCreatedAt and TestConfigurationWritesGoThroughMutateHiveConfig. Registered as unread with installer-write and both-side preservation anchors in contracts/config-support-ledger.json.
 
-非 `aligned` 键合计 **6** 个，已全部列出（上表）。
+非 `aligned` 键合计 **2** 个，已全部列出（上表）。
 
 ## 5. 复现与门禁
 

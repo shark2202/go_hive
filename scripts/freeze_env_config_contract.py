@@ -686,7 +686,7 @@ ENV_STATUS_NOTES = {
     "HIVE_STALL_CHECK": "env > configuration.json > false.",
     "HIVE_MEMORY_TIMELINE": "env > configuration.json > false.",
     "HIVE_MEMORY_RECALL": "mode name, strip+lower; unknown/empty falls through to configuration.json memory_recall.mode, then index. Read at each message.",
-    "HIVE_MCP_CALL_RESULT_TIMEOUT": "seconds; <=0/garbage -> 240s on both sides. configuration.json mcp.timeout_seconds (Go-only key) wins over this env var.",
+    "HIVE_MCP_CALL_RESULT_TIMEOUT": "seconds; <=0/garbage -> 240s on both sides. configuration.json has no `mcp` block on either side; MCP servers come from the registry.",
     "HIVE_DEBUG_EVENTS": "true for 1/true/full and any non-empty except 0/false.",
     "HIVE_BRIDGE_PORT": "py: int() on the raw value (whitespace/sign/underscores/Unicode Nd digits), per-site defaults 9229 (app) or 14829 (worker/queen/GCU), garbage raises; go: pyenv.Int (same grammar), per-site base+1 defaults 9230/14830 with a range guard, garbage/out-of-range falls back. Non-decimal digit characters remain a registered boundary (Python raises, Go keeps the default).",
     "HIVE_DESKTOP_PARENT_PID": "presence used to detect a desktop-spawned runtime.",
@@ -942,10 +942,10 @@ def build_config_manifest(root: Path) -> dict:
         "scope_note": (
             "Covers configuration.json keys read by either runtime. Per-colony notifications.json "
             "(sentinel_enabled/channel/target/allowlist/thread) and agent/worker sidecars are separate files "
-            "and out of scope. The Go-only `mcp` block is included and marked go_only; each of its four keys is "
-            "registered as a go_extension in contracts/config-support-ledger.json with Go reader anchors, the "
-            "Python counterpart mechanism, and a proving test. `created_at` stays unread: installer-written, "
-            "read by neither runtime, preserved by every Go configuration write."
+            "and out of scope. MCP servers are not configuration.json keys: both runtimes configure them through "
+            "the MCP registry (mcp_registry/installed.json, per-agent mcp_registry.json, mcp_servers.json), so no "
+            "`mcp` block is part of this contract. `created_at` stays unread: installer-written, read by neither "
+            "runtime, preserved by every Go configuration write."
         ),
         "summary": {
             "keys": len(data.CONFIG_KEYS),
@@ -1040,11 +1040,8 @@ def build_doc(env: dict, cfg: dict) -> str:
         "- 模型槽位状态收敛：`queen_llm.*`（8）、`worker_llm.*`（10）、`vision_fallback.*`（7）全部转 `aligned`（逐键读取点与热切换矩阵见 §2 与 `docs/configuration.md` §3.8）；"
         "`worker_llm.max_tokens` 增加读取点 `WorkerMaxTokens`（与上游 `get_worker_max_tokens` 同为无调用点）；"
         "`channels.<name>.enabled` 由 `python_only` 变为 `go_partial`：字段按上游形状读取、写入时保留、GET /api/channels 形状不变；Go 以子进程承载渠道（Go stdio 插件，或经内嵌 bridge 运行的 Python `hive.channels` entry point），进程边界差异见 §2.1。",
-        "- configuration 残余逐项分类：`channels.<name>.enabled` 为 `go_partial`（Go 按上游字段形状读取并以子进程承载：Go stdio 插件，或 Python `hive.channels` 插件经内嵌 bridge 运行；enabled 且无 `command`/`entry_point` 时按 section 名惰性发现同名已安装 entry point（bridge `--list`，按 interpreter/python_path/env 缓存），显式 `entry_point` 优先；同时进程边界无法完全复刻 in-process ChannelHost：subscribe/set_title 的拒绝只记录日志、未在 configuration.json 出现的已安装 entry point 不列为 off）；"
-        "`mcp.enabled`、`mcp.namespace`、`mcp.timeout_seconds`、`mcp.servers` 4 键为已登记的 `go_only` Go 扩展"
-        "（上游 MCP 来自 installed registry / `mcp_registry.json` / `mcp_servers.json`，从不读 configuration.json 的 `mcp` 块），不删除；"
-        "逐键 Go reader anchor、Python 对应机制 anchor 与生效测试见 `contracts/config-support-ledger.json`，"
-        "并由 `internal/envcontract` 的 disposition/evidence 检查机器校验；",
+        "- configuration 残余逐项分类：`channels.<name>.enabled` 为 `go_partial`（Go 按上游字段形状读取并以子进程承载：Go stdio 插件，或 Python `hive.channels` 插件经内嵌 bridge 运行；enabled 且无 `command`/`entry_point` 时按 section 名惰性发现同名已安装 entry point（bridge `--list`，按 interpreter/python_path/env 缓存），显式 `entry_point` 优先；同时进程边界无法完全复刻 in-process ChannelHost：subscribe/set_title 的拒绝只记录日志、未在 configuration.json 出现的已安装 entry point 不列为 off）；",
+        "MCP 服务器不是 configuration.json 键：两侧都只通过 MCP registry（`mcp_registry/installed.json`、per-agent `mcp_registry.json` / `mcp_servers.json`）配置，`mcp` 块不再属于本契约；调用超时只由 `HIVE_MCP_CALL_RESULT_TIMEOUT` 覆盖（默认 240s）。",
         "`created_at` 为 `unread`（安装器写入、两侧运行时都不读，不计为读取成功；Go 在配置写入时保留，见测试与 support ledger）。",
         "- 环境变量侧，env-verbatim-port 车道已把 `HIVE_TRACKER_WORKER_TOOL_CALLS`、`HIVE_HISTORY_READ_WORKERS`、"
         "`HIVE_NO_FILE_LOG`、`HIVE_COMPACTION_DEBUG`、`HIVE_ENABLE_LLM_LOGS`、`HIVE_SENTINEL_LOG`、"
@@ -1158,7 +1155,6 @@ def build_doc(env: dict, cfg: dict) -> str:
         "| `vision_fallback` | `visionCaptionerFor`（每次 caption 重新解析） | `PUT /api/config/llm-sections`(role=vision_fallback)、`PUT /api/models/slots/vision_fallback` | **下一张工具图片**即用新值，无需重建会话 |",
         "| `judge` | `server/judge.go`（每次判定新建 client） | `PUT /api/config/llm-sections`(role=judge) | 立即 |",
         "| `channels.<name>.enabled` | `ChannelSections`（serve 启动装载）→ 子进程宿主 | 无接口（配置文件/安装器写入） | 启动时读取；Go 以子进程承载（Go stdio 插件或 Python entry-point bridge），in-process 对象差异见 §2.1 |",
-        "| `mcp.*` | `readMCPFileSettings`（serve 启动装载） | 无接口（配置文件） | serve 启动；`mcp.timeout_seconds` 还受 `HIVE_MCP_CALL_RESULT_TIMEOUT` 覆盖（env > file） |",
         "| 顶层开关 / `retention` / `sentinel` / `soul` / `queen_mail` / `turn_context` / `user_profile` / `rate_limits` 等 | 各自模块的读取点（见各小节表格） | `PUT /api/config/features`、按模块接口或配置文件 | 各自模块在“每次读取/启动/判定”时重新解析，详见各小节 notes 与 `docs/configuration.md` §7 |",
         "",
     ]
@@ -1209,9 +1205,8 @@ def build_doc(env: dict, cfg: dict) -> str:
         "- 坏 JSON / 文件不可读：两侧都按 `{}` 处理并走默认值（Python 记 warning）；都接受 UTF-8 BOM。",
         "- 越界：soul `hour` 0..23、各 count ≥1、sentinel seconds ≥1、`gcu_viewport_scale` 0.1..1.0；"
         "越界时 soul/gcu 回默认，sentinel 夹到下限。",
-        "- **MCP 调用超时**：`HIVE_MCP_CALL_RESULT_TIMEOUT` > `mcp.timeout_seconds` > 240s 默认（env > file，符合总体规则）。"
-        "Go 早期版本这里是 file > env 的反向优先级，已在本车道修复（`TestMCPCallResultTimeoutPrecedence` 钉住）；"
-        "`mcp.*` 块是 Go 扩展，`config-keys.json` 标 `go_only`。",
+        "- **MCP 调用超时**：`HIVE_MCP_CALL_RESULT_TIMEOUT` 覆盖 240s 默认值，非法/非正值回退默认；两侧一致，",
+        "configuration.json 没有 `mcp` 块（`TestMCPCallResultTimeoutEnv` 钉住解析，`TestMCPConfigurationBlockIsIgnored` 钉住文件块不生效）。",
         "",
         "## 4. 差异清单",
         "",

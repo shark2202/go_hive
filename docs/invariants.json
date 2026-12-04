@@ -1,8 +1,8 @@
 {
   "schema": "hive-invariants-generated/1",
   "source": "go_hive/contracts/invariants.json",
-  "source_sha256": "665cdb7bb6c653ddeefc17d408ea3d61124f683624de83b798528f7c8bb08181",
-  "source_bytes": 19072,
+  "source_sha256": "c8b8cbb0126bfd58c1a69e5d41ac5343b2bdd5ab083176561dcaac231e8daefb",
+  "source_bytes": 19252,
   "summary": {
     "total": 12,
     "by_level": {
@@ -86,8 +86,8 @@
           "path": "go_hive/contracts/api-routes.json",
           "kind": "contract",
           "selector": "summary",
-          "sha256": "9115c9907cc0a7371ddb410f1535a7d63e63fdc8cc800e35eb3adb687185bcee",
-          "bytes": 136298
+          "sha256": "e1663cc131ab2ae9336bcbc675221345e2582b675604b741e835d87128fbd9f5",
+          "bytes": 136300
         },
         {
           "path": "go_hive/docs/api-contract-diff.md",
@@ -129,7 +129,7 @@
           "path": "go_hive/docs/coverage-registry.json",
           "kind": "contract",
           "selector": "summary.events",
-          "sha256": "678834623c7f72f5ba3f589f06c4ddb60223930afdffe2b48c58364472e2169d",
+          "sha256": "486818b49fec9e51d6a54e425cdfd7e4809c5ce58672051dbc844f550067dde2",
           "bytes": 135682
         },
         {
@@ -261,32 +261,32 @@
       ],
       "rule": "上游读取的键、类型、默认值、读取点、环境覆盖和未知键写回规则必须一致。",
       "status": "partial",
-      "current": "137 keys / 22 sections；aligned 131、go_only 4、go_partial 1、unread 1；boundary rules 9。",
+      "current": "133 keys / 21 sections；aligned 131、go_only 0、go_partial 1、unread 1；boundary rules 8。MCP 服务器来自 mcp_registry/installed.json，configuration.json 无 mcp 块（原 4 个 go_only 键已移除）。",
       "evidence": [
         {
           "path": "go_hive/contracts/config-keys.json",
           "kind": "contract",
           "selector": "summary",
-          "sha256": "d98d1ac71a4fca7ba5d81c4db32c09199f7731996125fc920b3cb5867095c02d",
-          "bytes": 152282
+          "sha256": "9fdbe8fdf53e9e02b568585c44c70dfffc49544a44ab34abd003d103c68b26bc",
+          "bytes": 146300
         },
         {
           "path": "go_hive/docs/env-config-contract-diff.md",
           "kind": "report",
           "selector": null,
-          "sha256": "b43d5c72d40c253cdd8259602ddc9911e905dcc006bf7613bc378e5b9304a9ef",
-          "bytes": 87289
+          "sha256": "cfc3a60bb56e48c926f041adbfaebdb53ba02985e9471cad7ee31180d7bd490f",
+          "bytes": 81278
         },
         {
           "path": "go_hive/docs/configuration.html",
           "kind": "doc",
           "selector": null,
-          "sha256": "4c50901ed8af36b137f83d4d5bd9a48dd56f1213fd87f6377ff8001968651505",
-          "bytes": 106971
+          "sha256": "73e9c13b5e5b0bb22b4b8514a8d1b0ae23c4fe3317368b64d7c821b44476bc12",
+          "bytes": 102476
         }
       ],
       "exceptions": [
-        "go_only 4 与 go_partial 1 必须逐项决定保留/移植；unread 1 不得算读取成功。"
+        "go_partial 1 必须逐项决定保留/移植；unread 1 不得算读取成功。"
       ],
       "check": "make -C go_hive/go-hive compat-check (C1/C3)",
       "trace_id": "inv:INV-CONFIG-01"
@@ -309,7 +309,7 @@
           "path": "go_hive/contracts/env-vars.json",
           "kind": "contract",
           "selector": "summary",
-          "sha256": "59727b837854dfa2c0bd0d3caaf721f46381d3a7f4628619432ca3011b46eef1",
+          "sha256": "68ccfaf0e227cb348b6a99b71dd4807ee182e73d18b478b1c448bc4ac4739e3d",
           "bytes": 196133
         },
         {
@@ -330,8 +330,8 @@
           "path": "go_hive/docs/env-config-contract-diff.md",
           "kind": "report",
           "selector": null,
-          "sha256": "b43d5c72d40c253cdd8259602ddc9911e905dcc006bf7613bc378e5b9304a9ef",
-          "bytes": 87289
+          "sha256": "cfc3a60bb56e48c926f041adbfaebdb53ba02985e9471cad7ee31180d7bd490f",
+          "bytes": 81278
         }
       ],
       "exceptions": [
@@ -526,8 +526,8 @@
           "path": "go_hive/docs/tool-parity-matrix.html",
           "kind": "report",
           "selector": null,
-          "sha256": "1be141a93dd4dd912e65678512578deabbc1a00e98ddc72119599b1f16721b8d",
-          "bytes": 156139
+          "sha256": "51184cfba86f776ef9fe3747c56e4dbaa15156b4bdde8e13b5cba20830c6e0d5",
+          "bytes": 156220
         }
       ],
       "exceptions": [
@@ -548,32 +548,32 @@
       ],
       "rule": "MCP initialize/tools list/call、JSON-RPC 错误、inputSchema 透传、默认 server 裸名和 first-wins 必须一致；Go 扩展必须显式登记。",
       "status": "partial",
-      "current": "自建 stdio server 真实握手、description/schema 透传、默认裸名、first-wins、启停语义已双跑；Go reload、timeout 文件配置、可选 namespace 前缀为已登记扩展；真实第三方 server 未全面验证。",
+      "current": "自建 stdio server 真实握手、description/schema 透传、默认裸名、first-wins、启停语义已双跑；Go reload 为已登记扩展；服务器只来自 mcp_registry/installed.json（configuration.json 无 mcp 块），调用超时只受 HIVE_MCP_CALL_RESULT_TIMEOUT 覆盖；真实第三方 server 未全面验证。",
       "evidence": [
         {
           "path": "go_hive/docs/mcp-crosscheck.md",
           "kind": "report",
           "selector": null,
-          "sha256": "71d3df813e340c4feace536ec8e2b82b2a69cc04ad973c3e0cc3fb229d17b0a6",
-          "bytes": 22671
+          "sha256": "a8ccc758b9f82436eb9bfbc4253bc89cf5f25f5e3674a8d121f2d3caece6c2a8",
+          "bytes": 23086
         },
         {
           "path": "go_hive/docs/mcp-namespace-residuals.md",
           "kind": "report",
           "selector": null,
-          "sha256": "f21f147c768a37eaf82a912d091f1688f50bcd8fbd76886c2eed53de8c0e545f",
-          "bytes": 14892
+          "sha256": "92a322b07cbf35a156ab871f1887c6f88e10f075a566b8ce5ca275de7e03f91f",
+          "bytes": 15267
         },
         {
           "path": "go_hive/docs/mcp-registry/README.md",
           "kind": "contract",
           "selector": null,
-          "sha256": "89ff5ab02b8cc9e44269e60b0f423810de4dd0cbc6d26887195c4249d46994da",
-          "bytes": 3313
+          "sha256": "991bdfe8de54f391087fd90a3acdf1114c3f06b1a2c55509885685c0fb8c8e3e",
+          "bytes": 3045
         }
       ],
       "exceptions": [
-        "Go-only：POST /api/mcp/reload、configuration.json mcp.timeout_seconds、mcp.namespace 前缀模式；默认裸名路径不启用 namespace 折叠。"
+        "Go-only：POST /api/mcp/reload；MCP 服务器只来自 mcp_registry/installed.json，configuration.json 的 mcp 块不被读取。"
       ],
       "check": "scripts/mcp_crosscheck.py; internal/cli/mcp_crosscheck_dump_test.go; validate_mcp_registry.py",
       "trace_id": "inv:INV-MCP-01"
@@ -601,8 +601,8 @@
     {
       "id": "artifact:go_hive/contracts/api-routes.json",
       "path": "go_hive/contracts/api-routes.json",
-      "sha256": "9115c9907cc0a7371ddb410f1535a7d63e63fdc8cc800e35eb3adb687185bcee",
-      "bytes": 136298
+      "sha256": "e1663cc131ab2ae9336bcbc675221345e2582b675604b741e835d87128fbd9f5",
+      "bytes": 136300
     },
     {
       "id": "artifact:go_hive/contracts/cli-surface.json",
@@ -613,13 +613,13 @@
     {
       "id": "artifact:go_hive/contracts/config-keys.json",
       "path": "go_hive/contracts/config-keys.json",
-      "sha256": "d98d1ac71a4fca7ba5d81c4db32c09199f7731996125fc920b3cb5867095c02d",
-      "bytes": 152282
+      "sha256": "9fdbe8fdf53e9e02b568585c44c70dfffc49544a44ab34abd003d103c68b26bc",
+      "bytes": 146300
     },
     {
       "id": "artifact:go_hive/contracts/env-vars.json",
       "path": "go_hive/contracts/env-vars.json",
-      "sha256": "59727b837854dfa2c0bd0d3caaf721f46381d3a7f4628619432ca3011b46eef1",
+      "sha256": "68ccfaf0e227cb348b6a99b71dd4807ee182e73d18b478b1c448bc4ac4739e3d",
       "bytes": 196133
     },
     {
@@ -643,20 +643,20 @@
     {
       "id": "artifact:go_hive/docs/configuration.html",
       "path": "go_hive/docs/configuration.html",
-      "sha256": "4c50901ed8af36b137f83d4d5bd9a48dd56f1213fd87f6377ff8001968651505",
-      "bytes": 106971
+      "sha256": "73e9c13b5e5b0bb22b4b8514a8d1b0ae23c4fe3317368b64d7c821b44476bc12",
+      "bytes": 102476
     },
     {
       "id": "artifact:go_hive/docs/coverage-registry.json",
       "path": "go_hive/docs/coverage-registry.json",
-      "sha256": "678834623c7f72f5ba3f589f06c4ddb60223930afdffe2b48c58364472e2169d",
+      "sha256": "486818b49fec9e51d6a54e425cdfd7e4809c5ce58672051dbc844f550067dde2",
       "bytes": 135682
     },
     {
       "id": "artifact:go_hive/docs/env-config-contract-diff.md",
       "path": "go_hive/docs/env-config-contract-diff.md",
-      "sha256": "b43d5c72d40c253cdd8259602ddc9911e905dcc006bf7613bc378e5b9304a9ef",
-      "bytes": 87289
+      "sha256": "cfc3a60bb56e48c926f041adbfaebdb53ba02985e9471cad7ee31180d7bd490f",
+      "bytes": 81278
     },
     {
       "id": "artifact:go_hive/docs/env-parse-differential-20261202.md",
@@ -685,20 +685,20 @@
     {
       "id": "artifact:go_hive/docs/mcp-crosscheck.md",
       "path": "go_hive/docs/mcp-crosscheck.md",
-      "sha256": "71d3df813e340c4feace536ec8e2b82b2a69cc04ad973c3e0cc3fb229d17b0a6",
-      "bytes": 22671
+      "sha256": "a8ccc758b9f82436eb9bfbc4253bc89cf5f25f5e3674a8d121f2d3caece6c2a8",
+      "bytes": 23086
     },
     {
       "id": "artifact:go_hive/docs/mcp-namespace-residuals.md",
       "path": "go_hive/docs/mcp-namespace-residuals.md",
-      "sha256": "f21f147c768a37eaf82a912d091f1688f50bcd8fbd76886c2eed53de8c0e545f",
-      "bytes": 14892
+      "sha256": "92a322b07cbf35a156ab871f1887c6f88e10f075a566b8ce5ca275de7e03f91f",
+      "bytes": 15267
     },
     {
       "id": "artifact:go_hive/docs/mcp-registry/README.md",
       "path": "go_hive/docs/mcp-registry/README.md",
-      "sha256": "89ff5ab02b8cc9e44269e60b0f423810de4dd0cbc6d26887195c4249d46994da",
-      "bytes": 3313
+      "sha256": "991bdfe8de54f391087fd90a3acdf1114c3f06b1a2c55509885685c0fb8c8e3e",
+      "bytes": 3045
     },
     {
       "id": "artifact:go_hive/docs/module-interfaces.html",
@@ -757,8 +757,8 @@
     {
       "id": "artifact:go_hive/docs/tool-parity-matrix.html",
       "path": "go_hive/docs/tool-parity-matrix.html",
-      "sha256": "1be141a93dd4dd912e65678512578deabbc1a00e98ddc72119599b1f16721b8d",
-      "bytes": 156139
+      "sha256": "51184cfba86f776ef9fe3747c56e4dbaa15156b4bdde8e13b5cba20830c6e0d5",
+      "bytes": 156220
     },
     {
       "id": "artifact:go_hive/go-hive/internal/agentloop/prompt_refresh_test.go",

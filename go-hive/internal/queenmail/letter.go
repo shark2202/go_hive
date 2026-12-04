@@ -35,6 +35,12 @@ type Letter struct {
 	Text        string  `json:"text,omitempty"`
 	FromName    string  `json:"from_name,omitempty"`
 	State       string  `json:"state,omitempty"`
+	// Group is the group name a fan-out letter came from; empty for a single
+	// recipient send.
+	Group string `json:"group,omitempty"`
+	// Batch identifies one group send: every member's letter shares it, so the
+	// daily limit can count the send once in per_send mode.
+	Batch string `json:"batch,omitempty"`
 }
 
 // Cause is the hop that set off something a queen writes next: its id and how
@@ -57,6 +63,8 @@ type auditRecord struct {
 	Depth       int     `json:"depth"`
 	Chars       int     `json:"chars"`
 	Dropped     string  `json:"dropped,omitempty"`
+	Group       string  `json:"group,omitempty"`
+	Batch       string  `json:"batch,omitempty"`
 }
 
 func (l Letter) auditRecord() auditRecord {
@@ -72,6 +80,8 @@ func (l Letter) auditRecord() auditRecord {
 		Depth:       l.Depth,
 		Chars:       l.Chars,
 		Dropped:     l.Dropped,
+		Group:       l.Group,
+		Batch:       l.Batch,
 	}
 }
 
@@ -88,6 +98,8 @@ func letterFromAudit(record auditRecord) Letter {
 		Depth:       record.Depth,
 		Chars:       record.Chars,
 		Dropped:     record.Dropped,
+		Group:       record.Group,
+		Batch:       record.Batch,
 	}
 }
 
@@ -134,9 +146,20 @@ func Said(name, queenID, text string) string {
 
 // LetterText is what a queen reads when a letter is handed to her.
 func LetterText(name, queenID, text string) string {
-	return "(A letter from " + name + ", another queen, sent with message_queen. What you say in this " +
-		"conversation goes back to her, so just answer here; you don't need message_queen to reply.)\n" +
-		Said(name, queenID, text)
+	return LetterTextFor(name, queenID, "", text)
+}
+
+// LetterTextFor is LetterText with, for a group letter, a hint on how to reply
+// to the group: addressing "group:<name>" fans the reply out to the members.
+func LetterTextFor(name, queenID, group, text string) string {
+	prefix := "(A letter from " + name + ", another queen, sent with message_queen. What you say in this " +
+		"conversation goes back to her, so just answer here; you don't need message_queen to reply.)\n"
+	if group != "" {
+		prefix += "(This letter was sent to the group " + pyReprString(group) +
+			". Reply to the group with message_queen(queen_id=\"group:" + group + "\", ...); " +
+			"the sender who sent it to you, if she isn't in the group, is reached by replying to her directly.)\n"
+	}
+	return prefix + Said(name, queenID, text)
 }
 
 // ReplyText is what a writer reads when the queen she wrote to answers.

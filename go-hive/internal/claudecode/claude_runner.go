@@ -276,7 +276,7 @@ func batchPrompt(batch []queenmail.Letter) string {
 			parts = append(parts, queenmail.ReplyText(letter.FromName, letter.From, letter.Text))
 			continue
 		}
-		parts = append(parts, queenmail.LetterText(letter.FromName, letter.From, letter.Text))
+		parts = append(parts, queenmail.LetterTextFor(letter.FromName, letter.From, letter.Group, letter.Text))
 	}
 	return strings.Join(parts, "\n\n")
 }

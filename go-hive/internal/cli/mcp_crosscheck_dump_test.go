@@ -6,6 +6,9 @@ package cli
 // because it spawns the real stdio fixture server. go_hive/scripts/mcp_crosscheck.py
 // sets both, runs this test, then diffs the output against the Python-side dump
 // produced by go_hive/scripts/mcp_crosscheck_python.py over the same fixture.
+//
+// Both runtimes take the fixture from their MCP registry; configuration.json
+// has no MCP block on either side.
 
 import (
 	"bytes"
@@ -89,32 +92,10 @@ func crosscheckStatuses(statuses []tools.MCPServerStatus) []map[string]any {
 	return out
 }
 
-// mcpCrosscheckConfigJSON builds a configuration.json with the fixture entry,
-// optionally disabled and with a 12s tools/call timeout (the file value the
-// timeout-precedence probe compares against).
-func mcpCrosscheckConfigJSON(t *testing.T, entry map[string]any, enabled *bool, includeTimeout bool) string {
-	t.Helper()
-	cloned := map[string]any{}
-	for key, value := range entry {
-		cloned[key] = value
-	}
-	if enabled != nil {
-		cloned["enabled"] = *enabled
-	}
-	block := map[string]any{"enabled": true, "servers": []any{cloned}}
-	if includeTimeout {
-		block["timeout_seconds"] = 12
-	}
-	payload, err := json.Marshal(map[string]any{"mcp": block})
-	if err != nil {
-		t.Fatalf("marshal configuration: %v", err)
-	}
-	return string(payload)
-}
-
-func mcpCrosscheckRegistryInstalled(t *testing.T, command string, args []any, enabled bool) string {
-	t.Helper()
-	entry := map[string]any{
+// mcpCrosscheckRegistryEntry is the installed.json entry `hive mcp add local`
+// writes for the fixture server: connect details live in the manifest.
+func mcpCrosscheckRegistryEntry(serverName, command string, args []any, enabled bool) map[string]any {
+	return map[string]any{
 		"source":    "local",
 		"transport": "stdio",
 		"mode":      "tools",
@@ -124,11 +105,28 @@ func mcpCrosscheckRegistryInstalled(t *testing.T, command string, args []any, en
 			"stdio":     map[string]any{"command": command, "args": args},
 		},
 	}
-	payload, err := json.Marshal(map[string]any{"servers": map[string]any{"mcp-crosscheck-echo": entry}})
+}
+
+func mcpCrosscheckRegistryInstalled(t *testing.T, serverName, command string, args []any, enabled bool) string {
+	t.Helper()
+	payload, err := json.Marshal(map[string]any{
+		"servers": map[string]any{serverName: mcpCrosscheckRegistryEntry(serverName, command, args, enabled)},
+	})
 	if err != nil {
 		t.Fatalf("marshal installed.json: %v", err)
 	}
 	return string(payload)
+}
+
+func writeMCPCrosscheckRegistry(t *testing.T, home hivehome.Home, content string) {
+	t.Helper()
+	registryDir := home.MCPRegistryDir()
+	if err := os.MkdirAll(registryDir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(registryDir, "installed.json"), []byte(content), 0o600); err != nil {
+		t.Fatal(err)
+	}
 }
 
 // Parity-exempt: this is the Go half of a two-runtime evidence dump; its Python
@@ -164,7 +162,8 @@ func TestMCPCrosscheckDump(t *testing.T) {
 	entryCanonical := crosscheckCanonical(entry)
 
 	home := hivehome.Home{Root: t.TempDir()}
-	writeConfiguration(t, home, mcpCrosscheckConfigJSON(t, entry, nil, true))
+	installedPath := filepath.Join(home.MCPRegistryDir(), "installed.json")
+	writeMCPCrosscheckRegistry(t, home, mcpCrosscheckRegistryInstalled(t, serverName, command, args, true))
 
 	runner := newMCPRuntime(home, io.Discard)
 	if err := runner.Reload(); err != nil {
@@ -183,36 +182,41 @@ func TestMCPCrosscheckDump(t *testing.T) {
 	buildCatalogue := func() *sessionToolCatalogue {
 		return newSessionToolCatalogue(root, builtin.New(root), home)
 	}
-	namespacedTool := func(remote string) string {
-		return tools.NamespacedMCPToolName(tools.MCPToolNamespace, serverName, remote)
-	}
+	bareTool := func(remote string) string { return remote }
 
 	initialStatuses := runner.Status()
+
 	catalogue := buildCatalogue()
 	defs := catalogue.Defs()
-	registeredMCP := []string{}
-	for _, def := range defs {
-		if strings.HasPrefix(def.Name, tools.MCPToolNamespace+"__") {
-			registeredMCP = append(registeredMCP, def.Name)
-		}
+	// GetServerToolNames is the registry's registered set: bare remote names
+	// that won first-wins against built-ins. Advertised names shadowed by a
+	// built-in (the fixture's read_file) are absent, just like Python.
+	registeredSet := catalogue.registry.GetServerToolNames(serverName)
+	registeredMCP := make([]string, 0, len(registeredSet))
+	for name := range registeredSet {
+		registeredMCP = append(registeredMCP, name)
 	}
 	sort.Strings(registeredMCP)
+	registeredNames := map[string]bool{}
+	for _, name := range registeredMCP {
+		registeredNames[name] = true
+	}
 
 	include := func(name string) bool {
-		return strings.HasPrefix(name, tools.MCPToolNamespace+"__") || name == "read_file"
+		return registeredNames[name] || name == "read_file"
 	}
 	toolRecords := crosscheckRecordDefs(defs, include)
 
 	calls := map[string]any{}
 	ctx := context.Background()
-	if content, isError, err := catalogue.Execute(ctx, namespacedTool("echo_text"), map[string]any{
+	if content, isError, err := catalogue.Execute(ctx, bareTool("echo_text"), map[string]any{
 		"text": "Hello MCP", "count": 2, "mode": "upper",
 	}); err != nil {
 		t.Fatalf("echo_text execute: %v", err)
 	} else {
 		calls["echo_text"] = map[string]any{"content": content, "is_error": isError}
 	}
-	if content, isError, err := catalogue.Execute(ctx, namespacedTool("read_file"), map[string]any{
+	if content, isError, err := catalogue.Execute(ctx, bareTool("read_file"), map[string]any{
 		"path": "/tmp/fixture.txt",
 	}); err != nil {
 		t.Fatalf("read_file execute: %v", err)
@@ -225,28 +229,27 @@ func TestMCPCrosscheckDump(t *testing.T) {
 		barePresence[name] = hasToolDef(defs, name)
 	}
 
-	// ── configuration.json enable/disable ────────────────────────────────
-	disabled := false
-	writeConfiguration(t, home, mcpCrosscheckConfigJSON(t, entry, &disabled, true))
+	// ── registration source: the registry, not configuration.json ────────
+	// A contradictory block (kill switch, namespace, timeout, server
+	// overrides) must leave the registry-loaded set untouched.
+	deadURL := "http://127.0.0.1:1"
+	writeConfiguration(t, home, `{"mcp":{
+		"enabled": false,
+		"namespace": "mcp",
+		"timeout_seconds": 1,
+		"servers": {
+			"`+serverName+`": {"transport": "http", "url": "`+deadURL+`"},
+			"fileonly": {"transport": "http", "url": "`+deadURL+`"}
+		}
+	}}`)
 	if err := runner.Reload(); err != nil {
-		t.Fatalf("reload after config disable: %v", err)
+		t.Fatalf("reload with a contradictory mcp block: %v", err)
 	}
-	configDisabledCount := len(runner.Status())
-
-	writeConfiguration(t, home, mcpCrosscheckConfigJSON(t, entry, nil, true))
-	if err := runner.Reload(); err != nil {
-		t.Fatalf("reload after config re-enable: %v", err)
-	}
-	configReenabledCount := len(runner.Status())
+	configBlockIgnoredCount := len(runner.Status())
+	configBlockIgnoredStatuses := runner.Status()
 
 	// ── registry installed.json enable/disable (the UI path) ─────────────
-	registryDir := home.MCPRegistryDir()
-	if err := os.MkdirAll(registryDir, 0o700); err != nil {
-		t.Fatal(err)
-	}
-	writeConfiguration(t, home, `{"mcp":{"enabled":true,"timeout_seconds":12}}`)
-	installedPath := filepath.Join(registryDir, "installed.json")
-	if err := os.WriteFile(installedPath, []byte(mcpCrosscheckRegistryInstalled(t, command, args, true)), 0o600); err != nil {
+	if err := os.WriteFile(installedPath, []byte(mcpCrosscheckRegistryInstalled(t, serverName, command, args, true)), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	if err := runner.Reload(); err != nil {
@@ -254,7 +257,7 @@ func TestMCPCrosscheckDump(t *testing.T) {
 	}
 	registryEnabledStatuses := runner.Status()
 
-	if err := os.WriteFile(installedPath, []byte(mcpCrosscheckRegistryInstalled(t, command, args, false)), 0o600); err != nil {
+	if err := os.WriteFile(installedPath, []byte(mcpCrosscheckRegistryInstalled(t, serverName, command, args, false)), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	if err := runner.Reload(); err != nil {
@@ -262,7 +265,7 @@ func TestMCPCrosscheckDump(t *testing.T) {
 	}
 	registryDisabledCount := len(runner.Status())
 
-	if err := os.WriteFile(installedPath, []byte(mcpCrosscheckRegistryInstalled(t, command, args, true)), 0o600); err != nil {
+	if err := os.WriteFile(installedPath, []byte(mcpCrosscheckRegistryInstalled(t, serverName, command, args, true)), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	if err := runner.Reload(); err != nil {
@@ -270,33 +273,27 @@ func TestMCPCrosscheckDump(t *testing.T) {
 	}
 	registryReenabledCount := len(runner.Status())
 
-	// ── reload replaces the server set (rename drops the stale tools) ────
-	// Clear the registry first: it still holds the original name, and a
-	// reload must serve only the configuration.json set from here on.
+	// ── reload replaces the server set (clearing drops the stale tools) ──
+	// Bare-name registration keys tools by the server's remote name, exactly
+	// like Python, so the server name cannot distinguish a rename. Clearing
+	// the registry must drop the tool; re-adding it must bring it back.
 	if err := os.WriteFile(installedPath, []byte(`{"servers":{}}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	renamed := map[string]any{}
-	for key, value := range entry {
-		renamed[key] = value
-	}
-	renamed["name"] = serverName + "-renamed"
-	writeConfiguration(t, home, mcpCrosscheckConfigJSON(t, renamed, nil, true))
 	if err := runner.Reload(); err != nil {
-		t.Fatalf("reload after rename: %v", err)
+		t.Fatalf("reload after registry clear: %v", err)
 	}
-	renamedCatalogue := buildCatalogue()
-	renamedDefs := renamedCatalogue.Defs()
-	stalePresent := hasToolDef(renamedDefs, namespacedTool("echo_text"))
-	freshPresent := hasToolDef(renamedDefs, tools.NamespacedMCPToolName(tools.MCPToolNamespace, serverName+"-renamed", "echo_text"))
+	stalePresent := hasToolDef(buildCatalogue().Defs(), bareTool("echo_text"))
 
-	// ── timeout precedence (env > configuration.json > 240s default) ─────
-	writeConfiguration(t, home, mcpCrosscheckConfigJSON(t, entry, nil, true))
+	if err := os.WriteFile(installedPath, []byte(mcpCrosscheckRegistryInstalled(t, serverName, command, args, true)), 0o600); err != nil {
+		t.Fatal(err)
+	}
 	if err := runner.Reload(); err != nil {
-		t.Fatalf("reload before timeout probe: %v", err)
+		t.Fatalf("reload after registry restore: %v", err)
 	}
-	fileTimeout := tools.MCPCallResultTimeout().Seconds()
+	freshPresent := hasToolDef(buildCatalogue().Defs(), bareTool("echo_text"))
 
+	// ── timeout: HIVE_MCP_CALL_RESULT_TIMEOUT only (env > 240s default) ──
 	previousEnv, hadEnv := os.LookupEnv("HIVE_MCP_CALL_RESULT_TIMEOUT")
 	t.Cleanup(func() {
 		if hadEnv {
@@ -305,39 +302,43 @@ func TestMCPCrosscheckDump(t *testing.T) {
 			_ = os.Unsetenv("HIVE_MCP_CALL_RESULT_TIMEOUT")
 		}
 	})
+	_ = os.Unsetenv("HIVE_MCP_CALL_RESULT_TIMEOUT")
+	defaultTimeoutSeconds := tools.MCPCallResultTimeout().Seconds()
 	if err := os.Setenv("HIVE_MCP_CALL_RESULT_TIMEOUT", "37"); err != nil {
 		t.Fatal(err)
 	}
 	envTimeout := tools.MCPCallResultTimeout().Seconds()
 
 	payload := map[string]any{
-		"side":                    "go",
-		"go_version":              runtime.Version(),
-		"config_file":             serversFile,
-		"config_sha256":           crosscheckSha256File(t, serversFile),
-		"server_entry":            entry,
-		"server_entry_sha256":     crosscheckSha256Text(entryCanonical),
-		"server_name":             serverName,
-		"namespace":               tools.MCPToolNamespace,
-		"statuses_on_load":        crosscheckStatuses(initialStatuses),
-		"registered_mcp_names":    registeredMCP,
-		"namespace_prefix":        strings.TrimSuffix(namespacedTool("echo_text"), "echo_text"),
-		"tools":                   toolRecords,
-		"bare_registered_names":   barePresence,
-		"calls":                   calls,
+		"side":                  "go",
+		"go_version":            runtime.Version(),
+		"config_file":           serversFile,
+		"config_sha256":         crosscheckSha256File(t, serversFile),
+		"server_entry":          entry,
+		"server_entry_sha256":   entryCanonical,
+		"server_name":           serverName,
+		"namespace":             "",
+		"statuses_on_load":      crosscheckStatuses(initialStatuses),
+		"registered_mcp_names":  registeredMCP,
+		"tools":                 toolRecords,
+		"bare_registered_names": barePresence,
+		"calls":                 calls,
+		"config_block_ignored": map[string]any{
+			"status_count": configBlockIgnoredCount,
+			"statuses":     crosscheckStatuses(configBlockIgnoredStatuses),
+		},
 		"registry_enabled_status": crosscheckStatuses(registryEnabledStatuses),
 		"lifecycle": map[string]any{
-			"config_disabled_status_count":    configDisabledCount,
-			"config_reenabled_status_count":   configReenabledCount,
-			"registry_disabled_status_count":  registryDisabledCount,
-			"registry_reenabled_status_count": registryReenabledCount,
-			"renamed_stale_tools_present":     stalePresent,
-			"renamed_new_tools_present":       freshPresent,
+			"config_block_ignored_status_count": configBlockIgnoredCount,
+			"registry_disabled_status_count":    registryDisabledCount,
+			"registry_reenabled_status_count":   registryReenabledCount,
+			"cleared_stale_tools_present":       stalePresent,
+			"restored_new_tools_present":        freshPresent,
 		},
 		"timeout": map[string]any{
-			"configuration_file_seconds": fileTimeout,
-			"env_seconds":                envTimeout,
-			"default_seconds":            240,
+			"default_seconds": defaultTimeoutSeconds,
+			"env_seconds":     envTimeout,
+			"source":          "HIVE_MCP_CALL_RESULT_TIMEOUT env only; configuration.json is not read",
 		},
 	}
 	encoded, err := json.MarshalIndent(payload, "", "  ")

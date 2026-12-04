@@ -21,7 +21,8 @@ import (
 // ToolNames carries the names the SERVER advertises (tools/list). The session
 // catalogue registers them under MCPRegistryToolName(Namespace, Name, tool):
 // the bare name when Namespace is empty (the default, matching the Python
-// registry), the prefixed form when the operator configured mcp.namespace. So
+// registry), the prefixed form only when an internal caller supplies a
+// namespace; configuration.json no longer has an mcp.namespace switch. So
 // consumers that compare against catalogue defs must map them through the same
 // helper first.
 type MCPServerStatus struct {
