@@ -255,7 +255,7 @@ uv run python go_hive/scripts/gen_appearance_master_matrix.py --check
 # 登记册引用的离线校验器（只读，可重放）
 uv run python go_hive/scripts/check_api_proto.py                 # wire-proto：42 消息 / errors=0 / warnings=120（60 端点未映射）
 uv run python go_hive/scripts/api_response_values.py --check     # api-routes：77 端点值级账本（47 已声明 / 0 未声明）
-uv run python go_hive/scripts/sse_frames_canonical.py --check    # sse：帧级 golden（113/148 帧，11 条例外）
+uv run python go_hive/scripts/sse_frames_canonical.py --check    # sse：帧级 golden（113/113 帧，9 条例外）
 uv run python go_hive/scripts/freeze_env_config_contract.py --check  # env-vars / config-json：89/118/83 与 125/134
 uv run python go_hive/scripts/surface_audit.py                   # 路由可达性（--write-report 才落盘）</pre>
 <p class="sub">其余维度的复跑命令写在各证据文件内（双跑/真模型类为 opt-in，不纳入 make ci）：frontend_surface_diff.py --all、cli_surface_contract.py、prompt_catalog_parity.py / prompt_system_parity.py、sse_payload_parity.py、tool_output_golden.py + capture_tool_output.py、mcp_real_crosscheck_run.sh、storage_compat_run.sh、g2_home_fixture.py + g2_rollback_drill.sh、playbook_verbatim_compare.py、memory_soul_real_e2e.py、concept_flows_real_compare.py、e2e_browser_transport.sh、gen_browser_tool_defs.py --check。结论逐条写进登记册的 <code>status_basis</code> / <code>measured_now</code>。</p>

@@ -25,10 +25,6 @@ Go 实现分布：
 "queen_mail": {
   "enabled": true,
   "queens": ["queen_ava", "queen_ivy"],
-  "groups": {
-    "research": ["queen_ava", "queen_ivy"]
-  },
-  "group_limit_mode": "per_send",
   "daily_limit": 100,
   "max_depth": 8
 }
@@ -38,8 +34,6 @@ Go 实现分布：
 | --- | --- | --- |
 | `enabled` | `false` | 是否给 queen 会话注册 `list_queens` / `message_queen`，以及是否接受信件 |
 | `queens` | 全部 queen | 参与互写的 queen id 列表；缺省时目录里的每个 queen 都参与（被移除的 queen 除外） |
-| `groups` | 无 | 群组名 → 成员 queen id 列表；发送时 `to = "group:<name>"` 群发给组内成员 |
-| `group_limit_mode` | `"per_send"` | 群发的 `daily_limit` 计数方式：`per_send`（一次群发计 1 封）或 `per_recipient`（按实际收件人计 N 封） |
 | `daily_limit` | `100` | 一个 queen 每天最多发送的「信」数；回复不计数 |
 | `max_depth` | `8` | 一条信链最多几跳；超过后写信被拒绝，回复被丢弃并记录 |
 | `max_parallel_turns` | `2` | 仅 Claude Code queen 使用：同时运行的 `claude -p` 回合数上限；见 `docs/claude-code-queen-runner.md` |
@@ -59,19 +53,16 @@ Go 在**启动 `hive serve` 时**读取该段并构造 `qmail.Mail`；修改配�
 无参数。返回：
 
 ```json
-{
-  "queens": [{"id": "queen_ivy", "name": "Ivy", "title": "Cartographer"}],
-  "groups": [{"name": "research", "members": ["queen_ivy"]}]
-}
+{"queens": [{"id": "queen_ivy", "name": "Ivy", "title": "Cartographer"}]}
 ```
 
-只列出**除自己以外**、参与 queen mail 的 queen；`groups` 列出当前发送者可见的组（成员同样过滤到除自己以外）；未开启时返回 `{"error": "Queen mail isn't running in this server"}`。
+只列出**除自己以外**、参与 queen mail 的 queen；未开启时返回 `{"error": "Queen mail isn't running in this server"}`。
 
 ### `message_queen`
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `queen_id` | string | 是 | 收信 queen 的 id，来自 `list_queens`；或 `group:<name>` 群发给该组成员（自动跳过自己） |
+| `queen_id` | string | 是 | 收信 queen 的 id，来自 `list_queens` |
 | `message` | string | 是 | 信件正文；空白消息被拒绝 |
 
 成功返回（与上游同形）：
@@ -80,36 +71,13 @@ Go 在**启动 `hive serve` 时**读取该段并构造 `qmail.Mail`；修改配�
 {"sent": "hop_63a87e1f0a1b", "to": "queen_ivy", "depth": 1}
 ```
 
-群发给 `group:<name>` 时返回逐成员结果（`Parity-exempt: queen mail groups (gohive extension)`）：
-
-```json
-{
-  "group": "research",
-  "depth": 1,
-  "delivered": [{"to": "queen_ivy", "sent": "hop_..."}],
-  "failed": [{"to": "queen_zed", "error": "..."}]
-}
-```
-
-失败的成员仍留在队列里由 drain 重试；`delivered`/`failed` 只是即时结果。
-
 拒绝/失败返回：
 
 ```json
 {"error": "There's no queen 'queen_zed' to write to; list_queens names them"}
 ```
 
-群发给 `group:<name>` 时的组相关错误：
-
-```json
-{"error": "There's no group 'unknown_group'; list_queens names them"}
-```
-
-```json
-{"error": "group 'research' has no reachable members"}
-```
-
-已覆盖的错误：自己给自己写、空消息、未知 queen、非参与方、日限用尽、信链超过 `max_depth`、服务未运行；群发另含组不存在、过滤后空组。
+已覆盖的错误：自己给自己写、空消息、未知 queen、非参与方、日限用尽、信链超过 `max_depth`、服务未运行。
 
 工具描述在注册时附上当前可写信的 queen 名单（上游 `_roster`），格式为 `Queens you can write to: Ivy (queen_ivy, Cartographer).`。
 
@@ -185,8 +153,6 @@ B 的线程会话跑一个回合
 | `execution_failed` | 发送 `(Her reply failed: <错误>)` |
 
 回复目标按上游 `_reply` 解析：先看该会话最新一封信来自哪个会话（`reply_to`），否则用 `(收信 queen, 写信 queen)` 线程最近的回信地址，再退回 `meta.json` 的 `reply_to`。写信人会话已停止时按上游行为恢复它；恢复失败会写一条 `dropped="unavailable"` 的审计记录并打日志，不静默丢失。
-
-**回复全组**：收到群发信件的成员用 `message_queen(queen_id="group:<name>", ...)` 回复全组。这仍是一次普通 `message_queen` 发送，会计入该成员的 `daily_limit`（按 `group_limit_mode` 计 1 或 N 封），且只到达组成员（不会到组外）。默认回复（直接写发送者 id）仍只到发送者；发送者不在组内时，成员需直接回复她才回得到发送者。
 
 **信链深度**：一封信或回复比它回应的那封信深一跳。`message_queen` 发送时读取调用方会话当前的 cause；当人、定时器或 worker 报告在会话里说话时，`ChatRuntime.OnTurnStart` 调用 `Mail.ForgetCause` 重新开始信链（上游 `_watch` 的 else 分支）。这样两条 queen 互相回复最多 `max_depth` 次，而不是永远续链。
 

@@ -27,8 +27,8 @@ canonical 响应值，逐条比对后写入 golden；差异只有三类——已
 
 | 覆盖 | 数量 | 说明 |
 | --- | --- | --- |
-| SSE canonical 帧 | reference 113 / target 148 | 同一剧本：创建 → 开场回合 → 普通消息 → ask_user → 回答 → 重连 replay → DELETE |
-| SSE 比较帧（去文档化变换后） | live 34/34、replay 17/17、history 42/42、stop 18/17 | 变换：丢弃 Go-only 每回合信封 36 帧 + 异步 title 位置不参与顺序 |
+| SSE canonical 帧 | reference 113 / target 113 | 同一剧本：创建 → 开场回合 → 普通消息 → ask_user → 回答 → 重连 replay → DELETE；公共投影已隐藏 4 类 Go-only per-turn 帧 |
+| SSE 比较帧（去文档化变换后） | live 34/34、replay 17/17、history 42/42、stop 18/18 | 变换：公共投影 + 异步 title 位置不参与顺序 |
 | REST 端点 | 107/107（全部 PASS；46 条值级已声明差异，0 端点级，0 FAIL） | 66 成功路径 + 41 失败路径；第一批 17 端点 + 第二批 60 条 + 第三批 30 条探针 |
 | REST 值路径 | 8716 条 | 0 未声明差异；46 条已声明差异（0 端点级折叠；`session_live_tools` 逐值对照） |
 | REST 显式跳过 | 11 条 | SSE 流 / 进程内部读数 / colony 运行时缺口 / SPA fallback；见 `index.json.skipped` 与 §6.6 |
@@ -135,11 +135,10 @@ Go 每回合 loop 的配置上限（50），per-turn 帧也带同一个 50。w96
 起 `chatLoopConfig` 改用 `agentloop.QueenLoopConfig()`：开场帧由 `sessionStartMaxIterations` 报
 上游永久 loop 的 bound，per-turn 帧由每回合 loop 的 `MaxIterations` 报 queen profile 的 bound；
 两者默认都是 `999999`，设置 `HIVE_MAX_ITER` 时同取该 cap（与
-`queen_orchestrator.py::_queen_loop` 同口径）。per-turn 帧仍属 §5 的有意每回合信封，随信封整体
-剔除、不参与帧级比较；它们的值现在也是 999999，不再是旧的 50。
+`queen_orchestrator.py::_queen_loop` 同口径）。2026-12-05 公共投影后，这些 per-turn 帧只在内部
+bus/events.jsonl 保留，不再出现在 SSE/replay/history；`contracts/sse-frames` 已按 113/113 刷新。
 REST 值账本 `events[2].data.max_iterations` 由 999999/50 转为两侧 999999；SSE 帧级 golden
-的开场帧同步更新。冻结的 `contracts/sse-frames/target/live.json` 仍是 w96 前的 50（该批次未重刷，
-per-turn 帧在比较时整体剔除），下次 `--refresh` 会同步为 999999。回归：
+的开场帧同步更新。回归：
 `session_start_events_test.go::TestSessionStartMaxIterationsFollowsQueenLoopBound`、
 `loop_config_profiles_test.go::TestQueenLoopProfilesMatchUpstreamBudgets`，
 `TestSessionAddWritesOpeningEvents` 收紧为断言 999999。

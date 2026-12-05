@@ -40,14 +40,6 @@ const (
 	DefaultClaudeTimeoutMinutes = 30
 )
 
-const (
-	// GroupLimitPerSend counts one group send as one letter against
-	// queen_mail.daily_limit.
-	GroupLimitPerSend = "per_send"
-	// GroupLimitPerRecipient counts one group send as one letter per member.
-	GroupLimitPerRecipient = "per_recipient"
-)
-
 // ClaudeQueen is one queen run by Claude Code, as queen_mail.claude_code
 // configures her.
 //
@@ -109,11 +101,6 @@ type Config struct {
 	MaxDepth         int
 	MaxParallelTurns int
 	ClaudeCode       map[string]ClaudeQueen
-	// Groups maps a group name to its member queen ids. A letter addressed to
-	// "group:<name>" fans out to each member.
-	Groups map[string][]string
-	// GroupLimitMode is GroupLimitPerSend (default) or GroupLimitPerRecipient.
-	GroupLimitMode string
 	// claudeCodeOrder is the queen_mail.claude_code key order read from the
 	// JSON source. Go maps lose insertion order, while upstream's
 	// config.claude_code is an ordered dict: correspondents() and the
@@ -130,8 +117,6 @@ func DefaultConfig() Config {
 		MaxDepth:         DefaultMaxDepth,
 		MaxParallelTurns: DefaultMaxParallelTurns,
 		ClaudeCode:       map[string]ClaudeQueen{},
-		Groups:           map[string][]string{},
-		GroupLimitMode:   GroupLimitPerSend,
 	}
 }
 
@@ -163,14 +148,6 @@ func ConfigFromHive(hive map[string]any) Config {
 	config.DailyLimit = positiveInt(section["daily_limit"], config.DailyLimit)
 	config.MaxDepth = positiveInt(section["max_depth"], config.MaxDepth)
 	config.MaxParallelTurns = positiveInt(section["max_parallel_turns"], config.MaxParallelTurns)
-
-	config.GroupLimitMode = GroupLimitPerSend
-	if rawMode, ok := section["group_limit_mode"].(string); ok && rawMode == GroupLimitPerRecipient {
-		config.GroupLimitMode = GroupLimitPerRecipient
-	}
-	if rawGroups, ok := section["groups"].(map[string]any); ok {
-		config.Groups = parseGroups(rawGroups)
-	}
 
 	if rawClaude, ok := section["claude_code"].(map[string]any); ok {
 		for queenID, rawEntry := range rawClaude {
@@ -522,51 +499,4 @@ func textOr(value any, fallback string) string {
 		return fallback
 	}
 	return text
-}
-
-// parseGroups keeps the well-formed group entries: a valid name and a list of
-// non-empty, de-duplicated queen ids. Anything else is dropped, matching the
-// config's tolerant parsing.
-func parseGroups(raw map[string]any) map[string][]string {
-	out := map[string][]string{}
-	for name, value := range raw {
-		name = strings.TrimSpace(name)
-		if !validGroupName(name) {
-			continue
-		}
-		list, ok := value.([]any)
-		if !ok {
-			continue
-		}
-		seen := map[string]bool{}
-		members := make([]string, 0, len(list))
-		for _, item := range list {
-			member, ok := item.(string)
-			if !ok || member == "" || seen[member] {
-				continue
-			}
-			seen[member] = true
-			members = append(members, member)
-		}
-		out[name] = members
-	}
-	return out
-}
-
-// validGroupName keeps a group name to [a-z0-9_-]{1,64}: it becomes part of
-// the "group:<name>" address and is echoed back in errors.
-func validGroupName(name string) bool {
-	if name == "" || len(name) > 64 {
-		return false
-	}
-	for _, r := range name {
-		switch {
-		case r >= 'a' && r <= 'z':
-		case r >= '0' && r <= '9':
-		case r == '-' || r == '_':
-		default:
-			return false
-		}
-	}
-	return true
 }

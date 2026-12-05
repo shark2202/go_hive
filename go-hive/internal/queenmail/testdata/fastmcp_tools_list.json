@@ -2,7 +2,7 @@
   "tools": [
     {
       "name": "list_queens",
-      "description": "The other queens you can write to with message_queen: each one's id, name and title. Groups are listed separately; address one as group:<name>.",
+      "description": "The other queens you can write to with message_queen: each one's id, name and title.",
       "inputSchema": {
         "properties": {},
         "title": "list_queensArguments",

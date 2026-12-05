@@ -10,23 +10,28 @@ Every non-GET route receives exactly one classification:
 
 * ``probed`` — the matrix measured it on both servers; ``probes`` lists the
   result names.
-* ``not_probed`` — one precise reason code, never a hand-wave.  The reason
-  codes are:
+* ``not_probed`` — one precise reason code, never a hand-wave.  Every reason
+  code folds into one of two structured block classes, so the coverage metric
+  cannot blur "needs the outside world" into "we chose not to touch it":
 
-  ``network``        needs an external service (provider key check, Telegram,
-                     Slack, CRM/global-DB backend, Aden resync).
-  ``llm``            spends a model turn or needs model output.
-  ``runtime``        depends on live worker/queen runtime state that a fresh
-                     home cannot create deterministically.
-  ``setup``          needs a fixture this matrix does not create (a loaded
-                     colony, a pending soul proposal, an authorized
-                     Claude-Code queen conversation, a pending skill install).
-  ``host_side_effect`` opens a Finder/browser window or otherwise mutates the
-                     host desktop outside ``HIVE_HOME``.
-  ``destructive``    deletes/cleans state beyond the disposable home or
-                     purges user data instead of a reversible soft delete.
-  ``process_spawn``  starts a subprocess (MCP health check) rather than
-                     writing bounded state.
+  ``external-blocked``
+      ``network``        needs an external service (Telegram, Slack, CRM,
+                         global-DB backend, Aden resync, provider key check).
+      ``llm``            spends a model turn or needs model output.
+
+  ``not-safe``
+      ``runtime``        depends on live worker/queen runtime state that a
+                         fresh home cannot create deterministically.
+      ``setup``          needs a fixture this matrix does not create (an
+                         authorized Claude-Code conversation, a live queen
+                         turn waiting on a credential form).
+      ``host_side_effect`` opens a Finder/browser window or otherwise mutates
+                         the host desktop outside ``HIVE_HOME``.
+      ``destructive``    deletes/cleans state beyond the disposable home or
+                         purges user data instead of a reversible soft delete.
+      ``process_spawn``  starts a subprocess that is not bounded to the
+                         disposable home (the MCP health probe with a local
+                         ``/bin/true`` server is probed instead).
 
 A route can be probed by the matrix and still fail its comparison; that is a
 registered gap, not a PASS.  Classification is about coverage, parity is about
@@ -69,6 +74,7 @@ PROBED_ROUTES: frozenset[str] = frozenset(
         "POST /api/colonies/{}/worker_profiles",
         "DELETE /api/colonies/{}/worker_profiles/{}",
         "PUT /api/colony/{}/notifications",
+        "POST /api/colony/{}/notifications/test",
         "PATCH /api/colony/{}/tools",
         "PUT /api/config/external-skills",
         "PUT /api/config/features",
@@ -82,13 +88,16 @@ PROBED_ROUTES: frozenset[str] = frozenset(
         "PUT /api/config/rate-limits",
         "PUT /api/config/sentinel",
         "POST /api/credentials",
+        "POST /api/credentials/check-agent",
         "POST /api/credentials/local",
         "DELETE /api/credentials/local/{}/{}",
+        "POST /api/credentials/validate-key",
         "DELETE /api/credentials/{}",
         "POST /api/mcp/servers",
         "DELETE /api/mcp/servers/{}",
         "POST /api/mcp/servers/{}/disable",
         "POST /api/mcp/servers/{}/enable",
+        "POST /api/mcp/servers/{}/health",
         "POST /api/mcp/servers/{}/mode",
         "DELETE /api/memories/file",
         "POST /api/memories/file",
@@ -97,6 +106,7 @@ PROBED_ROUTES: frozenset[str] = frozenset(
         "PUT /api/models/endpoints/{}",
         "DELETE /api/models/endpoints/{}",
         "DELETE /api/models/slots/{}",
+        "PUT /api/models/slots/{}",
         "POST /api/prompts",
         "PATCH /api/prompts/{}",
         "DELETE /api/prompts/{}",
@@ -109,23 +119,34 @@ PROBED_ROUTES: frozenset[str] = frozenset(
         "PATCH /api/queen/{}/profile",
         "POST /api/queen/{}/remove",
         "POST /api/queen/{}/restore",
+        "POST /api/queen/{}/session",
+        "POST /api/queen/{}/session/new",
+        "POST /api/queen/{}/session/select",
         "POST /api/queen/{}/skills",
         "PATCH /api/queen/{}/skills/{}",
         "PUT /api/queen/{}/skills/{}/body",
         "POST /api/queen/{}/skills/{}/rename",
         "DELETE /api/queen/{}/skills/{}",
         "POST /api/queen/{}/skills/reload",
+        "POST /api/queen/{}/soul/proposals/{}/decide",
+        "POST /api/queen/{}/soul/rollback",
+        "PUT /api/queen/{}/soul",
         "PATCH /api/queen/{}/tools",
         "DELETE /api/queen/{}/tools",
         "POST /api/sessions",
         "DELETE /api/sessions/history/{}",
         "DELETE /api/sessions/{}",
+        "POST /api/sessions/{}/cancel-queen",
+        "DELETE /api/sessions/{}/colony",
+        "POST /api/sessions/{}/colony",
+        "POST /api/sessions/{}/colony/resolve_missed",
         "POST /api/sessions/{}/dismiss-colony-pivot",
         "POST /api/sessions/{}/fork",
         "POST /api/sessions/{}/mark-colony-spawned",
         "POST /api/sessions/{}/presence",
         "POST /api/sessions/{}/record-message",
         "POST /api/sessions/{}/report-bundle",
+        "POST /api/sessions/{}/skill-installs/{}",
         "POST /api/sessions/{}/tasks/clear-completed",
         "POST /api/sessions/{}/tasks/unarchive",
         "PATCH /api/sessions/{}/title",
@@ -134,6 +155,8 @@ PROBED_ROUTES: frozenset[str] = frozenset(
         "POST /api/sessions/{}/triggers/{}/activate",
         "POST /api/sessions/{}/triggers/{}/deactivate",
         "POST /api/sessions/{}/upload-attachment",
+        "POST /api/sessions/{}/workers/stop-all",
+        "POST /api/sessions/{}/workers/{}/stop",
         "POST /api/skills/upload",
     }
 )
@@ -149,21 +172,9 @@ NOT_PROBED_REASONS: dict[str, tuple[str, str]] = {
         "host_side_effect",
         "Runs the platform file manager (`open` on macOS) on a host path; opening a Finder window is a desktop side effect, not bounded API state.",
     ),
-    "POST /api/colony/{}/notifications/test": (
-        "network",
-        "Sends a live Telegram/Slack test notification through the sentinel channel; requires real bot credentials and an external service.",
-    ),
-    "POST /api/credentials/check-agent": (
-        "setup",
-        "Loads an agent's credential nodes and health-checks them (`verify=true` by default); needs a real agent path with credentials and performs provider HTTP calls.",
-    ),
     "POST /api/credentials/resync": (
         "network",
         "Re-syncs OAuth credentials from the Aden backend; needs ADEN_API_KEY and network access.",
-    ),
-    "POST /api/credentials/validate-key": (
-        "network",
-        "Validates a provider key against the provider's HTTP endpoint; explicitly a network health check.",
     ),
     "POST /api/crm/changed": (
         "network",
@@ -225,10 +236,6 @@ NOT_PROBED_REASONS: dict[str, tuple[str, str]] = {
         "destructive",
         "Runs the janitor over HIVE_HOME, retiring stale sessions/artifacts; it is a cleanup action whose timing-dependent deletions would race the matrix's own fixtures.",
     ),
-    "POST /api/mcp/servers/{}/health": (
-        "process_spawn",
-        "Health-checks an MCP server by spawning its subprocess and speaking MCP to it; not a bounded config write.",
-    ),
     "POST /api/messages/classify": (
         "llm",
         "Classifies a message with the configured model; spends an LLM turn and needs model output.",
@@ -237,45 +244,17 @@ NOT_PROBED_REASONS: dict[str, tuple[str, str]] = {
         "llm",
         "Classifies a colony message with the configured model; spends an LLM turn and needs model output.",
     ),
-    "PUT /api/models/slots/{}": (
-        "network",
-        "Catalog slots validate the provider key over HTTP; endpoint slots list the endpoint's models over HTTP. Both need a reachable provider.",
-    ),
     "POST /api/queen-mail/letters": (
         "setup",
         "Requires an authorized Claude-Code queen conversation reference (`from` + mail token) and delivers inter-queen mail; a fresh home has no such conversation.",
     ),
-    "POST /api/queen/{}/session": (
-        "runtime",
-        "Gets or creates a persistent queen session, booting the queen runtime and its MCP servers; session creation is already covered by POST /api/sessions.",
-    ),
-    "POST /api/queen/{}/session/new": (
-        "runtime",
-        "Creates and boots a new queen session (queen runtime + MCP tools); a fresh home would spend a model turn.",
-    ),
-    "POST /api/queen/{}/session/select": (
-        "runtime",
-        "Selects a persisted queen session and boots it; depends on queen-session state the matrix does not create.",
-    ),
-    "PUT /api/queen/{}/soul": (
-        "setup",
-        "A fresh queen has no soul configuration (`enabled:false`); there is no API route that creates one, and writing sections without the config is not a valid write path.",
-    ),
-    "POST /api/queen/{}/soul/proposals/{}/decide": (
-        "setup",
-        "Requires a pending soul proposal produced by reflection; a fresh queen has neither a soul config nor a proposal.",
-    ),
     "POST /api/queen/{}/soul/proposals/{}/probe": (
-        "setup",
-        "Requires a pending soul proposal plus probe questions; neither exists on a fresh queen.",
+        "llm",
+        "Requires a pending soul proposal and probe questions; answering them spends model turns.",
     ),
     "POST /api/queen/{}/soul/reflect": (
         "llm",
         "Runs soul reflection with the queen's model in a background task; spends an LLM turn and writes a proposal.",
-    ),
-    "POST /api/queen/{}/soul/rollback": (
-        "setup",
-        "Requires a soul config with a recorded version; a fresh queen reports `no soul`.",
     ),
     "POST /api/sentinel/slack/validate": (
         "network",
@@ -289,25 +268,9 @@ NOT_PROBED_REASONS: dict[str, tuple[str, str]] = {
         "network",
         "Calls the Telegram API to validate a bot token.",
     ),
-    "POST /api/sessions/{}/cancel-queen": (
-        "runtime",
-        "Cancels the queen's in-flight turn and cascades to live workers; its `workers` object mirrors runtime worker state (empty vs detailed) and is not stable contract data.",
-    ),
     "POST /api/sessions/{}/chat": (
         "llm",
         "Sends a chat turn to the queen and waits for model output; the read harness already covers the streaming surface without spending a turn here.",
-    ),
-    "DELETE /api/sessions/{}/colony": (
-        "setup",
-        "Requires a colony loaded into the session; a fresh queen DM session returns `No colony loaded` and there is no destructive unload to compare without that fixture.",
-    ),
-    "POST /api/sessions/{}/colony": (
-        "setup",
-        "Loads a colony into the session and boots its worker runtime; needs a colony fixture and is a runtime lifecycle action.",
-    ),
-    "POST /api/sessions/{}/colony/resolve_missed": (
-        "setup",
-        "Requires a loaded colony with missed triggers; a fresh session returns 409 `Colony not loaded`.",
     ),
     "POST /api/sessions/{}/compact-and-fork": (
         "llm",
@@ -325,22 +288,26 @@ NOT_PROBED_REASONS: dict[str, tuple[str, str]] = {
         "host_side_effect",
         "Opens the session folder in the platform file manager; a host desktop action outside HIVE_HOME.",
     ),
-    "POST /api/sessions/{}/skill-installs/{}": (
-        "setup",
-        "Decides a pending skill-install request by id; a fresh home has no pending request.",
-    ),
     "POST /api/sessions/{}/triggers/{}/run": (
         "llm",
         "Fires a trigger immediately, which starts a queen turn and spends model tokens.",
     ),
-    "POST /api/sessions/{}/workers/stop-all": (
-        "runtime",
-        "Stops every live worker in the session; there are no live workers in a fresh home, and the response mirrors runtime state.",
-    ),
-    "POST /api/sessions/{}/workers/{}/stop": (
-        "runtime",
-        "Stops one live worker by id; the id only exists after a worker was spawned by a queen turn.",
-    ),
+}
+
+
+# Every not-probed reason folds into one of two structured block classes.
+# ``external-blocked`` routes need a service/credential/model outside the two
+# disposable homes; ``not-safe`` routes would mutate the host desktop,
+# destructive state, or a live runtime this matrix cannot bound.  The precise
+# reason code stays in ``reason_code`` for the report.
+BLOCK_CLASS_BY_REASON: dict[str, str] = {
+    "network": "external-blocked",
+    "llm": "external-blocked",
+    "runtime": "not-safe",
+    "setup": "not-safe",
+    "host_side_effect": "not-safe",
+    "destructive": "not-safe",
+    "process_spawn": "not-safe",
 }
 
 
@@ -418,13 +385,22 @@ def build_route_coverage(results: Iterable[Any], path: Path | None = None) -> li
                 {
                     "coverage": "probed",
                     "reason_code": "probed",
+                    "block_class": "probed",
                     "reason": "Measured against both servers by this matrix; see probes.",
                     "probes": sorted(set(probed.get(key, []))),
                 }
             )
         else:
             code, reason = NOT_PROBED_REASONS[key]
-            row.update({"coverage": "not_probed", "reason_code": code, "reason": reason, "probes": []})
+            row.update(
+                {
+                    "coverage": "not_probed",
+                    "reason_code": code,
+                    "block_class": BLOCK_CLASS_BY_REASON[code],
+                    "reason": reason,
+                    "probes": [],
+                }
+            )
         rows.append(row)
     rows.sort(key=lambda row: (row["shape"], row["method"]))
     return rows
@@ -432,6 +408,7 @@ def build_route_coverage(results: Iterable[Any], path: Path | None = None) -> li
 
 def summarize_coverage(rows: list[dict[str, Any]]) -> dict[str, Any]:
     codes = Counter(row["reason_code"] for row in rows if row["coverage"] != "probed")
+    blocks = Counter(row["block_class"] for row in rows if row["coverage"] != "probed")
     probed = [row for row in rows if row["coverage"] == "probed"]
     return {
         "contract_non_get": len(rows),
@@ -439,6 +416,7 @@ def summarize_coverage(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "not_probed": len(rows) - len(probed),
         "probed_methods": dict(Counter(row["method"] for row in probed)),
         "not_probed_reason_counts": dict(sorted(codes.items())),
+        "not_probed_block_class_counts": dict(sorted(blocks.items())),
         "probed_routes": [row["key"] for row in probed],
         "not_probed_routes": [row["key"] for row in rows if row["coverage"] != "probed"],
     }

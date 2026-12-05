@@ -416,5 +416,5 @@
   "schema": "hive-sse-frames/1",
   "side": "reference",
   "stream": "replay",
-  "version": "hive 1.0.14"
+  "version": "hive 1.0.15"
 }

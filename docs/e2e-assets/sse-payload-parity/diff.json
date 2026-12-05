@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-21T19:57:37+08:00",
+  "generated_at": "2026-12-05T12:33:11+08:00",
   "reference": {
-    "version": "hive 1.0.14",
+    "version": "hive 1.0.15",
     "session_id": "<session_id>"
   },
   "target": {
-    "version": "hive 1.0.26-go.1",
+    "version": "hive 1.0.27-go.1",
     "session_id": "<session_id>"
   },
   "per_type": {
@@ -772,7 +772,8 @@
           ],
           "target": [
             "0",
-            "1"
+            "2",
+            "4"
           ]
         }
       }
@@ -1054,18 +1055,18 @@
       "history_value_diff": {
         "breakdown.conversation_chars": {
           "reference": [
-            "27966",
-            "28026",
-            "28096",
-            "28238",
-            "28265"
+            "27982",
+            "28042",
+            "28112",
+            "28254",
+            "28281"
           ],
           "target": [
             "0",
-            "28152",
-            "28222",
-            "28364",
-            "28391"
+            "28594",
+            "28664",
+            "28806",
+            "28833"
           ]
         },
         "breakdown.system_chars": {
@@ -1081,23 +1082,23 @@
             "45171"
           ],
           "target": [
-            "53992"
+            "53945"
           ]
         },
         "estimated_tokens": {
           "reference": [
-            "31573",
-            "31593",
-            "31617",
-            "31664",
-            "31673"
+            "31579",
+            "31599",
+            "31622",
+            "31669",
+            "31678"
           ],
           "target": [
-            "25228",
-            "34612",
-            "34635",
-            "34682",
-            "34691"
+            "25212",
+            "34743",
+            "34767",
+            "34814",
+            "34823"
           ]
         },
         "message_count": {
@@ -1128,290 +1129,17 @@
         "usage_ratio": {
           "reference": [
             "0.1754",
-            "0.1755",
+            "0.1756",
             "0.1757",
             "0.1759",
             "0.176"
           ],
           "target": [
-            "0.1402",
-            "0.1923",
-            "0.1924",
-            "0.1927"
-          ]
-        }
-      }
-    },
-    "execution_completed": {
-      "live": {
-        "reference_count": 0,
-        "target_count": 3,
-        "reference_present": false,
-        "target_present": true,
-        "missing_in_target": [],
-        "extra_in_target": [
-          "output"
-        ],
-        "type_mismatch": [],
-        "type_details": {},
-        "reference_keys": [],
-        "target_keys": [
-          "output"
-        ],
-        "reference_shapes": {},
-        "target_shapes": {
-          "output": [
-            "object"
-          ],
-          "output.status": [
-            "str"
-          ]
-        }
-      },
-      "replay": {
-        "reference_count": 0,
-        "target_count": 3,
-        "reference_present": false,
-        "target_present": true,
-        "missing_in_target": [],
-        "extra_in_target": [
-          "output"
-        ],
-        "type_mismatch": [],
-        "type_details": {},
-        "reference_keys": [],
-        "target_keys": [
-          "output"
-        ],
-        "reference_shapes": {},
-        "target_shapes": {
-          "output": [
-            "object"
-          ],
-          "output.status": [
-            "str"
-          ]
-        }
-      },
-      "history": {
-        "reference_count": 0,
-        "target_count": 3,
-        "reference_present": false,
-        "target_present": true,
-        "missing_in_target": [],
-        "extra_in_target": [
-          "output"
-        ],
-        "type_mismatch": [],
-        "type_details": {},
-        "reference_keys": [],
-        "target_keys": [
-          "output"
-        ],
-        "reference_shapes": {},
-        "target_shapes": {
-          "output": [
-            "object"
-          ],
-          "output.status": [
-            "str"
-          ]
-        }
-      },
-      "envelope": {
-        "event": {
-          "reference": [],
-          "target": [
-            "null"
-          ],
-          "equal": false
-        },
-        "stream_id": {
-          "reference": [],
-          "target": [
-            "\"queen\""
-          ],
-          "equal": false
-        },
-        "node_id": {
-          "reference": [],
-          "target": [
-            "null"
-          ],
-          "equal": false
-        },
-        "execution_id": {
-          "reference": [],
-          "target": [
-            "\"<execution_id>\""
-          ],
-          "equal": false
-        },
-        "colony_id": {
-          "reference": [],
-          "target": [
-            "null"
-          ],
-          "equal": false
-        },
-        "correlation_id": {
-          "reference": [],
-          "target": [
-            "null"
-          ],
-          "equal": false
-        },
-        "run_id": {
-          "reference": [],
-          "target": [
-            "\"<absent>\""
-          ],
-          "equal": false
-        }
-      },
-      "history_value_diff": {
-        "output.status": {
-          "reference": [],
-          "target": [
-            "\"completed\""
-          ]
-        }
-      }
-    },
-    "execution_started": {
-      "live": {
-        "reference_count": 0,
-        "target_count": 3,
-        "reference_present": false,
-        "target_present": true,
-        "missing_in_target": [],
-        "extra_in_target": [
-          "input"
-        ],
-        "type_mismatch": [],
-        "type_details": {},
-        "reference_keys": [],
-        "target_keys": [
-          "input"
-        ],
-        "reference_shapes": {},
-        "target_shapes": {
-          "input": [
-            "object"
-          ],
-          "input.message": [
-            "str"
-          ]
-        }
-      },
-      "replay": {
-        "reference_count": 0,
-        "target_count": 3,
-        "reference_present": false,
-        "target_present": true,
-        "missing_in_target": [],
-        "extra_in_target": [
-          "input"
-        ],
-        "type_mismatch": [],
-        "type_details": {},
-        "reference_keys": [],
-        "target_keys": [
-          "input"
-        ],
-        "reference_shapes": {},
-        "target_shapes": {
-          "input": [
-            "object"
-          ],
-          "input.message": [
-            "str"
-          ]
-        }
-      },
-      "history": {
-        "reference_count": 0,
-        "target_count": 3,
-        "reference_present": false,
-        "target_present": true,
-        "missing_in_target": [],
-        "extra_in_target": [
-          "input"
-        ],
-        "type_mismatch": [],
-        "type_details": {},
-        "reference_keys": [],
-        "target_keys": [
-          "input"
-        ],
-        "reference_shapes": {},
-        "target_shapes": {
-          "input": [
-            "object"
-          ],
-          "input.message": [
-            "str"
-          ]
-        }
-      },
-      "envelope": {
-        "event": {
-          "reference": [],
-          "target": [
-            "null"
-          ],
-          "equal": false
-        },
-        "stream_id": {
-          "reference": [],
-          "target": [
-            "\"queen\""
-          ],
-          "equal": false
-        },
-        "node_id": {
-          "reference": [],
-          "target": [
-            "null"
-          ],
-          "equal": false
-        },
-        "execution_id": {
-          "reference": [],
-          "target": [
-            "\"<execution_id>\""
-          ],
-          "equal": false
-        },
-        "colony_id": {
-          "reference": [],
-          "target": [
-            "null"
-          ],
-          "equal": false
-        },
-        "correlation_id": {
-          "reference": [],
-          "target": [
-            "null"
-          ],
-          "equal": false
-        },
-        "run_id": {
-          "reference": [],
-          "target": [
-            "\"<absent>\""
-          ],
-          "equal": false
-        }
-      },
-      "history_value_diff": {
-        "input.message": {
-          "reference": [],
-          "target": [
-            "\"ASK_ME payload parity question\"",
-            "\"blue\"",
-            "\"payload parity probe\""
+            "0.1401",
+            "0.193",
+            "0.1931",
+            "0.1934",
+            "0.1935"
           ]
         }
       }
@@ -1952,7 +1680,9 @@
           ],
           "target": [
             "0",
-            "1"
+            "2",
+            "3",
+            "4"
           ]
         },
         "model": {
@@ -2137,111 +1867,6 @@
       },
       "history_value_diff": {}
     },
-    "node_loop_completed": {
-      "live": {
-        "reference_count": 0,
-        "target_count": 3,
-        "reference_present": false,
-        "target_present": true,
-        "missing_in_target": [],
-        "extra_in_target": [
-          "iterations"
-        ],
-        "type_mismatch": [],
-        "type_details": {},
-        "reference_keys": [],
-        "target_keys": [
-          "iterations"
-        ],
-        "reference_shapes": {},
-        "target_shapes": {
-          "iterations": [
-            "int"
-          ]
-        }
-      },
-      "history": {
-        "reference_count": 0,
-        "target_count": 3,
-        "reference_present": false,
-        "target_present": true,
-        "missing_in_target": [],
-        "extra_in_target": [
-          "iterations"
-        ],
-        "type_mismatch": [],
-        "type_details": {},
-        "reference_keys": [],
-        "target_keys": [
-          "iterations"
-        ],
-        "reference_shapes": {},
-        "target_shapes": {
-          "iterations": [
-            "int"
-          ]
-        }
-      },
-      "envelope": {
-        "event": {
-          "reference": [],
-          "target": [
-            "null"
-          ],
-          "equal": false
-        },
-        "stream_id": {
-          "reference": [],
-          "target": [
-            "\"queen\""
-          ],
-          "equal": false
-        },
-        "node_id": {
-          "reference": [],
-          "target": [
-            "\"queen\""
-          ],
-          "equal": false
-        },
-        "execution_id": {
-          "reference": [],
-          "target": [
-            "\"<execution_id>\""
-          ],
-          "equal": false
-        },
-        "colony_id": {
-          "reference": [],
-          "target": [
-            "null"
-          ],
-          "equal": false
-        },
-        "correlation_id": {
-          "reference": [],
-          "target": [
-            "null"
-          ],
-          "equal": false
-        },
-        "run_id": {
-          "reference": [],
-          "target": [
-            "\"<absent>\""
-          ],
-          "equal": false
-        }
-      },
-      "history_value_diff": {
-        "iterations": {
-          "reference": [],
-          "target": [
-            "1"
-          ]
-        }
-      }
-    },
     "node_loop_iteration": {
       "live": {
         "reference_count": 3,
@@ -2386,37 +2011,17 @@
           ],
           "target": [
             "0",
-            "1"
+            "2",
+            "3",
+            "4"
           ]
         }
       }
     },
     "node_loop_started": {
-      "live": {
-        "reference_count": 0,
-        "target_count": 3,
-        "reference_present": false,
-        "target_present": true,
-        "missing_in_target": [],
-        "extra_in_target": [
-          "max_iterations"
-        ],
-        "type_mismatch": [],
-        "type_details": {},
-        "reference_keys": [],
-        "target_keys": [
-          "max_iterations"
-        ],
-        "reference_shapes": {},
-        "target_shapes": {
-          "max_iterations": [
-            "int"
-          ]
-        }
-      },
       "history": {
         "reference_count": 1,
-        "target_count": 4,
+        "target_count": 1,
         "reference_present": true,
         "target_present": true,
         "missing_in_target": [],
@@ -2505,17 +2110,7 @@
           "equal": true
         }
       },
-      "history_value_diff": {
-        "max_iterations": {
-          "reference": [
-            "999999"
-          ],
-          "target": [
-            "50",
-            "999999"
-          ]
-        }
-      }
+      "history_value_diff": {}
     },
     "queen_identity_selected": {
       "history": {
@@ -3780,7 +3375,7 @@
     "live": {
       "capture": "live",
       "reference_count": 35,
-      "target_count": 47,
+      "target_count": 35,
       "reference_types": [
         "session_snapshot",
         "client_output_delta",
@@ -3824,23 +3419,17 @@
         "llm_turn_complete",
         "client_input_requested",
         "client_input_received",
-        "execution_started",
         "loop_state_changed",
-        "node_loop_started",
         "client_input_committed",
         "node_loop_iteration",
         "context_usage_updated",
         "client_output_delta",
         "llm_turn_complete",
-        "node_loop_completed",
+        "session_title_updated",
         "client_input_requested",
         "loop_state_changed",
-        "session_title_updated",
-        "execution_completed",
         "client_input_received",
-        "execution_started",
         "loop_state_changed",
-        "node_loop_started",
         "client_input_committed",
         "node_loop_iteration",
         "context_usage_updated",
@@ -3849,119 +3438,25 @@
         "context_usage_updated",
         "context_usage_updated",
         "llm_turn_complete",
-        "node_loop_completed",
         "client_input_requested",
         "loop_state_changed",
-        "execution_completed",
         "client_input_received",
-        "execution_started",
         "loop_state_changed",
-        "node_loop_started",
         "client_input_committed",
         "node_loop_iteration",
         "context_usage_updated",
         "client_output_delta",
         "llm_turn_complete",
-        "node_loop_completed",
         "client_input_requested",
-        "loop_state_changed",
-        "execution_completed"
+        "loop_state_changed"
       ],
-      "equal": false,
-      "ops": [
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "execution_started"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "node_loop_started"
-          ]
-        },
-        {
-          "op": "replace",
-          "reference": [
-            "session_title_updated"
-          ],
-          "target": [
-            "node_loop_completed"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "session_title_updated",
-            "execution_completed"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "execution_started"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "node_loop_started"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "node_loop_completed"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "execution_completed"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "execution_started"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "node_loop_started"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "node_loop_completed"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "execution_completed"
-          ]
-        }
-      ]
+      "equal": true,
+      "ops": []
     },
     "replay": {
       "capture": "replay",
       "reference_count": 17,
-      "target_count": 23,
+      "target_count": 17,
       "reference_types": [
         "session_snapshot",
         "client_output_delta",
@@ -3986,76 +3481,27 @@
         "client_output_delta",
         "llm_turn_complete",
         "client_input_received",
-        "execution_started",
         "client_input_committed",
         "client_output_delta",
         "llm_turn_complete",
-        "execution_completed",
         "client_input_received",
-        "execution_started",
         "client_input_committed",
         "tool_call_started",
         "tool_call_completed",
         "llm_turn_complete",
-        "execution_completed",
         "client_input_received",
-        "execution_started",
         "client_input_committed",
         "client_output_delta",
         "llm_turn_complete",
-        "client_input_requested",
-        "execution_completed"
+        "client_input_requested"
       ],
-      "equal": false,
-      "ops": [
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "execution_started"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "execution_completed"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "execution_started"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "execution_completed"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "execution_started"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "execution_completed"
-          ]
-        }
-      ]
+      "equal": true,
+      "ops": []
     },
     "history": {
       "capture": "history",
       "reference_count": 43,
-      "target_count": 55,
+      "target_count": 43,
       "reference_types": [
         "queen_identity_selected",
         "reminder_injected",
@@ -4112,24 +3558,18 @@
         "client_input_requested",
         "loop_state_changed",
         "client_input_received",
-        "execution_started",
         "loop_state_changed",
-        "node_loop_started",
         "judge_verdict",
         "client_input_committed",
         "node_loop_iteration",
         "context_usage_updated",
         "client_output_delta",
         "llm_turn_complete",
-        "node_loop_completed",
+        "session_title_updated",
         "client_input_requested",
         "loop_state_changed",
-        "session_title_updated",
-        "execution_completed",
         "client_input_received",
-        "execution_started",
         "loop_state_changed",
-        "node_loop_started",
         "judge_verdict",
         "client_input_committed",
         "node_loop_iteration",
@@ -4139,115 +3579,21 @@
         "context_usage_updated",
         "context_usage_updated",
         "llm_turn_complete",
-        "node_loop_completed",
         "client_input_requested",
         "loop_state_changed",
-        "execution_completed",
         "client_input_received",
-        "execution_started",
         "loop_state_changed",
-        "node_loop_started",
         "judge_verdict",
         "client_input_committed",
         "node_loop_iteration",
         "context_usage_updated",
         "client_output_delta",
         "llm_turn_complete",
-        "node_loop_completed",
         "client_input_requested",
-        "loop_state_changed",
-        "execution_completed"
+        "loop_state_changed"
       ],
-      "equal": false,
-      "ops": [
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "execution_started"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "node_loop_started"
-          ]
-        },
-        {
-          "op": "replace",
-          "reference": [
-            "session_title_updated"
-          ],
-          "target": [
-            "node_loop_completed"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "session_title_updated",
-            "execution_completed"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "execution_started"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "node_loop_started"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "node_loop_completed"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "execution_completed"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "execution_started"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "node_loop_started"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "node_loop_completed"
-          ]
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "execution_completed"
-          ]
-        }
-      ]
+      "equal": true,
+      "ops": []
     },
     "live_without_go_envelope": {
       "capture": "live_without_go_envelope",
@@ -4302,9 +3648,9 @@
         "context_usage_updated",
         "client_output_delta",
         "llm_turn_complete",
+        "session_title_updated",
         "client_input_requested",
         "loop_state_changed",
-        "session_title_updated",
         "client_input_received",
         "loop_state_changed",
         "client_input_committed",
@@ -4327,23 +3673,8 @@
         "client_input_requested",
         "loop_state_changed"
       ],
-      "equal": false,
-      "ops": [
-        {
-          "op": "delete",
-          "reference": [
-            "session_title_updated"
-          ],
-          "target": []
-        },
-        {
-          "op": "insert",
-          "reference": [],
-          "target": [
-            "session_title_updated"
-          ]
-        }
-      ]
+      "equal": true,
+      "ops": []
     }
   },
   "replay": {
@@ -4369,27 +3700,21 @@
       "client_output_delta",
       "llm_turn_complete",
       "client_input_received",
-      "execution_started",
       "client_input_committed",
       "client_output_delta",
       "llm_turn_complete",
-      "execution_completed",
       "client_input_received",
-      "execution_started",
       "client_input_committed",
       "tool_call_started",
       "tool_call_completed",
       "llm_turn_complete",
-      "execution_completed",
       "client_input_received",
-      "execution_started",
       "client_input_committed",
       "client_output_delta",
       "llm_turn_complete",
-      "client_input_requested",
-      "execution_completed"
+      "client_input_requested"
     ],
-    "same_replayed_multiset": false,
+    "same_replayed_multiset": true,
     "same_replayed_multiset_without_go_envelope": true,
     "multiset_delta_without_envelope": {},
     "reference_replay_order_matches_history": true,
@@ -4471,13 +3796,9 @@
       "client_input_requested",
       "client_output_delta",
       "context_usage_updated",
-      "execution_completed",
-      "execution_started",
       "llm_turn_complete",
       "loop_state_changed",
-      "node_loop_completed",
       "node_loop_iteration",
-      "node_loop_started",
       "session_snapshot",
       "session_title_updated",
       "tool_call_completed",
@@ -4485,98 +3806,6 @@
     ]
   },
   "live_missing_in_target": [],
-  "live_extra_in_target": [
-    "execution_completed",
-    "execution_started",
-    "node_loop_completed",
-    "node_loop_started"
-  ],
-  "types_with_field_gaps": {
-    "execution_completed": {
-      "live": {
-        "missing_in_target": [],
-        "extra_in_target": [
-          "output"
-        ],
-        "type_mismatch": [],
-        "type_details": {}
-      },
-      "replay": {
-        "missing_in_target": [],
-        "extra_in_target": [
-          "output"
-        ],
-        "type_mismatch": [],
-        "type_details": {}
-      },
-      "history": {
-        "missing_in_target": [],
-        "extra_in_target": [
-          "output"
-        ],
-        "type_mismatch": [],
-        "type_details": {}
-      }
-    },
-    "execution_started": {
-      "live": {
-        "missing_in_target": [],
-        "extra_in_target": [
-          "input"
-        ],
-        "type_mismatch": [],
-        "type_details": {}
-      },
-      "replay": {
-        "missing_in_target": [],
-        "extra_in_target": [
-          "input"
-        ],
-        "type_mismatch": [],
-        "type_details": {}
-      },
-      "history": {
-        "missing_in_target": [],
-        "extra_in_target": [
-          "input"
-        ],
-        "type_mismatch": [],
-        "type_details": {}
-      }
-    },
-    "node_loop_completed": {
-      "live": {
-        "missing_in_target": [],
-        "extra_in_target": [
-          "iterations"
-        ],
-        "type_mismatch": [],
-        "type_details": {}
-      },
-      "history": {
-        "missing_in_target": [],
-        "extra_in_target": [
-          "iterations"
-        ],
-        "type_mismatch": [],
-        "type_details": {}
-      }
-    },
-    "node_loop_started": {
-      "live": {
-        "missing_in_target": [],
-        "extra_in_target": [
-          "max_iterations"
-        ],
-        "type_mismatch": [],
-        "type_details": {}
-      },
-      "history": {
-        "missing_in_target": [],
-        "extra_in_target": [],
-        "type_mismatch": [],
-        "type_details": {}
-      }
-    }
-  }
+  "live_extra_in_target": [],
+  "types_with_field_gaps": {}
 }

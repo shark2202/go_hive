@@ -361,6 +361,12 @@ type ChatRuntime struct {
 	turnActive   atomic.Bool
 	firstEvent   atomic.Bool
 	awaiting     atomic.Bool
+	// lastExecutionID is the turn id the stop tail carries. stop_session in
+	// upstream cancels the permanent queen loop, whose final _set_activity
+	// publishes loop_state_changed(executing) before the event log closes; the
+	// bounded Go turn has already completed, so the close path replays that
+	// frame with the last execution id.
+	lastExecutionID atomic.Value
 	// userStopped is the explicit Stop flag. The cancel-queen route sets it
 	// before cancelling the turn, the idle-nudge gate reads it through
 	// reminderSignals, and the next real client input clears it.
@@ -719,6 +725,24 @@ func (r *ChatRuntime) wireChatSession(deps ChatRuntimeDeps, restoredPark bool) {
 	}
 }
 
+func (r *ChatRuntime) emitStopTail() {
+	if r == nil || r.bus == nil {
+		return
+	}
+	var executionID *string
+	if raw, ok := r.lastExecutionID.Load().(string); ok && raw != "" {
+		executionID = &raw
+	}
+	// Upstream's stop_session cancels the permanent queen loop; the final
+	// _set_activity publishes loop_state_changed(executing) before the event
+	// log closes. The bounded Go loop has already parked, so the session stop
+	// path replays that shutdown tail with the last turn id.
+	//
+	// Parity: framework/server/session_manager.py::SessionManager.stop_session
+	// (queen_task.cancel → AgentLoop._set_activity)
+	r.bus.EmitLoopStateChanged(chatStreamID, chatNodeID, "executing", executionID, nil, nil, nil)
+}
+
 // Close stops the worker, cancels the in-flight turn, drains any background
 // memory reflection (with a final pass so the last turns are persisted), and
 // releases the store. Everything stopping the session starts — the final short
@@ -943,6 +967,7 @@ func (r *ChatRuntime) runTurn(request chatTurnRequest) {
 		r.deps.OnTurnStart()
 	}
 	executionID := newChatExecutionID()
+	r.lastExecutionID.Store(executionID)
 	emitter := r.newTurnEmitter(executionID)
 	if emitter != nil {
 		emitter.executionStarted(message)
@@ -1213,6 +1238,7 @@ func (r *ChatRuntime) runOpeningTurn(ctx context.Context) {
 	if executionID == "" {
 		executionID = newChatExecutionID()
 	}
+	r.lastExecutionID.Store(executionID)
 	emitter := r.newTurnEmitter(executionID)
 	if emitter != nil {
 		emitter.opening = true

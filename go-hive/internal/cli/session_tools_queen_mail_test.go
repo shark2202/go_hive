@@ -166,11 +166,6 @@ func TestQueenMailToolsListTheQueensAndSendALetter(t *testing.T) {
 	if only["id"] != queenMailIvy || only["name"] != "Ivy" || only["title"] != "Cartographer" {
 		t.Fatalf("queen = %#v", only)
 	}
-	// The mirror of the HTTP route: groups is always an array, empty when none
-	// are configured.
-	if groups, ok := listed["groups"].([]any); !ok || len(groups) != 0 {
-		t.Fatalf("groups = %#v", listed["groups"])
-	}
 
 	sent := callQueenMailTool(t, catalogue, MessageQueenToolName, map[string]any{
 		"queen_id": queenMailIvy,
@@ -293,44 +288,6 @@ func TestQueenMailToolsRespectMaxDepth(t *testing.T) {
 	}
 }
 
-// Parity-exempt: queen mail groups (gohive extension)
-func TestQueenMailToolsListGroupsAndSendToThem(t *testing.T) {
-	home := queenMailTestHome(t, queenMailConfig(t, `{"enabled": true, "queens": ["queen_ava", "queen_ivy"], "groups": {"research": ["queen_ava", "queen_ivy", "queen_zed"]}}`))
-	catalogue, _ := queenMailCatalogue(t, home, queenMailAva, "session_ava")
-
-	listed := callQueenMailTool(t, catalogue, ListQueensToolName, map[string]any{})
-	groups, _ := listed["groups"].([]any)
-	if len(groups) != 1 {
-		t.Fatalf("groups = %#v", listed["groups"])
-	}
-	group, _ := groups[0].(map[string]any)
-	if group["name"] != "research" {
-		t.Fatalf("group = %#v", group)
-	}
-	// The caller and the non-participant are filtered out of the member list.
-	members, _ := group["members"].([]any)
-	if len(members) != 1 || members[0] != queenMailIvy {
-		t.Fatalf("members = %#v", group["members"])
-	}
-
-	// A group send fans out to every other member and returns the group shape.
-	sent := callQueenMailTool(t, catalogue, MessageQueenToolName, map[string]any{
-		"queen_id": "group:research",
-		"message":  "Team update",
-	})
-	if sent["group"] != "research" {
-		t.Fatalf("sent = %#v", sent)
-	}
-	delivered, _ := sent["delivered"].([]any)
-	if len(delivered) != 1 {
-		t.Fatalf("delivered = %#v", sent["delivered"])
-	}
-	first, _ := delivered[0].(map[string]any)
-	if first["to"] != queenMailIvy {
-		t.Fatalf("delivered = %#v", first)
-	}
-}
-
 // Parity: core/framework/server/tests/test_claude_code_queens.py::test_message_queen_names_who_she_can_write_to
 func TestQueenMailToolDescriptionNamesTheCorrespondents(t *testing.T) {
 	home := queenMailTestHome(t, queenMailConfig(t, `{"enabled": true, "queens": ["queen_ava", "queen_ivy"]}`))
@@ -342,9 +299,6 @@ func TestQueenMailToolDescriptionNamesTheCorrespondents(t *testing.T) {
 		}
 		if !strings.Contains(def.Description, "Queens you can write to: Ivy (queen_ivy, Cartographer).") {
 			t.Fatalf("description = %q", def.Description)
-		}
-		if !strings.Contains(def.Description, "group:<name>") {
-			t.Fatalf("description does not mention group addressing: %q", def.Description)
 		}
 		return
 	}

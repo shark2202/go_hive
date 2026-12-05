@@ -173,6 +173,52 @@ func TestGlobalEventsStreamKeepalive(t *testing.T) {
 	cancel()
 }
 
+// Parity: core/framework/server/routes_events.py::handle_global_events uses
+// asyncio.wait_for(queue.get(), timeout=KEEPALIVE_INTERVAL), so a delivered
+// event starts a fresh idle interval. A ticker would instead keep the
+// connection-open phase and emit a heartbeat early.
+func TestGlobalEventsStreamKeepaliveResetsAfterEvent(t *testing.T) {
+	bus := eventbus.NewEventBus(eventbus.WithMaxHistory(200))
+	mux := http.NewServeMux()
+	RegisterEventRoutes(mux, EventRouteDeps{
+		GlobalBus: func() *eventbus.EventBus { return bus },
+		Keepalive: time.Second,
+	})
+	server := httptest.NewServer(mux)
+	defer server.Close()
+
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	request, _ := http.NewRequestWithContext(ctx, http.MethodGet, server.URL+"/api/events/global", nil)
+	response, err := http.DefaultClient.Do(request)
+	if err != nil {
+		t.Fatalf("GET global: %v", err)
+	}
+	defer response.Body.Close()
+	waitForSubscriber(t, bus)
+
+	// Deliver an event halfway through the first idle interval. If the timer
+	// is reset, the next heartbeat is due at 1.5s; if it is still a ticker,
+	// the first heartbeat fires at 1.0s. Read with a 0.75s deadline after the
+	// event (1.25s from connect) to distinguish the two without a long sleep.
+	time.Sleep(500 * time.Millisecond)
+	bus.Publish(eventbus.NewAgentEvent(eventbus.EventCredentialProviderConnected, "global"))
+	reader := bufio.NewReader(response.Body)
+	readEventFrame(t, reader)
+
+	readDone := make(chan string, 1)
+	go func() {
+		line, _ := reader.ReadString('\n')
+		readDone <- line
+	}()
+	select {
+	case line := <-readDone:
+		t.Fatalf("keepalive %q arrived before the reset interval elapsed", strings.TrimRight(line, "\r\n"))
+	case <-time.After(750 * time.Millisecond):
+	}
+	cancel()
+}
+
 // Parity-exempt: no upstream test covers /api/crm/changed; this pins the
 // entity allowlist, de-duplication, sorting and schema flag.
 func TestCRMChangedPublishesFilteredEntities(t *testing.T) {

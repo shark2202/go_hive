@@ -229,3 +229,8 @@
 - slot-20261205-04.md — 2026-12-05 04:38  · 1.0.27-go.1 · HEAD 689463217 · compat=compat_failed
 - governance-20261205-0613.md — 2026-12-05 06:13  · 6h 治理汇报
 - slot-20261205-06.md — 2026-12-05 06:40  · 1.0.27-go.1 · HEAD e6c43b2dd · compat=compat_failed
+- slot-20261205-08.md — 2026-12-05 08:03  · 1.0.27-go.1 · HEAD 178b0f174 · compat=compat_failed
+- slot-20261205-10.md — 2026-12-05 10:03  · 1.0.27-go.1 · HEAD a72ba9346 · compat=compat_failed
+- slot-20261205-12.md — 2026-12-05 12:04  · 1.0.27-go.1 · HEAD a42fe0956 · compat=compat_failed
+- governance-20261205-1205.md — 2026-12-05 12:05  · 6h 治理汇报
+- slot-20261205-14.md — 2026-12-05 14:03  · 1.0.27-go.1 · HEAD 1e281a848 · compat=compat_failed

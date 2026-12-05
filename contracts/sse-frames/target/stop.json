@@ -1,5 +1,5 @@
 {
-  "frame_count": 23,
+  "frame_count": 18,
   "frames": [
     {
       "data": {
@@ -107,27 +107,6 @@
     },
     {
       "data": {
-        "input": {
-          "message": "payload parity probe"
-        }
-      },
-      "envelope": {
-        "colony_id": null,
-        "correlation_id": null,
-        "execution_id": "<execution_id>",
-        "node_id": null,
-        "run_id": "<run_id>",
-        "seq": "<seq>",
-        "stream_id": "queen",
-        "timestamp": "<timestamp>"
-      },
-      "event": null,
-      "index": 4,
-      "stream": "stop",
-      "type": "execution_started"
-    },
-    {
-      "data": {
         "seq": "<seq>"
       },
       "envelope": {
@@ -141,7 +120,7 @@
         "timestamp": "<timestamp>"
       },
       "event": null,
-      "index": 5,
+      "index": 4,
       "stream": "stop",
       "type": "client_input_committed"
     },
@@ -149,7 +128,7 @@
       "data": {
         "content": "PAYLOAD_PARITY_OK",
         "inner_turn": 0,
-        "iteration": 1,
+        "iteration": 2,
         "snapshot": "PAYLOAD_PARITY_OK"
       },
       "envelope": {
@@ -163,7 +142,7 @@
         "timestamp": "<timestamp>"
       },
       "event": null,
-      "index": 6,
+      "index": 5,
       "stream": "stop",
       "type": "client_output_delta"
     },
@@ -174,7 +153,7 @@
         "cost_usd": 0.0,
         "history_anchor_idx": -1,
         "input_tokens": 0,
-        "iteration": 1,
+        "iteration": 2,
         "message_count": 3,
         "model": "sse-parity-probe-model",
         "output_tokens": 0,
@@ -193,30 +172,9 @@
         "timestamp": "<timestamp>"
       },
       "event": null,
-      "index": 7,
+      "index": 6,
       "stream": "stop",
       "type": "llm_turn_complete"
-    },
-    {
-      "data": {
-        "output": {
-          "status": "completed"
-        }
-      },
-      "envelope": {
-        "colony_id": null,
-        "correlation_id": null,
-        "execution_id": "<execution_id>",
-        "node_id": null,
-        "run_id": "<run_id>",
-        "seq": "<seq>",
-        "stream_id": "queen",
-        "timestamp": "<timestamp>"
-      },
-      "event": null,
-      "index": 8,
-      "stream": "stop",
-      "type": "execution_completed"
     },
     {
       "data": {
@@ -234,30 +192,9 @@
         "timestamp": "<timestamp>"
       },
       "event": null,
-      "index": 9,
+      "index": 7,
       "stream": "stop",
       "type": "client_input_received"
-    },
-    {
-      "data": {
-        "input": {
-          "message": "ASK_ME payload parity question"
-        }
-      },
-      "envelope": {
-        "colony_id": null,
-        "correlation_id": null,
-        "execution_id": "<execution_id>",
-        "node_id": null,
-        "run_id": "<run_id>",
-        "seq": "<seq>",
-        "stream_id": "queen",
-        "timestamp": "<timestamp>"
-      },
-      "event": null,
-      "index": 10,
-      "stream": "stop",
-      "type": "execution_started"
     },
     {
       "data": {
@@ -274,7 +211,7 @@
         "timestamp": "<timestamp>"
       },
       "event": null,
-      "index": 11,
+      "index": 8,
       "stream": "stop",
       "type": "client_input_committed"
     },
@@ -307,7 +244,7 @@
         "timestamp": "<timestamp>"
       },
       "event": null,
-      "index": 12,
+      "index": 9,
       "stream": "stop",
       "type": "tool_call_started"
     },
@@ -330,7 +267,7 @@
         "timestamp": "<timestamp>"
       },
       "event": null,
-      "index": 13,
+      "index": 10,
       "stream": "stop",
       "type": "tool_call_completed"
     },
@@ -341,7 +278,7 @@
         "cost_usd": 0.0,
         "history_anchor_idx": -1,
         "input_tokens": 0,
-        "iteration": 1,
+        "iteration": 3,
         "message_count": 5,
         "model": "sse-parity-probe-model",
         "output_tokens": 0,
@@ -360,30 +297,9 @@
         "timestamp": "<timestamp>"
       },
       "event": null,
-      "index": 14,
+      "index": 11,
       "stream": "stop",
       "type": "llm_turn_complete"
-    },
-    {
-      "data": {
-        "output": {
-          "status": "completed"
-        }
-      },
-      "envelope": {
-        "colony_id": null,
-        "correlation_id": null,
-        "execution_id": "<execution_id>",
-        "node_id": null,
-        "run_id": "<run_id>",
-        "seq": "<seq>",
-        "stream_id": "queen",
-        "timestamp": "<timestamp>"
-      },
-      "event": null,
-      "index": 15,
-      "stream": "stop",
-      "type": "execution_completed"
     },
     {
       "data": {
@@ -401,30 +317,9 @@
         "timestamp": "<timestamp>"
       },
       "event": null,
-      "index": 16,
+      "index": 12,
       "stream": "stop",
       "type": "client_input_received"
-    },
-    {
-      "data": {
-        "input": {
-          "message": "blue"
-        }
-      },
-      "envelope": {
-        "colony_id": null,
-        "correlation_id": null,
-        "execution_id": "<execution_id>",
-        "node_id": null,
-        "run_id": "<run_id>",
-        "seq": "<seq>",
-        "stream_id": "queen",
-        "timestamp": "<timestamp>"
-      },
-      "event": null,
-      "index": 17,
-      "stream": "stop",
-      "type": "execution_started"
     },
     {
       "data": {
@@ -441,7 +336,7 @@
         "timestamp": "<timestamp>"
       },
       "event": null,
-      "index": 18,
+      "index": 13,
       "stream": "stop",
       "type": "client_input_committed"
     },
@@ -449,7 +344,7 @@
       "data": {
         "content": "PAYLOAD_PARITY_OK",
         "inner_turn": 0,
-        "iteration": 1,
+        "iteration": 4,
         "snapshot": "PAYLOAD_PARITY_OK"
       },
       "envelope": {
@@ -463,7 +358,7 @@
         "timestamp": "<timestamp>"
       },
       "event": null,
-      "index": 19,
+      "index": 14,
       "stream": "stop",
       "type": "client_output_delta"
     },
@@ -474,7 +369,7 @@
         "cost_usd": 0.0,
         "history_anchor_idx": -1,
         "input_tokens": 0,
-        "iteration": 1,
+        "iteration": 4,
         "message_count": 8,
         "model": "sse-parity-probe-model",
         "output_tokens": 0,
@@ -493,7 +388,7 @@
         "timestamp": "<timestamp>"
       },
       "event": null,
-      "index": 20,
+      "index": 15,
       "stream": "stop",
       "type": "llm_turn_complete"
     },
@@ -512,35 +407,36 @@
         "timestamp": "<timestamp>"
       },
       "event": null,
-      "index": 21,
+      "index": 16,
       "stream": "stop",
       "type": "client_input_requested"
     },
     {
       "data": {
-        "output": {
-          "status": "completed"
-        }
+        "activity": "executing",
+        "interrupt_cause": null,
+        "park_reason": null,
+        "questions": null
       },
       "envelope": {
         "colony_id": null,
         "correlation_id": null,
         "execution_id": "<execution_id>",
-        "node_id": null,
+        "node_id": "queen",
         "run_id": "<run_id>",
         "seq": "<seq>",
         "stream_id": "queen",
         "timestamp": "<timestamp>"
       },
       "event": null,
-      "index": 22,
+      "index": 17,
       "stream": "stop",
-      "type": "execution_completed"
+      "type": "loop_state_changed"
     }
   ],
   "implementation": "go_hive",
   "schema": "hive-sse-frames/1",
   "side": "target",
   "stream": "stop",
-  "version": "hive 1.0.26-go.1"
+  "version": "hive 1.0.27-go.1"
 }

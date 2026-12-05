@@ -31,7 +31,7 @@ ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{mar
   <p class="lede">本页是 go_hive 对 Hive 字段级逐字一致的交付控制面：三个门槛（G1 字段级、G2 无损替换 RC、G3 商业外发布）、WIP 与合并节奏、质量门禁、时间台账与风险登记。日期是条件日期，取决于外部依赖（Windows 实机、Actions 权限）；未验证项不记为通过。</p>
   <div class="meta">
     <span>更新：<b>2026-12-02 15:15 CST</b></span>
-    <span>验收代码点：<code>42f2b932</code>；页面生成 HEAD <code>e6c43b2dd</code>，本页为 G1/G2 验收版</span>
+    <span>验收代码点：<code>42f2b932</code>；页面生成 HEAD <code>b6b40e63d</code>，本页为 G1/G2 验收版</span>
     <span>G2 recheck：2026-12-02 PASS @ c46f5ebe8（evidence: g2-recheck-20261202）</span>
     <span>CI：<b>wave-155 rc=0 / 7,078 tests</b>（当前）</span>
     <span>QC：<b>pending</b>（最近全量 CI qc=-1）</span>
@@ -61,7 +61,7 @@ ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{mar
 <tr><td>SC-01 启动迁移</td><td>已合并</td><td><span class="pill ok">完成</span></td><td>serve 启动按序迁移 + 非致命 warning；v1/v2 夹具真实双层启动与 Python 清单一致；本机 home 实测新增 marker 无数据丢失</td></tr>
 <tr><td>MCP 双侧双跑</td><td>已合并</td><td><span class="pill ok">完成</span></td><td>schema 两侧原样透传；启停一致；reload/超时差异列为 5 条例外；修复 MCP 工具未进 worker base surface 的缺陷</td></tr>
 <tr><td>工具输出/失败文案 golden</td><td>已合并</td><td><span class="pill ok">完成</span></td><td>38 场景：25 逐字 + 1 形状 + 12 记录例外，0 未归因（<code>docs/tool-output-contract.md</code>，<code>make tool-output-check</code>）</td></tr>
-<tr><td>API/WS 值级 canonical</td><td>已合并</td><td><span class="pill ok">完成</span></td><td>REST 77 端点/8,678 值路径（48 已声明/0 未声明）；SSE live 34/34、replay 17/17、history 42/42；11 条例外全观测</td></tr>
+<tr><td>API/WS 值级 canonical</td><td>已合并</td><td><span class="pill ok">完成</span></td><td>REST 77 端点/8,678 值路径（48 已声明/0 未声明）；SSE live 34/34、replay 17/17、history 42/42；公共 4 类 Go lifecycle 帧已投影；9 条例外全观测</td></tr>
 <tr><td>G1 独立闭包验收</td><td>已合并</td><td><span class="pill ok">完成</span></td><td>8/8 条件 PASS（含登记例外）；修复 env/config、路由、arch、cadence 产物陈旧与 3 处文档计数；报告 <a href="g1-closure-report.md"><code>g1-closure-report.md</code></a></td></tr>
 <tr><td>Windows/Actions/安全</td><td>部分可执行 / 外部依赖</td><td><span class="pill warn">安全项已落地</span></td><td>安全项实测：<code>make vulncheck</code> 当前 FAIL（23 个 stdlib CVE，待 Go ≥1.26.11 重建；离线降级 exit 3=UNVERIFIED）；<code>make install-verify</code> 17 PASS/0 FAIL/1 SKIP（见 <a href="install-verify.md">install-verify.md</a>、<code>e2e-assets/</code>）。Windows 实机与 Actions 实跑仍外部未验证。</td></tr>
 </tbody></table></div>

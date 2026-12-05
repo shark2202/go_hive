@@ -17,8 +17,8 @@
 
 | ID | 功能点 | Python 参考 | Go 实现/证据 | 状态 | 剩余 |
 |---|---|---|---|---|---|
-| F-01 | 会话 REST：create/list/detail/stats/history | `routes_sessions.py` | `internal/server/routes_session_detail.go`、`session_stats.go`；api_parity 176/176、写矩阵 148 probes/148 PASS、stats 非空、flow PASS | A（主路径） | 无未登记会话端点差异 |
-| F-02 | Chat turn / SSE | `agent_loop.py`、`routes_sessions.py` | `internal/server/chat_*`、`eventbus`；reasoning 事件已补；api_parity flow PASS；SSE golden 已有界跑 | P | Go per-turn lifecycle 扩展已登记；stop 尾 1 条 Python-only `loop_state_changed`、keepalive 相位差异已记录 |
+| F-01 | 会话 REST：create/list/detail/stats/history | `routes_sessions.py` | `internal/server/routes_session_detail.go`、`session_stats.go`；api_parity 176/176、写矩阵 175 probes/175 PASS、stats 非空、flow PASS | A（主路径） | 无未登记会话端点差异 |
+| F-02 | Chat turn / SSE | `agent_loop.py`、`routes_sessions.py` | `internal/server/chat_*`、`eventbus`；reasoning 事件已补；api_parity flow PASS；SSE golden 已有界跑 | P | Go per-turn lifecycle 扩展已登记；stop tail 已对齐；keepalive 空闲相位已对齐（事件后重置） |
 | F-03 | Queen profile/overlay/prompt/soul | `agents/queen/**`、`prompts/**` | `internal/queen`、prompt freeze；INV-PROMPT-01/02 aligned | A | 无冻结文本差异 |
 | F-04 | Colony/worker 装配与生命周期 | `host/colony_runtime.py`、`worker*` | `internal/colony`、`internal/server`；phase 25 条 disposition（7/17/1），port_ungated=0、missing=0 | P | 17 条 phase `go_extension` 是可见性差异；worker 工具目录仍不齐 |
 | F-05 | Tasks / tracker | `framework/tasks/**`、`tracker/**` | `internal/tasks`、`internal/tracker`；C12 ported + P2 residual | P | P2 tracker/storage 残余；未做全量 API 双跑 |
@@ -42,7 +42,7 @@
 
 | ID | 业务线 | 端到端场景 | 状态 | 关键证据 | 阻塞/剩余 |
 |---|---|---|---|---|---|
-| B-01 | DM / Queen 对话 | 建会话→发消息→流式回复→历史/统计 | P | api_parity 176/176 + 写矩阵 148 probes/148 PASS + flow PASS；真模型 UI chat/stream/task PASS；stats/SSE 修复；SSE golden 已有界跑 | Go lifecycle 事件登记；stop 尾 1 条 Python-only `loop_state_changed`；keepalive 相位差异已记录 |
+| B-01 | DM / Queen 对话 | 建会话→发消息→流式回复→历史/统计 | P | api_parity 176/176 + 写矩阵 175 probes/175 PASS + flow PASS；真模型 UI chat/stream/task PASS；stats/SSE 修复；SSE golden 已有界跑 | Go lifecycle 事件登记；stop tail 已对齐；keepalive 空闲相位已对齐（事件后重置） |
 | B-02 | Colony 编排 | 建 colony→绑定 queen→worker 分派→汇报 | P | phase disposition 完成；真模型 UI 从 DM 创建 colony、worker 完成并汇报 PASS | 17 个 phase go_extension；worker 工具目录不齐 |
 | B-03 | Worker 执行 | spawn→工具调用→task/report→回收 | P | C12 worker 模块 ported；G2 worker sidecar 双跑；真模型 worker_1 完成（38539 tokens/真实 report）；HTTP `tokens_used` 修复 `b1e6fa5ea`；stop/forced-stop `747c49171`；overseer-stop `cfd2c87dd` | 工具目录/凭据门控差异；failed seed path 无 loop 计数（0 准确）；force-stop 无 result.json by design；历史缺字段保持 null |
 | B-04 | 知识与记忆 | notes 注入→recall→reflection→历史 | P | memory notes/recall 已移植（历史 lane） | 云同步/长尾未验证 |
@@ -60,8 +60,8 @@
 
 | ID | 产品面 | 契约/证据 | 状态 | 残差 |
 |---|---|---|---|---|
-| S-01 | HTTP API | `contracts/api-routes.json`（Python 222/Go 226，缺口 0）；api_parity 176/176（契约 GET 91/91；路由覆盖 222 分类）；写矩阵 148 probes（100 mutating calls，81/131 routes） | P | HTTP invariant partial；5 Go 扩展 + 1 alias 已登记 |
-| S-02 | WS/SSE | `contracts/sse-frames/*`、event taxonomy registry；flow PASS；SSE golden `sse-golden-20261202`（113/148 raw，111/110 core） | P | 4 个 Go lifecycle 扩展已登记；stop 尾 1 条 Python-only `loop_state_changed`；keepalive 相位差异；9 条已声明值异常 |
+| S-01 | HTTP API | `contracts/api-routes.json`（Python 222/Go 226，缺口 0）；api_parity 176/176（契约 GET 91/91；路由覆盖 222 分类）；写矩阵 175 probes（127 mutating calls，99/131 routes） | P | HTTP invariant partial；5 Go 扩展 + 1 alias 已登记 |
+| S-02 | WS/SSE | `contracts/sse-frames/*`、event taxonomy registry；flow PASS；SSE golden `sse-golden-20261202`（113/113 raw，111/111 core；live/replay/history/stop 34/17/42/18 核心帧一致） | P | 公共 4 类 Go lifecycle 帧已投影；stop tail 已对齐；keepalive 空闲相位已对齐；9 条已声明值异常 |
 | S-03 | CLI | `docs/appearance-master-matrix.html`、C11；INV-CLI-01 aligned | A | 无当前未解释差异 |
 | S-04 | Tool definitions | `contracts/tool-definitions.json`（59 reference/103 go-only）；live audit 53 shared / 53 desc / 53 normalized schema / 0 true gaps | P | 7 条 representation-only；`csv_sql` upstream-disabled |
 | S-05 | Skills | `INV-SKILL-01` aligned；skills/scopes 已修 | A | 无当前未解释差异 |

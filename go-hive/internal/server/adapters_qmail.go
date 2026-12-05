@@ -199,14 +199,6 @@ func (a *QueenMailAdapter) Correspondents(queenID string) []map[string]any {
 	return a.mail.Correspondents(queenID)
 }
 
-// Groups lists the groups queenID may send to.
-func (a *QueenMailAdapter) Groups(queenID string) []map[string]any {
-	if a == nil || a.mail == nil {
-		return []map[string]any{}
-	}
-	return a.mail.Groups(queenID)
-}
-
 // SendFromConversation hands a letter from a Claude Code queen's conversation
 // to another queen. Refusals come back as the routes' QueenMailError (400).
 func (a *QueenMailAdapter) SendFromConversation(ref, toQueen, message string) (map[string]any, error) {
@@ -268,7 +260,7 @@ func (a *QueenMailAdapter) Deliver(ctx context.Context, toQueen, writer, fromRef
 	// Subscribe before the letter enters the turn: a fast answer must not miss
 	// the events that carry it back.
 	a.subscribeReplies(session, toQueen, writer)
-	if err := queenMailInject(session, queenmail.LetterTextFor(letter.FromName, letter.From, letter.Group, letter.Text)); err != nil {
+	if err := queenMailInject(session, queenmail.LetterText(letter.FromName, letter.From, letter.Text)); err != nil {
 		return "", queenMailError(toQueen + " can't take letters now: " + err.Error())
 	}
 	return session.ID, nil

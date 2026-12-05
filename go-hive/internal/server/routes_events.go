@@ -112,8 +112,21 @@ func handleGlobalEvents(w http.ResponseWriter, r *http.Request, deps EventRouteD
 	w.WriteHeader(http.StatusOK)
 	flusher.Flush()
 
-	keepalive := time.NewTicker(deps.keepalive())
+	keepalive := time.NewTimer(deps.keepalive())
 	defer keepalive.Stop()
+	resetKeepalive := func() {
+		// Python's asyncio.wait_for(queue.get(), timeout=KEEPALIVE_INTERVAL)
+		// starts a fresh timeout after every delivered event, so an event
+		// postpones the next heartbeat. A plain ticker would keep the phase
+		// anchored to connection open and emit a heartbeat early.
+		if !keepalive.Stop() {
+			select {
+			case <-keepalive.C:
+			default:
+			}
+		}
+		keepalive.Reset(deps.keepalive())
+	}
 	for {
 		select {
 		case <-r.Context().Done():
@@ -124,9 +137,11 @@ func handleGlobalEvents(w http.ResponseWriter, r *http.Request, deps EventRouteD
 			// SSEResponse.send_event(data) is called without event= upstream,
 			// so global frames are data-only and land on EventSource.onmessage.
 			writeSSEData(w, flusher, payload)
+			resetKeepalive()
 		case <-keepalive.C:
 			fmt.Fprint(w, ": keepalive\n\n")
 			flusher.Flush()
+			keepalive.Reset(deps.keepalive())
 		}
 	}
 }

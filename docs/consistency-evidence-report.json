@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T15:10:55.676076+00:00",
-  "git_commit": "b8ed4cc558921d876d0e1a5fda333491f265cd52",
+  "generated_at": "2026-12-05T04:34:29.359490+00:00",
+  "git_commit": "a40a04d5397413e1c406eb3c904f053c49a658a7",
   "matrix": {
     "path": "go_hive/docs/consistency-matrix.json",
-    "sha256": "af5b3c241fdef267c288028e0c47d436955868e3ef89f170e00067ae665c56cc",
-    "generated_at_utc": "2026-12-04T15:10:55.632772+00:00"
+    "sha256": "78f63f91b3bfeb215a51e11537a341611b86f4c6f92551df9c87e47c7ae26f59",
+    "generated_at_utc": "2026-12-05T04:34:29.315181+00:00"
   },
   "status": "ok",
   "totals": {

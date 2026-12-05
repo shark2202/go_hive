@@ -356,8 +356,20 @@ func handleSessionEventsStream(w http.ResponseWriter, r *http.Request, deps Chat
 	// current state must be the final word (upstream does the same).
 	enqueueAuthoritativeTriggerEvents(session, queue)
 
-	heartbeat := time.NewTicker(sessionEventsHeartbeatInterval)
+	heartbeat := time.NewTimer(sessionEventsHeartbeatInterval)
 	defer heartbeat.Stop()
+	resetHeartbeat := func() {
+		// Mirror routes_events.py's asyncio.wait_for(queue.get(), timeout=15):
+		// every delivered event starts a new idle interval before the next
+		// keepalive comment. A ticker would keep the connection-open phase.
+		if !heartbeat.Stop() {
+			select {
+			case <-heartbeat.C:
+			default:
+			}
+		}
+		heartbeat.Reset(sessionEventsHeartbeatInterval)
+	}
 	for {
 		select {
 		case <-r.Context().Done():
@@ -366,11 +378,13 @@ func handleSessionEventsStream(w http.ResponseWriter, r *http.Request, deps Chat
 			return
 		case payload := <-queue:
 			writeSSEData(w, flusher, payload)
+			resetHeartbeat()
 		case <-heartbeat.C:
 			// Python's SSE heartbeat comment is ": keepalive" on every stream;
 			// keep the chat stream byte-compatible too.
 			fmt.Fprint(w, ": keepalive\n\n")
 			flusher.Flush()
+			heartbeat.Reset(sessionEventsHeartbeatInterval)
 		}
 	}
 }

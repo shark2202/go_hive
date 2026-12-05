@@ -128,22 +128,12 @@ func (s *Store) ReadAudit() []Letter {
 }
 
 // DailyCounts counts the letters each queen sent on day (a local date,
-// "2006-01-02"), leaving out dropped lines and replies, as the daily limit
-// does. In per_send mode one group send (every line sharing a Batch) counts
-// once; in per_recipient mode every line counts.
-func (s *Store) DailyCounts(day, groupMode string) map[string]int {
+// "2006-01-02"), leaving out dropped lines and replies, as the daily limit does.
+func (s *Store) DailyCounts(day string) map[string]int {
 	counts := map[string]int{}
-	seenBatch := map[string]bool{}
 	for _, record := range s.ReadAudit() {
 		if record.Kind != KindMessage || record.Dropped != "" || !strings.HasPrefix(record.At, day) {
 			continue
-		}
-		if groupMode != GroupLimitPerRecipient && record.Batch != "" {
-			key := record.From + "\x00" + record.Batch
-			if seenBatch[key] {
-				continue
-			}
-			seenBatch[key] = true
 		}
 		counts[record.From]++
 	}
