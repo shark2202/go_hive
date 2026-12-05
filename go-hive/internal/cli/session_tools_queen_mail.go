@@ -60,7 +60,7 @@ func (c *sessionToolCatalogue) enableQueenMail(mail *queenmail.Mail, sessionID, 
 	defs := []llm.ToolDef{
 		{
 			Name:        ListQueensToolName,
-			Description: "The other queens you can write to with message_queen: each one's id, name and title.",
+			Description: "The other queens you can write to with message_queen (each one's id, name and title) and the groups you can send to.",
 			Parameters:  map[string]any{"type": "object", "properties": map[string]any{}},
 		},
 		{
@@ -69,7 +69,7 @@ func (c *sessionToolCatalogue) enableQueenMail(mail *queenmail.Mail, sessionID, 
 			Parameters: map[string]any{
 				"type": "object",
 				"properties": map[string]any{
-					"queen_id": map[string]any{"type": "string", "description": "Her id, from list_queens."},
+					"queen_id": map[string]any{"type": "string", "description": "Her id, from list_queens; or group:<name> to write to every member of a group."},
 					"message": map[string]any{
 						"type":        "string",
 						"description": "What to tell her. She can't see your conversation, so say what she needs to know.",
@@ -100,7 +100,15 @@ func (b *queenMailToolBinding) execute(name string, input map[string]any) (strin
 		if b == nil || b.mail == nil {
 			return queenMailJSON(map[string]any{"error": "Queen mail isn't running in this server"}), true
 		}
-		return queenMailJSON(map[string]any{"queens": b.mail.Correspondents(b.queenID)}), true
+		queens := b.mail.Correspondents(b.queenID)
+		if queens == nil {
+			queens = []map[string]any{}
+		}
+		groups := b.mail.Groups(b.queenID)
+		if groups == nil {
+			groups = []map[string]any{}
+		}
+		return queenMailJSON(map[string]any{"queens": queens, "groups": groups}), true
 	case MessageQueenToolName:
 		if b == nil || b.mail == nil {
 			return queenMailJSON(map[string]any{"error": "Queen mail isn't running in this server"}), true
@@ -123,9 +131,10 @@ func (b *queenMailToolBinding) execute(name string, input map[string]any) (strin
 func messageQueenDescription(mail *queenmail.Mail, queenID string) string {
 	description := "Write to another queen. It returns at once; her answer arrives later as a message from her, " +
 		"\"[Name(queen_id)]: ...\", and each time you write she goes on with the same conversation with you. " +
+		"Address queen_id as group:<name> to write to every member of a group. " +
 		"When another queen writes to you, just answer: your reply goes back to her without this tool. " +
-		"Returns {sent, to, depth}, or {error} (no such queen, today's limit reached, or the chain of letters " +
-		"that led here is too long)."
+		"Returns {sent, to, depth} (or {group, depth, delivered, failed} for a group), or {error} (no such queen, " +
+		"today's limit reached, or the chain of letters that led here is too long)."
 	if mail == nil || queenID == "" {
 		return description
 	}

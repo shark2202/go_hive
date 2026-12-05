@@ -14,6 +14,7 @@ package claudecode
 // process tree.
 
 import (
+	"context"
 	"log"
 	"os/exec"
 	"strings"
@@ -42,9 +43,6 @@ type Runner struct {
 	warned  map[string]bool
 	procs   map[*exec.Cmd]bool
 	procsMu sync.Mutex
-	// limit holds one slot per turn that may run at once
-	// (queen_mail.max_parallel_turns).
-	limit chan struct{}
 
 	// turnTimeout is one turn's clock; a field so tests can shorten it.
 	turnTimeout func(queenmail.ClaudeQueen) time.Duration
@@ -59,23 +57,21 @@ var _ queenmail.ClaudeRunner = (*Runner)(nil)
 // NewRunner builds the runner for a queen-mail service and the store holding
 // the configured queens' conversations and inboxes.
 func NewRunner(mail *queenmail.Mail, store *Store) *Runner {
-	workers := queenmail.DefaultMaxParallelTurns
-	if mail != nil && mail.Config().MaxParallelTurns > 0 {
-		workers = mail.Config().MaxParallelTurns
-	}
 	return &Runner{
 		mail:    mail,
 		store:   store,
 		running: map[string]bool{},
 		warned:  map[string]bool{},
 		procs:   map[*exec.Cmd]bool{},
-		limit:   make(chan struct{}, workers),
 		turnTimeout: func(queen queenmail.ClaudeQueen) time.Duration {
 			return time.Duration(queen.TimeoutMinutes) * time.Minute
 		},
 		logf: log.Printf,
 	}
 }
+
+// Kind is the runner kind this adapter serves.
+func (r *Runner) Kind() string { return queenmail.KindClaudeCode }
 
 // Notify checks whether queenID has letters waiting and starts a turn for each
 // conversation that has none running. It returns at once.
@@ -97,8 +93,8 @@ func (r *Runner) NotifyAll() {
 	if r == nil || r.mail == nil {
 		return
 	}
-	for queenID := range r.mail.Config().ClaudeCode {
-		r.Notify(queenID)
+	for _, queen := range r.mail.Config().ClaudeQueens() {
+		r.Notify(queen.ID)
 	}
 }
 
@@ -157,7 +153,13 @@ func (r *Runner) runBatch(conversation *Conversation, batch []queenmail.Letter) 
 	cause := batchCause(batch)
 	r.store.SetCause(conversation.Ref, cause)
 	prompt := batchPrompt(batch)
-	r.acquire()
+	if err := r.acquire(); err != nil {
+		// The global limiter is closed (shutdown) or the context ended. The
+		// batch has already been taken, matching the existing stopped path:
+		// do not run it and do not deliver it twice.
+		r.logf("claude code queen: turn for %s not started: %v", conversation.Ref, err)
+		return
+	}
 	if r.stopped() {
 		r.release()
 		return
@@ -173,15 +175,16 @@ func (r *Runner) runBatch(conversation *Conversation, batch []queenmail.Letter) 
 	}
 }
 
-func (r *Runner) acquire() {
-	if r.limit != nil {
-		r.limit <- struct{}{}
+func (r *Runner) acquire() error {
+	if r.mail == nil {
+		return nil
 	}
+	return r.mail.AcquireTurn(context.Background())
 }
 
 func (r *Runner) release() {
-	if r.limit != nil {
-		<-r.limit
+	if r.mail != nil {
+		r.mail.ReleaseTurn()
 	}
 }
 
@@ -276,7 +279,7 @@ func batchPrompt(batch []queenmail.Letter) string {
 			parts = append(parts, queenmail.ReplyText(letter.FromName, letter.From, letter.Text))
 			continue
 		}
-		parts = append(parts, queenmail.LetterText(letter.FromName, letter.From, letter.Text))
+		parts = append(parts, queenmail.LetterTextFor(letter.FromName, letter.From, letter.Group, letter.Text))
 	}
 	return strings.Join(parts, "\n\n")
 }

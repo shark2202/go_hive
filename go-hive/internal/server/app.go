@@ -486,6 +486,10 @@ func registerLiveRouteTables(mux *http.ServeMux, deps AppDeps) {
 	// queen-mail service the routes above use (her runner included, for the
 	// "running" mark).
 	RegisterClaudeCodeQueenRoutes(mux, NewClaudeCodeQueenRouteDeps(queenMail.Mail(), queenMail.ClaudeStore(), queenMail.ClaudeRunner()))
+	RegisterAgentQueenRoutes(mux, NewAgentQueenRouteDeps(
+		queenMail.Mail(), queenMail.ClaudeStore(), queenMail.ClaudeRunner(),
+		queenMail.ACPStore(), queenMail.ACPRunner(),
+	))
 }
 
 // rejectDotSegmentsAPI answers JSON 400 for any /api/ path carrying a ".."

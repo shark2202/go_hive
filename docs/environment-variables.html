@@ -29,7 +29,8 @@ ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{mar
 </style></head><body><div class="wrap">
 <header><div class="eyebrow">Hive · Env Surface</div><h1>环境变量依赖 <span>Python ⇄ go_hive</span></h1>
 <p class="lede">环境变量是独立于 <code>configuration.json</code> 的一层外观面。本页登记两侧生产代码实际引用的 <code>HIVE_*</code> 变量、凭据类 env、测试专用变量，以及"设了不生效 / 只有一侧认"的差异。口径：字符串字面量扫描（排除 tests / testdata / <code>_test.go</code>）。</p>
-<div class="meta"><span>生成：<b>2026-11-21 10:18 CST</b></span><span>Python：<b>89</b></span><span>Go：<b>118</b></span><span>共有：<b>83</b></span><span>Python 独有：<b>6</b>（平台差异）</span><span>Go 独有：<b>35</b></span><span>凭据 spec：<b>114 / 115</b></span></div>
+<div class="meta"><span>快照：<b>2026-11-21 10:18 CST</b></span><span>Python：<b>89</b></span><span>Go：<b>118</b></span><span>共有：<b>83</b></span><span>Python 独有：<b>6</b>（平台差异）</span><span>Go 独有：<b>35</b></span><span>凭据 spec：<b>114 / 115</b></span></div>
+<div class="callout"><b>当前口径：</b>本页是 2026-11-21 的审计快照，下方逐名表保留原样；之后新增的变量与计数以 <code>contracts/env-vars.json</code>、<code>docs/env-config-contract-diff.md</code> 为准（当前审计：Python 90 / Go 126 / 共有 83 / Python 独有 7 / Go 独有 43）。Queen Mail 的 <code>HIVE_QUEEN_MAIL_URL</code> / <code>HIVE_QUEEN_MAIL_TOKEN</code> / <code>HIVE_QUEEN_MAIL_FROM</code> 是按会话注入给 MCP 子进程的变量，不需要手动设置；ACP runner 额外 env 用 <code>queen_mail.runners.*.env</code>，且只继承白名单变量。</div>
 <div class="toc"><a href="#summary">结论</a><a href="#method">口径</a><a href="#common">共有</a><a href="#pyonly">Python 独有</a><a href="#goonly">Go 独有</a><a href="#cred">凭据 env</a><a href="#nonhive">非 HIVE_</a><a href="#test">测试变量</a><a href="#impact">影响</a><a href="#repro">复现</a><a href="#refs">相关页</a></div></header>
 
 <section id="summary"><h2><span class="num">00</span>结论</h2>

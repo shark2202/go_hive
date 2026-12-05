@@ -1219,7 +1219,7 @@
         "dev_reads": [],
         "test_reads": 8,
         "writes": [],
-        "mentions": 10,
+        "mentions": 11,
         "comments": 10
       },
       "notes": "strip+empty -> disabled on both sides."
@@ -1268,7 +1268,7 @@
         "dev_reads": [],
         "test_reads": 2,
         "writes": [],
-        "mentions": 7,
+        "mentions": 8,
         "comments": 3
       }
     },
@@ -1675,9 +1675,9 @@
           }
         ],
         "dev_reads": [],
-        "test_reads": 20,
+        "test_reads": 21,
         "writes": [],
-        "mentions": 47,
+        "mentions": 49,
         "comments": 9
       }
     },
@@ -2637,7 +2637,7 @@
           }
         ],
         "dev_reads": [],
-        "test_reads": 84,
+        "test_reads": 83,
         "writes": [
           {
             "file": "go_hive/go-hive/internal/colony/skills_surface_test.go",
@@ -2650,8 +2650,8 @@
             "scope": "test"
           }
         ],
-        "mentions": 414,
-        "comments": 173
+        "mentions": 416,
+        "comments": 174
       },
       "notes": "fallback ~/.hive on both; Go converts to an absolute path."
     },
@@ -4351,7 +4351,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/queenmail/mcp_stdio.go",
-            "line": 266,
+            "line": 270,
             "symbol": "callQueenMailTool",
             "parse": "helper",
             "helper": "getenv",
@@ -4361,7 +4361,7 @@
         "dev_reads": [],
         "test_reads": 1,
         "writes": [],
-        "mentions": 5,
+        "mentions": 7,
         "comments": 1
       }
     },
@@ -4391,7 +4391,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/queenmail/mcp_stdio.go",
-            "line": 265,
+            "line": 269,
             "symbol": "callQueenMailTool",
             "parse": "helper",
             "helper": "getenv",
@@ -4399,9 +4399,9 @@
           }
         ],
         "dev_reads": [],
-        "test_reads": 1,
+        "test_reads": 2,
         "writes": [],
-        "mentions": 5,
+        "mentions": 8,
         "comments": 1
       }
     },
@@ -4431,7 +4431,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/queenmail/mcp_stdio.go",
-            "line": 264,
+            "line": 268,
             "symbol": "callQueenMailTool",
             "parse": "helper",
             "helper": "getenv",
@@ -4441,7 +4441,7 @@
         "dev_reads": [],
         "test_reads": 1,
         "writes": [],
-        "mentions": 7,
+        "mentions": 9,
         "comments": 3
       }
     },
@@ -4512,7 +4512,7 @@
         "prod_reads": [
           {
             "file": "go_hive/go-hive/internal/server/app.go",
-            "line": 635,
+            "line": 639,
             "symbol": "requestExecutorMax",
             "parse": "string",
             "snippet": "if value := os.Getenv(\"HIVE_REQUEST_EXECUTOR_MAX\"); value != \"\" {",

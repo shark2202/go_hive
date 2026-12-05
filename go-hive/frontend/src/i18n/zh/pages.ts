@@ -23,8 +23,8 @@ export const pagesZh: Record<string, string> = {
   "Scroll for more ({n} remaining)": "滚动加载更多（还剩 {n} 条）",
   "Who do you want to talk to?": "想找谁聊？",
   "Your message is sent to the queen you pick.": "消息会发送给你选中的蜂后。",
-  "No active queens — enable one in the Org Chart's leader catalog.":
-    "没有可用的蜂后 — 请到组织架构的领袖目录中启用一位。",
+  "No active queens — re-enable one from her profile.":
+    "没有可用的蜂后 — 请在她的档案中重新启用。",
 
   // ── 404 ─────────────────────────────────────────────────────────────────
   "Page not found": "页面不存在",
@@ -65,6 +65,20 @@ export const pagesZh: Record<string, string> = {
   "Undo": "撤销",
   "Reset": "重置",
   "Leader Catalog": "领袖目录",
+  "Manage Queens": "管理 Queen",
+  "Active queens": "在岗 Queen",
+  "New Queen": "新建 Queen",
+  "Disable": "停用",
+  "Enable": "启用",
+  "Disabled queens": "已停用的 Queen",
+  "No active queens.": "没有在岗 Queen。",
+  "Disable her? Her chats and memory stay.": "停用她？她的聊天和记忆会保留。",
+  "Confirm": "确认",
+  "Couldn't disable the queen": "无法停用该 Queen",
+  "Couldn't enable the queen": "无法启用该 Queen",
+  "Couldn't update the queen": "无法更新该 Queen",
+  "Disabled: hidden from your sidebar, colonies and pickers.":
+    "已停用：从侧边栏、Colony 和选择器中隐藏。",
   "{date} at {time}": "{date} {time}",
   "just now": "刚刚",
   "{n}m ago": "{n} 分钟前",

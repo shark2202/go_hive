@@ -168,20 +168,14 @@ export const DEFAULT_ACTIVE_QUEEN_IDS: string[] = [
 ];
 
 /**
- * Catalog queens hidden by default for a brand-new user. The exact complement
- * of {@link DEFAULT_ACTIVE_QUEEN_IDS} within the catalog. Written as an
- * explicit decommissioned seed the first time such a user toggles any queen,
- * so the implicit default survives later per-queen edits.
+ * Catalog queens hidden by default for a brand-new user.
+ *
+ * Empty on purpose: every shipped queen is on duty from the start. The list is
+ * kept as the explicit "default-hidden" seam for a future opt-out, but nothing
+ * is seeded into local preferences today. A user may still decommission a
+ * queen manually after she has been shown.
  */
-export const DEFAULT_HIDDEN_QUEEN_IDS: string[] = [
-  "queen_market_research",
-  "queen_technology",
-  "queen_product_strategy",
-  "queen_finance_fundraising",
-  "queen_legal",
-  "queen_talent",
-  "queen_operations",
-];
+export const DEFAULT_HIDDEN_QUEEN_IDS: string[] = [];
 
 /**
  * Canonical queen ordering used on every surface (sidebar, org chart,

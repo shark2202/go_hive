@@ -254,10 +254,10 @@ export default function ProfileHero({
 
           {retired ? (
             <div className="qp-retired qp-reveal" style={{ "--i": 4 } as CSSProperties}>
-              <span>{t("Decommissioned: hidden from your sidebar, colonies and pickers.")}</span>
+              <span>{t("Disabled: hidden from your sidebar, colonies and pickers.")}</span>
               <button className="qp-btn" data-size="sm" onClick={() => onRetire(false)} disabled={retiring}>
                 {retiring ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <UserPlus className="w-3.5 h-3.5" />}
-                {t("Hire back")}
+                {t("Enable")}
               </button>
             </div>
           ) : (
@@ -273,7 +273,7 @@ export default function ProfileHero({
                 </button>
                 <button className="qp-btn" data-tone="danger" onClick={() => onRetire(true)} disabled={retiring}>
                   {retiring ? <Loader2 className="w-4 h-4 animate-spin" /> : <UserMinus className="w-4 h-4" />}
-                  {t("Decommission")}
+                  {t("Disable")}
                 </button>
               </div>
             )

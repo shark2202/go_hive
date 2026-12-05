@@ -607,7 +607,7 @@ export default function Home() {
               ))}
               {deployQueens.length === 0 && (
                 <div className="text-[11px] text-muted-foreground">
-                  {t("No active queens — enable one in the Org Chart's leader catalog.")}
+                  {t("No active queens — re-enable one from her profile.")}
                 </div>
               )}
             </div>

@@ -9,6 +9,7 @@ export const coreZh: Record<string, string> = {
   // Sidebar — navigation
   "New Chat": "新建对话",
   "Org Chart": "组织架构",
+  "Queens": "蜂后列表",
   "Configuration": "配置",
   "Models": "模型",
   "Credentials": "凭据",

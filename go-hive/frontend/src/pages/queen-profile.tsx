@@ -5,7 +5,6 @@ import { ApiError } from "@/api/client";
 import { queensApi, type QueenOverview, type QueenPersona, type QueenSoul } from "@/api/queens";
 import { useColony } from "@/context/ColonyContext";
 import { useCreateColony } from "@/context/CreateColonyContext";
-import { useQueenDecommission } from "@/lib/me";
 import { RollingNumber } from "@/components/fx/RollingNumber";
 import QueenModelSection from "@/components/QueenModelSection";
 import QueenSoulSection from "@/components/QueenSoulSection";
@@ -227,7 +226,8 @@ function QueenProfile({ queenId }: { queenId: string }) {
   const back = () => (location.key === "default" ? navigate("/org-chart") : navigate(-1));
   const { queenProfiles, colonies, refresh } = useColony();
   const { openCreateColony } = useCreateColony();
-  const { isDecommissioned, setDecommissioned, saving: retiring } = useQueenDecommission(queenId);
+  const [disabled, setDisabled] = useState(false);
+  const [retiring, setRetiring] = useState(false);
   const summary = queenProfiles.find((q) => q.id === queenId);
   const avatar = useQueenAvatar(queenId);
   const { accent, ready } = useAvatarAccent(avatar.url);
@@ -251,6 +251,13 @@ function QueenProfile({ queenId }: { queenId: string }) {
       .catch(() => {});
   }, [queenId]);
 
+  useEffect(() => {
+    queensApi
+      .listRemoved()
+      .then((r) => setDisabled(r.queens.some((q) => q.id === queenId)))
+      .catch(() => {});
+  }, [queenId]);
+
   const savePersona = useCallback(
     async (fields: PersonaFields) => {
       const res = await queensApi.setPersona(queenId, fields);
@@ -260,6 +267,20 @@ function QueenProfile({ queenId }: { queenId: string }) {
     },
     [queenId, refresh],
   );
+
+  const toggleDisabled = async (next: boolean) => {
+    setRetiring(true);
+    try {
+      if (next) await queensApi.removeQueen(queenId);
+      else await queensApi.restoreQueen(queenId);
+      setDisabled(next);
+      refresh();
+    } catch (e) {
+      setFailure(e instanceof ApiError ? e.message : t("Couldn't update the queen"));
+    } finally {
+      setRetiring(false);
+    }
+  };
 
   // The section being read: the last one whose top has passed a line a third of the way down.
   const scroller = useRef<HTMLDivElement>(null);
@@ -326,7 +347,7 @@ function QueenProfile({ queenId }: { queenId: string }) {
       ref={scroller}
       className="qp flex-1 min-h-0 overflow-y-auto"
       data-aura={ready ? undefined : "pending"}
-      data-retired={isDecommissioned ? "" : undefined}
+      data-retired={disabled ? "" : undefined}
       style={accent ? ({ "--qp-accent": accent } as CSSProperties) : undefined}
     >
       <ProfileHero
@@ -337,13 +358,13 @@ function QueenProfile({ queenId }: { queenId: string }) {
         avatar={avatar}
         epigraph={epigraphOf(soul, t)}
         stats={stats}
-        retired={isDecommissioned}
+        retired={disabled}
         retiring={retiring}
         onSaveIdentity={(nextName, nextTitle) => savePersona({ name: nextName, title: nextTitle })}
         onEpigraph={() => scrollToId(domId("soul"))}
         onMessage={() => navigate(`/queen/${queenId}`)}
         onNewColony={() => openCreateColony({ queenId })}
-        onRetire={(retired) => void setDecommissioned(retired)}
+        onRetire={(next) => void toggleDisabled(next)}
         onBack={back}
       />
 
@@ -436,7 +457,7 @@ function QueenProfile({ queenId }: { queenId: string }) {
                       {colony.task && <span className="qp-colony-task">{colony.task}</span>}
                     </button>
                   ))}
-                  {!isDecommissioned && (
+                  {!disabled && (
                     <button className="qp-card qp-colony" data-new onClick={() => openCreateColony({ queenId })}>
                       <Plus className="w-4 h-4" />
                       {t("New colony")}

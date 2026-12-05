@@ -76,6 +76,12 @@ func validClaudePathSegment(id string) bool {
 	return !strings.ContainsAny(id, "/\\\x00")
 }
 
+// isClaudeConversationRef keeps this store to the refs it owns; acp: refs
+// belong to another adapter.
+func isClaudeConversationRef(ref string) bool {
+	return strings.HasPrefix(ref, queenmail.ConversationPrefix)
+}
+
 // Home is one queen's Claude Code folder: HIVE_HOME/claude_code/<queen id>.
 func (c *Store) Home(queenID string) string {
 	if !validClaudePathSegment(queenID) {
@@ -167,7 +173,7 @@ func (c *Store) saveLocked(queenID string) error {
 // Find resolves a conversation ref, loading the queen's record on first use.
 // Unknown refs and refs to queens no longer configured resolve false.
 func (c *Store) Find(ref string) (*Conversation, bool) {
-	if !queenmail.IsConversationRef(ref) {
+	if !isClaudeConversationRef(ref) {
 		return nil, false
 	}
 	queenID := queenmail.QueenIDOfRef(ref)
@@ -188,6 +194,9 @@ func (c *Store) Find(ref string) (*Conversation, bool) {
 // CauseOf is what set off the turn now queued in ref, read under the store's
 // lock because delivery updates it.
 func (c *Store) CauseOf(ref string) *queenmail.Cause {
+	if !isClaudeConversationRef(ref) {
+		return nil
+	}
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if queenID := queenmail.QueenIDOfRef(ref); queenID != "" {
@@ -342,6 +351,9 @@ func (c *Store) pendingLocked(queenID string) []queenmail.Letter {
 // the order they arrived: one turn's batch. Letters for other conversations of
 // the same queen stay in the inbox.
 func (c *Store) TakePending(ref string) []queenmail.Letter {
+	if !isClaudeConversationRef(ref) {
+		return nil
+	}
 	queenID := queenmail.QueenIDOfRef(ref)
 	if queenID == "" {
 		return nil
@@ -380,6 +392,9 @@ func (c *Store) removePendingLocked(queenID string, taken, kept []queenmail.Lett
 
 // HasPending reports whether conversation ref has letters waiting.
 func (c *Store) HasPending(ref string) bool {
+	if !isClaudeConversationRef(ref) {
+		return false
+	}
 	queenID := queenmail.QueenIDOfRef(ref)
 	if queenID == "" {
 		return false
@@ -414,6 +429,9 @@ func (c *Store) PendingRefs(queenID string) []string {
 // SetCause records what set off the turn now running in ref (the hop a letter
 // she writes in it follows). Only in memory, as upstream keeps it.
 func (c *Store) SetCause(ref string, cause *queenmail.Cause) {
+	if !isClaudeConversationRef(ref) {
+		return
+	}
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if queenID := queenmail.QueenIDOfRef(ref); queenID != "" {
@@ -427,6 +445,9 @@ func (c *Store) SetCause(ref string, cause *queenmail.Cause) {
 // SetStarted records whether her Claude Code session exists, and writes the
 // conversations record so a restart resumes rather than starts again.
 func (c *Store) SetStarted(ref string, started bool) {
+	if !isClaudeConversationRef(ref) {
+		return
+	}
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if queenID := queenmail.QueenIDOfRef(ref); queenID != "" {

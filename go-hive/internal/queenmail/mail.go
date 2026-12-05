@@ -6,7 +6,9 @@ import (
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"log"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -54,6 +56,11 @@ type Mail struct {
 	// claudeRunner turns the letters waiting for a Claude Code queen into
 	// `claude -p` turns. Nil leaves those letters waiting.
 	claudeRunner ClaudeRunner
+	// runtimes holds every kind's inboxes and runner (registry); Claude's
+	// historical fields above are merged in as the compatibility path.
+	runtimes map[string]Runtime
+	// limiter bounds concurrent turns across every runner kind.
+	limiter *TurnLimiter
 
 	mu          sync.Mutex
 	day         string
@@ -93,13 +100,13 @@ func New(home hivehome.Home, config Config, deliverer HiveDeliverer) *Mail {
 	if config.MaxParallelTurns < 1 {
 		config.MaxParallelTurns = DefaultMaxParallelTurns
 	}
-	if config.ClaudeCode == nil {
-		config.ClaudeCode = map[string]ClaudeQueen{}
+	if config.Groups == nil {
+		config.Groups = map[string][]string{}
 	}
-	for queenID, queen := range config.ClaudeCode {
-		queen.ID = queenID
-		config.ClaudeCode[queenID] = normalizeClaudeQueen(queen)
+	if config.GroupLimitMode != GroupLimitPerRecipient {
+		config.GroupLimitMode = GroupLimitPerSend
 	}
+	config = config.normalized()
 	store := NewStore(home.QueensDir())
 	return &Mail{
 		home:      home,
@@ -108,6 +115,8 @@ func New(home hivehome.Home, config Config, deliverer HiveDeliverer) *Mail {
 		queue:     NewQueue(store),
 		deliverer: deliverer,
 		secret:    newSecret(),
+		runtimes:  map[string]Runtime{},
+		limiter:   NewTurnLimiter(config.MaxParallelTurns),
 		sent:      map[string]int{},
 		letters:   map[string]string{},
 		routes:    map[string]string{},
@@ -127,6 +136,31 @@ func (m *Mail) Store() *Store { return m.store }
 // Queue is the pending-delivery queue.
 func (m *Mail) Queue() *Queue { return m.queue }
 
+// AcquireTurn takes one global turn slot, shared by every runner kind.
+func (m *Mail) AcquireTurn(ctx context.Context) error {
+	if m == nil || m.limiter == nil {
+		return nil
+	}
+	return m.limiter.Acquire(ctx)
+}
+
+// ReleaseTurn returns one global turn slot; safe after Close.
+func (m *Mail) ReleaseTurn() {
+	if m == nil {
+		return
+	}
+	m.limiter.Release()
+}
+
+// CloseLimiter wakes every AcquireTurn waiter and makes later ones fail with
+// ErrMailClosed. It is idempotent.
+func (m *Mail) CloseLimiter() {
+	if m == nil {
+		return
+	}
+	m.limiter.Close()
+}
+
 // Claude is the conversations and inboxes of the Claude Code queens.
 func (m *Mail) Claude() ClaudeInboxes { return m.claude }
 
@@ -145,10 +179,9 @@ func (m *Mail) SetClaudeInboxes(inboxes ClaudeInboxes) {
 func (m *Mail) SetBaseURL(url string) {
 	m.mu.Lock()
 	m.baseURL = url
-	runner := m.claudeRunner
 	m.mu.Unlock()
-	if runner != nil {
-		runner.NotifyAll()
+	for _, runtime := range m.Runtimes() {
+		runtime.Runner.NotifyAll()
 	}
 	// The server can serve turns now: this is the moment letters left in the
 	// durable queue by the previous run (or by a queen that was away) can
@@ -195,16 +228,45 @@ func (m *Mail) Close() error {
 		_, drainErr = m.Flush(ctx)
 		cancel()
 	}
-	if runner := m.ClaudeRunner(); runner != nil {
-		runner.Close()
+	// Drain first: a letter that just landed may still start a turn. Then wake
+	// blocked turn acquisitions and stop the runners in parallel (Claude
+	// first, since it may hold a turn slot).
+	m.CloseLimiter()
+	runtimes := m.Runtimes()
+	sort.SliceStable(runtimes, func(i, j int) bool {
+		return runtimes[i].Kind == KindClaudeCode && runtimes[j].Kind != KindClaudeCode
+	})
+	var wg sync.WaitGroup
+	for _, runtime := range runtimes {
+		if runtime.Runner == nil {
+			continue
+		}
+		wg.Add(1)
+		go func(runner AgentRunner) {
+			defer wg.Done()
+			runner.Close()
+		}(runtime.Runner)
+	}
+	done := make(chan struct{})
+	go func() {
+		wg.Wait()
+		close(done)
+	}()
+	select {
+	case <-done:
+	case <-time.After(6 * time.Second):
+		log.Printf("queen mail: close timed out waiting for runners")
+		if drainErr == nil {
+			drainErr = errors.New("queen mail: close timed out waiting for runners")
+		}
 	}
 	return drainErr
 }
 
-// notifyClaude tells the runner a letter for queenID has landed.
-func (m *Mail) notifyClaude(queenID string) {
-	if runner := m.ClaudeRunner(); runner != nil {
-		runner.Notify(queenID)
+// notifyAgent tells the target queen's runner that a letter has landed.
+func (m *Mail) notifyAgent(queenID string) {
+	if runtime, ok := m.RuntimeFor(queenID); ok && runtime.Runner != nil {
+		runtime.Runner.Notify(queenID)
 	}
 }
 
@@ -236,7 +298,7 @@ func (m *Mail) Correspondents(queenID string) []map[string]any {
 		if id == "" || id == queenID {
 			continue
 		}
-		if _, claude := m.config.Claude(id); claude {
+		if _, agent := m.config.Agents[id]; agent {
 			continue
 		}
 		if !m.config.Includes(id) {
@@ -249,11 +311,11 @@ func (m *Mail) Correspondents(queenID string) []map[string]any {
 		title, _ := entry["title"].(string)
 		out = append(out, map[string]any{"id": id, "name": name, "title": title})
 	}
-	// Claude Code queens take part whatever `queens` says. Upstream renders
-	// config.claude_code.values(), i.e. the order the configuration lists
-	// them; Config preserves that order (ConfigFromHive falls back to sorted
-	// ids when it only has the decoded map).
-	for _, entry := range m.config.ClaudeQueens() {
+	// External agents take part whatever `queens` says. Upstream renders
+	// config.claude_code.values() in the order the configuration lists them;
+	// Config preserves that order (sorted ids when only the decoded map is
+	// available). ACP agents join the same list once configured.
+	for _, entry := range m.config.AgentQueens() {
 		if entry.ID == queenID {
 			continue
 		}
@@ -262,8 +324,41 @@ func (m *Mail) Correspondents(queenID string) []map[string]any {
 	return out
 }
 
+// Groups lists the groups queenID may send to, sorted by name. Each group's
+// members are filtered to the queens taking part and exclude queenID itself.
+func (m *Mail) Groups(queenID string) []map[string]any {
+	out := []map[string]any{}
+	if !m.config.Enabled {
+		return out
+	}
+	takingPart := m.takingPart()
+	names := make([]string, 0, len(m.config.Groups))
+	for name := range m.config.Groups {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	for _, name := range names {
+		members := make([]string, 0, len(m.config.Groups[name]))
+		// De-duplicate while keeping the configured order; a group is still
+		// listed when filtering leaves it with no reachable members.
+		seen := make(map[string]bool, len(m.config.Groups[name]))
+		for _, member := range m.config.Groups[name] {
+			if member == "" || member == queenID || !takingPart[member] || seen[member] {
+				continue
+			}
+			seen[member] = true
+			members = append(members, member)
+		}
+		out = append(out, map[string]any{"name": name, "members": members})
+	}
+	return out
+}
+
 // NameOf is queenID's name, as letters and replies show it.
 func (m *Mail) NameOf(queenID string) string {
+	if entry, ok := m.config.Agents[queenID]; ok {
+		return entry.Name
+	}
 	if entry, ok := m.config.Claude(queenID); ok {
 		return entry.Name
 	}
@@ -279,24 +374,38 @@ func (m *Mail) NameOf(queenID string) string {
 
 // QueenOf names the queen behind a conversation ref, while she is configured.
 func (m *Mail) QueenOf(ref string) (string, bool) {
-	if _, configured := m.config.Claude(QueenIDOfRef(ref)); !configured {
+	queenID := QueenIDOfRef(ref)
+	if queenID == "" {
 		return "", false
 	}
-	if m.claude == nil {
+	if _, configured := m.config.Agents[queenID]; !configured {
+		if _, configured := m.config.Claude(queenID); !configured {
+			return "", false
+		}
+	}
+	runtime, ok := m.RuntimeForRef(ref)
+	if !ok || runtime.Inboxes == nil {
 		return "", false
 	}
-	return m.claude.QueenOf(ref)
+	return runtime.Inboxes.QueenOf(ref)
 }
 
 // CauseOf is what set off the turn now queued in a conversation ref.
 func (m *Mail) CauseOf(ref string) *Cause {
-	if _, configured := m.config.Claude(QueenIDOfRef(ref)); !configured {
+	queenID := QueenIDOfRef(ref)
+	if queenID == "" {
 		return nil
 	}
-	if m.claude == nil {
+	if _, configured := m.config.Agents[queenID]; !configured {
+		if _, configured := m.config.Claude(queenID); !configured {
+			return nil
+		}
+	}
+	runtime, ok := m.RuntimeForRef(ref)
+	if !ok || runtime.Inboxes == nil {
 		return nil
 	}
-	return m.claude.CauseOf(ref)
+	return runtime.Inboxes.CauseOf(ref)
 }
 
 // SendFromConversation hands a letter from a Claude Code queen's conversation
@@ -311,9 +420,12 @@ func (m *Mail) SendFromConversation(ref, toQueen, message string) (map[string]an
 }
 
 // Send hands text from the queen of writer (whose latest input came from
-// fromRef) to toQueen.
+// fromRef) to toQueen, which is a queen id or "group:<name>".
 func (m *Mail) Send(writer, fromRef, toQueen, text string, cause *Cause) (map[string]any, error) {
 	text = strings.TrimSpace(text)
+	// A model may pad the address (" group:research"); the prefix check and the
+	// queen-id lookup both want the trimmed form.
+	toQueen = strings.TrimSpace(toQueen)
 	takingPart := m.takingPart()
 	if writer == "" || !takingPart[writer] {
 		return nil, &Error{Message: "You don't take part in queen mail (queen_mail in configuration.json)"}
@@ -321,6 +433,40 @@ func (m *Mail) Send(writer, fromRef, toQueen, text string, cause *Cause) (map[st
 	if text == "" {
 		return nil, &Error{Message: "The message is empty"}
 	}
+	if name, ok := groupTarget(toQueen); ok {
+		return m.sendGroup(writer, fromRef, name, text, cause, takingPart)
+	}
+	return m.sendOne(writer, fromRef, toQueen, text, cause, takingPart)
+}
+
+const groupTargetPrefix = "group:"
+
+// groupTarget reports whether to addresses a group and, if so, its name.
+func groupTarget(to string) (string, bool) {
+	if !strings.HasPrefix(to, groupTargetPrefix) {
+		return "", false
+	}
+	return strings.TrimSpace(strings.TrimPrefix(to, groupTargetPrefix)), true
+}
+
+// maxDepthError is the refusal a send gets when its letter chain is already at
+// the configured limit. sendOne and sendGroup share it so the text stays
+// identical.
+func (m *Mail) maxDepthError() *Error {
+	return &Error{Message: "This chain of letters already has " + strconv.Itoa(m.config.MaxDepth) +
+		" hops, the most queen_mail.max_depth allows. It starts again when someone else writes to you."}
+}
+
+// dailyLimitError is the refusal a send gets when it would exceed the day's
+// allowance. sendOne and sendGroup share it so the text stays identical.
+func (m *Mail) dailyLimitError() *Error {
+	return &Error{Message: "You've sent " + strconv.Itoa(m.config.DailyLimit) +
+		" letters today, the most queen_mail.daily_limit allows"}
+}
+
+// sendOne is the single-recipient send: the checks, one letter, its delivery
+// and audit.
+func (m *Mail) sendOne(writer, fromRef, toQueen, text string, cause *Cause, takingPart map[string]bool) (map[string]any, error) {
 	if toQueen == writer {
 		return nil, &Error{Message: "That's your own id"}
 	}
@@ -329,12 +475,10 @@ func (m *Mail) Send(writer, fromRef, toQueen, text string, cause *Cause) (map[st
 	}
 	causedBy, depth := causeHop(cause)
 	if depth > m.config.MaxDepth {
-		return nil, &Error{Message: "This chain of letters already has " + strconv.Itoa(m.config.MaxDepth) +
-			" hops, the most queen_mail.max_depth allows. It starts again when someone else writes to you."}
+		return nil, m.maxDepthError()
 	}
 	if !m.reserve(writer) {
-		return nil, &Error{Message: "You've sent " + strconv.Itoa(m.config.DailyLimit) +
-			" letters today, the most queen_mail.daily_limit allows"}
+		return nil, m.dailyLimitError()
 	}
 
 	name := m.NameOf(writer)
@@ -385,21 +529,122 @@ func (m *Mail) Send(writer, fromRef, toQueen, text string, cause *Cause) (map[st
 	return map[string]any{"sent": hop, "to": toQueen, "depth": depth}, nil
 }
 
+// sendGroup fans text out to every reachable member of group name, one
+// independent letter each. Delivery is best-effort: a member that fails stays
+// in the durable queue and is retried by the next drain.
+func (m *Mail) sendGroup(writer, fromRef, name, text string, cause *Cause, takingPart map[string]bool) (map[string]any, error) {
+	configured, ok := m.config.Groups[name]
+	if !ok {
+		return nil, &Error{Message: "There's no group " + pyReprString(name) + "; list_queens names them"}
+	}
+	members := make([]string, 0, len(configured))
+	seen := make(map[string]bool, len(configured))
+	for _, member := range configured {
+		if member == "" || member == writer || !takingPart[member] || seen[member] {
+			continue
+		}
+		seen[member] = true
+		members = append(members, member)
+	}
+	if len(members) == 0 {
+		return nil, &Error{Message: "group " + pyReprString(name) + " has no reachable members"}
+	}
+	causedBy, depth := causeHop(cause)
+	if depth > m.config.MaxDepth {
+		return nil, m.maxDepthError()
+	}
+	charge := 1
+	if m.config.GroupLimitMode == GroupLimitPerRecipient {
+		charge = len(members)
+	}
+	if !m.reserveN(writer, charge) {
+		return nil, m.dailyLimitError()
+	}
+
+	fromName := m.NameOf(writer)
+	batch := m.newID()
+	delivered := make([]map[string]any, 0, len(members))
+	failed := make([]map[string]any, 0)
+	for _, member := range members {
+		hop := m.newID()
+		m.rememberLetter(hop, fromRef)
+		m.rememberRoute(member, writer, fromRef)
+		letter := Letter{
+			ID:          hop,
+			At:          Stamp(m.now()),
+			Kind:        KindMessage,
+			From:        writer,
+			To:          member,
+			FromSession: fromRef,
+			CausedBy:    causedBy,
+			Depth:       depth,
+			Chars:       Chars(text),
+			Text:        text,
+			FromName:    fromName,
+			State:       StatePending,
+			Group:       name,
+			Batch:       batch,
+		}
+		m.markInFlight(hop)
+		if err := m.queue.Enqueue(letter); err != nil {
+			// Nothing was queued: release the mark at once.
+			m.clearInFlight(hop)
+			failed = append(failed, map[string]any{"to": member, "error": err.Error()})
+			continue
+		}
+		toRef, err := m.deliver(context.Background(), letter)
+		if err != nil {
+			// The letter stays queued for the next drain, so this call is no
+			// longer handing it over.
+			m.clearInFlight(hop)
+			failed = append(failed, map[string]any{"to": member, "error": err.Error()})
+			continue
+		}
+		letter.ToSession = toRef
+		letter.State = StateDelivered
+		_ = m.store.Save(letter)
+		if err := m.queue.Ack(hop); err != nil {
+			// The queued copy may still be pending; leave the mark so a
+			// concurrent drain cannot deliver it a second time.
+			failed = append(failed, map[string]any{"to": member, "error": err.Error()})
+			continue
+		}
+		// The queued copy is gone, so a concurrent drain can no longer deliver
+		// it anew. Clearing here (rather than right after deliver) mirrors
+		// sendOne's `defer m.clearInFlight(hop)` invariant: the letter stays
+		// in flight through delivery, Save and Ack.
+		m.clearInFlight(hop)
+		if err := m.store.AppendAudit(letter); err != nil {
+			failed = append(failed, map[string]any{"to": member, "error": err.Error()})
+			continue
+		}
+		m.rememberCause(toRef, hop, depth)
+		delivered = append(delivered, map[string]any{"to": member, "sent": hop})
+	}
+	m.KickDrain()
+	return map[string]any{"group": name, "depth": depth, "delivered": delivered, "failed": failed}, nil
+}
+
 // deliver routes one letter: a configured Claude Code queen gets it in her
 // conversation (and inbox), a Hive queen through the deliverer. ctx bounds the
 // Hive delivery, so a drain can give up on a target that never answers.
 func (m *Mail) deliver(ctx context.Context, letter Letter) (string, error) {
-	if _, ok := m.config.Claude(letter.To); ok {
-		if m.claude == nil {
+	if runtime, ok := m.RuntimeFor(letter.To); ok {
+		if runtime.Inboxes == nil {
 			return "", &Error{Message: letter.To + " can't take letters now"}
 		}
-		ref, err := m.claude.DeliverLetter(letter.To, letter.From, letter.FromSession, letter)
+		ref, err := runtime.Inboxes.DeliverLetter(letter.To, letter.From, letter.FromSession, letter)
 		if err != nil {
 			return "", err
 		}
-		m.claude.SetCause(ref, &Cause{Hop: letter.ID, Depth: letter.Depth})
-		m.notifyClaude(letter.To)
+		runtime.Inboxes.SetCause(ref, &Cause{Hop: letter.ID, Depth: letter.Depth})
+		if runtime.Runner != nil {
+			runtime.Runner.Notify(letter.To)
+		}
 		return ref, nil
+	}
+	if _, configured := m.config.Agents[letter.To]; configured {
+		return "", &Error{Message: letter.To + " can't take letters now"}
 	}
 	if m.deliverer == nil {
 		return "", &Error{Message: letter.To + " can't take letters now"}
@@ -444,12 +689,13 @@ func (m *Mail) DeliverReply(replyTo, queenID, writer, fromRef, text string, caus
 		FromName:    name,
 	}
 	if IsConversationRef(replyTo) {
-		if m.claude == nil || !m.claude.DeliverReply(replyTo, letter) {
+		runtime, ok := m.RuntimeForRef(replyTo)
+		if !ok || runtime.Inboxes == nil || !runtime.Inboxes.DeliverReply(replyTo, letter) {
 			m.logDropped(KindReply, queenID, writer, fromRef, replyTo, causedBy, depth, Chars(text), "unreachable")
 			return nil
 		}
 		_ = m.store.AppendAudit(letter)
-		m.notifyClaude(QueenIDOfRef(replyTo))
+		m.notifyAgent(QueenIDOfRef(replyTo))
 		return nil
 	}
 	if m.deliverer == nil {
@@ -509,16 +755,19 @@ func (m *Mail) Flush(ctx context.Context) (int, error) {
 		if m.inFlightLetter(letter.ID) {
 			continue
 		}
-		if !m.reserve(letter.From) {
+		// A group letter was charged as a batch when it was sent; retrying it
+		// must not charge again.
+		if letter.Batch == "" && !m.reserve(letter.From) {
 			if firstErr == nil {
-				firstErr = &Error{Message: "You've sent " + strconv.Itoa(m.config.DailyLimit) +
-					" letters today, the most queen_mail.daily_limit allows"}
+				firstErr = m.dailyLimitError()
 			}
 			continue
 		}
 		toRef, err := m.deliver(ctx, letter)
 		if err != nil {
-			m.release(letter.From)
+			if letter.Batch == "" {
+				m.release(letter.From)
+			}
 			if firstErr == nil {
 				firstErr = err
 			}
@@ -533,6 +782,9 @@ func (m *Mail) Flush(ctx context.Context) (int, error) {
 				firstErr = err
 			}
 			continue
+		}
+		if letter.Batch != "" {
+			m.refreshDailyCount(letter.From)
 		}
 		m.rememberCause(toRef, letter.ID, letter.Depth)
 		delivered++
@@ -576,18 +828,46 @@ func (m *Mail) takingPart() map[string]bool {
 }
 
 func (m *Mail) reserve(queenID string) bool {
+	return m.reserveN(queenID, 1)
+}
+
+// reserveN charges count letters against queenID's daily limit. A group send
+// charges once in per_send mode and once per member in per_recipient mode.
+func (m *Mail) reserveN(queenID string, count int) bool {
+	if count < 1 {
+		count = 1
+	}
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	today := m.now().Format("2006-01-02")
 	if today != m.day {
 		m.day = today
-		m.sent = m.store.DailyCounts(today)
+		m.sent = m.store.DailyCounts(today, m.config.GroupLimitMode)
 	}
-	if m.sent[queenID] >= m.config.DailyLimit {
+	if m.sent[queenID]+count > m.config.DailyLimit {
 		return false
 	}
-	m.sent[queenID]++
+	m.sent[queenID] += count
 	return true
+}
+
+// refreshDailyCount raises queenID's in-memory count to the durable one. It
+// never lowers it, so a reservation held by an in-flight send (reserved but
+// not yet audited) is not lost. Flush calls it after landing a batch letter,
+// whose audit is written at delivery time.
+func (m *Mail) refreshDailyCount(queenID string) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	today := m.now().Format("2006-01-02")
+	durable := m.store.DailyCounts(today, m.config.GroupLimitMode)
+	if today != m.day {
+		m.day = today
+		m.sent = durable
+		return
+	}
+	if durable[queenID] > m.sent[queenID] {
+		m.sent[queenID] = durable[queenID]
+	}
 }
 
 func (m *Mail) release(queenID string) {

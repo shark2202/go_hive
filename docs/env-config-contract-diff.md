@@ -8,7 +8,7 @@
 ## 0. 结论摘要
 
 - 环境变量清单以已发布的审计（`go_hive/docs/env-surface-audit.json` @ 622cc236）为基线，本次按同一口径独立复算：Python **90** / Go **126** / 共有 **83**；Python 独有 **7**，Go 独有 **43**。复算与「本车道期望」一致。与发布审计基线（Python 89 / Go 96 / 共有 66 / Python 独有 23 / Go 独有 30）相比，差额来自 17 个名字由 Python 独有转为共有：`HIVE_MAX_ITER`、`HIVE_SPLIT_WORKER_EVENTS` 由 config-env-align 车道新增 Go 读取点，`HIVE_AGENT_NAME`、`HIVE_COMPACTION_DEBUG`、`HIVE_ENABLE_LLM_LOGS`、`HIVE_HISTORY_READ_WORKERS`、`HIVE_MEMORY_RECALL`、`HIVE_NO_FILE_LOG`、`HIVE_PLAYBOOK_FAST_GRACE`、`HIVE_RESOURCE_CRIT_AVAIL_FRAC`、`HIVE_RESOURCE_CRIT_RENDERERS`、`HIVE_RESOURCE_HISTORY`、`HIVE_RESOURCE_INTERVAL_S`、`HIVE_RESOURCE_WARN_AVAIL_FRAC`、`HIVE_RESOURCE_WARN_RENDERERS`、`HIVE_SENTINEL_LOG`、`HIVE_TRACKER_WORKER_TOOL_CALLS` 在审计提交之后、本车道之前已进入 Go 树；Go 独有清单 30→43（`HIVE_PYTHON` 新增、`HIVE_NETWORK_SCANNERS` 移除，另有审计后进入 Go 树的开发/评估变量）。
-- configuration.json：**133** 个键 / **21** 个 section；其中 `aligned` 131，`go_partial` 1，`python_only` 0，`go_only` 0，`unread` 1。
+- configuration.json：**147** 个键 / **21** 个 section；其中 `aligned` 131，`go_partial` 1，`python_only` 0，`go_only` 14，`unread` 1。
 - 本车道（config-verbatim）把主槽位 `llm.*` 的消费键接进运行时：会话构建统一走 `MainSlotProvider`（键序 = endpoint → api_keys 池 → literal → claude/codex/kimi/antigravity 订阅 → 凭据库 → `api_key_env_var` → provider env；`MainSlotAPIBase` 复刻订阅端点与 openrouter 默认；`extra_body`/`num_ctx`/订阅请求头随 provider 构建下发），`llm.max_tokens` 预算 queen 回合、`llm.max_context_tokens` 参与 queen 窗口的主槽位回退，`llm.api_keys` 以 `llm.KeyPool` 轮转并在 429 时停键；kimi 订阅运行时接通（`~/.kimi/config.toml` token + `https://api.kimi.com/coding`）。
 - 模型槽位状态收敛：`queen_llm.*`（8）、`worker_llm.*`（10）、`vision_fallback.*`（7）全部转 `aligned`（逐键读取点与热切换矩阵见 §2 与 `docs/configuration.md` §3.8）；`worker_llm.max_tokens` 增加读取点 `WorkerMaxTokens`（与上游 `get_worker_max_tokens` 同为无调用点）；`channels.<name>.enabled` 由 `python_only` 变为 `go_partial`：字段按上游形状读取、写入时保留、GET /api/channels 形状不变；Go 以子进程承载渠道（Go stdio 插件，或经内嵌 bridge 运行的 Python `hive.channels` entry point），进程边界差异见 §2.1。
 - configuration 残余逐项分类：`channels.<name>.enabled` 为 `go_partial`（Go 按上游字段形状读取并以子进程承载：Go stdio 插件，或 Python `hive.channels` 插件经内嵌 bridge 运行；enabled 且无 `command`/`entry_point` 时按 section 名惰性发现同名已安装 entry point（bridge `--list`，按 interpreter/python_path/env 缓存），显式 `entry_point` 优先；同时进程边界无法完全复刻 in-process ChannelHost：subscribe/set_title 的拒绝只记录日志、未在 configuration.json 出现的已安装 entry point 不列为 off）；
@@ -80,7 +80,7 @@ MCP 服务器不是 configuration.json 键：两侧都只通过 MCP registry（`
 
 ## 2. configuration.json 逐键契约
 
-共 133 个键。状态定义见生成器数据文件头：`aligned` 两侧读取且类型/默认/语义一致；`go_partial` Go 有该键（REST/CRUD 或部分路径）但运行时读取点缺失或未接线；`python_only` Go 无读取；`go_only` Python 无对应键；`unread` 两侧都不读。
+共 147 个键。状态定义见生成器数据文件头：`aligned` 两侧读取且类型/默认/语义一致；`go_partial` Go 有该键（REST/CRUD 或部分路径）但运行时读取点缺失或未接线；`python_only` Go 无读取；`go_only` Python 无对应键；`unread` 两侧都不读。
 
 ### 2.0 读取 / 写入 / 生效速查（逐键明细在各小节）
 
@@ -240,33 +240,61 @@ MCP 服务器不是 configuration.json 键：两侧都只通过 MCP registry（`
 
 | 键 | 类型 | 默认 | env 覆盖 | Python 读取点 | Go 读取点 | 状态 |
 |---|---|---|---|---|---|---|
-| `queen_mail.enabled` | bool | false | — | `core/framework/config.py:1174` | `go_hive/go-hive/internal/queenmail/config.go:134` | aligned |
-| `queen_mail.queens` | list[string] | null | — | `core/framework/config.py:1175` | `go_hive/go-hive/internal/queenmail/config.go:136` | aligned |
-| `queen_mail.daily_limit` | int >= 1 | 100 | — | `core/framework/config.py:1147` | `go_hive/go-hive/internal/queenmail/config.go:148` | aligned |
-| `queen_mail.max_depth` | int >= 1 | 8 | — | `core/framework/config.py:1149` | `go_hive/go-hive/internal/queenmail/config.go:149` | aligned |
-| `queen_mail.max_parallel_turns` | int >= 1 | 2 | — | `core/framework/config.py:1153` | `go_hive/go-hive/internal/queenmail/config.go:150` | aligned |
-| `queen_mail.claude_code.<id>.name` | string | id | — | `core/framework/config.py:1209` | `go_hive/go-hive/internal/queenmail/config.go:347` | aligned |
-| `queen_mail.claude_code.<id>.title` | string | Claude Code | — | `core/framework/config.py:1210` | `go_hive/go-hive/internal/queenmail/config.go:348` | aligned |
-| `queen_mail.claude_code.<id>.command` | string \| list[string] | ["claude"] | — | `core/framework/config.py:1203` | `go_hive/go-hive/internal/queenmail/config.go:349` | aligned |
-| `queen_mail.claude_code.<id>.auth` | "api_key" \| "subscription" | api_key | — | `core/framework/config.py:1212` | `go_hive/go-hive/internal/queenmail/config.go:350` | aligned |
-| `queen_mail.claude_code.<id>.api_key` | string | null | — | `core/framework/config.py:1213` | `go_hive/go-hive/internal/queenmail/config.go:351` | aligned |
-| `queen_mail.claude_code.<id>.api_base` | string | null | — | `core/framework/config.py:1214` | `go_hive/go-hive/internal/queenmail/config.go:352` | aligned |
-| `queen_mail.claude_code.<id>.config_dir` | string | HIVE_HOME/claude_code/<id>/config | — | `core/framework/config.py:1215` | `go_hive/go-hive/internal/queenmail/config.go:353` | aligned |
-| `queen_mail.claude_code.<id>.cwd` | string | HIVE_HOME/claude_code/<id>/workspace | — | `core/framework/config.py:1216` | `go_hive/go-hive/internal/queenmail/config.go:354` | aligned |
-| `queen_mail.claude_code.<id>.permission_mode` | string | default | — | `core/framework/config.py:1217` | `go_hive/go-hive/internal/queenmail/config.go:355` | aligned |
-| `queen_mail.claude_code.<id>.allowed_tools` | list[string] | [] | — | `core/framework/config.py:1218` | `go_hive/go-hive/internal/queenmail/config.go:356` | aligned |
-| `queen_mail.claude_code.<id>.disallowed_tools` | list[string] | [] | — | `core/framework/config.py:1219` | `go_hive/go-hive/internal/queenmail/config.go:357` | aligned |
-| `queen_mail.claude_code.<id>.add_dirs` | list[string] | [] | — | `core/framework/config.py:1220` | `go_hive/go-hive/internal/queenmail/config.go:358` | aligned |
-| `queen_mail.claude_code.<id>.model` | string | null | — | `core/framework/config.py:1221` | `go_hive/go-hive/internal/queenmail/config.go:359` | aligned |
-| `queen_mail.claude_code.<id>.timeout_minutes` | int >= 1 | 30 | — | `core/framework/config.py:1129` | `go_hive/go-hive/internal/queenmail/config.go:360` | aligned |
-| `queen_mail.claude_code.<id>.system_prompt` | string | null | — | `core/framework/config.py:1223` | `go_hive/go-hive/internal/queenmail/config.go:361` | aligned |
-| `queen_mail.claude_code.<id>.env` | object str->str | {} | — | `core/framework/config.py:1224` | `go_hive/go-hive/internal/queenmail/config.go:362` | aligned |
+| `queen_mail.enabled` | bool | false | — | `core/framework/config.py:1174` | `go_hive/go-hive/internal/queenmail/config.go:196` | aligned |
+| `queen_mail.queens` | list[string] | null | — | `core/framework/config.py:1175` | `go_hive/go-hive/internal/queenmail/config.go:198` | aligned |
+| `queen_mail.daily_limit` | int >= 1 | 100 | — | `core/framework/config.py:1147` | `go_hive/go-hive/internal/queenmail/config.go:210` | aligned |
+| `queen_mail.max_depth` | int >= 1 | 8 | — | `core/framework/config.py:1149` | `go_hive/go-hive/internal/queenmail/config.go:211` | aligned |
+| `queen_mail.max_parallel_turns` | int >= 1 | 2 | — | `core/framework/config.py:1153` | `go_hive/go-hive/internal/queenmail/config.go:212` | aligned |
+| `queen_mail.groups` | object<string, list[string]> | {} | — | — | `go_hive/go-hive/internal/queenmail/config.go:219` | go_only |
+| `queen_mail.group_limit_mode` | "per_send" \| "per_recipient" | per_send | — | — | `go_hive/go-hive/internal/queenmail/config.go:215` | go_only |
+| `queen_mail.runners.<kind>.<id>` | object | null | — | — | `go_hive/go-hive/internal/queenmail/config.go:224` | go_only |
+| `queen_mail.runners.<kind>.<id>.name` | string | id | — | — | `go_hive/go-hive/internal/queenmail/config.go:492` | go_only |
+| `queen_mail.runners.acp.<id>.title` | string | ACP | — | — | `go_hive/go-hive/internal/queenmail/config.go:545` | go_only |
+| `queen_mail.runners.<kind>.<id>.command` | string \| list[string] | claude-code: ["claude"]; acp: required | — | — | `go_hive/go-hive/internal/queenmail/config.go:546` | go_only |
+| `queen_mail.runners.<kind>.<id>.cwd` | string | HIVE_HOME/agents/<kind>/<id>/workspace | — | — | `go_hive/go-hive/internal/queenmail/config.go:499` | go_only |
+| `queen_mail.runners.<kind>.<id>.timeout_minutes` | int >= 1 | 30 | — | — | `go_hive/go-hive/internal/queenmail/config.go:505` | go_only |
+| `queen_mail.runners.<kind>.<id>.system_prompt` | string | null | — | — | `go_hive/go-hive/internal/queenmail/config.go:506` | go_only |
+| `queen_mail.runners.<kind>.<id>.env` | object str->str | {} | — | — | `go_hive/go-hive/internal/queenmail/config.go:551` | go_only |
+| `queen_mail.runners.acp.<id>.protocol_version` | int | 1 | — | — | `go_hive/go-hive/internal/queenmail/config.go:552` | go_only |
+| `queen_mail.runners.acp.<id>.permission` | object | {default: deny} | — | — | `go_hive/go-hive/internal/queenmail/config.go:553` | go_only |
+| `queen_mail.runners.acp.<id>.max_sessions` | int >= 1 | 4 | — | — | `go_hive/go-hive/internal/queenmail/config.go:554` | go_only |
+| `queen_mail.runners.acp.<id>.idle_seconds` | int >= 1 | 300 | — | — | `go_hive/go-hive/internal/queenmail/config.go:555` | go_only |
+| `queen_mail.claude_code.<id>.name` | string | id | — | `core/framework/config.py:1209` | `go_hive/go-hive/internal/queenmail/config.go:492` | aligned |
+| `queen_mail.claude_code.<id>.title` | string | Claude Code | — | `core/framework/config.py:1210` | `go_hive/go-hive/internal/queenmail/config.go:493` | aligned |
+| `queen_mail.claude_code.<id>.command` | string \| list[string] | ["claude"] | — | `core/framework/config.py:1203` | `go_hive/go-hive/internal/queenmail/config.go:494` | aligned |
+| `queen_mail.claude_code.<id>.auth` | "api_key" \| "subscription" | api_key | — | `core/framework/config.py:1212` | `go_hive/go-hive/internal/queenmail/config.go:495` | aligned |
+| `queen_mail.claude_code.<id>.api_key` | string | null | — | `core/framework/config.py:1213` | `go_hive/go-hive/internal/queenmail/config.go:496` | aligned |
+| `queen_mail.claude_code.<id>.api_base` | string | null | — | `core/framework/config.py:1214` | `go_hive/go-hive/internal/queenmail/config.go:497` | aligned |
+| `queen_mail.claude_code.<id>.config_dir` | string | HIVE_HOME/claude_code/<id>/config | — | `core/framework/config.py:1215` | `go_hive/go-hive/internal/queenmail/config.go:498` | aligned |
+| `queen_mail.claude_code.<id>.cwd` | string | HIVE_HOME/claude_code/<id>/workspace | — | `core/framework/config.py:1216` | `go_hive/go-hive/internal/queenmail/config.go:499` | aligned |
+| `queen_mail.claude_code.<id>.permission_mode` | string | default | — | `core/framework/config.py:1217` | `go_hive/go-hive/internal/queenmail/config.go:500` | aligned |
+| `queen_mail.claude_code.<id>.allowed_tools` | list[string] | [] | — | `core/framework/config.py:1218` | `go_hive/go-hive/internal/queenmail/config.go:501` | aligned |
+| `queen_mail.claude_code.<id>.disallowed_tools` | list[string] | [] | — | `core/framework/config.py:1219` | `go_hive/go-hive/internal/queenmail/config.go:502` | aligned |
+| `queen_mail.claude_code.<id>.add_dirs` | list[string] | [] | — | `core/framework/config.py:1220` | `go_hive/go-hive/internal/queenmail/config.go:503` | aligned |
+| `queen_mail.claude_code.<id>.model` | string | null | — | `core/framework/config.py:1221` | `go_hive/go-hive/internal/queenmail/config.go:504` | aligned |
+| `queen_mail.claude_code.<id>.timeout_minutes` | int >= 1 | 30 | — | `core/framework/config.py:1129` | `go_hive/go-hive/internal/queenmail/config.go:505` | aligned |
+| `queen_mail.claude_code.<id>.system_prompt` | string | null | — | `core/framework/config.py:1223` | `go_hive/go-hive/internal/queenmail/config.go:506` | aligned |
+| `queen_mail.claude_code.<id>.env` | object str->str | {} | — | `core/framework/config.py:1224` | `go_hive/go-hive/internal/queenmail/config.go:507` | aligned |
 
 - `queen_mail.enabled`：only JSON true enables it; 1/"true" do not.
 - `queen_mail.queens`：absent -> every queen; non-list -> every queen; empty entries dropped.
 - `queen_mail.daily_limit`：bool is rejected as an int on both sides.
 - `queen_mail.max_depth`：same validation.
 - `queen_mail.max_parallel_turns`：same validation.
+- `queen_mail.groups`：gohive extension: group broadcast. Invalid names/non-list values/empty or non-string members are dropped; duplicates collapse in configured order. No Python reference.
+- `queen_mail.group_limit_mode`：gohive extension: anything other than per_recipient falls back to per_send. No Python reference.
+- `queen_mail.runners.<kind>.<id>`：gohive extension: runner registry; kind claude-code or acp. runners wins over the legacy claude_code entry for the same id; unknown kinds are preserved but not started. No Python reference.
+- `queen_mail.runners.<kind>.<id>.name`：blank falls back to the id. No Python reference.
+- `queen_mail.runners.acp.<id>.title`：ACP default title. No Python reference.
+- `queen_mail.runners.<kind>.<id>.command`：ACP without a command is a configuration error (runner reports no command). No Python reference.
+- `queen_mail.runners.<kind>.<id>.cwd`：empty is resolved by the runner; ACP also uses it as the fs sandbox root. No Python reference.
+- `queen_mail.runners.<kind>.<id>.timeout_minutes`：bool/invalid keeps 30. No Python reference.
+- `queen_mail.runners.<kind>.<id>.system_prompt`：appended after Hive's identity note. No Python reference.
+- `queen_mail.runners.<kind>.<id>.env`：invalid env names dropped; ACP inherits only a fixed allowlist plus this map. No Python reference.
+- `queen_mail.runners.acp.<id>.protocol_version`：ACP wire version; only v1 is implemented. No Python reference.
+- `queen_mail.runners.acp.<id>.permission`：default deny; allow_tools exact names; allow_option_kinds defaults to allow_once and allow_always must be listed. No Python reference.
+- `queen_mail.runners.acp.<id>.max_sessions`：live ACP session processes per queen. No Python reference.
+- `queen_mail.runners.acp.<id>.idle_seconds`：idle close for a live ACP session. No Python reference.
 - `queen_mail.claude_code.<id>.name`：blank/whitespace falls back to the id.
 - `queen_mail.claude_code.<id>.title`：same fallback.
 - `queen_mail.claude_code.<id>.command`：a non-empty string is one argv element; a list is filtered to non-empty strings.
@@ -517,11 +545,28 @@ configuration.json 没有 `mcp` 块（`TestMCPCallResultTimeoutEnv` 钉住解析
 
 - `channels.<name>.enabled` — partial: the key itself is read with upstream's field shape and an enabled section starts the same channel. Like upstream, an enabled section that names neither command nor entry_point binds the installed hive.channels entry point whose name equals the section key; discovery runs lazily through the embedded bridge in the section's interpreter/python_path/env and caches per that triple, so a command-only configuration never starts Python. A Go stdio plugin (command/args) and an explicit entry_point override are Go extensions. go_partial covers only three process-boundary differences, each pinned: (1) host calls are JSON-RPC round trips instead of in-process ChannelHost calls (handlePluginRequest); (2) subscribe/set_title keep upstream's synchronous signatures, so a host refusal is logged by bridge.py instead of raised (TestPythonBridgeLogsRefusedSynchronousCalls); (3) installed entry points without a configuration section are not listed as off because the state map is configured-only (TestDiscoveryRunsOnlyWhenASectionNeedsIt). GET /api/channels reports running/off/failed for configured channels in the upstream shape. Recorded in contracts/config-support-ledger.json.
 
+### go_only（14）
+
+- `queen_mail.groups` — gohive extension: group broadcast. Invalid names/non-list values/empty or non-string members are dropped; duplicates collapse in configured order. No Python reference.
+- `queen_mail.group_limit_mode` — gohive extension: anything other than per_recipient falls back to per_send. No Python reference.
+- `queen_mail.runners.<kind>.<id>` — gohive extension: runner registry; kind claude-code or acp. runners wins over the legacy claude_code entry for the same id; unknown kinds are preserved but not started. No Python reference.
+- `queen_mail.runners.<kind>.<id>.name` — blank falls back to the id. No Python reference.
+- `queen_mail.runners.acp.<id>.title` — ACP default title. No Python reference.
+- `queen_mail.runners.<kind>.<id>.command` — ACP without a command is a configuration error (runner reports no command). No Python reference.
+- `queen_mail.runners.<kind>.<id>.cwd` — empty is resolved by the runner; ACP also uses it as the fs sandbox root. No Python reference.
+- `queen_mail.runners.<kind>.<id>.timeout_minutes` — bool/invalid keeps 30. No Python reference.
+- `queen_mail.runners.<kind>.<id>.system_prompt` — appended after Hive's identity note. No Python reference.
+- `queen_mail.runners.<kind>.<id>.env` — invalid env names dropped; ACP inherits only a fixed allowlist plus this map. No Python reference.
+- `queen_mail.runners.acp.<id>.protocol_version` — ACP wire version; only v1 is implemented. No Python reference.
+- `queen_mail.runners.acp.<id>.permission` — default deny; allow_tools exact names; allow_option_kinds defaults to allow_once and allow_always must be listed. No Python reference.
+- `queen_mail.runners.acp.<id>.max_sessions` — live ACP session processes per queen. No Python reference.
+- `queen_mail.runners.acp.<id>.idle_seconds` — idle close for a live ACP session. No Python reference.
+
 ### unread（1）
 
 - `created_at` — unread: written by the installers (quickstart.sh/quickstart.ps1), read by neither runtime — a write-once install timestamp, not a runtime knob, so it is never counted as a successful read. Both write paths preserve it: Python rewrites the document it loaded, and every Go writer loads and mutates the parsed document (MutateHiveConfig; the longmemeval benchmark helper merges into the unmarshalled map). Pinned by TestConfigWritesPreserveChannelsAndCreatedAt, TestCreatedAtSurvivesRepresentativeConfigWriters, TestBenchmarkConfigWritePreservesCreatedAt and TestConfigurationWritesGoThroughMutateHiveConfig. Registered as unread with installer-write and both-side preservation anchors in contracts/config-support-ledger.json.
 
-非 `aligned` 键合计 **2** 个，已全部列出（上表）。
+非 `aligned` 键合计 **16** 个，已全部列出（上表）。
 
 ## 5. 复现与门禁
 

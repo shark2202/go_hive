@@ -26,6 +26,8 @@ type QueenMailBackend interface {
 	QueenOf(ref string) (string, bool)
 	// Correspondents lists the queens that queen may write to.
 	Correspondents(queenID string) []map[string]any
+	// Groups lists the groups queenID may send to.
+	Groups(queenID string) []map[string]any
 	// SendFromConversation hands a letter from a conversation to a queen.
 	SendFromConversation(ref, to, message string) (map[string]any, error)
 }
@@ -58,7 +60,11 @@ func handleQueenMailQueens(w http.ResponseWriter, r *http.Request, deps QueenMai
 	if queens == nil {
 		queens = []map[string]any{}
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"queens": queens})
+	groups := mail.Groups(queenID)
+	if groups == nil {
+		groups = []map[string]any{}
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"queens": queens, "groups": groups})
 }
 
 // Parity: framework/server/queen_mail.py::handle_letter

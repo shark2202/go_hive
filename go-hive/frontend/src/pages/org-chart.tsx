@@ -1,19 +1,19 @@
-import { useState, useCallback, useRef, useEffect } from "react";
+import { useCallback, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiUrl } from "@/api/client";
+import { queensApi } from "@/api/queens";
 import {
-  User, Component, X, Calendar, Target, Activity, ArrowRight, Clock,
+  Component, X, Calendar, Target, Activity, ArrowRight, Clock,
   Rocket, Globe, Mail, Search, Shield, TrendingUp, Briefcase, Code,
   Database, FileText, MessageSquare, Zap, BarChart3, Users, Bot, Network, SquareTerminal,
   type LucideIcon,
 } from "lucide-react";
-import { claudeCodeQueensApi, type ClaudeCodeQueen } from "@/api/claudeCodeQueens";
+import { agentQueensApi, type AgentQueen } from "@/api/agent-queens";
 import { useColony } from "@/context/ColonyContext";
-import { isQueenDecommissioned, useMe, useSetQueenPosition, useSetQueenPositions, useResetQueenPositions } from "@/lib/me";
 import { agentsApi } from "@/api/agents";
 import type { QueenProfileSummary, Colony } from "@/types/colony";
 import QueenPortraitGlyph, { HEX_CLIP } from "@/components/QueenPortraitGlyph";
-import PositionCatalog from "@/components/PositionCatalog";
+import NewQueenDialog from "@/components/NewQueenDialog";
 import { orderQueens } from "@/lib/colony-registry";
 import { useLiveSessions } from "@/hooks/use-live-sessions";
 import { deriveColonyStatus, describeColonyStatus, STATUS_DOT_CLASS, STATUS_LABEL, STATUS_TEXT_CLASS } from "@/lib/colony-status";
@@ -28,52 +28,6 @@ const COLONY_ICONS: Record<string, LucideIcon> = {
 };
 const COLONY_ICON_KEYS = Object.keys(COLONY_ICONS);
 
-/* ── Canvas layout geometry ──────────────────────────────────────────────
- * Queen cards are positioned absolutely in this fixed canvas coordinate
- * space; saved positions (preferences.queens[id].pos) are stored in the same
- * space so they restore identically. The canvas is centered in the viewport
- * and pan/zoom move the whole thing. */
-const CANVAS_W = 2200;
-const CANVAS_H = 1500;
-const CENTER_X = CANVAS_W / 2;
-const CARD_W = 160; // 10rem queen card
-const CARD_H = 130; // 8.125rem card body (connector anchor; tags hang below)
-const ROW_GAP = 20;
-const CEO_W = 190;
-const CEO_H = 104;
-const CEO_X = CENTER_X - CEO_W / 2;
-const CEO_Y = 56;
-const QUEEN_ROW_Y = 336;
-
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-
-/** Default row position for a queen with no saved position. */
-function defaultQueenPos(index: number, count: number): { x: number; y: number } {
-  const rowW = count * CARD_W + Math.max(0, count - 1) * ROW_GAP;
-  const startX = CENTER_X - rowW / 2;
-  return { x: startX + index * (CARD_W + ROW_GAP), y: QUEEN_ROW_Y };
-}
-
-
-/* ── User avatar (CEO card) ──────────────────────────────────────────── */
-
-function UserAvatar({ initials, avatarVersion, userHasAvatar }: { initials: string; avatarVersion: number; userHasAvatar: boolean }) {
-  const [hasAvatar, setHasAvatar] = useState(userHasAvatar);
-  const url = apiUrl(`/config/profile/avatar?v=${avatarVersion}`);
-  useEffect(() => setHasAvatar(userHasAvatar), [avatarVersion, userHasAvatar]);
-  return (
-    <div className="w-12 h-12 bg-primary/15 mx-auto mb-3 flex items-center justify-center overflow-hidden" style={{ clipPath: HEX_CLIP }}>
-      {hasAvatar ? (
-        <img src={url} alt="" className="w-full h-full object-cover" onError={() => setHasAvatar(false)} />
-      ) : initials ? (
-        <span className="text-sm font-bold text-primary">{initials}</span>
-      ) : (
-        <User className="w-5 h-5 text-primary" />
-      )}
-    </div>
-  );
-}
-
 /* ── Colony tag ──────────────────────────────────────────────────────── */
 
 function ColonyTag({ colony, onSelect }: { colony: Colony; onSelect: () => void }) {
@@ -81,7 +35,6 @@ function ColonyTag({ colony, onSelect }: { colony: Colony; onSelect: () => void 
   return (
     <button
       onClick={onSelect}
-      onMouseDown={(e) => e.stopPropagation()}
       data-tour="tour-colony-tag"
       className="flex items-center gap-1.5 rounded-lg border border-border/50 bg-muted/40 px-2.5 py-1.5 text-xs text-muted-foreground hover:border-primary/30 hover:text-foreground transition-colors w-full text-left"
     >
@@ -285,50 +238,47 @@ function QueenAvatar({ queenId, name, size = "w-11 h-11" }: { queenId: string; n
 function QueenCard({
   queen,
   colonies,
-  decommissioned,
-  dragging,
-  onCardMouseDown,
+  onOpen,
+  onDisable,
   onSelectColony,
 }: {
   queen: QueenProfileSummary;
   colonies: Colony[];
-  decommissioned: boolean;
-  dragging: boolean;
-  onCardMouseDown: (e: React.MouseEvent) => void;
+  onOpen: () => void;
+  onDisable: () => void;
   onSelectColony: (colony: Colony) => void;
 }) {
   const { t } = useI18n();
   return (
     <div className="flex flex-col items-center w-full">
-      {/* Queen card — drag handle. Fixed height so all cards align. */}
+      {/* Fixed height so every card in the flat grid aligns. */}
       <div
-        onMouseDown={onCardMouseDown}
+        onClick={onOpen}
         data-tour="tour-queen-card"
-        title={decommissioned ? t("Decommissioned") : t("Drag to move · click to open")}
-        className={`group flex flex-col items-center justify-center rounded-xl border bg-card p-4 w-full h-[8.125rem] text-center select-none ${
-          dragging
-            ? "cursor-grabbing shadow-xl ring-2 ring-primary/40"
-            : "cursor-grab transition-all duration-200"
-        } border-border/60 hover:border-primary/30 hover:bg-primary/[0.03] ${decommissioned ? "opacity-50 grayscale" : ""}`}
+        title={t("Open her profile")}
+        className="group relative flex flex-col items-center justify-center rounded-xl border bg-card p-4 w-full h-[8.125rem] text-center select-none cursor-pointer transition-all duration-200 border-border/60 hover:border-primary/30 hover:bg-primary/[0.03]"
       >
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onDisable();
+          }}
+          onMouseDown={(e) => e.stopPropagation()}
+          title={t("Disable")}
+          className="absolute right-1.5 top-1.5 rounded px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground opacity-0 transition hover:text-red-600 hover:bg-red-500/10 group-hover:opacity-100"
+        >
+          {t("Disable")}
+        </button>
         <div className="mb-2.5">
           <QueenAvatar queenId={queen.id} name={queen.name} />
         </div>
-        <span className={`text-[13px] font-semibold tracking-[-0.01em] transition-colors line-clamp-1 ${
-          decommissioned
-            ? "text-muted-foreground line-through"
-            : "text-foreground group-hover:text-primary"
-        }`}>
+        <span className="text-[13px] font-semibold tracking-[-0.01em] transition-colors line-clamp-1 text-foreground group-hover:text-primary">
           {queen.name}
         </span>
-        <span className="text-[11px] text-muted-foreground mt-0.5 line-clamp-1">
-          {decommissioned ? t("Decommissioned") : queen.title}
-        </span>
+        <span className="text-[11px] text-muted-foreground mt-0.5 line-clamp-1">{queen.title}</span>
       </div>
 
-      {/* Colony connections — hidden for decommissioned queens since
-          colonies don't list them either */}
-      {!decommissioned && colonies.length > 0 && (
+      {colonies.length > 0 && (
         <>
           <div className="w-px h-4 bg-border" />
           <div className="flex flex-col gap-1.5 w-full">
@@ -342,26 +292,22 @@ function QueenCard({
   );
 }
 
-/** A queen run by Claude Code (queen_mail.claude_code): dragged like a queen's card, opened read only. */
-function ClaudeCodeCard({
+/** A queen run by an external agent, opened read-only. */
+function AgentCard({
   queen,
-  dragging,
-  onCardMouseDown,
+  onOpen,
 }: {
-  queen: ClaudeCodeQueen;
-  dragging: boolean;
-  onCardMouseDown: (e: React.MouseEvent) => void;
+  queen: AgentQueen;
+  onOpen: () => void;
 }) {
   const working = queen.conversations.some((c) => c.running);
   const { t } = useI18n();
   return (
     <div className="flex flex-col items-center w-full">
       <div
-        onMouseDown={onCardMouseDown}
-        title={t("Run by Claude Code · drag to move · click to see her conversations")}
-        className={`group flex flex-col items-center justify-center rounded-xl border border-dashed bg-card p-4 w-full h-[8.125rem] text-center select-none ${
-          dragging ? "cursor-grabbing shadow-xl ring-2 ring-primary/40" : "cursor-grab transition-all duration-200"
-        } border-border/80 hover:border-primary/30 hover:bg-primary/[0.03]`}
+        onClick={onOpen}
+        title={t("Run by {kind} · open her conversations", { kind: queen.kind })}
+        className="group flex flex-col items-center justify-center rounded-xl border border-dashed bg-card p-4 w-full h-[8.125rem] text-center select-none cursor-pointer transition-all duration-200 border-border/80 hover:border-primary/30 hover:bg-primary/[0.03]"
       >
         <div className="mb-2.5 relative">
           <div className="w-11 h-11 rounded-full bg-primary/10 text-primary flex items-center justify-center">
@@ -378,10 +324,10 @@ function ClaudeCodeCard({
       </div>
       <div className="mt-1.5 text-[10px] uppercase tracking-wider text-muted-foreground">
         {queen.conversations.length === 1
-          ? t("Claude Code · {n} chat", { n: queen.conversations.length })
-          : t("Claude Code · {n} chats", { n: queen.conversations.length })}
+          ? t("{kind} · {n} chat", { n: queen.conversations.length, kind: queen.kind })
+          : t("{kind} · {n} chats", { n: queen.conversations.length, kind: queen.kind })}
       </div>
-      {queen.auth === "subscription" && (
+      {queen.kind === "claude-code" && queen.auth === "subscription" && (
         <div className="text-[10px] text-amber-600" title={t("Runs on a Claude subscription: at your own risk")}>
           {t("subscription · at your own risk")}
         </div>
@@ -390,180 +336,76 @@ function ClaudeCodeCard({
   );
 }
 
-/* ── Main org chart page ──────────────────────────────────────────────── */
+type DisabledQueen = { id: string; name: string; title: string };
 
-// Fixed left-to-right order for queen cards
+function DisabledQueenCard({ queen, onEnable }: { queen: DisabledQueen; onEnable: () => void }) {
+  const { t } = useI18n();
+  return (
+    <div className="flex flex-col items-center w-full">
+      <div className="flex flex-col items-center justify-center rounded-xl border border-border/60 bg-card p-4 w-full h-[8.125rem] text-center select-none opacity-50 grayscale">
+        <div className="mb-2.5">
+          <QueenAvatar queenId={queen.id} name={queen.name || queen.id} />
+        </div>
+        <span className="text-[13px] font-semibold tracking-[-0.01em] line-clamp-1 text-muted-foreground line-through">
+          {queen.name || queen.id}
+        </span>
+        <span className="text-[11px] text-muted-foreground mt-0.5 line-clamp-1">{t("Disabled")}</span>
+      </div>
+      <button
+        onClick={onEnable}
+        className="mt-2 rounded-md border border-primary/30 px-2.5 py-1 text-[10px] font-medium text-primary transition-colors hover:bg-primary/10"
+      >
+        {t("Enable")}
+      </button>
+    </div>
+  );
+}
+
+/* ── Main queens page ─────────────────────────────────────────────────── */
+
 export default function OrgChart() {
   const navigate = useNavigate();
   const { t } = useI18n();
-  const { queenProfiles: unsortedQueenProfiles, colonies, userProfile, userAvatarVersion, userHasAvatar } = useColony();
-  const { me } = useMe();
-  const setQueenPosition = useSetQueenPosition();
-  const setQueenPositions = useSetQueenPositions();
-  const resetQueenPositions = useResetQueenPositions();
-  const orderedQueens = orderQueens(
-    unsortedQueenProfiles,
-    Object.keys(me?.preferences?.queens ?? {}),
-  );
-  // Decommissioned queens are hidden from the chart; they live behind the
-  // "decommissioned" toggle in the header where they can be re-enabled.
-  const queenProfiles = orderedQueens.filter(
-    (q) => !isQueenDecommissioned(me, q.id),
-  );
-  // Queens run by Claude Code sit on the chart beside the others, after them.
-  const [claudeQueens, setClaudeQueens] = useState<ClaudeCodeQueen[]>([]);
+  const { queenProfiles: unsortedQueenProfiles, colonies, refresh } = useColony();
+  const orderedQueens = orderQueens(unsortedQueenProfiles);
+  const [agentQueens, setAgentQueens] = useState<AgentQueen[]>([]);
   useEffect(() => {
-    claudeCodeQueensApi.list().then((r) => setClaudeQueens(r.queens)).catch(() => {});
+    agentQueensApi.list().then((r) => setAgentQueens(r.agents)).catch(() => {});
   }, []);
-  const claudeIds = new Set(claudeQueens.map((q) => q.id));
-  const cardIds = [...queenProfiles.map((q) => q.id), ...claudeQueens.map((q) => q.id)];
+  const [disabledQueens, setDisabledQueens] = useState<DisabledQueen[]>([]);
+  const loadDisabled = useCallback(async () => {
+    try {
+      setDisabledQueens((await queensApi.listRemoved()).queens);
+    } catch {
+      // An empty disabled list is a safe fallback.
+    }
+  }, []);
+  useEffect(() => {
+    void loadDisabled();
+  }, [loadDisabled]);
+  const enableQueen = async (queenId: string) => {
+    try {
+      await queensApi.restoreQueen(queenId);
+      await loadDisabled();
+      refresh();
+    } catch {
+      // Leave the card in place; the Manage panel shows the error.
+    }
+  };
   const [selectedColony, setSelectedColony] = useState<Colony | null>(null);
-  const [showDecommissioned, setShowDecommissioned] = useState(false);
-
-  // Pan & zoom state
-  const [zoom, setZoom] = useState(1);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [dragging, setDragging] = useState(false);
-  const dragStart = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
-  const MIN_ZOOM = 0.3;
-  const MAX_ZOOM = 2;
-
-  // Per-card drag state. `localPositions` holds optimistic positions for cards
-  // moved this session (takes precedence over the saved/default position so
-  // there's no flicker between drop and the /v1/me refetch). `cardDrag` tracks
-  // the in-flight drag; `draggingId` drives cursor/elevation styling.
-  const [localPositions, setLocalPositions] = useState<Record<string, { x: number; y: number }>>({});
-  const [draggingId, setDraggingId] = useState<string | null>(null);
-  const cardDrag = useRef<{
-    id: string; startX: number; startY: number;
-    origX: number; origY: number; lastX: number; lastY: number; moved: boolean;
-  } | null>(null);
-
-  // Effective on-canvas position per visible card: optimistic > saved > default.
-  const positions: Record<string, { x: number; y: number }> = {};
-  cardIds.forEach((id, i) => {
-    const saved = me?.preferences?.queens?.[id]?.pos;
-    positions[id] =
-      localPositions[id] ??
-      (saved && typeof saved.x === "number" && typeof saved.y === "number"
-        ? { x: saved.x, y: saved.y }
-        : defaultQueenPos(i, cardIds.length));
-  });
-
-  // True when at least one card has been moved (this session or persisted) —
-  // gates the reset control.
-  const hasCustomPositions =
-    Object.keys(localPositions).length > 0 ||
-    cardIds.some((id) => me?.preferences?.queens?.[id]?.pos != null);
-
-  // Positions captured at the moment of reset, so the button can offer "Undo"
-  // to put them back. Cleared once the user moves a card again (a new layout).
-  const [undoSnapshot, setUndoSnapshot] = useState<Record<string, { x: number; y: number }> | null>(null);
-
-  const handleResetPositions = () => {
-    const snapshot: Record<string, { x: number; y: number }> = {};
-    for (const id of cardIds) {
-      const saved = me?.preferences?.queens?.[id]?.pos;
-      const hasCustom =
-        localPositions[id] != null ||
-        (saved && typeof saved.x === "number" && typeof saved.y === "number");
-      if (hasCustom) snapshot[id] = positions[id];
+  const [newOpen, setNewOpen] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const disableQueen = async (queenId: string) => {
+    try {
+      await queensApi.removeQueen(queenId);
+      await loadDisabled();
+      refresh();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : t("Couldn't disable the queen"));
     }
-    setUndoSnapshot(Object.keys(snapshot).length > 0 ? snapshot : null);
-    setLocalPositions({});
-    void resetQueenPositions();
   };
 
-  const handleUndoReset = () => {
-    if (!undoSnapshot) return;
-    setLocalPositions(undoSnapshot);
-    void setQueenPositions(undoSnapshot);
-    setUndoSnapshot(null);
-  };
-
-  const handleWheel = useCallback((e: React.WheelEvent) => {
-    e.preventDefault();
-    const delta = e.deltaY > 0 ? 0.93 : 1.07;
-    setZoom((z) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, z * delta)));
-  }, []);
-
-  const startCardDrag = (e: React.MouseEvent, id: string, pos: { x: number; y: number }) => {
-    if (e.button !== 0) return;
-    e.stopPropagation(); // don't let the canvas start a pan
-    e.preventDefault(); // suppress native image/text drag that steals the mouseup
-    cardDrag.current = {
-      id, startX: e.clientX, startY: e.clientY,
-      origX: pos.x, origY: pos.y, lastX: pos.x, lastY: pos.y, moved: false,
-    };
-    setDraggingId(id);
-  };
-
-  const handleMouseDown = (e: React.MouseEvent) => {
-    if (e.button !== 0) return;
-    setDragging(true);
-    dragStart.current = { x: e.clientX, y: e.clientY, panX: pan.x, panY: pan.y };
-  };
-
-  // Drag move/up live on `window` (not the canvas div) so a release is caught
-  // even when the pointer is over a child that stops propagation or has left
-  // the canvas — otherwise the card "glues" to the cursor after the button is
-  // up. The latest-closure refs keep these in sync without re-subscribing every
-  // render. The effect below attaches them only while a drag is in flight.
-  const onDragMove = (e: MouseEvent) => {
-    const cd = cardDrag.current;
-    if (cd) {
-      const dx = (e.clientX - cd.startX) / zoom;
-      const dy = (e.clientY - cd.startY) / zoom;
-      if (Math.abs(e.clientX - cd.startX) + Math.abs(e.clientY - cd.startY) > 4) cd.moved = true;
-      const nx = clamp(cd.origX + dx, 8, CANVAS_W - CARD_W - 8);
-      const ny = clamp(cd.origY + dy, CEO_Y + CEO_H + 16, CANVAS_H - CARD_H - 8);
-      cd.lastX = nx;
-      cd.lastY = ny;
-      setLocalPositions((prev) => ({ ...prev, [cd.id]: { x: nx, y: ny } }));
-      return;
-    }
-    if (!dragging) return;
-    setPan({
-      x: dragStart.current.panX + (e.clientX - dragStart.current.x),
-      y: dragStart.current.panY + (e.clientY - dragStart.current.y),
-    });
-  };
-
-  const onDragUp = () => {
-    const cd = cardDrag.current;
-    if (cd) {
-      cardDrag.current = null;
-      setDraggingId(null);
-      if (cd.moved) {
-        setUndoSnapshot(null); // a new layout supersedes the post-reset undo
-        void setQueenPosition(cd.id, { x: cd.lastX, y: cd.lastY });
-      } else {
-        // No movement: a click, which opens her profile (a Claude Code queen's read-only page).
-        navigate(claudeIds.has(cd.id) ? `/claude-code/${cd.id}` : `/queen/${cd.id}/profile`);
-      }
-      return;
-    }
-    setDragging(false);
-  };
-
-  const dragMoveRef = useRef(onDragMove);
-  const dragUpRef = useRef(onDragUp);
-  dragMoveRef.current = onDragMove;
-  dragUpRef.current = onDragUp;
-
-  useEffect(() => {
-    if (!draggingId && !dragging) return;
-    const move = (e: MouseEvent) => dragMoveRef.current(e);
-    const up = () => dragUpRef.current();
-    window.addEventListener("mousemove", move);
-    window.addEventListener("mouseup", up);
-    return () => {
-      window.removeEventListener("mousemove", move);
-      window.removeEventListener("mouseup", up);
-    };
-  }, [draggingId, dragging]);
-
-  // Group colonies by their queen profile ID
+  // Group colonies by their queen profile ID.
   const coloniesByQueen = new Map<string, Colony[]>();
   for (const colony of colonies) {
     if (colony.queenProfileId) {
@@ -573,193 +415,105 @@ export default function OrgChart() {
     }
   }
 
-  const initials = userProfile.displayName
-    .trim()
-    .split(/\s+/)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
-
   const handleSelectColony = (colony: Colony) => {
     setSelectedColony(selectedColony?.id === colony.id ? null : colony);
   };
 
-  // Resolve queen name for colony panel
   const colonyQueenName = selectedColony?.queenProfileId
-    ? (queenProfiles.find((q) => q.id === selectedColony.queenProfileId)?.name ?? "")
-    : "";
+    ? (orderedQueens.find((q) => q.id === selectedColony.queenProfileId)?.name ?? '')
+    : '';
+
+  const totalQueens = orderedQueens.length + agentQueens.length + disabledQueens.length;
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden">
-      {/* Page header */}
       <div className="px-6 py-4 border-b border-border/60">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
               <Network className="w-5 h-5 text-primary" />
-              {t("Org Chart")}
+              {t("Queens")}
             </h2>
             <span className="text-xs text-muted-foreground">
-              {t("{n} queens · {m} colonies", { n: cardIds.length, m: colonies.length })}
+              {t("{n} queens · {m} colonies", { n: totalQueens, m: colonies.length })}
             </span>
           </div>
+          <button
+            onClick={() => setNewOpen(true)}
+            className="text-xs px-3 py-1.5 rounded-lg border border-primary/40 bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+          >
+            + {t("New Queen")}
+          </button>
         </div>
       </div>
+
+      {error && (
+        <div className="px-6 py-2 text-[11px] text-red-500 border-b border-border/60">{error}</div>
+      )}
 
       <div className="flex-1 flex overflow-hidden">
-      {/* Main chart area — pannable canvas */}
-      <div
-        className="flex-1 overflow-hidden relative"
-        style={{ cursor: dragging ? "grabbing" : "grab", userSelect: "none" }}
-        onWheel={handleWheel}
-        onMouseDown={handleMouseDown}
-      >
-        {/* Pannable + zoomable content. The canvas is a fixed coordinate
-            space, centered in the viewport (left:50% + translateX(-50%)); cards
-            are positioned absolutely within it from saved/default positions. */}
-        <div
-          style={{
-            position: "absolute",
-            left: "50%",
-            top: 0,
-            transform: `translate(calc(-50% + ${pan.x}px), ${pan.y}px) scale(${zoom})`,
-            transformOrigin: "center top",
-            transition: dragging || draggingId ? "none" : "transform 100ms ease-out",
-          }}
-        >
-          <div className="relative" style={{ width: CANVAS_W, height: CANVAS_H }}>
-            {/* Connector lines: CEO → each queen card. Recomputed from live
-                positions so they follow drags. */}
-            <svg
-              className="absolute left-0 top-0 pointer-events-none text-border"
-              width={CANVAS_W}
-              height={CANVAS_H}
-            >
-              {cardIds.map((id) => {
-                const p = positions[id];
-                // Orthogonal "elbow" routing like a classic org chart: drop
-                // straight down from the CEO, run horizontally, then drop into
-                // the queen card's top — right angles instead of a diagonal.
-                const sx = CENTER_X;
-                const sy = CEO_Y + CEO_H;
-                const ex = p.x + CARD_W / 2;
-                const ey = p.y;
-                const midY = sy + (ey - sy) / 2;
-                return (
-                  <path
-                    key={id}
-                    d={`M ${sx} ${sy} V ${midY} H ${ex} V ${ey}`}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1}
-                    strokeDasharray={claudeIds.has(id) ? "4 3" : undefined}
-                  />
-                );
-              })}
-            </svg>
-
-            {/* CEO card — fixed (it's the user); dragging it pans the canvas. */}
-            <div
-              className="absolute rounded-xl border border-border/60 bg-card px-8 py-5 text-center"
-              style={{ left: CEO_X, top: CEO_Y, width: CEO_W }}
-            >
-              <UserAvatar initials={initials} avatarVersion={userAvatarVersion} userHasAvatar={userHasAvatar} />
-              <div className="font-semibold text-sm text-foreground">
-                {userProfile.displayName || t("You")}
-              </div>
-              <div className="text-xs text-muted-foreground mt-0.5">
-                {t("CEO / Founder")}
-              </div>
-            </div>
-
-            {/* Queens — freely positioned, draggable */}
-            {queenProfiles.map((queen) => {
-              const p = positions[queen.id];
-              return (
-                <div
-                  key={queen.id}
-                  className="absolute"
-                  style={{ left: p.x, top: p.y, width: CARD_W, zIndex: draggingId === queen.id ? 10 : 1 }}
-                >
-                  <QueenCard
-                    queen={queen}
-                    colonies={coloniesByQueen.get(queen.id) ?? []}
-                    decommissioned={isQueenDecommissioned(me, queen.id)}
-                    dragging={draggingId === queen.id}
-                    onCardMouseDown={(e) => startCardDrag(e, queen.id, p)}
-                    onSelectColony={handleSelectColony}
-                  />
-                </div>
-              );
-            })}
-
-            {/* Queens run by Claude Code — draggable too, opened read only */}
-            {claudeQueens.map((queen) => {
-              const p = positions[queen.id];
-              return (
-                <div
-                  key={queen.id}
-                  className="absolute"
-                  style={{ left: p.x, top: p.y, width: CARD_W, zIndex: draggingId === queen.id ? 10 : 1 }}
-                >
-                  <ClaudeCodeCard
-                    queen={queen}
-                    dragging={draggingId === queen.id}
-                    onCardMouseDown={(e) => startCardDrag(e, queen.id, p)}
-                  />
-                </div>
-              );
-            })}
+        <div className="flex-1 overflow-auto p-6">
+          <div className="text-[11px] uppercase tracking-wider text-muted-foreground mb-3">
+            {t("Active queens")} · {orderedQueens.length + agentQueens.length}
           </div>
-        </div>
-
-        {/* Floating leader-catalog control, bottom-right of the canvas */}
-        <div
-          className="absolute bottom-4 right-4 z-20 flex flex-col items-end gap-2"
-          onMouseDown={(e) => e.stopPropagation()}
-          onWheel={(e) => e.stopPropagation()}
-          style={{ cursor: "default" }}
-        >
-          {showDecommissioned && (
-            <div className="w-[66rem] max-w-[90vw] max-h-[60vh] overflow-y-auto rounded-xl border border-border/60 bg-card shadow-xl p-4">
-              <div className="text-[11px] uppercase tracking-wider text-muted-foreground mb-3">
-                {t("Positions · add or remove one, hire its lead, or re-enable one that's decommissioned")}
+          <div
+            className="grid gap-4"
+            style={{ gridTemplateColumns: "repeat(auto-fill, minmax(10rem, 1fr))" }}
+          >
+            {orderedQueens.map((queen) => (
+              <div key={queen.id} className="min-w-0">
+                <QueenCard
+                  queen={queen}
+                  colonies={coloniesByQueen.get(queen.id) ?? []}
+                  onOpen={() => navigate(`/queen/${queen.id}/profile`)}
+                  onDisable={() => void disableQueen(queen.id)}
+                  onSelectColony={handleSelectColony}
+                />
               </div>
-              <PositionCatalog />
+            ))}
+            {agentQueens.map((queen) => (
+              <div key={queen.id} className="min-w-0">
+                <AgentCard
+                  queen={queen}
+                  onOpen={() => navigate(`/agent-queens/${queen.kind}/${queen.id}`)}
+                />
+              </div>
+            ))}
+          </div>
+
+          {disabledQueens.length > 0 && (
+            <div className="mt-8">
+              <div className="text-[11px] uppercase tracking-wider text-muted-foreground mb-3">
+                {t("Disabled queens")} · {disabledQueens.length}
+              </div>
+              <div
+                className="grid gap-4"
+                style={{ gridTemplateColumns: "repeat(auto-fill, minmax(10rem, 1fr))" }}
+              >
+                {disabledQueens.map((queen) => (
+                  <div key={queen.id} className="min-w-0">
+                    <DisabledQueenCard queen={queen} onEnable={() => void enableQueen(queen.id)} />
+                  </div>
+                ))}
+              </div>
             </div>
           )}
-          <div className="flex items-center gap-2">
-            <button
-              onClick={undoSnapshot ? handleUndoReset : handleResetPositions}
-              disabled={!undoSnapshot && !hasCustomPositions}
-              title={undoSnapshot ? t("Undo the reset and restore positions") : t("Reset queen positions to the default layout")}
-              className="w-32 text-center px-3 py-1.5 rounded-lg border border-border/60 bg-card text-xs font-medium text-muted-foreground shadow-md hover:text-foreground hover:border-primary/30 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-muted-foreground disabled:hover:border-border/60"
-            >
-              {undoSnapshot ? t("Undo") : t("Reset")}
-            </button>
-            <button
-              onClick={() => setShowDecommissioned((v) => !v)}
-              className="w-32 text-center px-3 py-1.5 rounded-lg border border-border/60 bg-card text-xs font-medium text-muted-foreground shadow-md hover:text-foreground hover:border-primary/30 transition-colors"
-            >
-              {t("Leader Catalog")}
-            </button>
-          </div>
         </div>
-      </div>
 
-      {/* Colony detail side panel */}
-      {selectedColony && (
-        <ColonyDetailPanel
-          colony={selectedColony}
-          queenName={colonyQueenName}
-          onClose={() => setSelectedColony(null)}
-          onIconChange={(colonyId, icon) => {
-            setSelectedColony((prev) => prev && prev.id === colonyId ? { ...prev, icon } : prev);
-          }}
-        />
-      )}
+        {selectedColony && (
+          <ColonyDetailPanel
+            colony={selectedColony}
+            queenName={colonyQueenName}
+            onClose={() => setSelectedColony(null)}
+            onIconChange={(colonyId, icon) => {
+              setSelectedColony((prev) => prev && prev.id === colonyId ? { ...prev, icon } : prev);
+            }}
+          />
+        )}
       </div>
+      {newOpen && (
+        <NewQueenDialog onClose={() => setNewOpen(false)} onCreated={() => void loadDisabled()} />
+      )}
     </div>
   );
 }
