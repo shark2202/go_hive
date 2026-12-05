@@ -8,17 +8,17 @@
   "captures": {
     "reference": {
       "file": "go_hive/docs/e2e-assets/sse-payload-parity/capture-reference.json",
-      "sha256": "fadf64914bafd5515f97e32f8d9cdcb256daa0c5fff14fce2bb98b031b5d60c5"
+      "sha256": "29a4d16793782885176ae50a75bc631e1174212420869c96899104806dd16a5f"
     },
     "target": {
       "file": "go_hive/docs/e2e-assets/sse-payload-parity/capture-target.json",
-      "sha256": "64425d08e7382aca465e284c5ea1e2802e884b78e00da2c270758d9fef71af87"
+      "sha256": "15ea826f92fa0cb21b92614e89dfcfc917b1be3c993f4d7328aef5724b58732c"
     }
   },
-  "generated_at": "2026-12-02T01:35:42+08:00",
+  "generated_at": "2026-12-05T12:35:56+08:00",
   "reference": {
     "implementation": "python",
-    "version": "hive 1.0.14"
+    "version": "hive 1.0.15"
   },
   "scenario": "create queen session -> opening turn settles -> subscribe -> text turn -> ask_user turn -> answer -> reconnect replay -> stop",
   "schema": "hive-sse-frames/1",
@@ -27,37 +27,37 @@
       "reference_core_frames": 42,
       "reference_frames": 43,
       "target_core_frames": 42,
-      "target_frames": 55
+      "target_frames": 43
     },
     "live": {
       "reference_core_frames": 34,
       "reference_frames": 35,
       "target_core_frames": 34,
-      "target_frames": 47
+      "target_frames": 35
     },
     "replay": {
       "reference_core_frames": 17,
       "reference_frames": 17,
       "target_core_frames": 17,
-      "target_frames": 23
+      "target_frames": 17
     },
     "stop": {
       "reference_core_frames": 18,
       "reference_frames": 18,
-      "target_core_frames": 17,
-      "target_frames": 23
+      "target_core_frames": 18,
+      "target_frames": 18
     }
   },
   "target": {
     "implementation": "go_hive",
-    "version": "hive 1.0.26-go.1"
+    "version": "hive 1.0.27-go.1"
   },
   "totals": {
     "core_frames_reference": 111,
-    "core_frames_target": 110,
-    "dropped_go_envelope": 36,
+    "core_frames_target": 111,
+    "dropped_go_envelope": 0,
     "frames_reference": 113,
-    "frames_target": 148
+    "frames_target": 113
   },
   "transforms": {
     "async_position_types": [

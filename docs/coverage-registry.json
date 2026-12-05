@@ -241,7 +241,7 @@
       "frontend_gap_product": false,
       "frontend_gap_rationale": "",
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:92 (const); go_hive/go-hive/internal/server/chat_turn_emitter.go:162 (emitter); go_hive/go-hive/frontend/src/api/types.ts:287 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:92 (const); go_hive/go-hive/internal/server/chat_turn_emitter.go:168 (emitter); go_hive/go-hive/frontend/src/api/types.ts:287 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:context_usage_updated",
@@ -325,7 +325,7 @@
       "frontend_gap_product": false,
       "frontend_gap_rationale": "",
       "frontend_handler": true,
-      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:142 (const); go_hive/go-hive/internal/server/routes_events.go:161 (emitter); go_hive/go-hive/frontend/src/api/types.ts:316 (frontend)",
+      "go_anchor": "go_hive/go-hive/internal/eventbus/event_type.go:142 (const); go_hive/go-hive/internal/server/routes_events.go:176 (emitter); go_hive/go-hive/frontend/src/api/types.ts:316 (frontend)",
       "go_const": true,
       "go_emitter": true,
       "id": "event:crm_changed",
@@ -468,7 +468,7 @@
       "emitter_gap_product": false,
       "emitter_gap_rationale": "sole producer is the Python graph execution host, which Go does not port",
       "frontend_gap_category": "out_of_scope",
-      "frontend_gap_evidence": "core/framework/host/execution_manager.py:774 (graph-host publish); go_hive/go-hive/internal/server/chat_routes.go:385 (default session SSE feed (excludes it))",
+      "frontend_gap_evidence": "core/framework/host/execution_manager.py:774 (graph-host publish); go_hive/go-hive/internal/server/chat_routes.go:427 (default session SSE feed (excludes it))",
       "frontend_gap_product": false,
       "frontend_gap_rationale": "graph-era event: its only producer is the Python graph execution host, Go has no graph host and no emitter, and it is not in the default session SSE feed",
       "frontend_handler": false,
@@ -947,7 +947,7 @@
     },
     {
       "emitter_gap_category": "synthetic_sse",
-      "emitter_gap_evidence": "go_hive/go-hive/internal/server/chat_routes.go:314 (direct SSE frame)",
+      "emitter_gap_evidence": "go_hive/go-hive/internal/server/chat_routes.go:338 (direct SSE frame)",
       "emitter_gap_product": false,
       "emitter_gap_rationale": "fresh subscribers receive a synthesized first frame queued directly, not a bus Publish",
       "frontend_gap_category": null,
@@ -1329,7 +1329,7 @@
       "emitter_gap_product": false,
       "emitter_gap_rationale": "",
       "frontend_gap_category": "frontend_noop",
-      "frontend_gap_evidence": "go_hive/go-hive/internal/agentloop/replay.go:66 (steer prefix on the tool result); core/frontend/src/lib/chat-helpers.ts:884 (reference consumer path for the tool result); go_hive/go-hive/internal/server/chat_routes.go:385 (default session SSE feed (excludes it))",
+      "frontend_gap_evidence": "go_hive/go-hive/internal/agentloop/replay.go:66 (steer prefix on the tool result); core/frontend/src/lib/chat-helpers.ts:884 (reference consumer path for the tool result); go_hive/go-hive/internal/server/chat_routes.go:427 (default session SSE feed (excludes it))",
       "frontend_gap_product": false,
       "frontend_gap_rationale": "the reference frontend has no consumer and the event is not in the default session SSE feed, so no chat surface receives it; the loop's product behaviour (warn, then still execute) travels in the tool result carried by the existing tool_call_completed path, so a dedicated toast/pill would be an invention",
       "frontend_handler": false,
@@ -1430,7 +1430,7 @@
     },
     {
       "emitter_gap_category": "synthetic_sse",
-      "emitter_gap_evidence": "go_hive/go-hive/internal/server/chat_routes.go:509 (ephemeral trigger frame)",
+      "emitter_gap_evidence": "go_hive/go-hive/internal/server/chat_routes.go:557 (ephemeral trigger frame)",
       "emitter_gap_product": false,
       "emitter_gap_rationale": "authoritative trigger replay builds ephemeral frames and never publishes them to the bus",
       "frontend_gap_category": null,
@@ -1741,7 +1741,7 @@
     },
     {
       "commit": "abd646b7 (merge bb1bf6b1)",
-      "go_anchor": "go_hive/contracts/config-support-ledger.json:878",
+      "go_anchor": "go_hive/contracts/config-support-ledger.json:782",
       "id": "gap:env_ledger_anchor",
       "lane": "wave83-fix",
       "notes": "The hand-maintained config-support-ledger anchor now points at writeCompactionReport(agentCtx, ratioBefore, ratioAfter, preInventory).",
@@ -1767,7 +1767,7 @@
       "events": "30a7ef9f8b59cec03bd5a3d8b3afe9d3c0c5f5556b2f042293cabad46caf3e26",
       "phase": "8b3b20225a9b2818dd02f03f6bcb384b7e4b57c657ad5984756591ada1ac879b",
       "synthetic": "e5295c5906ffb92f4391da2250be3bdd24457d3e3a83109cdffb33a1ac7e2537",
-      "tests": "f12d5b807f8eee12b91aac92af5fe8d796564325a2c50f22a37d0d772bd97745"
+      "tests": "d87dfb193cab0dff52f7abd5b525b402ddb6673fa9fcd35caad30b7b177f74be"
     },
     "note": "No wall-clock timestamp is emitted; reruns are byte-identical for identical inputs.",
     "upstream": [
@@ -2296,11 +2296,11 @@
     },
     "test_mapping": {
       "directories": 22,
-      "go_tests": 7099,
+      "go_tests": 7108,
       "go_tests_no_parity_ref": 11,
       "mapped": 11,
       "missing": 0,
-      "parity_refs": 7797,
+      "parity_refs": 7807,
       "python_tests": 6218
     }
   },
@@ -2479,7 +2479,7 @@
       "id": "tests:core/framework/agent_loop/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 921,
+      "parity_refs": 925,
       "path": "core/framework/agent_loop/tests",
       "python_tests": 5,
       "status": "mapped",
@@ -2565,11 +2565,11 @@
       "go_packages": [
         "internal/server"
       ],
-      "go_tests": 949,
+      "go_tests": 955,
       "id": "tests:core/framework/server/tests",
       "notes": "",
       "owner": "qa",
-      "parity_refs": 1355,
+      "parity_refs": 1360,
       "path": "core/framework/server/tests",
       "python_tests": 293,
       "status": "mapped",
@@ -2595,7 +2595,7 @@
       "go_packages": [
         "internal"
       ],
-      "go_tests": 7066,
+      "go_tests": 7075,
       "id": "tests:core/tests",
       "notes": "cross-cutting aggregate; overlaps package rows",
       "owner": "qa",
@@ -2640,7 +2640,7 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 219,
+      "go_tests": 218,
       "id": "tests:tools/src/aden_tools/tools/attio_tool/tests",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -2655,7 +2655,7 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 219,
+      "go_tests": 218,
       "id": "tests:tools/src/aden_tools/tools/google_docs_tool/tests",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -2670,7 +2670,7 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 219,
+      "go_tests": 218,
       "id": "tests:tools/src/aden_tools/tools/google_sheets_tool/tests",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -2685,7 +2685,7 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 219,
+      "go_tests": 218,
       "id": "tests:tools/src/aden_tools/tools/hubspot_tool/tests",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -2700,7 +2700,7 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 219,
+      "go_tests": 218,
       "id": "tests:tools/src/aden_tools/tools/intercom_tool/tests",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -2715,7 +2715,7 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 219,
+      "go_tests": 218,
       "id": "tests:tools/src/aden_tools/tools/linear_tool/tests",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -2730,7 +2730,7 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 219,
+      "go_tests": 218,
       "id": "tests:tools/src/aden_tools/tools/pushover_tool/tests",
       "notes": "Go tests exist but none cite this Python directory",
       "owner": "qa",
@@ -2745,7 +2745,7 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 219,
+      "go_tests": 218,
       "id": "tests:tools/tests",
       "notes": "",
       "owner": "qa",
@@ -2790,7 +2790,7 @@
       "go_packages": [
         "internal/tools"
       ],
-      "go_tests": 219,
+      "go_tests": 218,
       "id": "tests:tools/tests/tools",
       "notes": "",
       "owner": "qa",

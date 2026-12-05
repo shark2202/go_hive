@@ -248,22 +248,3 @@ func TestToolRegistryWithoutProcessMCPLoadsNothing(t *testing.T) {
 		t.Fatalf("registry loaded MCP without a loader: %v", registry.RegisteredNames())
 	}
 }
-
-// TestSetMCPCallResultTimeoutOverrides checks the configurable timeout and
-// restores the default for the rest of the package's tests.
-//
-// Parity-exempt: the Python client reads its timeout once from the env at
-// import; the Go port also accepts a configuration.json value.
-func TestSetMCPCallResultTimeoutOverrides(t *testing.T) {
-	previous := mcpCallResultTimeoutOverride.Load()
-	t.Cleanup(func() { mcpCallResultTimeoutOverride.Store(previous) })
-
-	SetMCPCallResultTimeout(7 * time.Second)
-	if got := MCPCallResultTimeout(); got != 7*time.Second {
-		t.Fatalf("timeout = %s", got)
-	}
-	SetMCPCallResultTimeout(0)
-	if got := MCPCallResultTimeout(); got != 7*time.Second {
-		t.Fatalf("non-positive timeout must be ignored, got %s", got)
-	}
-}

@@ -1,50 +1,56 @@
 {
-  "generated": "2026-12-03T19:34:39+08:00",
-  "branch": "main",
-  "commit": "59e6b222f",
-  "baseline": "59e6b222f",
+  "generated": "2026-12-05T07:36:04+08:00",
+  "branch": "lane/api-nonget",
+  "commit": "7bf03ee1d",
+  "baseline": "e3a99fb01",
   "python": {
     "version": "hive 1.0.15",
-    "port": 18900,
-    "home": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home"
+    "port": 18956,
+    "home": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home"
   },
   "go": {
     "version": "hive 1.0.27-go.1",
-    "port": 18901,
-    "home": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home"
+    "port": 18957,
+    "home": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home"
   },
   "summary": {
-    "total": 148,
-    "passed": 148,
+    "total": 175,
+    "passed": 175,
     "failed": 0,
-    "mutating_calls": 100,
-    "unique_mutating_routes": 81,
-    "write_path_shapes": 74,
+    "mutating_calls": 127,
+    "unique_mutating_routes": 99,
+    "write_path_shapes": 90,
     "read_probes": 48,
     "non_get_contract_routes": 131,
-    "non_get_probed": 81,
-    "non_get_not_probed": 50,
+    "non_get_probed": 99,
+    "non_get_not_probed": 32,
+    "non_get_block_classes": {
+      "external-blocked": 26,
+      "not-safe": 6
+    },
     "registered_gaps": [],
     "unregistered_failures": []
   },
   "coverage_summary": {
     "contract_non_get": 131,
-    "probed": 81,
-    "not_probed": 50,
+    "probed": 99,
+    "not_probed": 32,
     "probed_methods": {
-      "DELETE": 16,
+      "DELETE": 17,
       "PATCH": 9,
-      "POST": 40,
-      "PUT": 16
+      "POST": 55,
+      "PUT": 18
     },
     "not_probed_reason_counts": {
       "destructive": 1,
       "host_side_effect": 3,
-      "llm": 7,
-      "network": 21,
-      "process_spawn": 1,
-      "runtime": 6,
-      "setup": 11
+      "llm": 8,
+      "network": 18,
+      "setup": 2
+    },
+    "not_probed_block_class_counts": {
+      "external-blocked": 26,
+      "not-safe": 6
     },
     "probed_routes": [
       "DELETE /api/agents",
@@ -62,6 +68,7 @@
       "POST /api/colonies/{}/worker_profiles",
       "DELETE /api/colonies/{}/worker_profiles/{}",
       "PUT /api/colony/{}/notifications",
+      "POST /api/colony/{}/notifications/test",
       "PATCH /api/colony/{}/tools",
       "PUT /api/config/external-skills",
       "PUT /api/config/features",
@@ -75,13 +82,16 @@
       "PUT /api/config/rate-limits",
       "PUT /api/config/sentinel",
       "POST /api/credentials",
+      "POST /api/credentials/check-agent",
       "POST /api/credentials/local",
       "DELETE /api/credentials/local/{}/{}",
+      "POST /api/credentials/validate-key",
       "DELETE /api/credentials/{}",
       "POST /api/mcp/servers",
       "DELETE /api/mcp/servers/{}",
       "POST /api/mcp/servers/{}/disable",
       "POST /api/mcp/servers/{}/enable",
+      "POST /api/mcp/servers/{}/health",
       "POST /api/mcp/servers/{}/mode",
       "DELETE /api/memories/file",
       "POST /api/memories/file",
@@ -90,6 +100,7 @@
       "DELETE /api/models/endpoints/{}",
       "PUT /api/models/endpoints/{}",
       "DELETE /api/models/slots/{}",
+      "PUT /api/models/slots/{}",
       "POST /api/prompts",
       "DELETE /api/prompts/{}",
       "PATCH /api/prompts/{}",
@@ -102,23 +113,34 @@
       "PATCH /api/queen/{}/profile",
       "POST /api/queen/{}/remove",
       "POST /api/queen/{}/restore",
+      "POST /api/queen/{}/session",
+      "POST /api/queen/{}/session/new",
+      "POST /api/queen/{}/session/select",
       "POST /api/queen/{}/skills",
       "POST /api/queen/{}/skills/reload",
       "DELETE /api/queen/{}/skills/{}",
       "PATCH /api/queen/{}/skills/{}",
       "PUT /api/queen/{}/skills/{}/body",
       "POST /api/queen/{}/skills/{}/rename",
+      "PUT /api/queen/{}/soul",
+      "POST /api/queen/{}/soul/proposals/{}/decide",
+      "POST /api/queen/{}/soul/rollback",
       "DELETE /api/queen/{}/tools",
       "PATCH /api/queen/{}/tools",
       "POST /api/sessions",
       "DELETE /api/sessions/history/{}",
       "DELETE /api/sessions/{}",
+      "POST /api/sessions/{}/cancel-queen",
+      "DELETE /api/sessions/{}/colony",
+      "POST /api/sessions/{}/colony",
+      "POST /api/sessions/{}/colony/resolve_missed",
       "POST /api/sessions/{}/dismiss-colony-pivot",
       "POST /api/sessions/{}/fork",
       "POST /api/sessions/{}/mark-colony-spawned",
       "POST /api/sessions/{}/presence",
       "POST /api/sessions/{}/record-message",
       "POST /api/sessions/{}/report-bundle",
+      "POST /api/sessions/{}/skill-installs/{}",
       "POST /api/sessions/{}/tasks/clear-completed",
       "POST /api/sessions/{}/tasks/unarchive",
       "PATCH /api/sessions/{}/title",
@@ -127,15 +149,14 @@
       "POST /api/sessions/{}/triggers/{}/activate",
       "POST /api/sessions/{}/triggers/{}/deactivate",
       "POST /api/sessions/{}/upload-attachment",
+      "POST /api/sessions/{}/workers/stop-all",
+      "POST /api/sessions/{}/workers/{}/stop",
       "POST /api/skills/upload"
     ],
     "not_probed_routes": [
       "POST /api/browser/tab/reveal",
       "POST /api/colonies/{}/reveal",
-      "POST /api/colony/{}/notifications/test",
-      "POST /api/credentials/check-agent",
       "POST /api/credentials/resync",
-      "POST /api/credentials/validate-key",
       "POST /api/crm/changed",
       "POST /api/crm/claim",
       "POST /api/crm/grid/{}",
@@ -151,35 +172,20 @@
       "PATCH /api/global/data/tables/{}/rows",
       "POST /api/global/data/tables/{}/rows",
       "POST /api/maintenance/janitor/run",
-      "POST /api/mcp/servers/{}/health",
       "POST /api/messages/classify",
       "POST /api/messages/classify-colony",
-      "PUT /api/models/slots/{}",
       "POST /api/queen-mail/letters",
-      "POST /api/queen/{}/session",
-      "POST /api/queen/{}/session/new",
-      "POST /api/queen/{}/session/select",
-      "PUT /api/queen/{}/soul",
-      "POST /api/queen/{}/soul/proposals/{}/decide",
       "POST /api/queen/{}/soul/proposals/{}/probe",
       "POST /api/queen/{}/soul/reflect",
-      "POST /api/queen/{}/soul/rollback",
       "POST /api/sentinel/slack/validate",
       "POST /api/sentinel/telegram/detect-chat",
       "POST /api/sentinel/telegram/validate",
-      "POST /api/sessions/{}/cancel-queen",
       "POST /api/sessions/{}/chat",
-      "DELETE /api/sessions/{}/colony",
-      "POST /api/sessions/{}/colony",
-      "POST /api/sessions/{}/colony/resolve_missed",
       "POST /api/sessions/{}/compact-and-fork",
       "POST /api/sessions/{}/credential-form",
       "POST /api/sessions/{}/queen-context",
       "POST /api/sessions/{}/reveal",
-      "POST /api/sessions/{}/skill-installs/{}",
-      "POST /api/sessions/{}/triggers/{}/run",
-      "POST /api/sessions/{}/workers/stop-all",
-      "POST /api/sessions/{}/workers/{}/stop"
+      "POST /api/sessions/{}/triggers/{}/run"
     ]
   },
   "route_coverage": [
@@ -191,6 +197,7 @@
       "key": "DELETE /api/agents",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Agent-软删除"
@@ -204,6 +211,7 @@
       "key": "PATCH /api/agents/metadata",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Agent-元数据更新"
@@ -217,6 +225,7 @@
       "key": "POST /api/browser/contexts/close",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "浏览器上下文-全部关闭"
@@ -230,6 +239,7 @@
       "key": "POST /api/browser/tab/reveal",
       "coverage": "not_probed",
       "reason_code": "host_side_effect",
+      "block_class": "not-safe",
       "reason": "Reveals/focuses a host browser tab through the desktop bridge; the effect is outside the disposable HIVE_HOME and would disturb the operator's browser.",
       "probes": []
     },
@@ -241,6 +251,7 @@
       "key": "POST /api/colonies/import",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 旧版导入"
@@ -254,9 +265,11 @@
       "key": "PUT /api/colonies/import/chunk/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
-        "Colony 导入-分块"
+        "Colony 导入-分块",
+        "会话-Colony 导入分块"
       ]
     },
     {
@@ -267,9 +280,11 @@
       "key": "POST /api/colonies/import/finalize/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
-        "Colony 导入-完成"
+        "Colony 导入-完成",
+        "会话-Colony 导入完成"
       ]
     },
     {
@@ -280,11 +295,13 @@
       "key": "POST /api/colonies/import/init",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 导入-初始化",
         "Colony 导入-初始化回显",
-        "Colony 导入-取消初始化"
+        "Colony 导入-取消初始化",
+        "会话-Colony 导入初始化"
       ]
     },
     {
@@ -295,6 +312,7 @@
       "key": "DELETE /api/colonies/import/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 导入-取消"
@@ -308,11 +326,13 @@
       "key": "DELETE /api/colonies/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 旧版导入-软删除",
         "Colony 脚手架-软删除",
-        "Colony 软删除"
+        "Colony 软删除",
+        "会话-Colony 夹具清理"
       ]
     },
     {
@@ -323,6 +343,7 @@
       "key": "PATCH /api/colonies/{}/data/tables/{}/rows",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 数据表-更新行"
@@ -336,6 +357,7 @@
       "key": "POST /api/colonies/{}/rename",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 重命名"
@@ -349,6 +371,7 @@
       "key": "POST /api/colonies/{}/reveal",
       "coverage": "not_probed",
       "reason_code": "host_side_effect",
+      "block_class": "not-safe",
       "reason": "Runs the platform file manager (`open` on macOS) on a host path; opening a Finder window is a desktop side effect, not bounded API state.",
       "probes": []
     },
@@ -360,6 +383,7 @@
       "key": "POST /api/colonies/{}/scaffold",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 脚手架-创建"
@@ -373,6 +397,7 @@
       "key": "POST /api/colonies/{}/worker_profiles",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 工作档案-写入"
@@ -386,6 +411,7 @@
       "key": "DELETE /api/colonies/{}/worker_profiles/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 工作档案-删除"
@@ -399,9 +425,11 @@
       "key": "PUT /api/colony/{}/notifications",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
-        "Colony 通知-写入"
+        "Colony 通知-写入",
+        "Colony 通知-切换到 Hive 通道"
       ]
     },
     {
@@ -410,10 +438,13 @@
       "shape": "/api/colony/{}/notifications/test",
       "handler": "handle_test_notification",
       "key": "POST /api/colony/{}/notifications/test",
-      "coverage": "not_probed",
-      "reason_code": "network",
-      "reason": "Sends a live Telegram/Slack test notification through the sentinel channel; requires real bot credentials and an external service.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "Colony 通知-测试发送"
+      ]
     },
     {
       "method": "PATCH",
@@ -423,6 +454,7 @@
       "key": "PATCH /api/colony/{}/tools",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 工具白名单-写入"
@@ -436,6 +468,7 @@
       "key": "PUT /api/config/external-skills",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "外部技能源-写入",
@@ -450,6 +483,7 @@
       "key": "PUT /api/config/features",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "配置功能开关-写入",
@@ -464,6 +498,7 @@
       "key": "PUT /api/config/llm",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "LLM 配置-自定义端点写入"
@@ -477,6 +512,7 @@
       "key": "PUT /api/config/llm-sections",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "LLM 槽位-写入 worker_llm",
@@ -492,6 +528,7 @@
       "key": "PUT /api/config/memory",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "记忆设置-写入",
@@ -506,6 +543,7 @@
       "key": "PUT /api/config/profile",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "用户档案-写入",
@@ -520,6 +558,7 @@
       "key": "POST /api/config/profile/avatar",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "用户头像-上传"
@@ -533,6 +572,7 @@
       "key": "PUT /api/config/provider-library",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "供应商库-写入",
@@ -547,6 +587,7 @@
       "key": "POST /api/config/provider-library/apply",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "供应商库-应用到 judge"
@@ -560,6 +601,7 @@
       "key": "PUT /api/config/rate-limits",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "速率限制-写入",
@@ -574,6 +616,7 @@
       "key": "PUT /api/config/sentinel",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Sentinel 配置-写入",
@@ -588,6 +631,7 @@
       "key": "POST /api/credentials",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "凭据-保存"
@@ -599,10 +643,13 @@
       "shape": "/api/credentials/check-agent",
       "handler": "handle_check_agent",
       "key": "POST /api/credentials/check-agent",
-      "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "Loads an agent's credential nodes and health-checks them (`verify=true` by default); needs a real agent path with credentials and performs provider HTTP calls.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "Agent-凭据检查"
+      ]
     },
     {
       "method": "POST",
@@ -612,6 +659,7 @@
       "key": "POST /api/credentials/local",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "本地凭据-保存"
@@ -625,6 +673,7 @@
       "key": "DELETE /api/credentials/local/{}/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "本地凭据-删除"
@@ -638,6 +687,7 @@
       "key": "POST /api/credentials/resync",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Re-syncs OAuth credentials from the Aden backend; needs ADEN_API_KEY and network access.",
       "probes": []
     },
@@ -647,10 +697,13 @@
       "shape": "/api/credentials/validate-key",
       "handler": "handle_validate_key",
       "key": "POST /api/credentials/validate-key",
-      "coverage": "not_probed",
-      "reason_code": "network",
-      "reason": "Validates a provider key against the provider's HTTP endpoint; explicitly a network health check.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "凭据-校验未知供应商"
+      ]
     },
     {
       "method": "DELETE",
@@ -660,6 +713,7 @@
       "key": "DELETE /api/credentials/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "凭据-删除"
@@ -673,6 +727,7 @@
       "key": "POST /api/crm/changed",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies the team CRM backend (`/v1/...`); the CRM store lives behind the cloud service, not in HIVE_HOME.",
       "probes": []
     },
@@ -684,6 +739,7 @@
       "key": "POST /api/crm/claim",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies the team CRM backend; claim/release semantics are server-side team state.",
       "probes": []
     },
@@ -695,6 +751,7 @@
       "key": "POST /api/crm/grid/{}",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies a CRM grid create to the cloud CRM backend.",
       "probes": []
     },
@@ -706,6 +763,7 @@
       "key": "POST /api/crm/grid/{}/group-counts",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies a CRM group-count query to the cloud CRM backend.",
       "probes": []
     },
@@ -717,6 +775,7 @@
       "key": "POST /api/crm/grid/{}/query",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies a CRM grid query to the cloud CRM backend.",
       "probes": []
     },
@@ -728,6 +787,7 @@
       "key": "DELETE /api/crm/grid/{}/{}",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies a CRM record delete to the cloud CRM backend.",
       "probes": []
     },
@@ -739,6 +799,7 @@
       "key": "PATCH /api/crm/grid/{}/{}",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies a CRM record update to the cloud CRM backend.",
       "probes": []
     },
@@ -750,6 +811,7 @@
       "key": "POST /api/crm/grid/{}/{}/stage",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies a CRM stage move to the cloud CRM backend.",
       "probes": []
     },
@@ -761,6 +823,7 @@
       "key": "POST /api/crm/release",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies the team CRM backend; release semantics are server-side team state.",
       "probes": []
     },
@@ -772,6 +835,7 @@
       "key": "POST /api/global/data/tables/{}/group-counts",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Queries the shared global database service, which is external to both disposable homes.",
       "probes": []
     },
@@ -783,6 +847,7 @@
       "key": "POST /api/global/data/tables/{}/query",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Queries the shared global database service, which is external to both disposable homes.",
       "probes": []
     },
@@ -794,6 +859,7 @@
       "key": "DELETE /api/global/data/tables/{}/rows",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Deletes a row in the shared global database service, which is external to both disposable homes.",
       "probes": []
     },
@@ -805,6 +871,7 @@
       "key": "PATCH /api/global/data/tables/{}/rows",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Updates a row in the shared global database service, which is external to both disposable homes.",
       "probes": []
     },
@@ -816,6 +883,7 @@
       "key": "POST /api/global/data/tables/{}/rows",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Inserts a row in the shared global database service, which is external to both disposable homes.",
       "probes": []
     },
@@ -827,6 +895,7 @@
       "key": "POST /api/maintenance/janitor/run",
       "coverage": "not_probed",
       "reason_code": "destructive",
+      "block_class": "not-safe",
       "reason": "Runs the janitor over HIVE_HOME, retiring stale sessions/artifacts; it is a cleanup action whose timing-dependent deletions would race the matrix's own fixtures.",
       "probes": []
     },
@@ -838,6 +907,7 @@
       "key": "POST /api/mcp/servers",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "MCP 服务-添加"
@@ -851,6 +921,7 @@
       "key": "DELETE /api/mcp/servers/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "MCP 服务-移除"
@@ -864,6 +935,7 @@
       "key": "POST /api/mcp/servers/{}/disable",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "MCP 服务-停用"
@@ -877,6 +949,7 @@
       "key": "POST /api/mcp/servers/{}/enable",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "MCP 服务-启用"
@@ -888,10 +961,13 @@
       "shape": "/api/mcp/servers/{}/health",
       "handler": "handle_health",
       "key": "POST /api/mcp/servers/{}/health",
-      "coverage": "not_probed",
-      "reason_code": "process_spawn",
-      "reason": "Health-checks an MCP server by spawning its subprocess and speaking MCP to it; not a bounded config write.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "MCP 服务-健康检查"
+      ]
     },
     {
       "method": "POST",
@@ -901,6 +977,7 @@
       "key": "POST /api/mcp/servers/{}/mode",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "MCP 服务-切换模式"
@@ -914,6 +991,7 @@
       "key": "DELETE /api/memories/file",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "记忆文件-删除"
@@ -927,6 +1005,7 @@
       "key": "POST /api/memories/file",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "记忆文件-创建"
@@ -940,6 +1019,7 @@
       "key": "PUT /api/memories/file",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "记忆文件-更新"
@@ -953,6 +1033,7 @@
       "key": "POST /api/memories/restore",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "记忆文件-恢复到创建版本"
@@ -966,6 +1047,7 @@
       "key": "POST /api/messages/classify",
       "coverage": "not_probed",
       "reason_code": "llm",
+      "block_class": "external-blocked",
       "reason": "Classifies a message with the configured model; spends an LLM turn and needs model output.",
       "probes": []
     },
@@ -977,6 +1059,7 @@
       "key": "POST /api/messages/classify-colony",
       "coverage": "not_probed",
       "reason_code": "llm",
+      "block_class": "external-blocked",
       "reason": "Classifies a colony message with the configured model; spends an LLM turn and needs model output.",
       "probes": []
     },
@@ -988,9 +1071,11 @@
       "key": "DELETE /api/models/endpoints/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
-        "模型端点-删除"
+        "模型端点-删除",
+        "模型端点-清理本地探测服务"
       ]
     },
     {
@@ -1001,9 +1086,11 @@
       "key": "PUT /api/models/endpoints/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
-        "模型端点-写入"
+        "模型端点-写入",
+        "模型端点-本地探测服务"
       ]
     },
     {
@@ -1014,9 +1101,11 @@
       "key": "DELETE /api/models/slots/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
-        "模型槽位-删除 worker_llm"
+        "模型槽位-删除 worker_llm",
+        "模型槽位-清理本地端点槽位"
       ]
     },
     {
@@ -1025,10 +1114,13 @@
       "shape": "/api/models/slots/{}",
       "handler": "handle_put_slot",
       "key": "PUT /api/models/slots/{}",
-      "coverage": "not_probed",
-      "reason_code": "network",
-      "reason": "Catalog slots validate the provider key over HTTP; endpoint slots list the endpoint's models over HTTP. Both need a reachable provider.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "模型槽位-切换到本地端点"
+      ]
     },
     {
       "method": "POST",
@@ -1038,6 +1130,7 @@
       "key": "POST /api/prompts",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "提示词-创建"
@@ -1051,6 +1144,7 @@
       "key": "DELETE /api/prompts/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "提示词-删除"
@@ -1064,6 +1158,7 @@
       "key": "PATCH /api/prompts/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "提示词-删除后更新为 404",
@@ -1078,6 +1173,7 @@
       "key": "POST /api/queen-mail/letters",
       "coverage": "not_probed",
       "reason_code": "setup",
+      "block_class": "not-safe",
       "reason": "Requires an authorized Claude-Code queen conversation reference (`from` + mail token) and delivers inter-queen mail; a fresh home has no such conversation.",
       "probes": []
     },
@@ -1089,6 +1185,7 @@
       "key": "POST /api/queen/create",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "自定义女王-创建"
@@ -1102,6 +1199,7 @@
       "key": "POST /api/queen/initialize-preferences",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王-初始化偏好"
@@ -1115,6 +1213,7 @@
       "key": "DELETE /api/queen/{}/avatar",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王-头像删除"
@@ -1128,6 +1227,7 @@
       "key": "POST /api/queen/{}/avatar",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王-头像上传"
@@ -1141,6 +1241,7 @@
       "key": "PUT /api/queen/{}/llm",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王-模型写入",
@@ -1155,6 +1256,7 @@
       "key": "PUT /api/queen/{}/persona",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王-人格写入"
@@ -1168,6 +1270,7 @@
       "key": "PATCH /api/queen/{}/profile",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王-档案更新"
@@ -1181,6 +1284,7 @@
       "key": "POST /api/queen/{}/remove",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "自定义女王-移除"
@@ -1194,6 +1298,7 @@
       "key": "POST /api/queen/{}/restore",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "自定义女王-恢复"
@@ -1205,10 +1310,13 @@
       "shape": "/api/queen/{}/session",
       "handler": "handle_queen_session",
       "key": "POST /api/queen/{}/session",
-      "coverage": "not_probed",
-      "reason_code": "runtime",
-      "reason": "Gets or creates a persistent queen session, booting the queen runtime and its MCP servers; session creation is already covered by POST /api/sessions.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "女王会话-获取"
+      ]
     },
     {
       "method": "POST",
@@ -1216,10 +1324,13 @@
       "shape": "/api/queen/{}/session/new",
       "handler": "handle_new_queen_session",
       "key": "POST /api/queen/{}/session/new",
-      "coverage": "not_probed",
-      "reason_code": "runtime",
-      "reason": "Creates and boots a new queen session (queen runtime + MCP tools); a fresh home would spend a model turn.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "女王会话-新建"
+      ]
     },
     {
       "method": "POST",
@@ -1227,10 +1338,13 @@
       "shape": "/api/queen/{}/session/select",
       "handler": "handle_select_queen_session",
       "key": "POST /api/queen/{}/session/select",
-      "coverage": "not_probed",
-      "reason_code": "runtime",
-      "reason": "Selects a persisted queen session and boots it; depends on queen-session state the matrix does not create.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "女王会话-选择当前会话"
+      ]
     },
     {
       "method": "POST",
@@ -1240,6 +1354,7 @@
       "key": "POST /api/queen/{}/skills",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王技能-创建"
@@ -1253,6 +1368,7 @@
       "key": "POST /api/queen/{}/skills/reload",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王技能-重载"
@@ -1266,6 +1382,7 @@
       "key": "DELETE /api/queen/{}/skills/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王技能-删除"
@@ -1279,6 +1396,7 @@
       "key": "PATCH /api/queen/{}/skills/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王技能-更新开关"
@@ -1292,6 +1410,7 @@
       "key": "PUT /api/queen/{}/skills/{}/body",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王技能-正文更新"
@@ -1305,6 +1424,7 @@
       "key": "POST /api/queen/{}/skills/{}/rename",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王技能-重命名"
@@ -1316,10 +1436,13 @@
       "shape": "/api/queen/{}/soul",
       "handler": "handle_put_soul",
       "key": "PUT /api/queen/{}/soul",
-      "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "A fresh queen has no soul configuration (`enabled:false`); there is no API route that creates one, and writing sections without the config is not a valid write path.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "女王灵魂-手写保存"
+      ]
     },
     {
       "method": "POST",
@@ -1327,10 +1450,13 @@
       "shape": "/api/queen/{}/soul/proposals/{}/decide",
       "handler": "handle_decide",
       "key": "POST /api/queen/{}/soul/proposals/{}/decide",
-      "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "Requires a pending soul proposal produced by reflection; a fresh queen has neither a soul config nor a proposal.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "女王灵魂-接受建议"
+      ]
     },
     {
       "method": "POST",
@@ -1339,8 +1465,9 @@
       "handler": "handle_probe",
       "key": "POST /api/queen/{}/soul/proposals/{}/probe",
       "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "Requires a pending soul proposal plus probe questions; neither exists on a fresh queen.",
+      "reason_code": "llm",
+      "block_class": "external-blocked",
+      "reason": "Requires a pending soul proposal and probe questions; answering them spends model turns.",
       "probes": []
     },
     {
@@ -1351,6 +1478,7 @@
       "key": "POST /api/queen/{}/soul/reflect",
       "coverage": "not_probed",
       "reason_code": "llm",
+      "block_class": "external-blocked",
       "reason": "Runs soul reflection with the queen's model in a background task; spends an LLM turn and writes a proposal.",
       "probes": []
     },
@@ -1360,10 +1488,13 @@
       "shape": "/api/queen/{}/soul/rollback",
       "handler": "handle_rollback",
       "key": "POST /api/queen/{}/soul/rollback",
-      "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "Requires a soul config with a recorded version; a fresh queen reports `no soul`.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "女王灵魂-回滚到版本 1"
+      ]
     },
     {
       "method": "DELETE",
@@ -1373,6 +1504,7 @@
       "key": "DELETE /api/queen/{}/tools",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王-工具白名单重置"
@@ -1386,6 +1518,7 @@
       "key": "PATCH /api/queen/{}/tools",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王-工具白名单写入"
@@ -1399,6 +1532,7 @@
       "key": "POST /api/sentinel/slack/validate",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Calls Slack's API to validate a bot/app token.",
       "probes": []
     },
@@ -1410,6 +1544,7 @@
       "key": "POST /api/sentinel/telegram/detect-chat",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Calls the Telegram API to discover chat ids.",
       "probes": []
     },
@@ -1421,6 +1556,7 @@
       "key": "POST /api/sentinel/telegram/validate",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Calls the Telegram API to validate a bot token.",
       "probes": []
     },
@@ -1432,6 +1568,7 @@
       "key": "POST /api/sessions",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-创建"
@@ -1445,6 +1582,7 @@
       "key": "DELETE /api/sessions/history/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-从历史删除",
@@ -1459,10 +1597,12 @@
       "key": "DELETE /api/sessions/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-删除",
-        "会话-重复删除为 404"
+        "会话-重复删除为 404",
+        "女王会话-清理新建会话"
       ]
     },
     {
@@ -1471,10 +1611,13 @@
       "shape": "/api/sessions/{}/cancel-queen",
       "handler": "handle_cancel_queen",
       "key": "POST /api/sessions/{}/cancel-queen",
-      "coverage": "not_probed",
-      "reason_code": "runtime",
-      "reason": "Cancels the queen's in-flight turn and cascades to live workers; its `workers` object mirrors runtime worker state (empty vs detailed) and is not stable contract data.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "会话-取消女王回合"
+      ]
     },
     {
       "method": "POST",
@@ -1484,6 +1627,7 @@
       "key": "POST /api/sessions/{}/chat",
       "coverage": "not_probed",
       "reason_code": "llm",
+      "block_class": "external-blocked",
       "reason": "Sends a chat turn to the queen and waits for model output; the read harness already covers the streaming surface without spending a turn here.",
       "probes": []
     },
@@ -1493,10 +1637,13 @@
       "shape": "/api/sessions/{}/colony",
       "handler": "handle_unload_colony",
       "key": "DELETE /api/sessions/{}/colony",
-      "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "Requires a colony loaded into the session; a fresh queen DM session returns `No colony loaded` and there is no destructive unload to compare without that fixture.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "会话-卸载 Colony"
+      ]
     },
     {
       "method": "POST",
@@ -1504,10 +1651,13 @@
       "shape": "/api/sessions/{}/colony",
       "handler": "handle_load_colony",
       "key": "POST /api/sessions/{}/colony",
-      "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "Loads a colony into the session and boots its worker runtime; needs a colony fixture and is a runtime lifecycle action.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "会话-加载 Colony"
+      ]
     },
     {
       "method": "POST",
@@ -1515,10 +1665,13 @@
       "shape": "/api/sessions/{}/colony/resolve_missed",
       "handler": "handle_resolve_missed_triggers",
       "key": "POST /api/sessions/{}/colony/resolve_missed",
-      "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "Requires a loaded colony with missed triggers; a fresh session returns 409 `Colony not loaded`.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "会话-解决错过触发器"
+      ]
     },
     {
       "method": "POST",
@@ -1528,6 +1681,7 @@
       "key": "POST /api/sessions/{}/compact-and-fork",
       "coverage": "not_probed",
       "reason_code": "llm",
+      "block_class": "external-blocked",
       "reason": "Compacts the conversation with the model before forking; spends an LLM turn.",
       "probes": []
     },
@@ -1539,6 +1693,7 @@
       "key": "POST /api/sessions/{}/credential-form",
       "coverage": "not_probed",
       "reason_code": "setup",
+      "block_class": "not-safe",
       "reason": "Submits a secure credential form for a parked queen turn; needs a correlation id from a live `credentials(collect)` request.",
       "probes": []
     },
@@ -1550,6 +1705,7 @@
       "key": "POST /api/sessions/{}/dismiss-colony-pivot",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-关闭 colony 弹窗"
@@ -1563,6 +1719,7 @@
       "key": "POST /api/sessions/{}/fork",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-分叉"
@@ -1576,6 +1733,7 @@
       "key": "POST /api/sessions/{}/mark-colony-spawned",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-标记 colony 已生成"
@@ -1589,6 +1747,7 @@
       "key": "POST /api/sessions/{}/presence",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-presence"
@@ -1602,6 +1761,7 @@
       "key": "POST /api/sessions/{}/queen-context",
       "coverage": "not_probed",
       "reason_code": "llm",
+      "block_class": "external-blocked",
       "reason": "Queues an external event for the queen's next iteration; delivering it to a live queen can trigger a model turn, and a dead queen is revived first.",
       "probes": []
     },
@@ -1613,6 +1773,7 @@
       "key": "POST /api/sessions/{}/record-message",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-记录消息"
@@ -1626,6 +1787,7 @@
       "key": "POST /api/sessions/{}/report-bundle",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-报告包"
@@ -1639,6 +1801,7 @@
       "key": "POST /api/sessions/{}/reveal",
       "coverage": "not_probed",
       "reason_code": "host_side_effect",
+      "block_class": "not-safe",
       "reason": "Opens the session folder in the platform file manager; a host desktop action outside HIVE_HOME.",
       "probes": []
     },
@@ -1648,10 +1811,13 @@
       "shape": "/api/sessions/{}/skill-installs/{}",
       "handler": "handle_decide_skill_install",
       "key": "POST /api/sessions/{}/skill-installs/{}",
-      "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "Decides a pending skill-install request by id; a fresh home has no pending request.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "会话-批准技能安装"
+      ]
     },
     {
       "method": "POST",
@@ -1661,6 +1827,7 @@
       "key": "POST /api/sessions/{}/tasks/clear-completed",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-清空已完成任务"
@@ -1674,6 +1841,7 @@
       "key": "POST /api/sessions/{}/tasks/unarchive",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-恢复归档任务"
@@ -1687,6 +1855,7 @@
       "key": "PATCH /api/sessions/{}/title",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-标题更新"
@@ -1700,6 +1869,7 @@
       "key": "POST /api/sessions/{}/triggers",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "触发器-创建"
@@ -1713,6 +1883,7 @@
       "key": "PATCH /api/sessions/{}/triggers/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "触发器-更新"
@@ -1726,6 +1897,7 @@
       "key": "POST /api/sessions/{}/triggers/{}/activate",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "触发器-启用",
@@ -1740,6 +1912,7 @@
       "key": "POST /api/sessions/{}/triggers/{}/deactivate",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "触发器-停用",
@@ -1754,6 +1927,7 @@
       "key": "POST /api/sessions/{}/triggers/{}/run",
       "coverage": "not_probed",
       "reason_code": "llm",
+      "block_class": "external-blocked",
       "reason": "Fires a trigger immediately, which starts a queen turn and spends model tokens.",
       "probes": []
     },
@@ -1765,6 +1939,7 @@
       "key": "POST /api/sessions/{}/upload-attachment",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-上传附件"
@@ -1776,10 +1951,13 @@
       "shape": "/api/sessions/{}/workers/stop-all",
       "handler": "handle_stop_all_live_workers",
       "key": "POST /api/sessions/{}/workers/stop-all",
-      "coverage": "not_probed",
-      "reason_code": "runtime",
-      "reason": "Stops every live worker in the session; there are no live workers in a fresh home, and the response mirrors runtime state.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "会话-停止全部 Worker"
+      ]
     },
     {
       "method": "POST",
@@ -1787,10 +1965,13 @@
       "shape": "/api/sessions/{}/workers/{}/stop",
       "handler": "handle_stop_live_worker",
       "key": "POST /api/sessions/{}/workers/{}/stop",
-      "coverage": "not_probed",
-      "reason_code": "runtime",
-      "reason": "Stops one live worker by id; the id only exists after a worker was spawned by a queen turn.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "会话-停止未知 Worker"
+      ]
     },
     {
       "method": "POST",
@@ -1800,6 +1981,7 @@
       "key": "POST /api/skills/upload",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "技能上传-用户作用域"
@@ -2319,17 +2501,17 @@
         {
           "label": "paths 回显请求路径",
           "ok": true,
-          "detail": "python=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/external-skills'] go=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/external-skills']"
+          "detail": "python=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/external-skills'] go=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/external-skills']"
         },
         {
           "label": "resolved 存在且发现 1 个技能",
           "ok": true,
-          "detail": "python=[{'path': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/external-skills', 'resolved': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/external-skills', 'exists': True, 'skills': 1}] go=[{'exists': True, 'path': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/external-skills', 'resolved': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/external-skills', 'skills': 1}]"
+          "detail": "python=[{'path': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/external-skills', 'resolved': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/external-skills', 'exists': True, 'skills': 1}] go=[{'exists': True, 'path': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/external-skills', 'resolved': '/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/external-skills', 'skills': 1}]"
         }
       ],
       "notes": [],
-      "py_preview": "{\"paths\": [\"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/external-skills\"], \"resolved\": [{\"exists\": true, \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matri…",
-      "go_preview": "{\"paths\": [\"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/external-skills\"], \"resolved\": [{\"exists\": true, \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61…"
+      "py_preview": "{\"paths\": [\"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/external-skills\"], \"resolved\": [{\"exists\": true, \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matri…",
+      "go_preview": "{\"paths\": [\"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/external-skills\"], \"resolved\": [{\"exists\": true, \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77…"
     },
     {
       "name": "外部技能源-读回",
@@ -2353,12 +2535,12 @@
         {
           "label": "paths 读回请求路径",
           "ok": true,
-          "detail": "python=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/external-skills'] go=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/external-skills']"
+          "detail": "python=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/external-skills'] go=['/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/external-skills']"
         }
       ],
       "notes": [],
-      "py_preview": "{\"paths\": [\"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/external-skills\"], \"resolved\": [{\"exists\": true, \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matri…",
-      "go_preview": "{\"paths\": [\"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/external-skills\"], \"resolved\": [{\"exists\": true, \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61…"
+      "py_preview": "{\"paths\": [\"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/external-skills\"], \"resolved\": [{\"exists\": true, \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matri…",
+      "go_preview": "{\"paths\": [\"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/external-skills\"], \"resolved\": [{\"exists\": true, \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77…"
     },
     {
       "name": "外部技能源-重置",
@@ -3071,12 +3253,12 @@
         {
           "label": "created_at 非空",
           "ok": true,
-          "detail": "python='2026-12-03T11:34:23.997330+00:00' go='2026-12-03T11:34:24.016009Z'"
+          "detail": "python='2026-12-04T23:35:49.960420+00:00' go='2026-12-04T23:35:49.97582Z'"
         }
       ],
       "notes": [],
-      "py_preview": "{\"created_at\": \"2026-12-03T11:34:23.997330+00:00\", \"credential_id\": \"write_matrix_dummy\", \"credential_type\": \"api_key\", \"key_names\": [\"api_key\"], \"updated_at\": \"2026-12-03T11:34:23.997337+00:00\"}",
-      "go_preview": "{\"created_at\": \"2026-12-03T11:34:24.016009Z\", \"credential_id\": \"write_matrix_dummy\", \"credential_type\": \"api_key\", \"key_names\": [\"api_key\"], \"updated_at\": \"2026-12-03T11:34:24.016009Z\"}"
+      "py_preview": "{\"created_at\": \"2026-12-04T23:35:49.960420+00:00\", \"credential_id\": \"write_matrix_dummy\", \"credential_type\": \"api_key\", \"key_names\": [\"api_key\"], \"updated_at\": \"2026-12-04T23:35:49.960426+00:00\"}",
+      "go_preview": "{\"created_at\": \"2026-12-04T23:35:49.97582Z\", \"credential_id\": \"write_matrix_dummy\", \"credential_type\": \"api_key\", \"key_names\": [\"api_key\"], \"updated_at\": \"2026-12-04T23:35:49.97582Z\"}"
     },
     {
       "name": "凭据-删除",
@@ -3184,6 +3366,42 @@
       "notes": [],
       "py_preview": "{\"deleted\": true}",
       "go_preview": "{\"deleted\": true}"
+    },
+    {
+      "name": "凭据-校验未知供应商",
+      "method": "POST",
+      "route": "/api/credentials/validate-key",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "valid 为 true",
+          "ok": true,
+          "detail": "python=True go=True"
+        },
+        {
+          "label": "message 相同",
+          "ok": true,
+          "detail": "python='No health check for write-matrix-unknown' go='No health check for write-matrix-unknown'"
+        }
+      ],
+      "notes": [
+        "Unknown providers short-circuit without a network call on both sides."
+      ],
+      "py_preview": "{\"message\": \"No health check for write-matrix-unknown\", \"valid\": true}",
+      "go_preview": "{\"message\": \"No health check for write-matrix-unknown\", \"valid\": true}"
     },
     {
       "name": "模型端点-写入",
@@ -3296,6 +3514,149 @@
       "notes": [],
       "py_preview": "{\"sessions_switched\": 0, \"slot\": \"worker_llm\", \"summary\": null}",
       "go_preview": "{\"sessions_switched\": 0, \"slot\": \"worker_llm\", \"summary\": null}"
+    },
+    {
+      "name": "模型端点-本地探测服务",
+      "method": "PUT",
+      "route": "/api/models/endpoints/{}",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "api_base 回显",
+          "ok": true,
+          "detail": "python='http://127.0.0.1:54760/v1' go='http://127.0.0.1:54760/v1'"
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"api_base\": \"http://127.0.0.1:54760/v1\", \"builtin\": false, \"has_key\": false, \"name\": \"write_matrix_probe_ep\"}",
+      "go_preview": "{\"api_base\": \"http://127.0.0.1:54760/v1\", \"builtin\": false, \"has_key\": false, \"name\": \"write_matrix_probe_ep\"}"
+    },
+    {
+      "name": "模型槽位-切换到本地端点",
+      "method": "PUT",
+      "route": "/api/models/slots/{}",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "slot 回显",
+          "ok": true,
+          "detail": "python='worker_llm' go='worker_llm'"
+        },
+        {
+          "label": "summary.provider 为 openai",
+          "ok": true,
+          "detail": "python='openai' go='openai'"
+        },
+        {
+          "label": "summary.endpoint 回显",
+          "ok": true,
+          "detail": "python='write_matrix_probe_ep' go='write_matrix_probe_ep'"
+        },
+        {
+          "label": "summary.model 回显",
+          "ok": true,
+          "detail": "python='matrix-model' go='matrix-model'"
+        },
+        {
+          "label": "summary.api_base 回显",
+          "ok": true,
+          "detail": "python='http://127.0.0.1:54760/v1' go='http://127.0.0.1:54760/v1'"
+        },
+        {
+          "label": "sessions_switched 是数字",
+          "ok": true,
+          "detail": "python=0 go=0"
+        }
+      ],
+      "notes": [
+        "The endpoint lists models from a local OpenAI-compatible stub, so no provider network is used."
+      ],
+      "py_preview": "{\"sessions_switched\": 0, \"slot\": \"worker_llm\", \"summary\": {\"api_base\": \"http://127.0.0.1:54760/v1\", \"endpoint\": \"write_matrix_probe_ep\", \"has_extra_body\": false, \"max_context_tokens\": 8192, \"model\": \"matrix-model\", \"prov…",
+      "go_preview": "{\"sessions_switched\": 0, \"slot\": \"worker_llm\", \"summary\": {\"api_base\": \"http://127.0.0.1:54760/v1\", \"endpoint\": \"write_matrix_probe_ep\", \"has_extra_body\": false, \"max_context_tokens\": 8192, \"model\": \"matrix-model\", \"prov…"
+    },
+    {
+      "name": "模型槽位-清理本地端点槽位",
+      "method": "DELETE",
+      "route": "/api/models/slots/{}",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "summary 为 null",
+          "ok": true,
+          "detail": "python=None go=None"
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"sessions_switched\": 0, \"slot\": \"worker_llm\", \"summary\": null}",
+      "go_preview": "{\"sessions_switched\": 0, \"slot\": \"worker_llm\", \"summary\": null}"
+    },
+    {
+      "name": "模型端点-清理本地探测服务",
+      "method": "DELETE",
+      "route": "/api/models/endpoints/{}",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "deleted 回显",
+          "ok": true,
+          "detail": "python='write_matrix_probe_ep' go='write_matrix_probe_ep'"
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"deleted\": \"write_matrix_probe_ep\"}",
+      "go_preview": "{\"deleted\": \"write_matrix_probe_ep\"}"
     },
     {
       "name": "MCP 服务-添加",
@@ -3449,6 +3810,52 @@
       "go_preview": "{\"hint\": \"Start a new queen session to apply it.\", \"mode\": \"cli\", \"name\": \"write-matrix-mcp\"}"
     },
     {
+      "name": "MCP 服务-健康检查",
+      "method": "POST",
+      "route": "/api/mcp/servers/{}/health",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "name 回显",
+          "ok": true,
+          "detail": "python='write-matrix-mcp' go='write-matrix-mcp'"
+        },
+        {
+          "label": "status 为 unhealthy",
+          "ok": true,
+          "detail": "python='unhealthy' go='unhealthy'"
+        },
+        {
+          "label": "tools 为 0",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "error 非空",
+          "ok": true,
+          "detail": "python=\"Failed to connect to MCP server: [Errno 2] No such file or directory: '/bin/true'\" go='no MCP client transport configured'"
+        }
+      ],
+      "notes": [
+        "Spawns the locally registered /bin/true stdio server; both sides report an unhealthy handshake without network access. Error text is transport-specific and is not compared."
+      ],
+      "py_preview": "{\"error\": \"Failed to connect to MCP server: [Errno 2] No such file or directory: '/bin/true'\", \"name\": \"write-matrix-mcp\", \"status\": \"unhealthy\", \"tools\": 0}",
+      "go_preview": "{\"error\": \"no MCP client transport configured\", \"name\": \"write-matrix-mcp\", \"status\": \"unhealthy\", \"tools\": 0}"
+    },
+    {
       "name": "MCP 服务-列表包含",
       "method": "GET",
       "route": "/api/mcp/servers",
@@ -3565,6 +3972,42 @@
       "go_preview": "{\"closed\": []}"
     },
     {
+      "name": "Agent-凭据检查",
+      "method": "POST",
+      "route": "/api/credentials/check-agent",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "required 为空",
+          "ok": true,
+          "detail": "python=[] go=[]"
+        },
+        {
+          "label": "has_aden_key 为 false",
+          "ok": true,
+          "detail": "python=False go=False"
+        }
+      ],
+      "notes": [
+        "verify=false keeps the check local: the fixture agent declares no credential nodes."
+      ],
+      "py_preview": "{\"has_aden_key\": false, \"required\": []}",
+      "go_preview": "{\"has_aden_key\": false, \"required\": []}"
+    },
+    {
       "name": "Agent-元数据更新",
       "method": "PATCH",
       "route": "/api/agents/metadata",
@@ -3615,7 +4058,7 @@
         {
           "label": "deleted 指向 matrix_agent",
           "ok": true,
-          "detail": "python='/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/colonies/matrix_agent' go='/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/colonies/matrix_agent'"
+          "detail": "python='/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/colonies/matrix_agent' go='/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/colonies/matrix_agent'"
         },
         {
           "label": "purged 为 false",
@@ -3624,8 +4067,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"deleted\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/colonies/matrix_agent\", \"purged\": false}",
-      "go_preview": "{\"deleted\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/colonies/matrix_agent\", \"purged\": false}"
+      "py_preview": "{\"deleted\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/colonies/matrix_agent\", \"purged\": false}",
+      "go_preview": "{\"deleted\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/colonies/matrix_agent\", \"purged\": false}"
     },
     {
       "name": "提示词-创建",
@@ -3649,7 +4092,7 @@
         {
           "label": "id 非空",
           "ok": true,
-          "detail": "python='custom_1796297664128' go='custom_1796297664128'"
+          "detail": "python='custom_1796427350121' go='custom_1796427350122'"
         },
         {
           "label": "title 相同",
@@ -3683,8 +4126,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796297664128\", \"skills\": [], \"tags\": [\"probe\"], \"title\": \"Write Matrix Prompt\"}",
-      "go_preview": "{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796297664128\", \"skills\": [], \"tags\": [\"probe\"], \"title\": \"Write Matrix Prompt\"}"
+      "py_preview": "{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796427350121\", \"skills\": [], \"tags\": [\"probe\"], \"title\": \"Write Matrix Prompt\"}",
+      "go_preview": "{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796427350122\", \"skills\": [], \"tags\": [\"probe\"], \"title\": \"Write Matrix Prompt\"}"
     },
     {
       "name": "提示词-创建后读回",
@@ -3717,8 +4160,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"prompts\": [{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796297664128\", \"skills\": [], \"tags\": [\"probe\"], \"title\": \"Write Matrix Prompt\"}]}",
-      "go_preview": "{\"prompts\": [{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796297664128\", \"skills\": [], \"tags\": [\"probe\"], \"title\": \"Write Matrix Prompt\"}]}"
+      "py_preview": "{\"prompts\": [{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796427350121\", \"skills\": [], \"tags\": [\"probe\"], \"title\": \"Write Matrix Prompt\"}]}",
+      "go_preview": "{\"prompts\": [{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796427350122\", \"skills\": [], \"tags\": [\"probe\"], \"title\": \"Write Matrix Prompt\"}]}"
     },
     {
       "name": "提示词-更新",
@@ -3742,7 +4185,7 @@
         {
           "label": "id 回显",
           "ok": true,
-          "detail": "python='custom_1796297664128' go='custom_1796297664128'"
+          "detail": "python='custom_1796427350121' go='custom_1796427350122'"
         },
         {
           "label": "title 更新相同",
@@ -3756,8 +4199,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796297664128\", \"skills\": [], \"tags\": [\"probe\", \"updated\"], \"title\": \"Write Matrix Prompt v2\"}",
-      "go_preview": "{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796297664128\", \"skills\": [], \"tags\": [\"probe\", \"updated\"], \"title\": \"Write Matrix Prompt v2\"}"
+      "py_preview": "{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796427350121\", \"skills\": [], \"tags\": [\"probe\", \"updated\"], \"title\": \"Write Matrix Prompt v2\"}",
+      "go_preview": "{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796427350122\", \"skills\": [], \"tags\": [\"probe\", \"updated\"], \"title\": \"Write Matrix Prompt v2\"}"
     },
     {
       "name": "提示词-更新后读回",
@@ -3790,8 +4233,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"prompts\": [{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796297664128\", \"skills\": [], \"tags\": [\"probe\", \"updated\"], \"title\": \"Write Matrix Prompt v2\"}]}",
-      "go_preview": "{\"prompts\": [{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796297664128\", \"skills\": [], \"tags\": [\"probe\", \"updated\"], \"title\": \"Write Matrix Prompt v2\"}]}"
+      "py_preview": "{\"prompts\": [{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796427350121\", \"skills\": [], \"tags\": [\"probe\", \"updated\"], \"title\": \"Write Matrix Prompt v2\"}]}",
+      "go_preview": "{\"prompts\": [{\"category\": \"custom\", \"content\": \"write matrix probe content\", \"custom\": true, \"id\": \"custom_1796427350122\", \"skills\": [], \"tags\": [\"probe\", \"updated\"], \"title\": \"Write Matrix Prompt v2\"}]}"
     },
     {
       "name": "提示词-删除",
@@ -3815,12 +4258,12 @@
         {
           "label": "deleted 回显",
           "ok": true,
-          "detail": "python='custom_1796297664128' go='custom_1796297664128'"
+          "detail": "python='custom_1796427350121' go='custom_1796427350122'"
         }
       ],
       "notes": [],
-      "py_preview": "{\"deleted\": \"custom_1796297664128\"}",
-      "go_preview": "{\"deleted\": \"custom_1796297664128\"}"
+      "py_preview": "{\"deleted\": \"custom_1796427350121\"}",
+      "go_preview": "{\"deleted\": \"custom_1796427350122\"}"
     },
     {
       "name": "提示词-删除后读回",
@@ -3936,8 +4379,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"author\": null, \"confirmed\": \"2026-12-03\", \"content\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n\", \"cre…",
-      "go_preview": "{\"author\": null, \"confirmed\": \"2026-12-03\", \"content\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n\", \"cre…"
+      "py_preview": "{\"author\": null, \"confirmed\": \"2026-12-05\", \"content\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body\\n\", \"cre…",
+      "go_preview": "{\"author\": null, \"confirmed\": \"2026-12-05\", \"content\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body\\n\", \"cre…"
     },
     {
       "name": "记忆文件-创建后读回",
@@ -3975,8 +4418,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"author\": null, \"confirmed\": \"2026-12-03\", \"content\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n\", \"des…",
-      "go_preview": "{\"author\": null, \"confirmed\": \"2026-12-03\", \"content\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n\", \"des…"
+      "py_preview": "{\"author\": null, \"confirmed\": \"2026-12-05\", \"content\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body\\n\", \"des…",
+      "go_preview": "{\"author\": null, \"confirmed\": \"2026-12-05\", \"content\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body\\n\", \"des…"
     },
     {
       "name": "记忆文件-更新",
@@ -4009,8 +4452,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"author\": \"owner\", \"confirmed\": \"2026-12-03\", \"content\": \"---\\nauthor: owner\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body updated\\n\", \"description\": null, \"filename\": \"write-matrix-probe.…",
-      "go_preview": "{\"author\": \"owner\", \"confirmed\": \"2026-12-03\", \"content\": \"---\\nauthor: owner\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body updated\\n\", \"description\": null, \"filename\": \"write-matrix-probe.…"
+      "py_preview": "{\"author\": \"owner\", \"confirmed\": \"2026-12-05\", \"content\": \"---\\nauthor: owner\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body updated\\n\", \"description\": null, \"filename\": \"write-matrix-probe.…",
+      "go_preview": "{\"author\": \"owner\", \"confirmed\": \"2026-12-05\", \"content\": \"---\\nauthor: owner\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body updated\\n\", \"description\": null, \"filename\": \"write-matrix-probe.…"
     },
     {
       "name": "记忆文件-更新后读回",
@@ -4034,12 +4477,12 @@
         {
           "label": "content 读回包含更新正文",
           "ok": true,
-          "detail": "python='---\\nauthor: owner\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body updated\\n' go='---\\nauthor: owner\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body updated\\n'"
+          "detail": "python='---\\nauthor: owner\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body updated\\n' go='---\\nauthor: owner\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body updated\\n'"
         }
       ],
       "notes": [],
-      "py_preview": "{\"author\": \"owner\", \"confirmed\": \"2026-12-03\", \"content\": \"---\\nauthor: owner\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body updated\\n\", \"description\": null, \"filename\": \"write-matrix-probe.…",
-      "go_preview": "{\"author\": \"owner\", \"confirmed\": \"2026-12-03\", \"content\": \"---\\nauthor: owner\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body updated\\n\", \"description\": null, \"filename\": \"write-matrix-probe.…"
+      "py_preview": "{\"author\": \"owner\", \"confirmed\": \"2026-12-05\", \"content\": \"---\\nauthor: owner\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body updated\\n\", \"description\": null, \"filename\": \"write-matrix-probe.…",
+      "go_preview": "{\"author\": \"owner\", \"confirmed\": \"2026-12-05\", \"content\": \"---\\nauthor: owner\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body updated\\n\", \"description\": null, \"filename\": \"write-matrix-probe.…"
     },
     {
       "name": "记忆文件-历史",
@@ -4063,12 +4506,12 @@
         {
           "label": "changes 非空",
           "ok": true,
-          "detail": "python=[{'n': 2, 'at': '2026-12-03T19:34:24+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'seeded', 'sources': [], 'before': None, 'after': '---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n'}, {'n': 3, 'at': '2026-12-03T19:34:24+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'edited on the Memory page', 'sources': [], 'before': '---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n', 'after': '---\\nauthor: owner\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body updated\\n'}] go=[{'n': 2, 'at': '2026-12-03T19:34:24+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'seeded', 'sources': [], 'before': None, 'after': '---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n'}, {'n': 3, 'at': '2026-12-03T19:34:24+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'edited on the Memory page', 'sources': [], 'before': '---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n', 'after': '---\\nauthor: owner\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body updated\\n'}]"
+          "detail": "python=[{'n': 2, 'at': '2026-12-05T07:35:50+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'seeded', 'sources': [], 'before': None, 'after': '---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body\\n'}, {'n': 3, 'at': '2026-12-05T07:35:50+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'edited on the Memory page', 'sources': [], 'before': '---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body\\n', 'after': '---\\nauthor: owner\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body updated\\n'}] go=[{'n': 2, 'at': '2026-12-05T07:35:50+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'seeded', 'sources': [], 'before': None, 'after': '---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body\\n'}, {'n': 3, 'at': '2026-12-05T07:35:50+08:00', 'op': 'write', 'file': 'write-matrix-probe.md', 'author': 'owner', 'reason': 'edited on the Memory page', 'sources': [], 'before': '---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body\\n', 'after': '---\\nauthor: owner\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body updated\\n'}]"
         }
       ],
       "notes": [],
-      "py_preview": "{\"changes\": [{\"after\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n\", \"at\": \"2026-12-03T19:34:24+08:00\", \"…",
-      "go_preview": "{\"changes\": [{\"after\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n\", \"at\": \"2026-12-03T19:34:24+08:00\", \"…"
+      "py_preview": "{\"changes\": [{\"after\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body\\n\", \"at\": \"2026-12-05T07:35:50+08:00\", \"…",
+      "go_preview": "{\"changes\": [{\"after\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body\\n\", \"at\": \"2026-12-05T07:35:50+08:00\", \"…"
     },
     {
       "name": "记忆文件-恢复到创建版本",
@@ -4092,12 +4535,12 @@
         {
           "label": "content 恢复为创建正文",
           "ok": true,
-          "detail": "python='---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n' go='---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n'"
+          "detail": "python='---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body\\n' go='---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body\\n'"
         }
       ],
       "notes": [],
-      "py_preview": "{\"author\": null, \"confirmed\": \"2026-12-03\", \"content\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n\", \"des…",
-      "go_preview": "{\"author\": null, \"confirmed\": \"2026-12-03\", \"content\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-03\\nconfirmed: 2026-12-03\\n---\\n\\nwrite matrix memory body\\n\", \"des…"
+      "py_preview": "{\"author\": null, \"confirmed\": \"2026-12-05\", \"content\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body\\n\", \"des…",
+      "go_preview": "{\"author\": null, \"confirmed\": \"2026-12-05\", \"content\": \"---\\nname: Write Matrix Memory\\ndescription: write matrix probe\\ntype: profile\\nlearned: 2026-12-05\\nconfirmed: 2026-12-05\\n---\\n\\nwrite matrix memory body\\n\", \"des…"
     },
     {
       "name": "记忆文件-删除",
@@ -4179,7 +4622,7 @@
         {
           "label": "session_id 非空",
           "ok": true,
-          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
+          "detail": "python='session_20261205_073550_6810bcdf' go='session_20261205_073551_47efb176'"
         },
         {
           "label": "queen_id 非空",
@@ -4203,8 +4646,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"agent_path\": \"\", \"colony_id\": null, \"colony_spawned\": false, \"description\": \"\", \"goal\": \"\", \"has_worker\": false, \"loaded_at\": 1796297664.19617, \"node_count\": 0, \"queen_id\": \"queen_growth\", \"queen_name\": \"Steve Jobs\", \"…",
-      "go_preview": "{\"agent_path\": \"\", \"colony_id\": null, \"colony_spawned\": false, \"description\": \"\", \"goal\": \"\", \"has_worker\": false, \"loaded_at\": 1796297668.257812, \"node_count\": 0, \"queen_id\": \"queen_growth\", \"queen_name\": \"Steve Jobs\", …"
+      "py_preview": "{\"agent_path\": \"\", \"colony_id\": null, \"colony_spawned\": false, \"description\": \"\", \"goal\": \"\", \"has_worker\": false, \"loaded_at\": 1796427350.1613052, \"node_count\": 0, \"queen_id\": \"queen_growth\", \"queen_name\": \"Steve Jobs\",…",
+      "go_preview": "{\"agent_path\": \"\", \"colony_id\": null, \"colony_spawned\": false, \"description\": \"\", \"goal\": \"\", \"has_worker\": false, \"loaded_at\": 1796427351.4120882, \"node_count\": 0, \"queen_id\": \"queen_growth\", \"queen_name\": \"Steve Jobs\",…"
     },
     {
       "name": "会话-创建后详情",
@@ -4228,7 +4671,7 @@
         {
           "label": "session_id 回显",
           "ok": true,
-          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
+          "detail": "python='session_20261205_073550_6810bcdf' go='session_20261205_073551_47efb176'"
         },
         {
           "label": "queen_id 相同",
@@ -4242,8 +4685,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"agent_path\": \"\", \"colony_id\": null, \"colony_spawned\": false, \"description\": \"\", \"entry_points\": [], \"goal\": \"\", \"has_worker\": false, \"loaded_at\": 1796297664.19617, \"node_count\": 0, \"queen_id\": \"queen_growth\", \"queen_na…",
-      "go_preview": "{\"agent_path\": \"\", \"colony_id\": null, \"colony_spawned\": false, \"description\": \"\", \"entry_points\": [], \"goal\": \"\", \"has_worker\": false, \"loaded_at\": 1796297668.257812, \"node_count\": 0, \"queen_id\": \"queen_growth\", \"queen_n…"
+      "py_preview": "{\"agent_path\": \"\", \"colony_id\": null, \"colony_spawned\": false, \"description\": \"\", \"entry_points\": [], \"goal\": \"\", \"has_worker\": false, \"loaded_at\": 1796427350.1613052, \"node_count\": 0, \"queen_id\": \"queen_growth\", \"queen_…",
+      "go_preview": "{\"agent_path\": \"\", \"colony_id\": null, \"colony_spawned\": false, \"description\": \"\", \"entry_points\": [], \"goal\": \"\", \"has_worker\": false, \"loaded_at\": 1796427351.4120882, \"node_count\": 0, \"queen_id\": \"queen_growth\", \"queen_…"
     },
     {
       "name": "会话-记录消息",
@@ -4398,7 +4841,7 @@
         {
           "label": "session_id 回显",
           "ok": true,
-          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
+          "detail": "python='session_20261205_073550_6810bcdf' go='session_20261205_073551_47efb176'"
         },
         {
           "label": "archived 为空",
@@ -4407,8 +4850,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"archived\": [], \"session_id\": \"session_20261203_193424_2a0d05d1\"}",
-      "go_preview": "{\"archived\": [], \"session_id\": \"session_20261203_193428_20506a60\"}"
+      "py_preview": "{\"archived\": [], \"session_id\": \"session_20261205_073550_6810bcdf\"}",
+      "go_preview": "{\"archived\": [], \"session_id\": \"session_20261205_073551_47efb176\"}"
     },
     {
       "name": "会话-恢复归档任务",
@@ -4432,7 +4875,7 @@
         {
           "label": "session_id 回显",
           "ok": true,
-          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
+          "detail": "python='session_20261205_073550_6810bcdf' go='session_20261205_073551_47efb176'"
         },
         {
           "label": "restored 为空",
@@ -4441,8 +4884,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"restored\": [], \"session_id\": \"session_20261203_193424_2a0d05d1\"}",
-      "go_preview": "{\"restored\": [], \"session_id\": \"session_20261203_193428_20506a60\"}"
+      "py_preview": "{\"restored\": [], \"session_id\": \"session_20261205_073550_6810bcdf\"}",
+      "go_preview": "{\"restored\": [], \"session_id\": \"session_20261205_073551_47efb176\"}"
     },
     {
       "name": "会话-标记 colony 已生成",
@@ -4466,7 +4909,7 @@
         {
           "label": "session_id 回显",
           "ok": true,
-          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
+          "detail": "python='session_20261205_073550_6810bcdf' go='session_20261205_073551_47efb176'"
         },
         {
           "label": "colony_spawned 为 true",
@@ -4480,8 +4923,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"colony_spawned\": true, \"session_id\": \"session_20261203_193424_2a0d05d1\", \"spawned_colony_id\": \"write-matrix-colony\"}",
-      "go_preview": "{\"colony_spawned\": true, \"session_id\": \"session_20261203_193428_20506a60\", \"spawned_colony_id\": \"write-matrix-colony\"}"
+      "py_preview": "{\"colony_spawned\": true, \"session_id\": \"session_20261205_073550_6810bcdf\", \"spawned_colony_id\": \"write-matrix-colony\"}",
+      "go_preview": "{\"colony_spawned\": true, \"session_id\": \"session_20261205_073551_47efb176\", \"spawned_colony_id\": \"write-matrix-colony\"}"
     },
     {
       "name": "会话-上传附件",
@@ -4505,7 +4948,7 @@
         {
           "label": "session_id 回显",
           "ok": true,
-          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
+          "detail": "python='session_20261205_073550_6810bcdf' go='session_20261205_073551_47efb176'"
         },
         {
           "label": "filename 相同",
@@ -4584,12 +5027,12 @@
         {
           "label": "size 是数字",
           "ok": true,
-          "detail": "python=27148 go=14717"
+          "detail": "python=30783 go=14737"
         },
         {
           "label": "sha256 非空",
           "ok": true,
-          "detail": "python='e8aaa32f73c21ef443ab377826f81ddaafb34e2d052ab646a62b91e6418e2e17' go='2e111631521510569267930c80f4c623706e288651247f74134ca42b659dda46'"
+          "detail": "python='56bf9017c77cfdf2a7b66b3920932a9debaaa1e213baba1ce3ea06b9a4ac6b11' go='1c0335de7f9ebd16adfafa80f63ad53b608c5a2d2724304793042a5fc1fa9759'"
         },
         {
           "label": "stats.files 是数字",
@@ -4598,8 +5041,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"bundle_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/tmp-python/hive-session-reports/report_20261203_193428_session_20261203_193424_2a0d05d1.tar.gz\", \"content_type\": \"application/gzip…",
-      "go_preview": "{\"bundle_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/tmp-go/hive-session-reports-1936890177/report_20261203_193428_session_20261203_193428_20506a60.tar.gz\", \"content_type\": \"applicati…"
+      "py_preview": "{\"bundle_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/tmp-python/hive-session-reports/report_20261205_073551_session_20261205_073550_6810bcdf.tar.gz\", \"content_type\": \"application/gzip…",
+      "go_preview": "{\"bundle_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/tmp-go/hive-session-reports-3560216372/report_20261205_073551_session_20261205_073551_47efb176.tar.gz\", \"content_type\": \"applicati…"
     },
     {
       "name": "会话-分叉",
@@ -4623,7 +5066,7 @@
         {
           "label": "fork session_id 非空",
           "ok": true,
-          "detail": "python='session_20261203_193428_137bf81f' go='session_20261203_193428_1943e560'"
+          "detail": "python='session_20261205_073551_c8ef0c8c' go='session_20261205_073551_097c172d'"
         },
         {
           "label": "fork queen_id 非空",
@@ -4632,8 +5075,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"queen_id\": \"queen_growth\", \"session_id\": \"session_20261203_193428_137bf81f\"}",
-      "go_preview": "{\"queen_id\": \"queen_growth\", \"session_id\": \"session_20261203_193428_1943e560\"}"
+      "py_preview": "{\"queen_id\": \"queen_growth\", \"session_id\": \"session_20261205_073551_c8ef0c8c\"}",
+      "go_preview": "{\"queen_id\": \"queen_growth\", \"session_id\": \"session_20261205_073551_097c172d\"}"
     },
     {
       "name": "会话-分叉后历史",
@@ -4666,8 +5109,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796297668.93617, \"forked_from\": \"session_20261203_193424_2a0d05d1\", \"has_messages\": true, \"last_active_at\": 1796297668.…",
-      "go_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": false, \"created_at\": 1796297668.285911, \"forked_from\": null, \"has_messages\": true, \"last_active_at\": 1796297668.539812, \"last_message\": null…"
+      "py_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796427351.920251, \"forked_from\": \"session_20261205_073550_6810bcdf\", \"has_messages\": true, \"last_active_at\": 1796427351…",
+      "go_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": false, \"created_at\": 1796427351.428024, \"forked_from\": null, \"has_messages\": true, \"last_active_at\": 1796427351.618437, \"last_message\": null…"
     },
     {
       "name": "会话-标题更新",
@@ -4691,7 +5134,7 @@
         {
           "label": "session_id 回显",
           "ok": true,
-          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
+          "detail": "python='session_20261205_073550_6810bcdf' go='session_20261205_073551_47efb176'"
         },
         {
           "label": "title 相同",
@@ -4700,8 +5143,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"session_id\": \"session_20261203_193424_2a0d05d1\", \"title\": \"Write Matrix Session\"}",
-      "go_preview": "{\"session_id\": \"session_20261203_193428_20506a60\", \"title\": \"Write Matrix Session\"}"
+      "py_preview": "{\"session_id\": \"session_20261205_073550_6810bcdf\", \"title\": \"Write Matrix Session\"}",
+      "go_preview": "{\"session_id\": \"session_20261205_073551_47efb176\", \"title\": \"Write Matrix Session\"}"
     },
     {
       "name": "会话-标题读回",
@@ -4734,8 +5177,86 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796297668.93617, \"forked_from\": \"session_20261203_193424_2a0d05d1\", \"has_messages\": true, \"last_active_at\": 1796297668.…",
-      "go_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": false, \"created_at\": 1796297668.285911, \"forked_from\": null, \"has_messages\": true, \"last_active_at\": 1796297668.539812, \"last_message\": null…"
+      "py_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796427351.920251, \"forked_from\": \"session_20261205_073550_6810bcdf\", \"has_messages\": true, \"last_active_at\": 1796427351…",
+      "go_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": false, \"created_at\": 1796427351.428024, \"forked_from\": null, \"has_messages\": true, \"last_active_at\": 1796427351.618437, \"last_message\": null…"
+    },
+    {
+      "name": "女王会话-获取",
+      "method": "POST",
+      "route": "/api/queen/{}/session",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "session_id 回显",
+          "ok": true,
+          "detail": "python='session_20261205_073550_6810bcdf' go='session_20261205_073551_47efb176'"
+        },
+        {
+          "label": "queen_id 回显",
+          "ok": true,
+          "detail": "python='queen_growth' go='queen_growth'"
+        },
+        {
+          "label": "status 为 live",
+          "ok": true,
+          "detail": "python='live' go='live'"
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"queen_id\": \"queen_growth\", \"session_id\": \"session_20261205_073550_6810bcdf\", \"status\": \"live\"}",
+      "go_preview": "{\"queen_id\": \"queen_growth\", \"session_id\": \"session_20261205_073551_47efb176\", \"status\": \"live\"}"
+    },
+    {
+      "name": "女王会话-选择当前会话",
+      "method": "POST",
+      "route": "/api/queen/{}/session/select",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "session_id 回显",
+          "ok": true,
+          "detail": "python='session_20261205_073550_6810bcdf' go='session_20261205_073551_47efb176'"
+        },
+        {
+          "label": "queen_id 回显",
+          "ok": true,
+          "detail": "python='queen_growth' go='queen_growth'"
+        },
+        {
+          "label": "status 为 live",
+          "ok": true,
+          "detail": "python='live' go='live'"
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"queen_id\": \"queen_growth\", \"session_id\": \"session_20261205_073550_6810bcdf\", \"status\": \"live\"}",
+      "go_preview": "{\"queen_id\": \"queen_growth\", \"session_id\": \"session_20261205_073551_47efb176\", \"status\": \"live\"}"
     },
     {
       "name": "触发器-创建",
@@ -4817,8 +5338,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe\", \"trigger_config\": {\"interval_minutes\": 60, \"next_fire_at\": 1796301269210, \"next_fire…",
-      "go_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe\", \"trigger_config\": {\"interval_minutes\": 60, \"next_fire_at\": 1796301269212, \"next_fire…"
+      "py_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe\", \"trigger_config\": {\"interval_minutes\": 60, \"next_fire_at\": 1796430951989, \"next_fire…",
+      "go_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe\", \"trigger_config\": {\"interval_minutes\": 60, \"next_fire_at\": 1796430951991, \"next_fire…"
     },
     {
       "name": "触发器-更新",
@@ -4890,8 +5411,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe updated\", \"trigger_config\": {\"interval_minutes\": 90, \"next_fire_at\": 1796303069274, \"n…",
-      "go_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe updated\", \"trigger_config\": {\"interval_minutes\": 90, \"next_fire_at\": 1796303069275, \"n…"
+      "py_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe updated\", \"trigger_config\": {\"interval_minutes\": 90, \"next_fire_at\": 1796432751996, \"n…",
+      "go_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe updated\", \"trigger_config\": {\"interval_minutes\": 90, \"next_fire_at\": 1796432751997, \"n…"
     },
     {
       "name": "触发器-停用",
@@ -5050,8 +5571,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe updated\", \"trigger_config\": {\"interval_minutes\": 90, \"next_fire_at\": 1796303069362, \"n…",
-      "go_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe updated\", \"trigger_config\": {\"interval_minutes\": 90, \"next_fire_at\": 1796303069363, \"n…"
+      "py_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe updated\", \"trigger_config\": {\"interval_minutes\": 90, \"next_fire_at\": 1796432752014, \"n…",
+      "go_preview": "{\"triggers\": [{\"enabled\": true, \"last_fired_at\": null, \"name\": \"Write Matrix Timer\", \"next_due_at\": null, \"task\": \"write matrix probe updated\", \"trigger_config\": {\"interval_minutes\": 90, \"next_fire_at\": 1796432752014, \"n…"
     },
     {
       "name": "触发器-重复启用幂等",
@@ -5083,6 +5604,414 @@
       "go_preview": "{\"status\": \"already_active\", \"trigger_id\": \"user-write-matrix-timer\"}"
     },
     {
+      "name": "会话-Colony 导入初始化",
+      "method": "POST",
+      "route": "/api/colonies/import/init",
+      "py_status": 201,
+      "go_status": 201,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 201",
+          "ok": true,
+          "detail": "python=201 go=201"
+        },
+        {
+          "label": "upload_id 非空",
+          "ok": true,
+          "detail": "python='55e27e8dd8dcab79' go='365c74e6c76edabd'"
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"received\": 0, \"upload_id\": \"55e27e8dd8dcab79\"}",
+      "go_preview": "{\"received\": 0, \"upload_id\": \"365c74e6c76edabd\"}"
+    },
+    {
+      "name": "会话-Colony 导入分块",
+      "method": "PUT",
+      "route": "/api/colonies/import/chunk/{}",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "received 等于分块长度",
+          "ok": true,
+          "detail": "python=572 go=572"
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"received\": 572}",
+      "go_preview": "{\"received\": 572}"
+    },
+    {
+      "name": "会话-Colony 导入完成",
+      "method": "POST",
+      "route": "/api/colonies/import/finalize/{}",
+      "py_status": 201,
+      "go_status": 201,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 201",
+          "ok": true,
+          "detail": "python=201 go=201"
+        },
+        {
+          "label": "name 回显",
+          "ok": true,
+          "detail": "python='matrix_load_colony' go='matrix_load_colony'"
+        },
+        {
+          "label": "replaced 为 false",
+          "ok": true,
+          "detail": "python=False go=False"
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"files_imported\": 4, \"name\": \"matrix_load_colony\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/colonies/matrix_load_colony\", \"replaced\": false}",
+      "go_preview": "{\"files_imported\": 4, \"name\": \"matrix_load_colony\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/colonies/matrix_load_colony\", \"replaced\": false}"
+    },
+    {
+      "name": "会话-加载 Colony",
+      "method": "POST",
+      "route": "/api/sessions/{}/colony",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "colony_id 回显",
+          "ok": true,
+          "detail": "python='matrix_load_colony' go='matrix_load_colony'"
+        },
+        {
+          "label": "has_worker 为 true",
+          "ok": true,
+          "detail": "python=True go=True"
+        },
+        {
+          "label": "agent_path 指向加载的 colony",
+          "ok": true,
+          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/colonies/matrix_load_colony' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/colonies/matrix_load_colony'"
+        },
+        {
+          "label": "queen_id 相同",
+          "ok": true,
+          "detail": "python='queen_growth' go='queen_growth'"
+        }
+      ],
+      "notes": [
+        "Uses a bootable fixture colony (worker.json included). queen_phase differs after load (Python stays independent, Go moves to colony) and is recorded as state, not asserted."
+      ],
+      "py_preview": "{\"agent_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/colonies/matrix_load_colony\", \"colony_id\": \"matrix_load_colony\", \"colony_spawned\": true, \"description\": \"\", \"goal\": \"\",…",
+      "go_preview": "{\"agent_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/colonies/matrix_load_colony\", \"colony_id\": \"matrix_load_colony\", \"colony_spawned\": true, \"description\": \"\", \"goal\": \"\", \"ha…"
+    },
+    {
+      "name": "会话-停止全部 Worker",
+      "method": "POST",
+      "route": "/api/sessions/{}/workers/stop-all",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "stopped 为空",
+          "ok": true,
+          "detail": "python=[] go=[]"
+        },
+        {
+          "label": "stopped_count 为 0",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "queued_cancelled 为 0",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "timed_out 为空",
+          "ok": true,
+          "detail": "python=[] go=[]"
+        },
+        {
+          "label": "errors 为 null",
+          "ok": true,
+          "detail": "python=None go=None"
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"errors\": null, \"queued_cancelled\": 0, \"stopped\": [], \"stopped_count\": 0, \"timed_out\": []}",
+      "go_preview": "{\"errors\": null, \"queued_cancelled\": 0, \"stopped\": [], \"stopped_count\": 0, \"timed_out\": []}"
+    },
+    {
+      "name": "会话-停止未知 Worker",
+      "method": "POST",
+      "route": "/api/sessions/{}/workers/{}/stop",
+      "py_status": 404,
+      "go_status": 404,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 404",
+          "ok": true,
+          "detail": "python=404 go=404"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python=\"Worker 'no_such_worker' not found\" go=\"Worker 'no_such_worker' not found\""
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"error\": \"Worker 'no_such_worker' not found\"}",
+      "go_preview": "{\"error\": \"Worker 'no_such_worker' not found\"}"
+    },
+    {
+      "name": "会话-取消女王回合",
+      "method": "POST",
+      "route": "/api/sessions/{}/cancel-queen",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "cancelled 为 true",
+          "ok": true,
+          "detail": "python=True go=True"
+        },
+        {
+          "label": "workers.stopped 为空",
+          "ok": true,
+          "detail": "python=[] go=[]"
+        },
+        {
+          "label": "workers.stopped_count 为 0",
+          "ok": true,
+          "detail": "python=0 go=0"
+        },
+        {
+          "label": "workers.errors 为 null",
+          "ok": true,
+          "detail": "python=None go=None"
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"cancelled\": true, \"workers\": {\"errors\": null, \"queued_cancelled\": 0, \"stopped\": [], \"stopped_count\": 0, \"timed_out\": []}}",
+      "go_preview": "{\"cancelled\": true, \"workers\": {\"errors\": null, \"queued_cancelled\": 0, \"stopped\": [], \"stopped_count\": 0, \"timed_out\": []}}"
+    },
+    {
+      "name": "会话-解决错过触发器",
+      "method": "POST",
+      "route": "/api/sessions/{}/colony/resolve_missed",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "results 为空",
+          "ok": true,
+          "detail": "python={} go={}"
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"results\": {}}",
+      "go_preview": "{\"results\": {}}"
+    },
+    {
+      "name": "会话-卸载 Colony",
+      "method": "DELETE",
+      "route": "/api/sessions/{}/colony",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "session_id 回显",
+          "ok": true,
+          "detail": "python='session_20261205_073550_6810bcdf' go='session_20261205_073551_47efb176'"
+        },
+        {
+          "label": "colony_unloaded 为 true",
+          "ok": true,
+          "detail": "python=True go=True"
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"colony_unloaded\": true, \"session_id\": \"session_20261205_073550_6810bcdf\"}",
+      "go_preview": "{\"colony_unloaded\": true, \"session_id\": \"session_20261205_073551_47efb176\"}"
+    },
+    {
+      "name": "会话-Colony 夹具清理",
+      "method": "DELETE",
+      "route": "/api/colonies/{}",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "deleted 回显",
+          "ok": true,
+          "detail": "python='matrix_load_colony' go='matrix_load_colony'"
+        },
+        {
+          "label": "purged 为 false",
+          "ok": true,
+          "detail": "python=False go=False"
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"deleted\": \"matrix_load_colony\", \"purged\": false}",
+      "go_preview": "{\"deleted\": \"matrix_load_colony\", \"purged\": false}"
+    },
+    {
+      "name": "会话-批准技能安装",
+      "method": "POST",
+      "route": "/api/sessions/{}/skill-installs/{}",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "name 回显",
+          "ok": true,
+          "detail": "python='matrix-installed-skill' go='matrix-installed-skill'"
+        },
+        {
+          "label": "decision 为 approve",
+          "ok": true,
+          "detail": "python='approve' go='approve'"
+        },
+        {
+          "label": "installed_path 指向共享技能库",
+          "ok": true,
+          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/skills/matrix-installed-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/skills/matrix-installed-skill'"
+        },
+        {
+          "label": "replaced 为 false",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "queen_told 为 true",
+          "ok": true,
+          "detail": "python=True go=True"
+        }
+      ],
+      "notes": [
+        "The pending request is a matrix-written fixture; approving installs it into the shared skill library."
+      ],
+      "py_preview": "{\"decision\": \"approve\", \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/skills/matrix-installed-skill\", \"name\": \"matrix-installed-skill\", \"queen_told\": true, \"repla…",
+      "go_preview": "{\"decision\": \"approve\", \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/skills/matrix-installed-skill\", \"name\": \"matrix-installed-skill\", \"queen_told\": true, \"replaced\"…"
+    },
+    {
       "name": "会话-删除",
       "method": "DELETE",
       "route": "/api/sessions/{}",
@@ -5104,7 +6033,7 @@
         {
           "label": "session_id 回显",
           "ok": true,
-          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
+          "detail": "python='session_20261205_073550_6810bcdf' go='session_20261205_073551_47efb176'"
         },
         {
           "label": "stopped 为 true",
@@ -5113,8 +6042,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"session_id\": \"session_20261203_193424_2a0d05d1\", \"stopped\": true}",
-      "go_preview": "{\"session_id\": \"session_20261203_193428_20506a60\", \"stopped\": true}"
+      "py_preview": "{\"session_id\": \"session_20261205_073550_6810bcdf\", \"stopped\": true}",
+      "go_preview": "{\"session_id\": \"session_20261205_073551_47efb176\", \"stopped\": true}"
     },
     {
       "name": "会话-删除后 live 列表不再包含",
@@ -5167,7 +6096,7 @@
         {
           "label": "session_id 回显",
           "ok": true,
-          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
+          "detail": "python='session_20261205_073550_6810bcdf' go='session_20261205_073551_47efb176'"
         },
         {
           "label": "live 为 false",
@@ -5186,8 +6115,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"agent_name\": null, \"agent_path\": null, \"cold\": true, \"colony_spawned\": true, \"created_at\": 1796297664.205361, \"has_messages\": true, \"live\": false, \"session_id\": \"session_20261203_193424_2a0d05d1\", \"spawned_colony_id\": …",
-      "go_preview": "{\"agent_name\": null, \"agent_path\": null, \"cold\": true, \"colony_spawned\": true, \"created_at\": 1796297668.285911, \"has_messages\": true, \"live\": false, \"session_id\": \"session_20261203_193428_20506a60\", \"spawned_colony_id\": …"
+      "py_preview": "{\"agent_name\": \"Matrix Load Colony\", \"agent_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/colonies/matrix_load_colony\", \"cold\": true, \"colony_spawned\": true, \"created_at\": 1…",
+      "go_preview": "{\"agent_name\": \"Matrix Load Colony\", \"agent_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/colonies/matrix_load_colony\", \"cold\": true, \"colony_spawned\": true, \"created_at\": 17964…"
     },
     {
       "name": "会话-重复删除为 404",
@@ -5215,8 +6144,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"error\": \"Session 'session_20261203_193424_2a0d05d1' not found\"}",
-      "go_preview": "{\"error\": \"Session 'session_20261203_193428_20506a60' not found\"}"
+      "py_preview": "{\"error\": \"Session 'session_20261205_073550_6810bcdf' not found\"}",
+      "go_preview": "{\"error\": \"Session 'session_20261205_073551_47efb176' not found\"}"
     },
     {
       "name": "会话-从历史删除",
@@ -5240,12 +6169,12 @@
         {
           "label": "deleted 回显",
           "ok": true,
-          "detail": "python='session_20261203_193424_2a0d05d1' go='session_20261203_193428_20506a60'"
+          "detail": "python='session_20261205_073550_6810bcdf' go='session_20261205_073551_47efb176'"
         }
       ],
       "notes": [],
-      "py_preview": "{\"deleted\": \"session_20261203_193424_2a0d05d1\"}",
-      "go_preview": "{\"deleted\": \"session_20261203_193428_20506a60\"}"
+      "py_preview": "{\"deleted\": \"session_20261205_073550_6810bcdf\"}",
+      "go_preview": "{\"deleted\": \"session_20261205_073551_47efb176\"}"
     },
     {
       "name": "会话-历史删除后读回",
@@ -5273,8 +6202,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796297668.93617, \"forked_from\": \"session_20261203_193424_2a0d05d1\", \"has_messages\": true, \"last_active_at\": 1796297668.…",
-      "go_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796297668.9949708, \"forked_from\": \"session_20261203_193428_20506a60\", \"has_messages\": true, \"last_active_at\": 179629766…"
+      "py_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796427351.920251, \"forked_from\": \"session_20261205_073550_6810bcdf\", \"has_messages\": true, \"last_active_at\": 1796427351…",
+      "go_preview": "{\"sessions\": [{\"agent_name\": null, \"agent_path\": null, \"channel\": null, \"cold\": true, \"created_at\": 1796427351.950669, \"forked_from\": \"session_20261205_073551_47efb176\", \"has_messages\": true, \"last_active_at\": 1796427351…"
     },
     {
       "name": "会话-删除 fork 历史",
@@ -5298,12 +6227,12 @@
         {
           "label": "deleted 回显 fork",
           "ok": true,
-          "detail": "python='session_20261203_193428_137bf81f' go='session_20261203_193428_1943e560'"
+          "detail": "python='session_20261205_073551_c8ef0c8c' go='session_20261205_073551_097c172d'"
         }
       ],
       "notes": [],
-      "py_preview": "{\"deleted\": \"session_20261203_193428_137bf81f\"}",
-      "go_preview": "{\"deleted\": \"session_20261203_193428_1943e560\"}"
+      "py_preview": "{\"deleted\": \"session_20261205_073551_c8ef0c8c\"}",
+      "go_preview": "{\"deleted\": \"session_20261205_073551_097c172d\"}"
     },
     {
       "name": "会话-fork 历史删除后读回",
@@ -5333,6 +6262,81 @@
       "notes": [],
       "py_preview": "{\"sessions\": []}",
       "go_preview": "{\"sessions\": []}"
+    },
+    {
+      "name": "女王会话-新建",
+      "method": "POST",
+      "route": "/api/queen/{}/session/new",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "session_id 非空",
+          "ok": true,
+          "detail": "python='session_20261205_073557_e5487663' go='session_20261205_073557_fbefc94e'"
+        },
+        {
+          "label": "queen_id 回显",
+          "ok": true,
+          "detail": "python='queen_growth' go='queen_growth'"
+        },
+        {
+          "label": "status 为 created",
+          "ok": true,
+          "detail": "python='created' go='created'"
+        }
+      ],
+      "notes": [
+        "Creates a fresh queen DM session with no initial prompt, so no model turn is spent."
+      ],
+      "py_preview": "{\"queen_id\": \"queen_growth\", \"session_id\": \"session_20261205_073557_e5487663\", \"status\": \"created\"}",
+      "go_preview": "{\"queen_id\": \"queen_growth\", \"session_id\": \"session_20261205_073557_fbefc94e\", \"status\": \"created\"}"
+    },
+    {
+      "name": "女王会话-清理新建会话",
+      "method": "DELETE",
+      "route": "/api/sessions/{}",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "session_id 回显",
+          "ok": true,
+          "detail": "python='session_20261205_073557_e5487663' go='session_20261205_073557_fbefc94e'"
+        },
+        {
+          "label": "stopped 为 true",
+          "ok": true,
+          "detail": "python=True go=True"
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"session_id\": \"session_20261205_073557_e5487663\", \"stopped\": true}",
+      "go_preview": "{\"session_id\": \"session_20261205_073557_fbefc94e\", \"stopped\": true}"
     },
     {
       "name": "女王-初始化偏好",
@@ -5930,7 +6934,7 @@
         {
           "label": "installed_path 非空",
           "ok": true,
-          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/queens/matrix_queen/skills/matrix-custom-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/queens/matrix_queen/skills/matrix-custom-skill'"
+          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/queens/matrix_queen/skills/matrix-custom-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/queens/matrix_queen/skills/matrix-custom-skill'"
         },
         {
           "label": "replaced 为 false",
@@ -5949,8 +6953,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"enabled\": true, \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/queens/matrix_queen/skills/matrix-custom-skill\", \"name\": \"matrix-custom-skill\", \"provenance\": \"use…",
-      "go_preview": "{\"enabled\": true, \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/queens/matrix_queen/skills/matrix-custom-skill\", \"name\": \"matrix-custom-skill\", \"provenance\": \"user_ui…"
+      "py_preview": "{\"enabled\": true, \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/queens/matrix_queen/skills/matrix-custom-skill\", \"name\": \"matrix-custom-skill\", \"provenance\": \"use…",
+      "go_preview": "{\"enabled\": true, \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/queens/matrix_queen/skills/matrix-custom-skill\", \"name\": \"matrix-custom-skill\", \"provenance\": \"user_ui…"
     },
     {
       "name": "女王技能-正文读回",
@@ -5993,8 +6997,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"base_dir\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/queens/matrix_queen/skills/matrix-custom-skill\", \"body\": \"# Write Matrix Skill\\n\\nBody.\", \"description\": \"write m…",
-      "go_preview": "{\"base_dir\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/queens/matrix_queen/skills/matrix-custom-skill\", \"body\": \"# Write Matrix Skill\\n\\nBody.\", \"description\": \"write matri…"
+      "py_preview": "{\"base_dir\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/queens/matrix_queen/skills/matrix-custom-skill\", \"body\": \"# Write Matrix Skill\\n\\nBody.\", \"description\": \"write m…",
+      "go_preview": "{\"base_dir\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/queens/matrix_queen/skills/matrix-custom-skill\", \"body\": \"# Write Matrix Skill\\n\\nBody.\", \"description\": \"write matri…"
     },
     {
       "name": "女王技能-更新开关",
@@ -6062,12 +7066,12 @@
         {
           "label": "installed_path 非空",
           "ok": true,
-          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/queens/matrix_queen/skills/matrix-custom-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/queens/matrix_queen/skills/matrix-custom-skill'"
+          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/queens/matrix_queen/skills/matrix-custom-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/queens/matrix_queen/skills/matrix-custom-skill'"
         }
       ],
       "notes": [],
-      "py_preview": "{\"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/queens/matrix_queen/skills/matrix-custom-skill\", \"name\": \"matrix-custom-skill\"}",
-      "go_preview": "{\"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/queens/matrix_queen/skills/matrix-custom-skill\", \"name\": \"matrix-custom-skill\"}"
+      "py_preview": "{\"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/queens/matrix_queen/skills/matrix-custom-skill\", \"name\": \"matrix-custom-skill\"}",
+      "go_preview": "{\"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/queens/matrix_queen/skills/matrix-custom-skill\", \"name\": \"matrix-custom-skill\"}"
     },
     {
       "name": "女王技能-重命名",
@@ -6211,6 +7215,132 @@
       "go_preview": "{\"queen_id\": \"matrix_queen\", \"removed\": false}"
     },
     {
+      "name": "女王灵魂-手写保存",
+      "method": "PUT",
+      "route": "/api/queen/{}/soul",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "enabled 为 true",
+          "ok": true,
+          "detail": "python=True go=True"
+        },
+        {
+          "label": "version 为 1",
+          "ok": true,
+          "detail": "python=1 go=1"
+        },
+        {
+          "label": "now 条目写入",
+          "ok": true,
+          "detail": "python='write matrix soul item' go='write matrix soul item'"
+        },
+        {
+          "label": "history 记录 version 1",
+          "ok": true,
+          "detail": "python='edited by hand' go='edited by hand'"
+        }
+      ],
+      "notes": [
+        "The soul config is a matrix-written fixture: a fresh queen has none and no API route creates it."
+      ],
+      "py_preview": "{\"enabled\": true, \"history\": [{\"at\": \"2026-12-05T07:36:04+08:00\", \"author\": \"owner\", \"changes\": 0, \"note\": \"edited by hand\", \"version\": 1}], \"hour\": 4, \"last_result\": null, \"last_run\": null, \"mode\": \"review\", \"probes\": 0…",
+      "go_preview": "{\"enabled\": true, \"history\": [{\"at\": \"2026-12-05T07:36:04+08:00\", \"author\": \"owner\", \"changes\": 0, \"note\": \"edited by hand\", \"version\": 1}], \"hour\": 4, \"last_result\": null, \"last_run\": null, \"mode\": \"review\", \"probes\": 0…"
+    },
+    {
+      "name": "女王灵魂-回滚到版本 1",
+      "method": "POST",
+      "route": "/api/queen/{}/soul/rollback",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "version 为 2",
+          "ok": true,
+          "detail": "python=2 go=2"
+        },
+        {
+          "label": "now 条目保留",
+          "ok": true,
+          "detail": "python='write matrix soul item' go='write matrix soul item'"
+        },
+        {
+          "label": "history 记录回滚",
+          "ok": true,
+          "detail": "python='back to version 1' go='back to version 1'"
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"enabled\": true, \"history\": [{\"at\": \"2026-12-05T07:36:04+08:00\", \"author\": \"owner\", \"changes\": 0, \"note\": \"back to version 1\", \"version\": 2}, {\"at\": \"2026-12-05T07:36:04+08:00\", \"author\": \"owner\", \"changes\": 0, \"note\": …",
+      "go_preview": "{\"enabled\": true, \"history\": [{\"at\": \"2026-12-05T07:36:04+08:00\", \"author\": \"owner\", \"changes\": 0, \"note\": \"back to version 1\", \"version\": 2}, {\"at\": \"2026-12-05T07:36:04+08:00\", \"author\": \"owner\", \"changes\": 0, \"note\": …"
+    },
+    {
+      "name": "女王灵魂-接受建议",
+      "method": "POST",
+      "route": "/api/queen/{}/soul/proposals/{}/decide",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "version 为 3",
+          "ok": true,
+          "detail": "python=3 go=3"
+        },
+        {
+          "label": "建议条目写入",
+          "ok": true,
+          "detail": "python='write matrix proposal item' go='write matrix proposal item'"
+        },
+        {
+          "label": "history 记录建议应用",
+          "ok": true,
+          "detail": "python=1 go=1"
+        }
+      ],
+      "notes": [
+        "The pending proposal is a matrix-written fixture, matching the on-disk proposal format."
+      ],
+      "py_preview": "{\"enabled\": true, \"history\": [{\"at\": \"2026-12-05T07:36:04+08:00\", \"author\": \"owner\", \"changes\": 1, \"note\": \"reflection matrix-soul-proposal: 1 of 1 changes\", \"version\": 3}, {\"at\": \"2026-12-05T07:36:04+08:00\", \"author\": \"…",
+      "go_preview": "{\"enabled\": true, \"history\": [{\"at\": \"2026-12-05T07:36:04+08:00\", \"author\": \"owner\", \"changes\": 1, \"note\": \"reflection matrix-soul-proposal: 1 of 1 changes\", \"version\": 3}, {\"at\": \"2026-12-05T07:36:04+08:00\", \"author\": \"…"
+    },
+    {
       "name": "Colony 导入-初始化",
       "method": "POST",
       "route": "/api/colonies/import/init",
@@ -6232,7 +7362,7 @@
         {
           "label": "upload_id 非空",
           "ok": true,
-          "detail": "python='97ac9ec88c1e2de2' go='6d03c34942a422b0'"
+          "detail": "python='f44f2a1afa37612f' go='1b2cfcee94c978a6'"
         },
         {
           "label": "received 为 0",
@@ -6241,8 +7371,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"received\": 0, \"upload_id\": \"97ac9ec88c1e2de2\"}",
-      "go_preview": "{\"received\": 0, \"upload_id\": \"6d03c34942a422b0\"}"
+      "py_preview": "{\"received\": 0, \"upload_id\": \"f44f2a1afa37612f\"}",
+      "go_preview": "{\"received\": 0, \"upload_id\": \"1b2cfcee94c978a6\"}"
     },
     {
       "name": "Colony 导入-初始化回显",
@@ -6266,12 +7396,12 @@
         {
           "label": "upload_id 非空",
           "ok": true,
-          "detail": "python='f492ba64d933c036' go='32a98fb48aad8093'"
+          "detail": "python='92609a0bc8ff79f9' go='575d483dc0d56db5'"
         }
       ],
       "notes": [],
-      "py_preview": "{\"received\": 0, \"upload_id\": \"f492ba64d933c036\"}",
-      "go_preview": "{\"received\": 0, \"upload_id\": \"32a98fb48aad8093\"}"
+      "py_preview": "{\"received\": 0, \"upload_id\": \"92609a0bc8ff79f9\"}",
+      "go_preview": "{\"received\": 0, \"upload_id\": \"575d483dc0d56db5\"}"
     },
     {
       "name": "Colony 导入-分块",
@@ -6329,7 +7459,7 @@
         {
           "label": "path 非空",
           "ok": true,
-          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/colonies/matrix_colony' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/colonies/matrix_colony'"
+          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/colonies/matrix_colony' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/colonies/matrix_colony'"
         },
         {
           "label": "files_imported 为 3",
@@ -6343,8 +7473,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"files_imported\": 3, \"name\": \"matrix_colony\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/colonies/matrix_colony\", \"replaced\": false}",
-      "go_preview": "{\"files_imported\": 3, \"name\": \"matrix_colony\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/colonies/matrix_colony\", \"replaced\": false}"
+      "py_preview": "{\"files_imported\": 3, \"name\": \"matrix_colony\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/colonies/matrix_colony\", \"replaced\": false}",
+      "go_preview": "{\"files_imported\": 3, \"name\": \"matrix_colony\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/colonies/matrix_colony\", \"replaced\": false}"
     },
     {
       "name": "Colony 数据表-更新行",
@@ -6541,6 +7671,81 @@
       "go_preview": "{\"allowlist\": [], \"channel\": \"telegram\", \"classify_after_seconds\": null, \"colony_id\": \"matrix_colony\", \"credentials\": {\"slack\": {\"app\": false, \"bot\": false}, \"telegram\": {\"configured\": false}}, \"sentinel_enabled\": false,…"
     },
     {
+      "name": "Colony 通知-切换到 Hive 通道",
+      "method": "PUT",
+      "route": "/api/colony/{}/notifications",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "channel 为 hive",
+          "ok": true,
+          "detail": "python='hive' go='hive'"
+        }
+      ],
+      "notes": [],
+      "py_preview": "{\"allowlist\": [], \"channel\": \"hive\", \"classify_after_seconds\": null, \"colony_id\": \"matrix_colony\", \"credentials\": {\"slack\": {\"app\": false, \"bot\": false}, \"telegram\": {\"configured\": false}}, \"sentinel_enabled\": false, \"ta…",
+      "go_preview": "{\"allowlist\": [], \"channel\": \"hive\", \"classify_after_seconds\": null, \"colony_id\": \"matrix_colony\", \"credentials\": {\"slack\": {\"app\": false, \"bot\": false}, \"telegram\": {\"configured\": false}}, \"sentinel_enabled\": false, \"ta…"
+    },
+    {
+      "name": "Colony 通知-测试发送",
+      "method": "POST",
+      "route": "/api/colony/{}/notifications/test",
+      "py_status": 200,
+      "go_status": 200,
+      "ok": true,
+      "diff_count": 0,
+      "shape_diff": {
+        "missing_in_go": [],
+        "extra_in_go": [],
+        "type_mismatch": []
+      },
+      "checks": [
+        {
+          "label": "状态码为 200",
+          "ok": true,
+          "detail": "python=200 go=200"
+        },
+        {
+          "label": "ok 为 false",
+          "ok": true,
+          "detail": "python=False go=False"
+        },
+        {
+          "label": "message_id 同为 null",
+          "ok": true,
+          "detail": "python=None go=None"
+        },
+        {
+          "label": "error 非空",
+          "ok": true,
+          "detail": "python='hive not connected (no cloud JWT/base)' go='hive not connected (no cloud JWT/base)'"
+        },
+        {
+          "label": "error 相同",
+          "ok": true,
+          "detail": "python='hive not connected (no cloud JWT/base)' go='hive not connected (no cloud JWT/base)'"
+        }
+      ],
+      "notes": [
+        "The Hive channel returns its in-band not-connected result without a cloud JWT/base; the disposable homes carry neither, so no external message is sent."
+      ],
+      "py_preview": "{\"error\": \"hive not connected (no cloud JWT/base)\", \"message_id\": null, \"ok\": false}",
+      "go_preview": "{\"error\": \"hive not connected (no cloud JWT/base)\", \"message_id\": null, \"ok\": false}"
+    },
+    {
       "name": "Colony 工具白名单-写入",
       "method": "PATCH",
       "route": "/api/colony/{}/tools",
@@ -6679,7 +7884,7 @@
         {
           "label": "path 非空",
           "ok": true,
-          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/colonies/matrix_legacy' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/colonies/matrix_legacy'"
+          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/colonies/matrix_legacy' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/colonies/matrix_legacy'"
         },
         {
           "label": "files_imported 为 3",
@@ -6693,8 +7898,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"files_imported\": 3, \"name\": \"matrix_legacy\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/colonies/matrix_legacy\", \"replaced\": false}",
-      "go_preview": "{\"files_imported\": 3, \"name\": \"matrix_legacy\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/colonies/matrix_legacy\", \"replaced\": false}"
+      "py_preview": "{\"files_imported\": 3, \"name\": \"matrix_legacy\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/colonies/matrix_legacy\", \"replaced\": false}",
+      "go_preview": "{\"files_imported\": 3, \"name\": \"matrix_legacy\", \"path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/colonies/matrix_legacy\", \"replaced\": false}"
     },
     {
       "name": "Colony 旧版导入-软删除",
@@ -6820,12 +8025,12 @@
         {
           "label": "upload_id 非空",
           "ok": true,
-          "detail": "python='94f57dac577e369d' go='39d2be1687de227c'"
+          "detail": "python='44ac9ac59e4ab9e7' go='d0abd2debf807548'"
         }
       ],
       "notes": [],
-      "py_preview": "{\"received\": 0, \"upload_id\": \"94f57dac577e369d\"}",
-      "go_preview": "{\"received\": 0, \"upload_id\": \"39d2be1687de227c\"}"
+      "py_preview": "{\"received\": 0, \"upload_id\": \"44ac9ac59e4ab9e7\"}",
+      "go_preview": "{\"received\": 0, \"upload_id\": \"d0abd2debf807548\"}"
     },
     {
       "name": "Colony 导入-取消",
@@ -6878,7 +8083,7 @@
         {
           "label": "installed_path 非空",
           "ok": true,
-          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/skills/matrix-upload-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/skills/matrix-upload-skill'"
+          "detail": "python='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/skills/matrix-upload-skill' go='/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/skills/matrix-upload-skill'"
         },
         {
           "label": "replaced 为 false",
@@ -6902,8 +8107,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"enabled\": true, \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/skills/matrix-upload-skill\", \"name\": \"matrix-upload-skill\", \"replaced\": false, \"scope\": \"user\", \"t…",
-      "go_preview": "{\"enabled\": true, \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/skills/matrix-upload-skill\", \"name\": \"matrix-upload-skill\", \"replaced\": false, \"scope\": \"user\", \"targe…"
+      "py_preview": "{\"enabled\": true, \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/skills/matrix-upload-skill\", \"name\": \"matrix-upload-skill\", \"replaced\": false, \"scope\": \"user\", \"t…",
+      "go_preview": "{\"enabled\": true, \"installed_path\": \"/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/skills/matrix-upload-skill\", \"name\": \"matrix-upload-skill\", \"replaced\": false, \"scope\": \"user\", \"targe…"
     },
     {
       "name": "技能上传-详情读回",
@@ -6941,8 +8146,8 @@
         }
       ],
       "notes": [],
-      "py_preview": "{\"base_dir\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/python-home/skills/matrix-upload-skill\", \"body\": \"---\\nname: matrix-upload-skill\\ndescription: write matrix uploaded skill\\n-…",
-      "go_preview": "{\"base_dir\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/go-home/skills/matrix-upload-skill\", \"body\": \"---\\nname: matrix-upload-skill\\ndescription: write matrix uploaded skill\\n---\\n…"
+      "py_preview": "{\"base_dir\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/skills/matrix-upload-skill\", \"body\": \"---\\nname: matrix-upload-skill\\ndescription: write matrix uploaded skill\\n-…",
+      "go_preview": "{\"base_dir\": \"/private/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/skills/matrix-upload-skill\", \"body\": \"---\\nname: matrix-upload-skill\\ndescription: write matrix uploaded skill\\n---\\n…"
     }
   ],
   "state": {
@@ -7038,7 +8243,7 @@
     },
     "prompt_created": {
       "python": {
-        "id": "custom_1796297664128",
+        "id": "custom_1796427350121",
         "title": "Write Matrix Prompt",
         "category": "custom",
         "content": "write matrix probe content",
@@ -7052,7 +8257,7 @@
         "category": "custom",
         "content": "write matrix probe content",
         "custom": true,
-        "id": "custom_1796297664128",
+        "id": "custom_1796427350122",
         "skills": [],
         "tags": [
           "probe"
@@ -7076,23 +8281,23 @@
         "type": "profile",
         "description": "write matrix probe",
         "author": null,
-        "learned": "2026-12-03",
-        "confirmed": "2026-12-03",
-        "mtime": 1796297664.1555734,
+        "learned": "2026-12-05",
+        "confirmed": "2026-12-05",
+        "mtime": 1796427350.1389017,
         "scope": "global",
         "scope_name": "",
-        "content": "---\nname: Write Matrix Memory\ndescription: write matrix probe\ntype: profile\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body\n",
+        "content": "---\nname: Write Matrix Memory\ndescription: write matrix probe\ntype: profile\nlearned: 2026-12-05\nconfirmed: 2026-12-05\n---\n\nwrite matrix memory body\n",
         "created": true
       },
       "go": {
         "author": null,
-        "confirmed": "2026-12-03",
-        "content": "---\nname: Write Matrix Memory\ndescription: write matrix probe\ntype: profile\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body\n",
+        "confirmed": "2026-12-05",
+        "content": "---\nname: Write Matrix Memory\ndescription: write matrix probe\ntype: profile\nlearned: 2026-12-05\nconfirmed: 2026-12-05\n---\n\nwrite matrix memory body\n",
         "created": true,
         "description": "write matrix probe",
         "filename": "write-matrix-probe.md",
-        "learned": "2026-12-03",
-        "mtime": 1796297664.1574392,
+        "learned": "2026-12-05",
+        "mtime": 1796427350.13946,
         "name": "Write Matrix Memory",
         "path": "global/write-matrix-probe.md",
         "scope": "global",
@@ -7108,21 +8313,21 @@
         "type": null,
         "description": null,
         "author": "owner",
-        "learned": "2026-12-03",
-        "confirmed": "2026-12-03",
-        "mtime": 1796297664.1645012,
+        "learned": "2026-12-05",
+        "confirmed": "2026-12-05",
+        "mtime": 1796427350.1447618,
         "scope": "global",
         "scope_name": "",
-        "content": "---\nauthor: owner\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body updated\n"
+        "content": "---\nauthor: owner\nlearned: 2026-12-05\nconfirmed: 2026-12-05\n---\n\nwrite matrix memory body updated\n"
       },
       "go": {
         "author": "owner",
-        "confirmed": "2026-12-03",
-        "content": "---\nauthor: owner\nlearned: 2026-12-03\nconfirmed: 2026-12-03\n---\n\nwrite matrix memory body updated\n",
+        "confirmed": "2026-12-05",
+        "content": "---\nauthor: owner\nlearned: 2026-12-05\nconfirmed: 2026-12-05\n---\n\nwrite matrix memory body updated\n",
         "description": null,
         "filename": "write-matrix-probe.md",
-        "learned": "2026-12-03",
-        "mtime": 1796297664.1658053,
+        "learned": "2026-12-05",
+        "mtime": 1796427350.1452277,
         "name": null,
         "path": "global/write-matrix-probe.md",
         "scope": "global",
@@ -7140,15 +8345,15 @@
     },
     "session_created": {
       "python": {
-        "session_id": "session_20261203_193424_2a0d05d1",
+        "session_id": "session_20261205_073550_6810bcdf",
         "colony_id": null,
         "has_worker": false,
         "agent_path": "",
         "description": "",
         "goal": "",
         "node_count": 0,
-        "loaded_at": 1796297664.19617,
-        "uptime_seconds": 4.1,
+        "loaded_at": 1796427350.1613052,
+        "uptime_seconds": 1.2,
         "queen_phase": "independent",
         "queen_supports_images": true,
         "queen_id": "queen_growth",
@@ -7163,13 +8368,13 @@
         "description": "",
         "goal": "",
         "has_worker": false,
-        "loaded_at": 1796297668.257812,
+        "loaded_at": 1796427351.4120882,
         "node_count": 0,
         "queen_id": "queen_growth",
         "queen_name": "Steve Jobs",
         "queen_phase": "independent",
         "queen_supports_images": true,
-        "session_id": "session_20261203_193428_20506a60",
+        "session_id": "session_20261205_073551_47efb176",
         "spawned_colony_id": null,
         "uptime_seconds": 0.1
       }
@@ -7178,7 +8383,7 @@
       "python": {
         "filename": "matrix-note.txt",
         "path": "data/attachments/matrix-note.txt",
-        "session_id": "session_20261203_193424_2a0d05d1",
+        "session_id": "session_20261205_073550_6810bcdf",
         "content_type": "text/plain",
         "original_name": "matrix-note.txt",
         "extracted_text": "matrix attachment body",
@@ -7191,23 +8396,23 @@
         "original_name": "matrix-note.txt",
         "page_images": [],
         "path": "data/attachments/matrix-note.txt",
-        "session_id": "session_20261203_193428_20506a60"
+        "session_id": "session_20261205_073551_47efb176"
       }
     },
     "report_bundle": {
       "python": {
         "ok": true,
-        "filename": "report_20261203_193428_session_20261203_193424_2a0d05d1.tar.gz",
-        "bundle_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/tmp-python/hive-session-reports/report_20261203_193428_session_20261203_193424_2a0d05d1.tar.gz",
-        "size": 27148,
-        "sha256": "e8aaa32f73c21ef443ab377826f81ddaafb34e2d052ab646a62b91e6418e2e17",
+        "filename": "report_20261205_073551_session_20261205_073550_6810bcdf.tar.gz",
+        "bundle_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/tmp-python/hive-session-reports/report_20261205_073551_session_20261205_073550_6810bcdf.tar.gz",
+        "size": 30783,
+        "sha256": "56bf9017c77cfdf2a7b66b3920932a9debaaa1e213baba1ce3ea06b9a4ac6b11",
         "content_type": "application/gzip",
         "marker": {
           "label": "bad",
           "label_source": "user_reported",
           "description": "write matrix probe",
           "severity": "low",
-          "reported_at": "2026-12-03T11:34:28Z",
+          "reported_at": "2026-12-04T23:35:51Z",
           "reporter": "desktop"
         },
         "stats": {
@@ -7219,20 +8424,20 @@
         }
       },
       "go": {
-        "bundle_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-61908/tmp-go/hive-session-reports-1936890177/report_20261203_193428_session_20261203_193428_20506a60.tar.gz",
+        "bundle_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/tmp-go/hive-session-reports-3560216372/report_20261205_073551_session_20261205_073551_47efb176.tar.gz",
         "content_type": "application/gzip",
-        "filename": "report_20261203_193428_session_20261203_193428_20506a60.tar.gz",
+        "filename": "report_20261205_073551_session_20261205_073551_47efb176.tar.gz",
         "marker": {
           "label": "bad",
           "label_source": "user_reported",
           "description": "write matrix probe",
           "severity": "low",
-          "reported_at": "2026-12-03T11:34:28Z",
+          "reported_at": "2026-12-04T23:35:51Z",
           "reporter": "desktop"
         },
         "ok": true,
-        "sha256": "2e111631521510569267930c80f4c623706e288651247f74134ca42b659dda46",
-        "size": 14717,
+        "sha256": "1c0335de7f9ebd16adfafa80f63ad53b608c5a2d2724304793042a5fc1fa9759",
+        "size": 14737,
         "stats": {
           "binary_files": 0,
           "binary_omitted": 0,
@@ -7244,12 +8449,12 @@
     },
     "session_forked": {
       "python": {
-        "session_id": "session_20261203_193428_137bf81f",
+        "session_id": "session_20261205_073551_c8ef0c8c",
         "queen_id": "queen_growth"
       },
       "go": {
         "queen_id": "queen_growth",
-        "session_id": "session_20261203_193428_1943e560"
+        "session_id": "session_20261205_073551_097c172d"
       }
     },
     "trigger_after_deactivate": {
@@ -7294,8 +8499,8 @@
             "trigger_type": "timer",
             "trigger_config": {
               "interval_minutes": 90,
-              "next_fire_in": 5399.994823959001,
-              "next_fire_at": 1796303069362
+              "next_fire_in": 5399.994760207977,
+              "next_fire_at": 1796432752014
             },
             "name": "Write Matrix Timer",
             "task": "write matrix probe updated",
@@ -7312,8 +8517,8 @@
             "trigger_type": "timer",
             "trigger_config": {
               "interval_minutes": 90,
-              "next_fire_at": 1796303069363,
-              "next_fire_in": 5399.994610071182
+              "next_fire_at": 1796432752014,
+              "next_fire_in": 5399.99485707283
             },
             "name": "Write Matrix Timer",
             "task": "write matrix probe updated",
@@ -7324,27 +8529,120 @@
         ]
       }
     },
-    "session_after_delete": {
+    "session_colony_loaded": {
       "python": {
-        "session_id": "session_20261203_193424_2a0d05d1",
-        "cold": true,
-        "live": false,
-        "has_messages": true,
-        "created_at": 1796297664.205361,
-        "agent_name": null,
-        "agent_path": null,
+        "session_id": "session_20261205_073550_6810bcdf",
+        "colony_id": "matrix_load_colony",
+        "has_worker": true,
+        "agent_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/colonies/matrix_load_colony",
+        "description": "",
+        "goal": "",
+        "node_count": 0,
+        "loaded_at": 1796427350.1613052,
+        "uptime_seconds": 1.9,
+        "queen_phase": "independent",
+        "queen_supports_images": true,
+        "queen_id": "queen_growth",
+        "queen_name": "Steve Jobs",
         "colony_spawned": true,
         "spawned_colony_id": "write-matrix-colony"
       },
       "go": {
-        "agent_name": null,
-        "agent_path": null,
+        "agent_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/colonies/matrix_load_colony",
+        "colony_id": "matrix_load_colony",
+        "colony_spawned": true,
+        "description": "",
+        "goal": "",
+        "has_worker": true,
+        "loaded_at": 1796427351.4120882,
+        "node_count": 0,
+        "queen_id": "queen_growth",
+        "queen_name": "Steve Jobs",
+        "queen_phase": "colony",
+        "queen_supports_images": true,
+        "session_id": "session_20261205_073551_47efb176",
+        "spawned_colony_id": "write-matrix-colony",
+        "uptime_seconds": 0.7
+      }
+    },
+    "dm_worker_fallback_observation": {
+      "stop_all": {
+        "python": {
+          "status": 200,
+          "payload": {
+            "stopped": [],
+            "stopped_count": 0,
+            "queued_cancelled": 0,
+            "timed_out": [],
+            "errors": null
+          }
+        },
+        "go": {
+          "status": 200,
+          "payload": {
+            "error": "No active colony on this session",
+            "stopped": []
+          }
+        }
+      },
+      "stop_unknown": {
+        "python": {
+          "status": 404,
+          "payload": {
+            "error": "Worker 'no_such_worker' not found"
+          }
+        },
+        "go": {
+          "status": 503,
+          "payload": {
+            "error": "No active colony on this session"
+          }
+        }
+      },
+      "cancel_queen": {
+        "python": {
+          "status": 200,
+          "payload": {
+            "cancelled": true,
+            "workers": {
+              "stopped": [],
+              "stopped_count": 0,
+              "queued_cancelled": 0,
+              "timed_out": [],
+              "errors": null
+            }
+          }
+        },
+        "go": {
+          "status": 200,
+          "payload": {
+            "cancelled": true,
+            "workers": {}
+          }
+        }
+      }
+    },
+    "session_after_delete": {
+      "python": {
+        "session_id": "session_20261205_073550_6810bcdf",
+        "cold": true,
+        "live": false,
+        "has_messages": true,
+        "created_at": 1796427350.1685061,
+        "agent_name": "Matrix Load Colony",
+        "agent_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/colonies/matrix_load_colony",
+        "colony_spawned": true,
+        "spawned_colony_id": "write-matrix-colony"
+      },
+      "go": {
+        "agent_name": "Matrix Load Colony",
+        "agent_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/colonies/matrix_load_colony",
         "cold": true,
         "colony_spawned": true,
-        "created_at": 1796297668.285911,
+        "created_at": 1796427351.428024,
         "has_messages": true,
         "live": false,
-        "session_id": "session_20261203_193428_20506a60",
+        "session_id": "session_20261205_073551_47efb176",
         "spawned_colony_id": "write-matrix-colony"
       }
     },
@@ -7352,24 +8650,28 @@
       "python": {
         "meta": {
           "queen_id": "queen_growth",
-          "created_at": 1796297664.205361,
+          "created_at": 1796427350.1685061,
           "phase": "independent",
           "colony_spawned": true,
           "spawned_colony_id": "write-matrix-colony",
-          "spawned_colony_at": "2026-12-03T11:34:28.835635+00:00",
+          "spawned_colony_at": "2026-12-04T23:35:51.882419+00:00",
           "title": "Write Matrix Session",
-          "title_source": "user"
+          "title_source": "user",
+          "agent_name": "Matrix Load Colony",
+          "agent_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/python-home/colonies/matrix_load_colony"
         },
         "attachment": true,
         "triggers": []
       },
       "go": {
         "meta": {
+          "agent_name": "Matrix Load Colony",
+          "agent_path": "/var/folders/fx/_9b3wvr91jq2f28pmwr7p7sc0000gn/T/hive-write-matrix-77501/go-home/colonies/matrix_load_colony",
           "colony_spawned": true,
-          "created_at": 1796297668.285911,
-          "phase": "independent",
+          "created_at": 1796427351.428024,
+          "phase": "colony",
           "queen_id": "queen_growth",
-          "spawned_colony_at": "2026-12-03T11:34:28.837857+00:00",
+          "spawned_colony_at": "2026-12-04T23:35:51.884924+00:00",
           "spawned_colony_id": "write-matrix-colony",
           "title": "Write Matrix Session",
           "title_source": "user"
@@ -7378,14 +8680,94 @@
         "triggers": []
       }
     },
+    "soul_after_put": {
+      "python": {
+        "queen_id": "queen_growth",
+        "enabled": true,
+        "mode": "review",
+        "hour": 4,
+        "version": 1,
+        "updated_at": "2026-12-05T07:36:04+08:00",
+        "sections": [
+          {
+            "key": "now",
+            "title": "Now",
+            "limit": 300,
+            "used": 22,
+            "max_age_days": null,
+            "evidence": 1,
+            "items": [
+              {
+                "text": "write matrix soul item",
+                "date": "2026-12-05"
+              }
+            ]
+          }
+        ],
+        "proposal": null,
+        "history": [
+          {
+            "version": 1,
+            "at": "2026-12-05T07:36:04+08:00",
+            "author": "owner",
+            "note": "edited by hand",
+            "changes": 0
+          }
+        ],
+        "reflecting": false,
+        "probes": 0,
+        "probing": false,
+        "last_run": null,
+        "last_result": null
+      },
+      "go": {
+        "enabled": true,
+        "history": [
+          {
+            "at": "2026-12-05T07:36:04+08:00",
+            "author": "owner",
+            "changes": 0,
+            "note": "edited by hand",
+            "version": 1
+          }
+        ],
+        "hour": 4,
+        "last_result": null,
+        "last_run": null,
+        "mode": "review",
+        "probes": 0,
+        "probing": false,
+        "proposal": null,
+        "queen_id": "queen_growth",
+        "reflecting": false,
+        "sections": [
+          {
+            "evidence": 1,
+            "items": [
+              {
+                "date": "2026-12-05",
+                "text": "write matrix soul item"
+              }
+            ],
+            "key": "now",
+            "limit": 300,
+            "max_age_days": null,
+            "title": "Now",
+            "used": 22
+          }
+        ],
+        "updated_at": "2026-12-05T07:36:04+08:00",
+        "version": 1
+      }
+    },
     "colony_import_init": {
       "python": {
-        "upload_id": "f492ba64d933c036",
+        "upload_id": "92609a0bc8ff79f9",
         "received": 0
       },
       "go": {
         "received": 0,
-        "upload_id": "32a98fb48aad8093"
+        "upload_id": "575d483dc0d56db5"
       }
     },
     "colony_metadata_after_rename": {
@@ -7402,9 +8784,8 @@
         ]
       },
       "go": {
-        "colony_id": "matrix_colony_b",
         "id": "matrix_colony",
-        "name": "matrix_colony_b",
+        "name": "matrix_colony",
         "worker_profiles": [
           {
             "integrations": {},
@@ -7563,10 +8944,9 @@
     {
       "label": "go: colony metadata.json",
       "python": {
-        "colony_id": "matrix_colony_b",
         "deleted": true,
         "id": "matrix_colony",
-        "name": "matrix_colony_b",
+        "name": "matrix_colony",
         "worker_profiles": [
           {
             "integrations": {},

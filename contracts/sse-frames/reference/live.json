@@ -188,18 +188,18 @@
     {
       "data": {
         "breakdown": {
-          "conversation_chars": 28026,
+          "conversation_chars": 28042,
           "image_blocks": 0,
           "image_tokens": 0,
           "system_chars": 21584,
           "tool_defs_chars": 45171
         },
-        "estimated_tokens": 31593,
+        "estimated_tokens": 31599,
         "max_context_tokens": 180000,
         "message_count": 3,
         "trigger": "iteration_start",
         "usage_pct": 18,
-        "usage_ratio": 0.1755
+        "usage_ratio": 0.1756
       },
       "envelope": {
         "colony_id": null,
@@ -413,13 +413,13 @@
     {
       "data": {
         "breakdown": {
-          "conversation_chars": 28096,
+          "conversation_chars": 28112,
           "image_blocks": 0,
           "image_tokens": 0,
           "system_chars": 21584,
           "tool_defs_chars": 45171
         },
-        "estimated_tokens": 31617,
+        "estimated_tokens": 31622,
         "max_context_tokens": 180000,
         "message_count": 5,
         "trigger": "iteration_start",
@@ -500,13 +500,13 @@
     {
       "data": {
         "breakdown": {
-          "conversation_chars": 28238,
+          "conversation_chars": 28254,
           "image_blocks": 0,
           "image_tokens": 0,
           "system_chars": 21584,
           "tool_defs_chars": 45171
         },
-        "estimated_tokens": 31664,
+        "estimated_tokens": 31669,
         "max_context_tokens": 180000,
         "message_count": 7,
         "trigger": "post_tool_call",
@@ -531,13 +531,13 @@
     {
       "data": {
         "breakdown": {
-          "conversation_chars": 28238,
+          "conversation_chars": 28254,
           "image_blocks": 0,
           "image_tokens": 0,
           "system_chars": 21584,
           "tool_defs_chars": 45171
         },
-        "estimated_tokens": 31664,
+        "estimated_tokens": 31669,
         "max_context_tokens": 180000,
         "message_count": 7,
         "trigger": "post_tool_results",
@@ -724,13 +724,13 @@
     {
       "data": {
         "breakdown": {
-          "conversation_chars": 28265,
+          "conversation_chars": 28281,
           "image_blocks": 0,
           "image_tokens": 0,
           "system_chars": 21584,
           "tool_defs_chars": 45171
         },
-        "estimated_tokens": 31673,
+        "estimated_tokens": 31678,
         "max_context_tokens": 180000,
         "message_count": 8,
         "trigger": "iteration_start",
@@ -850,5 +850,5 @@
   "schema": "hive-sse-frames/1",
   "side": "reference",
   "stream": "live",
-  "version": "hive 1.0.14"
+  "version": "hive 1.0.15"
 }

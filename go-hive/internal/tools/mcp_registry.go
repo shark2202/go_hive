@@ -51,7 +51,8 @@ type RegisterMCPServerOptions struct {
 	// ToolNamespace prefixes every registered tool with
 	// "<namespace>__<server>__<tool>". Empty (the default) registers the
 	// server's own tool names verbatim, which is what the upstream Python
-	// registry does; a configured mcp.namespace opts into the prefixed form.
+	// registry does. This is an internal seam; configuration.json has no
+	// mcp.namespace switch after the 2026-12-04 config alignment.
 	ToolNamespace string
 }
 
@@ -621,8 +622,9 @@ func NamespacedMCPToolName(namespace, server, toolName string) string {
 }
 
 // MCPToolNamespace is the fallback namespace for the optional prefix mode
-// (NamespacedMCPToolName). Registration itself defaults to bare names; nothing
-// prefixes tools unless the operator sets a non-empty mcp.namespace.
+// (NamespacedMCPToolName). Registration itself defaults to bare names; no
+// production path prefixes tools after the configuration.json mcp block was
+// removed. The prefixed mode remains an internal seam for tests/callers.
 const MCPToolNamespace = "mcp"
 
 var mcpToolNameUnsafe = regexp.MustCompile(`[^A-Za-z0-9_]+`)

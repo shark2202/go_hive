@@ -112,13 +112,13 @@
       "observable": ["config", "client", "disk"],
       "rule": "上游读取的键、类型、默认值、读取点、环境覆盖和未知键写回规则必须一致。",
       "status": "partial",
-      "current": "137 keys / 22 sections；aligned 131、go_only 4、go_partial 1、unread 1；boundary rules 9。",
+      "current": "133 keys / 21 sections；aligned 131、go_only 0、go_partial 1、unread 1；boundary rules 8。MCP 服务器来自 mcp_registry/installed.json，configuration.json 无 mcp 块（原 4 个 go_only 键已移除）。",
       "evidence": [
         {"path": "go_hive/contracts/config-keys.json", "kind": "contract", "selector": "summary"},
         {"path": "go_hive/docs/env-config-contract-diff.md", "kind": "report"},
         {"path": "go_hive/docs/configuration.html", "kind": "doc"}
       ],
-      "exceptions": ["go_only 4 与 go_partial 1 必须逐项决定保留/移植；unread 1 不得算读取成功。"],
+      "exceptions": ["go_partial 1 必须逐项决定保留/移植；unread 1 不得算读取成功。"],
       "check": "make -C go_hive/go-hive compat-check (C1/C3)"
     },
     {
@@ -222,13 +222,13 @@
       "observable": ["model", "protocol", "client"],
       "rule": "MCP initialize/tools list/call、JSON-RPC 错误、inputSchema 透传、默认 server 裸名和 first-wins 必须一致；Go 扩展必须显式登记。",
       "status": "partial",
-      "current": "自建 stdio server 真实握手、description/schema 透传、默认裸名、first-wins、启停语义已双跑；Go reload、timeout 文件配置、可选 namespace 前缀为已登记扩展；真实第三方 server 未全面验证。",
+      "current": "自建 stdio server 真实握手、description/schema 透传、默认裸名、first-wins、启停语义已双跑；Go reload 为已登记扩展；服务器只来自 mcp_registry/installed.json（configuration.json 无 mcp 块），调用超时只受 HIVE_MCP_CALL_RESULT_TIMEOUT 覆盖；真实第三方 server 未全面验证。",
       "evidence": [
         {"path": "go_hive/docs/mcp-crosscheck.md", "kind": "report"},
         {"path": "go_hive/docs/mcp-namespace-residuals.md", "kind": "report"},
         {"path": "go_hive/docs/mcp-registry/README.md", "kind": "contract"}
       ],
-      "exceptions": ["Go-only：POST /api/mcp/reload、configuration.json mcp.timeout_seconds、mcp.namespace 前缀模式；默认裸名路径不启用 namespace 折叠。"],
+      "exceptions": ["Go-only：POST /api/mcp/reload；MCP 服务器只来自 mcp_registry/installed.json，configuration.json 的 mcp 块不被读取。"],
       "check": "scripts/mcp_crosscheck.py; internal/cli/mcp_crosscheck_dump_test.go; validate_mcp_registry.py"
     }
   ],

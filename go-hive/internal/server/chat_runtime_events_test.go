@@ -386,7 +386,7 @@ func TestChatSessionEventsStreamAndHistory(t *testing.T) {
 
 	// Subscribe to the session SSE channel before the turn starts so the
 	// frames under test are observed live, not replayed.
-	response, err := http.Get(server.URL + "/api/sessions/" + sessionID + "/events?types=client_output_delta,execution_completed")
+	response, err := http.Get(server.URL + "/api/sessions/" + sessionID + "/events?types=client_output_delta,client_input_requested")
 	if err != nil {
 		t.Fatalf("GET events stream: %v", err)
 	}
@@ -407,9 +407,11 @@ func TestChatSessionEventsStreamAndHistory(t *testing.T) {
 	}
 
 	// First frame: the rehydrating session snapshot (idle before the turn),
-	// then the text delta, then the terminal execution event that clears the
-	// Working… state. Frames are data-only (upstream sends no event: name), so
-	// the type rides the payload.
+	// then the text delta, then the park boundary that clears the Working…
+	// state. The Go-only per-turn execution envelope is projected out of the
+	// public feed (isGoOnlyChatTurnLifecycle), so the park frame is the last
+	// visible frame of the turn. Frames are data-only (upstream sends no
+	// event: name), so the type rides the payload.
 	snapshotName, data := readEventFrame(t, reader)
 	if snapshotName != "" {
 		t.Fatalf("first SSE event name = %q, want data-only frame", snapshotName)
@@ -444,8 +446,8 @@ func TestChatSessionEventsStreamAndHistory(t *testing.T) {
 	if err := json.Unmarshal([]byte(data), &terminal); err != nil {
 		t.Fatalf("decode terminal frame: %v", err)
 	}
-	if terminal["type"] != "execution_completed" {
-		t.Fatalf("third SSE frame type = %#v, want execution_completed", terminal["type"])
+	if terminal["type"] != "client_input_requested" {
+		t.Fatalf("third SSE frame type = %#v, want client_input_requested", terminal["type"])
 	}
 
 	// Disconnecting must drop the attached-UI count back to zero, or Sentinel
@@ -461,6 +463,8 @@ func TestChatSessionEventsStreamAndHistory(t *testing.T) {
 
 	// /events/history reads the same events.jsonl the bus wrote during the
 	// turn, so a dashboard reload replays the whole turn without a live bus.
+	// The public projection hides the Go-only per-turn execution / node-loop
+	// envelopes here too: history must match the live/replay feed.
 	history := getEventsHistory(t, server.URL, sessionID)
 	types := map[string]bool{}
 	for _, event := range history {
@@ -468,9 +472,14 @@ func TestChatSessionEventsStreamAndHistory(t *testing.T) {
 			types[eventType] = true
 		}
 	}
-	for _, want := range []string{"execution_started", "node_loop_started", "client_output_delta", "llm_turn_complete", "execution_completed"} {
+	for _, want := range []string{"client_input_received", "client_output_delta", "llm_turn_complete", "client_input_requested"} {
 		if !types[want] {
 			t.Fatalf("events/history missing %q; got %#v", want, types)
+		}
+	}
+	for _, hidden := range []string{"execution_started", "execution_completed", "node_loop_started", "node_loop_completed"} {
+		if types[hidden] {
+			t.Fatalf("events/history leaked Go-only %q; got %#v", hidden, types)
 		}
 	}
 }

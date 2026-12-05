@@ -24,9 +24,9 @@ Reports:
     internal/pyenv asserts against;
   * configuration.json keys by status (aligned / go_partial / python_only /
     go_only / unread / *_differs) — the "missing", "extra" and "type" buckets;
-  * the registered configuration residuals: mcp.* = go_only / go_extension,
-    channels.<name>.enabled = go_partial / partial, created_at = unread (never
-    counted as read);
+  * the registered configuration residuals: channels.<name>.enabled =
+    go_partial / partial, created_at = unread (never counted as read); MCP
+    servers are registry state, not a configuration.json block;
   * anchors that no longer resolve (a reader moved or was deleted);
   * manifest staleness (fresh generation differs from the committed files).
 
@@ -161,10 +161,6 @@ def main(argv: list[str] | None = None) -> int:
         for k in section.get("keys", [])
     }
     config_classification = {
-        "mcp.enabled": "go_only",
-        "mcp.namespace": "go_only",
-        "mcp.timeout_seconds": "go_only",
-        "mcp.servers": "go_only",
         "channels.<name>.enabled": "go_partial",
         "created_at": "unread",
     }
@@ -183,8 +179,9 @@ def main(argv: list[str] | None = None) -> int:
         problems.append("configuration residual classification changed")
     else:
         print(
-            "config classified residuals: mcp.*=go_only(4), "
-            "channels.<name>.enabled=go_partial, created_at=unread (not counted as read)"
+            "config classified residuals: "
+            "channels.<name>.enabled=go_partial, created_at=unread (not counted as read); "
+            "no mcp.* configuration keys"
         )
 
     ledger_path = root / "go_hive/contracts/config-support-ledger.json"
@@ -195,10 +192,6 @@ def main(argv: list[str] | None = None) -> int:
         for name in entry.get("names", []):
             ledger_env[name] = entry
     expected_ledger = {
-        "mcp.enabled": "go_extension",
-        "mcp.namespace": "go_extension",
-        "mcp.timeout_seconds": "go_extension",
-        "mcp.servers": "go_extension",
         "channels.<name>.enabled": "partial",
         "created_at": "unread",
     }
@@ -213,7 +206,7 @@ def main(argv: list[str] | None = None) -> int:
             print("  " + line)
         problems.append("support-ledger classification changed")
     else:
-        print("support ledger: mcp.*=go_extension, channels.<name>.enabled=partial, created_at=unread")
+        print("support ledger: channels.<name>.enabled=partial, created_at=unread")
 
     # ---- env P0 residuals: disposition + registration ---------------------
     residuals = env.get("p0_residuals") or []

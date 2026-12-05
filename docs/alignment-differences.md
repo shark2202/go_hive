@@ -36,12 +36,12 @@
 | 工具定义（LLM 侧） | desc **48/48** 逐字；schema 归一 **48/48**（raw 40/48，8 条纯表示差：数值字面 4 + 参考层 `session_cwd` 4）；round 9 把 14 条归一化残差（12 lifecycle + `browser_setup` + `task_create`）归零 | 一致 |
 | 工具面扁平 | always-on 24 / deferred 72 / unique 39 | 一致 |
 | 触发器（timer/webhook） | 契约页 v3 + 手册 + `session-create.md`；croniter 6.0.0 全语法（126 表达式/4,911 步）；响应码/响应字节/payload 数字类型/批合并/重复键/body 上限**全已修**（3597215d/1e8ef0a1/a91ae182/4978b19c1） | 一致+登记（§5：2 条 wire 残差 + NaN/Infinity） |
-| env 变量 | Python 90 / Go 125 / 共有 84 / Python-only 6（GCU）/ Go-only 41（含 runner 与验证脚本开关） | 一致（口径分类明确） |
-| configuration.json | 137 键 / 22 sections；aligned 128 / go_only 4 / go_partial 4 / unread 1 | 一致+登记 |
+| env 变量 | Python 90 / Go 126 / 共有 83 / Python-only 7 / Go-only 43（含 runner 与验证脚本开关） | 一致（口径分类明确） |
+| configuration.json | 133 键 / 21 sections；aligned 131 / go_only 0 / go_partial 1 / unread 1 | 一致+登记 |
 | CLI 外观 | hive 47 路径 / hive-browser 27 / hive-cred 全对齐；4 usage slot 0 漂移 | 一致 |
 | 内置 Skill | 25 文件逐字节一致（229,354 B） | 一致 |
 | 前端 | 缺失 0；content_diff 63（i18n 包装为主，全归因）；python_only 0；A39 的 ghost 路由/refresh Promise/侧栏加载态/问候 fallback 已登记为 Go 侧改进 | 一致+登记（§7.2） |
-| MCP 命名空间 | 默认注册 server 侧裸名（与 Python 同键，不折叠/不消毒）；显式 `mcp.namespace` 才启用前缀模式。13 用例默认模式全一致，前缀模式剩折叠/长名登记；content/server-request/分页边角见 §7.4（R3/R4/R5/R6 已闭合） | **一致（默认）+ 可选模式与边角登记（R1–R2、R7）** |
+| MCP 命名空间 | 默认注册 server 侧裸名（与 Python 同键，不折叠/不消毒）；configuration.json 的 `mcp` 块已删除，前缀模式只保留为内部 `LoadRegistryOptions.ToolNamespace` 能力。13 用例默认模式全一致；content/server-request/分页边角见 §7.4（R3/R4/R5/R6 已闭合） | **一致（默认）+ 内部能力与边角登记（R1–R2、R7）** |
 | 判定语义（judge） | J2 已对齐（瞬态重试/耗尽 fail-open ACCEPT/非瞬态上抛）；边界 5 条登记；colony/queen 已回上游口径（女王 SkipJudge=true，worker/overseer 不接 loop judge） | 已修 |
 | memory notes（1.0.15） | notes 推送/recall 索引/log.jsonl/路由/前端全族；探针 51/51、上游 pytest 95 passed | 已修 |
 | 恢复与可靠性 | 崩溃恢复 7/7 part 字节一致、events append-only、park 跨重启；浸泡 50/50、SSE 53/53 | 已修（2 项新观察登记） |
@@ -56,18 +56,18 @@
 ## 1. API / WS
 
 - **路由**：参考 222 条 / Go 225 条。有效缺失 **0**（2 条由别名覆盖：`DELETE /api/sessions/{first}/{second}`、`POST /api/skills/reload` 属 Go 扩展）；Go 扩展 5 条；`/api/sessions/{}/colony` 方法集合差 1（登记）。证据：`contracts/api-routes.json`（reference=python@e5c7603e…）、`docs/api-contract-diff.md`。
-- **SSE**：42/42 帧一致（帧级 golden `history-core-equal`）；Go 独有每回合信封 +12 帧为设计差异。证据：`docs/sse-payload-parity.md`。
+- **SSE**：42/42 帧一致（帧级 golden `history-core-equal`）；Go 独有每回合信封 +12 帧为内部/设计差异，公共 SSE/replay 与 `/events/history` 已通过同一 predicate 投影掉 4 类 per-turn 帧。证据：`docs/sse-payload-parity.md`、`docs/e2e-assets/sse-history-projection-20261204/REPORT.md`。
 
 ## 2. 工具 / Skill / MCP
 
 - **工具定义**：desc **48/48** 逐字（live recheck，round 9）；schema 归一 **48/48**、raw 40/48（8 条纯表示差：4 条数值字面拼写 + 4 条参考层 `session_cwd`）。round 9 把 12 条 lifecycle 参考改记运行时层（注册 Tool 对象经 `_tool_to_openai_format` 投影），并机械收口 `browser_setup`（去 `additionalProperties`）与 `task_create`（recheck 安装 DM pivot overlay），此前的 14 条归一化残差全部归零。证据：`docs/tool-contract-diff.md` §3.1/§18、`contracts/tool-definitions.json`、`docs/e2e-assets/schema-residuals/REPORT.md`。
 - **Skill**：25 个内置文件逐字节一致（229,354 B），有测试门禁。colony worker/overseer 的目录作用域已对齐上游 `_build_default_skills_config`：framework/default → preset → user（`~/.agents/skills` / external / `~/.hive/skills`）→ queen_ui → colony_ui（含 legacy `.hive/skills`），后扫覆盖先扫；目录提示按 phase `colony` 过滤 visibility；preset 默认关闭，按所属 queen profile 的 `default_preset_skills` 在内存启用（自定义 profile 亦生效）。证据：`internal/colony/skills_surface_test.go`（framework/user/[colony] 入、[independent]/[worker] 出、preset 开关、colony 覆盖 framework、overseer 目录）与 `internal/queen/profiles_test.go`。
-- **MCP**：D3 终选 B′（2026-11-23）——默认注册 server 侧裸名（不折叠、不消毒），与 Python 同键；`a-b`/`a_b`、`x-y`/`x_y`、70 字符名、跨 server 同名 first-wins、`preserve_existing_tools=False` 覆写全部与 Python 实跑一致（13 冻结用例默认模式全 PASS）。显式 `mcp.namespace` 非空时启用 Go-only 前缀模式（`mcp__<ns>__<srv>__<tool>`，非 `[A-Za-z0-9_]`→`_`），其折叠不可逆（R1）与长名前缀加长（R2）按原样登记；多 content 块逐项一致（R3 关闭：HTTP 首块非 text 已按 server 键序输出，`tools/list` 分页 Go 侧跟随 `nextCursor`；Python agent 客户端仍单页）。默认路径之外的边角（R4 Go-only `mime_type` 别名/非 string `data`、R5 已修——server 主动 ping/roots/list 由 `bb8cccb1a` 应答、R6 工具定义 `~/.hive` 路径重写仅 Python、R7 Go 扩展面）见 §7.4。证据：`docs/mcp-namespace-residuals.md`、`docs/e2e-assets/mcp-bare-default/REPORT.md`、`docs/reports/mcp-parity-20261125.md`。
+- **MCP**：D3 终选 B′（2026-11-23）——默认注册 server 侧裸名（不折叠、不消毒），与 Python 同键；`a-b`/`a_b`、`x-y`/`x_y`、70 字符名、跨 server 同名 first-wins、`preserve_existing_tools=False` 覆写全部与 Python 实跑一致（13 冻结用例默认模式全 PASS）。2026-12-04 config-mcp-parity 已删除 configuration.json 的 `mcp` 块：server 只来自 MCP registry，前缀模式只保留为内部 `LoadRegistryOptions.ToolNamespace` 能力；折叠/长名（R1/R2）仅作为内部能力残余登记。多 content 块逐项一致（R3 关闭：HTTP 首块非 text 已按 server 键序输出，`tools/list` 分页 Go 侧跟随 `nextCursor`；Python agent 客户端仍单页）。默认路径之外的边角（R4 Go-only `mime_type` 别名/非 string `data`、R5 已修——server 主动 ping/roots/list 由 `bb8cccb1a` 应答、R6 工具定义 `~/.hive` 路径重写仅 Python、R7 Go 扩展面）见 §7.4。证据：`docs/mcp-namespace-residuals.md`、`docs/e2e-assets/mcp-bare-default/REPORT.md`、`docs/e2e-assets/config-mcp-parity-20261204/REPORT.md`、`docs/reports/mcp-parity-20261125.md`。
 
 ## 3. env / configuration.json
 
-- **env**：Python 90 / Go 125 / 共有 84；Python-only 6（GCU 平台，无 Go 读取点）；Go-only 41（Browser Bridge 部署面、MCP2CLI、成本限额、runner `HIVE_LME_*` 与验证脚本开关等）。读取点：Python 139 / Go 106。证据：`docs/env-config-contract-diff.md`、`contracts/env-vars.json`。
-- **configuration.json**：137 键 / 22 sections；aligned 128 / go_only 4 / go_partial 4 / unread 1（全部在 `contracts/config-keys.json` 带锚点）。1.0.15 新增 `memory_recall`{mode,wait_seconds}、`memory_reflection`{model,every_turns,long_every} 已对齐。
+- **env**：Python 90 / Go 126 / 共有 83；Python-only 7（GCU 平台，无 Go 读取点）；Go-only 43（Browser Bridge 部署面、MCP2CLI、成本限额、runner `HIVE_LME_*` 与验证脚本开关等）。读取点：Python 139 / Go 106。证据：`docs/env-config-contract-diff.md`、`contracts/env-vars.json`。
+- **configuration.json**：133 键 / 21 sections；aligned 131 / go_only 0 / go_partial 1 / unread 1（全部在 `contracts/config-keys.json` 带锚点）。4 个 Go-only `mcp.*` 键已删除；1.0.15 新增 `memory_recall`{mode,wait_seconds}、`memory_reflection`{model,every_turns,long_every} 已对齐。
 
 ## 4. CLI / 磁盘 / 迁移
 

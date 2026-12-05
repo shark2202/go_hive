@@ -478,7 +478,7 @@
         {
           "path": "go_hive/contracts/sse-frames/",
           "kind": "contract",
-          "note": "帧级 canonical golden：reference 113 / target 148 帧；live 34/34、replay 17/17、history 42/42；11 条已声明例外；summary.txt + diff.json + index.json"
+          "note": "帧级 canonical golden：reference 113 / target 113 帧；live 34/34、replay 17/17、history 42/42、stop 18/18；9 条已声明例外；summary.txt + diff.json + index.json"
         },
         {
           "path": "go_hive/docs/api-ws-golden.md",
@@ -517,7 +517,7 @@
         }
       ],
       "status": "measured_aligned",
-      "status_basis": "帧级 canonical golden：reference 113 / target 148 帧；剔除 Go 每回合 execution/node-loop 信封（有意差异，36 帧）并把异步 session_title 位置排除后 live 34/34、replay 17/17、history 42/42 帧逐帧一致（类型 + 信封 + 数据）；replay 首帧 session_snapshot、为 history 有序子序列；stop 尾巴为信息性（permanent loop 末帧，顺序非契约）。11 条已声明例外（4 结构 + 7 值级）逐条登记（永久 loop vs 每回合 loop、system_prefix_sha/model 与 context_usage 数值、开场 message_count 1 vs 0 等）。EventType 常量集合两侧 77/77 逐字一致。未验证项：真实 provider 冒烟（内容不再由 stub 固定时的值级对照）。",
+      "status_basis": "帧级 canonical golden：reference 113 / target 113 帧；公共投影隐藏 4 类 Go-only per-turn lifecycle 帧后，live 34/34、replay 17/17、history 42/42、stop 18/18 帧逐帧一致（类型 + 信封 + 数据）；replay 首帧 session_snapshot、为 history 有序子序列；stop 18/18 已对齐（关闭路径补同一 shutdown 尾帧；顺序非契约）。9 条已声明例外（结构/值级）逐条登记（永久 loop vs 每回合 loop、model 与 context_usage 数值、开场 message_count 1 vs 0 等）。EventType 常量集合两侧 77/77 逐字一致。未验证项：真实 provider 冒烟（内容不再由 stub 固定时的值级对照）。",
       "contract_state": "frozen_contract",
       "measured_now": "本次重跑 `uv run python go_hive/scripts/sse_frames_canonical.py --check`：113 reference / 148 target 帧、11 条已声明例外、verdict=PASS（不起服务）。",
       "lane": "sse-events",

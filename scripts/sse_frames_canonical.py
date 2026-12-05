@@ -618,9 +618,9 @@ def build_assertions(
             }
         )
 
-    # Shutdown tail: DELETE closes the session while the permanent Python loop
-    # may still publish one last state frame; Go's bounded turn is already
-    # closed. Recorded, not asserted.
+    # Shutdown tail: DELETE closes the session after the permanent Python loop
+    # and the bounded Go turn both publish a final state frame. Recorded, not
+    # asserted: the tail is informational and its order is not contractual.
     stop_ok = stream_diffs["stop"]["equal_after_documented_transforms"]
     if not stop_ok and len(stream_diffs["stop"]["sequence_ops"]) == 1:
         op = stream_diffs["stop"]["sequence_ops"][0]
@@ -631,9 +631,9 @@ def build_assertions(
             "required": False,
             "ok": stop_ok,
             "detail": (
-                "DELETE is a shutdown tail: the reference permanent loop may publish a "
-                "final loop_state_changed after the last parked state; Go has already "
-                "closed its bounded turn. Canonical frames are stored, order is not contractual."
+                "DELETE is a shutdown tail: both sides publish a final "
+                "loop_state_changed after the last parked state. Canonical frames "
+                "are stored; the tail is informational and order is not contractual."
             ),
         }
     )

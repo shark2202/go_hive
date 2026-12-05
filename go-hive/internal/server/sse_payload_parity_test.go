@@ -147,7 +147,7 @@ func TestSessionEventsReplayHonoursTypeFilter(t *testing.T) {
 	// upstream intersects the replay set with the subscribed filter
 	// (_REPLAY_TYPES & event_type_values).
 	filtered := make(chan map[string]any, 8)
-	replaySessionEvents(bus, filtered, map[string]struct{}{"client_output_delta": {}}, false, nil)
+	replaySessionEvents(bus, filtered, map[string]struct{}{"client_output_delta": {}}, false, nil, "session_20260101_000000_abcdef12")
 	if len(filtered) != 1 {
 		t.Fatalf("filtered replay queued %d frames, want only the requested type", len(filtered))
 	}
@@ -158,7 +158,7 @@ func TestSessionEventsReplayHonoursTypeFilter(t *testing.T) {
 	// Without an explicit filter the caller passes the default set; the whole
 	// replayable subset follows, oldest first.
 	unfiltered := make(chan map[string]any, 8)
-	replaySessionEvents(bus, unfiltered, defaultSessionEventTypes, false, nil)
+	replaySessionEvents(bus, unfiltered, defaultSessionEventTypes, false, nil, "session_20260101_000000_abcdef12")
 	if len(unfiltered) != 2 {
 		t.Fatalf("unfiltered replay queued %d frames, want both replayable events", len(unfiltered))
 	}

@@ -28,7 +28,7 @@
           "label": "Chat turn / SSE",
           "status_raw": "P",
           "status": "P",
-          "next": "Go per-turn lifecycle 扩展已登记；stop 尾 1 条 Python-only `loop_state_changed`、keepalive 相位差异已记录"
+          "next": "Go per-turn lifecycle 扩展已登记；stop tail 已对齐；keepalive 空闲相位已对齐（事件后重置）"
         },
         {
           "id": "F-03",
@@ -165,7 +165,7 @@
           "label": "DM / Queen 对话",
           "status_raw": "P",
           "status": "P",
-          "next": "Go lifecycle 事件登记；stop 尾 1 条 Python-only `loop_state_changed`；keepalive 相位差异已记录"
+          "next": "Go lifecycle 事件登记；stop tail 已对齐；keepalive 空闲相位已对齐（事件后重置）"
         },
         {
           "id": "B-02",
@@ -267,7 +267,7 @@
           "label": "WS/SSE",
           "status_raw": "P",
           "status": "P",
-          "next": "4 个 Go lifecycle 扩展已登记；stop 尾 1 条 Python-only `loop_state_changed`；keepalive 相位差异；9 条已声明值异常"
+          "next": "公共 4 类 Go lifecycle 帧已投影；stop tail 已对齐；keepalive 空闲相位已对齐；9 条已声明值异常"
         },
         {
           "id": "S-03",

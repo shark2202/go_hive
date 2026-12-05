@@ -641,36 +641,34 @@ PLAN: dict[str, dict] = {
         "kind": "unit",
         "expect": "PASS",
         "commands": [
-            go_test("./internal/cli", run="TestReadMCPFileSettings"),
+            go_test("./internal/cli", run="TestMCPConfigurationBlockIsIgnored"),
             go_test("./internal/cli", run="TestMCPRuntimeReloadReachesNewCatalogues"),
         ],
         "static": lambda: [],
-        "residual": "Go-only extension: Python runtime never reads configuration.json mcp.*",
+        "residual": "configuration.json has no mcp block; the registry is the only server source",
     },
     "CFG-002": {
         "kind": "unit",
         "expect": "PASS",
-        "commands": [go_test("./internal/cli", "./internal/tools", run="TestMCPNamespaceDefaultsToBare|TestMCPNamespacePrefixModeAliasFallbackStillResolves")],
+        "commands": [go_test("./internal/cli", run="TestMCPRuntimeLoadsToolsIntoSessionCatalogue")],
         "static": lambda: [],
-        "residual": "Go-only extension; default empty namespace keeps Python bare-name registration",
+        "residual": "bare-name registration matches Python; the tools-layer namespace capability has no configuration switch",
     },
     "CFG-003": {
         "kind": "unit",
         "expect": "PASS",
-        "commands": [go_test("./internal/tools", run="TestMCPCallResultTimeoutPrecedence")],
+        "commands": [go_test("./internal/tools", run="TestMCPCallResultTimeoutEnv")],
         "static": lambda: [],
-        "residual": "Go-only extension: env > file > 240s",
+        "residual": "env-only override (default 240s); configuration.json mcp.timeout_seconds removed",
     },
     "CFG-004": {
         "kind": "unit",
         "expect": "PASS",
         "commands": [
-            go_test("./internal/cli", "./internal/tools", run=(
-                "TestReadMCPFileSettings|TestConfiguredMCPServersReadsRegistry|"
-                "TestRegistryPrecedenceOverExistingMCPServers")),
+            go_test("./internal/cli", run="TestRegistryMCPSpecsReadsRegistryOnly"),
         ],
         "static": lambda: [],
-        "residual": "Go-only extension: list/map shapes, registry precedence, enabled:false removal",
+        "residual": "installed.json is the only server source; enabled:false and cli-mode filtering",
     },
     "CFG-005": {
         "kind": "e2e",

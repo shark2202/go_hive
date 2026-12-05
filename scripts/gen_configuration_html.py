@@ -199,7 +199,7 @@ def build_html(contract: dict) -> str:
 <tr><td><code>env</code></td><td>环境变量/密钥文件（如凭据 key 的环境变量值），<code>hive cred</code> 与之配合</td><td>首次配置时</td></tr>
 <tr><td><code>secrets/credential_key</code></td><td><code>HIVE_CREDENTIAL_KEY</code> 的持久副本（0600）</td><td>保存密钥时</td></tr>
 <tr><td><code>credentials/credentials/&lt;id&gt;.enc</code> + <code>credentials/metadata/index.json</code></td><td>Fernet 加密凭据与索引（不含明文值）</td><td>凭据保存时</td></tr>
-<tr><td><code>mcp_registry/installed.json</code></td><td>MCP server 安装/启用记录，与 <code>mcp.*</code> 配置配合</td><td><code>hive mcp</code> 使用时</td></tr>
+<tr><td><code>mcp_registry/installed.json</code></td><td>MCP server 安装/启用记录；服务器只来自这里（configuration.json 没有 <code>mcp</code> 块）</td><td><code>hive mcp</code> 使用时</td></tr>
 <tr><td><code>colonies/&lt;name&gt;/metadata.json</code></td><td>colony 级配置与 worker 定义</td><td>colony 创建/导入时</td></tr>
 <tr><td><code>queens/&lt;queen&gt;/sessions/&lt;id&gt;/</code></td><td>会话树：<code>conversations/</code>、<code>tool_tiers.json</code>、<code>meta.json</code> 等</td><td>会话创建/运行</td></tr>
 <tr><td><code>trusted_repos.json</code></td><td>已信任技能来源仓库</td><td><code>hive skill</code> 信任项目时</td></tr>
@@ -272,10 +272,10 @@ def build_html(contract: dict) -> str:
 <tr><td><span class="pill ok">aligned</span></td><td class="num">{status_counts.get("aligned", "—")}</td><td>键名/类型/默认值/读取行为两侧一致</td></tr>
 <tr><td><span class="pill warn">go_partial</span></td><td class="num">{status_counts.get("go_partial", "—")}</td><td>Go 有读取点，但语义或热切换尚未完全对齐；逐键原因见 §04 与 <code>docs/env-config-contract-diff.md</code></td></tr>
 <tr><td><span class="pill info">python_only</span></td><td class="num">{status_counts.get("python_only", "—")}</td><td>上游有、Go 无消费路径（当前无；历史例子 channels.* 插件宿主已由 Go 子进程宿主承载并转为 go_partial）；已在支持台账登记，不静默忽略</td></tr>
-<tr><td><span class="pill info">go_only</span></td><td class="num">{status_counts.get("go_only", "—")}</td><td>Go 扩展键（如 <code>mcp.*</code> 部分字段）；Python 不读取，双向兼容时按扩展标注</td></tr>
+<tr><td><span class="pill info">go_only</span></td><td class="num">{status_counts.get("go_only", "—")}</td><td>Go 扩展键；Python 不读取，双向兼容时按扩展标注（当前无）</td></tr>
 <tr><td><span class="pill bad">unread</span></td><td class="num">{status_counts.get("unread", "—")}</td><td>尚未定性，待逐键核对</td></tr>
 </tbody></table></div>
-<div class="callout bad"><b>残余分类（config-env-p0 口径）：</b><code>mcp.enabled</code>/<code>mcp.namespace</code>/<code>mcp.timeout_seconds</code>/<code>mcp.servers</code> 是已登记的 Go 扩展（<code>go_only</code>，不删除）；<code>channels.&lt;name&gt;.enabled</code> 是 <code>go_partial</code>（Go 以子进程承载渠道，进程边界差异见 <code>docs/configuration.md</code>）；<code>created_at</code> 是 <code>unread</code>，不计为读取成功。合并后本页由生成器自动刷新计数。</div>
+<div class="callout bad"><b>残余分类：</b><code>channels.&lt;name&gt;.enabled</code> 是 <code>go_partial</code>（Go 以子进程承载渠道，进程边界差异见 <code>docs/configuration.md</code>）；<code>created_at</code> 是 <code>unread</code>，不计为读取成功。MCP 服务器来自 <code>mcp_registry/installed.json</code>，configuration.json 没有 <code>mcp</code> 块。合并后本页由生成器自动刷新计数。</div>
 </section>
 
 <section id="s9"><h2><span class="num">09</span>生成与文档</h2>

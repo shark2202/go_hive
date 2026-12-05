@@ -8,24 +8,29 @@ use without touching user state, credentials, the network, or the real
 
   * config: feature flags, memory settings, profile, LLM selection, LLM
     sections, provider library, rate limits, sentinel tuning, external skills
-  * credentials: encrypted store CRUD and local named accounts (dummy values)
-  * models: custom endpoints and a non-LLM slot reset
-  * MCP server registry: add, disable, enable, mode, remove
+  * models: custom endpoints, a non-LLM slot reset, and a slot switched to a
+    local OpenAI-compatible stub
+  * MCP server registry: add, disable, enable, mode, local health handshake,
+    remove
   * prompts: create, patch, read back, delete, 404 after delete
   * memory files: create, update, history, restore, delete, 404 after delete
   * sessions: create, record-message, attachment upload, report bundle, fork,
     presence, dismiss-pivot, task archive/unarchive, mark-colony-spawned,
-    title update, delete, history delete
+    title update, queen-session get/select/new, bootable colony load and
+    unload, worker stop-all/unknown-stop, cancel-queen, resolve-missed,
+    pending skill-install approval, delete, history delete
   * session timer triggers: create, patch, deactivate, activate, idempotent
     repeats
-  * queens: profile/persona/LLM/tools/avatar, custom queen create/remove/
-    restore, queen-scoped skill CRUD
+  * queens: profile/persona/LLM/tools/avatar, soul save/rollback/proposal
+    acceptance, custom queen create/remove/restore, queen-scoped skill CRUD
   * colonies: chunked import + legacy multipart import + scaffold, worker
-    profiles, notifications, tool allowlist, tracker row update, rename, soft
-    delete, upload cancel
+    profiles, notifications put/get/test (Hive channel, not connected), tool
+    allowlist, tracker row update, rename, soft delete, upload cancel
+  * credentials: unknown-provider key validation and an agent credential check
+    with `verify=false`
   * user-scoped skill upload
   * browser context close (no browser running -> empty list)
-  * agent metadata patch and soft delete
+  * agent metadata patch, credential check, and soft delete
 
 Every probe runs against throwaway ``HIVE_HOME`` directories and local ports;
 the script never reads or writes the caller's real home.  It compares HTTP
@@ -51,6 +56,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.server
 import io
 import json
 import os
@@ -61,6 +67,7 @@ import sqlite3
 import subprocess
 import sys
 import tarfile
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -99,6 +106,12 @@ SCAFFOLD_COLONY_ID = "matrix_scaffold"
 CUSTOM_QUEEN_ID = "matrix_queen"
 CUSTOM_SKILL_NAME = "matrix-custom-skill"
 CUSTOM_SKILL_RENAMED = "matrix-custom-skill-v2"
+LOAD_COLONY_ID = "matrix_load_colony"
+SKILL_INSTALL_ID = "matrix-skill-request"
+SKILL_INSTALL_NAME = "matrix-installed-skill"
+SOUL_PROPOSAL_ID = "matrix-soul-proposal"
+SOUL_ITEM_TEXT = "write matrix soul item"
+SOUL_PROPOSAL_TEXT = "write matrix proposal item"
 AGENT_NAME = "matrix_agent"
 ATTACHMENT_NAME = "matrix-note.txt"
 ATTACHMENT_BODY = "matrix attachment body"
@@ -409,6 +422,46 @@ def _feature_names(py: object, go: object) -> list[ap.SemanticCheck]:
     ]
 
 
+def _soul_item_text(payload: object, key: str, index: int = 0) -> object:
+    sections = ap.values_at(payload, "sections")
+    if not isinstance(sections, list):
+        return None
+    for section in sections:
+        if not isinstance(section, dict) or section.get("key") != key:
+            continue
+        items = section.get("items")
+        if isinstance(items, list) and len(items) > index and isinstance(items[index], dict):
+            return items[index].get("text")
+    return None
+
+
+def _soul_item_check(label: str, key: str, expected: str, index: int = 0) -> WriteChecks:
+    def checks(py: object, go: object, _pctx: dict[str, Any], _gctx: dict[str, Any]) -> list[ap.SemanticCheck]:
+        pv = _soul_item_text(py, key, index)
+        gv = _soul_item_text(go, key, index)
+        return [_check(label, pv == expected and gv == expected, f"python={pv!r} go={gv!r}")]
+
+    return checks
+
+
+class _ModelsEndpointHandler(http.server.BaseHTTPRequestHandler):
+    """Local OpenAI-compatible /models endpoint for the model-slot probe."""
+
+    def do_GET(self) -> None:  # noqa: N802 - BaseHTTPRequestHandler API
+        if self.path.rstrip("/") not in ("/v1/models", "/models"):
+            self.send_error(404)
+            return
+        body = json.dumps({"data": [{"id": "matrix-model", "max_context_tokens": 8192}]}).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, format: str, *args: object) -> None:  # noqa: A002 - base signature
+        pass
+
+
 @dataclass
 class DiskEvidence:
     label: str
@@ -433,6 +486,8 @@ class WriteMatrix:
         self.phases: list[dict[str, Any]] = []
         self.route_rows: list[dict[str, Any]] = []
         self.coverage_summary: dict[str, Any] = {}
+        self.models_server: http.server.ThreadingHTTPServer | None = None
+        self.models_api_base = ""
 
     # -- setup -------------------------------------------------------------
 
@@ -470,6 +525,11 @@ class WriteMatrix:
             )
 
         self.root.mkdir(parents=True, exist_ok=True)
+        self.models_server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _ModelsEndpointHandler)
+        threading.Thread(target=self.models_server.serve_forever, daemon=True).start()
+        self.models_api_base = f"http://127.0.0.1:{self.models_server.server_address[1]}/v1"
+        self.ctx["python"]["models_api_base"] = self.models_api_base
+        self.ctx["go"]["models_api_base"] = self.models_api_base
         py_home, py_key = ap.make_home(self.root, "python-home", ap.LLM_KEY_ENV)
         go_home, go_key = ap.make_home(self.root, "go-home", ap.LLM_KEY_ENV)
 
@@ -490,6 +550,8 @@ class WriteMatrix:
                 "HIVE_CREDENTIAL_KEY",
                 "HIVE_RUNTIME_PORT",
                 "HIVE_DESKTOP_TOKEN",
+                "HIVE_CLOUD_BASE",
+                "HIVE_CLOUD_JWT",
             }
         }
         base_env["PYTHONUNBUFFERED"] = "1"
@@ -638,6 +700,109 @@ class WriteMatrix:
             raise ap.ParityError(f"{key}: both sides must return a value at {dotted!r}")
         self.ctx["python"][key] = py_value
         self.ctx["go"][key] = go_value
+
+    @staticmethod
+    def session_dir(side: ap.Side, session_id: str) -> Path:
+        for candidate in (side.home / "queens").rglob(f"{session_id}/meta.json"):
+            return candidate.parent
+        raise ap.ParityError(f"cannot locate session dir for {session_id}")
+
+    @staticmethod
+    def _read_config(home: Path) -> dict[str, Any]:
+        path = home / "configuration.json"
+        return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+    @staticmethod
+    def _write_config(home: Path, config: dict[str, Any]) -> None:
+        (home / "configuration.json").write_text(
+            json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+
+    def configure_soul(self, queen_id: str) -> None:
+        """Give the throwaway queens a soul config; there is no API route that creates one."""
+        assert self.py and self.go
+        for side in (self.py, self.go):
+            config = self._read_config(side.home)
+            soul = config.setdefault("soul", {})
+            queens = soul.setdefault("queens", {})
+            queens[queen_id] = {
+                "enabled": True,
+                "sections": [{"key": "now", "title": "Now", "limit": 300}],
+            }
+            self._write_config(side.home, config)
+
+    def write_soul_proposal(self, queen_id: str, base_version: int) -> None:
+        assert self.py and self.go
+        proposal = {
+            "id": SOUL_PROPOSAL_ID,
+            "created_at": "2026-12-05T00:00:00+08:00",
+            "base_version": base_version,
+            "edits": [
+                {
+                    "op": "add",
+                    "section": "now",
+                    "text": SOUL_PROPOSAL_TEXT,
+                    "old": "",
+                    "date": "",
+                    "evidence": [],
+                    "reason": "",
+                    "expired": False,
+                }
+            ],
+            "summary": "write matrix probe",
+            "status": "pending",
+            "applied": [],
+            "sources": [],
+            "bootstrap": False,
+            "probes": [],
+        }
+        for side in (self.py, self.go):
+            folder = side.home / "queens" / queen_id / "soul" / "proposals"
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / f"{SOUL_PROPOSAL_ID}.json").write_text(json.dumps(proposal), encoding="utf-8")
+
+    def write_skill_install_request(self) -> None:
+        assert self.py and self.go
+        request = [
+            {
+                "id": SKILL_INSTALL_ID,
+                "name": SKILL_INSTALL_NAME,
+                "description": "write matrix installed skill",
+                "body": "# Matrix Installed Skill\n\nBody.\n",
+                "files": [],
+                "requested_at": "2026-12-05T00:00:00+08:00",
+                "status": "pending",
+            }
+        ]
+        for side in (self.py, self.go):
+            directory = self.session_dir(side, str(self.ctx[side.key]["session_id"]))
+            (directory / "skill_installs.json").write_text(json.dumps(request), encoding="utf-8")
+        self.ctx["python"]["skill_install_id"] = SKILL_INSTALL_ID
+        self.ctx["go"]["skill_install_id"] = SKILL_INSTALL_ID
+
+    def observe_dm_worker_fallbacks(self) -> None:
+        """Record the DM-session worker fallback difference without asserting parity.
+
+        Upstream gives every queen DM session a unified ColonyRuntime; the Go DM
+        session is runtime-free.  The loaded-colony probes above exercise the
+        real worker registry; this observation keeps the DM-state difference
+        visible instead of hiding it behind those probes.
+        """
+        assert self.py and self.go
+        observations: dict[str, Any] = {}
+        cases = [
+            ("stop_all", "POST", "/workers/stop-all", None),
+            ("stop_unknown", "POST", "/workers/no_such_worker/stop", None),
+            ("cancel_queen", "POST", "/cancel-queen", None),
+        ]
+        for label, method, suffix, body in cases:
+            py = self._request(self.py, method, f"/api/sessions/{self.ctx['python']['session_id']}{suffix}", body)
+            go = self._request(self.go, method, f"/api/sessions/{self.ctx['go']['session_id']}{suffix}", body)
+            observations[label] = {
+                "python": {"status": py.status, "payload": py.payload},
+                "go": {"status": go.status, "payload": go.payload},
+            }
+        self.state["dm_worker_fallback_observation"] = observations
 
     # -- config scenarios --------------------------------------------------
 
@@ -1037,7 +1202,9 @@ class WriteMatrix:
             "/api/config/rate-limits",
             route="/api/config/rate-limits",
             checks=lambda py, go, _pctx, _gctx: [
-                _list_field("invite daily 为 50", "limits", {"platform": "linkedin", "action_type": "invite"}, "daily", 50)(py, go, _pctx, _gctx)[0],
+                _list_field(
+                    "invite daily 为 50", "limits", {"platform": "linkedin", "action_type": "invite"}, "daily", 50
+                )(py, go, _pctx, _gctx)[0],
             ],
         )
         self.step(
@@ -1403,6 +1570,18 @@ class WriteMatrix:
             route="/api/credentials/local/{}/{}",
             checks=lambda py, go, _pctx, _gctx: [_same_bool("deleted 为 true", py, go, "deleted")],
         )
+        self.step(
+            "凭据-校验未知供应商",
+            "POST",
+            "/api/credentials/validate-key",
+            body={"provider_id": "write-matrix-unknown", "api_key": "dummy"},
+            route="/api/credentials/validate-key",
+            notes=["Unknown providers short-circuit without a network call on both sides."],
+            checks=lambda py, go, _pctx, _gctx: [
+                _same_bool("valid 为 true", py, go, "valid"),
+                _same("message 相同", py, go, "message"),
+            ],
+        )
 
         self.step(
             "模型端点-写入",
@@ -1434,6 +1613,46 @@ class WriteMatrix:
                 _same("summary 为 null", py, go, "summary"),
                 _both_number("sessions_switched 是数字", py, go, "sessions_switched"),
             ],
+        )
+        self.step(
+            "模型端点-本地探测服务",
+            "PUT",
+            "/api/models/endpoints/write_matrix_probe_ep",
+            body={"api_base": "{models_api_base}"},
+            route="/api/models/endpoints/{}",
+            checks=lambda py, go, _pctx, _gctx: [
+                _same("api_base 回显", py, go, "api_base"),
+            ],
+        )
+        self.step(
+            "模型槽位-切换到本地端点",
+            "PUT",
+            "/api/models/slots/worker_llm",
+            body={"source": "endpoint", "endpoint": "write_matrix_probe_ep", "model": "matrix-model"},
+            route="/api/models/slots/{}",
+            notes=["The endpoint lists models from a local OpenAI-compatible stub, so no provider network is used."],
+            checks=lambda py, go, _pctx, _gctx: [
+                _same("slot 回显", py, go, "slot"),
+                _same("summary.provider 为 openai", py, go, "summary.provider"),
+                _same("summary.endpoint 回显", py, go, "summary.endpoint"),
+                _same("summary.model 回显", py, go, "summary.model"),
+                _same("summary.api_base 回显", py, go, "summary.api_base"),
+                _both_number("sessions_switched 是数字", py, go, "sessions_switched"),
+            ],
+        )
+        self.step(
+            "模型槽位-清理本地端点槽位",
+            "DELETE",
+            "/api/models/slots/worker_llm",
+            route="/api/models/slots/{}",
+            checks=lambda py, go, _pctx, _gctx: [_same("summary 为 null", py, go, "summary")],
+        )
+        self.step(
+            "模型端点-清理本地探测服务",
+            "DELETE",
+            "/api/models/endpoints/write_matrix_probe_ep",
+            route="/api/models/endpoints/{}",
+            checks=lambda py, go, _pctx, _gctx: [_same("deleted 回显", py, go, "deleted")],
         )
 
         self.step(
@@ -1490,12 +1709,31 @@ class WriteMatrix:
             ],
         )
         self.step(
+            "MCP 服务-健康检查",
+            "POST",
+            "/api/mcp/servers/write-matrix-mcp/health",
+            body={},
+            route="/api/mcp/servers/{}/health",
+            notes=[
+                "Spawns the locally registered /bin/true stdio server; both sides report an unhealthy handshake "
+                "without network access. Error text is transport-specific and is not compared."
+            ],
+            checks=lambda py, go, _pctx, _gctx: [
+                _same("name 回显", py, go, "name"),
+                _same("status 为 unhealthy", py, go, "status"),
+                _same_number("tools 为 0", py, go, "tools"),
+                _both_nonempty_str("error 非空", py, go, "error"),
+            ],
+        )
+        self.step(
             "MCP 服务-列表包含",
             "GET",
             "/api/mcp/servers",
             route="/api/mcp/servers",
             checks=lambda py, go, _pctx, _gctx: [
-                _list_contains("列表包含 write-matrix-mcp", "servers", "name", "write-matrix-mcp")(py, go, _pctx, _gctx)[0],
+                _list_contains("列表包含 write-matrix-mcp", "servers", "name", "write-matrix-mcp")(
+                    py, go, _pctx, _gctx
+                )[0],
             ],
         )
         self.step(
@@ -1542,6 +1780,18 @@ class WriteMatrix:
             (directory / "metadata.json").write_text('{"name":"matrix_agent"}', encoding="utf-8")
         self.ctx["python"]["agent_dir"] = str(agent_py)
         self.ctx["go"]["agent_dir"] = str(agent_go)
+        self.step(
+            "Agent-凭据检查",
+            "POST",
+            "/api/credentials/check-agent",
+            body={"agent_path": "{agent_dir}", "verify": False},
+            route="/api/credentials/check-agent",
+            notes=["verify=false keeps the check local: the fixture agent declares no credential nodes."],
+            checks=lambda py, go, _pctx, _gctx: [
+                _same("required 为空", py, go, "required"),
+                _same_bool("has_aden_key 为 false", py, go, "has_aden_key"),
+            ],
+        )
         self.step(
             "Agent-元数据更新",
             "PATCH",
@@ -1768,6 +2018,30 @@ class WriteMatrix:
                 )[0],
             ],
         )
+        self.step(
+            "女王会话-获取",
+            "POST",
+            "/api/queen/{queen_id}/session",
+            body={},
+            route="/api/queen/{}/session",
+            checks=lambda py, go, pctx, gctx: [
+                _side_echo("session_id 回显", "session_id", "session_id")(py, go, pctx, gctx)[0],
+                _same("queen_id 回显", py, go, "queen_id"),
+                _same("status 为 live", py, go, "status"),
+            ],
+        )
+        self.step(
+            "女王会话-选择当前会话",
+            "POST",
+            "/api/queen/{queen_id}/session/select",
+            body={"session_id": "{session_id}"},
+            route="/api/queen/{}/session/select",
+            checks=lambda py, go, pctx, gctx: [
+                _side_echo("session_id 回显", "session_id", "session_id")(py, go, pctx, gctx)[0],
+                _same("queen_id 回显", py, go, "queen_id"),
+                _same("status 为 live", py, go, "status"),
+            ],
+        )
         py, go = self.step(
             "触发器-创建",
             "POST",
@@ -1897,6 +2171,162 @@ class WriteMatrix:
                 _same("status 为 already_active", py, go, "status"),
             ],
         )
+        queen_id = str(self.ctx["python"]["queen_id"])
+        blob = self.build_colony_tar(
+            LOAD_COLONY_ID,
+            worker_config={
+                "name": "Matrix Load Colony",
+                "description": "write matrix colony load probe",
+                "tools": [],
+                "goal": {"description": "write matrix colony load probe"},
+                "queen_name": queen_id,
+            },
+        )
+        py, go = self.step(
+            "会话-Colony 导入初始化",
+            "POST",
+            "/api/colonies/import/init",
+            body={
+                "total_bytes": len(blob),
+                "sha256": hashlib.sha256(blob).hexdigest(),
+                "filename": f"{LOAD_COLONY_ID}.tar.gz",
+            },
+            expect=201,
+            route="/api/colonies/import/init",
+            checks=lambda py, go, _pctx, _gctx: [_both_nonempty_str("upload_id 非空", py, go, "upload_id")],
+        )
+        self.remember("load_upload_id", py, go, "upload_id")
+        self.step(
+            "会话-Colony 导入分块",
+            "PUT",
+            "/api/colonies/import/chunk/{load_upload_id}?offset=0",
+            raw=blob,
+            content_type="application/octet-stream",
+            route="/api/colonies/import/chunk/{}",
+            checks=lambda py, go, _pctx, _gctx: [
+                _check(
+                    "received 等于分块长度",
+                    ap.values_at(py, "received") == len(blob) and ap.values_at(go, "received") == len(blob),
+                    f"python={ap.values_at(py, 'received')!r} go={ap.values_at(go, 'received')!r}",
+                )
+            ],
+        )
+        self.step(
+            "会话-Colony 导入完成",
+            "POST",
+            "/api/colonies/import/finalize/{load_upload_id}",
+            expect=201,
+            route="/api/colonies/import/finalize/{}",
+            checks=lambda py, go, _pctx, _gctx: [
+                _same("name 回显", py, go, "name"),
+                _same_bool("replaced 为 false", py, go, "replaced"),
+            ],
+        )
+        py, go = self.step(
+            "会话-加载 Colony",
+            "POST",
+            "/api/sessions/{session_id}/colony",
+            body={"colony_id": LOAD_COLONY_ID},
+            route="/api/sessions/{}/colony",
+            notes=[
+                "Uses a bootable fixture colony (worker.json included). queen_phase differs after load "
+                "(Python stays independent, Go moves to colony) and is recorded as state, not asserted."
+            ],
+            checks=lambda py, go, _pctx, _gctx: [
+                _same("colony_id 回显", py, go, "colony_id"),
+                _same_bool("has_worker 为 true", py, go, "has_worker"),
+                _path_suffix("agent_path 指向加载的 colony", "agent_path", f"/colonies/{LOAD_COLONY_ID}")(
+                    py, go, _pctx, _gctx
+                )[0],
+                _same("queen_id 相同", py, go, "queen_id"),
+            ],
+        )
+        self.state["session_colony_loaded"] = {"python": py.payload, "go": go.payload}
+        self.step(
+            "会话-停止全部 Worker",
+            "POST",
+            "/api/sessions/{session_id}/workers/stop-all",
+            body={},
+            route="/api/sessions/{}/workers/stop-all",
+            checks=lambda py, go, _pctx, _gctx: [
+                _same("stopped 为空", py, go, "stopped"),
+                _same_number("stopped_count 为 0", py, go, "stopped_count"),
+                _same_number("queued_cancelled 为 0", py, go, "queued_cancelled"),
+                _same("timed_out 为空", py, go, "timed_out"),
+                _same("errors 为 null", py, go, "errors"),
+            ],
+        )
+        self.step(
+            "会话-停止未知 Worker",
+            "POST",
+            "/api/sessions/{session_id}/workers/no_such_worker/stop",
+            body={},
+            expect=404,
+            route="/api/sessions/{}/workers/{}/stop",
+            checks=lambda py, go, _pctx, _gctx: [_same("error 相同", py, go, "error")],
+        )
+        self.step(
+            "会话-取消女王回合",
+            "POST",
+            "/api/sessions/{session_id}/cancel-queen",
+            body={},
+            route="/api/sessions/{}/cancel-queen",
+            checks=lambda py, go, _pctx, _gctx: [
+                _same_bool("cancelled 为 true", py, go, "cancelled"),
+                _same("workers.stopped 为空", py, go, "workers.stopped"),
+                _same_number("workers.stopped_count 为 0", py, go, "workers.stopped_count"),
+                _same("workers.errors 为 null", py, go, "workers.errors"),
+            ],
+        )
+        self.step(
+            "会话-解决错过触发器",
+            "POST",
+            "/api/sessions/{session_id}/colony/resolve_missed",
+            body={"decisions": {}},
+            route="/api/sessions/{}/colony/resolve_missed",
+            checks=lambda py, go, _pctx, _gctx: [_same("results 为空", py, go, "results")],
+        )
+        self.step(
+            "会话-卸载 Colony",
+            "DELETE",
+            "/api/sessions/{session_id}/colony",
+            route="/api/sessions/{}/colony",
+            checks=lambda py, go, pctx, gctx: [
+                _side_echo("session_id 回显", "session_id", "session_id")(py, go, pctx, gctx)[0],
+                _same_bool("colony_unloaded 为 true", py, go, "colony_unloaded"),
+            ],
+        )
+        self.step(
+            "会话-Colony 夹具清理",
+            "DELETE",
+            f"/api/colonies/{LOAD_COLONY_ID}",
+            route="/api/colonies/{}",
+            checks=lambda py, go, _pctx, _gctx: [
+                _same("deleted 回显", py, go, "deleted"),
+                _same_bool("purged 为 false", py, go, "purged"),
+            ],
+        )
+        self.observe_dm_worker_fallbacks()
+        self.write_skill_install_request()
+        self.step(
+            "会话-批准技能安装",
+            "POST",
+            "/api/sessions/{session_id}/skill-installs/{skill_install_id}",
+            body={"decision": "approve"},
+            route="/api/sessions/{}/skill-installs/{}",
+            notes=[
+                "The pending request is a matrix-written fixture; approving installs it into the shared skill library."
+            ],
+            checks=lambda py, go, _pctx, _gctx: [
+                _same("name 回显", py, go, "name"),
+                _same("decision 为 approve", py, go, "decision"),
+                _path_suffix("installed_path 指向共享技能库", "installed_path", f"/skills/{SKILL_INSTALL_NAME}")(
+                    py, go, _pctx, _gctx
+                )[0],
+                _same_bool("replaced 为 false", py, go, "replaced"),
+                _same_bool("queen_told 为 true", py, go, "queen_told"),
+            ],
+        )
         self.step(
             "会话-删除",
             "DELETE",
@@ -1976,6 +2406,30 @@ class WriteMatrix:
                 _item_absent("历史不含 fork 会话", "sessions", "session_id", "fork_session_id")(py, go, pctx, gctx)[0],
             ],
         )
+        py, go = self.step(
+            "女王会话-新建",
+            "POST",
+            "/api/queen/{queen_id}/session/new",
+            body={},
+            route="/api/queen/{}/session/new",
+            notes=["Creates a fresh queen DM session with no initial prompt, so no model turn is spent."],
+            checks=lambda py, go, _pctx, _gctx: [
+                _both_nonempty_str("session_id 非空", py, go, "session_id"),
+                _same("queen_id 回显", py, go, "queen_id"),
+                _same("status 为 created", py, go, "status"),
+            ],
+        )
+        self.remember("new_session_id", py, go, "session_id")
+        self.step(
+            "女王会话-清理新建会话",
+            "DELETE",
+            "/api/sessions/{new_session_id}",
+            route="/api/sessions/{}",
+            checks=lambda py, go, pctx, gctx: [
+                _side_echo("session_id 回显", "session_id", "new_session_id")(py, go, pctx, gctx)[0],
+                _same_bool("stopped 为 true", py, go, "stopped"),
+            ],
+        )
 
     # -- queens ------------------------------------------------------------
 
@@ -1988,7 +2442,9 @@ class WriteMatrix:
             route="/api/queen/initialize-preferences",
             checks=lambda py, go, pctx, gctx: [
                 _list_has_value("initialized 包含 queen", "initialized", pctx.get("queen_id"))(py, go, pctx, gctx)[0],
-                _list_has_value("initialized 包含 queen (go)", "initialized", gctx.get("queen_id"))(py, go, pctx, gctx)[0],
+                _list_has_value("initialized 包含 queen (go)", "initialized", gctx.get("queen_id"))(py, go, pctx, gctx)[
+                    0
+                ],
             ],
         )
         self.step(
@@ -1996,7 +2452,12 @@ class WriteMatrix:
             "PUT",
             "/api/queen/{queen_id}/llm",
             body={
-                "section": {"provider": "openai", "model": "gpt-test", "api_base": "http://127.0.0.1:1/v1", "api_key": "x"},
+                "section": {
+                    "provider": "openai",
+                    "model": "gpt-test",
+                    "api_base": "http://127.0.0.1:1/v1",
+                    "api_key": "x",
+                },
                 "validate": False,
             },
             route="/api/queen/{}/llm",
@@ -2258,9 +2719,57 @@ class WriteMatrix:
             ],
         )
 
+        queen_id = str(self.ctx["python"]["queen_id"])
+        self.configure_soul(queen_id)
+        py, go = self.step(
+            "女王灵魂-手写保存",
+            "PUT",
+            "/api/queen/{queen_id}/soul",
+            body={"sections": {"now": [{"text": SOUL_ITEM_TEXT, "date": "2026-12-05"}]}},
+            route="/api/queen/{}/soul",
+            notes=["The soul config is a matrix-written fixture: a fresh queen has none and no API route creates it."],
+            checks=lambda py, go, _pctx, _gctx: [
+                _same_bool("enabled 为 true", py, go, "enabled"),
+                _same_number("version 为 1", py, go, "version"),
+                _soul_item_check("now 条目写入", "now", SOUL_ITEM_TEXT)(py, go, _pctx, _gctx)[0],
+                _list_field("history 记录 version 1", "history", {"version": 1}, "note", "edited by hand")(
+                    py, go, _pctx, _gctx
+                )[0],
+            ],
+        )
+        self.state["soul_after_put"] = {"python": py.payload, "go": go.payload}
+        self.step(
+            "女王灵魂-回滚到版本 1",
+            "POST",
+            "/api/queen/{queen_id}/soul/rollback",
+            body={"version": 1},
+            route="/api/queen/{}/soul/rollback",
+            checks=lambda py, go, _pctx, _gctx: [
+                _same_number("version 为 2", py, go, "version"),
+                _soul_item_check("now 条目保留", "now", SOUL_ITEM_TEXT)(py, go, _pctx, _gctx)[0],
+                _list_field("history 记录回滚", "history", {"version": 2}, "note", "back to version 1")(
+                    py, go, _pctx, _gctx
+                )[0],
+            ],
+        )
+        self.write_soul_proposal(queen_id, base_version=2)
+        self.step(
+            "女王灵魂-接受建议",
+            "POST",
+            f"/api/queen/{queen_id}/soul/proposals/{SOUL_PROPOSAL_ID}/decide",
+            body={"accept": [0]},
+            route="/api/queen/{}/soul/proposals/{}/decide",
+            notes=["The pending proposal is a matrix-written fixture, matching the on-disk proposal format."],
+            checks=lambda py, go, _pctx, _gctx: [
+                _same_number("version 为 3", py, go, "version"),
+                _soul_item_check("建议条目写入", "now", SOUL_PROPOSAL_TEXT, 1)(py, go, _pctx, _gctx)[0],
+                _list_field("history 记录建议应用", "history", {"version": 3}, "changes", 1)(py, go, _pctx, _gctx)[0],
+            ],
+        )
+
     # -- colonies ----------------------------------------------------------
 
-    def build_colony_tar(self, colony_id: str) -> bytes:
+    def build_colony_tar(self, colony_id: str, *, worker_config: dict[str, Any] | None = None) -> bytes:
         db_path = self.root / f"tracker-{colony_id}.db"
         if db_path.exists():
             db_path.unlink()
@@ -2285,6 +2794,11 @@ class WriteMatrix:
             info = tarfile.TarInfo(f"{colony_id}/skills/colony-skill/SKILL.md")
             info.size = len(skill)
             tf.addfile(info, io.BytesIO(skill))
+            if worker_config is not None:
+                worker = json.dumps(worker_config, ensure_ascii=False).encode("utf-8")
+                info = tarfile.TarInfo(f"{colony_id}/worker.json")
+                info.size = len(worker)
+                tf.addfile(info, io.BytesIO(worker))
         return buffer.getvalue()
 
     def run_colonies(self) -> None:
@@ -2410,6 +2924,33 @@ class WriteMatrix:
             checks=lambda py, go, _pctx, _gctx: [
                 _same("colony_id 回显", py, go, "colony_id"),
                 _same_bool("sentinel_enabled 为 false", py, go, "sentinel_enabled"),
+            ],
+        )
+        self.step(
+            "Colony 通知-切换到 Hive 通道",
+            "PUT",
+            f"/api/colony/{COLONY_ID}/notifications",
+            body={"sentinel_enabled": False, "channel": "hive", "target": {"probe": True}, "allowlist": []},
+            route="/api/colony/{}/notifications",
+            checks=lambda py, go, _pctx, _gctx: [
+                _same("channel 为 hive", py, go, "channel"),
+            ],
+        )
+        self.step(
+            "Colony 通知-测试发送",
+            "POST",
+            f"/api/colony/{COLONY_ID}/notifications/test",
+            body={},
+            route="/api/colony/{}/notifications/test",
+            notes=[
+                "The Hive channel returns its in-band not-connected result without a cloud JWT/base; "
+                "the disposable homes carry neither, so no external message is sent."
+            ],
+            checks=lambda py, go, _pctx, _gctx: [
+                _same_bool("ok 为 false", py, go, "ok"),
+                _same("message_id 同为 null", py, go, "message_id"),
+                _both_nonempty_str("error 非空", py, go, "error"),
+                _same("error 相同", py, go, "error"),
             ],
         )
         self.step(
@@ -2591,9 +3132,7 @@ class WriteMatrix:
                     break
                 attachment = any(
                     candidate.is_file()
-                    for candidate in (side.home / "queens").rglob(
-                        f"{session_id}/data/attachments/{ATTACHMENT_NAME}"
-                    )
+                    for candidate in (side.home / "queens").rglob(f"{session_id}/data/attachments/{ATTACHMENT_NAME}")
                 )
             for candidate in side.home.rglob("triggers.json"):
                 triggers.append(str(candidate.relative_to(side.home)))
@@ -2611,13 +3150,11 @@ class WriteMatrix:
         boundary = "HiveWriteMatrix" + secrets.token_hex(12)
         buffer = io.BytesIO()
         for name, value in fields.items():
-            buffer.write(
-                f"--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n".encode()
-            )
+            buffer.write(f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode())
         buffer.write(
             (
-                f"--{boundary}\r\nContent-Disposition: form-data; name=\"{file_field}\"; "
-                f"filename=\"{filename}\"\r\nContent-Type: {content_type}\r\n\r\n"
+                f'--{boundary}\r\nContent-Disposition: form-data; name="{file_field}"; '
+                f'filename="{filename}"\r\nContent-Type: {content_type}\r\n\r\n'
             ).encode()
         )
         buffer.write(data)
@@ -2718,10 +3255,14 @@ class WriteMatrix:
                     tracker_row = f"<sqlite-error: {exc}>"
             self.disk.append(DiskEvidence(f"{side.key}: colony tracker probe row", tracker_row, None))
 
-            queen_skills = sorted(
-                str(path.relative_to(side.home))
-                for path in (side.home / "queens" / CUSTOM_QUEEN_ID / "skills").rglob("SKILL.md")
-            ) if (side.home / "queens" / CUSTOM_QUEEN_ID).is_dir() else []
+            queen_skills = (
+                sorted(
+                    str(path.relative_to(side.home))
+                    for path in (side.home / "queens" / CUSTOM_QUEEN_ID / "skills").rglob("SKILL.md")
+                )
+                if (side.home / "queens" / CUSTOM_QUEEN_ID).is_dir()
+                else []
+            )
             self.disk.append(DiskEvidence(f"{side.key}: 自定义女王技能文件", queen_skills, None))
 
             user_skill = side.home / "skills" / "matrix-upload-skill" / "SKILL.md"
@@ -2732,7 +3273,9 @@ class WriteMatrix:
                 for candidate in (side.home / "queens").rglob(f"{session_id}/data/attachments/{ATTACHMENT_NAME}"):
                     attachment_path = candidate
                     break
-            self.disk.append(DiskEvidence(f"{side.key}: 会话附件文件", bool(attachment_path and attachment_path.is_file()), None))
+            self.disk.append(
+                DiskEvidence(f"{side.key}: 会话附件文件", bool(attachment_path and attachment_path.is_file()), None)
+            )
 
             bundle_path = self.ctx[side.key].get("bundle_path")
             self.disk.append(
@@ -2786,6 +3329,7 @@ class WriteMatrix:
             "non_get_contract_routes": self.coverage_summary.get("contract_non_get", 0),
             "non_get_probed": self.coverage_summary.get("probed", 0),
             "non_get_not_probed": self.coverage_summary.get("not_probed", 0),
+            "non_get_block_classes": self.coverage_summary.get("not_probed_block_class_counts", {}),
             "registered_gaps": [
                 {"name": result.name, "route": result.route, "reason": REGISTERED_WRITE_GAPS[result.name]}
                 for result in failed
@@ -2858,26 +3402,36 @@ class WriteMatrix:
                 f"({summary['write_path_shapes']} path shapes), plus {summary['read_probes']} follow-up reads.",
                 "- Config: features, memory settings, profile, LLM selection, LLM sections, provider library,",
                 "  rate limits, sentinel tuning, external skill roots, user avatar.",
-                "- Credentials: encrypted dummy credential CRUD, local named account save/delete.",
-                "- Models: custom endpoint create/delete, worker_llm slot reset.",
-                "- MCP: add, disable, enable, mode, list, remove; browser context close.",
+                "- Credentials: encrypted dummy credential CRUD, local named account save/delete,",
+                "  unknown-provider key validation, agent credential check (verify=false).",
+                "- Models: custom endpoint create/delete, worker_llm slot create through a local",
+                "  OpenAI-compatible stub, slot reset.",
+                "- MCP: add, disable, enable, mode, local /bin/true health handshake, list, remove;",
+                "  browser context close.",
                 "- Prompts: create, list, patch, list, delete, empty list, 404 after delete.",
                 "- Memory files: create, get, update, get, history, restore, delete, 404 after delete.",
                 "- Sessions: create, detail, record-message, events history, attachment upload, report bundle,",
                 "  fork, presence, dismiss-pivot, task archive/unarchive, mark-colony-spawned, title,",
-                "  delete, live-list removal, cold detail, history delete for both original and fork.",
+                "  queen-session get/select, bootable colony load, worker stop-all/unknown-stop, cancel-queen,",
+                "  resolve-missed, colony unload, pending skill-install approval, delete, live-list removal,",
+                "  cold detail, history delete for both original and fork, fresh queen-session create + cleanup.",
                 "- Timer triggers: create, list, patch task + interval, deactivate, list, idempotent deactivate,",
                 "  activate, list, idempotent activate.",
                 "- Queens: initialize-preferences, LLM set/get/clear, profile patch, persona put/get,",
-                "  avatar upload/get/delete, tools patch/reset, skill reload, soul read, custom queen",
-                "  create/remove/restore and queen-scoped skill create/get/patch/body/rename/delete.",
+                "  avatar upload/get/delete, tools patch/reset, skill reload, soul read, hand-written soul save,",
+                "  rollback, proposal acceptance, custom queen create/remove/restore and queen-scoped",
+                "  skill create/get/patch/body/rename/delete.",
                 "- Colonies: chunked import init/chunk/finalize, legacy multipart import, scaffold, tracker row",
-                "  update, worker profile put/list/delete, notifications put/get, tool allowlist, rename,",
-                "  soft delete (imported, legacy, scaffold), import cancel.",
+                "  update, worker profile put/list/delete, notifications put/get, Hive-channel test send",
+                "  (not connected, no network), tool allowlist, rename, soft delete (imported, legacy,",
+                "  scaffold), import cancel.",
                 "- User-scoped skill upload + detail read; agent metadata patch + soft delete.",
-                "- Not exercised: network/cloud routes, LLM-spending routes, host desktop reveal, destructive",
-                "  janitor/purge, and runtime-only worker/queen-session routes. Each is classified with a",
-                "  precise reason in `route-coverage.json`.",
+                "- Not exercised: routes whose success path needs an external service or model turn",
+                "  (`external-blocked`: CRM, global DB, Telegram/Slack, Aden resync, message classification,",
+                "  chat, compact-and-fork, trigger run, queen-context, soul reflection/probing, queen-mail),",
+                "  and routes that would mutate the host desktop, destructive state, or an unbounded live",
+                "  runtime (`not-safe`: reveal routes, janitor, credential-form on a live turn). Each carries",
+                "  a precise reason code and block class in `route-coverage.json`.",
                 "",
                 "### Recorded state observation (not a PASS)",
                 "",
@@ -2886,22 +3440,35 @@ class WriteMatrix:
                 "(and has no `colony_id`). The Go side has a deliberate repoint test for this; it is recorded as",
                 "a disk-state divergence, not silently counted as a passing state comparison.",
                 "",
+                "A DM queen session is also a known structural difference: Python gives every session a",
+                "unified `ColonyRuntime`, while the Go DM session is runtime-free. With a colony loaded the",
+                "worker/cancel routes above match; after unload they do not: Go returns the explicit",
+                "`No active colony` fallback for stop-all, 503 for an unknown worker, and an empty `workers`",
+                "object from cancel-queen, where Python returns its empty stop summary, 404, and the same",
+                "summary inside cancel-queen. `matrix.json` records those six responses under",
+                "`dm_worker_fallback_observation`; they are deliberately not counted as PASS.",
+                "",
+                "`queen_phase` after colony load is likewise recorded as state: Python reports `independent`,",
+                "Go reports `colony`; the response shape and the write fields match, so the probe asserts the",
+                "colony binding rather than hiding a failing value comparison.",
+                "",
                 "## Non-GET route coverage",
                 "",
                 f"- Contract non-GET routes: **{summary['non_get_contract_routes']}**",
                 f"- Probed by this matrix: **{summary['non_get_probed']}**",
                 f"- Not probed: **{summary['non_get_not_probed']}**",
                 f"- Reason counts: `{json.dumps(self.coverage_summary.get('not_probed_reason_counts', {}), ensure_ascii=False)}`",
+                f"- Block classes: `{json.dumps(self.coverage_summary.get('not_probed_block_class_counts', {}), ensure_ascii=False)}`",
                 "",
-                "| # | Method | Route shape | Coverage | Reason code | Reason |",
-                "|---|--------|-------------|----------|-------------|--------|",
+                "| # | Method | Route shape | Coverage | Reason code | Block class | Reason |",
+                "|---|--------|-------------|----------|-------------|-------------|--------|",
             ]
         )
         for index, row in enumerate(self.route_rows, 1):
             reason = row["reason"].replace("|", "\\|")
             lines.append(
                 f"| {index} | {row['method']} | `{row['shape']}` | {row['coverage']} | "
-                f"{row['reason_code']} | {reason} |"
+                f"{row['reason_code']} | {row['block_class']} | {reason} |"
             )
 
         lines.extend(
@@ -2969,16 +3536,9 @@ class WriteMatrix:
                 "## Reproduce",
                 "",
                 "```bash",
-                "cd /Users/mac/hive/.wt/lane-api-write-full",
-                "mkdir -p core/frontend/dist go_hive/go-hive/internal/server/uiembed",
-                "cp -R /Users/mac/hive/core/frontend/dist core/frontend/dist",
-                "cp -R /Users/mac/hive/go_hive/go-hive/internal/server/uiembed/dist go_hive/go-hive/internal/server/uiembed/dist",
-                "cd go_hive/go-hive",
-                "FRONTEND_DIR=/Users/mac/hive/.wt/lane-api-write-full/core/frontend \\",
-                "FRONTEND_DIST=/Users/mac/hive/.wt/lane-api-write-full/core/frontend/dist \\",
-                "SKIP_FRONTEND_BUILD=1 OUT=dist/hive-embed bash ../scripts/embed_ui.sh",
-                "cd ../..",
-                "uv run python go_hive/scripts/api_write_matrix.py --no-build --port-python 18900 --port-go 18901",
+                f"cd {REPO_ROOT}",
+                "uv run python go_hive/scripts/api_write_matrix.py --port-python 18900 --port-go 18901",
+                "# --no-build reuses the binary at go_hive/go-hive/dist/hive-embed",
                 "```",
                 "",
                 "The script starts both servers on the given local ports with throwaway",
@@ -3082,31 +3642,22 @@ class WriteMatrix:
         text = f"""# API write/full matrix — commands
 
 Repository: `{REPO_ROOT}`
-Branch: `{self.git_value(['rev-parse', '--abbrev-ref', 'HEAD'])}`
-Commit: `{self.git_value(['rev-parse', '--short', 'HEAD'])}`
-Baseline: `{self.git_value(['rev-parse', '--short', 'main'])}`
+Branch: `{self.git_value(["rev-parse", "--abbrev-ref", "HEAD"])}`
+Commit: `{self.git_value(["rev-parse", "--short", "HEAD"])}`
+Baseline: `{self.git_value(["rev-parse", "--short", "main"])}`
 Generated: `{now_iso()}`
-
-## Build the embedded binary
-
-```bash
-cd /Users/mac/hive/.wt/lane-api-write-full
-mkdir -p core/frontend/dist go_hive/go-hive/internal/server/uiembed
-cp -R /Users/mac/hive/core/frontend/dist core/frontend/dist
-cp -R /Users/mac/hive/go_hive/go-hive/internal/server/uiembed/dist go_hive/go-hive/internal/server/uiembed/dist
-cd go_hive/go-hive
-FRONTEND_DIR=/Users/mac/hive/.wt/lane-api-write-full/core/frontend \\
-FRONTEND_DIST=/Users/mac/hive/.wt/lane-api-write-full/core/frontend/dist \\
-SKIP_FRONTEND_BUILD=1 OUT=dist/hive-embed bash ../scripts/embed_ui.sh
-cd ../..
-```
 
 ## Run the write/state matrix
 
 ```bash
-cd /Users/mac/hive/.wt/lane-api-write-full
-uv run python go_hive/scripts/api_write_matrix.py --no-build --port-python 18900 --port-go 18901
+cd {REPO_ROOT}
+uv run python go_hive/scripts/api_write_matrix.py --port-python 18900 --port-go 18901
 ```
+
+The matrix builds `go_hive/go-hive/dist/hive-embed` when missing (with the
+`embed_ui` build tag only when a UI dist is present) and starts both servers on
+the given local ports with throwaway `HIVE_HOME` directories and per-side
+`TMPDIR`. Pass `--no-build` to reuse an existing binary.
 
 Exit code 0 means every probe passed except registered gaps. Artifacts:
 
@@ -3195,6 +3746,10 @@ uv run python go_hive/scripts/api_parity.py --skip-flow
                 print(f"[write-matrix] FAIL: {name}")
             exit_code = 0 if not summary["unregistered_failures"] else 1
         finally:
+            if self.models_server is not None:
+                self.models_server.shutdown()
+                self.models_server.server_close()
+                self.models_server = None
             if self.py:
                 ap.terminate(self.py)
             if self.go:

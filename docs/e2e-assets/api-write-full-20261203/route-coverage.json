@@ -1,26 +1,28 @@
 {
-  "generated": "2026-12-03T19:34:39+08:00",
-  "branch": "main",
-  "commit": "59e6b222f",
+  "generated": "2026-12-05T07:36:04+08:00",
+  "branch": "lane/api-nonget",
+  "commit": "7bf03ee1d",
   "contract": "go_hive/contracts/api-routes.json",
   "summary": {
     "contract_non_get": 131,
-    "probed": 81,
-    "not_probed": 50,
+    "probed": 99,
+    "not_probed": 32,
     "probed_methods": {
-      "DELETE": 16,
+      "DELETE": 17,
       "PATCH": 9,
-      "POST": 40,
-      "PUT": 16
+      "POST": 55,
+      "PUT": 18
     },
     "not_probed_reason_counts": {
       "destructive": 1,
       "host_side_effect": 3,
-      "llm": 7,
-      "network": 21,
-      "process_spawn": 1,
-      "runtime": 6,
-      "setup": 11
+      "llm": 8,
+      "network": 18,
+      "setup": 2
+    },
+    "not_probed_block_class_counts": {
+      "external-blocked": 26,
+      "not-safe": 6
     },
     "probed_routes": [
       "DELETE /api/agents",
@@ -38,6 +40,7 @@
       "POST /api/colonies/{}/worker_profiles",
       "DELETE /api/colonies/{}/worker_profiles/{}",
       "PUT /api/colony/{}/notifications",
+      "POST /api/colony/{}/notifications/test",
       "PATCH /api/colony/{}/tools",
       "PUT /api/config/external-skills",
       "PUT /api/config/features",
@@ -51,13 +54,16 @@
       "PUT /api/config/rate-limits",
       "PUT /api/config/sentinel",
       "POST /api/credentials",
+      "POST /api/credentials/check-agent",
       "POST /api/credentials/local",
       "DELETE /api/credentials/local/{}/{}",
+      "POST /api/credentials/validate-key",
       "DELETE /api/credentials/{}",
       "POST /api/mcp/servers",
       "DELETE /api/mcp/servers/{}",
       "POST /api/mcp/servers/{}/disable",
       "POST /api/mcp/servers/{}/enable",
+      "POST /api/mcp/servers/{}/health",
       "POST /api/mcp/servers/{}/mode",
       "DELETE /api/memories/file",
       "POST /api/memories/file",
@@ -66,6 +72,7 @@
       "DELETE /api/models/endpoints/{}",
       "PUT /api/models/endpoints/{}",
       "DELETE /api/models/slots/{}",
+      "PUT /api/models/slots/{}",
       "POST /api/prompts",
       "DELETE /api/prompts/{}",
       "PATCH /api/prompts/{}",
@@ -78,23 +85,34 @@
       "PATCH /api/queen/{}/profile",
       "POST /api/queen/{}/remove",
       "POST /api/queen/{}/restore",
+      "POST /api/queen/{}/session",
+      "POST /api/queen/{}/session/new",
+      "POST /api/queen/{}/session/select",
       "POST /api/queen/{}/skills",
       "POST /api/queen/{}/skills/reload",
       "DELETE /api/queen/{}/skills/{}",
       "PATCH /api/queen/{}/skills/{}",
       "PUT /api/queen/{}/skills/{}/body",
       "POST /api/queen/{}/skills/{}/rename",
+      "PUT /api/queen/{}/soul",
+      "POST /api/queen/{}/soul/proposals/{}/decide",
+      "POST /api/queen/{}/soul/rollback",
       "DELETE /api/queen/{}/tools",
       "PATCH /api/queen/{}/tools",
       "POST /api/sessions",
       "DELETE /api/sessions/history/{}",
       "DELETE /api/sessions/{}",
+      "POST /api/sessions/{}/cancel-queen",
+      "DELETE /api/sessions/{}/colony",
+      "POST /api/sessions/{}/colony",
+      "POST /api/sessions/{}/colony/resolve_missed",
       "POST /api/sessions/{}/dismiss-colony-pivot",
       "POST /api/sessions/{}/fork",
       "POST /api/sessions/{}/mark-colony-spawned",
       "POST /api/sessions/{}/presence",
       "POST /api/sessions/{}/record-message",
       "POST /api/sessions/{}/report-bundle",
+      "POST /api/sessions/{}/skill-installs/{}",
       "POST /api/sessions/{}/tasks/clear-completed",
       "POST /api/sessions/{}/tasks/unarchive",
       "PATCH /api/sessions/{}/title",
@@ -103,15 +121,14 @@
       "POST /api/sessions/{}/triggers/{}/activate",
       "POST /api/sessions/{}/triggers/{}/deactivate",
       "POST /api/sessions/{}/upload-attachment",
+      "POST /api/sessions/{}/workers/stop-all",
+      "POST /api/sessions/{}/workers/{}/stop",
       "POST /api/skills/upload"
     ],
     "not_probed_routes": [
       "POST /api/browser/tab/reveal",
       "POST /api/colonies/{}/reveal",
-      "POST /api/colony/{}/notifications/test",
-      "POST /api/credentials/check-agent",
       "POST /api/credentials/resync",
-      "POST /api/credentials/validate-key",
       "POST /api/crm/changed",
       "POST /api/crm/claim",
       "POST /api/crm/grid/{}",
@@ -127,35 +144,20 @@
       "PATCH /api/global/data/tables/{}/rows",
       "POST /api/global/data/tables/{}/rows",
       "POST /api/maintenance/janitor/run",
-      "POST /api/mcp/servers/{}/health",
       "POST /api/messages/classify",
       "POST /api/messages/classify-colony",
-      "PUT /api/models/slots/{}",
       "POST /api/queen-mail/letters",
-      "POST /api/queen/{}/session",
-      "POST /api/queen/{}/session/new",
-      "POST /api/queen/{}/session/select",
-      "PUT /api/queen/{}/soul",
-      "POST /api/queen/{}/soul/proposals/{}/decide",
       "POST /api/queen/{}/soul/proposals/{}/probe",
       "POST /api/queen/{}/soul/reflect",
-      "POST /api/queen/{}/soul/rollback",
       "POST /api/sentinel/slack/validate",
       "POST /api/sentinel/telegram/detect-chat",
       "POST /api/sentinel/telegram/validate",
-      "POST /api/sessions/{}/cancel-queen",
       "POST /api/sessions/{}/chat",
-      "DELETE /api/sessions/{}/colony",
-      "POST /api/sessions/{}/colony",
-      "POST /api/sessions/{}/colony/resolve_missed",
       "POST /api/sessions/{}/compact-and-fork",
       "POST /api/sessions/{}/credential-form",
       "POST /api/sessions/{}/queen-context",
       "POST /api/sessions/{}/reveal",
-      "POST /api/sessions/{}/skill-installs/{}",
-      "POST /api/sessions/{}/triggers/{}/run",
-      "POST /api/sessions/{}/workers/stop-all",
-      "POST /api/sessions/{}/workers/{}/stop"
+      "POST /api/sessions/{}/triggers/{}/run"
     ]
   },
   "routes": [
@@ -167,6 +169,7 @@
       "key": "DELETE /api/agents",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Agent-软删除"
@@ -180,6 +183,7 @@
       "key": "PATCH /api/agents/metadata",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Agent-元数据更新"
@@ -193,6 +197,7 @@
       "key": "POST /api/browser/contexts/close",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "浏览器上下文-全部关闭"
@@ -206,6 +211,7 @@
       "key": "POST /api/browser/tab/reveal",
       "coverage": "not_probed",
       "reason_code": "host_side_effect",
+      "block_class": "not-safe",
       "reason": "Reveals/focuses a host browser tab through the desktop bridge; the effect is outside the disposable HIVE_HOME and would disturb the operator's browser.",
       "probes": []
     },
@@ -217,6 +223,7 @@
       "key": "POST /api/colonies/import",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 旧版导入"
@@ -230,9 +237,11 @@
       "key": "PUT /api/colonies/import/chunk/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
-        "Colony 导入-分块"
+        "Colony 导入-分块",
+        "会话-Colony 导入分块"
       ]
     },
     {
@@ -243,9 +252,11 @@
       "key": "POST /api/colonies/import/finalize/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
-        "Colony 导入-完成"
+        "Colony 导入-完成",
+        "会话-Colony 导入完成"
       ]
     },
     {
@@ -256,11 +267,13 @@
       "key": "POST /api/colonies/import/init",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 导入-初始化",
         "Colony 导入-初始化回显",
-        "Colony 导入-取消初始化"
+        "Colony 导入-取消初始化",
+        "会话-Colony 导入初始化"
       ]
     },
     {
@@ -271,6 +284,7 @@
       "key": "DELETE /api/colonies/import/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 导入-取消"
@@ -284,11 +298,13 @@
       "key": "DELETE /api/colonies/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 旧版导入-软删除",
         "Colony 脚手架-软删除",
-        "Colony 软删除"
+        "Colony 软删除",
+        "会话-Colony 夹具清理"
       ]
     },
     {
@@ -299,6 +315,7 @@
       "key": "PATCH /api/colonies/{}/data/tables/{}/rows",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 数据表-更新行"
@@ -312,6 +329,7 @@
       "key": "POST /api/colonies/{}/rename",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 重命名"
@@ -325,6 +343,7 @@
       "key": "POST /api/colonies/{}/reveal",
       "coverage": "not_probed",
       "reason_code": "host_side_effect",
+      "block_class": "not-safe",
       "reason": "Runs the platform file manager (`open` on macOS) on a host path; opening a Finder window is a desktop side effect, not bounded API state.",
       "probes": []
     },
@@ -336,6 +355,7 @@
       "key": "POST /api/colonies/{}/scaffold",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 脚手架-创建"
@@ -349,6 +369,7 @@
       "key": "POST /api/colonies/{}/worker_profiles",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 工作档案-写入"
@@ -362,6 +383,7 @@
       "key": "DELETE /api/colonies/{}/worker_profiles/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 工作档案-删除"
@@ -375,9 +397,11 @@
       "key": "PUT /api/colony/{}/notifications",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
-        "Colony 通知-写入"
+        "Colony 通知-写入",
+        "Colony 通知-切换到 Hive 通道"
       ]
     },
     {
@@ -386,10 +410,13 @@
       "shape": "/api/colony/{}/notifications/test",
       "handler": "handle_test_notification",
       "key": "POST /api/colony/{}/notifications/test",
-      "coverage": "not_probed",
-      "reason_code": "network",
-      "reason": "Sends a live Telegram/Slack test notification through the sentinel channel; requires real bot credentials and an external service.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "Colony 通知-测试发送"
+      ]
     },
     {
       "method": "PATCH",
@@ -399,6 +426,7 @@
       "key": "PATCH /api/colony/{}/tools",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Colony 工具白名单-写入"
@@ -412,6 +440,7 @@
       "key": "PUT /api/config/external-skills",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "外部技能源-写入",
@@ -426,6 +455,7 @@
       "key": "PUT /api/config/features",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "配置功能开关-写入",
@@ -440,6 +470,7 @@
       "key": "PUT /api/config/llm",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "LLM 配置-自定义端点写入"
@@ -453,6 +484,7 @@
       "key": "PUT /api/config/llm-sections",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "LLM 槽位-写入 worker_llm",
@@ -468,6 +500,7 @@
       "key": "PUT /api/config/memory",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "记忆设置-写入",
@@ -482,6 +515,7 @@
       "key": "PUT /api/config/profile",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "用户档案-写入",
@@ -496,6 +530,7 @@
       "key": "POST /api/config/profile/avatar",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "用户头像-上传"
@@ -509,6 +544,7 @@
       "key": "PUT /api/config/provider-library",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "供应商库-写入",
@@ -523,6 +559,7 @@
       "key": "POST /api/config/provider-library/apply",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "供应商库-应用到 judge"
@@ -536,6 +573,7 @@
       "key": "PUT /api/config/rate-limits",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "速率限制-写入",
@@ -550,6 +588,7 @@
       "key": "PUT /api/config/sentinel",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "Sentinel 配置-写入",
@@ -564,6 +603,7 @@
       "key": "POST /api/credentials",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "凭据-保存"
@@ -575,10 +615,13 @@
       "shape": "/api/credentials/check-agent",
       "handler": "handle_check_agent",
       "key": "POST /api/credentials/check-agent",
-      "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "Loads an agent's credential nodes and health-checks them (`verify=true` by default); needs a real agent path with credentials and performs provider HTTP calls.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "Agent-凭据检查"
+      ]
     },
     {
       "method": "POST",
@@ -588,6 +631,7 @@
       "key": "POST /api/credentials/local",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "本地凭据-保存"
@@ -601,6 +645,7 @@
       "key": "DELETE /api/credentials/local/{}/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "本地凭据-删除"
@@ -614,6 +659,7 @@
       "key": "POST /api/credentials/resync",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Re-syncs OAuth credentials from the Aden backend; needs ADEN_API_KEY and network access.",
       "probes": []
     },
@@ -623,10 +669,13 @@
       "shape": "/api/credentials/validate-key",
       "handler": "handle_validate_key",
       "key": "POST /api/credentials/validate-key",
-      "coverage": "not_probed",
-      "reason_code": "network",
-      "reason": "Validates a provider key against the provider's HTTP endpoint; explicitly a network health check.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "凭据-校验未知供应商"
+      ]
     },
     {
       "method": "DELETE",
@@ -636,6 +685,7 @@
       "key": "DELETE /api/credentials/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "凭据-删除"
@@ -649,6 +699,7 @@
       "key": "POST /api/crm/changed",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies the team CRM backend (`/v1/...`); the CRM store lives behind the cloud service, not in HIVE_HOME.",
       "probes": []
     },
@@ -660,6 +711,7 @@
       "key": "POST /api/crm/claim",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies the team CRM backend; claim/release semantics are server-side team state.",
       "probes": []
     },
@@ -671,6 +723,7 @@
       "key": "POST /api/crm/grid/{}",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies a CRM grid create to the cloud CRM backend.",
       "probes": []
     },
@@ -682,6 +735,7 @@
       "key": "POST /api/crm/grid/{}/group-counts",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies a CRM group-count query to the cloud CRM backend.",
       "probes": []
     },
@@ -693,6 +747,7 @@
       "key": "POST /api/crm/grid/{}/query",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies a CRM grid query to the cloud CRM backend.",
       "probes": []
     },
@@ -704,6 +759,7 @@
       "key": "DELETE /api/crm/grid/{}/{}",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies a CRM record delete to the cloud CRM backend.",
       "probes": []
     },
@@ -715,6 +771,7 @@
       "key": "PATCH /api/crm/grid/{}/{}",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies a CRM record update to the cloud CRM backend.",
       "probes": []
     },
@@ -726,6 +783,7 @@
       "key": "POST /api/crm/grid/{}/{}/stage",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies a CRM stage move to the cloud CRM backend.",
       "probes": []
     },
@@ -737,6 +795,7 @@
       "key": "POST /api/crm/release",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Proxies the team CRM backend; release semantics are server-side team state.",
       "probes": []
     },
@@ -748,6 +807,7 @@
       "key": "POST /api/global/data/tables/{}/group-counts",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Queries the shared global database service, which is external to both disposable homes.",
       "probes": []
     },
@@ -759,6 +819,7 @@
       "key": "POST /api/global/data/tables/{}/query",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Queries the shared global database service, which is external to both disposable homes.",
       "probes": []
     },
@@ -770,6 +831,7 @@
       "key": "DELETE /api/global/data/tables/{}/rows",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Deletes a row in the shared global database service, which is external to both disposable homes.",
       "probes": []
     },
@@ -781,6 +843,7 @@
       "key": "PATCH /api/global/data/tables/{}/rows",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Updates a row in the shared global database service, which is external to both disposable homes.",
       "probes": []
     },
@@ -792,6 +855,7 @@
       "key": "POST /api/global/data/tables/{}/rows",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Inserts a row in the shared global database service, which is external to both disposable homes.",
       "probes": []
     },
@@ -803,6 +867,7 @@
       "key": "POST /api/maintenance/janitor/run",
       "coverage": "not_probed",
       "reason_code": "destructive",
+      "block_class": "not-safe",
       "reason": "Runs the janitor over HIVE_HOME, retiring stale sessions/artifacts; it is a cleanup action whose timing-dependent deletions would race the matrix's own fixtures.",
       "probes": []
     },
@@ -814,6 +879,7 @@
       "key": "POST /api/mcp/servers",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "MCP 服务-添加"
@@ -827,6 +893,7 @@
       "key": "DELETE /api/mcp/servers/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "MCP 服务-移除"
@@ -840,6 +907,7 @@
       "key": "POST /api/mcp/servers/{}/disable",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "MCP 服务-停用"
@@ -853,6 +921,7 @@
       "key": "POST /api/mcp/servers/{}/enable",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "MCP 服务-启用"
@@ -864,10 +933,13 @@
       "shape": "/api/mcp/servers/{}/health",
       "handler": "handle_health",
       "key": "POST /api/mcp/servers/{}/health",
-      "coverage": "not_probed",
-      "reason_code": "process_spawn",
-      "reason": "Health-checks an MCP server by spawning its subprocess and speaking MCP to it; not a bounded config write.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "MCP 服务-健康检查"
+      ]
     },
     {
       "method": "POST",
@@ -877,6 +949,7 @@
       "key": "POST /api/mcp/servers/{}/mode",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "MCP 服务-切换模式"
@@ -890,6 +963,7 @@
       "key": "DELETE /api/memories/file",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "记忆文件-删除"
@@ -903,6 +977,7 @@
       "key": "POST /api/memories/file",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "记忆文件-创建"
@@ -916,6 +991,7 @@
       "key": "PUT /api/memories/file",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "记忆文件-更新"
@@ -929,6 +1005,7 @@
       "key": "POST /api/memories/restore",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "记忆文件-恢复到创建版本"
@@ -942,6 +1019,7 @@
       "key": "POST /api/messages/classify",
       "coverage": "not_probed",
       "reason_code": "llm",
+      "block_class": "external-blocked",
       "reason": "Classifies a message with the configured model; spends an LLM turn and needs model output.",
       "probes": []
     },
@@ -953,6 +1031,7 @@
       "key": "POST /api/messages/classify-colony",
       "coverage": "not_probed",
       "reason_code": "llm",
+      "block_class": "external-blocked",
       "reason": "Classifies a colony message with the configured model; spends an LLM turn and needs model output.",
       "probes": []
     },
@@ -964,9 +1043,11 @@
       "key": "DELETE /api/models/endpoints/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
-        "模型端点-删除"
+        "模型端点-删除",
+        "模型端点-清理本地探测服务"
       ]
     },
     {
@@ -977,9 +1058,11 @@
       "key": "PUT /api/models/endpoints/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
-        "模型端点-写入"
+        "模型端点-写入",
+        "模型端点-本地探测服务"
       ]
     },
     {
@@ -990,9 +1073,11 @@
       "key": "DELETE /api/models/slots/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
-        "模型槽位-删除 worker_llm"
+        "模型槽位-删除 worker_llm",
+        "模型槽位-清理本地端点槽位"
       ]
     },
     {
@@ -1001,10 +1086,13 @@
       "shape": "/api/models/slots/{}",
       "handler": "handle_put_slot",
       "key": "PUT /api/models/slots/{}",
-      "coverage": "not_probed",
-      "reason_code": "network",
-      "reason": "Catalog slots validate the provider key over HTTP; endpoint slots list the endpoint's models over HTTP. Both need a reachable provider.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "模型槽位-切换到本地端点"
+      ]
     },
     {
       "method": "POST",
@@ -1014,6 +1102,7 @@
       "key": "POST /api/prompts",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "提示词-创建"
@@ -1027,6 +1116,7 @@
       "key": "DELETE /api/prompts/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "提示词-删除"
@@ -1040,6 +1130,7 @@
       "key": "PATCH /api/prompts/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "提示词-删除后更新为 404",
@@ -1054,6 +1145,7 @@
       "key": "POST /api/queen-mail/letters",
       "coverage": "not_probed",
       "reason_code": "setup",
+      "block_class": "not-safe",
       "reason": "Requires an authorized Claude-Code queen conversation reference (`from` + mail token) and delivers inter-queen mail; a fresh home has no such conversation.",
       "probes": []
     },
@@ -1065,6 +1157,7 @@
       "key": "POST /api/queen/create",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "自定义女王-创建"
@@ -1078,6 +1171,7 @@
       "key": "POST /api/queen/initialize-preferences",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王-初始化偏好"
@@ -1091,6 +1185,7 @@
       "key": "DELETE /api/queen/{}/avatar",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王-头像删除"
@@ -1104,6 +1199,7 @@
       "key": "POST /api/queen/{}/avatar",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王-头像上传"
@@ -1117,6 +1213,7 @@
       "key": "PUT /api/queen/{}/llm",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王-模型写入",
@@ -1131,6 +1228,7 @@
       "key": "PUT /api/queen/{}/persona",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王-人格写入"
@@ -1144,6 +1242,7 @@
       "key": "PATCH /api/queen/{}/profile",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王-档案更新"
@@ -1157,6 +1256,7 @@
       "key": "POST /api/queen/{}/remove",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "自定义女王-移除"
@@ -1170,6 +1270,7 @@
       "key": "POST /api/queen/{}/restore",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "自定义女王-恢复"
@@ -1181,10 +1282,13 @@
       "shape": "/api/queen/{}/session",
       "handler": "handle_queen_session",
       "key": "POST /api/queen/{}/session",
-      "coverage": "not_probed",
-      "reason_code": "runtime",
-      "reason": "Gets or creates a persistent queen session, booting the queen runtime and its MCP servers; session creation is already covered by POST /api/sessions.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "女王会话-获取"
+      ]
     },
     {
       "method": "POST",
@@ -1192,10 +1296,13 @@
       "shape": "/api/queen/{}/session/new",
       "handler": "handle_new_queen_session",
       "key": "POST /api/queen/{}/session/new",
-      "coverage": "not_probed",
-      "reason_code": "runtime",
-      "reason": "Creates and boots a new queen session (queen runtime + MCP tools); a fresh home would spend a model turn.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "女王会话-新建"
+      ]
     },
     {
       "method": "POST",
@@ -1203,10 +1310,13 @@
       "shape": "/api/queen/{}/session/select",
       "handler": "handle_select_queen_session",
       "key": "POST /api/queen/{}/session/select",
-      "coverage": "not_probed",
-      "reason_code": "runtime",
-      "reason": "Selects a persisted queen session and boots it; depends on queen-session state the matrix does not create.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "女王会话-选择当前会话"
+      ]
     },
     {
       "method": "POST",
@@ -1216,6 +1326,7 @@
       "key": "POST /api/queen/{}/skills",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王技能-创建"
@@ -1229,6 +1340,7 @@
       "key": "POST /api/queen/{}/skills/reload",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王技能-重载"
@@ -1242,6 +1354,7 @@
       "key": "DELETE /api/queen/{}/skills/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王技能-删除"
@@ -1255,6 +1368,7 @@
       "key": "PATCH /api/queen/{}/skills/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王技能-更新开关"
@@ -1268,6 +1382,7 @@
       "key": "PUT /api/queen/{}/skills/{}/body",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王技能-正文更新"
@@ -1281,6 +1396,7 @@
       "key": "POST /api/queen/{}/skills/{}/rename",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王技能-重命名"
@@ -1292,10 +1408,13 @@
       "shape": "/api/queen/{}/soul",
       "handler": "handle_put_soul",
       "key": "PUT /api/queen/{}/soul",
-      "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "A fresh queen has no soul configuration (`enabled:false`); there is no API route that creates one, and writing sections without the config is not a valid write path.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "女王灵魂-手写保存"
+      ]
     },
     {
       "method": "POST",
@@ -1303,10 +1422,13 @@
       "shape": "/api/queen/{}/soul/proposals/{}/decide",
       "handler": "handle_decide",
       "key": "POST /api/queen/{}/soul/proposals/{}/decide",
-      "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "Requires a pending soul proposal produced by reflection; a fresh queen has neither a soul config nor a proposal.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "女王灵魂-接受建议"
+      ]
     },
     {
       "method": "POST",
@@ -1315,8 +1437,9 @@
       "handler": "handle_probe",
       "key": "POST /api/queen/{}/soul/proposals/{}/probe",
       "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "Requires a pending soul proposal plus probe questions; neither exists on a fresh queen.",
+      "reason_code": "llm",
+      "block_class": "external-blocked",
+      "reason": "Requires a pending soul proposal and probe questions; answering them spends model turns.",
       "probes": []
     },
     {
@@ -1327,6 +1450,7 @@
       "key": "POST /api/queen/{}/soul/reflect",
       "coverage": "not_probed",
       "reason_code": "llm",
+      "block_class": "external-blocked",
       "reason": "Runs soul reflection with the queen's model in a background task; spends an LLM turn and writes a proposal.",
       "probes": []
     },
@@ -1336,10 +1460,13 @@
       "shape": "/api/queen/{}/soul/rollback",
       "handler": "handle_rollback",
       "key": "POST /api/queen/{}/soul/rollback",
-      "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "Requires a soul config with a recorded version; a fresh queen reports `no soul`.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "女王灵魂-回滚到版本 1"
+      ]
     },
     {
       "method": "DELETE",
@@ -1349,6 +1476,7 @@
       "key": "DELETE /api/queen/{}/tools",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王-工具白名单重置"
@@ -1362,6 +1490,7 @@
       "key": "PATCH /api/queen/{}/tools",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "女王-工具白名单写入"
@@ -1375,6 +1504,7 @@
       "key": "POST /api/sentinel/slack/validate",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Calls Slack's API to validate a bot/app token.",
       "probes": []
     },
@@ -1386,6 +1516,7 @@
       "key": "POST /api/sentinel/telegram/detect-chat",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Calls the Telegram API to discover chat ids.",
       "probes": []
     },
@@ -1397,6 +1528,7 @@
       "key": "POST /api/sentinel/telegram/validate",
       "coverage": "not_probed",
       "reason_code": "network",
+      "block_class": "external-blocked",
       "reason": "Calls the Telegram API to validate a bot token.",
       "probes": []
     },
@@ -1408,6 +1540,7 @@
       "key": "POST /api/sessions",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-创建"
@@ -1421,6 +1554,7 @@
       "key": "DELETE /api/sessions/history/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-从历史删除",
@@ -1435,10 +1569,12 @@
       "key": "DELETE /api/sessions/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-删除",
-        "会话-重复删除为 404"
+        "会话-重复删除为 404",
+        "女王会话-清理新建会话"
       ]
     },
     {
@@ -1447,10 +1583,13 @@
       "shape": "/api/sessions/{}/cancel-queen",
       "handler": "handle_cancel_queen",
       "key": "POST /api/sessions/{}/cancel-queen",
-      "coverage": "not_probed",
-      "reason_code": "runtime",
-      "reason": "Cancels the queen's in-flight turn and cascades to live workers; its `workers` object mirrors runtime worker state (empty vs detailed) and is not stable contract data.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "会话-取消女王回合"
+      ]
     },
     {
       "method": "POST",
@@ -1460,6 +1599,7 @@
       "key": "POST /api/sessions/{}/chat",
       "coverage": "not_probed",
       "reason_code": "llm",
+      "block_class": "external-blocked",
       "reason": "Sends a chat turn to the queen and waits for model output; the read harness already covers the streaming surface without spending a turn here.",
       "probes": []
     },
@@ -1469,10 +1609,13 @@
       "shape": "/api/sessions/{}/colony",
       "handler": "handle_unload_colony",
       "key": "DELETE /api/sessions/{}/colony",
-      "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "Requires a colony loaded into the session; a fresh queen DM session returns `No colony loaded` and there is no destructive unload to compare without that fixture.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "会话-卸载 Colony"
+      ]
     },
     {
       "method": "POST",
@@ -1480,10 +1623,13 @@
       "shape": "/api/sessions/{}/colony",
       "handler": "handle_load_colony",
       "key": "POST /api/sessions/{}/colony",
-      "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "Loads a colony into the session and boots its worker runtime; needs a colony fixture and is a runtime lifecycle action.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "会话-加载 Colony"
+      ]
     },
     {
       "method": "POST",
@@ -1491,10 +1637,13 @@
       "shape": "/api/sessions/{}/colony/resolve_missed",
       "handler": "handle_resolve_missed_triggers",
       "key": "POST /api/sessions/{}/colony/resolve_missed",
-      "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "Requires a loaded colony with missed triggers; a fresh session returns 409 `Colony not loaded`.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "会话-解决错过触发器"
+      ]
     },
     {
       "method": "POST",
@@ -1504,6 +1653,7 @@
       "key": "POST /api/sessions/{}/compact-and-fork",
       "coverage": "not_probed",
       "reason_code": "llm",
+      "block_class": "external-blocked",
       "reason": "Compacts the conversation with the model before forking; spends an LLM turn.",
       "probes": []
     },
@@ -1515,6 +1665,7 @@
       "key": "POST /api/sessions/{}/credential-form",
       "coverage": "not_probed",
       "reason_code": "setup",
+      "block_class": "not-safe",
       "reason": "Submits a secure credential form for a parked queen turn; needs a correlation id from a live `credentials(collect)` request.",
       "probes": []
     },
@@ -1526,6 +1677,7 @@
       "key": "POST /api/sessions/{}/dismiss-colony-pivot",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-关闭 colony 弹窗"
@@ -1539,6 +1691,7 @@
       "key": "POST /api/sessions/{}/fork",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-分叉"
@@ -1552,6 +1705,7 @@
       "key": "POST /api/sessions/{}/mark-colony-spawned",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-标记 colony 已生成"
@@ -1565,6 +1719,7 @@
       "key": "POST /api/sessions/{}/presence",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-presence"
@@ -1578,6 +1733,7 @@
       "key": "POST /api/sessions/{}/queen-context",
       "coverage": "not_probed",
       "reason_code": "llm",
+      "block_class": "external-blocked",
       "reason": "Queues an external event for the queen's next iteration; delivering it to a live queen can trigger a model turn, and a dead queen is revived first.",
       "probes": []
     },
@@ -1589,6 +1745,7 @@
       "key": "POST /api/sessions/{}/record-message",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-记录消息"
@@ -1602,6 +1759,7 @@
       "key": "POST /api/sessions/{}/report-bundle",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-报告包"
@@ -1615,6 +1773,7 @@
       "key": "POST /api/sessions/{}/reveal",
       "coverage": "not_probed",
       "reason_code": "host_side_effect",
+      "block_class": "not-safe",
       "reason": "Opens the session folder in the platform file manager; a host desktop action outside HIVE_HOME.",
       "probes": []
     },
@@ -1624,10 +1783,13 @@
       "shape": "/api/sessions/{}/skill-installs/{}",
       "handler": "handle_decide_skill_install",
       "key": "POST /api/sessions/{}/skill-installs/{}",
-      "coverage": "not_probed",
-      "reason_code": "setup",
-      "reason": "Decides a pending skill-install request by id; a fresh home has no pending request.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "会话-批准技能安装"
+      ]
     },
     {
       "method": "POST",
@@ -1637,6 +1799,7 @@
       "key": "POST /api/sessions/{}/tasks/clear-completed",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-清空已完成任务"
@@ -1650,6 +1813,7 @@
       "key": "POST /api/sessions/{}/tasks/unarchive",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-恢复归档任务"
@@ -1663,6 +1827,7 @@
       "key": "PATCH /api/sessions/{}/title",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-标题更新"
@@ -1676,6 +1841,7 @@
       "key": "POST /api/sessions/{}/triggers",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "触发器-创建"
@@ -1689,6 +1855,7 @@
       "key": "PATCH /api/sessions/{}/triggers/{}",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "触发器-更新"
@@ -1702,6 +1869,7 @@
       "key": "POST /api/sessions/{}/triggers/{}/activate",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "触发器-启用",
@@ -1716,6 +1884,7 @@
       "key": "POST /api/sessions/{}/triggers/{}/deactivate",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "触发器-停用",
@@ -1730,6 +1899,7 @@
       "key": "POST /api/sessions/{}/triggers/{}/run",
       "coverage": "not_probed",
       "reason_code": "llm",
+      "block_class": "external-blocked",
       "reason": "Fires a trigger immediately, which starts a queen turn and spends model tokens.",
       "probes": []
     },
@@ -1741,6 +1911,7 @@
       "key": "POST /api/sessions/{}/upload-attachment",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "会话-上传附件"
@@ -1752,10 +1923,13 @@
       "shape": "/api/sessions/{}/workers/stop-all",
       "handler": "handle_stop_all_live_workers",
       "key": "POST /api/sessions/{}/workers/stop-all",
-      "coverage": "not_probed",
-      "reason_code": "runtime",
-      "reason": "Stops every live worker in the session; there are no live workers in a fresh home, and the response mirrors runtime state.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "会话-停止全部 Worker"
+      ]
     },
     {
       "method": "POST",
@@ -1763,10 +1937,13 @@
       "shape": "/api/sessions/{}/workers/{}/stop",
       "handler": "handle_stop_live_worker",
       "key": "POST /api/sessions/{}/workers/{}/stop",
-      "coverage": "not_probed",
-      "reason_code": "runtime",
-      "reason": "Stops one live worker by id; the id only exists after a worker was spawned by a queen turn.",
-      "probes": []
+      "coverage": "probed",
+      "reason_code": "probed",
+      "block_class": "probed",
+      "reason": "Measured against both servers by this matrix; see probes.",
+      "probes": [
+        "会话-停止未知 Worker"
+      ]
     },
     {
       "method": "POST",
@@ -1776,6 +1953,7 @@
       "key": "POST /api/skills/upload",
       "coverage": "probed",
       "reason_code": "probed",
+      "block_class": "probed",
       "reason": "Measured against both servers by this matrix; see probes.",
       "probes": [
         "技能上传-用户作用域"

@@ -1,12 +1,12 @@
 {
   "schema": "hive-api-routes/1",
   "description": "Frozen HTTP route tables. The contract reference is the Python hive checkout (reference=python@<commit>); go_hive is the target being aligned (target=go_hive@<commit>). Static extraction; path parameters are compared by shape, original spelling preserved.",
-  "reference_id": "python@d61b4b9a319390a5273cf6657ce56a76753d2f10",
-  "target_id": "go_hive@d61b4b9a319390a5273cf6657ce56a76753d2f10",
+  "reference_id": "python@4f94a28dfeee7773fd9afd3b170909648d405f7d",
+  "target_id": "go_hive@4f94a28dfeee7773fd9afd3b170909648d405f7d",
   "reference": {
     "implementation": "python",
     "version": "1.0.15",
-    "commit": "d61b4b9a319390a5273cf6657ce56a76753d2f10",
+    "commit": "4f94a28dfeee7773fd9afd3b170909648d405f7d",
     "last_core_commit": "3e23c11b9b1202efe0679893f8853cc5a1446680",
     "last_tools_commit": "72eb6d7bb9f833ac221ed17ad6c334f5944d89bb",
     "source_root": "core/framework/server"
@@ -14,13 +14,13 @@
   "target": {
     "implementation": "go_hive",
     "version": "1.0.27-go.1",
-    "commit": "d61b4b9a319390a5273cf6657ce56a76753d2f10",
+    "commit": "4f94a28dfeee7773fd9afd3b170909648d405f7d",
     "source_root": "go_hive/go-hive/internal/server"
   },
-  "generated_at": "2026-12-04T09:54:12+08:00",
+  "generated_at": "2026-12-04T22:20:58+08:00",
   "python": {
     "version": "1.0.15",
-    "commit": "d61b4b9a319390a5273cf6657ce56a76753d2f10",
+    "commit": "4f94a28dfeee7773fd9afd3b170909648d405f7d",
     "source_root": "core/framework/server",
     "route_count": 222,
     "routes": [
@@ -1807,7 +1807,7 @@
   },
   "go": {
     "version": "1.0.27-go.1",
-    "commit": "d61b4b9a319390a5273cf6657ce56a76753d2f10",
+    "commit": "4f94a28dfeee7773fd9afd3b170909648d405f7d",
     "source_root": "go_hive/go-hive/internal/server",
     "route_count": 226,
     "routes": [
@@ -3236,7 +3236,7 @@
         "path": "/api/sessions/{session_id}/chat",
         "path_shape": "/api/sessions/{}/chat",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/chat_routes.go:67",
+        "source": "go_hive/go-hive/internal/server/chat_routes.go:81",
         "kind": "api"
       },
       {
@@ -3308,7 +3308,7 @@
         "path": "/api/sessions/{session_id}/events",
         "path_shape": "/api/sessions/{}/events",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/chat_routes.go:70",
+        "source": "go_hive/go-hive/internal/server/chat_routes.go:84",
         "kind": "api"
       },
       {
@@ -3316,7 +3316,7 @@
         "path": "/api/sessions/{session_id}/events/history",
         "path_shape": "/api/sessions/{}/events/history",
         "handler": "func(w http.ResponseWriter",
-        "source": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go:71",
+        "source": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go:72",
         "kind": "api"
       },
       {

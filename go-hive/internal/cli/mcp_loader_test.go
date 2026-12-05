@@ -2,8 +2,11 @@ package cli
 
 // MCP loading is a serve-side capability: these tests drive the real loader (a
 // fake MCP server over the HTTP transport) and the real session catalogue, so
-// what they prove is the production path — config read, tools/list fetch,
-// namespaced registration, and a tool call that reaches the server.
+// what they prove is the production path — registry read, tools/list fetch,
+// bare-name registration, and a tool call that reaches the server.
+//
+// configuration.json has no MCP block: the registry is the only server source,
+// matching the Python reference.
 
 import (
 	"context"
@@ -120,6 +123,38 @@ func writeConfiguration(t *testing.T, home hivehome.Home, content string) {
 	}
 }
 
+// writeInstalledServers persists the registry state `hive mcp` and the
+// dashboard write. The loader must take every server from here.
+func writeInstalledServers(t *testing.T, home hivehome.Home, servers map[string]any) {
+	t.Helper()
+	dir := home.MCPRegistryDir()
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		t.Fatalf("mkdir registry: %v", err)
+	}
+	payload, err := json.Marshal(map[string]any{"servers": servers})
+	if err != nil {
+		t.Fatalf("marshal installed.json: %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "installed.json"), payload, 0o600); err != nil {
+		t.Fatalf("write installed.json: %v", err)
+	}
+}
+
+// httpServerEntry is the registry entry shape `hive mcp add local --transport
+// http --url ...` stores: the connect details live in the manifest.
+func httpServerEntry(url string, enabled bool) map[string]any {
+	return map[string]any{
+		"source":    "local",
+		"transport": "http",
+		"mode":      "tools",
+		"enabled":   enabled,
+		"manifest": map[string]any{
+			"transport": map[string]any{"supported": []any{"http"}, "default": "http"},
+			"http":      map[string]any{"url": url},
+		},
+	}
+}
+
 func hasToolDef(defs []llm.ToolDef, name string) bool {
 	for _, def := range defs {
 		if def.Name == name {
@@ -149,7 +184,7 @@ func attachFakeRuntime(t *testing.T, home hivehome.Home) *mcpRuntime {
 func TestMCPRuntimeLoadsToolsIntoSessionCatalogue(t *testing.T) {
 	server := newFakeMCPServer(t, "echo", "add", "x-y", "x_y")
 	home := hivehome.Home{Root: t.TempDir()}
-	writeConfiguration(t, home, `{"mcp":{"servers":{"demo":{"transport":"http","url":"`+server.server.URL+`"}}}}`)
+	writeInstalledServers(t, home, map[string]any{"demo": httpServerEntry(server.server.URL, true)})
 
 	runtime := attachFakeRuntime(t, home)
 	statuses := runtime.Status()
@@ -157,7 +192,7 @@ func TestMCPRuntimeLoadsToolsIntoSessionCatalogue(t *testing.T) {
 		t.Fatalf("statuses = %+v", statuses)
 	}
 	if statuses[0].Namespace != "" {
-		t.Fatalf("status namespace = %q, want empty (bare default)", statuses[0].Namespace)
+		t.Fatalf("status namespace = %q, want empty (bare registration)", statuses[0].Namespace)
 	}
 
 	root := filepath.Join(home.Root, "session")
@@ -172,7 +207,7 @@ func TestMCPRuntimeLoadsToolsIntoSessionCatalogue(t *testing.T) {
 		}
 	}
 	if hasToolDef(defs, "mcp__demo__echo") {
-		t.Fatal("default mode prefixed a bare server tool in the catalogue")
+		t.Fatal("registry-loaded server tool was prefixed in the catalogue")
 	}
 
 	for _, name := range []string{"echo", "x-y", "x_y"} {
@@ -192,47 +227,65 @@ func TestMCPRuntimeLoadsToolsIntoSessionCatalogue(t *testing.T) {
 	}
 }
 
-// TestMCPRuntimePrefixModeWhenConfigured pins requirement 2 of the D3 decision:
-// a non-empty mcp.namespace keeps the historical prefixed, folded surface, so
-// an operator who relied on the old names does not regress.
+// TestMCPConfigurationBlockIsIgnored pins the upstream-shaped behavior: Python
+// never reads an `mcp` block from configuration.json, so neither does Go. The
+// block cannot disable the registry, cannot rename tools with a namespace,
+// cannot pin a timeout, and cannot inject or shadow servers.
 //
-// Parity-exempt: the namespace prefix is a Go-side integration switch; the
-// Python reference always registers bare names.
-func TestMCPRuntimePrefixModeWhenConfigured(t *testing.T) {
-	server := newFakeMCPServer(t, "echo")
-	home := hivehome.Home{Root: t.TempDir()}
-	writeConfiguration(t, home, `{"mcp":{"namespace":"mcp","servers":{"demo":{"transport":"http","url":"`+server.server.URL+`"}}}}`)
+// Parity: core/framework/loader/mcp_registry.py + tool_registry.py — servers
+// come from the registry / mcp_registry.json / mcp_servers.json only.
+func TestMCPConfigurationBlockIsIgnored(t *testing.T) {
+	live := newFakeMCPServer(t, "echo")
+	dead := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
+	deadURL := dead.URL
+	dead.Close()
 
+	home := hivehome.Home{Root: t.TempDir()}
+	writeInstalledServers(t, home, map[string]any{"demo": httpServerEntry(live.server.URL, true)})
+	// Every Go-only switch is present and contradicts the registry.
+	writeConfiguration(t, home, `{"mcp":{
+		"enabled": false,
+		"namespace": "mcp",
+		"timeout_seconds": 1,
+		"servers": {
+			"demo": {"transport": "http", "url": "`+deadURL+`"},
+			"fileonly": {"transport": "http", "url": "`+deadURL+`"}
+		}
+	}}`)
+
+	t.Setenv("HIVE_MCP_CALL_RESULT_TIMEOUT", "   ")
 	runtime := attachFakeRuntime(t, home)
 	statuses := runtime.Status()
-	if len(statuses) != 1 || statuses[0].Namespace != "mcp" {
-		t.Fatalf("statuses = %+v", statuses)
+	if len(statuses) != 1 || statuses[0].Name != "demo" || !statuses[0].Connected {
+		t.Fatalf("configuration.json mcp block changed the load set: %+v", statuses)
+	}
+	if statuses[0].Namespace != "" {
+		t.Fatalf("configuration.json namespace leaked into the status: %+v", statuses[0])
+	}
+	if got := tools.MCPCallResultTimeout(); got != 240*time.Second {
+		t.Fatalf("configuration.json timeout applied: %s, want the 240s default", got)
 	}
 
 	root := filepath.Join(home.Root, "session")
 	if err := os.MkdirAll(root, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	catalogue := newSessionToolCatalogue(root, builtin.New(root), home)
-	if !hasToolDef(catalogue.Defs(), "mcp__demo__echo") {
-		t.Fatalf("prefixed MCP tool missing in prefix mode: %+v", catalogue.Defs())
+	defs := newSessionToolCatalogue(root, builtin.New(root), home).Defs()
+	if !hasToolDef(defs, "echo") {
+		t.Fatalf("registry tool missing after a contradictory mcp block: %+v", defs)
 	}
-	if hasToolDef(catalogue.Defs(), "echo") {
-		t.Fatal("bare name leaked into the catalogue in prefix mode")
-	}
-	content, isError, err := catalogue.Execute(context.Background(), "mcp__demo__echo", map[string]any{"text": "hi"})
-	if err != nil || isError || content != "pong:echo" {
-		t.Fatalf("execute = %q, isError=%v, err=%v", content, isError, err)
+	if hasToolDef(defs, "mcp__demo__echo") || hasToolDef(defs, "fileonly") {
+		t.Fatalf("configuration.json block influenced registration: %+v", defs)
 	}
 }
 
 // Parity-exempt: the colony worker tool pool is the same catalogue the queen
 // uses (framework/host/colony_runtime.py resolves it at spawn); this pins that
-// an MCP tool is selectable there too.
+// a registry MCP tool is selectable there too.
 func TestMCPRuntimeReachesColonyWorkerPool(t *testing.T) {
 	server := newFakeMCPServer(t, "echo")
 	home := hivehome.Home{Root: t.TempDir()}
-	writeConfiguration(t, home, `{"mcp":{"servers":{"demo":{"transport":"http","url":"`+server.server.URL+`"}}}}`)
+	writeInstalledServers(t, home, map[string]any{"demo": httpServerEntry(server.server.URL, true)})
 	attachFakeRuntime(t, home)
 
 	colonyPath := filepath.Join(home.Root, "colonies", "c1")
@@ -267,9 +320,10 @@ func TestMCPRuntimeDegradesWhenServerUnreachable(t *testing.T) {
 	dead.Close()
 
 	home := hivehome.Home{Root: t.TempDir()}
-	writeConfiguration(t, home, `{"mcp":{"servers":{`+
-		`"demo":{"transport":"http","url":"`+good.server.URL+`"},`+
-		`"broken":{"transport":"http","url":"`+deadURL+`"}}}}`)
+	writeInstalledServers(t, home, map[string]any{
+		"demo":   httpServerEntry(good.server.URL, true),
+		"broken": httpServerEntry(deadURL, true),
+	})
 
 	runtime := attachFakeRuntime(t, home)
 	statuses := runtime.Status()
@@ -308,112 +362,30 @@ func TestMCPRuntimeDegradesWhenServerUnreachable(t *testing.T) {
 	}
 }
 
-// Parity-exempt: writing the MCP "servers" block shape is covered by the client
-// tests; this covers the two shapes the Go config reader accepts.
-func TestReadMCPFileSettings(t *testing.T) {
+// Parity-exempt: the registry is the Go port's config path for servers added
+// from the dashboard or `hive mcp`; upstream keeps them in the same registry
+// state. configuration.json overrides are not read.
+func TestRegistryMCPSpecsReadsRegistryOnly(t *testing.T) {
 	home := hivehome.Home{Root: t.TempDir()}
-	writeConfiguration(t, home, `{"mcp":{
-		"enabled": true,
-		"namespace": "remote",
-		"timeout_seconds": 42,
-		"servers": {"demo": {"transport": "http", "url": "http://127.0.0.1:1"}}
-	}}`)
+	writeInstalledServers(t, home, map[string]any{
+		"stdio_srv": map[string]any{
+			"source": "local", "transport": "stdio", "mode": "tools", "enabled": true,
+			"manifest": map[string]any{
+				"transport": map[string]any{"supported": []any{"stdio"}, "default": "stdio"},
+				"stdio":     map[string]any{"command": "uvx", "args": []any{"srv"}, "env": map[string]any{"TOKEN": "x"}},
+			},
+		},
+		"off_srv": map[string]any{
+			"source": "local", "transport": "stdio", "mode": "tools", "enabled": false,
+			"manifest": map[string]any{"stdio": map[string]any{"command": "never"}},
+		},
+		"cli_srv": map[string]any{
+			"source": "local", "transport": "stdio", "mode": "cli", "enabled": true,
+			"manifest": map[string]any{"stdio": map[string]any{"command": "cli"}},
+		},
+	})
 
-	settings := readMCPFileSettings(home.ConfigurationFile())
-	if !settings.Enabled || settings.Namespace != "remote" {
-		t.Fatalf("settings = %+v", settings)
-	}
-	if settings.Timeout == nil || *settings.Timeout != 42*time.Second {
-		t.Fatalf("timeout = %v", settings.Timeout)
-	}
-	if len(settings.Servers) != 1 || settings.Servers[0].Name != "demo" || settings.Servers[0].URL != "http://127.0.0.1:1" {
-		t.Fatalf("servers = %+v", settings.Servers)
-	}
-
-	home2 := hivehome.Home{Root: t.TempDir()}
-	writeConfiguration(t, home2, `{"mcp":{"servers":[{"name":"listy","transport":"stdio","command":"uvx"}]}}`)
-	listSettings := readMCPFileSettings(home2.ConfigurationFile())
-	if len(listSettings.Servers) != 1 || listSettings.Servers[0].Name != "listy" {
-		t.Fatalf("list-form servers = %+v", listSettings.Servers)
-	}
-	if listSettings.Namespace != "" {
-		t.Fatalf("default namespace = %q, want empty (bare registration)", listSettings.Namespace)
-	}
-
-	// A configuration without an "mcp" block leaves the default enabled state
-	// and no file-level servers.
-	home3 := hivehome.Home{Root: t.TempDir()}
-	writeConfiguration(t, home3, `{"llm":{"model":"x"}}`)
-	bare := readMCPFileSettings(home3.ConfigurationFile())
-	if !bare.Enabled || bare.Namespace != "" || len(bare.Servers) != 0 {
-		t.Fatalf("bare settings = %+v", bare)
-	}
-
-	// "enabled": false is the operator kill switch: the block still parses,
-	// but the runtime must not load registry or file servers.
-	home4 := hivehome.Home{Root: t.TempDir()}
-	writeConfiguration(t, home4, `{"mcp":{"enabled":false}}`)
-	disabled := readMCPFileSettings(home4.ConfigurationFile())
-	if disabled.Enabled {
-		t.Fatalf("enabled:false parsed as enabled: %+v", disabled)
-	}
-	if disabled.Namespace != "" || disabled.Timeout != nil || len(disabled.Servers) != 0 {
-		t.Fatalf("enabled:false leaked other settings: %+v", disabled)
-	}
-}
-
-// TestMCPNamespaceDefaultsToBare pins the D3 final decision: the config default
-// is the empty namespace, so model-visible MCP names are the server's raw names
-// exactly like the Python reference. A non-empty value is the opt-in prefix
-// switch.
-//
-// Parity: core/framework/loader/tool_registry.py::register_mcp_server — Python
-// keys MCP tools by the bare mcp_tool.name (line 1053), with no configuration
-// knob for a namespace.
-func TestMCPNamespaceDefaultsToBare(t *testing.T) {
-	// Missing file and missing block both resolve to bare.
-	for name, content := range map[string]string{
-		"missing-block": `{"llm":{"model":"x"}}`,
-		"empty-block":   `{"mcp":{}}`,
-		"blank-key":     `{"mcp":{"namespace":"   "}}`,
-	} {
-		home := hivehome.Home{Root: t.TempDir()}
-		writeConfiguration(t, home, content)
-		if got := readMCPFileSettings(home.ConfigurationFile()).Namespace; got != "" {
-			t.Fatalf("%s: namespace = %q, want empty", name, got)
-		}
-	}
-
-	// An explicit non-empty value still selects the prefixed mode.
-	home := hivehome.Home{Root: t.TempDir()}
-	writeConfiguration(t, home, `{"mcp":{"namespace":"mcp"}}`)
-	if got := readMCPFileSettings(home.ConfigurationFile()).Namespace; got != "mcp" {
-		t.Fatalf("explicit namespace = %q, want mcp", got)
-	}
-}
-
-// Parity-exempt: the registry-installed source is the Go port's config path for
-// servers added from the dashboard; upstream keeps them in mcp registry state.
-func TestConfiguredMCPServersReadsRegistry(t *testing.T) {
-	home := hivehome.Home{Root: t.TempDir()}
-	registryDir := home.MCPRegistryDir()
-	if err := os.MkdirAll(registryDir, 0o700); err != nil {
-		t.Fatal(err)
-	}
-	installed := `{"servers":{
-		"stdio_srv":{"source":"local","transport":"stdio","mode":"tools","enabled":true,
-			"manifest":{"transport":{"supported":["stdio"],"default":"stdio"},
-				"stdio":{"command":"uvx","args":["srv"],"env":{"TOKEN":"x"}}}},
-		"off_srv":{"source":"local","transport":"stdio","mode":"tools","enabled":false,
-			"manifest":{"stdio":{"command":"never"}}},
-		"cli_srv":{"source":"local","transport":"stdio","mode":"cli","enabled":true,
-			"manifest":{"stdio":{"command":"cli"}}}
-	}}`
-	if err := os.WriteFile(filepath.Join(registryDir, "installed.json"), []byte(installed), 0o600); err != nil {
-		t.Fatal(err)
-	}
-
-	specs := configuredMCPServers(home, mcpFileSettings{Enabled: true})
+	specs := registryMCPSpecs(home)
 	if len(specs) != 1 {
 		t.Fatalf("specs = %+v", specs)
 	}
@@ -422,20 +394,14 @@ func TestConfiguredMCPServersReadsRegistry(t *testing.T) {
 		t.Fatalf("spec = %+v", spec)
 	}
 
-	// configuration.json overrides the same-named registry entry and can drop
-	// a registry server with "enabled": false.
+	// A configuration.json block cannot shadow, add or drop a registry entry.
 	writeConfiguration(t, home, `{"mcp":{"servers":{
-		"stdio_srv":{"transport":"http","url":"http://127.0.0.1:9","enabled":true}
+		"stdio_srv":{"transport":"http","url":"http://127.0.0.1:9","enabled":false},
+		"fileonly":{"transport":"http","url":"http://127.0.0.1:10"}
 	}}}`)
-	settings := readMCPFileSettings(home.ConfigurationFile())
-	merged := configuredMCPServers(home, settings)
-	if len(merged) != 1 || merged[0].Transport != "http" || merged[0].URL != "http://127.0.0.1:9" {
-		t.Fatalf("merged = %+v", merged)
-	}
-
-	writeConfiguration(t, home, `{"mcp":{"servers":{"stdio_srv":{"enabled":false}}}}`)
-	if merged := configuredMCPServers(home, readMCPFileSettings(home.ConfigurationFile())); len(merged) != 0 {
-		t.Fatalf("disabled registry server still loaded: %+v", merged)
+	after := registryMCPSpecs(home)
+	if len(after) != 1 || after[0].Name != "stdio_srv" || after[0].Transport != "stdio" || after[0].Command != "uvx" {
+		t.Fatalf("configuration.json changed registry specs: %+v", after)
 	}
 }
 
@@ -445,7 +411,7 @@ func TestMCPRuntimeReloadReachesNewCatalogues(t *testing.T) {
 	first := newFakeMCPServer(t, "echo")
 	second := newFakeMCPServer(t, "ping")
 	home := hivehome.Home{Root: t.TempDir()}
-	writeConfiguration(t, home, `{"mcp":{"servers":{"demo":{"transport":"http","url":"`+first.server.URL+`"}}}}`)
+	writeInstalledServers(t, home, map[string]any{"demo": httpServerEntry(first.server.URL, true)})
 
 	runtime := attachFakeRuntime(t, home)
 	root := filepath.Join(home.Root, "session")
@@ -457,7 +423,7 @@ func TestMCPRuntimeReloadReachesNewCatalogues(t *testing.T) {
 		t.Fatal("initial catalogue lacks the bare MCP tool")
 	}
 
-	writeConfiguration(t, home, `{"mcp":{"servers":{"other":{"transport":"http","url":"`+second.server.URL+`"}}}}`)
+	writeInstalledServers(t, home, map[string]any{"other": httpServerEntry(second.server.URL, true)})
 	if err := runtime.Reload(); err != nil {
 		t.Fatalf("Reload: %v", err)
 	}
@@ -469,18 +435,17 @@ func TestMCPRuntimeReloadReachesNewCatalogues(t *testing.T) {
 		t.Fatal("removed server still registered in a new catalogue")
 	}
 
-	// mcp.enabled:false is the operator kill switch: a reload drops every
-	// server, and a catalogue built afterwards attaches none of them.
-	writeConfiguration(t, home, `{"mcp":{"enabled":false,"servers":{"other":{"transport":"http","url":"`+second.server.URL+`"}}}}`)
+	// configuration.json mcp.enabled:false is not a kill switch; the registry
+	// remains authoritative and the server stays loaded.
+	writeConfiguration(t, home, `{"mcp":{"enabled":false}}`)
 	if err := runtime.Reload(); err != nil {
-		t.Fatalf("Reload(disabled): %v", err)
+		t.Fatalf("Reload(contradictory config): %v", err)
 	}
-	if statuses := runtime.Status(); len(statuses) != 0 {
-		t.Fatalf("disabled runtime still reports servers: %+v", statuses)
+	if statuses := runtime.Status(); len(statuses) != 1 || statuses[0].Name != "other" {
+		t.Fatalf("configuration.json disabled the registry: %+v", statuses)
 	}
-	disabled := newSessionToolCatalogue(root, builtin.New(root), home)
-	if hasToolDef(disabled.Defs(), "ping") {
-		t.Fatal("mcp.enabled:false still attached a configured server")
+	if !hasToolDef(newSessionToolCatalogue(root, builtin.New(root), home).Defs(), "ping") {
+		t.Fatal("mcp.enabled:false dropped a registry server from a new catalogue")
 	}
 }
 
@@ -503,10 +468,9 @@ func (f *fakeStatusAttacher) Generation() int64 { return 1 }
 // is Go-side (upstream's spawn_tools already list them).
 //
 // Status.ToolNames carries the names the SERVER advertises (the real loader
-// fills it from tools/list), while session/worker defs carry registry keys — so
-// this fixture uses remote names exactly like production, and the comparison
-// must map them through the server's own namespace: bare by default, prefixed
-// when the status declares one.
+// fills it from tools/list), while session/worker defs carry registry keys. The
+// production loader registers bare names; the fixture also exercises the
+// optional tools-layer namespace mapping so that capability is not lost.
 func TestWithMCPWorkerToolsPromotesLoadedTools(t *testing.T) {
 	tools.SetProcessMCP(&fakeStatusAttacher{statuses: []tools.MCPServerStatus{
 		{Name: "demo", Connected: true, Namespace: "mcp", ToolNames: []string{"echo"}},

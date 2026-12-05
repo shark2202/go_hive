@@ -60,20 +60,19 @@
 
 **落地**：
 
-- `mcp.namespace` 默认值为空。
 - 默认模式注册键 = MCP server 侧原始工具名，不折叠、不消毒；`x-y` 与 `x_y` 可并存，与 Python 的 `register_mcp_server` 默认语义一致。
 - 跨 server 同名工具沿用 preserve / first-wins；默认模式下 `mcpAliases` 恒等。
-- 显式设置非空 `mcp.namespace` 时，保留旧的 `mcp__<ns>__<server>__<tool>`、`[^A-Za-z0-9_] → _`、裸名回退别名。这是 Go-only 可选模式，不是默认，也不是契约主路径。
-- 回滚：`configuration.json` 写 `"mcp": {"namespace": "mcp"}` 回到前缀/折叠/别名回退模式；或 revert 对应提交。无数据迁移。
+- ~~`mcp.namespace` 默认值为空；显式设置非空时保留前缀模式。~~ **2026-12-04（config-mcp-parity）起 configuration.json 不再有 `mcp` 块**：`mcp.namespace` / `mcp.enabled` / `mcp.timeout_seconds` / `mcp.servers` 四键删除，运行时只注册裸名。前缀/折叠/别名回退只作为 `tools.LoadRegistryOptions.ToolNamespace` 的内部能力保留，没有配置文件入口。
+- 回滚：revert config-mcp-parity 提交（恢复 `mcp.namespace` 配置面）。无数据迁移。
 
 **证据**：
 
 - `go_hive/docs/mcp-namespace-residuals.md`：默认模式 R1/R2 与 Python 一致；13 条冻结用例。
 - `go_hive/docs/e2e-assets/mcp-bare-default/REPORT.md`：13 用例实测 + 模式矩阵。
-- `go_hive/contracts/config-keys.json`：`mcp.namespace` 默认 `""`。
+- `go_hive/contracts/config-keys.json`：不再包含任何 `mcp.*` 键。
 - `contracts/tool-definitions.json` 与 `tool_surface_flat.json` 无 MCP 名漂移。
 
-**残余**：无待决策项。前缀模式是明确的 Go-only 扩展，按登记口径保留。
+**残余**：无待决策项。前缀模式能力保留在 tools 层，但不再有配置开关。
 
 ---
 

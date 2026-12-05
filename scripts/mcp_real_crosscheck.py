@@ -429,9 +429,9 @@ def sanitize_go_name(name: str) -> str:
 def side_surface(side: dict, raw_names: list[str] | None = None) -> dict:
     """Normalize one side's tool list to *remote* tool names.
 
-    Python registers the server's own name. Go registers
-    ``mcp__<ns>__<server>__<sanitized tool>``, so the inverse mapping needs the
-    server's advertised names: sanitize each and pair it back.
+    Both runtimes register the server's own name. If a dump still carries a
+    namespace prefix (an older Go run), strip it and invert the sanitizer so
+    the comparison remains remote-name based.
     """
     surface = side["surface"]
     prefix = surface.get("namespace_prefix") or ""
@@ -630,7 +630,7 @@ def diff_all(raw: dict, python_side: dict, go_side: dict) -> dict:
                     "dimension": "unknown_tool_message",
                     "python": py_unknown,
                     "go": go_unknown,
-                    "reason": "Go reports the namespaced tool name it looked up and a did-you-mean candidate; Python reports the remote name. The remote names differ by design (Go registers mcp__<server>__<tool>).",
+                    "reason": "Go's unknown-tool error names the key it looked up; Python's names the remote tool. Both report the tool name they registered, so the wording can differ without a registration difference.",
                 }
             )
 

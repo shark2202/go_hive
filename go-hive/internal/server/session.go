@@ -721,6 +721,11 @@ func (m *SessionManager) StopSession(sessionID string) bool {
 		if err := chat.Close(); err != nil {
 			log.Printf("stop session %s: closing chat runtime: %v", sessionID, err)
 		}
+		// Upstream's queen_task.cancel wakes the permanent loop once more and
+		// publishes loop_state_changed(executing) as its shutdown tail. Go has
+		// no permanent loop, so the close path emits the same final frame while
+		// the session bus is still open.
+		chat.emitStopTail()
 		// Guards come down after the runtime is quiescent: clearing the park
 		// sink while the turn goroutine is still running would be a data race,
 		// and Close has already waited for it to exit.

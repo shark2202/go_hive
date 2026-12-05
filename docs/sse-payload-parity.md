@@ -1,6 +1,7 @@
 # SSE payload 对照（Python 参考 vs Go 目标）
 
 > 状态：**已实测**（2026-11-21，双跑探针 + 字段矩阵；api-ws-canonical 车道复跑并冻结帧级 golden）
+> **2026-12-05 更新（public projection）**：公共 session SSE/replay 与 `/events/history` 已使用同一投影谓词隐藏 4 个 Go-only per-turn lifecycle 帧。最新帧级 golden：reference 113 / target 113 帧，core 111/111；live 34/34、replay 17/17、history 42/42、stop 18/18 逐帧一致；Go 关闭路径已补同一 `loop_state_changed(executing)` shutdown 尾帧；keepalive 已按上游 `asyncio.wait_for(queue.get(), timeout=KEEPALIVE_INTERVAL)` 在每次事件后重置空闲计时（`TestGlobalEventsStreamKeepaliveResetsAfterEvent`）。
 > 探针：`go_hive/scripts/sse_payload_parity.py`（opt-in，本地 stub LLM，不触外网）
 > 证据：`go_hive/docs/e2e-assets/sse-payload-parity/`（capture-*.json / diff.json / summary.txt）
 > 帧级 golden：`go_hive/contracts/sse-frames/`（canonicalizer：`go_hive/scripts/sse_frames_canonical.py --check`；
@@ -46,11 +47,11 @@ history 里的 `judge_verdict`（action / feedback / judge_type / iteration）�
 | `client_input_requested` | 4/4 | — | — | — | 键一致（`park_reason`；带问题时为 `questions`）；发射时机已对齐（§3） |
 | `loop_state_changed` | 6/6 | — | — | — | 键一致（activity/park_reason/interrupt_cause/questions） |
 | `reminder_injected` | 0/0（仅 history 1/1） | — | — | — | 键一致（source/detail/meta） |
-| `node_loop_started` | 1/1（开场；per-turn 帧 3 个被变换剔除） | — | — | — | 开场 `max_iterations` 两侧 999999（§4.2 已修）；target per-turn 帧仍 50，随信封剔除 |
+| `node_loop_started` | 1/1（开场） | — | — | — | 开场 `max_iterations` 两侧 999999（§4.2 已修）；per-turn 帧已公共投影 |
 | `node_loop_iteration` | 3/3 | — | — | — | 键一致（iteration+phase） |
-| `node_loop_completed` | 0/3 | — | `iterations`（target 独有帧） | — | 见 §4.1、§4.6 |
-| `execution_started` | 0/3 | — | `input`（target 独有帧） | — | 见 §4.1 |
-| `execution_completed` | 0/3 | — | `output`（target 独有帧） | — | 见 §4.1 |
+| `node_loop_completed` | 0/0 | — | — | — | 公共投影已隐藏 per-turn 帧；内部保留 |
+| `execution_started` | 0/0 | — | — | — | 公共投影已隐藏 per-turn 帧；内部保留 |
+| `execution_completed` | 0/0 | — | — | — | 公共投影已隐藏 per-turn 帧；内部保留 |
 | `client_input_committed` | 3/3 | — | — | — | 键 `seq`，correlation 与 received 对齐 |
 | `context_usage_updated` | 5/5 | — | — | — | 键/类型一致；**post_tool_call/post_tool_results 已补齐**（本车道，见 §3/§4.5） |
 | `session_title_updated` | 1/1 | — | — | — | 键 `session_id`/`title`；发射为异步任务，位置非契约（§4.6） |
@@ -121,11 +122,7 @@ client_input_requested → loop_state_changed(awaiting_user) → execution_compl
 Python 的 queen 是**永久 loop**：整个会话只在开场写一次 node_loop_started/iteration，
 用户回合不发 execution 信封。
 
-证据：target live 47 帧 vs reference 35 帧 = 每回合 +12 帧信封（execution_started/completed ×3、
-node_loop_started/completed ×3）在剔除后两侧逐帧一致（帧级 golden 断言 `live-core-equal`，
-`diff.json`：34/34）。`diff.json` 中 `execution_started`/`execution_completed`/`node_loop_completed`
-的 extra 键（`input`/`output`/`iterations`）只出现在 target-only 帧上。**结论：作为有意差异保留，
-不硬改**；快照（is_executing）与前端 spinner 依赖这组信封，拆掉会破坏 Go 的运行时可观测性。
+证据：target 公共 live 帧此前比 reference 多 12 帧信封；2026-12-05 public projection 后 target live 34 / reference 34，剔除无（0）后逐帧一致（帧级 golden `live-core-equal`，`diff.json`：34/34）。`execution_started`/`execution_completed`/`node_loop_completed` 的内部 bus 帧仍保留，供快照/前端状态和内部消费者使用；公共 SSE/replay/history 不再暴露。**结论：内部保留，公共投影已关闭。**
 
 ### 4.2 `max_iterations` 值：开场帧已对齐（api-value-probes 车道）
 
@@ -201,9 +198,8 @@ TestSessionStartMaxIterationsFollowsQueenLoopBound`。
 - **history**：包含开场 5 条块（identity/reminder/node_loop_started/iteration/context usage），
   两侧开场块逐字段一致（`session_start_events.go` 既有实现；`max_iterations` 开场帧两侧
   999999，见 §4.2）。
-  本复跑 target history 55 条 vs reference 43 条（顺序在 DELETE 之前抓取），差额全部是
-  Go-only 每回合信封（+12）；剔除后两侧 42/42 帧逐帧一致（帧级 golden `history-core-equal`）。
-  停机后的日志另存 `history_after_stop`（reference 44 / target 55），不参与比较。
+  本复跑 target history 与 reference 均 42 帧逐帧一致（帧级 golden `history-core-equal`）；Go-only 每回合信封已由 history 公共投影隐藏，内部 `events.jsonl` 仍保留。
+  停机后的日志另存 `history_after_stop`（reference 44 / target 55），不参与比较；stop tail reference 18 / target 18，Go 关闭路径已补同一 `loop_state_changed(executing)` 尾帧。
 
 ## 6. 复现
 
@@ -231,7 +227,7 @@ Go 侧二进制构建到 `go_hive/go-hive/dist/hive-sse-parity`（git 忽略）�
   `TestSessionAddWritesOpeningEvents` 收紧开场 `max_iterations` 断言）；
 - parity 注解 **5385/5385**；parity 引用 **5770/5770**（test refs 4264 + prod refs 1506，missing 0）；
 - 外观矩阵 `gen_appearance_master_matrix.py --check` 通过；
-- `sse_frames_canonical.py --check`（113 reference / 148 target 帧，9 条例外）、
+- `sse_frames_canonical.py --check`（113 reference / 113 target 帧，9 条例外）、
   `api_response_values.py --check`（107 端点 / 8716 值路径 / 46 已声明 / 0 未声明）PASS；
 - `check_api_proto.py`（42 消息 / 2 枚举 / 1322 字段）errors=0、warnings=180（90 个新增/未映射
   端点 × 2 侧，additive 口径，不失败）；`export_api_routes.py --check` 当前；

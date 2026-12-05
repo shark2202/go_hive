@@ -97,7 +97,6 @@ func TestCredentialStatusOmitsSecretValues(t *testing.T) {
 // Parity-exempt: wiring guard. The catalogue dispatches the tool without
 // arguments and returns a JSON payload rather than a transport error.
 func TestCredentialStatusCatalogueExecutionReturnsJSON(t *testing.T) {
-	t.Setenv("HIVE_HOME", t.TempDir())
 	root := testTempDir(t)
 	catalogue := newSessionToolCatalogue(root, builtin.New(root), hivehome.Home{Root: root})
 

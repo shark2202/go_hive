@@ -22816,7 +22816,7 @@
     },
     "/api/sessions/{session_id}/chat": {
       "post": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/chat_routes.go:67.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/chat_routes.go:81.",
         "operationId": "postApiSessionsBySessionIdChat",
         "parameters": [
           {
@@ -22879,7 +22879,7 @@
           "session_chat",
           "session_chat_missing"
         ],
-        "x-source": "go_hive/go-hive/internal/server/chat_routes.go:67"
+        "x-source": "go_hive/go-hive/internal/server/chat_routes.go:81"
       }
     },
     "/api/sessions/{session_id}/colony": {
@@ -23151,7 +23151,7 @@
     },
     "/api/sessions/{session_id}/events": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/chat_routes.go:70.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/chat_routes.go:84.",
         "operationId": "getApiSessionsBySessionIdEvents",
         "parameters": [
           {
@@ -23193,12 +23193,12 @@
         "x-snapshot-endpoints": [
           "session_events"
         ],
-        "x-source": "go_hive/go-hive/internal/server/chat_routes.go:70"
+        "x-source": "go_hive/go-hive/internal/server/chat_routes.go:84"
       }
     },
     "/api/sessions/{session_id}/events/history": {
       "get": {
-        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go:71.",
+        "description": "Target route from api-routes.json (api); handler func(w http.ResponseWriter at go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go:72.",
         "operationId": "getApiSessionsBySessionIdEventsHistory",
         "parameters": [
           {
@@ -23404,7 +23404,7 @@
         "x-snapshot-endpoints": [
           "session_events_history"
         ],
-        "x-source": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go:71"
+        "x-source": "go_hive/go-hive/internal/server/routeseventshistory/routes_events_history.go:72"
       }
     },
     "/api/sessions/{session_id}/fork": {
@@ -29992,7 +29992,7 @@
     "sources": [
       {
         "path": "go_hive/contracts/api-routes.json",
-        "sha256": "6a6e5e27321b6db65418b21e062e27f8dbbcfb00ec440b74ff730c981545f6ed"
+        "sha256": "aaf57d2dfaa34e946df5c4a054edda40b07328709e32c632179d8fafa5186c8b"
       },
       {
         "path": "go_hive/contracts/api-responses/index.json",

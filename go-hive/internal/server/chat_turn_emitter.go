@@ -4,6 +4,12 @@ package server
 // onto the session bus: execution / loop lifecycle, assistant text, per-call
 // usage, tool calls and the park boundary. It lives beside the chat runtime
 // rather than inside it so each file stays within the size budget.
+//
+// The execution / node-loop frames are internal turn boundaries: upstream's
+// persistent queen loop publishes no per-turn execution envelope and only one
+// node_loop_started (at session start), so the public session SSE/replay
+// projection hides these four per-turn frames. Keep publishing them — the
+// snapshot, the on-disk events.jsonl and internal subscribers depend on them.
 
 import (
 	"crypto/sha256"

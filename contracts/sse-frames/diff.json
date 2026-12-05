@@ -19,7 +19,7 @@
       "required": true
     },
     {
-      "detail": "DELETE is a shutdown tail: the reference permanent loop may publish a final loop_state_changed after the last parked state; Go has already closed its bounded turn. Canonical frames are stored, order is not contractual.",
+      "detail": "DELETE is a shutdown tail: both sides publish a final loop_state_changed after the last parked state. Canonical frames are stored; the tail is informational and order is not contractual.",
       "id": "stop-tail-informational",
       "ok": true,
       "required": false
@@ -49,7 +49,7 @@
       "required": true
     },
     {
-      "detail": "session_title_updated payload/multiplicity match; positions are non-contract (reference=[{'stream': 'live', 'index': 11, 'type': 'session_title_updated'}, {'stream': 'history', 'index': 17, 'type': 'session_title_updated'}] target=[{'stream': 'live', 'index': 16, 'type': 'session_title_updated'}, {'stream': 'history', 'index': 22, 'type': 'session_title_updated'}])",
+      "detail": "session_title_updated payload/multiplicity match; positions are non-contract (reference=[{'stream': 'live', 'index': 11, 'type': 'session_title_updated'}, {'stream': 'history', 'index': 17, 'type': 'session_title_updated'}] target=[{'stream': 'live', 'index': 11, 'type': 'session_title_updated'}, {'stream': 'history', 'index': 17, 'type': 'session_title_updated'}])",
       "id": "async-title-multiset-equal",
       "ok": true,
       "required": true
@@ -114,194 +114,46 @@
       "history": {
         "async_position_frames": [
           {
-            "index": 22,
+            "index": 17,
             "type": "session_title_updated"
           }
         ],
         "client_input_cutoff": 9,
-        "dropped_go_envelope": [
-          {
-            "index": 10,
-            "type": "execution_started"
-          },
-          {
-            "index": 12,
-            "type": "node_loop_started"
-          },
-          {
-            "index": 19,
-            "type": "node_loop_completed"
-          },
-          {
-            "index": 23,
-            "type": "execution_completed"
-          },
-          {
-            "index": 25,
-            "type": "execution_started"
-          },
-          {
-            "index": 27,
-            "type": "node_loop_started"
-          },
-          {
-            "index": 37,
-            "type": "node_loop_completed"
-          },
-          {
-            "index": 40,
-            "type": "execution_completed"
-          },
-          {
-            "index": 42,
-            "type": "execution_started"
-          },
-          {
-            "index": 44,
-            "type": "node_loop_started"
-          },
-          {
-            "index": 51,
-            "type": "node_loop_completed"
-          },
-          {
-            "index": 54,
-            "type": "execution_completed"
-          }
-        ],
+        "dropped_go_envelope": [],
         "frames_after": 42,
-        "frames_before": 55,
+        "frames_before": 43,
         "side": "target",
         "stream": "history"
       },
       "live": {
         "async_position_frames": [
           {
-            "index": 16,
+            "index": 11,
             "type": "session_title_updated"
           }
         ],
         "client_input_cutoff": 4,
-        "dropped_go_envelope": [
-          {
-            "index": 5,
-            "type": "execution_started"
-          },
-          {
-            "index": 7,
-            "type": "node_loop_started"
-          },
-          {
-            "index": 13,
-            "type": "node_loop_completed"
-          },
-          {
-            "index": 17,
-            "type": "execution_completed"
-          },
-          {
-            "index": 19,
-            "type": "execution_started"
-          },
-          {
-            "index": 21,
-            "type": "node_loop_started"
-          },
-          {
-            "index": 30,
-            "type": "node_loop_completed"
-          },
-          {
-            "index": 33,
-            "type": "execution_completed"
-          },
-          {
-            "index": 35,
-            "type": "execution_started"
-          },
-          {
-            "index": 37,
-            "type": "node_loop_started"
-          },
-          {
-            "index": 43,
-            "type": "node_loop_completed"
-          },
-          {
-            "index": 46,
-            "type": "execution_completed"
-          }
-        ],
+        "dropped_go_envelope": [],
         "frames_after": 34,
-        "frames_before": 47,
+        "frames_before": 35,
         "side": "target",
         "stream": "live"
       },
       "replay": {
         "async_position_frames": [],
         "client_input_cutoff": 3,
-        "dropped_go_envelope": [
-          {
-            "index": 4,
-            "type": "execution_started"
-          },
-          {
-            "index": 8,
-            "type": "execution_completed"
-          },
-          {
-            "index": 10,
-            "type": "execution_started"
-          },
-          {
-            "index": 15,
-            "type": "execution_completed"
-          },
-          {
-            "index": 17,
-            "type": "execution_started"
-          },
-          {
-            "index": 22,
-            "type": "execution_completed"
-          }
-        ],
+        "dropped_go_envelope": [],
         "frames_after": 17,
-        "frames_before": 23,
+        "frames_before": 17,
         "side": "target",
         "stream": "replay"
       },
       "stop": {
         "async_position_frames": [],
         "client_input_cutoff": 3,
-        "dropped_go_envelope": [
-          {
-            "index": 4,
-            "type": "execution_started"
-          },
-          {
-            "index": 8,
-            "type": "execution_completed"
-          },
-          {
-            "index": 10,
-            "type": "execution_started"
-          },
-          {
-            "index": 15,
-            "type": "execution_completed"
-          },
-          {
-            "index": 17,
-            "type": "execution_started"
-          },
-          {
-            "index": 22,
-            "type": "execution_completed"
-          }
-        ],
-        "frames_after": 17,
-        "frames_before": 23,
+        "dropped_go_envelope": [],
+        "frames_after": 18,
+        "frames_before": 18,
         "side": "target",
         "stream": "stop"
       }
@@ -325,7 +177,9 @@
       "target_frames_matched": 7,
       "target_values": [
         "0",
-        "1"
+        "2",
+        "3",
+        "4"
       ],
       "values_equal_this_run": false
     },
@@ -346,7 +200,9 @@
       "target_frames_matched": 16,
       "target_values": [
         "0",
-        "1"
+        "2",
+        "3",
+        "4"
       ],
       "values_equal_this_run": false
     },
@@ -366,7 +222,8 @@
       "target_frames_matched": 12,
       "target_values": [
         "0",
-        "1"
+        "2",
+        "4"
       ],
       "values_equal_this_run": false
     },
@@ -397,17 +254,18 @@
       "reference_frames_matched": 11,
       "reference_values": [
         "0.1754",
-        "0.1755",
+        "0.1756",
         "0.1757",
         "0.1759",
         "0.176"
       ],
       "target_frames_matched": 11,
       "target_values": [
-        "0.1402",
-        "0.1923",
-        "0.1924",
-        "0.1927"
+        "0.1401",
+        "0.193",
+        "0.1931",
+        "0.1934",
+        "0.1935"
       ],
       "values_equal_this_run": false
     },
@@ -438,19 +296,19 @@
       "reason": "Char-based projection of the still-divergent prompt and tool definitions.",
       "reference_frames_matched": 11,
       "reference_values": [
-        "31573",
-        "31593",
-        "31617",
-        "31664",
-        "31673"
+        "31579",
+        "31599",
+        "31622",
+        "31669",
+        "31678"
       ],
       "target_frames_matched": 11,
       "target_values": [
-        "25228",
-        "34612",
-        "34635",
-        "34682",
-        "34691"
+        "25212",
+        "34743",
+        "34767",
+        "34814",
+        "34823"
       ],
       "values_equal_this_run": false
     },
@@ -490,30 +348,30 @@
       "reference_values": [
         "0",
         "21584",
-        "27966",
-        "28026",
-        "28096",
-        "28238",
-        "28265",
+        "27982",
+        "28042",
+        "28112",
+        "28254",
+        "28281",
         "45171"
       ],
       "target_frames_matched": 11,
       "target_values": [
         "0",
         "21692",
-        "28152",
-        "28222",
-        "28364",
-        "28391",
-        "53992"
+        "28594",
+        "28664",
+        "28806",
+        "28833",
+        "53945"
       ],
       "values_equal_this_run": false
     }
   ],
-  "generated_at": "2026-12-02T01:35:42+08:00",
+  "generated_at": "2026-12-05T12:35:56+08:00",
   "reference": {
     "implementation": "python",
-    "version": "hive 1.0.14"
+    "version": "hive 1.0.15"
   },
   "schema": "hive-sse-frames-diff/1",
   "streams": {
@@ -740,7 +598,7 @@
       "undeclared_diffs": []
     },
     "stop": {
-      "equal_after_documented_transforms": false,
+      "equal_after_documented_transforms": true,
       "reference_frames": 18,
       "reference_types": [
         "session_snapshot",
@@ -762,17 +620,9 @@
         "client_input_requested",
         "loop_state_changed"
       ],
-      "sequence_ops": [
-        {
-          "op": "delete",
-          "reference": [
-            "loop_state_changed"
-          ],
-          "target": []
-        }
-      ],
+      "sequence_ops": [],
       "stream": "stop",
-      "target_frames": 17,
+      "target_frames": 18,
       "target_types": [
         "session_snapshot",
         "client_output_delta",
@@ -790,46 +640,22 @@
         "client_input_committed",
         "client_output_delta",
         "llm_turn_complete",
-        "client_input_requested"
+        "client_input_requested",
+        "loop_state_changed"
       ],
-      "undeclared_diffs": [
-        {
-          "op": "delete",
-          "reference": {
-            "data": {
-              "activity": "executing",
-              "interrupt_cause": null,
-              "park_reason": null,
-              "questions": null
-            },
-            "envelope": {
-              "colony_id": null,
-              "correlation_id": null,
-              "execution_id": "<execution_id>",
-              "node_id": "queen",
-              "run_id": "<run_id>",
-              "seq": "<seq>",
-              "stream_id": "queen",
-              "timestamp": "<timestamp>"
-            },
-            "index": 17,
-            "type": "loop_state_changed"
-          },
-          "target": null
-        }
-      ]
+      "undeclared_diffs": []
     }
   },
   "target": {
     "implementation": "go_hive",
-    "version": "hive 1.0.26-go.1"
+    "version": "hive 1.0.27-go.1"
   },
   "totals": {
     "core_frames_reference": 111,
-    "core_frames_target": 110,
-    "dropped_go_envelope": 36,
+    "core_frames_target": 111,
+    "dropped_go_envelope": 0,
     "frames_reference": 113,
-    "frames_target": 148
+    "frames_target": 113
   },
   "transforms": {
     "async_position_types": [

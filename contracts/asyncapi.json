@@ -2861,17 +2861,17 @@
       },
       {
         "path": "go_hive/contracts/sse-frames/index.json",
-        "sha256": "d9df062e7d3bf9a96fa488041684a5721d6cd8b5a3414329edf9588c0bbeca71"
+        "sha256": "598cba855993ced0230df82fb4a7a9f936d5d0e2ed696590fa966770a03435d2"
       },
       {
         "files": 4,
         "kind": "sse-frame-dir",
         "path": "go_hive/contracts/sse-frames/reference",
-        "sha256": "3d42ab40016ae19ccca9d8bee1a78cce8e91e0d99cb6b80b894d974a666cf8f4"
+        "sha256": "df99749cfc61131ce2bcb51704719dfa5284a4bb02cdfaed0ba6c693bc66e777"
       },
       {
         "path": "go_hive/docs/e2e-assets/sse-payload-parity/capture-reference.json",
-        "sha256": "fadf64914bafd5515f97e32f8d9cdcb256daa0c5fff14fce2bb98b031b5d60c5"
+        "sha256": "29a4d16793782885176ae50a75bc631e1174212420869c96899104806dd16a5f"
       }
     ],
     "sse": {

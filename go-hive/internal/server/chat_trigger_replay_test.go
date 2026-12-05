@@ -250,7 +250,7 @@ func TestTriggerRebuildRequiredWhenRingHistoryAgedOut(t *testing.T) {
 
 	// Ring replay alone: the activation is gone, so no trigger frame exists.
 	ringOnly := make(chan map[string]any, 8)
-	replaySessionEvents(bus, ringOnly, defaultSessionEventTypes, false, nil)
+	replaySessionEvents(bus, ringOnly, defaultSessionEventTypes, false, nil, session.ID)
 	close(ringOnly)
 	ringFrames := 0
 	for frame := range ringOnly {

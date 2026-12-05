@@ -534,6 +534,12 @@ func (s *Service) startServer(ctx context.Context, disc Discovery) (*Client, *Do
 		},
 	})
 	if err != nil {
+		// A cancelled initialize is the caller's cancellation, not a server
+		// failure. Preserve context.Canceled/DeadlineExceeded so callers can
+		// classify it without parsing the wrapped start error.
+		if ctxErr := ctx.Err(); ctxErr != nil {
+			return nil, nil, store, ctxErr
+		}
 		return nil, nil, store, NewError(CodeServerUnavailable, "server %q failed to start: %v", disc.Name, err)
 	}
 	docs, err := NewDocumentManager(root, s.documentIdleTimeout(), clientDocSync{client: client})

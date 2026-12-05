@@ -405,8 +405,8 @@ func realProbeServer(t *testing.T, entry map[string]any) map[string]any {
 	}
 
 	// The loader resolves the registry (registryMCPSpecs) and the runtime
-	// loads it exactly like `hive serve` does.
-	writeConfiguration(t, home, `{"mcp":{"enabled":true}}`)
+	// loads it exactly like `hive serve` does. configuration.json has no MCP
+	// block; the registry is the only source.
 	runner := newMCPRuntime(home, io.Discard)
 	t.Cleanup(func() {
 		tools.SetProcessMCP(nil)
@@ -434,12 +434,17 @@ func realProbeServer(t *testing.T, entry map[string]any) map[string]any {
 	}
 	catalogue := newSessionToolCatalogue(root, builtin.New(root), home)
 	defs := catalogue.Defs()
-	prefix := strings.TrimSuffix(
-		tools.NamespacedMCPToolName(tools.MCPToolNamespace, name, "PROBE"),
-		"PROBE",
-	)
+	loaded := map[string]bool{}
+	for _, status := range statuses {
+		if !status.Connected {
+			continue
+		}
+		for _, toolName := range status.ToolNames {
+			loaded[toolName] = true
+		}
+	}
 
-	surface := map[string]any{"namespace_prefix": prefix}
+	surface := map[string]any{"namespace_prefix": nil}
 	statusRecords := []map[string]any{}
 	for _, status := range statuses {
 		statusRecords = append(statusRecords, map[string]any{
@@ -456,11 +461,12 @@ func realProbeServer(t *testing.T, entry map[string]any) map[string]any {
 	for _, def := range defs {
 		defsByName[def.Name] = def
 	}
-	for _, def := range defs {
-		if !strings.HasPrefix(def.Name, prefix) {
+	for name := range loaded {
+		def, present := defsByName[name]
+		if !present {
 			continue
 		}
-		serverToolNames = append(serverToolNames, def.Name)
+		serverToolNames = append(serverToolNames, name)
 		surfaceTools = append(surfaceTools, realToolRecord(def))
 	}
 	sort.Strings(serverToolNames)
@@ -470,7 +476,7 @@ func realProbeServer(t *testing.T, entry map[string]any) map[string]any {
 	ctx := context.Background()
 	surfaceCalls := map[string]any{}
 	for _, spec := range calls {
-		target := tools.NamespacedMCPToolName(tools.MCPToolNamespace, name, spec.Tool)
+		target := spec.Tool
 		if _, present := defsByName[target]; !present {
 			continue
 		}
@@ -493,7 +499,7 @@ func realProbeServer(t *testing.T, entry map[string]any) map[string]any {
 	}
 	surface["calls"] = surfaceCalls
 
-	unknownTarget := tools.NamespacedMCPToolName(tools.MCPToolNamespace, name, realUnknownTool)
+	unknownTarget := realUnknownTool
 	if content, isError, _, err := catalogue.ExecuteBlocks(ctx, unknownTarget, map[string]any{}); err == nil {
 		surface["unknown_tool"] = map[string]any{
 			"raised": false, "ok": !isError, "is_error": isError, "content": content,
@@ -525,7 +531,7 @@ func realProbeServer(t *testing.T, entry map[string]any) map[string]any {
 	}
 	lifecycle["disabled_status_count"] = len(runner.Status())
 	disabledCatalogue := newSessionToolCatalogue(root, builtin.New(root), home)
-	lifecycle["disabled_tool_count"] = countPrefixed(disabledCatalogue.Defs(), prefix)
+	lifecycle["disabled_tool_count"] = countLoadedTools(disabledCatalogue.Defs(), loaded)
 	lifecycle["disabled_resolved"] = len(registryMCPSpecs(home))
 
 	if err := registry.Enable(name); err != nil {
@@ -536,7 +542,7 @@ func realProbeServer(t *testing.T, entry map[string]any) map[string]any {
 	}
 	lifecycle["reenabled_status_count"] = len(runner.Status())
 	reenabledCatalogue := newSessionToolCatalogue(root, builtin.New(root), home)
-	lifecycle["reenabled_tool_count"] = countPrefixed(reenabledCatalogue.Defs(), prefix)
+	lifecycle["reenabled_tool_count"] = countLoadedTools(reenabledCatalogue.Defs(), loaded)
 	lifecycle["reenabled_resolved"] = len(registryMCPSpecs(home))
 	result["lifecycle"] = lifecycle
 
@@ -599,10 +605,10 @@ func realProbeServer(t *testing.T, entry map[string]any) map[string]any {
 	return result
 }
 
-func countPrefixed(defs []llm.ToolDef, prefix string) int {
+func countLoadedTools(defs []llm.ToolDef, loaded map[string]bool) int {
 	count := 0
 	for _, def := range defs {
-		if strings.HasPrefix(def.Name, prefix) {
+		if loaded[def.Name] {
 			count++
 		}
 	}

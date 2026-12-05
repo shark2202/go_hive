@@ -215,3 +215,22 @@
 - slot-20261204-06.md — 2026-12-04 06:39  · 1.0.27-go.1 · HEAD 741a10419 · compat=compat_failed
 - slot-20261204-08.md — 2026-12-04 08:03  · 1.0.27-go.1 · HEAD 0fd743b8e · compat=compat_failed
 - slot-20261204-10.md — 2026-12-04 10:03  · 1.0.27-go.1 · HEAD cf929dfa2 · compat=compat_failed
+- slot-20261204-12.md — 2026-12-04 12:03  · 1.0.27-go.1 · HEAD 752b83c12 · compat=compat_failed
+- governance-20261204-1205.md — 2026-12-04 12:05  · 6h 治理汇报
+- slot-20261204-14.md — 2026-12-04 14:05  · 1.0.27-go.1 · HEAD b9999998a · compat=compat_failed
+- slot-20261204-16.md — 2026-12-04 16:03  · 1.0.27-go.1 · HEAD 6c54b9bcc · compat=compat_failed
+- slot-20261204-18.md — 2026-12-04 18:03  · 1.0.27-go.1 · HEAD 680e35218 · compat=compat_failed
+- governance-20261204-1805.md — 2026-12-04 18:05  · 6h 治理汇报
+- slot-20261204-20.md — 2026-12-04 20:04  · 1.0.27-go.1 · HEAD 972d3d054 · compat=compat_failed
+- slot-20261204-22.md — 2026-12-04 22:04  · 1.0.27-go.1 · HEAD 4f94a28df · compat=compat_failed
+- slot-20261205-00.md — 2026-12-05 00:04  · 1.0.27-go.1 · HEAD c60d2e090 · compat=compat_failed
+- governance-20261205-0005.md — 2026-12-05 00:05  · 6h 治理汇报
+- slot-20261205-02.md — 2026-12-05 02:03  · 1.0.27-go.1 · HEAD 71bbbb1a0 · compat=compat_failed
+- slot-20261205-04.md — 2026-12-05 04:38  · 1.0.27-go.1 · HEAD 689463217 · compat=compat_failed
+- governance-20261205-0613.md — 2026-12-05 06:13  · 6h 治理汇报
+- slot-20261205-06.md — 2026-12-05 06:40  · 1.0.27-go.1 · HEAD e6c43b2dd · compat=compat_failed
+- slot-20261205-08.md — 2026-12-05 08:03  · 1.0.27-go.1 · HEAD 178b0f174 · compat=compat_failed
+- slot-20261205-10.md — 2026-12-05 10:03  · 1.0.27-go.1 · HEAD a72ba9346 · compat=compat_failed
+- slot-20261205-12.md — 2026-12-05 12:04  · 1.0.27-go.1 · HEAD a42fe0956 · compat=compat_failed
+- governance-20261205-1205.md — 2026-12-05 12:05  · 6h 治理汇报
+- slot-20261205-14.md — 2026-12-05 14:03  · 1.0.27-go.1 · HEAD 1e281a848 · compat=compat_failed
