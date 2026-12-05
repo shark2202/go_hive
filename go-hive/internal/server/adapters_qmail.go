@@ -462,9 +462,16 @@ func queenMailInject(session *Session, text string) error {
 		return errors.New("no session")
 	}
 	if session.Chat != nil {
-		return session.Chat.InjectQueenMail(text)
+		if err := session.Chat.InjectQueenMail(text); err != nil {
+			return err
+		}
+		publishClientInputReceived(session, text, 0, nil)
+		return nil
 	}
 	if found, err := injectQueenEvent(session, text, true); found {
+		if err == nil {
+			publishClientInputReceived(session, text, 0, nil)
+		}
 		return err
 	}
 	return errors.New("the queen isn't running")
