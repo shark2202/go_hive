@@ -181,6 +181,11 @@ func newACPHarnessWithEnv(t *testing.T, extraEnv map[string]string) (*queenmail.
 
 func newACPHarnessWithQueen(t *testing.T, mutate func(*queenmail.AgentQueen)) (*queenmail.Mail, *Store, *fakeDeliverer, string, *Runner) {
 	t.Helper()
+	return newACPHarnessConfigured(t, mutate, nil)
+}
+
+func newACPHarnessConfigured(t *testing.T, mutate func(*queenmail.AgentQueen), mutateConfig func(*queenmail.Config)) (*queenmail.Mail, *Store, *fakeDeliverer, string, *Runner) {
+	t.Helper()
 	home, err := hivehome.ResolveAt(t.TempDir())
 	if err != nil {
 		t.Fatal(err)
@@ -209,6 +214,9 @@ func newACPHarnessWithQueen(t *testing.T, mutate func(*queenmail.AgentQueen)) (*
 		DailyLimit: queenmail.DefaultDailyLimit,
 		MaxDepth:   queenmail.DefaultMaxDepth,
 		Agents:     map[string]queenmail.AgentQueen{acpQueen: agent},
+	}
+	if mutateConfig != nil {
+		mutateConfig(&config)
 	}
 	writeQueenProfile(t, home.Root, "queen_ava", "Ava")
 	mail := queenmail.New(home, config, deliverer)
@@ -737,4 +745,67 @@ func TestHermesCallsListQueensOverMCP(t *testing.T) {
 		time.Sleep(200 * time.Millisecond)
 	}
 	t.Fatalf("timed out; seen=%v replies=%v", seen, deliverer.replies)
+}
+
+// Parity-exempt: ACP agent runner (gohive extension)
+func TestGroupLetterPromptTellsHowToReplyToTheGroup(t *testing.T) {
+	grouped := batchPrompt([]queenmail.Letter{{
+		Kind:     queenmail.KindMessage,
+		FromName: "Ava",
+		From:     "queen_ava",
+		Group:    "software_team",
+		Text:     "hello",
+	}})
+	for _, want := range []string{"sent to the group", `group:software_team`} {
+		if !strings.Contains(grouped, want) {
+			t.Fatalf("group prompt missing %q: %s", want, grouped)
+		}
+	}
+
+	single := batchPrompt([]queenmail.Letter{{
+		Kind:     queenmail.KindMessage,
+		FromName: "Ava",
+		From:     "queen_ava",
+		Text:     "hello",
+	}})
+	if strings.Contains(single, "sent to the group") || strings.Contains(single, "group:") {
+		t.Fatalf("single prompt gained a group hint: %s", single)
+	}
+}
+
+// Parity-exempt: ACP agent runner (gohive extension)
+func TestAnACPQueenReceivesAGroupLetterAndReplies(t *testing.T) {
+	mail, store, deliverer, _, _ := newACPHarnessConfigured(t, nil, func(config *queenmail.Config) {
+		config.Groups = map[string][]string{"team": {acpQueen}}
+	})
+	result, err := mail.Send("queen_ava", "session_ava", "group:team", "Team update", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result["group"] != "team" {
+		t.Fatalf("result = %#v", result)
+	}
+	delivered, _ := result["delivered"].([]map[string]any)
+	if len(delivered) != 1 || delivered[0]["to"] != acpQueen {
+		t.Fatalf("delivered = %#v", result["delivered"])
+	}
+	replies := deliverer.wait(t, 1)
+	if !strings.Contains(replies[0], "Fake reply.") {
+		t.Fatalf("reply = %q", replies[0])
+	}
+	conversations := store.Conversations(acpQueen)
+	if len(conversations) != 1 {
+		t.Fatalf("conversations = %+v", conversations)
+	}
+	var letter string
+	for _, entry := range ReadTranscript(store.TranscriptFile(acpQueen, conversations[0].ConversationID)) {
+		if entry.Kind == "letter" {
+			letter = entry.Text
+		}
+	}
+	for _, want := range []string{"sent to the group", "group:team"} {
+		if !strings.Contains(letter, want) {
+			t.Fatalf("group letter prompt missing %q: %q", want, letter)
+		}
+	}
 }
