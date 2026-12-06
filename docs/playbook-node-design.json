@@ -1,0 +1,1399 @@
+{
+  "schema": "go-hive-ontology/1",
+  "meta": {
+    "title": "Playbook Node.js 桥领域本体（go-hive-ontology/1 特化切片）",
+    "version": "2026-12-06",
+    "parent_ontology": "go_hive/docs/playbook-transport-stdio-design.json",
+    "slice": "playbook-node-bridge",
+    "scope": [
+      "Node .play.js",
+      "Node .play.ts (Node >= 22.6 type stripping)",
+      "external node process + line JSON-RPC"
+    ],
+    "inherits": {
+      "ontology": "go_hive/docs/playbook-transport-stdio-design.json",
+      "invariants": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I5",
+        "I6",
+        "I7",
+        "I8",
+        "I9",
+        "I10",
+        "I11",
+        "I12",
+        "I13",
+        "I14",
+        "I15",
+        "I16",
+        "I17",
+        "I18"
+      ],
+      "processes": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17"
+      ],
+      "messages": [
+        "init",
+        "run",
+        "loaded",
+        "load_error",
+        "query_rows",
+        "dispatch_one",
+        "result",
+        "error",
+        "run_error",
+        "fatal",
+        "protocol_error"
+      ],
+      "acceptance": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17"
+      ]
+    },
+    "sources": [
+      "go_hive/docs/playbook-transport-stdio-design.json",
+      "go_hive/docs/playbook-transport-stdio-design.md",
+      "go_hive/go-hive/internal/playbook/python.go:239-265",
+      "go_hive/go-hive/internal/playbook/python_bootstrap.py:311-347",
+      "go_hive/go-hive/internal/playbook/python_bootstrap.py:638-757",
+      "go_hive/go-hive/internal/playbook/python_process_unix.go",
+      "go_hive/go-hive/internal/colony/playbook_tools.go:193-354",
+      "go_hive/go-hive/internal/colony/playbook_tools.go:361",
+      "go_hive/go-hive/internal/colony/playbook_verbatim.go",
+      "go_hive/go-hive/internal/colony/colony_db.go:19-138",
+      "go_hive/contracts/env-vars.json",
+      "go_hive/docs/playbook-runtime-options.md"
+    ],
+    "legend": {
+      "aggregate": "聚合根：一致性边界与生命周期所有者",
+      "entity": "实体：有独立身份，随聚合根存活",
+      "value": "值对象：无独立身份，按值比较",
+      "event": "事件：已发生事实，不可变",
+      "policy": "策略：约束/判定规则",
+      "process": "过程：见 specializes.processes[]"
+    },
+    "canonical": "json",
+    "status": "implemented",
+    "generated_by": "go_hive/scripts/gen_playbook_node_design.py",
+    "alignment": "NR/ND/NA/NT are Node-specific; transport R/D/A/T are inherited by reference, never redefined.",
+    "decision": "Implement the Node.js bridge as a specialization of the frozen stdio transport ontology. The wire shape, invariants I1-I18, processes P1-P17, message catalog and acceptance A1-A17 are inherited unchanged; Node adds only language-specific invariants (version gate, TypeScript type stripping, async tracker_query, globalThis injection, ESM/CJS, HIVE_NODE). The shared bridge (ScriptPlaybook + runtimeSpec + handleRequest) is extracted first, so Node implements runtimeSpec and node_bootstrap.js instead of copying Python. There is no silent fallback to Python.",
+    "goal_beyond_request": "Let .play.js / .play.ts run on an external Node process with the same result envelope, tool payload, playbook_runs row and [PLAYBOOK_COMPLETE] notice as the Python path, while keeping the Go binary pure, the transport contract frozen, and the requirement chain machine-checkable."
+  },
+  "contexts": [
+    {
+      "id": "playbook-transport",
+      "name": "Playbook stdio 传输（Node 特化）",
+      "question": "一次 Node playbook 运行如何跨进程执行、回调和收敛",
+      "classes": [
+        "NodeRunner",
+        "NodeBootstrap",
+        "NodeScript",
+        "TSModule",
+        "NodeInterpreter",
+        "NodeWireError",
+        "ContextObject"
+      ],
+      "packages": [
+        "internal/playbook",
+        "internal/colony"
+      ]
+    }
+  ],
+  "specializes": {
+    "classes": [
+      {
+        "id": "NodeRunner",
+        "name": "NodeRunner",
+        "kind": "aggregate",
+        "specializes": "Runner",
+        "definition": "External Node process hosting one run.",
+        "identity": "pid",
+        "attributes": [
+          "interpreter",
+          "version",
+          "language=node"
+        ],
+        "anchors": [
+          "internal/playbook/node.go:1"
+        ]
+      },
+      {
+        "id": "NodeBootstrap",
+        "name": "NodeBootstrap",
+        "kind": "entity",
+        "specializes": "Bridge",
+        "definition": "Embedded node_bootstrap.js written to a temp dir.",
+        "identity": "temp path",
+        "attributes": [
+          "source",
+          "tempDir"
+        ],
+        "anchors": [
+          "internal/playbook/node_bootstrap.js:1"
+        ]
+      },
+      {
+        "id": "NodeScript",
+        "name": "NodeScript",
+        "kind": "value",
+        "specializes": "Script",
+        "definition": ".play.js / .play.ts source.",
+        "identity": "(source_path, run_id)",
+        "attributes": [
+          "text",
+          "language=node",
+          "typescript"
+        ],
+        "anchors": [
+          "internal/colony/playbook_tools.go:361"
+        ]
+      },
+      {
+        "id": "TSModule",
+        "name": "TSModule",
+        "kind": "value",
+        "specializes": "Script",
+        "definition": "Type-stripped module loaded by Node.",
+        "identity": "temp path",
+        "attributes": [
+          "stripped",
+          "versionGate"
+        ],
+        "anchors": [
+          "internal/playbook/node_bootstrap.js:1"
+        ]
+      },
+      {
+        "id": "NodeInterpreter",
+        "name": "NodeInterpreter",
+        "kind": "value",
+        "specializes": "Timeout",
+        "definition": "Resolved node path and version.",
+        "identity": "path",
+        "attributes": [
+          "path",
+          "version"
+        ],
+        "anchors": [
+          "internal/playbook/node.go:1"
+        ]
+      },
+      {
+        "id": "NodeWireError",
+        "name": "NodeWireError",
+        "kind": "value",
+        "specializes": "Error",
+        "definition": "JS error detail: kind/message/concise/traceback.",
+        "identity": "kind",
+        "attributes": [
+          "kind",
+          "message",
+          "concise",
+          "traceback"
+        ],
+        "anchors": [
+          "internal/playbook/node_bootstrap.js:1"
+        ]
+      },
+      {
+        "id": "ContextObject",
+        "name": "ContextObject",
+        "kind": "value",
+        "specializes": "Event",
+        "definition": "Optional run(args, ctx) second argument with the eight primitives.",
+        "identity": "run",
+        "attributes": [
+          "converge",
+          "worker",
+          "tracker_query",
+          "tracker_count",
+          "lane",
+          "deadletter",
+          "log",
+          "phase"
+        ],
+        "anchors": [
+          "internal/playbook/node_bootstrap.js:1"
+        ]
+      }
+    ],
+    "invariants": [
+      {
+        "id": "NI1",
+        "statement": "Node version gate: .play.js requires Node >= 20; .play.ts requires Node >= 22.6; below returns unsupported.",
+        "enforcement": "process.versions.node check before load",
+        "violation": "unsupported + dispatched=0",
+        "traces": [
+          "NA13",
+          "NA16"
+        ]
+      },
+      {
+        "id": "NI2",
+        "statement": "TypeScript type stripping only: enum/namespace/decorator/parameter properties are rejected with an explicit load error.",
+        "enforcement": "load_error with PlaybookScriptError",
+        "violation": "playbook did not start — TypeScript syntax not supported",
+        "traces": [
+          "NA7",
+          "NA16"
+        ]
+      },
+      {
+        "id": "NI3",
+        "statement": "tracker_query/tracker_count are async and must be awaited.",
+        "enforcement": "Promise-returning functions; no Atomics.wait",
+        "violation": "script observes a Promise, not rows",
+        "traces": [
+          "NA1",
+          "NA4"
+        ]
+      },
+      {
+        "id": "NI4",
+        "statement": "Primitives are injected via globalThis before import; run(args, ctx) is an ergonomic alias.",
+        "enforcement": "bootstrap installs globals before dynamic import",
+        "violation": "module-level lane() throws ReferenceError",
+        "traces": [
+          "NA1",
+          "NA9"
+        ]
+      },
+      {
+        "id": "NI5",
+        "statement": "ESM is the default; CJS interop is a fallback; NODE_PATH/node_modules are inherited, not managed.",
+        "enforcement": "dynamic import of the temp .js/.ts",
+        "violation": "module resolution error",
+        "traces": [
+          "NA10",
+          "NA15"
+        ]
+      },
+      {
+        "id": "NI6",
+        "statement": "HIVE_NODE is the only new env name; it is registered as go_only in contracts/env-vars.json.",
+        "enforcement": "ResolveNodeInterpreter + ledger",
+        "violation": "env-surface audit drift",
+        "traces": [
+          "NA17"
+        ]
+      },
+      {
+        "id": "NI7",
+        "statement": "No silent fallback to Python: a missing Node returns unsupported, never executes the script as Python.",
+        "enforcement": "scriptLanguage + PythonUnavailableError equivalent",
+        "violation": "wrong language executed",
+        "traces": [
+          "NA13"
+        ]
+      },
+      {
+        "id": "NI8",
+        "statement": "npm dependencies resolve from the colony/cwd node_modules symlinked into the temp work dir; the bridge never installs or manages packages; NODE_PATH is CJS-only.",
+        "enforcement": "resolveNodeModulesPath + os.Symlink",
+        "violation": "bare import fails",
+        "traces": [
+          "NA18"
+        ]
+      }
+    ],
+    "processes": [
+      {
+        "id": "NP1",
+        "name": "SpawnNodeRunner",
+        "specializes": "P1",
+        "trigger": "RunPlaybook",
+        "activities": [
+          "resolve HIVE_NODE → node → nodejs",
+          "write node_bootstrap.js",
+          "exec in a process group"
+        ],
+        "terminal": [
+          "process started"
+        ],
+        "anchors": [
+          "internal/playbook/node.go:1"
+        ]
+      },
+      {
+        "id": "NP2",
+        "name": "LoadNodeScript",
+        "specializes": "P3",
+        "trigger": "init",
+        "activities": [
+          "version gate",
+          "type-strip .ts",
+          "compile + validate meta/run"
+        ],
+        "terminal": [
+          "loaded",
+          "load_error"
+        ],
+        "anchors": [
+          "internal/playbook/node_bootstrap.js:1"
+        ]
+      },
+      {
+        "id": "NP3",
+        "name": "ExecuteNodeRun",
+        "specializes": "P4",
+        "trigger": "loaded",
+        "activities": [
+          "await run(args)",
+          "serve dispatch_one/query_rows"
+        ],
+        "terminal": [
+          "result",
+          "run_error"
+        ],
+        "anchors": [
+          "internal/playbook/node_bootstrap.js:1"
+        ]
+      },
+      {
+        "id": "NP4",
+        "name": "ResolveTS",
+        "specializes": "",
+        "trigger": ".play.ts",
+        "activities": [
+          "check process.versions.node >= 22.6",
+          "strip types",
+          "reject unsupported syntax"
+        ],
+        "terminal": [
+          "stripped",
+          "unsupported"
+        ],
+        "anchors": [
+          "internal/playbook/node_bootstrap.js:1"
+        ]
+      },
+      {
+        "id": "NP5",
+        "name": "MapNodeError",
+        "specializes": "P12",
+        "trigger": "raise",
+        "activities": [
+          "walk error.cause",
+          "parse Error.stack for playbook line",
+          "emit concise + traceback"
+        ],
+        "terminal": [
+          "run_error"
+        ],
+        "anchors": [
+          "internal/playbook/python.go:998-1015"
+        ]
+      },
+      {
+        "id": "NP6",
+        "name": "CloseNodeRunner",
+        "specializes": "P15",
+        "trigger": "terminal",
+        "activities": [
+          "SIGTERM process group",
+          "SIGKILL after grace",
+          "remove temp dir"
+        ],
+        "terminal": [
+          "closed"
+        ],
+        "anchors": [
+          "internal/playbook/python.go:561-575"
+        ]
+      }
+    ],
+    "states": [
+      {
+        "entity": "NodeRunner",
+        "states": [
+          "Created",
+          "Spawned",
+          "Loading",
+          "Loaded",
+          "Running",
+          "Completed",
+          "Failed",
+          "Fatal",
+          "ProtocolError",
+          "Cancelled",
+          "Stalled",
+          "Exited",
+          "LoadFailed",
+          "Closed"
+        ],
+        "transitions": [
+          "Created→Spawned: exec.Start",
+          "Spawned→Loading: init sent",
+          "Loading→Loaded: loaded",
+          "Loading→LoadFailed: load_error",
+          "Loaded→Running: run sent",
+          "Running→Completed: result",
+          "Running→Failed: run_error",
+          "Running→Fatal: fatal",
+          "Running→ProtocolError: protocol_error",
+          "Running→Cancelled: ctx cancel/stop",
+          "Running→Stalled: silence budget",
+          "Running→Exited: child exit",
+          "*→Closed: Close"
+        ],
+        "notes": "Same as transport S1; Node adds no state."
+      },
+      {
+        "entity": "NodeLoad",
+        "states": [
+          "Detect",
+          "VersionCheck",
+          "Strip",
+          "Compile",
+          "Loaded",
+          "UnsupportedVersion",
+          "SyntaxError"
+        ],
+        "transitions": [
+          "Detect→VersionCheck: .play.ts",
+          "VersionCheck→Strip: >=22.6",
+          "VersionCheck→UnsupportedVersion: <22.6",
+          "Strip→Compile: stripped",
+          "Strip→SyntaxError: unsupported syntax",
+          "Compile→Loaded: meta/run valid",
+          "Compile→SyntaxError: compile error"
+        ],
+        "notes": "Node-only; .play.js skips Strip."
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "nq1",
+        "title": "NQ1 Happy path",
+        "kind": "sequence",
+        "code": "Host -> Node: init{script,run_id,protocol}\nNode: version check + load\nNode -> Host: loaded{meta,node_version}\nHost -> Node: run{args,cap}\nNode -> Host: query_rows{sql} (id=1)\nHost -> Node: result{rows} (id=1)\nNode -> Host: dispatch_one{task} (id=2..N)\nHost -> Node: result{report}\nNode -> Host: result{envelope}\nHost: Close()"
+      },
+      {
+        "id": "nq2",
+        "title": "NQ2 TypeScript version gate",
+        "kind": "sequence",
+        "code": "Host -> Node: init(.play.ts)\nNode: process.versions.node < 22.6\nNode -> Host: load_error{PythonVersionError}\nHost: Close(); tool status=unsupported, dispatched=0"
+      },
+      {
+        "id": "nq3",
+        "title": "NQ3 Async tracker_query",
+        "kind": "sequence",
+        "code": "Playbook: await tracker_query(sql)\nBootstrap: Promise -> query_rows\nHost -> Node: result{rows}\nBootstrap: resolve(rows)\nPlaybook: row = rows[0]"
+      },
+      {
+        "id": "nq4",
+        "title": "NQ4 Load error",
+        "kind": "sequence",
+        "code": "Host -> Node: init\nNode: compile/exec raises\nNode -> Host: load_error{error}\nHost: Close(); zero dispatches"
+      },
+      {
+        "id": "nq5",
+        "title": "NQ5 Cancel/stall",
+        "kind": "sequence",
+        "code": "Host: ctx cancel or silence budget\nHost -> Node: SIGTERM(process group)\nHost: 2s later SIGKILL if alive\nHost: Wait(); record stopped/error"
+      }
+    ],
+    "gaps": [
+      {
+        "area": "Node version matrix",
+        "impact": "only Node 24 verified on this machine",
+        "status": "unverified",
+        "note": "CI matrix 20/22/24"
+      },
+      {
+        "area": "TypeScript edge cases",
+        "impact": "enum/namespace/decorator fail by design",
+        "status": "known",
+        "note": "explicit error + precompile fallback"
+      },
+      {
+        "area": "Windows process group",
+        "impact": "child processes may outlive the runner",
+        "status": "known",
+        "note": "Process.Kill only"
+      },
+      {
+        "area": "npm dependency portability",
+        "impact": "inherits host NODE_PATH; no dependency diagnosis",
+        "status": "known",
+        "note": "document"
+      },
+      {
+        "area": "Large payload",
+        "impact": "32 MiB line cap; not stress-tested",
+        "status": "unverified",
+        "note": "transport I16"
+      },
+      {
+        "area": "Bun/Deno/wasm",
+        "impact": "out of scope",
+        "status": "non-goal",
+        "note": "external Node only"
+      },
+      {
+        "area": "Interface extraction",
+        "impact": "prerequisite transport T5; Node must not copy handleRequest",
+        "status": "open",
+        "note": "option A chosen"
+      }
+    ]
+  },
+  "chain": {
+    "requirements": [
+      {
+        "id": "NR1",
+        "priority": "P0",
+        "statement": "Execute .play.js through an external Node process.",
+        "acceptance": "run_playbook loads, validates meta/run, dispatches workers and returns the result envelope.",
+        "traces": [
+          "ND1",
+          "NA1",
+          "NA2",
+          "NA3"
+        ],
+        "inherits": [
+          "I1",
+          "I2",
+          "I5",
+          "I7"
+        ]
+      },
+      {
+        "id": "NR2",
+        "priority": "P1",
+        "statement": "Execute .play.ts on Node >= 22.6 using native type stripping.",
+        "acceptance": "A .play.ts script runs on Node >= 22.6; below that it returns unsupported, never a fake success.",
+        "traces": [
+          "ND5",
+          "NA7",
+          "NA16"
+        ],
+        "inherits": [
+          "I10",
+          "I17"
+        ]
+      },
+      {
+        "id": "NR3",
+        "priority": "P0",
+        "statement": "Implement the eight primitives with the same semantics as Python.",
+        "acceptance": "converge/worker/tracker_query/tracker_count/lane/deadletter/log/phase are available; differences are documented.",
+        "traces": [
+          "ND3",
+          "ND7",
+          "ND8",
+          "NA1",
+          "NA2",
+          "NA8",
+          "NA9",
+          "NA10"
+        ],
+        "inherits": [
+          "I12",
+          "I13"
+        ]
+      },
+      {
+        "id": "NR4",
+        "priority": "P0",
+        "statement": "Cross the process boundary with exactly dispatch_one and query_rows.",
+        "acceptance": "No other method crosses; unknown method returns a typed error.",
+        "traces": [
+          "ND3",
+          "NA6"
+        ],
+        "inherits": [
+          "I7"
+        ]
+      },
+      {
+        "id": "NR5",
+        "priority": "P0",
+        "statement": "Resolve the Node interpreter via HIVE_NODE, then node, then nodejs.",
+        "acceptance": "Override/PATH/missing cases are covered; missing returns unsupported with 0 dispatches.",
+        "traces": [
+          "ND6",
+          "NA13"
+        ],
+        "inherits": [
+          "I17"
+        ]
+      },
+      {
+        "id": "NR6",
+        "priority": "P0",
+        "statement": "Persist inline Node scripts and resume by name.",
+        "acceptance": "playbooks/<sanitized>.play.js is written; playbook_name re-runs only the gap; the library lists .play.js/.play.ts.",
+        "traces": [
+          "ND4",
+          "NA12"
+        ],
+        "inherits": [
+          "I18"
+        ]
+      },
+      {
+        "id": "NR7",
+        "priority": "P0",
+        "statement": "Keep the tool payload, [PLAYBOOK_COMPLETE] and playbook_runs row identical to the Python path.",
+        "acceptance": "Field sets and notice text match; only the language diagnostic may differ.",
+        "traces": [
+          "ND10",
+          "NA11"
+        ],
+        "inherits": [
+          "I14"
+        ]
+      },
+      {
+        "id": "NR8",
+        "priority": "P0",
+        "statement": "Preserve lifecycle and security: process group, temp dir, minimal env, load timeout, silence guard, cancel/stop.",
+        "acceptance": "Child is reaped; env contains no HIVE_* or secrets; stalled runs are killed and diagnosed.",
+        "traces": [
+          "ND1",
+          "ND9",
+          "NA4",
+          "NA5",
+          "NA6"
+        ],
+        "inherits": [
+          "I8",
+          "I9",
+          "I10",
+          "I11"
+        ]
+      },
+      {
+        "id": "NR9",
+        "priority": "P0",
+        "statement": "Keep the env surface minimal and registered.",
+        "acceptance": "HIVE_NODE is the only new name; contracts/env-vars.json marks it go_only with a rationale.",
+        "traces": [
+          "ND12",
+          "NA17"
+        ],
+        "inherits": []
+      },
+      {
+        "id": "NR10",
+        "priority": "P0",
+        "statement": "Provide bridge, contract, cross-language and real-LLM evidence.",
+        "acceptance": "All Node tests pass; no Node skips are silent; cross-language diff is clean.",
+        "traces": [
+          "ND1",
+          "NA14",
+          "NA15"
+        ],
+        "inherits": [
+          "I3",
+          "I4",
+          "I6"
+        ]
+      },
+      {
+        "id": "NR11",
+        "priority": "P1",
+        "statement": "Negotiate the protocol version additively.",
+        "acceptance": "init carries protocol/language; absent means v1; unknown fails closed; Python ignores unknown fields.",
+        "traces": [
+          "ND2",
+          "NA16"
+        ],
+        "inherits": [
+          "I5"
+        ]
+      },
+      {
+        "id": "NR12",
+        "priority": "P0",
+        "statement": "Make the Node chain machine-readable, visual and drift-checked.",
+        "acceptance": "One generator emits JSON+HTML; --check exits 0; the chain inherits the transport IDs without collision.",
+        "traces": [
+          "ND11",
+          "NA17"
+        ],
+        "inherits": []
+      },
+      {
+        "id": "NR13",
+        "priority": "P0",
+        "statement": "Resolve bare npm imports from the colony/cwd node_modules (symlinked into the temp work dir); do not install or manage dependencies.",
+        "acceptance": "A fixture package resolves via import; no package installation is performed; missing node_modules fails closed.",
+        "traces": [
+          "ND13",
+          "NA18"
+        ],
+        "inherits": [
+          "I9"
+        ]
+      }
+    ],
+    "design": {
+      "ND1": {
+        "title": "外部 Node 进程 + 行式 JSON-RPC",
+        "text": "Reuse the transport L0-L2: exec node -u bootstrap.js, line JSON, process group. No cgo, no Go dependency.",
+        "inherits": [
+          "I1",
+          "I8"
+        ]
+      },
+      "ND2": {
+        "title": "复用消息类型，protocol 为 additive 字段",
+        "text": "Resolve M1: keep init/run/loaded/load_error/result/run_error/fatal; add protocol=hive-playbook/1 and language=node. Absent means v1; unknown fails closed.",
+        "inherits": [
+          "I5"
+        ]
+      },
+      "ND3": {
+        "title": "只有两个动词",
+        "text": "dispatch_one and query_rows cross; converge/retry/lane/deadletter/log/phase are local.",
+        "inherits": [
+          "I7"
+        ]
+      },
+      "ND4": {
+        "title": "语言判定与持久化",
+        "text": "scriptLanguage(path, body) replaces isPythonPlaybook; PersistScript/SavedPlaybookNames/resolvePlaybookScript add .play.js/.play.ts.",
+        "inherits": [
+          "I18"
+        ]
+      },
+      "ND5": {
+        "title": "TypeScript 原生 type stripping",
+        "text": "No tsx/ts-node/esbuild. Node >= 22.6 strips types; enum/namespace/decorator/parameter properties are rejected with an explicit error.",
+        "inherits": [
+          "I10"
+        ]
+      },
+      "ND6": {
+        "title": "解释器解析",
+        "text": "HIVE_NODE → node → nodejs; absolute path or PATH name; missing returns unsupported.",
+        "inherits": [
+          "I17"
+        ]
+      },
+      "ND7": {
+        "title": "async tracker_query",
+        "text": "Resolve M1 semantics: JS tracker_query/tracker_count return Promises; scripts must await. Atomics.wait is rejected because it blocks the event loop.",
+        "inherits": []
+      },
+      "ND8": {
+        "title": "globalThis 注入 + ctx 第二参数",
+        "text": "Install the eight primitives before dynamic import; run(args, ctx) is an alias for ergonomics.",
+        "inherits": []
+      },
+      "ND9": {
+        "title": "错误定位",
+        "text": "Walk error.cause; parse Error.stack for the playbook frame; emit (playbook line N) + traceback.",
+        "inherits": [
+          "I5"
+        ]
+      },
+      "ND10": {
+        "title": "复用 run 记录、通知与控制面",
+        "text": "No new table or notice format: reuse playbook_runs, [PLAYBOOK_COMPLETE] and status/stop.",
+        "inherits": [
+          "I14"
+        ]
+      },
+      "ND11": {
+        "title": "先抽共享桥（方案 A）",
+        "text": "Resolve M2/M3: transport T5 extracts ScriptPlaybook + runtimeSpec + handleRequest first; Node implements runtimeSpec + node_bootstrap.js. Node must not copy handleRequest.",
+        "inherits": []
+      },
+      "ND12": {
+        "title": "env 面与不假成功",
+        "text": "Resolve M4: HIVE_NODE is the only new env name; missing Node returns unsupported; never fall back to Python.",
+        "inherits": [
+          "I9",
+          "I17"
+        ]
+      },
+      "ND13": {
+        "title": "npm 依赖解析",
+        "text": "startScriptPlaybook 将 colony/cwd 的 node_modules 软链到临时工作目录；ESM 裸导入可解析；CJS 同样受益；不安装/不管理依赖；Windows 软链失败时无依赖脚本仍可跑。",
+        "inherits": [
+          "I9"
+        ]
+      }
+    },
+    "matrix": [
+      {
+        "nr": "NR1",
+        "transport_invariants": [
+          "I1",
+          "I2",
+          "I5",
+          "I7"
+        ],
+        "node_invariants": [
+          "NI4"
+        ],
+        "design": [
+          "ND1",
+          "ND3",
+          "ND8"
+        ],
+        "acceptance": [
+          "NA1",
+          "NA2",
+          "NA3"
+        ]
+      },
+      {
+        "nr": "NR2",
+        "transport_invariants": [
+          "I10",
+          "I17"
+        ],
+        "node_invariants": [
+          "NI1",
+          "NI2"
+        ],
+        "design": [
+          "ND5"
+        ],
+        "acceptance": [
+          "NA7",
+          "NA16"
+        ]
+      },
+      {
+        "nr": "NR3",
+        "transport_invariants": [
+          "I12",
+          "I13"
+        ],
+        "node_invariants": [
+          "NI3",
+          "NI4"
+        ],
+        "design": [
+          "ND3",
+          "ND7",
+          "ND8"
+        ],
+        "acceptance": [
+          "NA1",
+          "NA2",
+          "NA8",
+          "NA9",
+          "NA10"
+        ]
+      },
+      {
+        "nr": "NR4",
+        "transport_invariants": [
+          "I7"
+        ],
+        "node_invariants": [],
+        "design": [
+          "ND3"
+        ],
+        "acceptance": [
+          "NA6"
+        ]
+      },
+      {
+        "nr": "NR5",
+        "transport_invariants": [
+          "I17"
+        ],
+        "node_invariants": [
+          "NI6",
+          "NI7"
+        ],
+        "design": [
+          "ND6",
+          "ND12"
+        ],
+        "acceptance": [
+          "NA13",
+          "NA17"
+        ]
+      },
+      {
+        "nr": "NR6",
+        "transport_invariants": [
+          "I18"
+        ],
+        "node_invariants": [],
+        "design": [
+          "ND4"
+        ],
+        "acceptance": [
+          "NA12"
+        ]
+      },
+      {
+        "nr": "NR7",
+        "transport_invariants": [
+          "I14"
+        ],
+        "node_invariants": [],
+        "design": [
+          "ND10"
+        ],
+        "acceptance": [
+          "NA11"
+        ]
+      },
+      {
+        "nr": "NR8",
+        "transport_invariants": [
+          "I8",
+          "I9",
+          "I10",
+          "I11"
+        ],
+        "node_invariants": [
+          "NI5"
+        ],
+        "design": [
+          "ND1",
+          "ND9"
+        ],
+        "acceptance": [
+          "NA4",
+          "NA5",
+          "NA6"
+        ]
+      },
+      {
+        "nr": "NR9",
+        "transport_invariants": [],
+        "node_invariants": [
+          "NI6"
+        ],
+        "design": [
+          "ND12"
+        ],
+        "acceptance": [
+          "NA17"
+        ]
+      },
+      {
+        "nr": "NR10",
+        "transport_invariants": [
+          "I3",
+          "I4",
+          "I6"
+        ],
+        "node_invariants": [],
+        "design": [
+          "ND1"
+        ],
+        "acceptance": [
+          "NA14",
+          "NA15"
+        ]
+      },
+      {
+        "nr": "NR11",
+        "transport_invariants": [
+          "I5"
+        ],
+        "node_invariants": [
+          "NI1"
+        ],
+        "design": [
+          "ND2"
+        ],
+        "acceptance": [
+          "NA16"
+        ]
+      },
+      {
+        "nr": "NR12",
+        "transport_invariants": [],
+        "node_invariants": [],
+        "design": [
+          "ND11"
+        ],
+        "acceptance": [
+          "NA17"
+        ]
+      },
+      {
+        "nr": "NR13",
+        "transport_invariants": [
+          "I9"
+        ],
+        "node_invariants": [
+          "NI8"
+        ],
+        "design": [
+          "ND13"
+        ],
+        "acceptance": [
+          "NA18"
+        ]
+      }
+    ],
+    "acceptance": [
+      {
+        "id": "NA1",
+        "priority": "P0",
+        "test": "TestNodeBridgeConvergesAllRows",
+        "pass": "Real Node child converges; dispatched is correct."
+      },
+      {
+        "id": "NA2",
+        "priority": "P0",
+        "test": "TestNodeBridgeRetryThenSucceed / TestNodeBridgeBackoffDelaysRetry",
+        "pass": "Retry + backoff; each attempt increments dispatched; the backoff delay is observed."
+      },
+      {
+        "id": "NA3",
+        "priority": "P0",
+        "test": "TestNodeBridgePermanentFailureDeadLetteredOnce",
+        "pass": "Permanent failure is dead-lettered exactly once."
+      },
+      {
+        "id": "NA4",
+        "priority": "P0",
+        "test": "TestNodeBridgePendingRequestRegisteredBeforeSend",
+        "pass": "1000 immediate replies; no 'response for unknown id' diagnostic."
+      },
+      {
+        "id": "NA5",
+        "priority": "P0",
+        "test": "TestNodeBridgeRunDeadlineStopsStalledChild",
+        "pass": "Silence guard kills the process group and returns a diagnosable error."
+      },
+      {
+        "id": "NA6",
+        "priority": "P0",
+        "test": "TestNodeBridgeCancellationTerminatesProcess",
+        "pass": "ctx cancel reaps the child; unknown method fails closed."
+      },
+      {
+        "id": "NA7",
+        "priority": "P0",
+        "test": "TestNodeBridgeMissingMeta/MissingRun/SyntaxError",
+        "pass": "Load-stage errors are real; zero workers are dispatched."
+      },
+      {
+        "id": "NA8",
+        "priority": "P0",
+        "test": "TestNodeBridgeRuntimeErrorSurfaces",
+        "pass": "run() errors carry (playbook line N)."
+      },
+      {
+        "id": "NA9",
+        "priority": "P0",
+        "test": "TestNodeBridgeLaneLimitsConcurrency / RateGateSpacesDispatches",
+        "pass": "Lane concurrency and start rate match Python."
+      },
+      {
+        "id": "NA10",
+        "priority": "P0",
+        "test": "TestNodeBridgeChunkDefaultsToCap / WarnsWhenChunkExceedsCap",
+        "pass": "Chunk semantics and warning text match."
+      },
+      {
+        "id": "NA11",
+        "priority": "P0",
+        "test": "TestNodePlaybookPayloadMatchesPython / TestNodePlaybookRecordsRunRow / TestNodePlaybookCompleteNotice",
+        "pass": "Payload field set, playbook_runs row and [PLAYBOOK_COMPLETE] notice match the Python path."
+      },
+      {
+        "id": "NA12",
+        "priority": "P0",
+        "test": "TestRunPlaybookSavedNodeNameResumes",
+        "pass": "Saving .play.js and re-running by name resumes the gap."
+      },
+      {
+        "id": "NA13",
+        "priority": "P0",
+        "test": "TestRunPlaybookNodeWithoutInterpreterIsUnsupported",
+        "pass": "status=unsupported, dispatched=0, explicit reason."
+      },
+      {
+        "id": "NA14",
+        "priority": "P0",
+        "test": "TestNodePlaybookPayloadMatchesPython",
+        "pass": "Python and Node produce the same payload fields on one fixture."
+      },
+      {
+        "id": "NA15",
+        "priority": "P1",
+        "test": "TestRealLLMPlaybookNodeWorkerE2E",
+        "pass": "HIVE_REAL_LLM_E2E=1 runs the full chain (opt-in; not run in acceptance)."
+      },
+      {
+        "id": "NA16",
+        "priority": "P0",
+        "test": "TestNodeProtocolVersionNegotiation / TestNodeVersionErrorMapsToUnsupported",
+        "pass": "Absent protocol means v1; unknown version fails closed; a NodeVersionError maps to unsupported."
+      },
+      {
+        "id": "NA17",
+        "priority": "P0",
+        "test": "TestNodeEnvSurfaceAndDrift",
+        "pass": "HIVE_NODE is go_only; generator --check exits 0."
+      },
+      {
+        "id": "NA18",
+        "priority": "P0",
+        "test": "TestNodeBridgeNpmDependency",
+        "pass": "A fixture package resolves through the symlinked node_modules; no install is attempted."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "NT1",
+        "depends_on": [],
+        "writes": [
+          "scripts/gen_playbook_node_design.py",
+          "docs/playbook-node-design.json",
+          "docs/playbook-node-design.html"
+        ],
+        "done": "Generator emits JSON+HTML; --check passes; inheritance validates."
+      },
+      {
+        "id": "NT2",
+        "depends_on": [
+          "NT1"
+        ],
+        "writes": [
+          "docs/playbook-node-design.md"
+        ],
+        "done": "Narrative companion points to canonical JSON/HTML; no divergent facts."
+      },
+      {
+        "id": "NT3",
+        "depends_on": [
+          "NT1"
+        ],
+        "writes": [
+          "internal/playbook/python.go",
+          "internal/playbook/python_bootstrap.py"
+        ],
+        "done": "protocol/language are additive; Python ignores unknown fields; tests green."
+      },
+      {
+        "id": "NT4",
+        "depends_on": [
+          "NT3"
+        ],
+        "writes": [
+          "internal/playbook/bridge.go",
+          "internal/playbook/python.go",
+          "internal/playbook/node.go"
+        ],
+        "done": "ScriptPlaybook/runtimeSpec/handleRequest extracted; Python behavior unchanged."
+      },
+      {
+        "id": "NT5",
+        "depends_on": [
+          "NT4"
+        ],
+        "writes": [
+          "internal/playbook/node.go",
+          "internal/playbook/node_bootstrap.js"
+        ],
+        "done": "Node implements the same catalog and state machines."
+      },
+      {
+        "id": "NT6",
+        "depends_on": [
+          "NT5"
+        ],
+        "writes": [
+          "internal/playbook/node_bootstrap.js"
+        ],
+        "done": "converge/worker/lane/deadletter/error line mapping pass."
+      },
+      {
+        "id": "NT7",
+        "depends_on": [
+          "NT4"
+        ],
+        "writes": [
+          "internal/playbook/rows.go",
+          "internal/colony/playbook_tools.go"
+        ],
+        "done": "scriptLanguage and .play.js/.play.ts persistence resolve deterministically."
+      },
+      {
+        "id": "NT8",
+        "depends_on": [
+          "NT5"
+        ],
+        "writes": [
+          "internal/playbook/node_bootstrap.js"
+        ],
+        "done": "TypeScript version gate and unsupported-syntax errors pass."
+      },
+      {
+        "id": "NT9",
+        "depends_on": [
+          "NT5"
+        ],
+        "writes": [
+          "contracts/env-vars.json"
+        ],
+        "done": "HIVE_NODE registered as go_only with rationale."
+      },
+      {
+        "id": "NT10",
+        "depends_on": [
+          "NT5",
+          "NT7"
+        ],
+        "writes": [
+          "internal/playbook/node_test.go",
+          "internal/colony/playbook_node_test.go"
+        ],
+        "done": "Bridge/contract tests pass; no silent skip."
+      },
+      {
+        "id": "NT11",
+        "depends_on": [
+          "NT10"
+        ],
+        "writes": [],
+        "done": "Cross-language conformance passes; field-level diff is clean."
+      },
+      {
+        "id": "NT12",
+        "depends_on": [
+          "NT11",
+          "NT9"
+        ],
+        "writes": [],
+        "done": "Full CI, CGO=0 six-platform build, and real E2E pass."
+      },
+      {
+        "id": "NT13",
+        "depends_on": [
+          "NT5"
+        ],
+        "writes": [
+          "internal/playbook/bridge.go",
+          "internal/colony/playbook_tools.go",
+          "internal/playbook/node_extra_test.go"
+        ],
+        "done": "node_modules symlink + resolveNodeModulesPath; ESM bare import test passes."
+      }
+    ],
+    "risks": [
+      {
+        "risk": "Node and Python transports diverge in error/terminal semantics",
+        "impact": "queens see different payloads; tests lie",
+        "mitigation": "inherit the frozen transport invariants; cross-language conformance suite."
+      },
+      {
+        "risk": "JS tracker_query is async while Python is sync",
+        "impact": "scripts written for one language fail on the other",
+        "mitigation": "document the difference; type it as Promise; never fake sync."
+      },
+      {
+        "risk": "TypeScript type stripping is not a full transpiler",
+        "impact": "enum/namespace/decorator scripts fail",
+        "mitigation": "version gate; explicit error; precompile fallback."
+      },
+      {
+        "risk": "Copying handleRequest instead of extracting it",
+        "impact": "two implementations drift immediately",
+        "mitigation": "transport T5 is a prerequisite; Node implements runtimeSpec + node_bootstrap.js."
+      },
+      {
+        "risk": "HIVE_NODE drifts from the env ledger",
+        "impact": "env-surface audit fails",
+        "mitigation": "register go_only with rationale; --check in CI."
+      },
+      {
+        "risk": "Windows process cleanup leaves grandchildren",
+        "impact": "orphan Node processes",
+        "mitigation": "document; prefer Unix process groups; future Job Object."
+      }
+    ],
+    "open_questions": [
+      "Should .play.ts be v1 or a follow-up? Proposed: v1 behind the Node >= 22.6 gate.",
+      "Should .play.mjs/.cjs/.mts/.cts be supported? Proposed: only .play.js/.play.ts in v1.",
+      "Is globalThis + ctx enough, or is a virtual @hive/playbook module needed? Proposed: enough.",
+      "Should tracker_query be renamed tracker_query_async? Proposed: keep the name with Promise typing.",
+      "Should the error type be PythonBridgeError or a language-neutral BridgeError? Proposed: rename when the interface is extracted."
+    ],
+    "verification": [
+      {
+        "command": "go test ./internal/playbook -run 'TestNode|TestResolveNode' -count=1",
+        "result": "PASS (28 tests)"
+      },
+      {
+        "command": "go test ./internal/colony -run 'TestRunPlaybookNode|TestRunPlaybookSavedNode|TestRunPlaybookNodeTypeScript|TestRunPlaybookNodeLoadError|TestNodePlaybook|TestNodeAndPython' -count=1",
+        "result": "PASS (9 tests)"
+      },
+      {
+        "command": "go test ./internal/playbook ./internal/colony -count=1",
+        "result": "PASS"
+      },
+      {
+        "command": "go test ./internal/cli -run Playbook -count=1",
+        "result": "PASS (real-LLM Node E2E is opt-in)"
+      },
+      {
+        "command": "go build ./...",
+        "result": "PASS"
+      },
+      {
+        "command": "gofmt -l internal/playbook internal/colony",
+        "result": "clean"
+      },
+      {
+        "command": "go vet ./internal/playbook ./internal/colony",
+        "result": "clean"
+      },
+      {
+        "command": "uv run --no-project python go_hive/scripts/gen_playbook_node_design.py --check",
+        "result": "OK"
+      }
+    ],
+    "unverified": [
+      "Node version matrix: only Node 24.21.0 verified on this machine; 20/22/23 untested.",
+      "TypeScript edge syntax: enum/namespace/decorator failure text not exercised.",
+      "Windows process cleanup: no process group; grandchildren may outlive.",
+      "npm dependency portability: resolution order is colony/cwd node_modules; Windows symlink may fail; no package installation is performed.",
+      "Real LLM Node E2E (NA15) is opt-in and not run in acceptance.",
+      "Large payload / long single line: 32 MiB cap, not stress-tested.",
+      "Bun / Deno / wasm: out of scope."
+    ]
+  }
+}

@@ -14,6 +14,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/shark2202/go_hive/go-hive/internal/acp"
 	"github.com/shark2202/go_hive/go-hive/internal/atomicfs"
 	"github.com/shark2202/go_hive/go-hive/internal/claudecode"
 	"github.com/shark2202/go_hive/go-hive/internal/eventbus"
@@ -54,6 +55,10 @@ type QueenMailAdapter struct {
 	// claudecode); the adapter keeps the concrete values for the dashboard.
 	claude       *claudecode.Store
 	claudeRunner *claudecode.Runner
+	// acp is the conversations/inboxes and runner of ACP queens, when any are
+	// configured. Both are nil otherwise.
+	acpStore  *acp.Store
+	acpRunner *acp.Runner
 
 	// replySubs marks the thread sessions whose words are taken back to their
 	// writers: one subscription per live conversation, however many letters
@@ -120,9 +125,21 @@ func NewQueenMailAdapter(options QueenMailAdapterOptions) *QueenMailAdapter {
 	}
 	adapter.mail = queenmail.New(home, queenmail.LoadConfig(home), adapter)
 	adapter.claude = claudecode.NewStore(home)
-	adapter.mail.SetClaudeInboxes(adapter.claude)
 	adapter.claudeRunner = claudecode.NewRunner(adapter.mail, adapter.claude)
-	adapter.mail.SetClaudeRunner(adapter.claudeRunner)
+	adapter.mail.SetRuntime(queenmail.Runtime{
+		Kind:    queenmail.KindClaudeCode,
+		Inboxes: adapter.claude,
+		Runner:  adapter.claudeRunner,
+	})
+	if hasACPAgents(adapter.mail.Config()) {
+		adapter.acpStore = acp.NewStore(home)
+		adapter.acpRunner = acp.NewRunner(adapter.mail, adapter.acpStore)
+		adapter.mail.SetRuntime(queenmail.Runtime{
+			Kind:    queenmail.KindACP,
+			Inboxes: adapter.acpStore,
+			Runner:  adapter.acpRunner,
+		})
+	}
 	return adapter
 }
 
@@ -167,6 +184,22 @@ func (a *QueenMailAdapter) ClaudeRunner() *claudecode.Runner {
 	return a.claudeRunner
 }
 
+// ACPStore is the conversations and inboxes of the configured ACP queens.
+func (a *QueenMailAdapter) ACPStore() *acp.Store {
+	if a == nil {
+		return nil
+	}
+	return a.acpStore
+}
+
+// ACPRunner runs the ACP queens' turns.
+func (a *QueenMailAdapter) ACPRunner() *acp.Runner {
+	if a == nil {
+		return nil
+	}
+	return a.acpRunner
+}
+
 // TokenFor is the token a Claude Code run writes from conversation ref with.
 func (a *QueenMailAdapter) TokenFor(ref string) string {
 	if a == nil || a.mail == nil {
@@ -197,6 +230,14 @@ func (a *QueenMailAdapter) Correspondents(queenID string) []map[string]any {
 		return []map[string]any{}
 	}
 	return a.mail.Correspondents(queenID)
+}
+
+// Groups lists the groups queenID may send to.
+func (a *QueenMailAdapter) Groups(queenID string) []map[string]any {
+	if a == nil || a.mail == nil {
+		return []map[string]any{}
+	}
+	return a.mail.Groups(queenID)
 }
 
 // SendFromConversation hands a letter from a Claude Code queen's conversation
@@ -260,7 +301,7 @@ func (a *QueenMailAdapter) Deliver(ctx context.Context, toQueen, writer, fromRef
 	// Subscribe before the letter enters the turn: a fast answer must not miss
 	// the events that carry it back.
 	a.subscribeReplies(session, toQueen, writer)
-	if err := queenMailInject(session, queenmail.LetterText(letter.FromName, letter.From, letter.Text)); err != nil {
+	if err := queenMailInject(session, queenmail.LetterTextFor(letter.FromName, letter.From, letter.Group, letter.Text)); err != nil {
 		return "", queenMailError(toQueen + " can't take letters now: " + err.Error())
 	}
 	return session.ID, nil
@@ -421,9 +462,16 @@ func queenMailInject(session *Session, text string) error {
 		return errors.New("no session")
 	}
 	if session.Chat != nil {
-		return session.Chat.InjectQueenMail(text)
+		if err := session.Chat.InjectQueenMail(text); err != nil {
+			return err
+		}
+		publishClientInputReceived(session, text, 0, nil)
+		return nil
 	}
 	if found, err := injectQueenEvent(session, text, true); found {
+		if err == nil {
+			publishClientInputReceived(session, text, 0, nil)
+		}
 		return err
 	}
 	return errors.New("the queen isn't running")
@@ -604,6 +652,15 @@ func queenMailAttachedFiles(result string) []string {
 		}
 	}
 	return files
+}
+
+func hasACPAgents(config queenmail.Config) bool {
+	for _, queen := range config.AgentQueens() {
+		if queen.Kind == queenmail.KindACP {
+			return true
+		}
+	}
+	return false
 }
 
 func isQueenMailVisibleError(text string) bool {

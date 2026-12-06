@@ -13,6 +13,7 @@ type queenMailStub struct {
 	tokens         map[string]string
 	queens         map[string]string
 	correspondents map[string][]map[string]any
+	groups         map[string][]map[string]any
 	letter         map[string]any
 	letterErr      error
 	lastLetter     []string
@@ -33,6 +34,10 @@ func (stub *queenMailStub) QueenOf(ref string) (string, bool) {
 
 func (stub *queenMailStub) Correspondents(queenID string) []map[string]any {
 	return stub.correspondents[queenID]
+}
+
+func (stub *queenMailStub) Groups(queenID string) []map[string]any {
+	return stub.groups[queenID]
 }
 
 func (stub *queenMailStub) SendFromConversation(ref, to, message string) (map[string]any, error) {
@@ -77,6 +82,7 @@ func containsSubstring(text, want string) bool {
 }
 
 // Parity: framework/server/tests/test_claude_code_queens.py::test_the_routes_want_the_token_and_one_of_her_conversations
+// Parity-exempt: queen mail groups (gohive extension)
 func TestQueenMailRoutesWantTheTokenAndOneOfHerConversations(t *testing.T) {
 	ref := "claude_code:queen_claude:abc"
 	stub := &queenMailStub{
@@ -87,6 +93,9 @@ func TestQueenMailRoutesWantTheTokenAndOneOfHerConversations(t *testing.T) {
 				{"id": "queen_ava", "name": "Ava", "title": "Cartographer"},
 				{"id": "queen_ivy", "name": "Ivy", "title": "Cartographer"},
 			},
+		},
+		groups: map[string][]map[string]any{
+			"queen_claude": {{"name": "research", "members": []any{"queen_ava"}}},
 		},
 		letter: map[string]any{"sent": "hop_1", "to": "queen_ivy", "depth": 1},
 	}
@@ -110,10 +119,15 @@ func TestQueenMailRoutesWantTheTokenAndOneOfHerConversations(t *testing.T) {
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("queens status = %d, body = %s", recorder.Code, recorder.Body.String())
 	}
-	expected := map[string]any{"queens": []any{
-		map[string]any{"id": "queen_ava", "name": "Ava", "title": "Cartographer"},
-		map[string]any{"id": "queen_ivy", "name": "Ivy", "title": "Cartographer"},
-	}}
+	expected := map[string]any{
+		"queens": []any{
+			map[string]any{"id": "queen_ava", "name": "Ava", "title": "Cartographer"},
+			map[string]any{"id": "queen_ivy", "name": "Ivy", "title": "Cartographer"},
+		},
+		"groups": []any{
+			map[string]any{"name": "research", "members": []any{"queen_ava"}},
+		},
+	}
 	if body := queenDecodeResponse(t, recorder); !reflect.DeepEqual(body, expected) {
 		t.Fatalf("body = %#v", body)
 	}

@@ -31,6 +31,9 @@ go list -json ./...  ─────┘                       └─→ 5 张图
 | `docs/architecture/MODULES.md` | 人 | 67 个包的模块表与分层检查结果 |
 
 > `capability-map.mmd`、`dependency-map.*`、`MODULES.md`、`capability-tech-crosswalk.md`、`contracts.md`、`graph.json` 都是生成物。改分层、能力或契约请改 `model.yaml`，不要手改生成物。
+>
+> 概念层本体论：**结构化源** [`architecture/ontology.json`](../architecture/ontology.json)（面向 agent）；**可视化页** [ontology.html](ontology.html)（面向人，由 `scripts/gen_ontology.py` 生成）。
+> 生成：`uv run --no-project python scripts/gen_ontology.py`；校验：加 `--check`。JSON 是唯一权威源，不再保留重复的叙述版 Markdown。
 
 ---
 

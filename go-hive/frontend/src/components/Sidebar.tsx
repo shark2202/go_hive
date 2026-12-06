@@ -346,7 +346,7 @@ export default function Sidebar() {
             className="w-8 h-8 rounded-md flex items-center justify-center text-foreground/60 hover:text-foreground hover:bg-sidebar-item-hover transition-colors">
             <MessageSquarePlus className="w-4 h-4" />
           </button>
-          <button onClick={() => navigate("/org-chart")} title={t("Org Chart")}
+          <button onClick={() => navigate("/org-chart")} title={t("Queens")}
             className="w-8 h-8 rounded-md flex items-center justify-center text-foreground/60 hover:text-foreground hover:bg-sidebar-item-hover transition-colors">
             <Network className="w-4 h-4" />
           </button>
@@ -447,7 +447,7 @@ export default function Sidebar() {
           className="flex items-center gap-2 px-3 py-[5px] rounded-md text-[12.5px] text-foreground/65 hover:bg-sidebar-item-hover hover:text-foreground transition-all duration-150"
         >
           <Network className="w-[15px] h-[15px] opacity-70" />
-          <span>{t("Org Chart")}</span>
+          <span>{t("Queens")}</span>
         </button>
         <button
           onClick={() => setLibraryExpanded((v) => !v)}

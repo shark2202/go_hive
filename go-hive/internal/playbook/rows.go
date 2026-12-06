@@ -120,8 +120,17 @@ func SanitizeName(name string) string {
 	return safe
 }
 
-func PersistScript(colonyDir, name, script string) (string, bool) {
-	target := filepath.Join(colonyDir, "playbooks", SanitizeName(name)+".play.py")
+// PersistScriptAs saves an inline script under the colony library with the
+// given extension (".play.py", ".play.js" or ".play.ts"). An empty extension
+// means Python, preserving PersistScript's historical behavior.
+func PersistScriptAs(colonyDir, name, script, ext string) (string, bool) {
+	if ext == "" {
+		ext = ".play.py"
+	}
+	if !strings.HasPrefix(ext, ".") {
+		ext = "." + ext
+	}
+	target := filepath.Join(colonyDir, "playbooks", SanitizeName(name)+ext)
 	if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
 		return "", false
 	}
@@ -129,6 +138,10 @@ func PersistScript(colonyDir, name, script string) (string, bool) {
 		return "", false
 	}
 	return target, true
+}
+
+func PersistScript(colonyDir, name, script string) (string, bool) {
+	return PersistScriptAs(colonyDir, name, script, ".play.py")
 }
 
 func SavedPlaybookNames(playbooksDir string) []string {
@@ -144,12 +157,17 @@ func SavedPlaybookNames(playbooksDir string) []string {
 			continue
 		}
 		var base string
-		switch {
-		case strings.HasSuffix(name, ".play.py"):
-			base = strings.TrimSuffix(name, ".play.py")
-		case strings.HasSuffix(name, ".play.json"):
-			base = strings.TrimSuffix(name, ".play.json")
-		default:
+		for _, suffix := range []string{
+			".play.json", ".play.py",
+			".play.js", ".play.mjs", ".play.cjs",
+			".play.ts", ".play.mts", ".play.cts",
+		} {
+			if strings.HasSuffix(name, suffix) {
+				base = strings.TrimSuffix(name, suffix)
+				break
+			}
+		}
+		if base == "" {
 			continue
 		}
 		if _, dup := seen[base]; dup {
@@ -191,7 +209,16 @@ func ResolveScript(playbook, playbookPath, playbookName *string, playbooksDir st
 	if truthyStringPtr(playbookName) {
 		base := filepath.Join(playbooksDir, SanitizeName(*playbookName))
 		var p string
-		for _, candidate := range []string{base + ".play.json", base + ".play.py"} {
+		for _, candidate := range []string{
+			base + ".play.json",
+			base + ".play.py",
+			base + ".play.js",
+			base + ".play.mjs",
+			base + ".play.cjs",
+			base + ".play.ts",
+			base + ".play.mts",
+			base + ".play.cts",
+		} {
 			info, statErr := os.Stat(candidate)
 			if statErr != nil || info.IsDir() {
 				continue

@@ -6,12 +6,14 @@ const getPersona = vi.fn();
 const setPersona = vi.fn();
 const refresh = vi.fn();
 const openCreateColony = vi.fn();
-const setDecommissioned = vi.fn();
 
 vi.mock("@/api/queens", () => ({
   queensApi: {
     getPersona: (id: string) => getPersona(id),
     setPersona: (id: string, fields: unknown) => setPersona(id, fields),
+    listRemoved: async () => ({ queens: [] }),
+    removeQueen: async (id: string) => ({ queen_id: id, removed: true }),
+    restoreQueen: async (id: string) => ({ queen_id: id, removed: false }),
     getOverview: async () => ({
       queen_id: "queen_x",
       memory: { count: 3, limit: 200, by_type: { preference: 2, feedback: 1 } },
@@ -48,7 +50,6 @@ vi.mock("@/context/ColonyContext", () => ({
   }),
 }));
 vi.mock("@/context/CreateColonyContext", () => ({ useCreateColony: () => ({ openCreateColony }) }));
-vi.mock("@/lib/me", () => ({ useQueenDecommission: () => ({ isDecommissioned: false, setDecommissioned, saving: false }) }));
 
 import QueenProfilePage from "./queen-profile";
 
@@ -72,7 +73,7 @@ function renderPage(before: string[] = []) {
 
 describe("QueenProfilePage", () => {
   beforeEach(() => {
-    for (const f of [getPersona, setPersona, refresh, openCreateColony, setDecommissioned]) f.mockReset();
+    for (const f of [getPersona, setPersona, refresh, openCreateColony]) f.mockReset();
     getPersona.mockResolvedValue({ queen_id: "queen_x", persona: PERSONA });
     setPersona.mockImplementation(async (_id: string, fields: Record<string, unknown>) => ({ queen_id: "queen_x", persona: { ...PERSONA, ...fields } }));
   });

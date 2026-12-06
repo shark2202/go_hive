@@ -239,8 +239,9 @@ func RunPlaybook(ctx context.Context, spawner RunWorkerSpawner, input map[string
 		return jsonPayload(map[string]any{"error": err.Error()}, true)
 	}
 
-	if isPythonPlaybook(sourcePath, scriptText) {
-		return runPythonPlaybook(ctx, runtime, binding, input, scriptText, sourcePath)
+	language := scriptLanguage(sourcePath, scriptText)
+	if language == "python" || language == "node" {
+		return runScriptPlaybook(ctx, runtime, binding, input, scriptText, sourcePath, language)
 	}
 
 	spec, parseErr := parseNativePlaybook(scriptText)
@@ -353,40 +354,107 @@ func RunPlaybook(ctx context.Context, spawner RunWorkerSpawner, input map[string
 	return jsonPayload(payload, false)
 }
 
-// isPythonPlaybook decides which runner owns a resolved script. An explicit
+// scriptLanguage decides which runner owns a resolved script. An explicit
 // extension wins; an inline body is Python unless it is a JSON object (the
 // native form). The JSON-object heuristic matches the previous native parse
 // split, so a malformed native playbook still reports a JSON error instead of
 // being shipped to the interpreter.
-func isPythonPlaybook(sourcePath, scriptText string) bool {
+func scriptLanguage(sourcePath, scriptText string) string {
 	lower := strings.ToLower(strings.TrimSpace(sourcePath))
-	if strings.HasSuffix(lower, ".play.py") {
-		return true
+	switch {
+	case strings.HasSuffix(lower, ".play.py"):
+		return "python"
+	case strings.HasSuffix(lower, ".play.js"),
+		strings.HasSuffix(lower, ".play.mjs"),
+		strings.HasSuffix(lower, ".play.cjs"),
+		strings.HasSuffix(lower, ".play.ts"),
+		strings.HasSuffix(lower, ".play.mts"),
+		strings.HasSuffix(lower, ".play.cts"):
+		return "node"
+	case strings.HasSuffix(lower, ".play.json"):
+		return "native"
 	}
-	if strings.HasSuffix(lower, ".play.json") {
-		return false
+	if looksLikeJSONObject(scriptText) {
+		return "native"
 	}
-	return !looksLikeJSONObject(scriptText)
+	if looksLikeNodeScript(scriptText) {
+		return "node"
+	}
+	return "python"
 }
 
-// runPythonPlaybook executes the `.play.py` form: resolve the interpreter,
-// load the script synchronously (compile + exec + meta validation), persist an
-// inline script to the colony library, then drive the bridge's RPC hooks. The
-// payloads are upstream's, field for field (see playbook_verbatim.go): load
-// failure, concurrency failure, fast-path completion/failure, the async
-// "started" acknowledgement, and the [PLAYBOOK_COMPLETE] notice.
-func runPythonPlaybook(ctx context.Context, runtime playbookRuntime, binding *tracker.Binding, input map[string]any, scriptText, sourcePath string) (string, bool) {
+// resolveNodeModulesPath picks the node_modules directory a Node playbook can
+// import from: colony-local first, then the colony's playbooks dir, then the
+// host process working directory. The bridge never installs or manages
+// packages; the deployment (or the user) provides them.
+func resolveNodeModulesPath(colonyDir string) string {
+	candidates := []string{
+		filepath.Join(colonyDir, "node_modules"),
+		filepath.Join(colonyDir, "playbooks", "node_modules"),
+	}
+	if wd, err := os.Getwd(); err == nil {
+		candidates = append(candidates, filepath.Join(wd, "node_modules"))
+	}
+	for _, candidate := range candidates {
+		if info, err := os.Stat(candidate); err == nil && info.IsDir() {
+			return candidate
+		}
+	}
+	return ""
+}
+
+// looksLikeNodeScript recognizes an inline Node/TypeScript playbook. The
+// upstream contract has no language field, so inline bodies are otherwise
+// Python; an ESM/CJS playbook is unambiguous from its top-level exports.
+func looksLikeNodeScript(scriptText string) bool {
+	trimmed := strings.TrimSpace(scriptText)
+	if trimmed == "" {
+		return false
+	}
+	return strings.Contains(trimmed, "export const meta") ||
+		strings.Contains(trimmed, "export async function run") ||
+		strings.Contains(trimmed, "module.exports") ||
+		strings.Contains(trimmed, "exports.meta")
+}
+
+// isPythonPlaybook is kept for existing callers/tests; new code should use
+// scriptLanguage so Node and native stay explicit.
+func isPythonPlaybook(sourcePath, scriptText string) bool {
+	return scriptLanguage(sourcePath, scriptText) == "python"
+}
+
+// runScriptPlaybook executes a `.play.py` / `.play.js` / `.play.ts` script:
+// resolve the interpreter, load the script synchronously (compile + exec +
+// meta validation), persist an inline script to the colony library, then drive
+// the bridge's RPC hooks. The payloads are upstream's, field for field (see
+// playbook_verbatim.go): load failure, concurrency failure, fast-path
+// completion/failure, the async "started" acknowledgement, and the
+// [PLAYBOOK_COMPLETE] notice.
+func runScriptPlaybook(ctx context.Context, runtime playbookRuntime, binding *tracker.Binding, input map[string]any, scriptText, sourcePath, language string) (string, bool) {
 	runID := newPlaybookRunID()
 	logDB := filepath.Join(binding.Dir, "colony.db")
 	executor := &workerDispatchExecutor{runtime: runtime, runID: runID}
-	handle, err := playbook.StartPythonPlaybook(ctx, scriptText, playbook.PythonOptions{
-		DispatchOne: executor.dispatchOne,
-		QueryRows:   queryRowsForBinding(binding),
-		RunID:       runID,
-	})
+	var handle *playbook.ScriptPlaybook
+	var err error
+	if language == "node" {
+		handle, err = playbook.StartNodePlaybook(ctx, scriptText, playbook.NodeOptions{
+			DispatchOne:     executor.dispatchOne,
+			QueryRows:       queryRowsForBinding(binding),
+			RunID:           runID,
+			SourcePath:      sourcePath,
+			NodeModulesPath: resolveNodeModulesPath(binding.Dir),
+		})
+	} else {
+		handle, err = playbook.StartPythonPlaybook(ctx, scriptText, playbook.PythonOptions{
+			DispatchOne: executor.dispatchOne,
+			QueryRows:   queryRowsForBinding(binding),
+			RunID:       runID,
+			SourcePath:  sourcePath,
+		})
+	}
 	if err != nil {
 		if playbook.IsPythonUnavailable(err) {
-			return unsupportedPythonInterpreterPayload(err, input, sourcePath)
+			return unsupportedInterpreterPayload(err, input, sourcePath, language)
 		}
 		concise, full := playbook.ErrorDetail(err)
 		var scriptErr *playbook.PythonScriptError
@@ -419,8 +487,18 @@ func runPythonPlaybook(ctx context.Context, runtime playbookRuntime, binding *tr
 	if sourcePath != "" {
 		sourceCopy := sourcePath
 		savedPath = &sourceCopy
-	} else if path, ok := playbook.PersistScript(binding.Dir, name, scriptText); ok {
-		savedPath = &path
+	} else {
+		ext := ".play.py"
+		if language == "node" {
+			ext = ".play.js"
+			lower := strings.ToLower(sourcePath)
+			if strings.HasSuffix(lower, ".ts") || strings.HasSuffix(lower, ".mts") || strings.HasSuffix(lower, ".cts") {
+				ext = ".play.ts"
+			}
+		}
+		if path, ok := playbook.PersistScriptAs(binding.Dir, name, scriptText, ext); ok {
+			savedPath = &path
+		}
 	}
 
 	// ---- concurrency: queen-declared, honored, rejected only if too big ----
@@ -556,15 +634,22 @@ func runPythonPlaybook(ctx context.Context, runtime playbookRuntime, binding *tr
 	return jsonPayload(playbookStartedPayload(runID, concurrency, logDB, payloadName, savedPath), false)
 }
 
-// unsupportedPythonInterpreterPayload is the honest terminal answer when the
-// environment has no usable Python: the script is identified, nothing was
-// dispatched, and the reason names the lookup that failed.
-func unsupportedPythonInterpreterPayload(cause error, input map[string]any, sourcePath string) (string, bool) {
+// unsupportedInterpreterPayload is the honest terminal answer when the
+// environment has no usable interpreter for the script's language: the script
+// is identified, nothing was dispatched, and the reason names the lookup that
+// failed.
+func unsupportedInterpreterPayload(cause error, input map[string]any, sourcePath, language string) (string, bool) {
 	name := strings.TrimSpace(stringValue(input["playbook_name"]))
+	detail := "Python playbooks need an external Python 3.8+ interpreter"
+	envVar := "HIVE_PYTHON"
+	if language == "node" {
+		detail = "Node playbooks need an external Node 20+ interpreter (Node 22.6+ for .play.ts)"
+		envVar = "HIVE_NODE"
+	}
 	payload := map[string]any{
 		"status": "unsupported",
-		"error": "run_playbook: Python playbooks need an external Python 3.8+ interpreter, but none is " +
-			"available. Install Python 3 or set HIVE_PYTHON to the interpreter path; no workers were " +
+		"error": "run_playbook: " + detail + ", but none is " +
+			"available. Install it or set " + envVar + " to the interpreter path; no workers were " +
 			"dispatched and no success is being reported. Detail: " + cause.Error(),
 		"playbook_name": name,
 		"playbook_path": sourcePath,
@@ -574,6 +659,11 @@ func unsupportedPythonInterpreterPayload(cause error, input map[string]any, sour
 		payload["playbook_path"] = "(inline script, not saved)"
 	}
 	return jsonPayload(payload, true)
+}
+
+// unsupportedPythonInterpreterPayload is kept for existing callers/tests.
+func unsupportedPythonInterpreterPayload(cause error, input map[string]any, sourcePath string) (string, bool) {
+	return unsupportedInterpreterPayload(cause, input, sourcePath, "python")
 }
 
 // nativePlaybookSpec is the JSON contract described in RunPlaybookToolDef.
@@ -913,7 +1003,16 @@ func resolvePlaybookScript(inline, path, name, playbooksDir string) (script, sou
 	}
 	if name != "" {
 		base := filepath.Join(playbooksDir, playbook.SanitizeName(name))
-		for _, candidate := range []string{base + ".play.json", base + ".play.py"} {
+		for _, candidate := range []string{
+			base + ".play.json",
+			base + ".play.py",
+			base + ".play.js",
+			base + ".play.mjs",
+			base + ".play.cjs",
+			base + ".play.ts",
+			base + ".play.mts",
+			base + ".play.cts",
+		} {
 			info, statErr := os.Stat(candidate)
 			if statErr != nil || info.IsDir() {
 				continue

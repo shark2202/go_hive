@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"math"
 	"os"
 	"sort"
@@ -40,31 +41,57 @@ const (
 	DefaultClaudeTimeoutMinutes = 30
 )
 
-// ClaudeQueen is one queen run by Claude Code, as queen_mail.claude_code
-// configures her.
+const (
+	// GroupLimitPerSend counts one group send as one letter against
+	// queen_mail.daily_limit.
+	GroupLimitPerSend = "per_send"
+	// GroupLimitPerRecipient counts one group send as one letter per member.
+	GroupLimitPerRecipient = "per_recipient"
+)
+
+// KindClaudeCode is the runner kind of a queen run by Claude Code.
+const KindClaudeCode = "claude-code"
+
+// KindACP is the runner kind of a queen run through ACP.
+const KindACP = "acp"
+
+// PermissionPolicy is an ACP queen's unattended permission policy.
+type PermissionPolicy struct {
+	Default          string   // "deny" (default) or "allow"
+	AllowTools       []string // exact tool names
+	AllowOptionKinds []string // default ["allow_once"]; "allow_always" must be listed
+}
+
+// AgentQueen is one queen run by an external agent (queen_mail.claude_code or,
+// later, queen_mail.runners.<kind>). Claude's fields keep their existing shape
+// so the Claude runner and its storage stay byte-for-byte compatible.
 //
 // Parity: framework/config.py::ClaudeCodeQueenConfig
-type ClaudeQueen struct {
+type AgentQueen struct {
+	// Kind selects the adapter: "claude-code" (default) or "acp".
+	Kind string
+
 	ID    string
 	Name  string
 	Title string
-	// Command is the Claude Code program and any arguments to put before
-	// Hive's own.
+	// Command is the program and any arguments to put before Hive's own.
 	Command []string
-	// Auth is how she pays: "api_key" (the supported way) or "subscription"
-	// (a Claude plan signed in in her config folder, at the user's risk).
+
+	// Auth is how she pays: Claude "api_key" (the supported way) or
+	// "subscription" (a Claude plan signed in in her config folder, at the
+	// user's risk); ACP uses "agent" (the agent manages its own login).
 	Auth   string
 	APIKey string
-	// APIBase is ANTHROPIC_BASE_URL for her runs: a gateway in front of the
+	// APIBase is ANTHROPIC_BASE_URL for Claude runs: a gateway in front of the
 	// API.
 	APIBase string
 	// ConfigDir is her CLAUDE_CONFIG_DIR; empty uses
 	// HIVE_HOME/claude_code/<id>/config.
 	ConfigDir string
 	// Cwd is the folder she works in; empty uses
-	// HIVE_HOME/claude_code/<id>/workspace.
+	// HIVE_HOME/claude_code/<id>/workspace (or agents/<kind>/<id>/workspace).
 	Cwd string
-	// PermissionMode is passed to --permission-mode as is.
+	// PermissionMode is passed to --permission-mode as is (Claude only).
 	PermissionMode string
 	AllowedTools   []string
 	// DisallowedTools and AddDirs are passed to --disallowedTools/--add-dir.
@@ -79,16 +106,37 @@ type ClaudeQueen struct {
 	SystemPrompt string
 	// Env holds extra environment variables for her runs.
 	Env map[string]string
+
+	// ACP-only knobs; zero values get ACP defaults in normalizeAgent.
+	ProtocolVersion int
+	Permission      *PermissionPolicy
+	MaxSessions     int
+	IdleSeconds     int
+	// KindConfig is the raw entry of a kind whose fields are not typed here.
+	KindConfig map[string]any
 }
+
+// ClaudeQueen is the historical name for an AgentQueen. It is a type alias so
+// existing Claude code and tests keep compiling during the migration.
+type ClaudeQueen = AgentQueen
 
 // String redacts the API key, as upstream's repr=False does, so a logged or
 // dumped configuration never prints a secret.
-func (q ClaudeQueen) String() string {
+func (q AgentQueen) String() string {
 	redacted := q
 	if redacted.APIKey != "" {
 		redacted.APIKey = "«redacted»"
 	}
-	type plain ClaudeQueen
+	// KindConfig may carry credentials for any kind; redact it whole.
+	if len(redacted.KindConfig) > 0 {
+		redacted.KindConfig = map[string]any{"«redacted»": true}
+	}
+	// Non-Claude kinds' Env is redacted too; Claude keeps the legacy shape
+	// (its Env redaction is a separate change).
+	if redacted.Kind != "" && redacted.Kind != KindClaudeCode && len(redacted.Env) > 0 {
+		redacted.Env = map[string]string{"«redacted»": "«redacted»"}
+	}
+	type plain AgentQueen
 	return fmt.Sprintf("%+v", plain(redacted))
 }
 
@@ -100,14 +148,24 @@ type Config struct {
 	DailyLimit       int
 	MaxDepth         int
 	MaxParallelTurns int
-	ClaudeCode       map[string]ClaudeQueen
-	// claudeCodeOrder is the queen_mail.claude_code key order read from the
-	// JSON source. Go maps lose insertion order, while upstream's
-	// config.claude_code is an ordered dict: correspondents() and the
-	// dashboard list render her entries in the order the user wrote them.
-	// ConfigFromHive cannot recover it and falls back to sorted keys;
-	// ConfigFromJSON/LoadConfig preserve it.
-	claudeCodeOrder []string
+	// Groups maps a group name to its member queen ids. A letter addressed to
+	// "group:<name>" fans out to each member.
+	Groups map[string][]string
+	// GroupLimitMode is GroupLimitPerSend (default) or GroupLimitPerRecipient.
+	GroupLimitMode string
+
+	// Agents is the source of truth: every configured external queen by id.
+	// During the Phase 1 migration ClaudeCode is kept as a derived projection
+	// of Agents with Kind == "claude-code" so existing call sites keep working.
+	Agents map[string]AgentQueen
+	// agentOrder is the source order of Agents (JSON insertion order, or
+	// sorted ids for a programmatically built Config).
+	agentOrder []string
+	// UnknownRunners keeps raw entries of kinds this build does not know.
+	UnknownRunners map[string]map[string]json.RawMessage
+
+	// Deprecated: derived from Agents; read Agents in new code.
+	ClaudeCode map[string]ClaudeQueen
 }
 
 // DefaultConfig is queen_mail's "off" configuration.
@@ -116,7 +174,11 @@ func DefaultConfig() Config {
 		DailyLimit:       DefaultDailyLimit,
 		MaxDepth:         DefaultMaxDepth,
 		MaxParallelTurns: DefaultMaxParallelTurns,
+		Agents:           map[string]AgentQueen{},
+		UnknownRunners:   map[string]map[string]json.RawMessage{},
 		ClaudeCode:       map[string]ClaudeQueen{},
+		Groups:           map[string][]string{},
+		GroupLimitMode:   GroupLimitPerSend,
 	}
 }
 
@@ -149,19 +211,62 @@ func ConfigFromHive(hive map[string]any) Config {
 	config.MaxDepth = positiveInt(section["max_depth"], config.MaxDepth)
 	config.MaxParallelTurns = positiveInt(section["max_parallel_turns"], config.MaxParallelTurns)
 
+	config.GroupLimitMode = GroupLimitPerSend
+	if rawMode, ok := section["group_limit_mode"].(string); ok && rawMode == GroupLimitPerRecipient {
+		config.GroupLimitMode = GroupLimitPerRecipient
+	}
+	if rawGroups, ok := section["groups"].(map[string]any); ok {
+		config.Groups = parseGroups(rawGroups)
+	}
+
+	// New form: queen_mail.runners.<kind>.<id>. runners wins over the legacy
+	// claude_code key on a duplicate id.
+	if rawRunners, ok := section["runners"].(map[string]any); ok {
+		for kind, rawKind := range rawRunners {
+			entries, ok := rawKind.(map[string]any)
+			if !ok {
+				continue
+			}
+			for queenID, rawEntry := range entries {
+				entry, ok := rawEntry.(map[string]any)
+				if !ok || queenID == "" {
+					continue
+				}
+				switch kind {
+				case KindClaudeCode:
+					config.Agents[queenID] = ClaudeQueenFromEntry(queenID, entry)
+				case KindACP:
+					config.Agents[queenID] = ACPQueenFromEntry(queenID, entry)
+				default:
+					if config.UnknownRunners[kind] == nil {
+						config.UnknownRunners[kind] = map[string]json.RawMessage{}
+					}
+					raw, _ := json.Marshal(entry)
+					config.UnknownRunners[kind][queenID] = raw
+					log.Printf("queen mail: unknown runner kind %q; %s is kept but not run", kind, queenID)
+				}
+			}
+		}
+	}
+	// Legacy form: queen_mail.claude_code.<id>.
 	if rawClaude, ok := section["claude_code"].(map[string]any); ok {
 		for queenID, rawEntry := range rawClaude {
 			entry, ok := rawEntry.(map[string]any)
 			if !ok || queenID == "" {
 				continue
 			}
-			config.ClaudeCode[queenID] = ClaudeQueenFromEntry(queenID, entry)
+			if _, exists := config.Agents[queenID]; exists {
+				log.Printf("queen mail: %s is configured in both runners and claude_code; runners wins", queenID)
+				continue
+			}
+			config.Agents[queenID] = ClaudeQueenFromEntry(queenID, entry)
 		}
 	}
+	config = config.normalized()
 	// A map has no insertion order: use sorted keys so a caller that only has
 	// the decoded section still renders deterministically. LoadConfig replaces
 	// this with the source order.
-	config.claudeCodeOrder = sortedClaudeIDs(config.ClaudeCode)
+	config.agentOrder = sortedAgentIDs(config.Agents)
 	return config
 }
 
@@ -184,7 +289,7 @@ func ConfigFromJSON(raw []byte) Config {
 		return DefaultConfig()
 	}
 	config := ConfigFromHive(hive)
-	config.setClaudeCodeOrder(orderedKeysAtPath(raw, "queen_mail", "claude_code"))
+	config.setAgentOrder(agentOrderAtPath(raw))
 	return config
 }
 
@@ -201,41 +306,68 @@ func LoadConfig(home hivehome.Home) Config {
 // the order cannot name (a programmatically built Config) are appended by id
 // so no configured queen drops out.
 func (c Config) ClaudeQueens() []ClaudeQueen {
-	if len(c.ClaudeCode) == 0 {
+	if len(c.Agents) == 0 {
 		return nil
 	}
-	out := make([]ClaudeQueen, 0, len(c.ClaudeCode))
-	seen := make(map[string]struct{}, len(c.ClaudeCode))
-	for _, id := range c.claudeCodeOrder {
-		queen, ok := c.ClaudeCode[id]
-		if !ok {
-			continue
+	out := make([]ClaudeQueen, 0, len(c.Agents))
+	seen := make(map[string]struct{}, len(c.Agents))
+	add := func(id string) {
+		queen, ok := c.Agents[id]
+		if !ok || queen.Kind != KindClaudeCode {
+			return
 		}
 		if _, duplicate := seen[id]; duplicate {
-			continue
+			return
 		}
 		seen[id] = struct{}{}
 		out = append(out, queen)
 	}
-	for _, id := range sortedClaudeIDs(c.ClaudeCode) {
-		if _, done := seen[id]; done {
-			continue
-		}
-		out = append(out, c.ClaudeCode[id])
+	for _, id := range c.agentOrder {
+		add(id)
+	}
+	for _, id := range sortedAgentIDs(c.Agents) {
+		add(id)
 	}
 	return out
 }
 
-// setClaudeCodeOrder installs the source order, keeping only configured ids
-// and appending any map entries the source order did not name.
-func (c *Config) setClaudeCodeOrder(order []string) {
+// AgentQueens returns every configured external agent in configuration order.
+func (c Config) AgentQueens() []AgentQueen {
+	if len(c.Agents) == 0 {
+		return nil
+	}
+	out := make([]AgentQueen, 0, len(c.Agents))
+	seen := make(map[string]struct{}, len(c.Agents))
+	add := func(id string) {
+		queen, ok := c.Agents[id]
+		if !ok {
+			return
+		}
+		if _, duplicate := seen[id]; duplicate {
+			return
+		}
+		seen[id] = struct{}{}
+		out = append(out, queen)
+	}
+	for _, id := range c.agentOrder {
+		add(id)
+	}
+	for _, id := range sortedAgentIDs(c.Agents) {
+		add(id)
+	}
+	return out
+}
+
+// setAgentOrder installs the source order, keeping only configured ids and
+// appending any map entries the source order did not name.
+func (c *Config) setAgentOrder(order []string) {
 	if c == nil {
 		return
 	}
-	out := make([]string, 0, len(c.ClaudeCode))
-	seen := make(map[string]struct{}, len(c.ClaudeCode))
+	out := make([]string, 0, len(c.Agents))
+	seen := make(map[string]struct{}, len(c.Agents))
 	for _, id := range order {
-		if _, present := c.ClaudeCode[id]; !present {
+		if _, present := c.Agents[id]; !present {
 			continue
 		}
 		if _, duplicate := seen[id]; duplicate {
@@ -244,22 +376,34 @@ func (c *Config) setClaudeCodeOrder(order []string) {
 		seen[id] = struct{}{}
 		out = append(out, id)
 	}
-	for _, id := range sortedClaudeIDs(c.ClaudeCode) {
+	for _, id := range sortedAgentIDs(c.Agents) {
 		if _, done := seen[id]; done {
 			continue
 		}
 		out = append(out, id)
 	}
-	c.claudeCodeOrder = out
+	c.agentOrder = out
 }
 
-func sortedClaudeIDs(configured map[string]ClaudeQueen) []string {
+func sortedAgentIDs(configured map[string]AgentQueen) []string {
 	ids := make([]string, 0, len(configured))
 	for id := range configured {
 		ids = append(ids, id)
 	}
 	sort.Strings(ids)
 	return ids
+}
+
+// agentOrderAtPath reads the source order of every configured agent: the
+// runners' kind keys, the ids inside each kind, then the legacy claude_code
+// ids. setAgentOrder filters and appends anything the source did not name.
+func agentOrderAtPath(raw []byte) []string {
+	var order []string
+	for _, kind := range orderedKeysAtPath(raw, "queen_mail", "runners") {
+		order = append(order, orderedKeysAtPath(raw, "queen_mail", "runners", kind)...)
+	}
+	order = append(order, orderedKeysAtPath(raw, "queen_mail", "claude_code")...)
+	return order
 }
 
 // orderedKeysAtPath walks the raw JSON document down path and returns the
@@ -343,6 +487,7 @@ func orderedObjectKeys(raw []byte) []string {
 // Parity: framework/config.py::_claude_code_queen
 func ClaudeQueenFromEntry(queenID string, entry map[string]any) ClaudeQueen {
 	queen := ClaudeQueen{
+		Kind:            KindClaudeCode,
 		ID:              queenID,
 		Name:            textOr(entry["name"], queenID),
 		Title:           textOr(entry["title"], DefaultClaudeTitle),
@@ -367,6 +512,9 @@ func ClaudeQueenFromEntry(queenID string, entry map[string]any) ClaudeQueen {
 // normalizeClaudeQueen fills the defaults a programmatically built entry may
 // leave out, so the runner reads one shape whichever way the config arrived.
 func normalizeClaudeQueen(queen ClaudeQueen) ClaudeQueen {
+	if queen.Kind == "" {
+		queen.Kind = KindClaudeCode
+	}
 	if queen.Name == "" {
 		queen.Name = queen.ID
 	}
@@ -386,6 +534,177 @@ func normalizeClaudeQueen(queen ClaudeQueen) ClaudeQueen {
 		queen.TimeoutMinutes = DefaultClaudeTimeoutMinutes
 	}
 	return queen
+}
+
+// ACPQueenFromEntry reads one queen_mail.runners.acp entry.
+func ACPQueenFromEntry(queenID string, entry map[string]any) AgentQueen {
+	queen := AgentQueen{
+		Kind:            KindACP,
+		ID:              queenID,
+		Name:            textOr(entry["name"], queenID),
+		Title:           textOr(entry["title"], "ACP"),
+		Command:         commandOfOptional(entry["command"]),
+		Auth:            "agent",
+		Cwd:             textOr(entry["cwd"], ""),
+		TimeoutMinutes:  positiveInt(entry["timeout_minutes"], DefaultClaudeTimeoutMinutes),
+		SystemPrompt:    textOr(entry["system_prompt"], ""),
+		Env:             validatedEnv(entry["env"]),
+		ProtocolVersion: positiveInt(entry["protocol_version"], 1),
+		Permission:      permissionOf(entry["permission"]),
+		MaxSessions:     positiveInt(entry["max_sessions"], 4),
+		IdleSeconds:     positiveInt(entry["idle_seconds"], 300),
+		KindConfig:      entry,
+	}
+	return normalizeAgent(queen)
+}
+
+// commandOfOptional is commandOf without the "claude" fallback: an ACP entry
+// with no command is a configuration error, not a Claude program.
+func commandOfOptional(value any) []string {
+	if text, ok := value.(string); ok && strings.TrimSpace(text) != "" {
+		return []string{text}
+	}
+	return stringsList(value)
+}
+
+// permissionOf reads an ACP permission block, with the unattended defaults.
+func permissionOf(value any) *PermissionPolicy {
+	entries, ok := value.(map[string]any)
+	if !ok {
+		return nil
+	}
+	policy := &PermissionPolicy{Default: "deny", AllowOptionKinds: []string{"allow_once"}}
+	if textOr(entries["default"], "") == "allow" {
+		policy.Default = "allow"
+	}
+	if tools := stringsList(entries["allow_tools"]); len(tools) > 0 {
+		policy.AllowTools = tools
+	}
+	if kinds := stringsList(entries["allow_option_kinds"]); len(kinds) > 0 {
+		policy.AllowOptionKinds = kinds
+	}
+	return policy
+}
+
+// validatedEnv keeps only string-to-string entries with shell-safe names. It
+// is used for new runner kinds only; legacy claude_code keeps envMap.
+func validatedEnv(value any) map[string]string {
+	entries, ok := value.(map[string]any)
+	if !ok {
+		return nil
+	}
+	out := make(map[string]string, len(entries))
+	for key, raw := range entries {
+		if !validEnvName(key) {
+			continue
+		}
+		if text, ok := raw.(string); ok {
+			out[key] = text
+		}
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	return out
+}
+
+func validEnvName(name string) bool {
+	if name == "" {
+		return false
+	}
+	for index, char := range name {
+		switch {
+		case char == '_':
+		case char >= 'A' && char <= 'Z':
+		case char >= 'a' && char <= 'z':
+		case index > 0 && char >= '0' && char <= '9':
+		default:
+			return false
+		}
+	}
+	return true
+}
+
+// normalizeAgent fills one agent's defaults by kind. Claude's branch is the
+// historical normalizer unchanged; other kinds must not inherit Claude's
+// command/auth defaults.
+func normalizeAgent(queen AgentQueen) AgentQueen {
+	if queen.Kind == "" {
+		queen.Kind = KindClaudeCode
+	}
+	switch queen.Kind {
+	case KindClaudeCode:
+		return normalizeClaudeQueen(queen)
+	case KindACP:
+		if queen.Name == "" {
+			queen.Name = queen.ID
+		}
+		if queen.Auth == "" {
+			queen.Auth = "agent"
+		}
+		if queen.ProtocolVersion == 0 {
+			queen.ProtocolVersion = 1
+		}
+		if queen.Permission == nil {
+			queen.Permission = &PermissionPolicy{Default: "deny", AllowOptionKinds: []string{"allow_once"}}
+		}
+		if queen.MaxSessions == 0 {
+			queen.MaxSessions = 4
+		}
+		if queen.IdleSeconds == 0 {
+			queen.IdleSeconds = 300
+		}
+		if queen.TimeoutMinutes < 1 {
+			queen.TimeoutMinutes = DefaultClaudeTimeoutMinutes
+		}
+		return queen
+	default:
+		if queen.Name == "" {
+			queen.Name = queen.ID
+		}
+		if queen.TimeoutMinutes < 1 {
+			queen.TimeoutMinutes = DefaultClaudeTimeoutMinutes
+		}
+		return queen
+	}
+}
+
+// normalized makes a Config usable whichever way it was built: it seeds Agents
+// from the legacy ClaudeCode projection when needed, normalizes every agent by
+// kind, and rebuilds the ClaudeCode projection and order.
+func (c Config) normalized() Config {
+	if c.Agents == nil {
+		c.Agents = map[string]AgentQueen{}
+	}
+	if c.UnknownRunners == nil {
+		c.UnknownRunners = map[string]map[string]json.RawMessage{}
+	}
+	// Legacy/programmatic ClaudeCode entries are never dropped: Agents wins on
+	// the same id, and a missing id is seeded from the compatibility map.
+	for id, queen := range c.ClaudeCode {
+		if _, exists := c.Agents[id]; !exists {
+			c.Agents[id] = queen
+		}
+	}
+	for id, queen := range c.Agents {
+		queen.ID = id
+		if queen.Kind == "" {
+			queen.Kind = KindClaudeCode
+		}
+		c.Agents[id] = normalizeAgent(queen)
+	}
+	c.ClaudeCode = map[string]ClaudeQueen{}
+	for id, queen := range c.Agents {
+		if queen.Kind == KindClaudeCode {
+			c.ClaudeCode[id] = queen
+		}
+	}
+	if len(c.agentOrder) == 0 {
+		c.agentOrder = sortedAgentIDs(c.Agents)
+	} else {
+		c.setAgentOrder(c.agentOrder)
+	}
+	return c
 }
 
 // commandOf is upstream's command parsing: a non-blank string is the program
@@ -447,6 +766,9 @@ func (c Config) Includes(queenID string) bool {
 	if !c.Enabled {
 		return false
 	}
+	if _, agent := c.Agents[queenID]; agent {
+		return true
+	}
 	if _, claude := c.ClaudeCode[queenID]; claude {
 		return true
 	}
@@ -463,6 +785,9 @@ func (c Config) Includes(queenID string) bool {
 
 // Claude returns the configured Claude Code queen queenID names.
 func (c Config) Claude(queenID string) (ClaudeQueen, bool) {
+	if queen, ok := c.Agents[queenID]; ok && queen.Kind == KindClaudeCode {
+		return queen, true
+	}
 	queen, ok := c.ClaudeCode[queenID]
 	return queen, ok
 }
@@ -499,4 +824,51 @@ func textOr(value any, fallback string) string {
 		return fallback
 	}
 	return text
+}
+
+// parseGroups keeps the well-formed group entries: a valid name and a list of
+// non-empty, de-duplicated queen ids. Anything else is dropped, matching the
+// config's tolerant parsing.
+func parseGroups(raw map[string]any) map[string][]string {
+	out := map[string][]string{}
+	for name, value := range raw {
+		name = strings.TrimSpace(name)
+		if !validGroupName(name) {
+			continue
+		}
+		list, ok := value.([]any)
+		if !ok {
+			continue
+		}
+		seen := map[string]bool{}
+		members := make([]string, 0, len(list))
+		for _, item := range list {
+			member, ok := item.(string)
+			if !ok || member == "" || seen[member] {
+				continue
+			}
+			seen[member] = true
+			members = append(members, member)
+		}
+		out[name] = members
+	}
+	return out
+}
+
+// validGroupName keeps a group name to [a-z0-9_-]{1,64}: it becomes part of
+// the "group:<name>" address and is echoed back in errors.
+func validGroupName(name string) bool {
+	if name == "" || len(name) > 64 {
+		return false
+	}
+	for _, r := range name {
+		switch {
+		case r >= 'a' && r <= 'z':
+		case r >= '0' && r <= '9':
+		case r == '-' || r == '_':
+		default:
+			return false
+		}
+	}
+	return true
 }

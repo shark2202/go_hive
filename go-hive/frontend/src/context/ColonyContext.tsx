@@ -17,7 +17,6 @@ import { colonySessionsApi, sessionsApi } from "@/api/sessions";
 import { queensApi } from "@/api/queens";
 import { configApi } from "@/api/config";
 import { useMe } from "@/lib/me";
-import { leaderById } from "@/lib/queen-leaders";
 import {
   agentSlug,
   slugToColonyId,
@@ -460,17 +459,10 @@ export function ColonyProvider({ children }: { children: ReactNode }) {
     return () => document.removeEventListener("visibilitychange", handler);
   }, [fetchColonies]);
 
-  // The user's onboarding-chosen lead per queen (name/portrait) is the
-  // source of truth for the persona. The runtime queen profile is *supposed*
-  // to be patched to match on first run, but when the lead was picked on the
-  // signup site the desktop runtime often still holds the default persona —
-  // so the profile and the preference disagree, surfacing a queen's real name
-  // over the default lead's face. Overlay the preference here, once, so
-  // every consumer (DM, sidebar, org chart, colonies) reads one consistent
-  // persona. Resolves the full descriptor from the leader catalog by the
-  // stored lead id, since the preference itself may only carry the id + name.
-  // Title stays with the runtime profile — the catalog's `t` is an org
-  // affiliation ("LVMH"), not a function.
+  // A locally stored onboarding persona (name/portrait) may still be the
+  // freshest value before the runtime profile is patched; overlay it here so
+  // every consumer reads one consistent name/face. Title stays with the
+  // runtime profile.
   const resolvePersona = useCallback(
     <T extends { name: string; title: string; portrait?: PortraitDescriptor | null }>(
       queenId: string,
@@ -480,12 +472,11 @@ export function ColonyProvider({ children }: { children: ReactNode }) {
       if (!pref) {
         return { name: fallback.name, title: fallback.title, portrait: fallback.portrait ?? null };
       }
-      const lead = pref.id ? leaderById(queenId, pref.id) : undefined;
       return {
-        name: lead?.n ?? pref.n ?? fallback.name,
+        name: pref.n ?? fallback.name,
         title: fallback.title,
         portrait:
-          lead?.p ?? (pref.p as PortraitDescriptor | null | undefined) ?? fallback.portrait ?? null,
+          (pref.p as PortraitDescriptor | null | undefined) ?? fallback.portrait ?? null,
       };
     },
     [me?.preferences?.queens],

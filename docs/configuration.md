@@ -111,7 +111,7 @@ $HIVE_HOME/queens/default/sessions/<session_id>/conversations/
 | `memory_timeline` | `/api/config/features` | 布尔 |
 | `rate_limits` | `internal/ratelimit` | `platform.action.window` → 整数限额；环境变量 `HIVE_RATE_<PLATFORM>_<ACTION>_<WINDOW>` 优先 |
 | `provider_library` | `/api/config/provider-library` | 保存的 provider 模板，按名称逐字存取 |
-| `queen_mail` | `internal/queenmail`、`internal/claudecode`、`internal/cli` | queen 互写：`enabled`/`queens`/`daily_limit`/`max_depth`；工具面与投递细节见 [queen-mail.md](queen-mail.md)。启动时读取，改后需重启 |
+| `queen_mail` | `internal/queenmail`、`internal/claudecode`、`internal/cli` | queen 互写：`enabled`/`queens`/`daily_limit`/`max_depth`/`max_parallel_turns`/`groups`/`group_limit_mode`/`runners`；群组与多 agent runner 见 §2.4，工具面与投递细节见 [queen-mail.md](queen-mail.md)。启动时读取，改后需重启 |
 | `gcu_enabled` | `cli.browserBridgeRequested` | 布尔；`HIVE_BROWSER_BRIDGE` 环境变量优先，未设置时决定 serve 是否拉起 `browserbridge`（缺省开） |
 | `gcu_viewport_scale` | `server.GcuViewportScale` → `HIVE_BROWSER_VIEWPORT_SCALE` | 数字 0.1–1.0，默认 0.8；非数字/越界回落 0.8，显式 env 覆盖按 [0.1, 1.0] 夹取。桥在 `GET /status` 的 `viewport_scale` 与启动日志上报（实测 0.65 / 0.55 / 0.8）。上游 getter 自扩展化浏览器后无消费点，Go 只读并上报，不改截图/抓取几何 |
 | `turn_context` | `server.StartTurnContexts` | `turn_context.<name>.enabled` 为真时启动该已安装包，其文本作为 `<system-reminder>` 插在 queen 每回合用户消息之前；queen-only，单包 5s 超时，异常/启动失败跳过。Go 二进制内置 `probe` 包（编译期注册，默认未启用：日志按上游口径报 `installed but off`，不注入）；未配置任何包时与上游「无包安装」行为一致 |
@@ -125,6 +125,39 @@ $HIVE_HOME/queens/default/sessions/<session_id>/conversations/
 `llm`、`worker_llm`、`vision_fallback`、`judge` 与 `queen_llm.<queen_id>` 是模型「槽位」，由设置接口写入。本版本运行时消费：`llm`（默认会话模型）、`judge`（judge 槽）、`queen_llm.<queen_id>`（会话启动按 queen 选模型，写后原地切换）、`worker_llm`（colony worker 专用模型）、`vision_fallback`（文本主模型的图片描述，逐次 caption 解析）。热切换矩阵见 §3.8：主槽 `llm` 与 `queen_llm.<id>` 写入即重建运行中会话的 transport，`vision_fallback` 写入即对下一张工具图片生效，`worker_llm` 与上游一致只对下一个 colony/会话生效；进行中的回合始终用旧 provider 跑完（回合级 pin）。
 
 `llm.antigravity_client_id` / `llm.antigravity_client_secret` 是 OAuth refresh 的客户端凭据：读取顺序为 `ANTIGRAVITY_CLIENT_ID` / `ANTIGRAVITY_CLIENT_SECRET` 环境变量、其次配置文件；`llm.use_antigravity_subscription` 接通后由 `internal/llm/antigravity_credentials.go` 的 refresh_token 交换消费（上游还回退到公共源抓取，Go 不抓取，未配置时 refresh 报「Could not obtain Antigravity OAuth client ID」）。`llm.use_kimi_code_subscription` 的运行时分支已接通（token 读 `~/.kimi/config.toml`，base 固定 `https://api.kimi.com/coding`，`kimi/` 前缀走 Anthropic Messages 协议）；`llm.use_antigravity_subscription` 同样接通——主槽与 `worker_llm` 命中该标志时整会话切到 `llm.AntigravityProvider`（读 `$HIVE_HOME/antigravity-accounts.json` 或 Antigravity IDE SQLite state DB、过期时用 refresh token 换新、Gemini contents/schema 与 SSE 直连 cloudcode 端点）。无凭据时首个请求报上游同款错误（`No valid Antigravity credentials...`），不会静默发无键请求。
+
+### 2.4 `queen_mail`：群组与多 agent runner
+
+`queen_mail` 是 go_hive 扩展（上游 Python 只有 `claude_code` 一种外部 queen）；以下键与 [queen-mail.md](queen-mail.md)、[queen-mail-api.md](queen-mail-api.md)、[agent-runner-implementation-plan.md](agent-runner-implementation-plan.md) 配套。
+
+#### 群组（群发）
+
+| 键 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `groups` | object<string, list[string>> | `{}` | 组名 → 成员 queen id。组名限 `[a-z0-9_-]{1,64}`；非法组名、非列表值、空成员、非字符串成员丢弃；重复成员按配置顺序去重。发送时 `to = "group:<name>"`，每位成员各收一封独立信件（各自 hop / 审计），发送者自动跳过，未参加成员静默过滤；过滤后为空返回错误且不投递。成员回复全组同样用 `message_queen(queen_id="group:<name>")`。 |
+| `group_limit_mode` | `"per_send"` \| `"per_recipient"` | `per_send` | 群发如何计入 `daily_limit`：`per_send` 一次群发计 1 封；`per_recipient` 按实际收件人计 N 封，超额整组拒绝（不做半发）。其他值回退 `per_send`。 |
+
+#### 多 agent runner
+
+`runners.<kind>.<id>` 注册外部 agent queen；目前 `kind` 支持 `claude-code` 与 `acp`。旧的 `queen_mail.claude_code.<id>` 继续兼容，并归一为 `kind="claude-code"`；同一个 id 同时出现在两处时 `runners` 优先。未知 `kind` 保留在配置中但不启动（启动日志告警）。
+
+| 键 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `runners.<kind>.<id>.name` | string | id | `list_queens` 显示名 |
+| `runners.<kind>.<id>.title` | string | `Claude Code` / `ACP` | `list_queens` 标题 |
+| `runners.<kind>.<id>.command` | string \| list[string] | `claude-code`：`["claude"]`；`acp`：必填 | agent 可执行文件与前置参数；ACP 缺 `command` 视为配置错误 |
+| `runners.<kind>.<id>.cwd` | string | Claude：`HIVE_HOME/claude_code/<id>/workspace`；ACP：`HIVE_HOME/agents/acp/<id>/workspace` | 回合工作目录；ACP 同时是 fs 沙箱根 |
+| `runners.<kind>.<id>.timeout_minutes` | int ≥ 1 | 30 | 单回合上限；超时先发 `session/cancel`，宽限 5s 后杀整个进程树 |
+| `runners.<kind>.<id>.system_prompt` | string | 空 | 追加在 Hive 身份说明之后，作为 prompt 前缀（不写 ACP `systemPrompt` 字段） |
+| `runners.<kind>.<id>.env` | object<string, string> | `{}` | 额外环境变量；ACP 只继承白名单（`PATH`/`HOME`/`LC_*`/`XDG_*` 等），不继承 `HIVE_*` 或 provider 密钥 |
+| `runners.acp.<id>.protocol_version` | int | 1 | ACP wire 版本；当前只实现 v1 |
+| `runners.acp.<id>.permission` | object | `{default: "deny"}` | 无人值守权限：`default` 取 `deny`/`allow`；`allow_tools` 为精确工具名；`allow_option_kinds` 默认 `["allow_once"]`，`allow_always` 必须显式列出 |
+| `runners.acp.<id>.max_sessions` | int | 4 | 每个 ACP queen 同时存活的会话进程上限 |
+| `runners.acp.<id>.idle_seconds` | int | 300 | 空闲多久关闭该会话进程 |
+
+- 配置在 `hive serve` 启动时读取一次，改后需重启。
+- ACP 会话数据在 `HIVE_HOME/agents/acp/<id>/`（`conversations.json`、`inbox/`、`transcript/`）；Claude Code 仍用 `HIVE_HOME/claude_code/<id>/`。
+- 群组与 runner 都是 go_hive 扩展，相关测试标 `Parity-exempt`；`list_queens` / `GET /api/queen-mail/queens` 会额外返回 `groups`，dashboard 路由为 `/api/agent-queens`。
 
 ## 3. 模型与 provider 解析优先级
 

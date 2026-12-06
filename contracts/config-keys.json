@@ -15,10 +15,11 @@
   "method": "curated per-key table (go_hive/scripts/env_config_contract_data.py) whose reader anchors are resolved and validated against the checked-out source; line numbers are recomputed, a missing anchor is a hard failure. Types/defaults/invalid-value rules were read from both implementations.",
   "scope_note": "Covers configuration.json keys read by either runtime. Per-colony notifications.json (sentinel_enabled/channel/target/allowlist/thread) and agent/worker sidecars are separate files and out of scope. MCP servers are not configuration.json keys: both runtimes configure them through the MCP registry (mcp_registry/installed.json, per-agent mcp_registry.json, mcp_servers.json), so no `mcp` block is part of this contract. `created_at` stays unread: installer-written, read by neither runtime, preserved by every Go configuration write.",
   "summary": {
-    "keys": 133,
+    "keys": 147,
     "sections": 21,
     "status_counts": {
       "aligned": 131,
+      "go_only": 14,
       "go_partial": 1,
       "unread": 1
     },
@@ -1236,7 +1237,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 134,
+              "line": 196,
               "snippet": "config.Enabled = section[\"enabled\"] == true"
             }
           ],
@@ -1258,7 +1259,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 136,
+              "line": 198,
               "snippet": "if rawQueens, present := section[\"queens\"]; present {"
             }
           ],
@@ -1280,7 +1281,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 148,
+              "line": 210,
               "snippet": "config.DailyLimit = positiveInt(section[\"daily_limit\"], config.DailyLimit)"
             }
           ],
@@ -1302,7 +1303,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 149,
+              "line": 211,
               "snippet": "config.MaxDepth = positiveInt(section[\"max_depth\"], config.MaxDepth)"
             }
           ],
@@ -1324,12 +1325,236 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 150,
+              "line": 212,
               "snippet": "config.MaxParallelTurns = positiveInt(section[\"max_parallel_turns\"], config.MaxParallelTurns)"
             }
           ],
           "status": "aligned",
           "notes": "same validation."
+        },
+        {
+          "path": "queen_mail.groups",
+          "type": "object<string, list[string]>",
+          "default": {},
+          "env_override": null,
+          "python": [],
+          "go": [
+            {
+              "file": "go_hive/go-hive/internal/queenmail/config.go",
+              "line": 219,
+              "snippet": "config.Groups = parseGroups(rawGroups)"
+            }
+          ],
+          "status": "go_only",
+          "notes": "gohive extension: group broadcast. Invalid names/non-list values/empty or non-string members are dropped; duplicates collapse in configured order. No Python reference."
+        },
+        {
+          "path": "queen_mail.group_limit_mode",
+          "type": "\"per_send\" | \"per_recipient\"",
+          "default": "per_send",
+          "env_override": null,
+          "python": [],
+          "go": [
+            {
+              "file": "go_hive/go-hive/internal/queenmail/config.go",
+              "line": 215,
+              "snippet": "if rawMode, ok := section[\"group_limit_mode\"].(string); ok && rawMode == GroupLimitPerRecipient {"
+            }
+          ],
+          "status": "go_only",
+          "notes": "gohive extension: anything other than per_recipient falls back to per_send. No Python reference."
+        },
+        {
+          "path": "queen_mail.runners.<kind>.<id>",
+          "type": "object",
+          "default": null,
+          "env_override": null,
+          "python": [],
+          "go": [
+            {
+              "file": "go_hive/go-hive/internal/queenmail/config.go",
+              "line": 224,
+              "snippet": "if rawRunners, ok := section[\"runners\"].(map[string]any); ok {"
+            }
+          ],
+          "status": "go_only",
+          "notes": "gohive extension: runner registry; kind claude-code or acp. runners wins over the legacy claude_code entry for the same id; unknown kinds are preserved but not started. No Python reference."
+        },
+        {
+          "path": "queen_mail.runners.<kind>.<id>.name",
+          "type": "string",
+          "default": "id",
+          "env_override": null,
+          "python": [],
+          "go": [
+            {
+              "file": "go_hive/go-hive/internal/queenmail/config.go",
+              "line": 492,
+              "snippet": "Name:            textOr(entry[\"name\"], queenID),"
+            }
+          ],
+          "status": "go_only",
+          "notes": "blank falls back to the id. No Python reference."
+        },
+        {
+          "path": "queen_mail.runners.acp.<id>.title",
+          "type": "string",
+          "default": "ACP",
+          "env_override": null,
+          "python": [],
+          "go": [
+            {
+              "file": "go_hive/go-hive/internal/queenmail/config.go",
+              "line": 545,
+              "snippet": "Title:           textOr(entry[\"title\"], \"ACP\"),"
+            }
+          ],
+          "status": "go_only",
+          "notes": "ACP default title. No Python reference."
+        },
+        {
+          "path": "queen_mail.runners.<kind>.<id>.command",
+          "type": "string | list[string]",
+          "default": "claude-code: [\"claude\"]; acp: required",
+          "env_override": null,
+          "python": [],
+          "go": [
+            {
+              "file": "go_hive/go-hive/internal/queenmail/config.go",
+              "line": 546,
+              "snippet": "Command:         commandOfOptional(entry[\"command\"]),"
+            }
+          ],
+          "status": "go_only",
+          "notes": "ACP without a command is a configuration error (runner reports no command). No Python reference."
+        },
+        {
+          "path": "queen_mail.runners.<kind>.<id>.cwd",
+          "type": "string",
+          "default": "HIVE_HOME/agents/<kind>/<id>/workspace",
+          "env_override": null,
+          "python": [],
+          "go": [
+            {
+              "file": "go_hive/go-hive/internal/queenmail/config.go",
+              "line": 499,
+              "snippet": "Cwd:             textOr(entry[\"cwd\"], \"\"),"
+            }
+          ],
+          "status": "go_only",
+          "notes": "empty is resolved by the runner; ACP also uses it as the fs sandbox root. No Python reference."
+        },
+        {
+          "path": "queen_mail.runners.<kind>.<id>.timeout_minutes",
+          "type": "int >= 1",
+          "default": 30,
+          "env_override": null,
+          "python": [],
+          "go": [
+            {
+              "file": "go_hive/go-hive/internal/queenmail/config.go",
+              "line": 505,
+              "snippet": "TimeoutMinutes:  positiveInt(entry[\"timeout_minutes\"], DefaultClaudeTimeoutMinutes),"
+            }
+          ],
+          "status": "go_only",
+          "notes": "bool/invalid keeps 30. No Python reference."
+        },
+        {
+          "path": "queen_mail.runners.<kind>.<id>.system_prompt",
+          "type": "string",
+          "default": null,
+          "env_override": null,
+          "python": [],
+          "go": [
+            {
+              "file": "go_hive/go-hive/internal/queenmail/config.go",
+              "line": 506,
+              "snippet": "SystemPrompt:    textOr(entry[\"system_prompt\"], \"\"),"
+            }
+          ],
+          "status": "go_only",
+          "notes": "appended after Hive's identity note. No Python reference."
+        },
+        {
+          "path": "queen_mail.runners.<kind>.<id>.env",
+          "type": "object str->str",
+          "default": {},
+          "env_override": null,
+          "python": [],
+          "go": [
+            {
+              "file": "go_hive/go-hive/internal/queenmail/config.go",
+              "line": 551,
+              "snippet": "Env:             validatedEnv(entry[\"env\"]),"
+            }
+          ],
+          "status": "go_only",
+          "notes": "invalid env names dropped; ACP inherits only a fixed allowlist plus this map. No Python reference."
+        },
+        {
+          "path": "queen_mail.runners.acp.<id>.protocol_version",
+          "type": "int",
+          "default": 1,
+          "env_override": null,
+          "python": [],
+          "go": [
+            {
+              "file": "go_hive/go-hive/internal/queenmail/config.go",
+              "line": 552,
+              "snippet": "ProtocolVersion: positiveInt(entry[\"protocol_version\"], 1),"
+            }
+          ],
+          "status": "go_only",
+          "notes": "ACP wire version; only v1 is implemented. No Python reference."
+        },
+        {
+          "path": "queen_mail.runners.acp.<id>.permission",
+          "type": "object",
+          "default": "{default: deny}",
+          "env_override": null,
+          "python": [],
+          "go": [
+            {
+              "file": "go_hive/go-hive/internal/queenmail/config.go",
+              "line": 553,
+              "snippet": "Permission:      permissionOf(entry[\"permission\"]),"
+            }
+          ],
+          "status": "go_only",
+          "notes": "default deny; allow_tools exact names; allow_option_kinds defaults to allow_once and allow_always must be listed. No Python reference."
+        },
+        {
+          "path": "queen_mail.runners.acp.<id>.max_sessions",
+          "type": "int >= 1",
+          "default": 4,
+          "env_override": null,
+          "python": [],
+          "go": [
+            {
+              "file": "go_hive/go-hive/internal/queenmail/config.go",
+              "line": 554,
+              "snippet": "MaxSessions:     positiveInt(entry[\"max_sessions\"], 4),"
+            }
+          ],
+          "status": "go_only",
+          "notes": "live ACP session processes per queen. No Python reference."
+        },
+        {
+          "path": "queen_mail.runners.acp.<id>.idle_seconds",
+          "type": "int >= 1",
+          "default": 300,
+          "env_override": null,
+          "python": [],
+          "go": [
+            {
+              "file": "go_hive/go-hive/internal/queenmail/config.go",
+              "line": 555,
+              "snippet": "IdleSeconds:     positiveInt(entry[\"idle_seconds\"], 300),"
+            }
+          ],
+          "status": "go_only",
+          "notes": "idle close for a live ACP session. No Python reference."
         },
         {
           "path": "queen_mail.claude_code.<id>.name",
@@ -1346,7 +1571,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 347,
+              "line": 492,
               "snippet": "Name:            textOr(entry[\"name\"], queenID),"
             }
           ],
@@ -1368,7 +1593,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 348,
+              "line": 493,
               "snippet": "Title:           textOr(entry[\"title\"], DefaultClaudeTitle),"
             }
           ],
@@ -1390,7 +1615,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 349,
+              "line": 494,
               "snippet": "Command:         commandOf(entry[\"command\"]),"
             }
           ],
@@ -1412,7 +1637,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 350,
+              "line": 495,
               "snippet": "Auth:            authOf(entry[\"auth\"]),"
             }
           ],
@@ -1434,7 +1659,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 351,
+              "line": 496,
               "snippet": "APIKey:          textOr(entry[\"api_key\"], \"\"),"
             }
           ],
@@ -1456,7 +1681,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 352,
+              "line": 497,
               "snippet": "APIBase:         textOr(entry[\"api_base\"], \"\"),"
             }
           ],
@@ -1478,7 +1703,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 353,
+              "line": 498,
               "snippet": "ConfigDir:       textOr(entry[\"config_dir\"], \"\"),"
             }
           ],
@@ -1500,7 +1725,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 354,
+              "line": 499,
               "snippet": "Cwd:             textOr(entry[\"cwd\"], \"\"),"
             }
           ],
@@ -1522,7 +1747,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 355,
+              "line": 500,
               "snippet": "PermissionMode:  textOr(entry[\"permission_mode\"], DefaultClaudePermissionMode),"
             }
           ],
@@ -1544,7 +1769,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 356,
+              "line": 501,
               "snippet": "AllowedTools:    stringsList(entry[\"allowed_tools\"]),"
             }
           ],
@@ -1566,7 +1791,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 357,
+              "line": 502,
               "snippet": "DisallowedTools: stringsList(entry[\"disallowed_tools\"]),"
             }
           ],
@@ -1588,7 +1813,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 358,
+              "line": 503,
               "snippet": "AddDirs:         stringsList(entry[\"add_dirs\"]),"
             }
           ],
@@ -1610,7 +1835,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 359,
+              "line": 504,
               "snippet": "Model:           textOr(entry[\"model\"], \"\"),"
             }
           ],
@@ -1632,7 +1857,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 360,
+              "line": 505,
               "snippet": "TimeoutMinutes:  positiveInt(entry[\"timeout_minutes\"], DefaultClaudeTimeoutMinutes),"
             }
           ],
@@ -1654,7 +1879,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 361,
+              "line": 506,
               "snippet": "SystemPrompt:    textOr(entry[\"system_prompt\"], \"\"),"
             }
           ],
@@ -1676,7 +1901,7 @@
           "go": [
             {
               "file": "go_hive/go-hive/internal/queenmail/config.go",
-              "line": 362,
+              "line": 507,
               "snippet": "Env:             envMap(entry[\"env\"]),"
             }
           ],

@@ -74,7 +74,7 @@ func TestStoreRoundTripsAndQueueSurvivesRestart(t *testing.T) {
 	if string(raw) != `{"id":"hop_0123456789ab","at":"2026-11-19T10:00:00+08:00","kind":"message","from":"queen_ava","to":"queen_ivy","from_session":"session_ava","to_session":"session_thread","caused_by":null,"depth":1,"chars":5}`+"\n" {
 		t.Fatalf("audit line = %q", string(raw))
 	}
-	if counts := store.DailyCounts("2026-11-19"); counts["queen_ava"] != 1 {
+	if counts := store.DailyCounts("2026-11-19", GroupLimitPerSend); counts["queen_ava"] != 1 {
 		t.Fatalf("counts = %#v", counts)
 	}
 	if err := restarted.Ack(letter.ID); err != nil {
@@ -85,5 +85,31 @@ func TestStoreRoundTripsAndQueueSurvivesRestart(t *testing.T) {
 	}
 	if NewQueue(store).Len() != 0 {
 		t.Fatal("an acknowledged letter must not come back after a restart")
+	}
+}
+
+// Parity-exempt: queen mail groups (gohive extension)
+func TestDailyCountsCountsGroupBatchOnceInPerSendMode(t *testing.T) {
+	home := newMailHome(t)
+	store := NewStore(home.QueensDir())
+	day := "2026-12-04T10:00:00+00:00"
+	for _, to := range []string{"queen_ivy", "queen_zed"} {
+		letter := Letter{
+			ID: NewHopID(), At: day, Kind: KindMessage,
+			From: "queen_ava", To: to, Batch: "hop_batch", Group: "research",
+		}
+		if err := store.AppendAudit(letter); err != nil {
+			t.Fatal(err)
+		}
+	}
+	single := Letter{ID: NewHopID(), At: day, Kind: KindMessage, From: "queen_ava", To: "queen_ivy"}
+	if err := store.AppendAudit(single); err != nil {
+		t.Fatal(err)
+	}
+	if got := store.DailyCounts("2026-12-04", GroupLimitPerSend)["queen_ava"]; got != 2 {
+		t.Fatalf("per_send count = %d, want 2 (one batch + one single)", got)
+	}
+	if got := store.DailyCounts("2026-12-04", GroupLimitPerRecipient)["queen_ava"]; got != 3 {
+		t.Fatalf("per_recipient count = %d, want 3", got)
 	}
 }

@@ -27,17 +27,36 @@ Go 实现：`go_hive/go-hive/internal/server/routes_queens_mail.go`（`handleQue
 
 | 状态 | 响应体 | 条件 |
 | --- | --- | --- |
-| 200 | `{"queens": [{"id", "name", "title"}, ...]}` | 除自己以外的全部参与 queen：Hive 内 queen（`enabled` 且在该 queen 的 `queens` 列表内）+ Claude Code queen；`name`/`title` 缺省时回退（name→id、title→空） |
+| 200 | `{"queens": [{"id", "name", "title"}, ...], "groups": [{"name", "members"}, ...]}` | 除自己以外的全部参与 queen：Hive 内 queen（`enabled` 且在该 queen 的 `queens` 列表内）+ Claude Code queen；`name`/`title` 缺省时回退（name→id、title→空）。`groups` 见下 |
 | 401 | `{"error": "unauthorized"}` | token 缺失/无效 |
 | 404 | `{"error": "This conversation isn't known to Hive"}` | token 有效但 `from` 不是该 queen 的会话 |
 
 Go 侧空列表归一为 `[]`（不返回 `null`）。
 
+`groups` 是 go_hive 扩展（`Parity-exempt: queen mail groups (gohive extension)`）：`[{"name": "<组名>", "members": ["<queen id>", ...]}]`，按组名排序；成员过滤到参与 queen、排除调用者自身，并按配置顺序去重。过滤后没有可达成员的组仍会列出（`members` 为空数组）；无组时返回 `[]`。发送时用 `group:<name>` 作为 `to`（见 §4）。
+
 ## 4. `POST /api/queen-mail/letters`
 
-请求体：JSON object `{"from": "<conversation ref>", "to": "<queen id>", "message": "<正文>"}`。
+请求体：JSON object `{"from": "<conversation ref>", "to": "<queen id 或 group:<name>>", "message": "<正文>"}`。
 
-成功 **200**：`{"sent": "hop_<12hex>", "to": "<to>", "depth": <n>}`（`depth` = 这条信链的第几跳）。
+成功 **200**：
+
+```json
+{"sent": "hop_<12hex>", "to": "<to>", "depth": <n>}
+```
+
+`to = "group:<name>"` 时群发给该组成员（`Parity-exempt: queen mail groups (gohive extension)`），成功仍为 200，但返回逐成员结果：
+
+```json
+{
+  "group": "research",
+  "depth": 1,
+  "delivered": [{"to": "queen_ivy", "sent": "hop_<12hex>"}, ...],
+  "failed": [{"to": "queen_zed", "error": "<文案>"}, ...]
+}
+```
+
+`delivered`/`failed` 是即时投递结果；失败的信件仍留在 durable queue，由下一次 drain 重试。`depth` 为这条信链的第几跳（一次扇出算一跳，不按成员数放大）。`group_limit_mode`（`per_send`/`per_recipient`）决定这次发送如何计入 `daily_limit`。
 
 失败一律 `{"error": "<文案>"}`；**400 的文案就是模型可见文本，逐字对齐**：
 
@@ -51,6 +70,8 @@ Go 侧空列表归一为 `[]`（不返回 `null`）。
 | 400 | `The message is empty` | `message` 去空白后为空 |
 | 400 | `That's your own id` | `to` 是自己 |
 | 400 | `There's no queen '<to>' to write to; list_queens names them` | `to` 不存在/不参与（`'<to>'` 为 Python repr 形式，Go 用 `pyReprString` 复刻） |
+| 400 | `There's no group '<name>'; list_queens names them` | `group:<name>` 的组不存在（群发） |
+| 400 | `group '<name>' has no reachable members` | 组过滤后没有可投递成员（群发） |
 | 400 | `This chain of letters already has <N> hops, the most queen_mail.max_depth allows. It starts again when someone else writes to you.` | 信链超过 `max_depth` |
 | 400 | `You've sent <N> letters today, the most queen_mail.daily_limit allows` | 日限用尽（回复不计数） |
 | 400 | `<to> can't take letters now` / `<to> can't take letters now: <e>` | 收信方当前不可投递（运行器/投递器不可用） |

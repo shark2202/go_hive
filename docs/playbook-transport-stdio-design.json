@@ -1,0 +1,2062 @@
+{
+  "schema": "go-hive-ontology/1",
+  "meta": {
+    "title": "Playbook stdio 传输领域本体（go-hive-ontology/1 切片）",
+    "version": "2026-12-06",
+    "parent_ontology": "go_hive/architecture/ontology.json",
+    "slice": "playbook-transport",
+    "scope": [
+      "Host ↔ Runner stdio bridge",
+      "Python .play.py as-built",
+      "Node/HTTP reuse contract (design only)"
+    ],
+    "sources": [
+      "go_hive/go-hive/internal/playbook/python.go:239-265",
+      "go_hive/go-hive/internal/playbook/python.go:299-466",
+      "go_hive/go-hive/internal/playbook/python.go:471-557",
+      "go_hive/go-hive/internal/playbook/python.go:801-855",
+      "go_hive/go-hive/internal/playbook/python.go:915-984",
+      "go_hive/go-hive/internal/playbook/python.go:1040-1058",
+      "go_hive/go-hive/internal/playbook/python_process_unix.go",
+      "go_hive/go-hive/internal/playbook/python_bootstrap.py:20-39",
+      "go_hive/go-hive/internal/playbook/python_bootstrap.py:311-347",
+      "go_hive/go-hive/internal/playbook/python_bootstrap.py:355-614",
+      "go_hive/go-hive/internal/playbook/python_bootstrap.py:638-757",
+      "go_hive/go-hive/internal/colony/playbook_tools.go:193-354",
+      "go_hive/go-hive/internal/colony/playbook_tools.go:378-557",
+      "go_hive/go-hive/internal/colony/playbook_tools.go:799-867",
+      "go_hive/go-hive/internal/colony/playbook_verbatim.go",
+      "go_hive/go-hive/internal/colony/colony_db.go:19-138",
+      "go_hive/go-hive/internal/playbook/grace.go:33",
+      "go_hive/docs/playbook-runtime-options.md"
+    ],
+    "legend": {
+      "aggregate": "聚合根：一致性边界与生命周期所有者",
+      "entity": "实体：有独立身份，随聚合根存活",
+      "value": "值对象：无独立身份，按值比较",
+      "event": "事件：已发生事实，不可变",
+      "policy": "策略：约束/判定规则",
+      "process": "过程：见 processes[]"
+    },
+    "canonical": "json",
+    "status": "design",
+    "generated_by": "go_hive/scripts/gen_playbook_transport_design.py",
+    "alignment": "Classes with a non-empty ontology_ref join the parent ontology; new IDs are transport-specific.",
+    "specializations": [
+      "go_hive/docs/playbook-node-design.json"
+    ],
+    "decision": "Freeze the stdio transport as a layered, transport-neutral ontology. The Host owns one one-shot Runner process per run; the Runner hosts one Run; only dispatch_one and query_rows cross the process boundary. Python and Node bootstraps share the same message catalog, invariants and state machines; HTTP replaces only L1/L2 and keeps L3/L4 intact. This page models the existing Python implementation as-built and does not claim any new transport is implemented.",
+    "goal_beyond_request": "Give agents a machine-readable ontology (entities, relations, invariants, state machines, processes, messages, sequences) and give humans a visual requirements→design→acceptance chain, so the Node bridge and the future HTTP transport are implemented against one frozen contract instead of ad-hoc copies."
+  },
+  "layers": [
+    {
+      "id": "L0",
+      "name": "OS",
+      "responsibility": "exec, stdin/stdout pipes, process group, SIGTERM/SIGKILL, temp dir",
+      "must_not": "interpret JSON"
+    },
+    {
+      "id": "L1",
+      "name": "Framing",
+      "responsibility": "UTF-8 line-delimited JSON, LF, max 32 MiB per line",
+      "must_not": "hold business state"
+    },
+    {
+      "id": "L2",
+      "name": "Protocol",
+      "responsibility": "message catalog, id correlation, direction, terminality",
+      "must_not": "implement converge"
+    },
+    {
+      "id": "L3",
+      "name": "Session",
+      "responsibility": "runner lifecycle, load/run, timeouts, cancellation, silence guard",
+      "must_not": "implement worker semantics"
+    },
+    {
+      "id": "L4",
+      "name": "Business Runtime",
+      "responsibility": "PlaybookRun: converge/worker/lane/deadletter/log/phase",
+      "must_not": "read/write pipes directly"
+    },
+    {
+      "id": "L5",
+      "name": "Host Adapter",
+      "responsibility": "RunPlaybook, dispatchOne, queryRowsForBinding, tool payload",
+      "must_not": "become transport-aware"
+    }
+  ],
+  "contexts": [
+    {
+      "id": "playbook-transport",
+      "name": "Playbook stdio 传输",
+      "question": "一次 playbook 运行如何跨进程执行、回调和收敛",
+      "classes": [
+        "Host",
+        "Runner",
+        "Bridge",
+        "Frame",
+        "Message",
+        "Request",
+        "Response",
+        "Event",
+        "Error",
+        "Timeout",
+        "Cancellation",
+        "Run",
+        "Script",
+        "Meta",
+        "Dispatch",
+        "Worker",
+        "Report",
+        "Lane",
+        "DeadLetter",
+        "Log",
+        "Phase",
+        "Tracker",
+        "PlaybookRunRow"
+      ],
+      "packages": [
+        "internal/playbook",
+        "internal/colony"
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "id": "Host",
+      "name": "Host",
+      "kind": "aggregate",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "Go-side executor: RunPlaybook / playbookRuntime.",
+      "identity": "process + run_id",
+      "attributes": [
+        "binding",
+        "runID"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/colony/playbook_tools.go:193"
+      ]
+    },
+    {
+      "id": "Runner",
+      "name": "Runner",
+      "kind": "aggregate",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "External interpreter process (Python or Node bootstrap).",
+      "identity": "pid",
+      "attributes": [
+        "interpreter",
+        "version",
+        "language"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/python.go:299"
+      ]
+    },
+    {
+      "id": "Bridge",
+      "name": "Bridge",
+      "kind": "entity",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "stdin/stdout pipes plus the line protocol.",
+      "identity": "(stdin, stdout)",
+      "attributes": [
+        "maxLineBytes"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/python.go:239-265"
+      ]
+    },
+    {
+      "id": "Frame",
+      "name": "Frame",
+      "kind": "value",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "One UTF-8 JSON object on one line.",
+      "identity": "line ordinal",
+      "attributes": [
+        "bytes",
+        "raw"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/python.go:751-792"
+      ]
+    },
+    {
+      "id": "Message",
+      "name": "Message",
+      "kind": "event",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "Parsed Frame: a Request, Response or Event.",
+      "identity": "type or id",
+      "attributes": [
+        "type",
+        "id",
+        "method",
+        "params",
+        "result",
+        "error"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/python.go:239-265"
+      ]
+    },
+    {
+      "id": "Request",
+      "name": "Request",
+      "kind": "entity",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "Runner-to-Host call.",
+      "identity": "id (int64, monotonic per run)",
+      "attributes": [
+        "method",
+        "params"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/python.go:801-855"
+      ]
+    },
+    {
+      "id": "Response",
+      "name": "Response",
+      "kind": "value",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "Host-to-Runner answer.",
+      "identity": "id",
+      "attributes": [
+        "result or error"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/python.go:697-707"
+      ]
+    },
+    {
+      "id": "Event",
+      "name": "Event",
+      "kind": "event",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "Runner-to-Host control or terminal event.",
+      "identity": "type",
+      "attributes": [
+        "type",
+        "meta",
+        "result",
+        "error"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/python.go:794-799"
+      ]
+    },
+    {
+      "id": "Error",
+      "name": "Error",
+      "kind": "value",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "Typed failure carried in an Event or tool payload.",
+      "identity": "kind",
+      "attributes": [
+        "kind",
+        "message",
+        "concise",
+        "traceback"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/python.go:96-143"
+      ]
+    },
+    {
+      "id": "Timeout",
+      "name": "Timeout",
+      "kind": "value",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "Named budget guarding a phase.",
+      "identity": "name",
+      "attributes": [
+        "load",
+        "worker",
+        "stall",
+        "grace",
+        "kill"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/python.go:43-72"
+      ]
+    },
+    {
+      "id": "Cancellation",
+      "name": "Cancellation",
+      "kind": "value",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "Context cancellation or stop action.",
+      "identity": "ctx",
+      "attributes": [
+        "reason"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/python.go:624-657"
+      ]
+    },
+    {
+      "id": "Run",
+      "name": "Run",
+      "kind": "aggregate",
+      "context": "playbook-transport",
+      "ontology_ref": "PlaybookRun",
+      "definition": "One playbook execution.",
+      "identity": "run_id",
+      "attributes": [
+        "status",
+        "dispatched",
+        "deadletter"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/runner.go:167-207"
+      ]
+    },
+    {
+      "id": "Script",
+      "name": "Script",
+      "kind": "value",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "Playbook source text.",
+      "identity": "(source_path, run_id)",
+      "attributes": [
+        "text",
+        "language"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/runner.go:593-597"
+      ]
+    },
+    {
+      "id": "Meta",
+      "name": "Meta",
+      "kind": "value",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "Script metadata.",
+      "identity": "name",
+      "attributes": [
+        "name",
+        "description",
+        "concurrency"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/runner.go:599-619"
+      ]
+    },
+    {
+      "id": "Dispatch",
+      "name": "Dispatch",
+      "kind": "entity",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "One worker dispatch.",
+      "identity": "(run_id, seq)",
+      "attributes": [
+        "task",
+        "opts"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/colony/playbook_tools.go:799-833"
+      ]
+    },
+    {
+      "id": "Worker",
+      "name": "Worker",
+      "kind": "entity",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "Colony worker spawned for a dispatch.",
+      "identity": "worker_id",
+      "attributes": [
+        "status",
+        "report"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/colony/worker.go:60-90"
+      ]
+    },
+    {
+      "id": "Report",
+      "name": "Report",
+      "kind": "value",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "Terminal worker report.",
+      "identity": "worker_id",
+      "attributes": [
+        "status",
+        "data",
+        "error"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/colony/worker.go:541-597"
+      ]
+    },
+    {
+      "id": "Lane",
+      "name": "Lane",
+      "kind": "value",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "Concurrency and start-rate group.",
+      "identity": "(run_id, name)",
+      "attributes": [
+        "concurrency",
+        "rate_per_min"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/runner.go:253-305"
+      ]
+    },
+    {
+      "id": "DeadLetter",
+      "name": "DeadLetter",
+      "kind": "entity",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "Unresolved rows after convergence.",
+      "identity": "run_id",
+      "attributes": [
+        "items"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/runner.go:37-56"
+      ]
+    },
+    {
+      "id": "Log",
+      "name": "Log",
+      "kind": "entity",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "Ordered log lines.",
+      "identity": "(run_id, index)",
+      "attributes": [
+        "text"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/runner.go:228-241"
+      ]
+    },
+    {
+      "id": "Phase",
+      "name": "Phase",
+      "kind": "value",
+      "context": "playbook-transport",
+      "ontology_ref": "",
+      "definition": "Current phase label.",
+      "identity": "run_id",
+      "attributes": [
+        "title"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/playbook/runner.go:235-251"
+      ]
+    },
+    {
+      "id": "Tracker",
+      "name": "Tracker",
+      "kind": "aggregate",
+      "context": "playbook-transport",
+      "ontology_ref": "TrackerDB",
+      "definition": "SQLite fact source.",
+      "identity": "binding",
+      "attributes": [
+        "tracker.db"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/colony/playbook_tools.go:839-867"
+      ]
+    },
+    {
+      "id": "PlaybookRunRow",
+      "name": "PlaybookRunRow",
+      "kind": "entity",
+      "context": "playbook-transport",
+      "ontology_ref": "PlaybookRunRecord",
+      "definition": "Persisted run record in colony.db.",
+      "identity": "run_id",
+      "attributes": [
+        "status",
+        "result_json",
+        "logs_json"
+      ],
+      "persistence": "—",
+      "anchors": [
+        "internal/colony/colony_db.go:19-138"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel01",
+      "from": "Host",
+      "to": "Runner",
+      "cardinality": "1:1",
+      "semantics": "one-shot process per tool call",
+      "invariant": ""
+    },
+    {
+      "id": "rel02",
+      "from": "Runner",
+      "to": "Run",
+      "cardinality": "1:1",
+      "semantics": "bootstrap loads one script and runs one run()",
+      "invariant": ""
+    },
+    {
+      "id": "rel03",
+      "from": "Run",
+      "to": "Script",
+      "cardinality": "1:1",
+      "semantics": "",
+      "invariant": ""
+    },
+    {
+      "id": "rel04",
+      "from": "Run",
+      "to": "Meta",
+      "cardinality": "1:1",
+      "semantics": "",
+      "invariant": ""
+    },
+    {
+      "id": "rel05",
+      "from": "Run",
+      "to": "Lane",
+      "cardinality": "1:0..N",
+      "semantics": "",
+      "invariant": ""
+    },
+    {
+      "id": "rel06",
+      "from": "Run",
+      "to": "Dispatch",
+      "cardinality": "1:0..N",
+      "semantics": "",
+      "invariant": ""
+    },
+    {
+      "id": "rel07",
+      "from": "Dispatch",
+      "to": "Worker",
+      "cardinality": "1:1",
+      "semantics": "size-1 batch; WorkerSeq disambiguates peers",
+      "invariant": ""
+    },
+    {
+      "id": "rel08",
+      "from": "Dispatch",
+      "to": "Report",
+      "cardinality": "1:1",
+      "semantics": "",
+      "invariant": ""
+    },
+    {
+      "id": "rel09",
+      "from": "Run",
+      "to": "DeadLetter",
+      "cardinality": "1:1",
+      "semantics": "",
+      "invariant": ""
+    },
+    {
+      "id": "rel10",
+      "from": "Run",
+      "to": "Log",
+      "cardinality": "1:1",
+      "semantics": "",
+      "invariant": ""
+    },
+    {
+      "id": "rel11",
+      "from": "Run",
+      "to": "Phase",
+      "cardinality": "1:0..1",
+      "semantics": "",
+      "invariant": ""
+    },
+    {
+      "id": "rel12",
+      "from": "Request",
+      "to": "Response",
+      "cardinality": "1:1",
+      "semantics": "by id; duplicate is a protocol error",
+      "invariant": ""
+    },
+    {
+      "id": "rel13",
+      "from": "Frame",
+      "to": "Message",
+      "cardinality": "1:1",
+      "semantics": "",
+      "invariant": ""
+    },
+    {
+      "id": "rel14",
+      "from": "Lane",
+      "to": "Dispatch",
+      "cardinality": "1:0..N",
+      "semantics": "gated",
+      "invariant": ""
+    },
+    {
+      "id": "rel15",
+      "from": "Tracker",
+      "to": "Request",
+      "cardinality": "1:0..N",
+      "semantics": "query_rows only",
+      "invariant": ""
+    },
+    {
+      "id": "rel16",
+      "from": "Run",
+      "to": "PlaybookRunRow",
+      "cardinality": "1:1",
+      "semantics": "recorded exactly once",
+      "invariant": ""
+    }
+  ],
+  "invariants": [
+    {
+      "id": "I1",
+      "statement": "stdout carries only protocol; script print()/console.log() goes to stderr.",
+      "scope": [
+        "A1"
+      ],
+      "enforcement": "bootstrap redirect"
+    },
+    {
+      "id": "I2",
+      "statement": "Register the pending slot before writing the request.",
+      "scope": [
+        "A2"
+      ],
+      "enforcement": "python_bootstrap.py:311-347"
+    },
+    {
+      "id": "I3",
+      "statement": "Every Request has exactly one Response.",
+      "scope": [
+        "A3"
+      ],
+      "enforcement": "protocol definition"
+    },
+    {
+      "id": "I4",
+      "statement": "loaded precedes run.",
+      "scope": [
+        "A4"
+      ],
+      "enforcement": "bootstrap main()"
+    },
+    {
+      "id": "I5",
+      "statement": "Every Run has exactly one terminal event.",
+      "scope": [
+        "A5"
+      ],
+      "enforcement": "Execute event loop"
+    },
+    {
+      "id": "I6",
+      "statement": "No messages after a terminal event.",
+      "scope": [
+        "A5"
+      ],
+      "enforcement": "Execute returns"
+    },
+    {
+      "id": "I7",
+      "statement": "Only dispatch_one and query_rows cross the process boundary.",
+      "scope": [
+        "A6"
+      ],
+      "enforcement": "handleRequest default"
+    },
+    {
+      "id": "I8",
+      "statement": "The child runs in its own process group; SIGTERM then SIGKILL.",
+      "scope": [
+        "A7"
+      ],
+      "enforcement": "python_process_unix.go"
+    },
+    {
+      "id": "I9",
+      "statement": "The child gets a minimal environment; no HIVE_* or secrets.",
+      "scope": [
+        "A8"
+      ],
+      "enforcement": "pythonChildEnv"
+    },
+    {
+      "id": "I10",
+      "statement": "Load is synchronous and bounded at 120s.",
+      "scope": [
+        "A9"
+      ],
+      "enforcement": "pythonLoadTimeout"
+    },
+    {
+      "id": "I11",
+      "statement": "run has no total cap but a silence guard (default 900s).",
+      "scope": [
+        "A10"
+      ],
+      "enforcement": "DefaultStallTimeout"
+    },
+    {
+      "id": "I12",
+      "statement": "Worker retries cover lifecycle failures only.",
+      "scope": [
+        "A11"
+      ],
+      "enforcement": "Worker()"
+    },
+    {
+      "id": "I13",
+      "statement": "A permanent failure is dead-lettered exactly once.",
+      "scope": [
+        "A12"
+      ],
+      "enforcement": "Converge() end"
+    },
+    {
+      "id": "I14",
+      "statement": "A run is recorded exactly once in playbook_runs.",
+      "scope": [
+        "A13"
+      ],
+      "enforcement": "recordPlaybookRun"
+    },
+    {
+      "id": "I15",
+      "statement": "The colony cap is raised to max(original, concurrency) and restored.",
+      "scope": [
+        "A14"
+      ],
+      "enforcement": "runPythonPlaybook"
+    },
+    {
+      "id": "I16",
+      "statement": "One protocol line is at most 32 MiB; stderr tail is at most 64 KiB.",
+      "scope": [
+        "A15"
+      ],
+      "enforcement": "handleLine / pythonTailBuffer"
+    },
+    {
+      "id": "I17",
+      "statement": "A missing interpreter yields unsupported with zero dispatches.",
+      "scope": [
+        "A16"
+      ],
+      "enforcement": "ResolvePythonInterpreter"
+    },
+    {
+      "id": "I18",
+      "statement": "Saved-name resolution is deterministic: .play.json then .play.py then .play.js then .play.ts.",
+      "scope": [
+        "A17"
+      ],
+      "enforcement": "resolvePlaybookScript"
+    }
+  ],
+  "states": [
+    {
+      "entity": "Runner",
+      "states": [
+        "Created",
+        "Completed",
+        "Failed",
+        "Fatal",
+        "ProtocolError",
+        "Cancelled",
+        "Stalled",
+        "Exited",
+        "LoadFailed"
+      ],
+      "transitions": [
+        "Created→Spawned: exec.Start",
+        "Spawned→Loading: init sent",
+        "Loading→Loaded: loaded",
+        "Loading→LoadFailed: load_error",
+        "Loaded→Running: run sent",
+        "Running→Completed: result",
+        "Running→Failed: run_error",
+        "Running→Fatal: fatal",
+        "Running→ProtocolError: protocol_error",
+        "Running→Cancelled: ctx cancel / stop",
+        "Running→Stalled: silence budget",
+        "Running→Exited: child exit",
+        "Completed→Closed: Close",
+        "Failed→Closed: Close",
+        "LoadFailed→Closed: Close"
+      ],
+      "notes": ""
+    },
+    {
+      "entity": "Request",
+      "states": [
+        "Registered",
+        "Answered",
+        "Failed",
+        "TimedOut",
+        "Dropped"
+      ],
+      "transitions": [
+        "Registered→Sent: write",
+        "Sent→Answered: host result",
+        "Sent→Failed: host error",
+        "Sent→TimedOut: parent silence",
+        "Registered→Dropped: cancel before send"
+      ],
+      "notes": ""
+    },
+    {
+      "entity": "WorkerDispatch",
+      "states": [
+        "Pending",
+        "Done",
+        "Failed",
+        "DeadLettered"
+      ],
+      "transitions": [
+        "Pending→Spawned: lane gate + rate gate",
+        "Spawned→Running: worker running",
+        "Running→Done: success/partial",
+        "Running→Failed: failed/timeout/stopped/no report",
+        "Failed→Spawned: attempt < attempts (retry)",
+        "Failed→DeadLettered: converge end still pending"
+      ],
+      "notes": ""
+    },
+    {
+      "entity": "RunOutcome",
+      "states": [
+        "Running",
+        "Completed",
+        "Failed",
+        "Stopped",
+        "Unsupported",
+        "Cancelled",
+        "Stalled"
+      ],
+      "transitions": [
+        "Running→Completed: normal return",
+        "Running→Failed: load/run/concurrency error",
+        "Running→Stopped: stop action",
+        "Running→Unsupported: no interpreter",
+        "Running→Cancelled: ctx cancel",
+        "Running→Stalled: silence guard"
+      ],
+      "notes": ""
+    }
+  ],
+  "persistence": [
+    {
+      "concept": "Run",
+      "path": "colonies/<c>/colony.db",
+      "format": "SQLite",
+      "authority": "权威",
+      "producer": "colony",
+      "consumer": "tool"
+    },
+    {
+      "concept": "Script",
+      "path": "colonies/<c>/playbooks/<name>.play.py|.js|.ts",
+      "format": "text",
+      "authority": "权威",
+      "producer": "run_playbook",
+      "consumer": "runner"
+    },
+    {
+      "concept": "Tracker",
+      "path": "colonies/<c>/tracker/tracker.db",
+      "format": "SQLite",
+      "authority": "权威",
+      "producer": "colony",
+      "consumer": "query_rows"
+    },
+    {
+      "concept": "PlaybookRunRow",
+      "path": "colony.db::playbook_runs",
+      "format": "SQLite",
+      "authority": "权威",
+      "producer": "recordPlaybookRun",
+      "consumer": "status/list"
+    },
+    {
+      "concept": "Log",
+      "path": "playbook_runs.logs_json",
+      "format": "JSON",
+      "authority": "派生",
+      "producer": "runner",
+      "consumer": "tool"
+    },
+    {
+      "concept": "Result",
+      "path": "playbook_runs.result_json",
+      "format": "JSON",
+      "authority": "派生",
+      "producer": "runner",
+      "consumer": "tool"
+    },
+    {
+      "concept": "DeadLetter",
+      "path": "playbook_runs.result_json",
+      "format": "JSON",
+      "authority": "派生",
+      "producer": "runner",
+      "consumer": "tool"
+    },
+    {
+      "concept": "Worker",
+      "path": "colonies/<c>/workers/<w>/",
+      "format": "directory",
+      "authority": "权威",
+      "producer": "ColonyRuntime",
+      "consumer": "queen"
+    }
+  ],
+  "processes": [
+    {
+      "id": "P1",
+      "name": "SpawnRunner",
+      "trigger": "RunPlaybook",
+      "actors": [
+        "Host",
+        "Runner"
+      ],
+      "control": [
+        "SEQ"
+      ],
+      "activities": [
+        "interpreter, script, run_id",
+        "Runner"
+      ],
+      "events": [
+        "A7",
+        "A8",
+        "A16"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/playbook/python.go:299"
+      ]
+    },
+    {
+      "id": "P2",
+      "name": "Init",
+      "trigger": "P1",
+      "actors": [
+        "Host",
+        "Runner"
+      ],
+      "control": [
+        "SEQ"
+      ],
+      "activities": [
+        "script, run_id, timeouts, cap",
+        "init frame"
+      ],
+      "events": [
+        "A3"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/playbook/python.go:408-420"
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "Load",
+      "trigger": "P2",
+      "actors": [
+        "Runner"
+      ],
+      "control": [
+        "SEQ",
+        "TIMEOUT"
+      ],
+      "activities": [
+        "script",
+        "loaded / load_error"
+      ],
+      "events": [
+        "A4",
+        "A9"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/playbook/python_bootstrap.py:579-597"
+      ]
+    },
+    {
+      "id": "P4",
+      "name": "SendRun",
+      "trigger": "P3 loaded",
+      "actors": [
+        "Host",
+        "Runner"
+      ],
+      "control": [
+        "SEQ"
+      ],
+      "activities": [
+        "args, cap",
+        "run frame"
+      ],
+      "events": [
+        "A5"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/playbook/python.go:492-501"
+      ]
+    },
+    {
+      "id": "P5",
+      "name": "DispatchOne",
+      "trigger": "worker()",
+      "actors": [
+        "Runner",
+        "Host",
+        "Worker"
+      ],
+      "control": [
+        "PAR",
+        "TIMEOUT"
+      ],
+      "activities": [
+        "task, opts",
+        "report"
+      ],
+      "events": [
+        "A11"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/colony/playbook_tools.go:799-833"
+      ]
+    },
+    {
+      "id": "P6",
+      "name": "QueryRows",
+      "trigger": "tracker_query()",
+      "actors": [
+        "Runner",
+        "Tracker"
+      ],
+      "control": [
+        "SEQ"
+      ],
+      "activities": [
+        "sql",
+        "rows"
+      ],
+      "events": [
+        "A6"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/colony/playbook_tools.go:839-867"
+      ]
+    },
+    {
+      "id": "P7",
+      "name": "ConvergeRound",
+      "trigger": "converge()",
+      "actors": [
+        "Runner"
+      ],
+      "control": [
+        "PAR"
+      ],
+      "activities": [
+        "pending, dispatch",
+        "results"
+      ],
+      "events": [
+        "A12"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/playbook/python_bootstrap.py:505-547"
+      ]
+    },
+    {
+      "id": "P8",
+      "name": "WorkerAttempt",
+      "trigger": "P5",
+      "actors": [
+        "Runner",
+        "Worker"
+      ],
+      "control": [
+        "RETRY",
+        "BACKOFF"
+      ],
+      "activities": [
+        "task",
+        "result"
+      ],
+      "events": [
+        "A11"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/playbook/python_bootstrap.py:414-463"
+      ]
+    },
+    {
+      "id": "P9",
+      "name": "Backoff",
+      "trigger": "retry",
+      "actors": [
+        "Runner"
+      ],
+      "control": [
+        "BACKOFF"
+      ],
+      "activities": [
+        "backoff, attempt",
+        "sleep"
+      ],
+      "events": [
+        "A11"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/playbook/python_bootstrap.py:496-503"
+      ]
+    },
+    {
+      "id": "P10",
+      "name": "LaneAcquire",
+      "trigger": "P5",
+      "actors": [
+        "Runner",
+        "Lane"
+      ],
+      "control": [
+        "RATE_LIMIT"
+      ],
+      "activities": [
+        "lane",
+        "slot"
+      ],
+      "events": [
+        "A12"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/playbook/python_bootstrap.py:465-494"
+      ]
+    },
+    {
+      "id": "P11",
+      "name": "DeadLetter",
+      "trigger": "converge end",
+      "actors": [
+        "Runner",
+        "DeadLetter"
+      ],
+      "control": [
+        "SEQ"
+      ],
+      "activities": [
+        "remaining",
+        "deadletter"
+      ],
+      "events": [
+        "A12"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/playbook/python_bootstrap.py:539-547"
+      ]
+    },
+    {
+      "id": "P12",
+      "name": "Finish",
+      "trigger": "terminal",
+      "actors": [
+        "Host",
+        "Runner"
+      ],
+      "control": [
+        "SEQ"
+      ],
+      "activities": [
+        "out/err",
+        "payload"
+      ],
+      "events": [
+        "A13",
+        "A14"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/colony/playbook_tools.go:500-539"
+      ]
+    },
+    {
+      "id": "P13",
+      "name": "Cancel",
+      "trigger": "ctx/stop",
+      "actors": [
+        "Host",
+        "Runner"
+      ],
+      "control": [
+        "CANCEL"
+      ],
+      "activities": [
+        "run_id",
+        "terminated"
+      ],
+      "events": [
+        "A7"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/playbook/python.go:624-657"
+      ]
+    },
+    {
+      "id": "P14",
+      "name": "StallGuard",
+      "trigger": "no activity",
+      "actors": [
+        "Host",
+        "Runner"
+      ],
+      "control": [
+        "TIMEOUT",
+        "CANCEL"
+      ],
+      "activities": [
+        "budget",
+        "error"
+      ],
+      "events": [
+        "A10"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/playbook/python.go:915-952"
+      ]
+    },
+    {
+      "id": "P15",
+      "name": "Close",
+      "trigger": "Finish",
+      "actors": [
+        "Host",
+        "Runner"
+      ],
+      "control": [
+        "SEQ"
+      ],
+      "activities": [
+        "—",
+        "—"
+      ],
+      "events": [
+        "A7"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/playbook/python.go:561-575"
+      ]
+    },
+    {
+      "id": "P16",
+      "name": "RecordRun",
+      "trigger": "Finish",
+      "actors": [
+        "Host",
+        "PlaybookRunRow"
+      ],
+      "control": [
+        "SEQ"
+      ],
+      "activities": [
+        "out/err",
+        "row"
+      ],
+      "events": [
+        "A13"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/colony/playbook_tools.go:969-1000"
+      ]
+    },
+    {
+      "id": "P17",
+      "name": "NotifyComplete",
+      "trigger": "background finish",
+      "actors": [
+        "Host",
+        "Event"
+      ],
+      "control": [
+        "SEQ"
+      ],
+      "activities": [
+        "notice",
+        "bus event"
+      ],
+      "events": [
+        "A14"
+      ],
+      "artifacts": [],
+      "terminal": [],
+      "gates": [],
+      "anchors": [
+        "internal/colony/playbook_notify.go:32-51"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "init",
+      "producer": "Host",
+      "consumers": [
+        "Runner"
+      ],
+      "transition": "Created→Spawned"
+    },
+    {
+      "type": "run",
+      "producer": "Host",
+      "consumers": [
+        "Runner"
+      ],
+      "transition": "Loaded→Running"
+    },
+    {
+      "type": "loaded",
+      "producer": "Runner",
+      "consumers": [
+        "Host"
+      ],
+      "transition": "Loading→Loaded"
+    },
+    {
+      "type": "load_error",
+      "producer": "Runner",
+      "consumers": [
+        "Host"
+      ],
+      "transition": "Loading→LoadFailed"
+    },
+    {
+      "type": "query_rows",
+      "producer": "Runner",
+      "consumers": [
+        "Host"
+      ],
+      "transition": "Running→Running"
+    },
+    {
+      "type": "dispatch_one",
+      "producer": "Runner",
+      "consumers": [
+        "Host"
+      ],
+      "transition": "Running→Running"
+    },
+    {
+      "type": "result",
+      "producer": "Host",
+      "consumers": [
+        "Runner"
+      ],
+      "transition": "Running→Running"
+    },
+    {
+      "type": "error",
+      "producer": "Host",
+      "consumers": [
+        "Runner"
+      ],
+      "transition": "Running→Running"
+    },
+    {
+      "type": "result",
+      "producer": "Runner",
+      "consumers": [
+        "Host"
+      ],
+      "transition": "Running→Completed"
+    },
+    {
+      "type": "run_error",
+      "producer": "Runner",
+      "consumers": [
+        "Host"
+      ],
+      "transition": "Running→Failed"
+    },
+    {
+      "type": "fatal",
+      "producer": "Runner",
+      "consumers": [
+        "Host"
+      ],
+      "transition": "Running→Fatal"
+    },
+    {
+      "type": "protocol_error",
+      "producer": "Runner",
+      "consumers": [
+        "Host"
+      ],
+      "transition": "Running→ProtocolError"
+    }
+  ],
+  "gates": [],
+  "control_patterns": [
+    {
+      "id": "C01",
+      "name": "请求并发",
+      "semantics": "multiple dispatch_one in flight",
+      "implementation": "Host goroutine per request; Node Promise.allSettled"
+    },
+    {
+      "id": "C02",
+      "name": "关联",
+      "semantics": "correlate by id; no global ordering",
+      "implementation": "_pending map + id"
+    },
+    {
+      "id": "C03",
+      "name": "query_rows",
+      "semantics": "Python sync; Node async",
+      "implementation": "block script thread / await"
+    },
+    {
+      "id": "C04",
+      "name": "converge",
+      "semantics": "chunk concurrency within a round",
+      "implementation": "chunk semaphore"
+    },
+    {
+      "id": "C05",
+      "name": "lane",
+      "semantics": "concurrency + start rate",
+      "implementation": "Semaphore + _RateGate"
+    },
+    {
+      "id": "C06",
+      "name": "event channel",
+      "semantics": "bounded (8)",
+      "implementation": "p.events"
+    },
+    {
+      "id": "C07",
+      "name": "stderr",
+      "semantics": "bounded (64 KiB tail)",
+      "implementation": "pythonTailBuffer"
+    },
+    {
+      "id": "C08",
+      "name": "single line",
+      "semantics": "bounded (32 MiB)",
+      "implementation": "handleLine"
+    },
+    {
+      "id": "C09",
+      "name": "backpressure",
+      "semantics": "bounded pipe write; event channel blocks reader",
+      "implementation": "sendWithin / emitEvent"
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "q1",
+      "title": "快乐路径",
+      "kind": "sequence",
+      "code": "Host -> Runner: init{script,run_id,timeout}\nRunner: compile + exec + validate meta/run\nRunner -> Host: loaded{meta}\nHost -> Runner: run{args,cap}\nRunner -> Host: query_rows{sql} (id=1)\nHost -> Runner: result{rows} (id=1)\nRunner -> Host: dispatch_one{task} (id=2..N)\nHost -> Runner: result{report}\nRunner -> Host: result{envelope}\nHost: Close()"
+    },
+    {
+      "id": "q2",
+      "title": "加载失败",
+      "kind": "sequence",
+      "code": "Host -> Runner: init\nRunner: compile/exec raises\nRunner -> Host: load_error{error}\nHost: Close(); zero dispatches\nTool: status=failed, error=playbook did not start — ..."
+    },
+    {
+      "id": "q3",
+      "title": "运行失败",
+      "kind": "sequence",
+      "code": "Host -> Runner: run\nRunner: run() raises\nRunner -> Host: run_error{error,logs,dispatched,deadletter}\nHost: Close()\nTool: status=failed, error=playbook failed — ..."
+    },
+    {
+      "id": "q4",
+      "title": "重试+退避",
+      "kind": "sequence",
+      "code": "worker attempt 1 -> dispatch_one -> report failed/timeout\nbackoff exp(1)=2s\nworker attempt 2 -> dispatch_one -> report success\neach attempt increments dispatched"
+    },
+    {
+      "id": "q5",
+      "title": "取消/停止",
+      "kind": "sequence",
+      "code": "Host: ctx cancel or action=stop\nHost -> Runner: SIGTERM(process group)\nHost: 2s later SIGKILL if alive\nHost: Wait() reaps child\nRecord: playbook_runs(status=error, error=stopped by stop_playbook)\nTool: status=stopped"
+    },
+    {
+      "id": "q6",
+      "title": "静默停摆",
+      "kind": "sequence",
+      "code": "Host: no line for 900s\nHost -> Runner: SIGTERM(process group)\nHost: 2s later SIGKILL\nHost: BridgeError(no bridge activity for 900s; served=N; in-flight=[id:method]; stderr tail)"
+    },
+    {
+      "id": "q7",
+      "title": "协议错误",
+      "kind": "sequence",
+      "code": "Runner -> Host: non-JSON / oversized / no type and no id\nHost: protocol_error\nTool: status=failed; never silently skipped"
+    },
+    {
+      "id": "q8",
+      "title": "后台完成（fast-grace）",
+      "kind": "sequence",
+      "code": "RunPlaybook starts Execute goroutine\nWait 1.5s (HIVE_PLAYBOOK_FAST_GRACE)\nin-window: return real payload\nout-of-window: return started + run_id\nbackground finisher: record, restore cap, publish [PLAYBOOK_COMPLETE], Close"
+    }
+  ],
+  "gaps": [
+    {
+      "area": "Should the protocol field be mandatory in v1 or optional-with-default? Proposed: optional-with-default.",
+      "impact": "",
+      "status": "open",
+      "note": "Should the protocol field be mandatory in v1 or optional-with-default? Proposed: optional-with-default."
+    },
+    {
+      "area": "Should module-level tracker_query be allowed? Proposed: only synchronous primitives (lane/log) at module scope.",
+      "impact": "",
+      "status": "open",
+      "note": "Should module-level tracker_query be allowed? Proposed: only synchronous primitives (lane/log) at module scope."
+    },
+    {
+      "area": "Should Node expose tracker_query_async as a distinct name? Proposed: keep tracker_query with Promise typing.",
+      "impact": "",
+      "status": "open",
+      "note": "Should Node expose tracker_query_async as a distinct name? Proposed: keep tracker_query with Promise typing."
+    },
+    {
+      "area": "Should per-request cancellation exist? Proposed: no in v1; run-level only.",
+      "impact": "",
+      "status": "open",
+      "note": "Should per-request cancellation exist? Proposed: no in v1; run-level only."
+    },
+    {
+      "area": "Should PythonBridgeError be renamed BridgeError when the interface is extracted? Proposed: yes, with aliases.",
+      "impact": "",
+      "status": "open",
+      "note": "Should PythonBridgeError be renamed BridgeError when the interface is extracted? Proposed: yes, with aliases."
+    },
+    {
+      "area": "Should language be persisted in playbook_runs? Proposed: diagnostics only; do not change the schema.",
+      "impact": "",
+      "status": "open",
+      "note": "Should language be persisted in playbook_runs? Proposed: diagnostics only; do not change the schema."
+    },
+    {
+      "area": "Node .play.js",
+      "impact": "not implemented",
+      "status": "design",
+      "note": "see playbook-node-design.md"
+    },
+    {
+      "area": "TypeScript .play.ts",
+      "impact": "not implemented; Node >= 22.6 type stripping",
+      "status": "design",
+      "note": "no new dependency"
+    },
+    {
+      "area": "HTTP transport",
+      "impact": "unconfirmed; not in scope",
+      "status": "unconfirmed",
+      "note": "second direction"
+    },
+    {
+      "area": "Windows process group",
+      "impact": "child processes may outlive the runner",
+      "status": "known",
+      "note": "Process.Kill only"
+    }
+  ],
+  "chain": {
+    "requirements": [
+      {
+        "id": "R1",
+        "priority": "P0",
+        "statement": "Model the stdio bridge as layers L0-L5 with explicit ownership.",
+        "acceptance": "Every layer has an owner and a must-not rule; a reviewer can point to the layer for any behavior.",
+        "traces": [
+          "D1",
+          "A1"
+        ]
+      },
+      {
+        "id": "R2",
+        "priority": "P0",
+        "statement": "Freeze the entity catalog and relations (transport + business).",
+        "acceptance": "Every entity has identity, attributes, relations and lifetime; every relation references declared entities.",
+        "traces": [
+          "D2",
+          "A2"
+        ]
+      },
+      {
+        "id": "R3",
+        "priority": "P0",
+        "statement": "Freeze the type system and wire shapes.",
+        "acceptance": "Id/Method/EventType/RunStatus/WorkerStatus/WireError are defined; Node and Python must emit the same shapes.",
+        "traces": [
+          "D3",
+          "A3"
+        ]
+      },
+      {
+        "id": "R4",
+        "priority": "P0",
+        "statement": "Freeze invariants I1-I18 with as-built evidence.",
+        "acceptance": "Each invariant has a basis anchor and a violation consequence; each traces to an acceptance test.",
+        "traces": [
+          "D4",
+          "A4"
+        ]
+      },
+      {
+        "id": "R5",
+        "priority": "P0",
+        "statement": "Freeze four state machines (Runner, Request, WorkerDispatch, RunOutcome).",
+        "acceptance": "Initial/terminal states and every transition are listed; no undefined transition is reachable.",
+        "traces": [
+          "D5",
+          "A5"
+        ]
+      },
+      {
+        "id": "R6",
+        "priority": "P0",
+        "statement": "Freeze the process catalog P1-P17.",
+        "acceptance": "Every process has trigger/input/output/pre/post/concurrency and traces to acceptance.",
+        "traces": [
+          "D6",
+          "A6"
+        ]
+      },
+      {
+        "id": "R7",
+        "priority": "P0",
+        "statement": "Freeze the message catalog and direction/terminality.",
+        "acceptance": "Every message has direction, when, payload, terminal flag and correlation; unknown method fails closed.",
+        "traces": [
+          "D7",
+          "A7"
+        ]
+      },
+      {
+        "id": "R8",
+        "priority": "P0",
+        "statement": "Freeze eight sequence scenarios.",
+        "acceptance": "Happy path, load failure, run failure, retry, cancel, stall, protocol error and background completion are all specified.",
+        "traces": [
+          "D8",
+          "A8"
+        ]
+      },
+      {
+        "id": "R9",
+        "priority": "P1",
+        "statement": "Freeze concurrency, timeouts, errors and business processes.",
+        "acceptance": "No behavior is left to prose; each rule has a default and a source.",
+        "traces": [
+          "D9",
+          "A9"
+        ]
+      },
+      {
+        "id": "R10",
+        "priority": "P0",
+        "statement": "Keep the Python bridge behavior byte-identical.",
+        "acceptance": "Existing Python/colony playbook tests pass unchanged; no payload field changes.",
+        "traces": [
+          "D10",
+          "A10"
+        ]
+      },
+      {
+        "id": "R11",
+        "priority": "P1",
+        "statement": "Add an explicit protocol version (additive).",
+        "acceptance": "init carries protocol/language; absent means v1; unknown fails closed; Python ignores unknown fields.",
+        "traces": [
+          "D11",
+          "A11"
+        ]
+      },
+      {
+        "id": "R12",
+        "priority": "P0",
+        "statement": "Make the model machine-readable for agents and visual for humans.",
+        "acceptance": "One generator emits JSON and HTML; --check detects drift; JSON is canonical.",
+        "traces": [
+          "D12",
+          "A12"
+        ]
+      }
+    ],
+    "design": {
+      "D1": {
+        "title": "分层与所有权",
+        "text": "L0 OS / L1 Framing / L2 Protocol / L3 Session / L4 Business / L5 Host Adapter. Each layer has exactly one owner and a must-not rule; Node/HTTP replace L0-L2 only."
+      },
+      "D2": {
+        "title": "实体与关系",
+        "text": "Transport entities (Host/Runner/Bridge/Frame/Message/Request/Response/Event/Error/Timeout/Cancellation) plus business entities (Run/Script/Meta/Dispatch/Worker/Report/Lane/DeadLetter/Log/Phase/Tracker/PlaybookRunRow)."
+      },
+      "D3": {
+        "title": "类型系统",
+        "text": "Id, Method, EventType, RunStatus, WorkerStatus, Language, Protocol, WireError, RunEnvelope. Reuse bridgeMessage/bridgeEvent/pythonWireError shapes."
+      },
+      "D4": {
+        "title": "不变量",
+        "text": "I1-I18: stdout purity, registration-first, exactly-one response/terminal, loaded-before-run, two verbs, process group, minimal env, bounded load/stall/line/stderr, retry/deadletter/record/cap rules."
+      },
+      "D5": {
+        "title": "状态机",
+        "text": "Runner, Request, WorkerDispatch, RunOutcome. Terminal states are explicit; no event after terminal."
+      },
+      "D6": {
+        "title": "过程目录",
+        "text": "P1-P17: SpawnRunner, Init, Load, SendRun, DispatchOne, QueryRows, ConvergeRound, WorkerAttempt, Backoff, LaneAcquire, DeadLetter, Finish, Cancel, StallGuard, Close, RecordRun, NotifyComplete."
+      },
+      "D7": {
+        "title": "消息目录",
+        "text": "init/run (Host→Runner), loaded/load_error/result/run_error/fatal/protocol_error (Runner→Host), query_rows/dispatch_one (Runner→Host), result/error (Host→Runner)."
+      },
+      "D8": {
+        "title": "时序",
+        "text": "Q1-Q8: happy, load failure, run failure, retry, cancel, stall, protocol error, background completion."
+      },
+      "D9": {
+        "title": "并发/超时/错误/业务过程",
+        "text": "id correlation; 120s load, 600s worker, 900s stall, 1.5s grace, 2s kill; typed errors; converge/worker/lane/deadletter/resume/cap/fast-grace."
+      },
+      "D10": {
+        "title": "Python 行为不变",
+        "text": "The model describes as-built Python; no payload/schema change. All existing playbook tests remain green."
+      },
+      "D11": {
+        "title": "协议版本",
+        "text": "Add protocol=hive-playbook/1 and language to init; absent means v1; unknown fails closed; Python ignores unknown fields."
+      },
+      "D12": {
+        "title": "双输出",
+        "text": "Generator DATA is the single source of truth; emits JSON (agents) and HTML (humans); --check detects drift."
+      }
+    },
+    "acceptance": [
+      {
+        "id": "A1",
+        "test": "Layer ownership review",
+        "pass": "Every behavior maps to one layer; no layer implements another's concern."
+      },
+      {
+        "id": "A2",
+        "test": "Entity/relation validation",
+        "pass": "Every relation references a declared entity; identity/attributes/lifetime present."
+      },
+      {
+        "id": "A3",
+        "test": "Wire shape conformance",
+        "pass": "Python and Node emit the same JSON field names and types."
+      },
+      {
+        "id": "A4",
+        "test": "Invariant evidence audit",
+        "pass": "Each invariant has a code anchor and a corresponding test."
+      },
+      {
+        "id": "A5",
+        "test": "State machine walk",
+        "pass": "Every transition is reachable; no transition after terminal."
+      },
+      {
+        "id": "A6",
+        "test": "Process catalog review",
+        "pass": "Every process has pre/post/concurrency and a trace."
+      },
+      {
+        "id": "A7",
+        "test": "Message catalog review",
+        "pass": "Directions, terminal flags and correlation are complete."
+      },
+      {
+        "id": "A8",
+        "test": "Sequence review",
+        "pass": "Q1-Q8 match the as-built tests and the tool payload table."
+      },
+      {
+        "id": "A9",
+        "test": "Concurrency/timeout review",
+        "pass": "Defaults and sources match python.go/grace.go/playbook_tools.go."
+      },
+      {
+        "id": "A10",
+        "test": "Regression",
+        "pass": "go test ./internal/playbook ./internal/colony is green; no payload change."
+      },
+      {
+        "id": "A11",
+        "test": "Version negotiation",
+        "pass": "Absent protocol treated as v1; unknown version -> fatal; Python ignores unknown fields."
+      },
+      {
+        "id": "A12",
+        "test": "Drift check",
+        "pass": "gen_playbook_transport_design.py --check exits 0; JSON and HTML match the generator."
+      },
+      {
+        "id": "A13",
+        "test": "Record once",
+        "pass": "playbook_runs has exactly one row per run; stopped runs record stopped by stop_playbook."
+      },
+      {
+        "id": "A14",
+        "test": "Cap raise/restore",
+        "pass": "Cap is max(original, concurrency) during the run and original after."
+      },
+      {
+        "id": "A15",
+        "test": "Bounds",
+        "pass": "Oversized line and stderr are truncated; no unbounded buffer."
+      },
+      {
+        "id": "A16",
+        "test": "Missing interpreter",
+        "pass": "status=unsupported, dispatched=0, explicit reason."
+      },
+      {
+        "id": "A17",
+        "test": "Saved-name determinism",
+        "pass": "Resolution order is .play.json, .play.py, .play.js, .play.ts."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "T1",
+        "depends_on": [],
+        "writes": [
+          "scripts/gen_playbook_transport_design.py",
+          "docs/playbook-transport-stdio-design.json",
+          "docs/playbook-transport-stdio-design.html"
+        ],
+        "done": "Generator emits JSON+HTML; --check passes; model validates."
+      },
+      {
+        "id": "T2",
+        "depends_on": [
+          "T1"
+        ],
+        "writes": [
+          "docs/playbook-transport-stdio-design.md"
+        ],
+        "done": "Narrative companion links to the canonical JSON/HTML; no divergent facts."
+      },
+      {
+        "id": "T3",
+        "depends_on": [
+          "T1"
+        ],
+        "writes": [
+          "internal/playbook/python.go"
+        ],
+        "done": "Protocol/language fields are additive; Python ignores unknown fields; tests green."
+      },
+      {
+        "id": "T4",
+        "depends_on": [
+          "T3"
+        ],
+        "writes": [
+          "internal/playbook/python_bootstrap.py"
+        ],
+        "done": "Version negotiation and unknown-version fatal are implemented."
+      },
+      {
+        "id": "T5",
+        "depends_on": [
+          "T1"
+        ],
+        "writes": [
+          "internal/playbook/bridge.go"
+        ],
+        "done": "ScriptPlaybook/runtimeSpec/handleRequest extracted; Python behavior unchanged."
+      },
+      {
+        "id": "T6",
+        "depends_on": [
+          "T5"
+        ],
+        "writes": [
+          "internal/playbook/node.go",
+          "internal/playbook/node_bootstrap.js"
+        ],
+        "done": "Node implements the same catalog and state machines."
+      },
+      {
+        "id": "T7",
+        "depends_on": [
+          "T5"
+        ],
+        "writes": [
+          "internal/colony/playbook_tools.go"
+        ],
+        "done": "scriptLanguage and resolvePlaybookScript support .play.js/.play.ts."
+      },
+      {
+        "id": "T8",
+        "depends_on": [
+          "T6",
+          "T7"
+        ],
+        "writes": [],
+        "done": "Cross-language conformance suite passes."
+      },
+      {
+        "id": "T9",
+        "depends_on": [
+          "T6"
+        ],
+        "writes": [
+          "contracts/env-vars.json"
+        ],
+        "done": "HIVE_NODE registered as go_only with rationale."
+      },
+      {
+        "id": "T10",
+        "depends_on": [
+          "T8",
+          "T9"
+        ],
+        "writes": [],
+        "done": "Full CI, CGO=0 six-platform build, and real E2E pass."
+      }
+    ],
+    "risks": [
+      {
+        "risk": "Three transports diverge in error/terminal semantics",
+        "impact": "queens see different payloads; tests lie",
+        "mitigation": "freeze this catalog; conformance suite; JSON is canonical."
+      },
+      {
+        "risk": "Node tracker_query is async while Python is sync",
+        "impact": "scripts written for one language fail on the other",
+        "mitigation": "document the difference; type it as Promise; do not fake sync."
+      },
+      {
+        "risk": "TypeScript type stripping is not a full transpiler",
+        "impact": "enum/namespace/decorator scripts fail",
+        "mitigation": "version gate; explicit error; precompile fallback."
+      },
+      {
+        "risk": "A second in-flight-run registry is added",
+        "impact": "stop_worker and stop_playbook disagree",
+        "mitigation": "reuse the colony registry; do not add a third."
+      },
+      {
+        "risk": "The protocol version is skipped",
+        "impact": "silent incompatibility",
+        "mitigation": "additive protocol field; unknown fails closed."
+      },
+      {
+        "risk": "Design doc drifts from code",
+        "impact": "agents implement stale contracts",
+        "mitigation": "--check drift gate; anchors to file:line."
+      }
+    ],
+    "open_questions": [
+      "Should the protocol field be mandatory in v1 or optional-with-default? Proposed: optional-with-default.",
+      "Should module-level tracker_query be allowed? Proposed: only synchronous primitives (lane/log) at module scope.",
+      "Should Node expose tracker_query_async as a distinct name? Proposed: keep tracker_query with Promise typing.",
+      "Should per-request cancellation exist? Proposed: no in v1; run-level only.",
+      "Should PythonBridgeError be renamed BridgeError when the interface is extracted? Proposed: yes, with aliases.",
+      "Should language be persisted in playbook_runs? Proposed: diagnostics only; do not change the schema."
+    ]
+  }
+}

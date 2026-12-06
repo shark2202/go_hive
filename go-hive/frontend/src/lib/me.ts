@@ -12,12 +12,9 @@
  * read and mutate it via the same hook API the old context exposed.
  */
 
-import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
-import { queensApi, type PortraitDescriptor } from "@/api/queens";
-import {
-  DEFAULT_ACTIVE_QUEEN_IDS,
-  DEFAULT_HIDDEN_QUEEN_IDS,
-} from "@/lib/colony-registry";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { type PortraitDescriptor } from "@/api/queens";
+import { DEFAULT_ACTIVE_QUEEN_IDS } from "@/lib/colony-registry";
 
 export type SubscriptionStatus =
   | "active"
@@ -62,14 +59,36 @@ export interface MeSnapshot {
 
 // --- localStorage-backed queen-preference store -------------------------
 
-const STORAGE_KEY = "hive.queenPrefs";
+const STORAGE_KEY = "hive.queenPrefs.v2";
+const LEGACY_STORAGE_KEY = "hive.queenPrefs";
+
+function parseQueensMap(raw: string | null): Record<string, MeQueenOverride> | null {
+  if (!raw) return null;
+  const parsed = JSON.parse(raw);
+  return parsed && typeof parsed === "object" ? (parsed as Record<string, MeQueenOverride>) : null;
+}
 
 function readQueensMap(): Record<string, MeQueenOverride> {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === "object" ? (parsed as Record<string, MeQueenOverride>) : {};
+    const current = parseQueensMap(localStorage.getItem(STORAGE_KEY));
+    if (current) return current;
+    const legacy = parseQueensMap(localStorage.getItem(LEGACY_STORAGE_KEY));
+    if (!legacy) return {};
+    // One-time migration: the old default hid seven catalog queens by writing
+    // decommissioned:true. Drop those flags so the all-enabled default applies,
+    // while keeping the user's persona and org-chart choices.
+    const migrated: Record<string, MeQueenOverride> = {};
+    for (const [id, override] of Object.entries(legacy)) {
+      if (!override || typeof override !== "object") {
+        migrated[id] = override;
+        continue;
+      }
+      const copy = { ...override };
+      delete copy.decommissioned;
+      migrated[id] = copy;
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+    return migrated;
   } catch {
     return {};
   }
@@ -118,16 +137,10 @@ export function canMakeLLMCalls(_me: MeSnapshot | null): boolean {
   return true;
 }
 
-function hasConfiguredQueens(me: MeSnapshot | null): boolean {
-  const queens = me?.preferences?.queens;
-  return !!queens && Object.keys(queens).length > 0;
-}
-
 /**
  * Pick the queen the user is most likely to want when a single "preferred"
- * queen is needed. First non-decommissioned configured queen (insertion
- * order), else a default-active queen present in the roster, else the static
- * default.
+ * queen is needed. First configured queen (insertion order), else a
+ * default-active queen present in the roster, else the static default.
  */
 export function resolvePreferredQueenId(
   me: MeSnapshot | null,
@@ -139,9 +152,7 @@ export function resolvePreferredQueenId(
 
   const queens = me?.preferences?.queens;
   if (queens) {
-    const preferred = Object.keys(queens).find(
-      (id) => !queens[id]?.decommissioned && usable(id),
-    );
+    const preferred = Object.keys(queens).find(usable);
     if (preferred) return preferred;
   }
   const defaultActive = DEFAULT_ACTIVE_QUEEN_IDS.find(usable);
@@ -152,33 +163,13 @@ export function resolvePreferredQueenId(
   return DEFAULT_ACTIVE_QUEEN_IDS[0];
 }
 
-/** True iff this queen should be hidden from the active roster. */
-export function isQueenDecommissioned(me: MeSnapshot | null, queenId: string): boolean {
-  if (!hasConfiguredQueens(me)) {
-    // Before the user has chosen anything, only the shipped functions outside the starting team
-    // wait in the catalog. A queen the user made is on the team from the start, as she is once
-    // any choice is saved (she has no entry, so nothing hides her).
-    return DEFAULT_HIDDEN_QUEEN_IDS.includes(queenId);
-  }
-  return !!me?.preferences?.queens?.[queenId]?.decommissioned;
-}
-
 /**
- * The default decommissioned seed to include on the first write to a user who
- * has no queen preferences yet, so making the map non-empty doesn't silently
- * re-activate the rest of the default-hidden set. Empty once prefs exist.
+ * Queen enable/disable is server-side (the catalog's removed list), so the
+ * local preference no longer hides anyone. Kept as a compatibility selector
+ * for call sites that still filter the roster.
  */
-function defaultHiddenSeed(
-  me: MeSnapshot | null,
-  exceptId: string,
-): Record<string, { decommissioned: boolean }> {
-  if (hasConfiguredQueens(me)) return {};
-  return Object.fromEntries(
-    DEFAULT_HIDDEN_QUEEN_IDS.filter((id) => id !== exceptId).map((id) => [
-      id,
-      { decommissioned: true },
-    ]),
-  );
+export function isQueenDecommissioned(_me: MeSnapshot | null, _queenId: string): boolean {
+  return false;
 }
 
 // --- Hooks --------------------------------------------------------------
@@ -202,159 +193,4 @@ export function useMe(): MeContextValue {
     () => ({ me, refresh, pendingCreditSpend: 0, noteCreditSpend }),
     [me, refresh, noteCreditSpend],
   );
-}
-
-/**
- * Non-hook variant of `useQueenDecommission(id).setDecommissioned(false)` for
- * flows that only learn the queen id at runtime — e.g. right after creating a
- * custom queen, where a hook can't be called with the fresh id. Applies the
- * same first-write hidden seed so the rest of the default-hidden set stays
- * hidden.
- */
-export function activateQueen(queenId: string): void {
-  const current = readQueensMap();
-  writeQueensMap({
-    ...current,
-    ...defaultHiddenSeed(getSnapshot(), queenId),
-    [queenId]: { ...(current[queenId] ?? {}), decommissioned: false },
-  });
-}
-
-/** Read + toggle a queen's decommissioned state (persisted locally). */
-export function useQueenDecommission(queenId: string) {
-  const me = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
-  const isDecommissioned = isQueenDecommissioned(me, queenId);
-  const [saving, setSaving] = useState(false);
-
-  const setDecommissioned = useCallback(
-    async (next: boolean) => {
-      const current = readQueensMap();
-      const existing = current[queenId] ?? {};
-      setSaving(true);
-      try {
-        writeQueensMap({
-          ...current,
-          ...defaultHiddenSeed(getSnapshot(), queenId),
-          [queenId]: { ...existing, decommissioned: next },
-        });
-      } finally {
-        setSaving(false);
-      }
-    },
-    [queenId],
-  );
-
-  return useMemo(
-    () => ({ isDecommissioned, setDecommissioned, saving }),
-    [isDecommissioned, setDecommissioned, saving],
-  );
-}
-
-export interface QueenLeadInput {
-  leaderId: string;
-  name: string;
-  title: string;
-  bio: string;
-  portrait: PortraitDescriptor;
-}
-
-/**
- * Assign a lead persona to a function-queen ("hire"). Persists the flat lead
- * descriptor locally AND writes name/summary/portrait to the runtime queen
- * profile so the org chart card and the queen's identity update.
- */
-export function useSetQueenLead() {
-  const [savingQueenId, setSavingQueenId] = useState<string | null>(null);
-
-  const setLead = useCallback(
-    async (queenId: string, lead: QueenLeadInput) => {
-      if (savingQueenId) return;
-      const current = readQueensMap();
-      const existing = current[queenId] ?? {};
-      setSavingQueenId(queenId);
-      try {
-        writeQueensMap({
-          ...current,
-          ...defaultHiddenSeed(getSnapshot(), queenId),
-          [queenId]: {
-            ...existing,
-            id: lead.leaderId,
-            n: lead.name,
-            t: lead.title,
-            bio: lead.bio,
-            p: lead.portrait,
-            decommissioned: false,
-          },
-        });
-        try {
-          await queensApi.updateProfile(queenId, {
-            name: lead.name,
-            summary: lead.bio,
-            portrait: lead.portrait,
-          });
-        } catch (err) {
-          console.error("[hire-lead] runtime profile update failed", err);
-        }
-      } finally {
-        setSavingQueenId(null);
-      }
-    },
-    [savingQueenId],
-  );
-
-  return useMemo(() => ({ setLead, savingQueenId }), [setLead, savingQueenId]);
-}
-
-/** Persist one queen card's org-chart position (locally). */
-export function useSetQueenPosition() {
-  return useCallback(async (queenId: string, pos: { x: number; y: number }) => {
-    const current = readQueensMap();
-    const existing = current[queenId] ?? {};
-    writeQueensMap({
-      ...current,
-      ...defaultHiddenSeed(getSnapshot(), queenId),
-      [queenId]: { ...existing, pos },
-    });
-  }, []);
-}
-
-/** Restore positions for several queens in one write (undo a reset). */
-export function useSetQueenPositions() {
-  return useCallback(
-    async (positions: Record<string, { x: number; y: number }>) => {
-      const ids = Object.keys(positions);
-      if (ids.length === 0) return;
-      const current = readQueensMap();
-      const next: Record<string, MeQueenOverride> = {
-        ...current,
-        ...defaultHiddenSeed(getSnapshot(), ids[0]),
-      };
-      for (const id of ids) {
-        next[id] = { ...(current[id] ?? {}), pos: positions[id] };
-      }
-      writeQueensMap(next);
-    },
-    [],
-  );
-}
-
-/** Clear every queen's saved org-chart position (locally). */
-export function useResetQueenPositions() {
-  return useCallback(async () => {
-    const current = readQueensMap();
-    const next: Record<string, MeQueenOverride> = {};
-    let changed = false;
-    for (const [id, override] of Object.entries(current)) {
-      if (override && override.pos != null) {
-        const rest = { ...override };
-        delete rest.pos;
-        next[id] = rest;
-        changed = true;
-      } else {
-        next[id] = override;
-      }
-    }
-    if (!changed) return;
-    writeQueensMap(next);
-  }, []);
 }

@@ -12,6 +12,7 @@ const ColonyChat = lazy(() => import("./pages/colony-chat"));
 const QueenDM = lazy(() => import("./pages/queen-dm"));
 const QueenProfile = lazy(() => import("./pages/queen-profile"));
 const ClaudeCodeQueen = lazy(() => import("./pages/claude-code-queen"));
+const AgentQueen = lazy(() => import("./pages/agent-queen"));
 const OrgChart = lazy(() => import("./pages/org-chart"));
 const ModelsPage = lazy(() => import("./pages/models"));
 const PromptLibrary = lazy(() => import("./pages/prompt-library"));
@@ -45,6 +46,7 @@ function App() {
         <Route path="/queen/:queenId" element={<QueenDM />} />
         <Route path="/queen/:queenId/profile" element={<QueenProfile />} />
         <Route path="/claude-code/:queenId" element={<ClaudeCodeQueen />} />
+        <Route path="/agent-queens/:kind/:queenId" element={<AgentQueen />} />
         <Route path="/org-chart" element={<OrgChart />} />
         <Route path="/models" element={<ModelsPage />} />
         <Route path="/skills-library" element={<SkillsLibrary />} />

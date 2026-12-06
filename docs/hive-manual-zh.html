@@ -861,7 +861,7 @@ hive serve --open    # 等价于 open</code></pre>
               <tr><td>发一个新任务</td><td><b>New Chat</b> / 首页输入框</td><td>提交后选 Queen</td></tr>
               <tr><td>继续和某位 Queen 聊</td><td>侧边栏 <b>QUEEN BEES</b> → 点她</td><td>每个 Queen 有多个会话</td></tr>
               <tr><td>看/管理所有 Colony</td><td>侧边栏 <b>COLONIES</b></td><td><b>+</b> 直接新建</td></tr>
-              <tr><td>招聘/调整 Queen</td><td>侧边栏 <b>Org Chart</b></td><td>拖拽汇报关系、打开 Leader Catalog</td></tr>
+              <tr><td>招聘/调整 Queen</td><td>侧边栏 <b>Queens</b></td><td>平铺所有 Queen；点卡片进档案</td></tr>
               <tr><td>换模型 / 加端点</td><td>Configuration → <b>Models</b></td><td>主模型、Worker、Vision、Judge</td></tr>
               <tr><td>加第三方 API Key</td><td>Configuration → <b>Credentials</b></td><td>312 个 API Key 提供商 + 告警通道</td></tr>
               <tr><td>管理 Skill / MCP</td><td>Configuration → <b>Skills</b></td><td>Skills 与 MCP Tools 两个页签</td></tr>
@@ -872,12 +872,8 @@ hive serve --open    # 等价于 open</code></pre>
           </table>
         </div>
 
-        <h3>Org Chart：组织不是装饰</h3>
-        <p>Org Chart 把“谁向谁汇报、谁负责哪个 Colony”画出来。新人默认 6 位，点 <b>Leader Catalog</b> 可以雇佣其余角色，或新建一个职位。点某位 Queen 的卡片进入她的档案。</p>
-        <figure class="shot">
-          <img src="manual-assets/12-org-chart.png" alt="Org Chart：CEO 下挂 6 位 Queen，Growth 名下有 Growth Lab Colony" loading="lazy">
-          <figcaption><b>图 9</b> 实机 Org Chart。6 位 Queen 直接向 You（CEO / Founder）汇报；Growth Lab 作为标签挂在 Steve Jobs 名下。<span class="zoom-hint">点击放大</span></figcaption>
-        </figure>
+        <h3>Queens：平铺所有 Queen</h3>
+        <p>侧边栏 <b>Queens</b> 本身就是 Queen 管理页：按 <b>在岗</b> / <b>已停用</b> 两个区域平铺，不再画 CEO/汇报层级，也没有拖拽位置。每张卡片显示 Queen 和她的 Colony 标签；点卡片进入她的档案。右上角 <b>+ New Queen</b> 新建；在岗卡片悬停可 <b>Disable</b>，已停用卡片可 <b>Enable</b>；档案页也有同样按钮。停用是服务端全局状态，不是本机偏好。</p>
 
         <h3>Queen 档案：六个面</h3>
         <p>点进任一 Queen，会看到她的 dossier（档案）。左边是统计（记忆数、聊天数、模型），右边是六个部分：</p>
@@ -1049,7 +1045,7 @@ hive serve --open    # 等价于 open</code></pre>
           <p class="sub">Queen 不是通用调度器，她是一个有岗位的负责人。</p></div>
         </div>
 
-        <p>默认 6 位在岗：Growth、RevOps、Content、Lead Generation、Outbound、Brand &amp; Design。Org Chart 的 <b>Leader Catalog</b> 里还有 Finance、Legal、Talent、Operations、Product Strategy、Technology、Market Research 等角色，可以按需雇佣；也可以新建一个自定义职位。</p>
+        <p>默认全部 catalog Queen 在岗：Growth、RevOps、Content、Lead Generation、Outbound、Brand &amp; Design、Finance、Legal、Talent、Operations、Product Strategy、Technology、Market Research。侧边栏 <b>Queens</b> 按在岗/已停用两区平铺：右上角 <b>+ New Queen</b> 新建，在岗卡片悬停 <b>Disable</b>，已停用卡片 <b>Enable</b>；档案页的按钮等价。停用/启用是服务端全局状态。</p>
 
         <h3>给她换模型</h3>
         <p>进入她的档案 → <b>Mind</b>，从同一个模型列表里选。她的运行中会话会在下一次模型调用时切换；她的上下文窗口跟着她的模型走。主模型变更不会影响已经单独设了模型的 Queen。</p>
@@ -1068,10 +1064,12 @@ hive serve --open    # 等价于 open</code></pre>
         <h3>Queen 之间写信（Queen Mail）</h3>
         <p>开启 <code class="inline">queen_mail</code> 后，Queen 获得 <code class="inline">list_queens</code> 和 <code class="inline">message_queen</code>：她可以给另一位 Queen 写信，对方在自己的一个专门会话里收到，回复会唤醒写信人。默认关闭；可以限制参与者、每日封数与链深度。</p>
         <p>还可以把一位 Queen 配成 <b>Claude Code queen</b>：她不是 Hive 的 loop，而是真正的 Claude Code 进程，在指定目录里跑，通过 queen mail 参与。她的 <code class="inline">cwd</code> 是 Hive 里唯一能“绑定任意目录”的入口，详见 §17。</p>
+        <p>也可以定义<b>群组</b>：在 <code class="inline">queen_mail.groups</code> 里写“组名 → 成员 queen id”，发送时把收件人写成 <code class="inline">group:research</code>，组内每位 queen 各收一封独立信件（各自 hop / 审计），发送者自动跳过；成员回复全组同样用 <code class="inline">message_queen(queen_id="group:research", ...)</code>。群发默认一次只计 1 封日限（<code class="inline">group_limit_mode="per_send"</code>），也可以改成按收件人计（<code class="inline">per_recipient</code>）。</p>
+        <p>除了 Claude Code queen，还可以用 <b>ACP agent runner</b> 接入 Hermes、Codex ACP、Claude ACP 等任意 ACP v1 agent：在 <code class="inline">queen_mail.runners.acp.&lt;id&gt;</code> 配 <code class="inline">command</code>（如 <code class="inline">["hermes","acp"]</code>），它就会像 Claude Code queen 一样收信/回信。每回合一个进程、每会话串行；权限默认拒绝（<code class="inline">permission.default="deny"</code>），只继承白名单环境变量；会话数据在 <code class="inline">agents/acp/&lt;id&gt;/</code>。旧的 <code class="inline">queen_mail.claude_code</code> 配置继续有效。当前独立验收已实测 Hermes；其他 ACP v1 agent 走同一 client，接入后需按各自适配器单独验证。</p>
 
         <div class="callout warn">
-          <span class="tag">Decommission</span>
-          <div><p>档案里的 <b>Decommission</b> 会让这位 Queen 退出在岗列表；不是删除数据。她的会话、记忆和 Colony 仍在磁盘上。想彻底清理，用 <code class="inline">hive janitor</code> 或手动处理目录（先备份）。</p></div>
+          <span class="tag">Disable</span>
+          <div><p>默认所有 catalog Queen 都在岗，不会因为出厂默认被隐藏；只有你手动点 <b>Disable</b> 才会让她退出在岗列表，之后可随时 <b>Enable</b>。这不是删除数据：她的会话、记忆和 Colony 仍在磁盘上。想彻底清理，用 <code class="inline">hive janitor</code> 或手动处理目录（先备份）。</p></div>
         </div>
       </section>
 
@@ -1530,12 +1528,28 @@ hive --help</code></pre>
     }
   },
 
-  // Queen 互相写信；可附 Claude Code queen
+  // Queen 互相写信；可附群组、ACP runner 与 Claude Code queen
   "queen_mail": {
     "enabled": true,
     "queens": ["queen_growth", "queen_sales"],
     "daily_limit": 100,
     "max_depth": 8,
+    "group_limit_mode": "per_send",
+    "groups": {
+      "research": ["queen_growth", "queen_sales"]
+    },
+    "runners": {
+      "acp": {
+        "queen_hermes": {
+          "name": "Hermes",
+          "command": ["hermes", "acp"],
+          "timeout_minutes": 30,
+          "permission": { "default": "deny", "allow_tools": ["read_file"] },
+          "max_sessions": 4,
+          "idle_seconds": 300
+        }
+      }
+    },
     "claude_code": {
       "queen_claude": {
         "name": "Claude",
@@ -1568,7 +1582,7 @@ hive --help</code></pre>
               <tr><td><code class="inline">model_endpoints</code></td><td>OpenAI-compatible 端点</td><td>地址以 <code class="inline">/v1</code> 结尾</td></tr>
               <tr><td><code class="inline">memory_reflection</code></td><td>记忆反思频率/模型</td><td>每 6 次回复、每 4 次整理</td></tr>
               <tr><td><code class="inline">soul</code></td><td>每日自我认知更新</td><td>默认 review，提案等你批</td></tr>
-              <tr><td><code class="inline">queen_mail</code></td><td>Queen 间通信 / Claude Code queen</td><td>默认关闭；注意 <code class="inline">cwd</code> 和权限</td></tr>
+              <tr><td><code class="inline">queen_mail</code></td><td>Queen 间通信 / 群组群发 / Claude Code &amp; ACP queen</td><td>默认关闭；群组见 <code class="inline">groups</code>，外部 agent 见 <code class="inline">runners.&lt;kind&gt;.&lt;id&gt;</code>；注意 <code class="inline">cwd</code> 和权限</td></tr>
             </tbody>
           </table>
         </div>
@@ -1584,6 +1598,7 @@ hive --help</code></pre>
               <tr><td><code class="inline">BRAVE_SEARCH_API_KEY</code> / <code class="inline">EXA_API_KEY</code></td><td>网页搜索工具</td></tr>
               <tr><td><code class="inline">HIVE_MAX_CONCURRENT_WORKERS</code></td><td>若你的版本读取该变量，可控制并发上限；以实际构建为准</td></tr>
               <tr><td><code class="inline">HIVE_ENABLE_LLM_LOGS</code></td><td>开启本地 LLM 调试日志，供 <code class="inline">hive debugger</code> 查看</td></tr>
+              <tr><td><code class="inline">HIVE_QUEEN_MAIL_URL</code> / <code class="inline">HIVE_QUEEN_MAIL_TOKEN</code> / <code class="inline">HIVE_QUEEN_MAIL_FROM</code></td><td>Queen Mail 的 MCP 子进程注入变量，由 Hive 按会话生成，通常不需要手动设置；额外变量用 <code class="inline">queen_mail.runners.*.env</code> 或 <code class="inline">queen_mail.claude_code.*.env</code>。ACP runner 只继承白名单环境变量（<code class="inline">PATH</code>/<code class="inline">HOME</code>/<code class="inline">LC_*</code>/<code class="inline">XDG_*</code> 等），不会继承 <code class="inline">HIVE_*</code> 或 provider 密钥。</td></tr>
             </tbody>
           </table>
         </div>

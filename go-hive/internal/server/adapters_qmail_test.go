@@ -529,3 +529,27 @@ func TestConcurrentRepliesResumeAStoppedSessionOnce(t *testing.T) {
 		}
 	}
 }
+
+// Parity-exempt: queen mail UI visibility (gohive extension)
+func TestAQueenMailLetterIsPublishedAsClientInput(t *testing.T) {
+	session := NewSession("session_ava", eventbus.NewEventBus())
+	node := &queenMailRouteNode{}
+	session.QueenExecutor = &QueenExecutor{NodeRegistry: map[string]QueenNode{"queen": node}}
+	recorder := recordChatEvents(session.EventBus)
+
+	if err := queenMailInject(session, "hello from another queen"); err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, event := range recorder.ofType(eventbus.EventClientInputReceived) {
+		if content, _ := event.Data["content"].(string); content == "hello from another queen" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("client_input_received not published: %#v", recorder.snapshot())
+	}
+	if injected := node.injected(); len(injected) != 1 || injected[0] != "hello from another queen" {
+		t.Fatalf("injected = %#v", injected)
+	}
+}
