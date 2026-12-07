@@ -1,0 +1,45 @@
+{
+  "schema": "hive.computer-use-bridge-design/v1",
+  "as_of": "2026-12-07",
+  "status": "design",
+  "title": "Computer-use Bridge（go_hive）架构设计",
+  "source_markdown": "go_hive/docs/computer-use-bridge-design.md",
+  "decision": "Adopt the Browser Bridge three-tier shape for computer use: go_hive <-> computerbridge <-> computerhost <-> cua-driver. go_hive <-> server uses loopback HTTP + control RPC; server <-> client uses WebSocket JSON frames (ws://127.0.0.1:14839/bridge); stdio remains only at client <-> cua-driver (MCP). CGO=0, default off, post-1.0, opt-in.",
+  "transport": {
+    "go_hive_to_server": "HTTP POST /command + control RPC WebSocket (14840 / 14841)",
+    "server_to_client": "WebSocket JSON frames (ws://127.0.0.1:14839/bridge)",
+    "client_to_cua": "MCP JSON-RPC over stdio (or --socket shared daemon)"
+  },
+  "ports": {
+    "client_relay_ws": 14839,
+    "agent_http": 14840,
+    "control_rpc": 14841,
+    "legacy": null
+  },
+  "tool_count": 38,
+  "tiers": {
+    "L0_read_only": 11,
+    "L1_input": 10,
+    "L2_session_destructive": 15,
+    "L3_power": 2
+  },
+  "phases": [
+    "P0 design",
+    "P1 L0 read-only",
+    "P2 L1 input",
+    "P3 L2 session/destructive",
+    "P4 L3 power"
+  ],
+  "open_decisions": [
+    "client ownership: server spawn (detached, recommended) vs supervisor spawn vs user install",
+    "approval default: ask (recommended) vs deny; L1 per-session vs per-action",
+    "target defaulting: explicit target (recommended) vs tracked active window",
+    "cua browser tools: exclude in v1 (recommended) vs computer_browser_* in L3",
+    "ports 14839/14840/14841",
+    "multi-client in v1: single (recommended) vs multi",
+    "cua-driver install: pre-install (recommended) vs auto install/update",
+    "Cua Spaces / app-hosted service as an alternative client",
+    "run_script exposure",
+    "whether to enter 1.0 release (recommend post-1.0, opt-in)"
+  ]
+}

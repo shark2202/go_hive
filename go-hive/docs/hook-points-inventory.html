@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>go_hive Hook 点位清单</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #fbfaf7;
+    --surface: #ffffff;
+    --surface-2: #f3f0ea;
+    --ink: #1c1917;
+    --ink-2: #44403c;
+    --muted: #78716c;
+    --line: #e3ddd3;
+    --line-strong: #cfc6b8;
+    --accent: #b4451f;
+    --accent-soft: #fbeae4;
+    --blue: #1d4ed8;
+    --blue-soft: #e8eefc;
+    --green: #15803d;
+    --green-soft: #e7f4eb;
+    --amber: #b45309;
+    --amber-soft: #fdf1df;
+    --purple: #6d28d9;
+    --purple-soft: #f0eafd;
+    --gray-soft: #f0eeea;
+    --shadow: 0 1px 2px rgba(28, 25, 23, .05), 0 10px 30px rgba(28, 25, 23, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --paper: #141312;
+      --surface: #1c1a18;
+      --surface-2: #24211e;
+      --ink: #f5f2ec;
+      --ink-2: #d6d0c6;
+      --muted: #a8a099;
+      --line: #322e29;
+      --line-strong: #48423b;
+      --accent: #f08a63;
+      --accent-soft: #3a231b;
+      --blue: #8fb0ff;
+      --blue-soft: #1c2742;
+      --green: #7fd39a;
+      --green-soft: #172a1e;
+      --amber: #f2b35d;
+      --amber-soft: #33250f;
+      --purple: #c4a7ff;
+      --purple-soft: #271d3d;
+      --gray-soft: #26231f;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .25);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.65 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  code, .mono {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .86em;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: .08em .38em;
+    white-space: nowrap;
+  }
+  a { color: var(--accent); }
+  .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+  header.hero {
+    padding: 60px 0 34px;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(900px 320px at 12% -10%, var(--accent-soft), transparent 70%),
+      radial-gradient(700px 280px at 92% 0%, var(--blue-soft), transparent 70%);
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); font-weight: 650;
+  }
+  .eyebrow::before { content: ""; width: 18px; height: 1px; background: var(--accent); }
+  h1 { margin: 14px 0 10px; font-size: clamp(30px, 5vw, 48px); line-height: 1.1; letter-spacing: -.02em; }
+  .sub { max-width: 780px; margin: 0; color: var(--ink-2); font-size: 16px; }
+  .sub strong { color: var(--ink); }
+  .meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: 13px; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px; margin-top: 30px;
+  }
+  .stat {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .stat b { display: block; font-size: 26px; line-height: 1.1; letter-spacing: -.02em; }
+  .stat span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+  .stat.hot b { color: var(--accent); }
+  .stat.blue b { color: var(--blue); }
+  .stat.green b { color: var(--green); }
+  .stat.purple b { color: var(--purple); }
+
+  nav.toc {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .toc-inner {
+    display: flex; align-items: center; gap: 6px; overflow-x: auto;
+    padding: 10px 0; scrollbar-width: none;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc a {
+    flex: 0 0 auto; text-decoration: none; color: var(--ink-2);
+    font-size: 13px; font-weight: 600; padding: 6px 11px; border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  .toc a:hover { background: var(--surface-2); border-color: var(--line); color: var(--ink); }
+  .search {
+    margin-left: auto; flex: 0 0 230px; display: flex; align-items: center; gap: 8px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 12px;
+  }
+  .search input {
+    width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink);
+    font: inherit; font-size: 13px;
+  }
+  .search svg { flex: 0 0 auto; opacity: .55; }
+  .search-count { flex: 0 0 auto; font-size: 11px; color: var(--muted); }
+
+  main { padding: 36px 0 80px; }
+  section { margin: 0 0 44px; scroll-margin-top: 74px; }
+  .section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .section-head h2 { margin: 0; font-size: 23px; letter-spacing: -.01em; }
+  .section-head p { margin: 0; color: var(--muted); font-size: 13px; }
+  .num {
+    font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--accent); background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    padding: 6px 8px; border-radius: 7px;
+  }
+
+  .note {
+    border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    background: var(--surface); border-radius: 10px; padding: 12px 16px;
+    color: var(--ink-2); font-size: 14px; margin: 0 0 16px;
+  }
+  .note.warn { border-left-color: var(--amber); }
+  .note.info { border-left-color: var(--blue); }
+
+  .table-shell {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    overflow: auto; box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; }
+  thead th {
+    position: sticky; top: 0; z-index: 1;
+    text-align: left; font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; background: var(--surface-2);
+    padding: 11px 14px; border-bottom: 1px solid var(--line-strong);
+    white-space: nowrap;
+  }
+  tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover td { background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+  td.pt { font-weight: 650; white-space: nowrap; }
+  td.loc { color: var(--ink-2); font-size: 13px; }
+  td.loc .mono { white-space: normal; overflow-wrap: anywhere; }
+  td.when { font-size: 13px; color: var(--ink-2); }
+  td.cap { font-size: 13px; }
+  td.state { white-space: nowrap; }
+
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 700; line-height: 1;
+    padding: 5px 8px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap;
+  }
+  .b-block { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 25%, transparent); }
+  .b-rewrite { color: var(--amber); background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 25%, transparent); }
+  .b-inject { color: var(--blue); background: var(--blue-soft); border-color: color-mix(in srgb, var(--blue) 25%, transparent); }
+  .b-observe { color: var(--muted); background: var(--gray-soft); border-color: var(--line-strong); }
+  .b-active { color: var(--green); background: var(--green-soft); border-color: color-mix(in srgb, var(--green) 25%, transparent); }
+  .b-dormant { color: var(--purple); background: var(--purple-soft); border-color: color-mix(in srgb, var(--purple) 25%, transparent); }
+  .b-new { color: var(--blue); background: var(--blue-soft); border-color: color-mix(in srgb, var(--blue) 25%, transparent); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .legend .badge { font-weight: 600; }
+
+  .subgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; box-shadow: var(--shadow);
+  }
+  .card h3 { margin: 0 0 8px; font-size: 15px; }
+  .card p { margin: 0; color: var(--ink-2); font-size: 13.5px; }
+  .card ul { margin: 8px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 13.5px; }
+  .card li { margin: 3px 0; }
+
+  .missing { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .missing li {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 15px; box-shadow: var(--shadow);
+  }
+  .missing .idx {
+    flex: 0 0 auto; width: 22px; height: 22px; border-radius: 6px;
+    display: grid; place-items: center; font: 700 11px/1 ui-monospace, Menlo, monospace;
+    color: var(--purple); background: var(--purple-soft);
+    border: 1px solid color-mix(in srgb, var(--purple) 25%, transparent);
+  }
+  .missing b { display: block; font-size: 14px; }
+  .missing span { color: var(--ink-2); font-size: 13px; }
+
+  .timeline { display: grid; gap: 0; }
+  .tl-row {
+    display: grid; grid-template-columns: 150px 1fr 110px; gap: 14px;
+    padding: 12px 14px; border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .tl-row:last-child { border-bottom: 0; }
+  .tl-stage { font-weight: 650; font-size: 13.5px; }
+  .tl-points { color: var(--ink-2); font-size: 13px; }
+  .tl-points .mono { white-space: normal; overflow-wrap: anywhere; }
+  .tl-verdict { text-align: right; }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 26px 0 44px; color: var(--muted); font-size: 12.5px;
+  }
+  footer code { white-space: normal; overflow-wrap: anywhere; }
+
+  @media (max-width: 760px) {
+    .wrap { width: calc(100% - 28px); }
+    header.hero { padding-top: 40px; }
+    .search { flex-basis: 150px; }
+    .tl-row { grid-template-columns: 110px 1fr; }
+    .tl-verdict { grid-column: 2; text-align: left; }
+  }
+  @media print {
+    nav.toc, .search { display: none; }
+    body { background: #fff; }
+    .table-shell, .card, .stat, .missing li { box-shadow: none; }
+    section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">go_hive · internal runtime</div>
+    <h1>Hook 点位清单</h1>
+    <p class="sub">
+      截至 <strong>2026-12-06</strong>，基于当前检出（<code>go_hive/go-hive</code>）。
+      严格叫 “hook” 的只有 2 个 task hook，且<strong>生产代码没有注册任何 task hook</strong>；
+      真正能当 hook 用的点位分散在控制、观察、提醒、服务装配四层。
+    </p>
+    <div class="meta">
+      <span>统计口径：命名 hook + 可挂载扩展点</span>
+      <span>来源：源码逐项核对，非推断</span>
+      <span>路径均相对 <code>go_hive/go-hive</code></span>
+    </div>
+
+    <div class="stats">
+      <div class="stat hot"><b>2</b><span>命名 hook（生产注册 0）</span></div>
+      <div class="stat hot"><b>4</b><span>可阻断点位</span></div>
+      <div class="stat green"><b>8</b><span>控制型扩展点</span></div>
+      <div class="stat blue"><b>9</b><span>提醒点位</span></div>
+      <div class="stat purple"><b>77</b><span>EventBus 事件类型</span></div>
+      <div class="stat"><b>9</b><span>Loop 级 sink / 回调</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap toc-inner">
+    <a href="#named">命名 hook</a>
+    <a href="#control">控制型</a>
+    <a href="#observe">观察型</a>
+    <a href="#reminder">提醒点</a>
+    <a href="#seams">服务 seam</a>
+    <a href="#timeline">时间轴</a>
+    <a href="#missing">缺失点位</a>
+    <a href="#mapping">配置化映射</a>
+    <div class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="q" type="search" placeholder="过滤点位 / 路径 / 事件…" autocomplete="off" aria-label="过滤表格">
+      <span class="search-count" id="qcount"></span>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <div class="legend">
+    <span class="badge b-block">可阻断</span>
+    <span class="badge b-rewrite">可改写</span>
+    <span class="badge b-inject">可注入</span>
+    <span class="badge b-observe">仅观察</span>
+    <span class="badge b-active">生产活跃</span>
+    <span class="badge b-dormant">机制存在 / 生产未接线</span>
+  </div>
+
+  <!-- 1 -->
+  <section id="named" data-filter="rows">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2>命名 hook</h2>
+      <p>真正以 “hook” 命名的注册表</p>
+    </div>
+    <div class="note warn">
+      这两个 hook 是上游 <code>framework/tasks/hooks.py</code> 的 parity 面。
+      注册表是<strong>进程级全局</strong>，不是 queen / colony 级；当前检出中
+      <strong>只有测试注册</strong>，生产代码 0 处注册。
+    </div>
+    <div class="table-shell">
+      <table>
+        <thead><tr><th>点位</th><th>位置</th><th>触发时机</th><th>能力</th><th>生产状态</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="pt">task_created</td>
+            <td class="loc"><span class="mono">internal/tasks/hooks.go:13</span><br><span class="mono">internal/tasks/session_tools.go:405</span></td>
+            <td class="when">批量创建任务后、落盘前</td>
+            <td class="cap">返回 <code>BlockingHookError</code> 可中止整批并回滚</td>
+            <td class="state"><span class="badge b-dormant">仅测试注册</span></td>
+          </tr>
+          <tr>
+            <td class="pt">task_completed</td>
+            <td class="loc"><span class="mono">internal/tasks/hooks.go:14</span><br><span class="mono">internal/tasks/session_tools.go:563</span></td>
+            <td class="when">标记任务完成前</td>
+            <td class="cap">可阻止完成；blocking error 中止写入</td>
+            <td class="state"><span class="badge b-dormant">仅测试注册</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="control" data-filter="rows">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2>控制型点位</h2>
+      <p>能拒绝、改写或结束控制流</p>
+    </div>
+    <div class="note info">
+      真正能“拦截”的核心只有 4 个：<code>ToolExecutor</code>、<code>PivotPayloadSink</code>、
+      <code>task_created</code>、<code>task_completed</code>。
+      其余控制点更多是“结束时决定去向”或“动态提供内容”。
+    </div>
+    <div class="table-shell">
+      <table>
+        <thead><tr><th>点位</th><th>位置</th><th>触发时机</th><th>能力</th><th>生产状态</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="pt">ToolExecutor</td>
+            <td class="loc"><span class="mono">internal/agentloop/loop.go:1228</span><br><span class="mono">internal/colony/runtime_options.go:22</span><br><span class="mono">hive/colony.go:236</span></td>
+            <td class="when">每次真实工具执行前</td>
+            <td class="cap">拒绝执行、改参数、改返回结果</td>
+            <td class="state"><span class="badge b-block">可阻断</span> <span class="badge b-active">活跃</span></td>
+          </tr>
+          <tr>
+            <td class="pt">Worker executor factory</td>
+            <td class="loc"><span class="mono">internal/colony/worker_exec_root.go:31</span></td>
+            <td class="when">每个 worker 每次运行前</td>
+            <td class="cap">按 worker 包装 executor，可叠加策略</td>
+            <td class="state"><span class="badge b-block">可阻断</span> <span class="badge b-active">CLI 装配</span></td>
+          </tr>
+          <tr>
+            <td class="pt">EscalationSink</td>
+            <td class="loc"><span class="mono">internal/agentloop/escalate.go:40</span><br><span class="mono">internal/colony/runtime.go:550</span></td>
+            <td class="when">agent 调用 <code>escalate</code> 时</td>
+            <td class="cap">决定升级请求发往何处；不能否决调用本身</td>
+            <td class="state"><span class="badge b-rewrite">改写去向</span> <span class="badge b-active">活跃</span></td>
+          </tr>
+          <tr>
+            <td class="pt">PivotPayloadSink</td>
+            <td class="loc"><span class="mono">internal/agentloop/types.go:189</span><br><span class="mono">internal/agentloop/colony_dispatch.go:246</span></td>
+            <td class="when">colony pivot 派发前</td>
+            <td class="cap">可 veto；错误文本成为模型可见结果</td>
+            <td class="state"><span class="badge b-block">可阻断</span> <span class="badge b-active">活跃</span></td>
+          </tr>
+          <tr>
+            <td class="pt">StopAfterToolBatch</td>
+            <td class="loc"><span class="mono">internal/agentloop/types.go:187</span><br><span class="mono">internal/colony/decision_runtime.go:111</span></td>
+            <td class="when">工具批结束后</td>
+            <td class="cap">强制结束本轮（用于 worker 已产出报告的场景）</td>
+            <td class="state"><span class="badge b-rewrite">结束回合</span> <span class="badge b-active">活跃</span></td>
+          </tr>
+          <tr>
+            <td class="pt">AgentContext.Dynamic*Provider</td>
+            <td class="loc"><span class="mono">internal/agentloop/types.go:126-160</span></td>
+            <td class="when">每次模型调用前 / 每轮刷新</td>
+            <td class="cap">动态改工具面、system prompt、记忆、技能目录</td>
+            <td class="state"><span class="badge b-rewrite">可改写</span> <span class="badge b-active">活跃</span></td>
+          </tr>
+          <tr>
+            <td class="pt">ReminderSource</td>
+            <td class="loc"><span class="mono">internal/agentloop/reminders.go:113</span></td>
+            <td class="when">9 个提醒点</td>
+            <td class="cap">向上下文注入文本；不能否决动作</td>
+            <td class="state"><span class="badge b-inject">可注入</span> <span class="badge b-active">活跃</span></td>
+          </tr>
+          <tr>
+            <td class="pt">Pipeline Stage</td>
+            <td class="loc"><span class="mono">internal/pipeline/stage.go:104</span></td>
+            <td class="when">trigger 进入时 / 执行后</td>
+            <td class="cap"><code>Process</code> reject / transform；<code>PostProcess</code> 改写结果</td>
+            <td class="state"><span class="badge b-block">可拒绝</span> <span class="badge b-dormant">无生产 Trigger 调用方</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="observe" data-filter="rows">
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2>观察型点位</h2>
+      <p>只能通知，不能阻断</p>
+    </div>
+
+    <div class="subgrid" style="margin-bottom:14px">
+      <div class="card">
+        <h3>LoopObserver · 5 个回调</h3>
+        <p><span class="mono">internal/agentloop/types.go:212</span></p>
+        <ul>
+          <li><code>IterationStarted</code>：每轮模型调用前</li>
+          <li><code>LLMTurnComplete</code>：每次 LLM 调用成功</li>
+          <li><code>AssistantText</code>：每条 assistant 文本</li>
+          <li><code>ToolCallStarted</code>：工具执行前</li>
+          <li><code>ToolCallCompleted</code>：工具返回后</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>可选观察接口 · 3 个方法</h3>
+        <p><span class="mono">internal/agentloop/types.go:233,247</span></p>
+        <ul>
+          <li><code>ToolBatchContextObserver.ToolResultStored</code></li>
+          <li><code>ToolBatchContextObserver.ToolBatchStored</code></li>
+          <li><code>RequestMessageRecorder.NoteRequestMessages</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>EventBus 语义</h3>
+        <p><span class="mono">internal/eventbus/bus.go</span></p>
+        <ul>
+          <li>handler 异步 goroutine</li>
+          <li>单 handler 15 秒超时</li>
+          <li>无返回值 → <strong>不能 veto</strong></li>
+          <li>77 个事件类型，见下表分组</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size:15px;margin:22px 0 10px">Loop 级 sink / 回调 · 9 个</h3>
+    <div class="table-shell">
+      <table>
+        <thead><tr><th>字段</th><th>位置</th><th>触发时机</th><th>能力</th></tr></thead>
+        <tbody>
+          <tr><td class="pt">OnJudgeVerdict</td><td class="loc"><span class="mono">internal/agentloop/loop.go:99</span></td><td class="when">每轮 judge 结果后</td><td class="cap">观察判定；不能改判定</td></tr>
+          <tr><td class="pt">OnStreamStallNudge</td><td class="loc"><span class="mono">internal/agentloop/loop.go:104</span></td><td class="when">流停滞 continue-nudge 后</td><td class="cap">观察 nudge</td></tr>
+          <tr><td class="pt">OnContextCompactionStarted</td><td class="loc"><span class="mono">internal/agentloop/loop.go:121</span></td><td class="when">压缩开始</td><td class="cap">观察</td></tr>
+          <tr><td class="pt">OnContextCompacted</td><td class="loc"><span class="mono">internal/agentloop/loop.go:113</span></td><td class="when">压缩完成</td><td class="cap">观察</td></tr>
+          <tr><td class="pt">ParkSink</td><td class="loc"><span class="mono">internal/agentloop/loop.go:146</span></td><td class="when">loop 自行停泊</td><td class="cap">观察停泊原因</td></tr>
+          <tr><td class="pt">NodeStalledSink</td><td class="loc"><span class="mono">internal/agentloop/loop.go:152</span></td><td class="when">响应重复 / 停滞</td><td class="cap">观察，不改变停泊</td></tr>
+          <tr><td class="pt">DoomLoopSink</td><td class="loc"><span class="mono">internal/agentloop/loop.go:162</span></td><td class="when">工具死循环首次触发</td><td class="cap">观察</td></tr>
+          <tr><td class="pt">ReplayEvents</td><td class="loc"><span class="mono">internal/agentloop/loop.go:168</span></td><td class="when">跨轮重复工具调用</td><td class="cap">观察（调用仍执行）</td></tr>
+          <tr><td class="pt">JudgeEvents</td><td class="loc"><span class="mono">internal/agentloop/loop.go:95</span></td><td class="when">每次 judge 判定</td><td class="cap">写入事件</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:15px;margin:22px 0 10px">EventBus · 77 个事件类型（按阶段分组）</h3>
+    <div class="table-shell">
+      <table>
+        <thead><tr><th>阶段</th><th>事件</th><th>典型用途</th></tr></thead>
+        <tbody>
+          <tr><td class="pt">执行</td><td class="loc"><span class="mono">execution_started / completed / failed / paused / resumed / resurrected</span></td><td class="cap">运行生命周期</td></tr>
+          <tr><td class="pt">流</td><td class="loc"><span class="mono">stream_started / stopped / ttft_exceeded / inactive / nudge_sent</span></td><td class="cap">SSE 与看门狗</td></tr>
+          <tr><td class="pt">LLM</td><td class="loc"><span class="mono">node_loop_started / iteration / completed</span><br><span class="mono">llm_text_delta / reasoning_delta / turn_complete</span></td><td class="cap">模型轮次与流式输出</td></tr>
+          <tr><td class="pt">工具</td><td class="loc"><span class="mono">tool_call_started / completed / replay_detected</span><br><span class="mono">node_tool_doom_loop</span></td><td class="cap">工具调用观测</td></tr>
+          <tr><td class="pt">上下文</td><td class="loc"><span class="mono">context_compaction_started / compacted / usage_updated</span></td><td class="cap">压缩与窗口</td></tr>
+          <tr><td class="pt">回合</td><td class="loc"><span class="mono">loop_state_changed / judge_verdict / node_stalled / node_retry</span></td><td class="cap">停泊、判定、重试</td></tr>
+          <tr><td class="pt">任务</td><td class="loc"><span class="mono">task_created / updated / deleted / list_reset / reattach_mismatch</span></td><td class="cap">Action Plan</td></tr>
+          <tr><td class="pt">Worker</td><td class="loc"><span class="mono">worker_completed / failed / colony_loaded / subagent_report</span></td><td class="cap">扇出结果</td></tr>
+          <tr><td class="pt">Colony</td><td class="loc"><span class="mono">colony_created / queen_phase_changed / queen_identity_selected / session_forked</span></td><td class="cap">组织生命周期</td></tr>
+          <tr><td class="pt">触发</td><td class="loc"><span class="mono">trigger_available / activated / deactivated / fired / removed / updated / missed_triggers</span></td><td class="cap">定时/Webhook</td></tr>
+          <tr><td class="pt">凭据</td><td class="loc"><span class="mono">credential_provider_connected / disconnected / credentials_required</span></td><td class="cap">账号与授权</td></tr>
+          <tr><td class="pt">其他</td><td class="loc"><span class="mono">escalation_requested / reminder_injected / session_snapshot / custom …</span></td><td class="cap">升级、提醒、快照</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="reminder" data-filter="rows">
+    <div class="section-head">
+      <span class="num">04</span>
+      <h2>提醒点位</h2>
+      <p>9 个可注入上下文的时点</p>
+    </div>
+    <div class="note info">
+      提醒源是生产活跃的，但只能“追加文本”，不能替换 system prompt，也不能否决动作。
+      定义在 <span class="mono">internal/agentloop/reminders.go:6-16</span>。
+    </div>
+    <div class="table-shell">
+      <table>
+        <thead><tr><th>点位</th><th>实际触发处</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td class="pt">session_start</td><td class="loc"><span class="mono">internal/agentloop/loop.go:583</span><br><span class="mono">internal/server/chat_runtime.go:1035</span></td><td class="cap">首轮前注入情境</td></tr>
+          <tr><td class="pt">user_prompt_submit</td><td class="loc"><span class="mono">internal/agentloop/loop.go:418</span><br><span class="mono">internal/server/chat_runtime.go:1051</span></td><td class="cap">每条用户消息前</td></tr>
+          <tr><td class="pt">post_tool_use</td><td class="loc"><span class="mono">internal/agentloop/tool_batch_results.go:41</span></td><td class="cap">工具批结果写入后</td></tr>
+          <tr><td class="pt">tool_budget_checkpoint</td><td class="loc"><span class="mono">internal/agentloop/loop_guards.go:57</span><br><span class="mono">internal/agentloop/loop.go:1005</span></td><td class="cap">工具预算软检查点</td></tr>
+          <tr><td class="pt">pre_compact</td><td class="loc"><span class="mono">internal/agentloop/compaction_run.go:52</span></td><td class="cap">压缩前</td></tr>
+          <tr><td class="pt">post_compact</td><td class="loc"><span class="mono">internal/agentloop/compaction_run.go:57</span></td><td class="cap">压缩后</td></tr>
+          <tr><td class="pt">stop</td><td class="loc"><span class="mono">internal/server/chat_runtime.go:1097</span><br><span class="mono">internal/server/chat_runtime.go:1305</span></td><td class="cap">回合结束</td></tr>
+          <tr><td class="pt">idle_tick</td><td class="loc"><span class="mono">internal/agentloop/reminder_hub.go:374</span></td><td class="cap">空闲 tick</td></tr>
+          <tr><td class="pt">stream_stalled</td><td class="loc"><span class="mono">internal/agentloop/stream_stall_recovery.go:48</span></td><td class="cap">流停滞恢复</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="seams" data-filter="rows">
+    <div class="section-head">
+      <span class="num">05</span>
+      <h2>服务层 / 装配 seam</h2>
+      <p>宿主可以注入的运行时接口</p>
+    </div>
+    <div class="table-shell">
+      <table>
+        <thead><tr><th>点位</th><th>位置</th><th>时机 / 用途</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td class="pt">OnTurnStart</td><td class="loc"><span class="mono">internal/server/chat_runtime.go:142</span></td><td class="cap">每轮开始（人 / 定时器 / worker 触发）</td><td class="state"><span class="badge b-active">活跃</span></td></tr>
+          <tr><td class="pt">OnSessionStopped</td><td class="loc"><span class="mono">internal/server/routes_sessions.go:41</span></td><td class="cap">会话停止，释放 per-session 状态</td><td class="state"><span class="badge b-active">活跃</span></td></tr>
+          <tr><td class="pt">TurnContextFactory</td><td class="loc"><span class="mono">internal/server/turn_context.go:78</span></td><td class="cap">按名字注册 turn-context provider</td><td class="state"><span class="badge b-active">活跃</span></td></tr>
+          <tr><td class="pt">SchedulePush</td><td class="loc"><span class="mono">internal/server/routes_memories_extra.go:22</span></td><td class="cap">云同步钩子；生产留 nil（no-op）</td><td class="state"><span class="badge b-dormant">空转</span></td></tr>
+          <tr><td class="pt">SubscribeToEvents</td><td class="loc"><span class="mono">internal/host/seams.go:136</span></td><td class="cap">订阅 colony bus</td><td class="state"><span class="badge b-active">活跃</span></td></tr>
+          <tr><td class="pt">SkillsProvider / LLM / WorkerLLM</td><td class="loc"><span class="mono">internal/host/host.go:62</span><br><span class="mono">hive/colony.go</span></td><td class="cap">宿主注入能力与模型</td><td class="state"><span class="badge b-active">活跃</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="timeline">
+    <div class="section-head">
+      <span class="num">06</span>
+      <h2>端到端时间轴</h2>
+      <p>从会话开始到 worker 收尾</p>
+    </div>
+    <div class="table-shell">
+      <div class="timeline">
+        <div class="tl-row">
+          <div class="tl-stage">会话开始</div>
+          <div class="tl-points"><code>session_start</code> reminder、<code>OnTurnStart</code></div>
+          <div class="tl-verdict"><span class="badge b-observe">不可阻断</span></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-stage">用户消息提交</div>
+          <div class="tl-points"><code>user_prompt_submit</code> reminder、<code>client_input_received</code> 事件</div>
+          <div class="tl-verdict"><span class="badge b-observe">不可阻断</span></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-stage">每轮 LLM 前</div>
+          <div class="tl-points"><code>IterationStarted</code>、<code>DynamicSystemPromptProvider</code></div>
+          <div class="tl-verdict"><span class="badge b-observe">不可阻断</span></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-stage">LLM 完成</div>
+          <div class="tl-points"><code>LLMTurnComplete</code>、<code>llm_turn_complete</code></div>
+          <div class="tl-verdict"><span class="badge b-observe">不可阻断</span></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-stage">工具执行前</div>
+          <div class="tl-points"><code>ToolCallStarted</code>、<code>ToolExecutor</code> 包装</div>
+          <div class="tl-verdict"><span class="badge b-block">可阻断</span></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-stage">工具执行后</div>
+          <div class="tl-points"><code>ToolCallCompleted</code>、<code>post_tool_use</code>、<code>ToolBatchContextObserver</code></div>
+          <div class="tl-verdict"><span class="badge b-block">可改写</span></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-stage">上下文压缩</div>
+          <div class="tl-points"><code>OnContextCompactionStarted / Compacted</code>、<code>pre/post_compact</code></div>
+          <div class="tl-verdict"><span class="badge b-observe">不可阻断</span></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-stage">回合结束</div>
+          <div class="tl-points"><code>stop</code> reminder、<code>loop_state_changed</code></div>
+          <div class="tl-verdict"><span class="badge b-observe">不可阻断</span></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-stage">任务创建 / 完成</div>
+          <div class="tl-points"><code>task_created / task_completed</code> hook、task 事件</div>
+          <div class="tl-verdict"><span class="badge b-block">可阻断</span></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-stage">Worker 启动</div>
+          <div class="tl-points"><strong>没有专门点位</strong>，只有内部 <code>startWorker / runWorker</code> 路径</div>
+          <div class="tl-verdict"><span class="badge b-dormant">缺失</span></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-stage">Worker 完成</div>
+          <div class="tl-points"><code>worker_completed</code> / <code>worker_failed</code>、<code>subagent_report</code></div>
+          <div class="tl-verdict"><span class="badge b-observe">不可阻断</span></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-stage">Worker 停泊 / 停滞</div>
+          <div class="tl-points"><code>ParkSink</code>、<code>NodeStalledSink</code>、<code>DoomLoopSink</code></div>
+          <div class="tl-verdict"><span class="badge b-observe">不可阻断</span></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-stage">升级</div>
+          <div class="tl-points"><code>EscalationSink</code>、<code>escalation_requested</code></div>
+          <div class="tl-verdict"><span class="badge b-observe">不可否决</span></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-stage">Colony pivot</div>
+          <div class="tl-points"><code>PivotPayloadSink</code></div>
+          <div class="tl-verdict"><span class="badge b-block">可 veto</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="missing">
+    <div class="section-head">
+      <span class="num">07</span>
+      <h2>明确不存在的点位</h2>
+      <p>做配置化 hooks 前需要知道</p>
+    </div>
+    <ul class="missing">
+      <li><span class="idx">1</span><div><b>LoopConfig.hooks / session_start hook</b><span>Go 未移植；上游生产配置也不填 hooks，<code>_queen_identity_hook</code> 定义了但未挂载。</span></div></li>
+      <li><span class="idx">2</span><div><b>pre_llm_call / post_llm_call hook</b><span>没有命名点位；只能在 <code>IterationStarted</code> / <code>LLMTurnComplete</code> 观察。</span></div></li>
+      <li><span class="idx">3</span><div><b>命名 tool_pre / tool_post hook</b><span>没有；只能包 <code>ToolExecutor</code> 或听 <code>ToolCallStarted/Completed</code>。</span></div></li>
+      <li><span class="idx">4</span><div><b>worker_spawned hook / 事件</b><span>没有；只有 <code>worker_completed</code> / <code>worker_failed</code>。</span></div></li>
+      <li><span class="idx">5</span><div><b>turn_end 命名 hook</b><span>没有；只有 <code>stop</code> reminder 和 <code>loop_state_changed</code>。</span></div></li>
+      <li><span class="idx">6</span><div><b>per-queen / per-colony hooks 配置</b><span><code>profile.yaml</code>、<code>metadata.json</code>、<code>tools.json</code> 都没有 hooks 键。</span></div></li>
+      <li><span class="idx">7</span><div><b>外部命令 hook</b><span>没有；也没有可执行脚本的配置入口。</span></div></li>
+    </ul>
+  </section>
+
+  <!-- 8 -->
+  <section id="mapping" data-filter="rows">
+    <div class="section-head">
+      <span class="num">08</span>
+      <h2>配置化 hooks 的映射建议</h2>
+      <p>如果要做 queen DM / colony 的 hooks 配置</p>
+    </div>
+    <div class="note">
+      优先复用现有 seam；只有 <code>worker_spawned</code> 和 <code>turn_end</code> 需要新增生命周期点位。
+      真正需要“拒绝工具 / 改写结果”的，核心工作量在把 <code>ToolExecutor</code> 装饰器做成可配置的类型注册表。
+    </div>
+    <div class="table-shell">
+      <table>
+        <thead><tr><th>想配的事件</th><th>现有最近点位</th><th>需要补什么</th></tr></thead>
+        <tbody>
+          <tr><td class="pt">session_start</td><td class="loc"><code>SESSION_START</code> reminder（只能注入）</td><td class="cap">要改 system prompt 需接 <code>DynamicSystemPromptProvider</code>，或新增 session-start 调用点</td></tr>
+          <tr><td class="pt">user_prompt_submit</td><td class="loc"><code>USER_PROMPT_SUBMIT</code> reminder</td><td class="cap">直接复用</td></tr>
+          <tr><td class="pt">tool_pre</td><td class="loc"><code>ToolExecutor</code> 包装</td><td class="cap">把 executor 装饰器做成配置化 hook</td></tr>
+          <tr><td class="pt">tool_post</td><td class="loc"><code>ToolExecutor</code> 包装 / <code>ToolCallCompleted</code></td><td class="cap">改写走 executor；观察走事件</td></tr>
+          <tr><td class="pt">worker_spawned</td><td class="loc">无</td><td class="cap">在 <code>runtime_worker_lifecycle.go:90/170</code> 新增点位</td></tr>
+          <tr><td class="pt">worker_completed</td><td class="loc"><code>worker_completed</code> / <code>subagent_report</code></td><td class="cap">直接复用</td></tr>
+          <tr><td class="pt">pre/post_compact</td><td class="loc"><code>OnContextCompactionStarted/Compacted</code>、<code>pre/post_compact</code></td><td class="cap">直接复用</td></tr>
+          <tr><td class="pt">turn_stop</td><td class="loc"><code>stop</code> reminder、<code>loop_state_changed</code></td><td class="cap">需要新命名点位才能做阻断</td></tr>
+          <tr><td class="pt">task_created / completed</td><td class="loc">已有 task hooks</td><td class="cap">目前是全局注册表，需要改成 queen / colony 作用域</td></tr>
+          <tr><td class="pt">escalate</td><td class="loc"><code>EscalationSink</code></td><td class="cap">直接复用</td></tr>
+          <tr><td class="pt">pivot</td><td class="loc"><code>PivotPayloadSink</code></td><td class="cap">直接复用</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subgrid" style="margin-top:16px">
+      <div class="card">
+        <h3>推荐形态</h3>
+        <p>声明式配置 + 内置类型注册表。配置只写 <code>type</code> / <code>order</code> / <code>config</code>，未知类型加载即失败；参照 <span class="mono">internal/pipeline/registry.go:39</span>。</p>
+      </div>
+      <div class="card">
+        <h3>配置位置</h3>
+        <p>Queen DM：<code>~/.hive/queens/&lt;id&gt;/hooks.yaml</code>；Colony：<code>~/.hive/colonies/&lt;id&gt;/hooks.json</code>。与 <code>tools.json</code>、<code>triggers.json</code> 同级。</p>
+      </div>
+      <div class="card">
+        <h3>不要做</h3>
+        <p>不要在配置里放 shell / 脚本；不要绕过工具 allowlist；不要从导入的 colony 自动启用可执行 hook。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    生成日期 2026-12-06 · 基于当前检出逐项核对。
+    关键参考：<code>internal/agentloop/</code>、<code>internal/colony/</code>、<code>internal/eventbus/</code>、
+    <code>internal/tasks/</code>、<code>internal/pipeline/</code>、<code>internal/server/</code>、<code>internal/host/</code>。
+    上游对照：<code>core/framework/agent_loop/</code>（<code>LoopConfig.hooks</code> 未在生产注册）。
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var q = document.getElementById('q');
+    var count = document.getElementById('qcount');
+    if (!q) return;
+
+    var rows = Array.prototype.slice.call(document.querySelectorAll('tbody tr'));
+    var filterSections = Array.prototype.slice.call(document.querySelectorAll('section[data-filter="rows"]'));
+
+    function apply() {
+      var term = q.value.trim().toLowerCase();
+      var visible = 0;
+      rows.forEach(function (row) {
+        var hit = !term || row.textContent.toLowerCase().indexOf(term) !== -1;
+        row.style.display = hit ? '' : 'none';
+        if (hit) visible++;
+      });
+      filterSections.forEach(function (section) {
+        var any = Array.prototype.some.call(section.querySelectorAll('tbody tr'), function (row) {
+          return row.style.display !== 'none';
+        });
+        section.style.display = any || !term ? '' : 'none';
+      });
+      count.textContent = term ? visible + ' 行' : '';
+    }
+
+    q.addEventListener('input', apply);
+    apply();
+  })();
+</script>
+</body>
+</html>

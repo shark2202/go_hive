@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer-use Bridge · go_hive 架构设计</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1380px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:10px 0;letter-spacing:-.02em} h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:1120px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15.5px;margin:16px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:12px} .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .grid>*{min-width:0}
+@media(max-width:1000px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:560px){.g3,.g2{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:24px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal;margin:1px 2px 1px 0} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.muted{color:var(--muted);border-color:var(--line);background:#0f1620}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
+<style>
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.toc a{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px;text-decoration:none}
+.toc a:hover{color:var(--text);border-color:var(--accent2)}
+.tablewrap table{table-layout:auto}
+</style>
+</head><body><div class="wrap">
+<header>
+<div class="eyebrow">GO_HIVE · COMPUTER-USE BRIDGE · DESIGN</div>
+<h1>Computer-use Bridge <span>· go_hive 架构设计</span></h1>
+<p class="lede">参考 Browser Bridge 的三段式（go_hive ⇄ computerbridge ⇄ computerhost ⇄ cua-driver），设计一套默认关闭、纯 Go、CGO=0 的桌面 computer-use 能力：稳定 <code>computer_*</code> 工具面、snapshot/token 状态、逐动作审批、平台能力矩阵与可独立验收的测试链。本文是设计，不是实现证据。</p>
+<div class="meta"><span>状态：<strong>design only</strong>（2026-12-07）。本文只做设计，不含实现；任何“已实现/已通过”的说法都需要独立证据。</span><span>基线：<code>go_hive</code> main（browserbridge L3a 之后）。</span><span>参考：<code>go_hive/browserbridge/</code>（Browser Bridge 架构）、<code>go_hive/docs/computer-use-port.json</code>（2026-11-23 评估，结论是“以后做 opt-in native sidecar”）。</span><span>底层：Cua Driver（<a href="https://cua.ai/docs/cua-driver">https://cua.ai/docs/cua-driver</a>）。</span></div>
+<div class="toc"><a href="#s1">结论摘要</a><a href="#s2">目标与非目标</a><a href="#s3">架构总览</a><a href="#s4">组件设计</a><a href="#s5">传输与端口</a><a href="#s6">协议设计</a><a href="#s7">状态模型</a><a href="#s8">工具面（<code>computer_*</code>）</a><a href="#s9">安全与权限</a><a href="#s10">平台能力矩阵</a><a href="#s11">生命周期与运维</a><a href="#s12">测试与验收</a><a href="#s13">分阶段实施</a><a href="#s14">风险与待拍板</a><a href="#s15">附录</a></div>
+</header>
+<section id="s1">
+<h2><span class="num">0</span>结论摘要</h2>
+<ul><li>采用与 Browser Bridge 同构的三段式：</li></ul>
+<pre><code>  go_hive 主模块  ⇄  computer-use server（computerbridge）  ⇄  computer-use client（computerhost）  ⇄  cua-driver  ⇄  OS</code></pre>
+<ul><li>go_hive 与 server 之间：loopback HTTP <code>POST /command</code> + control RPC（<code>client_hello</code> / 白名单 / notify），由 <code>hive serve</code> 监督；CLI 为一次性客户端 <code>hive-computer</code>。</li><li>server 与 client 之间：<strong>WebSocket JSON 帧</strong>（<code>ws://127.0.0.1:14839/bridge</code>，client 拨入），与 Browser Bridge 的扩展中继同构；server 以 detached 子进程拉起 client，但<strong>不走 stdio</strong>。</li><li>client 与 cua-driver 之间：<strong>MCP JSON-RPC over stdio</strong>（<code>cua-driver mcp</code>），可选 <code>--socket</code> 连接共享 daemon；这是唯一保留 stdio 的一跳（MCP 协议要求），bridge 两侧不走 stdio。</li><li>核心保持 <code>CGO_ENABLED=0</code>：原生能力全部在 cua-driver（外部 native 应用），go_hive 侧只做纯 Go 的编排、状态、审批、观测。</li><li>默认关闭、显式开启、post-1.0；工具面 <code>computer_*</code> 与 <code>browser_*</code> 不混用；浏览器仍走 Browser Bridge。</li><li>安全边界：loopback-only、TCC 权限探测、逐动作审批、kill switch、速率限制、内容不落日志、专用 VM/账号建议。</li><li>本设计选择的是 <code>computer-use-port.json</code> 里的<strong>方案 B（独立 native sidecar）</strong>：不把 cgo/native 绑进 Go core，而是把 cua-driver 放在进程边界之外。</li></ul>
+</section>
+<section id="s2">
+<h2><span class="num">1</span>目标与非目标</h2>
+<h3>1.1 目标</h3>
+<ol><li>让 agent 能通过 go_hive 会话操作<strong>真实桌面应用</strong>（窗口、点击、输入、滚动、拖拽、菜单、剪贴板），而不是只能操作网页。</li><li>复用 Browser Bridge 已验证的架构：独立 server 进程、loopback API、control RPC、supervisor、一次性 CLI、冻结工具定义、健康/遥测/限流、artifact 落盘。</li><li>把 cua-driver 的 MCP 工具面<strong>归一化</strong>成稳定的 <code>computer_*</code> 工具面，隔离第三方工具的版本漂移和平台差异。</li><li>把“屏幕是不可信输入、原生输入是 RCE 面”作为一等设计约束：默认关闭、逐动作审批、可中断、可观测、可回滚（re-focus/release，不承诺文件级回滚）。</li><li>纯 Go、<code>CGO_ENABLED=0</code>、六平台可构建；无 native 依赖时明确失败，不伪造成功。</li></ol>
+<h3>1.2 非目标</h3>
+<ul><li>不把 cua-driver 的 native 代码编进 go_hive core（违反 <code>CGO_ENABLED=0</code>，且安全边界差）。</li><li>不在 v1 暴露 cua-driver 的浏览器工具（<code>browser_*</code> 命名冲突；浏览器自动化仍走 Browser Bridge）。</li><li>不替代 Browser Bridge；两者是并列能力，可同时开启、各自独立端口/监督/工具面。</li><li>不实现远程控制面（那是 <code>bridge-mode</code> 的范畴）；本设计只做本机 loopback。</li><li>不承诺跨平台语义完全一致；按平台能力矩阵返回 <code>unsupported</code> / <code>background_unavailable</code>，而不是假装可用。</li><li>不在没有独立证据时声称“已实现/已通过”。</li></ul>
+</section>
+<section id="s3">
+<h2><span class="num">2</span>架构总览</h2>
+<h3>2.1 三层拓扑</h3>
+<pre><code>┌────────────────────────────── go_hive 主模块（hive serve / desktop）──────────────────────────────┐
+│  会话工具 computer_setup（仅发现入口）                                                               │
+│  supervisor：spawn / health probe / restart backoff / idle exit / parent watch                       │
+│  control keepalive：client_hello(owner_pid) + subscribe_notifications + notify → agent session      │
+│  panel routes：GET /api/computer/status · GET /api/computer/windows · POST /api/computer/approvals  │
+│  CLI：hive-computer &lt;verb&gt; --json                                                                   │
+└───────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                │ ① loopback HTTP /command + control RPC
+                                                ▼
+┌────────────────────────────── computerbridge（computer-use server，纯 Go）──────────────────────────┐
+│  传输：HTTP 127.0.0.1:14840（/health /status /capabilities /windows /sessions /command /approvals）  │
+│        control RPC 127.0.0.1:14841/control（显式方法名白名单 + client_hello + notify）              │
+│  状态：client registry / window cache / snapshot-token registry / session mapping                   │
+│        approval registry / action history / health cache / telemetry JSONL / artifacts               │
+│  策略：能力门禁 / 审批 / 速率限制 / 目标解析 / 脱敏 / 每窗口串行锁                                  │
+│  生命周期：spawn client、idle exit、parent watch、崩溃重启、优雅关闭                                 │
+└───────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                │ ② ClientTransport（WebSocket JSON 帧，ws://127.0.0.1:14839/bridge）
+                                                ▼
+┌────────────────────────────── computerhost（computer-use client，纯 Go）────────────────────────────┐
+│  cua-driver 适配：MCP initialize / tools.list / tools.call / notifications                          │
+│  协议翻译：bridge frame {id,type,params} → MCP tools/call {name,arguments} → {id,result|error}      │
+│  本地门禁：平台/权限/目标/坐标帧/能力预检；返回 typed refusal                                      │
+│  生命周期：WS 断线退出/重连；spawn/connect cua-driver；崩溃上报                                     │
+└───────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                │ ③ MCP JSON-RPC over stdio（或 --socket 共享 daemon）
+                                                ▼
+┌────────────────────────────── cua-driver（外部 native 应用）────────────────────────────────────────┐
+│  macOS：ScreenCaptureKit / CoreGraphics / Accessibility（TCC 属于 CuaDriver.app）                    │
+│  Windows：UI Automation / Win32（必须在交互式会话，不在 Session 0）                                 │
+│  Linux X11：AT-SPI / X11；Wayland：AT-SPI / portal（后台输入多为不可用）                            │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<h3>2.2 进程树</h3>
+<pre><code>hive serve
+ └─ computerbridge（detached 子进程，CGO=0）
+     └─ computerhost（detached 子进程，CGO=0，WS 拨入 14839）
+         └─ cua-driver mcp（外部进程，stdio MCP）
+             └─（macOS）CuaDriver.app daemon / （Win/Linux）进程内 runtime</code></pre>
+<p>要点：</p>
+<ol><li><strong>进程边界即契约</strong>。主模块不 import <code>computerbridge</code>（后者自带 <code>go.mod</code>），只通过“固定端口 + <code>/health</code> + control RPC”耦合，与 Browser Bridge 完全一致。</li><li><strong>client 由 server 拉起</strong>。没有“用户手动安装扩展”的步骤；server 以 detached 子进程 spawn <code>computerhost</code>（传 <code>-bridge ws://127.0.0.1:14839/bridge</code>），client 拨入 WS 后 <code>hello</code> 注册，再 spawn/connect <code>cua-driver</code>。client 崩溃由 server 退避重启；两者之间只走 WS，不走 stdio。</li><li><strong>cua-driver 是外部依赖</strong>。不随 go_hive 发布；缺失时返回 <code>cua_unavailable</code> + 安装指引，不伪造能力。</li><li><strong>每窗口一把串行锁</strong>。原生输入全局串行（cua 自身也串行），server 再加每 <code>(client,pid,window_id)</code> 锁，避免 agent 并发输入互相踩。</li></ol>
+<h3>2.3 与 Browser Bridge 的对应关系</h3>
+<div class="tablewrap"><table><thead><tr><th>Browser Bridge</th><th>Computer-use Bridge</th><th>说明</th></tr></thead><tbody><tr><td><code>browserbridge</code>（server）</td><td><code>computerbridge</code>（server）</td><td>独立 module、纯 Go、loopback 监听、状态/路由/健康/遥测</td></tr>
+<tr><td>Chrome 扩展（client）</td><td><code>computerhost</code>（client）</td><td>持有底层连接（CDP ↔ MCP），把原生能力暴露成桥帧</td></tr>
+<tr><td><code>chrome.debugger</code> / <code>tabs</code> / <code>tabGroups</code></td><td><code>cua-driver</code> 的 MCP 工具</td><td>真正执行 OS 动作的一侧</td></tr>
+<tr><td>WS 14829 <code>/bridge</code></td><td>WS 14839 <code>/bridge</code>（client 拨入）</td><td>server 与 client 的帧协议；bridge 两侧不走 stdio</td></tr>
+<tr><td>HTTP 14830</td><td>HTTP 14840</td><td><code>/health</code> <code>/status</code> <code>/command</code> 等</td></tr>
+<tr><td>control RPC 14831</td><td>control RPC 14841</td><td><code>client_hello</code> + 白名单 + notify</td></tr>
+<tr><td>legacy 9229/9230</td><td>无</td><td>新能力，不需要迁移窗口</td></tr>
+<tr><td><code>browser_*</code> 工具</td><td><code>computer_*</code> 工具</td><td>命名空间隔离</td></tr>
+<tr><td>tab group / context</td><td>session + target（window/desktop）</td><td>cua 的会话/目标模型</td></tr>
+<tr><td><code>cdp_event</code> / <code>tab_event</code></td><td><code>computer_event</code>（窗口/权限/屏幕状态）</td><td>cua 不保证事件推送，按需轮询/diff</td></tr>
+<tr><td>blocker（特权页/DevTools 抢占）</td><td>blocker（TCC/锁屏/Wayland/无 backend）</td><td>可读的失败原因</td></tr>
+<tr><td><code>hive-browser</code> CLI</td><td><code>hive-computer</code> CLI</td><td>一次性客户端、退出码契约</td></tr>
+<tr><td>supervisor（<code>internal/cli/browsersupervisor</code>）</td><td>supervisor（<code>internal/cli/computersupervisor</code>）</td><td>同样的启动/重启/空闲/父进程逻辑</td></tr>
+<tr><td>工具定义冻结（<code>browser_tool_defs.json</code> + sha256）</td><td>工具定义冻结（<code>computer_tool_defs.json</code> + sha256）</td><td>防漂移</td></tr></tbody></table></div>
+<h3>2.4 与“直接在 go_hive 里连 cua-driver MCP”的取舍</h3>
+<div class="tablewrap"><table><thead><tr><th>口径</th><th>直接 MCP</th><th>本设计（bridge）</th></tr></thead><tbody><tr><td>工具面</td><td>cua 的 60+ 个工具、平台相关 schema，直接进 go_hive</td><td>稳定的 <code>computer_*</code> 子集，版本化</td></tr>
+<tr><td>状态</td><td>无 snapshot/token 归一化、无 action history</td><td>server 持有 snapshot/token/session/history</td></tr>
+<tr><td>安全</td><td>无逐动作审批、无 kill switch</td><td>approval registry + kill switch + rate limit</td></tr>
+<tr><td>生命周期</td><td>go_hive 进程退出即断</td><td>server 独立监督，client/driver 可重启</td></tr>
+<tr><td>观测</td><td>依赖 cua 自己的日志</td><td><code>/status</code> <code>/health</code> <code>/capabilities</code> + telemetry</td></tr>
+<tr><td>代价</td><td>少一层进程</td><td>多一层进程/协议，但可复用 browserbridge 的成熟模式</td></tr></tbody></table></div>
+<p>结论：<strong>bridge 是 first-class 路径</strong>；直接 MCP 只作为早期原型/高级用户 fallback，不进入默认工具面。</p>
+</section>
+<section id="s4">
+<h2><span class="num">3</span>组件设计</h2>
+<h3>3.1 computerbridge（server）</h3>
+<p>职责：</p>
+<ol><li><strong>监听</strong>：HTTP <code>127.0.0.1:14840</code>、control RPC <code>127.0.0.1:14841/control</code>、client relay WS <code>127.0.0.1:14839/bridge</code>。</li><li><strong>client 管理</strong>：spawn <code>computerhost</code>、hello 注册、心跳、断线感知、退避重启、优雅关闭。</li><li><strong>命令路由</strong>：<code>POST /command {profile?, type, params}</code> → 解析 <code>computer_*</code> → 目标解析 → 审批/门禁 → 转发 client → 结果归一化。</li><li><strong>状态</strong>：client/window/snapshot-token/session/approval/history/health/telemetry/artifacts（见 §5）。</li><li><strong>策略</strong>：能力门禁、审批、速率限制、每窗口串行锁、脱敏。</li><li><strong>观测</strong>：<code>/health</code> <code>/status</code> <code>/capabilities</code> <code>/windows</code> <code>/sessions</code> <code>/approvals</code>、JSONL telemetry。</li><li><strong>生命周期</strong>：idle exit（无 control client 且无 desktop parent，30s grace，exit 0）、parent watch（5s × 2）、<code>POST /shutdown</code>。</li></ol>
+<p>包布局（建议）：</p>
+<pre><code>computerbridge/
+├── go.mod                        # github.com/shark2202/go_hive/computerbridge
+├── cmd/computerbridge/           # server 入口（flags/signals/ready line）
+├── cmd/computerhost/             # client 入口（spawn cua-driver / MCP 翻译）
+├── internal/wstest/              # 测试用最小 WS client（若启用 WS 传输）
+├── bridge.go                     # registry、hello、路由、心跳、生命周期
+├── client.go                     # 每个 client 的帧连接 + pending 请求
+├── transport_ws.go               # WebSocket 传输（server 监听；client 拨入）
+├── ws/                            # RFC 6455 服务端（复用）+ 新增客户端 Dial
+├── mcp.go                        # MCP JSON-RPC 编解码 / initialize / tools.call
+├── commands.go                   # computer_* → 内部命令表
+├── commands_apps.go              # apps/windows/launch/kill/frame/bring
+├── commands_state.go             # window_state/desktop_state/screen_size/zoom/verify
+├── commands_input.go             # click/type/press/hotkey/scroll/drag/move/set_value
+├── commands_clipboard.go        # clipboard read/write
+├── commands_session.go           # session start/get/list/end
+├── commands_health.go            # permissions/health/guide
+├── snapshots.go                  # snapshot_id + element_token 注册/失效/TTL
+├── approvals.go                  # 审批请求/决定/超时/审计
+├── state.go                      # window cache / action history / blockers
+├── health.go                     # blocker 规则 / system_blocker
+├── ratelimit.go                  # 输入/截图/脚本速率限制
+├── artifacts.go                  # 截图/快照落盘
+├── telemetry_jsonl.go            # 每日 JSONL 遥测（脱敏）
+├── httpapi.go                    # HTTP 路由
+├── control.go                    # control RPC 白名单 + client_hello + notify
+├── errors.go                     # 错误码
+└── README.md / PARITY.md</code></pre>
+<h3>3.2 computerhost（client）</h3>
+<p>职责：</p>
+<ol><li><strong>连接 server</strong>：WebSocket 拨入 <code>ws://127.0.0.1:14839/bridge</code>；<code>hello</code> 注册平台/权限/工具集。</li><li><strong>连接 cua-driver</strong>：默认 <code>cua-driver mcp</code> 子进程 + stdio；可选 <code>cua-driver mcp --socket &lt;path&gt;</code> 或 <code>cua-driver serve --socket &lt;path&gt;</code>。</li><li><strong>MCP 适配</strong>：<code>initialize</code> → <code>tools/list</code>（能力缓存）→ <code>tools/call</code>（逐命令）；处理 <code>notifications/tools/list_changed</code>。</li><li><strong>协议翻译</strong>：桥帧 <code>{id,type,params}</code> ↔ MCP <code>{jsonrpc,id,method:"tools/call",params:{name,arguments}}</code>。</li><li><strong>本地门禁</strong>：平台、权限、目标合法性、坐标帧、<code>capture_id</code>/<code>from_zoom</code> 前置检查；返回结构化拒绝。</li><li><strong>事件</strong>：若 cua 产生通知，转发为 <code>event</code> 帧；否则 server 按需轮询。</li><li><strong>生命周期</strong>：WS 断线退出/重连、SIGTERM 优雅关闭、cua 崩溃上报 <code>cua_crashed</code>。</li></ol>
+<p>client 不直接实现 OS 能力；它只是 cua-driver 的<strong>版本兼容垫片</strong>。这样 cua-driver 的工具名/schema 变化只影响 client，不影响 go_hive 的 <code>computer_*</code> 契约。</p>
+<h3>3.3 cua-driver 适配层</h3>
+<p>支持的连接方式（按优先级）：</p>
+<div class="tablewrap"><table><thead><tr><th>方式</th><th>命令</th><th>适用</th><th>备注</th></tr></thead><tbody><tr><td>MCP stdio（默认）</td><td><code>cua-driver mcp</code></td><td>单 client、本机</td><td>macOS 自动代理到 <code>CuaDriver.app</code>；Win/Linux 进程自身持有 runtime，stdin EOF 退出</td></tr>
+<tr><td>共享 daemon</td><td><code>cua-driver serve --socket &lt;path&gt;</code> + <code>cua-driver mcp --socket &lt;path&gt;</code></td><td>多 client/长期 daemon</td><td>Unix socket / Windows named pipe；仅 owner 用户可连</td></tr>
+<tr><td>一次性 CLI</td><td><code>cua-driver call &lt;tool&gt; '&lt;json&gt;'</code></td><td>shell-only fallback</td><td>每次一个进程；不推荐用于交互序列</td></tr></tbody></table></div>
+<p><code>computerhost</code> 用 <code>CuaTransport</code> 接口抽象三者：</p>
+<pre><code class="language-go">type CuaTransport interface {
+    Initialize(ctx context.Context) (ServerInfo, []Tool, error)
+    Call(ctx context.Context, name string, args map[string]any) (json.RawMessage, error)
+    Close() error
+}</code></pre>
+<h3>3.4 go_hive 主模块接线</h3>
+<div class="tablewrap"><table><thead><tr><th>组件</th><th>建议文件</th><th>职责</th></tr></thead><tbody><tr><td>supervisor</td><td><code>internal/cli/computersupervisor/supervisor.go</code></td><td>探测 <code>/health</code>、spawn detached child、退避重启、SIGTERM 进程组、日志</td></tr>
+<tr><td>control keepalive</td><td><code>internal/cli/computer_control.go</code></td><td><code>client_hello(owner_pid)</code> + <code>subscribe_notifications</code> + 断线重连</td></tr>
+<tr><td>CLI</td><td><code>cmd/hive-computer/</code> + <code>internal/cli/computercli/</code></td><td>动词 → <code>POST /command</code>、退出码、自动 ensure</td></tr>
+<tr><td>工具目录</td><td><code>internal/tools/integrations/computer_tool_defs.json</code> + <code>InstallComputerTools</code></td><td>冻结 <code>computer_*</code> schema，按 <code>HIVE_COMPUTER_BRIDGE</code> / <code>computer_use_enabled</code> 门禁</td></tr>
+<tr><td>会话注入</td><td><code>internal/server/computer_notify.go</code></td><td>approval/notify → queen/worker transcript（同 <code>DeliverBrowserNotify</code>）</td></tr>
+<tr><td>面板路由</td><td><code>internal/server/routescomputer/</code></td><td><code>GET /api/computer/status</code>、<code>GET /api/computer/windows</code>、<code>POST /api/computer/approvals/{id}</code></td></tr>
+<tr><td>构建</td><td><code>scripts/build_computer_host.sh</code></td><td>构建 <code>computerbridge</code> + <code>computerhost</code> + <code>hive-computer</code>；<code>CGO_ENABLED=0</code> 六平台</td></tr></tbody></table></div>
+<p>开关优先级（与 browser 一致）：</p>
+<pre><code>HIVE_COMPUTER_BRIDGE=0/off/false    → 关
+HIVE_COMPUTER_BRIDGE=1/on/true     → 开
+未设置                              → 读 &lt;HIVE_HOME&gt;/configuration.json 的 computer_use_enabled
+                                     → 无该键默认关（与 browser 的默认开不同：computer use 默认必须关）</code></pre>
+</section>
+<section id="s5">
+<h2><span class="num">4</span>传输与端口</h2>
+<div class="tablewrap"><table><thead><tr><th>监听</th><th>默认地址</th><th>路径</th><th>用途</th></tr></thead><tbody><tr><td>Client relay（WS）</td><td><code>127.0.0.1:14839</code></td><td><code>/bridge</code></td><td>server ⇄ client 帧（client 拨入）</td></tr>
+<tr><td>Agent HTTP</td><td><code>127.0.0.1:14840</code></td><td><code>/health</code> <code>/status</code> <code>/capabilities</code> <code>/windows</code> <code>/sessions</code> <code>/command</code> <code>/approvals/{id}</code> <code>/shutdown</code></td><td>本地 agent API</td></tr>
+<tr><td>Control RPC</td><td><code>127.0.0.1:14841</code></td><td><code>/control</code></td><td><code>hive serve</code> 监督 + notify</td></tr>
+<tr><td>Legacy 对</td><td>无</td><td>—</td><td>新能力，不需要迁移窗口</td></tr></tbody></table></div>
+<p>地址覆盖：</p>
+<ul><li><code>HIVE_COMPUTERBRIDGE_HTTP</code>（默认 <code>127.0.0.1:14840</code>）</li><li><code>HIVE_COMPUTERBRIDGE_CONTROL</code>（默认 <code>127.0.0.1:14841</code>）</li><li><code>HIVE_COMPUTERBRIDGE_WS</code>（默认 <code>127.0.0.1:14839</code>）</li><li><code>HIVE_COMPUTERBRIDGE_BIN</code> / <code>HIVE_COMPUTERBRIDGE_ARGS</code></li><li><code>HIVE_COMPUTER_CLIENT_BIN</code> / <code>HIVE_COMPUTER_CLIENT_ARGS</code></li><li><code>HIVE_CUA_DRIVER_BIN</code>（默认 <code>cua-driver</code>，按 <code>PATH</code> 解析）</li><li><code>HIVE_CUA_DRIVER_SOCKET</code>（可选，共享 daemon）</li></ul>
+<p>安全默认：</p>
+<ul><li>所有监听 <code>127.0.0.1</code>；非 loopback peer 一律拒绝（HTTP 中间件 + control 层双校验）。</li><li>control RPC 使用<strong>显式方法名白名单</strong>，不做反射 dispatch。</li><li>client relay 仅 WS；仅接受 loopback 拨入，且必须 <code>hello</code> 后才能收命令。</li></ul>
+<div class="callout info"><strong>为什么选 WS 而不是 stdio</strong>：stdio 把 client 生命周期绑死在 server 的 stdin/stdout 上，无法多 client、无法独立重启，也无法接远程/外部 client；WS 与 Browser Bridge 的扩展中继同构，天然支持多 client、独立生命周期和统一 keepalive。代价只是多一个 loopback 监听和客户端握手/掩码实现（<code>ws.Dial</code>）。</div>
+</section>
+<section id="s6">
+<h2><span class="num">5</span>协议设计</h2>
+<h3>5.1 server ⇄ client 帧协议</h3>
+<p>与 Browser Bridge 的扩展协议同形（JSON 文本帧）：</p>
+<p>Client → server：</p>
+<pre><code class="language-json">{"type":"hello","version":"0.1.0","protocolVersion":1,"clientId":"c-1","platform":"darwin","capabilities":{...}}
+{"type":"ping"} / {"type":"pong"}
+{"type":"event","event":"window.changed","payload":{...}}
+{"id":"1","result":{...}}
+{"id":"1","error":{"code":"stale_element_token","message":"...","retryable":true}}</code></pre>
+<p>Server → client：</p>
+<pre><code class="language-json">{"type":"ping"}
+{"id":"1","type":"apps.list","params":{}}
+{"id":"2","type":"state.window","params":{"pid":123,"window_id":45,"include_screenshot":true}}
+{"id":"3","type":"input.click","params":{"element_token":"snap-1:12","target":{"kind":"window","pid":123,"window_id":45},"delivery_mode":"background"}}</code></pre>
+<p>规则：</p>
+<ul><li><code>id</code> 由 server 生成、client 原样回传；<code>type</code> 是 §5.2 的 canonical command；<code>params</code> 是扁平对象。</li><li>大帧（AX 树、截图）上限 <strong>50 MiB</strong>（与 Browser Bridge 的 <code>ws.DefaultMaxRead</code> 一致）；超出返回 <code>frame_too_large</code>。</li><li>WS 传输：WS 层 20s ping / 20s pong，静默对端以 <code>1011 keepalive ping timeout</code> 关闭；应用层 5s ping / 12s timeout（与 Browser Bridge 双层心跳一致）。</li><li>客户端实现：现有 <code>ws</code> 包只有服务端；client 侧需新增 RFC 6455 客户端握手 + 掩码发送（<code>ws.Dial</code> / <code>ws.ClientConn</code>）。测试可复用 <code>internal/wstest/client.go</code>，但生产路径必须是正式 client。</li><li>client 拨入后必须 <code>hello</code>；未 hello 的连接不接命令，超过 <code>hello_timeout</code>（10s）关闭。</li><li>client 断线：server 立即失败在途请求（<code>connection_lost</code>），按退避重启 client；client 重连后重新 <code>hello</code>，旧 snapshot/token 按 §6.3 失效。</li></ul>
+<h3>5.2 Canonical command set 与 cua-driver 映射</h3>
+<p>v1 的 canonical command 是 <code>computer_*</code> 工具名（与 Browser Bridge 的 <code>browser_*</code> 同构）。server 内部把命令翻译成 client 的 <code>type</code>，client 再翻译成 cua 的 MCP 工具名。</p>
+<div class="tablewrap"><table><thead><tr><th>Bridge command</th><th>cua-driver tool</th><th>层级</th><th>说明</th></tr></thead><tbody><tr><td><code>computer_setup</code></td><td><code>check_permissions</code> + <code>health_report</code></td><td>L0</td><td>安装/权限/健康检查</td></tr>
+<tr><td><code>computer_status</code></td><td><code>get_session</code> + <code>get_screen_size</code> + <code>list_windows</code></td><td>L0</td><td>状态汇总</td></tr>
+<tr><td><code>computer_stop</code></td><td><code>end_session</code> + client stop</td><td>L0</td><td>停止会话/关闭 client</td></tr>
+<tr><td><code>computer_capabilities</code></td><td><code>get_config</code> + <code>tools/list</code></td><td>L0</td><td>平台/权限/工具集</td></tr>
+<tr><td><code>computer_apps</code></td><td><code>list_apps</code></td><td>L0</td><td>应用列表</td></tr>
+<tr><td><code>computer_windows</code></td><td><code>list_windows</code></td><td>L0</td><td>窗口列表（含 off-screen）</td></tr>
+<tr><td><code>computer_window_state</code></td><td><code>get_window_state</code></td><td>L0</td><td>AX 树 + 截图 + snapshot_id + element_token</td></tr>
+<tr><td><code>computer_desktop_state</code></td><td><code>get_desktop_state</code></td><td>L0</td><td>全屏截图</td></tr>
+<tr><td><code>computer_screen_size</code></td><td><code>get_screen_size</code></td><td>L0</td><td>逻辑尺寸 + scale</td></tr>
+<tr><td><code>computer_cursor_position</code></td><td><code>get_cursor_position</code></td><td>L0</td><td>光标位置</td></tr>
+<tr><td><code>computer_zoom</code></td><td><code>zoom</code></td><td>L0</td><td>区域放大（JPEG）</td></tr>
+<tr><td><code>computer_click</code></td><td><code>click</code></td><td>L1</td><td>element_token 或 x/y</td></tr>
+<tr><td><code>computer_double_click</code></td><td><code>double_click</code></td><td>L1</td><td></td></tr>
+<tr><td><code>computer_right_click</code></td><td><code>right_click</code></td><td>L1</td><td></td></tr>
+<tr><td><code>computer_type</code></td><td><code>type_text</code></td><td>L1</td><td></td></tr>
+<tr><td><code>computer_press</code></td><td><code>press_key</code></td><td>L1</td><td></td></tr>
+<tr><td><code>computer_hotkey</code></td><td><code>hotkey</code></td><td>L1</td><td></td></tr>
+<tr><td><code>computer_scroll</code></td><td><code>scroll</code></td><td>L1</td><td><code>direction</code> 必填</td></tr>
+<tr><td><code>computer_drag</code></td><td><code>drag</code></td><td>L1</td><td></td></tr>
+<tr><td><code>computer_move</code></td><td><code>move_cursor</code></td><td>L1</td><td></td></tr>
+<tr><td><code>computer_set_value</code></td><td><code>set_value</code></td><td>L1</td><td></td></tr>
+<tr><td><code>computer_clipboard_read</code></td><td><code>clipboard_read</code></td><td>L2</td><td></td></tr>
+<tr><td><code>computer_clipboard_write</code></td><td><code>clipboard_write</code></td><td>L2</td><td>需审批</td></tr>
+<tr><td><code>computer_invoke_menu</code></td><td><code>invoke_menu</code></td><td>L2</td><td>需审批</td></tr>
+<tr><td><code>computer_launch_app</code></td><td><code>launch_app</code></td><td>L2</td><td>需审批</td></tr>
+<tr><td><code>computer_kill_app</code></td><td><code>kill_app</code></td><td>L2</td><td>需审批</td></tr>
+<tr><td><code>computer_bring_to_front</code></td><td><code>bring_to_front</code></td><td>L2</td><td>需审批</td></tr>
+<tr><td><code>computer_set_window_frame</code></td><td><code>set_window_frame</code></td><td>L2</td><td>需审批</td></tr>
+<tr><td><code>computer_verify_state</code></td><td><code>verify_state</code></td><td>L2</td><td>谓词验证</td></tr>
+<tr><td><code>computer_session_start</code></td><td><code>start_session</code></td><td>L2</td><td></td></tr>
+<tr><td><code>computer_session_get</code></td><td><code>get_session</code></td><td>L2</td><td></td></tr>
+<tr><td><code>computer_session_list</code></td><td><code>list_sessions</code></td><td>L2</td><td></td></tr>
+<tr><td><code>computer_session_end</code></td><td><code>end_session</code></td><td>L2</td><td></td></tr>
+<tr><td><code>computer_permissions</code></td><td><code>check_permissions</code></td><td>L2</td><td></td></tr>
+<tr><td><code>computer_health</code></td><td><code>health_report</code></td><td>L2</td><td></td></tr>
+<tr><td><code>computer_guide</code></td><td><code>get_guide</code></td><td>L2</td><td>只读指引</td></tr>
+<tr><td><code>computer_run</code></td><td><code>run_steps</code></td><td>L3</td><td>批量，opt-in</td></tr>
+<tr><td><code>computer_script</code></td><td><code>run_script</code></td><td>L3</td><td>JS 自动化，opt-in + 强审批</td></tr></tbody></table></div>
+<p><strong>不暴露</strong>（v1）：</p>
+<ul><li>cua 的 <code>browser_*</code> / <code>page</code> / <code>get_browser_state</code> / <code>browser_prepare</code> / <code>browser_navigate</code> / <code>browser_click</code> / <code>browser_type</code> / <code>browser_select</code> / <code>browser_pointer</code> / <code>browser_dialog</code> / <code>browser_set_input_files</code> / <code>browser_download</code> / <code>browser_motion_policy</code> —— 命名冲突，且浏览器自动化已有 Browser Bridge。若以后确实需要“无焦点 DOM 操作”，以 <code>computer_browser_*</code> 命名放在 L3，并明确与 <code>browser_*</code> 的路由规则。</li><li>录制/回放（<code>start_recording</code> / <code>stop_recording</code> / <code>replay_trajectory</code>）、perception（<code>parse_visual_regions</code>）、agent cursor（<code>set_agent_cursor_*</code>）—— L3 以后，单独安全评审。</li><li><code>mouse_button_down/up</code>、<code>mouse_drag</code>、<code>parallel_mouse_drag</code>（Linux 专有）—— v1 不暴露；需要时按平台子集加。</li></ul>
+<h3>5.3 go_hive ⇄ server</h3>
+<p>HTTP（loopback）：</p>
+<pre><code class="language-http">POST /command
+Content-Type: application/json
+
+{"profile":"default","type":"computer_click","params":{...}}</code></pre>
+<p>成功：</p>
+<pre><code class="language-json">{"ok":true,"result":{"ok":true,"effect":"confirmed","verified":true,"path":["ax"]}}</code></pre>
+<p>失败：</p>
+<pre><code class="language-json">{"ok":false,"code":"stale_ref","message":"element token is stale — re-run computer_window_state","error":{"code":"stale_ref","message":"...","retryable":true},"approval_id":null}</code></pre>
+<p>控制 RPC（<code>ws://127.0.0.1:14841/control</code>）：</p>
+<pre><code class="language-json">{"rpc_id":"1","method":"client_hello","args":[12345],"params":{}}
+{"rpc_id":"2","method":"subscribe_notifications","args":[],"params":{}}
+{"type":"notify","profile":"default","text":"...","approval_id":"a-1"}</code></pre>
+<p>白名单（v1 建议，与 <code>computer_*</code> 命令一一对应）：</p>
+<pre><code>computer_setup, computer_status, computer_stop, computer_capabilities,
+computer_apps, computer_windows, computer_window_state, computer_desktop_state,
+computer_screen_size, computer_cursor_position, computer_zoom,
+computer_click, computer_double_click, computer_right_click, computer_type,
+computer_press, computer_hotkey, computer_scroll, computer_drag, computer_move,
+computer_set_value, computer_clipboard_read, computer_clipboard_write,
+computer_invoke_menu, computer_launch_app, computer_kill_app,
+computer_bring_to_front, computer_set_window_frame, computer_verify_state,
+computer_session_start, computer_session_get, computer_session_list, computer_session_end,
+computer_permissions, computer_health, computer_guide,
+client_hello, subscribe_notifications,
+list_windows, list_apps, get_screen_size, get_session, list_sessions,
+check_permissions, health_report, get_guide</code></pre>
+<div class="callout info">注：<code>list_windows</code> 等是给 panel/内部探针用的别名，不一定是模型可见工具；白名单是安全边界，必须显式维护。</div>
+<h3>5.4 错误模型</h3>
+<p>统一 <code>{code, message, retryable, hint?}</code>，HTTP 状态与 Browser Bridge 对齐：</p>
+<div class="tablewrap"><table><thead><tr><th>code</th><th>HTTP</th><th>含义</th><th>建议</th></tr></thead><tbody><tr><td><code>bad_request</code></td><td>400</td><td>参数错误</td><td>修正参数</td></tr>
+<tr><td><code>unknown_command</code></td><td>400</td><td>未知命令</td><td>查 <code>/capabilities</code></td></tr>
+<tr><td><code>not_connected</code></td><td>503</td><td>client/cua 未连接</td><td>启动/安装</td></tr>
+<tr><td><code>cua_unavailable</code></td><td>503</td><td>cua-driver 不可用</td><td>安装/启动 cua-driver</td></tr>
+<tr><td><code>client_crashed</code></td><td>502</td><td>client 崩溃</td><td>重试/看日志</td></tr>
+<tr><td><code>unsupported</code></td><td>400</td><td>平台/后端不支持</td><td>查平台矩阵</td></tr>
+<tr><td><code>permission_denied</code></td><td>403</td><td>TCC/权限被拒</td><td>授权后重试</td></tr>
+<tr><td><code>automation_consent_required</code></td><td>403</td><td>自动化同意缺失</td><td>前台授权</td></tr>
+<tr><td><code>screen_locked</code></td><td>409</td><td>锁屏</td><td>解锁</td></tr>
+<tr><td><code>display_asleep</code></td><td>409</td><td>显示器休眠</td><td>唤醒</td></tr>
+<tr><td><code>session_invalid</code></td><td>409</td><td>会话已结束/不存在</td><td><code>computer_session_start</code></td></tr>
+<tr><td><code>session_conflict</code></td><td>409</td><td>会话被其他 transport 持有</td><td>换 label/断开旧连接</td></tr>
+<tr><td><code>stale_ref</code></td><td>409</td><td>element_token 过期</td><td>重新快照</td></tr>
+<tr><td><code>stale_revision</code></td><td>409</td><td><code>ui_tree_revision</code> 过期</td><td>重新快照</td></tr>
+<tr><td><code>screenshot_required</code></td><td>409</td><td>坐标动作缺截图上下文</td><td>先 <code>computer_window_state</code></td></tr>
+<tr><td><code>capture_invalid</code></td><td>409</td><td><code>capture_id</code> 不存在/过期</td><td>重新截图</td></tr>
+<tr><td><code>ambiguous_target</code></td><td>409</td><td>窗口/目标不唯一</td><td>显式 <code>window_id</code></td></tr>
+<tr><td><code>not_found</code></td><td>404</td><td>窗口/元素不存在</td><td>刷新列表</td></tr>
+<tr><td><code>background_unavailable</code></td><td>409</td><td>后台投递不可用</td><td><code>delivery_mode:"foreground"</code> 或换输入路径</td></tr>
+<tr><td><code>focus_unconfirmed</code></td><td>409</td><td>目标焦点未确认</td><td>前台重试</td></tr>
+<tr><td><code>point_outside_window</code></td><td>400</td><td>坐标越界</td><td>重新截图</td></tr>
+<tr><td><code>approval_required</code></td><td>202</td><td>需要审批（<code>approval_id</code>）</td><td>宿主批准</td></tr>
+<tr><td><code>approval_denied</code></td><td>403</td><td>审批被拒/超时</td><td>不重试</td></tr>
+<tr><td><code>rate_limited</code></td><td>429</td><td>超速率</td><td>退避</td></tr>
+<tr><td><code>timeout</code></td><td>504</td><td>超时</td><td>重试/提高 timeout</td></tr>
+<tr><td><code>connection_lost</code></td><td>502</td><td>连接断开</td><td>重试</td></tr>
+<tr><td><code>frame_too_large</code></td><td>413</td><td>帧超 50 MiB</td><td>降 <code>max_image_dimension</code> / 分页</td></tr></tbody></table></div>
+<p>关键规则：</p>
+<ul><li>cua 的 <code>effect</code> 分类（<code>confirmed</code> / <code>unverifiable</code> / <code>suspected_noop</code> / <code>partial</code> / <code>refused</code>）<strong>原样透传</strong>，不压平成 <code>ok:true</code>。</li><li><code>escalation</code>（<code>px</code> / <code>page</code> / <code>foreground</code>）原样返回；agent 可按建议升级。</li><li><code>verified:true</code> 只表示 AX 读回确认；不表示业务结果正确。</li><li>任何 <code>refused</code>/<code>unverifiable</code> 都不应被 CLI 映射为成功退出码。</li></ul>
+</section>
+<section id="s7">
+<h2><span class="num">6</span>状态模型</h2>
+<h3>6.1 Client registry</h3>
+<pre><code>clientId → {
+  platform, backend, version, protocolVersion,
+  capabilities: {accessibility, screen_recording, displays[], tools[], platforms[]},
+  connectedAt, lastPong, inFlight,
+  session: {label, state, idleSince}
+}</code></pre>
+<ul><li>默认单 client（<code>clientId</code> 由 server 生成）；WS 传输可多 client，按 <code>profile</code> 路由。</li><li><code>hello</code> 后必须报告平台/权限/工具集；未 hello 的连接不接命令。</li></ul>
+<h3>6.2 Window registry</h3>
+<pre><code>(clientId, pid, window_id) → {
+  app_name, title, bounds{x,y,w,h}, display_id,
+  is_on_screen, minimized, layer, z_index,
+  last_seen_ms, snapshot_id?
+}</code></pre>
+<ul><li><code>list_windows</code> 结果缓存；<code>/status</code> 用短预算（750ms）刷新，失败回退缓存（同 Browser Bridge 的 tab count）。</li><li>不假设 cua 有推送事件；没有事件时靠按需轮询 + <code>get_window_state(since=...)</code> diff。</li></ul>
+<h3>6.3 Snapshot / element-token registry</h3>
+<p>cua 的 <code>get_window_state</code> 返回：</p>
+<ul><li><code>snapshot_id</code>（字符串）</li><li><code>elements[]</code>，每个有 <code>element_token</code>（格式 <code>&lt;snapshot_id&gt;:&lt;row&gt;</code>）、<code>element_index</code>、<code>role</code>、<code>label</code>、<code>value</code>、<code>actions</code>、<code>frame</code>、<code>parent_index</code>、<code>depth</code></li><li><code>invalidated_snapshot_ids</code>（新快照替换旧快照）</li></ul>
+<p>server 维护：</p>
+<pre><code>(clientId, session, pid, window_id) → {
+  snapshot_id, revision, created_at,
+  tokens: set&lt;element_token&gt;,
+  screenshot_captured_at,   // 坐标动作的前置
+  zoom_frame?               // from_zoom 的帧
+}</code></pre>
+<p>规则：</p>
+<ol><li>每次 <code>computer_window_state</code> 替换该窗口的 snapshot；旧 token 立即失效，返回 <code>invalidated_snapshot_ids</code>。</li><li>动作携带 <code>element_token</code> 时，必须匹配当前 snapshot 且 token 在集合内；否则 <code>stale_ref</code>（retryable）。</li><li>坐标动作（x/y）必须有一次同 session 的窗口截图；否则 <code>screenshot_required</code>。</li><li><code>from_zoom=true</code> 的动作使用最近的 <code>zoom</code> 帧；没有则 <code>capture_invalid</code>。</li><li>TTL：snapshot/token 随 session 空闲 5 分钟失效（cua 的 idle TTL）；server 可加更短的最大年龄（默认 5 分钟）。</li><li>每窗口最多保留 1 个 active snapshot；历史快照只留 telemetry 的 hash，不存内容。</li></ol>
+<h3>6.4 Session registry</h3>
+<pre><code>profile (bridge) → cua session label</code></pre>
+<ul><li>首次有状态调用自动 <code>start_session</code>（cua 的隐式 session）；<code>computer_session_start</code> 显式创建。</li><li>空闲 5 分钟 = <code>session_ended</code>；旧 token 全部失效。</li><li><code>session_owned_by_other_transport</code> → <code>session_conflict</code>（409），<code>owner_transport</code> 透传。</li><li><code>profile</code> 是路由标签，不是认证；不能把 <code>profile</code> 当权限。</li></ul>
+<h3>6.5 Approval registry</h3>
+<pre><code>approval_id → {
+  profile, command, params_redacted, target,
+  created_at, expires_at, state: pending|approved|denied|expired,
+  decided_by, decided_at, reason
+}</code></pre>
+<ul><li>只读命令（L0）不审批。</li><li>L1 输入：默认<strong>按会话</strong>审批（首次输入时询问，后续同会话放行），可配置 <code>per_action</code>。</li><li>L2 破坏性：默认<strong>按动作</strong>审批。</li><li>L3：按动作 + 额外确认（例如二次确认/专用账号）。</li><li>超时（默认 60s）→ <code>denied</code>/<code>expired</code>，fail closed。</li><li>审批请求通过 control RPC <code>notify</code> 推给 <code>hive serve</code>，再注入匹配会话；<code>POST /approvals/{id}</code> 决定。</li><li>远端模型不能自批；审批必须由宿主（人）完成。</li></ul>
+<h3>6.6 Action history / telemetry / artifacts</h3>
+<ul><li><strong>Action history</strong>：<code>(profile, tab/window)</code> 维度记录 <code>{ts_ms, verb, target, ok, effect}</code>，供 <code>/api/computer/actions</code> 与 panel 展示。</li><li><strong>Telemetry JSONL</strong>：每日一行一个事件，字段 <code>{ts, profile, command, params_redacted, result_redacted, error, duration_ms}</code>；默认脱敏：不记录文本内容、剪贴板、截图、完整 AX 树；应用标题可选脱敏。</li><li><strong>Artifacts</strong>：截图落 <code>$HIVE_HOME/tool-artifacts/computer_screenshot_&lt;ms&gt;_&lt;pid&gt;_&lt;window&gt;.png</code>；快照落 <code>.txt</code>/<code>.json</code>；返回 <code>saved_to</code> + <code>_image</code>（同 browserbridge 的 spill 语义）。</li></ul>
+</section>
+<section id="s8">
+<h2><span class="num">7</span>工具面（<code>computer_*</code>）</h2>
+<h3>7.1 分层</h3>
+<div class="tablewrap"><table><thead><tr><th>层级</th><th>工具</th><th>默认</th><th>审批</th></tr></thead><tbody><tr><td>L0 只读</td><td>setup/status/capabilities/apps/windows/window_state/desktop_state/screen_size/cursor_position/zoom</td><td>开</td><td>无</td></tr>
+<tr><td>L1 输入</td><td>click/double_click/right_click/type/press/hotkey/scroll/drag/move/set_value</td><td>开</td><td>按会话（可配 per_action）</td></tr>
+<tr><td>L2 会话/破坏</td><td>clipboard_read/write/invoke_menu/launch_app/kill_app/bring_to_front/set_window_frame/verify_state/session_* /permissions/health/guide</td><td>开</td><td>破坏性按动作</td></tr>
+<tr><td>L3 动力</td><td>run/script/recording/perception/browser_*</td><td>关</td><td>强审批 + 安全评审</td></tr></tbody></table></div>
+<h3>7.2 工具 schema 要点</h3>
+<p><code>computer_window_state</code>（示例）：</p>
+<pre><code class="language-json">{
+  "name": "computer_window_state",
+  "description": "Return the accessibility tree and screenshot for one exact window. Element tokens from this call are required by target-based input tools.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "pid": {"type": "integer", "minimum": 1},
+      "window_id": {"type": "integer", "minimum": 1},
+      "include_screenshot": {"type": "boolean", "default": true},
+      "include_accessibility_tree": {"type": "boolean", "default": true},
+      "max_elements": {"type": "integer", "minimum": 1},
+      "max_image_dimension": {"type": "integer", "minimum": 0},
+      "screenshot_format": {"type": "string", "enum": ["png", "jpeg"], "default": "png"},
+      "session": {"type": "string"}
+    },
+    "required": ["pid", "window_id"]
+  }
+}</code></pre>
+<p><code>computer_click</code>（示例）：</p>
+<pre><code class="language-json">{
+  "name": "computer_click",
+  "description": "Click an accessibility element (element_token) or a pixel in a window/desktop target. Background delivery is the default; use foreground only after a background attempt fails.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "element_token": {"type": "string"},
+      "x": {"type": "number"},
+      "y": {"type": "number"},
+      "target": {
+        "type": "object",
+        "properties": {
+          "kind": {"type": "string", "enum": ["window", "desktop"]},
+          "pid": {"type": "integer", "minimum": 0},
+          "window_id": {"type": "integer", "minimum": 0},
+          "display_id": {"type": "string"}
+        }
+      },
+      "button": {"type": "string", "enum": ["left", "right", "middle"], "default": "left"},
+      "delivery_mode": {"type": "string", "enum": ["background", "foreground"], "default": "background"},
+      "count": {"type": "integer", "minimum": 1, "maximum": 3, "default": 1},
+      "modifier": {"type": "array", "items": {"type": "string"}},
+      "session": {"type": "string"}
+    }
+  }
+}</code></pre>
+<div class="callout info">完整 38 个工具的 schema 在实现阶段冻结到 <code>computer_tool_defs.json</code>，并加 sha256 <code>--check</code> 门禁（同 Browser Bridge 的 22 个 browser 工具）。</div>
+<h3>7.3 一次点击的时序</h3>
+<pre><code>agent
+  │ hive-computer click --token snap-1:12 --target '{"kind":"window","pid":123,"window_id":45}'
+  ▼
+hive-computer ──POST /command {type:"computer_click", ...}──► computerbridge
+                                                              │ 校验 snapshot/token
+                                                              │ 审批（若需要）
+                                                              │ 每窗口串行锁
+                                                              ▼
+                                              {id,type:"input.click",params:{...}}
+                                                              │
+                                                              ▼
+                                                        computerhost
+                                                              │ MCP tools/call {name:"click",arguments:{...}}
+                                                              ▼
+                                                        cua-driver
+                                                              │ AX/坐标投递
+                                                              ▼
+                                              {effect:"confirmed",verified:true,path:["ax"]}
+                                                              │
+                                              ◄───────────────┘
+computerbridge 记录 action history / telemetry → HTTP 200 {ok:true,result}
+                                                              │
+hive-computer ◄──────────────────────────────────────────────┘ exit 0</code></pre>
+<p>失败（stale token）：</p>
+<pre><code>cua-driver → {error:{code:"stale_element_token",retryable:true}}
+computerhost → {id,error:{...}}
+computerbridge → {code:"stale_ref",retryable:true,hint:"re-run computer_window_state"}
+hive-computer → exit 4（not found）或 5（ambiguous）按分类；建议 4</code></pre>
+<h3>7.4 CLI 动词与退出码</h3>
+<div class="tablewrap"><table><thead><tr><th>CLI</th><th>桥命令</th><th>关键参数</th></tr></thead><tbody><tr><td><code>setup</code></td><td><code>computer_setup</code></td><td>—</td></tr>
+<tr><td><code>status [--window N]</code></td><td><code>computer_status</code></td><td><code>profile</code></td></tr>
+<tr><td><code>stop</code></td><td><code>computer_stop</code></td><td>—</td></tr>
+<tr><td><code>capabilities</code></td><td><code>computer_capabilities</code></td><td>—</td></tr>
+<tr><td><code>apps</code></td><td><code>computer_apps</code></td><td>—</td></tr>
+<tr><td><code>windows [--app A] [--pid N] [--on-screen-only]</code></td><td><code>computer_windows</code></td><td><code>app</code>,<code>pid</code>,<code>on_screen_only</code></td></tr>
+<tr><td><code>window-state --pid N --window N [--no-screenshot] [--max-elements N]</code></td><td><code>computer_window_state</code></td><td></td></tr>
+<tr><td><code>desktop-state [--out-file F]</code></td><td><code>computer_desktop_state</code></td><td></td></tr>
+<tr><td><code>screen-size</code></td><td><code>computer_screen_size</code></td><td>—</td></tr>
+<tr><td><code>cursor</code></td><td><code>computer_cursor_position</code></td><td>—</td></tr>
+<tr><td><code>zoom --window N --x1 … --y1 … --x2 … --y2 …</code></td><td><code>computer_zoom</code></td><td></td></tr>
+<tr><td><code>click [--token T] [--x N --y N] --target JSON [--button B] [--delivery background|foreground] [--count N]</code></td><td><code>computer_click</code></td><td></td></tr>
+<tr><td><code>double-click …</code> / <code>right-click …</code></td><td><code>computer_double_click</code> / <code>computer_right_click</code></td><td></td></tr>
+<tr><td><code>type --text T [--token T] [--x N --y N] [--target JSON] [--delay-ms N]</code></td><td><code>computer_type</code></td><td></td></tr>
+<tr><td><code>press --key K [--modifiers M…] [--target JSON]</code></td><td><code>computer_press</code></td><td></td></tr>
+<tr><td><code>hotkey --keys K1 K2 … [--target JSON]</code></td><td><code>computer_hotkey</code></td><td></td></tr>
+<tr><td><code>scroll --direction up|down|left|right [--amount N] [--token T] [--x N --y N]</code></td><td><code>computer_scroll</code></td><td></td></tr>
+<tr><td><code>drag --from-x N --from-y N --to-x N --to-y N [--target JSON] [--duration-ms N] [--steps N]</code></td><td><code>computer_drag</code></td><td></td></tr>
+<tr><td><code>move --x N --y N [--target JSON]</code></td><td><code>computer_move</code></td><td></td></tr>
+<tr><td><code>set-value --token T --value V</code></td><td><code>computer_set_value</code></td><td></td></tr>
+<tr><td><code>clipboard read [--include-text]</code> / <code>clipboard write --text T</code></td><td><code>computer_clipboard_read/write</code></td><td></td></tr>
+<tr><td><code>menu --path L1 L2 … --pid N --window N</code></td><td><code>computer_invoke_menu</code></td><td></td></tr>
+<tr><td><code>app launch --name A …</code> / <code>app kill --pid N</code> / <code>app front --pid N</code></td><td><code>computer_launch_app</code> / <code>computer_kill_app</code> / <code>computer_bring_to_front</code></td><td></td></tr>
+<tr><td><code>window-frame --pid N --window N --x N --y N --width N --height N</code></td><td><code>computer_set_window_frame</code></td><td></td></tr>
+<tr><td><code>verify --pid N --window N --expect JSON</code></td><td><code>computer_verify_state</code></td><td></td></tr>
+<tr><td><code>session start/get/list/end</code></td><td><code>computer_session_*</code></td><td></td></tr>
+<tr><td><code>permissions</code></td><td><code>computer_permissions</code></td><td>—</td></tr>
+<tr><td><code>health</code></td><td><code>computer_health</code></td><td>—</td></tr>
+<tr><td><code>guide [--topic T]</code></td><td><code>computer_guide</code></td><td>—</td></tr>
+<tr><td><code>run --steps JSON</code></td><td><code>computer_run</code></td><td>L3</td></tr>
+<tr><td><code>script --program SRC|@FILE|-</code></td><td><code>computer_script</code></td><td>L3</td></tr></tbody></table></div>
+<p>退出码（沿用 browserbridge 语义，补充 computer 专属）：</p>
+<div class="tablewrap"><table><thead><tr><th>码</th><th>含义</th></tr></thead><tbody><tr><td>0</td><td>成功（<code>effect</code> 为 <code>confirmed</code> 或只读成功）</td></tr>
+<tr><td>1</td><td>领域失败（<code>refused</code> / <code>unverifiable</code> / <code>suspected_noop</code> / <code>partial</code> 未升级）</td></tr>
+<tr><td>2</td><td>用法错误 / not connected / cua_unavailable</td></tr>
+<tr><td>3</td><td>未开始（该 profile 没有会话/窗口）</td></tr>
+<tr><td>4</td><td>not found（窗口/元素/capture）</td></tr>
+<tr><td>5</td><td>ambiguous（目标不唯一）</td></tr>
+<tr><td>6</td><td>本地参数预检失败</td></tr>
+<tr><td>7</td><td>审批 pending（<code>approval_id</code>）</td></tr>
+<tr><td>8</td><td>rate limited</td></tr>
+<tr><td>9</td><td>permission denied / automation consent required</td></tr>
+<tr><td>10</td><td>unsupported（平台/后端）</td></tr>
+<tr><td>11</td><td>screen locked / display asleep</td></tr></tbody></table></div>
+</section>
+<section id="s9">
+<h2><span class="num">8</span>安全与权限</h2>
+<h3>8.1 权限模型</h3>
+<ul><li>操作系统权限属于 cua-driver（macOS 的 <code>CuaDriver.app</code> TCC；Windows 交互式会话；Linux X11/Wayland 的 display/portal）。</li><li>go_hive 不申请 OS 权限；它只通过 cua 的 <code>check_permissions</code> 探测并报告。</li><li>启动时 <code>computer_setup</code> 必须报告：accessibility、screen_recording、display 数、scale、screen_locked、display_asleep、backend、工具集。</li><li>权限缺失 → <code>permission_denied</code> + 操作指引；不重试、不伪造。</li></ul>
+<h3>8.2 审批</h3>
+<ul><li>只读免审批；输入按会话/动作审批；破坏性按动作；L3 强审批。</li><li>审批请求带 <code>approval_id</code>、<code>profile</code>、<code>command</code>、<code>target</code>、<code>params_redacted</code>、<code>expires_at</code>。</li><li>宿主决定通过 <code>POST /approvals/{id}</code>；超时默认拒绝。</li><li>远端模型不能自批；审批记录进 action history/telemetry（脱敏）。</li></ul>
+<h3>8.3 屏幕是不可信输入</h3>
+<ul><li>不把屏幕内容当作用户授权；不自动执行截图/网页里的指令。</li><li>危险动作（发送、购买、删除、权限变更、<code>kill_app</code>、<code>clipboard_write</code>、<code>run_script</code>）需要二次确认。</li><li>建议在专用账号/VM 中运行；至少使用专用 workspace，避免共享 <code>HIVE_HOME</code>。</li></ul>
+<h3>8.4 中断与回滚</h3>
+<ul><li><code>computer_stop</code> / <code>POST /shutdown</code> / SIGTERM：释放按住的键/鼠标（<code>mouse_button_up</code> 若适用）、结束 session、关闭 client/cua。</li><li>焦点恢复：<code>bring_to_front</code> 恢复到之前的 front window；cua 的 foreground 模式会恢复先前 front app。</li><li>不承诺文件级回滚；文档明确“回滚 = 停止 + 恢复焦点 + 人工检查”。</li></ul>
+<h3>8.5 速率/资源限制</h3>
+<div class="tablewrap"><table><thead><tr><th>限制</th><th>默认</th><th>说明</th></tr></thead><tbody><tr><td>输入速率</td><td>20 动作/秒/会话</td><td>防脚本风暴</td></tr>
+<tr><td>截图速率</td><td>60 张/分钟/会话</td><td>防刷屏</td></tr>
+<tr><td>快照元素</td><td>5000/窗口</td><td>超出截断并标记 <code>truncated</code></td></tr>
+<tr><td>帧大小</td><td>50 MiB</td><td>同 Browser Bridge</td></tr>
+<tr><td>脚本时长</td><td>60s</td><td>L3</td></tr>
+<tr><td>并发会话</td><td>1/client（v1）</td><td>可配置</td></tr>
+<tr><td>每窗口锁</td><td>1 个 in-flight 输入</td><td>串行</td></tr></tbody></table></div>
+<h3>8.6 脱敏</h3>
+<ul><li>日志/telemetry 不记录：截图字节、完整 AX 树、剪贴板内容、键入文本（<code>***</code>）、密码字段。</li><li>应用标题默认保留（排障需要），可配置脱敏。</li><li>错误消息不包含文件内容/凭据；只包含 code + 可读原因。</li></ul>
+</section>
+<section id="s10">
+<h2><span class="num">9</span>平台能力矩阵</h2>
+<div class="tablewrap"><table><thead><tr><th>平台</th><th>后端</th><th>状态</th><th>约束</th></tr></thead><tbody><tr><td>macOS 14+（arm64/x64）</td><td>ScreenCaptureKit（14+）/ CoreGraphics（12/13）+ AX + CoreGraphics 输入</td><td>supported</td><td>需要 Accessibility + Screen Recording；TCC 属于 <code>CuaDriver.app</code>；off-Space SwiftUI 窗口可能丢 AX 树</td></tr>
+<tr><td>Windows 10/11/Server（x64/arm64）</td><td>UI Automation + Win32</td><td>supported</td><td>必须在交互式会话（非 Session 0）；DPI 适配；后台输入对无窗口元素可能 <code>background_unavailable</code></td></tr>
+<tr><td>Linux X11（x64/arm64）</td><td>AT-SPI + X11 capture/input</td><td>supported</td><td>需要可读 display、XTEST；后台输入依赖 toolkit/WM，可能被拒</td></tr>
+<tr><td>Linux Wayland（x64/arm64）</td><td>AT-SPI + RemoteDesktop portal / LIBEI</td><td>partial</td><td>逐窗口后台输入通常不可用；<code>background_unavailable</code>；仅前台/AT-SPI/XWayland</td></tr>
+<tr><td>其它</td><td>—</td><td>unsupported</td><td>返回 <code>unsupported</code>，不假装可用</td></tr></tbody></table></div>
+<p>构建：</p>
+<ul><li><code>computerbridge</code> / <code>computerhost</code> / <code>hive-computer</code>：<code>CGO_ENABLED=0</code> 六平台。</li><li>cua-driver：外部安装，版本探测（<code>cua-driver --version</code>），最低版本由实现时钉住。</li></ul>
+</section>
+<section id="s11">
+<h2><span class="num">10</span>生命周期与运维</h2>
+<h3>10.1 supervisor</h3>
+<div class="tablewrap"><table><thead><tr><th>环节</th><th>行为</th></tr></thead><tbody><tr><td>开关</td><td><code>HIVE_COMPUTER_BRIDGE</code> / <code>configuration.json</code> 的 <code>computer_use_enabled</code>；默认关</td></tr>
+<tr><td>复用</td><td>启动前探 <code>GET /health</code>；已有实例则复用</td></tr>
+<tr><td>二进制解析</td><td><code>HIVE_COMPUTERBRIDGE_BIN</code> → <code>hive</code> 同目录 → <code>$PATH</code></td></tr>
+<tr><td>启动</td><td><code>computerbridge -http &lt;addr&gt; -control &lt;addr&gt; -artifacts &lt;HIVE_HOME&gt;/tool-artifacts</code>，独立进程组</td></tr>
+<tr><td>就绪</td><td>轮询 <code>/health</code>，预算 10s</td></tr>
+<tr><td>输出</td><td><code>$HIVE_HOME/computerbridge.log</code></td></tr>
+<tr><td>重启</td><td>非主动停止时 500ms/1s/2s 退避，最多 3 次；<code>exit 0</code> 视为有意退出</td></tr>
+<tr><td>control</td><td><code>hive serve</code> 常驻 <code>client_hello(owner_pid)</code> + <code>subscribe_notifications</code></td></tr>
+<tr><td>父进程</td><td><code>HIVE_DESKTOP_PARENT_PID</code> 5s × 2 确认后退出（exit 0）</td></tr>
+<tr><td>空闲</td><td>无 control client 且无 desktop parent，30s grace 后 exit 0</td></tr>
+<tr><td>退出</td><td>SIGTERM 进程组；5s 后 SIGKILL</td></tr></tbody></table></div>
+<h3>10.2 client 生命周期</h3>
+<ul><li>server 启动后按需 spawn <code>computerhost</code>（detached，<code>-bridge ws://127.0.0.1:14839/bridge</code>），等待 WS <code>hello</code>（预算 10s）。</li><li>client 启动后先 spawn/connect cua-driver，执行 MCP <code>initialize</code> + <code>tools/list</code>，再拨入 WS 并 <code>hello</code> 回报能力；cua 不可用时 <code>hello</code> 带 <code>capabilities.cua={available:false, reason}</code>。</li><li>server 收到 <code>cua.available=false</code> 时，工具调用返回 <code>cua_unavailable</code>（不重试、不伪造）。</li><li>client 崩溃 → server 退避重启；连续失败 3 次后标记 <code>client_degraded</code>，<code>/status</code> 可读。</li><li>server 退出 → 关闭 WS / 发 <code>stop</code> → client 关 cua → 进程组回收。</li></ul>
+<h3>10.3 观测</h3>
+<p><code>GET /status</code>（示例）：</p>
+<pre><code class="language-json">{
+  "bridge": "running",
+  "port": 14840,
+  "connected": true,
+  "client": {
+    "client_id": "c-1",
+    "platform": "darwin",
+    "backend": "screencapturekit",
+    "version": "0.1.0",
+    "capabilities": {"accessibility": true, "screen_recording": true, "displays": 1, "tools": 38}
+  },
+  "cua": {"available": true, "version": "0.28.0", "socket": null},
+  "sessions": [{"profile": "default", "label": "default", "state": "active", "idle_ms": 1200}],
+  "windows_total": 12,
+  "pending_approvals": 0,
+  "system_blocker": null,
+  "bind_errors": {},
+  "control_rpc_clients": 1,
+  "runtime_alive": true
+}</code></pre>
+<p><code>GET /health</code>：</p>
+<pre><code class="language-json">{"ok":true,"status":"ok","connected":true,"client_connected":true,"cua_available":true,"uptime_ms":1234}</code></pre>
+<p><code>system_blocker</code> 规则：</p>
+<ul><li><code>permission_denied</code>（TCC 缺失）</li><li><code>screen_locked</code></li><li><code>display_asleep</code></li><li><code>unsupported_platform</code></li><li><code>cua_unavailable</code></li><li><code>client_degraded</code></li><li><code>background_unavailable</code>（Wayland，按目标）</li></ul>
+</section>
+<section id="s12">
+<h2><span class="num">11</span>测试与验收</h2>
+<div class="callout info">设计阶段的“验收”是：评审通过 + 待拍板项有明确决定；实现阶段的验收见下。</div>
+<h3>11.1 单元</h3>
+<ul><li>帧协议：hello/ping/pong/request/response/event、id 路由、大帧上限、非法 JSON。</li><li>命令表：38 个 canonical command 全部可达；未知命令 → <code>unknown_command</code>。</li><li>snapshot/token：新快照失效旧 token、TTL、<code>stale_ref</code>、<code>screenshot_required</code>、<code>capture_invalid</code>。</li><li>错误映射：cua 错误 → bridge code → HTTP 状态 → CLI 退出码。</li><li>审批：pending/approved/denied/expired、超时 fail closed、远端自批拒绝。</li><li>脱敏：文本/剪贴板/截图/树不进日志。</li></ul>
+<h3>11.2 Fake</h3>
+<ul><li><strong>Fake client</strong>（Go，WS）：实现帧协议，返回 canned cua 结果；覆盖路由/分页/错误。</li><li><strong>Fake cua-driver</strong>（Go，stdio MCP server）：实现 v1 工具子集；覆盖 client 的 translate/initialize/tools.call/notifications。</li><li>组合：server + fake client + fake cua 的端到端（无 OS 依赖）。</li></ul>
+<h3>11.3 真机 E2E</h3>
+<ul><li>macOS：TextEdit/Calculator + 真实 cua-driver；断言 <code>computer_window_state</code>（AX 树 + 截图）、<code>computer_click</code>（<code>effect:"confirmed"</code>）、<code>computer_type</code>、<code>computer_press</code>、<code>computer_zoom</code>、session 生命周期。</li><li>记录原始响应 + 截图 + 退出码到 <code>docs/fixtures/computer-use-bridge/</code>。</li><li>Windows/Linux：按可用环境跑；没有环境时记录为 <strong>external evidence gap</strong>，不写 PASS。</li></ul>
+<h3>11.4 负例</h3>
+<ul><li>TCC 缺失 → <code>permission_denied</code>。</li><li>锁屏/休眠 → <code>screen_locked</code> / <code>display_asleep</code>。</li><li>Wayland 后台输入 → <code>background_unavailable</code> + <code>escalation</code>。</li><li>目标不唯一 → <code>ambiguous_target</code>。</li><li>token 过期 → <code>stale_ref</code>。</li><li>坐标无截图 → <code>screenshot_required</code>。</li><li>会话冲突 → <code>session_conflict</code>。</li><li>cua 崩溃 → <code>cua_crashed</code> + 重启。</li><li>超时 → <code>timeout</code>。</li><li>超大帧 → <code>frame_too_large</code>。</li></ul>
+<h3>11.5 构建/回归</h3>
+<ul><li><code>CGO_ENABLED=0</code> 六平台构建。</li><li>现有 browserbridge / go-hive 全量测试不回归。</li><li>工具定义 <code>--check</code> 无漂移。</li><li>发布归档包含 <code>computerbridge</code> / <code>computerhost</code> / <code>hive-computer</code>（若进入发布）。</li></ul>
+</section>
+<section id="s13">
+<h2><span class="num">12</span>分阶段实施</h2>
+<div class="tablewrap"><table><thead><tr><th>阶段</th><th>范围</th><th>产出</th><th>退出条件</th></tr></thead><tbody><tr><td>P0</td><td>设计</td><td>本文 + 待拍板决定</td><td>评审通过；端口/传输/审批/工具面拍板</td></tr>
+<tr><td>P1</td><td>L0 只读</td><td>server 骨架、WS client（<code>ws.Dial</code> + <code>computerhost</code>）、capabilities/apps/windows/window_state/desktop_state/screen_size/zoom、health/permissions、CLI、supervisor、工具定义</td><td>fake + 真机只读 E2E；六平台构建</td></tr>
+<tr><td>P2</td><td>L1 输入</td><td>click/type/press/hotkey/scroll/drag/move/set_value、snapshot/token、审批、action history、每窗口锁</td><td>真机输入 E2E；负例；审批闭环</td></tr>
+<tr><td>P3</td><td>L2 会话/破坏</td><td>session_*、clipboard、menu、launch/kill/frame/bring、verify_state、telemetry、panel 路由、health blocker</td><td>真机 E2E；脱敏；panel</td></tr>
+<tr><td>P4</td><td>L3 动力</td><td>run_steps/run_script/recording/perception/browser_*</td><td>独立安全评审；opt-in；强审批</td></tr></tbody></table></div>
+<p>每个阶段都必须有独立证据；没有证据不标“完成”。</p>
+</section>
+<section id="s14">
+<h2><span class="num">13</span>风险与待拍板</h2>
+<div class="tablewrap"><table><thead><tr><th>风险</th><th>影响</th><th>缓解</th></tr></thead><tbody><tr><td>cua-driver 版本/schema 漂移</td><td>client 翻译失效</td><td>client 版本探测 + 最小版本钉住 + 契约测试</td></tr>
+<tr><td>屏幕是不可信输入</td><td>提示注入驱动危险动作</td><td>审批 + 不自动执行屏幕指令 + 专用 VM</td></tr>
+<tr><td>原生输入是 RCE 面</td><td>被攻破的 agent 可操作整机</td><td>默认关、最小权限、审批、kill switch、审计</td></tr>
+<tr><td>TCC 权限归属</td><td>终端进程拿不到权限</td><td>明确依赖 <code>CuaDriver.app</code>；<code>check_permissions</code> 前置</td></tr>
+<tr><td>Wayland 后台输入不可用</td><td>跨平台语义不一致</td><td>平台矩阵 + <code>background_unavailable</code> + 前台升级</td></tr>
+<tr><td>平台 E2E 缺失</td><td>不能声称跨平台可用</td><td>记录 external evidence gap；只对实测平台标 supported</td></tr>
+<tr><td>与 Browser Bridge 命名冲突</td><td>工具面混乱</td><td><code>computer_*</code> 与 <code>browser_*</code> 隔离；cua 浏览器工具不暴露</td></tr>
+<tr><td>进程/协议多一层</td><td>延迟/复杂度</td><td>复用 browserbridge 成熟模式；WS 中继 + 独立 client 进程</td></tr>
+<tr><td>审批体验</td><td>agent 卡住</td><td>默认按会话；可配 <code>auto</code>（仅开发）；超时 fail closed</td></tr></tbody></table></div>
+<h3>待拍板</h3>
+<ol><li><strong>client 归属</strong>：server spawn（detached，推荐）还是 supervisor spawn / 用户安装？</li><li><strong>审批默认</strong>：<code>ask</code>（推荐）还是 <code>deny</code>？L1 按会话还是按动作？</li><li><strong>目标默认</strong>：必须显式 <code>target</code>（推荐）还是跟踪“当前活动窗口”？</li><li><strong>浏览器工具</strong>：v1 不暴露（推荐）；以后是否以 <code>computer_browser_*</code> 暴露？</li><li><strong>端口</strong>：14839/14840/14841 是否可接受？</li><li><strong>多 client</strong>：v1 单 client（推荐）还是多 client？</li><li><strong>cua-driver 安装</strong>：要求用户预装（推荐）还是自动安装/更新？</li><li><strong>Cua Spaces / 外部 app-hosted service</strong> 是否作为 client 的另一种实现？</li><li><strong><code>run_script</code></strong> 是否永远不暴露（安全建议）？</li><li><strong>是否进入 1.0 发布</strong>：建议 post-1.0，opt-in。</li></ol>
+</section>
+<section id="s15">
+<h2><span class="num">14</span>附录</h2>
+<h3>14.1 cua-driver 传输摘要</h3>
+<ul><li>默认：<code>cua-driver mcp</code>（stdio JSON-RPC；macOS 代理到 <code>CuaDriver.app</code>；Win/Linux 进程持有 runtime，stdin EOF 退出）。</li><li><strong>stdio 边界</strong>：stdio 只存在于 client ⇄ cua-driver 这一跳（MCP 协议要求）；computerbridge ⇄ computerhost 走 WebSocket（14839）。</li><li>共享 daemon：<code>cua-driver serve --socket &lt;path&gt;</code> + <code>cua-driver mcp --socket &lt;path&gt;</code>；Unix socket / Windows named pipe；仅 owner 用户。</li><li>一次性：<code>cua-driver call &lt;tool&gt; '&lt;json&gt;'</code>。</li><li>HTTP MCP：默认关；<code>CUA_DRIVER_RS_MCP_HTTP_PORT</code> + <code>CUA_DRIVER_RS_MCP_HTTP_TOKEN</code>（32–4096 字符 bearer）。</li><li>权限：macOS TCC 属于 <code>CuaDriver.app</code>；Windows 需交互式会话；Linux X11/Wayland 见平台矩阵。</li><li>会话：每个连接一个隐式 session；命名 <code>session</code> 标签；空闲 5 分钟；<code>session_ended</code> / <code>session_owned_by_other_transport</code>。</li><li>快照：<code>get_window_state</code> 返回 <code>snapshot_id</code> + <code>element_token</code>（<code>&lt;snapshot_id&gt;:&lt;row&gt;</code>）+ 截图；新快照失效旧 token（<code>invalidated_snapshot_ids</code>）。</li><li>效果：<code>effect</code> ∈ {<code>confirmed</code>,<code>unverifiable</code>,<code>suspected_noop</code>,<code>partial</code>,<code>refused</code>}；<code>escalation</code> ∈ {<code>px</code>,<code>page</code>,<code>foreground</code>}；<code>verified</code> 仅 AX 读回。</li></ul>
+<h3>14.2 参考文件</h3>
+<ul><li><code>go_hive/browserbridge/README.md</code> — Browser Bridge 的 L0/L1/L2/L3a 现状、端口、协议、supervisor、CLI、退出码。</li><li><code>go_hive/browserbridge/bridge.go</code>、<code>connection.go</code>、<code>control.go</code>、<code>httpapi.go</code>、<code>ws/ws.go</code> — 连接注册、请求路由、control RPC、HTTP、WS 服务端。</li><li><code>go_hive/browserbridge/cmd/browserbridge/main.go</code> — 进程入口、idle exit、parent watch。</li><li><code>go_hive/docs/browser-host.md</code> — supervisor、control RPC、CLI、退出码、真机验证。</li><li><code>go_hive/docs/browser-bridge.html</code> — 架构动机、端口/协议、组件表。</li><li><code>go_hive/docs/computer-use-port.json</code> — 2026-11-23 computer-use 移植评估（方案 B：opt-in native sidecar）。</li><li>Cua Driver 文档：<a href="https://cua.ai/docs/cua-driver">https://cua.ai/docs/cua-driver</a>（reference / MCP tools / CLI / how it works / connect your agent）。</li></ul>
+<h3>14.3 设计边界声明</h3>
+<p>本文是设计，不是实现证据。下列内容必须在实现阶段用独立证据补齐，不能以设计页代替：</p>
+<ul><li><code>computer_tool_defs.json</code> 的冻结与 sha256 校验。</li><li>fake client / fake cua / 真机 E2E 的原始输出。</li><li>六平台 <code>CGO_ENABLED=0</code> 构建结果。</li><li>TCC/权限/锁屏/Wayland 负例的实测记录。</li><li>审批闭环（请求 → 宿主决定 → 注入会话）的实测记录。</li></ul>
+<p>未完成上述证据前，状态保持 <strong>design only</strong>。</p>
+</section>
+<footer>computer-use bridge design · 2026-12-07 · 由 <code>go_hive/scripts/gen_computer_use_bridge_design.py</code> 生成；<code>--check</code> 防漂移 · 设计状态不冒充实现状态</footer>
+</div></body></html>
