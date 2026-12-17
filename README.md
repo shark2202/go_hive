@@ -2,7 +2,7 @@
 
 > Go 模块：`github.com/shark2202/go_hive/go-hive`
 > 上游参考：`aden-hive` / `aden-tools` **1.0.15**（提交 `6703b434`），Python 代码在 `/Users/mac/hive/core`
-> 状态快照：2026-11-18（P0 可运行切片集成后；`make ci` 退出码 0）
+> 状态快照：2026-12-18（v1.0.27-go.1；全部运行时与路由已装配，`go build` / `go vet` 通过）
 > 文档语言：简体中文
 
 ## 1. 这是什么
@@ -19,7 +19,7 @@
 
 | 项 | 选择 |
 | --- | --- |
-| Go | 1.26.5 |
+| Go | 1.26.11（`go-hive/go.mod`） |
 | cgo | 全仓库禁用（`CGO_ENABLED=0`），不依赖系统 SQLite / OpenSSL |
 | SQLite | `modernc.org/sqlite v1.60.1`（纯 Go 转译，驱动名 `sqlite`） |
 | YAML | `gopkg.in/yaml.v3 v3.0.1`（`SKILL.md` frontmatter） |
@@ -52,7 +52,6 @@ go_hive/
 ├── TIME_POLICY.json           # 时间治理策略（预算/上限/停止规则）
 ├── TIME_REPORT.md             # 六维裁决报告
 ├── QA_REPORT.md / QC_REPORT.md
-├── WATCHDOG_ALERTS.log / WATCHDOG_REPORT.md   # 看门狗告警与汇报
 ├── scripts/
 │   ├── check_parity.sh        # parity 注解门禁
 │   ├── checkpoint.sh          # 检查点台账（路由/测试/工具/parity 计数）
@@ -64,12 +63,19 @@ go_hive/
 │   ├── timegov_record.sh      # 独立时间记录器（常驻）
 │   ├── watchdog_report.sh     # 常驻看门狗（每 5 分钟采样，异常告警+汇报）
 ├── .github/workflows/go.yml   # CI（评审后并入根 .github）
+├── go-hive-cloud/             # 云端中继服务（独立 Go 模块：LLM 代理 / inbox / global-db）
+├── browserbridge/             # 浏览器桥接守护进程（独立 Go 模块）
 └── go-hive/
     ├── go.mod
-    ├── Makefile               # test / vet / fmt-check / build / cross / parity / race / ci
+    ├── Makefile               # test / vet / fmt-check / build / cross / parity / race / lint / ci 等 ~50 个目标
     ├── cmd/hive/              # CLI 入口（`hive` 根命令与子命令）
-    ├── internal/              # 全部实现包
-    └── parity/fixtures/       # 预留的跨语言固定装置
+    ├── cmd/hive-cred/         # 独立凭据入口
+    ├── cmd/hive-browser/      # 浏览器命令行入口
+    ├── cmd/hive-longmemeval/  # LongMemEval 评测入口
+    ├── internal/              # 全部实现包（60+ 个）
+    ├── hive/                  # 公开 SDK 外观（语义化版本承诺）
+    ├── frontend/              # React + Vite dashboard（构建产物嵌入或从磁盘提供）
+    └── e2e/                   # 端到端测试（`-tags e2e`）
 ```
 
 `01`–`10` 号文档及两个 HTML 是对 **Python 上游**的分析，保留作移植参考，不代表 Go 实现进度。
@@ -103,12 +109,15 @@ CGO_ENABLED=0 GOPROXY=off GOSUMDB=off GOFLAGS=-mod=mod go test ./...
 | `make test-v` | 同上，`-v` 输出 |
 | `make vet` | `go vet ./...` |
 | `make fmt-check` | `gofmt -l .`，有输出即失败 |
-| `make build` | `go build ./...`；有 main 包时产出 `dist/hive` |
+| `make build` | `go build ./...`，并产出 `dist/hive` |
 | `make embed-ui` | 构建前端并嵌入单二进制（`-tags embed_ui`，产出 `dist/hive-embed`） |
-| `make cross` | 六平台交叉编译（无 main 包时只验证可编译） |
+| `make cross` | 六平台交叉编译（darwin / linux / windows × amd64 / arm64） |
 | `make race` | `go test -race ./...`（较慢，未纳入 CI 必须项） |
 | `make parity` | 调用 `scripts/check_parity.sh` |
-| `make ci` | 依次执行 fmt-check、vet、test、cross、parity |
+| `make lint` | fmt-check、gofumpt-check、vet、staticcheck-check、deadcode-check、gosec-check、deps-check |
+| `make ci` | 17 道门禁：fmt-check、gofumpt-check、vet、staticcheck-check、deadcode-check、gosec-check、deps-check、test、cross、parity、parity-targets、wiring-check、compat-check、consistency-matrix-check、coverage-registry-check、consistency-evidence-test、arch-check |
+
+其余目标（`make help` 查看全部）：`embed-ui`、`deps-check`/`deps-update`、`compat-check`、`arch-check`、`vulncheck`、`install-verify`、`refactor-freeze`、`tool-contract-check`、`cli-surface-check` 等。
 
 `make embed-ui` 走 `scripts/embed_ui.sh`：`go:embed` 不能引用包目录之外的
 `core/frontend/dist`，脚本先把它复制到 `internal/server/uiembed/dist`，再以
@@ -117,9 +126,9 @@ CGO_ENABLED=0 GOPROXY=off GOSUMDB=off GOFLAGS=-mod=mod go test ./...
 产物、`SKIP_FRONTEND_BUILD=1` 禁止 npm。不带 tag 的 `make build` 行为不变，
 仍只从磁盘发现 dashboard；带 tag 的二进制在没有磁盘 dist 时使用内嵌副本。
 
-### P0 可运行范围（2026-11-18）
+### 可运行范围（核心会话路径）
 
-P0 是**可运行切片**，不是 Python 全量对等。以下能力已在当前代码中接通（生产路径为 `defaultServe` → `internal/cli/loader.go` 的 `createChatSession`；末行 E2E 为验证入口）：
+以下是最小可运行路径（生产路径为 `defaultServe` → `internal/cli/loader.go` 的 `createChatSession`；末行 E2E 为验证入口）。完整路由面见 `contracts/openapi.json`：
 
 | 能力 | 现状 |
 | --- | --- |
@@ -143,13 +152,13 @@ P0 是**可运行切片**，不是 Python 全量对等。以下能力已在当�
 
 缺 key 时 `POST /api/sessions` 仍返回可列出的会话，但 `POST /api/sessions/{id}/chat` 返回 `503 {"error":"No LLM configured for this session"}`，不伪造投递成功。
 
-**明确延期（P0 不含）**：216 条 Python 路由的完整对等、集成工具（`tools/src/aden_tools` 104 模块 / 324 文件 / 865 action，本期只做优先子集，见 `INTEGRATION_BACKLOG.md`）、Sentinel、browser 工具、React dashboard（只有存在 `frontend/dist` 时才提供静态资源，仓库未附带该构建产物）、queen/colony 多 worker 编排闭环。
+**已补齐（原 P0 延期项）**：全部路由表（27 个 `Register*Routes` 已在 `app.go` 装配，见 `INTEGRATION_MAP.md`）、集成工具（103/104 个上游模块，仅 `file_system_toolkits` 非工具模块不计，见 `REMAINING_MODULES.md`）、Sentinel（`internal/sentinel`）、browser 工具（`internal/tools/integrations/browser_tools.go` + `cmd/hive-browser` + `browserbridge`）、React dashboard（`frontend/`，`make embed-ui` 可嵌入二进制）、queen/colony 多 worker 编排闭环（`internal/colony`：spawn → 并发 worker → `report_to_parent` → 汇总 → 终态）。
 
-**门禁状态（1.0.26-go.1 实测，PASS）**：七道门禁 `fmt-check`、`vet`、`test`、`cross`、`parity`、`parity-targets`、`wiring-check` 全部退出码 0；测试 **4,566**、parity **4566/4566**、引用 **4,843**（3,773 test + 1,070 prod）0 missing；e2e `ok`、smoke **13/13**、QC **8/8**。发布包解压后 `hive --version` = `hive 1.0.26-go.1`；归档含 `hive`/`hive-cred`/`hive-browser`/`browserbridge` 四个二进制，解压后 `hive serve` 会在同目录自动拉起 `browserbridge`（14830 `/health` 200，SIGTERM 一并回收）。六平台归档 + `SHA256SUMS` 全部校验通过。完整证据见 `docs/support-matrix.md`。
+**规模（2026-12-18 工作区实测）**：Go 源码 2,220 个文件 / 约 61.5 万行（`internal/` 占 56.9 万行）；`func Test*` **7,204** 个；`// Parity:` **7,807** 条、`// Parity-exempt:` **2,462** 条。发布包含 `hive`/`hive-cred`/`hive-browser`/`browserbridge` 四个二进制，解压后 `hive serve` 会在同目录自动拉起 `browserbridge`（14830 `/health` 200，SIGTERM 一并回收）。平台矩阵见 `docs/support-matrix.md`。
 
 ## 5. 当前实现状态
 
-以本工作区实际代码为准（2026-11-18 19:14）：
+以本工作区实际代码为准（2026-12-18）：
 
 | 包 | 状态 | 说明 |
 | --- | --- | --- |
@@ -161,26 +170,29 @@ P0 是**可运行切片**，不是 Python 全量对等。以下能力已在当�
 | `internal/skills` | 已完成 | 发现、解析、信任、覆写、热重载、写盘、catalog、registry |
 | `internal/memory` | 已完成 | 扫描、召回、反思、时间线 |
 | `internal/tracker` | 已完成 | SQLite v3、SQL 门禁、绑定、四个工具 |
-| `internal/llm` | 已完成 | 能力目录、端点、密钥池、流事件、provider 纯逻辑层与请求塑形；P0 新增真实 HTTP 传输 `transport.go`（OpenAI-compatible / Anthropic Messages + `AComplete`） |
+| `internal/llm` | 已完成 | 能力目录、端点、密钥池、流事件、provider 纯逻辑层与请求塑形；真实 HTTP 传输 `transport.go`（OpenAI-compatible / Anthropic Messages，`AComplete` / `ACompleteStream`，`kimi/`·`hive/` 代理模型改写） |
 | `internal/version` | 已完成 | 版本常量 |
 | `internal/agentloop` | 已完成 | 核心循环、压缩、停顿/恢复、提醒 hub、运行预算与超时 |
 | `internal/agents` | 已完成 | colony 发现分组、元数据与软删除、会话/运行计数、`last_active`、Python `str.title()`/`pathlib` suffix 语义、允许根路径校验 |
-| `internal/colony` | 进行中 | 运行时组件已落地，编排未闭环 |
+| `internal/colony` | 已完成 | `ColonyRuntime`：spawn / `SpawnBatch` / 并发准入 / 自适应预算 / `WaitForWorkerReports` / overseer / playbook 控制 / 触发器管线 / 停止与恢复 |
 | `internal/playbook` | 已完成 | 行提取 |
 | `internal/ratelimit`、`internal/triggers`、`internal/eventbus` | 已完成 | SQLite 限流、触发器、事件总线 |
 | `internal/tasks`、`internal/mcpregistry` | 已完成 | 任务/提醒、MCP 安装/解析/健康检查 |
-| `internal/tools` | 进行中 | 注册表/执行器/MCP 客户端与连接池；`internal/tools/builtin` 提供 P0 的 `read_file`/`write_file`/`terminal_exec`；集成工具（104 模块 / 865 action）本期交付框架与优先子集，其余登记缺口 |
+| `internal/tools` | 已完成 | 注册表/执行器/MCP 客户端与连接池；`internal/tools/builtin` 内置工具（文件、终端、HTTP、AST、LSP 等）；`internal/tools/integrations` 集成工具 103/104 模块（见 `REMAINING_MODULES.md`） |
 | `internal/maintenance` | 已完成 | 三档 janitor + `hive janitor run/status` CLI 入口 |
 | `internal/sessionreport` | 已完成 | 凭据脱敏 tar.gz、`user_report.json` 标记、SHA-256 与 manifest |
-| `internal/server` | 进行中 | P0 会话切片：`POST /api/sessions/{id}/chat`、`GET /api/sessions/{id}/events`（会话事件 SSE）、`ChatRuntime`（agent loop + 持久化 transcript）；另有 `GET /api/discover`、`DELETE /api/agents`、`PATCH /api/agents/metadata`、`POST /api/credentials/check-agent`、`POST /api/sessions`（普通 + fork-into-new-colony）、`GET /api/sessions/{id}/live_tools`、历史 worker、配置/LLM/元信息路由、`GET /api/sessions` 实时会话列表、`GET/DELETE /api/sessions/{id}`（live/loading/cold/404 四分支 + `entry_points`）、`GET /api/sessions/{id}/stats`、`GET /api/sessions/{id}/triggers`、`GET /api/sessions/{id}/events/history` 游标分页、`POST /api/sessions/{id}/report-bundle`（凭据脱敏诊断包） |
-| `internal/queen`、`internal/sentinel` | 进行中 | 13 个默认 queen 档案 + catalog/列表辅助 + 10 条对等测试；sentinel 待开始 |
+| `internal/server` | 已完成 | HTTP 服务层：48 个 `routes_*.go` + 14 个路由子包，27 个 `Register*Routes` 在 `app.go` 装配（229 处 `mux.Handle*`）；SSE 事件流、`SessionManager`、`ChatRuntime`（Queen 会话运行时）、queen 生命周期工具、触发器运行时、sentinel 运行时、配置/LLM/凭据/记忆/技能/colony/MCP 全部路由 |
+| `internal/queen` | 已完成 | 13 个默认 queen 档案（`go:embed`）、catalog 读写、角色默认工具/技能、静态提示词与分段；14 条对等测试 |
+| `internal/sentinel` | 已完成 | `Manager`（监听器启停 / 刷新）、分类器、通知器、渠道监听、sentinel 工具；13 个源文件 |
 | `internal/platform` | 已完成 | `OpenPath` 外部打开（darwin `open` / windows `explorer` / 其他 `xdg-open`）；`term` 目录预留 |
-| `cmd/hive`、`internal/cli`、`internal/llmjudge` | 已完成 | 根入口 + 12 个 `skill` 子命令 + `debugger` + `mcp` 14 个子命令 + `janitor` 2 个子命令 + LLMJudge；`serve`/`chat` 已接到真实 provider、内建工具与持久化 transcript |
+| `cmd/hive`、`internal/cli`、`internal/llmjudge` | 已完成 | 根入口 + `skill`/`debugger`/`mcp`/`janitor`/`globaldb`/`queen-mail-mcp`/`test-approval` 子命令组 + LLMJudge；`serve` 负责全部运行时装配（会话、colony、sentinel、channels、queen mail、MCP、browser bridge），`chat` 接到真实 provider 与持久化 transcript |
 | `cmd/hive-cred` | 已完成 | 独立凭据入口 `token`/`browse`/`inspect`，OAuth 先刷新再打印 |
+| `cmd/hive-browser` | 已完成 | 浏览器命令行入口（与 `internal/cli/browsercli` 的退出码分类对齐） |
+| `cmd/hive-longmemeval` | 已完成 | LongMemEval 评测入口（`internal/longmemeval`） |
 
-P0 集成后（2026-11-18）整树 `make ci` 实测退出码 0：`fmt-check`、`vet`、`test`、六平台 `cross`、`parity` 与 `parity-targets` 全部通过；**2,238/2,238** 已注解、**2,045** 条引用、55 条 shorthand/prose、0 missing（P0 集成前为 2,215/2,035）。新增 `internal/llm/transport.go`、`internal/tools/builtin`、`internal/server/chat_*`、`e2e/p0_chat_test.go` 与 `internal/cli` 装配均包含在本次门禁内；E2E 以 `-tags e2e` 与 `-race` 复跑均通过。
+2026-12-18 工作区复核：`CGO_ENABLED=0 go build ./...` 与 `go vet ./...` 通过；核心包（`agentloop`/`colony`/`eventbus`/`llm`/`tracker`/`storage`/`session`）测试全部 `ok`。`scripts/check_parity.sh` 对已提交代码为 0 missing；工作区若有未提交的新测试文件，需在提交前补齐 `// Parity:` 或 `// Parity-exempt:` 注解。
 
-缺口与优先级见 [14-quality-assurance.md](14-quality-assurance.md) 与 [15-test-parity-matrix.md](15-test-parity-matrix.md)。
+缺口与优先级见 [REMAINING_MODULES.md](REMAINING_MODULES.md) 与 [DELIVERY.md](DELIVERY.md)；[14-quality-assurance.md](14-quality-assurance.md) 与 [15-test-parity-matrix.md](15-test-parity-matrix.md) 是对 Python 上游的质量/测试分析，保留作移植参考。
 
 ## 6. 文档索引
 

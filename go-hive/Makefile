@@ -19,13 +19,18 @@
 #   make cross      CGO_ENABLED=0 交叉编译 6 个平台到 dist/
 #   make parity          每个 Test 必须带 // Parity: 或 // Parity-exempt:
 #   make parity-targets  // Parity: 引用的 Python 测试必须真实存在
-#   make ci              依次执行 fmt-check gofumpt-check vet staticcheck-check
-#                        deadcode-check gosec-check deps-check test cross parity
-#                        parity-targets wiring-check compat-check arch-check
+#   make ci              完整 monorepo 门禁（需要同级 Python 参考树 core/ 与
+#                        ../scripts/ 的 compat/consistency 脚本）：
+#                        fmt-check gofumpt-check vet staticcheck-check deadcode-check
+#                        gosec-check deps-check test cross parity parity-targets
+#                        wiring-check compat-check consistency-matrix-check
+#                        coverage-registry-check consistency-evidence-test arch-check
+#   make ci-mirror       纯 Go mirror 门禁（本仓库不含 Python 参考树时的 CI 入口）：
+#                        ci 去掉 compat-check / consistency-* / coverage-registry-check
 #
-# 入口约定：./cmd/... 是 CLI 入口目录。当前该目录尚未落地 main 包，
-# 因此 build/cross 只做编译验证，不会产出二进制；等 cmd/hive 落地后
-# 同一个目标会自动开始产出 dist/hive-<os>-<arch>[.exe]。
+# 入口约定：./cmd/{hive,hive-cred,hive-browser,hive-longmemeval} 是四个 CLI 入口；
+# build 产出 dist/hive，cross 产出六平台归档 dist/hive-<os>-<arch>[.exe]。
+# 没有 cmd 源码的裁剪副本仍可只用 build/cross 做编译验证。
 
 GO        ?= go
 GOFMT     ?= gofmt
@@ -55,7 +60,7 @@ PLATFORMS  = darwin/amd64 darwin/arm64 linux/amd64 linux/arm64 windows/amd64 win
 # test 门禁必须每次真跑。
 TEST_FLAGS ?= -count=1
 
-.PHONY: all test test-v vet fmt-check gofumpt-check staticcheck-check staticcheck-update tools deadcode-check deadcode-update gosec-check gosec-update gosec-report deps-check deps-update lint build embed-ui cross parity parity-targets consistency-matrix consistency-matrix-check coverage-registry-check consistency-evidence-selftest consistency-evidence-test specs-check tool-contract-check tool-contract-report tool-surface-check browser-tool-check tool-output-check cli-surface-check compat-check compat-cli-selftest module-inventory-check module-inventory-selftest upgrade-compat-check vulncheck install-verify arch-check refactor-freeze storage-sweep ci clean help
+.PHONY: all test test-v vet fmt-check gofumpt-check staticcheck-check staticcheck-update tools deadcode-check deadcode-update gosec-check gosec-update gosec-report deps-check deps-update lint build embed-ui cross race parity parity-targets consistency-matrix consistency-matrix-check coverage-registry-check consistency-evidence-selftest consistency-evidence-test specs-check tool-contract-check tool-contract-report tool-surface-check browser-tool-check tool-output-check cli-surface-check compat-check compat-cli-selftest module-inventory-check module-inventory-selftest upgrade-compat-check vulncheck install-verify arch-check refactor-freeze storage-sweep comment-ratchet comment-baseline ci ci-mirror wiring-check clean help
 
 all: ci
 
@@ -93,15 +98,19 @@ help:
 	@echo "  make cli-surface-check    CLI 对外面契约重采 + 对拍（递归 --help + 退出码探针）"
 	@echo "  make compat-check         冻结契约自洽门禁（env/config/storage/DB schema/API 路由/工具面/CLI 外观）"
 	@echo "  make compat-cli-selftest  C11 自检：合成漂移（删 flag / 改 usage 行）必须判定 FAIL"
-	@echo "  make module-inventory-check     模块清单门禁（C12）：core/framework 未登记 .py 即失败"
-	@echo "  make module-inventory-selftest  模块清单自检：注入未登记文件/删登记项/孤岛冒充 ported 必须判定 FAIL"
+	@echo "  make module-inventory-check     模块清单门禁（C12）：core/framework 未登记 .py 即失败（需 monorepo 布局的 ../../scripts/check_module_inventory.py）"
+	@echo "  make module-inventory-selftest  模块清单自检：注入未登记文件/删登记项/孤岛冒充 ported 必须判定 FAIL（同上，需 monorepo 布局）"
 	@echo "  make upgrade-compat-check 升级兼容门禁（PREV_SLOT=<上一交付二进制目录> [NEW_SLOT=...]）"
 	@echo "  make storage-sweep    存储契约可选 sweep（STORAGE_SUITE=compat|sc04-06|all；夹具+期望树+权限+sidecar 循环；不进 ci）"
 	@echo "  make vulncheck          依赖漏洞门禁（govulncheck；离线降级明确 UNVERIFIED，退出码 3）"
 	@echo "  make install-verify     安装/升级端到端复验（SLOT_DIR=<slot 目录> [OLD_DIR=...]）"
 	@echo "  make refactor-freeze  结构重构的行为冻结验收（compare wave15-base；不进 ci）"
-	@echo "  make ci          fmt-check + vet + staticcheck-check + test + cross + parity + parity-targets + wiring + compat-check + consistency-matrix-check + coverage-registry-check + consistency-evidence-test + arch-check"
-	@echo "  make ci-mirror   go_hive mirror CI: same Go gates without Python-reference compat/consistency"
+	@echo "  make ci          完整 monorepo 门禁（17 道，见文件头；需要 Python 参考树）"
+	@echo "  make ci-mirror   纯 Go mirror 门禁（本仓库 CI 入口）：ci 去掉 compat-check / consistency-* / coverage-registry-check"
+	@echo "  make race        go test -race ./...（较慢，不进 ci）"
+	@echo "  make wiring-check 概念接线门禁（ci 的前置）"
+	@echo "  make comment-ratchet  注释棘轮：任何文件的注释行/组不得高于 internal/quality/comment_baseline.json"
+	@echo "  make comment-baseline 重算注释基线（只允许降低；拒绝写回变大的计数）"
 
 test:
 	$(OFFLINE) $(GO) test $(TEST_FLAGS) ./...
@@ -364,7 +373,9 @@ compat-cli-selftest:
 # 模块清单门禁（C12，已并入 compat-check）：core/framework 下每个 .py 必须在
 # contracts/module-inventory.json 有登记；ported 声明会在每次检查时复验
 # 「Go 包从 main 可达 + 符号被其它非测试 Go 文件引用」，同名死函数不算移植。
-# 清单由 ../gen_module_inventory.py 重建，人工边界写在 CURATED 表里。
+# 清单由 ../../scripts/gen_module_inventory.py 重建，人工边界写在 CURATED 表里。
+# 注意：这两个脚本只存在于完整 monorepo（go_hive/scripts/）中；纯 Go mirror
+# 布局下本目标与 C12 不可运行，mirror 请用 ci-mirror。
 module-inventory-check:
 	@python3 ../../scripts/check_module_inventory.py --check
 
@@ -432,12 +443,22 @@ arch-check:
 refactor-freeze:
 	@bash ../scripts/refactor_freeze.sh compare wave15-base
 
+# 注释棘轮：注释只减不增。基线按文件记录注释行/组数，任何文件超出即失败。
+# 功能性注释（//go:build、//go:embed、//nolint、// Parity:、包文档）不能任意删除：
+# 它们分别被编译器、scripts/check_parity.sh 与 internal/quality/package_doc_test.go 依赖。
+comment-ratchet:
+	$(OFFLINE) $(GO) test ./internal/quality -run TestCommentRatchet -count=1
+
+# 重算基线。只允许降低：任何文件计数变大都会被测试拒绝写回。
+comment-baseline:
+	UPDATE_COMMENT_BASELINE=1 $(OFFLINE) $(GO) test ./internal/quality -run TestCommentRatchet -count=1 -v
+
 ci: fmt-check gofumpt-check vet staticcheck-check deadcode-check gosec-check deps-check test cross parity parity-targets wiring-check compat-check consistency-matrix-check coverage-registry-check consistency-evidence-test arch-check
 
 # ci-mirror is for the public go_hive mirror, which intentionally has no Python
 # core/ reference tree. It runs every gate that is meaningful for the Go port
 # without claiming Python cross-compatibility evidence that cannot exist there.
-ci-mirror: fmt-check gofumpt-check vet staticcheck-check deadcode-check gosec-check deps-check test cross parity parity-targets wiring-check arch-check
+ci-mirror: fmt-check gofumpt-check vet staticcheck-check deadcode-check gosec-check deps-check test cross parity parity-targets wiring-check comment-ratchet arch-check
 
 clean:
 	rm -rf $(DIST) internal/server/uiembed/dist

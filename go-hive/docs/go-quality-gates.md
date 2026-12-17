@@ -15,8 +15,11 @@
 | `make gosec-check` | `gosec` | `internal/quality/gosec_baseline.json` | 新增安全问题；基线过期 |
 | `make deps-check` | `dep_inventory.py` | — | 依赖清单/许可证台账与模块图不一致 |
 
-`make lint` 依次运行上述检查；`make ci` 还会跑测试、六平台交叉编译、
-parity、wiring、compat 与 arch。
+`make lint` 依次运行上述检查；`make ci` 还会跑 test、cross、parity、parity-targets、
+wiring-check、compat-check、consistency-matrix-check、coverage-registry-check、
+consistency-evidence-test 与 arch-check（17 道，需要同级 Python 参考树）。
+不含 Python 参考树的 mirror 布局用 `make ci-mirror`：同上但去掉 compat-check /
+consistency-* / coverage-registry-check（它们要读 `core/` 与 `../scripts/`）。
 
 ## 2. 棘轮规则
 

@@ -293,7 +293,7 @@ func browserBridgeBaseURL() string {
 }
 
 // browserBridgeCommandRequest is the POST /command envelope (the same one
-// internal/cli/browser_cli_client.go sends).
+// internal/cli/browsercli/browser_cli_client.go sends).
 type browserBridgeCommandRequest struct {
 	Profile string         `json:"profile,omitempty"`
 	Type    string         `json:"type"`

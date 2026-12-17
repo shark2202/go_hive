@@ -32,7 +32,7 @@
 source /Users/mac/.hermes/profiles/omh-tui/cache/scratch/goenv.sh
 cd go_hive/go-hive-cloud
 CGO_ENABLED=0 go build -trimpath -o /tmp/hive-cloud ./cmd/hive-cloud
-/tmp/hive-cloud version        # hive-cloud 0.1.0-m3
+/tmp/hive-cloud version        # hive-cloud 0.1.0-m5
 ```
 
 数据目录布局（`HIVE_CLOUD_DATA_DIR`）：

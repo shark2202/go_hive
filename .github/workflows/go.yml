@@ -5,10 +5,11 @@
 # 父仓库 aden-hive/hive 的 .github/workflows/ci.yml 不读取本文件。
 #
 # 设计要点：
-# 1. quality job 先在线 go mod download 预热缓存，再执行 make ci。
-# 2. make ci 覆盖 fmt/vet/staticcheck/deadcode/gosec/deps/test/cross/parity/
-#    consistency/arch 等门禁；parity-targets 在没有 core/ 参考树的 mirror 中
-#    自动跳过，不伪造 Python 参考证据。
+# 1. quality job 先在线 go mod download 预热缓存，再执行 make ci-mirror。
+# 2. make ci-mirror 覆盖 fmt/gofumpt/vet/staticcheck/deadcode/gosec/deps/test/cross/
+#    parity/parity-targets/wiring/arch 门禁；mirror 没有 Python 参考树，因此
+#    compat-check / consistency-* / coverage-registry-check（make ci 独有）不在此运行，
+#    parity-targets 在没有 core/ 时自动跳过，不伪造 Python 参考证据。
 # 3. cross job 用矩阵验证 darwin/linux/windows × amd64/arm64，全程 CGO_ENABLED=0。
 # 4. race 只在 nightly 和手动触发运行，避免把慢速 CGO 竞态检测塞进每次 push。
 
@@ -44,7 +45,9 @@ jobs:
     name: quality (CGO_ENABLED=0)
     # Build/test on macOS: the suite contains macOS-native golden captures
     # (ls diagnostics, HFS timestamp precision) and a Darwin-keyed gosec
-    # baseline. Linux cross-compilation is covered by the cross job.
+    # baseline, so gosec runs natively here (scripts/gosec_darwin.sh is a
+    # GOOS=darwin wrapper that is a no-op on this runner). Linux
+    # cross-compilation is covered by the cross job.
     # macos-15-intel is the supported x64 runner; macos-13 is retired.
     runs-on: macos-15-intel
     timeout-minutes: 45

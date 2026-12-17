@@ -1,5 +1,8 @@
 # QC 结果检验
 
+> 本文件由 `scripts/qc_check.py --full` 生成；下表为最近一次运行的输出，不要手改数字。
+> 若要刷新，重新运行该脚本（需要先 `make build`/`make cross` 产出制品）。
+
 | 检验 | 结果 | 证据 |
 | --- | --- | --- |
 | C2 parity 引用 | PASS | annotation_exit=0；6511 个测试；refs 7373/0 missing |
@@ -13,4 +16,3 @@
 | C9 证据审计锚点 | PASS | integrations-evidence-anchors: 8/8 anchors PASS (5 sites) |
 
 **9/9 PASS**
-

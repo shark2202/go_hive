@@ -6,7 +6,7 @@ import (
 )
 
 // Slack's Web API is uniformly POST <base>/<method> with a JSON body; a
-// handful of actions compose multiple calls and live in slack_local.go.
+// handful of actions compose multiple calls and live in local_composite.go.
 type slackRoute struct {
 	action     string
 	method     string

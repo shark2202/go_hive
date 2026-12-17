@@ -72,7 +72,7 @@
 go_hive/go-hive-cloud/
   README.md                     # 本文件
   go.mod                        # module github.com/shark2202/go_hive/go-hive-cloud（go 1.26.11，无 cgo）
-  cmd/hive-cloud/main.go        # serve / token 子命令
+  cmd/hive-cloud/main.go        # serve / token / version / help 子命令
   internal/auth/                # HS256 JWT + streamToken（stdlib）
   internal/config/              # 配置与密钥文件（0600）
   internal/store/               # 每 team SQLite、语句门禁、方言翻译、变更/审计、收件箱表

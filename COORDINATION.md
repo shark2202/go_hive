@@ -1,5 +1,11 @@
 # 蜂群协作章程（RASCI + SOP + PDCA）
 
+> **历史说明（2026-12-18 追加）**
+>
+> 本章程描述 wave 1 的分工与交付目标（集成工具 ≥20 模块、Sentinel 新包、141 条路由等），
+> 这些目标此后已全部达成（见 `REMAINING_MODULES.md` 与 `INTEGRATION_MAP.md`）。
+> 文中的数字是当时的计划口径，保留作协作流程参考。
+
 > 维护者：协调者（Coordinator）。lane 只读本章程，不得改写。
 > 基线提交：`8a1d2646`。所有 lane worktree 由该提交派生。
 

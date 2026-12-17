@@ -1,6 +1,6 @@
 # 12 · 设计
 
-> 本文描述 Go 移植的模块边界与关键决策。已实现的包以当前代码为准；尚未实现的运行时（AgentLoop 与 Colony 的编排闭环、服务端）标注为「目标设计」，用于对齐接口，不代表已经落地。
+> 本文描述 Go 移植的模块边界与关键决策。全部运行时（AgentLoop、Colony 编排闭环、服务端、Sentinel）均已落地；本文以当前代码为准，§4 起为实现说明。
 
 ## 1. 设计原则
 
@@ -18,7 +18,7 @@
         ┌─────────────────────┼─────────────────────┐
         │                     │                     │
    internal/server      internal/colony      internal/agentloop
-   （HTTP 配置路由已接线）  （Playbook，待实现）  （唯一执行原语，已实现）
+   （全部路由已装配）    （含 Playbook，已实现）（唯一执行原语，已实现）
         │                     │                     │
         └──────────┬──────────┴──────────┬──────────┘
                    │                     │
@@ -51,14 +51,14 @@
 | `internal/skills` | 发现、解析、信任、覆写、热重载、写盘、catalog | 技能的实际执行 |
 | `internal/memory` | 记忆文件扫描、召回选择、反思、时间线抽取 | 何时触发反思（属于 AgentLoop/Queen） |
 | `internal/tracker` | SQLite schema、SQL 门禁、绑定解析、四个工具 | Worker 调度 |
-| `internal/llm` | 补全类型（`Completer`）、模型目录/端点/密钥池、流事件，LiteLLM 的可离线纯逻辑层（模型规整、缓存断点、重试退避、成本核算、JSON 修复、工具格式转换），请求塑形（`parallel_tool_calls` 锁存、OpenRouter tool-compat 消息、`ExtraLLMKWargs`），非流式完成路径（`complete` 的请求组装、429/空响应重试、响应归一化），以及 `AnthropicProvider` 向后兼容包装（密钥解析、委托、类型桥接） | 真实 HTTP/SSE 传输（待开始） |
+| `internal/llm` | 补全类型（`Completer`）、模型目录/端点/密钥池、流事件，LiteLLM 的可离线纯逻辑层（模型规整、缓存断点、重试退避、成本核算、JSON 修复、工具格式转换），请求塑形（`parallel_tool_calls` 锁存、OpenRouter tool-compat 消息、`ExtraLLMKWargs`），非流式完成路径（`complete` 的请求组装、429/空响应重试、响应归一化），`AnthropicProvider` 向后兼容包装（密钥解析、委托、类型桥接），以及真实 HTTP 传输（`transport.go`：OpenAI-compatible / Anthropic Messages、`AComplete` / `ACompleteStream`、`kimi/`·`hive/` 代理模型改写） | 业务级的重试编排（属于 AgentLoop） |
 | `internal/mcpregistry` | MCP 服务器安装、配置解析、健康检查、`mcp2cli` 桥 | MCP 传输协议（属于 `internal/tools`） |
-| `internal/cli` | 根入口命令树（`serve`/`open`/`queen`/`colony`/`session`/`chat`）、12 个 `skill` 子命令，以及以 `Passthrough` 模式整段透传的 `mcp`（14 个子命令由 `internal/mcpregistry` 自行解析，避免通用解析器吞掉 `--json`、`--args/--env`、`add local -- <cmd>` 尾部）；argparse 兼容的 `parsedArgs`、表格/JSON 输出、前端构建、Windows `npm.cmd` 分支 | 各子系统的业务逻辑（委托给 `skills`/`mcpregistry`/`server`）；凭据与 maintenance 根子命令尚未注册 |
-| `internal/queen` | 默认 queen 身份档案（`go:embed` 13 个 YAML）、`catalog.json` 读写、标题继承与移除标记、目录列表辅助、角色默认工具/技能查询（`DefaultToolsFor` / `DefaultSkillsFor`）；`profiles_test.go` 10 条对等测试 | queen 会话运行时（待开始）与 sentinel |
+| `internal/cli` | 根入口命令树（`serve`/`open`/`queen`/`colony`/`session`/`chat`）、`skill`/`debugger`/`mcp`/`janitor`/`globaldb`/`queen-mail-mcp`/`test-approval` 子命令组，以及以 `Passthrough` 模式整段透传的 `mcp`（14 个子命令由 `internal/mcpregistry` 自行解析，避免通用解析器吞掉 `--json`、`--args/--env`、`add local -- <cmd>` 尾部）；argparse 兼容的 `parsedArgs`、表格/JSON 输出、前端构建、Windows `npm.cmd` 分支；`serve` 的全部运行时装配（`loader*.go`） | 各子系统的业务逻辑（委托给 `skills`/`mcpregistry`/`server`/`colony`）；凭据与 longmemeval 是独立二进制（`cmd/hive-cred`、`cmd/hive-longmemeval`）而非 `hive` 子命令 |
+| `internal/queen` | 默认 queen 身份档案（`go:embed` 13 个 YAML）、`catalog.json` 读写、标题继承与移除标记、目录列表辅助、角色默认工具/技能查询（`DefaultToolsFor` / `DefaultSkillsFor`）、静态提示词与分段；`profiles_test.go` 14 条对等测试 | queen 会话运行时（属于 `internal/server` 的 `queen_lifecycle_*` / `routesqueens`）与 sentinel（独立包 `internal/sentinel`） |
 | `internal/llmjudge` | LLM Judge 评估：`Provider` 注入、响应 JSON 解析（裸 JSON / Markdown 围栏）、惰性 Anthropic 客户端、OpenAI 回退 | provider 的传输实现（属于 `internal/llm`） |
 | `internal/ratelimit` | 社交平台限流：SQLite `actions` 计数、env/配置/默认三层限额解析、最短间隔与日/周窗判定、停用建议 | 决定重试或停止（属于调用方/调度器） |
-| `internal/tools` | 工具注册表、执行器、参数转换、MCP 客户端（stdio/http/unix/SSE 传输、重试、内容转换）、进程级 MCP 连接池（按服务器名复用、refcount、并发 latch、健康检查、重连、清理） | 具体集成工具实现（104 个，待开始） |
-| `internal/server` | 服务端辅助设施：fork-compaction 状态标记（`compaction_status.json`）、worker 事件过滤/升级/读端点、global-db 数据路由决策（lead_id 派生 / insert 计划 / changes 游标 / 错误信封）、会话目录解析（DM 优先惰性遍历 / colony 归属 / resume 绑定）、配置类 HTTP 路由全量（`RegisterConfigRoutes`：models / sentinel / features / llm-sections / llm / provider-library / rate-limits / profile+avatar / external-skills，共 10 组 20 条，严格 JSON 解析与配置读改写串行化） | 其余 HTTP 路由（26 个路由模块）、SSE、SessionManager、服务装配（待开始） |
+| `internal/tools` | 工具注册表、执行器、参数转换、MCP 客户端（stdio/http/unix/SSE 传输、重试、内容转换）、进程级 MCP 连接池（按服务器名复用、refcount、并发 latch、健康检查、重连、清理）；内置工具（`tools/builtin`）与集成工具（`tools/integrations`，103/104 个上游模块已移植，见 `REMAINING_MODULES.md`） | 工具的业务编排（属于 AgentLoop / Colony） |
+| `internal/server` | HTTP 服务层：全部路由表（48 个 `routes_*.go` + 14 个路由子包，27 个 `Register*Routes` 在 `app.go` 装配）、SSE 事件流、`SessionManager`、`ChatRuntime`（Queen 会话运行时）、queen 生命周期工具、触发器运行时、fork-compaction 状态标记（`compaction_status.json`）、global-db 数据路由决策、会话目录解析（DM 优先惰性遍历 / colony 归属 / resume 绑定） | Agent 执行（属于 `agentloop`）、Worker 编排（属于 `colony`）、进程级装配（属于 `internal/cli`） |
 
 ## 4. 关键 Go 化决策
 
@@ -197,7 +197,7 @@ Parity: `framework/agent_loop/internals/types.py`（`tool_call_timeout_seconds` 
 - **类别表**：`ToolCategories` 把类别名映射到具体工具名或 `@server:NAME` 简写；Go map 不保序，另用 `categoryOrder` 保留声明顺序，`ListCategoryNames` 返回副本。`ResolveCategoryTools` 展开简写（catalog 为 nil 时静默丢弃，与上游一致）、按首次出现去重。
 - **两个 keep-set**：`AlwaysEnabledCategories`（queen 的全局 eager 层：`file_ops` / `terminal_basic` / `context_awareness` / `browser_core`）与 `WorkerAlwaysEnabledCategories`（worker：`browser_core` / `terminal_core` / `files_core` / `context_core` / `web_core`）。展开后分别是 13 与 9 个具体工具名。
 - **结构不变量**（`tier_invariants_test.go`，逐条对应 `tests/test_toolset_tier_invariants.py`）：browser 的 core/extended 只在共享锚点 `browser_setup` 上重叠，terminal 的 core/extended 不相交，两者并集分别等于 legacy 类别；keep-set 引用的类别必须存在；11 个 `MEASURED_COLD` 工具（browser 冷尾、`search_messages`、`terminal_rg`/`glob`、`pdf_read`）不得回到 eager 层；worker keep-set 不超过 24 个名字且保留实测热核。测试侧常量与上游同样定义在测试文件内，类别表本身只由生产代码维护。
-- **尚未移植**：上游 `configured_always_enabled_categories()` / `configured_worker_always_enabled_categories()` 会读取 `configuration.json` 的 `queen_tools` / `worker_tools` 覆盖硬编码 keep-set；Go 侧目前只实现硬编码默认，配置覆盖留给 queen 配置 lane。角色默认类别（`QUEEN_DEFAULT_CATEGORIES`）同理依赖 queen profiles，尚未落地。
+- **配置覆盖**：上游 `configured_always_enabled_categories()` / `configured_worker_always_enabled_categories()` 读取 `configuration.json` 的 `queen_tools` / `worker_tools` 覆盖硬编码 keep-set；Go 侧由 `internal/server/routes_queens_tools.go` 实现（queen 会话范围），`QUEEN_DEFAULT_CATEGORIES` 的角色默认类别由 `internal/tools/category_additions.go` 提升到调用方解析。
 
 Parity: `framework/agents/queen/queen_tools_defaults.py`、`tests/test_toolset_tier_invariants.py`。
 
@@ -230,7 +230,7 @@ Parity: `framework/agents/queen/queen_tools_defaults.py`、`tests/test_toolset_t
 - **OpenRouter tool-compat 消息**：`BuildOpenRouterToolCompatMessages` 产出 "persona + 空行 + 兼容指令 + 工具表" 的 system 消息。工具表用 `marshalToolSpecs` 手工拼成 Python `json.dumps` 的形状（`"name"`, `"description"`, `"parameters"` 固定顺序、`, ` / `: ` 分隔）。当被路由的模型支持 `cache_control` 时，静态前缀与动态后缀被拆成两个 block、只在静态块打缓存标记；否则二者拼成一个字符串（liquid 这类子提供商）。随后打滚动历史断点，并丢弃 **content 为空且无 tool_calls** 的 assistant 消息。调用方消息会被浅拷贝，避免滚动断点污染调用方。
 - **extra kwargs**：`ExtraLLMKWargs(section, apiKey, codexAccountID)` 按上游顺序判定：claude-code 订阅 → codex 订阅 → ollama `num_ctx` → `extra_body` 透传。两个订阅分支都要求 key 非空，否则落到后续分支（与上游 fall-through 一致）；codex 额外发 `User-Agent: CodexBar`、`store=false`、`allowed_openai_params: ["store"]`（账号 ID 可选）。ollama 的 `num_ctx` 默认 16384——上游注释指明默认 2048 会静默截断 Queen prompt。`extra_body` 做浅拷贝，空对象不输出。
 
-尚未移植（不影响已绑定的纯函数契约）：真实 HTTP `AComplete`、流式 tool-compat/thinking-block 管线的消费侧接线、`hive/` → `anthropic/` 与 `kimi/` → `anthropic/` 的代理模型改写（上游无测试覆盖）。
+真实 HTTP 传输已由 `transport.go` 落地：`AComplete` / `ACompleteStream`（OpenAI-compatible 与 Anthropic Messages 两种协议），`hive/`、`kimi/` 前缀经 `usesAnthropicMessagesAPI` 走 Anthropic Messages，`wireModelName` 剥离路由前缀（对应上游 `rewrite_proxy_model`）。本节的纯函数契约不受影响。
 
 Parity: `framework/llm/litellm.py`、`framework/config.py`、`tests/test_litellm_provider.py`。
 
@@ -493,7 +493,7 @@ AgentLoop 核心循环已落地（`internal/agentloop`，含压缩、停顿/恢�
 - `idle_nudge.go`：`IDLE_TICK` 的 `ReminderSource`。子态 `between_turns` / `slow_ttft` / `parked_no_question` / `parked_open_tasks` / `parked_broken`；三套预算（general 120s / awaiting 120s / broken 30s，经 `LoopConfig.SessionIdleNudge*` 注入）；变体封顶（`parked_no_question` 与 TurnDone 的 `parked_open_tasks` 各 1 次，其余 `MaxNudges`）；自限速以「上次求值时间」为键，任务查询因此每预算窗口最多一次；gate 日志按状态签名去重，触发 nudge 与 `Reset` 时清空。任务 / 目标 / Sentinel 自动驾控经 `ReminderAgentContext` 注入闭包读取，避免 `internal/tasks → internal/agentloop` 导入环。`TickInterval = clamp(最小正预算/2, 0.01, 5.0)`。
 - `stream_stall.go`：`STREAM_STALLED` 的 `ReminderSource`（`StreamStallSource`，对齐 `framework/agent_loop/stream_stall.py`）。只在 `STREAM_STALLED` 触发，**每轮**上限（`ContinueNudgeMaxPerTurn`，默认 3）而非每会话；`ResetTurn` 由循环每轮开头调用重新武装。`enabled=false` 或上限 `<=0` → 不出；`StallReason` 为空 → 不出。原因标签 `ttft → "no tokens before TTFT budget"`、`inactive → "stream went silent after producing events"`，未知原因直出原串。正文用 %.0f 秒；meta 带 `reason` / `elapsed` / `nudge_count` / `cap`；产生时打 `[stream_stall] producing nudge (...)` 日志。看门狗仍负责探测与取消流，本源只管文案与上限。
 - 循环侧：`LoopConfig` 增四项 `SessionIdleNudge*`（默认 120 / 3 / 120 / 30）与 `ContinueNudgeEnabled` / `ContinueNudgeMaxPerTurn`（默认 true / 3），均对齐 Python `internals/types.py`；`loop.go` 负责快照 `LoopSignals`、以 `signalsProvider` 启动 ticker、在迭代边界 `TakePending` 后注入，并在用户消息时 `Reset` 各源预算。
-- **已知接线缺口**：Go 循环尚无流看门狗，因此 `StreamStallSource` 目前只有源本身与配置字段，`STREAM_STALLED` 的同步 `Collect` 与每轮 `ResetTurn` 尚未接到 `loop.go`；看门狗落地时按上方反应式契约接线。
+- **流看门狗已接线**：`streaming_completer.go` 把 TTFT / 事件间空闲超时转成停顿错误，`loop.go` 的 `injectStreamStallNudge` 在该错误上同步 `Collect(STREAM_STALLED)` 并注入 continue-nudge 后重跑同一轮（见 `stream_stall_recovery.go` 与 `stream_stall_wiring_test.go`）；每轮 `ResetTurn` 由 `bindReminders` 统一执行。
 
 ## 9. 触发器错过的触发计算
 
@@ -531,9 +531,9 @@ next  = since + step * (count + 1)
 
 ## 11. 演进与未决
 
-- `internal/llm` 的纯逻辑层（§4.14）、请求塑形（§4.15）、非流式完成路径（§4.16）与 `AnthropicProvider` 包装（§4.17）已定型；剩余待决是真实 `AComplete` 的传输与错误分类映射——是复刻 LiteLLM 的异常层级，还是收敛成 `ProviderError` + `RetryHeaders()` 的单一形状（当前纯逻辑层与 `complete` 的 429 判定都已按后者实现）。
+- `internal/llm` 的纯逻辑层（§4.14）、请求塑形（§4.15）、非流式完成路径（§4.16）、`AnthropicProvider` 包装（§4.17）与 HTTP 传输（`transport.go`）已定型；错误分类已收敛成 `ProviderError` + `RetryHeaders()` 的单一形状，纯逻辑层、`complete` 与传输层的 429 判定共用。
 - `internal/ratelimit`（§4.18）已定型并与上游共享数据库；未决是「配置层不钳天花板」是否为有意设计——Go 侧按上游字面量保留，若上游后续修正，Go 侧只需改 `resolveLimit` 一处。
 - `internal/tools` 的 MCP 连接池（§4.19）已定型。未决是单例的生命周期边界：库当前只在 `CleanupAll` 时释放全部连接，若未来 CLI 需要「每命令一个池」，应改用 `NewMCPClientPool` 而不是扩展单例语义。
 - AgentLoop 落地后，`session.Cursor` 的字段可能需要扩展（例如 pending inputs 的具体形状）。
-- `internal/platform` 尚未实现；在它出现之前，任何平台分支必须局部化并有 `//go:build` 约束。
-- 第 8 节（提醒）与第 9 节（触发器错过计算）已按实现改写并补上 parity 注解。后续新增时间源须遵守「ticker `collect` + 迭代边界 `take_pending`」的投放契约；反应式源（如 StreamStall）例外，必须在其触发瞬间同步 `Collect`，并自带每轮 `ResetTurn`。StreamStall 的接线依赖尚未落地的流看门狗。
+- `internal/platform` 目前只有 `OpenPath`（外部打开）；其余平台分支仍局部化并有 `//go:build` 约束，新增平台差异时应优先收口到该包。
+- 第 8 节（提醒）与第 9 节（触发器错过计算）已按实现改写并补上 parity 注解。后续新增时间源须遵守「ticker `collect` + 迭代边界 `take_pending`」的投放契约；反应式源（如 StreamStall）例外，必须在其触发瞬间同步 `Collect`，并自带每轮 `ResetTurn`。

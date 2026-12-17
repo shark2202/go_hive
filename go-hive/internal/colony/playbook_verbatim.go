@@ -169,7 +169,7 @@ func playbookStartedPayload(runID string, concurrency int, logDB, name string, p
 // playbookCompleteNoticeFields is the data one [PLAYBOOK_COMPLETE] event
 // carries. Upstream builds the message text in `_notify_complete`; the Go port
 // renders the same text when the notice is published, and the queen's report
-// subscription passes it through unformatted (see FormatPlaybookComplete).
+// subscription passes it through unformatted (see FormatPlaybookCompleteNotice).
 func playbookCompleteNoticeFields(runID, name, status, logDB, errText, hint, resultJSON string, dispatched, deadLettered int, logTail []string) map[string]any {
 	note := map[string]any{
 		"worker_id":       "playbook:" + runID,

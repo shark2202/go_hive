@@ -3,7 +3,7 @@ package builtin
 // Parity: A1 tool definition golden. This adapter owns only the model-facing
 // schema and input coercion; the matcher, path safety and renderer live in
 // internal/astgrep. Registration is deliberately left to the coordinator so
-// this lane does not edit shared registry.go.
+// this file does not edit the coordinator (internal/cli/session_tools_code_intel.go).
 
 import (
 	"context"
@@ -17,7 +17,6 @@ import (
 )
 
 const (
-	// ToolAstGrep is the model-facing tool name.
 	ToolAstGrep = "ast_grep"
 	// AstGrepDescription is frozen by the design's tool contract.
 	AstGrepDescription = "Search code by AST structure instead of text. Patterns use $NAME to capture one node, " +
