@@ -131,7 +131,6 @@ func (s *SuppressionStore) Add(email, reason, note string) (Suppression, error) 
 	return row, nil
 }
 
-// List returns the list in insertion order.
 func (s *SuppressionStore) List() ([]Suppression, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()

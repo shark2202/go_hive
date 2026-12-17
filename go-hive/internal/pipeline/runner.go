@@ -38,7 +38,6 @@ func (r *Runner) Stages() []Stage {
 	return append([]Stage(nil), r.stages...)
 }
 
-// Len reports the number of registered stages.
 func (r *Runner) Len() int {
 	if r == nil {
 		return 0

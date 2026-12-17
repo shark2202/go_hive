@@ -169,7 +169,6 @@ func batch7Lane9GraphAuthError() map[string]any {
 	}
 }
 
-// batch7Lane9GraphRoot renders the Graph base URL.
 func batch7Lane9GraphRoot(rt *Runtime) string {
 	return marketingBase(rt, "microsoft_graph_tool", batch7Lane9GraphBase)
 }

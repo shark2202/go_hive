@@ -20,7 +20,6 @@ import (
 	"strings"
 )
 
-// Errorf builds the model-facing error envelope.
 func Errorf(format string, args ...any) map[string]any {
 	return map[string]any{"error": fmt.Sprintf(format, args...)}
 }

@@ -208,7 +208,6 @@ func SortDiscoveries(items []Discovery) {
 	sort.Slice(items, func(i, j int) bool { return items[i].Name < items[j].Name })
 }
 
-// extension returns the lowercase extension of path.
 func extension(path string) string {
 	return strings.ToLower(filepath.Ext(path))
 }

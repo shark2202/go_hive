@@ -77,7 +77,6 @@ func listParam(items string) map[string]any {
 	return map[string]any{"type": "array", "items": map[string]any{"type": items}}
 }
 
-// zoneParams builds the zone-scoped parameter map.
 func zoneParams(extra map[string]any) map[string]any {
 	out := map[string]any{"zone_id": param("string")}
 	for name, schema := range extra {

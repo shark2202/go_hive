@@ -70,7 +70,6 @@ func NewRunner(mail *queenmail.Mail, store *Store) *Runner {
 	}
 }
 
-// Kind is the runner kind this adapter serves.
 func (r *Runner) Kind() string { return queenmail.KindClaudeCode }
 
 // Notify checks whether queenID has letters waiting and starts a turn for each

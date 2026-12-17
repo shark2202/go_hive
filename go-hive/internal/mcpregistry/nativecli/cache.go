@@ -106,7 +106,6 @@ func loadCachedTools(dir, key string, ttl int, now time.Time) ([]any, bool) {
 	return tools, true
 }
 
-// saveCachedTools writes the tool list atomically.
 func saveCachedTools(dir, key string, tools []any) error {
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return err

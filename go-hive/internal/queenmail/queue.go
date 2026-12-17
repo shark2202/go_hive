@@ -46,7 +46,6 @@ func (q *Queue) Ack(id string) error {
 	return nil
 }
 
-// IDs lists the letters waiting for delivery.
 func (q *Queue) IDs() []string {
 	q.mu.Lock()
 	defer q.mu.Unlock()

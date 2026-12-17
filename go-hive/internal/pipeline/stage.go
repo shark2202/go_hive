@@ -39,7 +39,6 @@ type Result struct {
 	RejectionReason string
 }
 
-// ContinueResult is the pass-through result.
 func ContinueResult() Result { return Result{Action: ActionContinue} }
 
 // RejectResult refuses the request with the given reason.
@@ -127,10 +126,8 @@ type BaseStage struct {
 	StageOrder int
 }
 
-// Name returns the configured stage name.
 func (s BaseStage) Name() string { return s.StageName }
 
-// Order returns the configured execution order.
 func (s BaseStage) Order() int { return s.StageOrder }
 
 // setOrder lets BuildStage apply a spec-level order override.

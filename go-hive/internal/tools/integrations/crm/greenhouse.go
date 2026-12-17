@@ -242,7 +242,6 @@ func greenhousePost(
 	return value, true
 }
 
-// greenhousePage builds the standard pagination query.
 func greenhousePage(input map[string]any) url.Values {
 	return url.Values{
 		"per_page": {fmt.Sprint(clampInt(intArg(input, "per_page", 50), 1, 500))},

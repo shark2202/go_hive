@@ -50,7 +50,6 @@ func (h *Host) GetWorker(id string) *colony.Worker {
 	return h.runtime.GetWorker(id)
 }
 
-// WorkerToolTiering is the live-tools debug view.
 func (h *Host) WorkerToolTiering() []colony.WorkerToolTiering {
 	return h.runtime.WorkerToolTiering()
 }
@@ -65,7 +64,6 @@ func (h *Host) StopWorkers(blockDispatch bool) (map[string]any, error) {
 	return h.runtime.StopWorkers(blockDispatch)
 }
 
-// ListWorkers returns the colony worker registry rows.
 func (h *Host) ListWorkers() []colony.WorkerInfo {
 	return h.runtime.ListWorkers()
 }
@@ -154,5 +152,4 @@ func (h *Host) BlockDispatch() { h.runtime.BlockDispatch() }
 // UnblockDispatch re-opens worker admission.
 func (h *Host) UnblockDispatch() { h.runtime.UnblockDispatch() }
 
-// DispatchBlocked reports the admission gate state.
 func (h *Host) DispatchBlocked() bool { return h.runtime.DispatchBlocked() }

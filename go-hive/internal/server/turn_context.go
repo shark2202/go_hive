@@ -368,7 +368,6 @@ func (rt *TurnContextRuntime) Empty() bool {
 	return len(rt.entries) == 0
 }
 
-// Names lists the started packages in start order.
 func (rt *TurnContextRuntime) Names() []string {
 	if rt == nil {
 		return nil

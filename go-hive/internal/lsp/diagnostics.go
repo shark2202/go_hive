@@ -50,7 +50,6 @@ func (s *diagnosticStore) Publish(uri string, version *int, items []Diagnostic) 
 	}
 }
 
-// Latest returns the current entry for uri.
 func (s *diagnosticStore) Latest(uri string) (DiagnosticSnapshot, bool) {
 	s.mu.Lock()
 	defer s.mu.Unlock()

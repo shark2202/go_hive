@@ -106,7 +106,6 @@ func apifyAuthError() map[string]any {
 	}
 }
 
-// apifyHeaders renders the bearer header bundle.
 func apifyHeaders(token string, withContentType bool) map[string]string {
 	headers := map[string]string{"Authorization": "Bearer " + token}
 	if withContentType {

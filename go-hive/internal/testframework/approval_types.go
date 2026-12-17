@@ -11,7 +11,6 @@ import (
 type ApprovalAction string
 
 const (
-	// ApprovalActionApprove accepts the test as-is.
 	ApprovalActionApprove ApprovalAction = "approve"
 	// ApprovalActionModify accepts the test after editing its code.
 	ApprovalActionModify ApprovalAction = "modify"
@@ -139,7 +138,6 @@ func (b *BatchApprovalRequest) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// ToDict renders the request for JSON serialization.
 func (b *BatchApprovalRequest) ToDict() map[string]any {
 	rows := make([]map[string]any, 0, len(b.Approvals))
 	for index := range b.Approvals {

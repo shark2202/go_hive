@@ -62,7 +62,6 @@ func (t *HTTPToolbox) Close() error {
 	return t.client.Close()
 }
 
-// Defs returns the model-visible definitions.
 func (t *HTTPToolbox) Defs() []llm.ToolDef { return HTTPToolDefs() }
 
 // Execute runs one HTTP tool call.

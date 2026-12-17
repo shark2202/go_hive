@@ -48,7 +48,6 @@ type Config struct {
 	LoadError error
 }
 
-// DefaultConfig returns the built-in policy.
 func DefaultConfig() Config {
 	return Config{
 		Enabled:           true,

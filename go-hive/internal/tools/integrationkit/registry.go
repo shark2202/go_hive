@@ -81,7 +81,6 @@ func (r *Registry) AddImpl(tool, action string, fn ActionFunc) {
 // Names returns the registered tool names in catalog order.
 func (r *Registry) Names() []string { return append([]string(nil), r.order...) }
 
-// Tools returns the registered tools in catalog order.
 func (r *Registry) Tools() []*Tool {
 	out := make([]*Tool, 0, len(r.order))
 	for _, name := range r.order {

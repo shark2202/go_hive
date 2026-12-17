@@ -31,10 +31,8 @@ func NewOrderedMap() OrderedMap {
 	return OrderedMap{values: map[string]any{}}
 }
 
-// Len reports the number of keys.
 func (m OrderedMap) Len() int { return len(m.values) }
 
-// Keys returns the keys in insertion order.
 func (m OrderedMap) Keys() []string {
 	if len(m.keys) == 0 {
 		return nil
@@ -44,7 +42,6 @@ func (m OrderedMap) Keys() []string {
 	return out
 }
 
-// Get returns the value stored under key.
 func (m OrderedMap) Get(key string) (any, bool) {
 	value, ok := m.values[key]
 	return value, ok
@@ -118,7 +115,6 @@ func (m *OrderedMap) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// MarshalJSON writes the keys in insertion order.
 func (m OrderedMap) MarshalJSON() ([]byte, error) {
 	if len(m.values) == 0 {
 		return []byte("{}"), nil

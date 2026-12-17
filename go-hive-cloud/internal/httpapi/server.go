@@ -108,7 +108,6 @@ type Route struct {
 	Public  bool
 }
 
-// New opens the store and builds the router.
 func New(cfg Config) (*Server, error) {
 	if len(cfg.JWTSecret) == 0 {
 		return nil, errors.New("httpapi: jwt secret is required")
@@ -165,10 +164,8 @@ func New(cfg Config) (*Server, error) {
 	return s, nil
 }
 
-// Close releases the store.
 func (s *Server) Close() error { return s.store.Close() }
 
-// Handler returns the middleware-wrapped mux.
 func (s *Server) Handler() http.Handler { return s.withAccessLog(s.mux) }
 
 // Routes returns the registered patterns in registration order.

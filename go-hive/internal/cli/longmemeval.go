@@ -61,7 +61,6 @@ type LMERunner struct {
 	out  io.Writer
 }
 
-// NewLMERunner builds the production asker.
 func NewLMERunner(opts LMERunnerOptions) *LMERunner {
 	out := opts.Out
 	if out == nil {

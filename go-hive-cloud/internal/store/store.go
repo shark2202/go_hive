@@ -76,7 +76,6 @@ func Open(opts Options) (*Store, error) {
 	return &Store{opts: opts, teams: map[string]*Team{}}, nil
 }
 
-// DataDir returns the configured data root.
 func (s *Store) DataDir() string { return s.opts.Dir }
 
 // TeamPath returns the on-disk path of a team database (whether or not it has
@@ -172,7 +171,6 @@ func openDB(path string, writable bool) (*sql.DB, error) {
 	return db, nil
 }
 
-// Close releases the pools.
 func (t *Team) Close() error {
 	var first error
 	if t.ro != nil {
@@ -701,7 +699,6 @@ func (t *Team) TableInfo(ctx context.Context, table string) ([]ColumnInfo, error
 	return out, nil
 }
 
-// PrimaryKey returns the pk column names in key order.
 func PrimaryKey(columns []ColumnInfo) []string {
 	type ordered struct {
 		pos  int

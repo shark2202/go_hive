@@ -320,7 +320,6 @@ func BasicAuth(user, password string) string {
 	return "Basic " + encoded
 }
 
-// MinInt returns the smaller of two ints.
 func MinInt(left, right int) int {
 	if left < right {
 		return left

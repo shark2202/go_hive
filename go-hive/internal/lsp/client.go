@@ -205,7 +205,6 @@ func clientCapabilities() map[string]any {
 	}
 }
 
-// Name is the configured server name.
 func (c *Client) Name() string { return c.name }
 
 // Capabilities is the negotiated server capability object.

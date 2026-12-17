@@ -80,12 +80,10 @@ func (s *Store) Home(queenID string) string {
 // Inbox is where letters wait for a turn.
 func (s *Store) Inbox(queenID string) string { return filepath.Join(s.Home(queenID), "inbox") }
 
-// InboxFile lists the hop ids waiting for a queen.
 func (s *Store) InboxFile(queenID string) string {
 	return filepath.Join(s.Home(queenID), "inbox.jsonl")
 }
 
-// ConversationsFile is the conversation record.
 func (s *Store) ConversationsFile(queenID string) string {
 	return filepath.Join(s.Home(queenID), "conversations.json")
 }

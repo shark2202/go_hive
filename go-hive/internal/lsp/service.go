@@ -117,7 +117,6 @@ func NewService(opts Options) (*Service, error) {
 	}, nil
 }
 
-// Root returns the workspace root.
 func (s *Service) Root() string { return s.root }
 
 // Config returns the cached merged configuration.

@@ -77,7 +77,6 @@ var (
 	defaultStore     *Store
 )
 
-// DefaultStore returns the process-wide store.
 func DefaultStore() *Store {
 	defaultStoreOnce.Do(func() { defaultStore = NewStore("") })
 	return defaultStore
@@ -376,7 +375,6 @@ func NewEscalationRecord(escalationID, colonyID, sessionID, correlationToken, pa
 	}
 }
 
-// ToDict renders the record as the persisted map.
 func (r *EscalationRecord) ToDict() map[string]any {
 	threadRef := r.ThreadRef
 	if threadRef == nil {

@@ -102,7 +102,6 @@ func (m *DocumentManager) SetClock(now func() time.Time) {
 	m.mu.Unlock()
 }
 
-// Root returns the cleaned workspace root.
 func (m *DocumentManager) Root() string { return m.root }
 
 // ResolveWorkspacePath resolves raw against m.root, follows symlinks, refuses

@@ -69,7 +69,6 @@ var canonicalCommands = []string{
 	"browser_scroll", "browser_snapshot", "browser_screenshot", "browser_evaluate",
 }
 
-// SupportedCommands lists the MVP command names.
 func SupportedCommands() []string {
 	out := append([]string(nil), canonicalCommands...)
 	sort.Strings(out)

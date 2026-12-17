@@ -186,5 +186,4 @@ func isTimeout(_ context.Context, err error) bool { return integrationkit.IsTime
 // render like Python ints.
 func jsonNumber(value any) any { return integrationkit.JSONNumber(value) }
 
-// minInt returns the smaller of two integers.
 func minInt(left, right int) int { return integrationkit.MinInt(left, right) }

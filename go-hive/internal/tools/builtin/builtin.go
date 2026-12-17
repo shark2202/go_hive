@@ -117,7 +117,6 @@ func Execute(ctx context.Context, name string, input map[string]any) (Result, er
 	return defaultToolbox.Execute(ctx, name, input)
 }
 
-// Execute runs the named tool inside the toolbox root.
 func (t *Toolbox) Execute(ctx context.Context, name string, input map[string]any) (Result, error) {
 	if ctx == nil {
 		ctx = context.Background()
@@ -144,7 +143,6 @@ func defs() []llm.ToolDef {
 	return tools.StripContextParams(rawDefs())
 }
 
-// fileToolDefs returns the four in-process file tools.
 func fileToolDefs() []llm.ToolDef {
 	return []llm.ToolDef{
 		{

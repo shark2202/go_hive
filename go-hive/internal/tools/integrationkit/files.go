@@ -37,7 +37,6 @@ func FileExists(path string) bool {
 	return err == nil && !info.IsDir()
 }
 
-// FileSize returns the size of a regular file.
 func FileSize(path string) (int64, error) {
 	info, err := os.Stat(path)
 	if err != nil {

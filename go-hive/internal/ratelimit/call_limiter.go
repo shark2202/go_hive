@@ -97,7 +97,6 @@ func (e *CallLimitError) Error() string {
 // Retryable marks the error as safe to re-issue after RetryAfter.
 func (e *CallLimitError) Retryable() bool { return true }
 
-// RetryAfterSeconds is the machine-readable delay.
 func (e *CallLimitError) RetryAfterSeconds() float64 { return e.RetryAfter.Seconds() }
 
 // IsCallLimitError reports whether err is a pacing rejection.

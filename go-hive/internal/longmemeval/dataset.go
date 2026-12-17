@@ -438,7 +438,6 @@ func ValidateItem(item *Item) error {
 	return nil
 }
 
-// LoadIndex reads the split index.
 func LoadIndex(splitDir string) ([]IndexEntry, error) {
 	data, err := os.ReadFile(filepath.Join(splitDir, "index.json"))
 	if err != nil {

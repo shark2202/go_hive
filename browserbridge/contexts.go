@@ -129,5 +129,4 @@ func (s *MemoryContextStore) PruneGroup(groupID int, soft bool) []string {
 	return touched
 }
 
-// Contexts exposes the registry.
 func (b *Bridge) Contexts() ContextStore { return b.contexts }

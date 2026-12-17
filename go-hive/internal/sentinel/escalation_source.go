@@ -113,7 +113,6 @@ func NewEscalationSource(opts EscalationSourceOptions) *EscalationSource {
 	return source
 }
 
-// Name is the reminder source name.
 func (s *EscalationSource) Name() string { return "sentinel_escalation" }
 
 // AppliesTo is queen/overseer only (workers have IsQueenStream false), and
@@ -199,7 +198,6 @@ func (s *EscalationSource) now() time.Time {
 	return s.Now()
 }
 
-// Render is the plain ReminderSource entry point.
 func (s *EscalationSource) Render(rctx agentloop.ReminderContext) (string, bool) {
 	reminder, ok := s.RenderReminder(rctx)
 	if !ok || reminder == nil {

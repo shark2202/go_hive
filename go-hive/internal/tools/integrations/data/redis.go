@@ -117,7 +117,6 @@ func redisConnect(ctx context.Context, rawURL string) (*redisConn, error) {
 	return conn, nil
 }
 
-// Close releases the connection.
 func (c *redisConn) Close() {
 	if c == nil || c.conn == nil {
 		return

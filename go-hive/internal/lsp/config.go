@@ -709,7 +709,6 @@ func NewLoader(home string) *Loader {
 	return &Loader{home: home, builtin: embeddedDefaults}
 }
 
-// Home returns the user config root.
 func (l *Loader) Home() string { return l.home }
 
 // Load returns the cached merged config for the loader's home.

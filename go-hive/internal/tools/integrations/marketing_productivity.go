@@ -182,7 +182,6 @@ func batch7Lane9Timestamp(rt *Runtime) int64 {
 	return runtimeNow(rt).UTC().Unix()
 }
 
-// marketingBearer renders the bearer header pair.
 func marketingBearer(token string) map[string]string {
 	return map[string]string{"Authorization": "Bearer " + token}
 }

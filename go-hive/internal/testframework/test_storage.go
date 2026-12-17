@@ -50,7 +50,6 @@ func NewTestStorage(base string) (*TestStorage, error) {
 	return store, nil
 }
 
-// BasePath returns the storage root.
 func (s *TestStorage) BasePath() string { return s.basePath }
 
 func (s *TestStorage) ensureDirs() error {

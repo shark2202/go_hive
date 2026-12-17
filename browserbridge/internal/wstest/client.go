@@ -226,7 +226,6 @@ func (c *Client) Kill() error {
 	return c.conn.Close()
 }
 
-// LocalAddr returns the client-side address.
 func (c *Client) LocalAddr() net.Addr { return c.conn.LocalAddr() }
 
 // SetReadDeadline bounds future ReadMessage calls.

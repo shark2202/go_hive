@@ -30,7 +30,6 @@ type Field struct {
 // compared byte-for-byte with it, so a plain Go map cannot be used.
 type Ordered []Field
 
-// Lookup returns the value stored under key.
 func (o Ordered) Lookup(key string) (any, bool) {
 	for _, field := range o {
 		if field.Key == key {

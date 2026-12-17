@@ -2,7 +2,6 @@ package agentloop
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"log"
 	"strings"
@@ -1534,5 +1533,3 @@ func stringSlice(value any) []string {
 	}
 	return nil
 }
-
-var errNotImplemented = errors.New("not implemented")

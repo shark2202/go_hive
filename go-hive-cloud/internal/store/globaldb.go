@@ -159,7 +159,6 @@ type ConflictError struct {
 func (e *ConflictError) Error() string { return "conflict: row already exists" }
 func (e *ConflictError) Unwrap() error { return ErrConflict }
 
-// pickPK returns the pk columns present in row.
 func pickPK(row map[string]any, pkCols []string) map[string]any {
 	out := map[string]any{}
 	for _, col := range pkCols {

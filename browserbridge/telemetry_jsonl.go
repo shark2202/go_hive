@@ -108,7 +108,6 @@ func (t *JSONLTelemetry) rotateLocked() error {
 	return nil
 }
 
-// Close releases the current log file.
 func (t *JSONLTelemetry) Close() error {
 	if t == nil {
 		return nil

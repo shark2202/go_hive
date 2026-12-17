@@ -157,7 +157,6 @@ func (d *DoomLoopDetector) Reset() {
 	d.toolName = ""
 }
 
-// Streak reports the current run of identical calls.
 func (d *DoomLoopDetector) Streak() int {
 	if d == nil {
 		return 0

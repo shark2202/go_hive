@@ -56,7 +56,6 @@ type recallTermFreqs struct {
 	length  int
 }
 
-// termAt returns the i-th stored term.
 func (f recallTermFreqs) termAt(i int) string {
 	start := f.offsets[i]
 	end := len(f.blob) - 1

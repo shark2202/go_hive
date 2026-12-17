@@ -171,7 +171,6 @@ func (r *RotatingFile) rotateLocked() error {
 	return nil
 }
 
-// Close releases the file handle.
 func (r *RotatingFile) Close() error {
 	r.mu.Lock()
 	defer r.mu.Unlock()

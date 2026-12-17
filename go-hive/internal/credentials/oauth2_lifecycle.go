@@ -62,7 +62,6 @@ func (m *TokenLifecycleManager) GetValidToken() *OAuth2Token {
 	return m.SyncGetValidToken()
 }
 
-// SyncGetValidToken is the synchronous token accessor.
 func (m *TokenLifecycleManager) SyncGetValidToken() *OAuth2Token {
 	if m.cachedToken != nil && !m.needsRefresh(m.cachedToken) {
 		return m.cachedToken

@@ -15,7 +15,6 @@ import (
 )
 
 const (
-	// ToolAstAnalyze is the model-facing tool name.
 	ToolAstAnalyze = "ast_analyze"
 	// AstAnalyzeDescription is frozen by the design's tool contract.
 	AstAnalyzeDescription = "Analyze a repository with AST facts: units, import graph, waves and cycles, " +
@@ -49,10 +48,8 @@ func (t *AstAnalyzeToolbox) WithRoot(root string) *AstAnalyzeToolbox {
 	return &AstAnalyzeToolbox{root: root, home: t.home, cfg: t.cfg}
 }
 
-// Def returns the model-visible definition.
 func (t *AstAnalyzeToolbox) Def() llm.ToolDef { return AstAnalyzeToolDef() }
 
-// AstAnalyzeToolDef is the frozen tool definition.
 func AstAnalyzeToolDef() llm.ToolDef {
 	return llm.ToolDef{
 		Name:        ToolAstAnalyze,

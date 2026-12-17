@@ -210,7 +210,6 @@ func (b *Bridge) Status(ctx context.Context) Status {
 	}
 }
 
-// Profiles returns the connected extension profiles.
 func (b *Bridge) Profiles() []map[string]any {
 	defaultLabel := b.defaultLabel()
 	b.mu.RLock()

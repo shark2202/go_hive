@@ -104,7 +104,6 @@ func (t *Transcript) Append(entry Entry) error {
 	return nil
 }
 
-// Close closes the transcript file.
 func (t *Transcript) Close() error {
 	t.mu.Lock()
 	defer t.mu.Unlock()

@@ -35,7 +35,6 @@ func NewStreamLedger(storagePath string) (*StreamLedger, error) {
 	return &StreamLedger{storage: store}, nil
 }
 
-// Storage exposes the shared backends.
 func (l *StreamLedger) Storage() *storage.ConcurrentStorage {
 	if l == nil {
 		return nil
@@ -83,10 +82,8 @@ func NewStreamDecisionTracker(streamID string, store *storage.ConcurrentStorage)
 	}, nil
 }
 
-// StreamID reports the stream this runtime belongs to.
 func (s *StreamDecisionTracker) StreamID() string { return s.streamID }
 
-// Storage exposes the shared backend.
 func (s *StreamDecisionTracker) Storage() *storage.ConcurrentStorage { return s.storage }
 
 // StartRun opens a run for an execution and returns its id. A second start on
@@ -233,7 +230,6 @@ func NewStreamRuntimeAdapter(runtime *StreamDecisionTracker, executionID string)
 	return &StreamRuntimeAdapter{runtime: runtime, executionID: executionID, currentNode: "unknown"}
 }
 
-// ExecutionID is the execution this adapter routes to.
 func (a *StreamRuntimeAdapter) ExecutionID() string { return a.executionID }
 
 // Storage exposes the stream's shared backend.

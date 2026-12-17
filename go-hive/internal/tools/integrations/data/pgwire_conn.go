@@ -109,7 +109,6 @@ func pgDial(ctx context.Context, cfg pgConfig) (net.Conn, error) {
 	return tlsConn, nil
 }
 
-// Close releases the connection.
 func (c *pgConn) Close() {
 	if c == nil || c.conn == nil {
 		return
