@@ -118,6 +118,64 @@ func SpillReport(root, format string, data []byte) (string, error) {
 	return resolveUserPath(root, filepath.Join("data", "tool-output", name), true)
 }
 
+// selectRoot picks the directory the analyzer treats as its containment root
+// for one request. The session sandbox root always qualifies; a path that
+// falls under one of the configured extra roots (ast_analyze.json "roots")
+// switches the containment root to that extra root, so the containment checks
+// in resolveUserPath/openUnder keep their exact meaning. Nothing outside the
+// session root becomes writable: report spilling and write_to resolve against
+// the session root, not this value.
+func selectRoot(sessionRoot string, extras []string, analysisPath string) (string, error) {
+	analysisPath = strings.TrimSpace(analysisPath)
+	if analysisPath == "" || !filepath.IsAbs(analysisPath) {
+		return sessionRoot, nil
+	}
+	candidates := []string{filepath.Clean(analysisPath)}
+	if resolved := realish(analysisPath); resolved != candidates[0] {
+		candidates = append(candidates, resolved)
+	}
+	best := ""
+	for _, extra := range extras {
+		realExtra, err := rootPath(extra)
+		if err != nil {
+			continue
+		}
+		for _, candidate := range candidates {
+			if within(realExtra, candidate) && len(realExtra) > len(best) {
+				best = realExtra
+				break
+			}
+		}
+	}
+	if best == "" {
+		return sessionRoot, nil
+	}
+	return best, nil
+}
+
+// realish resolves symlinks on the deepest existing ancestor and reattaches the
+// remainder, so a path that does not exist yet still compares against real
+// roots. It falls back to the cleaned input when no ancestor resolves.
+func realish(target string) string {
+	clean := filepath.Clean(target)
+	if resolved, err := filepath.EvalSymlinks(clean); err == nil {
+		return resolved
+	}
+	dir := clean
+	var tail []string
+	for {
+		parent := filepath.Dir(dir)
+		if parent == dir {
+			return clean
+		}
+		tail = append([]string{filepath.Base(dir)}, tail...)
+		dir = parent
+		if resolved, err := filepath.EvalSymlinks(dir); err == nil {
+			return filepath.Join(append([]string{resolved}, tail...)...)
+		}
+	}
+}
+
 func within(root, target string) bool {
 	rel, err := filepath.Rel(root, target)
 	if err != nil {

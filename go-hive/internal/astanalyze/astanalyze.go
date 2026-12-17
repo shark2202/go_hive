@@ -64,11 +64,16 @@ func IsKind(err error, kind string) bool {
 // $HIVE_HOME only; the session directory is agent-writable and is never a
 // config source.
 type Config struct {
-	Enabled         bool
-	Languages       []string
-	IncludeTests    bool
-	IncludeUI       bool
-	Ignore          []string
+	Enabled      bool
+	Languages    []string
+	IncludeTests bool
+	IncludeUI    bool
+	Ignore       []string
+	// Roots lists extra absolute directories ast_analyze may read. The session
+	// sandbox root is always allowed and is still the only writable root, so
+	// this widens read scope for the analyzer alone; it never widens the file
+	// tools' sandbox.
+	Roots           []string
 	MaxFiles        int
 	MaxFileBytes    int64
 	MaxTotalBytes   int64
@@ -82,7 +87,6 @@ type Config struct {
 	LoadError       error
 }
 
-// DefaultConfig returns the built-in policy.
 func DefaultConfig() Config {
 	return Config{
 		Enabled:         true,
@@ -109,6 +113,7 @@ type rawConfig struct {
 	IncludeTests    *bool    `json:"include_tests"`
 	IncludeUI       *bool    `json:"include_ui"`
 	Ignore          []string `json:"ignore"`
+	Roots           []string `json:"roots"`
 	MaxFiles        *int     `json:"max_files"`
 	MaxFileBytes    *int64   `json:"max_file_bytes"`
 	MaxTotalBytes   *int64   `json:"max_total_bytes"`
@@ -185,6 +190,9 @@ func applyRaw(cfg *Config, raw rawConfig) {
 	if raw.Ignore != nil {
 		cfg.Ignore = append([]string(nil), raw.Ignore...)
 	}
+	if raw.Roots != nil {
+		cfg.Roots = append([]string(nil), raw.Roots...)
+	}
 	if raw.MaxFiles != nil {
 		cfg.MaxFiles = *raw.MaxFiles
 	}
@@ -219,6 +227,7 @@ func applyRaw(cfg *Config, raw rawConfig) {
 }
 
 func clamp(cfg *Config) {
+	cfg.Roots = normalizeRoots(cfg.Roots)
 	if cfg.MaxFiles < 1 {
 		cfg.MaxFiles = 1
 	}
@@ -472,4 +481,32 @@ type Report struct {
 	Truncated    bool               `json:"truncated,omitempty"`
 	Error        string             `json:"error,omitempty"`
 	ErrorKind    string             `json:"error_kind,omitempty"`
+}
+
+// normalizeRoots keeps only absolute, cleaned, de-duplicated directories. A
+// non-absolute entry is dropped rather than resolved against a cwd, because
+// go_hive has no project cwd and a silent cwd-dependent root would make the
+// analyzer's scope unpredictable.
+func normalizeRoots(roots []string) []string {
+	if len(roots) == 0 {
+		return nil
+	}
+	seen := map[string]bool{}
+	out := make([]string, 0, len(roots))
+	for _, raw := range roots {
+		raw = strings.TrimSpace(raw)
+		if raw == "" || !filepath.IsAbs(raw) {
+			continue
+		}
+		clean := filepath.Clean(raw)
+		if seen[clean] {
+			continue
+		}
+		seen[clean] = true
+		out = append(out, clean)
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	return out
 }

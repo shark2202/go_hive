@@ -11,16 +11,16 @@ import (
 // (the upstream tree has no generated catalog to compare against).
 func TestBatch5Lane2RegistrySurface(t *testing.T) {
 	registry := NewDatabasesRegistry()
-	if got := registry.ActionCount(); got != 32 {
-		t.Fatalf("ActionCount = %d, want 32", got)
+	if got := registry.ActionCount(); got != 45 {
+		t.Fatalf("ActionCount = %d, want 45", got)
 	}
-	if got := registry.ImplementedActions(); got != 32 {
-		t.Fatalf("ImplementedActions = %d, want 32", got)
+	if got := registry.ImplementedActions(); got != 45 {
+		t.Fatalf("ImplementedActions = %d, want 45", got)
 	}
-	if names := registry.SortedNames(); strings.Join(names, ",") != "mongodb,postgres,redis,supabase" {
+	if names := registry.SortedNames(); strings.Join(names, ",") != "mongodb,mysql,postgres,redis,sqlite,supabase" {
 		t.Fatalf("SortedNames = %v", names)
 	}
-	wantCounts := map[string]int{"postgres": 8, "redis": 11, "mongodb": 6, "supabase": 7}
+	wantCounts := map[string]int{"postgres": 8, "redis": 11, "mongodb": 6, "supabase": 7, "mysql": 8, "sqlite": 5}
 	for name, want := range wantCounts {
 		tool, ok := registry.Lookup(name)
 		if !ok {

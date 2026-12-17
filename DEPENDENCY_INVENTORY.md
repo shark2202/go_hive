@@ -6,9 +6,9 @@
 ## 0. 摘要
 
 - 工具链：`go version go1.26.11 darwin/arm64`
-- 外部模块 **39** 个 = 直接 **7** + 间接 **13** + 仅图内 **19**。
-- 进入编译闭包的外部模块 **19** 个；其余 **20** 个不产生代码。
-- 许可证已识别 **39** / 39。
+- 外部模块 **41** 个 = 直接 **8** + 间接 **14** + 仅图内 **19**。
+- 进入编译闭包的外部模块 **21** 个；其余 **20** 个不产生代码。
+- 许可证已识别 **41** / 41。
 
 ## 1. 依赖清单
 
@@ -16,10 +16,12 @@
 
 | 模块 | 版本 | 类别 | 编译闭包 | 许可证 |
 | --- | --- | --- | --- | --- |
+| `filippo.io/edwards25519` | `v1.1.0` | 间接 | ✓ | BSD-3-Clause |
 | `github.com/dustin/go-humanize` | `v1.0.1` | 间接 | ✓ | MIT |
 | `github.com/ebitengine/purego` | `v0.11.3` | 直接 | — | Apache-2.0 |
 | `github.com/go-rod/rod` | `v0.116.2` | 直接 | ✓ | MIT |
 | `github.com/go-rod/stealth` | `v0.4.9` | 直接 | ✓ | MIT |
+| `github.com/go-sql-driver/mysql` | `v1.8.1` | 直接 | ✓ | MPL-2.0 |
 | `github.com/google/pprof` | `v0.0.0-20260802141513-ef3492d7dac3` | 仅图内 | — | Apache-2.0 |
 | `github.com/google/uuid` | `v1.6.0` | 间接 | ✓ | BSD-3-Clause |
 | `github.com/hashicorp/golang-lru/v2` | `v2.0.7` | 仅图内 | — | MPL-2.0 |
@@ -56,15 +58,17 @@
 | `modernc.org/strutil` | `v1.2.1` | 仅图内 | — | BSD-3-Clause |
 | `modernc.org/token` | `v1.1.0` | 仅图内 | — | BSD-3-Clause |
 
-许可证分布（39 个外部模块）：Apache-2.0 x2, BSD-2-Clause x1, BSD-3-Clause x20, MIT x14, MIT AND Apache-2.0 x1, MPL-2.0 x1。
+许可证分布（41 个外部模块）：Apache-2.0 x2, BSD-2-Clause x1, BSD-3-Clause x21, MIT x14, MIT AND Apache-2.0 x1, MPL-2.0 x2。
 
 ## 2. 编译闭包
 
-共 19 个外部模块（另有本模块自身）：
+共 21 个外部模块（另有本模块自身）：
 
+- `filippo.io/edwards25519` `v1.1.0` — BSD-3-Clause
 - `github.com/dustin/go-humanize` `v1.0.1` — MIT
 - `github.com/go-rod/rod` `v0.116.2` — MIT
 - `github.com/go-rod/stealth` `v0.4.9` — MIT
+- `github.com/go-sql-driver/mysql` `v1.8.1` — MPL-2.0
 - `github.com/google/uuid` `v1.6.0` — BSD-3-Clause
 - `github.com/mattn/go-isatty` `v0.0.24` — MIT
 - `github.com/ncruces/go-strftime` `v1.0.0` — MIT

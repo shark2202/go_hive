@@ -248,6 +248,8 @@ func TestRunnersSectionParsesACPAgent(t *testing.T) {
 			"command": ["hermes", "acp"],
 			"permission": {"default": "allow", "allow_tools": ["read_file"]},
 			"max_sessions": 2,
+			"mode": "full-access",
+			"config_options": {"model": "[\"tokenbroad\",\"deepseek-flash-1017\"]"},
 			"env": {"BAD-NAME": "dropped", "GOOD": "kept"}
 		}}}
 	}}`))
@@ -260,6 +262,12 @@ func TestRunnersSectionParsesACPAgent(t *testing.T) {
 	}
 	if queen.ProtocolVersion != 1 || queen.MaxSessions != 2 || queen.IdleSeconds != 300 {
 		t.Fatalf("acp defaults = %+v", queen)
+	}
+	if queen.Mode != "full-access" {
+		t.Fatalf("mode = %q", queen.Mode)
+	}
+	if got := queen.ConfigOptions["model"]; got != `["tokenbroad","deepseek-flash-1017"]` {
+		t.Fatalf("config options = %#v", queen.ConfigOptions)
 	}
 	if queen.Permission == nil || queen.Permission.Default != "allow" ||
 		len(queen.Permission.AllowTools) != 1 || queen.Permission.AllowTools[0] != "read_file" {

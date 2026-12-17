@@ -29,7 +29,8 @@ type unitBuild struct {
 }
 
 // Analyze runs one repository analysis rooted at root (the session sandbox
-// root). path must be absolute and inside root; omitted means root.
+// root). path must be absolute and inside root or one of cfg.Roots; omitted
+// means root. cfg.Roots only widens the read scope, never the writable scope.
 func Analyze(ctx context.Context, cfg Config, root string, req Request) (Report, error) {
 	report := Report{Schema: Schema, Language: "mixed"}
 	if !cfg.Enabled {
@@ -55,7 +56,11 @@ func Analyze(ctx context.Context, cfg Config, root string, req Request) (Report,
 	if req.MaxBytes > 0 {
 		cfg.MaxReportBytes = req.MaxBytes
 	}
-	files, warnings, err := collectFiles(ctx, cfg, root, req.Path, req.Lang, includeTests, includeUI)
+	analysisRoot, err := selectRoot(root, cfg.Roots, req.Path)
+	if err != nil {
+		return report, err
+	}
+	files, warnings, err := collectFiles(ctx, cfg, analysisRoot, req.Path, req.Lang, includeTests, includeUI)
 	if err != nil {
 		return report, err
 	}
@@ -83,7 +88,7 @@ func Analyze(ctx context.Context, cfg Config, root string, req Request) (Report,
 		report.Language = strings.ToLower(strings.TrimSpace(req.Lang))
 	}
 
-	module := goModule(root)
+	module := goModule(analysisRoot)
 	unitOfFile := map[string]string{}
 	units := map[string]*unitBuild{}
 	var unitOrder []string

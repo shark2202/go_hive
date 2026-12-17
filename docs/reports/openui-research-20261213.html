@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenUI 深度调研 · 2026-12-13</title>
+<style>
+  :root{--fg:#1a1a1a;--mut:#666;--line:#e2e2e2;--bg:#fff;--accent:#0b6cbf;--warn:#b4530a;--bad:#b3261e;--ok:#1e7a3c;--code:#f5f5f5;--soft:#fafafa}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6e6e6;--mut:#9aa0a6;--line:#333;--bg:#141414;--accent:#6cb6ff;--warn:#e0a458;--bad:#f28b82;--ok:#7ee2a8;--code:#1e1e1e;--soft:#191919}}
+  *{box-sizing:border-box}
+  body{margin:0;padding:2.5rem 1.25rem 6rem;background:var(--bg);color:var(--fg);
+       font:16px/1.78 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+  main{max-width:980px;margin:0 auto}
+  h1{font-size:1.72rem;line-height:1.35;margin:0 0 .4rem}
+  h2{font-size:1.24rem;margin:2.5rem 0 .8rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  h3{font-size:1.03rem;margin:1.7rem 0 .5rem}
+  p,li{margin:.56rem 0}
+  .meta{color:var(--mut);font-size:.86rem;margin:0 0 1.5rem;line-height:1.7}
+  .lede{border-left:3px solid var(--accent);padding:.8rem 1.1rem;background:var(--soft);border-radius:0 5px 5px 0;margin:1.4rem 0}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.92rem;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--line);padding:.5rem .68rem;text-align:left;vertical-align:top}
+  th{background:var(--code);font-weight:600;white-space:nowrap}
+  code{background:var(--code);padding:.1em .36em;border-radius:3px;font-size:.88em;
+       font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  pre{background:var(--code);padding:.9rem 1rem;border-radius:5px;overflow-x:auto;font-size:.84rem;line-height:1.62}
+  pre code{background:none;padding:0}
+  blockquote{margin:1rem 0;padding:.5rem 1rem;border-left:3px solid var(--line);color:var(--mut)}
+  .tag{display:inline-block;font-size:.72rem;padding:.08rem .42rem;border-radius:3px;border:1px solid currentColor;vertical-align:.12em;white-space:nowrap}
+  .a{color:var(--ok)}.b{color:var(--accent)}.c{color:var(--warn)}.d{color:var(--mut)}
+  .r-hi{color:var(--bad);font-weight:600}.r-mid{color:var(--warn);font-weight:600}.r-lo{color:var(--ok);font-weight:600}
+  .box{border:1px solid var(--line);border-radius:7px;padding:.95rem 1.15rem;margin:1.25rem 0;background:var(--soft)}
+  .box h3{margin-top:0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+  footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+  a{color:var(--accent)}
+  ul{padding-left:1.3rem}
+  ol{padding-left:1.4rem}
+  .small{font-size:.88rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+
+<h1>OpenUI（thesysdev/openui）深度调研</h1>
+<p class="meta">
+  调研日期 2026-12-13 · 代码基线 <code>main@d347e541</code>（2026-12-11，版本发布提交）<br>
+  证据范围：仓库完整源码与规范（tarball 全量解包）· 官方文档站 · GitHub / npm 元数据 · Hacker News 讨论<br>
+  证据等级：<span class="tag a">A</span> 代码或规范直接验证　<span class="tag b">B</span> 官方文档/官方基准　<span class="tag c">C</span> 第三方单一来源　<span class="tag d">D</span> 本文推断
+</p>
+
+<div class="lede">
+  <strong>结论先说：</strong>OpenUI 不是“又一个 AI 聊天组件库”，而是一套<strong>把 LLM 输出约束成可流式渲染的 UI 程序</strong>的规范 + 多框架运行时。
+  它真正的技术资产是 <strong>OpenUI Lang 的流式解析不变量、位置参数语法、以及 59 组跨语言一致性夹具</strong>；
+  真正需要警惕的是 <strong>“开放标准”由单一厂商治理、可靠性能力被放在商业 Gateway/Autofix 里、以及没有 Go/Rust 运行时</strong>。
+  一句话：<strong>规范与解析器值得学，产品是否值得全量采用取决于你是否接受 Thesys 的开放核心模式。</strong>
+</div>
+
+<h2>1. 事实卡：它是什么、现在多大</h2>
+
+<table>
+<tr><th>维度</th><th>事实</th><th>证据</th></tr>
+<tr><td>定位</td><td>Generative UI 的“开放标准” + 框架：用 <code>LibrarySpec → Prompt → LLM → OpenUI Lang → Renderer</code> 让模型生成可交互界面，而不是纯文本或固定 JSON</td><td><span class="tag b">B</span></td></tr>
+<tr><td>仓库</td><td><code>thesysdev/openui</code>，创建于 2024-12-02，MIT License</td><td><span class="tag a">A</span></td></tr>
+<tr><td>热度（2026-12-13）</td><td>23,247 stars · 1,637 forks · 258 open issues · 70 watchers；最近推送 2026-12-12</td><td><span class="tag a">A</span></td></tr>
+<tr><td>代码构成</td><td>TypeScript 8.24 MB · Swift 2.07 MB · Kotlin 2.05 MB · SCSS 0.40 MB · Python 0.25 MB · Svelte/Vue/Angular 绑定。<strong>没有 Go，也没有 Rust</strong></td><td><span class="tag a">A</span></td></tr>
+<tr><td>规范版本</td><td>仓库内 <code>spec/language.md</code> 标注 <strong>1.1</strong>；公开 changelog 只记录到 1.0（2026-10-12 发布）</td><td><span class="tag a">A</span></td></tr>
+<tr><td>包版本</td><td><code>@openuidev/lang-core</code> 1.3.0 · <code>react-lang</code> 1.3.0 · <code>react-ui</code> 0.20.3 · <code>channels</code> 0.3.0 · <code>cli</code> 0.6.4 · <code>server</code> 0.9.0</td><td><span class="tag a">A</span></td></tr>
+<tr><td>一致性夹具</td><td><code>spec/fixtures/1.0/</code> 共 <strong>59</strong> 个用例目录：actions 10、editing 5、entry 7、errors 12、evaluation 9、grammar 7、state 5、streaming 4</td><td><span class="tag a">A</span></td></tr>
+<tr><td>内置组件规模</td><td>默认 <code>openuiLibrary</code> 约 <strong>70</strong> 个组件；<code>intelligent-ui</code> 52 个 / 6 组；<code>dashboard</code> 46 个 / 10 组</td><td><span class="tag a">A</span></td></tr>
+<tr><td>框架绑定</td><td>React、Vue 3、Svelte 5、Angular、SwiftUI、Jetpack Compose；另有 React Email、React Native、browser bundle</td><td><span class="tag a">A</span></td></tr>
+<tr><td>IM 渠道</td><td>Slack Block Kit、Teams Adaptive Cards、Discord Components V2、Telegram Rich Messages、WhatsApp Cloud API</td><td><span class="tag a">A</span></td></tr>
+<tr><td>生态热度（npm，近 30 天）</td><td><code>lang-core</code> 649 万 · <code>react-lang</code> 465 万 · <code>react-ui</code> 84.6 万 · <code>cli</code> 16.8 万 · <code>channels</code> 1.5 万</td><td><span class="tag a">A</span></td></tr>
+<tr><td>发版节奏</td><td>2026-12-07 同时发布 react/vue/svelte/angular-lang 1.3.0；12-08 至 12-11 连续发布 CLI、server、dashboard-library。高频小步</td><td><span class="tag a">A</span></td></tr>
+</table>
+
+<p><strong>一句话拆解：</strong>OpenUI 有三层，不能混为一谈：</p>
+<ol>
+<li><strong>规范层</strong>（MIT）：OpenUI Lang 语法、LibrarySpec、Prompt、消息协议、错误码、流式规则、59 组夹具。这是最值得独立评估的资产。</li>
+<li><strong>开源运行时</strong>（MIT）：<code>lang-core</code> 解析/求值/查询，<code>react-lang</code> 等渲染器，<code>react-ui</code> 现成聊天界面，<code>channels</code> 渠道编译器。</li>
+<li><strong>商业云</strong>（闭源服务）：OpenUI Gateway（多模型路由/回退/流式纠错）、Autofix（按次修复）、Reliability Monitoring、OpenUI Cloud 仪表盘、Reports API、Agent Builder。</li>
+</ol>
+
+<blockquote>
+“OpenUI is an open standard”是项目自述。<span class="tag d">D</span> 规范本身 MIT、夹具公开、可自行实现；但规范仓库与商业产品同属一家公司，没有独立标准委员会或外部治理流程。把它理解为<strong>“开放核心（open-core）+ 事实标准”</strong>更准确。
+</blockquote>
+
+<h2>2. 它解决什么问题：从“文本回答”到“可执行界面”</h2>
+
+<p>主流 AI 产品只有两种输出：Markdown 文本，或预先写死的 UI 组件（函数调用返回固定卡片）。前者不可交互，后者无法按对话自由组合。OpenUI 的答案是：<strong>让模型写一段很小的“UI 程序”，前端边收边解析、边渲染</strong>。</p>
+
+<pre><code>Component Library ──generateSystemPrompt──▶ System Prompt ──▶ LLM
+                                                              │
+                                                              ▼
+                                                     OpenUI Lang stream
+                                                              │
+                                        ┌─────────────────────┴─────────────────────┐
+                                        ▼                                           ▼
+                               Streaming Parser                            Error Recovery
+                          (auto-close, completed cache)              (drop smallest broken unit)
+                                        │
+                                        ▼
+                          Runtime: state / queries / mutations / actions
+                                        │
+                                        ▼
+                     React · Vue · Svelte · Angular · SwiftUI · Compose
+                                        │
+                                        ▼
+                          Slack / Teams / Discord / Telegram / WhatsApp</code></pre>
+
+<p>架构上最关键的一句话是官方文档里的：<strong>“The LLM generated the wiring. The runtime executes it.”</strong> <span class="tag b">B</span> 模型只负责生成一次“接线图”（布局、数据源、交互），之后的表单输入、查询刷新、按钮动作都在客户端运行时完成，<strong>不再调用模型</strong>。这带来两个直接好处：交互零延迟、token 只花在“生成界面”那一次。</p>
+
+<h2>3. 技术机制：OpenUI Lang 为什么能流式</h2>
+
+<h3>3.1 语法与程序模型</h3>
+
+<p>程序是“一行一条赋值语句”，入口固定为 <code>root</code>；参数按组件 schema 的属性顺序<strong>位置传参</strong>，不写属性名。<span class="tag a">A</span></p>
+
+<pre><code>root = Card([header, chart, askBtn])
+header = Header("Monthly Revenue", "Last 6 months")
+chart = BarChart(labels, [series])
+labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+series = Series("Revenue", [12000, 15000, 14000, 18000, 21000, 25000])
+askBtn = Button("Explain this chart", @ToAssistant("Explain the revenue chart"))</code></pre>
+
+<table>
+<tr><th>语句形态</th><th>示例</th><th>语义</th></tr>
+<tr><td>值语句</td><td><code>chart = BarChart(...)</code></td><td>组件/表达式，供其他语句引用</td></tr>
+<tr><td>状态声明</td><td><code>$days = "7"</code></td><td>用户或动作可写的响应式状态</td></tr>
+<tr><td>查询</td><td><code>tickets = Query("listTickets", {status: $status}, {rows: []})</code></td><td>流结束后调用宿主工具；依赖变化时重取</td></tr>
+<tr><td>变更</td><td><code>create = Mutation("create_ticket", {title: $title})</code></td><td>只由 <code>@Run</code> 触发</td></tr>
+</table>
+
+<p>语言支持前向引用（先写布局、后补数据）、三元表达式、算术/逻辑/比较、成员访问与索引、<code>@Each</code> 迭代、<code>@Count/@Sum/@Filter/@Sort/@Round</code> 等内置函数，以及库自定义的纯函数与动作。<span class="tag a">A</span></p>
+
+<h3>3.2 流式解析的三个关键不变量</h3>
+
+<p>这是 OpenUI 相比“把 JSON 流式吐出来”最扎实的工程部分：</p>
+<ol>
+<li><strong>任何前缀都是合法页面。</strong> 未闭合的字符串先补引号，未闭合的括号按逆序补齐（<code>autoClose</code>），因此 <code>root = Card([header</code> 已经能渲染一个空卡片。<span class="tag a">A</span></li>
+<li><strong>已完成语句只解析一次，永不改变。</strong> 解析器缓存“已完成前缀”，只对末尾 pending tail 反复解析；pending 语句即使被隐式闭合，也不能覆盖同名已完成语句。<span class="tag a">A</span></li>
+<li><strong>流式结果 == 一次性整段解析。</strong> 规范把这条写成 MUST：流结束时，语句、入口、错误、状态默认值必须与 batch parse 完全一致。<span class="tag a">A</span></li>
+</ol>
+
+<p>此外还有两条“反直觉但正确”的设计：<span class="tag a">A</span></p>
+<ul>
+<li><strong>不显示占位骨架。</strong> 数组里尚未解析到的引用直接省略，而不是留一个洞；页面永远只展示“已经确定”的部分。</li>
+<li><strong>流式期间不执行查询/变更。</strong> 只有状态声明先初始化。否则模型每吐一个字符就发一次请求，既浪费又会闪烁。</li>
+</ul>
+
+<h3>3.3 运行时：状态、查询、动作</h3>
+
+<table>
+<tr><th>能力</th><th>实现要点</th><th>意义</th></tr>
+<tr><td>响应式状态</td><td><code>$var</code> 是扁平 store；输入组件双向绑定；任何读取 <code>$var</code> 或查询结果的语句自动重算</td><td>不用模型参与，表单/筛选器即时联动</td></tr>
+<tr><td>查询</td><td><code>Query(tool, args, defaults, refreshSeconds?)</code>；按 args 与 <code>$</code> 依赖做缓存键；支持查询间依赖、循环检测、过期结果丢弃</td><td>把“取数”变成声明式；失败保留旧数据/默认值</td></tr>
+<tr><td>变更</td><td><code>Mutation(tool, args)</code>；返回 <code>{status, data, error}</code>；<code>@Run</code> 触发，失败会中止后续动作</td><td>写操作有明确生命周期</td></tr>
+<tr><td>动作</td><td><code>@ToAssistant</code>、<code>@OpenUrl</code>、<code>@Set</code>、<code>@Reset</code>、<code>@Run</code>、库自定义动作；事件携带表单状态</td><td>点击可继续对话，也可纯前端完成</td></tr>
+<tr><td>工具提供</td><td>宿主传入函数 map，或一个 MCP client；工具名大小写敏感</td><td>数据访问留在宿主侧，可接 REST/GraphQL/MCP</td></tr>
+</table>
+
+<h3>3.4 增量编辑与消息协议</h3>
+
+<p>编辑场景里，模型不重写整个页面，只返回<strong>变更的语句</strong>；宿主按语句名合并：同名替换、新名追加、<code>name = null</code> 删除，最后删除 <code>root</code> 不可达的语句。<span class="tag a">A</span> 这比“重新生成整棵 JSON 树”省 token，也更适合画布/仪表盘/Artifact 类产品。</p>
+
+<p>保存格式是一段带标记行的纯文本：<code>]]>openui:content</code>、<code>]]>openui:context</code>、<code>]]>openui:end</code>。模型永远看不到这些标记；宿主用 <code>buildMessage</code>/<code>parseMessage</code> 存取，表单值放在 context 里，刷新后仍能恢复。<span class="tag a">A</span></p>
+
+<h2>4. 工程完成度：代码里真实存在什么</h2>
+
+<p>这不是“README 驱动”的项目。解包后可以确认：</p>
+
+<table>
+<tr><th>层次</th><th>真实内容</th><th>评价</th></tr>
+<tr><td>核心</td><td><code>packages/lang-core</code>：lexer、语句切分、表达式解析、AST、schema 编译、materialize、错误丰富化、流式解析、求值器、查询管理器、MCP 适配、状态 store</td><td>边界清楚，无 React 依赖；流式与批处理共用同一套语句边界</td></tr>
+<tr><td>React</td><td><code>react-lang</code>（Renderer、错误边界、memo、provenance）、<code>react-headless</code>（聊天状态）、<code>react-ui</code>（现成聊天布局与默认组件库）</td><td>错误边界保留“最后一次成功渲染”，不会因单个组件抛错白屏</td></tr>
+<tr><td>多框架</td><td>Vue/Svelte/Angular 绑定；SwiftUI 宏定义组件；Jetpack Compose + KSP + Gradle 插件</td><td>跨语言覆盖在同类项目中少见</td></tr>
+<tr><td>渠道</td><td><code>channels</code> 把同一棵树编译成 Slack Block Kit / Teams Adaptive Cards / Discord / Telegram / WhatsApp；图表可栅格化为 PNG</td><td>“payload 层，不碰 transport”的定位很清醒</td></tr>
+<tr><td>集成</td><td>LangChain/LangGraph（AG-UI）、Vercel AI SDK、Mastra、Google ADK、assistant-ui、CopilotKit、A2UI v1.0 profile</td><td>不绑定单一 Agent 框架</td></tr>
+<tr><td>工具链</td><td>CLI（脚手架/生成 prompt/JSON Schema/部署）、browser bundle、devtools、observability、React Email</td><td>从原型到生产的链路基本齐</td></tr>
+<tr><td>测试</td><td>除单元测试外，有跨语言一致性夹具 59 组；规范明确规定“夹具与文字冲突时视为规范 bug”</td><td>这是“标准”而非“SDK”的最强证据</td></tr>
+</table>
+
+<p class="small">工程信号：<span class="tag a">A</span> 规范把流式、编辑合并、错误恢复写成 MUST，并给每条规则配夹具；<code>error</code> 对象带 <code>statementId</code>、<code>path</code>、<code>hint</code>，可以直接回灌给模型做一行修复。这比“解析失败就整页报错”成熟得多。</p>
+
+<h2>5. Token 效率：官方数字、机制与水分</h2>
+
+<h3>5.1 官方基准</h3>
+
+<p>仓库 <code>benchmarks/</code> 用 GPT-5.2、temperature 0 生成 7 个场景，再用 tiktoken（GPT-5 编码器）计数：<span class="tag a">A</span></p>
+
+<table>
+<tr><th>场景</th><th>YAML</th><th>Vercel JSON-Render</th><th>Thesys C1 JSON</th><th>OpenUI Lang</th><th>vs Vercel</th></tr>
+<tr><td>simple-table</td><td>316</td><td>340</td><td>357</td><td><strong>148</strong></td><td>-56.5%</td></tr>
+<tr><td>chart-with-data</td><td>464</td><td>520</td><td>516</td><td><strong>231</strong></td><td>-55.6%</td></tr>
+<tr><td>contact-form</td><td>762</td><td>893</td><td>849</td><td><strong>294</strong></td><td><strong>-67.1%</strong></td></tr>
+<tr><td>dashboard</td><td>2,128</td><td>2,247</td><td>2,261</td><td><strong>1,226</strong></td><td>-45.4%</td></tr>
+<tr><td>pricing-page</td><td>2,230</td><td>2,487</td><td>2,379</td><td><strong>1,195</strong></td><td>-52.0%</td></tr>
+<tr><td>settings-panel</td><td>1,077</td><td>1,244</td><td>1,205</td><td><strong>540</strong></td><td>-56.6%</td></tr>
+<tr><td>e-commerce-product</td><td>2,145</td><td>2,449</td><td>2,381</td><td><strong>1,166</strong></td><td>-52.4%</td></tr>
+<tr><td><strong>合计</strong></td><td><strong>9,122</strong></td><td><strong>10,180</strong></td><td><strong>9,948</strong></td><td><strong>4,800</strong></td><td><strong>-52.8%</strong></td></tr>
+</table>
+
+<p>官方营销语“最多省 67%”对应的是 contact-form 单场景；<strong>七场景合计是 -52.8%（对 Vercel）/-51.7%（对 C1）/-47.4%（对 YAML）</strong>。<span class="tag b">B</span></p>
+
+<h3>5.2 省在哪里</h3>
+
+<ul>
+<li><strong>不重复键名</strong>：JSON 每个节点都写 <code>type</code>/<code>props</code>/<code>children</code>；OpenUI 用位置参数，只写值。</li>
+<li><strong>短引用</strong>：<code>labels</code>、<code>series</code> 定义一次，多处按名引用；JSON 要么内联重复，要么用生成的元素 ID。</li>
+<li><strong>无标点税</strong>：少掉大量引号、花括号、方括号和转义。</li>
+<li><strong>数据仍占大头</strong>：dashboard 只省 45%，因为表格/图表数据本身无法压缩；<strong>数据越重，相对节省越接近 40–45%</strong>，而不是 67%。<span class="tag d">D</span></li>
+</ul>
+
+<h3>5.3 需要打折扣的四个点</h3>
+
+<div class="box">
+<ol>
+<li><strong>四种格式不是独立生成的。</strong> 官方文档自己写明：“Each format is derived from the same LLM output, not independently generated.” <span class="tag b">B</span> 也就是说，它比较的是<em>同一棵 AST 的不同序列化</em>，不是“让模型分别写 JSON / YAML / OpenUI 的真实成功率与 token”。这能证明“表示更紧凑”，不能完全证明“模型生成更省”。</li>
+<li><strong>只算输出 token，不算系统提示。</strong> 基准所用的 system prompt 为 13,194 字符 / 153 行，粗估 3,000–3,800 tokens <span class="tag d">D</span>；contact-form 的输出只有 294 tokens。小 UI 场景下，输入提示的体量远大于省下的输出。多轮对话可靠 prompt caching 摊薄，但首轮 TTFT 不会消失。</li>
+<li><strong>延迟模型是“60 tok/s 匀速解码”。</strong> 官方自己注明未计 TTFT 与网络 <span class="tag b">B</span>；真实端到端加速通常小于 2–3 倍，尤其是小页面。</li>
+<li><strong>对比对象包含自家旧格式 C1 JSON。</strong> Thesys 既是被测方也是裁判方；Vercel json-render 的 JSONL 用“每个元素一条 add patch + 生成 ID”的表示，也确实比必要的更啰嗦。基准可复现，但不是独立第三方评测。</li>
+</ol>
+</div>
+
+<p><strong>更实在的 ROI 判断：</strong>如果产品是<strong>数据密集的仪表盘/报表</strong>，省 40–50% 输出 token + 少一次“先 JSON 后渲染”的往返，价值明确；如果是<strong>一句回答配一个小卡片</strong>，省下的输出 token 可能抵不过 system prompt 与工程复杂度。<span class="tag d">D</span></p>
+
+<h2>6. 竞品与生态位</h2>
+
+<table>
+<tr><th>方案</th><th>生成形态</th><th>流式</th><th>组件来源</th><th>内置取数/交互</th><th>许可/治理</th><th>最适合</th></tr>
+<tr><td><strong>OpenUI</strong></td><td>行式 DSL（<code>id = Comp(args)</code>）</td><td>强：每个前缀都可渲染</td><td>库 + 自定义</td><td>有 Query/Mutation/动作/表单</td><td>MIT，Thesys 主导</td><td>自有产品内的对话式 UI、仪表盘、跨端</td></tr>
+<tr><td><strong>A2UI（Google）</strong></td><td>JSON 消息（createSurface/updateComponents/updateDataModel）</td><td>有，消息级</td><td>Catalog</td><td>协议层，运行时需自建</td><td>Apache-2.0，Google 主导</td><td>Flutter/Angular/Lit 原生渲染、AG-UI 生态</td></tr>
+<tr><td><strong>json-render（Vercel Labs）</strong></td><td>JSONL / RFC 6902 patch</td><td>有，补丁级</td><td>Catalog + registry</td><td>无内置取数</td><td>Apache-2.0，Vercel Labs</td><td>多目标输出（React/Vue/Svelte/PDF/Email/终端）</td></tr>
+<tr><td><strong>CopilotKit OpenGenUI</strong></td><td>注册 React 组件 + 自由 HTML/SVG（iframe）</td><td>部分</td><td>组件 + 开放 HTML</td><td>有聊天 UI</td><td>MIT</td><td>一次性创意视觉、开放布局</td></tr>
+<tr><td><strong>MCP Apps（SEP-1865）</strong></td><td>服务端预置 HTML/CSS/JS，<code>ui://</code> 资源</td><td>资源级，非增量</td><td>开发者手写</td><td>宿主沙箱 + postMessage</td><td>MCP 官方扩展</td><td>分发到 ChatGPT/Claude/Copilot 等外部宿主</td></tr>
+<tr><td><strong>AG-UI</strong></td><td>事件协议（文本/工具/状态事件）</td><td>是</td><td>不限定</td><td>传输层</td><td>MIT</td><td>把 Agent 输出接进自有前端</td></tr>
+</table>
+
+<p><strong>生态位判断：</strong><span class="tag d">D</span> OpenUI 与 A2UI/json-render 是“生成层”竞争，与 AG-UI 是“传输层”互补，与 MCP Apps 是“自有产品 vs 外部宿主”的分工。OpenUI 自己也提供 A2UI v1.0 profile 包，说明它更想“兼容并吸收”，而不是纯对抗。</p>
+
+<div class="two">
+<div class="box">
+<h3 class="ok">OpenUI 更强的地方</h3>
+<ul>
+<li>流式渲染的“每个前缀都合法”做得最细，且有规范夹具</li>
+<li>内置 Query/Mutation/状态/表单，生成一次即可离线交互</li>
+<li>React/Vue/Svelte/Angular/SwiftUI/Compose 全平台绑定</li>
+<li>IM 渠道编译器直接产出原生卡片</li>
+<li>错误对象可回灌模型，支持增量修复</li>
+</ul>
+</div>
+<div class="box">
+<h3 class="bad">OpenUI 更弱的地方</h3>
+<ul>
+<li>无 Go/Rust 运行时；Python 只有 server，没有 parser</li>
+<li>规范依赖 ECMAScript 语义，跨语言实现有隐性成本</li>
+<li>“开放标准”由单一厂商治理，可靠性能力在商业云</li>
+<li>位置参数对库演进有强约束（只能尾部加属性）</li>
+<li>版本迭代快，0.x 包不少，API 仍有变动</li>
+</ul>
+</div>
+</div>
+
+<h2>7. 商业化与治理：开放标准，还是开放核心？</h2>
+
+<table>
+<tr><th>商业产品</th><th>作用</th><th>与开源的关系</th></tr>
+<tr><td>OpenUI Gateway</td><td>OpenAI 兼容的多模型入口；提供商故障回退；流式校验/纠错</td><td>可选。不用 Gateway 也能跑开源链路</td></tr>
+<tr><td>Autofix</td><td>把无效的 OpenUI Lang 生成修成合法程序；按次计费</td><td>JS 包本地先解析，只把坏样本发 API；Python 无 parser，全部送检</td></tr>
+<tr><td>Reliability Monitoring</td><td>失败率、重复错误、失败生成回放</td><td>走 Gateway 自动开启；自建推理用 Observability SDK</td></tr>
+<tr><td>OpenUI Cloud / Reports / Agent Builder</td><td>托管仪表盘、报告、无代码 Agent</td><td>闭源服务，和 OSS 运行时解耦</td></tr>
+<tr><td>OUI-1 模型</td><td>26B 总参 / 4B 激活的 DiffusionGemma 微调，专门生成 OpenUI Lang；Apache-2.0 权重</td><td>用 OpenUI parser 做可验证奖励（自蒸馏），是“语言 + 解析器”路线的强背书</td></tr>
+</table>
+
+<p><strong>定价信号：</strong>Gateway 免费 / Build $49/月 / Grow $499/月 / Scale 定制；API 调用超出套餐后 $0.001–0.002/次；Autofix 每次修复 $0.02；BYOK 模型 token 不加价。<span class="tag b">B</span> 这说明商业化的核心不是“卖 token”，而是<strong>卖可靠性、纠错、可观测性与托管能力</strong>。</p>
+
+<h3>治理与“开放”的边界</h3>
+
+<ul>
+<li><span class="tag a">A</span> 规范、解析器、渲染器、夹具均为 MIT；任何团队可以 fork 并自行实现。</li>
+<li><span class="tag a">A</span> 但规范文件与商业公司同仓，版本节奏由 Thesys 控制；没有独立 TSC/投票/认证流程。</li>
+<li><span class="tag c">C</span> 名称与 W3C Community Group “Open UI”（<code>open-ui.org</code>，已存在近十年）冲突，HN 上有人明确指出；这对搜索、品牌与“标准”心智是长期噪音。</li>
+<li><span class="tag a">A</span> <code>lang-core</code> 的 npm <strong>postinstall 默认发送安装遥测</strong>到 PostHog（经 CloudFront 代理）：随机安装 ID、加盐项目 ID、Node/OS/包管理器/CI/Docker 元数据；不含源码、路径、仓库名、prompt。可用 <code>OPENUI_TELEMETRY_DISABLED=1</code> 或 <code>DO_NOT_TRACK=1</code> 关闭。运行时遥测是 opt-in。</li>
+</ul>
+
+<blockquote>
+这不是“假开源”，而是典型的 open-core：<strong>语言与运行时开放，生产可靠性闭源</strong>。是否可接受，取决于你是否愿意把“模型输出纠错”这条命脉交给供应商；如果不愿意，就必须自己承担解析失败率与重试逻辑。
+</blockquote>
+
+<h2>8. 风险清单</h2>
+
+<table>
+<tr><th>风险</th><th>等级</th><th>证据/说明</th><th>缓解</th></tr>
+<tr><td>治理单点 / 供应商锁定</td><td class="r-hi">高</td><td>规范与商业公司同源；Gateway/Autofix 是闭源服务</td><td>只用 MIT 运行时；自建校验与重试；把规范当“可 fork 的 DSL”而非不可变标准</td></tr>
+<tr><td>跨语言语义不一致</td><td class="r-mid">中高</td><td>规范要求其他语言复现 ECMA-262 的 ToNumber、IsLooselyEqual、localeCompare <span class="tag a">A</span></td><td>以 59 组夹具做验收；对数字/字符串/排序边界单独加测试</td></tr>
+<tr><td>模型输出不稳定</td><td class="r-mid">中</td><td>DSL 不是原生 JSON，模型需要学习；官方用 Autofix 兜底</td><td>强 prompt + few-shot；本地解析后把结构化 error 回灌；保留“降级为文本”路径</td></tr>
+<tr><td>数据/工具授权</td><td class="r-mid">中</td><td>模型决定 Query 的工具名与参数；浏览器侧 toolProvider 可被任意调用；官方明确要求“每个工具自己检查权限” <span class="tag b">B</span></td><td>工具白名单；服务端鉴权；只暴露只读工具；<code>@OpenUrl</code> 域名白名单；自定义动作逐参数校验</td></tr>
+<tr><td>版本 churn</td><td class="r-mid">中</td><td>react-ui 0.20.x、channels 0.3.x；1.1→1.3 在两个月内多次变更，含 breaking 行为说明 <span class="tag a">A</span></td><td>锁版本；优先用 <code>lang-core</code> 稳定 API；订阅 changelog</td></tr>
+<tr><td>基准可信度</td><td class="r-mid">中</td><td>自测、同源投影、只算输出、自家 C1 作对比 <span class="tag b">B</span></td><td>用自己的 20–50 条真实 prompt 复测；同时测“解析成功率/首屏时间/人工评分”</td></tr>
+<tr><td>可访问性</td><td class="r-mid">中</td><td>HN 评论批评“div soup / 不是 Web 标准” <span class="tag c">C</span>；实际取决于你实现的组件库</td><td>组件库层做语义化与键盘导航；生成层只约束组件，不约束 DOM</td></tr>
+<tr><td>前端兼容性</td><td class="r-lo">低中</td><td>README 要求 React ≥19 <span class="tag b">B</span>；<code>react-lang</code> 发布包 peer 为 <code>*</code>，<code>react-ui</code> 使用 catalog <code>^18.3.1 || ^19.0.0</code>，但官方未声明 18 的测试覆盖 <span class="tag a">A</span></td><td>若停留在 React 18，先做兼容性 spike，不要假设官方支持</td></tr>
+<tr><td>安装遥测</td><td class="r-lo">低中</td><td>postinstall 默认上报 <span class="tag a">A</span></td><td>CI/企业环境显式设置 <code>DO_NOT_TRACK=1</code></td></tr>
+<tr><td>依赖体积</td><td class="r-lo">低中</td><td><code>react-ui</code> 引入 Radix 等一批 UI 依赖 <span class="tag a">A</span></td><td>只用 <code>react-lang</code> + 自建组件库；或 browser bundle 隔离</td></tr>
+</table>
+
+<h2>9. 适用与不适用</h2>
+
+<div class="two">
+<div class="box">
+<h3 class="ok">适合</h3>
+<ul>
+<li>对话式数据分析 / 仪表盘：查询、筛选、图表、下钻</li>
+<li>需要“同一份 UI 描述”渲染到 Web、iOS、Android、邮件的产品</li>
+<li>要在 Slack/Teams/Discord 里返回可交互原生卡片</li>
+<li>画布/Artifact 类产品：模型只返回增量补丁</li>
+<li>希望把“生成”和“执行”分离，交互不回调模型</li>
+</ul>
+</div>
+<div class="box">
+<h3 class="bad">不适合</h3>
+<ul>
+<li>只需要固定几张卡片：函数调用 + 预置组件更简单</li>
+<li>必须纯 Go / 无 Node 运行时：目前没有 Go parser</li>
+<li>需要完全开放 HTML/CSS 的创意视觉：应走沙箱 HTML 路线</li>
+<li>强监管、要求独立标准治理与认证：当前治理不满足</li>
+<li>团队无法承担 DSL 学习与失败回退成本</li>
+</ul>
+</div>
+</div>
+
+<h2>10. 对 go_hive 的落地评估</h2>
+
+<p class="small">以下是基于当前仓库现状的推断 <span class="tag d">D</span>：go_hive 是 OpenHive 的纯 Go 重写，硬约束是 <code>CGO_ENABLED=0</code>、离线可构建、新增依赖需批准；前端是 React 18.3.1 + Vite；已有 ACP、queenmail、群聊、工具与 SSE 流式链路。OpenUI 没有 Go 运行时，前端 README 又要求 React 19——这两点是落地前必须回答的问题。</p>
+
+<table>
+<tr><th>方案</th><th>做法</th><th>工作量</th><th>主要风险</th><th>适配度</th></tr>
+<tr><td><strong>A. 全量采用 OSS</strong></td><td>前端升级/验证 React 19，引入 <code>react-lang</code>（可只用自己的组件库）；Go 侧只负责生成 prompt 与转发流</td><td>中</td><td>React 版本、前端依赖膨胀；Go 侧仍需 prompt 生成器</td><td class="ok">较高</td></tr>
+<tr><td><strong>B. 只用规范，自建 Go 解析器</strong></td><td>按 <code>spec/language.md</code> + 59 组夹具实现 Go parser/evaluator/query manager；前端自建渲染器</td><td>高（约 3–6k 行 Go + 测试）</td><td>ECMAScript 语义、流式边界、长期维护；容易与上游漂移</td><td class="warn">中</td></tr>
+<tr><td><strong>C. 只借 prompt + 消息协议</strong></td><td>用 OpenUI 的 LibrarySpec/消息格式，但输出简化为自家 JSON；前端用现有组件渲染</td><td>低–中</td><td>失去 OpenUI 生态兼容；流式与错误恢复要自己做</td><td class="ok">高（短期）</td></tr>
+<tr><td><strong>D. 试点后再决定</strong></td><td>先做 2 周 spike：小库 + 100 条真实 prompt + 双模型，测解析成功率/首屏/人工评分</td><td>低</td><td>需要真实场景与评测人力</td><td class="ok">最高</td></tr>
+</table>
+
+<div class="box">
+<h3>建议路线：D → A，暂不碰 B</h3>
+<ol>
+<li><strong>第 1 周：</strong>从 go_hive 现有聊天/群聊里选 20–30 个真实回答形态（消息卡片、工具调用结果、图表、审批表单、任务状态），定义一个最小 LibrarySpec；用 TS CLI 预生成 <code>spec.json</code> 与 system prompt，Go 侧只读文件，不引入 Node 运行时。</li>
+<li><strong>第 2 周：</strong>前端做两个对照：<code>react-lang</code> 在 React 18.3 下是否可跑（peer 允许，但 README 写 19）；若不行，评估升级 React 19 的成本，或改用 browser bundle/自建渲染。</li>
+<li><strong>评测：</strong>每个场景跑 3 个模型 × 多温度，记录：首次可渲染时间、解析错误率、需要 Autofix/重试的比例、token、人工可读性、动作正确率。重点看<strong>“无 Autofix 时的成功率”</strong>，因为那才是开源链路的真实成本。</li>
+<li><strong>决策门槛（建议）：</strong>无 Autofix 解析成功率 ≥95%、首屏 p95 ≤2s、token 相比自家 JSON 方案省 ≥35%、动作/权限无高危问题——才进入产品化；否则退回 C（只借 prompt/协议）。</li>
+<li><strong>安全：</strong>Query 工具名与参数由模型决定，必须在 Go 侧做工具白名单与用户鉴权；<code>@OpenUrl</code> 做域名白名单；自定义动作逐参数校验；不要在前端放长期凭据。</li>
+</ol>
+</div>
+
+<p><strong>和 ACP/queenmail/群聊的结合点：</strong><span class="tag d">D</span> 把 OpenUI 消息作为一种新的消息 content-type（与 Markdown 并列），<code>openui:end</code> 作为流结束标记；动作事件映射为现有的 ACP/queen 事件；群聊里可用 <code>channels</code> 的思路把同一棵树编译成 Slack/Teams 卡片。这样即使不采用 React 渲染器，也能先复用“程序模型 + 动作/状态语义”。</p>
+
+<h2>11. 采用前的验证清单</h2>
+
+<ol>
+<li><strong>解析器：</strong>用 59 组夹具跑目标语言实现；重点测未闭合字符串、括号、三元跨行、重复定义、前向引用、<code>@Each</code> 作用域。</li>
+<li><strong>流式：</strong>把同一段程序按 1 字符/3 字符/随机 chunk 切开，确认每帧可渲染且最终结果等于 batch parse。</li>
+<li><strong>模型：</strong>用你的真实 system prompt 与 50–100 条业务 prompt，统计 unknown-component / missing-required / type-mismatch 的分布；确认是否必须上 Autofix。</li>
+<li><strong>库演进：</strong>确认团队能遵守“只在尾部加属性、不重排、不删除；新必填属性必须有默认值”，否则历史消息会渲染错位。</li>
+<li><strong>安全：</strong>模拟恶意模型输出：调用未授权工具、<code>@OpenUrl</code> 到外域、伪造自定义动作、在字符串里塞 HTML/JS；确认宿主全部拒绝。</li>
+<li><strong>前端：</strong>验证 React 版本、SSR/水合、错误边界、query 取消、内存泄漏（长会话反复解析）。</li>
+<li><strong>合规：</strong>设置 <code>DO_NOT_TRACK=1</code>；确认 postinstall 遥测策略；评估是否需要 fork/私有 registry。</li>
+<li><strong>成本：</strong>把 system prompt 计入；比较“OpenUI + 缓存”与“自家 JSON + 原生 structured outputs”的真实单轮成本。</li>
+</ol>
+
+<h2>12. 结论</h2>
+
+<p><strong>值得研究，值得试点，不建议无条件全量押注。</strong></p>
+<ul>
+<li><strong>技术上是真东西：</strong>流式解析不变量、错误恢复、增量编辑、查询/状态运行时、59 组跨语言夹具，都是可复用的工程资产；OUI-1 用 parser 做可验证奖励，也证明这条路线能反哺模型训练。</li>
+<li><strong>商业上是开放核心：</strong>语言 MIT，可靠性（Gateway/Autofix/Monitoring）闭源；采用前要明确“谁负责模型输出失败”。</li>
+<li><strong>对 go_hive：</strong>最大障碍不是语言，而是<strong>没有 Go 运行时 + React 版本待验证 + 纯 Go/离线的硬约束</strong>。先做“Go 生成 prompt、前端渲染”的薄试点，用真实数据决定是否值得把 parser 移植进 Go。</li>
+</ul>
+
+<footer>
+  <p><strong>主要来源</strong>（均于 2026-12-13 访问）：</p>
+  <ul>
+    <li>仓库与源码：<a href="https://github.com/thesysdev/openui">github.com/thesysdev/openui</a>（main@d347e541，全量 tarball 解包核对）</li>
+    <li>规范：<code>spec/language.md</code>（1.1）、<code>spec/overview.md</code>、<code>spec/prompt.md</code>、<code>spec/fixtures/1.0/</code></li>
+    <li>基准：<code>benchmarks/README.md</code> 与 <a href="https://www.openui.com/docs/openui-lang/benchmarks">openui.com/docs/openui-lang/benchmarks</a></li>
+    <li>架构：<a href="https://www.openui.com/docs/openui-lang/architecture">openui.com/docs/openui-lang/architecture</a>；对比：<a href="https://www.openui.com/docs/openui-lang/comparison">openui.com/docs/openui-lang/comparison</a></li>
+    <li>商业化：<a href="https://www.openui.com/blog/oui-1">OUI-1 发布文</a>、<a href="https://www.openui.com/blog/state-of-generative-ui-report">State of Generative UI</a>、<a href="https://www.openui.com/docs/gateway/pricing-credits">Gateway 定价</a></li>
+    <li>第三方讨论：<a href="https://news.ycombinator.com/item?id=48770133">HN: OpenUI – Open Standard for Generative UI</a>（34 pts / 13 comments）</li>
+    <li>竞品：<a href="https://github.com/google/A2UI">google/A2UI</a>、<a href="https://github.com/vercel-labs/json-render">vercel-labs/json-render</a></li>
+  </ul>
+  <p class="small">说明：本报告中的 star/下载量/issue 数为调研时点快照；npm 下载量异常高，可能包含 CI、镜像与下游依赖，不能直接等同于生产采用量。基准数字来自项目自测，未做独立复现。</p>
+</footer>
+
+</main>
+</body>
+</html>

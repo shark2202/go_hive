@@ -15,11 +15,12 @@ import (
 	"testing"
 )
 
-// Lane baselines at 00d51e22.
+// Lane baselines at 00d51e22; the databases and family baselines were
+// recomputed at 0441f044 when mysql and sqlite joined the databases lane.
 const (
-	databasesDigestBaseline = "bcb63e5398b6e5c61f2f188958bb8e8f6e8a3e0d645842712d7286f5d6c4a049"
+	databasesDigestBaseline = "cd0b657d3868427080ba68b7ad384de5583ba080af425ff76a6ec064e04db6ae"
 	platformDigestBaseline  = "6814f1fc3eea0097cd9f50cb4d2c362ebbb654f4bb723669ce5cc38d29d9d9dc"
-	familyDigestBaseline    = "4a8904300aac244b8e5cef3ea0a1514153eaac23ebb027da8fca81a5920ffcbd"
+	familyDigestBaseline    = "b7fafab15a4eab20b2c6497ebb81a79c2343d1cef2d41460ae11bdc8ceecaf4e"
 )
 
 func digestOf(t *testing.T, registry *Registry) string {
@@ -53,11 +54,11 @@ func assertDigest(t *testing.T, registry *Registry, want string) {
 // Python tool surface is covered by the tool contract freeze.
 func TestCatalogDigest(t *testing.T) {
 	databases := NewDatabasesRegistry()
-	if got := databases.Names(); !reflect.DeepEqual(got, []string{"postgres", "redis", "mongodb", "supabase"}) {
+	if got := databases.Names(); !reflect.DeepEqual(got, []string{"postgres", "redis", "mongodb", "supabase", "mysql", "sqlite"}) {
 		t.Fatalf("databases registry tools = %v", got)
 	}
-	if got := databases.ActionCount(); got != 32 {
-		t.Fatalf("databases action count = %d, want 32", got)
+	if got := databases.ActionCount(); got != 45 {
+		t.Fatalf("databases action count = %d, want 45", got)
 	}
 	assertDigest(t, databases, databasesDigestBaseline)
 
@@ -71,8 +72,8 @@ func TestCatalogDigest(t *testing.T) {
 	assertDigest(t, platform, platformDigestBaseline)
 
 	family := NewRegistry()
-	if got := family.ActionCount(); got != 65 {
-		t.Fatalf("family action count = %d, want 65", got)
+	if got := family.ActionCount(); got != 78 {
+		t.Fatalf("family action count = %d, want 78", got)
 	}
 	assertDigest(t, family, familyDigestBaseline)
 }

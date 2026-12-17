@@ -94,6 +94,11 @@
 - mcp-parity-20261125.md — 2026-11-25 14:38 · 手工审计 · MCP 装载/注册/传输；R5 已修（bb8cccb1a）
 - trigger-webhook-parity-20261125.md — 2026-11-25 14:39 · 手工审计 · Trigger/Webhook；unload/update 错误/AI 校验/405 已修
 - credentials-architecture.html — 2026-11-25 15:39 · 架构页 · Credentials 存储/Provider/一致性（§4.1/C1 已更正）
+- sep-3415-events-research-20261208.html — 2026-12-08 11:13 · 深度调研 · MCP Events 扩展（SEP-3415 / Beta 规范 / 官方矩阵 / ext-events issues）；含四层文本时效、游标与空档语义硬伤、对 go_hive 的落地口径与可复跑验据
+- tasks-extension-research-20261208.html — 2026-12-08 11:13 · 深度调研 · MCP Tasks 扩展（2026-07-28 规范 / SEP-2663 / ext-tasks issues / 官方矩阵）；含旧版三硬伤、一致性分区、TTL 与断线语义薄弱处 A–F、与 Events 的咬合（#38 ↔ ext-events#26）、本仓 queenmail `tasks/update` 错误码不一致
+- freehand-research-20261210.html — 2026-12-10 · 深度调研 · microsoft/FreeHand（v0.1.5 / arXiv 2612.02442 / 11 设置基准 / 消融 / issue #94 #12 #232 #203）；含单 bash 工具与自管上下文机制、模型相关反转、安全与复现边界、对 go_hive 的六条可迁移动作与「不要照搬」清单
+- openui-research-20261213.html — 2026-12-13 · 深度调研 · thesysdev/openui（main@d347e541 / spec 1.1 / lang-core 1.3.0 / 59 组夹具）；含流式解析不变量、token 基准拆解与四处折扣、开放核心治理、无 Go 运行时与对 go_hive 的 D→A 落地评估
+- freehand-prompt-bilingual-20261211.md — 2026-12-11 · 提示词归档 · Freehand 系统提示词完整原文（202 words，SHA-256 校验）+ 中文直译 + 逐段译注 + 占位符/加载机制 + 全部模型可见文本清单（bash 工具描述、进度提示、压缩摘要、context 模板、状态行）
 - slot-20261125-14.md — 2026-11-25 15:40（补档；交付件 14:00 构建 @ f848b7d12，未重建） · 1.0.27-go.1 · HEAD f848b7d12 · compat=ok
 - slot-20261125-16.md — 2026-11-25 16:03  · 1.0.27-go.1 · HEAD 951c5f774 · compat=ok
 - slot-20261125-18.md — 2026-11-25 18:02  · 1.0.27-go.1 · HEAD c682e680f · compat=ok

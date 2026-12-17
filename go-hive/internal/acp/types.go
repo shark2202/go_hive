@@ -112,9 +112,38 @@ type SessionNewParams struct {
 	AdditionalDirectories []string    `json:"additionalDirectories,omitempty"`
 }
 
+// SessionMode is one mode an agent offers in a session/new result.
+type SessionMode struct {
+	ID          string `json:"id"`
+	Name        string `json:"name,omitempty"`
+	Description string `json:"description,omitempty"`
+}
+
+// SessionModes is the modes block of session/new. Agents without modes leave
+// it out, so a configured mode is validated only when this is present.
+type SessionModes struct {
+	CurrentModeID  string        `json:"currentModeId"`
+	AvailableModes []SessionMode `json:"availableModes"`
+}
+
+// SetModeParams is the session/set_mode request.
+type SetModeParams struct {
+	SessionID string `json:"sessionId"`
+	ModeID    string `json:"modeId"`
+}
+
+// SetConfigOptionParams is the session/set_config_option request. Value is the
+// string the agent's config select reports (for a model tuple, its JSON text).
+type SetConfigOptionParams struct {
+	SessionID string `json:"sessionId"`
+	ConfigID  string `json:"configId"`
+	Value     string `json:"value"`
+}
+
 // SessionNewResult is the session/new response.
 type SessionNewResult struct {
-	SessionID string `json:"sessionId"`
+	SessionID string        `json:"sessionId"`
+	Modes     *SessionModes `json:"modes,omitempty"`
 }
 
 // SessionRefParams resumes or loads a session.

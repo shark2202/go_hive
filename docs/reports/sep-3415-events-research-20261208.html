@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEP-3415 Events Extension 深度调研 — MCP 事件扩展</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:980px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3,.g4,.g2{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:21px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.card.ok .v{color:var(--ok)} .card.warn .v{color:var(--warn)} .card.bad .v{color:var(--bad)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2)}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;text-align:right} code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px} .missing{color:#f2a3a3}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:900px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Hive · MCP · Protocol Research</div><h1>SEP-3415 <span>Events Extension</span> 深度调研</h1>
+<p class="lede">MCP 从「请求-响应」走向「事件驱动」的那块拼图。<b>结论先行</b>：wire 层（尤其是 webhook 安全）写得比多数商业 webhook 产品更完整；<b>语义层仍停在「客户端自己想办法」</b>——游标、空档判定、TTL 续约、去重的复杂度被规范显式推给客户端 SDK，而 SDK 指导全在非规范性的 Appendix A。官方 SDK 尚未发版，官方矩阵自承「多数实现早于 Final、跟的是 draft」。对 go_hive：<b>阻塞点在协议版本，不在这个扩展</b>。</p>
+<div class="meta"><span>生成：<b>2026-12-08 11:13 CST</b></span><span>SEP 状态：<b>Final</b>（2026-11-19 合入）</span><span>扩展状态：<b>Beta</b> <code>io.modelcontextprotocol/events</code></span><span>最低协议版本：<b>2026-07-28</b></span></div>
+<div class="toc"><a href="#scope">00 口径与证据等级</a><a href="#stack">01 四层文本</a><a href="#skeleton">02 骨架</a><a href="#choices">03 设计取舍</a><a href="#weak">04 薄弱处</a><a href="#friction">05 规范摩擦</a><a href="#security">06 安全面</a><a href="#eco">07 生态</a><a href="#hive">08 对 go_hive</a><a href="#repro">09 可复跑</a><a href="#gap">10 未覆盖</a></div></header>
+
+<section id="scope"><h2><span class="num">00</span>口径与证据等级</h2>
+<p>本页把「证据」按可用性分三级，结论只在其标注的级别内成立。</p>
+<div class="grid g3">
+<div class="card"><div class="k">L1 原文可核</div><div class="v">SEP 全文 + Beta 规范</div><div class="d">1,262 行 SEP 与 852 行 Beta 规范全部读完；规范句逐条机器比对</div></div>
+<div class="card"><div class="k">L2 独立来源</div><div class="v">issue / 官方矩阵 / 第三方表</div><div class="d">ext-events 31 个 issue 标题 + 7 篇正文；官方 client-matrix；Svix 生态表</div></div>
+<div class="card"><div class="k">L3 端到端</div><div class="v">未做</div><div class="d">没有跑任何实现：官方 TS/Python SDK PR 未合，conformance 未合</div></div>
+</div>
+<div class="callout info"><b>读法</b>：「规范说了什么」= L1；「实现怎么做的」= 引用 issue 作者给出的 commit 链接，<b>我未逐个 clone 复核</b>，属转述（L2）。凡涉及「某客户端行为不同」的断言，均标为 L2。</div>
+</section>
+
+<section id="stack"><h2><span class="num">01</span>四层文本与各自的时效</h2>
+<p>这条链上最容易犯的错，是拿「存档」当「契约」。四层各管一件事，混用会直接导致实现返工。</p>
+<div class="tablewrap"><table><thead><tr><th style="width:14%">层</th><th style="width:30%">载体</th><th style="width:34%">性质</th><th>会更新吗</th></tr></thead><tbody>
+<tr><td><b>1 设计记忆</b></td><td><code>seps/3415-events-extension.md</code></td><td>Final，页面自带横幅：<i>preserved as a historical record… changes are not reflected here</i>。含 Rationale、Open Questions 1–6、Appendix A（SDK 指导）、Appendix B（GitHub 端到端）</td><td><span class="pill bad">冻结</span></td></tr>
+<tr><td><b>2 契约</b></td><td><code>ext-events</code> → <code>specification/beta/events/events.mdx</code></td><td><b>Beta 规范正文</b>。实测：与 SEP 的 104 条规范句逐条相同，唯一差异是错误码从「申请中/临时」变「已占用」</td><td><span class="pill ok">会</span> 唯一权威</td></tr>
+<tr><td><b>3 导览</b></td><td><code>extensions/events/overview</code></td><td>6 步流程 + 3 模式表 + 安全模型 + 客户端/服务端各 4 条实现清单。<b>不含</b>心跳、游标推进、TTL 义务、端点验证、错误码</td><td><span class="pill warn">会，但只写给读者看</span></td></tr>
+<tr><td><b>4 生态</b></td><td><code>extensions/client-matrix</code></td><td>官方（社区维护）支持矩阵，比第三方表滞后</td><td><span class="pill warn">会</span></td></tr>
+</tbody></table></div>
+<div class="callout"><b>实用分工</b>：查要求 → Beta 规范；查为什么这么设计 / SDK 该怎么写 / 端到端拓扑 → SEP（Beta 把这些整章删了）；查开放问题是否被回应 → 都不是，去 <code>ext-events</code> issues。SEP 的 6 条 open question 冻结在 2026-11-19。</div>
+<div class="callout bad"><b>层 3 的问题</b>：它把 SEP 里那句被实名反驳的指引原样复制了一遍——<code>re-read authoritative state with tools if it matters</code>。这句话现在在 SEP、Beta、Overview 三处各出现一次，而 <a href="https://github.com/modelcontextprotocol/ext-events/issues/29">ext-events#29</a>（2026-12-05）已给出反例（见 §04）。截至抓取时三层文本均未采纳。</div>
+</section>
+
+<section id="skeleton"><h2><span class="num">02</span>骨架：记住这些就够</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:16%">面</th><th>内容</th></tr></thead><tbody>
+<tr><td>能力协商</td><td>服务端在 <code>server/discover</code> 的 <code>capabilities.extensions["io.modelcontextprotocol/events"]</code> 里给设置对象（仅 <code>listChanged</code>）；客户端在<b>每请求</b> <code>_meta.io.modelcontextprotocol/clientCapabilities.extensions</code> 里回空对象。未宣告的 server 对一切 <code>events/*</code> 答 <code>-32601</code></td></tr>
+<tr><td>方法</td><td><code>events/list</code>、<code>events/poll</code>、<code>events/stream</code>、<code>events/subscribe</code>、<code>events/unsubscribe</code></td></tr>
+<tr><td>通知</td><td><code>notifications/events/{event,active,heartbeat,error,terminated}</code>、<code>notifications/events/list_changed</code>（唯一条走 <code>subscriptions/listen</code>）</td></tr>
+<tr><td>投递</td><td>poll（无状态，首个 <code>cursor:null</code> 即引导）/ push（<code>events/stream</code> 长请求：HTTP 走 SSE，stdio 走 stdout 并按 <code>subscriptionId</code> 解复用）/ webhook（<code>https</code> 回调 + TTL 续约）</td></tr>
+<tr><td>事件形状</td><td><code>{eventId, name, timestamp, data, cursor?, _meta?}</code>；<code>eventId</code> 用于<b>单订阅内</b>去重，同一上游事件命中多个订阅时每个订阅各收一份，不算重复</td></tr>
+<tr><td>三条立场</td><td>① 客户端拥有全部订阅状态，server 无「列出订阅」方法；② 游标不透明、<code>null</code>=从现在开始且可能永久为 null（不支持 replay）；③ 载荷=不可信数据，与工具结果同级，SHOULD 只发 triage 级最小载荷</td></tr>
+</tbody></table></div>
+
+<h3>错误码（Beta 已从「申请中」变「已占用」）</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:24%">名称</th><th style="width:10%">码</th><th>含义</th></tr></thead><tbody>
+<tr><td><code>InvalidParams</code></td><td class="num">-32602</td><td>静态无效：参数不符 <code>inputSchema</code>、<code>url</code> 非 <code>https</code>、<code>secret</code> 非合法 <code>whsec_</code></td></tr>
+<tr><td><code>NotFound</code></td><td class="num">-32023</td><td>未知事件名 / 无匹配订阅；<code>data.kind</code> 可区分 <code>event</code>|<code>subscription</code></td></tr>
+<tr><td><code>Forbidden</code></td><td class="num">-32024</td><td>principal 对「事件 × 参数」无权，或权限已撤销</td></tr>
+<tr><td><code>ResourceExhausted</code></td><td class="num">-32025</td><td>限额；<code>data.limit</code>（如 <code>subscriptions</code>）+ 可选 <code>data.max</code></td></tr>
+<tr><td><code>Unsupported</code></td><td class="num">-32026</td><td>形状合法但该能力不支持，如事件类型不提供该投递模式</td></tr>
+<tr><td><code>CallbackEndpointError</code></td><td class="num">-32027</td><td>回调端点验证失败/不可达；<code>data.reason</code> ∈ {<code>connection_refused</code>,<code>timeout</code>,<code>tls_error</code>,<code>http_4xx</code>,<code>http_5xx</code>,<code>challenge_failed</code>}</td></tr>
+</tbody></table></div>
+<p class="small">这 5 个码是<b>通用码 + typed data</b>，与核心协议把 resource-not-found 从 <code>-32002</code> 折回 <code>-32602</code> 的方向相反；SEP 自己把它列为 open question 5。保留独立码的理由是它们要出现在 <code>terminated</code> 里让客户端分支（<code>NotFound</code>/<code>Unsupported</code> → 重新发现并重订阅；<code>Forbidden</code> → 停）。</p>
+</section>
+
+<section id="choices"><h2><span class="num">03</span>设计取舍：真理由与妥协痕迹</h2>
+<div class="grid g2">
+<div class="card"><div class="k">为什么三种投递模式</div><p>部署拓扑不相交：serverless server 不能持有连接、NAT 后客户端没有公网端点、按流量计费的客户端不该轮询。被明确否掉的方案是「只定一种、让代理合成其余」——一旦如此，每个不合拓扑的部署都被迫插一个可信代理。代价被承认：约 3 倍规范与 SDK 面积、两套游标位置、两套订阅生命周期。</p></div>
+<div class="card"><div class="k">为什么 secret 由客户端生成且 REQUIRED</div><p>server 生成会留下「subscribe 返回→首次投递」的写回竞态；per-endpoint secret 需要带外注册。客户端自带后，接收方在第一次 POST 就能验签，且「指向不拥有该 secret 的 URL」天然验不过（防欺骗）。但<b>防不住 flooding</b>，所以另加强制端点验证（见 §06）。</p></div>
+<div class="card"><div class="k">为什么 webhook-id ≠ eventId</div><p>同一上游事件可命中多个订阅、投递到同一接收方；若相等，按 <code>webhook-id</code> 去重的接收方会静默吞掉第 2..N 份。且 <code>eventId</code> 来自上游、可能含 header 不安全字符或 <code>.</code>，会让签名字符串有歧义。<code>webhook-id</code> 由 server 生成、恒 header-safe。</p></div>
+<div class="card"><div class="k">为什么没有 flow control</div><p>端到端瓶颈是 LLM 推理（秒—分钟），不是事件率。靠 TCP 背压 + <code>nextPollMs</code> + <code>deliveryStatus.throttled</code>。规范自陈唯一缺口：<b>push 重连用陈旧游标可能灌一大段 backlog，无 <code>maxEvents</code> 等价物</b>。</p></div>
+</div>
+<div class="callout"><b>另两条「早想到」的细节</b>：SSRF 校验放在<b>投递时</b>并用校验过的 IP 直连（Host/SNI 保留原名、禁跟随重定向）——这是 DNS rebinding 的标准解法；<code>deliveryStatus.lastError</code> 只允许 6 个固定类别、<b>禁止回传端点原始响应</b>，防「响应预言机」。</div>
+</section>
+
+<section id="weak"><h2><span class="num">04</span>真正的薄弱处：游标与「穿越空档」</h2>
+<p>交付保证是 <code>at-least-once（仅当上游可寻址）+ eventId 去重</code>，而「你漏了什么、要不要重读历史」由一个比特 <code>truncated</code> 承载，且该比特<b>故意不区分成因</b>（上游 retention 越界 / 客户端 <code>maxAgeMs</code> 下限 / server 自身 replay 上限），理由是不让 server 泄漏 retention 策略。后果是可判定的：</p>
+<div class="tablewrap"><table><thead><tr><th style="width:10%">issue</th><th style="width:30%">问题</th><th>为什么这是硬伤</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/modelcontextprotocol/ext-events/issues/29">#29</a><br><span class="pill bad">未修</span></td><td>「重读当前状态」看不见空档内<b>起又落</b>的事件；且 7 个客户端对 gap 的处理分裂成 5 种</td><td>反例：一个「无告警才提升 canary」的 agent，按「重读当前状态」在空档里<b>误提升了 build</b>；按「读告警历史」才拦得住。生态分裂：gap 单独成一条消息 / 附在下一条事件 / <code>onGap</code> 回调 / 只记日志 / 明确不投给 agent——同一订阅在不同客户端行为不同</td></tr>
+<tr><td><a href="https://github.com/modelcontextprotocol/ext-events/issues/9">#9</a><br><span class="pill bad">未修</span></td><td>webhook 重试耗尽后被放弃的事件<b>静默丢失</b>，订阅仍活着</td><td>接收方宕机时长 &gt; 重试窗口（3–5 次/10–15 分钟）但 &lt; TTL：刷新时订阅仍活、游标是 no-op、返回的 watermark 已越过被放弃的事件、<code>truncated</code> 仍 <code>false</code>、也不发 <code>gap</code>。<b>协议无法恢复，且客户端永远不知道</b>——直接打脸正文「上游持久则可由游标 replay 恢复」。作者的 workaround 是 <code>unsubscribe</code>+<code>subscribe(游标)</code> 强制重建</td></tr>
+<tr><td><a href="https://github.com/modelcontextprotocol/ext-events/issues/30">#30</a><br><span class="pill warn">建议采纳</span></td><td>游标应指向「订阅结果集」的位置，而不是「被过滤的上游流」的位置</td><td>否则 (a) 未授权事件的发生会通过游标变化被<b>侧信道泄漏</b>；(b) 恢复一个订阅要重放并重新过滤整条上游流；(c) 若判定依赖时间/外部状态，重算结果与当初不同。成本只是在 Cursor Lifecycle 加一段</td></tr>
+<tr><td><a href="https://github.com/modelcontextprotocol/ext-events/issues/26">#26</a><br><span class="pill bad">模型缺口</span></td><td>「状态型」事件（最新快照替代上一个）无解</td><td>新订阅拿不到当前值（<code>cursor:null</code> = 从现在开始）、合并后收假 <code>truncated</code>、源结束时没有正常终止信号（所有终止信号都带 <code>error</code>）。该扩展是为<b>离散消息</b>设计的</td></tr>
+</tbody></table></div>
+<div class="callout bad"><b>一句话</b>：wire 层已经相当成熟，<b>语义层还停在「客户端自己想办法」</b>。而 §01 的层 3（官方导览）正在把最弱的那句指引固化进「实现清单」，这会放大 #29 的分裂。</div>
+</section>
+
+<section id="friction"><h2><span class="num">05</span>与既有规范的摩擦（都是真实实现的坑）</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:22%">摩擦点</th><th style="width:40%">内容</th><th>影响</th></tr></thead><tbody>
+<tr><td><b><code>410 Gone</code> 双语义</b> <a href="https://github.com/modelcontextprotocol/ext-events/issues/21">#21</a></td><td>Standard Webhooks：410 = 别再发了，停整个端点；SEP-3415：410 = 这条别重试，订阅继续</td><td>遵循 Standard Webhooks 的 server 会因客户端拒收一条陈旧事件而<b>停掉整个订阅</b>（paperclip 已这样实现）</td></tr>
+<tr><td><b>端点验证与 SW 扩展不一致</b> <a href="https://github.com/modelcontextprotocol/ext-events/issues/22">#22</a></td><td>SEP 把 challenge 放 body 回显；Standard Webhooks 用 <code>webhook-challenge</code>/<code>webhook-challenge-response</code> 头 + 用 secret 派生密钥签名</td><td>强的那一版（只有持 secret 者能答）与 SEP 的 echo 无法互操作；echo 版本对「任何会回显请求的 URL」都通过</td></tr>
+<tr><td><b>draft vs Final 双栈</b></td><td>draft 客户端看顶层 <code>events</code> capability；ChatGPT 期待 <code>webhook-id == eventId</code>（Final 明令禁止）</td><td>server 要同时宣告两种能力形状，并按客户端切换 <code>webhook-id</code> 格式——过渡期必备</td></tr>
+<tr><td><b><code>no-expiry</code> 义务不可机检</b></td><td>授予 <code>ttlMs:null</code> ⇒ MUST 跨重启持久化 + 自己做失败回收；SDK「SHOULD refuse unless durable storage wired」</td><td>只能靠 SDK 作者自觉，conformance 很难验</td></tr>
+<tr><td><b>错误码方向相反</b></td><td>核心把 resource-not-found 折回 <code>-32602</code>，本扩展新申请 5 个通用码</td><td>SEP open question 5 仍开着；但 <code>terminated</code> 里客户端确实按码分支</td></tr>
+<tr><td><b>无机器可读 schema</b> <a href="https://github.com/modelcontextprotocol/ext-events/issues/28">#28</a></td><td>ext-events 没有 <code>schema.ts</code>/<code>schema.json</code>，SDK 各自从 <code>.mdx</code> 重建类型</td><td><b>SDK 之间可以互不一致而各自测试全绿</b>——对以 parity 为验收标准的项目（如 go_hive）尤其相关</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="security"><h2><span class="num">06</span>安全面：哪些是真防护，哪些是纸面</h2>
+<div class="grid g2">
+<div class="card"><div class="k" style="color:var(--ok)">真防护</div>
+<ul>
+<li><b>SSRF</b>：投递时解析 IP、连到校验过的 IP、保留 Host/SNI、禁跟随重定向、按 IANA 特殊地址表拒绝</li>
+<li><b>flooding</b>：端点验证强制（握手/allowlist/带外/同源 <code>/.well-known/mcp-webhook-receiver.json</code> 四选一），缓存按 <code>(principal, url)</code>，按目标 host 限速</li>
+<li><b>响应预言机</b>：<code>lastError</code> 六类固定字符串，禁回传端点原始 body/header/status</li>
+<li><b>跨租户篡改</b>：订阅键含 <code>principal</code> 且 webhook 强制认证；派生的 <code>id</code> 只是路由句柄，不构成能力</li>
+<li><b>TLS</b>：回调 <code>https</code> 硬性，非 https 的 subscribe 直接 <code>InvalidParams</code></li>
+</ul></div>
+<div class="card"><div class="k" style="color:var(--bad)">纸面或缺失</div>
+<ul>
+<li><b>「订阅必须只读」没强制</b> <a href="https://github.com/modelcontextprotocol/ext-events/issues/13">#13</a>：规范自己的生命周期示例就是 <code>slack.join_channel</code>/<code>leave_channel</code>——订阅动作会改对端状态，而 <code>Forbidden</code> 只校验读权限</li>
+<li><b>「收到事件 ≠ 有权行动」只是 SHOULD</b>，无机制。「无人值守时能花多少钱/做多少事」全落客户端</li>
+<li><code>x-mcp-header</code> 会把订阅参数提升为 HTTP 头；规范只提醒「别让敏感过滤器上 header」，<b>没有禁止</b></li>
+<li>端点验证的 echo 版本对「任何回显请求的 URL」都通过（见 §05 #22）</li>
+</ul></div>
+</div>
+<div class="callout info"><b>旁证</b>：<a href="https://github.com/modelcontextprotocol/ext-events/issues/31">#31</a> 的 field report 用「standing grant」（hash 化的授予 + 预算 + 只读程序先跑、模型只在程序求助时唤醒）补上了这块空白，实测 75% 的唤醒不必要、Opus 成本降 67%。读起来像规范缺了一章。</div>
+</section>
+
+<section id="eco"><h2><span class="num">07</span>生态现状：官方矩阵 vs 第三方表</h2>
+<p>官方 <code>client-matrix</code> 里 Events 只有 <b>6 个客户端</b>：ChatGPT（webhook）、OpenCode（push）、Hermes Agent（webhook）、OpenClaw（webhook）、fast-agent（poll+push）、Eve（webhook）。</p>
+<div class="tablewrap"><table><thead><tr><th style="width:30%">来源</th><th style="width:30%">差异</th><th>取舍</th></tr></thead><tbody>
+<tr><td>官方 client-matrix</td><td>Postman CLI / MCPJam Inspector / Mastra / Vercel AI SDK / TanStack AI 这几行<b>为空</b></td><td><span class="pill ok">权威</span> 但滞后（社区维护，鼓励提 PR）</td></tr>
+<tr><td>Svix 生态表（2026-12-02）</td><td>多列上述 4–5 项，并给每个项目标注「Final / draft」</td><td><span class="pill warn">更新</span> 但属第三方</td></tr>
+</tbody></table></div>
+<div class="callout bad"><b>官方自陈（关键）</b>：<i>Most of these implementations predate SEP-3415 reaching Final and <b>track the draft specification</b>.</i> 加上官方 SDK（TS #3209 / Python #3822）<b>未发版</b>、conformance（#521/#541）<b>未合</b>，「Final」只代表设计定稿，不代表可依赖。取交集后<b>真正在用户手里的只有 ChatGPT 的 webhook 一途</b>。</div>
+</section>
+
+<section id="hive"><h2><span class="num">08</span>对 go_hive 的具体含义</h2>
+<p>先摆事实（来自本仓 <code>docs/reports/acp-mcp-research-20261124.md</code> 与本次复核）：</p>
+<div class="tablewrap"><table><thead><tr><th style="width:34%">事实</th><th>证据</th></tr></thead><tbody>
+<tr><td>Go 内部两套 MCP 版本并存</td><td><code>internal/mcpregistry/nativecli/jsonrpc.go:14</code> = <code>2025-11-25</code>；<code>internal/tools</code> 侧 = <code>2025-06-18</code>（报告 P0）</td></tr>
+<tr><td>零事件表面</td><td>全仓无 <code>events/*</code>、无 <code>io.modelcontextprotocol/events</code>、无 <code>server/discover</code>、无 <code>subscriptions/listen</code>；<code>notifications/*</code> 只有 <code>cancelled/initialized/message</code></td></tr>
+<tr><td>扩展的最低门槛是 2026-07-28</td><td>官方 overview 明写 <i>requires protocol revision 2026-07-28 or later</i>；其每个入口（扩展能力位、per-request <code>clientCapabilities</code>、<code>subscriptions/listen</code> 上的 <code>eventsListChanged</code>、<code>resultType:"complete"</code>、<code>Mcp-Name</code>/<code>Mcp-Param-*</code>）都住在该版本里，一个都绕不开</td></tr>
+</tbody></table></div>
+<h3>建议动作（按成本排序）</h3>
+<ol>
+<li><b>(1h) 收敛 MCP 版本真源到一个点</b> + 加相等性断言测试。前置，不是可选项——否则 events 工作会再多出「第三份版本常量」。</li>
+<li><b>(1–2d) <code>resultType</code> + <code>server/discover</code> 双栈 spike</b>（报告建议 4）。本扩展又加了两条理由：缺 <code>resultType</code> 的 server 在扩展里不合规；<code>server/discover</code> 是扩展宣告的唯一载体。</li>
+<li><b>不要现在实现 <code>events/*</code></b>。要「用户不在场时 agent 能反应」，低成本路径是<b>内部事件总线 + 一个长轮询工具</b>（返回 <code>{events, cursor, truncated}</code>），形状直接照 <code>events/poll</code> 的语义设计（<code>hasMore</code>/<code>nextPollMs</code>/<code>maxAgeMs</code>），但走 hive 自己的 REST/工具面（<code>hive serve</code> 的 REST+SSE 已够用），不依赖核心升级。<b>语义先对齐，将来只换信封。</b></li>
+<li><b>若要做 webhook 侧</b>，照搬三件而不是自研：Standard Webhooks 签名（<code>v1,</code> HMAC over <b>raw body</b>、<code>whsec_</code>、每次重试重签）、投递时 SSRF 校验、<code>webhook-id</code>/<code>eventId</code> 分离。</li>
+<li><b>明确记为「不为」</b>：别把 <code>no-expiry</code> 订阅做成卖点——它把「跨重启持久化 + 失败回收」整包接手，而规范自己承认这是最难机检的义务。</li>
+<li><b>可白嫖的验收表</b>：官方 overview 的 8 条实现清单（客户端 4 + 服务端 4）直接当内部事件总线的验收项，比规范按字段组织更可用。</li>
+</ol>
+<div class="callout bad"><b>风险</b>：<code>410</code> 语义、验证握手、<code>webhook-id</code> 三处在 Final 之后仍在 <code>ext-events</code> 有 open issue，且官方 SDK 未发版——现在按 SEP 文本写死的实现，有实打实的返工概率。</div>
+</section>
+
+<section id="repro"><h2><span class="num">09</span>可复跑验据</h2>
+<pre>cd /tmp
+curl -sL https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/seps/3415-events-extension.md -o sep3415.md
+curl -sL https://raw.githubusercontent.com/modelcontextprotocol/ext-events/main/specification/beta/events/events.mdx  -o events-beta.mdx
+
+python3 - &lt;&lt;'EOF'
+import re
+def reqs(p):
+    out=[]
+    for raw in open(p, encoding='utf-8'):
+        line=re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', raw)      # 链接 -&gt; 纯文本
+        line=re.sub(r'\s+',' ',line).strip()
+        if re.search(r'\b(MUST|SHOULD|MAY)\b', line) and not line.startswith('|'):
+            out.append(line)
+    return out
+a,b=reqs('sep3415.md'),reqs('events-beta.mdx')
+sa,sb=set(a),set(b)
+print('SEP reqs:',len(a),'beta reqs:',len(b))
+for l in sorted(sb-sa): print('+',l[:200])
+for l in sorted(sa-sb): print('-',l[:200])
+EOF
+# 预期：SEP 104 条 / Beta 92 条；唯一语义差异是 Code allocation 那句（requests/provisional -&gt; uses/已占用）
+# 其余 12 条差异均为 Beta 删掉的非规范性章节（Rationale / Open Questions / Appendix A,B / Backward Compatibility 迁移说明）</pre>
+<pre># 生态两份来源
+curl -s https://modelcontextprotocol.io/extensions/client-matrix.md | grep -n "Events"
+curl -s https://www.svix.com/blog/mcp-events/ | grep -oE "\\| \\[[A-Za-z0-9 .-]+\\]\\(" | head -20</pre>
+</section>
+
+<section id="gap"><h2><span class="num">10</span>未覆盖与已知边界</h2>
+<ul>
+<li><b>未读</b> SEP-2495（Event-Driven Tool Invocation）、SEP-1686/2663（Tasks）、SEP-2133/3392（扩展生命周期）正文——只用 SEP-3415 里的引用对齐关系。要判断「events 会不会被 tasks 吞掉」，得读那几篇。</li>
+<li><b>未跑实现</b>：TS/Python SDK PR 未合、conformance 未合；「实现分歧」的证据来自 issue 作者给出的 commit 链接与频次统计，未逐个 clone 复核（L2 转述）。</li>
+<li><b>未核对</b> Postman/MCPJam/Mastra/Vercel AI SDK/TanStack 那几行在两份生态表里的分歧到底是漏登记还是已弃用。</li>
+<li><b>未读</b> <code>extensions/overview#negotiation</code> 与 <code>extensions/tasks/overview</code>：所以「自己在等的长任务走 Tasks」这条只按 overview 那一句引用，未验证 Tasks 是否真覆盖「发起方已断连」场景。</li>
+<li><b>会失效的前提</b>：若 WG 之后把 Rationale 也搬进 Beta，「SEP 页=唯一设计记忆」的定位失效，届时以 Beta 的 CHANGELOG 为准；若 Tasks 与 Events 合并，「事件 vs 任务」的分工裁定最先作废。</li>
+</ul>
+</section>
+
+<footer>
+<p>来源（全部实读）：<a href="https://modelcontextprotocol.io/seps/3415-events-extension">SEP-3415 页面</a> · <a href="https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/seps/3415-events-extension.md">SEP 主干 md</a> · <a href="https://github.com/modelcontextprotocol/ext-events/blob/main/specification/beta/events/events.mdx">Beta 规范 events.mdx</a> · <a href="https://modelcontextprotocol.io/extensions/events/overview">官方 overview</a> · <a href="https://modelcontextprotocol.io/extensions/client-matrix">client-matrix</a> · <a href="https://github.com/modelcontextprotocol/ext-events/issues">ext-events issues</a> · <a href="https://www.svix.com/blog/mcp-events/">Svix 生态表</a></p>
+<p>仓内关联：<code>docs/reports/acp-mcp-research-20261124.md</code>（MCP 2026-07-28 破坏性变更与本仓版本现状）· <code>go-hive/internal/mcpregistry/nativecli/jsonrpc.go:14</code> · <code>go-hive/internal/tools</code></p>
+<p>口径提醒：本页结论中的「规范要求」为 L1（原文可核），「实现行为」为 L2（第三方转述，未复跑），无 L3 端到端证据。</p>
+</footer>
+</div></body></html>

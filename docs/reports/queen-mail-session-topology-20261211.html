@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queen Mail 会话绑定与拓扑</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:980px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3,.g2{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:19px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.card.ok .v{color:var(--ok)} .card.warn .v{color:var(--warn)} .card.bad .v{color:var(--bad)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2)}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+pre.dia{background:#0a1017;border-color:#1d2a3a;color:#bcd2e6;font-size:11.5px;line-height:1.5}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}pre.dia{font-size:10px}}
+@media(max-width:760px){table{min-width:820px}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Hive · Queen Mail · 会话拓扑</div><h1>Queen Mail <span>会话绑定与拓扑</span></h1>
+<p class="lede"><b>三个问题的答案</b>：① 发送方<b>绑定了 session</b>，但绑的是「回程地址」用途，不是执行边界；② 收件方<b>不在她的 DM 里</b>处理，而是在一条 <code>channel="queens"</code> 的<b>专用邮件线程</b>里；③ 没有 session 时<b>不建 DM</b> —— 建的是「她与这个 writer 的线程 session」，创建流程与建 DM 相同，但建完就被认领成 channel 会话。<b>而一对 (A,B) 之间不是一条会话，最多两条</b> —— 因为投递只给收件方建线程，发件方那条是她发信时所在的那条。</p>
+<div class="meta"><span>日期：<b>2026-12-11</b></span><span>基线：<b>dev@0441f044</b></span><span>范围：<b>queenmail.Mail + server/adapters_qmail.go + routes_queens_sessions.go</b></span><span>状态：<b>现状描述</b></span></div>
+<div class="toc"><a href="#summary">00 结论速览</a><a href="#bind">01 发送方绑定什么</a><a href="#recv">02 收件方是哪条 session</a><a href="#life">03 命中 / 恢复 / 新建</a><a href="#pair">04 一对 (A,B) 的拓扑</a><a href="#claim">05 SetChannel 的连带效果</a><a href="#colony">06 colony 的不对称</a><a href="#count">07 会话数量上限</a><a href="#group">08 对群聊意味着什么</a><a href="#gap">09 未验证</a></div></header>
+
+<section id="summary"><h2><span class="num">00</span>结论速览</h2>
+<div class="grid g3">
+<div class="card"><div class="k">Q1 发送方</div><div class="v">绑定，但是"回程地址"</div><div class="d">工具把她的 <code>sessionID</code> 当 <code>fromRef</code> 传进去；这个 id 只用于「回信往哪投」</div></div>
+<div class="card bad"><div class="k">Q2 收件方</div><div class="v">不是 DM</div><div class="d"><code>channel="queens"</code> + <code>peer=writer</code> 的专用线程 session；<code>queenLiveDM</code> 明确排除它</div></div>
+<div class="card warn"><div class="k">Q3 没有 session</div><div class="v">新建线程，不是建 DM</div><div class="d">流程与建 DM 相同，建完立刻 <code>markThread</code> 认领为 <code>channel=queens</code></div></div>
+</div>
+<div class="callout info"><b>一句话</b>：<code>(收件方, 发件方)</code> 这一对在<b>收件方名下</b>最多一条线程 —— 这是唯一成立的不变式。<b>「A 与 B 之间只有一条对话」不成立</b>，见 §04。</div>
+</section>
+
+<section id="bind"><h2><span class="num">01</span>发送方绑定的到底是什么</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:22%">入口</th><th style="width:36%">传入的 session 是什么</th><th>代码</th></tr></thead><tbody>
+<tr><td>Hive 女王（工具）</td><td><code>b.mail.Send(b.queenID, b.sessionID, …)</code> —— 她<b>当前这条</b> session id</td><td><code>cli/session_tools_queen_mail.go:118</code></td></tr>
+<tr><td>外部 agent（HTTP / MCP）</td><td><code>SendFromConversation(ref, …)</code> → <code>writer := QueenOf(ref)</code>；<code>ref</code> 形如 <code>claude_code:&lt;queen&gt;:&lt;session&gt;</code></td><td><code>mail.go:414</code>、<code>ref.go</code></td></tr>
+</tbody></table></div>
+<p>这个 id 作为 <code>fromRef</code> 落在<b>三处，全是回程用途</b>：</p>
+<div class="tablewrap"><table><thead><tr><th style="width:34%">落点</th><th>作用</th></tr></thead><tbody>
+<tr><td><code>Letter.FromSession</code></td><td>信件上记着「从哪来」（审计可查）</td></tr>
+<tr><td><code>letters[hop] = fromRef</code></td><td>信件 id → 回程地址（内存，<code>LettersKept = 2000</code> 上限）</td></tr>
+<tr><td><code>routes[threadKey(收件人, writer)] = fromRef</code></td><td>该线程的<b>最新</b>回程地址</td></tr>
+</tbody></table></div>
+<div class="callout"><b>所以「绑定」的准确含义</b>：她的 session 决定<b>回信落到哪</b>，不决定她能不能发信、也不决定对方在哪个 session 里处理。她的 session 只是信封上的寄件地址。</div>
+</section>
+
+<section id="recv"><h2><span class="num">02</span>收件方是哪条 session —— 不是 DM</h2>
+<pre class="dia">Deliver(ctx, toQueen, writer, fromRef, letter)          adapters_qmail.go:264
+  ├─ lock(queenMailThreadKey(toQueen, writer))          :270   ← 两封首信不会开出两条线程
+  ├─ threadOf(toQueen, writer)                          :356
+  │    扫 queens/&lt;toQueen&gt;/sessions/*/meta.json（含 queens/default）
+  │    匹配条件：meta.channel == "queens" 且 meta.peer == writer
+  ├─ 命中且 live  → 直接用
+  ├─ 命中但已停   → QueenResumeFrom = threadID 恢复     :283
+  └─ 未命中       → createSession(QueenName = 收件人)   :281
+                     然后 markThread 写 meta{channel:queens, peer:writer, reply_to, queen_id}   :407</pre>
+<div class="tablewrap"><table><thead><tr><th style="width:30%">判据</th><th>证明它不是 DM</th></tr></thead><tbody>
+<tr><td><code>queenMailChannel = "queens"</code></td><td><code>adapters_qmail.go:29</code></td></tr>
+<tr><td><code>queenLiveDM</code> 要求 <code>session.Channel() == ""</code></td><td><code>routes_queens_sessions.go:36</code> → 线程 session 永远不被当成她的 DM，也不会被 <code>/session/new</code> 的 parkOthers 动到（<code>:420</code>）</td></tr>
+<tr><td>创建流程与 DM 相同</td><td>同一个 <code>createSession</code>；差别只在建完 <code>markThread</code> 把 channel 写成 <code>queens</code></td></tr>
+</tbody></table></div>
+<p class="sub">所以「她在 DM 里处理邮件」是错的直觉：她被唤醒、确实在跑一个女王会话，但那是<b>与某个人专用的线程</b>，和人类跟她聊天的那条 DM 是两条彻底不同的 session。</p>
+</section>
+
+<section id="life"><h2><span class="num">03</span>命中 / 恢复 / 新建 三分支</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:24%">情形</th><th style="width:28%">代码行为</th><th>结果</th></tr></thead><tbody>
+<tr><td>线程存在且 live</td><td><code>manager.GetSession(threadID)</code> 非 nil</td><td>直接用，不建不恢复</td></tr>
+<tr><td>线程存在但已停</td><td><code>params.QueenResumeFrom = &amp;threadID</code>（<code>:283</code>）</td><td><b>恢复原线程</b>，对话连续</td></tr>
+<tr><td>线程从不存在</td><td><code>createSession(QueenName = 收件人)</code>（<code>:281</code>）</td><td><b>新建</b>，随后被 <code>markThread</code> 认领</td></tr>
+<tr><td>线程 session 是 colony 会话</td><td><code>queenMailLocked(session)</code>（<code>:297</code>）</td><td>拒绝投递「the conversation is in a colony」</td></tr>
+<tr><td>session 的 QueenName 不是她</td><td><code>session.QueenName != toQueen</code></td><td>拒绝投递</td></tr>
+</tbody></table></div>
+<div class="callout info"><b>粒度假象</b>：看起来「投递会给她建一个 DM」，实际不会。真正被建的是「她与这个 writer 的线程」—— <b>每 (接收方, 发送方) 一条</b>，一个女王有 N 个 correspondent 就有 N 条线程 + 1 条 DM。</div>
+</section>
+
+<section id="pair"><h2><span class="num">04</span>一对 (A, B) 的拓扑：最多两条，A 侧会分裂</h2>
+<p>直觉上「A 和 B 之间应该只有一段对话」。不成立 —— 因为<b>投递只给收件方建线程；发件方那条不是新建的，是她发信时所在的那条 session</b>。</p>
+<div class="tablewrap"><table><thead><tr><th style="width:30%">动作</th><th style="width:28%">话落在哪</th><th>依据</th></tr></thead><tbody>
+<tr><td>A 从<b>她的 DM</b> 发第一封给 B</td><td>B 名下<b>新建</b>线程（peer=A）</td><td><code>threadOf(B,A)</code> 未命中 → <code>createSession</code>（<code>:281</code>）</td></tr>
+<tr><td>B 在线程里随口回答（自动回程）</td><td><b>A 的 DM</b></td><td><code>ReplyTarget</code> → <code>letters[cause.Hop]</code> = A 发信时的 <code>fromRef</code> = A 的 DM id（<code>mail.go:1011</code>）</td></tr>
+<tr><td>B 显式 <code>message_queen("A")</code></td><td><b>A 名下新建</b>线程（peer=B）</td><td><code>Deliver(A,B)</code> 的 <code>threadOf</code> 要求 <code>channel=="queens"</code>，而 A 的 DM 是 <code>channel==""</code> → 不匹配 → 新建</td></tr>
+<tr><td>A 在新线程里回答</td><td>B 名下线程（peer=A，复用）</td><td>cause 的 <code>fromRef</code> 指向 B 的线程</td></tr>
+</tbody></table></div>
+<pre class="dia">A 的 DM ──(A 发信)──────────────────────────► B 的线程(peer=A)   ← B 侧唯一，复用
+   ▲                                               │
+   └────────(B 自动回程，注入一条 user 消息)────────┘
+   │
+   │  B 显式 message_queen("A")
+   ▼
+A 的线程(peer=B) ◄────────────────────────────  B 的线程(peer=A)
+   ▲                                               │
+   └────────────(A 回答，cause 指回)───────────────┘
+
+⇒ A 侧两条（DM + 线程），B 侧一条。</pre>
+<div class="callout bad"><b>成立的只有这一条不变式</b>：<code>(收件方, 发件方)</code> 这一对，在<b>收件方名下</b>最多一条线程。保证来自 <code>threadOf</code> 的 peer 匹配（<code>:356</code>）+ <code>a.locks.lock(queenMailThreadKey(to,writer))</code>（<code>:270</code>）。<br><br><b>不成立的是</b>「A 与 B 之间只有一条对话」。根源是 <code>DeliverReply</code> 走 <code>GetSession(replyTo)</code> <b>直接按 ref 找</b>，<b>不经过 threadOf</b> —— 所以回信会落进发送方当时所在的任何 session，包括她的 DM。</div>
+
+<h3>4.1 「自动回程」到底是哪条链</h3>
+<p>图里那句 <code>─(B 自动回程，注入一条 user 消息)─</code> 指的不是任何工具调用，而是一条<b>完全自动的回路</b>：B 只要在自己的线程里说了话，话就被寄回发起者。</p>
+<pre class="dia">B 在自己的线程 session 里说话（没调任何工具）
+  │
+  ├─ 订阅器捕获她这一轮输出                        adapters_qmail.go:490 subscribeReplies
+  │    过滤 stream = 聊天流；收 kind:
+  │      client_output_delta     → 记下快照（她这一轮说的话）
+  │      tool_call_started       → 收口（工具调用前的话算说完）
+  │      llm_turn_complete       → 收口
+  │      client_input_requested  → 收口（ask_user 时把问题也带回去）
+  │      execution_failed        → 收口 + 带错误文本
+  │
+  ├─ deliverQueenReply(session, queenID=B, writer=A, text)
+  │    ReplyTarget(B, A, B 的线程) → 先看 causes[sessionID]，再退到
+  │    routes[threadKey(B,A)]  →  两者都是 A 发信时的 fromRef（A 的 DM id）   mail.go:1011
+  │
+  ├─ Mail.DeliverReply(replyTo = A 的 DM, queenID=B, writer=A, …)              mail.go:661
+  │
+  └─ adapter.DeliverReply                                                    :310
+       ├─ manager.GetSession(A 的 DM)      ← 直接按 ref 找，不经过 threadOf
+       ├─ session.SetChannel("queens")     ← 顺手把 A 的 DM 认领走（§05）
+       ├─ queenMailInject(session, ReplyText(...))
+       │    → Chat.InjectQueenMail → enqueueTurn(clientInput=true, fromQueenMail=true)
+       │    → publishClientInputReceived(event=client_input_received)
+       └─ UI 把 client_input_received 渲染成一条 <b>user 气泡</b>                    chat-helpers.ts:190</pre>
+<p>所以 A 侧看到的是：</p>
+<pre>(A reply from B to your message_queen letter. To go on, write to her again.)
+B(queen_b): ……</pre>
+<p>它<b>是一条 user 消息、会唤醒 A</b>（A 由此开始一轮新回合），尽管 A 什么都没做。这就是「应答式」的字面含义。</p>
+<div class="callout bad"><b>四个必须知道的后果</b>：
+<ol>
+<li><b>它绕过了工具</b>：B 不需要 <code>message_queen</code>，「随口一答」也算回信 → 双方都活着时会形成链式往返，靠 <code>causeHop</code> 每次 +1，超过 <code>max_depth</code>（默认 8）才停 —— 这是「第 8 跳死链」的机制来源。</li>
+<li><b>订阅是永久的</b>：<code>replySubs[session.ID]</code> 只防重复订阅（<code>:500</code>），<b>全仓没有任何退订</b>。这条线程 session 之后<b>每一轮</b>输出都会继续回给同一个 writer —— 哪怕那轮是被别的原因触发的（例如人类直接在那个线程里说话）。</li>
+<li><b>它对群信件同样生效</b>：<code>Deliver</code> 里 <code>subscribeReplies</code> 是<b>无条件</b>的（<code>:300</code>）。群场景下 B 在群里随口一说，话会悄悄回到 A 的私聊 DM，<b>C 看不到</b> —— 这正是「群信件提示词里两种指令并存」那个矛盾的落点。</li>
+<li><b>它只回一个人</b>：目标永远是 writer，不是群、不是其它成员。</li>
+</ol>
+</div>
+<p class="sub">顺带一条可复用的先例：前端对后端通过 user 通道注入的内部指令有逃生口 —— 内容以 <code>&lt;hive-internal&gt;</code> 开头就<b>不渲染成 "You" 气泡</b>（<code>chat-helpers.ts:197</code>）。群聊若要把注入与人类发言区分开，这是现成的手法。</p>
+</section>
+
+<section id="claim"><h2><span class="num">05</span>连带效果：回信会把发送方的 DM 认领走</h2>
+<pre>// adapters_qmail.go:343-345，DeliverReply 注入之前，无条件
+// A delivery claims the session for the channel, as upstream's
+// _host.send → _resume → _claim does
+session.SetChannel(queenMailChannel)</pre>
+<div class="tablewrap"><table><thead><tr><th style="width:26%">步骤</th><th>后果</th></tr></thead><tbody>
+<tr><td>B 回一封信给 A</td><td>回信注入 A 的 DM 之前，A 的 DM 被 <code>SetChannel("queens")</code></td></tr>
+<tr><td>此刻 <code>queenLiveDM(A_dm)</code></td><td><b>false</b>（要求 <code>Channel()==""</code>）→ <code>POST /queen/A/session</code> 会跳过它（<code>routes_queens_sessions.go:193</code> 的过滤）</td></tr>
+<tr><td>meta.json</td><td><b>没写</b> channel（只有 <code>markThread</code> 才写，<code>DeliverReply</code> 不调它）→ 从磁盘 resume 时 <code>ReadSessionChannel</code> 读回 <code>""</code>（<code>loader_preloaded_session.go:182</code>）→ 它又变回 DM</td></tr>
+</tbody></table></div>
+<div class="callout bad">所以这个 claim 是<b>内存内、可自愈、但在窗口期内会误导</b>：任何按「她有没有 live DM」判断的逻辑（DM 页的 find-or-create、<code>/session/new</code> 的 parkOthers）在那段时间都会当成她没有 DM。</div>
+</section>
+
+<section id="colony"><h2><span class="num">06</span>colony session 的不对称：能发，收不到回信</h2>
+<pre>// loader_preloaded_session.go:195
+// A preloaded colony session is still a queen chat session: it gets the
+// same queen-mail and session-bound lifecycle tools a created one does.</pre>
+<div class="tablewrap"><table><thead><tr><th style="width:26%">方向</th><th>结果</th></tr></thead><tbody>
+<tr><td>colony 里的女王<b>发</b>信</td><td><span class="pill ok">可以</span> <code>message_queen</code> 已注册；<code>fromRef</code> = 她的 colony session id</td></tr>
+<tr><td>对方<b>回</b>到她</td><td><span class="pill bad">不行</span> <code>DeliverReply</code> → <code>queenMailLocked(session)</code> 因 <code>ColonyID != ""</code> 为 true（<code>:340</code>）→ 返回 "the conversation is unreachable" → mail 层 <code>logDropped(…, "unavailable")</code>（<code>mail.go:706</code>）+ 一条 <code>log.Printf</code></td></tr>
+<tr><td>发信的女王会被告知吗</td><td><span class="pill bad">不会</span> 她的 turn 已经结束，回信只留在审计里（<code>mail.jsonl</code> 的一行 <code>Dropped:"unavailable"</code>）</td></tr>
+</tbody></table></div>
+<p class="sub">这是「投递到 colony 会话」的统一策略（<code>queenMailLocked</code>），本意是防止把邮件塞进一个已经被 colony 接管的工作流；代价是这类回信<b>静默丢失</b>。</p>
+</section>
+
+<section id="count"><h2><span class="num">07</span>会话数量上限</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:30%">量</th><th>上限</th></tr></thead><tbody>
+<tr><td>一对 (A,B) 之间</td><td>2 条（A 名下 1 + B 名下 1）</td></tr>
+<tr><td>一个女王名下（与她通信的 queen 数 = k）</td><td><code>k</code> 条线程 + 1 条 DM</td></tr>
+<tr><td>N 个女王两两通信</td><td><code>N(N-1)</code> 条线程 + <code>N</code> 条 DM</td></tr>
+<tr><td>线程是否随消息数增长</td><td><b>不增长</b>：<code>threadOf</code> 按 (peer, channel) 复用；并发由 <code>queenMailThreadKey</code> 锁兜住</td></tr>
+</tbody></table></div>
+<p>注意 §04 的分裂：<b>发件方那一侧不消费这个上限</b> —— 她的 DM 可以同时承载多个 correspondent 的自动回信（每条都是 <code>DeliverReply</code> 直接注入），所以她的 DM 是「人类对话 + 若干自动回信」的混合物。</p>
+</section>
+
+<section id="group"><h2><span class="num">08</span>这五条对群聊模型意味着什么</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:8%">#</th><th style="width:34%">结论</th><th>对群聊的直接后果</th></tr></thead><tbody>
+<tr><td>1</td><td>收件方是 <code>(queen, writer)</code> 专用线程</td><td>N 人群 = 每个女王 N−1 条线程 → <b>她的上下文只有其中一条</b>（上下文碎片），无补丁可解</td></tr>
+<tr><td>2</td><td>发件方那一侧没有「我这边」的会话</td><td>群的 <code>writer</code> 必须是<b>一个固定身份</b>（合成 <code>human</code> 或虚拟人类女王），否则人类发的消息会落到不同 session</td></tr>
+<tr><td>3</td><td>回信走 <code>GetSession(replyTo)</code>，不经 <code>threadOf</code></td><td>自动应答路径<b>不可能</b>把话送回群（只会回给 writer 一个人）→ 群聊必须关掉它，改用显式 <code>message_queen(group:x)</code></td></tr>
+<tr><td>4</td><td><code>SetChannel</code> 会认领发送方的 session</td><td>若人类侧入口是一个真 session，群消息会把它认领成 channel 会话 → 那天它不再被当成 DM</td></tr>
+<tr><td>5</td><td>colony 会话收不到回信（静默丢弃）</td><td>群模型下「被叫到的女王正在 colony 里」会变得<b>常见</b>，这类静默丢失会成为主要故障形态</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="gap"><h2><span class="num">09</span>未验证</h2>
+<ul>
+<li><b>半恢复组合</b>：线程 session 已被 colony 锁定时，<code>threadOf</code> 只按 meta 匹配、不看锁 → 会先命中、再在 <code>:297</code> 被拒。是否留下一个「恢复了一半」的 session，没跑过。</li>
+<li><b>DM 页的实际体验</b>：自动回程进 DM + 显式来信建线程之后，人类在 DM 页看到的历史是拼接还是断裂，需要真跑一次。</li>
+<li><b>claim 窗口期的长度</b>：<code>SetChannel</code> 是内存操作，窗口期到进程重启或该 session 被 resume 为止 —— 期间 <code>queenLiveDM</code> 为 false 的影响面（除 DM 页与 parkOthers 外是否还有别的消费者）没排查完。</li>
+<li><b>外部 agent 侧的线程键</b>：只确认了 <code>AgentInboxes</code> 接口（<code>DeliverLetter</code> / <code>DeliverReply</code> / <code>CauseOf</code>），ACP / Claude Code 内部怎么组织 conversation 没读。</li>
+</ul>
+</section>
+
+<section id="origin"><h2><span class="num">10</span>归属边界：这套机制是上游的还是 go_hive 的</h2>
+<p>常见误判是「应答式回程是 go_hive 发明的」。<b>不是。</b>证据不是注释声明，而是仓库里一份对上游源码做过 AST 解析的产物。</p>
+<div class="grid g2">
+<div class="card"><div class="k">证据文件</div><div class="v">function-parity-matrix.json</div><div class="d"><code>docs/function-parity-matrix.json</code></div></div>
+<div class="card ok"><div class="k">解析规模</div><div class="v">3501 个 Python 函数</div><div class="d"><code>scope.python = core/framework/**/*.py (non-test)</code>；<code>python_parse_errors: 0</code></div></div>
+</div>
+<p>上游 <code>core/framework/server/queen_mail.py</code> 被解析出的符号（按行号）：</p>
+<pre>  63  QueenMail.__init__              253  QueenMail._subscribe      ← 自动回程的订阅器
+  89  QueenMail.close                 260  QueenMail._reply          ← 回程目标解析
+  97  QueenMail.token_for             271  QueenMail._reachable
+ 101  QueenMail.authorizes            292  QueenMail._thread_of      ← (queen, writer) 线程键
+ 104  QueenMail.correspondents        306  QueenMail._meta_of
+ 120  QueenMail.send                  313  QueenMail._expect
+ 124  QueenMail.send_from_conversation 320  QueenMail._cause_of
+ 131  QueenMail.name_of               326  QueenMail._watch          ← 信链/重置机制
+ 144  QueenMail.deliver_reply         360  QueenMail._on_session_live
+ 194  QueenMail._send                 370  QueenMail._remember_letter
+ 232  QueenMail._send_to_hive_queen   377  QueenMail._reserve
+                                       391  QueenMail._release
+ 430  _read_log      448  _now        394  QueenMail._log
+ 452  _hop_id       456  _said       464  _letter
+ 471  _reply_letter 475  _reply_text 498  _mail_for
+ 506  handle_queens 518  handle_letter   537  register_routes</pre>
+<div class="callout bad"><b>结论</b>：<code>_subscribe</code> / <code>_reply</code> / <code>_watch</code> / <code>_thread_of</code> / <code>_reply_text</code> <b>全部在上游</b>。也就是说「投递只给收件方建线程」「她随口一答就自动回给 writer」「信链深度 + 重置」这套语义，是 <b>parity（照搬）</b>，不是 go_hive 的发明。</div>
+
+<h3>go_hive 自己加的，只有 group</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:30%">项</th><th>上游</th><th>go_hive</th></tr></thead><tbody>
+<tr><td>group 相关符号</td><td><b>0 个</b>（矩阵里上游 queen_mail.py 无任何带 group 的 qualname）</td><td><code>sendGroup</code> / <code>Groups</code> / <code>groupTarget</code> / <code>Letter.Group</code> / <code>Letter.Batch</code> / <code>group_limit_mode</code></td></tr>
+<tr><td>代码标注</td><td>—</td><td><code>Parity-exempt: queen mail groups (gohive extension)</code></td></tr>
+<tr><td><code>_subscribe</code> / <code>_reply</code></td><td>有（253 / 260）</td><td><code>Parity: framework/server/queen_mail.py::QueenMail._subscribe</code> / <code>::_reply</code>（<code>adapters_qmail.go:490-491</code>）</td></tr>
+</tbody></table></div>
+
+<h3>一个对群聊设计直接有用的推论</h3>
+<div class="callout info">那句自相矛盾的提示词（「so just answer here」与「Reply to the group with message_queen(group:X)」并存）<b>不是上游的 bug</b>：上游 <code>_reply_text</code>（475）只产前者；<b>后者是 go_hive 加 group 时往同一个函数里插的</b>（<code>letter.go:154 LetterTextFor</code>）。<br>→ 所以删掉群信件里那句「就在这里回答」，是在<b>偿还自己扩展引入的债</b>，不是破坏 parity。唯一要显式更新的是 <code>letter_test.go:25 TestLetterTextForAddsGroupHint</code> 的文本断言。</div>
+
+<h3>这份证据的边界（必须写清）</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:26%">它能证明</th><th style="width:26%">它不能证明</th></tr></thead><tbody>
+<tr><td><b>符号存在</b>：上游那个文件里，那些名字出现在那些行上（独立解析，非引用 Go 注释）</td><td><b>语义等价</b>：函数体是否逐行一致、边界条件是否相同</td></tr>
+<tr><td>group 相关符号在上游<b>不存在</b></td><td>go_hive 的 <code>*_test.go</code> 是否覆盖了上游的真实行为</td></tr>
+</tbody></table></div>
+<p class="sub">匹配方法是 <code>Go AST doc comments (// Parity: …::symbol) 再退到函数名归一</code>（矩阵 <code>scope.match_method</code>）。所以 <code>_subscribe</code> 那一条的「匹配」来自注释声明；但<b>上游侧的 35 个符号是源码解析结果</b>，这才是判定归属的依据。要证明语义等价，仍需读 <code>core/framework/server/queen_mail.py</code> 本体 —— 那份源码不在本仓。</p>
+</section>
+
+<footer>Queen Mail 会话绑定与拓扑 · 2026-12-11 · dev@0441f044 · 关联：<code>docs/reports/group-queen-mail-architecture-20261211.html</code>（分层/配置/交互/图的总览，§6.3 本文 §04 的摘要）、<code>docs/2026-12-04-queen-mail-groups-design.md</code>（group 功能原始设计）</footer>
+</div></body></html>

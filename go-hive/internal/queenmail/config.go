@@ -110,8 +110,16 @@ type AgentQueen struct {
 	// ACP-only knobs; zero values get ACP defaults in normalizeAgent.
 	ProtocolVersion int
 	Permission      *PermissionPolicy
-	MaxSessions     int
-	IdleSeconds     int
+	// Mode is the ACP session mode to switch to after the session starts
+	// (session/set_mode). Empty leaves the agent's own default untouched.
+	Mode string
+	// ConfigOptions are ACP session config options applied after session/new
+	// or resume, keyed by the agent's config id. An agent that selects its
+	// model through session config (for example DeepSeek Harness) needs this;
+	// agents without config options leave it nil.
+	ConfigOptions map[string]string
+	MaxSessions   int
+	IdleSeconds   int
 	// KindConfig is the raw entry of a kind whose fields are not typed here.
 	KindConfig map[string]any
 }
@@ -551,6 +559,8 @@ func ACPQueenFromEntry(queenID string, entry map[string]any) AgentQueen {
 		Env:             validatedEnv(entry["env"]),
 		ProtocolVersion: positiveInt(entry["protocol_version"], 1),
 		Permission:      permissionOf(entry["permission"]),
+		Mode:            textOr(entry["mode"], ""),
+		ConfigOptions:   configOptionsOf(entry["config_options"]),
 		MaxSessions:     positiveInt(entry["max_sessions"], 4),
 		IdleSeconds:     positiveInt(entry["idle_seconds"], 300),
 		KindConfig:      entry,
@@ -584,6 +594,29 @@ func permissionOf(value any) *PermissionPolicy {
 		policy.AllowOptionKinds = kinds
 	}
 	return policy
+}
+
+// configOptionsOf reads an ACP queen's session config options. Values are
+// strings because ACP's config select reports a string; a JSON tuple such as a
+// model selection is stored as its compact JSON text.
+func configOptionsOf(value any) map[string]string {
+	entries, ok := value.(map[string]any)
+	if !ok {
+		return nil
+	}
+	out := make(map[string]string, len(entries))
+	for key, raw := range entries {
+		if key == "" || len(key) > 128 || strings.ContainsAny(key, "\x00\r\n") {
+			continue
+		}
+		if text, ok := raw.(string); ok {
+			out[key] = text
+		}
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	return out
 }
 
 // validatedEnv keeps only string-to-string entries with shell-safe names. It

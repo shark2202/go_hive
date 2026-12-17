@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>go_hive × Raven 自改进机制对照 · 2026-12-13</title>
+<style>
+  :root{--fg:#1a1a1a;--mut:#666;--line:#e2e2e2;--bg:#fff;--accent:#0b6cbf;--warn:#b4530a;--bad:#b3261e;--ok:#1e7a3c;--code:#f5f5f5}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6e6e6;--mut:#9aa0a6;--line:#333;--bg:#141414;--accent:#6cb6ff;--warn:#e0a458;--bad:#f28b82;--ok:#7ee2a8;--code:#1e1e1e}}
+  *{box-sizing:border-box}
+  body{margin:0;padding:2.5rem 1.25rem 6rem;background:var(--bg);color:var(--fg);
+       font:16px/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+  main{max-width:940px;margin:0 auto}
+  h1{font-size:1.66rem;line-height:1.35;margin:0 0 .4rem}
+  h2{font-size:1.2rem;margin:2.4rem 0 .8rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  h3{font-size:1.01rem;margin:1.6rem 0 .5rem}
+  p,li{margin:.55rem 0}
+  .meta{color:var(--mut);font-size:.86rem;margin:0 0 1.6rem}
+  .lede{border-left:3px solid var(--accent);padding:.7rem 1rem;background:var(--code);border-radius:0 4px 4px 0;margin:1.4rem 0}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.92rem;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left;vertical-align:top}
+  th{background:var(--code);font-weight:600;white-space:nowrap}
+  code{background:var(--code);padding:.1em .35em;border-radius:3px;font-size:.88em;
+       font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  pre{background:var(--code);padding:.9rem 1rem;border-radius:5px;overflow-x:auto;font-size:.85rem;line-height:1.6}
+  pre code{background:none;padding:0}
+  blockquote{margin:1rem 0;padding:.5rem 1rem;border-left:3px solid var(--line);color:var(--mut)}
+  .box{border:1px solid var(--line);border-radius:6px;padding:.9rem 1.1rem;margin:1.2rem 0}
+  .box h3{margin-top:0}
+  .tag{display:inline-block;font-size:.75rem;padding:.1rem .45rem;border-radius:3px;border:1px solid currentColor}
+  .ok{color:var(--ok)}.no{color:var(--bad)}.part{color:var(--warn)}
+  footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+  ul,ol{padding-left:1.3rem}
+</style>
+</head>
+<body>
+<main>
+
+<h1>go_hive × Raven「运行时自进化」机制对照</h1>
+<p class="meta">
+  2026-12-13 · 参照 Raven README「运行时自进化 / Curator / Persona」段落 · go_hive 代码基线 <code>main@0441f044</code><br>
+  另含本仓库自查三块：<strong>存储真相</strong>、<strong>记忆的五种「忘」</strong>、<strong>playbook 与 reminder 的实际形态</strong><br>
+  证据等级：<span class="tag ok">代码确认</span> 读到实现与行号 · <span class="tag part">README/文档陈述级</span> · <span class="tag no">无法核实</span>
+</p>
+
+<div class="lede">
+  <strong>一句话结论：</strong>Raven 是「<strong>把 harness 当代码改</strong>」，go_hive 是「<strong>把资产当文档写</strong>」。
+  前者上限高、风险也高（能改判断逻辑 = 能改坏判断逻辑）；后者可审计、天花板低（只改内容，不改机制）。
+  <strong>两家共同的空地是 selection：都能改，都不能证明改完更好。</strong>
+</div>
+
+<h2>1. Raven 那段话，拆成五个可判定机制</h2>
+<table>
+<tr><th>#</th><th>机制</th><th>具体是什么</th></tr>
+<tr><td>1</td><td><strong>四座位解耦</strong></td>
+  <td>Agent loop 拆成 Memory（本轮看到什么）/ Planning（怎么着手）/ Capability（开放哪些工具）/ Action（做什么 + 执行前判断）四个<strong>可替换策略模块</strong></td></tr>
+<tr><td>2</td><td><strong>Curator 是改写者</strong></td>
+  <td>能改这四处的<strong>配置</strong>，也能改<strong>判断代码</strong>——「不止是提示词」</td></tr>
+<tr><td>3</td><td><strong>轮次制改写循环</strong></td>
+  <td>用 → 你说不足 → 它改 → 再来一轮；终止于「你认可 / 它判无可改 / 预算用尽」</td></tr>
+<tr><td>4</td><td><strong>两道质量闸门</strong></td>
+  <td>① 装配前必须过校验，不过则返工 ② 常规轮次的信号<strong>剥掉参考答案</strong>再交给它</td></tr>
+<tr><td>5</td><td><strong>Persona 是第一个产物</strong></td>
+  <td>一句描述 → 主角色 + 从已有 Agent 挑成员 → 落成 harness（职责分工、工具范围、行动前检查）</td></tr>
+</table>
+<blockquote>
+<strong>必须先说的一句限定：</strong>Curator <strong>实验性、不在安装包里</strong>（只随仓库）。
+因此下面对比只能到<strong>架构级</strong>，不能到<strong>行为级</strong> —— 无法实测它到底是「配置驱动」还是「真代码替换」。
+</blockquote>
+
+<h2>2. 「把 harness 当代码改」到底改哪一层</h2>
+<p>模型本身不变；变的是<strong>你怎么给它上下文、给它哪些工具、让它做完之后怎么判</strong>。</p>
+<table>
+<tr><th>层</th><th>改什么</th><th>生效方式</th><th>go_hive 现状</th><th>Raven Curator</th></tr>
+<tr><td><strong>L0 写笔记</strong></td><td><code>memory/*.md</code></td><td>塞进 context，靠模型读</td><td class="ok">有</td><td class="ok">有</td></tr>
+<tr><td><strong>L1 写技能</strong></td><td><code>SKILL.md</code></td><td>进 catalog，按需读</td><td class="ok">有 <code>write_skill</code></td><td class="ok">有</td></tr>
+<tr><td><strong>L2 改配置</strong></td><td>预算、开关、阈值、频率</td><td>读配置</td><td class="ok">有 <code>every_turns</code> 等</td><td class="ok">有</td></tr>
+<tr><td><strong>L3 改策略代码</strong></td><td><strong>判断逻辑、工具清单生成、上下文组装</strong></td><td><strong>替换实现（装配）</strong></td><td class="no">无</td><td class="part">声称（四座位）</td></tr>
+<tr><td>L4 改 loop</td><td>加阶段、改状态机</td><td>改程序</td><td class="no">无</td><td class="no">无</td></tr>
+</table>
+<p><strong>「改 harness」= 能改 L3。</strong>前两层是「告诉它」，第三层是「让它做不到 / 必须做」。</p>
+
+<h3>2.1 三个对照场景</h3>
+<table>
+<tr><th>场景</th><th>改资产（L0）</th><th>改 harness（L3）</th></tr>
+<tr><td>她不读文件就改</td>
+  <td>memory 写一条「编辑前先 read」→ 靠她记得，忘了也不报错</td>
+  <td>Action 座位装执行前钩子：未读过该文件则 <code>reject</code> → <strong>结构性保证</strong></td></tr>
+<tr><td>工具太多选不好</td>
+  <td>写 SKILL 教她何时用哪个</td>
+  <td>Capability 座位按阶段生成工具清单：探索期只给 8 个只读</td></tr>
+<tr><td>judge 太松</td>
+  <td>加一条 memory「不要谎报完成」</td>
+  <td>改 judge 策略：报完成但无 test 输出 → RETRY 并索证</td></tr>
+</table>
+<p>类比：<strong>改资产 = 发新的员工手册</strong>（会读、可能不读、读了也可能理解错）；<strong>改 harness = 改公司的 ERP</strong>（点不了那个按钮就是点不了）。</p>
+
+<h3>2.2 L3 的四种工程形态，安全性差三个数量级</h3>
+<table>
+<tr><th>形态</th><th>长什么样</th><th>装配前可校验</th><th>回滚</th><th>爆炸半径</th></tr>
+<tr><td><strong>D 参数化</strong></td><td>阈值、清单、顺序</td><td>易（schema）</td><td>易</td><td>局部</td></tr>
+<tr><td><strong>C 声明式规则表</strong></td><td>条件 → 动作</td><td>易（schema + 条件求值）</td><td>简单</td><td>单条规则</td></tr>
+<tr><td><strong>B 可加载策略产物</strong></td><td>per-agent 脚本，装配时加载</td><td>中（语法 + 元信息 + 白名单）</td><td>snapshot</td><td>单 Agent</td></tr>
+<tr><td><strong>A 改主干源码</strong></td><td>LLM 编辑 <code>internal/...go</code> 重新编译</td><td>难</td><td>靠 git</td><td><strong>全局</strong></td></tr>
+</table>
+<p><strong>「当代码改」不等于「让 LLM 随便写代码」。</strong>成熟形态有五个约束：只改预定义 seam、产物受限（声明式/DSL）、装配前校验失败返工、history + rollback、<strong>不可变底线</strong>。</p>
+<blockquote>
+最后一条是灵魂。prime-agent 原文：<em>"The base system prompt is immutable and MUST NOT be rewritten."</em>
+没有不可变底线的「自进化」，等于把房子交给一个可以拆承重墙的装修工。
+</blockquote>
+<p>go_hive <strong>已经有 B 形态的成品</strong>：<code>internal/playbook/python.go</code> —— 外部解释器 + stdio JSON-RPC、load 阶段 compile + meta 校验、白名单 2 个 callable、SIGTERM→SIGKILL、stdout 专供 RPC。
+即 L3 的机制不用发明，只是没用在 harness 上。<strong>但建议做 C（规则表）而不是 B</strong>：Go 侧真正要「改判断」的 99% 是「加一条 if」，规则表可被 schema 校验、可逐条人审、可单条回滚，且不必引入解释器。</p>
+
+<h2>3. 逐条对照 go_hive</h2>
+<table>
+<tr><th>机制</th><th>Raven</th><th>go_hive</th><th>判定</th></tr>
+<tr><td><strong>四座位解耦</strong></td><td>显式四个策略模块</td>
+  <td><strong>功能上已分离，但无「座位」抽象</strong>：<code>internal/memory</code> / phase base prompt / <code>internal/cli/toolcatalog</code>（按 feature flag 条件注册，<code>search.go:44</code>）/ <code>agentloop/conversation_judge.go</code>（ACCEPT/RETRY/ESCALATE）</td>
+  <td class="part">有机制，无替换面</td></tr>
+<tr><td><strong>改写者</strong></td><td>Curator 改四座位（含判断代码）</td>
+  <td><strong>无等价物</strong>。最接近：<code>write_skill</code>（覆盖写）、soul 每日反思、<code>reflection.go:385</code> sediment seam</td>
+  <td class="no">有「写资产」，无「改 harness」</td></tr>
+<tr><td><strong>轮次制循环</strong></td><td>改 → 你指出不足 → 再改</td>
+  <td>soul：<code>mode: review/auto</code> + <code>proposals/</code> + <code>probes.json</code> <strong>并排对比</strong>（当前版 vs 提案版各答一次）</td>
+  <td class="ok">go_hive 更成熟</td></tr>
+<tr><td><strong>装配前校验</strong></td><td>不过就返工</td>
+  <td>soul 的 <code>_check_evidence</code>（逐字引文必须真出现在读过的对话里）+ section 字符上限 + <code>max_edits</code></td>
+  <td class="ok">等价物存在，且更严</td></tr>
+<tr><td><strong>剥掉参考答案</strong></td><td>常规轮次信号剥答案</td>
+  <td><strong>无等价物</strong>。judge 的 feedback 反而直接回灌对话；soul 反思读原始 <code>events.jsonl</code>，标准答案可能就在里面</td>
+  <td class="no">缺，且更危险</td></tr>
+<tr><td><strong>作用域隔离</strong></td><td>改动仅作用于该 Agent</td>
+  <td>per-queen <code>soul/</code>、六 scope skills + <code>skills_overrides.json</code></td>
+  <td class="ok">等价物存在</td></tr>
+<tr><td><strong>Persona</strong></td><td>描述 → 造助手 → 落 harness</td>
+  <td><strong>无</strong>。queen 创建 + <code>queen_lifecycle_tools</code> + colony 都是手工配置</td>
+  <td class="no">最大空白</td></tr>
+</table>
+
+<h3>3.1 go_hive 领先项（公平起见）</h3>
+<table>
+<tr><th>项</th><th>为什么 Raven 这段没有对应</th></tr>
+<tr><td><strong>park 11 值枚举 + 三消费视图</strong></td><td>要无人值守判断「推一把 / 升级 / 续跑」，必须把停车原因机器化</td></tr>
+<tr><td><strong>reminder hub（14 源 × 9 时点）</strong></td><td>另外两家有「人」或「daemon」定期介入，不需要 loop 内部按已知时点喂注意力</td></tr>
+<tr><td><strong>doom-loop 自动升级闭环</strong></td><td><code>list_worker_questions</code> → <code>reply_to_worker</code> → worker 继续</td></tr>
+<tr><td><strong><code>events.jsonl</code> 77 种事件 + SSE 分页</strong></td><td>可回放的事件流契约</td></tr>
+</table>
+
+<h2>4. 共同缺口：selection</h2>
+<p>go_hive 自己的对照文档已写明诊断（<code>docs/agent-harness-comparison.html</code>，2026-11-22）：</p>
+<blockquote>
+hive 有变异、有遗传、<strong>没有选择</strong> → 漂变<br>
+<code>grep effectiveness | success_rate | usage_count</code> = <strong>0</strong>
+</blockquote>
+<p><strong>Raven 的 Curator 有选择吗？</strong>三条终止条件都不是效果选择：</p>
+<table>
+<tr><th>Raven 的终止条件</th><th>实际是什么</th></tr>
+<tr><td>「装配前必须通过校验」</td><td><strong>语法 / 契约</strong>选择，不是效果选择</td></tr>
+<tr><td>「你认可」</td><td><strong>人工</strong>选择</td></tr>
+<tr><td>「轮次预算用尽」</td><td><strong>预算</strong>停止，不是指标停止</td></tr>
+</table>
+<p>Raven 的效果选择在别处：<code>Evolver</code> —— 但它是<strong>独立工具、以库形式调用 Raven、在 benchmark 上评估</strong>，<strong>不在运行时内</strong>。</p>
+<div class="box">
+<h3>所以准确说法是</h3>
+<p>Raven 的「运行时自进化」= <strong>运行时改写 + 离线评估</strong>，不是「运行时自我验证」。<br>
+go_hive = <strong>有变异（写资产）+ 有遗传（六 scope + overrides）+ 无选择</strong>。<br>
+差别只在：Raven 至少有一套离线评估器（Evolver），go_hive 连这个都没有。</p>
+</div>
+
+<h2>5. 存储真相（含一处更正）</h2>
+<p><strong>更正：Queen 的 recall 索引不是 SQLite。</strong><code>recall_index.go:22-27</code> 注释写明：<em>"the SQLite engine is Python-only; this port keeps the same layout … with a JSON body"</em>。</p>
+<table>
+<tr><th>用途</th><th>实现</th><th>位置</th></tr>
+<tr><td><strong>记忆正文</strong></td><td>Markdown + YAML frontmatter</td><td><code>~/.hive/memories/**/*.md</code></td></tr>
+<tr><td><strong>recall 索引</strong></td><td><strong>JSON 文件 + 全量载入内存</strong></td><td><code>$HIVE_HOME/.message_index/recall/&lt;scope&gt;/&lt;owner&gt;.json</code></td></tr>
+<tr><td><strong>BM25 打分</strong></td><td><strong>手写 Go</strong>（<code>k1=1.2, b=0.75</code>）</td><td><code>past_conversations.go:320</code></td></tr>
+<tr><td>colony / tracker / ratelimit</td><td><strong>SQLite</strong>（<code>modernc.org/sqlite</code> 纯 Go）</td><td>各自 <code>.db</code></td></tr>
+<tr><td>Postgres</td><td><strong>无</strong>（go.mod 无 pgx / lib/pq）</td><td>—</td></tr>
+</table>
+<table>
+<tr><th>对比项</th><th>Hindsight</th><th>go_hive</th></tr>
+<tr><td>主库</td><td>Postgres + pgvector（或 Oracle 23ai）</td><td><strong>无</strong></td></tr>
+<tr><td>索引形态</td><td>表 + btree + <code>pg_trgm</code> + 向量</td><td><strong>JSON + 内存 map</strong></td></tr>
+<tr><td>规模证据</td><td>生产 ~11M 实体（中位 13 字符，p99.9=96）</td><td>200 文件/作用域；索引全量入内存</td></tr>
+<tr><td>并发</td><td>多进程、<strong>无 leader election</strong>，靠幂等</td><td>单进程 + 进程内 <code>sync.Map</code></td></tr>
+<tr><td>迁移</td><td>131 个 alembic 迁移</td><td>删文件即重建（<code>RecallIndexVersion</code> 自检）</td></tr>
+</table>
+<p><strong>最该抄的不是「用什么库」，是「索引必须可丢弃」这个契约：</strong></p>
+<pre><code>// recall_index.go
+// The file is derived from the sessions: deleting it costs a rebuild, nothing more.</code></pre>
+<p>Hindsight 的实体表<strong>不是</strong>可丢弃的（它是真源之一）。go_hive 若做实体表，保持「可从 <code>events.jsonl</code> 重建」就仍享有全部好处 —— 这比选 SQLite 还是 JSON 重要一个数量级。</p>
+<p><strong>已出现的性能墙</strong>（<code>recall_counts.go:8-14</code>）：15,000 turns 时 warm query 的 <strong>90% 时间在重建成词频</strong>（pprof 见 <code>docs/perf-recall-15k.md §4</code>）。任何在 recall 路径上加层（别名扩展、重排）的改动，先确认这条路径还有多少余量。</p>
+
+<h2>6. 记忆的五种「忘」</h2>
+<table>
+<tr><th>#</th><th>路径</th><th>触发条件</th><th>静默</th><th>可恢复</th></tr>
+<tr><td>1</td><td><strong>没记下来</strong>（写入采样）</td><td>每 6 个回合才反思一次；中间细节可能永不落盘</td><td class="no">静默</td><td class="no">从未存在</td></tr>
+<tr><td>2</td><td><strong>记了但没看</strong></td><td><code>index</code> 模式只给「文件名 + 一行描述」；实测 <strong>500 题只真打开了 12 个笔记</strong></td><td class="no">静默</td><td class="ok">可</td></tr>
+<tr><td>3</td><td><strong>看了但被截断</strong></td><td><code>PastRecallUserChars/ReplyChars = 500</code>；长回答后半段从没进过自动召回</td><td class="no">静默</td><td class="part">部分</td></tr>
+<tr><td>4</td><td><strong>本轮没召回</strong></td><td><code>HIVE_PAST_RECALL_TIMEOUT=3s</code> 超时即整轮不带；消息短于 <code>PastRecallMinMessageChars=8</code> 不召回</td><td class="no">静默</td><td class="ok">临时</td></tr>
+<tr><td>5</td><td><strong>真的被删</strong></td><td>长反思判定 stale / superseded / redundant → <code>Retire</code></td><td class="ok">有 reason</td><td class="ok">log 留全文</td></tr>
+</table>
+<p><strong>三条硬底保证「数据层面基本不丢」</strong>：</p>
+<ol>
+<li><code>author: owner</code> 的文件<strong>反思不能覆盖也不能删</strong>（<code>guard()</code>）；</li>
+<li><code>events.jsonl</code> 是 append-only 原文，<strong>永不被记忆压缩</strong>；</li>
+<li>删文件不等于删文本：<code>Retire</code> 只删文件，<code>log.jsonl</code> 的 <code>before</code> 保留全文。</li>
+</ol>
+<p>路径 3 要分两种搜法：<strong>自动召回吃截断</strong>（砍掉的半段永远召回不到），但 <strong><code>search_messages</code> 读 <code>events.jsonl</code> 原文</strong>（能搜到）。所以她是「想不起来」，但「找得回来」—— 只是路径 2 说明她 99% 的时候不会主动去搜。</p>
+
+<h2>7. playbook 实况</h2>
+<h3>7.1 能执行、能存、不能演化</h3>
+<table>
+<tr><th>能力</th><th>有没有</th><th>证据</th></tr>
+<tr><td>执行任意 <code>.play.py</code></td><td class="ok">有</td><td><code>internal/playbook/python.go</code>：外部解释器 + stdio RPC + 白名单 2 个 callable + load 校验 + SIGTERM→SIGKILL</td></tr>
+<tr><td>持久化 playbook 代码</td><td class="ok">有</td><td><code>playbook_tools.go:954</code> <code>os.WriteFile</code> → <code>colonies/&lt;id&gt;/playbooks/&lt;name&gt;.play.json</code></td></tr>
+<tr><td>「编辑/更新」语义</td><td class="no">无</td><td>上一行就是<strong>裸覆盖写</strong>：无版本、无 history、无 rollback</td></tr>
+<tr><td>作用域</td><td class="part">colony 级</td><td>不是 per-agent</td></tr>
+</table>
+
+<h3>7.2 有账本，没有账</h3>
+<table>
+<tr><th>层</th><th>有吗</th><th>证据</th></tr>
+<tr><td>原始事件</td><td class="ok">有</td><td><code>colony.db</code> 表 <code>playbook_runs</code>：<code>status / dispatched / dead_lettered / error / result_json / logs_json / created_at</code></td></tr>
+<tr><td>单次查询</td><td class="ok">有</td><td><code>list_playbook_runs</code> / <code>get_playbook_status</code> / <code>stop_playbook</code></td></tr>
+<tr><td><strong>聚合指标</strong></td><td class="no">无</td><td>无按 name 的 <code>GROUP BY</code>；playbook 侧 <code>effectiveness/success_rate/usage_count</code> = 0</td></tr>
+<tr><td>对比（改前 vs 改后）</td><td class="no">无</td><td>无 baseline、无 A/B</td></tr>
+<tr><td>选择（够好才保留）</td><td class="no">无</td><td>无门槛、无自动回滚</td></tr>
+</table>
+<p><strong>补 selection 的第一步便宜到离谱</strong> —— 不用新增采集，20 行聚合即可：</p>
+<pre><code>SELECT name,
+       sum(status='done') * 1.0 / count(*) AS success_rate,
+       count(*) AS runs
+FROM playbook_runs WHERE name IS NOT NULL GROUP BY name;</code></pre>
+<p><strong>别被别处的 <code>success_rate</code> 骗了</strong>：<code>RunMetrics.SuccessRate</code>（<code>schemas/run.go:102</code>）是<strong>一次 run</strong> 的节点成功比例；<code>GoalMetricSuccessRate</code>（<code>goal_eval.go:36</code>）是 <strong>goal criterion 的 metric 名</strong>。两者都不回答「这个 playbook 好不好」。</p>
+<div class="box">
+<h3>度量陷阱（必须提前防）</h3>
+<p>成功率会被<strong>任务选择偏差</strong>骗：playbook 只在被点名时才跑，若 Queen 只在有把握时用它，成功率虚高；改版后更敢用 → 成功率反而下降，会被误判为退步。<br>
+→ 度量必须配<strong>同类任务三路对照</strong>：改前 / 改后 / 不用 playbook。</p>
+</div>
+
+<h3>7.3 用法在哪：tool description，不是 skill</h3>
+<table>
+<tr><th>通道</th><th>内容</th><th>位置</th></tr>
+<tr><td><strong>tool description</strong>（主）</td><td><strong>4058 字符</strong>：何时用 / 三种传脚本方式 / 脚本形状 / 注入函数 / 静默失败的坑 / 完整示例</td><td><code>colony/playbook_tool_description.go:14</code></td></tr>
+<tr><td>reminder</td><td>「write a playbook, and call run_playbook to converge…」</td><td><code>colony_parallel_nudge.go:32</code></td></tr>
+<tr><td>skill</td><td><strong>没有</strong> playbook 技能（<code>_default_skills/</code> 14 个里无）；只有 <code>worker-delegation</code>、预设 <code>x-automation</code> 顺带提一句</td><td>—</td></tr>
+</table>
+<p>线上实测 <code>tool_defs_chars</code> = <strong>52,075 ~ 53,945</strong>（每轮常驻、压缩不掉）→ playbook 描述约占 <strong>7.8%</strong>，约 1,000 tokens。</p>
+<p><strong>而这块是 parity 锁死的</strong>：注释原文 <em>"byte-exact from the frozen contract"</em>、<em>"41-tool same-name schema set is byte-equal on both runtimes"</em>。
+→ <strong>最大的一块使用方法，恰好是最不能改的一块。</strong></p>
+
+<h2>8. reminder 全景</h2>
+<h3>8.1 九个触发点（<code>agentloop/reminders.go:7-15</code>）</h3>
+<table>
+<tr><th>point</th><th>何时触发</th><th>调用点</th></tr>
+<tr><td><code>session_start</code></td><td>会话开始（含事件点首条）</td><td><code>chat_runtime.go:1035,1262</code></td></tr>
+<tr><td><code>user_prompt_submit</code></td><td>用户消息进入模型<strong>之前</strong></td><td><code>chat_runtime.go:1051</code></td></tr>
+<tr><td><code>post_tool_use</code></td><td><strong>每批</strong>工具结果回填后</td><td><code>tool_batch_results.go:41</code></td></tr>
+<tr><td><code>tool_budget_checkpoint</code></td><td>工具预算软检查点（每 30/50）</td><td><code>loop_guards.go:57</code></td></tr>
+<tr><td><code>pre_compact</code> / <code>post_compact</code></td><td>上下文压缩前 / 后</td><td><code>compaction_run.go:52,57</code></td></tr>
+<tr><td><code>stop</code></td><td>一轮结束</td><td><code>chat_runtime.go:1097,1305</code></td></tr>
+<tr><td><code>idle_tick</code></td><td>空闲 ticker</td><td><code>reminder_hub.go:374</code></td></tr>
+<tr><td><code>stream_stalled</code></td><td>流卡住 → 继续推动</td><td><code>stream_stall_recovery.go:48</code></td></tr>
+</table>
+
+<h3>8.2 谁会应哪个点（Queen 侧注册 ~15 个源）</h3>
+<table>
+<tr><th>source</th><th>响应的点</th><th>触发条件</th></tr>
+<tr><td><code>tasks</code></td><td>start / submit / post_tool / post_compact</td><td>有未完成事项</td></tr>
+<tr><td><code>memory_index</code></td><td>start / submit / post_compact</td><td><code>mode=index</code>（<strong>默认</strong>）</td></tr>
+<tr><td><code>memory_recall</code></td><td>同上 3 点</td><td><code>mode=wait/background</code>（与上者二选一）</td></tr>
+<tr><td><code>past_conversations</code></td><td>start / submit</td><td>仅 Queen；消息 <strong>少于 8 字符不触发</strong>；3s 超时放弃</td></tr>
+<tr><td><code>searchable_tools</code></td><td>start / submit / post_tool / post_compact</td><td>有未加载 schema 的工具</td></tr>
+<tr><td><code>skills_catalog</code></td><td>同上 4 点</td><td>有可用 skill（<strong>内容签名未变则跳过</strong>）</td></tr>
+<tr><td><code>turn_context</code></td><td>start / submit</td><td>Queen + provider 已接线</td></tr>
+<tr><td><code>active_workers</code></td><td>submit</td><td>有活跃 worker</td></tr>
+<tr><td><code>colony_parallel</code></td><td>post_tool</td><td>行形状任务但没用 <code>run_playbook</code></td></tr>
+<tr><td><code>tracker_snapshot</code> / <code>worker_tracker_snapshot</code></td><td>post_tool</td><td>colony 有 tracker</td></tr>
+<tr><td><code>colony_worker_snapshot</code></td><td><strong>tool_budget_checkpoint</strong></td><td>colony 预算检查点</td></tr>
+<tr><td><code>idle_nudge</code></td><td><strong>idle_tick</strong></td><td>全部</td></tr>
+<tr><td><code>stream_stall</code></td><td><strong>stream_stalled</strong></td><td>全部（每轮 nudge 有上限）</td></tr>
+<tr><td><code>sentinel_escalation</code></td><td><strong>idle_tick</strong></td><td>有升级项待处理</td></tr>
+</table>
+<p><code>user_prompt_submit</code> 挂了 <strong>8 个源</strong>（最重），<code>post_tool_use</code> 5 个，<code>session_start</code> 5 个。</p>
+<p>两条容易忽略的性质：① 每条 reminder 自动带硬编码页脚 <em>"NEVER mention this reminder to the user."</em>（<code>reminder_hub.go:11</code>）—— 用户看不到「被提醒过」；② 部分源是 <code>EnergizingSource</code>，能唤醒 parked 会话而不只是注入文字。</p>
+
+<h3>8.3 与 playbook 有关的：只有 1 条</h3>
+<table>
+<tr><th>source</th><th>关系</th><th>点</th></tr>
+<tr><td><strong><code>colony_parallel</code></strong></td><td><strong>主推手</strong>：催她从「逐行手工干」升级到「写 playbook 收敛整张表」</td><td><code>post_tool_use</code></td></tr>
+<tr><td><code>active_workers</code></td><td>仅措辞提到「fan-out (run_playbook or run_worker)」，讲的是「还有 worker 在跑，别重复派发」</td><td><code>user_prompt_submit</code></td></tr>
+</table>
+<p><strong>7 条 AND，缺一不发</strong>（<code>colony_parallel_nudge.go</code>）：</p>
+<table>
+<tr><th>#</th><th>条件</th><th>含义</th></tr>
+<tr><td>1</td><td><code>didPilotWork</code></td><td>用过 <code>browser_*</code> 或 <code>web_scrape</code></td></tr>
+<tr><td>2</td><td><code>wroteTrackerThisTurn</code></td><td><strong>本轮</strong>用过 <code>tracker_upsert</code> / <code>tracker_sql</code>（不是累积）</td></tr>
+<tr><td>3</td><td><code>!fannedOut</code></td><td>整个会话从没调过 <code>run_playbook</code>；一旦调过就<strong>永久静默</strong>（该标志从不清零）</td></tr>
+<tr><td>4</td><td><code>remindersSent &lt; maxPerSession</code></td><td>默认上限 <strong>4</strong>（<code>HIVE_COLONY_PARALLEL_MAX</code>）</td></tr>
+<tr><td>5</td><td><code>turnsSinceLastReminder &gt;= cooldownTurns</code></td><td>默认冷却 <strong>4</strong> 轮（<code>HIVE_COLONY_PARALLEL_COOLDOWN</code>）</td></tr>
+<tr><td>6</td><td><code>isColonyPhase</code></td><td>当前工具面上存在 <code>run_playbook</code> 或 <code>run_worker</code></td></tr>
+<tr><td>7</td><td><code>AppliesTo</code></td><td>仅 Queen 流</td></tr>
+</table>
+<p><strong>它其实是一次「三连推动」</strong>，body 原文把两件事串起来：<em>"Factor it into a skill (write_skill), write a playbook, and call run_playbook to converge the rest of the table"</em> —— 这是全仓库<strong>唯一</strong>把 skill 与 playbook 串起来的地方。</p>
+<div class="box">
+<h3>缺口：推它去用，不在它用错时救它</h3>
+<p>15 个 reminder 源里，<strong>没有一条</strong>在 playbook 失败 / <code>dispatched=0</code> / <code>dead_lettered</code> 时提醒。而这类错误恰恰是<strong>静默</strong>的（tool description 原文："get these right or the playbook silently dispatches 0 workers"）。<br>
+→ 与 7.2 同源：<strong><code>playbook_runs</code> 有账本、没人算账</strong>。</p>
+</div>
+<p>另：完成通知走 <code>[PLAYBOOK_COMPLETE]</code> 消息（<code>colony/queen_tools.go:569</code>），不是 reminder 源。</p>
+<p><strong>观察 reminder 的正路</strong>是 <code>GET /api/sessions/&lt;id&gt;/reminders</code>，<strong>不是</strong> events 里的 <code>reminder_injected</code> —— 后者只在两条路径发（会话首条、stream stall）。线上实测 590 条里 586 是 session_start、4 是 stream_stall，这只证明那两条在跑，不能推其他源没触发。</p>
+
+<h2>9. 行动建议（按性价比排序，全部可独立验证）</h2>
+<table>
+<tr><th>#</th><th>动作</th><th>成本</th><th>能验证什么</th></tr>
+<tr><td>1</td><td><strong><code>playbook_runs</code> 聚合报表</strong>（只读，不做判断）</td><td>20 行 SQL</td><td>每个 playbook 的历史成功率；「0 派发 / dead_lettered」占比</td></tr>
+<tr><td>2</td><td><strong>提高 <code>PastRecallReplyChars</code></strong>（500 → 整条）</td><td>一个常量</td><td>助手说过的话（现 77–79%）的增量；同时看噪声是否放大</td></tr>
+<tr><td>3</td><td><strong>反思强制带 <code>sources</code></strong>（缺失即拒写 + 一次重试）</td><td>工具 schema + guard</td><td><code>log.jsonl</code> 的 <code>sources</code> 从恒空变成有值 —— 可审计性的根</td></tr>
+<tr><td>4</td><td><strong>把 soul 那套推广到 skill/playbook</strong>（proposals + history + rollback）</td><td>复用现有 <code>soul/</code> 机制</td><td>「覆盖无痕」消失；出现第一批可回滚的资产变更</td></tr>
+<tr><td>5</td><td><strong>四座位显式化</strong>（judge / toolcatalog / recall 的 seam 抽出）</td><td>L3 的前置</td><td>能改机制而不用重新编译</td></tr>
+<tr><td>6</td><td><strong>L3 落地用 C（规则表）</strong>，不用 B（可加载脚本）</td><td>schema + 装配校验</td><td>「未读即写」这类问题从「提醒」变「拒绝」</td></tr>
+</table>
+<p><strong>不建议做</strong>：四路检索 + RRF。理由已量过：唯一测过的「加一路」（timeline）是 37 个剩余错题上 +7/−2，<strong>不显著</strong>；而最大缺口（偏好题 M 上 30%）是<strong>写入侧</strong>问题，加召回路无效。</p>
+
+<h2>10. 观察窗口与回退条件</h2>
+<table>
+<tr><th>观测项</th><th>怎么取</th><th>回退条件</th></tr>
+<tr><td>timeline（已开启）是否产出</td><td><code>ls queens/*/sessions/*/timeline.jsonl</code>；<code>tail -1 | python3 -m json.tool</code></td><td>若 <code>Aliases</code> 出现跨实体串味 → 立即关</td></tr>
+<tr><td>备注：活 home 是 <code>/Users/mac/go_hive/.go_hive</code></td><td><code>ps eww</code> 查 <code>HIVE_HOME</code></td><td>若 timeline 没产出，<strong>先查 <code>HIVE_HOME</code></strong> 再怀疑代码</td></tr>
+<tr><td>首启 backfill 成本</td><td><code>chat_memory_wiring.go</code> 的 <code>BackfillTimelines(Limit:10, Concurrency:2)</code></td><td>若撞 provider 429 → 调小 Limit/Concurrency</td></tr>
+<tr><td>playbook 成功率</td><td>第 9 节第 1 条报表</td><td>只做只读报表，两周内不设门槛</td></tr>
+</table>
+
+<h2>11. 一句话收尾</h2>
+<div class="box">
+<p>Raven 的「运行时自进化」= <strong>运行时改写 + 离线评估</strong>；go_hive = <strong>有变异、有遗传、没有选择</strong>。<br>
+go_hive 不缺架构，缺两样具体东西：<strong>把已有账本变成账</strong>（聚合），以及<strong>把已做对一半的模板（soul）推广到其他资产</strong>。</p>
+</div>
+
+<footer>
+<p><strong>跳过 / 未核</strong>：Curator 无法实测（不在安装包），本页对照止于架构级；Raven 的「四座位」是配置驱动还是代码替换，无法核实；各 reminder 源的 <code>AppliesTo</code> 只抽读 3 个；<code>minTickInterval</code> 与各源 <code>TickInterval</code> 未逐个读，idle_tick 真实周期未定；<code>playbook_runs</code> 完整列定义未读；<code>RunPlaybookDescription</code> 的 4058 字符是拼接字面量估算，未按实际注入 JSON 复核。</p>
+<p><strong>风险提醒</strong>：① <code>agent-harness-comparison.html</code> 是 2026-11-22 快照，仓库周更，引「没有 selection」需带日期；② 把 judge/工具清单改成外部可读文件，会立刻引入「文件被误编辑 → 全线 RETRY / 工具全关」的故障面，必须配「装配前校验 + 失败回退内置默认」；③ 规则表一旦能改 judge 或工具清单，就等于能改「什么算完成」，必须加硬约束：<strong>规则只能收紧、不能放宽</strong>，否则「进化」会稳定地朝「更容易通过」漂移。</p>
+</footer>
+
+</main>
+</body>
+</html>

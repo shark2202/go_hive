@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raven (EverMind-AI) 深度调研 · 2026-12-08</title>
+<style>
+  :root{--fg:#1a1a1a;--mut:#666;--line:#e2e2e2;--bg:#fff;--accent:#0b6cbf;--warn:#b4530a;--bad:#b3261e;--ok:#1e7a3c;--code:#f5f5f5}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6e6e6;--mut:#9aa0a6;--line:#333;--bg:#141414;--accent:#6cb6ff;--warn:#e0a458;--bad:#f28b82;--ok:#7ee2a8;--code:#1e1e1e}}
+  *{box-sizing:border-box}
+  body{margin:0;padding:2.5rem 1.25rem 6rem;background:var(--bg);color:var(--fg);
+       font:16px/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+  main{max-width:900px;margin:0 auto}
+  h1{font-size:1.7rem;line-height:1.35;margin:0 0 .4rem}
+  h2{font-size:1.22rem;margin:2.4rem 0 .8rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  h3{font-size:1.02rem;margin:1.6rem 0 .5rem}
+  p,li{margin:.55rem 0}
+  .meta{color:var(--mut);font-size:.86rem;margin:0 0 1.6rem}
+  .lede{border-left:3px solid var(--accent);padding:.7rem 1rem;background:var(--code);border-radius:0 4px 4px 0;margin:1.4rem 0}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.92rem;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left;vertical-align:top}
+  th{background:var(--code);font-weight:600;white-space:nowrap}
+  code{background:var(--code);padding:.1em .35em;border-radius:3px;font-size:.88em;
+       font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  pre{background:var(--code);padding:.9rem 1rem;border-radius:5px;overflow-x:auto;font-size:.85rem;line-height:1.6}
+  pre code{background:none;padding:0}
+  blockquote{margin:1rem 0;padding:.5rem 1rem;border-left:3px solid var(--line);color:var(--mut)}
+  .tag{display:inline-block;font-size:.75rem;padding:.1rem .45rem;border-radius:3px;border:1px solid currentColor;vertical-align:.1em}
+  .t-l1{color:var(--warn)}.t-l2{color:var(--accent)}.t-l3{color:var(--ok)}.t-no{color:var(--bad)}
+  .box{border:1px solid var(--line);border-radius:6px;padding:.9rem 1.1rem;margin:1.2rem 0}
+  .box h3{margin-top:0}
+  footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+  ul{padding-left:1.3rem}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Raven（EverMind-AI/Raven）深度调研</h1>
+<p class="meta">
+  调研日期 2026-12-08 · 代码基线 <code>main@210bd36</code>（v0.2.9 之后）· 论文 arXiv:2609.33439 v1（2026-09-27）<br>
+  来源：README 中/英 + 论文全文 + 官方文档站 + 仓库实际文件树 + 第三方评测与 HN 讨论
+</p>
+
+<div class="lede">
+  <strong>结论先说：</strong>这是一个工程完成度远高于多数「多 Agent 框架」、但证据等级明显低于其营销口吻的项目。
+  代码是真的（5119 个文件、1314 个测试、两周一个版本），论文的核心主张「组合能超越单个 Agent」却只有自家基准的
+  <em>规划层</em>证据，没有端到端复现。
+</div>
+
+<h2>1. 它到底是什么</h2>
+
+<table>
+<tr><th>维度</th><th>事实</th></tr>
+<tr><td>定位</td><td><strong>Host Agent（宿主）</strong>：自己不干具体活，负责拆解目标 → 生成 DAG → 匹配子 Agent → 管依赖 → 汇总产物</td></tr>
+<tr><td>内置 Agent</td><td>4 个：Raven-Research / Raven-Code / Raven-Design / Raven-Oncall（<code>agents/</code> 随 wheel 分发）</td></tr>
+<tr><td>第三方 Agent</td><td>预设表接入 Claude Code、Codex、OpenCode、MiniMax Code（<code>mcode acp</code>）、DSH 等；另有 9 个 Mirasim 路由预设（同一 Agent 跑在 Mirasim 账号/模型上）</td></tr>
+<tr><td>自进化</td><td><strong>Evolver</strong>（库形式调用 Raven，跑基准评估候选 harness）+ <strong>Curator</strong>（运行时改写 Memory/Planning/Capability/Action 四个「座位」）</td></tr>
+<tr><td>记忆 / 技能</td><td>依赖 EverOS（同公司另一仓库）+ SkillForge（检索 SkillHub，号称 114,190 条技能）</td></tr>
+<tr><td>技术栈</td><td>Python ≥3.12，LiteLLM 做模型层，Typer CLI，React WebUI + Ink TUI 共用 <code>rpc-schema/openrpc.json</code></td></tr>
+<tr><td>协议</td><td>ACP server/client、A2A、RPC、MCP —— 这是它真正的差异化资产</td></tr>
+</table>
+
+<p>一句话：<strong>Raven 是一个「多 Agent 调度器的操作系统」，不是一个更强的编码 Agent。</strong>
+它的竞品不是 Claude Code，而是「怎么把 Claude Code、Codex 和几个专用 Agent 接进一条有依赖关系的流水线」这件事本身。</p>
+
+<h2>2. 代码里真实存在什么</h2>
+
+<pre><code>5119 个文件
+tests 1314   raven 1037   ui-web 969   ui-tui 474   plugins-dist 368
+experimental 200   agents 166   docs 151   benchmarks 145   evolver 74   skills 36</code></pre>
+
+<ul>
+<li><code>pyproject.toml</code>：<code>version = "0.2.9"</code>，<code>Development Status :: 3 - Alpha</code>，requires-python ≥3.12。
+  依赖锁得很死（litellm、pydantic、mcp、orjson、tiktoken…），注释里连「为什么直接声明这个传递依赖」都写了 —— 不是周末项目。</li>
+<li>发版节奏真实：v0.2.5(10-20) → 0.2.6(10-27) → 0.2.7(11-03) → 0.2.8(11-17) → 0.2.9(12-01)，约两周一个。</li>
+<li>仓库有<strong>架构契约文件</strong>：<code>CONTEXT.md</code>（术语 + Layer Seats）、<code>CONTEXT-MAP.md</code>、
+  导入契约检查内核边界（<code>spine/</code>、<code>contracts/</code>、<code>tracing/</code> 不许被内层包导入 CLI/RPC/ACP）。
+  这是「防架构腐化」的做法，多数开源 Agent 项目没有。</li>
+<li>热度：6,449 stars / 290 forks / 65 open issues / 创建于 2026-05-21。</li>
+<li><strong>运营痕迹</strong>：showcase 站点托管在 <code>livxue.github.io</code>，PPTX 下载挂在 <code>LivXue/Raven</code> 的 release 下 ——
+  作者个人账号为公司项目扛分发，是个小风险点（链接哪天消失，showcase 就断）。</li>
+</ul>
+
+<h2>3. 论文主张 vs 证据等级</h2>
+
+<h3>写得克制的地方（值得表扬）</h3>
+<ul>
+<li>只主张 <strong>sufficient conditions</strong>（充分条件），不主张必要性；</li>
+<li><strong>不假设各 Agent 独立</strong>；</li>
+<li>把 planning、handoff、runtime verification、retry 的<strong>成本全部计进同一预算</strong>；</li>
+<li>明确承认：「平均成功率不能建立条件化可靠性前提」「DAG 或互不重名的输出文件不足以保证并行正确」
+  「agent 自报完成 ≠ 客观正确」（<code>V_t</code> 与 completion judge 分离）。</li>
+</ul>
+
+<h3>声明与凭据之间的落差</h3>
+<p>按 L1 可核凭据 / L2 独立实现 / L3 端到端可复现 三级标注：</p>
+
+<table>
+<tr><th>声称</th><th>等级</th><th>说明</th></tr>
+<tr><td>MAOB 四项图指标第一，Exact Match 领先 +10.4 / +10.5 pp</td>
+    <td><span class="tag t-l1">L1 自报</span></td>
+    <td>MAOB 是<strong>论文自建基准</strong>（140 条职业化请求 + 参考 DAG）；只评<strong>规划图</strong>，worker 未执行</td></tr>
+<tr><td>SWE-bench Verified 上 +0.8 pp</td>
+    <td><span class="tag t-l1">L1 自报</span></td>
+    <td>HN 上最刺的一句评论：「all this for a 0.8% improvement」</td></tr>
+<tr><td>DataAgentBench Pass@1 0.8762，当时第一</td>
+    <td><span class="tag t-l1">L1</span></td>
+    <td>榜由第三方维护，相对可信；注意时点为 2026-08-24</td></tr>
+<tr><td>PresentBench 幻灯片生成第一</td>
+    <td><span class="tag t-l1">L1</span></td>
+    <td>同上，评测器官方</td></tr>
+<tr><td>Harness 自进化有效（7 个 benchmark 提升）</td>
+    <td><span class="tag t-l2">L2 自家前作</span></td>
+    <td>HarnessBank 实验，冻结 backbone Qwen3.6-27B</td></tr>
+<tr><td>技能库提升（3 个 benchmark）</td>
+    <td><span class="tag t-l2">L2 自家前作</span></td>
+    <td>SkillCorpus 实验</td></tr>
+<tr><td>「组合可覆盖单 Agent 无法可靠完成的任务」</td>
+    <td><span class="tag t-no">无端到端证据</span></td>
+    <td>论文只给了理论充分条件 + 规划层实验</td></tr>
+</table>
+
+<p><strong>截至检索时无任何独立复现。</strong>第三方深读（McISLAB、tomrochette、finds.dev）的一致结论就是这句：
+「Authors benchmark their own system；every figure is vendor-reported.」</p>
+
+<h2>4. 三个 showcase 该怎么读</h2>
+
+<table>
+<tr><th>项目</th><th>声称</th><th>判读</th></tr>
+<tr>
+  <td>THRESHOLD（FPS 游戏）</td>
+  <td>人写需求文档，Raven 自主跑约 4 天 / 42 轮，交付游戏 + 海报 + PPT + 官网，Godot 4</td>
+  <td>最有说服力的演示（可玩、可下载、官网可访问 = 可核产物）。但「42 轮」是它自己的计数，无轨迹审计就无法验证轮次与人工介入次数</td>
+</tr>
+<tr>
+  <td>Raven RSI（自我改进）</td>
+  <td>nanochat 7 轮 172 次训练零崩溃，<code>val_bpb</code> 降 5.8%；溃坝越界量 1e0 → 1.36e-10；FEA 8 轮二分收敛到 3.125 kN</td>
+  <td>数字形态健康（三个数量级、二分区间真的收窄），像真跑出来的；但这些是「Raven 跑实验」，不是「Raven 改进自己的 harness」</td>
+</tr>
+<tr>
+  <td>Raven 产品发布</td>
+  <td>物理小游戏 + 16 页 PPT + 中英海报 + <strong>这份 README</strong></td>
+  <td><strong>自指演示</strong>：README 由 Raven 写。漂亮，但也意味着这份 README 的说服力 = 营销能力的自证，不是能力证据</td>
+</tr>
+</table>
+
+<p>这一点很重要：<strong>README 本身就是被测物的产物。</strong>它读起来极好（HN 高赞：「one of the most beautiful readmes I've seen」），
+但它的修辞强度不能当作工程强度。</p>
+
+<h2>5. 外部反应（不可忽略的负面信号）</h2>
+
+<h3>HN Show HN（2026-09-29，55 分 / 51 评论）：整体怀疑</h3>
+<blockquote>
+「Anyone with a deadline would want to steer… ridiculous to think anyone would write a prompt so perfect they walk away for 4 days.」<br>
+「Agents editing their prompts and writing memory to markdown files is not and will never be RSI.」<br>
+「Do repos like this buy stars? How do they have thousands of stars with very little presence across HN/Reddit/X?」<br>
+「great to see competition in this meta-harness space, which is likely one that none of the frontier labs will touch.」
+</blockquote>
+<p>最后那条是真洞见：<strong>前沿实验室不会做中立调度层，所以这个位置真空且合理。</strong></p>
+
+<ul>
+<li>「买 star」质疑：<strong>未证实也未证伪</strong>，仅作信号记录。</li>
+<li>有第三方记录称「作者在自己 HN 帖下发布 AI 生成评论」——
+  <strong>我在该帖原文里没找到确凿证据，判为「未经证实」</strong>，不作为结论使用。</li>
+<li>独立评测站 Hlido：70/100「STEADY」，理由恰好是两点 —— 跨主流 Agent 的<strong>具体</strong>互通、以及可见的 GitHub 活跃度。</li>
+</ul>
+
+<h2>6. 真正值得学的设计（比结论更值钱）</h2>
+
+<ol>
+<li><strong>handoff 一律走落盘 artifact，不走 host 转述。</strong>子 Agent 之间不传话、传文件，直接干掉多 Agent 系统最常见的 inter-agent misalignment。</li>
+<li><strong>DAG 先过 admission checks 再派发</strong>，<code>run_subagent_dag</code> 校验依赖与可达性。</li>
+<li><strong>completion judge 的负面 verdict 必须给出类别 + 证据</strong>，且未完成节点的产出引用被撤销、下游无法消费。
+  → 把「谎报完成」变成结构性不可行。</li>
+<li><strong>四个策略座位解耦</strong>（Memory / Planning / Capability / Action），自进化按座位改写；
+  <strong>装前必须通过校验，失败打回</strong>；常规轮次的信号<strong>剥掉参考答案</strong>再交给 Curator。</li>
+<li><strong>内核边界靠导入契约强制</strong>，不靠 code review 的自觉。</li>
+<li><strong>理论只主张充分条件 + 成本计入预算</strong> —— 做 AI 系统论文时这是诚实写法。</li>
+</ol>
+
+<h2>7. 风险与实际坑</h2>
+
+<table>
+<tr><th>类别</th><th>具体</th></tr>
+<tr><td>成熟度</td><td>README 自称 pre-alpha，pyproject 亦标 Alpha 3；65 个 open issue</td></tr>
+<tr><td>安装面</td><td><code>curl … install.sh | bash</code> 管道执行 —— 供应链信任全靠域名；Windows 自带 PowerShell 5.1 会报 308，必须走 raw 直连</td></tr>
+<tr><td>权限面</td><td>Agent 拿 shell + 浏览器 + 剪贴板；文档有 <code>permissions/</code> 与「为本地工具执行设置边界」，但默认放开程度需亲自核，别拿生产机试</td></tr>
+<tr><td>可移植性</td><td>Curator <strong>不随安装包分发</strong>（只在仓库里，experimental）；Evolver 是独立工具</td></tr>
+<tr><td>真实边界</td><td>文档明说：<strong>DAG 只协调本地名册，不是持久化分布式任务队列</strong>；入站 A2A 不走 Spine 调度路径。别按 Temporal / Airflow 期待它</td></tr>
+<tr><td>生态绑定</td><td>记忆走 EverOS、部分预设走 Mirasim 账号路由 —— 同公司产品耦合，长期中立性存疑</td></tr>
+<tr><td>成本</td><td>4 天自主跑 / 172 次训练 / 多 Agent 并行，账单是真金白银；无人值守叙事的隐性成本是 token</td></tr>
+</table>
+
+<h2>8. 谁该用 / 谁别用</h2>
+
+<div class="box">
+<h3>适合</h3>
+<p>已有一个以上 Agent CLI、想让它们按依赖关系协作、能接受 alpha 与读文档、愿意自己核权限边界的人。
+它的中立调度层位置目前确实没有强竞争者。</p>
+</div>
+
+<div class="box">
+<h3>不适合</h3>
+<p>只想补全一个编码 Agent 的人（直接用 Claude Code / Codex）；把 RSI 当成「它会自己变聪明」的人
+（它改的是 prompt / 工具 / 流程，不是权重）；要求 SLA 或生产级任务队列的人。</p>
+</div>
+
+<h3>最小验证路径（半天，别信 4 天 showcase）</h3>
+<ol>
+<li>Docker 起 <code>http://localhost:18793</code>；</li>
+<li>只接<strong>一个</strong>第三方 Agent（Claude Code 或 Codex）；</li>
+<li>给一个 3 节点小任务，在 WebUI 的轨迹瀑布图里看三件事：
+  <strong>handoff 是不是落盘 artifact</strong>、<strong>judge 的否定 verdict 有没有带类别与证据</strong>、
+  <strong>未完成节点的产出引用是否被撤销</strong>。</li>
+</ol>
+<p>这三件事过了，才算它宣传的东西在你机器上成立。</p>
+
+<footer>
+<p><strong>跳过 / 未核</strong>：没有安装运行（只做只读代码与文档核查，无端到端实测）；
+MAOB、HarnessBank、SkillCorpus 的数字全部按自报处理，未复现；「买 star」与「AI 生成评论」两项指控未能证实亦未能否证，只作信号记录。</p>
+<p><strong>风险提醒</strong>：以上基于 <code>main@210bd36</code>（v0.2.9 之后）与 arXiv v1；项目两周一个版本、变动快，结论保鲜期短。
+建议复查日期：2027-01。</p>
+</footer>
+
+</main>
+</body>
+</html>

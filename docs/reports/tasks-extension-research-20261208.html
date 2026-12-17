@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Tasks 扩展深度调研 — io.modelcontextprotocol/tasks</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:980px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3,.g4,.g2{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:21px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.card.ok .v{color:var(--ok)} .card.warn .v{color:var(--warn)} .card.bad .v{color:var(--bad)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2)}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;text-align:right} code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px} .missing{color:#f2a3a3}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:900px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Hive · MCP · Protocol Research</div><h1>MCP <span>Tasks</span> 扩展深度调研</h1>
+<p class="lede"><b>结论先行</b>：Tasks 是「服务端单方面把一次请求变成可轮询的持久状态机」。它把 2025-11-25 版三个硬伤（脆弱握手、阻塞的 <code>tasks/result</code>、无法定义作用域的 <code>tasks/list</code>）全部拿掉，代价是必须自己解决状态、一致性、TTL 与路由。<b>刺眼的生态事实：官方 client-matrix 的 Tasks 列 22 个客户端全空</b>——这是只有规范、没有客户端的扩展，读它是读未来核心协议的形状。</p>
+<div class="meta"><span>生成：<b>2026-12-08 11:13 CST</b></span><span>扩展：<b>Beta</b> <code>io.modelcontextprotocol/tasks</code></span><span>规范：<b>2026-07-28</b>（locked）</span><span>方法面：<b>3 个</b>（get/update/cancel，删了 list 与 result）</span></div>
+<div class="toc"><a href="#scope">00 口径</a><a href="#why">01 定性 + 生态</a><a href="#fixes">02 修掉的旧硬伤</a><a href="#skeleton">03 骨架与一致性</a><a href="#choices">04 决策与代价</a><a href="#weak">05 薄弱处 A–F</a><a href="#rel">06 与 Events/核心</a><a href="#hive">07 对 go_hive</a><a href="#repro">08 验据</a><a href="#gap">09 未覆盖</a></div></header>
+
+<section id="scope"><h2><span class="num">00</span>口径与证据等级</h2>
+<div class="grid g3">
+<div class="card"><div class="k">L1 原文可核</div><div class="v">规范 + SEP-2663</div><div class="d"><code>specification/2026-07-28/tasks.md</code> 911 行逐段读完；SEP-2663 的 Motivation 与 Rationale 全读</div></div>
+<div class="card"><div class="k">L2 独立来源</div><div class="v">issue / 官方矩阵 / 本仓代码</div><div class="d">ext-tasks 40 个 issue 标题 + 8 篇正文；官方 client-matrix；<code>queenmail/mcp_stdio.go:192</code></div></div>
+<div class="card"><div class="k">L3 端到端</div><div class="v">未做</div><div class="d">TS 服务端实现（<code>ext-tasks#30</code>）未合；未跑任何任务流</div></div>
+</div>
+<div class="callout info"><b>读法</b>：「规范说了什么 / SEP 为什么这么设计」= L1；「某实现行为如何」= L2 转述（未 clone 复核）。本页所有批评都指向<b>规范文本本身</b>，不是某个实现。</div>
+</section>
+
+<section id="why"><h2><span class="num">01</span>定性，以及一个刺眼的生态事实</h2>
+<p>Tasks 让 <code>tools/call</code> 可以返回 <code>resultType:"task"</code> 而非最终结果，客户端拿 <code>taskId</code> 轮询到终态。<b>任务创建是服务端单方面的决定</b>：客户端只声明一次能力，之后无法按请求"申请"或"拒绝"任务化。</p>
+<div class="grid g3">
+<div class="card bad"><div class="k">生态</div><div class="v">0 / 22</div><div class="d">官方 client-matrix 的 Tasks 列：ChatGPT、Claude、Claude Code、Cursor、MCP Inspector、mcp-use 等<b>全为空</b>（对比 Events 有 6 个）。<code>ext-tasks#22</code>「是否登记进矩阵」仍开着</div></div>
+<div class="card"><div class="k">路线图</div><div class="v">孵化 → 并入核心</div><div class="d">SEP-2663：<i>once the extension has stabilized and achieved broad adoption, it is intended to be promoted into the core protocol</i></div></div>
+<div class="card warn"><div class="k">定位</div><div class="v">所有持久操作的通用承载</div><div class="d">不再是 2025-11-25 那种"另一种执行模式"；这也是它必须自己解决状态/TTL/路由的原因</div></div>
+</div>
+</section>
+
+<section id="fixes"><h2><span class="num">02</span>理解这套设计的钥匙：它修掉了旧版三个硬伤</h2>
+<p>这些不对称（无 <code>tasks/list</code>、无 per-request 标志、无 <code>tasks/result</code>）不是遗漏，是对旧版缺陷的针对性反应。SEP-2663 Motivation 原文的三条：</p>
+<div class="tablewrap"><table><thead><tr><th style="width:20%">旧版缺陷</th><th style="width:42%">具体坏在哪</th><th>本版怎么修</th></tr></thead><tbody>
+<tr><td><b>握手易错</b></td><td>方法级能力（<code>tasks.requests.tools.call</code>）+ 工具级 <code>execution.taskSupport</code> + 每请求 <code>task</code> 参数三者叠加；客户端发任务前必须先 <code>tools/list</code> 预热</td><td>删掉全部请求侧标志，只留<b>扩展能力</b>一个握手点；任务由服务端单方面决定</td></tr>
+<tr><td><b><code>tasks/result</code> 阻塞陷阱</b></td><td>客户端看到 <code>input_required</code> 必须<b>提前</b>调 <code>tasks/result</code>，好让服务端有 SSE 流做 elicitation 侧信道，然后阻塞到操作结束；与 SEP-2260（禁止服务端主动请求）冲突</td><td>删 <code>tasks/result</code>，拆成 <code>tasks/get</code>（纯读）+ <code>tasks/update</code>（写响应）</td></tr>
+<tr><td><b><code>tasks/list</code> 作用域无法定义</b></td><td>任务绑不到 session（SEP-2567 删了 session），也绑不到授权上下文（很多 server 做不到），于是任务 ID 成了唯一防线 → <b>支持 list 本身就不安全</b></td><td><b>没有 <code>tasks/list</code></b>，规范把它写成安全优点：server 不会泄漏另一个调用者的任务存在性</td></tr>
+</tbody></table></div>
+<div class="callout bad"><b>结构性变化（易漏）</b>：<code>SEP-2260</code> 让任何服务端主动请求非法，所以 <b>客户端托管的任务（elicitation/sampling 任务）整体不可表达了</b>。SEP-1686 曾允许它，现在这条能力消失了。</div>
+</section>
+
+<section id="skeleton"><h2><span class="num">03</span>骨架与一致性分区</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:16%">面</th><th>内容</th></tr></thead><tbody>
+<tr><td>能力</td><td>客户端每请求 <code>_meta.clientCapabilities.extensions["io.modelcontextprotocol/tasks"] = {}</code>；服务端在 <code>server/discover</code> 同形宣告。<b>无扩展设置项</b></td></tr>
+<tr><td>方法</td><td><code>tasks/get</code>、<code>tasks/update</code>、<code>tasks/cancel</code>。<b>只有三个</b>；当前唯一可任务化的方法是 <code>tools/call</code></td></tr>
+<tr><td>多态结果</td><td><code>resultType ∈ {"complete","input_required","task",string}</code>；<code>"task"</code> 保留给 <code>CreateTaskResult</code>，其它结果 <b>MUST NOT</b> 使用</td></tr>
+<tr><td>状态</td><td><code>working</code> / <code>input_required</code> / <code>completed</code> / <code>failed</code> / <code>cancelled</code>；后三者终态</td></tr>
+<tr><td>错误分流</td><td><code>failed</code> <b>只</b>用于 JSON-RPC 错误；工具级错误（<code>isError:true</code>）走 <code>completed</code> + <code>result</code>（规范用 MUST NOT 强调）</td></tr>
+<tr><td>无能力客户端</td><td>服务端若无法同步完成，<b>MUST</b> 返回 <code>-32021</code>（Missing Required Client Capability）+ <code>data.requiredCapabilities</code></td></tr>
+<tr><td>路由</td><td>Streamable HTTP 上三个方法 <b>MUST</b> 设 <code>Mcp-Name: &lt;taskId&gt;</code>，让中间层把同一任务的请求粘到持有状态的实例（<i>typically required for correctness</i>）</td></tr>
+<tr><td>通知</td><td><code>notifications/tasks</code> 经 <code>subscriptions/listen</code> 的 <code>taskIds</code> opt-in，载荷是<b>完整</b> <code>DetailedTask</code>（与当时 <code>tasks/get</code> 会返回的一致）</td></tr>
+<tr><td>进度</td><td><b><code>notifications/progress</code> 与 <code>notifications/message</code> 对任务 MUST NOT 使用</b>；进度只能用 <code>statusMessage</code> 自由文本</td></tr>
+</tbody></table></div>
+
+<h3>一致性分区（全篇最讲究的一处）</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:16%">操作</th><th style="width:20%">一致性</th><th>理由（SEP 原文要点）</th></tr></thead><tbody>
+<tr><td><b>创建</b></td><td><span class="pill ok">强一致</span></td><td><code>MUST NOT</code> 在任务 durably created（此刻 <code>tasks/get</code> 能解析）前返回 <code>CreateTaskResult</code>；最终一致环境必须等到一致。消除客户端"猜测性轮询"</td></tr>
+<tr><td><code>tasks/get</code></td><td><span class="pill ok">纯幂等读</span></td><td>早期草案让 get 兼带 <code>inputResponses</code>，会使读路径非幂等（重试会重复提交）、被迫共享写的最终一致模型、妨碍中间层缓存</td></tr>
+<tr><td><code>tasks/update</code></td><td><span class="pill warn">最终一致</span>（空 ack）</td><td>ack 不返回 Task：没有客户端拿不到的读数据；硬塞会重新引入非幂等。代价是每轮输入多一次往返</td></tr>
+<tr><td><code>tasks/cancel</code></td><td><span class="pill warn">最终一致</span>（空 ack）</td><td>取消本质异步（worker 决定是否照做），同步读状态只是重复下一次 <code>tasks/get</code></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="choices"><h2><span class="num">04</span>六个设计决策，每条都有人付账</h2>
+<div class="grid g2">
+<div class="card"><div class="k">① 服务端是唯一决定者</div><p>换来零预热、同构处理。代价：<b>每个任务化工具都必须同时保留同步路径</b>，否则对老客户端只能 <code>-32021</code> 硬失败。规范没说这条同步路径要不要与任务路径语义等价。</p></div>
+<div class="card"><div class="k">② 没有 <code>tasks/list</code></div><p>安全上正确（作用域无法定义），但<b>丢了唯一的恢复通道</b>。客户端在"收到 taskId"与"落盘"之间崩溃，任务跑到 TTL 才回收，结果永远拿不到。规范对策只有一句 <i>clients SHOULD persist task IDs</i>。</p></div>
+<div class="card"><div class="k">③ 创建强一致 = 分布式延迟</div><p>SEP 自认"会提高未这样做的分布式系统的延迟"，理由是简化客户端 + 消除未定义行为。是明确取舍，不是疏漏。</p></div>
+<div class="card"><div class="k">④ 取消只 ack</div><p>客户端无法知道取消是否被照做，只能继续轮询；而 <code>cancelled</code> 是终态之一，任务却<b>可能</b>先到 <code>completed</code>——"你取消了，它还是做完了"。规范接受。</p></div>
+<div class="card"><div class="k">⑤ 进度只有字符串</div><p>无结构化进度、无百分比、无中间结果。与 Events 的 <code>deliveryStatus.throttled</code> 同一风格：宁可窄，不多造。想要中间产物只能另开通道（见 §06 的 #38）。</p></div>
+<div class="card"><div class="k">⑥ 不新造错误码</div><p>用核心的 <code>-32021</code> 与 <code>-32602</code>，与 Events 一口气申请 5 个码形成对比。<code>#20</code> 因此提"授权拒绝没有码"，最终<b>关闭</b>并归为协议级议题（MRTR 的 <code>requestState</code> 有同样的坍缩）。结论是<b>故意不区分</b>，但没写进规范。</p></div>
+</div>
+</section>
+
+<section id="weak"><h2><span class="num">05</span>薄弱处（按严重度）</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:8%">#</th><th style="width:26%">问题</th><th>为什么硬</th></tr></thead><tbody>
+<tr><td><b>A</b><br><span class="pill bad">未修</span></td><td><b>TTL 到期与"从未存在"不可区分</b></td><td>规范：<code>ttlMs</code> 非 null 时客户端 MAY 把 TTL 当兜底；服务端 MAY 在 TTL 后标 failed 并随时删除；过期后必须返回的只有 <b><code>-32602</code>（message 任意）</b>。于是"任务过期丢结果"与"taskId 打错"在协议层同码同形 —— 与 Events <code>#9</code>（webhook 重试耗尽静默丢事件）是同一类病，只是换了协议面。客户端唯一能做的是自己按 <code>createdAt + ttlMs</code> 记账</td></tr>
+<tr><td><b>B</b><br><span class="pill bad">open</span></td><td><b>断线期间的状态转移永久丢失</b>（<a href="https://github.com/modelcontextprotocol/ext-tasks/issues/24">#24</a>）</td><td>客户端按规范"只靠通知不轮询"时：连接断 → 任务在断线期间 <code>working → completed</code> 或 <code>→ input_required</code> → 重连重发 <code>subscriptions/listen</code>，服务端只 ack 不发快照 → 任务已终态，<b>再不会有通知</b>，客户端死等到 TTL 过期；<code>input_required</code> 更糟，服务端侧也卡住。修法很便宜（ack 后补发一次快照，或客户端订阅后先 <code>tasks/get</code> 一次）</td></tr>
+<tr><td><b>C</b><br><span class="pill warn">open</span></td><td><b><code>completed</code> ≠ 工作完成</b>（<a href="https://github.com/modelcontextprotocol/ext-tasks/issues/37">#37</a>）</td><td><code>completed</code> + <code>isError:true</code> 合法，所以"协议终止"与"业务闭环"必须由应用再判一次：外部副作用是否真发生（发生/未发生/<b>UNKNOWN</b>）、是否满足完成判据、是否被接受、未结义务归谁。与 Events <code>#31</code> 的 standing grant 属同一类空白：<b>协议只交付状态机，不交付"做完了"的含义</b></td></tr>
+<tr><td><b>D</b></td><td><b>无结构化进度</b></td><td><code>notifications/progress</code> 对任务禁用，只剩 <code>statusMessage</code> 文本。批量作业"处理到 4000/10000"只能塞字符串，机器不可读</td></tr>
+<tr><td><b>E</b><br><span class="pill warn">部分</span></td><td><b>初始状态可为终态，字段义务靠澄清补</b>（<a href="https://github.com/modelcontextprotocol/ext-tasks/issues/39">#39</a> 已合 / <a href="https://github.com/modelcontextprotocol/ext-tasks/issues/40">#40</a> open）</td><td><code>CreateTaskResult</code> 允许一上来就 <code>completed</code>/<code>failed</code>/<code>input_required</code>，那就必须同时带 <code>result</code>/<code>error</code>/<code>inputRequests</code>。原先是隐含义务，issue 说"这已多次造成困惑"</td></tr>
+<tr><td><b>F</b><br><span class="pill warn">open</span></td><td><b>无 list 的连带缺失</b>（<a href="https://github.com/modelcontextprotocol/ext-tasks/issues/26">#26</a>）</td><td>没有"列出我的任务"、无批量取消、无关联任务。<code>#26</code> 提 <code>_meta.io.modelcontextprotocol/relatedTaskIds</code>：取消并重试时，新旧任务目前毫无关联（A2A 有对应物 <code>reference_task_ids</code>）</td></tr>
+</tbody></table></div>
+<div class="callout bad"><b>一句对照</b>：Tasks 的薄弱处集中在<b>生命周期的边界</b>（过期、断线、终态语义、取消不生效），Events 的集中在<b>穿越空档</b>。两者是同一工程主题的两面：<b>协议只保证"能问"，不保证"问得到对的"</b>。</div>
+</section>
+
+<section id="rel"><h2><span class="num">06</span>与 Events、与核心的关系</h2>
+<ul>
+<li><b>分工裁定（只在文档里，不在规范里）</b>：官方 overview —— <i>if the client is waiting for the result of a long-running operation it started itself, use Tasks instead</i>。即 <b>Tasks = 你发起的、要等结果；Events = 你没发起、需要被告知</b>。</li>
+<li><b>正在把两者接起来</b>：<a href="https://github.com/modelcontextprotocol/ext-tasks/issues/38">ext-tasks#38</a>（draft SEP，无 sponsor）把"任务输出的有界视图"做成事件类型 <code>mcp.task.output.updated</code>：载荷是整份当前视图（<code>revision</code>/<code>availability</code>/<code>maxBytes</code>/content），按 revision 替换、旧不覆盖新、超界即 <code>unavailable</code> 绝不截断、终态后无视图、结果仍走 <code>tasks/get</code>。它明确要求 Events 改三条：<b>晚加入、合并但不置 <code>truncated</code>、正常结束</b>。</li>
+<li><b>正好撞在 Events 的模型缺口上</b>：Events <a href="https://github.com/modelcontextprotocol/ext-events/issues/26">#26</a> 指出状态型事件在 Events 里"没有当前值、合并后假 truncated、没有正常终止信号"。两边 issue 互相引用（#38 ↔ ext-events#26），<b>谁先落地谁定形状</b>。</li>
+<li><b>订阅模型上两个扩展给了相反答案</b>：Tasks 把 <code>taskIds</code> 挂到核心 <code>subscriptions/listen</code> 的 filter 上；Events 坚持每个订阅一条独立 <code>events/stream</code>（其 Rationale 专门解释了为什么不复用同一条流）。同一个 WG，SDK 得实现两套。</li>
+<li><b>Tasks 是唯一显式把状态重新塞回"无状态协议"的扩展</b>：创建强一致 + TTL + 用 <code>Mcp-Name: taskId</code> 做粘性路由。这点值得记：它和 SEP-2575「让 MCP 无状态」不是矛盾，而是把状态<b>外化成一个可寻址句柄</b>。</li>
+</ul>
+</section>
+
+<section id="hive"><h2><span class="num">07</span>对 go_hive 的具体含义</h2>
+<h3>发现 1：任务拒绝名单还是旧的，新方法落到了另一条错误分支</h3>
+<p><code>go-hive/internal/queenmail/mcp_stdio.go:192</code> 明确列了 <code>tasks/list, tasks/get, tasks/result, tasks/cancel</code> → <code>-32601</code>。这份名单是 <b>2025-11-25 版</b>的方法集（含已被删除的 <code>tasks/result</code>）。而扩展真正的方法是 <code>tasks/get|update|cancel</code>：</p>
+<div class="tablewrap"><table><thead><tr><th style="width:26%">请求</th><th style="width:20%">当前返回</th><th>应该是</th></tr></thead><tbody>
+<tr><td><code>tasks/get</code> · <code>tasks/cancel</code></td><td><code>-32601</code> Method not found</td><td rowspan="2">语义上"我不支持任务"应统一；扩展另有 <code>-32021</code> 专表"缺少客户端所需能力"，但那说的是反向场景（客户端未声明），故对未宣告扩展的 server 而言 <code>-32601</code> 才是对的</td></tr>
+<tr><td><code>tasks/update</code></td><td class="missing"><code>-32602</code> Invalid params（落 <code>default:</code> 分支）</td></tr>
+</tbody></table></div>
+<p class="small">可观察后果：同一个"不支持任务"的语义，两个方法给出两个不同错误码；且 <code>tasks/update</code> 是被 <code>invalidParams()</code> 兜住的，属"语义正确但路径偶然"。</p>
+
+<h3>发现 2：hive 内部已有"任务"语义，缺的只是协议面</h3>
+<p>colony/queen/session 的长任务跑在 <code>hive serve</code> 的 REST+SSE 上，本质就是「发起 → 句柄 → 轮询/流 → 终态」。所以落这个扩展的成本<b>不在建模，在协议面</b>（每请求 <code>clientCapabilities</code>、<code>server/discover</code>、<code>resultType</code>、<code>Mcp-Name</code> 全在 <code>2026-07-28</code>）。</p>
+
+<h3>建议（按成本排序）</h3>
+<ol>
+<li><b>（分钟级）修一致性</b>：把 <code>tasks/update</code> 并入 <code>-32601</code> 名单，或统一成"未知 <code>tasks/*</code> → <code>-32601</code>"。本报告里唯一"现在就能改、依据明确"的点。</li>
+<li><b>（不要现在做）不实现 <code>tasks/*</code></b>：门槛是 <code>2026-07-28</code>，且矩阵里 <b>0 个客户端</b>支持 —— 做了没人连。</li>
+<li><b>（可白嫖）把 §03 的一致性分区抄进内部任务模型</b>：创建强一致（返回句柄时必已可查询）、读纯幂等、写/取消只 ack + 最终一致。四条与协议版本无关，能直接消掉"轮询到 404 但任务其实在跑"这类竞态。</li>
+<li><b>（记账）未来要做长任务输出流</b>，别自造形状：<code>#38</code> 已给出整套语义（revision 单调、旧不覆盖新、超界 <code>unavailable</code> 不截断、终态后无视图）。它今天的阻塞点不在 Tasks 而在 Events #26。</li>
+</ol>
+</section>
+
+<section id="repro"><h2><span class="num">08</span>可复跑验据</h2>
+<pre>cd /tmp
+curl -sL -o tasks-spec.md https://raw.githubusercontent.com/modelcontextprotocol/ext-tasks/main/specification/2026-07-28/tasks.md
+curl -sL -o sep2663.md   https://raw.githubusercontent.com/modelcontextprotocol/ext-tasks/main/seps/2663-tasks-extension.md
+wc -l tasks-spec.md sep2663.md          # 预期 911 / 966
+
+# ① 方法面（只有三个，且没有 list / result）
+grep -oE 'tasks/(get|update|cancel|list|result)' tasks-spec.md | sort | uniq -c
+# 预期：get 38 / update 14 / cancel 9 / list 1（只在安全章节作为“不存在”被提及）/ result 0（已删除）
+grep -n "tasks/list" tasks-spec.md      # 只在安全章节作为“不存在”被提及
+
+# ② 一致性分区是否还在
+grep -nE "MUST NOT.*durably created|eventually consistent|ackonly|ack-only" tasks-spec.md
+
+# ③ 进度被禁用
+grep -n "notifications/progress" tasks-spec.md
+
+# ④ 生态：Tasks 列是否全空（官方矩阵）
+curl -s https://modelcontextprotocol.io/extensions/client-matrix.md | grep -E "^\| \[" | tee mtx.txt | awk -F'|' '{print $7}' | tr -d ' ' | sort | uniq -c
+# 预期：27 行全空 —— 27 行 = 5 行扩展定义 + 22 个客户端；$7=Tasks，$8=Events 才有值
+awk -F'|' 'NR>5{print $8}' mtx.txt | sort | uniq -c   # 对照：Events 列有 Webhook / Push / Poll,push
+
+# ⑤ 本仓现状：旧方法集 + 新方法落默认分支
+grep -n 'tasks/' /Users/mac/workspace/go_hive/go-hive/internal/queenmail/mcp_stdio.go
+grep -n '"tasks/update"' /Users/mac/workspace/go_hive/go-hive/internal/queenmail/*.go   # 预期无输出 = 落到 default 的 -32602</pre>
+</section>
+
+<section id="gap"><h2><span class="num">09</span>未核实与已知边界</h2>
+<ul>
+<li><b>没读 SEP-1686</b>（初版 Tasks，63 KB）："2025-11-25 版到底怎么坏"我引用的是 SEP-2663 的陈述，不是原文（L2）。</li>
+<li><b>没验证实现面</b>：<code>ext-tasks#30</code>（TS 服务端）仍开；未查 conformance 是否有 Tasks 套件（Events 那边有 #521/#541，Tasks 未见对应）。</li>
+<li><b>没读</b> <code>agents-wg#26/#27/#28/#30</code> 与 <code>modelcontextprotocol#3237</code>：<code>#38</code> 的上游依赖只按它自己的引言理解。</li>
+<li><b>会失效的前提</b>：若 Tasks 按 SEP-2663 计划并入核心，<code>-32021</code>/<code>resultType:"task"</code> 会从扩展位搬进核心，"扩展能力位"这条判断作废；若 <code>#38</code> 先落地且 Events #26 被接受，则 Events 的 <code>truncated</code>/<code>gap</code> 语义会被改写。</li>
+</ul>
+</section>
+
+<footer>
+<p>来源（实读）：<a href="https://modelcontextprotocol.io/extensions/tasks/overview">官方 Tasks overview</a> · <a href="https://github.com/modelcontextprotocol/ext-tasks/blob/main/specification/2026-07-28/tasks.md">规范 tasks.md（2026-07-28）</a> · <a href="https://github.com/modelcontextprotocol/ext-tasks/blob/main/seps/2663-tasks-extension.md">SEP-2663</a> · <a href="https://github.com/modelcontextprotocol/ext-tasks/issues">ext-tasks issues</a> · <a href="https://modelcontextprotocol.io/extensions/client-matrix">client-matrix</a></p>
+<p>仓内关联：<code>go-hive/internal/queenmail/mcp_stdio.go:192</code>（旧方法集拒绝名单）· <code>docs/reports/acp-mcp-research-20261124.md</code>（MCP 2026-07-28 破坏性变更）· 姊妹报告 <a href="sep-3415-events-research-20261208.html"><code>sep-3415-events-research-20261208.html</code></a>（Events 扩展，两者在状态型事件上互相咬合）</p>
+<p>口径提醒：「规范要求 / SEP 理由」为 L1（原文可核），「实现行为」为 L2（转述，未复跑），无 L3 端到端证据。</p>
+</footer>
+</div></body></html>

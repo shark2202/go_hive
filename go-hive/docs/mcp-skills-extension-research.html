@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills over MCP（SEP-2640）：官方规范研究</title>
+<style>
+  :root {
+    --bg: #0f1115; --panel: #161a21; --line: #2a313c; --fg: #d7dce4;
+    --dim: #8b95a5; --accent: #7ac7a4; --warn: #e0b060; --code: #10141a; --bad: #d98a8a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 20px 64px; background: var(--bg); color: var(--fg);
+    font: 15px/1.65 -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  main { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: .3px; }
+  .sub { color: var(--dim); font-size: 13px; margin-bottom: 26px; }
+  h2 { font-size: 18px; margin: 38px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 15px; margin: 24px 0 8px; color: var(--accent); }
+  p, li { color: var(--fg); }
+  ul { padding-left: 22px; }
+  li { margin: 5px 0; }
+  code {
+    background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+    padding: 1px 5px; font-size: 13px; color: #a9d6bd;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: nowrap;
+  }
+  pre {
+    background: var(--code); border: 1px solid var(--line); border-radius: 6px;
+    padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.5;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #a9d6bd;
+  }
+  pre code { background: none; border: 0; padding: 0; white-space: pre; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; font-size: 13px; }
+  tbody tr:hover { background: var(--panel); }
+  .verdict {
+    background: linear-gradient(180deg, #17241f, #161a21);
+    border: 1px solid #2f5a48; border-radius: 8px; padding: 16px 18px; margin: 18px 0 8px;
+  }
+  .verdict strong { color: var(--accent); }
+  .note { background: var(--panel); border-left: 3px solid var(--warn); padding: 12px 16px; margin: 16px 0; border-radius: 0 6px 6px 0; }
+  .note strong { color: var(--warn); }
+  .ok { color: var(--accent); }
+  .no { color: var(--bad); }
+  .must { color: #e0b060; font-weight: 600; }
+  .path { color: var(--dim); font-size: 12.5px; }
+  .tl { color: var(--dim); font-size: 12px; padding-left: 2px; }
+  footer { margin-top: 44px; color: var(--dim); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Skills over MCP（SEP-2640）：官方规范研究</h1>
+<div class="sub">
+  来源：<code>modelcontextprotocol.io/extensions/skills/overview</code> ·
+  <code>extensions/client-matrix</code> ·
+  <code>ext-skills/docs/implementations.md</code>（main）· 本轮会话抓取
+</div>
+
+<div class="verdict">
+  <strong>核心命题没变：skill 的分发与发现可以走 MCP，激活与批准归宿主。</strong><br>
+  变的是成熟度：SEP-2640 已 <strong>Final</strong>，规范正文已发布，且比 Cua Driver 那份文档写得<strong>严格得多</strong>。<br>
+  <span class="ok">上一份报告里「pending / cache 未定 / Claude Code 不进 catalog」三处，现已全部过时。</span>
+</div>
+
+<h2>1 · 状态：从 pending 到 Final</h2>
+
+<table>
+  <thead><tr><th>项</th><th>现状</th></tr></thead>
+  <tbody>
+    <tr><td>规范位置</td><td><code>github.com/modelcontextprotocol/ext-skills</code> → <code>specification/beta/skills.mdx</code></td></tr>
+    <tr><td>SEP 状态</td><td><span class="ok">Final</span>（SEP-2640）</td></tr>
+    <tr><td>维护者</td><td>Skills Over MCP Working Group</td></tr>
+    <tr><td>扩展标识</td><td><code>io.modelcontextprotocol/skills</code></td></tr>
+    <tr><td>协议修订</td><td><code>2026-07-28</code> 或更新；每个请求 <strong>MUST</strong> 带 <code>_meta</code> 请求元数据</td></tr>
+    <tr><td>缓存元数据（曾「未定」）</td><td><span class="ok">已定</span>：<code>skills/list</code> 与 <code>skills/get</code> 的响应 <strong>MUST</strong> 含 <code>ttlMs</code> + <code>cacheScope</code>，并带 <code>resultType:"complete"</code></td></tr>
+  </tbody>
+</table>
+
+<p>声明形态（服务器 <strong>MUST</strong> 同时声明 <code>resources</code> 与该扩展）：</p>
+
+<pre><code>{
+  "capabilities": {
+    "resources": {},
+    "extensions": {
+      "io.modelcontextprotocol/skills": { "directoryRead": true }
+    }
+  }
+}</code></pre>
+
+<p><code>directoryRead</code> 可选、默认 <code>false</code>；空对象表示支持但不支持目录读。客户端在观察到该声明之后才发 <code>skills/list</code> / <code>skills/get</code>。</p>
+
+<h2>2 · 规范硬要求（Cua 文档没写到的部分）</h2>
+
+<table>
+  <thead><tr><th>维度</th><th>规范要求</th><th>Cua 文档</th></tr></thead>
+  <tbody>
+    <tr><td>方法集</td><td><code>skills/list</code> + <code>skills/get</code> 必实现；内容走 <code>resources/read</code>；<code>resources/directory/read</code> 可选</td><td>提了前三个，未提目录读</td></tr>
+    <tr><td>manifest</td><td><span class="must">MUST</span> 完整：<code>SKILL.md</code> + 每个支持文件，各带 URI / sha256 / 字节数；生成型内容用 <code>"resources":"dynamic"</code></td><td>提了 sha256 + size</td></tr>
+    <tr><td>条目完整性</td><td><code>skills/list</code> 每条即完整，客户端无需再调 <code>skills/get</code> 补元数据；单个条目 <strong>MUST NOT</strong> 跨页拆分</td><td>未提</td></tr>
+    <tr><td>身份</td><td>skill 身份 = <strong>server identity + URI</strong>；名字只是标签、不保证唯一；host <span class="must">MUST NOT</span> 仅凭 <code>skill://</code> scheme 认定它是 skill</td><td>未提</td></tr>
+    <tr><td>校验</td><td>host <span class="must">MUST</span>：读取限于保留的 manifest、校验原始字节数与 SHA-256、frontmatter 逐字段比对；失败内容 <strong>MUST NOT</strong> 使用</td><td>只说「客户端按 manifest 校验」</td></tr>
+    <tr><td>批准绑定</td><td>持久化批准 <strong>MUST</strong> 绑定完整 URI + 摘要集合；文件增/删/改即撤销，须重新批准</td><td>未提</td></tr>
+    <tr><td>惰性取数</td><td>host <span class="must">MUST NOT</span> 提前取文件（连接时、列表时、批准时都不许）；批准只绑 manifest</td><td>未提</td></tr>
+    <tr><td>缓存</td><td>磁盘缓存要么防 model/tools/他用户篡改且不可变，要么每次访问都校验；<span class="must">MUST</span> 排除在文件系统 skill 发现路径之外并保留 MCP 来源（重启后仍保留）</td><td>未提</td></tr>
+    <tr><td>同名冲突</td><td>host <span class="must">MUST</span> 防止同名 skill 静默互相替换</td><td>未提</td></tr>
+    <tr><td>来源绑定</td><td>加载内容打 server 来源标签；资源读绑定该 server（host 分配的 label）；跨 server 读需<strong>逐次显式批准并点名两个 server</strong></td><td>未提</td></tr>
+    <tr><td>不可信内容</td><td>skill 内容按 untrusted 处理；<code>allowed-tools</code> 之类的执行/权限授予需<strong>逐 skill</strong> 用户批准</td><td>未提</td></tr>
+    <tr><td>嵌套 skill</td><td>激活嵌套 skill 前须取新鲜同意；把它的 <code>SKILL.md</code> 当支持文件读不构成激活</td><td>未提</td></tr>
+    <tr><td>规模</td><td>服务器 <strong>SHOULD NOT</strong> 超过 <strong>512 文件 / 16 MiB</strong>（含 <code>SKILL.md</code>）；host <strong>MUST</strong> 支持到该上限</td><td>未提</td></tr>
+    <tr><td>错误码</td><td>未知 skill/文件、非法目录 URI → <code>-32602</code>；内部失败 → <code>-32603</code>；校验失败是 <strong>host 侧条件</strong>，不是协议错误</td><td>提了 <code>-32602</code> 停止加载</td></tr>
+    <tr><td>可列性</td><td><code>skills/list</code> 可返回空/部分；<code>skills/get</code> <strong>MUST</strong> 对每个 skill 响应；host <strong>MUST</strong> 支持按 URI 加载<strong>不在列表里</strong>的 skill</td><td>未提</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <strong>「读」与「激活」的分界被写成了流程要求：</strong>通过 <code>resources/read</code> 取 <code>SKILL.md</code> 本身<strong>不激活</strong> skill。宿主必须把这次读路由过自己的 skill-loading 路径 —— 校验内容、走所需的用户批准 —— 才算加载进模型上下文。
+  另有一条反直觉的：<strong>摘要只证明与服务端 manifest 一致，不证明内容可信</strong>。
+</div>
+
+<h2>3 · 上一份报告的更正（三处）</h2>
+
+<table>
+  <thead><tr><th>Cua 文档的说法</th><th>官方现状</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>SEP-2640 上游未发布，pin 在 <code>d6b31a0…</code></td>
+      <td><span class="ok">已 Final</span>，规范正文已发布</td>
+    </tr>
+    <tr>
+      <td><code>skills/get</code> 的 cache 元数据上游未定，Driver 不加 cache hints</td>
+      <td><span class="ok">已定</span>：<code>ttlMs</code>/<code>cacheScope</code> 为 <strong>MUST</strong> —— Cua 当前实现属不合规</td>
+    </tr>
+    <tr>
+      <td>Claude Code 2.1.268 不把远程 skill 纳入原生启动 catalog</td>
+      <td><span class="ok">已纳入</span>：v2.1.331 起 public beta，server skill 以 <code>/&lt;server&gt;:&lt;skill&gt;</code> 运行，带 per-version 批准</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>关于「Codex 已验证」这条 —— 不是矛盾，是口径差异</h3>
+
+<p>Cua 文档记录 Codex 0.154.0 能在文件系统 skill 链接缺失时经 MCP resource API 读到内嵌 skill 并正常用工具。官方实现清单却把 ChatGPT / Codex 标为 <code>planned</code>，并注明 <strong>2026 年 11 月把 plugin submission 的 skill import 回滚了</strong>，等两家都支持后再放。</p>
+
+<p>两者测的不是一层：Cua 验的是「用 base <code>resources</code> 能力把资源读出来」；清单记的是「支持这个 extension（进原生 skill catalog）」。<strong>这正好印证了上一份报告的结论：能读 ≠ 会按 skill 行事。</strong></p>
+
+<h2>4 · 客户端支持：两份官方文档互相冲突</h2>
+
+<table>
+  <thead><tr><th>来源</th><th>Skills 列</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>官方 <code>client-matrix</code>（community 维护）</td>
+      <td>host 表几乎<strong>全空</strong>；仅 ChatGPT、MCP Inspector、fast-agent 标 Partial</td>
+    </tr>
+    <tr>
+      <td><code>ext-skills/docs/implementations.md</code>（更细）</td>
+      <td>Claude (web) beta 且对 Pro/Max/Ultra <strong>默认开启</strong>；Claude Code beta v2.1.331；VS Code 1.147 <strong>默认开启</strong>（per-server consent）；MCPJam / mcpc / Enconvo / harness / fast-agent beta；Goose planned；opencode 在 <code>mcp_skills</code> flag 后</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <strong>引用纪律：</strong>matrix 明显滞后，把它的 Skills 列当作<strong>上界</strong>而非事实；「谁支持」以 implementations.md 为准，且它有多处 self-reported 标注，状态会漂。
+</div>
+
+<h2>5 · 对 Go 栈（go-hive）的直接含义</h2>
+
+<table>
+  <thead><tr><th>SDK / 实现</th><th>状态</th></tr></thead>
+  <tbody>
+    <tr><td>TypeScript</td><td><span class="ok">v2.4.0 已发</span>（<code>ext/skills</code>：<code>loadSkills</code> / <code>skills.attach</code> / <code>SkillsClient</code>）</td></tr>
+    <tr><td>C#</td><td><span class="ok">v2.4.0 已发</span>（<code>ModelContextProtocol.Extensions.Skills</code>）</td></tr>
+    <tr><td>Rust（rmcp）</td><td><span class="ok">3.9.0 已发</span>；<code>skills-fs</code> 目录加载自 3.10.0</td></tr>
+    <tr><td>Ruby</td><td><span class="ok">v1.9.0 已发</span></td></tr>
+    <tr><td>FastMCP</td><td><span class="ok">v4.2.0 已发</span>（<code>SkillCatalogProvider</code>，4.1 的 API 已弃用）</td></tr>
+    <tr><td>Python SDK</td><td>已合并、<strong>未发版</strong></td></tr>
+    <tr><td><strong>Go 官方 SDK</strong></td><td><span class="no">in progress</span> —— PR #1238（changes requested），文件系统 provider 在 #1240</td></tr>
+    <tr><td>社区 Go</td><td><code>mcpkit</code>（beta，过 conformance 服务端场景，带 <code>mcpskills</code> CLI）、<code>mcpskills</code>、<code>github-mcp-server</code>、<code>skillshare</code>、<code>gridctl</code>、<code>Google MCP Toolbox</code></td></tr>
+  </tbody>
+</table>
+
+<p><strong>结论：</strong>要对外 serve skills，Go 侧没有官方 SDK。可行路径两条 ——</p>
+<ol>
+  <li>不用 SDK，手工注册 <code>skills/list</code> / <code>skills/get</code> /（可选）<code>resources/directory/read</code> 三个 request handler。规范允许；Inspector 的 <code>schemas.ts</code> 是 TypeScript 的可照抄样板。</li>
+  <li>用社区 <code>mcpkit</code>（Go，beta，自称通过 conformance 服务端场景）。</li>
+</ol>
+
+<h2>6 · 一个最小服务端形态（从规范反推）</h2>
+
+<pre><code>// skills/list 条目形状
+{
+  "uri": "skill://code-review/SKILL.md",
+  "frontmatter": { "name": "code-review", "description": "Review code using the team's checklist." },
+  "resources": [
+    { "uri": "skill://code-review/SKILL.md",
+      "digest": "sha256:d2489d6c…9160", "size": 149 },
+    { "uri": "skill://code-review/references/checklist.md",
+      "digest": "sha256:dbab2de7…4e20", "size": 65 }
+  ]
+}</code></pre>
+
+<p>约束提醒：<code>SKILL.md</code> <strong>MUST</strong> 以 YAML frontmatter 开头且含 <code>name</code> + <code>description</code>；其父目录路径的最后一段 <strong>MUST</strong> 等于 <code>name</code>；目录 URI 不带尾斜杠，子目录用 <code>mimeType:"inode/directory"</code>；相对引用按 skill 根目录解析。</p>
+
+<footer>
+  验证级别：<strong>L1 文档可核</strong> —— 结论均引自上述三个官方页面/文件；未读规范全文 <code>specification/beta/skills.mdx</code>（overview 可能是摘要，个别 MUST 细节以全文为准），未跑 <code>modelcontextprotocol/conformance</code> 套件验证任何实现。<br>
+  风险：implementations.md 为社区自报且持续漂移，与 client-matrix 已互相冲突；引用「某客户端支持」前建议按版本复核。
+</footer>
+
+</main>
+</body>
+</html>

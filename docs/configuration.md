@@ -151,6 +151,7 @@ $HIVE_HOME/queens/default/sessions/<session_id>/conversations/
 | `runners.<kind>.<id>.system_prompt` | string | 空 | 追加在 Hive 身份说明之后，作为 prompt 前缀（不写 ACP `systemPrompt` 字段） |
 | `runners.<kind>.<id>.env` | object<string, string> | `{}` | 额外环境变量；ACP 只继承白名单（`PATH`/`HOME`/`LC_*`/`XDG_*` 等），不继承 `HIVE_*` 或 provider 密钥 |
 | `runners.acp.<id>.protocol_version` | int | 1 | ACP wire 版本；当前只实现 v1 |
+| `runners.acp.<id>.mode` | string | 空 | 会话建立后发 `session/set_mode` 切到该 mode；空则用 agent 自己的默认。值必须出现在它 `session/new` 返回的 `availableModes` 里，否则该回合直接报错并列出可用值（各 agent 的 mode id 不同：codex `read-only`/`auto`/`full-access`，claude `default`/`acceptEdits`/`plan`/`auto`/`bypassPermissions`，gemini `default`/`autoEdit`/`yolo`） |
 | `runners.acp.<id>.permission` | object | `{default: "deny"}` | 无人值守权限：`default` 取 `deny`/`allow`；`allow_tools` 为精确工具名；`allow_option_kinds` 默认 `["allow_once"]`，`allow_always` 必须显式列出 |
 | `runners.acp.<id>.max_sessions` | int | 4 | 每个 ACP queen 同时存活的会话进程上限 |
 | `runners.acp.<id>.idle_seconds` | int | 300 | 空闲多久关闭该会话进程 |

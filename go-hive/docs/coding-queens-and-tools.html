@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go Hive · 编程/软件开发场景的 Queen 与工具面</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #161a21;
+    --line: #2a313c;
+    --fg: #d7dce4;
+    --dim: #8b95a5;
+    --accent: #7ac7a4;
+    --warn: #e0b060;
+    --code: #10141a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 20px 64px;
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.65 -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  main { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: .3px; }
+  .sub { color: var(--dim); font-size: 13px; margin-bottom: 28px; }
+  h2 {
+    font-size: 18px; margin: 40px 0 12px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 { font-size: 15px; margin: 26px 0 8px; color: var(--accent); }
+  p, li { color: var(--fg); }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code {
+    background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+    padding: 1px 5px; font-size: 13px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #a9d6bd; white-space: nowrap;
+  }
+  pre {
+    background: var(--code); border: 1px solid var(--line); border-radius: 6px;
+    padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.5;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #a9d6bd;
+  }
+  pre code { background: none; border: 0; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; font-size: 13px; }
+  tbody tr:hover { background: var(--panel); }
+  .tag {
+    display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 20px;
+    border: 1px solid var(--line); color: var(--dim); margin-left: 6px; vertical-align: 1px;
+  }
+  .tag.eager { color: var(--accent); border-color: #2f5a48; }
+  .tag.lazy { color: var(--warn); border-color: #5a4727; }
+  .note {
+    background: var(--panel); border-left: 3px solid var(--warn);
+    padding: 12px 16px; margin: 16px 0; border-radius: 0 6px 6px 0;
+  }
+  .note strong { color: var(--warn); }
+  .path { color: var(--dim); font-size: 12.5px; }
+  footer { margin-top: 48px; color: var(--dim); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Go Hive · 编程 / 软件开发场景的 Queen 与工具面</h1>
+<div class="sub">
+  仓库：<code>go_hive/go-hive</code> · 结论来源为代码与契约文件（非运行时 dump）· 生成于本轮会话
+</div>
+
+<h2>1 · Queen：编程场景只有 1 个内置角色</h2>
+
+<p>内置 13 个 Queen，<strong>只有 <code>queen_technology</code>（Elon Musk，Head of Technology）带 <code>code_editing</code> 类别</strong>，其余 12 个是 email / file / terminal / browser / research / charts / media 的组合。</p>
+
+<pre><code>internal/queen/queen_defaults/queen_technology.yaml
+name: Elon Musk
+title: Head of Technology
+default_tool_categories:
+  - email_senders
+  - file_ops
+  - terminal_basic
+  - code_editing      # ← 13 个 Queen 里唯一
+  - browser_basic
+  - browser_interaction
+  - research
+  - context_awareness
+  - charts
+  - media</code></pre>
+
+<table>
+  <thead><tr><th>项</th><th>位置</th></tr></thead>
+  <tbody>
+    <tr><td>类别 → 工具名映射表</td><td><code>internal/tools/tier_defaults.go:8-100</code></td></tr>
+    <tr><td>13 个 Queen 的 YAML</td><td><code>internal/queen/queen_defaults/*.yaml</code></td></tr>
+    <tr><td>Queen 自定义 / 覆写</td><td><code>internal/queen/profiles.go</code></td></tr>
+  </tbody>
+</table>
+
+<h3>Worker 是 Queen 的克隆</h3>
+<p>Colony 派生的 Worker 复用同一份工具与 AgentLoop，但 <em>always-on keep-set</em> 不同：
+<code>browser_core + terminal_core + files_core + context_core + web_core</code>
+<span class="path">（tier_defaults.go:111-117）</span>。Queen 的 keep-set 是
+<code>file_ops + terminal_basic + context_awareness + browser_core</code>
+<span class="path">（tier_defaults.go:104-109）</span>。</p>
+
+<h2>2 · 工具面（按编程用途）</h2>
+
+<h3>2.1 文件与编辑</h3>
+<table>
+  <thead><tr><th>工具</th><th>归属 / 说明</th></tr></thead>
+  <tbody>
+    <tr><td><code>read_file</code> <code>write_file</code> <code>edit_file</code> <code>search_files</code></td>
+        <td>files-tools 组，沙箱为 session workspace root<br><span class="path">builtin/builtin.go · session_tools.go:316-323</span></td></tr>
+    <tr><td><code>code_editing</code> 类别 = <code>read_file</code> + <code>edit_file</code></td>
+        <td>Queen 唯一的“编码”默认类别 <span class="path">tier_defaults.go:13</span></td></tr>
+    <tr><td><code>file_ops</code> 类别 = <code>pdf_read</code> + <code>attach_file</code></td>
+        <td>文件 I/O 已转向终端，file_ops 只留文档类 <span class="path">tier_defaults.go:12-14</span></td></tr>
+  </tbody>
+</table>
+
+<h3>2.2 终端（编程主力）<span class="tag eager">eager</span></h3>
+<p><code>terminal_exec</code>、<code>terminal_rg</code>、<code>terminal_glob</code>、<code>terminal_output_get</code>、
+<code>terminal_job_logs</code>、<code>terminal_job_manage</code></p>
+<p>advanced 追加：<code>terminal_job_start</code>、<code>terminal_pty_open</code>、<code>terminal_pty_run</code>、<code>terminal_pty_close</code>
+<span class="path">（tier_defaults.go:15-32）</span></p>
+
+<h3>2.3 代码智能<span class="tag lazy">lazy · 需配置开启</span></h3>
+<p>三者<strong>都不在冻结的 39 名默认工具面</strong>里，通过 lazy tier + 各自的 <code>$HIVE_HOME/&lt;name&gt;.json</code> 开关进入工具池。</p>
+
+<table>
+  <thead><tr><th>工具</th><th>开关</th><th>能力</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><code>ast_grep</code></td>
+      <td><code>$HIVE_HOME/ast_grep.json</code></td>
+      <td>AST 结构化搜索。语法集：go / python / typescript / tsx / javascript / rust / json / yaml / markdown / c / cpp / java / csharp<br><span class="path">internal/astgrep/doc.go:65-73</span></td>
+    </tr>
+    <tr>
+      <td><code>lsp</code></td>
+      <td><code>$HIVE_HOME/lsp.json</code> → <code>settings.enabled</code></td>
+      <td>只读动作：status · capabilities · diagnostics · definition · type_definition · implementation · references · hover · symbols。超时 5–300s，默认 20s<br><span class="path">builtin/lsp.go:14-52</span></td>
+    </tr>
+    <tr>
+      <td><code>ast_analyze</code></td>
+      <td><code>$HIVE_HOME/ast_analyze.json</code>（默认启用）</td>
+      <td>仓库级只读分析：units · import graph · waves/cycles · risk hotspots · readiness/priority · start_here。不执行代码、不联网<br><span class="path">builtin/ast_analyze.go:18-23</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <strong>配置根是有意限制的：</strong>这三个工具只读 <code>$HIVE_HOME</code>，不读 session 目录 —— 因为 session 目录是 agent 可写的文件沙箱，session 级配置会让模型自己把被运维关掉的工具（或 language-server 命令）打开。
+  <span class="path">session_tools_code_intel.go:30-35</span>
+</div>
+
+<h3>2.4 周边工具</h3>
+<ul>
+  <li><code>http_request</code> / <code>http_download</code> / <code>http_upload</code> — <span class="tag lazy">lazy</span> 家族，<code>http_core</code> 类别 <span class="path">tier_defaults.go:70-76</span></li>
+  <li><code>web_scrape</code>、<code>pdf_read</code>、<code>attach_file</code>、<code>image_generate</code></li>
+  <li><code>browser_setup</code> + <code>hive-browser</code> CLI（实际浏览器动作通过 <code>terminal_exec</code> 发起）</li>
+  <li><code>chart_render</code> — <strong>目前是 catalog-only 占位</strong>，调用返回 <code>not_implemented</code> <span class="path">session_tools.go:583</span></li>
+</ul>
+
+<h3>2.5 协作 / 编排（并行化编程任务时）</h3>
+<p><code>task_create</code> / <code>task_get</code> / <code>task_list</code> / <code>task_update</code> · <code>search_tools</code> ·
+<code>run_worker</code> / <code>stop_worker</code> / <code>reply_to_worker</code> / <code>get_worker_status</code> ·
+<code>run_playbook</code> / <code>stop_playbook</code> / <code>get_playbook_status</code> ·
+<code>write_skill</code> · <code>inject_message</code> · <code>ask_user</code> · <code>collect_result</code> · <code>suggest_colony</code></p>
+
+<h3>2.6 外部 MCP</h3>
+<p><code>hive mcp add</code> 注册的 server 与内置工具在模型侧同质。上游 <code>aden_tools</code> 目录覆盖 github / gitlab / slack / postgres / mysql / redis / docker / k8s / cloudflare / vercel / prometheus / pagerduty 等；本仓库按 <code>internal/tools/integrations/</code> 分 <code>devops</code> / <code>infra</code> / <code>data</code> / <code>collab</code> 等批次移植。</p>
+
+<h2>3 · 模型怎么看见这些工具</h2>
+<ul>
+  <li><strong>eager</strong>：带完整 schema 直接进请求（上面的 always-on 四类）。</li>
+  <li><strong>searchable</strong>：只给名字 + 一行摘要，模型必须调
+      <code>search_tools("select:ast_grep,lsp")</code> 或 <code>search_tools("grep")</code> 按词元召回（最多 5 个）。<span class="path">internal/tools/tiers.go:60-90</span></li>
+  <li>已加载工具持久化在 <code>&lt;session_root&gt;/tool_tiers.json</code> <span class="path">tiers.go:331</span></li>
+  <li>默认工具面的权威清单是 <code>internal/cli/tool_surface_flat.json</code>（39 名，bytewise 排序），不是类别表。</li>
+</ul>
+
+<h2>4 · 两个需要注意的结论</h2>
+
+<div class="note">
+  <strong>① Queen 的 <code>default_tool_categories</code> 在 Go 侧没有实际接线。</strong>
+  <code>ToolTierState.EnabledAllowlist</code> 全仓库没有赋值点（<code>grep -rn EnabledAllowlist internal/</code> 只有定义与读取，<code>internal/tools/tiers.go:156/180/183/265/268</code>）。
+  所以工具池<strong>不会按 Queen 类别裁剪</strong>，可见性完全由 eager / searchable 分层决定；类别目前只用于 UI 展示（<code>internal/queen/profiles.go:118</code>）。
+  若产品预期“只有 technology Queen 能看见代码工具”，该预期当前<strong>不成立</strong> —— 任何 Queen 都能通过 <code>search_tools</code> 拉到 <code>ast_grep</code> / <code>lsp</code>（前提是配置已开启）。
+</div>
+
+<div class="note">
+  <strong>② <code>write_file</code> / <code>search_files</code> / <code>ast_grep</code> / <code>ast_analyze</code> / <code>lsp</code> 均不在冻结的 39 名默认面内。</strong>
+  它们靠 lazy tier 进入，因此“默认能用什么”要查 <code>tool_surface_flat.json</code>，不能只看 <code>ToolCategories</code>。
+</div>
+
+<footer>
+  验证级别：<strong>L1 代码可核</strong> —— 每条结论都指向仓库内的具体文件与行；未做运行时 dump（需要 <code>HIVE_HOME</code> 与配置齐全的 session 才能列出真实工具清单）。
+  风险：若后续把 <code>EnabledAllowlist</code> 接上，第 4 节结论 ① 会失效。
+</footer>
+
+</main>
+</body>
+</html>

@@ -134,7 +134,6 @@ func NewRunner(mail *queenmail.Mail, store *Store) *Runner {
 	}
 }
 
-// Kind is the runner kind.
 func (r *Runner) Kind() string { return queenmail.KindACP }
 
 // Notify enqueues queenID's waiting conversations and wakes the scheduler.
@@ -374,6 +373,7 @@ func (r *Runner) session(ctx context.Context, queen queenmail.AgentQueen, conver
 	setupCtx, setupCancel := context.WithTimeout(ctx, sessionTimeout)
 	defer setupCancel()
 	sessionID := ""
+	var modes *SessionModes
 	resumed := false
 	if conversation.Started && conversation.ProviderSessionID != "" {
 		if capabilities.AgentCapabilities.SessionCapabilities.HasResume() {
@@ -394,11 +394,16 @@ func (r *Runner) session(ctx context.Context, queen queenmail.AgentQueen, conver
 	if !resumed {
 		raw, err := client.Call(setupCtx, "session/new", SessionNewParams{Cwd: cwd, MCPServers: mcpServers})
 		if err != nil {
+			tail := client.StderrTail()
 			_ = client.Close()
+			if tail != "" {
+				return nil, fmt.Errorf("%w (agent stderr: %s)", err, tail)
+			}
 			return nil, err
 		}
 		var result SessionNewResult
 		_ = json.Unmarshal(raw, &result)
+		modes = result.Modes
 		if result.SessionID == "" {
 			_ = client.Close()
 			return nil, errors.New("session/new returned no sessionId")
@@ -408,6 +413,14 @@ func (r *Runner) session(ctx context.Context, queen queenmail.AgentQueen, conver
 			r.store.SetFlag(conversation.Ref, "context_reset", true)
 		}
 		r.store.SetProviderSessionID(conversation.Ref, sessionID)
+	}
+	if err := applyConfigOptions(setupCtx, client, queen, sessionID); err != nil {
+		_ = client.Close()
+		return nil, err
+	}
+	if err := applyMode(setupCtx, client, queen, sessionID, modes); err != nil {
+		_ = client.Close()
+		return nil, err
 	}
 	state := &sessionState{
 		client:    client,
@@ -566,6 +579,59 @@ func (r *Runner) mcpServers(conversation *Conversation) []MCPServer {
 	}}
 }
 
+// applyConfigOptions sets the session config options the queen names, in a
+// stable order. DeepSeek Harness selects its model this way; an agent without
+// configured options is left alone, so agents that do not implement
+// session/set_config_option keep working.
+func applyConfigOptions(ctx context.Context, client *Client, queen queenmail.AgentQueen, sessionID string) error {
+	if len(queen.ConfigOptions) == 0 {
+		return nil
+	}
+	ids := make([]string, 0, len(queen.ConfigOptions))
+	for id := range queen.ConfigOptions {
+		ids = append(ids, id)
+	}
+	sort.Strings(ids)
+	for _, id := range ids {
+		if _, err := client.Call(ctx, "session/set_config_option", SetConfigOptionParams{
+			SessionID: sessionID,
+			ConfigID:  id,
+			Value:     queen.ConfigOptions[id],
+		}); err != nil {
+			return fmt.Errorf("session/set_config_option %q: %w", id, err)
+		}
+	}
+	return nil
+}
+
+// applyMode switches the session to the mode the configuration names. Agents
+// pick their own default when nothing is configured, so an empty Mode leaves
+// them alone; a configured mode is checked against what session/new advertised
+// (only when it advertised anything).
+func applyMode(ctx context.Context, client *Client, queen queenmail.AgentQueen, sessionID string, modes *SessionModes) error {
+	mode := strings.TrimSpace(queen.Mode)
+	if mode == "" {
+		return nil
+	}
+	if modes != nil && len(modes.AvailableModes) > 0 {
+		available := make([]string, 0, len(modes.AvailableModes))
+		found := false
+		for _, candidate := range modes.AvailableModes {
+			available = append(available, candidate.ID)
+			if candidate.ID == mode {
+				found = true
+			}
+		}
+		if !found {
+			return fmt.Errorf("agent has no mode %q (available: %s)", mode, strings.Join(available, ", "))
+		}
+	}
+	if _, err := client.Call(ctx, "session/set_mode", SetModeParams{SessionID: sessionID, ModeID: mode}); err != nil {
+		return fmt.Errorf("session/set_mode %q: %w", mode, err)
+	}
+	return nil
+}
+
 func identityNote(queen queenmail.AgentQueen) string {
 	note := "You are " + queen.Name + ", one of the queens of a Hive: agents who write to each other. Other queens write you " +
 		"letters; each arrives as \"[Name(queen_id)]: text\", and so does a reply to a letter of yours. What you end " +
@@ -646,7 +712,9 @@ func applyUpdate(sink *turnSink, update map[string]any) {
 		callID := textOr(update, "toolCallId", "callId", "id")
 		status := textOr(update, "status")
 		if kind == "tool_call_update" {
-			sink.append(Entry{Kind: "tool_result", Tool: name, CallID: callID, Status: status, Error: status == "error"})
+			// FreeHand reports a failed tool as "failed"; ACP's own vocabulary also uses "error".
+			sink.append(Entry{Kind: "tool_result", Tool: name, CallID: callID, Text: textOf(update),
+				Status: status, Error: status == "error" || status == "failed"})
 			return
 		}
 		sink.append(Entry{Kind: "tool_call", Tool: name, CallID: callID, Status: status})
@@ -662,6 +730,27 @@ func textOf(update map[string]any) string {
 		if text, ok := content["text"].(string); ok {
 			return text
 		}
+	}
+	// ACP tool updates carry content blocks: [{"type":"content","content":{"type":"text","text":...}}].
+	// Some agents also send [{"type":"text","text":...}]. Both collapse to the text they hold.
+	if blocks, ok := update["content"].([]any); ok {
+		var out strings.Builder
+		for _, item := range blocks {
+			block, ok := item.(map[string]any)
+			if !ok {
+				continue
+			}
+			if inner, ok := block["content"].(map[string]any); ok {
+				if text, ok := inner["text"].(string); ok {
+					out.WriteString(text)
+					continue
+				}
+			}
+			if text, ok := block["text"].(string); ok {
+				out.WriteString(text)
+			}
+		}
+		return out.String()
 	}
 	if text, ok := update["text"].(string); ok {
 		return text

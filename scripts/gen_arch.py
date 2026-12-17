@@ -470,6 +470,43 @@ def head_commit(root: Path) -> str:
         return "unknown"
 
 
+def commit_provenance(root: Path, sha: str) -> tuple[str, str]:
+    """判定 pin 在本仓能否解析，返回 (状态, 说明)。
+
+    三态：
+      resolved      本仓能解析出这个提交
+      unresolvable  本仓有 .git 但解析不到这个提交（产物多半来自另一棵树）
+      undetermined  无法判定（无 .git / pin 为空 / git 调用失败）
+
+    为什么单独立一格：pin 只写进产物的 generated_at_commit 注脚，内容全部
+    来自 model.yaml + go list，所以一个解析不到的 pin 不会让内容比较失效，
+    但它导致产物无法归属到本仓任何一个提交。这种状态是"未能校验"，
+    既不是通过也不是不通过，不能让它静默混进 exit 0。
+    """
+    has_git = (root / ".git").exists()
+    if not sha:
+        return "undetermined", "pin 为空（产出时未传 --commit），未做溯源判定"
+    if sha == "unknown":
+        if has_git:
+            return "unresolvable", (
+                "产物内嵌 pin 为 unknown（产出时那棵树没有 .git），"
+                "本仓无从归属这份产物"
+            )
+        return "undetermined", "pin 为 unknown 且本树无 .git，未做溯源判定"
+    if not has_git:
+        return "undetermined", f"本树无 .git，无法判定 {sha} 是否可解析"
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(root), "cat-file", "-e", f"{sha}^{{commit}}"],
+            capture_output=True, text=True,
+        )
+    except OSError as exc:
+        return "undetermined", f"git 调用失败：{exc}"
+    if proc.returncode != 0:
+        return "unresolvable", f"{sha} 在本仓不可解析（产物可能来自另一棵树）"
+    return "resolved", ""
+
+
 # ---------------------------------------------------------------------------
 # 代码提取：HTTP 路由与 EventType
 # ---------------------------------------------------------------------------
@@ -1321,6 +1358,7 @@ def main(argv: list[str]) -> int:
         except (json.JSONDecodeError, OSError):
             pinned = ""
     commit = pinned or head_commit(root)
+    provenance, provenance_detail = commit_provenance(root, commit)
 
     try:
         outputs = render_all(root, commit)
@@ -1352,11 +1390,25 @@ def main(argv: list[str]) -> int:
             differences.append((rel, first_difference(current, expected)))
 
     if differences:
+        if provenance == "unresolvable":
+            print(f"PROVENANCE: {provenance_detail}", file=sys.stderr)
+        elif provenance == "undetermined":
+            print(f"PROVENANCE: {provenance_detail}", file=sys.stderr)
         print("架构图与代码/模型不一致：", file=sys.stderr)
         for rel, detail in differences:
             print(f"  - {rel}: {detail}", file=sys.stderr)
         print("请运行 `python3 scripts/gen_arch.py` 重新生成。", file=sys.stderr)
         return 1
+
+    if provenance == "unresolvable":
+        print(
+            f"PROVENANCE: 内容一致，但 {provenance_detail}；"
+            "产物无法归属到本仓任一提交，判为未能校验（exit 3），不是通过。",
+            file=sys.stderr,
+        )
+        return 3
+    if provenance == "undetermined":
+        print(f"注意：{provenance_detail}；本次只验证了内容一致。")
 
     print(f"一致：{len(outputs)} 个生成物与 model.yaml + go list 完全一致（commit {commit}）")
     return 0

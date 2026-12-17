@@ -73,8 +73,26 @@ func runFakeAgent() {
 				respondError(message.ID, "fake session/new failure")
 				continue
 			}
-			respond(message.ID, map[string]any{"sessionId": "sess-fake-1"})
+			respond(message.ID, map[string]any{
+				"sessionId": "sess-fake-1",
+				"modes": map[string]any{
+					"currentModeId":  "read-only",
+					"availableModes": []map[string]any{{"id": "read-only"}, {"id": "auto"}, {"id": "full-access"}},
+				},
+			})
 		case "session/resume", "session/load":
+			respond(message.ID, map[string]any{})
+		case "session/set_mode":
+			if mode == "set-mode-error" {
+				respondError(message.ID, "fake session/set_mode failure")
+				continue
+			}
+			respond(message.ID, map[string]any{})
+		case "session/set_config_option":
+			if mode == "set-config-error" {
+				respondError(message.ID, "fake session/set_config_option failure")
+				continue
+			}
 			respond(message.ID, map[string]any{})
 		case "session/prompt":
 			switch mode {
@@ -259,6 +277,24 @@ func TestAnACPQueenRunsATurnAndReplies(t *testing.T) {
 	}
 	if entries[0].Kind != "letter" || entries[len(entries)-1].Kind != "done" {
 		t.Fatalf("transcript kinds = %+v", entries)
+	}
+}
+
+// Parity-exempt: ACP agent runner (gohive extension)
+func TestACPQueenAppliesConfiguredSessionOptions(t *testing.T) {
+	mail, _, deliverer, record, _ := newACPHarnessWithQueen(t, func(queen *queenmail.AgentQueen) {
+		queen.ConfigOptions = map[string]string{"model": `["tokenbroad","deepseek-flash-1017"]`}
+	})
+	if _, err := mail.Send("queen_ava", "session_ava", acpQueen, "Hello ACP", nil); err != nil {
+		t.Fatal(err)
+	}
+	deliverer.wait(t, 1)
+	data, err := os.ReadFile(record)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(data), "session/set_config_option") {
+		t.Fatalf("methods = %s", data)
 	}
 }
 
@@ -655,14 +691,86 @@ func TestSessionNewReceivesTheHiveMCPServer(t *testing.T) {
 	}
 }
 
-// TestHermesCallsListQueensOverMCP is the real MCP acceptance: Hermes is given
-// session/new.mcpServers pointing at a built hive binary, and its list_queens
-// call must reach a live queen-mail HTTP surface.
-// Parity-exempt: ACP agent runner (gohive extension)
-func TestHermesCallsListQueensOverMCP(t *testing.T) {
-	if os.Getenv("HIVE_ACP_REAL") != "1" {
-		t.Skip("set HIVE_ACP_REAL=1 to run a real Hermes MCP turn")
+// readRecord returns everything the fake agent was asked to do.
+func readRecord(t *testing.T, path string) string {
+	t.Helper()
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
 	}
+	return string(data)
+}
+
+// TestAConfiguredModeIsSetOnANewSession proves a configured mode reaches the
+// agent; Hive has no default of its own, so this is the only way one is set.
+// Parity-exempt: ACP agent runner (gohive extension)
+func TestAConfiguredModeIsSetOnANewSession(t *testing.T) {
+	mail, _, deliverer, record, _ := newACPHarnessWithQueen(t, func(queen *queenmail.AgentQueen) {
+		queen.Mode = "auto"
+	})
+	if _, err := mail.Send("queen_ava", "session_ava", acpQueen, "Hello", nil); err != nil {
+		t.Fatal(err)
+	}
+	deliverer.wait(t, 1)
+	if !strings.Contains(readRecord(t, record), "session/set_mode") {
+		t.Fatalf("methods = %q; want session/set_mode", readRecord(t, record))
+	}
+}
+
+// TestNoConfiguredModeLeavesTheAgentAlone: without `mode` the agent keeps the
+// default it chose in session/new.
+// Parity-exempt: ACP agent runner (gohive extension)
+func TestNoConfiguredModeLeavesTheAgentAlone(t *testing.T) {
+	mail, _, deliverer, record, _ := newACPHarness(t)
+	if _, err := mail.Send("queen_ava", "session_ava", acpQueen, "Hello", nil); err != nil {
+		t.Fatal(err)
+	}
+	deliverer.wait(t, 1)
+	if strings.Contains(readRecord(t, record), "session/set_mode") {
+		t.Fatalf("methods = %q; want no session/set_mode", readRecord(t, record))
+	}
+}
+
+// TestAModeTheAgentDoesNotHaveTellsTheWriter: a typo must not silently leave
+// the agent in its own mode.
+// Parity-exempt: ACP agent runner (gohive extension)
+func TestAModeTheAgentDoesNotHaveTellsTheWriter(t *testing.T) {
+	mail, _, deliverer, _, _ := newACPHarnessWithQueen(t, func(queen *queenmail.AgentQueen) {
+		queen.Mode = "does-not-exist"
+	})
+	if _, err := mail.Send("queen_ava", "session_ava", acpQueen, "Hello", nil); err != nil {
+		t.Fatal(err)
+	}
+	replies := deliverer.wait(t, 1)
+	for _, want := range []string{"does-not-exist", "read-only", "auto", "full-access"} {
+		if !strings.Contains(replies[0], want) {
+			t.Fatalf("reply = %q; want it to name %q", replies[0], want)
+		}
+	}
+}
+
+// TestASetModeFailureTellsTheWriter covers an agent that advertises the mode
+// but refuses session/set_mode.
+// Parity-exempt: ACP agent runner (gohive extension)
+func TestASetModeFailureTellsTheWriter(t *testing.T) {
+	mail, _, deliverer, _, _ := newACPHarnessWithQueen(t, func(queen *queenmail.AgentQueen) {
+		queen.Mode = "auto"
+		queen.Env["FAKE_ACP_MODE"] = "set-mode-error"
+	})
+	if _, err := mail.Send("queen_ava", "session_ava", acpQueen, "Hello", nil); err != nil {
+		t.Fatal(err)
+	}
+	replies := deliverer.wait(t, 1)
+	if !strings.Contains(replies[0], "session/set_mode") {
+		t.Fatalf("reply = %q; want it to mention session/set_mode", replies[0])
+	}
+}
+
+// realMCPTurn runs one real ACP turn against command: the agent is given
+// session/new.mcpServers pointing at a built hive binary, must call list_queens
+// over it (reaching a live queen-mail HTTP surface) and must reply.
+func realMCPTurn(t *testing.T, command []string, label string) {
+	t.Helper()
 	binary := filepath.Join(t.TempDir(), "hive")
 	build := exec.Command("go", "build", "-o", binary, "./cmd/hive")
 	build.Dir = "../.."
@@ -704,10 +812,11 @@ func TestHermesCallsListQueensOverMCP(t *testing.T) {
 			acpQueen: {
 				Kind:           queenmail.KindACP,
 				ID:             acpQueen,
-				Name:           "Hermes",
-				Command:        []string{"hermes", "acp"},
+				Name:           label,
+				Command:        command,
 				Cwd:            t.TempDir(),
 				TimeoutMinutes: 3,
+				Permission:     &queenmail.PermissionPolicy{Default: "allow"},
 			},
 		},
 	}
@@ -736,7 +845,7 @@ func TestHermesCallsListQueensOverMCP(t *testing.T) {
 		deliverer.mu.Unlock()
 		if called && replied {
 			t.Logf("queen-mail HTTP paths: %v", seen)
-			t.Logf("Hermes replied: %q", reply)
+			t.Logf("%s replied: %q", label, reply)
 			if strings.HasPrefix(reply, "(Her reply failed:") {
 				t.Fatalf("real MCP turn failed: %s", reply)
 			}
@@ -745,6 +854,42 @@ func TestHermesCallsListQueensOverMCP(t *testing.T) {
 		time.Sleep(200 * time.Millisecond)
 	}
 	t.Fatalf("timed out; seen=%v replies=%v", seen, deliverer.replies)
+}
+
+// Parity-exempt: ACP agent runner (gohive extension)
+func TestHermesCallsListQueensOverMCP(t *testing.T) {
+	if os.Getenv("HIVE_ACP_REAL") != "1" {
+		t.Skip("set HIVE_ACP_REAL=1 to run a real Hermes MCP turn")
+	}
+	realMCPTurn(t, []string{"hermes", "acp"}, "Hermes")
+}
+
+// TestClaudeAgentACPCallsListQueensOverMCP is the same acceptance for Claude
+// Code through the agentclientprotocol adapter, which is what an ACP queen
+// configured with command ["claude-agent-acp"] runs.
+// Parity-exempt: ACP agent runner (gohive extension)
+func TestClaudeAgentACPCallsListQueensOverMCP(t *testing.T) {
+	if os.Getenv("HIVE_ACP_REAL") != "1" {
+		t.Skip("set HIVE_ACP_REAL=1 to run a real claude-agent-acp MCP turn")
+	}
+	if _, err := exec.LookPath("claude-agent-acp"); err != nil {
+		t.Skip("claude-agent-acp is not installed")
+	}
+	realMCPTurn(t, []string{"claude-agent-acp"}, "claude-agent-acp")
+}
+
+// TestCodexACPCallsListQueensOverMCP is the same acceptance for Codex, which
+// asks session/request_permission before an MCP tool call: the configured
+// permission policy must auto-approve it or the queen never writes.
+// Parity-exempt: ACP agent runner (gohive extension)
+func TestCodexACPCallsListQueensOverMCP(t *testing.T) {
+	if os.Getenv("HIVE_ACP_REAL") != "1" {
+		t.Skip("set HIVE_ACP_REAL=1 to run a real codex-acp MCP turn")
+	}
+	if _, err := exec.LookPath("npx"); err != nil {
+		t.Skip("npx is not installed")
+	}
+	realMCPTurn(t, []string{"npx", "-y", "@zed-industries/codex-acp"}, "Codex")
 }
 
 // Parity-exempt: ACP agent runner (gohive extension)

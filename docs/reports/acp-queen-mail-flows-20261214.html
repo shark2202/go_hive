@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACP Queen · Queen Mail · Group Queen Mail — 业务/数据/UI 三条流</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:32px;line-height:1.25;margin:10px 0}h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:960px;font-size:15px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px}.meta b{color:var(--text)}
+section{margin:36px 0}h2{font-size:21px;margin:0 0 8px}h2 .num{color:var(--accent);font-size:14px;margin-right:8px}
+h3{font-size:15px;margin:22px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0}.sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}}@media(max-width:600px){.g3,.g2{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:24px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px}
+.card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.card .v{font-size:19px;font-weight:800;margin-top:5px;letter-spacing:-.01em}
+.card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d}
+tr:hover td{background:#121a25}tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2;white-space:pre-wrap}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted)}
+.pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13}
+.pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a}
+.pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f}
+.pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4}
+.callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7}
+.callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+ul,ol{margin:7px 0 7px 20px;padding:0}li{margin:4px 0;color:#c6d2df}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)}
+.toc a:hover{color:var(--text);text-decoration:none}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+</style></head><body><div class="wrap">
+
+<header>
+<div class="eyebrow">go_hive · 机制说明</div>
+<h1>ACP Queen · Queen Mail · <span>Group Queen Mail</span>：业务流 / 数据流 / UI 流</h1>
+<p class="lede">读代码得出的三条流：一条信从「她的 agent 决定写信」到「回信出现在对方的会话里」，落盘在哪几个文件，界面上在哪一屏看得见；末尾列本次工作区未提交的改动，以及<b>还没有实现</b>的群聊边界。</p>
+<div class="meta">
+<span>日期 <b>2026-12-14</b></span>
+<span>运行构建 <b>8790（-tags embed_ui）</b></span>
+<span>代码根 <b>go-hive/</b></span>
+<span>证据形态 <b>静态阅读 + 路径清单</b></span>
+<span>状态 <b>群 mail 已实现 · 群聊仅设计</b></span>
+</div>
+<div class="toc">
+<a href="#scope">0 范围界定</a><a href="#biz">1 业务流</a><a href="#data">2 数据流</a><a href="#ui">3 UI 流</a><a href="#diff">4 本次改动</a><a href="#gap">5 缺口与风险</a>
+</div>
+</header>
+
+<section id="scope">
+<h2><span class="num">0</span>范围界定：三个词不是一件事</h2>
+<div class="grid g3">
+<div class="card"><div class="k">ACP queen</div><div class="v">运行模式</div><div class="d"><code>internal/acp/</code>。她由<b>自己的</b> agent 进程（Hermes / DeepSeek Harness / FreeHand…）跑，Hive 只投信、唤醒、收回复。协议是 ACP（JSON-RPC over stdio）。</div></div>
+<div class="card"><div class="k">queen mail</div><div class="v">信件引擎</div><div class="d"><code>internal/queenmail/</code>。信件、持久队列、日限、链深、审计、token、MCP 工具面。点对点。</div></div>
+<div class="card"><div class="k">group queen mail</div><div class="v">同一个引擎的扇出</div><div class="d">仅多了 <code>to="group:&lt;name&gt;"</code> 与 <code>Letter.Group/Batch</code>。<span class="pill ok">已实现</span></div></div>
+</div>
+<div class="callout bad"><b>别混淆：</b><code>docs/2026-12-11-group-chat-design.md</code> 描述的是「人类 + N 个 queen 的群聊页（<code>internal/groupchat</code> + 新前端页）」，状态明确写着<b>设计（未实施）</b>。它不是 group queen mail。本页只讲已实现的三条线。</div>
+</section>
+
+<section id="biz">
+<h2><span class="num">1</span>业务流</h2>
+<pre>configuration.json  queen_mail.runners.acp.&lt;id&gt;
+        │  (hive serve 启动时读一次；改配置需重启)
+        ▼
+她的 agent ──MCP(hive queen-mail-mcp)──► message_queen(queen_id, message)
+        │
+        ▼  HTTP: POST /api/queen-mail/letters   Header: X-Queen-Mail-Token
+   Mail.SendFromConversation(ref,to,text)  →  取 writer=QueenOf(ref), cause=CauseOf(ref)
+        │
+        ├─ to = "group:&lt;name&gt;"  →  sendGroup   （扇出 N 封，各自 hop/batch）
+        └─ 否则                  →  sendOne     （1 封）
+                                    │
+                              deliver(letter)
+                                    │
+              ┌─────────────────────┴─────────────────────┐
+      她的 runtime 是外部 agent                    目标是 Hive 原生 queen
+      runtime.Inboxes.DeliverLetter()              deliverer.Deliver()
+      → 进 inbox + runner.Notify()                 → 打开/复用 DM 线程会话，
+        → ACP 回合开始                               注入 "[Name(id)]: 正文"
+              │                                            │
+   session/prompt(identityNote + 本批信件)          chat.InjectQueenMail()
+              │                                     + publishClientInputReceived()  ← UI 事件
+   她的输出文本 = 回复
+              │
+   Mail.DeliverReply(route, queen, peer, ref, text, cause)
+              │
+   回投到「写信人那个会话」→ 再次 publishClientInputReceived</pre>
+
+<h3>1.1 谁能写、能写多少</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:150px">机制</th><th style="width:90px">默认</th><th>语义与位置</th></tr>
+<tr><td>参与者</td><td><code>queens</code></td><td>平铺 id 名单；缺省=目录里每个 queen 都参与。不在名单里 → <code>Send</code> 直接拒绝（"You don't take part in queen mail"）。<code>queenmail/config.go</code></td></tr>
+<tr><td>日限</td><td><code>daily_limit=100</code></td><td>只算「写信」，回复不计。<code>reserve</code> / <code>reserveN</code>（<code>mail.go:830/836</code>）。群发按 <code>group_limit_mode</code> 计 1（<code>per_send</code>，默认）或 N（<code>per_recipient</code>），并在扇出前<b>原子</b>预检——不做半发。</td></tr>
+<tr><td>链深</td><td><code>max_depth=8</code></td><td>写信超限 → 报错；回复超限 → 丢弃并写审计 <code>dropped=max_depth</code>。链靠 <code>Letter.CausedBy</code> 传递。</td></tr>
+<tr><td>并发回合</td><td><code>max_parallel_turns=2</code></td><td>进程级槽位 <code>Mail.AcquireTurn</code>；ACP 另有每 queen <code>max_sessions=4</code> 个活进程、每会话一次一回合、<code>idle_seconds=300</code> 空闲回收。</td></tr>
+<tr><td>尽力而为</td><td>—</td><td>先入持久队列再投递；某成员失败只记 <code>failed</code>，留在队列等下一次 drain。群发返回 <code>{group,depth,delivered[],failed[]}</code>。</td></tr>
+<tr><td>回信语义</td><td>只回发送者</td><td>群信正文尾附提示：回全组用 <code>message_queen(queen_id="group:&lt;name&gt;")</code>，走同一 <code>sendGroup</code>，自动跳过自己，只在组内。</td></tr>
+</table></div>
+
+<h3>1.2 ACP 回合（一个 queen 一次开口）</h3>
+<pre>Notify(queenID) → 入 FIFO（每 queen 一条）→ schedule()
+   → work(): AcquireTurn → store.TakePending(ref)  ← 一次取走该会话积压的全部信
+   → session(): 复用活会话，否则
+        NewClient(command, cwd=agents/acp/&lt;id&gt;/workspace)
+        initialize → (resume | load | session/new(Cwd, mcpServers=[hive]))
+        applyConfigOptions()  ← 本次新增：session/set_config_option（DeepSeek Harness 用它选模型）
+        applyMode()           ← 本次新增：session/set_mode（用 session/new 返回的 availableModes 校验）
+   → session/prompt( Prompt=[text: identityNote(queen) + batchPrompt(letters)] )
+        ← session/update 通知流（message/firstToken/tool_call/tool_call_update/plan）→ transcript
+   → 按 stopReason 收尾（end_turn / max_tokens / refusal / cancelled）
+   → 输出文本 = 回复 → DeliverReply</pre>
+<div class="callout info"><b>她的输入与输出都是文本</b>：Hive 不解析她的工具调用，只把 <code>session/update</code> 落成 transcript 供界面查看。<code>session/request_permission</code> 由 <code>Decide(queen.Permission, …)</code> 无人值守裁决（默认 deny，可列 <code>allow_tools</code> / <code>allow_option_kinds</code>）。</div>
+</section>
+
+<section id="data">
+<h2><span class="num">2</span>数据流</h2>
+<h3>2.1 落盘位置</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:300px">路径（相对 <code>$HIVE_HOME</code>）</th><th style="width:120px">写者</th><th>内容</th></tr>
+<tr><td><code>queens/mail/letters/&lt;hop&gt;.json</code></td><td>Queue.Enqueue</td><td>信件全文（Letter 序列化）。队列里的 id 指向它，重启可重投。</td></tr>
+<tr><td><code>queens/mail/queue.jsonl</code></td><td>Queue</td><td>待投递 hop id 列表，投递成功后 <code>Ack</code> 移除。这就是「崩溃不丢信」的唯一凭据。</td></tr>
+<tr><td><code>queens/mail.jsonl</code></td><td>Store.AppendAudit</td><td>审计：kind/from/to/from_session/depth/chars/group/batch/state，以及丢弃原因。</td></tr>
+<tr><td><code>agents/acp/&lt;queen&gt;/inbox/&lt;hop&gt;.json</code> + <code>inbox.jsonl</code></td><td>acp.Store.DeliverLetter</td><td>她的收件箱；<code>TakePending(ref)</code> 取走并按线程聚批。</td></tr>
+<tr><td><code>agents/acp/&lt;queen&gt;/conversations.json</code></td><td>acp.Store.Save</td><td>线程 = 对方 queen；含 <code>started</code> 与 <code>provider_session_id</code>（下次走 resume）。</td></tr>
+<tr><td><code>agents/acp/&lt;queen&gt;/transcript/&lt;conv&gt;.jsonl</code></td><td>turnSink</td><td>界面读的就是它：letter / text / thinking / tool_call / tool_result / permission / done / error。</td></tr>
+<tr><td><code>sessions/&lt;id&gt;/meta.json</code></td><td>markThread</td><td>Hive 原生 queen 的 DM 线程：<code>{channel:"queens", peer, reply_to, queen_id}</code>。</td></tr>
+<tr><td><code>agents/acp/&lt;queen&gt;/workspace/</code></td><td>—</td><td>她的 cwd（ACP 的 fs 能力也落在这里）。</td></tr>
+</table></div>
+
+<h3>2.2 内存态（回信寻址与去重）</h3>
+<div class="tablewrap"><table>
+<tr><th style="width:190px">映射</th><th>作用</th></tr>
+<tr><td><code>routes[(queen,writer)] → fromRef</code></td><td>反查「她该把话送回哪个会话」。</td></tr>
+<tr><td><code>letters[hop] → fromRef</code></td><td>从某一封信反查写信人会话（<code>ReplyTarget/RouteOf</code>）。</td></tr>
+<tr><td><code>causes[ref] → (hop, depth)</code></td><td>链深继续累加；<code>batchRoute</code> 用它决定这轮回复回给谁。</td></tr>
+<tr><td><code>inFlight[hop]</code></td><td>正在投的这封，并发 drain 必须跳过——否则同一段文字会两次进入对方会话。与 <code>flushMu</code>（一次只跑一个 drain）配合。</td></tr>
+<tr><td><code>sent[day][queen]</code></td><td>日限计数，跨日自动归零（<code>refreshDailyCount</code>）。</td></tr>
+</table></div>
+
+<h3>2.3 一封信的身份链</h3>
+<pre>Letter.ID (hop)  ──►  Letter.ToSession（落在哪个会话/线程）
+       │                        │
+       └── Letter.CausedBy ─────┴──► Letter.Depth（超过 max_depth 断链）
+群发额外两字段：Group（组名）、Batch（同一次扇出共享，用于把 N 封认成一次动作）</pre>
+</section>
+
+<section id="ui">
+<h2><span class="num">3</span>UI 流</h2>
+<p class="sub">要点：<b>没有「写信界面」</b>。queen mail 的界面是「会话流 + 只读 transcript」。写信动作属于 queen 的 agent，人类不代写。</p>
+<div class="tablewrap"><table>
+<tr><th style="width:210px">屏幕</th><th style="width:260px">路由 / 代码</th><th>看到什么</th></tr>
+<tr><td>外部 agent queen 详情</td><td><code>/agent-queens/:kind/:queenId</code><br><code>pages/agent-queen.tsx</code>（15s 轮询）</td><td><code>GET /api/agent-queens</code> → 她与哪些 queen 有线程、<code>letters</code> 数、<code>running</code>、flags（interrupted/context_reset/process_lost/mcp）；再拉 <code>/api/agent-queens/:kind/:id/conversations/:cid</code> 渲染 transcript：<code>letter</code> 显示为「Handed to her · 时间」灰块，<code>text/done</code> 是她说的话，<code>tool*</code> 是工具行（<code>error</code> 标红），<code>permission</code> 是裁决行。<b>只读</b>。</td></tr>
+<tr><td>Hive queen DM</td><td><code>/queen/:queenId</code><br><code>pages/queen-dm.tsx</code></td><td>收信与回信<b>就长在 DM 流里</b>：后端注入 <code>[Name(id)]: 正文</code> 后调 <code>publishClientInputReceived</code>，前端按普通输入/输出事件渲染，不需要专门的信件组件。commit <code>e7a4aed7</code>（"queen mail UI events"）补的就是这条 SSE 事件——之前后端注入了、界面不刷新。</td></tr>
+<tr><td>群发</td><td>无专属界面</td><td>只体现在两处：她的 <code>list_queens</code> 结果里多一段 <code>groups</code>；信件正文尾部的「这封是群发到 group "x"」提示行。</td></tr>
+<tr><td>群聊（人类+多 queen）</td><td><span class="pill bad">未实现</span></td><td>设计见 <code>docs/2026-12-11-group-chat-design.md</code>（AC1–AC7 为验收判据）。</td></tr>
+</table></div>
+
+<h3>3.1 一次「你写信 → 她回信」在界面上怎么出现</h3>
+<pre>[A 的 DM 页]  信封不入 UI；A 自己的 agent 调 message_queen
+                    │
+[B 的页面]     B 的 DM 会话流里出现一条输入： "[A(queen_a)]: 正文"
+                    │  （同时 B 的 runner 被 Notify，回合开始）
+[B 的 DM 页]   B 的回复作为普通输出出现在同一会话流
+                    │
+[A 的 DM 页]   A 的会话流里出现一条输入： "[B(queen_b)]: 回复"
+                    │
+如果 B 是外部 agent：以上全部也同时落进 /agent-queens/... 的 transcript（人类可只读回看）</pre>
+</section>
+
+<section id="diff">
+<h2><span class="num">4</span>本次工作区未提交的改动（ACP 对齐真实 agent）</h2>
+<div class="tablewrap"><table>
+<tr><th style="width:250px">改动</th><th style="width:90px">位置</th><th>为什么</th></tr>
+<tr><td><code>Mode</code> + <code>ConfigOptions</code></td><td><code>queenmail/config.go</code>、<code>acp/runner.go</code></td><td>DeepSeek Harness 用 <code>session/set_config_option</code> 选模型，不用 <code>--model</code>。配置为空就完全不发这两个请求，老 agent 不受影响；配置了 mode 就用 <code>session/new</code> 返回的 <code>availableModes</code> 校验，非法值直接报错而不是静默沿用默认。</td></tr>
+<tr><td>错误带 agent stderr 尾</td><td><code>session/new</code> / <code>initialize</code> 失败路径</td><td>以前只报「连不上」，看不出是 agent 崩了还是参数错。</td></tr>
+<tr><td><code>tool_result</code> 带文本、<code>failed</code> 也算错</td><td><code>applyUpdate</code></td><td>FreeHand 的失败状态词是 <code>failed</code>，不是 ACP 的 <code>error</code>；工具结果文本以前丢失。</td></tr>
+<tr><td><code>textOf</code> 支持 content blocks</td><td><code>applyUpdate</code></td><td>ACP 工具更新用 <code>[{type:"content",content:{type:"text",text}}]</code> 承载文本，旧解析只认扁平 <code>text</code>。</td></tr>
+</table></div>
+<div class="callout"><b>部署提示：</b>这批改动只在工作区，<code>git log</code> 看不到；8790 上的二进制是今天用 <code>scripts/embed_ui.sh</code>（<code>-tags embed_ui</code>）现编的，因此<b>包含</b>它们。普通 <code>go build</code>/<code>make build</code> 覆写会丢掉内嵌 dashboard，且 <code>serve.sh</code> 只看 <code>/api/health</code> 不会报警——今天就是这样静默 404 的。</div>
+</section>
+
+<section id="gap">
+<h2><span class="num">5</span>缺口与风险（按可判定程度）</h2>
+<div class="grid g2">
+<div class="card"><div class="k">未验证</div><div class="v" style="color:var(--warn)">没有 e2e 复跑</div><div class="d">本文全部由静态阅读 + 路径清单得出。本轮<b>没有</b>跑 <code>docs/verification/queen-mail-groups.md</code> 所记的验收、也没有跑 <code>scripts/e2e_*</code>。该文档 2026-12-05 的 PASS 只对当时的构建成立。</div></div>
+<div class="card"><div class="k">未实现</div><div class="v" style="color:var(--bad)">群聊页</div><div class="d">人类 + N queen 的群聊仍是设计稿；现有「群」只是邮件列表扇出，没有共享消息记录、没有 @ 解析、没有群线程 session。</div></div>
+<div class="card"><div class="k">边界</div><div class="v">群信回复不回发送者</div><div class="d">发送者若不在组内，成员「回复全组」不会到她；成员必须再单独写她一次。这是记录在案的语义，不是 bug，但容易误读为「群信双向」。</div></div>
+<div class="card"><div class="k">配置</div><div class="v">改配置要重启</div><div class="d"><code>queen_mail</code> 段在 <code>hive serve</code> 启动时读一次（上游 Python 是每次发送重读）。改 <code>groups</code>/<code>queens</code>/<code>runners</code> 后新配置不生效，直到重启。</div></div>
+</div>
+
+<h3>5.1 自己复核的命令（只读）</h3>
+<pre># 谁在跑、配置里的 ACP queen 是谁
+curl -s localhost:8790/api/agent-queens | python3 -m json.tool | head -40
+
+# 队列里还有没有没投出去的信
+wc -l "$HIVE_HOME/queens/mail/queue.jsonl" 2>/dev/null
+
+# 最近的信与丢弃原因
+tail -5 "$HIVE_HOME/queens/mail.jsonl" | python3 -m json.tool --json-lines
+
+# 某个 ACP queen 的线程与 transcript
+ls "$HIVE_HOME/agents/acp/"*/conversations.json "$HIVE_HOME/agents/acp/"*/transcript/ 2>/dev/null</pre>
+</section>
+
+<footer>
+go_hive · <code>docs/reports/acp-queen-mail-flows-20261214.html</code> · 生成于 2026-12-14 · 依据工作区代码（含未提交改动）静态阅读，未复跑 e2e。
+</footer>
+</div></body></html>

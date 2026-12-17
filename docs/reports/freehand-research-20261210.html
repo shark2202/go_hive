@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freehand 深度调研 — microsoft/FreeHand</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:980px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3,.g4,.g2{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:21px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.card.ok .v{color:var(--ok)} .card.warn .v{color:var(--warn)} .card.bad .v{color:var(--bad)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2)}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;text-align:right} code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2;white-space:pre-wrap}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.small{font-size:11.5px;color:var(--muted);margin-top:3px} .missing{color:#f2a3a3}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+.quote{border-left:3px solid #3b4d63;background:#0f1620;padding:10px 14px;border-radius:0 9px 9px 0;margin:12px 0;color:#b9c9da;font-size:13.5px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}}
+@media(max-width:760px){table{min-width:900px}}
+@media(max-width:560px){.toc a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Hive · Agent Harness · Deep Research</div><h1>Freehand <span>深度调研</span></h1>
+<p class="lede"><b>结论先行</b>：Freehand 不是「更好的 Claude Code」，而是一篇论文的可运行载体 + 一个产品原型。它只验证一个假设——<b>对前沿模型，harness 的预设从「拐杖」变成「牢笼」</b>。最强的证据不是总榜，而是消融：把 Codex 的提示词与 22 个工具塞回 Freehand，分数下降 2.5–3.8pp、成本上升 52–67%。真正新颖、也真正脆弱的是「模型自己编辑上下文」。产品侧则完全相反：模型面前极简，人面前完整（TUI / Web / Electron / Workbench / ACP / MCP / Undo / Export）。<b>可借鉴的是决策边界与计量，不是「不许有子代理」的教条。</b></p>
+<div class="meta"><span>生成：<b>2026-12-10</b></span><span>仓库：<b>microsoft/FreeHand</b></span><span>版本：<b>0.1.5</b>（PyPI <code>freehand-ai</code>）</span><span>许可：<b>MIT</b></span><span>证据等级：<b>L1 源码 + L2 论文/issue 交叉</b></span></div>
+<div class="toc"><a href="#scope">00 口径</a><a href="#verdict">01 结论</a><a href="#what">02 是什么</a><a href="#philosophy">03 设计哲学</a><a href="#arch">04 架构</a><a href="#mech">05 机制拆解</a><a href="#paper">06 论文证据</a><a href="#debate">07 外部复现与争议</a><a href="#eng">08 工程与安全</a><a href="#limits">09 局限与风险</a><a href="#hive">10 对 go_hive 的启示</a><a href="#refs">11 验据</a></div></header>
+
+<section id="scope"><h2><span class="num">00</span>口径与证据等级</h2>
+<div class="grid g3">
+<div class="card"><div class="k">L1 原文可核</div><div class="v">源码 + 论文</div><div class="d">克隆 <code>microsoft/FreeHand</code> 逐文件读：46 个 Python 文件 / 21,953 行；<code>prompt.md</code> 202 词；<code>runtime/agent.py</code> 1,885 行；论文 HTML v2 通读，数字取自正文表格</div></div>
+<div class="card"><div class="k">L2 独立来源</div><div class="v">issue / PyPI / 元数据</div><div class="d">GitHub issue #94（第三方移植复现）、#12/#232（reasoning 状态争议）、#203（可复现性）、#10（无仓库级 benchmark）；PyPI 版本与仓库元数据</div></div>
+<div class="card bad"><div class="k">L3 端到端</div><div class="v">未做</div><div class="d">未安装、未跑 benchmark、未登录模型服务。本文所有性能数字均为<b>转述论文/issue</b>，不是本地复测</div></div>
+</div>
+<div class="callout info"><b>读法</b>：本文把「代码里确实如此」与「论文声称如此」与「第三方观察到如此」分开标注。凡是 <span class="pill info">源码</span> 都能在仓库对应行核对；凡是 <span class="pill warn">论文</span> 都是作者自报；凡是 <span class="pill bad">争议</span> 都注明反例。</div>
+</section>
+
+<section id="verdict"><h2><span class="num">01</span>结论：它证明了什么，没证明什么</h2>
+<div class="grid g4">
+<div class="card ok"><div class="k">总榜（10 个设置均值）</div><div class="v">63.2%</div><div class="d">$3.41/任务，31.7 分钟；first-party 58.4% / $6.48 / 33.0 分钟</div></div>
+<div class="card ok"><div class="k">对 first-party</div><div class="v">+5.1pp</div><div class="d">成本低 45%；11/11 设置在分数与成本上同时胜出</div></div>
+<div class="card warn"><div class="k">模型面前</div><div class="v">0.35K tokens</div><div class="d">1 个工具；Codex 15.1K/23 个，Claude Code 8.5K/22 个，Gemini CLI 9.5K/16 个</div></div>
+<div class="card bad"><div class="k">迁移条件</div><div class="v">仅前沿模型</div><div class="d">GPT-6 Sol / Sonnet 5.5 / DeepSeek V4.1 Flash 上，first-party 反而赢 5.1–6.7pp</div></div>
+</div>
+<p><b>它证明的</b>：在 5 个 benchmark、3 个前沿模型家族、11 个设置、191 轮里，「更短的提示 + 更少的工具 + 模型自管上下文」可以同时做到更高分、更低成本、更短时间。消融进一步把收益拆开：<b>提示与工具接口是主因，自管上下文是次因</b>；后者的价值主要体现在长任务上（OSWorld 78–92% 的 episode 发生编辑，AutomationBench 只有 0.2–2.2%）。</p>
+<p><b>它没证明的</b>：这不是「harness 越简单越好」的普遍定律。论文只隔离了 A1 策略、A2 执行、A3 记忆三条轴；没有仓库级 SWE benchmark、没有多代理、没有跨模型规模的交叉点地图；Gemini 只测了 Terminal-Bench 4；所有结果由作者自报，社区复现（issue #94）只覆盖了短任务，且只复现了「提示 + 工具」这一半。<b>最准确的读法是：它给出了一个强信号 + 一个可运行的反例，而不是终局。</b></p>
+</section>
+
+<section id="what"><h2><span class="num">02</span>它到底是什么</h2>
+<p>Freehand 是 Microsoft Research <b>AgentOpt 系列</b>的第六个项目（前五个是 SkillLens、SkillOpt、Resource2Skill、EnvOpt、EvalOpt），2026-11-17 建仓，论文 <a href="https://arxiv.org/abs/2612.02442">arXiv:2612.02442</a>，12 月 1 日 v1、12 月 9 日 v2。仓库 3 周半长到 9.5k star / 697 fork / 171 commit / 121 open issue / 164 open PR，<b>是一个高速迭代的 alpha，不是稳定产品</b>。</p>
+<div class="grid g4">
+<div class="card"><div class="k">定位</div><div class="v">Agent harness</div><div class="d">不是模型、不是 IDE 插件；是「模型与 shell 之间」的那一层</div></div>
+<div class="card"><div class="k">入口</div><div class="v">4 + 1</div><div class="d">终端 TUI、浏览器 <code>freehand web</code>、Electron 桌面（beta）、ACP v1；外加 headless <code>-p</code></div></div>
+<div class="card"><div class="k">运行时</div><div class="v">纯标准库</div><div class="d"><code>src/freehand/runtime/</code> 仅 stdlib，且必须能在 Python 3.9 导入——为了被整目录复制进 benchmark 容器</div></div>
+<div class="card"><div class="k">产品面</div><div class="v">完整</div><div class="d">Workbench：文件/变更/Git/worktree/终端/预览/设置/用量/回收站；与「模型面前极简」形成刻意反差</div></div>
+</div>
+<p>它的自我定义是「一条循环 + 一个 bash 工具 + 可编辑的 transcript + 一块仪表」：</p>
+<pre>用户消息 → [模型调用] → 执行工具 → 追加结果 → 模型在下一轮看到
+                ↑                                          │
+                └──────── 模型可编辑 transcript.json ←──────┘</pre>
+<p>没有 plan mode、todo tool、sub-agent tool、自动压缩（默认关闭）、审批提示。这些不是没做完，而是 <code>AGENTS.md</code> 里写死的<b>设计禁令</b>：<i>「Do not add a feature that decides something for the model.」</i></p>
+</section>
+
+<section id="philosophy"><h2><span class="num">03</span>设计哲学：把 Bitter Lesson 从模型搬到 harness</h2>
+<p>Sutton 的 Bitter Lesson 说：把知识手工编码进系统，短期有效，长期会被通用方法超越。论文把它套到 harness 上，列出三条「预设轴」：</p>
+<div class="tablewrap"><table><thead><tr><th style="width:16%">轴</th><th style="width:34%">主流 harness 的做法</th><th style="width:26%">Freehand 的做法</th><th>为什么</th></tr></thead><tbody>
+<tr><td><b>A1 策略</b></td><td>长系统提示、workflow、运行时提醒</td><td>202 词的纯描述性运行时说明，无规则</td><td>策略在模型看到任务前就被写死，等于替模型做了决定</td></tr>
+<tr><td><b>A2 执行</b></td><td>20+ 预置工具、固定超时、固定轮询</td><td>1 个 <code>bash</code>；超时由模型按次设置；可后台 detach</td><td>工具集是动作空间的先验；固定超时会把长任务切成轮询</td></tr>
+<tr><td><b>A3 记忆</b></td><td>固定阈值自动压缩、输出截断</td><td>模型编辑 <code>transcript.json</code>；自动压缩默认关</td><td>什么值得记住，应在任务中途由模型判断</td></tr>
+</tbody></table></div>
+<div class="quote">「For weaker models these presets are a crutch; for frontier models they become a cage.」——论文摘要的核心句式。<br>「minimal for the model, complete for the human.」——<code>CONTRIBUTING.md</code> 的唯一设计规则。</div>
+<p>这两句话要一起读。Freehand 的「极简」<b>只作用于模型接口</b>；人类侧反而堆满了功能。很多评论把它误读成「整个产品都极简」，于是低估了工程量：Web 前端 15,486 行 JS/CSS、Electron 壳、Git/worktree/终端/预览、ACP、MCP、Undo、导出、统计，一样不少。</p>
+</section>
+
+<section id="arch"><h2><span class="num">04</span>架构：一个运行时，四种外壳</h2>
+<h3>4.1 分层</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:20%">层</th><th style="width:44%">关键文件 / 行数</th><th>职责与约束</th></tr></thead><tbody>
+<tr><td><b>Runtime</b></td><td><code>runtime/agent.py</code> 1,885 · <code>providers.py</code> 1,809 · <code>auth.py</code> 522 · <code>compaction.py</code> 261 · <code>calltrace.py</code> 182 · <code>wsclient.py</code> 210</td><td>纯 stdlib、Python 3.9 可导入；可整目录复制进容器。只认 transcript 编辑，不重载 <code>prompt.md</code>/<code>config.json</code>（启动时读一次）</td></tr>
+<tr><td><b>交互层</b></td><td><code>cli.py</code> 1,371 · <code>session.py</code> 1,090 · <code>control.py</code> 1,134 · <code>server.py</code> 1,289 · <code>acp.py</code> 459 · <code>snapshots.py</code> 610</td><td>Python 3.10+；终端 TUI、Web 的 Controller、ACP stdio 服务、快照/撤销</td></tr>
+<tr><td><b>浏览器 UI</b></td><td><code>web/</code> 15,486 行 JS/CSS</td><td>无构建步骤、无前端依赖；SSE 事件流；loopback + token + Host/Origin 校验</td></tr>
+<tr><td><b>桌面</b></td><td><code>desktop/</code> Electron 45</td><td>只是壳：打包 CLI、菜单、更新、通知；<b>不含 agent 代码</b></td></tr>
+<tr><td><b>Benchmark</b></td><td><code>integrations/harbor.py</code></td><td>把 runtime 上传进任务容器，容器内启动 <code>run.sh</code>，轮询 <code>.state/meta.json</code> 取 token/cost</td></tr>
+</tbody></table></div>
+<h3>4.2 一次会话在磁盘上的样子</h3>
+<pre>$FREEHAND_SESSION（默认 ~/.freehand/sessions/&lt;id&gt;）
+├── prompt.md          系统提示（启动时读一次）
+├── config.json        运行参数（启动时读一次）
+├── task.md            headless 的任务
+├── transcript.json    发给模型的 items；每轮重写；被编辑则下一次调用前采纳
+├── src/               runtime 副本（容器模式）
+├── log/
+│   ├── journal.jsonl  每个 call/tool/note 的事件流
+│   ├── harness.log
+│   ├── outputs/       完整工具输出（transcript 里只留截断版）
+│   └── result.md
+└── .state/
+    ├── meta.json      计数、hash、成本、turn
+    ├── transcript.last_good.json
+    └── last_error.txt</pre>
+<p>关键设计：<b>lossless call trace 存在会话目录之外</b>（<code>~/.freehand/trace/&lt;id&gt;</code>），因为里面保存了「模型主动从上下文里删掉的内容」——不能让模型顺着自己的会话目录再读回来。这是对「自管上下文」的完整性保护。</p>
+<h3>4.3 Provider 与认证</h3>
+<p>原生支持 OpenAI Responses（默认）、Anthropic Messages、OpenAI-compatible Chat Completions、GitHub Copilot（实验）；认证覆盖 ChatGPT 订阅登录、API key、Amazon Bedrock、Azure OpenAI / Azure Claude、Google Vertex；网关（LiteLLM 等）通过 <code>api_base</code> + <code>api_key_env</code>。运行时会在会话中途把 transcript 转成目标 API 的原生格式（<code>switch_api</code>），并丢弃无法跨模型验证的 reasoning。</p>
+</section>
+
+<section id="mech"><h2><span class="num">05</span>关键机制逐项拆解</h2>
+
+<h3>5.1 系统提示：202 词，七段</h3>
+<pre>You are a coding agent. You run inside a minimal framework: one loop that sends this
+conversation to you, executes the tools you call, and appends their results. Nothing else
+is decided for you. How you approach the task, how you use your context, and so on are all
+yours to manage. We do not restrict how you complete the task; your goal is to complete it
+as efficiently and accurately as possible, giving it your best effort.
+
+Tool: bash.
+
+Your editable context is stored in {transcript_path}. The framework writes it after every
+turn. You can edit it to remove, shorten or reorganize anything; if the file changes, your
+version is what gets sent next. Good context management should reduce overhead and remove
+irrelevant information from the context so you can stay more focused and do better work.
+To view an image, add it as {image_part} to {transcript_path}; you will see it on the next turn.
+
+After each turn the framework appends one line with the turn number, the current context
+size, tokens and cost so far, and elapsed time. When the task is done, reply without
+calling a tool: that reply ends the task, so say what was produced and where.</pre>
+<div class="callout"><b>容易忽略的三点</b>：① 这不是全部「模型看到的」——第一条用户消息还带 <code>&lt;context&gt;</code> 块：cwd/OS/shell/date/git root、<code>~/.freehand/AGENTS.md</code>、仓库根到 cwd 的每个 <code>AGENTS.md</code>（无则 <code>CLAUDE.md</code>）、每个 skill 一行、MCP server 名字。所以「0.35K」指的是<b>静态前缀</b>，真实首轮上下文取决于项目文件。② <code>prompt.md</code> 在会话启动时读一次，之后改文件不生效——与 transcript 的「随时可编辑」形成刻意区分。③ 提示词本身也规定了「回复不带工具调用 = 任务结束」，这是唯一的停止协议。</div>
+
+<h3>5.2 唯一的工具：bash</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:18%">维度</th><th>实现（<code>runtime/agent.py:1492</code>）</th></tr></thead><tbody>
+<tr><td>调用</td><td><code>bash -lc &lt;command&gt;</code>，cwd 来自 <code>config.json.workdir</code>；<code>stdout+stderr</code> 合并写入 <code>log/outputs/t&lt;turn&gt;_c&lt;k&gt;.txt</code></td></tr>
+<tr><td>超时</td><td>默认 120s；模型可传 <code>timeout_s</code>，范围 1–86400；到期 <code>killpg</code> 整个进程组，结果标注 <code>[killed after Ns timeout]</code></td></tr>
+<tr><td>后台</td><td>提示明确鼓励 <code>nohup CMD &gt; LOG 2&gt;&amp;1 &amp;</code>，之后再读 LOG——把「长任务」从轮询改成一次等待</td></tr>
+<tr><td>返回</td><td>中间截断到 <code>tool_output_max_chars</code>（默认 40,000 字符），完整输出留在文件；超过 4MB 时只保留头 2MB + 尾 2MB</td></tr>
+<tr><td>描述</td><td>schema 强制 <code>description</code> 必填，并规定「主动语态、用户语言、不要复述命令/flag/路径」——这是给人类 UI 看的，不是给模型推理用的</td></tr>
+</tbody></table></div>
+<p>没有 <code>read_file</code>/<code>edit</code>/<code>grep</code>/<code>patch</code>/<code>image</code>/<code>todo</code>/<code>subagent</code>/GUI 工具。模型用 <code>sed</code>/<code>grep</code>/<code>pdftotext</code>/<code>python</code> 自己拼。论文的 OSWorld 实验就是靠 bash 脚本驱动 GUI，而不是接官方 GUI MCP。</p>
+
+<h3>5.3 上下文自管理：本项目的「新东西」</h3>
+<p><code>transcript.json</code> 就是下一次请求的 <code>items</code> 数组，使用当前 provider 的原生消息格式（Responses / Anthropic / Chat）。每轮结束后框架重写它；模型可以用 bash 改它。采纳逻辑（<code>agent.py:1007</code>）：</p>
+<ol>
+<li>用 sha256 比对文件是否变化；没变就跳过。</li>
+<li>变了就解析 <code>{"items": [...]}</code>；格式不对 → 记一条 harness note，继续用旧 transcript。</li>
+<li>采纳时保留「本 turn 在文件写入之后新追加的 items」（<code>tail</code>），把它们接在编辑后的 items 后面——所以模型可以在 turn 中途编辑，不会丢掉刚产生的工具结果。</li>
+<li>记 <code>transcript_edit</code> 事件（前后条数、字节、token 估算、图片数），并把被删内容写进会话外的 call trace。</li>
+<li>下一次真实请求如果被 API 拒绝（400/422 且错误指向 transcript），恢复 <code>transcript.last_good.json</code>，把错误作为 harness note 告诉模型，继续跑。</li>
+</ol>
+<div class="grid g2">
+<div class="card ok"><div class="k">收益</div><div class="v">少 29–36% 输入</div><div class="d">作者在 issue #12 中给出的自有统计：自管上下文相对「90% 自动压缩」节省 29–36% 累计输入 token、7–19% 成本，分数统计上不变</div></div>
+<div class="card bad"><div class="k">代价</div><div class="v">前缀缓存失效</div><div class="d">改到前缀任意位置，后面的 prompt cache 全部作废；论文只用 1.25× cache-write 价格近似，没有专门的缓存实验</div></div>
+</div>
+
+<h3>5.4 仪表：模型每轮看到自己的开销</h3>
+<pre>[harness] turn 12 | context 48,712 / 200,000 tokens | total in 1,204,553 (cached 1,102,400) out 18,332 | $4.21 | 23.4 min elapsed</pre>
+<p>由 <code>status_line()</code>（<code>agent.py:1592</code>）生成，作为 developer/system note 追加；可用 <code>status_line: false</code> 关闭。<code>context_window</code> 未配置时不显示分母。成本来自内置价目表（按读取日期分块，支持长上下文阶梯价），未知模型显示「无成本」而不是猜。论文把这块仪表视为「meter」的核心：模型能看见成本，才会自己决定何时压缩、何时停。</p>
+
+<h3>5.5 自动压缩：默认关闭，只做兜底</h3>
+<p><code>compaction.py</code> 改编自 <a href="https://github.com/badlogic/pi-mono">pi</a>。默认 <code>enabled: false</code>；一旦开启，按 <code>threshold_tokens</code>（或窗口减 <code>reserve_tokens</code>）触发滚动摘要，保留最近 <code>keep_recent_tokens</code>，摘要格式固定为 Goal / Constraints / Progress / Blocked / Decisions / Next Steps / Critical Context。即使关闭，v0.1.5 也加了「last-resort fallback」：上下文真的要溢出时只摘要一次，避免小窗口模型直接结束回合。摘要会先归档原文，事件里记录前后 token 估算。</p>
+
+<h3>5.6 撤销：每轮一个私有 git 快照</h3>
+<p><code>snapshots.py</code> 在每个被工作的目录下建一个<b>私有 git 仓库</b>（<code>~/.freehand/snapshots/&lt;name&gt;-&lt;hash&gt;</code>），work tree 就是项目目录；每轮开始前提交。若项目本身是 git 仓库，私有仓库通过 <code>objects/info/alternates</code> 借用对象库，不重复存储；<b>永不写项目自己的 repo/index/branch</b>。排除 <code>.gitignore</code>、&gt;1MB 文件、<code>node_modules</code>/<code>.venv</code>/缓存。撤销只回滚 agent 改过的行，冲突时要求确认，不覆盖用户后改的内容。</p>
+
+<h3>5.7 MCP：是命令，不是工具</h3>
+<p><code>mcp.py</code> 提供 <code>freehand mcp tools &lt;server&gt;</code> / <code>freehand mcp call &lt;server&gt; &lt;tool&gt; '&lt;json&gt;'</code>。会话第一条消息只告诉模型 server 名字和这两个命令；<b>任何 MCP schema 都不进上下文</b>，直到模型主动查询。stdio 与 Streamable HTTP 都支持；server 只来自用户配置，仓库不能添加。ACP 会话可由客户端注入 session-local MCP server。这是一次很彻底的「用 shell 统一工具面」的示范。</p>
+
+<h3>5.8 ACP v1：给编辑器的 stdio JSON-RPC</h3>
+<p><code>acp.py</code> 实现稳定版 ACP v1：<code>initialize</code> / <code>session/new</code> / <code>session/prompt</code> / <code>session/cancel</code> / <code>session/load</code>。流式输出 assistant text、reasoning、tool start、运行中的命令输出、tool end；<code>cancel</code> 会停模型请求和正在跑的进程组；<code>load</code> 重放历史而不是重跑。明确<b>不</b>支持：session list/fork、远程传输、v2 preview、客户端文件系统/终端委托、ACP permission prompt——命令始终走本地 bash。这些边界对实现 ACP 的一方很有参考价值：<b>能力声明要窄，拒绝要显式</b>。</p>
+
+<h3>5.9 人类侧：TUI / Web / Desktop / Workbench</h3>
+<p>TUI 有流式 Markdown、打断、会话恢复、逐轮 undo、模型切换、成本/上下文显示、<code>/context</code> 打开 transcript、<code>/diff</code>、<code>/fork</code>、<code>/export</code>、<code>/copy</code>、<code>/skills</code>、<code>/mcp</code>、<code>@</code> 文件补全、<code>!</code> 本地命令、图片粘贴、Ctrl-O 展开输出。Web 版在同一套 session 上再包一层 HTTP/SSE，并加 Workbench（文件树、变更、Git、worktree、终端、预览、设置、用量、回收站）。桌面版是 Electron + 打包 CLI，非签名的预览安装包。这部分是「complete for the human」的具体体现。</p>
+</section>
+
+<section id="paper"><h2><span class="num">06</span>论文证据：数字与方法</h2>
+<h3>6.1 主结果（11 个设置，11/11 分数与成本双胜）</h3>
+<div class="tablewrap"><table><thead><tr><th>Benchmark</th><th>模型</th><th class="num">Freehand 分数</th><th class="num">Freehand 成本</th><th class="num">First-party 分数</th><th class="num">First-party 成本</th></tr></thead><tbody>
+<tr><td>Terminal-Bench 4</td><td>GPT-6-astra</td><td class="num"><b>57.1%</b></td><td class="num"><b>$3.34</b></td><td class="num">54.6%</td><td class="num">$6.13</td></tr>
+<tr><td></td><td>Claude Opus 5.5</td><td class="num"><b>61.9%</b></td><td class="num"><b>$3.38</b></td><td class="num">54.9%</td><td class="num">$4.91</td></tr>
+<tr><td></td><td>Gemini 4 Carbon</td><td class="num"><b>57.1%</b></td><td class="num"><b>$8.76</b></td><td class="num">49.5%</td><td class="num">$13.72</td></tr>
+<tr><td>Terminal-Bench Science</td><td>GPT-6-astra</td><td class="num"><b>63.8%</b></td><td class="num"><b>$8.54</b></td><td class="num">58.1%</td><td class="num">$12.99</td></tr>
+<tr><td></td><td>Claude Opus 5.5</td><td class="num"><b>55.2%</b></td><td class="num"><b>$8.16</b></td><td class="num">54.3%</td><td class="num">$12.86</td></tr>
+<tr><td>Agents’ Last Exam</td><td>GPT-6-astra</td><td class="num"><b>67.5%</b></td><td class="num"><b>$2.06</b></td><td class="num">63.6%</td><td class="num">$4.64</td></tr>
+<tr><td></td><td>Claude Opus 5.5</td><td class="num"><b>66.5%</b></td><td class="num"><b>$1.20</b></td><td class="num">62.2%</td><td class="num">$2.29</td></tr>
+<tr><td>OSWorld 2.1</td><td>GPT-6-astra</td><td class="num"><b>76.2%</b></td><td class="num"><b>$4.51</b></td><td class="num">68.3%</td><td class="num">$15.33</td></tr>
+<tr><td></td><td>Claude Opus 5.5</td><td class="num"><b>80.1%</b></td><td class="num"><b>$2.09</b></td><td class="num">74.9%</td><td class="num">$4.47</td></tr>
+<tr><td>AutomationBench</td><td>GPT-6-astra</td><td class="num"><b>49.5%</b></td><td class="num"><b>$0.61</b></td><td class="num">44.8%</td><td class="num">$0.89</td></tr>
+<tr><td></td><td>Claude Opus 5.5</td><td class="num"><b>54.4%</b></td><td class="num"><b>$0.19</b></td><td class="num">47.9%</td><td class="num">$0.27</td></tr>
+</tbody></table></div>
+<p class="sub">10 个设置均值：Freehand 63.2% / $3.41 / 31.7 分钟；first-party 58.4% / $6.48 / 33.0 分钟。另有 OpenCode 56.8%/$5.06、Pi 59.3%/$4.59、DeepSeek Harness 57.4%/$13.31、mini-swe-agent 53.7%/$4.33（TB4）。</p>
+
+<h3>6.2 消融：收益到底来自哪里</h3>
+<div class="tablewrap"><table><thead><tr><th>实验臂</th><th class="num">ALE 分数</th><th class="num">ALE 成本</th><th class="num">TB4 分数</th><th class="num">TB4 成本</th><th>解读</th></tr></thead><tbody>
+<tr><td>Freehand</td><td class="num">67.5 ± 0.4</td><td class="num">$2.06</td><td class="num">57.1 ± 3.0</td><td class="num">$3.34</td><td>基准</td></tr>
+<tr><td>去掉自管上下文，改 90% 自动压缩</td><td class="num">67.7 ± 1.0</td><td class="num">$2.43</td><td class="num">56.8 ± 2.1</td><td class="num">$3.52</td><td><b>分数不变，成本 +18% / +5%</b>；自管上下文主要省钱，不主要涨分</td></tr>
+<tr><td>Freehand + Codex 提示词与 22 个工具</td><td class="num">63.7</td><td class="num">$3.44</td><td class="num">54.6</td><td class="num">$5.07</td><td><b>分数 −3.8pp / −2.5pp，成本 +67% / +52%</b>；提示与工具是主因</td></tr>
+<tr><td>mini-swe-agent（bash-only，但有 6 步清单与 30s 超时）</td><td class="num">—</td><td class="num">—</td><td class="num">53.7 ± 5.5</td><td class="num">$4.33</td><td>「只有 bash」不够；<b>预设仍然会拖后腿</b></td></tr>
+</tbody></table></div>
+
+<h3>6.3 成本与上下文：论文里最硬的机制证据</h3>
+<div class="grid g3">
+<div class="card ok"><div class="k">静态前缀</div><div class="v">0.35K</div><div class="d">vs Codex 15.1K / Gemini CLI 9.5K / Claude Code 8.5K / DeepSeek Harness 6.5K / OpenCode 5.2K / Pi 1.2K；降低 93–98%</div></div>
+<div class="card ok"><div class="k">累计输入</div><div class="v">−44% ~ −91%</div><div class="d">OSWorld Astra 12.51M→1.12M（−91%）；ALE Astra 2.70M→0.59M（−78%）；TB4 Astra 3.32M→0.99M（−70%）</div></div>
+<div class="card warn"><div class="k">编辑频率</div><div class="v">随任务变长</div><div class="d">AutomationBench 0.2–2.2%；TB-Science 58.6–64.3%；OSWorld 77.8–91.7%，每个被编辑任务约 28–30 次</div></div>
+</div>
+<p>论文给了一个很直观的对照：TB-Science 同一任务，Codex 的上下文单调涨到 <b>241.6K</b> token、114 轮、<b>$25.13</b>；Freehand 做了 6 次 reset，峰值 <b>48.7K</b>（重置到 6.9K）、104 轮、<b>$9.32</b>——成本低 63%，峰值上下文低 5 倍。</p>
+
+<h3>6.4 案例：预设如何具体地伤害</h3>
+<ul>
+<li><b>工具窄化动作空间</b>：OSWorld Task 029，Codex 202 轮 / $19.53 / 0.00 分；Freehand 25 轮 / $2.00 / 0.96。Task 038：Codex 545 轮 / $72.68；Freehand 36 轮 / $1.52 / 1.00。</li>
+<li><b>预置 read 工具一次读太多</b>：ALE 的 PDF 任务，OpenCode 的 read 把 78 页文件整个塞进上下文：44 次调用、9.09M 输入、$13.09；Freehand 用 <code>pdftotext</code>+<code>grep</code>+<code>sed</code>：27 次、1.16M、$2.66，准确率几乎相同（0.915 vs 0.914）。</li>
+<li><b>固定超时导致轮询</b>：mini-swe-agent 的 30s 上限打断了 38/63 个 TB4 任务；某个优化任务 Freehand 一次等 24 分钟，42 次调用 / $2.47；mini-swe-agent 334 次轮询 / 403 次调用 / $71.45，五轮均值约 10×。</li>
+<li><b>运行时提醒推高轮数</b>：Claude Code 每个任务注入 38–199 条提醒，在相同命令数下几乎把轮数翻倍；Codex 平均 11.6 次 PTY 轮询。</li>
+<li><b>重提示触发误拒</b>：良性 <code>zdock</code> 任务，原生 Codex 3/3 轮在第 1 轮拒绝、0.00 分；Freehand 3/3 通过。只把 Codex 的提示换进 Freehand，10/10 拒绝 vs 未修改 10/10 通过。</li>
+</ul>
+</section>
+
+<section id="debate"><h2><span class="num">07</span>外部复现与争议：哪些结论站得住</h2>
+
+<h3>7.1 第三方移植：提示 + 工具确实能拿到大部分收益</h3>
+<p>issue <a href="https://github.com/microsoft/FreeHand/issues/94">#94</a> 用 17 行 Bash 把 Freehand 的「约 200 词提示 + bash 单工具 + PostToolUse 计量」套到现成 harness 上，<b>不替换 agent loop、不实现 transcript 编辑</b>：</p>
+<div class="tablewrap"><table><thead><tr><th>Harness / 模型</th><th class="num">默认成本</th><th class="num">移植后</th><th class="num">变化</th><th class="num">通过</th></tr></thead><tbody>
+<tr><td>Claude Code / Opus 5.5</td><td class="num">$3.17</td><td class="num">$1.78</td><td class="num">−44%</td><td class="num">18/18 → 18/18</td></tr>
+<tr><td>Codex CLI / GPT-6.2-astra</td><td class="num">$1.84</td><td class="num">$1.13</td><td class="num">−39%</td><td class="num">18/18 → 18/18</td></tr>
+<tr><td>OpenCode / Kimi K3.1 Pro</td><td class="num">$1.65</td><td class="num">$1.13</td><td class="num">−32%</td><td class="num">16/18 → 18/18</td></tr>
+</tbody></table></div>
+<p>作者与维护者都同意：<b>成本优势的大部分来自提示与工具接口，而不是自管上下文</b>。维护者在 issue 里的回复引用了论文消融（−3.8pp/+68% ALE，−2.5pp/+53% TB4），并欢迎这类独立复现。反方意见也成立：6 个 TypeScript/Bun 修 bug 任务、18/18 全过，<b>任务太简单，无法区分机制</b>；没有覆盖长任务与上下文编辑。</p>
+
+<h3>7.2 reasoning 状态：作者说「0 失效」，用户实测「85% prefix mismatch」</h3>
+<div class="grid g2">
+<div class="card"><div class="k">作者口径（issue #12）</div><div class="v">6,879 次编辑 / 0 次 400</div><div class="d">912 条轨迹；编辑工具输出或丢弃旧轮不会让未动的 reasoning 块失效；62% 的 Gemini TB4 编辑是原地裁剪；自管上下文省 29–36% 输入、7–19% 成本，分数不变</div></div>
+<div class="card bad"><div class="k">用户实测（issue #232）</div><div class="v">273/321 请求 prefix_mismatch</div><div class="d">GPT-6.2-sol；94 个 reasoning item 被丢弃、7,537 次 discard 事件；甚至「只追加图片」也会因为插入位置在当前 turn 的 reasoning 之前而失效</div></div>
+</div>
+<p>这不是小分歧：如果新模型的 reasoning 严格绑定前缀，<b>「模型编辑上下文」的核心收益会被 provider 的缓存/推理约束吃掉</b>，而 Freehand 的日志里 <code>prefix_mismatch</code> 事件大量存在。维护者已把「append-only 图片插入位置」列为可修问题（#232）。<b>结论：自管上下文是方向，不是稳定能力；跨 provider 的可移植性仍需验证。</b></p>
+
+<h3>7.3 可复现性：作者自报，工具链未完全开放</h3>
+<p>issue <a href="https://github.com/microsoft/FreeHand/issues/203">#203</a> 指出：<code>harbor.py</code> 的 <code>SUPPORTS_ATIF = False</code>，无法导出 Terminal-Bench 官方排行榜要求的 ATIF 轨迹；OSWorld 的 <code>mcp_servers</code> 参数没有转发进容器 <code>config.json</code>，而论文说 baseline 都挂了 20+ GUI MCP 工具；逐任务 CSV 未发布。维护者已回应并逐项处理，但这意味着<b>外部还不能完整重放 11 个设置</b>。</p>
+
+<h3>7.4 基准选择：没有仓库级 SWE</h3>
+<p>issue <a href="https://github.com/microsoft/FreeHand/issues/10">#10</a> 问 SWE-Bench Pro。维护者明确说没跑、也不计划跑，理由是 OpenAI 的审计认为公开 split 约 30% 任务有显著问题；同时承认五个 benchmark 都<b>不是仓库级</b>，会评估可靠的仓库级 benchmark。对「日常在大型代码库里改代码」这个核心场景，Freehand 的证据仍是空白。</p>
+
+<h3>7.5 社区温度</h3>
+<p>HN 讨论很冷（最高 8 分），真正的辩论发生在 GitHub issue 区：121 个 open issue、164 个 open PR，维护者响应很快（PR #494 已在处理 trace/stream/snapshot 的边角）。这符合「论文开源 + 快速迭代」的模式，也说明<b>它现在的价值是研究样本，不是生产工具</b>。</p>
+</section>
+
+<section id="eng"><h2><span class="num">08</span>工程与安全：alpha 的真实质感</h2>
+<h3>8.1 工程</h3>
+<div class="grid g4">
+<div class="card"><div class="k">测试</div><div class="v">170 个文件</div><div class="d">离线跑；<code>fakes.py</code>/<code>fake_providers.py</code> 脚本化模型 API；<code>repl_driver.py</code> 用伪终端驱动 TUI；真实浏览器测试单独套件</div></div>
+<div class="card"><div class="k">代码量</div><div class="v">21,953 行</div><div class="d">Python（src）；JS 876KB、CSS 171KB；runtime 仅 4,700 行左右</div></div>
+<div class="card"><div class="k">约束</div><div class="v">3.9 / stdlib</div><div class="d">runtime 禁止第三方依赖与 3.10+ 语法；UI 才用 prompt_toolkit/rich/anthropic</div></div>
+<div class="card"><div class="k">节奏</div><div class="v">171 commit / 3.5 周</div><div class="d">v0.1.0→0.1.5 六连发；GitHub Release 最新 v0.1.4 preview，PyPI 已到 0.1.5</div></div>
+</div>
+<p>仓库自己的 <code>AGENTS.md</code> 规定：改 <code>runtime/</code> 必须验证 Python 3.9 纯 stdlib 导入；改「模型看到的东西」（prompt、工具描述、状态行、harness note）<b>必须附 benchmark 证据</b>；版本号四处同步；普通 PR 不改 CHANGELOG。这是一套很清醒的研究仓库纪律。</p>
+
+<h3>8.2 安全模型：把边界画在 Freehand 外面</h3>
+<div class="callout bad"><b>没有 sandbox，没有审批提示。</b> 模型命令以你的身份运行：读写任意文件、使用网络、使用 SSH/git/云凭据。设计上就是「你画外边界，里面全交给模型」。<code>docs/security.md</code> 明确要求：不可信代码放进 container/VM；仓库内容是不可信输入，prompt injection 的成功就等于命令执行。</div>
+<ul>
+<li><b>trust 只决定一件事</b>：是否把仓库的 <code>AGENTS.md</code>/<code>CLAUDE.md</code> 与 project skills 放进第一条消息；<b>不限制命令</b>。</li>
+<li><b>hooks</b> 是唯一的内置策略点：<code>pre_bash</code> 可拒绝命令并把 stderr 返回给模型；<code>post_bash</code>/<code>post_turn</code>/<code>on_session_start</code> 只观察。配置只来自用户 <code>~/.freehand/config.json</code>，仓库不能注入。</li>
+<li><b>环境策略</b>：<code>shell_environment_policy</code> 可排除 <code>*KEY*</code>/<code>*SECRET*</code>/<code>*TOKEN*</code>；默认继承全部环境变量。</li>
+<li><b>本地面</b>：<code>~/.freehand</code> 0700、<code>auth.json</code> 0600；但 session 明文保存模型看到的一切，包括命令打印出的密钥。</li>
+<li><b>Web</b>：仅 127.0.0.1；token 不放 cookie（修过 #286 的跨端口 cookie 泄露）；图片/PDF/SSE 用短时只读 ticket；校验 Host 防 DNS rebinding、Origin 防跨站写。</li>
+<li><b>ACP</b>：客户端被视为可信本地应用；不使用 ACP permission prompt；客户端注入的 stdio MCP 以你的身份执行。</li>
+<li><b>无遥测</b>：只连模型服务与你配置的 MCP；Web/桌面里公开链接的 favicon 走 Google；<code>models --sync</code> 读 models.dev；桌面更新检查 GitHub Releases。</li>
+<li><b>已修的典型问题</b>：终端控制序列注入（#420，防清屏/剪贴板劫持）、<code>~/.freehand</code> 权限（#412）、Web token cookie（#286）、代理凭据打印（#271）。</li>
+</ul>
+</section>
+
+<section id="limits"><h2><span class="num">09</span>局限与风险清单</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:22%">风险</th><th style="width:46%">具体表现</th><th>判断</th></tr></thead><tbody>
+<tr><td><b>模型依赖</b></td><td>弱模型上 first-party 反超 5.1–6.7pp；交叉点未知（规模/推理预算/任务长度）</td><td><span class="pill bad">高</span> 不能把结论外推到所有模型</td></tr>
+<tr><td><b>基准覆盖</b></td><td>无仓库级 SWE；Gemini 只测 TB4；191 轮；统计功效对 2–6pp 差异不足；自报数据</td><td><span class="pill bad">高</span> 对「日常改大仓库」没有直接证据</td></tr>
+<tr><td><b>上下文编辑的 provider 约束</b></td><td>新模型严格前缀绑定（#232：85% 请求 prefix_mismatch）；编辑破坏 prompt cache；模型可能写出非法 transcript</td><td><span class="pill warn">中高</span> 方向成立，工程上仍在打补丁</td></tr>
+<tr><td><b>缓存经济学</b></td><td>论文只用 1.25× cache-write 近似，无专门实验；编辑越靠前，重建越贵</td><td><span class="pill warn">中</span> 成本优势可能被高估或低估，取决于编辑位置</td></tr>
+<tr><td><b>单代理</b></td><td>明确不做 sub-agent；论文把多代理分工留作 future work</td><td><span class="pill info">设计选择</span> 不是缺陷，但不能拿来否定 colony</td></tr>
+<tr><td><b>安全</b></td><td>无 sandbox、无审批；prompt injection = 命令执行；session 明文含密钥</td><td><span class="pill bad">高</span> 只适合可信环境 + 容器</td></tr>
+<tr><td><b>alpha 工程</b></td><td>121 issue / 164 PR；Windows 未支持；macOS 未签名；PyPI 与 GitHub Release 版本不同步；install.sh 注释仍说「未上 PyPI」</td><td><span class="pill warn">中</span> 研究可用，生产慎用</td></tr>
+<tr><td><b>Python 3.9 runtime</b></td><td>为了容器复制而冻结语言/依赖；HTTP/SSE/WebSocket 全手写</td><td><span class="pill info">取舍</span> 换来了 benchmark 可移植性</td></tr>
+</tbody></table></div>
+<div class="callout info"><b>一句话</b>：把 Freehand 当「前沿模型 harness 的上界探针」是合适的；当「通用生产 agent」则要等它在仓库级任务、弱模型、Windows、签名分发上交出证据。</div>
+</section>
+
+<section id="hive"><h2><span class="num">10</span>对 go_hive 的启示（判断，不是论文结论）</h2>
+<p>go_hive 是 OpenHive 的 Go 重写，已有 <code>internal/acp</code>、<code>internal/queenmail</code>、<code>internal/colony</code>、<code>internal/mcpregistry</code> 等模块，走的是<b>多代理/蜂群</b>路线；Freehand 走的是<b>单代理极简</b>路线。两者不是替代关系，但 Freehand 提供了六个可迁移的设计动作：</p>
+<div class="tablewrap"><table><thead><tr><th style="width:20%">可迁移点</th><th style="width:40%">Freehand 怎么做</th><th>go_hive 可以怎么用</th></tr></thead><tbody>
+<tr><td><b>1. 决策边界清单</b></td><td>把 harness 替模型做的决定逐条列出（策略/工具/超时/压缩），能删就删</td><td>给 colony/queen 的每一层做一张「谁做决定」表：哪些是编排必需，哪些只是习惯。不要因为 Freehand 说「删」就删掉多代理，而是<b>为每个预设给出可测的理由</b></td></tr>
+<tr><td><b>2. 模型可见计量</b></td><td>每轮追加 turn / context / tokens(cached) / cost / elapsed</td><td>在 worker 的每步注入同等计量；让 queen 能看见子代理的成本与上下文压力，而不只是最终结果</td></tr>
+<tr><td><b>3. 上下文是一等工件</b></td><td><code>transcript.json</code> 可编辑、可校验、可回滚、trace 在模型视野外</td><td>若采用，需要：原生 provider 格式、编辑采纳/回滚、last-good、外部 lossless trace、按 provider 的 reasoning 约束测试。Go 实现可用原子写 + sha 校验 + 事件日志</td></tr>
+<tr><td><b>4. MCP as command</b></td><td>server 名字 + 两条 CLI；schema 按需查询，不常驻上下文</td><td><code>mcpregistry</code> 可提供同样的 CLI 面；对上下文敏感的长会话，这比把几十个 tool schema 全塞进去更省</td></tr>
+<tr><td><b>5. ACP 窄表面</b></td><td>5 个方法 + 明确的「不支持」清单；stdio、无远程、无 permission prompt</td><td>对照 <code>internal/acp</code> 的 <code>types.go</code>/<code>runner.go</code>：能力声明是否同样窄？取消是否杀进程组？load 是否重放而非重跑？client MCP 是否 session-local？</td></tr>
+<tr><td><b>6. 容器化 benchmark 适配器</b></td><td>runtime 纯 stdlib，整目录上传容器，<code>run.sh</code> 启动，meta.json 回传 token/cost</td><td>给 go_hive 的 Harbor/自定义 benchmark 做同构适配器：一个自包含二进制/脚本 + 明确的 config 注入 + 逐任务 CSV + 轨迹导出。先把「可复现」做成产品能力</td></tr>
+</tbody></table></div>
+<h3>不要照搬的三件事</h3>
+<ul>
+<li><b>「不许有子代理」</b>：这是 Freehand 为了隔离变量做的实验约束，论文自己把多代理列为 future work。go_hive 的 colony 是另一个设计点，不能用 Freehand 的结果证明它错。</li>
+<li><b>「无沙箱」</b>：Freehand 用「容器/VM 是用户责任」把安全外置；go_hive 若面向多租户或不可信仓库，需要内置策略层（hooks 只是最小起点）。</li>
+<li><b>「Python 3.9 stdlib」</b>：这是为了把 runtime 复制进 benchmark 容器；Go 的静态二进制天然更适合这件事，不必模仿其语言约束。</li>
+</ul>
+<div class="callout"><b>最值得做的一次实验</b>：在 go_hive 里选一个 worker，做一个 A/B：A 用现有工具集与提示，B 只留一个 shell 工具 + 极短提示 + 每轮计量（不做 transcript 编辑）。用同一模型、同一任务集、同一容器，记录分数/成本/turn 数。这能直接回答「Freehand 的收益有多少来自提示与工具、多少来自多代理编排」，而不是靠论文外推。</div>
+</section>
+
+<section id="refs"><h2><span class="num">11</span>验据与阅读路径</h2>
+<h3>11.1 关键文件（GitHub）</h3>
+<ul>
+<li><a href="https://github.com/microsoft/FreeHand/blob/main/src/freehand/prompt.md">src/freehand/prompt.md</a> — 202 词系统提示（L1）</li>
+<li><a href="https://github.com/microsoft/FreeHand/blob/main/src/freehand/runtime/agent.py">runtime/agent.py</a> — 循环、bash 工具、transcript 采纳、状态行（L1；<code>tool_bash</code> :1492，<code>load_transcript_if_edited</code> :1007，<code>status_line</code> :1592）</li>
+<li><a href="https://github.com/microsoft/FreeHand/blob/main/src/freehand/runtime/providers.py">runtime/providers.py</a> — Responses / Chat / Anthropic / Copilot 四套原生格式（L1）</li>
+<li><a href="https://github.com/microsoft/FreeHand/blob/main/src/freehand/runtime/compaction.py">runtime/compaction.py</a> — 可选滚动摘要，改编自 pi（L1）</li>
+<li><a href="https://github.com/microsoft/FreeHand/blob/main/src/freehand/session.py">session.py</a> — 第一条消息的 <code>&lt;context&gt;</code> 块、AGENTS.md、skills（L1）</li>
+<li><a href="https://github.com/microsoft/FreeHand/blob/main/src/freehand/mcp.py">mcp.py</a> — MCP 作为命令，schema 不进上下文（L1）</li>
+<li><a href="https://github.com/microsoft/FreeHand/blob/main/src/freehand/acp.py">acp.py</a> — ACP v1 的 5 个方法与边界（L1）</li>
+<li><a href="https://github.com/microsoft/FreeHand/blob/main/src/freehand/snapshots.py">snapshots.py</a> — 私有 git 快照与 undo（L1）</li>
+<li><a href="https://github.com/microsoft/FreeHand/blob/main/docs/security.md">docs/security.md</a> — 无沙箱模型与信任边界（L1）</li>
+<li><a href="https://github.com/microsoft/FreeHand/blob/main/src/freehand/integrations/harbor.py">integrations/harbor.py</a> — benchmark 容器适配器（L1）</li>
+</ul>
+<h3>11.2 论文与外部讨论</h3>
+<ul>
+<li>论文：<a href="https://arxiv.org/abs/2612.02442">arXiv:2612.02442v2</a>（Zeng et al., 2026；34 页 / 7 图 / 17 表）</li>
+<li>项目页：<a href="https://microsoft.github.io/FreeHand/">microsoft.github.io/FreeHand</a></li>
+<li>第三方移植复现：<a href="https://github.com/microsoft/FreeHand/issues/94">issue #94</a>（−32% ~ −44% 成本，18/18 通过）</li>
+<li>reasoning 状态争议：<a href="https://github.com/microsoft/FreeHand/issues/12">#12</a>、<a href="https://github.com/microsoft/FreeHand/issues/232">#232</a>（85% prefix_mismatch）</li>
+<li>可复现性：<a href="https://github.com/microsoft/FreeHand/issues/203">#203</a>（ATIF / 逐任务 CSV / OSWorld MCP 对称性）</li>
+<li>基准选择：<a href="https://github.com/microsoft/FreeHand/issues/10">#10</a>（无 SWE-Bench Pro / 无仓库级 benchmark）</li>
+<li>TypeScript 迁移与社区移植：<a href="https://github.com/microsoft/FreeHand/issues/68">#68</a></li>
+</ul>
+<h3>11.3 15 分钟自验路径（建议）</h3>
+<pre># 1) 装（macOS/Linux；会装 uv + Python 3.12）
+curl -LsSf https://raw.githubusercontent.com/microsoft/FreeHand/main/install.sh | sh
+# 或 pip install freehand-ai / uv tool install freehand-ai
+
+# 2) 登录（ChatGPT Plus/Pro 或 API key）
+freehand login
+
+# 3) 在可信项目里跑
+cd your/project && freehand
+
+# 4) 观察四件事
+/status        # 模型、凭据、上下文、token、MCP、skills
+/context       # 直接打开 transcript.json，看模型能改什么
+# 每轮底部状态行：turn / context / tokens(cached) / $ / elapsed
+# 长任务后 /diff、/undo，确认快照边界
+
+# 5) 看 ACP 与 Web
+freehand web
+freehand acp   # 在 Zed / JetBrains 里配 stdio 命令</pre>
+<p class="sub">注意：安装与登录会把命令执行权限交给模型；不要在不可信仓库里直接跑。需要隔离时按 <code>docs/container.md</code> 用容器。</p>
+</section>
+
+<footer>
+<p><b>方法说明</b>：本文基于 2026-12-10 的 <code>microsoft/FreeHand</code> <code>main</code>（v0.1.5）克隆源码、<code>docs/</code>、论文 v2 HTML、GitHub issue #10/#12/#68/#94/#203/#232 与仓库元数据。未安装运行、未复测 benchmark；性能数字均为转述并注明来源。仓库在快速变化，行号与版本可能已漂移。</p>
+<p>生成于 2026-12-10 · Hive 调研留档 · 建议与 <code>docs/reports/INDEX.md</code> 一并归档</p>
+</footer>
+</div></body></html>

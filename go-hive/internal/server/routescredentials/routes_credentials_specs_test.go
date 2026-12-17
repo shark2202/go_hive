@@ -65,8 +65,10 @@ func TestCredentialSpecsRouteServesFullUpstreamRegistry(t *testing.T) {
 			t.Fatalf("credential %q missing from /api/credentials/specs", spec.CredentialID)
 		}
 	}
-	if len(byID) != merged+1 { // + synthetic Aden Platform row
-		t.Fatalf("rows = %d, want %d (merged registry + synthetic Aden row)", len(byID), merged+1)
+	goOnly := len(credentials.GoOnlyCredentialSpecs)
+	if len(byID) != merged+1+goOnly { // + synthetic Aden Platform row + Go-only rows
+		t.Fatalf("rows = %d, want %d (merged registry %d + synthetic Aden row + %d Go-only)",
+			len(byID), merged+1+goOnly, merged, goOnly)
 	}
 
 	required := []string{

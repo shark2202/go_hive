@@ -32,14 +32,16 @@ Role legend:
 
 <!-- 本文件由 `go_hive/scripts/dep_inventory.py` 生成，请勿手工编辑。 -->
 
-Go module graph as generated from `go.mod` / `go.sum` under `go version go1.26.11 darwin/arm64`: 39 external modules, 19 in the compile closure.
+Go module graph as generated from `go.mod` / `go.sum` under `go version go1.26.11 darwin/arm64`: 41 external modules, 21 in the compile closure.
 
 | Module | Version | Licence | Role | Source |
 | --- | --- | --- | --- | --- |
+| `filippo.io/edwards25519` | `v1.1.0` | BSD-3-Clause | indirect | [filippo.io/edwards25519](https://pkg.go.dev/filippo.io/edwards25519@v1.1.0) |
 | `github.com/dustin/go-humanize` | `v1.0.1` | MIT | indirect | [github.com/dustin/go-humanize](https://pkg.go.dev/github.com/dustin/go-humanize@v1.0.1) |
 | `github.com/ebitengine/purego` | `v0.11.3` | Apache-2.0 | direct | [github.com/ebitengine/purego](https://pkg.go.dev/github.com/ebitengine/purego@v0.11.3) |
 | `github.com/go-rod/rod` | `v0.116.2` | MIT | direct | [github.com/go-rod/rod](https://pkg.go.dev/github.com/go-rod/rod@v0.116.2) |
 | `github.com/go-rod/stealth` | `v0.4.9` | MIT | direct | [github.com/go-rod/stealth](https://pkg.go.dev/github.com/go-rod/stealth@v0.4.9) |
+| `github.com/go-sql-driver/mysql` | `v1.8.1` | MPL-2.0 | direct | [github.com/go-sql-driver/mysql](https://pkg.go.dev/github.com/go-sql-driver/mysql@v1.8.1) |
 | `github.com/google/pprof` | `v0.0.0-20260802141513-ef3492d7dac3` | Apache-2.0 | build list only | [github.com/google/pprof](https://pkg.go.dev/github.com/google/pprof@v0.0.0-20260802141513-ef3492d7dac3) |
 | `github.com/google/uuid` | `v1.6.0` | BSD-3-Clause | indirect | [github.com/google/uuid](https://pkg.go.dev/github.com/google/uuid@v1.6.0) |
 | `github.com/hashicorp/golang-lru/v2` | `v2.0.7` | MPL-2.0 | build list only | [github.com/hashicorp/golang-lru/v2](https://pkg.go.dev/github.com/hashicorp/golang-lru/v2@v2.0.7) |
@@ -76,7 +78,7 @@ Go module graph as generated from `go.mod` / `go.sum` under `go version go1.26.1
 | `modernc.org/strutil` | `v1.2.1` | BSD-3-Clause | build list only | [modernc.org/strutil](https://pkg.go.dev/modernc.org/strutil@v1.2.1) |
 | `modernc.org/token` | `v1.1.0` | BSD-3-Clause | build list only | [modernc.org/token](https://pkg.go.dev/modernc.org/token@v1.1.0) |
 
-Licence count: Apache-2.0 x2, BSD-2-Clause x1, BSD-3-Clause x20, MIT x14, MIT AND Apache-2.0 x1, MPL-2.0 x1 (39 modules total).
+Licence count: Apache-2.0 x2, BSD-2-Clause x1, BSD-3-Clause x21, MIT x14, MIT AND Apache-2.0 x1, MPL-2.0 x2 (41 modules total).
 
 Licence identifiers were read from each module's own `LICENSE` / `COPYING` / `NOTICE` file in the Go module cache. `UNVERIFIED` means the module was not present in the cache used to generate this table; it must be checked before a release that links it.
 

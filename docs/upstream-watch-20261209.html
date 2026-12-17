@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上游巡检 · v1.0.16「Pictures in Skills」 ← go_hive</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+a{color:var(--accent2);text-decoration:none} .wrap{max-width:1240px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:32px;margin:10px 0} h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:1000px}
+.meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:34px 0} h2{font-size:21px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:22px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))} @media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}} @media(max-width:560px){.grid{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:21px;font-weight:800;margin-top:5px} .card .d{color:var(--muted);font-size:12px;margin-top:5px;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2)}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;background:#0d141d}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0}
+pre{background:var(--code);border:1px solid #1e2937;border-radius:10px;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#cfe0f0;margin:12px 0}
+.pill{display:inline-flex;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted)} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0d0d} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff} .callout.bad{border-color:var(--bad);background:#170b0b;color:#ffd4d1}
+ul{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:40px;border-top:1px solid var(--line);padding-top:15px;color:var(--muted);font-size:12px}
+@media(min-width:901px){table{min-width:980px}}
+</style>
+</head><body><div class="wrap">
+<header>
+  <div class="eyebrow">GO_HIVE · 上游巡检 · 2026-12-09</div>
+  <h1>上游发布 <span>v1.0.16「Pictures in Skills」</span>：6 项待移植，全在技能面</h1>
+  <p class="lede">每周期巡检（定时任务 <code>ri43qyjr</code>，每周一 09:00）本轮结论：上游在基线 <code>1.0.15</code>（<code>6703b434</code>）之后发了 <b>v1.0.16</b>，另有一个未发布提交移除 X automation 技能。改动集中在技能面——技能可携带图片/二进制文件——无 API 破坏、无 schema 变更、无新依赖。本仓 6 处对应实现仍停留在 1.0.15 语义。</p>
+  <div class="meta">
+    <span>上游最新 tag：<b>v1.0.16</b>（<code>5ce5c5c21</code>，2026-11-29）</span>
+    <span>main tip：<b><code>8e66eca03</code></b>（2026-12-03）</span>
+    <span>本仓最新：<b>1.0.27-go.1</b>（自述基线 1.0.15）</span>
+    <span>台账：<code>docs/upstream-watch.md</code></span>
+  </div>
+</header>
+
+<section><h2><span class="num">01</span>本轮数字</h2>
+<div class="grid">
+  <div class="card"><div class="k">基线 → main</div><div class="v">4 提交</div><div class="d"><code>6703b434..8e66eca03</code></div></div>
+  <div class="card"><div class="k">改动面</div><div class="v">17 文件</div><div class="d">+168 / −499 行（删的多是 x-automation）</div></div>
+  <div class="card"><div class="k">待移植</div><div class="v">6 项</div><div class="d">P1×4（二进制技能）· P2×2（installs + 前端）· P3×1</div></div>
+  <div class="card"><div class="k">不适用</div><div class="v">2 项</div><div class="d">Windows 行尾修复（Python 专有）· pyproject 包 pin（Go 不消费）</div></div>
+</div>
+<div class="callout info"><b>上游三个提交：</b>
+<code>7e61dfa5e</code> fix: a skill can carry images and other binary files ·
+<code>5ce5c5c21</code> feat: release 1.0.16, Pictures in Skills ·
+<code>efc548efc</code> chore: remove X automation skill and X-specific selectors（PR #7553）</div>
+</section>
+
+<section><h2><span class="num">02</span>变更 × go_hive 现状</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:5%">#</th><th style="width:27%">上游变更</th><th style="width:18%">上游落点</th><th style="width:32%">go_hive 现状</th><th style="width:9%">差距</th><th style="width:9%">需改</th></tr></thead><tbody>
+<tr><td>1</td><td>zip 上传技能不再拒绝非 UTF-8 文件</td><td><code>routes_skills.py</code> <code>_extract_from_zip</code></td><td><code>internal/server/routesskills/routes_skills_upload.go:258</code> 仍返回 <code>binary file '…' not supported yet</code></td><td><span class="pill bad">未移植</span></td><td>P1</td></tr>
+<tr><td>2</td><td>zip 跳过 <code>__MACOSX/</code>、<code>.DS_Store</code> 等隐藏段</td><td>同上</td><td>全仓 0 处 <code>__MACOSX</code>；解包只跳 <code>SKILL.md</code>（<code>routes_skills_upload.go:245,249</code>）</td><td><span class="pill bad">未移植</span></td><td>P1（与 1 同批）</td></tr>
+<tr><td>3</td><td><code>SkillFile.content: str | bytes</code> + <code>file_content(raw)</code></td><td><code>skills/skill_writer.py</code></td><td><code>internal/skills/skill_writer.go:23</code> 只有 <code>Content string</code>；<code>write_skill_contract.go:41</code>、<code>agent_tools.go:372</code> 仍写「every other UTF-8 file」</td><td><span class="pill bad">未移植</span></td><td>P1（1/2/4 的前置）</td></tr>
+<tr><td>4</td><td><code>write_skill(source_path=…)</code> 可复制图片等二进制</td><td><code>queen_lifecycle_tools.py</code></td><td><code>internal/skills/agent_tools.go:406,440,449-452</code> 收集 <code>binaries</code> 后整批报错退出</td><td><span class="pill bad">未移植</span></td><td>P1</td></tr>
+<tr><td>5</td><td>复制文本不被多写 <code>\r</code>（<code>write_text</code>→<code>write_bytes</code>）</td><td><code>skill_writer.write_skill</code></td><td><code>skill_writer.go:222</code> 用 <code>os.WriteFile</code>，Go 不做行尾转换</td><td><span class="pill ok">不适用</span></td><td>否</td></tr>
+<tr><td>6</td><td>skill-installs 二进制以 base64 存，接口只回 <code>{path,bytes}</code></td><td><code>install_requests.py</code>、<code>routes_skills.py</code></td><td><code>internal/skills/install_requests.go:24-26,67-69,121-125</code> 只存/回 <code>{path,content}</code></td><td><span class="pill bad">未移植</span></td><td>P2</td></tr>
+<tr><td>7</td><td>前端同意弹窗显示 <code>binary, 47 KB</code></td><td><code>SkillInstallConsent.tsx</code>、<code>api/skills.ts</code></td><td><code>frontend/src/api/skills.ts:96</code> 仅 <code>{path,content}</code>；<code>SkillInstallConsent.tsx:136</code> 直接渲染 content（<code>formatBytes</code> 已在 <code>src/lib/attachments.ts:10</code>）</td><td><span class="pill bad">未移植</span></td><td>P2</td></tr>
+<tr><td>8</td><td>删除 <code>x-automation</code> 预设技能；browser-automation 去 X 段落；linkedin 去引用</td><td><code>_preset_skills/x-automation/</code> 等</td><td><code>internal/skills/_preset_skills/x-automation/SKILL.md</code>（16.8K）仍在；<code>manager_test.go:105+</code>、<code>colony/skills_surface_test.go:485+</code>、<code>queen/profiles_test.go:55</code> 引用</td><td><span class="pill bad">未移植</span></td><td>P3</td></tr>
+<tr><td>9</td><td><code>pyproject</code> 双包 1.0.15 → 1.0.16 互 pin</td><td><code>core/</code>、<code>tools/pyproject.toml</code></td><td>不直接影响 Go 构建</td><td><span class="pill warn">决策</span></td><td>见 §04</td></tr>
+</tbody></table></div>
+</section>
+
+<section><h2><span class="num">03</span>结论</h2>
+<ul>
+  <li><b>耦合顺序：</b>3 → 1/2/4 必须一起做。不先让 <code>SkillFile</code> 收字节，zip 与 <code>source_path</code> 两条路都接不上；只改其中一条会让两条导入路径行为不一致。</li>
+  <li><b>P2 在 P1 之后：</b>installs 的 base64 存储与前端展示，都依赖「文件可以是二进制」这个前提；P1 没落地前做 P2 是空转。</li>
+  <li><b>P3 纯内容清理：</b>删 <code>x-automation</code> 只需删目录 + 改 3 处引用它的测试；browser-automation 的 X 段落按上游逐段删。</li>
+  <li><b>连带漂移：</b>上游把 <code>write_skill(source_path)</code> 的工具描述改成「every other file, images included」，而本仓 <code>write_skill_contract.go:41</code> 存的是逐字冻结描述——工具面 desc 逐字对齐（47/47）会随第 3/4 项一起漂移，需同批更新契约与 parity 注释。</li>
+</ul>
+<div class="callout bad"><b>没有动作的两项不要误记成缺口：</b>第 5 项是 Python <code>write_text</code> 在 Windows 上把 <code>\r\n</code> 写成 <code>\r\r\n</code> 的缺陷，Go 的 <code>os.WriteFile</code> 无此路径；第 9 项 pyproject 版本互 pin 只影响 Python 包，Go 侧无消费方。</div>
+</section>
+
+<section><h2><span class="num">04</span>待决策：版本编号口径</h2>
+<p>上游已到 <code>1.0.16</code>；本仓最新 Go 版是 <code>1.0.27-go.1</code>，其 release notes 自述上游基线仍为 <code>1.0.15</code>。<code>docs/CHANGELOG.md</code> 声明的规则是 <code>&lt;上游版本&gt;-go.&lt;移植修订号&gt;</code>，按规则上游 1.0.16 的下一版应叫 <code>1.0.16-go.2</code>——但 <code>1.0.16-go.1</code>…<code>1.0.27-go.1</code> 已被用成独立递进的发行号，规则与实际已不一致（<code>hive_docs/00-method-and-baseline.md:48</code> 也登记过这条混用风险）。</p>
+<div class="tablewrap"><table><thead><tr><th style="width:10%">选项</th><th style="width:45%">做法</th><th style="width:22%">代价</th><th>建议</th></tr></thead><tbody>
+<tr><td><b>A</b></td><td>Go 发行号独立演进：下一版 <code>1.0.28-go.1</code>；release notes 增「上游基线」栏固定记录所对齐的 Python 版本；CHANGELOG 里那条规则句改成事实</td><td>需一次性改文档口径</td><td><span class="pill ok">建议</span></td></tr>
+<tr><td>B</td><td>回到 <code>&lt;上游版本&gt;-go.N</code>：下一版记 <code>1.0.16-go.2</code></td><td>编号回退，历史 tag 语义断裂</td><td><span class="pill">可行</span></td></tr>
+<tr><td>C</td><td>本轮不追 1.0.16 内容，只在台账登记</td><td>技能面继续与上游不一致</td><td><span class="pill warn">延后</span></td></tr>
+</tbody></table></div>
+<p class="sub">未决策前不改任何版本号，也不动 <code>docs/CHANGELOG.md</code> 与 <code>support-matrix</code>。</p>
+</section>
+
+<section><h2><span class="num">05</span>复跑命令（可证伪）</h2>
+<pre># 上游是否有新 tag / 新提交（本地克隆 /Users/mac/hive）
+cd /Users/mac/hive &amp;&amp; git fetch --tags origin
+git tag --sort=-v:refname | grep -v -- '-go\.' | head -3      # → v1.0.16
+git log --oneline 6703b434..origin/main                       # → 4 提交，tip 8e66eca03
+git show v1.0.16:docs/releases/v1.0.16.md                     # → 官方说明全文
+
+# go_hive 侧的 6 个缺口是否还在
+cd /Users/mac/workspace/go_hive/go-hive
+grep -n "not supported yet" internal/server/routesskills/routes_skills_upload.go   # → :258
+grep -rn "__MACOSX" --include="*.go" .                                             # → 无命中
+grep -n "Content string" internal/skills/skill_writer.go                            # → :23
+grep -n "binaries" internal/skills/agent_tools.go                                   # → :406,440,449
+grep -n "content" internal/skills/install_requests.go | head -3                     # → 仅 content，无 base64
+ls internal/skills/_preset_skills/x-automation                                       # → 仍存在</pre>
+</section>
+
+<footer>
+  生成于 2026-12-09 · 只调研、未改代码 · 台账 <code>docs/upstream-watch.md</code> · 上游 <code>github.com/aden-hive/hive</code> @ <code>8e66eca03</code>
+</footer>
+</div></body></html>

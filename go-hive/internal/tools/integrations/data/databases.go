@@ -1,6 +1,6 @@
 // Batch 5 lane 2 of the integration port: database modules.
 //
-// Modules and transports (32 actions total):
+// Modules and transports (45 actions total):
 //   - postgres (8 actions, upstream postgres_tool): PostgreSQL v3
 //     frontend/backend protocol implemented directly in pgwire.go.
 //     No driver dependency is introduced.
@@ -11,6 +11,14 @@
 //     protocol, so no driver is needed here either.
 //   - supabase (7 actions, upstream supabase_tool): PostgREST, GoTrue and Edge
 //     Functions over HTTP.
+//   - mysql (8 actions, Go-side addition with no upstream module): read-only
+//     database/sql over github.com/go-sql-driver/mysql. The action surface
+//     mirrors postgres; the transport is a driver because MySQL
+//     authentication is where a hand-written protocol becomes a security bug.
+//   - sqlite (5 actions, Go-side addition with no upstream module): read-only
+//     database/sql over modernc.org/sqlite, which the colony tracker already
+//     links. Opens a FILE with mode=ro plus PRAGMA query_only and never
+//     creates one.
 //
 // Every action keeps the upstream name, parameter names/defaults and response
 // shape. Tool-level failures are returned as {"error": ...} values, matching
@@ -72,6 +80,8 @@ func NewDatabasesRegistry(opts ...Option) *Registry {
 		redisTool,
 		mongoTool,
 		supabaseTool,
+		mysqlTool,
+		sqliteTool,
 	} {
 		registry.AddTool(tool)
 	}
@@ -87,16 +97,24 @@ func NewDatabasesRegistry(opts ...Option) *Registry {
 	for action, impl := range supabaseImpls() {
 		registry.AddImpl("supabase", action, impl)
 	}
+	for action, impl := range mysqlImpls() {
+		registry.AddImpl("mysql", action, impl)
+	}
+	for action, impl := range sqliteImpls() {
+		registry.AddImpl("sqlite", action, impl)
+	}
 	return registry
 }
 
-// databaseModules declares the credential variables for the four modules.
+// databaseModules declares the credential variables for the six modules.
 // BaseURL stays empty for mongodb/supabase because their endpoints come from
 // environment variables (MONGODB_DATA_API_URL / SUPABASE_URL); tests override
 // them with WithBaseURL.
 func databaseModules() map[string]*ModuleConfig {
 	return map[string]*ModuleConfig{
 		"postgres_tool": {ID: "postgres_tool", EnvVars: []string{"DATABASE_URL"}},
+		"mysql_tool":    {ID: "mysql_tool", EnvVars: []string{"MYSQL_DSN"}},
+		"sqlite_tool":   {ID: "sqlite_tool", EnvVars: []string{"SQLITE_DB_PATH"}},
 		"redis_tool":    {ID: "redis_tool", EnvVars: []string{"REDIS_URL"}},
 		"mongodb_tool":  {ID: "mongodb_tool", EnvVars: []string{"MONGODB_DATA_API_URL", "MONGODB_API_KEY"}},
 		"supabase_tool": {ID: "supabase_tool", EnvVars: []string{"SUPABASE_ANON_KEY", "SUPABASE_URL"}},

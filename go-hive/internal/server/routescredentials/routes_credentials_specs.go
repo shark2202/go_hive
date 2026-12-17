@@ -12,7 +12,9 @@ import "github.com/shark2202/go_hive/go-hive/internal/credentials"
 //
 // Unmerged credential modules (x.py) and the model-catalog providers stay out:
 // upstream's route never emits them, and the settings/models pages read their
-// LLM keys from /api/models/overview (the frozen contract has 115 rows here).
+// LLM keys from /api/models/overview (the frozen contract has 115 upstream rows;
+// this route serves 117 because credentials.GoOnlyCredentialSpecs adds the two
+// tools this port ships without an upstream module — mysql and sqlite).
 // They remain in credentials.GeneratedCredentialSpecs for the credential store
 // and CLI lookup paths.
 func CredentialSpecsFromRegistry() []CredentialSpecView {
@@ -26,6 +28,20 @@ func CredentialSpecsFromRegistry() []CredentialSpecView {
 		}
 		if credentials.UnmergedCredentialID(credentialID) {
 			continue
+		}
+		if _, duplicate := seen[credentialID]; duplicate {
+			continue
+		}
+		seen[credentialID] = struct{}{}
+		specs = append(specs, credentialSpecViewFromRegistry(spec))
+	}
+	// Go-only rows last: tools this port added that upstream has no module for.
+	// They append here rather than inside GeneratedCredentialSpecs so the
+	// generated table and its parity counters stay untouched.
+	for _, spec := range credentials.GoOnlyCredentialSpecs {
+		credentialID := spec.CredentialID
+		if credentialID == "" {
+			credentialID = spec.Name
 		}
 		if _, duplicate := seen[credentialID]; duplicate {
 			continue

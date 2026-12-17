@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindsight (hindsightai/hindsight) 深度调研 · 2026-12-08</title>
+<style>
+  :root{--fg:#1a1a1a;--mut:#666;--line:#e2e2e2;--bg:#fff;--accent:#0b6cbf;--warn:#b4530a;--bad:#b3261e;--ok:#1e7a3c;--code:#f5f5f5}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6e6e6;--mut:#9aa0a6;--line:#333;--bg:#141414;--accent:#6cb6ff;--warn:#e0a458;--bad:#f28b82;--ok:#7ee2a8;--code:#1e1e1e}}
+  *{box-sizing:border-box}
+  body{margin:0;padding:2.5rem 1.25rem 6rem;background:var(--bg);color:var(--fg);
+       font:16px/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+  main{max-width:900px;margin:0 auto}
+  h1{font-size:1.7rem;line-height:1.35;margin:0 0 .4rem}
+  h2{font-size:1.22rem;margin:2.4rem 0 .8rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+  h3{font-size:1.02rem;margin:1.6rem 0 .5rem}
+  p,li{margin:.55rem 0}
+  .meta{color:var(--mut);font-size:.86rem;margin:0 0 1.6rem}
+  .lede{border-left:3px solid var(--accent);padding:.7rem 1rem;background:var(--code);border-radius:0 4px 4px 0;margin:1.4rem 0}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.92rem;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left;vertical-align:top}
+  th{background:var(--code);font-weight:600;white-space:nowrap}
+  code{background:var(--code);padding:.1em .35em;border-radius:3px;font-size:.88em;
+       font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  pre{background:var(--code);padding:.9rem 1rem;border-radius:5px;overflow-x:auto;font-size:.85rem;line-height:1.6}
+  pre code{background:none;padding:0}
+  blockquote{margin:1rem 0;padding:.5rem 1rem;border-left:3px solid var(--line);color:var(--mut)}
+  .tag{display:inline-block;font-size:.75rem;padding:.1rem .45rem;border-radius:3px;border:1px solid currentColor;vertical-align:.1em}
+  .t-l1{color:var(--warn)}.t-l2{color:var(--accent)}.t-l3{color:var(--ok)}.t-no{color:var(--bad)}
+  .box{border:1px solid var(--line);border-radius:6px;padding:.9rem 1.1rem;margin:1.2rem 0}
+  .box h3{margin-top:0}
+  footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+  ul,ol{padding-left:1.3rem}
+  .win{color:var(--ok);font-weight:600}
+  .lose{color:var(--bad);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Hindsight（hindsightai/hindsight）深度调研</h1>
+<p class="meta">
+  调研日期 2026-12-08 · 代码基线 <code>main</code>（v1.3.1，2026-12-02）· 论文 arXiv:2512.12818 v1（2025-12-14）<br>
+  来源：仓库 README + <code>hindsight-api-slim</code> 代码树 + benchmarks.hindsight.ai + 论文全文 + 第三方实测与竞品对比
+</p>
+
+<div class="lede">
+  <strong>一句话结论：</strong>这是一个<strong>真有算法、真有学术合作、也真在跑生产</strong>的记忆系统，工程成熟度与生态覆盖在这一品类属第一梯队；
+  但「史上最准的记忆系统」这句的支撑是<strong>它自己跑的榜 + 合作者复现</strong>，不是第三方独立复现 ——
+  而且<strong>在 LoCoMo 上它落后 Zep</strong>。
+</div>
+
+<h2>1. 它是什么（不是 RAG，不是知识图谱）</h2>
+
+<p>Hindsight 曾用名 <strong>Vectorize.io</strong>，2025 年底改名 Hindsight AI；仓库从 <code>vectorize-io/hindsight</code>
+迁到 <code>hindsightai/hindsight</code>。品牌名带 ™，<strong>MIT 许可 + 商业 Cloud</strong>（经典 open-core）。</p>
+
+<p>它的记忆不是「存片段、取 top-k」，而是分四个逻辑层：</p>
+
+<table>
+<tr><th>层</th><th>内容</th><th>例子</th></tr>
+<tr><td><strong>World facts</strong></td><td>世界事实</td><td>「炉子会烫」</td></tr>
+<tr><td><strong>Experiences</strong></td><td>Agent 自己的经历</td><td>「我碰了炉子，很疼」</td></tr>
+<tr><td><strong>Observations</strong></td><td>从大量记忆中<strong>巩固出来的信念</strong>，带证据引用与支持计数，新证据<strong>精修而非覆盖</strong></td><td>「这用户讨厌被问两次同样的问题（3 条证据）」</td></tr>
+<tr><td><strong>Mental models / Pages</strong></td><td>对某问题的<strong>长期答案</strong>，后台持续重写；<strong>读它是一次数据库读，零检索零 LLM</strong></td><td>「这个用户的偏好是什么」</td></tr>
+</table>
+
+<p>三个操作（也是三个 API 名）：</p>
+<ul>
+<li><strong>retain</strong> — 写入；用 LLM 抽事实、时间、实体、关系，归一化成规范实体 / 时间序列 / 索引</li>
+<li><strong>recall</strong> — 读取；<strong>四路并行检索</strong>（语义向量 / BM25 关键词 / 图（实体-时间-因果）/ 时间过滤）
+  → <strong>RRF 融合</strong> → <strong>cross-encoder 重排</strong> → 按 token 预算裁剪</li>
+<li><strong>reflect</strong> — 深度推理，形成新连接，或回答「需要想」而不是「需要查」的问题</li>
+</ul>
+
+<p>配套概念：<strong>bank</strong>（严格隔离的「一个大脑」，可带 disposition 特质如怀疑 / 字面 / 共情）、
+<strong>decision model</strong>（自训小模型接管「这条记忆新不新 / 哪些相关 / 某页要不要改」这类微判断，返回结构化答案，大幅减少调大模型次数）。</p>
+
+<h2>2. 工程实况</h2>
+
+<pre><code>5678 个文件（296 MB 工作树内容）
+hindsight-docs 1518   hindsight-api-slim 1208   hindsight-integrations 1061
+hindsight-clients 684  control-plane 377  skills 171  system-tests 157  system-evals 99
+测试文件 1366 个</code></pre>
+
+<ul>
+<li><strong>发版节奏</strong>：PyPI <code>hindsight-api</code> 累计 86 个版本，<code>0.0.13 → 1.3.1</code>；
+  GitHub Release v1.2.0(11-03) → 1.2.1 → 1.2.2/1.2.3(11-19) → 1.3.0(11-24) → <strong>v1.3.1(12-02)</strong>，
+  约每周一个，release note 正文上万字（不是占位）。</li>
+<li><strong>代码组织</strong>：<code>engine/</code> 189 个文件是核心（retrieval / consolidation / reflect 都在里面），
+  <code>alembic/</code> 131 个迁移文件 —— <strong>schema 演进了 131 次</strong>，这是「真被生产用过」的痕迹，不是 demo。</li>
+<li><strong>工程卫生</strong>：CI 有 test / perf-test / security-scan / windows-smoke / sign-images / release-integration；
+  Helm chart 全套（HPA、PDB、ServiceMonitor、TEI embedding/reranker 部署）；
+  13 套 docker-compose 变体（AlloyDB、CUDA、external-pg、pgroonga、pg_search、tei、nginx、S3…）。</li>
+<li><strong>规模</strong>：65,469 stars / 7,481 forks / 207 open issues / 创建于 2025-10-30（13 个月）。</li>
+<li><strong>一个真实缺点</strong>：仓库 <strong>855 MB</strong>（工作树 296 MB），其中
+  <code>hindsight-clients/go/openapi-generator-cli.jar</code> <strong>28.8 MB</strong> 被提交进 git，
+  另有十几张 <strong>5 MB 级的 guide 截图</strong>。对一个「一个容器跑起来」的服务，克隆成本高得离谱。</li>
+</ul>
+
+<h2>3. 证据等级（本报告最重要部分）</h2>
+
+<h3>3.1 谁在复现</h3>
+
+<p>README 写：「benchmark performance data has been independently reproduced by research collaborators at
+<strong>Virginia Tech Sanghani Center</strong> and <strong>The Washington Post</strong>」。</p>
+
+<p>论文作者表核对结果：</p>
+
+<table>
+<tr><th>作者</th><th>单位</th></tr>
+<tr><td>Nicoló Boschi</td><td>Vectorize.io</td></tr>
+<tr><td>Chris Bartholomew</td><td>Vectorize.io</td></tr>
+<tr><td><strong>Andrew Neeser</strong></td><td><strong>The Washington Post</strong></td></tr>
+<tr><td><strong>Gaurav Srivastava / Xuan Wang / Naren Ramakrishnan</strong></td><td><strong>Virginia Tech</strong></td></tr>
+</table>
+
+<p><strong>「合作者复现」≠「独立第三方复现」。</strong>README 用词是 <code>research collaborators</code>，技术上诚实；
+但那 3 个 VT 作者和 1 个 WaPo 作者<strong>是论文作者之一</strong>，不是外部审计者。读者容易误读为「有独立机构验证过」。</p>
+
+<h3>3.2 论文自陈的短板</h3>
+<ul>
+<li>LoCoMo 的竞品数字（Backboard、Memobase、Zep、Mem0、Mem0-Graph、LangMem、OpenAI）<strong>全部抄自 Backboard 官方榜</strong>，
+  论文原话：「presented here as claimed on the official Backboard LoCoMo benchmark results」
+  「treated as reported reference points rather than our independently reproduced baselines」；</li>
+<li>Backboard 的数字：「could not be independently reproduced」；</li>
+<li>没有 limitations 章节，只有 future work。</li>
+</ul>
+
+<h3>3.3 分数本身（需要交叉看）</h3>
+
+<table>
+<tr><th>数据集</th><th>Hindsight</th><th>最强竞品</th><th>谁跑的</th></tr>
+<tr><td>LongMemEval</td><td class="win">91.4%（论文最强 backbone）/ 站上 94.6%</td><td>Zep 90.2%</td><td>各自自报</td></tr>
+<tr><td>LoCoMo</td><td class="lose">89.61%（论文）/ 站上 92</td><td><strong>Zep 94.7%</strong></td><td>各自自报</td></tr>
+<tr><td>PersonaMem / LifeBench / BEAM / ViDoRe / LegalBench-RAG</td><td class="win">领先</td><td>各家自报</td><td><strong>Hindsight 自己的 AMB 平台重跑</strong></td></tr>
+</table>
+
+<p>三个要点：</p>
+<ol>
+<li><strong>不是全面第一。</strong>LoCoMo 上 Zep 的 94.7% &gt; Hindsight 的 92。
+  Hindsight 的强项在 LongMemEval、PersonaMem、企业文档检索、编码 Agent 记忆。</li>
+<li><strong>它自建了一套基准平台</strong>（Agent Memory Benchmark，<code>agentmemorybenchmark.ai</code>，
+  代码在 <code>hindsightai/agent-memory-benchmark</code>）—— 又是同 org 自营。
+  好处是<strong>它把「自己重跑」和「厂商自报」用条纹行分开标注了</strong>
+  （<code>Hindsight Run on AMB</code> vs <code>Published by the system itself</code>），这个区分做得比绝大多数榜单诚实。</li>
+<li><strong>它公开承认现有基准已经过时</strong>：博客《Agent Memory Benchmark: A Manifesto》指出
+  LongMemEval / LoCoMo 诞生于 32k 上下文时代，「塞得下就不需要记忆系统」这个前提在长上下文模型下已经松动
+  —— 自我拆台式的诚实，加分。</li>
+</ol>
+
+<h3>3.4 独立跑过的人怎么说</h3>
+<ul>
+<li><strong>LoCoMo DEV 六系统对比</strong>（HeurChain，同答案模型同 judge，两轮）：HeurChain 70.6% 领先 Mem0 6.5 题，
+  <strong>排序与厂商榜单明显不同</strong> —— 说明这类分数对 rag / judge 选择极度敏感。</li>
+<li><strong>FAUN.dev 评测 76/100</strong>：最高分项是 hybrid retrieval 与 memory lifecycle，
+  <strong>最低分项是 maturity &amp; stability</strong>。</li>
+<li><strong>Reddit r/hermesagent 实际用户</strong>：「server seems to crash for no reason on occasion」—— 偶发崩溃，功能没问题。</li>
+<li><strong>多位自托管用户</strong>（omarshayk、muench.dev）正面：单容器 + 嵌入式 PG + 多策略检索比纯向量明显好；
+  但都提到<strong>每次 retain / reflect 都烧 token</strong>。</li>
+</ul>
+
+<h2>4. 生态与集成（真正的护城河）</h2>
+
+<ul>
+<li><strong>60+ 集成</strong>，<code>hindsight-integrations/</code> 下 <strong>1061 个文件</strong>，按目录核过：
+  <code>coding-agents 266</code>、<code>openclaw 52</code>、<code>obsidian 45</code>、<code>cursor 32</code>、
+  <code>devin-desktop 28</code>、<code>dify 27</code>、<code>zapier 19</code>、<code>aider 19</code>、
+  <code>langgraph 18</code>、<code>google-adk 18</code>、<code>continue 18</code>、<code>eliza 18</code>、
+  <code>zed 16</code>、<code>roo-code 16</code>、<code>openhands 15</code>、<code>n8n 15</code>、<code>litellm 15</code>……
+  不是 README 上列个名字。</li>
+<li><strong>25+ LLM provider</strong>，包含<strong>用现有订阅免 key</strong> 的路径：<code>openai-codex</code>(ChatGPT Plus/Pro)、
+  <code>claude-code</code>(Claude Pro/Max)、<code>cursor</code>、<code>github-copilot</code>。对个人用户价值很高。</li>
+<li><strong>自研三个小模型</strong>（HuggingFace <code>hindsight-ai</code>）：<code>hs-decide-1-flash</code> 0.8B（决策，Apache 2.0）、
+  <code>hs-rerank-1</code> 114M（MIT）、<code>hs-embed-1</code> 112M（MIT），<strong>都支持 8 种语言</strong>。
+  这是与 Mem0 / Zep 的结构性差异：把「微判断」从大模型手里抢回来，直接降本。</li>
+<li><strong>MCP 端点内建</strong>：<code>http://localhost:8888/mcp/{bank_id}/</code>，每个 bank 一个，默认开启。</li>
+<li><strong>多语言是真的</strong>：输入语种检测并贯穿全程，实体保留原文书写（「张伟」不会变成 "Zhang Wei"）。
+  这一条中文用户必须看，很多记忆系统在这里跪。</li>
+<li><strong>Memory Defense</strong>：可选 per-bank 策略，45 条模式扫 secret / PII，
+  命中则 <code>[REDACTED:github_token]</code> 或整条拒收。</li>
+</ul>
+
+<h2>5. 值得直接偷的设计</h2>
+
+<ol>
+<li><strong>recall = 四路并行 + RRF + cross-encoder</strong>，而不是「向量检索 + 拼字符串」。
+  这是它比纯 RAG 稳定的原因，且成本可控（重排器只有 114M）。</li>
+<li><strong>Observations：证据不覆盖，只精修。</strong>每条信念保留<strong>原始引文 + 支持计数</strong>，
+  新信息让它「增强 / 削弱 / 扩展」，而不是静默改写。→「可解释」在记忆系统里的唯一实现方式，比喊口号有用。</li>
+<li><strong>Mental model = 预计算答案。</strong>把「这个用户偏好什么」这种问题<strong>离线算好存成一条记录</strong>，
+  读它零 LLM 调用。Agent 冷启动直接拿一页既定知识，而不是每轮重新发现。
+  <strong>本报告认为最值得抄的一条</strong>：把 LLM 成本从读路径搬到写路径。</li>
+<li><strong>Decision model（0.8B）替代大模型做微判断</strong>，返回<strong>有类型的答案</strong>而不是待解析的文本。降本 + 稳定。</li>
+<li><strong>榜单上把自己的重跑与厂商自报</strong>用视觉区分开。</li>
+<li><strong>bank = 严格隔离 + disposition 特质</strong>（怀疑 / 字面 / 共情）影响 reflect 的推理风格 ——
+  把「人格」做成一等配置，而不是塞 prompt。</li>
+</ol>
+
+<h2>6. 风险与坑</h2>
+
+<table>
+<tr><th>类别</th><th>具体</th></tr>
+<tr><td><strong>成本</strong></td><td>每次 retain / reflect 都调 LLM。榜单上 per-1k-cases 成本的量级跨 <strong>$10–$500</strong>；
+  SDE-Bench 上是 $0.3–$0.7 / bug。<strong>记忆越多、写得越勤，账单越线性涨</strong>。
+  省钱三件套：关掉不必要的 consolidation、用 decision model、用 mental model 走读路径</td></tr>
+<tr><td><strong>依赖</strong></td><td>需要 PostgreSQL + pgvector（嵌入式 <code>pg0</code> 可省，但生产建议外部 PG）；Oracle 23ai 也支持。
+  13 套 compose 变体说明「你以为的一行启动」在不同环境下有不少分叉</td></tr>
+<tr><td><strong>稳定性</strong></td><td>第三方实测最低分项就是 maturity；Reddit 有偶发崩溃报告；207 个 open issue</td></tr>
+<tr><td><strong>仓库体量</strong></td><td>855 MB 克隆（含 28.8 MB jar 与十几张 5 MB 截图），CI / 镜像构建成本高</td></tr>
+<tr><td><strong>证据</strong></td><td>「最准」= 自跑 AMB + 合作者论文；LoCoMo 落后 Zep；竞品数字多为转抄</td></tr>
+<tr><td><strong>遗忘 / 删除</strong></td><td>论文明确把「受控遗忘、时间感知的信念修正、隐私感知记忆管理」列为 <strong>future work</strong>
+  —— 合规删除、被遗忘权这类需求<strong>目前没有一等内容</strong>，要自己拼</td></tr>
+<tr><td><strong>改名迁移</strong></td><td>包名仍叫 <code>@vectorize-io/hindsight-client</code>、<code>hindsight-api</code>，org 已改 <code>hindsightai</code>。
+  读老教程 / 老 issue 时注意两套命名混用</td></tr>
+<tr><td><strong>open-core 边界</strong></td><td>MIT 核心 + Cloud（99.9% SLA、团队协作、备份）。真需要多租户 / 权限界面时，边界在哪要提前看</td></tr>
+</table>
+
+<h2>7. 谁该用 / 谁别用</h2>
+
+<div class="box">
+<h3>适合</h3>
+<ul>
+<li>已经在跑 Agent（Claude Code / Codex / LangGraph / CrewAI / n8n…），痛点是「每次会话都从零开始」；</li>
+<li>要<strong>可审计的记忆</strong>（证据引用是硬需求：客服、法务、投研）；</li>
+<li>中文 / 多语场景（这一条筛掉不少竞品）；</li>
+<li>愿意为「跨会话变聪明」付 token 钱，且能自托管 PG。</li>
+</ul>
+</div>
+
+<div class="box">
+<h3>不适合</h3>
+<ul>
+<li>只是要「把文档塞进上下文」—— 那就是 RAG，Hindsight 对你过重（README 自己也这么说）；</li>
+<li>硬性要求数据驻留、可被遗忘、审计合规，且不接受 future work 的；</li>
+<li>预算极紧的 demo；</li>
+<li>期望「装上就自己变聪明」—— <strong>它提供的是记忆基础设施，不是决策质量</strong>。
+  有独立实测（dev.to 那篇）结论就是：记忆存在 ≠ 行为改变。</li>
+</ul>
+</div>
+
+<h3>最小验证路径（半天）</h3>
+
+<pre><code># 单容器 + 嵌入式 PG，不动宿主机
+docker run -it --pull always -p 8888:8888 -p 9999:9999 \
+  -e HINDSIGHT_API_LLM_API_KEY=$OPENAI_API_KEY images.hindsight.ai/hindsight:latest
+# API: http://localhost:8888   UI: http://localhost:9999</code></pre>
+
+<p>只验四件事，别跑榜单：</p>
+<ol>
+<li><strong>retain 一条含时间与实体的中文事实</strong> → 查库，看实体是否保留原文「张伟」、时间是否被抽成序列；</li>
+<li><strong>recall 一个需要跨时间推理的问题</strong>（「上个月我改过什么偏好？」）→ 看是否走上时间路，还是只回向量近邻；</li>
+<li><strong>同一条事实再说两遍</strong> → 看 Observations 是否<strong>变成 1 条带 3 条证据</strong>，而不是 3 条重复；</li>
+<li><strong>建一个 mental model</strong>（问句固定）→ 等后台写完再读 → <strong>看读它是否真的零 LLM 调用</strong>
+  （查 Prometheus 指标里的 token 计数）。</li>
+</ol>
+
+<p>四件事都过，它的核心卖点在你机器上就成立了。<strong>不要</strong>用「跑一遍 LongMemEval」当验证手段 —— 那是重资产，且 judge 选择会让结论漂移。</p>
+
+<footer>
+<p><strong>跳过 / 未核</strong>：未安装运行（只读代码树、文档、论文、榜单与第三方实测，无端到端实测）；
+91.4% / 94.6% / 89.61% 等分数按「厂商或论文自报」处理，未复现；AMB 上的跨系统对比未逐条核对原始 run；
+855 MB 仓库未做全量克隆（用 blobless clone 取树）。</p>
+<p><strong>风险提醒</strong>：数据截至 2026-12-08 与 v1.3.1；该项目周更、改名为期不远，包名 / 组织名双轨并存，
+结论保鲜期约 1–2 个月。最关键的一条：<strong>「最准」这句要打折，LoCoMo 上它确实输给 Zep</strong>。</p>
+</footer>
+
+</main>
+</body>
+</html>

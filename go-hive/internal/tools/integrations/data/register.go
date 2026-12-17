@@ -42,6 +42,8 @@ func Register(reg *Registry) *Registry {
 		azureSQLTool,
 		powerBITool,
 		sapTool,
+		mysqlTool,
+		sqliteTool,
 	} {
 		reg.AddTool(tool)
 	}
@@ -60,6 +62,8 @@ func Register(reg *Registry) *Registry {
 		{"azure_sql", azureSQLImpls()},
 		{"powerbi", powerBIToolImpls()},
 		{"sap", sapImpls()},
+		{"mysql", mysqlImpls()},
+		{"sqlite", sqliteImpls()},
 	}
 	for _, entry := range impls {
 		for action, impl := range entry.funcs {

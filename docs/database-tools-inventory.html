@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>go_hive 数据库操作工具台账 · 本地 SQLite / 远程 12 个 / 逃逸口</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121923; --panel2:#0f1620; --line:#233041;
+    --text:#e6edf3; --muted:#8b9bb0; --accent:#f0b429; --accent2:#58a6ff;
+    --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#0a0e13;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);
+       font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       overflow-wrap:anywhere}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:48px 28px 80px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:36px;line-height:1.2;margin:10px 0 12px;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .lede{color:var(--muted);max-width:880px;font-size:15.5px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:12.5px}
+  .meta b{color:var(--text);font-weight:600}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+  nav a{font-size:12.5px;border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:999px;color:var(--muted)}
+  nav a:hover{color:var(--text);border-color:#3a4b61;text-decoration:none}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:23px;margin:0 0 8px;letter-spacing:-.01em}
+  h2 .num{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:8px;font-size:15px}
+  h3{font-size:16px;margin:26px 0 8px;color:#cfdae6}
+  p{color:#c6d2df;margin:8px 0}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:-2px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}.wrap{padding:32px 18px 60px}h1{font-size:28px}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+  .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .card .v{font-size:21px;font-weight:700;margin-top:6px;letter-spacing:-.01em}
+  .card .d{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .card.hot{border-color:#4a3a12;background:linear-gradient(180deg,#1a160c,#121923)}
+  .card.hot .v{color:var(--accent)}
+  .card.info{border-color:#17324d;background:linear-gradient(180deg,#0d1826,#121923)}
+  .card.info .v{color:var(--accent2)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:14px 0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word}
+  th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;background:var(--panel2)}
+  tr:hover td{background:#121a25}
+  code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  code{background:var(--code);border:1px solid #1e2937;border-radius:6px;padding:1px 5px;color:#d7e3f0;overflow-wrap:anywhere}
+  pre{background:var(--code);border:1px solid #1e2937;border-radius:12px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.6;max-width:100%}
+  pre code{background:none;border:0;padding:0}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13}
+  .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a}
+  .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f}
+  .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+  .callout{border-left:3px solid var(--accent);background:#161207;padding:12px 15px;border-radius:0 10px 10px 0;margin:16px 0;color:#e8d9b4}
+  .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7}
+  .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+  .callout.ok{border-color:var(--ok);background:#0f1a13;color:#c9e9d1}
+  ul,ol{margin:8px 0 8px 20px;padding:0} li{margin:5px 0;color:#c6d2df}
+  .small{font-size:12px;color:var(--muted)}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}
+  figure.diagram{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:16px 0}
+  figure.diagram figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+  @media(max-width:560px){table{font-size:12.5px}th,td{padding:8px 7px}}
+  @media(max-width:560px){nav a{padding:8px 12px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}}
+  @media(max-width:820px){.tablewrap table{min-width:760px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Hive · Tooling · Reference</div>
+  <h1>go_hive 数据库操作<span>工具台账</span></h1>
+  <p class="lede">
+    这个仓库里"能碰数据库"的 agent 工具到底有哪些、分别有什么门禁、谁只能读谁可以写。
+    分三层：<b>本地 SQLite（tracker 四件套）</b>、<b>远程数据库 / 数据平台（12 个集成）</b>、
+    <b>通用逃逸口（terminal_exec）</b>。全部结论附 <code>文件:行</code> 证据与现场读数。
+  </p>
+  <div class="meta">
+    <span>依据：<b>internal/tracker · internal/tools/integrations/data · internal/cli</b></span>
+    <span>仓库：<b>go_hive</b> @ <b>0441f044</b></span>
+    <span>撰写：<b>2026-12-11</b></span>
+    <span>性质：<b>只读盘点（未改代码、未写库）</b></span>
+  </div>
+  <nav>
+    <a href="#summary">00 速览</a>
+    <a href="#tracker">01 本地 SQLite</a>
+    <a href="#guard">02 SQL 门禁</a>
+    <a href="#registry">03 注册 / 触发器</a>
+    <a href="#binding">04 绑定与路径</a>
+    <a href="#remote">05 远程 12 个</a>
+    <a href="#escape">06 逃逸口</a>
+    <a href="#gaps">07 缺口</a>
+    <a href="#cli">08 CLI 面</a>
+    <a href="#live">09 现场读数</a>
+    <a href="#builtin">10 内置 vs 通用</a>
+    <a href="#evidence">11 证据索引</a>
+  </nav>
+</header>
+
+<!-- ============================================================ -->
+<section id="summary">
+  <h2><span class="num">00</span>速览</h2>
+  <div class="grid g4">
+    <div class="card hot">
+      <div class="k">本地 SQLite</div>
+      <div class="v">5 个</div>
+      <div class="d"><code>tracker_sql</code> / <code>tracker_register_writable</code> / <code>tracker_upsert</code> / <code>tracker_query</code>，全部指向 colony 的 <code>tracker/tracker.db</code>。外加 <code>sqlite</code>：任意 SQLite 文件只读查询。</div>
+    </div>
+    <div class="card info">
+      <div class="k">远程数据库</div>
+      <div class="v">12 个</div>
+      <div class="d">postgres · redis · mongodb · supabase · snowflake · bigquery · databricks · redshift · azure_sql · powerbi · sap · mysql。全部已实装；<code>sqlite</code> 是本地文件版，见 §5.2。</div>
+    </div>
+    <div class="card">
+      <div class="k">通用逃逸口</div>
+      <div class="v">1 个</div>
+      <div class="d"><code>terminal_exec</code> —— 无守卫无白名单，<code>sqlite3</code>/<code>psql</code>/<code>mysql</code>/<code>redis-cli</code> 全通。</div>
+    </div>
+    <div class="card">
+      <div class="k">目录里有名字但不可执行</div>
+      <div class="v">2 个</div>
+      <div class="d"><code>csv_sql</code> / <code>excel_sql</code>：DuckDB 未移植，catalog-only。</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>一句话：</b>本地只有一个库（colony 的 tracker）配了 4 个有 SQL 语义的工具，
+    且其中能写 DDL 的只有 <code>tracker_sql</code> 一个、且它 <b>QueenOnly</b>；
+    远程 12 个是"每个目标一个工具 + 若干 action"，读写权限写在 action 表里而不是统一门禁。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="tracker">
+  <h2><span class="num">01</span>本地 SQLite：tracker 四件套</h2>
+  <p class="sub">唯一带 SQL 语义的本地工具族。数据落在 <code>&lt;colony&gt;/tracker/tracker.db</code>。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th style="width:19%">工具</th><th style="width:9%">谁能调</th><th style="width:9%">并发安全</th><th style="width:31%">能力</th><th style="width:32%">关键约束</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><code>tracker_sql</code></td>
+          <td><span class="pill bad">QueenOnly</span></td>
+          <td><span class="pill warn">false</span></td>
+          <td>任意 DDL / DML / SELECT；<b>多语句脚本</b>（<code>;</code> 分隔）；允许 CTE、事务、视图</td>
+          <td>禁 <code>ATTACH</code> <code>DETACH</code> <code>PRAGMA</code> <code>VACUUM</code> <code>REINDEX</code> <code>load_extension()</code>；<code>_*</code> 框架表可 SELECT 不可写；<b>单次上限 20 条语句</b>；<code>row_cap</code> 默认 1000、上限 10000</td>
+        </tr>
+        <tr>
+          <td><code>tracker_register_writable</code></td>
+          <td><span class="pill bad">QueenOnly</span></td>
+          <td><span class="pill warn">false</span></td>
+          <td>声明某表 worker 可写哪些列 + 唯一键；重注册即替换旧规格</td>
+          <td>表必须已存在；<code>key_columns</code> <b>必填</b>且必须被 UNIQUE 索引 / PK 覆盖；<b>副作用：给该表装 2 个触发器</b>（见 §03）</td>
+        </tr>
+        <tr>
+          <td><code>tracker_upsert</code></td>
+          <td><span class="pill ok">worker 可调</span></td>
+          <td><span class="pill warn">false</span></td>
+          <td><code>INSERT … ON CONFLICT(key) DO UPDATE</code>，同 key 重复调用是更新而非插重</td>
+          <td>表未注册直接拒；写入列不在 <code>write_columns ∪ key_columns</code> 拒；<code>_*</code> 拒；值里的 list/object 会被 JSON 编码后写入</td>
+        </tr>
+        <tr>
+          <td><code>tracker_query</code></td>
+          <td><span class="pill ok">worker 可调</span></td>
+          <td><span class="pill ok">true</span></td>
+          <td>单条 <code>SELECT</code> / <code>WITH … SELECT</code> / <code>EXPLAIN</code>；可查 <code>sqlite_master</code> 做自省</td>
+          <td>单语句（脚本拒）；一切写与 DDL 拒；<code>row_cap</code> 同 <code>tracker_sql</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>返回形状</h3>
+  <pre><code>SELECT           → {kind:"rows",   columns:[...], rows:[[...]], rowcount, truncated}
+DDL / DML        → {kind:"exec",   rowcount, last_insert_rowid}
+多条语句脚本     → {kind:"script", results:[ &lt;per-stmt result&gt;, ... ]}
+
+// truncated=true 表示被 row_cap 截断；分页用 LIMIT/OFFSET</code></pre>
+
+  <h3>库级 PRAGMA（每次开库都设）</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:34%">PRAGMA</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>journal_mode = WAL</code></td><td>读写不互斥；但意味着外部工具要看 <code>-wal</code>/<code>-shm</code></td></tr>
+        <tr><td><code>synchronous = NORMAL</code></td><td>WAL 下推荐的折中，掉电可能丢最后几个事务</td></tr>
+        <tr><td><code>foreign_keys = ON</code></td><td>外键真的生效（SQLite 默认是关的）</td></tr>
+        <tr><td><code>busy_timeout = 5000</code></td><td>锁等待 5s 后报 <code>SQLITE_BUSY</code>，而非立即失败</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Schema 版本：<code>SCHEMA_VERSION = 3</code>，写在 <code>PRAGMA user_version</code>。框架表三张：<code>_tracker_registry</code> / <code>_tracker_changes</code> / <code>_tracker_meta</code>。</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="guard">
+  <h2><span class="num">02</span>SQL 门禁：它是护栏，不是沙箱</h2>
+  <p class="sub">实现：<code>internal/tracker/tracker.go:67</code> <code>ValidateSQL</code>（词法级，先剥字符串与注释再匹配）。</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="k">硬拒（deniedLeadingKeywords）</div>
+      <div class="v" style="font-size:14px;line-height:1.9"><code>ATTACH</code> <code>DETACH</code> <code>PRAGMA</code> <code>VACUUM</code> <code>REINDEX</code></div>
+      <div class="d">外加 <code>load_extension(</code> 函数调用。目的：不让你挂第二个库、不改连接参数、不加载外部代码。</div>
+    </div>
+    <div class="card">
+      <div class="k">框架表保护</div>
+      <div class="v" style="font-size:14px;line-height:1.9"><code>_</code> 前缀</div>
+      <div class="d">对 <code>_*</code> 表的 <code>CREATE/ALTER/DROP/INSERT/UPDATE/DELETE</code> 一律拒；<b>SELECT 放行</b>（可以自省）。</div>
+    </div>
+  </div>
+
+  <div class="callout bad">
+    <b>它不是沙箱。</b>denylist 是词法匹配，遇到"合法 SQL 但危险语义"就管不住了 ——
+    比如一条写了很久的 <code>DELETE FROM</code> 宽条件、或者把整表读出来塞进上下文。
+    真正的隔离只有三层：<b>QueenOnly 的角色门禁</b>、<b>写列白名单</b>、<b>row_cap 截断</b>。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="registry">
+  <h2><span class="num">03</span>注册 → 触发器 → 变更日志</h2>
+  <p class="sub">这条链是理解"为什么有的库有变更日志、有的没有"的关键。</p>
+
+  <figure class="diagram">
+<pre><code>queen: tracker_sql("CREATE TABLE prov_verify(...)")        ← 自由 SQL，无触发器、无日志
+                │
+                ▼
+queen: tracker_register_writable(table=prov_verify, ...)    ← 这一步才装触发器
+                │
+                ├── INSERT INTO _tracker_registry (write_columns, key_columns, mode)
+                └── CREATE TRIGGER _tracker_chg__prov_verify__ins  AFTER INSERT ...
+                    CREATE TRIGGER _tracker_chg__prov_verify__upd  AFTER UPDATE ...
+                        │
+worker: tracker_upsert → INSERT ON CONFLICT DO UPDATE ──► _tracker_changes 自动 +1 行</code></pre>
+    <figcaption>触发器是 <code>AFTER INSERT</code> / <code>AFTER UPDATE</code> 两个，<b>没有 DELETE 触发器</b>——所以删除行为不留痕。</figcaption>
+  </figure>
+
+  <div class="callout info">
+    <b>更正一处此前说错的话。</b>先前口头结论是"<code>_tracker_changes</code> 由 Go 层手写 INSERT，不是 SQLite 触发器"——<b>错的</b>。
+    <code>internal/tracker/tracker.go:164</code> 那行 <code>INSERT INTO _tracker_changes</code> 是拼在
+    <code>CREATE TRIGGER … BEGIN … END</code> 里的 <b>触发器体字符串</b>，由 <code>RegisterWritable</code>
+    （<code>internal/tracker/tools.go:281</code>）在注册时安装，另有一次 <code>backfillChangeTriggers</code> 在迁移补装。
+  </div>
+
+  <h3>由此推出的两条实践结论</h3>
+  <ul>
+    <li>对<b>已注册</b>的表，用 <code>sqlite3</code> 直连写 <b>照样进变更日志</b>（触发器在库里）；被绕过的只有"写列白名单"这一层，而它在工具层。</li>
+    <li>对<b>未注册</b>的表（queen 用自由 SQL 建的那些），确实什么都不记——连触发器都没有。</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="binding">
+  <h2><span class="num">04</span>绑定与路径：工具绑的是哪个库</h2>
+
+  <div class="callout ok">
+    <b>路径的唯一真源：</b><code>EnsureTrackerDB(colonyDir)</code> →
+    <code>colonyDir/tracker/tracker.db</code>（<code>internal/tracker/tracker.go:240</code>）。
+    全仓<b>没有任何代码路径</b>会写 colony 层的 <code>&lt;colony&gt;/tracker.db</code>。
+  </div>
+
+  <h3>binding 是怎么到达工具的</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:22%">角色</th><th style="width:40%">binding 从哪来</th><th>解析时机</th></tr></thead>
+      <tbody>
+        <tr><td>Queen</td><td><code>colony.TrackerBindingFromContext(ctx)</code> ← 运行时 <code>spawner.TrackerBinding()</code></td><td>每次调用现解析（catalogue 在 colony 挂载前就建好了）</td></tr>
+        <tr><td>Worker</td><td><code>input_data.binding.tracker_db</code></td><td>fork / spawn 时写进 worker.json</td></tr>
+        <tr><td>无 binding</td><td><code>ErrNoBinding</code>，<b>不会</b>从 session id 合成路径</td><td>——</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout bad">
+    <b>踩坑记录：一个 0 字节文件会伪装成"工具绑错库"。</b>
+    <code>sqlite3 &lt;不存在的路径&gt;</code> 会<b>静默创建一个 0 字节文件</b>。于是
+    "读到零张表 + 写入报 <code>no such table</code>"完全可由<b>路径少写一段</b>解释，与工具无关。
+    判别方法：<code>stat</code> 看 <code>birth == mtime && size == 0</code> 且没有任何触发器/表 —— 就是一个空壳。
+  </div>
+
+  <h3><code>scope</code>：四个工具都带这个开关</h3>
+  <p><code>scope</code> 默认 <code>colony</code>。<code>scope='global'</code> 切走后<b>不是本地库</b>，而是走
+     <code>HIVE_CLOUD_BASE</code> / <code>HIVE_CLOUD_JWT</code> 的 HTTP 云库
+     （<code>internal/tracker/global.go</code>，读走 <code>/query</code>、写走 <code>/sql</code>）。
+     未登录返回 <code>NotSignedInError</code>，<b>绝不静默落到本地库</b>。worker 用 global 会被
+     <code>workerGlobalScopeError</code> 拒掉。</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="remote">
+  <h2><span class="num">05</span>远程数据库 / 数据平台：12 个，全部已实装</h2>
+  <p class="sub">
+    源码 <code>internal/tools/integrations/data/</code>，装载点 <code>internal/cli/session_tools.go:363/369</code>，
+    <b>无条件安装</b>，缺凭据时在调用期失败。
+    值得注意：<code>go.mod</code> 里<b>一个数据库驱动都没有</b>——Postgres 是手写 pgwire，Redis 是手写 RESP2，Mongo/Supabase 走 HTTP。
+  </p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th style="width:12%">工具</th><th style="width:6%">动作</th><th style="width:22%">动作清单</th><th style="width:11%">读写</th><th style="width:26%">传输 / 守护</th><th style="width:23%">凭据</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><code>postgres</code></td><td>8</td>
+          <td><code>pg_query</code> <code>pg_list_schemas</code> <code>pg_list_tables</code> <code>pg_describe_table</code> <code>pg_explain</code> <code>pg_get_table_stats</code> <code>pg_list_indexes</code> <code>pg_get_foreign_keys</code></td>
+          <td><span class="pill ok">只读</span></td>
+          <td>手写 pgwire；<b>双层只读</b>（SQL 守卫 + <code>SET default_transaction_read_only=on</code>）；无连接池；语句超时 3s；支持 trust/cleartext/MD5/SCRAM-SHA-256</td>
+          <td><code>DATABASE_URL</code></td>
+        </tr>
+        <tr>
+          <td><code>redis</code></td><td>11</td>
+          <td><code>redis_get</code> <code>redis_set</code> <code>redis_delete</code> <code>redis_keys</code> <code>redis_hset</code> <code>redis_hgetall</code> <code>redis_lpush</code> <code>redis_lrange</code> <code>redis_publish</code> <code>redis_info</code> <code>redis_ttl</code></td>
+          <td><span class="pill bad">读写</span></td>
+          <td>手写 RESP2 over TCP/TLS；无池；<b>只能 publish，不能 subscribe</b>；<code>rediss://</code> 校验证书</td>
+          <td><code>REDIS_URL</code></td>
+        </tr>
+        <tr>
+          <td><code>mongodb</code></td><td>6</td>
+          <td><code>mongodb_find</code> <code>mongodb_find_one</code> <code>mongodb_insert_one</code> <code>mongodb_update_one</code> <code>mongodb_delete_one</code> <code>mongodb_aggregate</code></td>
+          <td><span class="pill bad">读写</span></td>
+          <td><b>Atlas Data API over HTTP</b>，不是 Mongo wire protocol；需要兼容端点</td>
+          <td><code>MONGODB_DATA_API_URL</code> + <code>MONGODB_API_KEY</code></td>
+        </tr>
+        <tr>
+          <td><code>supabase</code></td><td>7</td>
+          <td><code>supabase_select</code> <code>supabase_insert</code> <code>supabase_update</code> <code>supabase_delete</code> <code>supabase_auth_signup</code> <code>supabase_auth_signin</code> <code>supabase_edge_invoke</code></td>
+          <td><span class="pill bad">读写</span></td>
+          <td>PostgREST + GoTrue + Edge Functions；<b>只有 anon key</b>，不能切 service-role</td>
+          <td><code>SUPABASE_URL</code> + <code>SUPABASE_ANON_KEY</code></td>
+        </tr>
+        <tr>
+          <td><code>snowflake</code></td><td>3</td>
+          <td><code>snowflake_execute_sql</code> <code>snowflake_get_statement_status</code> <code>snowflake_cancel_statement</code></td>
+          <td><span class="pill bad">读写 SQL</span></td>
+          <td>SQL REST API；返回行数上限 100；<b>无 SQL 守卫</b>，能跑什么全看角色授权</td>
+          <td>凭据 provider</td>
+        </tr>
+        <tr>
+          <td><code>redshift</code></td><td>5</td>
+          <td><code>redshift_execute_sql</code> <code>redshift_describe_statement</code> <code>redshift_get_results</code> <code>redshift_list_databases</code> <code>redshift_list_tables</code></td>
+          <td><span class="pill bad">读写 SQL</span></td>
+          <td>Data API，<b>异步三段式</b>：execute → describe → get_results</td>
+          <td>凭据 provider / secret ARN</td>
+        </tr>
+        <tr>
+          <td><code>databricks</code></td><td>8</td>
+          <td><code>databricks_sql_query</code> <code>databricks_list_jobs</code> <code>databricks_run_job</code> <code>databricks_get_run</code> <code>databricks_list_clusters</code> <code>databricks_start_cluster</code> <code>databricks_terminate_cluster</code> <code>databricks_list_workspace</code></td>
+          <td><span class="pill bad">读写</span></td>
+          <td>SQL Warehouse API；<b>还能起停集群、触发作业</b>——不只是数据库</td>
+          <td>凭据 provider</td>
+        </tr>
+        <tr>
+          <td><code>bigquery</code></td><td>2</td>
+          <td><code>run_bigquery_query</code> <code>describe_dataset</code></td>
+          <td><span class="pill ok">只读</span></td>
+          <td>REST；<code>_is_read_only_query</code> 守卫（<code>bigquery.go:81</code>）</td>
+          <td>凭据 provider</td>
+        </tr>
+        <tr>
+          <td><code>azure_sql</code></td><td>5</td>
+          <td><code>azure_sql_list_servers</code> <code>azure_sql_get_server</code> <code>azure_sql_list_databases</code> <code>azure_sql_get_database</code> <code>azure_sql_list_firewall_rules</code></td>
+          <td><span class="pill ok">只读元数据</span></td>
+          <td>ARM management API；<b>没有执行 SQL 的动作</b></td>
+          <td>凭据 provider</td>
+        </tr>
+        <tr>
+          <td><code>powerbi</code></td><td>5</td>
+          <td><code>powerbi_list_workspaces</code> <code>powerbi_list_datasets</code> <code>powerbi_list_reports</code> <code>powerbi_refresh_dataset</code> <code>powerbi_get_refresh_history</code></td>
+          <td><span class="pill warn">只读 + 刷新</span></td>
+          <td>REST；<code>refresh_dataset</code> 是会改变远端数据的写动作</td>
+          <td>凭据 provider</td>
+        </tr>
+        <tr>
+          <td><code>sap</code></td><td>5</td>
+          <td><code>sap_list_purchase_orders</code> <code>sap_get_purchase_order</code> <code>sap_list_business_partners</code> <code>sap_list_products</code> <code>sap_list_sales_orders</code></td>
+          <td><span class="pill ok">只读</span></td>
+          <td>OData</td>
+          <td>凭据 provider</td>
+        </tr>
+        <tr>
+          <td><code>mysql</code></td><td>8</td>
+          <td><code>mysql_query</code> <code>mysql_list_schemas</code> <code>mysql_list_tables</code> <code>mysql_describe_table</code> <code>mysql_explain</code> <code>mysql_get_table_stats</code> <code>mysql_list_indexes</code> <code>mysql_get_foreign_keys</code></td>
+          <td><span class="pill ok">只读</span></td>
+          <td><b>driver-backed</b>（<code>database/sql</code> + <code>go-sql-driver/mysql</code>）；双层只读（SQL 守卫 + <code>SET SESSION TRANSACTION READ ONLY</code>）；DSN 里出现 <code>multiStatements</code> / <code>allowAllFiles</code> / <code>localInfile</code> 直接拒</td>
+          <td><code>MYSQL_DSN</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout bad">
+    <b>风险面：</b><code>snowflake</code> / <code>redshift</code> / <code>databricks</code> / <code>redis</code> 的写动作
+    <b>没有任何本地门禁</b>——没有白名单、没有二次确认、没有 dry-run。agent 一句 SQL 就能改远端生产库，
+    拦不拦得住完全取决于那本凭据被授权到什么程度。
+  </div>
+
+  <h3>5.2 本次新增：<code>mysql</code> 与 <code>sqlite</code></h3>
+  <p class="sub">
+    两者都是 Go 侧新增，上游 Python 树里<b>没有</b>对应模块；动作面刻意照抄 postgres，
+    让模型换引擎不用重学工具名和返回形状。
+  </p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th style="width:14%"></th><th style="width:43%"><code>mysql</code></th><th style="width:43%"><code>sqlite</code></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><b>目标</b></td>
+          <td>一个 MySQL 服务器 / 库</td>
+          <td>一个本地 <code>.db</code> 文件</td>
+        </tr>
+        <tr>
+          <td><b>动作</b></td>
+          <td>8 个：query / list_schemas / list_tables / describe_table / explain / get_table_stats / list_indexes / get_foreign_keys</td>
+          <td>5 个：query / list_tables / describe_table / list_indexes / explain</td>
+        </tr>
+        <tr>
+          <td><b>传输</b></td>
+          <td><code>database/sql</code> + <code>go-sql-driver/mysql</code>（<b>本族唯一新增依赖</b>）</td>
+          <td><code>database/sql</code> + <code>modernc.org/sqlite</code>（tracker 已在用，<b>零新增依赖</b>）</td>
+        </tr>
+        <tr>
+          <td><b>只读怎么保证</b></td>
+          <td>两层：SQL 守卫 + <code>SET SESSION TRANSACTION READ ONLY</code>（best effort，部分托管代理会拒）</td>
+          <td>构造性两层：URI <code>mode=ro</code> + <code>PRAGMA query_only = ON</code>，<b>在引擎层失败</b>而不是在词法层</td>
+        </tr>
+        <tr>
+          <td><b>凭据</b></td>
+          <td><code>MYSQL_DSN</code>（go-sql-driver 形式：<code>user:pw@tcp(host:3306)/db</code>）</td>
+          <td><code>SQLITE_DB_PATH</code>，可用调用参数 <code>path</code> 覆盖（一次会话查多个文件）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="k">为什么 MySQL 用 driver 而 postgres 手写协议</div>
+      <div class="d">
+        postgres 的认证只有 trust/cleartext/MD5/SCRAM-SHA-256，几百行能写对。
+        MySQL 要 <code>mysql_native_password</code> + <code>caching_sha2_password</code>（明文 socket 上的 RSA 密钥交换、TLS 升级）
+        + 握手中途 auth-switch。写错不是"答案不对"，是<b>认证绕过</b>，所以这里换成一个成熟驱动。
+      </div>
+    </div>
+    <div class="card">
+      <div class="k">为什么 sqlite 不复用 tracker 工具</div>
+      <div class="d">
+        tracker 四件套是<b>绑定 colony</b> 的：schema 里没有路径参数，只认运行时 binding。
+        要查任意一个 <code>.db</code>（比如三个 colony 的 tracker）就必须有一个能指定文件、
+        且<b>只读</b>的通用入口，否则只能退回 <code>terminal_exec</code>。
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>补上了守卫的一个洞。</b>postgres 的 SQL 守卫只拦"变更动词"，但一条 <code>SELECT</code> 也能碰文件：
+    <code>SELECT … INTO OUTFILE '/tmp/x'</code> 会在<b>服务器上写文件</b>，<code>SELECT LOAD_FILE('/etc/passwd')</code> 会<b>读服务器上的文件</b>。
+    两条都以 SELECT 开头、不含任何变更动词。
+    <code>sqlite</code> / <code>mysql</code> 共用的守卫加了 <code>into out/dumpfile</code>、<code>load_file</code>、<code>load_extension</code> 三个形态（<code>sqlcommon.go</code>）。
+    <b>postgres 本体未改</b>——它仍暴露这两个形态，见 §11「未验证」。
+  </div>
+
+  <div class="callout ok">
+    <b>sqlite 不会帮你建库。</b>打开前先 <code>os.Stat</code>，文件不存在就报
+    <code>SQLite database not found: … (no file was created — check the path)</code>。
+    这条是专门为 §04 那个"0 字节空壳伪装成空库"的坑加的：查错路径得到的必须是"路径错"，不是"0 行"。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="escape">
+  <h2><span class="num">06</span>通用逃逸口</h2>
+  <div class="grid g2">
+    <div class="card hot">
+      <div class="k">能碰任何数据库的那个工具</div>
+      <div class="v"><code>terminal_exec</code></div>
+      <div class="d">
+        无守卫、无白名单、无凭据抽象，直接跑 <code>sqlite3</code> / <code>psql</code> / <code>mysql</code> /
+        <code>redis-cli</code> / <code>mongosh</code>。也是<b>唯一</b>能读写
+        <code>colony.db</code>（<code>playbook_runs</code>）和任意本地 SQLite 的通道。
+      </div>
+    </div>
+    <div class="card">
+      <div class="k">直连 vs 走工具，该选哪个</div>
+      <div class="v" style="font-size:15px;line-height:1.9">读：直连<br>写：走工具</div>
+      <div class="d">
+        读直连最便宜，而且它是"工具说写成功了"之外的第二只眼睛。
+        写走工具才能吃到写列白名单与统一返回形状；已注册表的变更日志两边都有。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="gaps">
+  <h2><span class="num">07</span>明确的缺口</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:26%">不存在</th><th>原因 / 现状</th></tr></thead>
+      <tbody>
+        <tr><td><code>colony.db</code> 的裸 SQL 工具</td><td>只有 <code>run_playbook</code> / <code>get_playbook_status</code> / <code>list_playbook_runs</code> / <code>stop_playbook</code> 四个结构化动作，没有 SQL 入口</td></tr>
+        <tr><td><code>csv_sql</code> / <code>excel_sql</code></td><td>目录里有名字，<b>本构建不可执行</b>：DuckDB 未移植（<code>internal/cli/session_tools_queen_runtime.go:58</code> 明确标注 catalog-only）</td></tr>
+        <tr><td><code>python</code> 工具</td><td>契约 <code>contracts/tool-definitions.json</code> 里有名，Go 侧无实现</td></tr>
+        <tr><td><code>task_*</code> 不是数据库</td><td>存在 <code>tasks.json</code>（<code>internal/tasks/store.go:21</code>），JSON 文件 + 校验，不是 SQLite</td></tr>
+        <tr><td>memory / search 不是数据库</td><td>纯文件 + 索引，无 sqlite</td></tr>
+        <tr><td>本地 tracker 的 CLI 子命令</td><td>Go 侧没有 <code>hive tracker</code>；<code>errors.go</code> 里的退出码常量只是与 Python <code>trackerdb</code> CLI 对位</td></tr>
+        <tr><td>DuckDB / ClickHouse</td><td>13 个数据库工具的可执行集合里都没有（MySQL 与 SQLite 已补齐）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="small">
+    补充约束：整个 agent 面能触达的本地持久化只有三个真库 ——
+    <code>tracker/tracker.db</code>（业务行）、<code>colony.db</code>（playbook 运行日志）、
+    以及内部用的限流库（未暴露成工具）。其余都是 JSON / 文件。
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<section id="cli">
+  <h2><span class="num">08</span>CLI 面：<code>hive global-db</code></h2>
+  <p><code>internal/cli/globaldb.go</code> 把上游独立的 <code>hive-global-db</code> 程序挂到
+     <code>hive global-db</code> 下，<b>Hidden</b>（不破坏冻结的 CLI 表面契约）。6 个动词，只打云库：</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:16%">动词</th><th style="width:26%">作用</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td><code>tables</code></td><td>列表 + 行数</td><td>只读</td></tr>
+        <tr><td><code>query</code></td><td>只读 SQL</td><td>带 <code>--row-cap</code></td></tr>
+        <tr><td><code>sql</code></td><td>完整 SQL（DDL / DML / SELECT）</td><td>带 <code>--row-cap</code>；<b>这是 CLI 侧唯一能建表的入口</b></td></tr>
+        <tr><td><code>upsert</code></td><td>单行 upsert</td><td><code>--table --row --source-colony</code></td></tr>
+        <tr><td><code>import</code></td><td>CSV / JSON 批量 upsert</td><td>按 1000 一批</td></tr>
+        <tr><td><code>export</code></td><td>整表导出</td><td>csv / json，按 500 一页</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">所以本地库的读写只有三条路：tracker 工具、<code>terminal_exec</code> 里的 <code>sqlite3</code>、自己写 Go。</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="live">
+  <h2><span class="num">09</span>现场读数（<code>~/.go_hive</code>，2026-12-11）</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th style="width:16%">colony</th><th style="width:11%">大小</th><th style="width:9%">user_version</th><th style="width:10%">注册表</th><th style="width:10%">触发器</th><th style="width:11%">变更日志</th><th>业务表</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><code>go_hive</code></td><td>77,824</td><td>3</td>
+          <td><span class="pill">0</span></td><td><span class="pill">0</span></td><td><span class="pill">0 行</span></td>
+          <td><code>claims</code>(53) <code>soul_proposals</code></td>
+        </tr>
+        <tr>
+          <td><code>haiyi</code></td><td>274,432</td><td>3</td>
+          <td><span class="pill ok">2</span></td><td><span class="pill ok">4</span></td><td><span class="pill ok">277 行</span></td>
+          <td><code>prov_verify</code>* <code>trade_mode</code>* <code>prov_policy</code> <code>price_evidence</code> <code>price_probe</code></td>
+        </tr>
+        <tr>
+          <td><code>go_hive_f1</code></td><td>28,672</td><td>3</td>
+          <td><span class="pill">0</span></td><td><span class="pill">0</span></td><td><span class="pill">0 行</span></td>
+          <td>(无)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">
+    <code>*</code> = 已注册（有触发器、worker 可 upsert）。未标星的是 queen 用自由 SQL 建的，没有任何变更追踪。
+    三张库的 <code>journal_mode</code> 均为 <code>wal</code>。所有 <code>user_version</code> 均为 3。
+  </p>
+
+  <div class="callout warn">
+    <b>垃圾文件：</b>同一层目录下还有 3 个 0 字节的 <code>tracker.db</code> 空壳
+    （<code>colonies/go_hive/tracker.db</code>、<code>colonies/haiyi/tracker.db</code>、
+    <code>colonies/haiyi/queens/queen_project_manager/tracker.db</code> 及其 session 子目录一份），
+    都是 <code>sqlite3</code> 打开错误路径时自动创建的。不承载任何数据，可以直接删。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="builtin">
+  <h2><span class="num">10</span>内置 vs 通用：两个定位辨析</h2>
+  <p class="sub">
+    两个经常被混在一起的问题：<b>tracker.db 是不是系统内置的、有没有专用工具？</b>（两个都是"是"）
+    <b>12 个远程工具是不是"通用"的？</b>（不是）。分开答，因为"对的那一半"不一样。
+  </p>
+
+  <h3>10.1 tracker.db：内置，而且有专用工具</h3>
+  <p>把"内置"拆成四件事，每一件都成立：</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:13%">维度</th><th style="width:47%">事实</th><th>证据</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>谁创建</b></td>
+          <td>框架创建。启动时遍历所有 colony 建库，<code>hive serve</code> 会打印 <code>tracker_db: ensured N colony tracker DB(s) at startup</code></td>
+          <td><code>internal/cli/storage_startup.go:20</code><br><code>internal/tracker/tracker.go:294</code></td>
+        </tr>
+        <tr>
+          <td><b>谁定 schema</b></td>
+          <td>框架定 <code>SCHEMA_VERSION=3</code> + 3 张 <code>_*</code> 表；<b>业务表由 queen 用 <code>tracker_sql</code> 建</b>——这部分是用户数据，不是内置的</td>
+          <td><code>internal/tracker/tracker.go:46</code><br><code>internal/tracker/tracker.go:240</code></td>
+        </tr>
+        <tr>
+          <td><b>谁注入路径</b></td>
+          <td>binding 注入，<b>不是模型参数</b></td>
+          <td><code>internal/cli/session_tools.go:556</code></td>
+        </tr>
+        <tr>
+          <td><b>谁门禁</b></td>
+          <td>role（QueenOnly）+ 注册表写列白名单 + 库内触发器</td>
+          <td><code>internal/tracker/tools.go:1108</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><b>专用工具 = 4 个，且是唯一入口。</b>但真正决定它"专用"的不是工具数量，而是这一条——</p>
+
+  <div class="callout ok">
+    <b>工具的 schema 里根本没有"选哪个库"这个参数。</b><br>
+    <code>tracker_sql</code> / <code>tracker_query</code> 的 parameters 只有
+    <code>{ sql, row_cap, scope }</code>，而 <code>scope</code> 的 enum 只有
+    <code>colony</code> / <code>global</code> 两个值。
+    模型<b>没有办法</b>传 <code>db_path</code>；库由运行时 binding 决定，工具只知道"这一次被绑到哪个库"。
+    这是<b>一对一绑定</b>（这个库只被这 4 个工具碰；这 4 个工具只碰这个库），
+    不是"通用 SQL client + 一个默认库"。
+  </div>
+
+  <div class="callout info">
+    <b>顺带解释一个坑：</b>正因为工具没有"选库"的权力，<b>"工具绑错库"在结构上不可能发生</b>。
+    所以"读到零张表"只可能是<b>你连的那个文件本身是空的</b>（<code>sqlite3</code> 打开不存在的路径会静默造一个 0 字节文件）。
+  </div>
+
+  <p>再补一条 worker 面的收窄：worker 的表里 <code>scope</code> 枚举被改成只剩 <code>["colony"]</code>，
+    避免"广告一个永远够不到的目标"这类<b>可用但必失败</b>的陷阱（<code>internal/tracker/tools.go:1093</code>
+    <code>restrictTrackerScopeToColony</code>）。</p>
+
+  <h3>10.2 反例：内置 ≠ 有专用工具</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:22%">内置库</th><th style="width:36%">有没有专用 SQL 工具</th><th>现状</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>colony/tracker/tracker.db</code></td>
+          <td><span class="pill ok">有，4 个</span></td>
+          <td>tracker 四件套，一对一绑定</td>
+        </tr>
+        <tr>
+          <td><code>colony/colony.db</code></td>
+          <td><span class="pill bad">没有</span></td>
+          <td>只有 4 个结构化动作：<code>run_playbook</code> / <code>get_playbook_status</code> / <code>list_playbook_runs</code> / <code>stop_playbook</code>。表是 <code>playbook_runs</code></td>
+        </tr>
+        <tr>
+          <td>社会限流库</td>
+          <td><span class="pill bad">没有</span></td>
+          <td>完全未暴露成工具，只在 <code>internal/ratelimit/</code> 内部使用</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">所以"这个库是框架建的"推不出"它有专用工具"。tracker 的特殊性来自它<b>有专用工具族</b>，不是来自它内置。</p>
+
+  <h3>10.3 远程 12 个：不是"通用"的</h3>
+  <p>"通用"有三种常见含义，这 12 个<b>一种都不占</b>：</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:30%">你以为的"通用"</th><th>实际</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>通用 SQL 入口<br><span class="small">什么库都能跑 SQL</span></td>
+          <td>
+            <b>只有 6 个吃自由 SQL</b>：<code>snowflake</code> / <code>redshift</code> / <code>databricks</code>（可写、无守卫）
+            + <code>postgres</code> / <code>bigquery</code> / <code>mysql</code>（只读守卫）。其余 6 个是固定动作封装。
+          </td>
+        </tr>
+        <tr>
+          <td>通用连接器<br><span class="small">填个 DSN 就能接新库</span></td>
+          <td>
+            <b>不是。</b>每个工具绑死一个厂商的传输协议：pgwire / RESP2 / Atlas Data API /
+            PostgREST / SQL REST / Data API / ARM / OData。加一个新库 = 写一个 Go 文件 + 注册，
+            不是填一个连接串。
+          </td>
+        </tr>
+        <tr>
+          <td>通用底座<br><span class="small">框架自带的数据</span></td>
+          <td>
+            <b>不是。</b>这 12 个是<b>外接</b>的：数据在你自己的云上，凭据要用户先连
+            （<code>hive-cred</code>），没凭据在调用期失败。
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>那 6 个"固定动作"具体长这样：</p>
+  <ul>
+    <li><code>redis</code> 11 个 → 是<b>命令</b>不是 SQL（<code>redis_set</code> = SET，<code>redis_lpush</code> = LPUSH）</li>
+    <li><code>mongodb</code> 6 个 → 只有 find / insert_one / update_one / delete_one / aggregate，<b>没有</b> <code>runCommand</code></li>
+    <li><code>supabase</code> 7 个 → PostgREST 端点 + Auth + Edge Functions，<b>不能</b>发任意 SQL</li>
+    <li><code>azure_sql</code> 5 个 → <b>只有管理面元数据，连执行 SQL 的动作都没有</b></li>
+    <li><code>powerbi</code> 5 个 / <code>sap</code> 5 个 → 固定 REST / OData 端点</li>
+  </ul>
+
+  <h3>10.4 四象限定位</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:14%"></th><th style="width:43%">有专用工具</th><th>没有专用工具</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>系统内置数据</b></td>
+          <td><code>tracker.db</code> ← 4 个工具，<b>一对一绑定</b></td>
+          <td><code>colony.db</code> ← 只有 4 个结构化动作<br>社会限流库 ← 完全未暴露</td>
+        </tr>
+        <tr>
+          <td><b>外部数据</b></td>
+          <td>12 个远程 ← 每厂商一套固定 action，<b>凭据驱动</b></td>
+          <td>任何其他库 → 只能走 <code>terminal_exec</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <b>一句话收口：</b><br>
+    <b>tracker.db 是"被框架收养的库"</b>——路径、schema 版本、触发器、门禁全由框架管，工具连"选库"的权力都没有。<br>
+    <b>12 个远程工具是"被框架收养的协议"</b>——话题（数据库）相同，但每个只认一个厂商、只做几个预设动作。<br>
+    <b>唯一真正的通用工具是 <code>terminal_exec</code>。</b>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="evidence">
+  <h2><span class="num">11</span>证据索引</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:46%">结论</th><th>证据</th></tr></thead>
+      <tbody>
+        <tr><td>四个 tracker 工具的定义与门禁</td><td><code>internal/tracker/tools.go:900-1030</code>（<code>BuildTrackerToolsWithGlobalDB</code>）</td></tr>
+        <tr><td>QueenOnly 名单</td><td><code>internal/tracker/tools.go:686</code> <code>QueenOnlyTrackerTools</code></td></tr>
+        <tr><td>SQL 门禁实现</td><td><code>internal/tracker/tracker.go:67-72</code>（denylist）、<code>tracker.go:671</code>（<code>ValidateSQL</code>）</td></tr>
+        <tr><td>单次 20 条语句上限</td><td><code>internal/tracker/tracker.go:29</code> <code>MaxStatementsPerCall = 20</code></td></tr>
+        <tr><td>库级 PRAGMA</td><td><code>internal/tracker/tracker.go:58-63</code></td></tr>
+        <tr><td>DB 路径唯一真源</td><td><code>internal/tracker/tracker.go:240-245</code> <code>EnsureTrackerDB</code></td></tr>
+        <tr><td>变更触发器</td><td><code>internal/tracker/tracker.go:143-170</code> <code>InstallChangeTriggers</code>；安装点 <code>tools.go:281</code>；迁移补装 <code>tracker.go:208</code></td></tr>
+        <tr><td>upsert 的注册门禁与列白名单</td><td><code>internal/tracker/tools.go:418-460</code></td></tr>
+        <tr><td>binding 现解析 / 无 binding 拒绝</td><td><code>internal/cli/session_tools.go:556-570</code>；<code>internal/colony/tracker.go:182</code></td></tr>
+        <tr><td><code>scope='global'</code> 走云端 HTTP</td><td><code>internal/tracker/global.go:26-52</code>；<code>internal/globaldb/</code></td></tr>
+        <tr><td>12 个远程工具的注册</td><td><code>internal/tools/integrations/data/register.go:28-67</code></td></tr>
+        <tr><td>远程工具装载点</td><td><code>internal/cli/session_tools.go:363</code>（<code>batch5-lane2</code>）、<code>:369</code>（<code>batch6-lane4</code>）</td></tr>
+        <tr><td>postgres 双层只读</td><td><code>internal/tools/integrations/data/postgres.go:72-94</code></td></tr>
+        <tr><td>bigquery 只读守卫</td><td><code>internal/tools/integrations/data/bigquery.go:81</code></td></tr>
+        <tr><td>无数据库驱动依赖</td><td><code>go-hive/go.mod:12</code> 仅 <code>modernc.org/sqlite</code></td></tr>
+        <tr><td><code>csv_sql</code> 为 catalog-only</td><td><code>internal/cli/session_tools_queen_runtime.go:18-20,58</code></td></tr>
+        <tr><td><code>hive global-db</code> 六个动词</td><td><code>internal/cli/globaldb.go:32-103</code></td></tr>
+        <tr><td><code>task_*</code> 存 JSON 不是 DB</td><td><code>internal/tasks/store.go:21</code> <code>DocFilename = "tasks.json"</code></td></tr>
+        <tr><td>tracker 库在启动时自动创建</td><td><code>internal/cli/storage_startup.go:20</code>；<code>internal/tracker/tracker.go:294</code> <code>EnsureAllColonyTrackerDBs</code></td></tr>
+        <tr><td>tracker 工具 schema 无 <code>db_path</code> 参数</td><td><code>internal/tracker/tools.go:940-1030</code>（parameters 仅 <code>sql</code>/<code>row_cap</code>/<code>scope</code>）；<code>scopeParam()</code> 在 <code>tools.go:761</code></td></tr>
+        <tr><td>worker 面 <code>scope</code> 收窄为仅 colony</td><td><code>internal/tracker/tools.go:1093</code> <code>restrictTrackerScopeToColony</code></td></tr>
+        <tr><td>tracker 工具的 role 过滤</td><td><code>internal/tracker/tools.go:1108-1124</code> <code>registerTrackerTools</code></td></tr>
+        <tr><td><code>colony.db</code> 无 SQL 工具</td><td><code>internal/colony/colony_db.go:32</code> <code>DBPath</code>；对外只有 playbook 四个结构化动作</td></tr>
+        <tr><td><code>mysql</code> / <code>sqlite</code> 的目录与实现</td><td><code>internal/tools/integrations/data/mysql.go</code>、<code>sqlite.go</code>（catalog）+ <code>sqlcommon.go</code>（共用守卫与结果整形）</td></tr>
+        <tr><td>两者在两条族装配路径上都注册了</td><td><code>databases.go:59-100</code>（lane 2 + <code>databaseModules</code>）、<code>register.go:33-70</code>（族 union）</td></tr>
+        <tr><td>新增依赖只有 MySQL 驱动</td><td><code>go-hive/go.mod:9</code> <code>github.com/go-sql-driver/mysql v1.8.1</code> + <code>filippo.io/edwards25519</code>（间接）；sqlite 用既有的 <code>modernc.org/sqlite</code></td></tr>
+        <tr><td>新增环境变量</td><td><code>MYSQL_DSN</code>、<code>SQLITE_DB_PATH</code>（不在 <code>contracts/env-vars.json</code> 里：该契约对位 Python 树，二者是 Go 侧新增）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>本次未验证的部分</h3>
+  <ul>
+    <li>11 个远程工具（<code>mysql</code> 见下文）<b>没有对着真端点跑通</b>，只核了实现、action 表与声明；凭据缺失时的错误文本未实测。</li>
+    <li><code>redshift</code> / <code>databricks</code> / <code>snowflake</code> 的"可写"是依据"无 SQL 守卫"推断的，未追 AWS / Databricks / Snowflake 侧的权限模型。</li>
+    <li>限流用的内部 SQLite 库未展开（没有暴露成工具，与 agent 面无关）。</li>
+    <li>Python 参考实现（<code>core/framework/host/tracker_db.py</code>）未逐行对位，本文只以 Go 侧为准。</li>
+    <li><code>powerbi</code> / <code>sap</code> 的固定端点背后是否藏有"任意请求"型逃生参数未核（只读了 action 参数表）。</li>
+    <li><code>redis</code> 的 11 个 action 是否覆盖 <code>EVAL</code> 之类危险命令未逐个追实现（action 表里没有）。</li>
+    <li><b>postgres 的守卫仍未拦 <code>INTO OUTFILE</code> / <code>LOAD_FILE</code></b>：新守卫只接在 <code>mysql</code> 与 <code>sqlite</code> 上，改 postgres 会变动它与上游的逐字对位，需要单独裁决。</li>
+    <li><code>mysql</code> 未对着真服务器跑通（本机无 MySQL）：只覆盖了凭据/DSN 拒止与 SQL 守卫，查询链路由 <code>sqlite</code> 端到端代证。</li>
+  </ul>
+</section>
+
+<footer>
+  <p>
+    go_hive 数据库操作工具台账 · 依据仓库 <code>0441f044</code> 的只读盘点 ·
+    撰写 2026-12-11 · 本页未改任何代码，也未写入任何数据库。
+  </p>
+  <p class="small">
+    相关页：<a href="./colony-tracker-architecture.html">Colony Tracker 与 report_schema · 架构与生命周期</a>
+  </p>
+</footer>
+
+</div>
+</body>
+</html>

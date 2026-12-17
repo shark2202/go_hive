@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group Queen Mail 现状架构：配置 · 交互 · 图</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f1620;--line:#233041;--text:#e6edf3;--muted:#8b9bb0;--accent:#f0b429;--accent2:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--code:#0a0e13}
+*{box-sizing:border-box} html{scroll-behavior:auto} body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b 55%,#0b0f14);color:var(--text);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:44px 26px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em} h1 span{color:var(--accent);white-space:nowrap}
+.lede{color:var(--muted);max-width:980px;font-size:15px} .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12.5px} .meta b{color:var(--text)}
+section{margin:38px 0} h2{font-size:22px;margin:0 0 8px} h2 .num{color:var(--accent);font-size:14px;margin-right:8px} h3{font-size:15px;margin:24px 0 8px;color:#cfdae6}
+p{color:#c6d2df;margin:8px 0} .sub{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}} @media(max-width:560px){.g3,.g2{grid-template-columns:1fr}.wrap{padding:30px 16px 60px}h1{font-size:25px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px} .card .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700} .card .v{font-size:21px;font-weight:800;margin-top:5px;letter-spacing:-.01em} .card .d{color:var(--muted);font-size:12px;margin-top:5px}
+.card.ok .v{color:var(--ok)} .card.warn .v{color:var(--warn)} .card.bad .v{color:var(--bad)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--panel2)}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed} th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word} th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;background:#0d141d;position:sticky;top:0;z-index:1} tr:hover td{background:#121a25} tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid #1e2937;border-radius:5px;padding:1px 4px;color:#d7e3f0;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f2}
+pre.dia{background:#0a1017;border-color:#1d2a3a;color:#bcd2e6;font-size:11.5px;line-height:1.5;tab-size:2}
+.pill{display:inline-flex;align-items:center;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:normal} .pill.ok{color:var(--ok);border-color:#1d3b26;background:#0f1a13} .pill.warn{color:var(--warn);border-color:#3d3013;background:#1a150a} .pill.bad{color:var(--bad);border-color:#3d1a1a;background:#1a0f0f} .pill.info{color:var(--accent2);border-color:#17324d;background:#0d1622}
+.callout{border-left:3px solid var(--accent);background:#161207;padding:11px 14px;border-radius:0 9px 9px 0;margin:14px 0;color:#e8d9b4} .callout.bad{border-color:var(--bad);background:#1a0f0f;color:#f2c7c7} .callout.info{border-color:var(--accent2);background:#0d1622;color:#cfe3ff}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px} .toc a{font-size:12px;border:1px solid var(--line);background:var(--panel);padding:5px 9px;border-radius:999px;color:var(--muted)} .toc a:hover{color:var(--text);text-decoration:none}
+ul,ol{margin:7px 0 7px 20px;padding:0} li{margin:4px 0;color:#c6d2df} footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){table{font-size:12px}th,td{padding:7px 6px}pre.dia{font-size:10px}}
+@media(max-width:760px){table{min-width:820px}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Hive · Queen Mail · 现状架构</div><h1>Group Queen Mail <span>配置 · 交互 · 图</span></h1>
+<p class="lede"><b>结论先行</b>：不存在「group 子系统」。group 只是 <code>Mail.Send</code> 的一个地址形态 —— <code>to = "group:&lt;name&gt;"</code>，成员表来自 <code>configuration.json</code> 的静态配置。整个 queen mail 是<b>一个进程内单例服务</b>，群发只是它内部的一个 <code>if</code> 分支；群发不是「一个群对象在发」，是<b>同一个函数被调用了 N 次，N 封信各自独立</b>。<b>今天人类没有任何交互入口</b> —— 三个入口全在女王/agent 侧。</p>
+<div class="meta"><span>日期：<b>2026-12-11</b></span><span>基线：<b>dev@0441f044</b></span><span>范围：<b>internal/queenmail + internal/server/adapters_qmail.go</b></span><span>状态：<b>现状描述，非设计</b></span></div>
+<div class="toc"><a href="#scope">00 定位与证据</a><a href="#layer">01 分层与组件</a><a href="#config">02 怎么配置</a><a href="#interact">03 怎么交互</a><a href="#dflow">04 流程图</a><a href="#dseq">05 序列图</a><a href="#dstate">06 状态图</a><a href="#disk">07 磁盘与鉴权</a><a href="#pits">08 图里能读出的坑</a><a href="#gap">09 未覆盖</a></div></header>
+
+<section id="scope"><h2><span class="num">00</span>定位与证据等级</h2>
+<div class="grid g3">
+<div class="card"><div class="k">L1 代码可核</div><div class="v">逐处读过</div><div class="d">所有 <code>文件:行</code> 均为主仓 <code>dev@0441f044</code> 实际位置</div></div>
+<div class="card ok"><div class="k">L2 有绿测试</div><div class="v">群发扇出</div><div class="d"><code>TestGroupLetterFansOutThroughTheRoutesToEveryMember</code> 当场跑过 PASS；另有 <code>TestGroupReplyAll</code> / <code>TestGroupSendSkipsSender</code></div></div>
+<div class="card bad"><div class="k">L3 端到端</div><div class="v">未做</div><div class="d">未起真 serve、未跑真实女王回合；本文所有时序都是静态推演</div></div>
+</div>
+<div class="callout info"><b>一句话记住这个架构</b>：<b>writer 是一等公民</b>。它一个键同时承担「成员过滤（跳过自己）· 显示名 · 回程地址 · 限额计数」四件事，而它来自配置里的 queen 列表 —— 这就是为什么<b>人类在这个架构里没有位置</b>。</div>
+</section>
+
+<section id="layer"><h2><span class="num">01</span>分层与组件</h2>
+<pre class="dia">调用方（三个入口，共用同一个 Mail 实例）
+ ├─ 女王工具  list_queens / message_queen         cli/session_tools_queen_mail.go:103
+ ├─ HTTP      GET  /api/queen-mail/queens         server/routes_queens_mail.go:103
+ │            POST /api/queen-mail/letters        server/routes_queens_mail.go:106
+ └─ MCP stdio（Claude Code 女王的 message_queen） queenmail/mcp_stdio.go:276
+                        │
+                        ▼
+        Mail（queenmail.Mail，每进程一个，adapters_qmail.go:126 构建一次）
+          ├─ Config     启动快照（值拷贝，改配置不生效）
+          ├─ Send       唯一入口，内部分流 sendOne / sendGroup      mail.go:421
+          ├─ 限额       reserveN（daily_limit，按 writer 计）        mail.go:834
+          ├─ 深度       causeHop（cause.Depth+1，超过 max_depth 拒）mail.go:963
+          ├─ 回程       routes[threadKey(queen, writer)] → fromRef   mail.go:1011
+          └─ Store      mail.jsonl(审计) · mail/letters/*.json(正文) · mail/queue.jsonl(队列)
+                        │
+                        ▼
+        deliver() 分流（mail.go:629）
+          ├─ 外部 agent（claude_code / acp）
+          │    → AgentInboxes.DeliverLetter + AgentRunner.Notify
+          └─ Hive 女王
+               → HiveDeliverer.Deliver  =  server 的 QueenMailAdapter（adapters_qmail.go:264）
+                    ├─ threadOf(toQueen, writer)  命中 live / 恢复磁盘 / 都没有才新建
+                    ├─ markThread   meta{channel:queens, peer, reply_to, queen_id}
+                    ├─ subscribeReplies  订阅她的输出 → 回给 writer
+                    └─ queenMailInject   信件文本作为一条 user 消息灌进她的 session</pre>
+
+<h3>group 特有的只有 5 个点</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:34%">点</th><th>位置</th></tr></thead><tbody>
+<tr><td>配置解析 <code>queen_mail.groups</code></td><td><code>config.go:229</code>、<code>parseGroups:865</code></td></tr>
+<tr><td><code>group:</code> 前缀解析</td><td><code>mail.go:444 groupTarget</code></td></tr>
+<tr><td>扇出</td><td><code>mail.go:532 sendGroup</code></td></tr>
+<tr><td>发现（给女王看的组列表）</td><td><code>mail.go:331 Groups</code></td></tr>
+<tr><td><code>Letter.Group</code> / <code>Letter.Batch</code> 字段 + 审计</td><td><code>letter.go:41,45</code></td></tr>
+</tbody></table></div>
+<p class="sub">其余全部是点对点的通用机制。理解这一点，后面所有图都不会误读。</p>
+</section>
+
+<section id="config"><h2><span class="num">02</span>怎么配置</h2>
+<p>配置文件：<code>$HIVE_HOME/configuration.json</code>，<code>HIVE_HOME</code> 缺省 <code>~/.hive</code>（<code>hivehome/home.go:13,86</code>）。</p>
+<pre>{
+  "queen_mail": {
+    "enabled": true,
+
+    "queens": ["ava", "ivy", "nova"],
+
+    "groups": {
+      "research": ["ava", "ivy"],
+      "ops":      ["nova", "ava"]
+    },
+    "group_limit_mode": "per_send",
+
+    "daily_limit": 100,
+    "max_depth": 8,
+    "max_parallel_turns": 2
+  }
+}</pre>
+<div class="tablewrap"><table><thead><tr><th style="width:18%">字段</th><th style="width:26%">语义</th><th style="width:12%">默认</th><th>坑</th></tr></thead><tbody>
+<tr><td><code>enabled</code></td><td>总开关</td><td><code>false</code></td><td><b>必须是 JSON 字面量 <code>true</code></b>；字符串 <code>"true"</code> 不算（<code>config.go:206</code> 的 <code>== true</code>）</td></tr>
+<tr><td><code>queens</code></td><td>参与名单</td><td>缺省 = <b>全部女王</b></td><td>写成 <code>[]</code> = <b>谁都不参与</b>（<code>Queens</code> 非 nil 但空 → <code>Includes</code> 全 false，<code>config.go:808</code>）</td></tr>
+<tr><td><code>groups</code></td><td>组名 → 成员 id</td><td>空</td><td>组名必须 <code>[a-z0-9_-]{1,64}</code>，<b>非法名被静默丢弃</b>（<code>parseGroups:869</code>）→ 拼错一个字母，组就消失，不报错</td></tr>
+<tr><td><code>group_limit_mode</code></td><td><code>per_send</code> / <code>per_recipient</code></td><td><code>per_send</code></td><td><code>per_recipient</code> 时一次群发扣「成员数」的额度</td></tr>
+<tr><td><code>daily_limit</code></td><td>每 <b>writer</b> 每天可发信数</td><td>100</td><td>按 writer 计，不是按组</td></tr>
+<tr><td><code>max_depth</code></td><td>信件链最大跳数</td><td>8</td><td>见 §08 第 2 条</td></tr>
+<tr><td><code>max_parallel_turns</code></td><td>外部 agent 并发回合</td><td>2</td><td>只对 <code>claude_code</code> / <code>acp</code> 生效</td></tr>
+</tbody></table></div>
+<div class="callout bad"><b>生效方式：只有重启。</b><code>Mail</code> 在 serve 启动时用 <code>LoadConfig(home)</code> 构建一次（<code>adapters_qmail.go:126</code>），<code>config</code> 是值拷贝。改文件不重启 = 改了个寂寞。<br>而<b>重建 <code>Mail</code> 也不行</b>：会丢 <code>day/sent</code> 日限额、<code>routes</code>、<code>causes</code>、<code>inFlight</code>（并发 drain 靠它避免重复投递）。</div>
+
+<h3>外部女王单独配（不受 <code>queens</code> 限制）</h3>
+<pre>// 旧形式
+"claude_code": { "queen_claude": { "name": "Claude", "title": "Engineer" } }
+
+// 新形式（runners 优先于 claude_code）
+"runners": {
+  "claude-code": { "queen_claude": { … } },
+  "acp":         { … }
+}</pre>
+<p><code>Includes()</code> 对 <code>Agents</code> 里的 id 直接返回 true（<code>config.go:802</code>）→ 外部女王无视 <code>queens</code> 白名单。</p>
+
+<h3>怎么验证生效（没有 UI）</h3>
+<p>只能看她能看到的名单：女王调用 <code>list_queens</code>，返回 <code>{queens:[…], groups:[{name, members:[…]}]}</code>。注意 <code>groups</code> 里的成员是<b>过滤后</b>的 —— 剔除未参与者，且<b>剔除调用者她自己</b>（<code>mail.go:342</code>）。</p>
+</section>
+
+<section id="interact"><h2><span class="num">03</span>怎么交互</h2>
+<div class="callout"><b>先说结论：今天人类没有任何交互入口。</b>三个入口全在女王 / agent 侧。人类唯一能做的事是改 <code>configuration.json</code>。</div>
+<div class="tablewrap"><table><thead><tr><th style="width:22%">发起方</th><th style="width:26%">入口</th><th style="width:30%">鉴权</th><th>代码</th></tr></thead><tbody>
+<tr><td>Hive 女王（DM 里）</td><td>工具 <code>message_queen(queen_id, message)</code> / <code>list_queens</code></td><td>无需；工具只在她自己的 session 目录里注册</td><td><code>cli/session_tools_queen_mail.go:103</code></td></tr>
+<tr><td>Claude Code 女王</td><td>MCP stdio 工具 <code>mcp__hive__message_queen</code></td><td>她的 run 拿 <code>X-Queen-Mail-Token</code> = <code>HMAC-SHA256(secret, ref)</code></td><td><code>queenmail/mcp_stdio.go:276</code></td></tr>
+<tr><td>ACP 女王</td><td>同 HTTP 路由</td><td>同上</td><td><code>internal/acp</code></td></tr>
+<tr><td><b>人类</b></td><td><b>无</b></td><td><code>/api/queen-mail/*</code> 认 per-conversation mail token；浏览器只有 desktop token，而 <code>desktopAuth</code> 对 mail 前缀是<b>绕过</b>（<code>app.go:716</code>）而非另给凭据</td><td>—</td></tr>
+</tbody></table></div>
+
+<h3>两条回程</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:14%">路径</th><th style="width:32%">触发方式</th><th>去向</th></tr></thead><tbody>
+<tr><td><b>显式</b></td><td>女王再调 <code>message_queen("group:research")</code></td><td>又一次 <code>sendGroup</code>，扇出给除自己外<b>全部成员</b> → 消息图完整</td></tr>
+<tr><td><b>应答式</b></td><td>女王在线程里随口一答</td><td><code>subscribeReplies</code> → <code>ReplyTarget</code> → <code>DeliverReply</code> → <b>只回 writer 一个人</b></td></tr>
+</tbody></table></div>
+<div class="callout bad">第二条是 <code>Deliver</code> 里<b>无条件</b>挂上的（<code>adapters_qmail.go:300</code>），而 <code>LetterTextFor</code> 对群信件把两种指令<b>都写进了提示词</b>（<code>letter.go:154-161</code>）：<br>「…so just answer here; you don't need message_queen to reply.」<br>「This letter was sent to the group X. Reply to the group with message_queen(group:X)…」<br>—— 这是现有交互里最明显的自相矛盾。</div>
+</section>
+
+<section id="dflow"><h2><span class="num">04</span>流程图（<code>Mail.Send</code> 的控制流）</h2>
+<pre class="dia">                        Send(writer, fromRef, to, text)          mail.go:421
+                                     │
+                     ┌───────────────▼────────────────┐
+                     │ takingPart[writer] ?           │──否──► Error「You don't take part」  :429
+                     └───────────────┬────────────────┘
+                     ┌───────────────▼────────────────┐
+                     │ text 非空 ? to 以 group: 开头 ? │                                  :436
+                     └──┬──────────────────────────┬──┘
+              group:    │                          │  单人
+                        ▼                          ▼
+                 ┌─────────────┐            ┌─────────────┐
+                 │  sendGroup  │  :532      │  sendOne    │
+                 └──────┬──────┘            └──────┬──────┘
+                        ▼                          │
+      ┌─────────────────────────────────┐          │
+      │ members = config.Groups[name]   │──无此组─►│ Error「There's no group …」  :537
+      │ 过滤：自己 / 非参与者 / 去重     │──空─────►│ Error「has no reachable members」:550
+      │ depth = cause.Depth+1 ≤ 8 ?     │──否─────►│ Error「chain already has 8 hops」:552
+      │ reserveN(writer, 1 或 N)        │──否─────►│ Error「daily_limit」           :555
+      └────────────────┬────────────────┘          │
+                       ▼  for each member           │
+      ┌──────────────────────────────────────────┐ │
+      │ hop = newID()      batch = 共享一个        │ │
+      │ Letter{State:pending, Group, Batch, Text} │ │
+      │ queue.Enqueue  ← 先落盘，再投递            │ │
+      │ deliver()                                 │ │
+      │   ├─失败─► 留在 queue.jsonl，记 failed[]   │ │
+      │   └─成功─► Save(State:delivered)          │ │
+      │            queue.Ack                      │ │
+      │            AppendAudit(mail.jsonl)        │ │
+      │            rememberCause(toRef, hop, depth)│ │
+      └────────────────┬──────────────────────────┘ │
+                       ▼                             ▼
+      ┌────────────────────────────────────────────────┐
+      │ KickDrain()  后台重试，DrainGrace=2s，不阻塞返回 │  :795
+      │ return {group, depth, delivered[], failed[]}    │  :621
+      └────────────────────────────────────────────────┘</pre>
+<p class="sub">注意两次 <code>newID()</code>：<code>batch</code> 是一次群发共享的批号，<code>hop</code> 是每封信各自的信件 id。这就是「群记录 = 按 batch 分组」的基础。</p>
+</section>
+
+<section id="dseq"><h2><span class="num">05</span>序列图（A 发群 → B/C 收到 → B 两条回程）</h2>
+<pre class="dia">A 的 DM        Mail                    B 的线程(B,A)          C 的线程(C,A)
+  │            │                            │                    │
+  │ message_queen("group:research")         │                    │
+  ├───────────►│                            │                    │
+  │            │ sendGroup(writer=A)        │                    │
+  │            │ reserveN(A, 1)             │                    │
+  │            │ batch=newID()              │                    │
+  │            │ hop1: Letter(pending) ────►│ queenMailInject    │
+  │            │      Enqueue → deliver     │（作为 user 消息）   │
+  │            │ hop2: Letter(pending) ────────────────────────►│
+  │            │      Enqueue → deliver     │                    │
+  │            │ rememberCause(toRef,hop,d) │                    │
+  │◄───────────┤ {group, delivered[2]}      │                    │
+  │            │                            │ 她的回合开始        │
+  │            │                            │ fromQueenMail=true │
+  │            │                            │                    │
+  │  ┌─────────┤ 【回程 1：显式】B 调 message_queen("group:research")
+  │  │         │◄───────────────────────────┤                    │
+  │◄─┼─────────┤ hop3 ──────────────────────┘                    │
+  │  │         │ sendGroup(writer=B) → hop4 ────────────────────►│
+  │  │         │                            │                    │
+  │  ┌─────────┤ 【回程 2：应答式】B 在线程里直接说话
+  │  │         │◄── client_output_delta ────┤ subscribeReplies   │
+  │◄─┼─────────┤ DeliverReply(hop5)         │                    │
+  │  │         │  ← 只回 A 一个人；C 收不到 │                    │
+  ▼  ▼         ▼                            ▼                    ▼</pre>
+<div class="callout info"><b>两段回程的差别就是全部</b>：显式 = 消息图完整（每个成员都收到每个成员的话）；应答 = 只回一个人。图里最左一列只有「A 的 DM」，<b>没有人</b> —— 这是人类没有位置的可视证据。</div>
+</section>
+
+<section id="dstate"><h2><span class="num">06</span>状态图</h2>
+<h3>6.1 <code>Letter</code> 的一生 + 队列</h3>
+<pre class="dia">    Send / sendGroup
+          │
+          ▼
+   ┌──────────────┐   deliver() 成功       ┌──────────────┐
+   │   pending    │───────────────────────►│  delivered   │
+   │              │  Save(覆盖)            │              │
+   │ mail/letters │  queue.Ack             │ 终态          │
+   │ /hop.json    │  AppendAudit           │ 文件永久保留  │
+   └──────┬───────┘                        └──────────────┘
+          │ deliver() 失败
+          ▼
+   仍在 queue.jsonl（State 仍是 pending）
+          │
+          │ 下次 KickDrain → Flush（DrainGrace 2s）
+          ▼
+   ┌──────────────┐
+   │   pending    │◄──── 循环：没有 attempts 计数、没有死信
+   └──────────────┘      → 永久失败的信会被无限重试
+
+   拒绝类（depth / 限额 / 不可达 / 未参与）
+          │
+          ▼
+   logDropped()  ──►  不产生 Letter 文件
+                      只在 mail.jsonl 写 {Dropped: "max_depth" | "off" | "unreachable"}
+
+   state = "stored"：常量存在（letter.go:18），Go 侧无任何写入点 → 实际不会出现</pre>
+
+<h3>6.2 女王的线程 session 的一生</h3>
+<pre class="dia">   不存在
+     │ deliver() → threadOf() 未命中                      adapters_qmail.go:356
+     ▼
+  createSession(QueenName = 收件人)                     ← 默认 DM 创建流程
+     │ markThread: meta{channel:"queens", peer:writer,    :407
+     │            reply_to, queen_id}
+     ▼
+   live（可投递）
+     │ 进程重启
+     ▼
+  磁盘上（meta.channel="queens"）── threadOf 命中 ──► resumeSession ──► live
+     │
+     │ 她 spawn 了 colony（ColonySpawned || ColonyID != ""）
+     ▼
+  locked ──► queenMailLocked() = true ──► 投递失败
+                                          「the conversation is in a colony」</pre>
+
+<h3>6.3 一对 (A, B) 的会话拓扑：<b>不是一条，是最多两条</b></h3>
+<p>投递只给<b>收件方</b>建线程；<b>发件方</b>那条不是新建的 —— 是她发信时所在的那条 session。所以 A 从自己的 DM 发信给 B 时：B 的<b>自动回程</b>落回 A 的 DM，而 B 的<b>显式来信</b>会在 A 名下<b>再建一条</b>线程 → 一对 queen 之间最多两条会话，<b>A 那侧会分裂</b>。</p>
+<div class="callout info"><b>唯一成立的不变式</b>：<code>(收件方, 发件方)</code> 这一对，在<b>收件方名下</b>最多一条线程。<br><b>完整推演</b>见 <a href="queen-mail-session-topology-20261211.html">《Queen Mail 会话绑定与拓扑》</a> —— 两个回程路径的交错、<code>SetChannel</code> 认领发送方 DM 的副作用、colony「能发不能收」的不对称、会话数量上限、以及这五条对群聊模型的后果。</div>
+</section>
+
+<section id="disk"><h2><span class="num">07</span>磁盘布局与鉴权</h2>
+<pre>HIVE_HOME/queens/
+  mail.jsonl                      审计：每跳一条（含 group/batch，<b>无正文</b>）
+  mail/letters/&lt;hop&gt;.json         正文（Text 全在，<b>无删除路径 → 只增不减</b>）
+  mail/queue.jsonl                待投递的 hop id（<b>无 attempts、无死信</b>）
+  &lt;queen&gt;/sessions/&lt;sid&gt;/meta.json   线程归属：channel=queens, peer=&lt;writer&gt;, reply_to, queen_id</pre>
+<div class="tablewrap"><table><thead><tr><th style="width:26%">机制</th><th>说明</th></tr></thead><tbody>
+<tr><td>mail 路由鉴权</td><td><code>desktopAuth</code> 对 <code>/api/queen-mail/</code> 前缀直接放行（<code>app.go:716</code>），改由 <code>TokenFor(ref) = HMAC-SHA256(secret, ref)</code> 鉴权（<code>mail.go:275</code>）—— 一段对话一个 token</td></tr>
+<tr><td>token 给谁</td><td>发给 <b>Claude Code 的 run</b>（<code>mcp_stdio.go:282</code> 用它打 <code>POST /api/queen-mail/letters</code>）→ 浏览器只有 desktop token，打 mail 路由必然 401</td></tr>
+<tr><td>内存表的边界</td><td><code>LettersKept = 2000</code> 只约束 <code>letters</code>（hop → fromRef，<code>mail.go:913</code>）；<code>routes</code>（(queen,writer) → fromRef）<b>无上限</b></td></tr>
+<tr><td>并发保护</td><td><code>inFlight[hop]</code> 防并发 drain 重复投递；<code>flushMu</code> 保证一次只有一个 drain；<code>draining</code> 让重复 KickDrain 变成 no-op</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="pits"><h2><span class="num">08</span>图里能直接读出的四个坑</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:6%">#</th><th style="width:30%">坑</th><th>在图里哪一处</th></tr></thead><tbody>
+<tr><td>1</td><td><b>人类在架构里没有位置</b></td><td>序列图最左一列只有「A 的 DM」，没有「人类」；<code>writer</code> 必须来自 <code>takingPart</code> = 配置里的 queen 列表</td></tr>
+<tr><td>2</td><td><b>群消息第 8 跳之后全群拒发</b></td><td>流程图 <code>depth ≤ 8</code> 分支 + 状态图里 cause 只增不减；而 mail 注入的回合（<code>fromQueenMail=true</code>）<b>不会</b>触发 <code>ForgetCause</code>（<code>chat_runtime.go:966</code>）</td></tr>
+<tr><td>3</td><td><b>应答式回程只回一个人</b></td><td>序列图最下那条线：<code>C 收不到</code>；<code>ReplyTarget</code> → <code>routes[threadKey(queen,writer)]</code>（<code>mail.go:1011</code>）</td></tr>
+<tr><td>4</td><td><b>投递失败会永久重试</b></td><td>状态图 <code>pending → 循环</code>：<code>queue.jsonl</code> 无 attempts 字段、无死信队列（<code>mail.go:605</code> 注释「The letter stays queued for the next drain」）</td></tr>
+</tbody></table></div>
+<div class="callout bad"><b>第 2 条最容易误判</b>：<code>ForgetCause</code> 确实存在（<code>mail.go:989</code>），注释也写着「a person, a timer or a worker report spoke there, so the next letter sent from it is hop 1 again」—— 但群消息是 mail 注入，走不到那个分支。所以「有重置机制」和「群会被重置」是两件不同的事。</div>
+
+<h3>另外三项结构性缺失（图外但同源）</h3>
+<div class="tablewrap"><table><thead><tr><th style="width:30%">缺</th><th>后果</th></tr></thead><tbody>
+<tr><td>没有 group 实体（无成员可变 / 创建者 / 归档）</td><td>群只能手改配置 + 重启；<code>Mail.config</code> 是启动快照</td></tr>
+<tr><td>线程键不带 group</td><td><code>writer</code> 是全局的 → 同一个人参与两个群会<b>共用线程</b>（串台）</td></tr>
+<tr><td>前端零出口</td><td>群聊 UI 无从读起：三个入口都是女王侧的，浏览器拿不到 mail token</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="gap"><h2><span class="num">09</span>未覆盖</h2>
+<ul>
+<li>没读 <code>acp</code> / <code>claudecode</code> 两个 <code>AgentInboxes</code> 实现的内部，只确认了接口契约（<code>DeliverLetter</code> / <code>DeliverReply</code> / <code>CauseOf</code> / <code>Notify</code>）—— 所以外部 agent 那边的线程键细节本文不下断言。</li>
+<li>没画 <code>per_recipient</code> 模式下额度释放的分支（<code>Flush</code> 里 <code>batch != ""</code> 不重复扣费，<code>mail.go:761</code>）。</li>
+<li>没画 Claude Code / ACP 侧的 <code>Notify</code> 唤醒链路内部。</li>
+<li>序列图假设 B 的回合会因收到信件自动开始 —— 实际取决于她的 session 是否 live 且 <code>Chat</code> 可用；未启动时投递成功但回合要等下次唤醒。</li>
+</ul>
+</section>
+
+<footer>Group Queen Mail 现状架构 · 2026-12-11 · dev@0441f044 · 关联：<code>docs/2026-12-04-queen-mail-groups-design.md</code>（group 功能的原始设计）、<code>docs/reports/group-chat-requirement-design-20261211.html</code>（在其之上做群聊的需求-设计链条）</footer>
+</div></body></html>
