@@ -102,17 +102,6 @@ func SaveCredentialKey(key string) (string, error) {
 	return path, nil
 }
 
-func GenerateAndSaveCredentialKey() (string, error) {
-	key, err := GenerateFernetKey()
-	if err != nil {
-		return "", err
-	}
-	if _, err := SaveCredentialKey(key); err != nil {
-		return "", err
-	}
-	return key, nil
-}
-
 func LoadAdenAPIKey() (string, error) {
 	if key := os.Getenv(AdenEnvVar); key != "" {
 		return key, nil

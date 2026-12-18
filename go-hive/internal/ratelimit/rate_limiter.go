@@ -280,10 +280,6 @@ func minDelay(platform, action string) float64 {
 	return 0
 }
 
-func GetAllLimits() []map[string]any {
-	return getAllLimits(configOverrides)
-}
-
 func GetAllLimitsWithOverrides(overrides map[string]any) []map[string]any {
 	return getAllLimits(func() map[string]any { return overrides })
 }

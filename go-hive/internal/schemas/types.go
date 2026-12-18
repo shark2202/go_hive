@@ -95,30 +95,6 @@ func ParseISOTime(s string) (time.Time, error) {
 	return time.Time{}, fmt.Errorf("invalid timestamp %q", s)
 }
 
-func ISOTimeString(t time.Time) string {
-	return PythonISOString(t)
-}
-
-func ToDict(v any) (map[string]any, error) {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return nil, err
-	}
-	var out map[string]any
-	if err := json.Unmarshal(b, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func FromDict(m map[string]any, v any) error {
-	b, err := json.Marshal(m)
-	if err != nil {
-		return err
-	}
-	return json.Unmarshal(b, v)
-}
-
 func unmarshalStruct(data []byte, alias any) (map[string]json.RawMessage, error) {
 	if err := json.Unmarshal(data, alias); err != nil {
 		return nil, err
@@ -161,27 +137,6 @@ func mergeExtras(base []byte, extras map[string]json.RawMessage) ([]byte, error)
 		}
 	}
 	return json.Marshal(m)
-}
-
-func OrEmptyMap(m map[string]any) map[string]any {
-	if m == nil {
-		return map[string]any{}
-	}
-	return m
-}
-
-func OrEmptyMapString(m map[string]string) map[string]string {
-	if m == nil {
-		return map[string]string{}
-	}
-	return m
-}
-
-func OrEmptyMapInt(m map[string]int) map[string]int {
-	if m == nil {
-		return map[string]int{}
-	}
-	return m
 }
 
 // requireFields enforces Pydantic's required-field rule on a decoded object:

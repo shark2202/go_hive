@@ -30,10 +30,6 @@ func WithBaseURL(moduleID, baseURL string) Option {
 	return integrationkit.WithBaseURL(moduleID, baseURL)
 }
 
-func WithCredential(moduleID, value string) Option {
-	return integrationkit.WithCredential(moduleID, value)
-}
-
 func WithGetenv(fn func(string) string) Option { return integrationkit.WithGetenv(fn) }
 
 // param builds a JSON-schema property with only a type.

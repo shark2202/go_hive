@@ -619,16 +619,6 @@ func ScopedCatalogPromptForScopes(scopes []ExtraScope) string {
 	return NewSkillCatalog(discovery.Discover()).ToPrompt(nil)
 }
 
-// ScopedCatalogPrompt renders the <available_skills> block for a single skill
-// directory (e.g. the colony's skills/ folder for workers). An empty or
-// missing directory yields an empty prompt.
-func ScopedCatalogPrompt(dir, scopeLabel string) string {
-	if strings.TrimSpace(scopeLabel) == "" {
-		scopeLabel = "colony"
-	}
-	return ScopedCatalogPromptForScopes([]ExtraScope{{Directory: dir, Label: scopeLabel}})
-}
-
 // ExistingSkillsDir returns root/skills when it exists, else "".
 func ExistingSkillsDir(root string) string {
 	if strings.TrimSpace(root) == "" {

@@ -64,16 +64,6 @@ func (rec *batch6Lane2Recorder) at(t *testing.T, index int) batch6Lane2Request {
 	return rec.requests[index]
 }
 
-func (rec *batch6Lane2Recorder) last(t *testing.T) batch6Lane2Request {
-	t.Helper()
-	rec.mu.Lock()
-	defer rec.mu.Unlock()
-	if len(rec.requests) == 0 {
-		t.Fatal("no request recorded")
-	}
-	return rec.requests[len(rec.requests)-1]
-}
-
 func (rec *batch6Lane2Recorder) count() int {
 	rec.mu.Lock()
 	defer rec.mu.Unlock()

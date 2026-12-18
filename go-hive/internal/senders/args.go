@@ -60,11 +60,6 @@ func optionalStringArg(input map[string]any, name string) *string {
 	return &text
 }
 
-func hasArg(input map[string]any, name string) bool {
-	_, ok := input[name]
-	return ok
-}
-
 // parseEnabled accepts the strings the tool documents ('true'/'false' and the
 // usual spellings) plus real booleans from structured callers.
 func parseEnabled(raw string) (bool, bool) {

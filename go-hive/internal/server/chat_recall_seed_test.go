@@ -73,12 +73,6 @@ func (s *seedAwareChatLLM) AComplete(ctx context.Context, req llm.CompletionRequ
 	return llm.Completion{Content: "ok", Model: "seed-aware-chat"}, nil
 }
 
-func (s *seedAwareChatLLM) requestCount() int {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	return len(s.requests)
-}
-
 // selectRequests returns the aux-pick requests in arrival order.
 func (s *seedAwareChatLLM) selectRequests() []llm.CompletionRequest {
 	s.mu.Lock()

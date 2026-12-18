@@ -263,13 +263,6 @@ func marketingDoForm(ctx context.Context, rt *Runtime, endpoint string, headers 
 	return batch7Lane9Send(ctx, rt, http.MethodPost, endpoint, merged, []byte(form.Encode()), timeout)
 }
 
-// batch7Lane9HTTPError renders the upstream "HTTP <code>: <body[:500]>" error.
-func batch7Lane9HTTPError(resp *batch7Lane9Response) map[string]any {
-	return map[string]any{
-		"error": fmt.Sprintf("HTTP %d: %s", resp.Status, truncateText(string(resp.Body), 500)),
-	}
-}
-
 // marketingIntOr reads an integer field with a fallback.
 func marketingIntOr(object map[string]any, name string, fallback int64) int64 {
 	if parsed, ok := int64Value(object[name]); ok {

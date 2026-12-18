@@ -467,18 +467,6 @@ func crmTruncate(text string, limit int) string {
 	return string([]rune(text)[:limit])
 }
 
-// crmOptionalString distinguishes an absent/null argument from "".
-func crmOptionalString(input map[string]any, name string) (string, bool) {
-	value, present := input[name]
-	if !present || value == nil {
-		return "", false
-	}
-	if text, ok := value.(string); ok {
-		return text, true
-	}
-	return fmt.Sprint(value), true
-}
-
 // crmOptionalMap returns a map argument, decoding it when the caller sent a
 // JSON string (upstream accepts dicts from MCP clients).
 func crmOptionalMap(input map[string]any, name string) (map[string]any, bool, error) {

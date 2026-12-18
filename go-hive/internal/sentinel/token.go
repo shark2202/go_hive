@@ -184,11 +184,3 @@ func StripRef(text string) string {
 }
 
 // Package-level helpers backed by DefaultTokens.
-
-// MakeToken returns a token for escalationID under the default install secret.
-func MakeToken(escalationID string) string { return DefaultTokens().MakeToken(escalationID) }
-
-// VerifyToken verifies token against the default install secret.
-func VerifyToken(token, escalationID string) bool {
-	return DefaultTokens().VerifyToken(token, escalationID)
-}

@@ -42,11 +42,6 @@ func WithHTTPClient(client *http.Client) Option {
 	return integrationkit.WithHTTPClient(client)
 }
 
-// WithAccountSource supplies the credential-store account view.
-func WithAccountSource(source integrationkit.AccountSource) Option {
-	return integrationkit.WithAccountSource(source)
-}
-
 // WithClock replaces the runtime clock (tests).
 func WithClock(now func() time.Time) Option { return integrationkit.WithClock(now) }
 
@@ -61,16 +56,6 @@ func paramDefault(typ string, value any) map[string]any {
 	return integrationkit.ParamDefault(typ, value)
 }
 
-func paramItems(typ, itemType string) map[string]any {
-	return integrationkit.ParamItems(typ, itemType)
-}
-
-func paramEnumDefault(typ string, value any, values []string) map[string]any {
-	return integrationkit.ParamEnumDefault(typ, value, values)
-}
-
-func paramArrayOfObjects() map[string]any { return integrationkit.ParamArrayOfObjects() }
-
 func stringArg(input map[string]any, name string) string {
 	return integrationkit.StringArg(input, name)
 }
@@ -79,18 +64,8 @@ func intArg(input map[string]any, name string, fallback int) int {
 	return integrationkit.IntArg(input, name, fallback)
 }
 
-func floatArg(input map[string]any, name string, fallback float64) float64 {
-	return integrationkit.FloatArg(input, name, fallback)
-}
-
-func boolArg(input map[string]any, name string, fallback bool) bool {
-	return integrationkit.BoolArg(input, name, fallback)
-}
-
 func stringSliceArg(input map[string]any, name string) []string {
 	return integrationkit.StringSliceArg(input, name)
 }
-
-func scalarString(value any) string { return integrationkit.ScalarString(value) }
 
 func jsonString(v any) string { return integrationkit.JSONString(v) }

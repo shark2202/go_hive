@@ -372,10 +372,6 @@ func WithHistoryStream(streamID string) HistoryOption {
 	return func(c *historyConfig) { c.streamID = &streamID }
 }
 
-func WithHistoryExecution(executionID string) HistoryOption {
-	return func(c *historyConfig) { c.executionID = &executionID }
-}
-
 func WithHistoryLimit(limit int) HistoryOption {
 	return func(c *historyConfig) { c.limit = limit }
 }

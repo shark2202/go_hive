@@ -14,9 +14,3 @@ import (
 func InstallBatch7Lane6(target *tools.ToolRegistry) int {
 	return webintel.NewRegistry().Install(target)
 }
-
-// newBatch7Lane6Registry builds a registry containing only the lane-6 tools,
-// sharing the Runtime surface used by the rest of the port.
-func newBatch7Lane6Registry(opts ...Option) *Registry {
-	return webintel.NewRegistry(opts...)
-}

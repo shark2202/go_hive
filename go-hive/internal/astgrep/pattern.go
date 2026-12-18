@@ -33,33 +33,6 @@ type Pattern struct {
 	placeholderPrefix string
 }
 
-// Language returns the grammar the pattern was compiled for.
-func (p *Pattern) Language() *Lang {
-	if p == nil {
-		return nil
-	}
-	return p.lang
-}
-
-// Source returns the trimmed pattern text supplied by the caller.
-func (p *Pattern) Source() string {
-	if p == nil {
-		return ""
-	}
-	return p.source
-}
-
-// Captures returns the metavariable names in pattern-source order, including
-// names that were only captured on some successful matches.
-func (p *Pattern) Captures() []string {
-	if p == nil {
-		return nil
-	}
-	out := make([]string, len(p.captures))
-	copy(out, p.captures)
-	return out
-}
-
 type metaVar struct {
 	name     string
 	variadic bool
@@ -328,22 +301,4 @@ func (p *Pattern) FindAll(source []byte) ([]SyntaxMatch, error) {
 	}
 	defer tree.Release()
 	return p.findInTree(tree.RootNode(), source), nil
-}
-
-// MatchNode reports one match of this pattern at node, or nil.
-func (p *Pattern) MatchNode(node *gotreesitter.Node, source []byte) *SyntaxMatch {
-	if p == nil || p.root == nil || node == nil || !node.IsNamed() {
-		return nil
-	}
-	st := newMatchState()
-	if !p.matchIR(p.root, node, source, st) {
-		return nil
-	}
-	return &SyntaxMatch{
-		StartByte: int(node.StartByte()),
-		EndByte:   int(node.EndByte()),
-		Line:      lineNumberAt(source, int(node.StartByte())),
-		Text:      node.Text(source),
-		Captures:  p.capturesFrom(st),
-	}
 }

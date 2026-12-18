@@ -53,20 +53,6 @@ type TaskRecord struct {
 	UpdatedAt   float64        `json:"updated_at"`
 }
 
-func NewTaskRecord(id int, subject string) *TaskRecord {
-	now := NowSeconds()
-	return &TaskRecord{
-		ID:        id,
-		Subject:   subject,
-		Status:    TaskStatusPending,
-		Blocks:    []int{},
-		BlockedBy: []int{},
-		Metadata:  map[string]any{},
-		CreatedAt: now,
-		UpdatedAt: now,
-	}
-}
-
 func (r *TaskRecord) Clone() *TaskRecord {
 	if r == nil {
 		return nil

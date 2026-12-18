@@ -63,12 +63,6 @@ func (rec *requestRecorder) last(t *testing.T) loggedRequest {
 	return rec.requests[len(rec.requests)-1]
 }
 
-func (rec *requestRecorder) count() int {
-	rec.mu.Lock()
-	defer rec.mu.Unlock()
-	return len(rec.requests)
-}
-
 func (rec *requestRecorder) countPath(path string) int {
 	rec.mu.Lock()
 	defer rec.mu.Unlock()

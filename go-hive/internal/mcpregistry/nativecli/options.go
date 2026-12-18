@@ -365,8 +365,6 @@ type fatalError struct {
 	message string
 }
 
-func (e *fatalError) Error() string { return e.message }
-
 // pyRepr renders a string the way Python's repr does for the error messages
 // that quote a user-supplied value.
 func pyRepr(value string) string {

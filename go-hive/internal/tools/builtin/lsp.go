@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"strings"
 	"sync"
 	"time"
 
@@ -340,15 +339,3 @@ func errorsIsTimeout(err error) bool {
 	}
 	return false
 }
-
-// ExecuteLSP runs the lsp tool against root using a short-lived toolbox.
-// Callers that serve many calls should keep an LSPToolbox instead so language
-// servers stay warm.
-func ExecuteLSP(ctx context.Context, root, home string, input map[string]any) (Result, error) {
-	toolbox := NewLSPToolbox(root, home)
-	defer toolbox.Close()
-	return toolbox.Execute(ctx, input)
-}
-
-// LSPToolName normalizes a configured tool name for registration helpers.
-func LSPToolName() string { return strings.TrimSpace(ToolLSP) }

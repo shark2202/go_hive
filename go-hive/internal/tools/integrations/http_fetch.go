@@ -49,9 +49,6 @@ func batch2DecodeJSONObject(body []byte) (map[string]any, map[string]any) {
 	return integrationkit.DecodeJSONObject(body)
 }
 
-// batch2Snippet trims a response body for error messages.
-func batch2Snippet(body []byte) string { return integrationkit.Snippet(body) }
-
 // batch2Object reads a nested object, returning an empty map when absent.
 func batch2Object(root map[string]any, key string) map[string]any {
 	return integrationkit.Object(root, key)
@@ -61,9 +58,6 @@ func batch2Object(root map[string]any, key string) map[string]any {
 func batch2Array(root map[string]any, key string) []any {
 	return integrationkit.Array(root, key)
 }
-
-// stripHTMLTags mirrors wikipedia_tool's regex-based tag removal.
-func stripHTMLTags(text string) string { return integrationkit.StripHTMLTags(text) }
 
 // htmlUnescape decodes the small entity set Wikipedia and DuckDuckGo emit.
 func htmlUnescape(text string) string { return integrationkit.UnescapeHTML(text) }

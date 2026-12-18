@@ -225,14 +225,6 @@ func (r *ReminderRuntime) Take(sessionID string) []ReminderView {
 	return out
 }
 
-// TakeBlock drains the pending queue and returns the bodies wrapped as one
-// <system-reminder> block, ready to inject into a conversation. Empty when
-// nothing is due. This is the in-process equivalent of reading the REST
-// surface (either consumer drains the same queue).
-func (r *ReminderRuntime) TakeBlock(sessionID string) string {
-	return remindersBlock(r.Take(sessionID))
-}
-
 // Peek returns the pending queue without consuming it (ReminderHub.pending).
 func (r *ReminderRuntime) Peek(sessionID string) []ReminderView {
 	state := r.lookup(sessionID)

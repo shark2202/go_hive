@@ -16,17 +16,6 @@ import (
 	"github.com/shark2202/go_hive/go-hive/internal/tools/integrationkit"
 )
 
-// resolveAccountToken resolves a module credential for the current call: an
-// account alias the action selected wins over the module's single token. A
-// selected alias that does not resolve yields "" so the caller reports its own
-// auth error, matching upstream returning None from get_by_alias.
-func resolveAccountToken(rt *Runtime, moduleID, provider string) string {
-	if token, handled := rt.ResolveAccountToken(provider); handled {
-		return token
-	}
-	return moduleToken(rt, moduleID)
-}
-
 // moduleToken resolves the module's own credential from WithCredential or the
 // runtime environment lookup.
 func moduleToken(rt *Runtime, moduleID string) string {

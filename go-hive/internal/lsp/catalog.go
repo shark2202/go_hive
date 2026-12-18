@@ -2,7 +2,6 @@ package lsp
 
 import (
 	_ "embed"
-	"errors"
 	"fmt"
 )
 
@@ -45,17 +44,4 @@ func EmbeddedCatalogSize() int {
 		return 0
 	}
 	return len(cfg.Servers)
-}
-
-// EmbeddedCatalog returns the compiled-in definitions. Callers must treat the
-// result as read-only.
-func EmbeddedCatalog() (map[string]*ServerDef, error) {
-	cfg, err := parseCatalog(embeddedDefaults)
-	if err != nil {
-		return nil, err
-	}
-	if len(cfg.Servers) == 0 {
-		return nil, errors.New("lsp: embedded catalog is empty")
-	}
-	return cfg.Servers, nil
 }

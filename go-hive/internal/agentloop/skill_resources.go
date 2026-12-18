@@ -28,10 +28,6 @@ func NewSkillFileReadInterceptor(dirs []string) *SkillFileReadInterceptor {
 	return &SkillFileReadInterceptor{SkillDirs: normalized}
 }
 
-func (i *SkillFileReadInterceptor) Intercept(toolName string, toolInput map[string]any) (ToolResult, bool) {
-	return InterceptSkillFileRead(toolName, toolInput, i.SkillDirs)
-}
-
 func InterceptSkillFileRead(toolName string, toolInput map[string]any, skillDirs []string) (ToolResult, bool) {
 	if toolName != "view_file" || len(skillDirs) == 0 {
 		return ToolResult{}, false

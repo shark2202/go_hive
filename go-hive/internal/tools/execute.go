@@ -110,8 +110,6 @@ func NewToolPool(maxWorkers int, name string) *ToolPool {
 
 func (p *ToolPool) Name() string { return p.name }
 
-func (p *ToolPool) MaxWorkers() int { return p.maxSize }
-
 func (p *ToolPool) run(ctx context.Context, fn func(context.Context) (ToolResult, error)) (ToolResult, error) {
 	p.sem <- struct{}{}
 	defer func() { <-p.sem }()

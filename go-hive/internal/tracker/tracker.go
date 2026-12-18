@@ -217,18 +217,6 @@ func PruneChangeLog(db *sql.DB) error {
 	return err
 }
 
-func GetTrackerMeta(db *sql.DB, key string) (string, bool, error) {
-	var value string
-	err := db.QueryRow("SELECT value FROM _tracker_meta WHERE key = ?", key).Scan(&value)
-	if errors.Is(err, sql.ErrNoRows) {
-		return "", false, nil
-	}
-	if err != nil {
-		return "", false, err
-	}
-	return value, true, nil
-}
-
 func SetTrackerMeta(db *sql.DB, key, value string) error {
 	_, err := db.Exec(
 		"INSERT OR REPLACE INTO _tracker_meta(key, value, updated_at) VALUES (?, ?, ?)",

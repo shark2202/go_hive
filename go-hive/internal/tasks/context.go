@@ -36,5 +36,3 @@ func CurrentExecContext() ExecContext {
 func CurrentAgentID() string { return CurrentExecContext().AgentID }
 
 func CurrentSessionID() string { return CurrentExecContext().SessionID }
-
-func CurrentUsageAgentID() string { return CurrentExecContext().UsageAgentID }

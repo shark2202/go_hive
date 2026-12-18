@@ -78,15 +78,6 @@ func workerTaskToolDefs() []llm.ToolDef {
 	return newWorkerTaskToolSet("", "worker").Defs()
 }
 
-// Has reports whether name is one of the worker task tools.
-func (s *workerTaskToolSet) Has(name string) bool {
-	if s == nil {
-		return false
-	}
-	_, ok := s.byName[name]
-	return ok
-}
-
 // Execute runs one task tool against this worker's own list. A rejected
 // operation is a normal result carrying success=false, as on the queen side.
 func (s *workerTaskToolSet) Execute(name string, input map[string]any) (content string, isError bool, handled bool) {

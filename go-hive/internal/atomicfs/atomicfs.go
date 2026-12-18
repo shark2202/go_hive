@@ -87,14 +87,6 @@ func AppendJSONL(path string, v any) error {
 	return f.Sync()
 }
 
-func ReadAll(path string) ([]byte, error) {
-	data, err := os.ReadFile(path)
-	if err != nil {
-		return nil, fmt.Errorf("read %s: %w", path, err)
-	}
-	return data, nil
-}
-
 func Exists(path string) bool {
 	_, err := os.Stat(path)
 	return err == nil

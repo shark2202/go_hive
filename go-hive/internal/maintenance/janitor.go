@@ -10,7 +10,6 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
-	"strconv"
 	"strings"
 	"time"
 
@@ -525,12 +524,4 @@ func expandUser(path string) string {
 		}
 	}
 	return path
-}
-
-func parsePort(value string) *int {
-	n, err := strconv.Atoi(strings.TrimSpace(value))
-	if err != nil {
-		return nil
-	}
-	return &n
 }

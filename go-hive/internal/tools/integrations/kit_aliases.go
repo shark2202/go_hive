@@ -88,10 +88,6 @@ func paramEnumDefault(typ string, value any, values []string) map[string]any {
 	return integrationkit.ParamEnumDefault(typ, value, values)
 }
 
-// paramArrayOfObjects is the upstream list[dict] shape: an array whose items
-// are free-form objects (additionalProperties: true).
-func paramArrayOfObjects() map[string]any { return integrationkit.ParamArrayOfObjects() }
-
 func stringArg(input map[string]any, name string) string {
 	return integrationkit.StringArg(input, name)
 }

@@ -21,12 +21,6 @@ func SetDefaultEventBus(bus *eventbus.EventBus) {
 	eventBusMu.Unlock()
 }
 
-func SetBusResolver(resolver func(sessionID string) *eventbus.EventBus) {
-	eventBusMu.Lock()
-	busResolver = resolver
-	eventBusMu.Unlock()
-}
-
 func getEventBus(explicit *eventbus.EventBus, sessionID string) *eventbus.EventBus {
 	if explicit != nil {
 		return explicit

@@ -143,19 +143,6 @@ func (c *fileStateCache) checkFresh(absPath string) (freshness, string) {
 	return freshnessStale, "content changed on disk since the last read (sha256 differs)"
 }
 
-// forget drops one entry; upstream exposes it as a test hook.
-func (c *fileStateCache) forget(absPath string) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	delete(c.entries, absPath)
-	for i, existing := range c.order {
-		if existing == absPath {
-			c.order = append(c.order[:i], c.order[i+1:]...)
-			break
-		}
-	}
-}
-
 // len reports the number of tracked paths (test hook for the LRU bound).
 func (c *fileStateCache) len() int {
 	c.mu.Lock()

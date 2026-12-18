@@ -62,16 +62,6 @@ func NewSkillsManager(config *SkillsManagerConfig) *SkillsManager {
 	return &SkillsManager{config: config}
 }
 
-func NewSkillsManagerFromPrecomputed(catalogPrompt, protocolsPrompt string) *SkillsManager {
-	return &SkillsManager{
-		config:          DefaultSkillsManagerConfig(),
-		loaded:          true,
-		catalogPrompt:   catalogPrompt,
-		protocolsPrompt: protocolsPrompt,
-		allowlistedDirs: []string{},
-	}
-}
-
 func (m *SkillsManager) Load() {
 	m.snapshotMu.Lock()
 	if m.loaded {

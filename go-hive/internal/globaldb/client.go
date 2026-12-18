@@ -61,10 +61,6 @@ func NewClient(baseURL, jwt string) *Client {
 	}
 }
 
-func (c *Client) SetTransport(rt http.RoundTripper) {
-	c.HTTP.Transport = rt
-}
-
 func (c *Client) Request(ctx context.Context, method, path string, body any, params url.Values) (any, error) {
 	target := c.BaseURL + path
 	if len(params) > 0 {

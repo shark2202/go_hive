@@ -644,13 +644,6 @@ func (rt *Runtime) ModuleToken(ctx context.Context, cfg *ModuleConfig) (string, 
 	return refreshed, nil, nil
 }
 
-// AccessToken resolves the module's access token for one call.
-func (rt *Runtime) AccessToken(ctx context.Context, moduleID string) (string, error) {
-	cfg, _ := rt.moduleConfig(moduleID)
-	token, _, err := rt.ModuleToken(ctx, cfg)
-	return token, err
-}
-
 // RefreshAccessToken forces a new OAuth2 access token (the 401 retry path).
 func (rt *Runtime) RefreshAccessToken(ctx context.Context, moduleID string) (string, error) {
 	cfg, getenv := rt.moduleConfig(moduleID)

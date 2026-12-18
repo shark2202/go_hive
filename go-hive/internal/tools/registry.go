@@ -55,16 +55,6 @@ func defaultLogSink(rec LogRecord) {
 	}
 }
 
-func SetLogSink(sink LogSink) {
-	logSinkMu.Lock()
-	if sink == nil {
-		globalSink = defaultLogSink
-	} else {
-		globalSink = sink
-	}
-	logSinkMu.Unlock()
-}
-
 func (r *ToolRegistry) SetLogSink(sink LogSink) { r.logSink = sink }
 
 func (r *ToolRegistry) logInfo(msg string, fields map[string]any) {
@@ -73,10 +63,6 @@ func (r *ToolRegistry) logInfo(msg string, fields map[string]any) {
 
 func (r *ToolRegistry) logWarning(msg string) {
 	r.emit(LogRecord{Level: "warning", Message: msg})
-}
-
-func (r *ToolRegistry) logError(msg string, err error) {
-	r.emit(LogRecord{Level: "error", Message: msg, Err: err})
 }
 
 func (r *ToolRegistry) emit(rec LogRecord) {

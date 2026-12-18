@@ -40,16 +40,3 @@ func ParamArrayOfObjects() map[string]any {
 		"items": map[string]any{"type": "object", "additionalProperties": true},
 	}
 }
-
-// MapArg reads a nested object input. Missing values return nil so callers can
-// distinguish "absent" from "empty object".
-func MapArg(input map[string]any, name string) map[string]any {
-	value, ok := input[name]
-	if !ok || value == nil {
-		return nil
-	}
-	if object, ok := value.(map[string]any); ok {
-		return object
-	}
-	return nil
-}

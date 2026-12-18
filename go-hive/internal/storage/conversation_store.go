@@ -166,29 +166,6 @@ func (s *FileConversationStore) DeletePartsBefore(seq int, runID string) error {
 	return nil
 }
 
-func (s *FileConversationStore) Close() error { return nil }
-
-func (s *FileConversationStore) Clear() error {
-	for _, dir := range []string{s.partsDir, s.partialsDir} {
-		files, err := jsonFiles(dir)
-		if err != nil {
-			return err
-		}
-		for _, f := range files {
-			if err := os.Remove(f); err != nil && !errors.Is(err, os.ErrNotExist) {
-				return err
-			}
-		}
-	}
-	for _, name := range []string{"cursor.json", "meta.json"} {
-		p := filepath.Join(s.base, name)
-		if err := os.Remove(p); err != nil && !errors.Is(err, os.ErrNotExist) {
-			return err
-		}
-	}
-	return nil
-}
-
 func (s *FileConversationStore) Destroy() error {
 	if _, err := os.Stat(s.base); err != nil {
 		if errors.Is(err, os.ErrNotExist) {

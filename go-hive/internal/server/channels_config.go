@@ -17,7 +17,6 @@ package server
 
 import (
 	"github.com/shark2202/go_hive/go-hive/internal/channels"
-	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 )
 
 // ChannelSection is one configured channel entry.
@@ -43,9 +42,4 @@ func ChannelSections(config map[string]any) []ChannelSection {
 		sections = append(sections, ChannelSection{Name: plugin.Name, Enabled: plugin.Enabled})
 	}
 	return sections
-}
-
-// ChannelSectionsFromHome is ChannelSections over HIVE_HOME/configuration.json.
-func ChannelSectionsFromHome(home hivehome.Home) []ChannelSection {
-	return ChannelSections(HiveConfig(home))
 }

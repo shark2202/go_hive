@@ -147,16 +147,6 @@ func preferredModel(section map[string]any) string {
 	return defaultPreferredModel
 }
 
-// DefaultLLMResolver builds an HTTP completer from the `llm` section, reading
-// the real credential store and named endpoints for its credential-backed key
-// steps.
-//
-// Parity: framework/pipeline/stages/llm_provider.py::LlmProviderStage.initialize,
-// framework/config.py::get_api_key, framework/config.py::get_api_keys
-func DefaultLLMResolver(home hivehome.Home, model string) (llm.Completer, error) {
-	return DefaultLLMResolverWith(home, model, nil)
-}
-
 // DefaultLLMResolverWith is DefaultLLMResolver with the credential-backed key
 // steps supplied by sources (nil reads the real store).
 //

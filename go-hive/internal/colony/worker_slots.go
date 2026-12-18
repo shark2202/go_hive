@@ -92,15 +92,6 @@ func (g *workerSlotGate) setCapacity(capacity int) {
 	g.mu.Unlock()
 }
 
-func (g *workerSlotGate) currentCapacity() int {
-	if g == nil {
-		return 0
-	}
-	g.mu.Lock()
-	defer g.mu.Unlock()
-	return g.capacity
-}
-
 // broadcastLocked wakes every waiter. The caller holds mu.
 func (g *workerSlotGate) broadcastLocked() {
 	close(g.wake)

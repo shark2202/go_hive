@@ -145,15 +145,7 @@ func batch4BodySlice(t *testing.T, value any) []any {
 
 type batch4TimeoutError struct{}
 
-func (batch4TimeoutError) Error() string   { return "i/o timeout" }
-func (batch4TimeoutError) Timeout() bool   { return true }
-func (batch4TimeoutError) Temporary() bool { return true }
-
 type batch4TimeoutTransport struct{}
-
-func (batch4TimeoutTransport) RoundTrip(*http.Request) (*http.Response, error) {
-	return nil, batch4TimeoutError{}
-}
 
 // ---------------------------------------------------- batch-5 lane-4 kit ---
 
@@ -205,40 +197,10 @@ func (rec *batch5Lane4Recorder) count() int {
 	return len(rec.requests)
 }
 
-// JSON decodes a recorded request body as an object.
-func (req batch5Lane4LoggedRequest) JSON(t *testing.T) map[string]any {
-	t.Helper()
-	var object map[string]any
-	if err := json.Unmarshal(req.Body, &object); err != nil {
-		t.Fatalf("decode body %q: %v", string(req.Body), err)
-	}
-	return object
-}
-
-// JSONValue decodes a recorded request body into any JSON shape.
-func (req batch5Lane4LoggedRequest) JSONValue(t *testing.T) any {
-	t.Helper()
-	var value any
-	if err := json.Unmarshal(req.Body, &value); err != nil {
-		t.Fatalf("decode body %q: %v", string(req.Body), err)
-	}
-	return value
-}
-
-func (req batch5Lane4LoggedRequest) text() string { return string(req.Body) }
-
 func batch5Lane4JSON(w http.ResponseWriter, status int, value any) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(value)
-}
-
-func batch5Lane4Text(w http.ResponseWriter, status int, contentType, text string) {
-	if contentType != "" {
-		w.Header().Set("Content-Type", contentType)
-	}
-	w.WriteHeader(status)
-	_, _ = io.WriteString(w, text)
 }
 
 // batch5Lane4TestRegistry builds a hubspot/obsidian registry pointed at one
@@ -316,16 +278,6 @@ func (rec *batch6Recorder) wrap(next func(http.ResponseWriter, *http.Request, ma
 	}
 }
 
-func (rec *batch6Recorder) at(t *testing.T, index int) batch6LoggedRequest {
-	t.Helper()
-	rec.mu.Lock()
-	defer rec.mu.Unlock()
-	if index < 0 || index >= len(rec.requests) {
-		t.Fatalf("request %d missing (have %d)", index, len(rec.requests))
-	}
-	return rec.requests[index]
-}
-
 func (rec *batch6Recorder) last(t *testing.T) batch6LoggedRequest {
 	t.Helper()
 	rec.mu.Lock()
@@ -334,12 +286,6 @@ func (rec *batch6Recorder) last(t *testing.T) batch6LoggedRequest {
 		t.Fatal("no request recorded")
 	}
 	return rec.requests[len(rec.requests)-1]
-}
-
-func (rec *batch6Recorder) count() int {
-	rec.mu.Lock()
-	defer rec.mu.Unlock()
-	return len(rec.requests)
 }
 
 // batch6Execute runs one action and returns the map result.
@@ -388,14 +334,6 @@ func batch5Lane3TestRegistry(t *testing.T, handler func(http.ResponseWriter, *ht
 		WithCredential("calendar_tool", "test-token"),
 	}
 	return newBatch5Lane3Registry(append(base, opts...)...), recorder
-}
-
-// batch5Lane3RequireBearer asserts the shared Google access token is sent.
-func batch5Lane3RequireBearer(t *testing.T, recorder *batch4Recorder) {
-	t.Helper()
-	if got := recorder.last(t).Header.Get("Authorization"); got != "Bearer test-token" {
-		t.Fatalf("Authorization = %q", got)
-	}
 }
 
 // batch7Lane8TestRegistry builds a scheduling/chat registry pointed at one

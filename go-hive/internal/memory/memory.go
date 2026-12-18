@@ -31,10 +31,6 @@ func QueenMemoryDir(root, queenName string) string {
 	return filepath.Join(root, "memories", "agents", "queens", queenName)
 }
 
-func AgentMemoryDir(root, agentName string) string {
-	return filepath.Join(root, "memories", "agents", agentName)
-}
-
 var frontmatterRe = regexp.MustCompile(`(?s)^---\s*\n(.*?)\n---\s*\n?`)
 
 func ParseFrontmatter(text string) map[string]string {
@@ -189,30 +185,6 @@ func ScanMemoryFiles(dir string) []MemoryFile {
 		files = append(files, MemoryFileFromPath(filepath.Join(dir, c.name)))
 	}
 	return files
-}
-
-var slugRe = regexp.MustCompile(`[^a-z0-9]+`)
-
-func SlugifyMemoryName(raw string) string {
-	slug := strings.Trim(slugRe.ReplaceAllString(strings.ToLower(strings.TrimSpace(raw)), "-"), "-")
-	if slug == "" {
-		return "memory"
-	}
-	return slug
-}
-
-func AllocateMemoryFilename(dir, name, suffix string) string {
-	if suffix == "" {
-		suffix = ".md"
-	}
-	base := SlugifyMemoryName(name)
-	candidate := base + suffix
-	for counter := 2; ; counter++ {
-		if _, err := os.Stat(filepath.Join(dir, candidate)); err != nil {
-			return candidate
-		}
-		candidate = base + "-" + itoa(counter) + suffix
-	}
 }
 
 func itoa(n int) string {

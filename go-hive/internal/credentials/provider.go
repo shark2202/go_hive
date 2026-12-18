@@ -24,16 +24,6 @@ func supports(types []CredentialType, credentialType CredentialType) bool {
 	return false
 }
 
-func defaultShouldRefresh(credential *CredentialObject) bool {
-	deadline := time.Now().UTC().Add(5 * time.Minute)
-	for _, key := range credential.Keys.Values() {
-		if key.ExpiresAt != nil && !key.ExpiresAt.After(deadline) {
-			return true
-		}
-	}
-	return false
-}
-
 type StaticProvider struct{}
 
 func (StaticProvider) ProviderID() string { return "static" }

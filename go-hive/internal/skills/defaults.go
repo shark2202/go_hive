@@ -20,14 +20,6 @@ var DefaultSkillRegistry = []struct {
 	{"hive.pdf", "pdf"},
 }
 
-func DefaultSkillDirNames() []string {
-	out := make([]string, 0, len(DefaultSkillRegistry))
-	for _, entry := range DefaultSkillRegistry {
-		out = append(out, entry.Dir)
-	}
-	return out
-}
-
 var DataBufferKeys = []string{}
 
 var skillDefaults = map[string]map[string]any{}

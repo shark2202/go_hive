@@ -106,8 +106,6 @@ var sessionIDPattern = regexp.MustCompile(`^session_[0-9]{8}_[0-9]{6}_[a-z0-9]{8
 
 func NewStore(base string) *Store { return &Store{base: base} }
 
-func (s *Store) Base() string { return s.base }
-
 func (s *Store) GenerateID(now time.Time) (string, error) {
 	var b [4]byte
 	if _, err := rand.Read(b[:]); err != nil {
@@ -263,22 +261,6 @@ func (s *Store) Conversations(id string) *ConversationStore {
 	return &ConversationStore{base: filepath.Join(dir, "conversations")}
 }
 
-func (s *Store) ArtifactsDir(id string) (string, error) {
-	dir, err := s.Dir(id)
-	if err != nil {
-		return "", err
-	}
-	return filepath.Join(dir, "artifacts"), nil
-}
-
-func (s *Store) LogsDir(id string) (string, error) {
-	dir, err := s.Dir(id)
-	if err != nil {
-		return "", err
-	}
-	return filepath.Join(dir, "logs"), nil
-}
-
 type ConversationStore struct {
 	base string
 }
@@ -354,11 +336,6 @@ func (c *ConversationStore) ReadParts() ([]map[string]any, error) {
 	return out, nil
 }
 
-func (c *ConversationStore) PartCount() int {
-	parts, _ := c.ReadParts()
-	return len(parts)
-}
-
 func (c *ConversationStore) WriteMeta(data map[string]any) error {
 	return atomicfs.WriteJSON(filepath.Join(c.base, "meta.json"), data, 0o644)
 }
@@ -379,14 +356,6 @@ func readDerivedJSON(path string, v any) error {
 		return nil
 	}
 	return nil
-}
-
-func (c *ConversationStore) ReadMeta() (map[string]any, error) {
-	var m map[string]any
-	if err := readDerivedJSON(filepath.Join(c.base, "meta.json"), &m); err != nil {
-		return nil, err
-	}
-	return m, nil
 }
 
 func (c *ConversationStore) WriteCursor(cur Cursor) error {

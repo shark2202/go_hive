@@ -335,13 +335,3 @@ func goalCriterionPrompt(criterion *schemas.SuccessCriterion) string {
 	}
 	return strings.Join(parts, "\n")
 }
-
-// GoalContextPrompt renders the goal's criteria/constraints/context block for a
-// prompt. It is the agentloop-side hook so the loop's prompt builders never
-// have to import the goal schema; callers pass schemas.Goal.ToPromptContext().
-//
-// Parity: framework/agent_loop/agent_loop.py::_build_initial_message (reads
-// ctx.goal_context; upstream computes it in the colony runtime).
-func GoalContextPrompt(goalContext string) string {
-	return strings.TrimSpace(goalContext)
-}

@@ -73,16 +73,6 @@ func (rec *batch6Recorder) wrap(next func(http.ResponseWriter, *http.Request, ma
 	}
 }
 
-func (rec *batch6Recorder) at(t *testing.T, index int) batch6LoggedRequest {
-	t.Helper()
-	rec.mu.Lock()
-	defer rec.mu.Unlock()
-	if index < 0 || index >= len(rec.requests) {
-		t.Fatalf("request %d missing (have %d)", index, len(rec.requests))
-	}
-	return rec.requests[index]
-}
-
 func (rec *batch6Recorder) last(t *testing.T) batch6LoggedRequest {
 	t.Helper()
 	rec.mu.Lock()
@@ -91,12 +81,6 @@ func (rec *batch6Recorder) last(t *testing.T) batch6LoggedRequest {
 		t.Fatal("no request recorded")
 	}
 	return rec.requests[len(rec.requests)-1]
-}
-
-func (rec *batch6Recorder) count() int {
-	rec.mu.Lock()
-	defer rec.mu.Unlock()
-	return len(rec.requests)
 }
 
 // batch6TestRegistry builds a lane-1 registry pointed at one fake upstream.

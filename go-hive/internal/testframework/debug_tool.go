@@ -86,9 +86,6 @@ func NewDebugTool(storage *TestStorage, runtime RuntimeStorage) *DebugTool {
 	return &DebugTool{storage: storage, runtime: runtime, categorizer: NewErrorCategorizer()}
 }
 
-// Categorizer exposes the classifier used for uncategorized failures.
-func (d *DebugTool) Categorizer() *ErrorCategorizer { return d.categorizer }
-
 // Analyze loads a test and its latest result and returns the debug report.
 // A missing test is reported in the returned DebugInfo (upstream behavior), not
 // as an error.
@@ -108,12 +105,6 @@ func (d *DebugTool) Analyze(goalID, testID, runID string) (*DebugInfo, error) {
 		return nil, err
 	}
 	return d.build(test, result, runID), nil
-}
-
-// AnalyzeResult builds a report directly from a test and a result, without
-// touching storage.
-func (d *DebugTool) AnalyzeResult(test *Test, result *TestResult, runID string) *DebugInfo {
-	return d.build(test, result, runID)
 }
 
 func (d *DebugTool) build(test *Test, result *TestResult, runID string) *DebugInfo {

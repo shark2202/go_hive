@@ -27,10 +27,6 @@ func (r ResolvedSecret) ExpiresInSeconds() *int {
 	return &seconds
 }
 
-func (r ResolvedSecret) IsOAuth() bool {
-	return r.CredentialType != nil && *r.CredentialType == string(CredentialTypeOAuth2)
-}
-
 type SecretNotFound struct{ Message string }
 
 func (e *SecretNotFound) Error() string { return e.Message }

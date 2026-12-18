@@ -46,23 +46,11 @@ func InstallBatch5Lane2(target *tools.ToolRegistry) int {
 	return data.NewDatabasesRegistry().Install(target)
 }
 
-// newBatch5Lane2Registry builds a registry containing only the lane-2 tools,
-// sharing the Runtime surface used by the rest of the port.
-func newBatch5Lane2Registry(opts ...Option) *Registry {
-	return data.NewDatabasesRegistry(opts...)
-}
-
 // InstallBatch6Lane4 publishes the batch-6 lane-4 data-platform tools
 // (snowflake, bigquery, databricks, redshift, azure_sql, powerbi, sap) into a
 // shared registry and returns the number of tools registered.
 func InstallBatch6Lane4(target *tools.ToolRegistry) int {
 	return data.NewPlatformRegistry().Install(target)
-}
-
-// newBatch6Lane4Registry builds a registry containing only the lane-4 tools,
-// sharing the Runtime surface used by the rest of the port.
-func newBatch6Lane4Registry(opts ...Option) *Registry {
-	return data.NewPlatformRegistry(opts...)
 }
 
 // The collaboration family lives in its domain subpackage
@@ -75,12 +63,6 @@ func newBatch6Lane4Registry(opts ...Option) *Registry {
 // registered.
 func InstallBatch5Lane1(target *tools.ToolRegistry) int {
 	return collab.NewAtlassianRegistry().Install(target)
-}
-
-// newBatch5Lane1Registry builds a registry containing only the lane-1 tools,
-// sharing the Runtime surface used by the rest of the port.
-func newBatch5Lane1Registry(opts ...Option) *Registry {
-	return collab.NewAtlassianRegistry(opts...)
 }
 
 // InstallBatch4 publishes the batch-4 SaaS tools (notion and linear) into a
@@ -120,12 +102,6 @@ func InstallBatch6Lane2(target *tools.ToolRegistry) int {
 	return crm.NewSupportRegistry().Install(target)
 }
 
-// newBatch6Lane2Registry builds a registry containing only the lane-2 tools,
-// sharing the Runtime surface used by the rest of the port.
-func newBatch6Lane2Registry(opts ...Option) *Registry {
-	return crm.NewSupportRegistry(opts...)
-}
-
 // InstallBatch5Lane4 publishes the batch-5 lane-4 tools (hubspot and obsidian)
 // into a shared registry and returns the number of tools registered.
 func InstallBatch5Lane4(target *tools.ToolRegistry) int {
@@ -147,10 +123,4 @@ func newBatch5Lane4Registry(opts ...Option) *Registry {
 // plaid, razorpay) into a shared registry and returns the tool count.
 func InstallBatch6Lane3(target *tools.ToolRegistry) int {
 	return commerce.NewRegistry().Install(target)
-}
-
-// newBatch6Lane3Registry builds a registry containing only the lane-3 tools,
-// sharing the Runtime surface used by the rest of the port.
-func newBatch6Lane3Registry(opts ...Option) *Registry {
-	return commerce.NewRegistry(opts...)
 }

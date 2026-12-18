@@ -84,58 +84,6 @@ func batch5Lane3OAuth(getenv func(string) string) *integrationkit.OAuth2Refresh 
 	})
 }
 
-// batch5Lane4HubSpotOAuth is the `hubspot` credential. Upstream accepts a
-// Private App token or OAuth2; a configured refresh token selects OAuth2.
-func batch5Lane4HubSpotOAuth(getenv func(string) string) *integrationkit.OAuth2Refresh {
-	return oauthRefreshFromEnv(getenv, oauthEnv{
-		module:          "hubspot",
-		defaultTokenURL: "https://api.hubapi.com/oauth/v1/token",
-		clientIDVar:     "HUBSPOT_CLIENT_ID",
-		clientSecretVar: "HUBSPOT_CLIENT_SECRET",
-		refreshTokenVar: "HUBSPOT_REFRESH_TOKEN",
-		accessTokenVar:  "HUBSPOT_ACCESS_TOKEN",
-		tokenURLVar:     "HUBSPOT_TOKEN_URL",
-		expiryVar:       "HUBSPOT_ACCESS_TOKEN_EXPIRES_AT",
-	})
-}
-
-// oauthZohoOAuth is the `zoho_crm` credential. Upstream documents
-// ZOHO_CLIENT_ID / ZOHO_CLIENT_SECRET / ZOHO_REFRESH_TOKEN and derives the
-// token endpoint from ZOHO_ACCOUNTS_DOMAIN (or ZOHO_REGION); the default is
-// the US accounts host.
-func oauthZohoOAuth(getenv func(string) string) *integrationkit.OAuth2Refresh {
-	return oauthRefreshFromEnv(getenv, oauthEnv{
-		module:          "zoho_crm",
-		defaultTokenURL: batch6ZohoTokenURL(getenv),
-		clientIDVar:     "ZOHO_CLIENT_ID",
-		clientSecretVar: "ZOHO_CLIENT_SECRET",
-		refreshTokenVar: "ZOHO_REFRESH_TOKEN",
-		accessTokenVar:  "ZOHO_CRM_ACCESS_TOKEN",
-		tokenURLVar:     "ZOHO_TOKEN_URL",
-		expiryVar:       "ZOHO_CRM_ACCESS_TOKEN_EXPIRES_AT",
-	})
-}
-
-// batch6ZohoTokenURL builds the regional token endpoint. ZOHO_ACCOUNTS_DOMAIN
-// is an explicit base; ZOHO_REGION maps the documented region codes onto
-// accounts.zoho.<code> (us/com is the .com host).
-func batch6ZohoTokenURL(getenv func(string) string) string {
-	if getenv == nil {
-		getenv = os.Getenv
-	}
-	if domain := strings.TrimRight(strings.TrimSpace(getenv("ZOHO_ACCOUNTS_DOMAIN")), "/"); domain != "" {
-		return domain + "/oauth/v2/token"
-	}
-	region := strings.ToLower(strings.TrimSpace(getenv("ZOHO_REGION")))
-	switch region {
-	case "us", "com":
-		return "https://accounts.zoho.com/oauth/v2/token"
-	case "in", "eu", "au", "jp", "uk", "sg", "ca":
-		return "https://accounts.zoho." + region + "/oauth/v2/token"
-	}
-	return "https://accounts.zoho.com/oauth/v2/token"
-}
-
 // oauthValueError renders a refresh failure as the tool's value payload.
 func oauthValueError(err error) map[string]any {
 	var refreshErr *integrationkit.OAuthRefreshError
@@ -165,32 +113,6 @@ func moduleConfig(rt *Runtime, moduleID string) *ModuleConfig {
 		return nil
 	}
 	return rt.Modules[moduleID]
-}
-
-// Account-aware credential resolution, shared by every module whose upstream
-// tool exposes the `account` selector; see the original account_routing.go
-// header (moved into this file by int-split-p3 to keep the assembly root thin).
-// Account-aware credential resolution, shared by every module whose upstream
-// tool exposes the `account` selector (hubspot, notion, discord, mattermost,
-// google docs/gmail/calendar). Upstream, each of those tools calls
-// `credentials.get_by_alias(provider, account)` when an alias is supplied and
-// falls back to its single configured credential otherwise; these helpers
-// reproduce that rule against the runtime's account view.
-//
-// The alias an action selected travels on the per-call runtime view (see
-// integrationkit.Runtime.ForCall and Registry.execute), so the helpers stay
-// parameter-free at every call site. Modules without upstream account support
-// (obsidian; google sheets, whose `account` is a framework tracking parameter)
-// never consult them and keep resolving their single token unchanged.
-// accountToken resolves a module credential for the current call: an account
-// alias the action selected wins over the module's single token. A selected
-// alias that does not resolve yields "" so the caller reports its own auth
-// error, matching upstream returning None from get_by_alias.
-func accountToken(rt *Runtime, moduleID, provider string) string {
-	if token, handled := rt.ResolveAccountToken(provider); handled {
-		return token
-	}
-	return moduleToken(rt, moduleID)
 }
 
 // moduleToken resolves the module's own credential from WithCredential or the

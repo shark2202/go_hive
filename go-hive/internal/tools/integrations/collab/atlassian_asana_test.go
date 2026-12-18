@@ -62,12 +62,6 @@ func (rec *batch5Lane1Recorder) last(t *testing.T) batch5Lane1LoggedRequest {
 	return rec.requests[len(rec.requests)-1]
 }
 
-func (rec *batch5Lane1Recorder) count() int {
-	rec.mu.Lock()
-	defer rec.mu.Unlock()
-	return len(rec.requests)
-}
-
 // batch5Lane1TestRegistry builds a batch-5 lane-1 registry pointed at one fake
 // upstream, with a token and per-test environment overrides.
 func batch5Lane1TestRegistry(t *testing.T, module string, env map[string]string, handler func(http.ResponseWriter, *http.Request, map[string]any), opts ...Option) (*Registry, *batch5Lane1Recorder) {

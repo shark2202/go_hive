@@ -22,7 +22,6 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
-	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -514,9 +513,6 @@ func ParseDate(text string) (time.Time, error) {
 // IsAbstention reports whether questionID is one of the 30 unanswerable
 // questions (the official ids carry an _abs suffix).
 func IsAbstention(questionID string) bool { return strings.Contains(questionID, "_abs") }
-
-// SortIDs sorts ids for a stable report order.
-func SortIDs(ids []string) { sort.Strings(ids) }
 
 func writeJSONFile(path string, value any) error {
 	encoded, err := json.Marshal(value)

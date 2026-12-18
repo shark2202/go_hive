@@ -108,15 +108,6 @@ func modules() map[string]*ModuleConfig {
 
 // ------------------------------------------------------------ shared bits ---
 
-// accountToken resolves a Google module credential for the current
-// call: an account alias the action selected wins over the module's single
-// token (upstream `_get_token(account)` -> credentials.get_by_alias("google",
-// account)). Google Sheets is the one module that keeps moduleToken:
-// upstream treats its `account` parameter as a framework tracking value.
-func accountToken(rt *Runtime, moduleID string) string {
-	return resolveAccountToken(rt, moduleID, "google")
-}
-
 // accountCredential reports whether an alias-aware Google module
 // has a usable credential: the selected account resolves, or the module has a
 // token or an OAuth2 refresh-token source that mints one.

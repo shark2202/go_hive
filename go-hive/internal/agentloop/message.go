@@ -197,21 +197,6 @@ func UpdateCursorNextSeq(cursor map[string]any, nextSeq int) map[string]any {
 	return updated
 }
 
-func GetRunCursor(cursor map[string]any, _ *string) map[string]any {
-	if cursor == nil {
-		return nil
-	}
-	return copyMap(cursor)
-}
-
-func UpdateRunCursor(cursor map[string]any, _ *string, values map[string]any) map[string]any {
-	updated := copyMap(cursor)
-	for k, v := range values {
-		updated[k] = v
-	}
-	return updated
-}
-
 var (
 	reFullResultAt = regexp.MustCompile(`(?i)full result at:\s*(\S+)`)
 	reCharsAtPath  = regexp.MustCompile(`\)\s+at\s+(/\S+)`)
@@ -398,8 +383,6 @@ func findJSONObject(text string) string {
 	}
 	return ""
 }
-
-func strPtr(value string) *string { return &value }
 
 func ptrOrNil(value *string) any {
 	if value == nil {

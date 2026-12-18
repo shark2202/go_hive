@@ -222,20 +222,6 @@ func (s *TestStorage) GetTestsByApprovalStatus(status ApprovalStatus) ([]string,
 	return s.getIndexLocked("by_approval", string(status))
 }
 
-// GetTestsByType returns test IDs with the given test type.
-func (s *TestStorage) GetTestsByType(testType TestType) ([]string, error) {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	return s.getIndexLocked("by_type", string(testType))
-}
-
-// GetTestsByCriteria returns test IDs linked to the parent criterion.
-func (s *TestStorage) GetTestsByCriteria(criteriaID string) ([]string, error) {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	return s.getIndexLocked("by_criteria", criteriaID)
-}
-
 // GetPendingTests returns the goal's tests still awaiting review.
 func (s *TestStorage) GetPendingTests(goalID string) ([]*Test, error) {
 	tests, err := s.GetTestsByGoal(goalID)

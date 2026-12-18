@@ -5,7 +5,6 @@ import (
 	"errors"
 	"fmt"
 	"math"
-	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -14,8 +13,6 @@ import (
 type PlaybookError struct {
 	Message string
 }
-
-func (e *PlaybookError) Error() string { return e.Message }
 
 type PlaybookScriptError struct {
 	Message string
@@ -206,11 +203,6 @@ func NewPlaybookRun(opts RunOptions) *PlaybookRun {
 	}
 }
 
-func (r *PlaybookRun) SetClock(now func() time.Time, sleep func(context.Context, time.Duration) error) {
-	r.now = now
-	r.sleep = sleep
-}
-
 func (r *PlaybookRun) clockNow() time.Time {
 	if r.now != nil {
 		return r.now()
@@ -238,16 +230,6 @@ func (r *PlaybookRun) Phase(title string) {
 	r.phase = &text
 	r.mu.Unlock()
 	r.Log("phase: " + text)
-}
-
-func (r *PlaybookRun) CurrentPhase() *string {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	if r.phase == nil {
-		return nil
-	}
-	out := *r.phase
-	return &out
 }
 
 func (r *PlaybookRun) Lane(name string, opts LaneOptions) {
@@ -670,13 +652,4 @@ func isTruthy(v any) bool {
 		return t != 0
 	}
 	return true
-}
-
-func sortedKeys(m map[string]laneSpec) []string {
-	out := make([]string, 0, len(m))
-	for k := range m {
-		out = append(out, k)
-	}
-	sort.Strings(out)
-	return out
 }

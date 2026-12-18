@@ -163,13 +163,6 @@ type ToolTierState struct {
 	memo         []Tool
 }
 
-func NewToolTierState() *ToolTierState {
-	return &ToolTierState{
-		AlwaysEnabledNames: map[string]struct{}{},
-		GateableNames:      map[string]struct{}{},
-	}
-}
-
 func (s *ToolTierState) PassesAllowlist(name string) bool {
 	if _, ok := s.AlwaysEnabledNames[name]; ok {
 		return true

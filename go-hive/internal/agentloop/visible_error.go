@@ -10,11 +10,6 @@ import (
 // Parity: framework/agent_loop/visible_error.py::PREFIX
 const VisibleErrorPrefix = "[Error: LLM call failed: "
 
-// Parity: framework/agent_loop/visible_error.py::visible_error
-func VisibleError(errorMsg string) string {
-	return "[Error: " + errorMsg + ". Please try again.]"
-}
-
 // Parity: framework/agent_loop/visible_error.py::is_visible_error
 func IsVisibleError(text string) bool {
 	return strings.HasPrefix(strings.TrimLeftFunc(text, isVisibleErrorSpace), VisibleErrorPrefix)

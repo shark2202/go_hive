@@ -358,23 +358,6 @@ type EscalationRecord struct {
 	ResolvedBy       *string        `json:"resolved_by"`
 }
 
-// NewEscalationRecord builds a record with the default open status and a
-// creation stamp, mirroring the dataclass defaults.
-func NewEscalationRecord(escalationID, colonyID, sessionID, correlationToken, parkReason, questionText, channel string) *EscalationRecord {
-	return &EscalationRecord{
-		EscalationID:     escalationID,
-		ColonyID:         colonyID,
-		SessionID:        sessionID,
-		CorrelationToken: correlationToken,
-		ParkReason:       parkReason,
-		QuestionText:     questionText,
-		Channel:          channel,
-		ThreadRef:        map[string]any{},
-		Status:           StatusOpen,
-		CreatedAt:        time.Now().UTC().Format(time.RFC3339Nano),
-	}
-}
-
 func (r *EscalationRecord) ToDict() map[string]any {
 	threadRef := r.ThreadRef
 	if threadRef == nil {

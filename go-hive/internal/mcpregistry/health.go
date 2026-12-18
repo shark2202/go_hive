@@ -16,15 +16,6 @@ type HealthResult struct {
 	Error  any
 }
 
-func (h *HealthResult) ToDict() map[string]any {
-	return map[string]any{
-		"name":   h.Name,
-		"status": h.Status,
-		"tools":  h.Tools,
-		"error":  h.Error,
-	}
-}
-
 type HealthClient interface {
 	ListTools() ([]tools.MCPTool, error)
 	Close() error

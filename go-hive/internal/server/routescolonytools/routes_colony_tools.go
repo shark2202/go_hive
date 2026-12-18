@@ -99,20 +99,6 @@ func (d Deps) colonyExists(colonyID string) bool {
 	return err == nil && !info.IsDir()
 }
 
-func (d Deps) appVersion() string {
-	if d.AppVersion != nil {
-		return d.AppVersion()
-	}
-	return routeutil.AppVersionFromEnv()
-}
-
-func (d Deps) now() time.Time {
-	if d.Clock != nil {
-		return d.Clock()
-	}
-	return time.Now()
-}
-
 func (d Deps) connectedProviders() []string {
 	if d.Connected == nil {
 		return []string{}
@@ -274,10 +260,6 @@ func renderColonyToolServers(catalog map[string][]ColonyToolEntry, enabled []str
 		servers = append(servers, map[string]any{"name": name, "tools": tools})
 	}
 	return servers
-}
-
-func (d Deps) toolsConfigPath(colonyID string) string {
-	return filepath.Join(d.Home.ColoniesDir(), colonyID, "tools.json")
 }
 
 func stringList(value any) ([]string, bool) {

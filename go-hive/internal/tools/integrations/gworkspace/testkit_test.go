@@ -11,7 +11,6 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
-	"net/http/httptest"
 	"net/url"
 	"sync"
 	"testing"
@@ -52,16 +51,6 @@ func (rec *batch4Recorder) wrap(next func(http.ResponseWriter, *http.Request, ma
 	}
 }
 
-func (rec *batch4Recorder) at(t *testing.T, index int) batch4LoggedRequest {
-	t.Helper()
-	rec.mu.Lock()
-	defer rec.mu.Unlock()
-	if index < 0 || index >= len(rec.requests) {
-		t.Fatalf("request %d missing (have %d)", index, len(rec.requests))
-	}
-	return rec.requests[index]
-}
-
 func (rec *batch4Recorder) last(t *testing.T) batch4LoggedRequest {
 	t.Helper()
 	rec.mu.Lock()
@@ -76,21 +65,6 @@ func (rec *batch4Recorder) count() int {
 	rec.mu.Lock()
 	defer rec.mu.Unlock()
 	return len(rec.requests)
-}
-
-// batch4TestRegistry builds a Google Workspace registry pointed at one fake
-// upstream.
-func batch4TestRegistry(t *testing.T, module string, handler func(http.ResponseWriter, *http.Request, map[string]any), opts ...Option) (*Registry, *batch4Recorder) {
-	t.Helper()
-	recorder := &batch4Recorder{}
-	server := httptest.NewServer(recorder.wrap(handler))
-	t.Cleanup(server.Close)
-	base := []Option{
-		WithBaseURL(module, server.URL),
-		WithHTTPClient(server.Client()),
-		WithCredential(module, "test-token"),
-	}
-	return NewRegistry(append(base, opts...)...), recorder
 }
 
 func batch4Execute(t *testing.T, registry *Registry, tool string, input map[string]any) map[string]any {
@@ -121,15 +95,6 @@ func batch4ErrorText(t *testing.T, result map[string]any) string {
 	return text
 }
 
-func batch4BodyMap(t *testing.T, value any) map[string]any {
-	t.Helper()
-	object, ok := value.(map[string]any)
-	if !ok {
-		t.Fatalf("value = %T, want map", value)
-	}
-	return object
-}
-
 func batch4BodySlice(t *testing.T, value any) []any {
 	t.Helper()
 	items, ok := value.([]any)
@@ -141,12 +106,4 @@ func batch4BodySlice(t *testing.T, value any) []any {
 
 type batch4TimeoutError struct{}
 
-func (batch4TimeoutError) Error() string   { return "i/o timeout" }
-func (batch4TimeoutError) Timeout() bool   { return true }
-func (batch4TimeoutError) Temporary() bool { return true }
-
 type batch4TimeoutTransport struct{}
-
-func (batch4TimeoutTransport) RoundTrip(*http.Request) (*http.Response, error) {
-	return nil, batch4TimeoutError{}
-}

@@ -146,19 +146,6 @@ func (r *terminalPTYRegistry) remove(sessionID string) {
 	delete(r.sessions, sessionID)
 }
 
-func (r *terminalPTYRegistry) shutdownAll() {
-	r.mu.Lock()
-	sessions := make([]*terminalPTYSession, 0, len(r.sessions))
-	for _, session := range r.sessions {
-		sessions = append(sessions, session)
-	}
-	r.sessions = make(map[string]*terminalPTYSession)
-	r.mu.Unlock()
-	for _, session := range sessions {
-		_ = session.close(true, 500*time.Millisecond)
-	}
-}
-
 // openTerminalPTY starts bash on a fresh PTY with a sentinel prompt.
 func openTerminalPTY(cwd string, env map[string]string, cols, rows int, idleTimeout time.Duration) (*terminalPTYSession, error) {
 	if cols <= 0 {

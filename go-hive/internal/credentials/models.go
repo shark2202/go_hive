@@ -426,12 +426,3 @@ type CredentialExpiredError struct {
 }
 
 func (e *CredentialExpiredError) Error() string { return e.msg }
-
-type AccountSelectionRequiredError struct {
-	CredentialID      string
-	Provider          string
-	AvailableAccounts []map[string]any
-	msg               string
-}
-
-func (e *AccountSelectionRequiredError) Error() string { return e.msg }

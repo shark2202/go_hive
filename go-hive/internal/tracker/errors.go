@@ -114,64 +114,6 @@ func NotFound(message string, details ...Detail) *CLIError {
 	return &CLIError{Code: "not_found", Message: message, ExitCode: ExitNotFound, Details: details}
 }
 
-func NotRegistered(table string, details ...Detail) *CLIError {
-	all := append([]Detail{{Key: "table", Value: table}}, details...)
-	return &CLIError{
-		Code: "not_registered",
-		Message: fmt.Sprintf(
-			"table %s is not registered for worker writes. The queen must run "+
-				"`hive-tracker register %s --write-columns ... --key-columns ...` first.",
-			pythonRepr(table), table),
-		ExitCode: ExitNotRegistered,
-		Details:  all,
-	}
-}
-
-func Permission(message string, details ...Detail) *CLIError {
-	return &CLIError{Code: "permission_denied", Message: message, ExitCode: ExitPermission, Details: details}
-}
-
-func Denied(message string, details ...Detail) *CLIError {
-	return &CLIError{Code: "denied", Message: message, ExitCode: ExitDenied, Details: details}
-}
-
-func Domain(message string, details ...Detail) *CLIError {
-	return &CLIError{Code: "domain_error", Message: message, ExitCode: ExitDomain, Details: details}
-}
-
-func Busy(message string, details ...Detail) *CLIError {
-	return &CLIError{Code: "busy", Message: message, ExitCode: ExitBusy, Details: details}
-}
-
-func FromSQLite(err error, what string) *CLIError {
-	text := ""
-	if err != nil {
-		text = err.Error()
-	}
-	lower := bytes.ToLower([]byte(text))
-	if bytes.Contains(lower, []byte("locked")) || bytes.Contains(lower, []byte("busy")) {
-		return Busy(fmt.Sprintf(
-			"%s: %s. Another worker or the queen is writing to this tracker right now — wait a moment and re-run the same command.",
-			what, text))
-	}
-	return Domain(fmt.Sprintf("%s: %s", what, text))
-}
-
-func NoColony() *CLIError {
-	return &CLIError{
-		Code: "no_colony",
-		Message: "no colony context — the tracker only exists inside a colony. The queen " +
-			"reaches colony mode by calling suggest_colony and waiting for the user to " +
-			"confirm the Create Colony popup; workers inherit it automatically. " +
-			"(Debug: pass --colony <name>.)",
-		ExitCode: ExitNoColony,
-	}
-}
-
-func pythonRepr(text string) string {
-	return "'" + text + "'"
-}
-
 func Run(fn func() (any, error), asJSON bool, render func(any), stdout, stderr io.Writer) int {
 	result, err := fn()
 	if err != nil {

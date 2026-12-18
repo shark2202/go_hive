@@ -325,22 +325,6 @@ func contains(values []string, want string) bool {
 	return false
 }
 
-func lenOf(v any) (int, bool) {
-	switch x := v.(type) {
-	case []any:
-		return len(x), true
-	case []string:
-		return len(x), true
-	case map[string]any:
-		return len(x), true
-	case map[string]string:
-		return len(x), true
-	case string:
-		return len(x), true
-	}
-	return 0, false
-}
-
 func mergeStringMaps(a, b map[string]string) map[string]string {
 	out := make(map[string]string, len(a)+len(b))
 	for k, v := range a {

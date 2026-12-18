@@ -458,8 +458,6 @@ func parseISOTs(v any) (float64, bool) {
 	return 0, false
 }
 
-func ParseISOTs(v any) (float64, bool) { return parseISOTs(v) }
-
 func toFloat(v any) (float64, bool) {
 	switch x := v.(type) {
 	case float64:

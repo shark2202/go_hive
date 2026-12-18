@@ -189,11 +189,3 @@ func httpError(resp *platformResponse) map[string]any {
 		"error": fmt.Sprintf("HTTP %d: %s", resp.Status, truncateText(string(resp.Body), 500)),
 	}
 }
-
-// intOr reads an integer field with a fallback.
-func intOr(object map[string]any, name string, fallback int64) int64 {
-	if parsed, ok := int64Value(object[name]); ok {
-		return parsed
-	}
-	return fallback
-}

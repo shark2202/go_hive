@@ -403,10 +403,6 @@ func reminderStatePathFor(store *TaskStore, sessionID string) (string, bool) {
 	return filepath.Join(dir, StateFilename), true
 }
 
-func LoadReminderState(sessionID string) *ReminderState {
-	return loadReminderStateFor(GetTaskStore(), sessionID)
-}
-
 func loadReminderStateFor(store *TaskStore, sessionID string) *ReminderState {
 	path, ok := reminderStatePathFor(store, sessionID)
 	if !ok {
@@ -422,10 +418,6 @@ func loadReminderStateFor(store *TaskStore, sessionID string) *ReminderState {
 		return nil
 	}
 	return ReminderStateFromDict(raw)
-}
-
-func SaveReminderState(sessionID string, state *ReminderState) {
-	saveReminderStateFor(GetTaskStore(), sessionID, state)
 }
 
 func saveReminderStateFor(store *TaskStore, sessionID string, state *ReminderState) {

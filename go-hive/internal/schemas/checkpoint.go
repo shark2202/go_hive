@@ -2,9 +2,6 @@ package schemas
 
 import (
 	"encoding/json"
-	"strings"
-	"time"
-	"unicode"
 )
 
 type Checkpoint struct {
@@ -23,62 +20,6 @@ type Checkpoint struct {
 	Description        string         `json:"description"`
 
 	Extra map[string]json.RawMessage `json:"-"`
-}
-
-func TitleCase(s string) string {
-	var b strings.Builder
-	newWord := true
-	for _, r := range s {
-		if unicode.IsLetter(r) {
-			if newWord {
-				b.WriteRune(unicode.ToUpper(r))
-			} else {
-				b.WriteRune(unicode.ToLower(r))
-			}
-			newWord = false
-			continue
-		}
-		b.WriteRune(r)
-		newWord = true
-	}
-	return b.String()
-}
-
-func CreateCheckpoint(checkpointType, sessionID string, runID *string, currentNode string,
-	executionPath []string, dataBuffer map[string]any, nextNode *string,
-	accumulatedOutputs, metricsSnapshot map[string]any, isClean bool, description string) Checkpoint {
-	now := time.Now()
-	checkpointID := "cp_" + checkpointType + "_" + currentNode + "_" + now.Format("20060102_150405")
-	if description == "" {
-		description = TitleCase(strings.ReplaceAll(checkpointType, "_", " ")) + ": " + currentNode
-	}
-	if executionPath == nil {
-		executionPath = []string{}
-	}
-	if dataBuffer == nil {
-		dataBuffer = map[string]any{}
-	}
-	if accumulatedOutputs == nil {
-		accumulatedOutputs = map[string]any{}
-	}
-	if metricsSnapshot == nil {
-		metricsSnapshot = map[string]any{}
-	}
-	return Checkpoint{
-		CheckpointID:       checkpointID,
-		CheckpointType:     checkpointType,
-		SessionID:          sessionID,
-		RunID:              runID,
-		CreatedAt:          ISOTimeString(now),
-		CurrentNode:        &currentNode,
-		NextNode:           nextNode,
-		ExecutionPath:      executionPath,
-		DataBuffer:         dataBuffer,
-		AccumulatedOutputs: accumulatedOutputs,
-		MetricsSnapshot:    metricsSnapshot,
-		IsClean:            isClean,
-		Description:        description,
-	}
 }
 
 func (c Checkpoint) MarshalJSON() ([]byte, error) {

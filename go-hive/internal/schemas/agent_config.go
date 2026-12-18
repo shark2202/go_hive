@@ -421,17 +421,6 @@ func (a *AgentConfig) Validate() error {
 	return nil
 }
 
-func ParseAgentConfig(data []byte) (*AgentConfig, error) {
-	var cfg AgentConfig
-	if err := json.Unmarshal(data, &cfg); err != nil {
-		return nil, err
-	}
-	if err := cfg.Validate(); err != nil {
-		return nil, err
-	}
-	return &cfg, nil
-}
-
 func (a AgentConfig) MarshalJSON() ([]byte, error) {
 	type plain AgentConfig
 	v := plain(a)

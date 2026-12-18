@@ -84,18 +84,6 @@ func (m *queenAwareLLM) counts() (overseer, worker int) {
 	return m.overseerCalls, m.workerCalls
 }
 
-func (m *queenAwareLLM) queenRequests() []llm.CompletionRequest {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	out := make([]llm.CompletionRequest, 0, len(m.requests))
-	for _, req := range m.requests {
-		if isQueenRequest(req) {
-			out = append(out, req)
-		}
-	}
-	return out
-}
-
 // Parity: framework/host/colony_runtime.py::ColonyRuntime.start_overseer
 func TestOverseerToolSurfaceIncludesQueenTools(t *testing.T) {
 	provider := newScriptedLLM(textResponse("idle"))

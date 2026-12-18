@@ -133,12 +133,3 @@ func ReadTranscript(path string) []Entry {
 	}
 	return entries
 }
-
-// truncateTools bounds tool payloads the way the plan specifies.
-func truncateTool(text string, limit int) (string, bool) {
-	runes := []rune(text)
-	if len(runes) <= limit {
-		return text, false
-	}
-	return string(runes[:limit]), true
-}

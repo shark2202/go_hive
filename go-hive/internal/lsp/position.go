@@ -181,12 +181,6 @@ func (ix *TextIndex) UTF16ColumnForRune(line, runeColumn int) (int, bool) {
 	return units, true
 }
 
-// RuneColumnForUTF16 converts a zero-based UTF-16 column to a one-based rune
-// column.
-func (ix *TextIndex) RuneColumnForUTF16(line, utf16Column int) int {
-	return ix.DisplayColumn(line, utf16Column)
-}
-
 // PositionQuery resolves one model-facing location to an LSP position.
 type PositionQuery struct {
 	Line   int    // 1-based line

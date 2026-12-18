@@ -6,7 +6,6 @@ import (
 	"os"
 	"os/user"
 	"path/filepath"
-	"runtime"
 	"strings"
 )
 
@@ -89,10 +88,6 @@ func DefaultRoot() (string, error) {
 		return "", fmt.Errorf("user home: %w", err)
 	}
 	return filepath.Join(usr, ".hive"), nil
-}
-
-func Platform() string {
-	return runtime.GOOS + "/" + runtime.GOARCH
 }
 
 func (h Home) EnsureDirs() error {
@@ -184,16 +179,6 @@ func (c Colony) ToDict() map[string]string {
 		"dir":        c.Dir,
 		"tracker_db": c.TrackerDB,
 	}
-}
-
-func ColonyFromDict(data map[string]any) (Colony, bool) {
-	name, nameOK := data["name"].(string)
-	dir, dirOK := data["dir"].(string)
-	tracker, trackerOK := data["tracker_db"].(string)
-	if !nameOK || name == "" || !dirOK || !trackerOK {
-		return Colony{}, false
-	}
-	return Colony{Name: name, Dir: dir, TrackerDB: tracker}, true
 }
 
 func (h Home) ColonyDir(name string) string { return h.Colony(name).Dir }

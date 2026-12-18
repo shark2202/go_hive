@@ -64,12 +64,6 @@ func (r *reportLLM) AComplete(_ context.Context, req llm.CompletionRequest) (llm
 	}, nil
 }
 
-func (r *reportLLM) callCount() int {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	return r.calls
-}
-
 // blockingLLM holds every worker until its context is cancelled.
 type blockingLLM struct {
 	mu      sync.Mutex

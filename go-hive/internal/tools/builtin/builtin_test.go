@@ -453,21 +453,3 @@ func TestExecuteUnknownToolReturnsError(t *testing.T) {
 		t.Fatal("Execute with unknown tool returned nil error")
 	}
 }
-
-// section returns the text after label up to the next known section header.
-func section(content, label string) string {
-	idx := strings.Index(content, label)
-	if idx < 0 {
-		return ""
-	}
-	rest := content[idx+len(label):]
-	for _, next := range []string{"stdout:", "stderr:"} {
-		if next == label {
-			continue
-		}
-		if n := strings.Index(rest, next); n >= 0 {
-			rest = rest[:n]
-		}
-	}
-	return rest
-}

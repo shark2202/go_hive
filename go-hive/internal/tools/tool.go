@@ -8,10 +8,6 @@ type Tool struct {
 	ConcurrencySafe bool
 }
 
-func NewTool(name, description string) Tool {
-	return Tool{Name: name, Description: description, Parameters: map[string]any{}}
-}
-
 func (t Tool) Schema() map[string]any {
 	params := t.Parameters
 	if params == nil {

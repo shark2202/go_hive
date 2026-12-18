@@ -61,42 +61,6 @@ func (c *TableCountCache) stampLocked() {
 	c.dirty = false
 }
 
-func (c *TableCountCache) freshLocked() bool {
-	return c.hasData && !c.dirty && time.Since(c.mono) <= c.ttl
-}
-
-func (c *TableCountCache) Snapshot(force bool) *CountSnapshot {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-
-	if force || !c.freshLocked() {
-		if force || !c.freshLocked() {
-			counts, err := c.fetcher()
-			if err != nil {
-				if !c.hasData {
-					return nil
-				}
-			} else {
-				c.counts = append([]TableCount(nil), counts...)
-				c.hasData = true
-				c.stampLocked()
-			}
-		}
-	}
-	if !c.hasData {
-		return nil
-	}
-	age := time.Since(c.mono).Seconds()
-	if age < 0 {
-		age = 0
-	}
-	return &CountSnapshot{
-		Tables:     append([]TableCount(nil), c.counts...),
-		UpdatedAt:  c.wall,
-		AgeSeconds: age,
-	}
-}
-
 func FetchGlobalCounts() ([]TableCount, error) {
 	client, err := NewClientFromEnv()
 	if err != nil {
@@ -131,8 +95,6 @@ var GlobalCountCache = NewTableCountCache(FetchGlobalCounts, 60.0)
 var globalUsed atomic.Bool
 
 func NoteGlobalUsed() { globalUsed.Store(true) }
-
-func GlobalWasUsed() bool { return globalUsed.Load() }
 
 func RecordGlobalTables(tables []map[string]any) {
 	counts := make([]TableCount, 0, len(tables))

@@ -345,14 +345,6 @@ func QueenOnlyTools() map[string]struct{} {
 	return out
 }
 
-func IsQueenOnlyPlaybookTool(name string) bool {
-	if _, ok := ColonyQueenTools[name]; !ok {
-		return false
-	}
-	_, independent := IndependentQueenTools[name]
-	return !independent
-}
-
 type WorkerRef struct {
 	ID      string
 	BatchID string
@@ -412,13 +404,6 @@ func UnregisterRunningPlaybook(runID string) {
 		}
 	}
 	runningOrder = kept
-}
-
-func GetRunningPlaybook(runID string) (*RunningPlaybook, bool) {
-	runningMu.Lock()
-	defer runningMu.Unlock()
-	entry, ok := runningEntries[runID]
-	return entry, ok
 }
 
 func StopPlaybooksForColony(colony any) []string {

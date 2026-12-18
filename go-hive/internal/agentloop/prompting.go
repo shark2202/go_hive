@@ -3,7 +3,6 @@ package agentloop
 import (
 	"encoding/json"
 
-	"github.com/shark2202/go_hive/go-hive/internal/hiveclock"
 	"github.com/shark2202/go_hive/go-hive/internal/skills"
 )
 
@@ -26,16 +25,6 @@ type PromptOverrides struct {
 	FocusPrompt  *string
 	Narrative    *string
 	MemoryPrompt *string
-}
-
-// Parity: framework/agent_loop/prompting.py stamp_prompt_datetime. The Python version uses
-func StampPromptDatetime(prompt string) string {
-	local := hiveclock.Now()
-	stamp := "Current date: " + local.Format("2006-01-02 MST (UTC-0700)")
-	if prompt == "" {
-		return stamp
-	}
-	return prompt + "\n\n" + stamp
 }
 
 // Parity: framework/agent_loop/prompting.py build_binding_prompt.
@@ -192,10 +181,6 @@ func JoinSystemPromptParts(static, suffix string) string {
 // Parity: framework/agent_loop/prompting.py build_system_prompt.
 func BuildSystemPrompt(spec PromptSpec) string {
 	return JoinSystemPromptParts(BuildSystemPromptStatic(spec), BuildSystemPromptDynamicSuffix(spec))
-}
-
-func BuildSystemPromptForContext(ctx *AgentContext, overrides PromptOverrides) string {
-	return BuildSystemPrompt(BuildPromptSpec(ctx, overrides))
 }
 
 func BuildSystemPromptPartsForContext(ctx *AgentContext, overrides PromptOverrides) (string, string) {

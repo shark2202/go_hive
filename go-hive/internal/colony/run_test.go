@@ -79,12 +79,6 @@ func (g *gateLLM) AComplete(ctx context.Context, req llm.CompletionRequest) (llm
 	}, nil
 }
 
-func (g *gateLLM) callCount(task string) int {
-	g.mu.Lock()
-	defer g.mu.Unlock()
-	return g.calls[task]
-}
-
 func (g *gateLLM) totalCalls() int {
 	g.mu.Lock()
 	defer g.mu.Unlock()

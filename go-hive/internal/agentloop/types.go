@@ -2,8 +2,6 @@ package agentloop
 
 import (
 	"context"
-	"fmt"
-	"strings"
 	"time"
 
 	"github.com/shark2202/go_hive/go-hive/internal/llm"
@@ -297,36 +295,6 @@ type AgentResult struct {
 	ReliabilityStats map[string]int
 }
 
-func NewAgentResult(success bool) AgentResult {
-	return AgentResult{Success: success, Output: map[string]any{}, ExitReason: "?"}
-}
-
-func (r AgentResult) ToSummary(_ any) string {
-	if !r.Success {
-		if r.Error != nil {
-			return "Failed: " + *r.Error
-		}
-		return "Failed: None"
-	}
-	if len(r.Output) == 0 {
-		return "Completed (no output)"
-	}
-	parts := []string{fmt.Sprintf("Completed with %d outputs:", len(r.Output))}
-	count := 0
-	for key, value := range r.Output {
-		if count >= 5 {
-			break
-		}
-		valueStr := fmt.Sprintf("%v", value)
-		if len(valueStr) > 100 {
-			valueStr = valueStr[:100] + "..."
-		}
-		parts = append(parts, "  - "+key+": "+valueStr)
-		count++
-	}
-	return strings.Join(parts, "\n")
-}
-
 type AgentReport struct {
 	Status  string
 	Summary string
@@ -370,17 +338,4 @@ func (c *AgentContext) SetInputData(pairs ...InputDataPair) {
 		c.InputData[pair.Key] = pair.Value
 	}
 	c.InputDataOrder = order
-}
-
-func ValidateAgentInput(ctx *AgentContext) []string {
-	errors := []string{}
-	if ctx == nil {
-		return errors
-	}
-	for _, key := range ctx.AgentSpec.InputKeys {
-		if _, ok := ctx.InputData[key]; !ok {
-			errors = append(errors, "Missing required input: "+key)
-		}
-	}
-	return errors
 }

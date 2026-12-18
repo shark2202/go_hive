@@ -18,10 +18,6 @@ func WithLLMEnvVar(name string) BootstrapOption {
 	return func(c *bootstrapConfig) { c.llmEnvVar = name }
 }
 
-func WithBootstrapShell(shell ShellType) BootstrapOption {
-	return func(c *bootstrapConfig) { c.shell = &shell }
-}
-
 func EnsureCredentialKeyEnv(opts ...BootstrapOption) {
 	config := &bootstrapConfig{}
 	for _, opt := range opts {

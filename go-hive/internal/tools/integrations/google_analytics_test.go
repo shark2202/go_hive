@@ -16,34 +16,6 @@ import (
 
 // ------------------------------------------------------- google analytics ---
 
-// batch7Lane9GAHandler answers one runReport with the canonical GA4 shape.
-func batch7Lane9GAHandler(t *testing.T, wantPath string, body map[string]any) func(http.ResponseWriter, *http.Request, map[string]any) {
-	t.Helper()
-	return func(w http.ResponseWriter, r *http.Request, request map[string]any) {
-		if r.Method != http.MethodPost || r.URL.Path != wantPath {
-			t.Fatalf("request = %s %s, want POST %s", r.Method, r.URL.Path, wantPath)
-		}
-		if got := r.Header.Get("Authorization"); got != "Bearer test-token" {
-			t.Fatalf("Authorization = %q", got)
-		}
-		if body["metrics"] != nil {
-			metrics := batch4BodySlice(t, request["metrics"])
-			if len(metrics) != len(batch4BodySlice(t, body["metrics"])) {
-				t.Fatalf("metrics = %v, want %v", request["metrics"], body["metrics"])
-			}
-		}
-		batch4WriteJSON(w, http.StatusOK, map[string]any{
-			"dimensionHeaders": []any{map[string]any{"name": "pagePath"}},
-			"metricHeaders":    []any{map[string]any{"name": "sessions"}},
-			"rowCount":         1,
-			"rows": []any{map[string]any{
-				"dimensionValues": []any{map[string]any{"value": "/home"}},
-				"metricValues":    []any{map[string]any{"value": "500"}},
-			}},
-		})
-	}
-}
-
 // Parity: tools/tests/tools/test_google_analytics_tool.py::TestGaRunReport::test_successful_report
 func TestBatch7Lane9GARunReport(t *testing.T) {
 	registry, recorder := batch7Lane9Fake(t, "google_analytics_tool", nil,

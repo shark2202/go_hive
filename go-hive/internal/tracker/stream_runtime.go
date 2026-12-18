@@ -256,14 +256,6 @@ func (a *StreamRuntimeAdapter) StartRun(goalID, goalDescription string, inputDat
 	return a.runtime.StartRun(a.executionID, goalID, goalDescription, inputData)
 }
 
-// EndRun ends this execution's run.
-func (a *StreamRuntimeAdapter) EndRun(success bool, narrative string, outputData map[string]any) error {
-	if a.runtime == nil {
-		return nil
-	}
-	return a.runtime.EndRun(a.executionID, success, narrative, outputData)
-}
-
 // SetNode sets the adapter's node and the stream's node context.
 func (a *StreamRuntimeAdapter) SetNode(nodeID string) {
 	a.mu.Lock()
@@ -286,22 +278,6 @@ func (a *StreamRuntimeAdapter) Decide(intent string, options []DecisionOption, c
 		a.mu.Unlock()
 	}
 	return a.runtime.Decide(a.executionID, intent, options, chosen, reasoning, params)
-}
-
-// RecordOutcome records an outcome for this execution's decision.
-func (a *StreamRuntimeAdapter) RecordOutcome(record OutcomeRecord) {
-	if a.runtime == nil {
-		return
-	}
-	a.runtime.RecordOutcome(a.executionID, record)
-}
-
-// ReportProblem reports a problem for this execution.
-func (a *StreamRuntimeAdapter) ReportProblem(report ProblemReport) string {
-	if a.runtime == nil {
-		return ""
-	}
-	return a.runtime.ReportProblem(a.executionID, report)
 }
 
 // QuickDecision records a single-action decision for this execution.

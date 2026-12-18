@@ -2,8 +2,6 @@ package lsp
 
 import (
 	"context"
-	"sort"
-	"strconv"
 	"sync"
 	"time"
 )
@@ -152,37 +150,6 @@ func (s *diagnosticStore) WaitSince(ctx context.Context, uri string, minVersion 
 		case <-ticker.C:
 		}
 	}
-}
-
-// dedupeDiagnostics is not used by the renderer (which keys on path+range+
-// message); it is retained for unit-level ordering tests of one file.
-func dedupeDiagnostics(items []Diagnostic) []Diagnostic {
-	seen := map[string]struct{}{}
-	out := make([]Diagnostic, 0, len(items))
-	for _, item := range items {
-		key := item.Message + "\x00" +
-			strconv.Itoa(item.Range.Start.Line) + ":" + strconv.Itoa(item.Range.Start.Character) + "-" +
-			strconv.Itoa(item.Range.End.Line) + ":" + strconv.Itoa(item.Range.End.Character)
-		if _, ok := seen[key]; ok {
-			continue
-		}
-		seen[key] = struct{}{}
-		out = append(out, item)
-	}
-	sort.SliceStable(out, func(i, j int) bool {
-		a, b := out[i], out[j]
-		if severityRank(a.Severity) != severityRank(b.Severity) {
-			return severityRank(a.Severity) < severityRank(b.Severity)
-		}
-		if a.Range.Start.Line != b.Range.Start.Line {
-			return a.Range.Start.Line < b.Range.Start.Line
-		}
-		if a.Range.Start.Character != b.Range.Start.Character {
-			return a.Range.Start.Character < b.Range.Start.Character
-		}
-		return a.Message < b.Message
-	})
-	return out
 }
 
 func severityRank(severity int) int {

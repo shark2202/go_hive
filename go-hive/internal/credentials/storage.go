@@ -479,13 +479,6 @@ func (s *EncryptedFileStorage) maybeRebuildIndex() error {
 	return err
 }
 
-func (s *EncryptedFileStorage) rebuildIndex() error {
-	s.indexMu.Lock()
-	defer s.indexMu.Unlock()
-	_, err := s.rebuildIndexLocked()
-	return err
-}
-
 func (s *EncryptedFileStorage) rebuildIndexLocked() (IndexEnvelope, error) {
 	entries, err := os.ReadDir(filepath.Join(s.basePath, "credentials"))
 	if err != nil {

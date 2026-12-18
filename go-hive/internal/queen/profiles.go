@@ -50,11 +50,6 @@ func IsDefaultQueen(id string) bool {
 	return ok
 }
 
-func DefaultQueenProfile(id string) map[string]any {
-	loadDefaultQueens()
-	return defaultQueens[id]
-}
-
 func loadDefaultQueens() {
 	defaultQueensOnce.Do(func() {
 		defaultQueens = map[string]map[string]any{}

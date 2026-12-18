@@ -311,17 +311,6 @@ func pathFromURI(uri string) (string, error) {
 	return filepath.FromSlash(path), nil
 }
 
-func decodeIntPointer(raw json.RawMessage) (*int, error) {
-	if len(raw) == 0 || string(raw) == "null" {
-		return nil, nil
-	}
-	var n int
-	if err := json.Unmarshal(raw, &n); err != nil {
-		return nil, err
-	}
-	return &n, nil
-}
-
 func parseIntID(raw json.RawMessage) (int64, bool) {
 	trimmed := strings.TrimSpace(string(raw))
 	if trimmed == "" || trimmed == "null" {

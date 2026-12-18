@@ -671,16 +671,3 @@ func GetPreset(presetID string) (*Preset, bool) {
 	}
 	return &copied, true
 }
-
-func GetPresets() map[string]*Preset {
-	cat := mustLoadModelCatalog()
-	out := make(map[string]*Preset, len(cat.Presets))
-	for presetID, preset := range cat.Presets {
-		copied := *preset
-		if preset.ModelChoices != nil {
-			copied.ModelChoices = append([]ModelChoice(nil), preset.ModelChoices...)
-		}
-		out[presetID] = &copied
-	}
-	return out
-}

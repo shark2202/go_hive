@@ -4,8 +4,6 @@ package tasks
 
 import "testing"
 
-func integrationStatusPtr(status TaskStatus) *TaskStatus { return &status }
-
 func integrationCreate(t *testing.T, reg *Registry, goal string, subject string) map[string]any {
 	t.Helper()
 	return invokeTool(t, reg, TaskCreate, map[string]any{

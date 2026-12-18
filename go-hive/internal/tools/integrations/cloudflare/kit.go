@@ -22,8 +22,6 @@ type (
 	httpClient   = integrationkit.HTTPClient
 )
 
-func newHTTPClient(client *http.Client) *httpClient { return integrationkit.NewHTTPClient(client) }
-
 func WithHTTPClient(client *http.Client) Option { return integrationkit.WithHTTPClient(client) }
 
 func WithBaseURL(moduleID, baseURL string) Option {

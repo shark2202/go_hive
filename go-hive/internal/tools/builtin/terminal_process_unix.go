@@ -80,11 +80,3 @@ func terminalSignalForAction(action string) (syscall.Signal, bool) {
 	}
 	return 0, false
 }
-
-func terminalIsSignaledExit(code int) bool {
-	switch -code {
-	case int(syscall.SIGINT), int(syscall.SIGTERM), int(syscall.SIGKILL), int(syscall.SIGHUP), int(syscall.SIGUSR1), int(syscall.SIGUSR2):
-		return code < 0
-	}
-	return false
-}

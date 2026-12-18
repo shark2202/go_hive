@@ -530,10 +530,6 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	a.handler.ServeHTTP(w, r)
 }
 
-func (a *App) DistDir() string {
-	return a.distDir
-}
-
 // HasFrontend reports whether NewApp found a dashboard to serve, either on
 // disk or embedded in an embed_ui build.
 func (a *App) HasFrontend() bool {

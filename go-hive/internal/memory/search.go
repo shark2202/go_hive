@@ -32,8 +32,6 @@ import (
 	"strings"
 	"time"
 	"unicode/utf8"
-
-	"github.com/shark2202/go_hive/go-hive/internal/hivehome"
 )
 
 const (
@@ -93,18 +91,6 @@ func (e *ToolError) ToMap() map[string]any {
 }
 
 // ── Scope resolution ──────────────────────────────────────────────────
-
-// SearchHomeRoot resolves $HIVE_HOME the way memory_tools.paths.hive_home does.
-func SearchHomeRoot() string {
-	if home, err := hivehome.Resolve(); err == nil {
-		return home.Root
-	}
-	usr, err := os.UserHomeDir()
-	if err != nil {
-		return ""
-	}
-	return filepath.Join(usr, ".hive")
-}
 
 // SearchScopeRoot is the source root for a scope: <home>/queens or <home>/colonies.
 func SearchScopeRoot(homeRoot string, scope SearchScope) string {

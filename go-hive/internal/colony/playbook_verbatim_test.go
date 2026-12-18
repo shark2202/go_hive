@@ -216,8 +216,12 @@ func TestPlaybookRunLogErrorRowHasNullName(t *testing.T) {
 	if runs[0].Status != "error" || runs[0].Name != nil {
 		t.Fatalf("run log row = %#v, want status=error name=NULL", runs[0])
 	}
-	if !strings.HasPrefix(runs[0].CreatedAt, time.Now().UTC().Format("2006-01-02T15:04:05")) {
-		t.Fatalf("created_at = %q, want a Python isoformat UTC stamp", runs[0].CreatedAt)
+	stamped, err := time.Parse(time.RFC3339Nano, runs[0].CreatedAt)
+	if err != nil {
+		t.Fatalf("created_at = %q is not an RFC 3339 stamp: %v", runs[0].CreatedAt, err)
+	}
+	if age := time.Since(stamped); age < -time.Second || age > 2*time.Minute {
+		t.Fatalf("created_at = %q is %v from now, want a fresh UTC stamp", runs[0].CreatedAt, age)
 	}
 	if strings.Contains(runs[0].CreatedAt, "Z") || !strings.HasSuffix(runs[0].CreatedAt, "+00:00") {
 		t.Fatalf("created_at = %q, want the upstream +00:00 offset", runs[0].CreatedAt)

@@ -1,19 +1,15 @@
 package storage
 
 import (
-	"crypto/rand"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/shark2202/go_hive/go-hive/internal/atomicfs"
+	"github.com/shark2202/go_hive/go-hive/internal/schemas"
 	"os"
 	"path/filepath"
 	"sort"
 	"strings"
-	"time"
-
-	"github.com/shark2202/go_hive/go-hive/internal/atomicfs"
-	"github.com/shark2202/go_hive/go-hive/internal/schemas"
 )
 
 type SessionStore struct {
@@ -27,15 +23,6 @@ func NewSessionStore(basePath string) *SessionStore {
 		BasePath:    base,
 		SessionsDir: filepath.Join(base, "sessions"),
 	}
-}
-
-func (s *SessionStore) GenerateSessionID() string {
-	short := make([]byte, 4)
-	if _, err := rand.Read(short); err != nil {
-		return fmt.Sprintf("session_%s_%08x", time.Now().Format("20060102_150405"),
-			uint32(time.Now().UnixNano()))
-	}
-	return fmt.Sprintf("session_%s_%s", time.Now().Format("20060102_150405"), hex.EncodeToString(short))
 }
 
 func (s *SessionStore) GetSessionPath(sessionID string) (string, error) {
@@ -144,21 +131,6 @@ func (s *SessionStore) DeleteSession(sessionID string) (bool, error) {
 		return false, err
 	}
 	return true, nil
-}
-
-func (s *SessionStore) SessionExists(sessionID string) (bool, error) {
-	statePath, err := s.GetStatePath(sessionID)
-	if err != nil {
-		return false, err
-	}
-	_, statErr := os.Stat(statePath)
-	if statErr == nil {
-		return true, nil
-	}
-	if errors.Is(statErr, os.ErrNotExist) {
-		return false, nil
-	}
-	return false, statErr
 }
 
 func resolveExistingPath(path string) string {

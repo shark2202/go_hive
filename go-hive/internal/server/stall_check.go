@@ -60,10 +60,6 @@ type StallCheckSubscription struct {
 	waiters       sync.WaitGroup
 }
 
-func (s *StallCheckSubscription) Subscriptions() []string {
-	return append([]string(nil), s.subscriptions...)
-}
-
 func (s *StallCheckSubscription) Wait() {
 	s.waiters.Wait()
 }

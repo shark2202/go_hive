@@ -203,43 +203,6 @@ func (s *TestSuiteResult) GetResultsByCategory(category ErrorCategory) []TestRes
 	return out
 }
 
-// MarshalJSON emits declared fields plus preserved extras.
-func (s TestSuiteResult) MarshalJSON() ([]byte, error) {
-	type alias TestSuiteResult
-	return marshalWithExtras(alias(s), s.Extra)
-}
-
-// UnmarshalJSON applies pydantic defaults for the optional counters.
-func (s *TestSuiteResult) UnmarshalJSON(data []byte) error {
-	type alias TestSuiteResult
-	var decoded alias
-	if err := json.Unmarshal(data, &decoded); err != nil {
-		return err
-	}
-	var presence map[string]json.RawMessage
-	if err := json.Unmarshal(data, &presence); err != nil {
-		return err
-	}
-	for _, field := range []string{"goal_id", "total", "passed", "failed"} {
-		if _, ok := presence[field]; !ok {
-			return &ValidationError{Field: field, Problem: "field required"}
-		}
-	}
-	extras, err := decodeExtras(data, decoded)
-	if err != nil {
-		return err
-	}
-	decoded.Extra = extras
-	if decoded.Results == nil {
-		decoded.Results = []TestResult{}
-	}
-	if decoded.Timestamp.IsZero() {
-		decoded.Timestamp = Timestamp{Now()}
-	}
-	*s = TestSuiteResult(decoded)
-	return nil
-}
-
 func validErrorCategory(value ErrorCategory) bool {
 	for _, candidate := range ErrorCategories {
 		if value == candidate {

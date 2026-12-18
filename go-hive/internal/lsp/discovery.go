@@ -6,7 +6,6 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
-	"sort"
 	"strings"
 )
 
@@ -200,12 +199,6 @@ func checkExecutable(path string) error {
 		return fmt.Errorf("%s is not executable", path)
 	}
 	return nil
-}
-
-// SortDiscoveries sorts by name; DiscoverServers already does this, and the
-// helper is exported for callers assembling mixed sets.
-func SortDiscoveries(items []Discovery) {
-	sort.Slice(items, func(i, j int) bool { return items[i].Name < items[j].Name })
 }
 
 func extension(path string) string {

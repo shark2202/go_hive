@@ -31,11 +31,6 @@ type Engine struct {
 // Option mutates the engine during Open.
 type Option func(*Engine)
 
-// WithMailer swaps the delivery transport (tests, proxies).
-func WithMailer(mailer Mailer) Option {
-	return func(e *Engine) { e.mailer = mailer }
-}
-
 // WithProviderAdapter installs the cloud/ESP delivery seam. Without one, a
 // non-SMTP sender keeps the explicit "requires the Aden cloud connector"
 // refusal; with one, quota, suppression, send-log and conversation tracking
@@ -77,9 +72,6 @@ func Open(home string, opts ...Option) (*Engine, error) {
 
 // Dir is the state directory (diagnostics and tests).
 func (e *Engine) Dir() string { return e.dir }
-
-// Threads exposes the conversation store to a reply poller.
-func (e *Engine) Threads() *ThreadStore { return e.threads }
 
 // RecordThreadReply maps an inbound reply's threading headers to the stored
 // conversation and increments its reply count. A token we never minted
