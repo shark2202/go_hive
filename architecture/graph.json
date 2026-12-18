@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "4f94a28dfeee",
+  "generated_at_commit": "b37dc9f70e37",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
-    "packages": 119,
-    "package_edges": 392,
+    "packages": 120,
+    "package_edges": 395,
     "capabilities": 12,
     "capability_edges": 88,
     "layers": 9,
     "contracts": 34,
-    "http_routes": 226,
+    "http_routes": 228,
     "event_types": 77,
-    "warnings": 7
+    "warnings": 10
   },
   "layers": [
     {
@@ -207,13 +207,14 @@
       "depth": 99,
       "description": "生成器为 model.yaml 尚未登记的包临时创建的层；补齐后应消失。",
       "packages": [
+        "internal/acp",
         "internal/astgrep",
         "internal/channels",
         "internal/lsp",
         "internal/streamtoken",
         "internal/testframework"
       ],
-      "package_count": 5
+      "package_count": 6
     }
   ],
   "nodes": [
@@ -538,7 +539,7 @@
       "stability": "evolving",
       "entrypoint": false,
       "note": "",
-      "direct_dependencies": 52,
+      "direct_dependencies": 53,
       "dependents": 6
     },
     {
@@ -815,7 +816,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 3,
-      "dependents": 3
+      "dependents": 4
     },
     {
       "id": "pkg:internal/sentinel",
@@ -1451,7 +1452,7 @@
       "entrypoint": false,
       "note": "",
       "direct_dependencies": 0,
-      "dependents": 37
+      "dependents": 38
     },
     {
       "id": "pkg:internal/logging",
@@ -1584,6 +1585,18 @@
       "note": "",
       "direct_dependencies": 0,
       "dependents": 4
+    },
+    {
+      "id": "pkg:internal/acp",
+      "kind": "technical",
+      "package": "internal/acp",
+      "layer": "unmapped",
+      "responsibility": "未在 architecture/model.yaml 中登记（生成器占位）。",
+      "stability": "evolving",
+      "entrypoint": false,
+      "note": "",
+      "direct_dependencies": 2,
+      "dependents": 1
     },
     {
       "id": "pkg:internal/astgrep",
@@ -2311,6 +2324,16 @@
     {
       "from": "pkg:hive",
       "to": "pkg:internal/version",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/acp",
+      "to": "pkg:internal/hivehome",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/acp",
+      "to": "pkg:internal/queenmail",
       "kind": "depends"
     },
     {
@@ -3156,6 +3179,11 @@
     {
       "from": "pkg:internal/sentinel",
       "to": "pkg:internal/pyenv",
+      "kind": "depends"
+    },
+    {
+      "from": "pkg:internal/server",
+      "to": "pkg:internal/acp",
       "kind": "depends"
     },
     {
@@ -5728,12 +5756,27 @@
     {
       "code": "reverse_dependency",
       "severity": "warning",
+      "message": "反向依赖：internal/acp（unmapped）导入了更高层 internal/hivehome（foundation）"
+    },
+    {
+      "code": "reverse_dependency",
+      "severity": "warning",
+      "message": "反向依赖：internal/acp（unmapped）导入了更高层 internal/queenmail（orchestration）"
+    },
+    {
+      "code": "reverse_dependency",
+      "severity": "warning",
       "message": "反向依赖：internal/streamtoken（unmapped）导入了更高层 internal/credentials（capability）"
     },
     {
       "code": "reverse_dependency",
       "severity": "warning",
       "message": "反向依赖：internal/testframework（unmapped）导入了更高层 internal/atomicfs（foundation）"
+    },
+    {
+      "code": "unmapped_package",
+      "severity": "warning",
+      "message": "包 internal/acp 未在 model.yaml 中映射；已用占位层 unmapped 画出，请补充分层与职责"
     },
     {
       "code": "unmapped_package",

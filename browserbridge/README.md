@@ -128,7 +128,7 @@ Defaults:
 ## Supervised by `hive serve`
 
 The normal way to run this binary is **not** by hand: `hive serve` starts it as a
-detached child (`internal/cli/browser_supervisor.go` in the `go_hive/go-hive`
+detached child (`internal/cli/browser_supervisor_adapters.go` in the `go_hive/go-hive`
 module — the main module deliberately does not import this one) and owns its
 lifecycle. The process boundary is the contract, so keep these properties
 stable:
@@ -152,7 +152,7 @@ The `hive-browser` CLI also starts this binary on demand (upstream
 `HIVE_BROWSERBRIDGE_ARGS`, exactly as they do for the serve supervisor.
 
 The supervisor itself still lives in the main module
-(`internal/cli/browser_supervisor.go`); this binary owns the worker-side idle
+(`internal/cli/browser_supervisor_adapters.go`); this binary owns the worker-side idle
 watchdog. The serve-side keepalive
 (`internal/cli/browser_control.go`) holds one control-RPC connection for the
 runtime's lifetime, re-issues `client_hello(owner_pid)`, subscribes to notify

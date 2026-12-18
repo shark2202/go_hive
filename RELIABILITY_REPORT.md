@@ -1,5 +1,10 @@
 # R6 可靠性故障注入报告（go-hive）
 
+> **历史快照说明（2026-12-18 追加）**
+>
+> 本文件是 2026-11 的故障注入测试记录，其中的 Go 版本、HEAD 与测试数为当时口径；结论作为回归
+> 对比基线保留。
+
 - 工作树：`/Users/mac/hive/.wt/w5-rel`，分支 `w5/rel`
 - 模块：`go_hive/go-hive`（Go 1.26.5，darwin/arm64）
 - 运行方式：`CGO_ENABLED=0 GOPROXY=off GOSUMDB=off GOFLAGS=-mod=mod go test -race ...`（离线、纯 Go）

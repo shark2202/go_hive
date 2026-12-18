@@ -154,7 +154,7 @@ CGO_ENABLED=0 GOPROXY=off GOSUMDB=off GOFLAGS=-mod=mod go test ./...
 
 **已补齐（原 P0 延期项）**：全部路由表（27 个 `Register*Routes` 已在 `app.go` 装配，见 `INTEGRATION_MAP.md`）、集成工具（103/104 个上游模块，仅 `file_system_toolkits` 非工具模块不计，见 `REMAINING_MODULES.md`）、Sentinel（`internal/sentinel`）、browser 工具（`internal/tools/integrations/browser_tools.go` + `cmd/hive-browser` + `browserbridge`）、React dashboard（`frontend/`，`make embed-ui` 可嵌入二进制）、queen/colony 多 worker 编排闭环（`internal/colony`：spawn → 并发 worker → `report_to_parent` → 汇总 → 终态）。
 
-**规模（2026-12-18 工作区实测）**：Go 源码 2,220 个文件 / 约 61.5 万行（`internal/` 占 56.9 万行）；`func Test*` **7,204** 个；`// Parity:` **7,807** 条、`// Parity-exempt:` **2,462** 条。发布包含 `hive`/`hive-cred`/`hive-browser`/`browserbridge` 四个二进制，解压后 `hive serve` 会在同目录自动拉起 `browserbridge`（14830 `/health` 200，SIGTERM 一并回收）。平台矩阵见 `docs/support-matrix.md`。
+**规模（2026-12-18 工作区实测）**：Go 源码 2,220 个文件 / 约 61.5 万行（`internal/` 占 56.9 万行）；`func Test*` **7,205** 个；`// Parity:` **7,807** 条、`// Parity-exempt:` **2,462** 条。发布包含 `hive`/`hive-cred`/`hive-browser`/`browserbridge` 四个二进制，解压后 `hive serve` 会在同目录自动拉起 `browserbridge`（14830 `/health` 200，SIGTERM 一并回收）。平台矩阵见 `docs/support-matrix.md`。
 
 ## 5. 当前实现状态
 

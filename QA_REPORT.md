@@ -1,5 +1,10 @@
 # QA 过程审计（v2：按合并提交回溯）
 
+> **历史快照说明（2026-12-18 追加）**
+>
+> 本文件是对 wave 4 期间合并提交的过程审计记录，结论与违规判定仅针对当时的提交。当前质量门禁
+> 见 `go-hive/Makefile` 的 `ci` / `ci-mirror`，现状见 `QC_REPORT.md`。
+
 | 合并 | 文件 | 新增测试 | parity 注解 | 共享文件 | 结论 |
 | --- | ---: | ---: | ---: | --- | --- |
 | merge w4/embed: 可选 go:embed 前端打包 | 9 | 2 | 2 | go_hive/go-hive/Makefile, go_hive/go-hive/internal/server/app.go | VIOLATION：非 integrator 改共享文件 |

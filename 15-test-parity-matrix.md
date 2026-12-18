@@ -173,7 +173,7 @@
 | --- | --- | --- | --- | --- |
 | `internal/tasks/store_test.go` | 37 | 37 | 0 | `core/framework/tasks/tests/test_store.py`（任务记录、状态流转、归档/恢复、原子写入） |
 | `internal/tasks/tools_test.go` | 25 | 25 | 0 | `core/framework/tasks/tests/test_tools.py`（task 工具、批量创建、hook 门禁、完成后缀、pivot 路由） |
-| `internal/tasks/scoping_test.go` | 8 | 8 | 0 | `core/framework/tasks/tests/test_scoping.py`（session/colony 解析与环境覆盖） |
+| `internal/tasks/scoping_test.go` | 0 | 0 | 0 | 已删除（2026-12-03 sync `f02058bd`）；`scoping.go` 功能仍在，但 `core/framework/tasks/tests/test_scoping.py` 的 8 个用例目前无 Go 对应测试 |
 | `internal/tasks/reminders_test.go` | 44 | 44 | 0 | `core/framework/tasks/tests/test_reminders.py`（提醒生成、去重、完成/阻塞语义） |
 | `internal/tasks/e2e_test.go` | 11 | 11 | 0 | `core/framework/tasks/tests/test_e2e.py`（跨进程持久性、REST 清理、事件发射）；子进程 helper 为 `Parity-exempt` |
 | `internal/tasks/integration_test.go` | 3 | 3 | 0 | `core/framework/tasks/tests/test_integration.py` |
@@ -210,7 +210,7 @@
 | `internal/colony/seed_test.go` | 4 | 4 | 0 | `core/tests/test_colony_seed.py`（dialog goal 作为用户消息、无 goal 时的 carry-on 注记、等待 loop 启动、超时告警） |
 | `internal/colony/worker_definition_test.go` | 6 | 6 | 0 | `core/tests/test_worker_definition.py`（worker 运行时身份、系统提示词逐字节等价、默认 loop config、input_data 绑定、worker.json 序列化与可选 concurrency_hint） |
 | `internal/colony/reap_test.go` | 4 | 4 | 0 | `core/tests/test_colony_reap_timeout.py`（bridge 不响应时放弃关闭、无 worker/无浏览器模块 no-op、错误吞掉、profile 回落 default） |
-| `internal/colony/scheduler_test.go` | 10 | 10 | 0 | `core/tests/test_colony_scheduler.py`（并发上限准入、FIFO 排队、终态补位、停止合成 stopped 报告、batch 元数据、双 batch FIFO；dispatch 门禁/跨 colony 过滤/drain 防御跳过/batch id 格式为 `Parity-exempt`） |
+| `internal/colony/scheduler_test.go` | 0 | 0 | 0 | 已删除（2026-11-28 随 `scheduler.go` 合并进 `runtime.go`）；准入行为现由 `worker_completion_test.go` / `queen_tools_test.go` 覆盖，`core/tests/test_colony_scheduler.py` 的 10 条用例无逐条对应 |
 | `internal/colony/runtime_overseer_test.go` | 14 | 14 | 0 | `core/tests/test_colony_runtime_overseer.py`（goal 公开属性、overseer 持久且幂等、SUBAGENT_REPORT 扁平载荷、崩溃合成失败报告、batch id 顺序、报告按输入序收集、缺失 id、seed 落盘、report_to_parent 仅 worker: 流、非 worker 流不终止、混合工具批仍终止、worker: 流经报告终止） |
 | `internal/colony/worker_tier_spawn_test.go` | 4 | 4 | 0 | `core/tests/test_worker_tier_spawn.py`（keep-set 非空时接线 tier 与三个 provider、空 keep-set 全失效、preload 在 spawn 提升且过滤未知、loaded 集跨重建从 `tool_tiers.json` 恢复） |
 | `internal/colony/worker_binding_test.go` | 2 | 2 | 0 | `core/tests/test_worker_tracker_db_propagation.py`（queen 注入的 binding 在 worker 侧重水化到 colony tracker DB、JSON 往返同形；无 binding 时 tracker 工具以 no colony context 拒绝） |
@@ -222,8 +222,8 @@
 
 | Go 测试文件 | tests | annotated | missing | Python 参考 |
 | --- | --- | --- | --- | --- |
-| `internal/orchestrator/hallucination_test.go` | 24 | 24 | 0 | `core/tests/test_hallucination_detection.py`（`TestDataBufferHallucinationDetection` 10、`TestOutputValidatorHallucinationDetection` 5、`TestEdgeCases` 4，共 19 条对等）；权限视图、键校验、长度上限、schema 子集、`validate_all` 组合 5 条为 `Parity-exempt`（对应 `framework/orchestrator/node.py` / `validator.py` 的无 pytest 行为） |
-| `internal/orchestrator/safe_eval_test.go` | 16 | 16 | 0 | `core/tests/test_safe_eval.py`（122 条上游用例中 120 条逐类对等：`TestLiterals` 8、`TestDataStructures` 6、`TestArithmetic` 11、`TestExecutionTimeout` 4、`TestUnaryOps` 5、`TestComparisons` 13、`TestBooleanOps` 14、`TestTernary` 4、`TestVariables` 5、`TestSubscript` 4、`TestAttributeAccess` 3、`TestFunctionCalls` 16、`TestMethodCalls` 8、`TestSecurity` 9、`TestEdgeConditionPatterns` 10）；`TestExecutionTimeout` 的 2 条 SIGALRM/getitimer 内部用例合并为 1 条 `Parity-exempt` 截止时间轮询用例 |
+| `internal/orchestrator/hallucination_test.go` | 0 | 0 | 0 | 已删除（orchestrator 包于 2026-11-28 删除，未移植）；原对等对象： `core/tests/test_hallucination_detection.py`（`TestDataBufferHallucinationDetection` 10、`TestOutputValidatorHallucinationDetection` 5、`TestEdgeCases` 4，共 19 条对等）；权限视图、键校验、长度上限、schema 子集、`validate_all` 组合 5 条为 `Parity-exempt`（对应 `framework/orchestrator/node.py` / `validator.py` 的无 pytest 行为） |
+| `internal/orchestrator/safe_eval_test.go` | 0 | 0 | 0 | 已删除（orchestrator 包于 2026-11-28 删除，未移植）；原对等对象： `core/tests/test_safe_eval.py`（122 条上游用例中 120 条逐类对等：`TestLiterals` 8、`TestDataStructures` 6、`TestArithmetic` 11、`TestExecutionTimeout` 4、`TestUnaryOps` 5、`TestComparisons` 13、`TestBooleanOps` 14、`TestTernary` 4、`TestVariables` 5、`TestSubscript` 4、`TestAttributeAccess` 3、`TestFunctionCalls` 16、`TestMethodCalls` 8、`TestSecurity` 9、`TestEdgeConditionPatterns` 10）；`TestExecutionTimeout` 的 2 条 SIGALRM/getitimer 内部用例合并为 1 条 `Parity-exempt` 截止时间轮询用例 |
 
 ### 3.17 tools
 

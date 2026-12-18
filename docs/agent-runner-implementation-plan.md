@@ -1,5 +1,11 @@
 # Agent Runner 改造实施方案
 
+> **历史快照说明（2026-12-18 追加）**
+>
+> 本方案已实施。落地时的文件划分与下表略有出入：`max_sessions` 调度在 `internal/acp/runner.go`，
+> ACP queen 配置解码在 `internal/queenmail/config.go`，进程组管理在 `internal/acp/procsys_*.go`，
+> 多 kind dashboard 视图在 `internal/server/routesagents/routes_agents.go`。下表其余路径以当前源码为准。
+
 **从 Claude Code 专用到多 agent 接入**
 
 - 日期：2026-12-04
@@ -1101,16 +1107,16 @@ Claude 适配器当前只产出 `done`（只有最终 JSON），这是**如实�
 | `internal/agentstore/store.go` | 通用 conversations + inbox 存储（从 `claudecode` 抽出） |
 | `internal/acp/client.go` | ACP v1 JSON-RPC client（stdio 帧解析、握手、请求/通知） |
 | `internal/acp/process.go` | 每会话一个进程：懒启动、idle/上限、崩溃检测、重启、`Close` 杀进程组 |
-| `internal/acp/scheduler.go` | 每 queen FIFO pending-refs 队列 + `max_sessions` 调度/唤醒 |
+| `internal/acp/runner.go` | 每 queen FIFO pending-refs 队列 + `max_sessions` 调度/唤醒 |
 | `internal/acp/session.go` | 本地 `conversation id` ↔ `provider_session_id`；`session/new` / `session/load`；续会话降级 |
 | `internal/acp/permission.go` | `session/request_permission` 策略与决定记录 |
 | `internal/acp/runner.go` | ACP 回合编排、超时/取消升级、`stopReason` 映射 |
 | `internal/acp/conversations.go` | ACP 会话记录（复用 `agentstore`） |
 | `internal/acp/transcript.go` | `session/update` → 统一 `Entry`；只追加写入可回放 `transcript/<conversation id>.jsonl`（v1 行格式） |
-| `internal/acp/entry.go` | ACP queen 配置解码（`command` / `protocol_version` / `permission` / `max_sessions` / `idle_seconds`），含默认值 |
+| `internal/queenmail/config.go` | ACP queen 配置解码（`command` / `protocol_version` / `permission` / `max_sessions` / `idle_seconds`），含默认值 |
 | `internal/codex/*`（可选，Phase 5） | 原生 Codex fallback 适配器 |
 | `internal/server/routes_agent_queens.go` | `/api/agent-queens` 路由 |
-| `internal/server/agents.go` | 多 kind dashboard 视图 |
+| `internal/server/routesagents/routes_agents.go` | 多 kind dashboard 视图 |
 | `frontend/src/api/agent-queens.ts` | 通用前端 API |
 | `frontend/src/pages/agent-queen.tsx` | 通用页面 |
 | `docs/agent-runner-implementation-plan.md` | 本文 |
@@ -1217,7 +1223,7 @@ Claude 适配器当前只产出 `done`（只有最终 JSON），这是**如实�
 | 编号 | 问题 | 修复落点 |
 | --- | --- | --- |
 | M-A | 全局并发上限只有文字，无接口/文件落点 | §3.3 `AcquireTurn`/`ReleaseTurn`；Phase 1 改 `claude_runner.go` 的 per-runner channel；新增 `internal/queenmail/limiter.go` |
-| M-B | `max_sessions` 无 FIFO/唤醒契约；字段缺失 | §3.10.2 每 queen FIFO pending-refs + 主动唤醒；`AgentQueen` 加 `MaxSessions`/`IdleSeconds`；新增 `internal/acp/scheduler.go` |
+| M-B | `max_sessions` 无 FIFO/唤醒契约；字段缺失 | §3.10.2 每 queen FIFO pending-refs + 主动唤醒；`AgentQueen` 加 `MaxSessions`/`IdleSeconds`；新增 `internal/acp/runner.go` 中的调度段（落地时未单独建文件） |
 | M-C | 旧 API「同一 handler 别名」与旧信封冲突；flags 产出层矛盾 | §3.7 改为**两个投影**（legacy `queens` 信封 + 旧字段；新 `agents` 信封 + 新字段）；flags 明确派生/持久化 |
 | M-D | `session/resume` 版本归属未定论却写入验收 | §3.4/§3.9.4/Phase 3 证据门：仅在 v1 握手声明时使用；未证实则 load > new；Q1 同步 |
 | M-E | `authenticate` 三处表述冲突、不可执行 | 定为 **Hive 不调用 authenticate**；需要认证返回 needs-auth 文案；§3.9.4/§3.9.5/§5.1/Phase 3 统一 |

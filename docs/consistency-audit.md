@@ -225,7 +225,7 @@
 | `core/framework/storage/concurrent.py` | `internal/storage/concurrent.go` |
 | `core/framework/storage/conversation_store.py` | `internal/colony/worker_transcript.go` |
 | `core/framework/storage/migrate_colony_sessions.py` | `internal/storage/migrate_colony_sessions.go` |
-| `core/framework/storage/migrate_v2.py` | `internal/storage/migrate_v2.go` |
+| `core/framework/storage/migrate_v2.py` | 已并入 `internal/storage/migrate_v3.go`（`migrate_v2.go` 于 2026-12-03 删除） |
 | `core/framework/storage/migrate_v3.py` | `internal/storage/migrate_v3.go` |
 | `core/framework/storage/session_store.py` | `internal/storage/session_store.go` |
 | `core/framework/storage/session_summary.py` | `internal/storage/session_summary.go` |
@@ -280,7 +280,7 @@
 | `core/framework/orchestrator/conversation_judge.py` | `internal/agentloop/llm_judge.go` |
 | `core/framework/orchestrator/goal.py` | `internal/schemas/goal.go` |
 | `core/framework/orchestrator/node.py` | `internal/agentloop/message.go` |
-| `core/framework/orchestrator/safe_eval.py` | `internal/orchestrator/safe_eval.go` |
+| `core/framework/orchestrator/safe_eval.py` | 无（`internal/orchestrator/` 包于 2026-11-28 删除，未移植） |
 | `core/framework/orchestrator/validator.py` | `internal/orchestrator/validator.go` |
 | `core/framework/schemas/goal.py` | `internal/schemas/goal.go` |
 | `core/framework/tasks/tools/register.py` | `internal/tasks/register.go` |
@@ -418,4 +418,3 @@
 | C12 | **273 = 220/27/9/17** |
 | compat | **12/12** |
 | publish | 镜像同步（`7c2cccb`） |
-

@@ -1,6 +1,6 @@
 # 模块清单（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `4f94a28dfeee`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `b37dc9f70e37`
 > 修改分层或职责请改 `architecture/model.yaml`，不要编辑本文件。
 
 ## 分层统计
@@ -15,9 +15,9 @@
 | 执行原语层（`runtime`） | 2 | 唯一的执行原语 AgentLoop：一次 turn 内的模型调用、工具批处理、压缩、预算与停泊。 |
 | 能力层（`capability`） | 39 | 可被循环调用的能力：工具、集成、LLM 传输、记忆、技能、soul、凭据、出站消息。 |
 | 基础层（`foundation`） | 17 | 无业务语义的底座：事件总线、文件存储、schema、原子写、目录布局、限速、质量门禁。 |
-| 未映射层（`unmapped`） | 5 | 生成器为 model.yaml 尚未登记的包临时创建的层；补齐后应消失。 |
+| 未映射层（`unmapped`） | 6 | 生成器为 model.yaml 尚未登记的包临时创建的层；补齐后应消失。 |
 
-共 119 个包、392 条包间 import 边。
+共 120 个包、395 条包间 import 边。
 
 ## 模块表
 
@@ -49,7 +49,7 @@
 | `internal/cli/colonyfork` | assembly | Colony fork 命令族：DM fork 的会话复制/compaction/seed_conversation 与 colony-phase lean handoff 的 sibling colony 创建；通过 Deps 注入生命周期锁、runtime/session 工厂与布局助手，不依赖 internal/cli。 | 14 | 1 |  |
 | `internal/cli/toolcatalog` | assembly | CLI 工具目录投影：task/search 工具、flat surface、Tool Library 与 lifecycle 行；不依赖 internal/cli 的运行时装配。 | 10 | 1 |  |
 | `internal/runtimehealth` | transport | 进程与宿主机资源健康快照，供 /api/health/resources 使用。 | 0 | 1 |  |
-| `internal/server` | transport | HTTP/SSE 传输层：路由注册、会话管理、ChatRuntime 的 turn 队列、colony/tracker/sentinel 适配器与事件桥。 | 52 | 6 |  |
+| `internal/server` | transport | HTTP/SSE 传输层：路由注册、会话管理、ChatRuntime 的 turn 队列、colony/tracker/sentinel 适配器与事件桥。 | 53 | 6 |  |
 | `internal/server/routesagents` | transport | Agent 路由子包：discover、delete、metadata 更新与 check-agent；通过回调注入 session 与凭据校验，不依赖父 server 包。 | 3 | 1 |  |
 | `internal/server/routesapp` | transport | App-extra HTTP 路由子包：资源健康、browser status/stream 与 tab reveal；通过 Deps 注入资源快照，不依赖父 server 包。 | 3 | 1 |  |
 | `internal/server/routesbrowser` | transport | Browser panel HTTP 路由子包：contexts/tabs/close 三端点；通过 Deps 注入 bridge URL 与 client，不依赖父 server 包。 | 2 | 1 |  |
@@ -72,7 +72,7 @@
 | `internal/longmemeval` | orchestration | LongMemEval 基准运行器：数据集读取、题目选择、会话播种、判分与结果汇总（内部评测工具）。 | 4 | 2 |  |
 | `internal/playbook` | orchestration | Playbook 定义与带并发上限的 lane 执行器。 | 2 | 3 |  |
 | `internal/queen` | orchestration | Queen 档案与身份定义（queen_profiles 的 Go 移植）。 | 1 | 8 |  |
-| `internal/queenmail` | orchestration | Queen 之间的信件引擎：信件存储、待投递队列、queens/mail.jsonl 审计日志与 hive MCP stdio 面。 | 3 | 3 |  |
+| `internal/queenmail` | orchestration | Queen 之间的信件引擎：信件存储、待投递队列、queens/mail.jsonl 审计日志与 hive MCP stdio 面。 | 3 | 4 |  |
 | `internal/sentinel` | orchestration | Queen 停泊期的自治监督：nudge / escalate 判定、升级投递、入站回复路由与恢复。 | 6 | 2 |  |
 | `internal/session` | orchestration | 会话记录与磁盘布局：状态、transcript、游标、fork 与冷恢复。 | 3 | 7 |  |
 | `internal/sessionreport` | orchestration | 会话报告打包（report-bundle）：把会话、worker 与证据汇总成一份可交付摘要。 | 0 | 1 |  |
@@ -125,7 +125,7 @@
 | `internal/envcontract` | foundation | 环境变量 / configuration.json 冻结契约的只读守卫（报告模式）。 | 0 | 0 |  |
 | `internal/eventbus` | foundation | 进程内事件总线：AgentEvent、订阅分发、SSE 事件源与事件日志。 | 0 | 10 |  |
 | `internal/hiveclock` | foundation | 可注入时钟：供基准与测试冻结对外可见时间。 | 0 | 3 |  |
-| `internal/hivehome` | foundation | ~/.hive 目录布局解析与 ensure（queens/colonies/memories/credentials/...）。 | 0 | 37 |  |
+| `internal/hivehome` | foundation | ~/.hive 目录布局解析与 ensure（queens/colonies/memories/credentials/...）。 | 0 | 38 |  |
 | `internal/logging` | foundation | serve 路径共享的进程日志 sink（时间戳前缀、目标选择）。 | 1 | 2 |  |
 | `internal/netguard` | foundation | 出站 URL/IP 安全策略：拒绝回环、私网、链路本地、CGNAT、ULA 与 metadata 地址，并在拨号时校验解析 IP。 | 0 | 1 |  |
 | `internal/platform` | foundation | 平台差异：路径、进程与 shell 选择。 | 0 | 2 |  |
@@ -137,6 +137,7 @@
 | `internal/schemas` | foundation | 跨包共享的数据结构与序列化约定（报告、计划、工具 schema）。 | 0 | 8 |  |
 | `internal/storage` | foundation | 会话与检查点的文件存储（part JSON、cursor、index），写入走原子替换。 | 3 | 4 |  |
 | `internal/version` | foundation | 版本字符串与构建信息。 | 0 | 4 |  |
+| `internal/acp` | unmapped | 未在 architecture/model.yaml 中登记（生成器占位）。 | 2 | 1 |  |
 | `internal/astgrep` | unmapped | 未在 architecture/model.yaml 中登记（生成器占位）。 | 0 | 2 |  |
 | `internal/channels` | unmapped | 未在 architecture/model.yaml 中登记（生成器占位）。 | 0 | 2 |  |
 | `internal/lsp` | unmapped | 未在 architecture/model.yaml 中登记（生成器占位）。 | 0 | 1 |  |
@@ -147,6 +148,8 @@
 
 发现反向依赖（低层 import 高层）：
 
+- 反向依赖：internal/acp（unmapped）导入了更高层 internal/hivehome（foundation）
+- 反向依赖：internal/acp（unmapped）导入了更高层 internal/queenmail（orchestration）
 - 反向依赖：internal/streamtoken（unmapped）导入了更高层 internal/credentials（capability）
 - 反向依赖：internal/testframework（unmapped）导入了更高层 internal/atomicfs（foundation）
 
@@ -161,4 +164,4 @@
 
 ---
 
-共 119 个包；层的定义与业务能力对照见 `docs/architecture/README.md` 与 `docs/architecture/capability-tech-crosswalk.md`。
+共 120 个包；层的定义与业务能力对照见 `docs/architecture/README.md` 与 `docs/architecture/capability-tech-crosswalk.md`。

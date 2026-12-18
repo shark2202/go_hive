@@ -1,6 +1,6 @@
 # 接口与契约（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `4f94a28dfeee`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` 的 `contracts:` / `disk_formats:`，加上 `internal/server` 路由注册与 `internal/eventbus` 常量生成。commit: `b37dc9f70e37`
 > 契约是模块之间「靠什么约束交互」的清单：谁提供、谁消费、定义在哪、保证什么、失败怎么表现、变更属于加法还是破坏、由什么机制强制。
 > `providers` / `consumers` 里的 `ext:` 前缀表示外部消费面（前端、运维、MCP server、外部调用方），不是仓库内的包。
 
@@ -16,7 +16,7 @@
 | 其中 磁盘格式（`disk`） | 8 |
 | 其中 工具 schema（`tool-schema`） | 2 |
 | 其中 CLI 命令（`cli`） | 3 |
-| HTTP 路由（`internal/server`，method+path） | 226 |
+| HTTP 路由（`internal/server`，method+path） | 228 |
 | EventType 常量 | 77 |
 | 磁盘格式（人工维护） | 8 |
 
@@ -434,11 +434,13 @@
 
 从 `internal/server` 的非测试文件里正则提取 `mux.HandleFunc("METHOD /path", handler)`：**只覆盖标准库 ServeMux 的「方法 + 路径」式注册**。handler 列取注册闭包中第一个具名调用（优先 `handle*`），纯内联逻辑写 `(inline)`；它只用于阅读，不作为门禁判断。`http.*` 契约是按治理职责划分的族群，不是互斥路由集合；同一条路由可以同时属于一个族群与另一族群的语义边界，全量以本表为准。
 
-共 **226** 条：DELETE 20、GET 92、PATCH 11、POST 85、PUT 18
+共 **228** 条：DELETE 20、GET 94、PATCH 11、POST 85、PUT 18
 
 | 方法 | 路径 | handler | 来源 |
 | --- | --- | --- | --- |
 | GET | `/` | `app.handleSPA` | `internal/server/app.go:223` |
+| GET | `/api/agent-queens` | `deps.Agents` | `internal/server/routes_agent_queens.go:11` |
+| GET | `/api/agent-queens/{kind}/{queen_id}/conversations/{conversation_id}` | `r.PathValue` | `internal/server/routes_agent_queens.go:18` |
 | DELETE | `/api/agents` | `handleDeleteAgent` | `internal/server/routesagents/routes_agents.go:63` |
 | PATCH | `/api/agents/metadata` | `handleUpdateAgentMetadata` | `internal/server/routesagents/routes_agents.go:66` |
 | GET | `/api/browser/contexts` | `handleBrowserPanelContexts` | `internal/server/routesbrowser/routes_browser_panel.go:90` |
@@ -563,8 +565,8 @@
 | POST | `/api/prompts` | `handleCreatePrompt` | `internal/server/routes_prompts_extra.go:53` |
 | DELETE | `/api/prompts/{prompt_id}` | `handleDeletePrompt` | `internal/server/routes_prompts_extra.go:59` |
 | PATCH | `/api/prompts/{prompt_id}` | `handleUpdatePrompt` | `internal/server/routes_prompts_extra.go:56` |
-| POST | `/api/queen-mail/letters` | `handleQueenMailLetter` | `internal/server/routes_queens_mail.go:100` |
-| GET | `/api/queen-mail/queens` | `handleQueenMailQueens` | `internal/server/routes_queens_mail.go:97` |
+| POST | `/api/queen-mail/letters` | `handleQueenMailLetter` | `internal/server/routes_queens_mail.go:106` |
+| GET | `/api/queen-mail/queens` | `handleQueenMailQueens` | `internal/server/routes_queens_mail.go:103` |
 | POST | `/api/queen/create` | `handleQueenCreate` | `internal/server/routesqueens/routes_queens.go:1029` |
 | POST | `/api/queen/initialize-preferences` | `handleQueenInitializePreferences` | `internal/server/routesqueens/routes_queens.go:1032` |
 | GET | `/api/queen/profiles` | `handleQueenListProfiles` | `internal/server/routesqueens/routes_queens.go:1023` |
@@ -632,8 +634,8 @@
 | POST | `/api/sessions/{session_id}/presence` | `handleSessionPresence` | `internal/server/routesexecution/routes_execution.go:121` |
 | POST | `/api/sessions/{session_id}/queen-context` | `handleQueenContext` | `internal/server/routesexecution/routes_execution.go:112` |
 | POST | `/api/sessions/{session_id}/record-message` | `handleRecordUserMessage` | `internal/server/routesexecution/routes_execution.go:115` |
-| DELETE | `/api/sessions/{session_id}/reminders` | `handleDismissSessionReminders` | `internal/server/routes_reminders.go:361` |
-| GET | `/api/sessions/{session_id}/reminders` | `handleGetSessionReminders` | `internal/server/routes_reminders.go:358` |
+| DELETE | `/api/sessions/{session_id}/reminders` | `handleDismissSessionReminders` | `internal/server/routes_reminders.go:353` |
+| GET | `/api/sessions/{session_id}/reminders` | `handleGetSessionReminders` | `internal/server/routes_reminders.go:350` |
 | POST | `/api/sessions/{session_id}/report-bundle` | `handleReportSessionBundle` | `internal/server/routes_sessions.go:150` |
 | POST | `/api/sessions/{session_id}/reveal` | `handleRevealSession` | `internal/server/routes_sessions.go:147` |
 | GET | `/api/sessions/{session_id}/skill-installs` | `deps.handleListSkillInstalls` | `internal/server/routesskills/routes_skills.go:91` |
@@ -770,6 +772,6 @@
 
 ## 覆盖边界
 
-- HTTP 路由表只统计带方法前缀的 `mux.HandleFunc`，共 226 条（含 `GET /` SPA 兜底）；`internal/server/webhook_server.go` 里独立的 `mux.HandleFunc("/", ...)` webhook 入口不在表内。
+- HTTP 路由表只统计带方法前缀的 `mux.HandleFunc`，共 228 条（含 `GET /` SPA 兜底）；`internal/server/webhook_server.go` 里独立的 `mux.HandleFunc("/", ...)` webhook 入口不在表内。
 - SSE 端点没有单独一张表；它们的帧形状写在 `sse.*` 契约明细里，路由本身仍在 HTTP 路由表中。
 - `contracts:` 是人工维护的治理视图，不是从代码自动推导的依赖图；生成器只校验字段完整性、包名与类别，不能证明每条保证在运行期成立。

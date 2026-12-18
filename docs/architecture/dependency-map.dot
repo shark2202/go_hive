@@ -1,5 +1,5 @@
 // go_hive 分层依赖图（生成物，勿手改）
-// 源：architecture/model.yaml + go list -json ./... · commit 4f94a28dfeee
+// 源：architecture/model.yaml + go list -json ./... · commit b37dc9f70e37
 // 箭头 A -> B 读作 A imports B。
 digraph go_hive {
   graph [rankdir=LR, fontname="Helvetica", nodesep=0.28, ranksep=0.9, splines=true];
@@ -154,6 +154,7 @@ digraph go_hive {
   subgraph cluster_unmapped {
     label="未映射层（unmapped）";
     style="rounded,filled"; fillcolor="#ffe4e6"; color="#be123c"; fontsize=11;
+    "internal/acp" [fillcolor="white", color="#be123c"];
     "internal/astgrep" [fillcolor="white", color="#be123c"];
     "internal/channels" [fillcolor="white", color="#be123c"];
     "internal/lsp" [fillcolor="white", color="#be123c"];
@@ -205,6 +206,8 @@ digraph go_hive {
   "hive" -> "internal/tools";
   "hive" -> "internal/tracker";
   "hive" -> "internal/version";
+  "internal/acp" -> "internal/hivehome";
+  "internal/acp" -> "internal/queenmail";
   "internal/agentloop" -> "internal/credentials";
   "internal/agentloop" -> "internal/hiveclock";
   "internal/agentloop" -> "internal/hivehome";
@@ -374,6 +377,7 @@ digraph go_hive {
   "internal/sentinel" -> "internal/llm";
   "internal/sentinel" -> "internal/logging";
   "internal/sentinel" -> "internal/pyenv";
+  "internal/server" -> "internal/acp";
   "internal/server" -> "internal/agentloop";
   "internal/server" -> "internal/agents";
   "internal/server" -> "internal/atomicfs";

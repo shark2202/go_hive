@@ -1,5 +1,5 @@
 %% go_hive 分层依赖图（生成物，勿手改）
-%% 源：architecture/model.yaml + go list -json ./... · commit 4f94a28dfeee
+%% 源：architecture/model.yaml + go list -json ./... · commit b37dc9f70e37
 %% 只画包级 import 边；箭头 A --> B 读作 A imports B（A 依赖 B）。
 flowchart TB
   subgraph layer_entry["入口层（entry）"]
@@ -142,6 +142,7 @@ flowchart TB
   end
   subgraph layer_unmapped["未映射层（unmapped）"]
     direction TB
+    n_internal_acp["internal/acp"]
     n_internal_astgrep["internal/astgrep"]
     n_internal_channels["internal/channels"]
     n_internal_lsp["internal/lsp"]
@@ -193,6 +194,8 @@ flowchart TB
   n_hive --> n_internal_tools
   n_hive --> n_internal_tracker
   n_hive --> n_internal_version
+  n_internal_acp --> n_internal_hivehome
+  n_internal_acp --> n_internal_queenmail
   n_internal_agentloop --> n_internal_credentials
   n_internal_agentloop --> n_internal_hiveclock
   n_internal_agentloop --> n_internal_hivehome
@@ -362,6 +365,7 @@ flowchart TB
   n_internal_sentinel --> n_internal_llm
   n_internal_sentinel --> n_internal_logging
   n_internal_sentinel --> n_internal_pyenv
+  n_internal_server --> n_internal_acp
   n_internal_server --> n_internal_agentloop
   n_internal_server --> n_internal_agents
   n_internal_server --> n_internal_atomicfs
@@ -558,4 +562,4 @@ flowchart TB
   classDef style_foundation fill:#f1f5f9,stroke:#475569,color:#0f172a;
   class n_internal_arghelp,n_internal_atomicfs,n_internal_envcontract,n_internal_eventbus,n_internal_hiveclock,n_internal_hivehome,n_internal_logging,n_internal_netguard,n_internal_platform,n_internal_pyenv,n_internal_quality,n_internal_ratelimit,n_internal_resources,n_internal_runtimelogs,n_internal_schemas,n_internal_storage,n_internal_version style_foundation;
   classDef style_unmapped fill:#ffe4e6,stroke:#be123c,color:#0f172a;
-  class n_internal_astgrep,n_internal_channels,n_internal_lsp,n_internal_streamtoken,n_internal_testframework style_unmapped;
+  class n_internal_acp,n_internal_astgrep,n_internal_channels,n_internal_lsp,n_internal_streamtoken,n_internal_testframework style_unmapped;

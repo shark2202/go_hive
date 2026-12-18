@@ -568,10 +568,10 @@ P0 口径见 `/Users/mac/hive/.omp/WATCHDOG.md`：交付可运行切片，不代
 
 ### 本轮完成（colony worker 调度器移植，基线 1230）
 
-- `internal/colony/scheduler.go`：复刻 `framework/host/colony_runtime.py` 的并行 worker 调度——并发上限（`HIVE_MAX_CONCURRENT_WORKERS`，默认 4）、FIFO `pendingQueue`、单一准入点 `Submit`/`enqueueOrAdmit`（准入时排除自身、队列满则 QUEUED）、终态 `SUBAGENT_REPORT` 触发 `DrainPendingQueue` 逐个补位、`colony_id` 过滤（他 colony 的报告不得释放本 colony 槽位）、停止扫描期 `dispatchBlocked` 门禁（拒绝并合成 stopped 报告）、`CancelQueued` 为每个排队 worker 合成带完整 batch 元数据的终态报告、`StopWorkers` 并发停止活动 worker。
+- `internal/colony/runtime.go` + `worker_status.go`（原 `scheduler.go`，2026-11-28 合并）：复刻 `framework/host/colony_runtime.py` 的并行 worker 调度——并发上限（`HIVE_MAX_CONCURRENT_WORKERS`，默认 4）、FIFO `pendingQueue`、单一准入点 `Submit`/`enqueueOrAdmit`（准入时排除自身、队列满则 QUEUED）、终态 `SUBAGENT_REPORT` 触发 `DrainPendingQueue` 逐个补位、`colony_id` 过滤（他 colony 的报告不得释放本 colony 槽位）、停止扫描期 `dispatchBlocked` 门禁（拒绝并合成 stopped 报告）、`CancelQueued` 为每个排队 worker 合成带完整 batch 元数据的终态报告、`StopWorkers` 并发停止活动 worker。
 - `WorkerStatus` 与上游 StrEnum 值逐字一致（queued/pending/running/completed/failed/stopped）；`IsActive` 含 QUEUED，`IsRunningWorker` 仅 PENDING/RUNNING，与 `_running_worker_count` 的计数口径一致。
 - `SpawnBatch`：空 batch id 铸为 `rpw_%Y%m%dT%H%M%SZ_<8 hex>`，`batch_index` 从 1 起、`batch_size = len(tasks)`，`StartFunc`/`StopFunc` 由运行时注入（测试用 gate 驱动）。
-- `internal/colony/scheduler_test.go`：6 个 parity 测试对应 `core/tests/test_colony_scheduler.py`（低于上限全部启动、超限入队、终态补位、停止为排队 worker 合成 stopped 报告、排队中仍带 batch 元数据、双 batch 共享 FIFO 队列）；另 4 个 `Parity-exempt`（dispatch 门禁拒绝、跨 colony 报告过滤、drain 防御性跳过已取消 worker、batch id 格式）。
+- `internal/colony/worker_completion_test.go` 等（原 `scheduler_test.go`，2026-11-28 随 `scheduler.go` 合并）：6 个 parity 测试对应 `core/tests/test_colony_scheduler.py`（低于上限全部启动、超限入队、终态补位、停止为排队 worker 合成 stopped 报告、排队中仍带 batch 元数据、双 batch 共享 FIFO 队列）；另 4 个 `Parity-exempt`（dispatch 门禁拒绝、跨 colony 报告过滤、drain 防御性跳过已取消 worker、batch id 格式）。
 - 主树测试由 1220 增至 **1230**；refs 由 1276 增至 **1282**，0 missing；`go test ./...`、`go test -race ./internal/colony/`、`go vet`、`gofmt` 全绿。
 
 ### 本轮完成（colony worker_definition + seed + reap + parallel nudge 移植，基线 1220）
@@ -588,8 +588,8 @@ P0 口径见 `/Users/mac/hive/.omp/WATCHDOG.md`：交付可运行切片，不代
 
 ### 本轮完成（orchestrator safe_eval 沙箱求值测试，基线 1197）
 
-- `internal/orchestrator/safe_eval.go`（纯 Go，无 eval/反射执行外部代码）：Python 表达式子集 lexer/parser/evaluator，白名单内置函数与方法、属性私有性检查、幂次守卫（指数绝对值 ≤ 1000、结果 ≤ 4096 bit）、在每个求值节点轮询截止时间（替代 SIGALRM）；数值/比较/布尔/字典序/元组/字符串切片等语义按 Python 对齐。
-- `internal/orchestrator/safe_eval_test.go`：逐类复刻 `core/tests/test_safe_eval.py` 的 15 个测试类，16 个 Go 测试覆盖 120 条上游用例；`TestExecutionTimeout` 的 2 条 SIGALRM/getitimer 内部用例合并为 1 条 `Parity-exempt` 截止时间轮询用例（可观察契约等价）。
+- `internal/orchestrator/safe_eval.go`（已于 2026-11-28 随 orchestrator 包删除，当前无 Go 对应实现）：原为纯 Go、无 eval/反射执行外部代码的实现：Python 表达式子集 lexer/parser/evaluator，白名单内置函数与方法、属性私有性检查、幂次守卫（指数绝对值 ≤ 1000、结果 ≤ 4096 bit）、在每个求值节点轮询截止时间（替代 SIGALRM）；数值/比较/布尔/字典序/元组/字符串切片等语义按 Python 对齐。
+- `internal/orchestrator/safe_eval_test.go`（已删除）：曾逐类复刻 `core/tests/test_safe_eval.py` 的 15 个测试类，16 个 Go 测试覆盖 120 条上游用例；`TestExecutionTimeout` 的 2 条 SIGALRM/getitimer 内部用例合并为 1 条 `Parity-exempt` 截止时间轮询用例（可观察契约等价）。
 - 注解统一为单行逗号分隔 `// Parity:`，使 `check_parity_targets.sh` 真正审计到新引用；refs 由 1118 增至 **1238**，0 missing。
 - 主树测试由 1181 增至 **1197**；`go test`、`go vet`、`gofmt`、`make cross` 全绿。
 
