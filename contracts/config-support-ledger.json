@@ -539,6 +539,234 @@
         "TestBenchmarkConfigWritePreservesCreatedAt",
         "TestConfigurationWritesGoThroughMutateHiveConfig"
       ]
+    },
+    {
+      "path": "queen_mail.groups",
+      "status": "go_extension",
+      "reason": "Go-only group broadcast registry (gohive extension, no Python reference): queen_mail.groups maps a group name to a list of member queen ids. parseGroups drops invalid group names, non-list values and non-string or empty members, and collapses duplicates in configured order; ConfigFromHive stores the result in Config.Groups and the group send path fans one letter out to every member.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "config.Groups = parseGroups(rawGroups)"
+        },
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "func parseGroups("
+        }
+      ],
+      "tests": [
+        "TestConfigReadsGroupsAndLimitMode",
+        "TestConfigRejectsInvalidGroupNames",
+        "TestConfigDropsInvalidGroupMembers",
+        "TestGroupSendFansOutToEachMember"
+      ]
+    },
+    {
+      "path": "queen_mail.group_limit_mode",
+      "status": "go_extension",
+      "reason": "Go-only operator switch (no Python reference): per_send charges a group letter once against the sender's daily limit, per_recipient charges each member; anything other than per_recipient falls back to per_send. ConfigFromHive stores it in Config.GroupLimitMode and the daily-limit counter reads it.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "if rawMode, ok := section[\"group_limit_mode\"].(string); ok && rawMode == GroupLimitPerRecipient {"
+        }
+      ],
+      "tests": [
+        "TestConfigReadsGroupsAndLimitMode",
+        "TestConfigGroupLimitModeDefaultsToPerSend",
+        "TestGroupLimitPerSendChargesOnce",
+        "TestGroupLimitPerRecipientChargesEachMember"
+      ]
+    },
+    {
+      "path": "queen_mail.runners.<kind>.<id>",
+      "status": "go_extension",
+      "reason": "Go-only generalisation of the upstream queen_mail.claude_code.<id> registry (parity: framework/config.py::_claude_code_queen): runners.<kind>.<id> registers a runner agent by kind (claude-code or acp) so one section can host both runner families. ConfigFromHive walks the section, builds claude-code entries with ClaudeQueenFromEntry and acp entries with ACPQueenFromEntry, lets a runners entry win over the legacy claude_code entry for the same id, and preserves unknown kinds in UnknownRunners without starting them.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "if rawRunners, ok := section[\"runners\"].(map[string]any); ok {"
+        },
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "config.Agents[queenID] = ClaudeQueenFromEntry(queenID, entry)"
+        }
+      ],
+      "tests": [
+        "TestRunnersSectionParsesACPAgent",
+        "TestRunnersOverrideLegacyClaudeCode",
+        "TestUnknownRunnerKindIsPreserved"
+      ]
+    },
+    {
+      "path": "queen_mail.runners.<kind>.<id>.name",
+      "status": "go_extension",
+      "reason": "Go-only runner field: display name of the runner agent, falling back to the id when blank or wrongly typed (textOr on both the claude-code and acp entry paths). Same reader and shape as the legacy claude_code.<id>.name; no separate Python reference.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "Name:            textOr(entry[\"name\"], queenID),"
+        }
+      ],
+      "tests": [
+        "TestRunnersOverrideLegacyClaudeCode",
+        "TestClaudeQueenEntryParsesEveryField"
+      ]
+    },
+    {
+      "path": "queen_mail.runners.acp.<id>.title",
+      "status": "go_extension",
+      "reason": "Go-only ACP runner field: the runner's title, defaulting to \"ACP\" when blank or wrongly typed (textOr). Only the ACP entry reads this default; the claude-code entry keeps upstream's DefaultClaudeTitle. No Python reference.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "Title:           textOr(entry[\"title\"], \"ACP\"),"
+        }
+      ],
+      "tests": [
+        "TestRunnersSectionParsesACPAgent"
+      ]
+    },
+    {
+      "path": "queen_mail.runners.<kind>.<id>.command",
+      "status": "go_extension",
+      "reason": "Go-only runner field: the command that starts the runner agent, as a string (the program alone) or a list (argv). claude-code falls back to the default claude command when blank; acp keeps an empty command and the runner reports it as a configuration error instead of guessing one. No Python reference beyond the legacy claude_code.<id>.command shape.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "Command:         commandOfOptional(entry[\"command\"]),"
+        },
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "Command:         commandOf(entry[\"command\"]),"
+        }
+      ],
+      "tests": [
+        "TestRunnersSectionParsesACPAgent",
+        "TestClaudeQueenEntryParsesEveryField"
+      ]
+    },
+    {
+      "path": "queen_mail.runners.<kind>.<id>.cwd",
+      "status": "go_extension",
+      "reason": "Go-only runner field: working directory for the runner agent; empty is resolved by the runner (HIVE_HOME/agents/<kind>/<id>/workspace) and the ACP runner also uses it as its filesystem sandbox root. Same reader and shape as the legacy claude_code.<id>.cwd; no separate Python reference.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "Cwd:             textOr(entry[\"cwd\"], \"\"),"
+        }
+      ],
+      "tests": [
+        "TestClaudeQueenEntryParsesEveryField"
+      ]
+    },
+    {
+      "path": "queen_mail.runners.<kind>.<id>.timeout_minutes",
+      "status": "go_extension",
+      "reason": "Go-only runner field: per-turn timeout in minutes; a bool, non-numeric or non-positive value keeps the 30 minute default (positiveInt) on both the claude-code and acp entry paths. Same reader and shape as the legacy claude_code.<id>.timeout_minutes; no separate Python reference.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "TimeoutMinutes:  positiveInt(entry[\"timeout_minutes\"], DefaultClaudeTimeoutMinutes),"
+        }
+      ],
+      "tests": [
+        "TestClaudeQueenEntryParsesEveryField",
+        "TestHerEntryKeepsUpstreamDefaultsAndTakesPart"
+      ]
+    },
+    {
+      "path": "queen_mail.runners.<kind>.<id>.system_prompt",
+      "status": "go_extension",
+      "reason": "Go-only runner field: extra system prompt text appended after Hive's identity note; blank keeps it empty (textOr on both entry paths). Same reader and shape as the legacy claude_code.<id>.system_prompt; no separate Python reference.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "SystemPrompt:    textOr(entry[\"system_prompt\"], \"\"),"
+        }
+      ],
+      "tests": [
+        "TestClaudeQueenEntryParsesEveryField"
+      ]
+    },
+    {
+      "path": "queen_mail.runners.<kind>.<id>.env",
+      "status": "go_extension",
+      "reason": "Go-only runner field: extra environment variables for the runner process as a string-to-string map. Invalid names and non-string values are dropped (validatedEnv on the acp path, envMap on the claude-code path), and the ACP runner inherits only a fixed allowlist plus this map. Same shape as the legacy claude_code.<id>.env; no separate Python reference.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "Env:             validatedEnv(entry[\"env\"]),"
+        },
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "Env:             envMap(entry[\"env\"]),"
+        }
+      ],
+      "tests": [
+        "TestRunnersSectionParsesACPAgent",
+        "TestClaudeQueenEntryParsesEveryField"
+      ]
+    },
+    {
+      "path": "queen_mail.runners.acp.<id>.protocol_version",
+      "status": "go_extension",
+      "reason": "Go-only ACP runner field: the ACP wire protocol version; a non-positive or wrongly typed value keeps 1, and only v1 is implemented. No Python reference.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "ProtocolVersion: positiveInt(entry[\"protocol_version\"], 1),"
+        }
+      ],
+      "tests": [
+        "TestRunnersSectionParsesACPAgent"
+      ]
+    },
+    {
+      "path": "queen_mail.runners.acp.<id>.permission",
+      "status": "go_extension",
+      "reason": "Go-only ACP runner field: permission policy for agent requests as an object — default (allow or deny, default deny), allow_tools (exact tool names) and allow_option_kinds (defaults to allow_once; allow_always must be listed). No Python reference.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "Permission:      permissionOf(entry[\"permission\"]),"
+        },
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "func permissionOf("
+        }
+      ],
+      "tests": [
+        "TestRunnersSectionParsesACPAgent"
+      ]
+    },
+    {
+      "path": "queen_mail.runners.acp.<id>.max_sessions",
+      "status": "go_extension",
+      "reason": "Go-only ACP runner field: how many live ACP session processes a queen may keep; a non-positive or wrongly typed value keeps 4. No Python reference.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "MaxSessions:     positiveInt(entry[\"max_sessions\"], 4),"
+        }
+      ],
+      "tests": [
+        "TestRunnersSectionParsesACPAgent"
+      ]
+    },
+    {
+      "path": "queen_mail.runners.acp.<id>.idle_seconds",
+      "status": "go_extension",
+      "reason": "Go-only ACP runner field: how long an idle live ACP session is kept before it is closed; a non-positive or wrongly typed value keeps 300. No Python reference.",
+      "anchors": [
+        {
+          "file": "go_hive/go-hive/internal/queenmail/config.go",
+          "contains": "IdleSeconds:     positiveInt(entry[\"idle_seconds\"], 300),"
+        }
+      ],
+      "tests": [
+        "TestRunnersSectionParsesACPAgent"
+      ]
     }
   ],
   "env_vars": [
