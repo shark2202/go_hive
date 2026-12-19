@@ -153,9 +153,9 @@ export default function AppHeader() {
   const queenHeaderContent = (
     <>
       {icon}
-      <h1 className="text-sm font-semibold text-foreground">{title}</h1>
+      <h1 className="text-sm font-semibold text-foreground truncate">{title}</h1>
       {queenTitle && (
-        <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[11px] font-medium text-primary shadow-sm">
+        <span className="hidden sm:inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[11px] font-medium text-primary shadow-sm">
           {queenTitle}
         </span>
       )}
@@ -164,13 +164,13 @@ export default function AppHeader() {
 
   return (
     <>
-      <div className="relative z-30 h-12 flex items-center justify-between px-5 border-b border-border/60 bg-card/50 backdrop-blur-sm flex-shrink-0">
+      <div className="relative z-30 h-12 flex items-center justify-between px-2 sm:px-5 border-b border-border/60 bg-card/50 backdrop-blur-sm flex-shrink-0">
         <div className="flex items-center gap-2 min-w-0">
           {icon ? (
             queenIdForProfile ? (
               <button
                 onClick={() => navigate(`/queen/${queenIdForProfile}/profile`)}
-                className="flex items-center gap-2 rounded-md px-1.5 -mx-1.5 py-0.5 hover:bg-muted/60 transition-colors"
+                className="min-w-0 flex items-center gap-2 rounded-md px-1.5 -mx-1.5 py-0.5 hover:bg-muted/60 transition-colors"
                 title={t("View {name}'s profile", { name: title })}
               >
                 {queenHeaderContent}
@@ -178,7 +178,7 @@ export default function AppHeader() {
             ) : activeColony ? (
               <button
                 onClick={() => setColonySettingsOpen(true)}
-                className="flex items-center gap-2 rounded-md px-1.5 -mx-1.5 py-0.5 hover:bg-muted/60 transition-colors"
+                className="min-w-0 flex items-center gap-2 rounded-md px-1.5 -mx-1.5 py-0.5 hover:bg-muted/60 transition-colors"
                 title={t("View colony settings")}
               >
                 {queenHeaderContent}
@@ -189,7 +189,7 @@ export default function AppHeader() {
           ) : null}
           {leftActions}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           {actions}
           {actions && <span className="w-px h-5 bg-border/60 mx-0.5" aria-hidden />}
           <UserMenu

@@ -240,10 +240,10 @@ export default function SettingsModal({ open, onClose, initialSection }: Setting
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
 
-      <div className="relative bg-card border border-border/60 rounded-xl shadow-2xl w-full max-w-[680px] h-[500px] max-h-[80vh] flex overflow-hidden">
+      <div className="relative bg-card border border-border/60 rounded-xl shadow-2xl w-full max-w-[680px] h-[500px] max-h-[90dvh] sm:max-h-[80vh] flex flex-col sm:flex-row overflow-hidden">
         {/* Sidebar */}
-        <div className="w-[156px] flex-shrink-0 border-r border-border/40 py-4 px-2 flex flex-col gap-4">
-          <h2 className="text-[10px] font-semibold text-muted-foreground/70 uppercase tracking-[0.12em] px-2.5">{t("Settings")}</h2>
+        <div className="w-full sm:w-[156px] flex-shrink-0 border-b sm:border-b-0 sm:border-r border-border/40 py-3 sm:py-4 px-2 pr-10 sm:pr-2 flex flex-row sm:flex-col gap-2 sm:gap-4 overflow-x-auto sm:overflow-y-auto [&>div]:flex-row sm:[&>div]:flex-col [&>div]:shrink-0 [&_p]:hidden sm:[&_p]:block [&_button]:whitespace-nowrap">
+          <h2 className="text-[10px] font-semibold text-muted-foreground/70 uppercase tracking-[0.12em] px-2.5 hidden sm:block">{t("Settings")}</h2>
           <div className="flex flex-col gap-0.5">
             <p className="text-[9.5px] font-semibold text-muted-foreground/50 uppercase tracking-wider px-2.5 mb-0.5">{t("Account")}</p>
             <button
@@ -296,11 +296,11 @@ export default function SettingsModal({ open, onClose, initialSection }: Setting
 
         {/* Content */}
         <div className="flex-1 flex flex-col min-h-0 min-w-0">
-          <button onClick={onClose} className="absolute top-3 right-3 p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50">
+          <button onClick={onClose} aria-label={t("Close")} className="absolute top-3 right-3 z-10 p-1 rounded-md bg-card text-muted-foreground hover:text-foreground hover:bg-muted/50">
             <X className="w-3.5 h-3.5" />
           </button>
 
-          <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-5 flex flex-col gap-5">
+          <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-5 flex flex-col gap-5">
             {activeSection === "profile" && (
               <>
                 <div>
@@ -338,7 +338,7 @@ export default function SettingsModal({ open, onClose, initialSection }: Setting
                       placeholder={t("Display name")}
                       maxLength={120}
                       disabled={savingName}
-                      className="flex-1 h-8 bg-muted/30 border border-border/50 rounded-md px-2.5 text-xs text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/40 disabled:opacity-60"
+                      className="flex-1 min-w-0 h-8 bg-muted/30 border border-border/50 rounded-md px-2.5 text-xs text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/40 disabled:opacity-60"
                     />
                   </div>
                   {nameError && (

@@ -917,6 +917,7 @@
 }
 .hive-map-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   font-family: var(--font-mono);
@@ -926,6 +927,7 @@
   color: hsl(var(--muted-foreground));
 }
 .hive-map-title {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -937,6 +939,7 @@
   gap: 14px;
 }
 .hive-map-legend > span {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -956,6 +959,7 @@
   background: hsl(var(--badge-unread));
 }
 .hive-map-stage {
+  overflow: auto;
   position: relative;
   width: 100%;
   padding: 10px 0;
@@ -3648,4 +3652,8 @@ textarea.qp-input {
   .qp-trigger-arrow {
     display: none;
   }
+}
+
+@media (max-width: 767px) {
+  .hive-map-legend { flex-wrap: wrap; gap: 8px 14px; }
 }

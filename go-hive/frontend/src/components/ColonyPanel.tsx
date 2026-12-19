@@ -132,7 +132,7 @@ export default function ColonyPanel({
   colonyName,
 }: ColonyPanelProps) {
   const { t } = useI18n();
-  const { focusWorkerId, getTabForColony, setTabForColony, requestQueenPrompt } =
+  const { focusWorkerId, getTabForColony, setTabForColony, requestQueenPrompt, toggleColonyWorkers } =
     useColonyWorkers();
   // "Pushed to a cloud computer" was a cloud feature (removed). Every colony
   // is local now, so the local-folder actions are always available.
@@ -224,12 +224,18 @@ export default function ColonyPanel({
   return (
     <aside
       ref={asideRef}
-      className="flex-shrink-0 border-l border-border/60 bg-card overflow-hidden relative flex flex-col"
+      className="relative min-h-0 basis-[45%] max-h-[360px] max-md:w-auto! md:basis-auto md:max-h-none flex-shrink-0 border-t md:border-t-0 md:border-l border-border/60 bg-card overflow-hidden flex flex-col"
       style={{ width }}
     >
+      <div className="md:hidden flex shrink-0 items-center justify-between border-b border-border/60 px-3 py-2">
+        <span className="text-sm font-medium">{t("Colony panel")}</span>
+        <button type="button" onClick={toggleColonyWorkers} aria-label={t("Close")} className="p-2 rounded-md hover:bg-muted/60">
+          <X className="w-4 h-4" />
+        </button>
+      </div>
       <div
         onMouseDown={onDragStart}
-        className="absolute top-0 left-0 w-1 h-full cursor-col-resize hover:bg-primary/30 active:bg-primary/50 transition-colors z-10"
+        className="hidden md:block absolute top-0 left-0 w-1 h-full cursor-col-resize hover:bg-primary/30 active:bg-primary/50 transition-colors z-10"
       />
       {/* Tab bar — horizontal scroll when the drawer is narrow so all four
           tabs stay reachable instead of getting clipped on the right. */}
@@ -260,7 +266,7 @@ export default function ColonyPanel({
         />
       </div>
 
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 min-h-0 overflow-y-auto">
         {tab === "overview" && <OverviewTab sessionId={sessionId} />}
         {tab === "data" && <DataTab key={colonyName ?? "none"} colonyName={colonyName} />}
         {tab === "automations" && (
@@ -2306,7 +2312,7 @@ function DataTab({ colonyName }: { colonyName: string | null }) {
     // Fills the tab body so the grid can flex to the remaining height
     // and keep the pagination row in view however many tables exist.
     <div
-      className={`flex min-h-0 flex-col bg-background px-4 py-3 ${
+      className={`flex min-h-[240px] md:min-h-0 flex-col bg-background px-4 py-3 ${
         fullscreen ? "fixed inset-0 z-50 overflow-auto" : "h-full"
       }`}
     >

@@ -364,7 +364,7 @@ export default function Home() {
 
   return (
     <div
-      className="flex-1 flex flex-col items-center justify-start pt-6 px-6 pb-10 relative overflow-hidden"
+      className="flex-1 flex flex-col items-center justify-start pt-4 px-3 sm:pt-6 sm:px-6 pb-10 relative overflow-y-auto"
       onPointerMove={handleBackdropPointer}
     >
       {detailPrompt && (
@@ -444,7 +444,7 @@ export default function Home() {
       <div className="w-full max-w-3xl flex flex-col relative z-30 flex-shrink-0">
         {/* Personalized greeting */}
         <div className="text-center mb-8">
-          <div className="flex items-center justify-center gap-2 mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground/80">
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground/80">
             <HiveLogo size={11} className="text-primary" />
             <ScrambleText text={t("OpenHive // Queen network")} />
             <span aria-hidden className="fx-ruler w-10" />

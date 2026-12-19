@@ -198,7 +198,7 @@ function LayoutShell() {
   }, []);
 
   return (
-    <div className="flex h-screen bg-background overflow-hidden">
+    <div className="flex h-dvh bg-background overflow-hidden">
       <ConnectivityBanner />
       <Sidebar />
       <div className="flex-1 min-w-0 flex flex-col">
@@ -206,8 +206,8 @@ function LayoutShell() {
         {/* data-tour anchor: the onboarding tour measures this content region
             to render its scripted colony demo edge-to-edge, keeping the real
             sidebar + header visible around it. */}
-        <div className="flex-1 min-h-0 flex" data-tour="tour-colony-canvas">
-          <main className="flex-1 min-w-0 flex flex-col">
+        <div className="flex-1 min-h-0 flex flex-col md:flex-row" data-tour="tour-colony-canvas">
+          <main className="flex-1 min-w-0 min-h-0 flex flex-col">
             {/* Routes are code-split (see App.tsx) — each page is its own
                 lazy chunk. The fallback only covers the content area so
                 the sidebar/header stay put while a page chunk loads. */}
