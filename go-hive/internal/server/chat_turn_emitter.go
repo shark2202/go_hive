@@ -354,7 +354,7 @@ func (e *chatTurnEmitter) ToolCallCompleted(call agentloop.ToolCallRequest, resu
 	if e == nil {
 		return
 	}
-	e.bus.EmitToolCallCompleted(e.streamID, e.nodeID, call.ID, call.Name, result.Content, result.IsError, &e.executionID)
+	e.bus.EmitToolCallCompletedUI(e.streamID, e.nodeID, call.ID, call.Name, result.Content, result.IsError, &e.executionID, result.UIContent)
 }
 
 // executionCompleted closes a successful turn. loop_state_changed lands last:

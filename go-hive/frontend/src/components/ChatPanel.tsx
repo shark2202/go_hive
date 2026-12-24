@@ -59,6 +59,8 @@ import type { PortraitDescriptor } from "@/api/queens";
 import TerminalToolDetail, {
   type TerminalToolEntry,
 } from "@/components/TerminalToolDetail";
+import McpAppView from "@/components/mcp-apps/McpAppView";
+import type { McpAppDescriptor } from "@/api/mcp";
 import ChartToolDetail, {
   type ChartToolEntry,
 } from "@/components/charts/ChartToolDetail";
@@ -1075,6 +1077,8 @@ interface ToolEntryLike {
   endedAt?: number;
   args?: unknown;
   result?: unknown;
+  /** MCP Apps View descriptor (tool_call_completed.data.ui[0]). */
+  ui?: McpAppDescriptor;
 }
 
 interface Pill {
@@ -1582,6 +1586,9 @@ export function ToolActivityRow({
   const pills = buildPills(tools);
   // Chart embeds render below the pill row, unchanged.
   const charts = tools.filter((t) => t.name.startsWith("chart_"));
+  // MCP Apps render once the call completed: the descriptor carries the
+  // raw result the View needs, so there is nothing to show before done.
+  const apps = tools.filter((t) => t.ui && t.done);
   // If the agent completed a `hive-crm reveal` checkpoint in this block,
   // surface a persistent "Open CRM" card. Derived from the tool_status message
   // itself (not live-injected) so it survives session resume and renders in
@@ -1608,6 +1615,13 @@ export function ToolActivityRow({
       </div>
       {charts.map((t, idx) => (
         <ChartToolDetail key={t.callKey ?? `${t.name}-${idx}`} entry={t as ChartToolEntry} />
+      ))}
+      {apps.map((t, idx) => (
+        <McpAppView
+          key={`app-${t.callKey ?? `${t.name}-${idx}`}`}
+          ui={t.ui as McpAppDescriptor}
+          onSendMessage={onQuickReply}
+        />
       ))}
       {revealed && (
         // Compact action card — left-aligned with the agent's tool activity

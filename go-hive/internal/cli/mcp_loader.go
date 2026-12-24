@@ -38,6 +38,7 @@ type mcpRuntime struct {
 	mu       sync.Mutex
 	specs    []tools.MCPServerSpec
 	statuses []tools.MCPServerStatus
+	appTools map[string]map[string]tools.MCPTool
 }
 
 // mcpRuntime is the serve-owned loader installed through tools.SetProcessMCP.
@@ -129,6 +130,9 @@ func (m *mcpRuntime) Reload() error {
 	// Drop the previous pool entries first: a reload must not keep serving a
 	// removed server or a stale command line.
 	m.pool.CleanupAll()
+	m.mu.Lock()
+	m.appTools = nil
+	m.mu.Unlock()
 	reachable, statuses := m.connectAll(specs)
 	m.mu.Lock()
 	m.specs = reachable
@@ -162,13 +166,27 @@ func (m *mcpRuntime) connectAll(specs []tools.MCPServerSpec) ([]tools.MCPServerS
 				return
 			}
 			names := make([]string, 0, 8)
+			appTools := map[string]tools.MCPTool{}
 			for _, mcpTool := range client.ListTools() {
 				names = append(names, mcpTool.Name)
+				if mcpTool.UI != nil && mcpTool.UI.VisibleTo(tools.MCPUIVisibilityApp) {
+					appTools[mcpTool.Name] = mcpTool
+				}
 			}
 			sort.Strings(names)
 			status.Connected = true
 			status.Tools = len(names)
 			status.ToolNames = names
+			m.mu.Lock()
+			if m.appTools == nil {
+				m.appTools = map[string]map[string]tools.MCPTool{}
+			}
+			if len(appTools) > 0 {
+				m.appTools[spec.Name] = appTools
+			} else {
+				delete(m.appTools, spec.Name)
+			}
+			m.mu.Unlock()
 			results <- outcome{spec: spec, status: status, ok: true}
 		}(spec)
 	}
@@ -291,3 +309,44 @@ func mcpLoadedToolNames() map[string]struct{} {
 	}
 	return names
 }
+
+func (m *mcpRuntime) AppClient(server string) (tools.MCPAppsClient, bool) {
+	m.mu.Lock()
+	var spec *tools.MCPServerSpec
+	for i := range m.specs {
+		if m.specs[i].Name == server {
+			spec = &m.specs[i]
+			break
+		}
+	}
+	m.mu.Unlock()
+	if spec == nil {
+		return nil, false
+	}
+	client, err := m.pool.Acquire(mcpServerConfig(*spec))
+	if err != nil {
+		return nil, false
+	}
+	apps, ok := client.(tools.MCPAppsClient)
+	return apps, ok
+}
+
+func (m *mcpRuntime) AppTool(server, remoteName string) (tools.MCPTool, bool) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	tool, ok := m.appTools[server][remoteName]
+	return tool, ok
+}
+
+func (m *mcpRuntime) AppServers() []string {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	out := make([]string, 0, len(m.appTools))
+	for name := range m.appTools {
+		out = append(out, name)
+	}
+	sort.Strings(out)
+	return out
+}
+
+var _ tools.MCPAppsHost = (*mcpRuntime)(nil)

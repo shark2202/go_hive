@@ -178,10 +178,10 @@ CGO_ENABLED=0 GOPROXY=off GOSUMDB=off GOFLAGS=-mod=mod go test ./...
 | `internal/playbook` | 已完成 | 行提取 |
 | `internal/ratelimit`、`internal/triggers`、`internal/eventbus` | 已完成 | SQLite 限流、触发器、事件总线 |
 | `internal/tasks`、`internal/mcpregistry` | 已完成 | 任务/提醒、MCP 安装/解析/健康检查 |
-| `internal/tools` | 已完成 | 注册表/执行器/MCP 客户端与连接池；`internal/tools/builtin` 内置工具（文件、终端、HTTP、AST、LSP 等）；`internal/tools/integrations` 集成工具 103/104 模块（见 `REMAINING_MODULES.md`） |
+| `internal/tools` | 已完成 | 注册表/执行器/MCP 客户端与连接池；**MCP Apps 宿主支持**（`io.modelcontextprotocol/ui`，spec 2026-01-26：扩展协商、`_meta.ui`/visibility 准入、`CallToolDual`/`ReadResource`、`ui://` 资源缓存与 MIME 门禁、CSP 构造与注入，见 `docs/2026-12-18-mcp-apps-host-design.md` 与 `formal/`）；`internal/tools/builtin` 内置工具（文件、终端、HTTP、AST、LSP 等）；`internal/tools/integrations` 集成工具 103/104 模块（见 `REMAINING_MODULES.md`） |
 | `internal/maintenance` | 已完成 | 三档 janitor + `hive janitor run/status` CLI 入口 |
 | `internal/sessionreport` | 已完成 | 凭据脱敏 tar.gz、`user_report.json` 标记、SHA-256 与 manifest |
-| `internal/server` | 已完成 | HTTP 服务层：48 个 `routes_*.go` + 14 个路由子包，27 个 `Register*Routes` 在 `app.go` 装配（229 处 `mux.Handle*`）；SSE 事件流、`SessionManager`、`ChatRuntime`（Queen 会话运行时）、queen 生命周期工具、触发器运行时、sentinel 运行时、配置/LLM/凭据/记忆/技能/colony/MCP 全部路由 |
+| `internal/server` | 已完成 | HTTP 服务层：48 个 `routes_*.go` + 14 个路由子包，27 个 `Register*Routes` 在 `app.go` 装配（229 处 `mux.Handle*`）；MCP Apps 路由（`apps-config` / `ui-resource` / `ui-call` / `ui-read`）与第二来源沙箱代理监听（`internal/server/mcpappsandbox`）；SSE 事件流、`SessionManager`、`ChatRuntime`（Queen 会话运行时）、queen 生命周期工具、触发器运行时、sentinel 运行时、配置/LLM/凭据/记忆/技能/colony/MCP 全部路由 |
 | `internal/queen` | 已完成 | 13 个默认 queen 档案（`go:embed`）、catalog 读写、角色默认工具/技能、静态提示词与分段；14 条对等测试 |
 | `internal/sentinel` | 已完成 | `Manager`（监听器启停 / 刷新）、分类器、通知器、渠道监听、sentinel 工具；13 个源文件 |
 | `internal/platform` | 已完成 | `OpenPath` 外部打开（darwin `open` / windows `explorer` / 其他 `xdg-open`）；`term` 目录预留 |

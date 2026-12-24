@@ -1,0 +1,1 @@
+import{e}from"./index-0umd3-wX.js";const a={list:()=>e.get("/agent-queens"),transcript:(n,o,t)=>e.get(`/agent-queens/${encodeURIComponent(n)}/${encodeURIComponent(o)}/conversations/${encodeURIComponent(t)}`)};export{a};

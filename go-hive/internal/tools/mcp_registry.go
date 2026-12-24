@@ -445,6 +445,13 @@ func (r *ToolRegistry) registerMCPServerInner(spec MCPServerSpec, opts RegisterM
 		if opts.ToolNamespace != "" {
 			registeredName = NamespacedMCPToolName(opts.ToolNamespace, serverName, remoteName)
 		}
+		admitted := admit(remoteName)
+		if mcpTool.UI != nil && admitted && mcpTool.UI.VisibleTo(MCPUIVisibilityApp) {
+			r.recordMCPAppTool(serverName, remoteName, mcpTool)
+		}
+		if mcpTool.UI != nil && !mcpTool.UI.VisibleTo(MCPUIVisibilityModel) {
+			continue
+		}
 		originServer := r.findMCPOriginServerForTool(registeredName)
 		catalogShadowed := preserve && originServer != "" && originServer != serverName
 		if libraryAdmit(remoteName) && !hasName(serverCatalogNames, registeredName) && !catalogShadowed {
@@ -456,7 +463,7 @@ func (r *ToolRegistry) registerMCPServerInner(spec MCPServerSpec, opts RegisterM
 			})
 			serverCatalogNames[registeredName] = struct{}{}
 		}
-		if !admit(remoteName) {
+		if !admitted {
 			continue
 		}
 		if opts.ToolCap != nil && count >= *opts.ToolCap {
@@ -484,7 +491,7 @@ func (r *ToolRegistry) registerMCPServerInner(spec MCPServerSpec, opts RegisterM
 		tool := r.ConvertMCPToolToFrameworkTool(mcpTool)
 		tool.Name = registeredName
 		params := schemaParams(mcpTool.InputSchema)
-		r.Register(registeredName, tool, r.makeMCPExecutor(client, registeredName, remoteName, params))
+		r.Register(registeredName, tool, r.makeMCPExecutor(client, registeredName, remoteName, params, mcpTool.UI))
 		r.mcpToolNames[registeredName] = struct{}{}
 		r.recordMCPAlias(remoteName, registeredName)
 		r.mcpToolClients[registeredName] = client
@@ -629,9 +636,48 @@ const MCPToolNamespace = "mcp"
 
 var mcpToolNameUnsafe = regexp.MustCompile(`[^A-Za-z0-9_]+`)
 
-func (r *ToolRegistry) makeMCPExecutor(client MCPClient, toolName, remoteName string, toolParams map[string]struct{}) ToolExecutor {
+func (r *ToolRegistry) recordMCPAppTool(serverName, remoteName string, tool MCPTool) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if r.mcpAppTools == nil {
+		r.mcpAppTools = map[string]map[string]MCPTool{}
+	}
+	if r.mcpAppTools[serverName] == nil {
+		r.mcpAppTools[serverName] = map[string]MCPTool{}
+	}
+	r.mcpAppTools[serverName][remoteName] = tool
+}
+
+func (r *ToolRegistry) MCPAppTool(serverName, remoteName string) (MCPTool, bool) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	tool, ok := r.mcpAppTools[serverName][remoteName]
+	return tool, ok
+}
+
+func (r *ToolRegistry) MCPAppToolNames(serverName string) []string {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	return sortedKeys(r.mcpAppTools[serverName])
+}
+
+func sortedKeys[V any](m map[string]V) []string {
+	out := make([]string, 0, len(m))
+	for k := range m {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
+}
+
+func (r *ToolRegistry) makeMCPExecutor(client MCPClient, toolName, remoteName string, toolParams map[string]struct{}, ui *MCPToolUI) ToolExecutor {
 	return func(inputs map[string]any) (any, error) {
 		merged := r.prepareCallInputs(inputs, toolParams, nil)
+		if ui != nil {
+			if result, handled := r.callMCPAppTool(client, toolName, remoteName, merged, inputs, ui); handled {
+				return result, nil
+			}
+		}
 		result, err := client.CallTool(remoteName, merged)
 		if err != nil {
 			inputsStr := truncateInputs(inputs)

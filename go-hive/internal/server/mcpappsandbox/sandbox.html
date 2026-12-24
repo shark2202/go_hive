@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MCP Apps sandbox</title>
+<meta name="referrer" content="no-referrer">
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  iframe { border: 0; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<script>
+/*
+ * MCP Apps sandbox proxy (io.modelcontextprotocol/ui, spec 2026-01-26,
+ * "Sandbox proxy"). This document is served from a dedicated origin that
+ * differs from the host; the host embeds it and sends one
+ * ui/notifications/sandbox-resource-ready message carrying the View's HTML.
+ * The View is then created in a nested iframe with sandbox="allow-scripts"
+ * (never allow-same-origin) and every non-sandbox-* message is forwarded
+ * verbatim between the host and that frame, each direction bound to the
+ * exact window it may come from.
+ *
+ * Invariants this file is responsible for (see
+ * docs/2026-12-18-mcp-apps-host-design.md):
+ *   INV-MCPAPP-06  SourceBinding: only the host window and our own inner
+ *                  frame are ever read; everything else is dropped.
+ *   INV-MCPAPP-11  InnerSandboxFixed: the inner sandbox attribute is exactly
+ *                  "allow-scripts"; the host's optional override is ignored.
+ */
+(function () {
+  'use strict';
+
+  var host = window.parent;
+  var hostOrigin = readHostOrigin();
+  var inner = null;
+
+  // The host tells us its origin through the query string so every message
+  // we post to it is targeted, not broadcast. Without a valid origin we
+  // still function (the parent is, by construction, the host) but post to
+  // '*' — the host page embeds this document itself, so the parent is
+  // never a third party.
+  function readHostOrigin() {
+    try {
+      var v = new URLSearchParams(window.location.search).get('origin');
+      if (v && /^https?:\/\//.test(v)) { return new URL(v).origin; }
+    } catch (e) { /* fall through */ }
+    return '*';
+  }
+
+  function isJSONRPC(message) {
+    if (!message || typeof message !== 'object' || Array.isArray(message)) { return false; }
+    if (message.jsonrpc !== '2.0') { return false; }
+    if (typeof message.method === 'string' && message.method.length > 0) { return true; }
+    return ('id' in message) && (('result' in message) || ('error' in message));
+  }
+
+  function postToHost(message) {
+    try { host.postMessage(message, hostOrigin); } catch (e) { /* host gone */ }
+  }
+
+  function postToView(message) {
+    if (!inner || !inner.contentWindow) { return; }
+    // The View runs in an opaque origin (sandbox without allow-same-origin),
+    // so '*' is the only possible target and is safe: the only frame behind
+    // this contentWindow is the one we created.
+    try { inner.contentWindow.postMessage(message, '*'); } catch (e) { /* view gone */ }
+  }
+
+  function permissionsToAllow(permissions) {
+    var allow = [];
+    if (!permissions || typeof permissions !== 'object') { return allow; }
+    if (permissions.camera) { allow.push('camera'); }
+    if (permissions.microphone) { allow.push('microphone'); }
+    if (permissions.geolocation) { allow.push('geolocation'); }
+    if (permissions.clipboardWrite) { allow.push('clipboard-write'); }
+    return allow;
+  }
+
+  function mountView(params) {
+    if (typeof params.html !== 'string' || params.html.length === 0) { return; }
+    if (inner && inner.parentNode) { inner.parentNode.removeChild(inner); }
+    inner = null;
+    var frame = document.createElement('iframe');
+    // INV-MCPAPP-11: exactly allow-scripts. The spec's optional `sandbox`
+    // override is deliberately ignored; no host or server input can add
+    // allow-same-origin, allow-top-navigation, allow-popups or allow-forms.
+    frame.setAttribute('sandbox', 'allow-scripts');
+    frame.setAttribute('referrerpolicy', 'no-referrer');
+    var allow = permissionsToAllow(params.permissions);
+    if (allow.length > 0) { frame.setAttribute('allow', allow.join(' ')); }
+    frame.srcdoc = params.html;
+    frame.title = 'MCP App';
+    document.body.appendChild(frame);
+    inner = frame;
+  }
+
+  window.addEventListener('message', function (event) {
+    var data = event.data;
+    // Host -> sandbox: only our parent, and only the reserved resource
+    // message is consumed here; anything else non-reserved is forwarded.
+    if (event.source === host) {
+      if (!isJSONRPC(data)) { return; }
+      if (data.method === 'ui/notifications/sandbox-resource-ready') {
+        mountView(data.params || {});
+        return;
+      }
+      if (typeof data.method === 'string' && data.method.indexOf('ui/notifications/sandbox-') === 0) {
+        return; // other reserved proxy messages are not for the View
+      }
+      postToView(data);
+      return;
+    }
+    // View -> host: only the frame we created.
+    if (inner && event.source === inner.contentWindow) {
+      if (!isJSONRPC(data)) { return; }
+      if (typeof data.method === 'string' && data.method.indexOf('ui/notifications/sandbox-') === 0) {
+        return; // a View may not impersonate the proxy
+      }
+      postToHost(data);
+      return;
+    }
+    // Everything else is dropped (INV-MCPAPP-06).
+  });
+
+  postToHost({ jsonrpc: '2.0', method: 'ui/notifications/sandbox-proxy-ready', params: {} });
+})();
+</script>
+</body>
+</html>

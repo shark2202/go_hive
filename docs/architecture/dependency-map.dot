@@ -1,5 +1,5 @@
 // go_hive 分层依赖图（生成物，勿手改）
-// 源：architecture/model.yaml + go list -json ./... · commit b37dc9f70e37
+// 源：architecture/model.yaml + go list -json ./... · commit 31fd1ebec684
 // 箭头 A -> B 读作 A imports B。
 digraph go_hive {
   graph [rankdir=LR, fontname="Helvetica", nodesep=0.28, ranksep=0.9, splines=true];
@@ -142,6 +142,7 @@ digraph go_hive {
     "internal/logging" [fillcolor="white", color="#475569"];
     "internal/netguard" [fillcolor="white", color="#475569"];
     "internal/platform" [fillcolor="white", color="#475569"];
+    "internal/proptest" [fillcolor="white", color="#475569"];
     "internal/pyenv" [fillcolor="white", color="#475569"];
     "internal/quality" [fillcolor="white", color="#475569"];
     "internal/ratelimit" [fillcolor="white", color="#475569"];

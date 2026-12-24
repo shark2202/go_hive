@@ -425,8 +425,24 @@ Workers (1):
 | `HIVE_SPLIT_WORKER_EVENTS` | `1`/`true`/`yes` 时把并行 worker 的逐回合 chatter 拆到独立 `events.jsonl`（默认关） | 代码路径 + 测试 |
 | `HIVE_BASH_PATH` / `HIVE_RIPGREP_PATH` | 终端工具使用的 bash / ripgrep | 代码路径 |
 | `HIVE_REGISTRY_URL` | 技能注册表地址 | 代码路径 |
+| `HIVE_MCP_APPS_ENABLED` / `HIVE_MCP_APPS_SANDBOX_ORIGIN` | MCP Apps 开关与沙箱来源覆盖（§6.1） | 代码路径 + 测试 |
 
 桌面端/渠道内部变量（`HIVE_DESKTOP_*`、`HIVE_BRIDGE_PORT`、`HIVE_CLOUD_BASE`、`HIVE_EMAIL_SENDERS` 等）不属于用户配置面，本文不展开。
+
+### 6.1 MCP Apps（Go 扩展，`io.modelcontextprotocol/ui`）
+
+go_hive 作为 MCP 宿主可以渲染声明了 `_meta.ui.resourceUri` 的工具（spec 2026-01-26）。这是 **Go-only 扩展**：Python 上游没有对应功能，`configuration.json` 的 `mcp.apps` 块只被 Go 读取。设计与不变量见 [`2026-12-18-mcp-apps-host-design.md`](2026-12-18-mcp-apps-host-design.md)。
+
+| 键 | 默认 | 说明 |
+| --- | --- | --- |
+| `mcp.apps.enabled` | `false` | 总开关。开启后 `initialize` 声明 `extensions["io.modelcontextprotocol/ui"]`，带 UI 的工具在聊天里以内嵌 View 呈现；关闭时这些工具退化为纯文本 |
+| `mcp.apps.sandbox_origin` | 空（自动） | 沙箱代理页的来源，必须是 `http(s)://host[:port]` 且**与宿主来源不同**（不同端口即不同来源）。为空时 `hive serve` 在 `127.0.0.1` 的临时端口自动监听；与宿主同源时功能整体禁用并打印警告 |
+| `mcp.apps.max_html_bytes` | `2097152` | 单个 `ui://` 资源的大小上限（超出返回 413） |
+| `mcp.apps.cache_ttl_seconds` | `600` | 服务端资源缓存的 TTL（最多 128 条） |
+
+环境变量覆盖：`HIVE_MCP_APPS_ENABLED`（`1`/`true`）、`HIVE_MCP_APPS_SANDBOX_ORIGIN`。
+
+生效时机：启动 `hive serve` 时读取；沙箱监听随 serve 启停。前端通过 `GET /api/mcp/apps-config` 读取解析后的配置。
 
 ## 7. 配置生效时机
 

@@ -27,6 +27,8 @@ type mcpSSESession interface {
 	Initialize() error
 	ListTools() ([]MCPTool, error)
 	CallTool(name string, arguments map[string]any) (any, error)
+	CallToolDual(name string, arguments map[string]any) (*MCPCallOutcome, error)
+	ReadResource(uri string) (json.RawMessage, error)
 	Close() error
 }
 
@@ -128,7 +130,39 @@ func (c *sseMCPClient) ListTools() []MCPTool {
 	return sortedMCPTools(c.tools)
 }
 
+func retryOnDeadSSESession[V any](c *sseMCPClient, call func() (V, error)) (V, error) {
+	result, err := call()
+	if err == nil {
+		return result, nil
+	}
+	if !isMCPDeadSessionError(err) {
+		var zero V
+		return zero, err
+	}
+	original := err
+	if c.reconnectFn != nil {
+		c.reconnectFn()
+	} else if reconnectErr := c.Reconnect(); reconnectErr != nil {
+		var zero V
+		return zero, original
+	}
+	retried, retryErr := call()
+	if retryErr != nil {
+		var zero V
+		return zero, original
+	}
+	return retried, nil
+}
+
 func (c *sseMCPClient) CallTool(name string, arguments map[string]any) (any, error) {
+	outcome, err := c.CallToolDual(name, arguments)
+	if err != nil {
+		return nil, err
+	}
+	return outcome.Legacy, nil
+}
+
+func (c *sseMCPClient) CallToolDual(name string, arguments map[string]any) (*MCPCallOutcome, error) {
 	if !c.IsConnected() {
 		if err := c.Connect(); err != nil {
 			return nil, err
@@ -146,25 +180,24 @@ func (c *sseMCPClient) CallTool(name string, arguments map[string]any) (any, err
 		return nil, &mcpTransportClosedError{msg: "MCP SSE transport closed: session not initialized"}
 	}
 
-	call := func() (any, error) { return session.CallTool(name, arguments) }
-	result, err := call()
-	if err == nil {
-		return result, nil
+	return retryOnDeadSSESession(c, func() (*MCPCallOutcome, error) {
+		return session.CallToolDual(name, arguments)
+	})
+}
+
+func (c *sseMCPClient) ReadResource(uri string) (json.RawMessage, error) {
+	if !c.IsConnected() {
+		if err := c.Connect(); err != nil {
+			return nil, err
+		}
 	}
-	if !isMCPDeadSessionError(err) {
-		return nil, err
+	c.mu.Lock()
+	session := c.session
+	c.mu.Unlock()
+	if session == nil {
+		return nil, &mcpTransportClosedError{msg: "MCP SSE transport closed: session not initialized"}
 	}
-	original := err
-	if c.reconnectFn != nil {
-		c.reconnectFn()
-	} else if reconnectErr := c.Reconnect(); reconnectErr != nil {
-		return nil, original
-	}
-	retried, retryErr := call()
-	if retryErr != nil {
-		return nil, original
-	}
-	return retried, nil
+	return session.ReadResource(uri)
 }
 
 func (c *sseMCPClient) Reconnect() error {
@@ -483,7 +516,7 @@ func (s *realSSESession) rpcWithTimeout(method string, params map[string]any, ti
 func (s *realSSESession) Initialize() error {
 	result, err := s.rpc("initialize", map[string]any{
 		"protocolVersion": mcpProtocolVersion,
-		"capabilities":    map[string]any{},
+		"capabilities":    mcpClientCapabilities(),
 		"clientInfo":      map[string]any{"name": "hive-go", "version": "0.1.0"},
 	})
 	if err != nil {
@@ -517,6 +550,14 @@ func (s *realSSESession) ListTools() ([]MCPTool, error) {
 }
 
 func (s *realSSESession) CallTool(name string, arguments map[string]any) (any, error) {
+	outcome, err := s.CallToolDual(name, arguments)
+	if err != nil {
+		return nil, err
+	}
+	return outcome.Legacy, nil
+}
+
+func (s *realSSESession) CallToolDual(name string, arguments map[string]any) (*MCPCallOutcome, error) {
 	raw, err := s.rpc("tools/call", map[string]any{
 		"name":      name,
 		"arguments": arguments,
@@ -524,7 +565,15 @@ func (s *realSSESession) CallTool(name string, arguments map[string]any) (any, e
 	if err != nil {
 		return nil, err
 	}
-	return mcpCallResultValue(s.server, "sse", name, raw)
+	legacy, err := mcpCallResultValue(s.server, "sse", name, raw)
+	if err != nil {
+		return nil, err
+	}
+	return &MCPCallOutcome{Legacy: legacy, Raw: raw}, nil
+}
+
+func (s *realSSESession) ReadResource(uri string) (json.RawMessage, error) {
+	return readResourceRPC(s.rpc, uri)
 }
 
 func (s *realSSESession) Close() error {

@@ -479,6 +479,11 @@ packages:
     responsibility: "仓库静态质量门禁：分层 import 检查与文件大小检查，以 go test 形式运行。"
     stability: stable
     expected_orphan: true
+  - package: internal/proptest
+    layer: foundation
+    responsibility: "零依赖属性测试引擎（确定性种子、对抗性生成器、收缩），承载由历史 bug 推导的性质测试（docs/bug-property-matrix.md）。"
+    stability: stable
+    expected_orphan: true
 
   # ---------------- harness ----------------
   - package: e2e/cmd/memgw
@@ -684,7 +689,7 @@ capabilities:
     name: "发布与质量门禁"
     business_outcome: "每次交付可验证：九门禁、架构漂移检查与发布清单都能在本地和 CI 复现，结论可签字。"
     actors: ["开发者", "评审人", "CI"]
-    modules: ["internal/quality", "internal/version", "internal/maintenance", "internal/envcontract"]
+    modules: ["internal/quality", "internal/proptest", "internal/version", "internal/maintenance", "internal/envcontract"]
     operates: ["internal/quality"]
     entrypoints: ["make ci（fmt-check vet test cross parity parity-targets wiring-check compat-check arch-check）", "python3 scripts/qc_check.py", "go test ./internal/quality", "python3 scripts/gen_arch.py --check"]
     state_artifacts: ["go_hive/QC_REPORT.md", "go_hive/RELEASE_CHECKLIST.md", "go_hive/architecture/graph.json"]

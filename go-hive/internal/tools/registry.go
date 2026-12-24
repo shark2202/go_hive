@@ -117,6 +117,7 @@ type ToolRegistry struct {
 	mcpServerOrder    []string
 	mcpFullCatalog    map[string][]map[string]any
 	mcpToolClients    map[string]MCPClient
+	mcpAppTools       map[string]map[string]MCPTool
 	mcpExtraEnv       map[string]string
 	mcpAttached       bool
 	mcpAttachGen      int64
@@ -150,6 +151,7 @@ func NewToolRegistry() *ToolRegistry {
 		mcpServerTools:    map[string]map[string]struct{}{},
 		mcpFullCatalog:    map[string][]map[string]any{},
 		mcpToolClients:    map[string]MCPClient{},
+		mcpAppTools:       map[string]map[string]MCPTool{},
 		mcpExtraEnv:       map[string]string{},
 		harnessGroups:     map[string]*harnessGroupRecord{},
 		providerIndex:     map[string]map[string]struct{}{},
@@ -527,6 +529,24 @@ func wrapToolResult(toolUseID string, result any) ToolResult {
 		}
 	}
 	if m, ok := result.(map[string]any); ok {
+		if ui, found := m["_ui"]; found {
+			legacy := m["_legacy"]
+			out := ToolResult{ToolUseID: toolUseID, UIContent: toMapSlice(ui)}
+			switch l := legacy.(type) {
+			case string:
+				out.Content = l
+			case map[string]any:
+				if images, hasImages := l["_images"]; hasImages {
+					out.Content = textOf(l["_text"])
+					out.ImageContent = toMapSlice(images)
+				} else {
+					out.Content = PythonJSONDumps(l)
+				}
+			default:
+				out.Content = PythonJSONDumps(l)
+			}
+			return out
+		}
 		if images, found := m["_images"]; found {
 			return ToolResult{
 				ToolUseID:    toolUseID,

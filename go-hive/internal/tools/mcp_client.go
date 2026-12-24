@@ -510,7 +510,39 @@ func sortedMCPTools(tools map[string]MCPTool) []MCPTool {
 	return out
 }
 
+func retryOnRetryableHTTP[V any](c *httpMCPClient, call func() (V, error)) (V, error) {
+	result, err := call()
+	if err == nil {
+		return result, nil
+	}
+	if !isRetryableMCPHTTPError(err) {
+		var zero V
+		return zero, err
+	}
+	original := err
+	if c.reconnectFn != nil {
+		c.reconnectFn()
+	} else if reconnectErr := c.Reconnect(); reconnectErr != nil {
+		var zero V
+		return zero, original
+	}
+	retried, retryErr := call()
+	if retryErr != nil {
+		var zero V
+		return zero, original
+	}
+	return retried, nil
+}
+
 func (c *httpMCPClient) CallTool(name string, arguments map[string]any) (any, error) {
+	outcome, err := c.CallToolDual(name, arguments)
+	if err != nil {
+		return nil, err
+	}
+	return outcome.Legacy, nil
+}
+
+func (c *httpMCPClient) CallToolDual(name string, arguments map[string]any) (*MCPCallOutcome, error) {
 	if !c.IsConnected() {
 		if err := c.Connect(); err != nil {
 			return nil, err
@@ -524,41 +556,59 @@ func (c *httpMCPClient) CallTool(name string, arguments map[string]any) (any, er
 		return nil, &MCPToolNotFoundError{Server: c.config.Name, ToolName: name}
 	}
 
-	call := func() (any, error) {
+	call := func() (*MCPCallOutcome, error) {
 		if c.callFn != nil {
-			return c.callFn(name, arguments)
+			legacy, err := c.callFn(name, arguments)
+			if err != nil {
+				return nil, err
+			}
+			return &MCPCallOutcome{Legacy: legacy}, nil
 		}
-		return c.callToolHTTP(name, arguments)
+		return c.callToolHTTPDual(name, arguments)
 	}
 
 	if transport != "unix" {
 		return call()
 	}
-	return c.callWithRetry(call)
+	return retryOnRetryableHTTP(c, call)
 }
 
-func (c *httpMCPClient) callWithRetry(call func() (any, error)) (any, error) {
-	result, err := call()
-	if err == nil {
-		return result, nil
+func (c *httpMCPClient) ReadResource(uri string) (json.RawMessage, error) {
+	if !c.IsConnected() {
+		if err := c.Connect(); err != nil {
+			return nil, err
+		}
 	}
-	if !isRetryableMCPHTTPError(err) {
-		return nil, err
+	c.mu.Lock()
+	httpClient := c.http
+	c.mu.Unlock()
+	if httpClient == nil {
+		return nil, errors.New("HTTP client not initialized")
 	}
-	original := err
-	if c.reconnectFn != nil {
-		c.reconnectFn()
-	} else if reconnectErr := c.Reconnect(); reconnectErr != nil {
-		return nil, original
+	resp, err := httpClient.Post("/mcp/v1", map[string]any{
+		"jsonrpc": "2.0",
+		"id":      3,
+		"method":  "resources/read",
+		"params":  map[string]any{"uri": uri},
+	})
+	if err != nil {
+		return nil, c.wrapCallError("resources/read", err)
 	}
-	retried, retryErr := call()
-	if retryErr != nil {
-		return nil, original
+	data, err := decodeMCPRPCBody(resp.Body)
+	if err != nil {
+		return nil, c.wrapCallError("resources/read", err)
 	}
-	return retried, nil
+	if errObj, ok := data["error"]; ok && errObj != nil {
+		return nil, c.wrapCallError("resources/read", fmt.Errorf("%v", errObj))
+	}
+	raw, err := json.Marshal(data["result"])
+	if err != nil {
+		return nil, c.wrapCallError("resources/read", err)
+	}
+	return raw, nil
 }
 
-func (c *httpMCPClient) callToolHTTP(name string, arguments map[string]any) (any, error) {
+func (c *httpMCPClient) callToolHTTPDual(name string, arguments map[string]any) (*MCPCallOutcome, error) {
 	c.mu.Lock()
 	httpClient := c.http
 	c.mu.Unlock()
@@ -587,16 +637,22 @@ func (c *httpMCPClient) callToolHTTP(name string, arguments map[string]any) (any
 		return nil, c.wrapCallError(name, fmt.Errorf("%v", errObj))
 	}
 	result, _ := data["result"].(map[string]any)
+	var legacy any
 	content := result["content"]
 	if content == nil {
-		return []any{}, nil
-	}
-	if list, ok := content.([]any); ok {
+		legacy = []any{}
+	} else if list, ok := content.([]any); ok {
 		// Python forwards result["content"] as json.loads built it, so a
 		// first non-text block must keep the server's key order (L3).
-		return mcpOrderFirstNonTextContentBlock(resp.Body, list), nil
+		legacy = mcpOrderFirstNonTextContentBlock(resp.Body, list)
+	} else {
+		legacy = content
 	}
-	return content, nil
+	raw, err := json.Marshal(result)
+	if err != nil {
+		return nil, c.wrapCallError(name, err)
+	}
+	return &MCPCallOutcome{Legacy: legacy, Raw: raw}, nil
 }
 
 func (c *httpMCPClient) wrapCallError(toolName string, err error) error {
@@ -722,15 +778,16 @@ type stdioMCPClient struct {
 	// writeMu keeps one JSON-RPC line per stdin write. The read loop answers
 	// server-initiated requests while callers write their own requests, so
 	// without it two concurrent frames could interleave on the pipe.
-	writeMu sync.Mutex
-	cmd     *execCmd
-	stdin   io.WriteCloser
-	tools   map[string]MCPTool
-	conn    bool
-	nextID  int64
-	pending map[int64]chan mcpRPCResponse
-	closed  chan struct{}
-	readErr error
+	writeMu    sync.Mutex
+	cmd        *execCmd
+	stdin      io.WriteCloser
+	tools      map[string]MCPTool
+	conn       bool
+	nextID     int64
+	pending    map[int64]chan mcpRPCResponse
+	closed     chan struct{}
+	readErr    error
+	initResult json.RawMessage
 
 	probeFailures int
 	calls         atomic.Int64
@@ -790,7 +847,7 @@ func (c *stdioMCPClient) Connect() error {
 	go func() {
 		result, initErr := c.rpc("initialize", map[string]any{
 			"protocolVersion": mcpProtocolVersion,
-			"capabilities":    map[string]any{},
+			"capabilities":    mcpClientCapabilities(),
 			"clientInfo":      map[string]any{"name": "hive-go", "version": "0.1.0"},
 		})
 		if initErr != nil {
@@ -801,6 +858,9 @@ func (c *stdioMCPClient) Connect() error {
 			initResult <- versionErr
 			return
 		}
+		c.mu.Lock()
+		c.initResult = append(json.RawMessage(nil), result...)
+		c.mu.Unlock()
 		initResult <- c.writeMessage(map[string]any{
 			"jsonrpc": "2.0",
 			"method":  "notifications/initialized",
@@ -1064,7 +1124,39 @@ func (c *stdioMCPClient) ListTools() []MCPTool {
 	return sortedMCPTools(c.tools)
 }
 
+func retryOnDeadSession[V any](c *stdioMCPClient, call func() (V, error)) (V, error) {
+	result, err := call()
+	if err == nil {
+		return result, nil
+	}
+	if !isMCPDeadSessionError(err) {
+		var zero V
+		return zero, err
+	}
+	original := err
+	if c.reconnectFn != nil {
+		c.reconnectFn()
+	} else if reconnectErr := c.Reconnect(); reconnectErr != nil {
+		var zero V
+		return zero, original
+	}
+	retried, retryErr := call()
+	if retryErr != nil {
+		var zero V
+		return zero, original
+	}
+	return retried, nil
+}
+
 func (c *stdioMCPClient) CallTool(name string, arguments map[string]any) (any, error) {
+	outcome, err := c.CallToolDual(name, arguments)
+	if err != nil {
+		return nil, err
+	}
+	return outcome.Legacy, nil
+}
+
+func (c *stdioMCPClient) CallToolDual(name string, arguments map[string]any) (*MCPCallOutcome, error) {
 	if !c.IsConnected() {
 		if err := c.Connect(); err != nil {
 			return nil, err
@@ -1077,75 +1169,32 @@ func (c *stdioMCPClient) CallTool(name string, arguments map[string]any) (any, e
 		return nil, &MCPToolNotFoundError{Server: c.config.Name, ToolName: name}
 	}
 
-	call := func() (any, error) {
+	call := func() (*MCPCallOutcome, error) {
 		c.calls.Add(1)
 		defer c.calls.Add(-1)
-		return c.callToolOnce(name, arguments)
-	}
-
-	result, err := call()
-	if err == nil {
-		return result, nil
-	}
-	if !isMCPDeadSessionError(err) {
-		return nil, err
-	}
-	original := err
-	if c.reconnectFn != nil {
-		c.reconnectFn()
-	} else if reconnectErr := c.Reconnect(); reconnectErr != nil {
-		return nil, original
-	}
-	retried, retryErr := call()
-	if retryErr != nil {
-		return nil, original
-	}
-	return retried, nil
-}
-
-func (c *stdioMCPClient) callToolOnce(name string, arguments map[string]any) (any, error) {
-	raw, err := c.rpc("tools/call", map[string]any{
-		"name":      name,
-		"arguments": arguments,
-	})
-	if err != nil {
-		return nil, err
-	}
-	return mcpCallResultValue(c.config.Name, c.config.Transport, name, raw)
-}
-
-func mcpCallResultValue(server, transport, toolName string, raw json.RawMessage) (any, error) {
-	var result struct {
-		IsError bool  `json:"isError"`
-		Content []any `json:"content"`
-	}
-	if err := json.Unmarshal(raw, &result); err != nil {
-		return nil, err
-	}
-	if result.IsError {
-		errorText := ""
-		if len(result.Content) > 0 {
-			if item, ok := result.Content[0].(map[string]any); ok {
-				if text, ok := item["text"].(string); ok {
-					errorText = text
-				}
-			}
+		raw, err := c.rpc("tools/call", map[string]any{
+			"name":      name,
+			"arguments": arguments,
+		})
+		if err != nil {
+			return nil, err
 		}
-		return nil, fmt.Errorf("[Server: %s] [Transport: %s] Tool '%s' failed: %s",
-			server, transport, toolName, errorText)
+		legacy, err := mcpCallResultValue(c.config.Name, c.config.Transport, name, raw)
+		if err != nil {
+			return nil, err
+		}
+		return &MCPCallOutcome{Legacy: legacy, Raw: raw}, nil
 	}
+	return retryOnDeadSession(c, call)
+}
 
-	if len(result.Content) == 0 {
-		return nil, nil
+func (c *stdioMCPClient) ReadResource(uri string) (json.RawMessage, error) {
+	if !c.IsConnected() {
+		if err := c.Connect(); err != nil {
+			return nil, err
+		}
 	}
-	text, imageParts := SplitMCPContent(result.Content)
-	if len(imageParts) > 0 {
-		return map[string]any{"_text": text, "_images": imageParts}, nil
-	}
-	if text == "" {
-		return nil, nil
-	}
-	return text, nil
+	return readResourceRPC(c.rpc, uri)
 }
 
 func (c *stdioMCPClient) Reconnect() error {

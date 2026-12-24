@@ -26,6 +26,7 @@ func mcpDecodeToolsListPage(raw json.RawMessage) ([]MCPTool, string, error) {
 			Name        string         `json:"name"`
 			Description string         `json:"description"`
 			InputSchema map[string]any `json:"inputSchema"`
+			Meta        map[string]any `json:"_meta"`
 		} `json:"tools"`
 		NextCursor any `json:"nextCursor"`
 	}
@@ -45,6 +46,8 @@ func mcpDecodeToolsListPage(raw json.RawMessage) ([]MCPTool, string, error) {
 			Name:        tool.Name,
 			Description: tool.Description,
 			InputSchema: schema,
+			Meta:        tool.Meta,
+			UI:          ParseMCPToolUI(tool.Meta),
 		})
 	}
 	next, _ := page.NextCursor.(string)

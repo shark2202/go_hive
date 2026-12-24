@@ -461,8 +461,8 @@ func (c *sessionToolCatalogue) WithRoot(root string) *sessionToolCatalogue {
 // is handed to the chat runtime, so a publish failure surfaces as a tool error
 // instead of a silent "attached" claim.
 func (c *sessionToolCatalogue) Execute(ctx context.Context, name string, input map[string]any) (string, bool, error) {
-	content, isError, _, err := c.execute(ctx, name, input)
-	return content, isError, err
+	result, err := c.ExecuteResult(ctx, name, input)
+	return result.Content, result.IsError, err
 }
 
 // ExecuteBlocks is Execute plus the provider-neutral content blocks the tool
@@ -470,31 +470,32 @@ func (c *sessionToolCatalogue) Execute(ctx context.Context, name string, input m
 // puts them in the model request instead of dropping the bytes at the text
 // boundary.
 func (c *sessionToolCatalogue) ExecuteBlocks(ctx context.Context, name string, input map[string]any) (string, bool, []map[string]any, error) {
-	return c.execute(ctx, name, input)
+	result, err := c.ExecuteResult(ctx, name, input)
+	return result.Content, result.IsError, result.ImageContent, err
 }
 
-func (c *sessionToolCatalogue) execute(ctx context.Context, name string, input map[string]any) (string, bool, []map[string]any, error) {
+func (c *sessionToolCatalogue) ExecuteResult(ctx context.Context, name string, input map[string]any) (tools.ToolResult, error) {
 	if _, ok := c.builtinNames[name]; ok {
 		result, err := c.toolbox.Execute(ctx, name, c.injectContextParams(name, input))
 		if err != nil {
-			return "", false, nil, err
+			return tools.ToolResult{}, err
 		}
-		return result.Content, result.IsError, nil, nil
+		return tools.ToolResult{Content: result.Content, IsError: result.IsError}, nil
 	}
 	// chart_render renders through the local Chrome renderer, not the
 	// registry. The check is inside the helper so this file stays unaware of
 	// the charts package.
 	if content, isError, handled := c.executeChartTool(ctx, name, input); handled {
-		return content, isError, nil, nil
+		return tools.ToolResult{Content: content, IsError: isError}, nil
 	}
 	if c.taskTools.Has(name) {
 		content, isError, err := c.taskTools.Execute(name, input)
-		return content, isError, nil, err
+		return tools.ToolResult{Content: content, IsError: isError}, err
 	}
 	// list_queens / message_queen go through the shared queen-mail service.
 	if c.queenMail != nil {
 		if content, handled := c.queenMail.execute(name, input); handled {
-			return content, false, nil, nil
+			return tools.ToolResult{Content: content}, nil
 		}
 	}
 	// Queen lifecycle tools (worker status / stop / inject, worker questions,
@@ -502,30 +503,30 @@ func (c *sessionToolCatalogue) execute(ctx context.Context, name string, input m
 	// catalogue is built before the colony attaches.
 	if c.queenLifecycle != nil && c.queenLifecycle.Has(name) {
 		content, isError := c.queenLifecycle.Execute(ctx, name, input)
-		return content, isError, nil, nil
+		return tools.ToolResult{Content: content, IsError: isError}, nil
 	}
 	// Past-session search runs against this session's queen directory; the
 	// catalogue carries the root, the memory package does the reading.
 	if content, isError, handled := c.executeSearchTool(name, input); handled {
-		return content, isError, nil, nil
+		return tools.ToolResult{Content: content, IsError: isError}, nil
 	}
 	// memory_timeline browses the same past-session timeline by day; its
 	// feature flag and scope resolution match search_timeline.
 	if content, isError, handled := c.executeMemoryTimelineTool(name, input); handled {
-		return content, isError, nil, nil
+		return tools.ToolResult{Content: content, IsError: isError}, nil
 	}
 	// Credential status is a metadata-only read of the host's credential
 	// store; it never decrypts a key.
 	if name == CredentialStatusToolName {
 		content, isError, err := executeCredentialStatusTool()
-		return content, isError, nil, err
+		return tools.ToolResult{Content: content, IsError: isError}, err
 	}
 	// The colony runtime travels on the context (ChatRuntime binds it per
 	// call), so this executor stays valid even though the catalogue is built
 	// before a session's colony host exists.
 	if name == skills.WriteSkillToolName || name == skills.SkillViewToolName || name == skills.ListSkillsToolName {
 		content, isError, _ := skills.ExecuteAgentTool(name, input, c.skillToolDirs(ctx))
-		return content, isError, nil, nil
+		return tools.ToolResult{Content: content, IsError: isError}, nil
 	}
 	// Python's standalone playbook-control tools (get_playbook_status /
 	// list_playbook_runs / stop_playbook) are real definitions of this
@@ -541,15 +542,15 @@ func (c *sessionToolCatalogue) execute(ctx context.Context, name string, input m
 		}
 		mapped["action"] = action
 		content, isError := colony.RunPlaybook(ctx, colony.RunWorkerSpawnerFromContext(ctx), mapped)
-		return content, isError, nil, nil
+		return tools.ToolResult{Content: content, IsError: isError}, nil
 	}
 	if name == colony.RunPlaybookToolName {
 		content, isError := colony.RunPlaybook(ctx, colony.RunWorkerSpawnerFromContext(ctx), input)
-		return content, isError, nil, nil
+		return tools.ToolResult{Content: content, IsError: isError}, nil
 	}
 	if name == colony.RunWorkerToolName {
 		content, isError := colony.RunWorker(ctx, colony.RunWorkerSpawnerFromContext(ctx), input)
-		return content, isError, nil, nil
+		return tools.ToolResult{Content: content, IsError: isError}, nil
 	}
 	// Tracker tools resolve their binding per call: the catalogue is built
 	// before a colony attaches, so the session's bound runtime is the only
@@ -561,56 +562,56 @@ func (c *sessionToolCatalogue) execute(ctx context.Context, name string, input m
 		if _, registered := c.trackerTools.Get(name); registered {
 			binding := colony.TrackerBindingFromContext(ctx)
 			if binding == nil && tracker.ScopeOf(input) != "global" {
-				return tracker.ErrNoBinding.Error(), true, nil, nil
+				return tools.ToolResult{Content: tracker.ErrNoBinding.Error(), IsError: true}, nil
 			}
 			result, _ := c.trackerTools.WithResolver(tracker.StaticResolver(binding)).Execute(name, input)
 			payload, err := json.Marshal(result)
 			if err != nil {
-				return "tracker tool result could not be encoded: " + err.Error(), true, nil, nil
+				return tools.ToolResult{Content: "tracker tool result could not be encoded: " + err.Error(), IsError: true}, nil
 			}
 			success, _ := result["success"].(bool)
-			return string(payload), !success, nil, nil
+			return tools.ToolResult{Content: string(payload), IsError: !success}, nil
 		}
 	}
 	// The default flat surface advertises Python-only names; route the ones
 	// this build serves through their existing implementation (playbook
 	// control -> run_playbook actions) and answer the rest explicitly.
 	if content, isError, handled := c.executeFlatSurfaceTool(ctx, name, input); handled {
-		return content, isError, nil, nil
+		return tools.ToolResult{Content: content, IsError: isError}, nil
 	}
 	// chart_render may be catalog-only until the chart lane lands its renderer;
 	// answer those calls with an explicit not_implemented envelope instead of a
 	// generic unknown-tool error.
 	if content, isError, handled := c.executeHarnessPlaceholder(name); handled {
-		return content, isError, nil, nil
+		return tools.ToolResult{Content: content, IsError: isError}, nil
 	}
 	// Independent code-intelligence adapters: ast_grep (lazy tier, opt-in
 	// ast_grep.json) and lsp (registered only when settings.enabled). They
 	// route before the integration registry so a same-named integration can
 	// never shadow them.
 	if content, isError, handled, err := c.executeCodeIntelligenceTool(ctx, name, input); handled {
-		return content, isError, nil, err
+		return tools.ToolResult{Content: content, IsError: isError}, err
 	}
 	// Native HTTP family: same routing rule as the code-intelligence adapters.
 	if content, isError, handled, err := c.executeHTTPTool(ctx, name, input); handled {
-		return content, isError, nil, err
+		return tools.ToolResult{Content: content, IsError: isError}, err
 	}
 	// Repository AST analysis: same explicit routing rule.
 	if content, isError, handled, err := c.executeAstAnalyzeTool(ctx, name, input); handled {
-		return content, isError, nil, err
+		return tools.ToolResult{Content: content, IsError: isError}, err
 	}
 	result, err := c.registry.GetExecutor().Execute(ctx, tools.ToolUse{
 		Name:  name,
 		Input: c.injectContextParams(name, input),
 	})
 	if err != nil {
-		return "", false, nil, err
+		return tools.ToolResult{}, err
 	}
-	content, isError := result.Content, result.IsError
 	if len(result.Attachments) > 0 {
-		content, isError = integrations.PublishAttachFileResult(content, result.Attachments, c.root)
+		content, isError := integrations.PublishAttachFileResult(result.Content, result.Attachments, c.root)
+		result.Content, result.IsError = content, isError
 	}
-	return content, isError, result.ImageContent, nil
+	return result, nil
 }
 
 // contextParamInjection maps a tool to the framework context values the host

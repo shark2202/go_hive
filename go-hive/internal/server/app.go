@@ -63,10 +63,11 @@ type AppDeps struct {
 	Config           ConfigRouteDeps
 	// Reminders is the process-wide reminder hub runtime shared by the HTTP
 	// routes and chat sessions. Nil builds a fresh one for this app.
-	Reminders    *ReminderRuntime
-	FrontendDist string
-	DesktopToken *string
-	Logger       *log.Logger
+	Reminders     *ReminderRuntime
+	FrontendDist  string
+	DesktopToken  *string
+	Logger        *log.Logger
+	MCPAppsConfig func() routesmcp.MCPAppsConfig
 
 	CreateSession          func(CreateSessionParams) (*Session, error)
 	CreateColonyFromSource func(CreateColonyFromSourceParams) (*Session, error)
@@ -314,7 +315,7 @@ func registerHomeRouteTables(app *App, mux *http.ServeMux, deps AppDeps) {
 	// either way.
 	RegisterMemoryRoutes(mux, MemoryRouteDeps{Home: deps.Home})
 	RegisterMessageRoutes(mux, MessageRouteDeps{Home: deps.Home, BuildLLM: messageRouteLLM(deps)})
-	routesmcp.RegisterRoutes(mux, routesmcp.Deps{Home: deps.Home})
+	routesmcp.RegisterRoutes(mux, routesmcp.Deps{Home: deps.Home, AppsConfig: deps.MCPAppsConfig})
 	RegisterMaintenanceRoutes(mux, MaintenanceRouteDeps{
 		Home:           deps.Home,
 		Manager:        deps.Manager,
@@ -513,7 +514,7 @@ func (a *App) rejectDotSegmentsAPI(next http.Handler) http.Handler {
 }
 
 func containsDotSegment(path string) bool {
-	lowered := strings.ToLower(strings.ReplaceAll(path, "%2e", "."))
+	lowered := strings.ReplaceAll(strings.ToLower(path), "%2e", ".")
 	for _, segment := range strings.Split(lowered, "/") {
 		if segment == ".." {
 			return true
@@ -689,11 +690,14 @@ func redactedRequestURI(u *url.URL) string {
 	}
 	query := u.Query()
 	redacted := false
-	for name := range query {
-		if sensitiveQueryKey(name) {
-			query.Set(name, "REDACTED")
-			redacted = true
+	for name, values := range query {
+		if !sensitiveQueryKey(name) {
+			continue
 		}
+		for i := range values {
+			values[i] = "REDACTED"
+		}
+		redacted = true
 	}
 	if !redacted {
 		return u.RequestURI()

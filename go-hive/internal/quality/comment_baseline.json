@@ -202,8 +202,8 @@
       "groups": 25
     },
     "internal/acp/transcript.go": {
-      "lines": 10,
-      "groups": 7
+      "lines": 9,
+      "groups": 6
     },
     "internal/acp/types.go": {
       "lines": 40,
@@ -358,8 +358,8 @@
       "groups": 6
     },
     "internal/agentloop/goal_eval.go": {
-      "lines": 67,
-      "groups": 17
+      "lines": 61,
+      "groups": 16
     },
     "internal/agentloop/goal_eval_test.go": {
       "lines": 5,
@@ -794,8 +794,8 @@
       "groups": 1
     },
     "internal/astgrep/pattern.go": {
-      "lines": 37,
-      "groups": 16
+      "lines": 32,
+      "groups": 12
     },
     "internal/astgrep/pattern_test.go": {
       "lines": 10,
@@ -2042,8 +2042,8 @@
       "groups": 7
     },
     "internal/colony/worker_task_tools.go": {
-      "lines": 30,
-      "groups": 9
+      "lines": 29,
+      "groups": 8
     },
     "internal/colony/worker_task_tools_test.go": {
       "lines": 4,
@@ -2470,8 +2470,8 @@
       "groups": 2
     },
     "internal/longmemeval/dataset.go": {
-      "lines": 56,
-      "groups": 30
+      "lines": 55,
+      "groups": 29
     },
     "internal/longmemeval/dataset_test.go": {
       "lines": 3,
@@ -2534,8 +2534,8 @@
       "groups": 1
     },
     "internal/lsp/catalog.go": {
-      "lines": 17,
-      "groups": 5
+      "lines": 15,
+      "groups": 4
     },
     "internal/lsp/client.go": {
       "lines": 25,
@@ -2554,12 +2554,12 @@
       "groups": 7
     },
     "internal/lsp/diagnostics.go": {
-      "lines": 22,
-      "groups": 9
+      "lines": 20,
+      "groups": 8
     },
     "internal/lsp/discovery.go": {
-      "lines": 25,
-      "groups": 13
+      "lines": 23,
+      "groups": 12
     },
     "internal/lsp/doc.go": {
       "lines": 51,
@@ -2582,8 +2582,8 @@
       "groups": 5
     },
     "internal/lsp/position.go": {
-      "lines": 31,
-      "groups": 17
+      "lines": 29,
+      "groups": 16
     },
     "internal/lsp/position_test.go": {
       "lines": 9,
@@ -2652,6 +2652,14 @@
     "internal/maintenance/retention.go": {
       "lines": 2,
       "groups": 1
+    },
+    "internal/mcpapps/formal/checker.go": {
+      "lines": 63,
+      "groups": 38
+    },
+    "internal/mcpapps/formal/checker_test.go": {
+      "lines": 19,
+      "groups": 8
     },
     "internal/mcpregistry/cli.go": {
       "lines": 35,
@@ -2838,8 +2846,8 @@
       "groups": 10
     },
     "internal/memory/search.go": {
-      "lines": 71,
-      "groups": 40
+      "lines": 70,
+      "groups": 39
     },
     "internal/memory/search_timeline.go": {
       "lines": 19,
@@ -2958,8 +2966,8 @@
       "groups": 3
     },
     "internal/pipeline/stage_llm_provider.go": {
-      "lines": 70,
-      "groups": 22
+      "lines": 64,
+      "groups": 21
     },
     "internal/pipeline/stage_llm_provider_keys_test.go": {
       "lines": 4,
@@ -3024,6 +3032,18 @@
     "internal/playbook/rows.go": {
       "lines": 8,
       "groups": 3
+    },
+    "internal/proptest/doc.go": {
+      "lines": 4,
+      "groups": 1
+    },
+    "internal/proptest/gen.go": {
+      "lines": 13,
+      "groups": 10
+    },
+    "internal/proptest/proptest.go": {
+      "lines": 17,
+      "groups": 9
     },
     "internal/pyenv/duration.go": {
       "lines": 13,
@@ -3258,8 +3278,8 @@
       "groups": 2
     },
     "internal/senders/engine.go": {
-      "lines": 62,
-      "groups": 35
+      "lines": 60,
+      "groups": 33
     },
     "internal/senders/engine_test.go": {
       "lines": 5,
@@ -3410,16 +3430,16 @@
       "groups": 5
     },
     "internal/sentinel/store.go": {
-      "lines": 69,
-      "groups": 33
+      "lines": 67,
+      "groups": 32
     },
     "internal/sentinel/store_test.go": {
       "lines": 3,
       "groups": 2
     },
     "internal/sentinel/token.go": {
-      "lines": 34,
-      "groups": 17
+      "lines": 32,
+      "groups": 15
     },
     "internal/sentinel/token_test.go": {
       "lines": 4,
@@ -3506,8 +3526,8 @@
       "groups": 4
     },
     "internal/server/channels_config.go": {
-      "lines": 23,
-      "groups": 4
+      "lines": 22,
+      "groups": 3
     },
     "internal/server/channels_config_test.go": {
       "lines": 2,
@@ -3941,9 +3961,25 @@
       "lines": 22,
       "groups": 16
     },
+    "internal/server/mcp_apps_serve.go": {
+      "lines": 2,
+      "groups": 1
+    },
+    "internal/server/mcp_apps_serve_test.go": {
+      "lines": 8,
+      "groups": 4
+    },
     "internal/server/mcp_tool_names_test.go": {
       "lines": 8,
       "groups": 3
+    },
+    "internal/server/mcpappsandbox/sandbox.go": {
+      "lines": 14,
+      "groups": 4
+    },
+    "internal/server/mcpappsandbox/sandbox_test.go": {
+      "lines": 5,
+      "groups": 4
     },
     "internal/server/model_hotswap_test.go": {
       "lines": 46,
@@ -4210,8 +4246,8 @@
       "groups": 4
     },
     "internal/server/routes_reminders.go": {
-      "lines": 92,
-      "groups": 25
+      "lines": 88,
+      "groups": 24
     },
     "internal/server/routes_reminders_mirror_test.go": {
       "lines": 1,
@@ -4460,6 +4496,14 @@
     "internal/server/routesmcp/routes_mcp.go": {
       "lines": 31,
       "groups": 10
+    },
+    "internal/server/routesmcp/routes_mcp_apps.go": {
+      "lines": 15,
+      "groups": 2
+    },
+    "internal/server/routesmcp/routes_mcp_apps_test.go": {
+      "lines": 7,
+      "groups": 6
     },
     "internal/server/routesmcp/routes_mcp_connect_test.go": {
       "lines": 4,
@@ -4734,8 +4778,8 @@
       "groups": 2
     },
     "internal/skills/agent_tools.go": {
-      "lines": 84,
-      "groups": 17
+      "lines": 81,
+      "groups": 16
     },
     "internal/skills/agent_tools_test.go": {
       "lines": 2,
@@ -4958,8 +5002,8 @@
       "groups": 10
     },
     "internal/testframework/debug_tool.go": {
-      "lines": 19,
-      "groups": 11
+      "lines": 16,
+      "groups": 9
     },
     "internal/testframework/debug_tool_test.go": {
       "lines": 1,
@@ -4982,12 +5026,12 @@
       "groups": 1
     },
     "internal/testframework/test_result.go": {
-      "lines": 26,
-      "groups": 21
+      "lines": 24,
+      "groups": 19
     },
     "internal/testframework/test_storage.go": {
-      "lines": 47,
-      "groups": 26
+      "lines": 45,
+      "groups": 24
     },
     "internal/testframework/test_storage_test.go": {
       "lines": 3,
@@ -5030,8 +5074,8 @@
       "groups": 34
     },
     "internal/tools/builtin/builtin_test.go": {
-      "lines": 10,
-      "groups": 7
+      "lines": 9,
+      "groups": 6
     },
     "internal/tools/builtin/diff.go": {
       "lines": 12,
@@ -5054,8 +5098,8 @@
       "groups": 8
     },
     "internal/tools/builtin/exec_unix.go": {
-      "lines": 8,
-      "groups": 4
+      "lines": 3,
+      "groups": 2
     },
     "internal/tools/builtin/exec_windows.go": {
       "lines": 5,
@@ -5070,8 +5114,8 @@
       "groups": 11
     },
     "internal/tools/builtin/file_state.go": {
-      "lines": 35,
-      "groups": 15
+      "lines": 34,
+      "groups": 14
     },
     "internal/tools/builtin/http_tool_schemas.go": {
       "lines": 4,
@@ -5086,8 +5130,8 @@
       "groups": 6
     },
     "internal/tools/builtin/lsp.go": {
-      "lines": 35,
-      "groups": 18
+      "lines": 31,
+      "groups": 16
     },
     "internal/tools/builtin/lsp_test.go": {
       "lines": 3,
@@ -5230,16 +5274,16 @@
       "groups": 17
     },
     "internal/tools/integrationkit/oauth.go": {
-      "lines": 93,
-      "groups": 38
+      "lines": 92,
+      "groups": 37
     },
     "internal/tools/integrationkit/oauth_test.go": {
       "lines": 1,
       "groups": 1
     },
     "internal/tools/integrationkit/params.go": {
-      "lines": 17,
-      "groups": 8
+      "lines": 15,
+      "groups": 7
     },
     "internal/tools/integrationkit/paths.go": {
       "lines": 4,
@@ -5494,8 +5538,8 @@
       "groups": 8
     },
     "internal/tools/integrations/collab/kit.go": {
-      "lines": 9,
-      "groups": 7
+      "lines": 8,
+      "groups": 6
     },
     "internal/tools/integrations/collab/linear.go": {
       "lines": 11,
@@ -5574,8 +5618,8 @@
       "groups": 4
     },
     "internal/tools/integrations/commerce/kit.go": {
-      "lines": 10,
-      "groups": 8
+      "lines": 9,
+      "groups": 7
     },
     "internal/tools/integrations/commerce/plaid.go": {
       "lines": 18,
@@ -5618,8 +5662,8 @@
       "groups": 9
     },
     "internal/tools/integrations/crm/crm_common.go": {
-      "lines": 59,
-      "groups": 29
+      "lines": 58,
+      "groups": 28
     },
     "internal/tools/integrations/crm/crm_common_test.go": {
       "lines": 10,
@@ -5670,8 +5714,8 @@
       "groups": 6
     },
     "internal/tools/integrations/crm/kit.go": {
-      "lines": 9,
-      "groups": 7
+      "lines": 8,
+      "groups": 6
     },
     "internal/tools/integrations/crm/obsidian.go": {
       "lines": 22,
@@ -5738,8 +5782,8 @@
       "groups": 1
     },
     "internal/tools/integrations/data/data_platform.go": {
-      "lines": 38,
-      "groups": 10
+      "lines": 37,
+      "groups": 9
     },
     "internal/tools/integrations/data/data_platform_test.go": {
       "lines": 4,
@@ -6038,16 +6082,16 @@
       "groups": 11
     },
     "internal/tools/integrations/google_analytics_test.go": {
-      "lines": 4,
-      "groups": 4
+      "lines": 3,
+      "groups": 3
     },
     "internal/tools/integrations/gworkspace/calendar.go": {
       "lines": 13,
       "groups": 9
     },
     "internal/tools/integrations/gworkspace/common.go": {
-      "lines": 31,
-      "groups": 11
+      "lines": 27,
+      "groups": 10
     },
     "internal/tools/integrations/gworkspace/digest_test.go": {
       "lines": 11,
@@ -6070,8 +6114,8 @@
       "groups": 3
     },
     "internal/tools/integrations/gworkspace/google_workspace.go": {
-      "lines": 69,
-      "groups": 19
+      "lines": 64,
+      "groups": 18
     },
     "internal/tools/integrations/gworkspace/google_workspace_calendar.go": {
       "lines": 2,
@@ -6094,20 +6138,20 @@
       "groups": 3
     },
     "internal/tools/integrations/gworkspace/kit.go": {
-      "lines": 9,
-      "groups": 7
+      "lines": 8,
+      "groups": 6
     },
     "internal/tools/integrations/gworkspace/shared.go": {
       "lines": 5,
       "groups": 2
     },
     "internal/tools/integrations/gworkspace/testkit_test.go": {
-      "lines": 7,
-      "groups": 2
+      "lines": 5,
+      "groups": 1
     },
     "internal/tools/integrations/http_fetch.go": {
-      "lines": 22,
-      "groups": 16
+      "lines": 20,
+      "groups": 14
     },
     "internal/tools/integrations/http_headers.go": {
       "lines": 2,
@@ -6226,8 +6270,8 @@
       "groups": 2
     },
     "internal/tools/integrations/kit_aliases.go": {
-      "lines": 19,
-      "groups": 11
+      "lines": 17,
+      "groups": 10
     },
     "internal/tools/integrations/kit_shared.go": {
       "lines": 6,
@@ -6258,8 +6302,8 @@
       "groups": 5
     },
     "internal/tools/integrations/marketing_productivity.go": {
-      "lines": 66,
-      "groups": 22
+      "lines": 65,
+      "groups": 21
     },
     "internal/tools/integrations/marketing_productivity_test.go": {
       "lines": 10,
@@ -6290,8 +6334,8 @@
       "groups": 1
     },
     "internal/tools/integrations/oauth.go": {
-      "lines": 60,
-      "groups": 12
+      "lines": 32,
+      "groups": 8
     },
     "internal/tools/integrations/oauth_refresh_test.go": {
       "lines": 9,
@@ -6302,8 +6346,8 @@
       "groups": 1
     },
     "internal/tools/integrations/p3_installs.go": {
-      "lines": 68,
-      "groups": 24
+      "lines": 58,
+      "groups": 19
     },
     "internal/tools/integrations/pdf/chat_text.go": {
       "lines": 14,
@@ -6670,8 +6714,8 @@
       "groups": 3
     },
     "internal/tools/integrations/test_helpers_test.go": {
-      "lines": 33,
-      "groups": 15
+      "lines": 30,
+      "groups": 12
     },
     "internal/tools/integrations/tls.go": {
       "lines": 17,
@@ -6726,8 +6770,8 @@
       "groups": 12
     },
     "internal/tools/integrations/webintel_install.go": {
-      "lines": 7,
-      "groups": 3
+      "lines": 5,
+      "groups": 2
     },
     "internal/tools/integrations/wikipedia.go": {
       "lines": 1,
@@ -6756,6 +6800,30 @@
     "internal/tools/mcp_alias_test.go": {
       "lines": 57,
       "groups": 9
+    },
+    "internal/tools/mcp_apps.go": {
+      "lines": 8,
+      "groups": 5
+    },
+    "internal/tools/mcp_apps_client.go": {
+      "lines": 10,
+      "groups": 5
+    },
+    "internal/tools/mcp_apps_csp_test.go": {
+      "lines": 9,
+      "groups": 5
+    },
+    "internal/tools/mcp_apps_e2e_test.go": {
+      "lines": 7,
+      "groups": 3
+    },
+    "internal/tools/mcp_apps_registry_test.go": {
+      "lines": 17,
+      "groups": 12
+    },
+    "internal/tools/mcp_apps_test.go": {
+      "lines": 1,
+      "groups": 1
     },
     "internal/tools/mcp_bootstrap.go": {
       "lines": 37,
@@ -6862,8 +6930,8 @@
       "groups": 3
     },
     "internal/tracker/stream_runtime.go": {
-      "lines": 53,
-      "groups": 28
+      "lines": 50,
+      "groups": 25
     },
     "internal/tracker/stream_runtime_test.go": {
       "lines": 7,

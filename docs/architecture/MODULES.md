@@ -1,6 +1,6 @@
 # 模块清单（生成物，勿手改）
 
-> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `b37dc9f70e37`
+> 由 `python3 scripts/gen_arch.py` 从 `architecture/model.yaml` + `go list` 生成。commit: `31fd1ebec684`
 > 修改分层或职责请改 `architecture/model.yaml`，不要编辑本文件。
 
 ## 分层统计
@@ -14,10 +14,10 @@
 | 编排层（`orchestration`） | 14 | Queen / Colony / Worker 的生命周期与协调：派发、报告、计划、账本、触发器、看护。 |
 | 执行原语层（`runtime`） | 2 | 唯一的执行原语 AgentLoop：一次 turn 内的模型调用、工具批处理、压缩、预算与停泊。 |
 | 能力层（`capability`） | 39 | 可被循环调用的能力：工具、集成、LLM 传输、记忆、技能、soul、凭据、出站消息。 |
-| 基础层（`foundation`） | 17 | 无业务语义的底座：事件总线、文件存储、schema、原子写、目录布局、限速、质量门禁。 |
+| 基础层（`foundation`） | 18 | 无业务语义的底座：事件总线、文件存储、schema、原子写、目录布局、限速、质量门禁。 |
 | 未映射层（`unmapped`） | 6 | 生成器为 model.yaml 尚未登记的包临时创建的层；补齐后应消失。 |
 
-共 120 个包、395 条包间 import 边。
+共 121 个包、395 条包间 import 边。
 
 ## 模块表
 
@@ -129,6 +129,7 @@
 | `internal/logging` | foundation | serve 路径共享的进程日志 sink（时间戳前缀、目标选择）。 | 1 | 2 |  |
 | `internal/netguard` | foundation | 出站 URL/IP 安全策略：拒绝回环、私网、链路本地、CGNAT、ULA 与 metadata 地址，并在拨号时校验解析 IP。 | 0 | 1 |  |
 | `internal/platform` | foundation | 平台差异：路径、进程与 shell 选择。 | 0 | 2 |  |
+| `internal/proptest` | foundation | 零依赖属性测试引擎（确定性种子、对抗性生成器、收缩），承载由历史 bug 推导的性质测试（docs/bug-property-matrix.md）。 | 0 | 0 |  |
 | `internal/pyenv` | foundation | 以 Python 语义解析环境变量覆盖，保证 Go 读取方与参考实现得到同一个值。 | 0 | 13 |  |
 | `internal/quality` | foundation | 仓库静态质量门禁：分层 import 检查与文件大小检查，以 go test 形式运行。 | 0 | 0 |  |
 | `internal/ratelimit` | foundation | 调用限速：LLM 请求与工具调用的桶式限流器（rate_limits 配置）。 | 1 | 3 |  |
@@ -164,4 +165,4 @@
 
 ---
 
-共 120 个包；层的定义与业务能力对照见 `docs/architecture/README.md` 与 `docs/architecture/capability-tech-crosswalk.md`。
+共 121 个包；层的定义与业务能力对照见 `docs/architecture/README.md` 与 `docs/architecture/capability-tech-crosswalk.md`。

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "module": "github.com/shark2202/go_hive/go-hive",
-  "generated_at_commit": "b37dc9f70e37",
+  "generated_at_commit": "31fd1ebec684",
   "generated_from": "architecture/model.yaml + go list -json ./... + internal/server mux.HandleFunc + internal/eventbus event_type.go",
   "stats": {
-    "packages": 120,
+    "packages": 121,
     "package_edges": 395,
     "capabilities": 12,
-    "capability_edges": 88,
+    "capability_edges": 89,
     "layers": 9,
     "contracts": 34,
     "http_routes": 228,
@@ -190,6 +190,7 @@
         "internal/logging",
         "internal/netguard",
         "internal/platform",
+        "internal/proptest",
         "internal/pyenv",
         "internal/quality",
         "internal/ratelimit",
@@ -199,7 +200,7 @@
         "internal/storage",
         "internal/version"
       ],
-      "package_count": 17
+      "package_count": 18
     },
     {
       "id": "unmapped",
@@ -1491,6 +1492,18 @@
       "dependents": 2
     },
     {
+      "id": "pkg:internal/proptest",
+      "kind": "technical",
+      "package": "internal/proptest",
+      "layer": "foundation",
+      "responsibility": "零依赖属性测试引擎（确定性种子、对抗性生成器、收缩），承载由历史 bug 推导的性质测试（docs/bug-property-matrix.md）。",
+      "stability": "stable",
+      "entrypoint": false,
+      "note": "",
+      "direct_dependencies": 0,
+      "dependents": 0
+    },
+    {
       "id": "pkg:internal/pyenv",
       "kind": "technical",
       "package": "internal/pyenv",
@@ -2077,6 +2090,7 @@
       ],
       "modules": [
         "internal/quality",
+        "internal/proptest",
         "internal/version",
         "internal/maintenance",
         "internal/envcontract"
@@ -4237,6 +4251,11 @@
       "kind": "realizes"
     },
     {
+      "from": "pkg:internal/proptest",
+      "to": "cap:release-quality",
+      "kind": "realizes"
+    },
+    {
       "from": "pkg:internal/quality",
       "to": "cap:release-quality",
       "kind": "realizes"
@@ -4937,6 +4956,7 @@
       ],
       "modules": [
         "internal/quality",
+        "internal/proptest",
         "internal/version",
         "internal/maintenance",
         "internal/envcontract"

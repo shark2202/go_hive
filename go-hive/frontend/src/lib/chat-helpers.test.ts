@@ -1032,3 +1032,60 @@ describe("client_input_committed splits the steered iteration bubble", () => {
     expect(queenBubbles(msgs)).toHaveLength(2);
   });
 });
+
+// ---------------------------------------------------------------------------
+// MCP Apps: the View descriptor rides tool_call_completed.data.ui and must
+// survive replay so a reloaded transcript re-renders the app (G6).
+// ---------------------------------------------------------------------------
+
+describe("MCP Apps descriptor retention", () => {
+  it("keeps the first ui descriptor on the tool pill and omits it for plain tools", () => {
+    const started = makeEvent({
+      type: "tool_call_started",
+      node_id: "queen",
+      execution_id: "exec-1",
+      data: { tool_name: "get_weather", tool_use_id: "tool-ui", input: { location: "SF" } },
+    });
+    const completed = makeEvent({
+      type: "tool_call_completed",
+      node_id: "queen",
+      execution_id: "exec-1",
+      data: {
+        tool_name: "get_weather",
+        tool_use_id: "tool-ui",
+        result: "Sunny 72F",
+        is_error: false,
+        ui: [
+          {
+            resource_uri: "ui://w/dash",
+            server: "weather",
+            tool: "get_weather",
+            visibility: ["app", "model"],
+            arguments: { location: "SF" },
+            result: { content: [{ type: "text", text: "Sunny 72F" }], structuredContent: { temperature: 72 } },
+            mime_types: ["text/html;profile=mcp-app"],
+          },
+        ],
+      },
+    });
+    const messages = replayEventsToMessages([started, completed], "queen-dm", "Alexandra");
+    const pill = messages.find((m) => m.type === "tool_status");
+    expect(pill).toBeDefined();
+    const parsed = JSON.parse(pill!.content) as { tools: Array<{ name: string; ui?: { resource_uri: string; result: { structuredContent: unknown } } }> };
+    expect(parsed.tools[0].ui?.resource_uri).toBe("ui://w/dash");
+    // The structured content is in the descriptor only — the model-facing
+    // text stays what the runtime published.
+    expect(parsed.tools[0].ui?.result.structuredContent).toEqual({ temperature: 72 });
+    expect(parsed.tools[0].name).toBe("get_weather");
+
+    // A plain tool has no descriptor.
+    const plainDone = makeEvent({
+      type: "tool_call_completed",
+      node_id: "queen",
+      execution_id: "exec-1",
+      data: { tool_name: "write_file", tool_use_id: "tool-plain", result: "ok" },
+    });
+    const plain = replayEventsToMessages([plainDone], "queen-dm", "Alexandra").find((m) => m.type === "tool_status");
+    expect(JSON.parse(plain!.content).tools[0].ui).toBeUndefined();
+  });
+});

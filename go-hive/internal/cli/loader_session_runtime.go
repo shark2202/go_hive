@@ -55,6 +55,7 @@ func (r *Runner) attachCreatedChatRuntime(
 		MCPToolNamesAll:   tools.CatalogueMCPToolNamesAll(),
 		Execute:           tools.Execute,
 		ExecuteBlocks:     tools.ExecuteBlocks,
+		ExecuteResult:     tools.ExecuteResult,
 		// Queen strict-account mode: a credential-bound tool that omits
 		// account=<alias> while more than one account is authorized for
 		// its provider returns the account_selection_required payload

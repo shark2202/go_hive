@@ -257,6 +257,10 @@ func (b *EventBus) EmitToolCallStarted(streamID, nodeID, toolUseID, toolName str
 }
 
 func (b *EventBus) EmitToolCallCompleted(streamID, nodeID, toolUseID, toolName, result string, isError bool, executionID *string) {
+	b.EmitToolCallCompletedUI(streamID, nodeID, toolUseID, toolName, result, isError, executionID, nil)
+}
+
+func (b *EventBus) EmitToolCallCompletedUI(streamID, nodeID, toolUseID, toolName, result string, isError bool, executionID *string, ui []map[string]any) {
 	event := NewAgentEvent(EventToolCallCompleted, streamID)
 	event.NodeID = StrPtr(nodeID)
 	event.ExecutionID = executionID
@@ -265,6 +269,9 @@ func (b *EventBus) EmitToolCallCompleted(streamID, nodeID, toolUseID, toolName, 
 		"tool_name":   toolName,
 		"result":      result,
 		"is_error":    isError,
+	}
+	if len(ui) > 0 {
+		event.Data["ui"] = ui
 	}
 	b.Publish(event)
 }

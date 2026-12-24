@@ -1,0 +1,136 @@
+[
+ {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+   "protocolVersion": "2025-11-25",
+   "capabilities": {
+    "tools": {
+     "listChanged": false
+    },
+    "resources": {
+     "subscribe": false,
+     "listChanged": false
+    },
+    "extensions": {
+     "io.modelcontextprotocol/ui": {
+      "mimeTypes": [
+       "text/html;profile=mcp-app"
+      ]
+     }
+    }
+   },
+   "serverInfo": {
+    "name": "weather-app-fixture",
+    "version": "1.0.0"
+   }
+  }
+ },
+ {
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+   "tools": [
+    {
+     "name": "get_weather",
+     "description": "Get current weather for a location (interactive dashboard)",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "location": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "location"
+      ]
+     },
+     "_meta": {
+      "ui": {
+       "resourceUri": "ui://weather/dashboard",
+       "visibility": [
+        "model",
+        "app"
+       ]
+      }
+     }
+    },
+    {
+     "name": "refresh_weather",
+     "description": "Refresh the dashboard data (app-only)",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     },
+     "_meta": {
+      "ui": {
+       "resourceUri": "ui://weather/dashboard",
+       "visibility": [
+        "app"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+   "contents": [
+    {
+     "uri": "ui://weather/dashboard",
+     "mimeType": "text/html;profile=mcp-app",
+     "text": "<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>Weather</title>\n<style>body{font-family:sans-serif;padding:12px}</style></head>\n<body>\n<h3 id=\"title\">Weather</h3>\n<p id=\"out\">waiting…</p>\n<button id=\"refresh\">Refresh</button>\n<script>\n(function () {\n  var nextId = 1, pending = {};\n  function request(method, params) {\n    return new Promise(function (resolve, reject) {\n      var id = nextId++;\n      pending[id] = { resolve: resolve, reject: reject };\n      window.parent.postMessage({ jsonrpc: '2.0', id: id, method: method, params: params }, '*');\n    });\n  }\n  window.addEventListener('message', function (event) {\n    var m = event.data;\n    if (m && m.id !== undefined && pending[m.id]) {\n      var p = pending[m.id]; delete pending[m.id];\n      if (m.error) p.reject(new Error(m.error.message)); else p.resolve(m.result);\n      return;\n    }\n    if (m && m.method === 'ui/notifications/tool-result') {\n      var sc = m.params && m.params.structuredContent;\n      document.getElementById('out').textContent = sc ? (sc.conditions + ' ' + sc.temperature + 'F') : 'no data';\n    }\n  });\n  request('ui/initialize', { appCapabilities: { availableDisplayModes: ['inline', 'fullscreen'] } })\n    .then(function () { window.parent.postMessage({ jsonrpc: '2.0', method: 'ui/notifications/initialized' }, '*'); });\n  document.getElementById('refresh').onclick = function () {\n    request('tools/call', { name: 'refresh_weather', arguments: {} })\n      .then(function (r) { document.getElementById('out').textContent = 'refreshed'; });\n  };\n})();\n</script>\n</body></html>\n",
+     "_meta": {
+      "ui": {
+       "csp": {
+        "connectDomains": [
+         "https://api.openweathermap.org"
+        ]
+       },
+       "prefersBorder": true
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "Current weather in SF: Sunny, 72F"
+    }
+   ],
+   "structuredContent": {
+    "location": "SF",
+    "conditions": "Sunny",
+    "temperature": 72,
+    "humidity": 45
+   },
+   "_meta": {
+    "source": "fixture",
+    "call": "<n>"
+   },
+   "isError": false
+  }
+ },
+ {
+  "jsonrpc": "2.0",
+  "id": 5,
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "refreshed"
+    }
+   ],
+   "isError": false
+  }
+ }
+]

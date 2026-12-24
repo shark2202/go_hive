@@ -77,3 +77,67 @@ export const mcpApi = {
   checkHealth: (name: string) =>
     api.post<McpHealthResult>(`/mcp/servers/${encodeURIComponent(name)}/health`),
 };
+
+/* ------------------------------------------------------------------ */
+/* MCP Apps (io.modelcontextprotocol/ui, spec 2026-01-26)             */
+/* ------------------------------------------------------------------ */
+
+/** Host configuration for rendering MCP Apps Views. `sandbox_origin`
+ * is a different origin from the dashboard; the sandbox proxy document
+ * lives there and hosts the View in a nested allow-scripts iframe. */
+export interface McpAppsConfig {
+  enabled: boolean;
+  sandbox_origin: string;
+  mime_types: string[];
+  protocol_version: string;
+  max_html_bytes: number;
+}
+
+/** One validated ui:// resource, ready for the sandbox proxy. The HTML
+ * already leads with the host-injected CSP meta; `csp` is echoed for
+ * the audit trail. */
+export interface McpUiResource {
+  uri: string;
+  mimeType: string;
+  html: string;
+  csp: string;
+  fetchedAt: number;
+  prefersBorder?: boolean;
+  permissions?: Record<string, unknown>;
+}
+
+/** The `ui` descriptor a tool_call_completed event carries for an MCP Apps
+ * tool. Self-contained so transcript replay can re-render the View. */
+export interface McpAppDescriptor {
+  resource_uri: string;
+  server: string;
+  tool: string;
+  visibility: string[];
+  arguments: Record<string, unknown>;
+  /** The raw CallToolResult, forwarded to the View verbatim. */
+  result: {
+    content?: unknown[];
+    structuredContent?: unknown;
+    _meta?: Record<string, unknown>;
+    isError?: boolean;
+  };
+  mime_types: string[];
+}
+
+export const mcpAppsApi = {
+  config: () => api.get<McpAppsConfig>("/mcp/apps-config"),
+  fetchUiResource: (server: string, uri: string) =>
+    api.get<McpUiResource>(
+      `/mcp/servers/${encodeURIComponent(server)}/ui-resource?uri=${encodeURIComponent(uri)}`,
+    ),
+  /** Proxy a View's tools/call. The server is in the path; the body only
+   * names a tool, so a View cannot reach another server's tools. */
+  callAppTool: (server: string, tool: string, args: Record<string, unknown>) =>
+    api.post<Record<string, unknown>>(`/mcp/servers/${encodeURIComponent(server)}/ui-call`, {
+      tool,
+      arguments: args,
+    }),
+  /** Proxy a View's resources/read on the same server. */
+  readAppResource: (server: string, uri: string) =>
+    api.post<{ raw: unknown }>(`/mcp/servers/${encodeURIComponent(server)}/ui-read`, { uri }),
+};

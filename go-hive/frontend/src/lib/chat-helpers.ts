@@ -404,6 +404,10 @@ type ToolEntry = {
   args?: unknown;
   result?: unknown;
   isError?: boolean;
+  /** MCP Apps: the View descriptor from tool_call_completed.data.ui[0].
+   * Retained for every tool that has one (it is small and it is what lets a
+   * reloaded transcript re-render the app) — see entryContent. */
+  ui?: unknown;
 };
 
 /**
@@ -640,6 +644,9 @@ function entryContent(entry: ToolEntry): string {
     if (entry.result !== undefined) out.result = entry.result;
     if (entry.isError !== undefined) out.isError = entry.isError;
   }
+  // MCP Apps descriptors are retained regardless of tool name: the View is
+  // the tool's presentation and the descriptor is its only handle.
+  if (entry.ui !== undefined) out.ui = entry.ui;
   return JSON.stringify({ tools: [out], allDone: entry.done });
 }
 
@@ -964,6 +971,12 @@ export function replayEvent(
         }
         const isErr = event.data?.is_error;
         if (typeof isErr === "boolean") tracker.entry.isError = isErr;
+      }
+      // MCP Apps: the runtime attaches a View descriptor when the tool
+      // declared _meta.ui; keep it so the chat can render the app inline.
+      const uiDescriptors = event.data?.ui;
+      if (Array.isArray(uiDescriptors) && uiDescriptors.length > 0) {
+        tracker.entry.ui = uiDescriptors[0];
       }
       // attach_file: harvest hive_attachment_url(s) from the result and
       // queue them under the execution_id. They'll be drained into the

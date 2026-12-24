@@ -68,6 +68,7 @@ type ChatRuntimeDeps struct {
 	// tool returned, so attach_file attachments reach the model as real
 	// multimodal parts instead of text.
 	ExecuteBlocks func(ctx context.Context, name string, input map[string]any) (content string, isError bool, imageContent []map[string]any, err error)
+	ExecuteResult func(ctx context.Context, name string, input map[string]any) (tools.ToolResult, error)
 	// StrictAccount arms the queen strict-account preflight: a
 	// credential-bound tool called without account=<alias> while more than
 	// one account is authorized for its provider returns the structured
@@ -467,7 +468,7 @@ func NewChatRuntime(deps ChatRuntimeDeps) (*ChatRuntime, error) {
 	if deps.LLM == nil {
 		return nil, ErrChatRuntimeNoLLM
 	}
-	if len(deps.Tools) > 0 && deps.Execute == nil && deps.ExecuteBlocks == nil {
+	if len(deps.Tools) > 0 && deps.Execute == nil && deps.ExecuteBlocks == nil && deps.ExecuteResult == nil {
 		return nil, ErrChatRuntimeNoToolExecutor
 	}
 	store, err := chatRuntimeStore(deps)
@@ -1395,10 +1396,26 @@ func (r *ChatRuntime) executeTool(req agentloop.ToolCallRequest) (agentloop.Tool
 	if result, handled := c12StrictAccountPreflight(r.deps.StrictAccount, r.deps.AccountSource, req.Name, req.Input); handled {
 		return result, nil
 	}
-	if r.deps.Execute == nil && r.deps.ExecuteBlocks == nil {
+	if r.deps.Execute == nil && r.deps.ExecuteBlocks == nil && r.deps.ExecuteResult == nil {
 		return agentloop.ToolResult{
 			Content: fmt.Sprintf("No executor registered for tool '%s'", req.Name),
 			IsError: true,
+		}, nil
+	}
+	if r.deps.ExecuteResult != nil {
+		result, err := r.deps.ExecuteResult(r.toolExecuteContext(), req.Name, req.Input)
+		if err != nil {
+			return agentloop.ToolResult{Content: err.Error(), IsError: true}, nil
+		}
+		content := result.Content
+		if annotated, parked := r.parkForMissingCredential(req.Name, content); parked {
+			content = annotated
+		}
+		return agentloop.ToolResult{
+			Content:      content,
+			IsError:      result.IsError,
+			ImageContent: result.ImageContent,
+			UIContent:    result.UIContent,
 		}, nil
 	}
 	var (

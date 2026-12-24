@@ -60,7 +60,7 @@ PLATFORMS  = darwin/amd64 darwin/arm64 linux/amd64 linux/arm64 windows/amd64 win
 # test 门禁必须每次真跑。
 TEST_FLAGS ?= -count=1
 
-.PHONY: all test test-v vet fmt-check gofumpt-check staticcheck-check staticcheck-update tools deadcode-check deadcode-update gosec-check gosec-update gosec-report deps-check deps-update lint build embed-ui cross race parity parity-targets consistency-matrix consistency-matrix-check coverage-registry-check consistency-evidence-selftest consistency-evidence-test specs-check tool-contract-check tool-contract-report tool-surface-check browser-tool-check tool-output-check cli-surface-check compat-check compat-cli-selftest module-inventory-check module-inventory-selftest upgrade-compat-check vulncheck install-verify arch-check refactor-freeze storage-sweep comment-ratchet comment-baseline ci ci-mirror wiring-check clean help
+.PHONY: all test test-v vet fmt-check gofumpt-check staticcheck-check staticcheck-update tools deadcode-check deadcode-update gosec-check gosec-update gosec-report deps-check deps-update lint build embed-ui cross race proptest parity parity-targets consistency-matrix consistency-matrix-check coverage-registry-check consistency-evidence-selftest consistency-evidence-test specs-check tool-contract-check tool-contract-report tool-surface-check browser-tool-check tool-output-check cli-surface-check compat-check compat-cli-selftest module-inventory-check module-inventory-selftest upgrade-compat-check vulncheck install-verify arch-check refactor-freeze storage-sweep comment-ratchet comment-baseline ci ci-mirror wiring-check clean help
 
 all: ci
 
@@ -108,6 +108,7 @@ help:
 	@echo "  make ci          完整 monorepo 门禁（17 道，见文件头；需要 Python 参考树）"
 	@echo "  make ci-mirror   纯 Go mirror 门禁（本仓库 CI 入口）：ci 去掉 compat-check / consistency-* / coverage-registry-check"
 	@echo "  make race        go test -race ./...（较慢，不进 ci）"
+	@echo "  make proptest    属性测试深挖：每条性质 2000 个生成输入（docs/bug-property-matrix.md）"
 	@echo "  make wiring-check 概念接线门禁（ci 的前置）"
 	@echo "  make comment-ratchet  注释棘轮：任何文件的注释行/组不得高于 internal/quality/comment_baseline.json"
 	@echo "  make comment-baseline 重算注释基线（只允许降低；拒绝写回变大的计数）"
@@ -348,6 +349,11 @@ specs-check:
 
 race:
 	$(OFFLINE) $(GO) test -race ./...
+
+# 属性测试深挖（docs/bug-property-matrix.md）：每条性质跑 HIVE_PROPTEST_ITERS 个生成输入。
+# 日常 go test 已含每条 100 次；发布前或怀疑某一类输入时再跑这个目标。
+proptest:
+	HIVE_PROPTEST_ITERS=2000 $(OFFLINE) $(GO) test $(TEST_FLAGS) -run 'Property|ForAll|Generators|IntRangeRejects|Errorf|PanicInside' ./...
 
 # 冻结契约的自洽门禁：只读已提交的 contracts/ 与源码（stdlib、离线），
 # 覆盖 env/config 清单、配置键锚点、存储字段、tracker DB schema 版本、

@@ -350,7 +350,11 @@ func (r *Runner) defaultServe(args *parsedArgs) int {
 	resourceMonitor.Start(context.Background(), 0)
 	soulProbeAnswerFor := newSoulProbeAnswerFor(home, args.str("model"))
 
+	mcpApps := hiveserver.StartMCPApps(home, fmt.Sprintf("http://%s:%d", host, port))
+	defer mcpApps.Close()
+
 	app := hiveserver.NewApp(newServeAppDeps(home, hiveserver.AppDeps{
+		MCPAppsConfig:    mcpApps.ConfigFn,
 		Resources:        func() any { return resourceMonitor.Rollup() },
 		ResourceSnapshot: resourceMonitor.Snapshot,
 		Sessions: func() []hiveserver.FeatureSession {

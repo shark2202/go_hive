@@ -62,7 +62,13 @@ type Deps struct {
 	Registry func(hivehome.Home) RegistryAPI
 	// HarnessGroups overrides the built-in tool group descriptions. Nil uses
 	// tools.HarnessGroups.
-	HarnessGroups map[string]string
+	HarnessGroups    map[string]string
+	Apps             func() tools.MCPAppsHost
+	AppsConfig       func() MCPAppsConfig
+	AppsCacheOptions *tools.UIResourceCacheOptions
+	AppsAuditLog     func(line string)
+
+	appsCacheInst *tools.UIResourceCache
 }
 
 // RegisterRoutes installs the eight MCP registry routes on mux.
@@ -101,6 +107,7 @@ func RegisterRoutes(mux *http.ServeMux, deps Deps) {
 	mux.HandleFunc("POST /api/mcp/reload", func(w http.ResponseWriter, r *http.Request) {
 		handleReloadMCP(w, r, deps)
 	})
+	registerMCPAppsRoutes(mux, &deps)
 }
 
 func mcpRegistryFor(deps Deps) (RegistryAPI, error) {

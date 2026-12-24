@@ -1809,7 +1809,7 @@
     "version": "1.0.27-go.1",
     "commit": "4f94a28dfeee7773fd9afd3b170909648d405f7d",
     "source_root": "go_hive/go-hive/internal/server",
-    "route_count": 226,
+    "route_count": 230,
     "routes": [
       {
         "method": "GET",
@@ -3628,6 +3628,46 @@
         "handler": "app.handleStartupStatus",
         "source": "go_hive/go-hive/internal/server/app.go:240",
         "kind": "api"
+      },
+      {
+        "method": "GET",
+        "path": "/api/mcp/apps-config",
+        "path_shape": "/api/mcp/apps-config",
+        "handler": "func(w http.ResponseWriter",
+        "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp_apps.go:148",
+        "kind": "api",
+        "extension": true,
+        "annotation": "Go extension: MCP Apps host configuration (io.modelcontextprotocol/ui; no Python equivalent)"
+      },
+      {
+        "method": "GET",
+        "path": "/api/mcp/servers/{name}/ui-resource",
+        "path_shape": "/api/mcp/servers/{}/ui-resource",
+        "handler": "func(w http.ResponseWriter",
+        "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp_apps.go:158",
+        "kind": "api",
+        "extension": true,
+        "annotation": "Go extension: MCP Apps ui:// resource read through the server-side cache (io.modelcontextprotocol/ui)"
+      },
+      {
+        "method": "POST",
+        "path": "/api/mcp/servers/{name}/ui-call",
+        "path_shape": "/api/mcp/servers/{}/ui-call",
+        "handler": "func(w http.ResponseWriter",
+        "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp_apps.go:10",
+        "kind": "api",
+        "extension": true,
+        "annotation": "Go extension: MCP Apps View tools/call proxy, server-scoped and app-visibility checked"
+      },
+      {
+        "method": "POST",
+        "path": "/api/mcp/servers/{name}/ui-read",
+        "path_shape": "/api/mcp/servers/{}/ui-read",
+        "handler": "func(w http.ResponseWriter",
+        "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp_apps.go:164",
+        "kind": "api",
+        "extension": true,
+        "annotation": "Go extension: MCP Apps View resources/read proxy, server-scoped"
       }
     ],
     "duplicates": [],
@@ -3635,20 +3675,20 @@
   },
   "summary": {
     "reference_routes": 222,
-    "target_routes": 226,
+    "target_routes": 230,
     "python_routes": 222,
-    "go_routes": 226,
+    "go_routes": 230,
     "missing_in_target": 1,
     "missing_in_target_effective": 0,
     "missing_in_target_served_by_alias": 1,
     "missing_in_go": 1,
     "missing_in_go_effective": 0,
     "missing_in_go_served_by_alias": 1,
-    "extra_in_target": 5,
-    "extra_in_target_api": 5,
+    "extra_in_target": 9,
+    "extra_in_target_api": 9,
     "extra_in_target_spa": 0,
-    "extra_in_go": 5,
-    "extra_in_go_api": 5,
+    "extra_in_go": 9,
+    "extra_in_go_api": 9,
     "extra_in_go_spa": 0,
     "method_mismatch": 0
   },
@@ -3725,6 +3765,46 @@
       "kind": "api",
       "extension": true,
       "annotation": "Go extension: library-wide skill reload; Python exposes per-queen reload only"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mcp/apps-config",
+      "path_shape": "/api/mcp/apps-config",
+      "handler": "func(w http.ResponseWriter",
+      "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp_apps.go:148",
+      "kind": "api",
+      "extension": true,
+      "annotation": "Go extension: MCP Apps host configuration (io.modelcontextprotocol/ui; no Python equivalent)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mcp/servers/{name}/ui-resource",
+      "path_shape": "/api/mcp/servers/{}/ui-resource",
+      "handler": "func(w http.ResponseWriter",
+      "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp_apps.go:158",
+      "kind": "api",
+      "extension": true,
+      "annotation": "Go extension: MCP Apps ui:// resource read through the server-side cache (io.modelcontextprotocol/ui)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mcp/servers/{name}/ui-call",
+      "path_shape": "/api/mcp/servers/{}/ui-call",
+      "handler": "func(w http.ResponseWriter",
+      "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp_apps.go:10",
+      "kind": "api",
+      "extension": true,
+      "annotation": "Go extension: MCP Apps View tools/call proxy, server-scoped and app-visibility checked"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mcp/servers/{name}/ui-read",
+      "path_shape": "/api/mcp/servers/{}/ui-read",
+      "handler": "func(w http.ResponseWriter",
+      "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp_apps.go:164",
+      "kind": "api",
+      "extension": true,
+      "annotation": "Go extension: MCP Apps View resources/read proxy, server-scoped"
     }
   ],
   "method_mismatch": [],
@@ -3789,6 +3869,46 @@
       "kind": "api",
       "extension": true,
       "annotation": "Go extension: library-wide skill reload; Python exposes per-queen reload only"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mcp/apps-config",
+      "path_shape": "/api/mcp/apps-config",
+      "handler": "func(w http.ResponseWriter",
+      "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp_apps.go:148",
+      "kind": "api",
+      "extension": true,
+      "annotation": "Go extension: MCP Apps host configuration (io.modelcontextprotocol/ui; no Python equivalent)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mcp/servers/{name}/ui-resource",
+      "path_shape": "/api/mcp/servers/{}/ui-resource",
+      "handler": "func(w http.ResponseWriter",
+      "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp_apps.go:158",
+      "kind": "api",
+      "extension": true,
+      "annotation": "Go extension: MCP Apps ui:// resource read through the server-side cache (io.modelcontextprotocol/ui)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mcp/servers/{name}/ui-call",
+      "path_shape": "/api/mcp/servers/{}/ui-call",
+      "handler": "func(w http.ResponseWriter",
+      "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp_apps.go:10",
+      "kind": "api",
+      "extension": true,
+      "annotation": "Go extension: MCP Apps View tools/call proxy, server-scoped and app-visibility checked"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mcp/servers/{name}/ui-read",
+      "path_shape": "/api/mcp/servers/{}/ui-read",
+      "handler": "func(w http.ResponseWriter",
+      "source": "go_hive/go-hive/internal/server/routesmcp/routes_mcp_apps.go:164",
+      "kind": "api",
+      "extension": true,
+      "annotation": "Go extension: MCP Apps View resources/read proxy, server-scoped"
     }
   ]
 }

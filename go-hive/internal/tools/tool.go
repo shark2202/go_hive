@@ -52,6 +52,7 @@ type ToolResult struct {
 	Content        string
 	IsError        bool
 	ImageContent   []map[string]any
+	UIContent      []map[string]any
 	IsSkillContent bool
 	SpilloverPath  string
 	// Attachments lists files the tool wants the user to receive. It is

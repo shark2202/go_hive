@@ -29,7 +29,7 @@ func httpClientForContent(t *testing.T, tools []string, body string) *httpMCPCli
 func executeMCPHTTPTool(t *testing.T, body, toolName string) ToolResult {
 	t.Helper()
 	client := httpClientForContent(t, []string{toolName}, body)
-	executor := NewToolRegistry().makeMCPExecutor(client, toolName, toolName, nil)
+	executor := NewToolRegistry().makeMCPExecutor(client, toolName, toolName, nil, nil)
 	result, err := executor(map[string]any{})
 	if err != nil {
 		t.Fatalf("executor() = %v", err)

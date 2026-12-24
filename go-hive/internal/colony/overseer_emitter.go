@@ -118,5 +118,5 @@ func (e *overseerEmitter) ToolCallCompleted(call agentloop.ToolCallRequest, resu
 	if e == nil || e.bus == nil {
 		return
 	}
-	e.bus.EmitToolCallCompleted(e.streamID, e.streamID, call.ID, call.Name, result.Content, result.IsError, &e.executionID)
+	e.bus.EmitToolCallCompletedUI(e.streamID, e.streamID, call.ID, call.Name, result.Content, result.IsError, &e.executionID, result.UIContent)
 }

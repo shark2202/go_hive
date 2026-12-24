@@ -116,6 +116,10 @@ func (s *fakeSSESession) ListTools() ([]MCPTool, error) {
 	return s.tools, nil
 }
 func (s *fakeSSESession) CallTool(string, map[string]any) (any, error) { return nil, nil }
+func (s *fakeSSESession) CallToolDual(string, map[string]any) (*MCPCallOutcome, error) {
+	return &MCPCallOutcome{}, nil
+}
+func (s *fakeSSESession) ReadResource(string) (json.RawMessage, error) { return nil, nil }
 func (s *fakeSSESession) Close() error {
 	s.closed = true
 	return nil

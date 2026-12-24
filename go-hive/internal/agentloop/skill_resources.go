@@ -16,6 +16,7 @@ type ToolResult struct {
 	// images, file for PDFs) the tool returned. The conversation stores them on
 	// the tool message so the next request can send real multimodal parts.
 	ImageContent []map[string]any
+	UIContent    []map[string]any
 }
 
 type SkillFileReadInterceptor struct {

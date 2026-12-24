@@ -52,6 +52,10 @@ SPA_PATHS = {"/", "/{path:.*}"}
 # verdict on whether the extension should exist.
 GO_EXTENSION_ANNOTATIONS: dict[str, str] = {
     "POST /api/mcp/reload": "Go extension: MCP registry reload; Python reloads per-server only",
+    "GET /api/mcp/apps-config": "Go extension: MCP Apps host configuration (io.modelcontextprotocol/ui; no Python equivalent)",
+    "GET /api/mcp/servers/{}/ui-resource": "Go extension: MCP Apps ui:// resource read through the server-side cache (io.modelcontextprotocol/ui)",
+    "POST /api/mcp/servers/{}/ui-call": "Go extension: MCP Apps View tools/call proxy, server-scoped and app-visibility checked",
+    "POST /api/mcp/servers/{}/ui-read": "Go extension: MCP Apps View resources/read proxy, server-scoped",
     "POST /api/skills/reload": "Go extension: library-wide skill reload; Python exposes per-queen reload only",
     "GET /api/sessions/{}/reminders": "Go extension: reminder-hub drain endpoint (Go-only runtime feature)",
     "DELETE /api/sessions/{}/reminders": "Go extension: reminder-hub dismissal endpoint (Go-only runtime feature)",

@@ -15,6 +15,8 @@ type MCPTool struct {
 	Description string
 	InputSchema map[string]any
 	ServerName  string
+	Meta        map[string]any
+	UI          *MCPToolUI
 }
 
 type MCPServerConfig struct {
